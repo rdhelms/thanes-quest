@@ -590,3 +590,116 @@ such words are made." Lore up. Small dungeon, nice mood, nothing to take, and no
 
 I've now cleared everything south-west of the ford I can find and Gorm's grain is nowhere. The
 journal hasn't changed since he gave me the job. I'll ask him again.
+
+## 10:10 — stuck on the grain; HINT BOOK
+
+Back to Gorm: "South-west, past the ford. You'll see their smoke. Mind yourself." Same as before.
+I've cleared Thief's Dell (1 robber, chest with 10 silver) and Smoke Fire (2 robbers + a walking
+dead, chest with 13 silver), plus single robbers at the Crow-Kept Stones and the Old Watchtower.
+No grain anywhere; the journal hasn't moved. A person here would look it up. Opened the hint book:
+
+- `grain` clue 1: "Three robbers at once are a lot for somebody with a hatchet. Something that
+  stops people where they stand would even the odds."
+- clue 2: "The word on the stone by the old watchtower holds things still. Say it at their camp,
+  then fight."
+- clue 3: "Say iska in the robbers' camp (south-west, past the ford), fight them while they're
+  held, then open the chest there and take the grain to Gorm."
+
+What the clues led to: nothing, yet. They assume I'm losing the fight; I'm not — I won both
+camp fights and opened both chests, and both chests held silver, not grain. On the map there are
+two tent icons south-west of the ford, both visited. So either the grain only appears in a chest
+under some condition I didn't meet (killed them without ISKA? opened the chest before the third
+robber was dead?), or there's a third camp I haven't found. I genuinely can't tell which, and the
+hint book doesn't distinguish. That's the first time I've felt the game was being unfair rather
+than just hard. Setting it aside for now; the hall is calling.
+
+(Respawning robbers at the Crow-Kept Stones every time I pass: fine for an RPG, but it muddies
+"three robbers" in Gorm's story — I've killed seven.)
+
+## 10:25 — THE COLD HEARTH
+
+Back in the hall I tried the gentle thing first: `light fire`. "There is nothing on the hearth but
+ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling split
+from it. There is a woodpile out in the square." (Marta had told me earlier the hearth was "Laid,
+dry, and dead" — small contradiction.) Out to the woodpile: `take log` → "You go through the pile
+until you find a log that is dry all through, and you split kindling off it with the hatchet, on
+the block." Good: it rewarded intent and used the hatchet I'd forgotten about.
+
+Back in: `light fire` gave me the same "nothing on the hearth" line even though I was carrying the
+log and kindling. I had to guess `lay fire`: "You kneel down at the cold hearth beside the pallet,
+and lay a fire, carefully... Marta watches you do it. 'It won't take,' she says." The game should
+have laid it for me when I said LIGHT FIRE with the wood in my pack. (Reward intent.)
+
+`light fire`: "The spark falls into the tinder, and catches; and then the little flame lies down
+flat, as if a wind were pressing on it, and goes out without smoking. 'It won't take,' says Marta,
+'while I—' and does not finish. The hall is very quiet."
+
+`talk to marta`: I hold out Halla's flint. "It is her hearth." She won't take it. "If I stop, she
+breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe
+in by... And if it doesn't catch?" — "You have nothing to say to that. You came here with nothing.
+You strike the steel once, so that she can see the spark. She looks at you for a long time: at
+somebody she would not miss." — "When I stop," she says. "Not before." She stops. The cold goes out
+of the hall "the way water goes out of a pool when a sluice is lifted"; Tova's breath comes out of
+her, "the end of the breath she began at midwinter."
+
+And then it's MY hands. I typed `light fire` with my heart actually going. (The game put "Task
+complete: The Cold Hearth" up BEFORE the narration, which spoiled the suspense by one box. Put the
+task line after.) "It does not lie down. It eats the kindling. It finds the log and climbs it. The
+girl's chest does not move. Marta's hand is on it. Then it moves." Marta has the bottle open
+before I've seen her reach; Tova swallows, coughs, "screws her whole face up and cries, thin and
+furious, the best noise anyone has made in Hollowmere since midwinter." Marta works the brass ring
+off her own finger, "which has grown thin enough this winter that it comes easily", and puts it on
+mine. "Thane of Hollowmere." Behind me the whole village has crowded in to see whether it would
+take. "It roars."
+
+I'm not ashamed to say I was moved. "Who would miss you?" at the start, and "somebody she would
+not miss" at the end, and the whole game is the difference between those two. The thing she asked
+of me wasn't the bottle — it was to be the one who strikes the spark so she can let go, because I'm
+the one person in the valley whose failure she could survive. I didn't see that coming, and looking
+back it's the only way it could have gone. Surprising yet inevitable. That's the real thing.
+
+(shots/the-fire-takes.png: roaring fire, frost gone, everyone in the hall.)
+
+After: Tova asleep "with her mouth shut and her fists up by her face" (the open mouth, closed — I
+noticed). Odd with his daughter's foot in his hand "the way you would hold a tool you had thought
+was lost... For once he has nothing to say about iron." Marta: "Let them shout. They've been quiet
+long enough." Halla "with no fire left to feed, is asleep on her feet at the back of the hall.
+Nobody wakes her. You do not either." Sigga with a loaf in each hand. Toke: "They'll want a speech.
+Don't give them one." Gorm: "That will do. That will do."
+
+`drink from cup` → "Not that one," says Marta, without turning round. "That one is for whoever it's
+for." `sit on bench` → "Not there." Lovely that those are kept as mysteries.
+`give speech` → "The saga has no use for the word 'speech'." — Toke JUST told me not to. That's
+a joke begging to be written.
+After the climax, Sigga's and Toke's talk menus went back to "The fires", "The wolves", etc. Stale.
+
+The DEEDS screen tells my story back to me in the game's voice ("Came north on foot with nothing,
+and went down toward the one roof with smoke at it... Laid a fire on the Elder's hearth and struck
+the spark, when she stopped; and was named Thane of Hollowmere... Felled 15 foes, and walked away
+from each.") That's a lovely idea.
+
+## Retelling
+
+So there's this little game called Thane's Quest. You walk into a snowed-in village at the end of
+the day with nothing, and every fire in the valley has gone out at once — not blown out, "lain
+down, like a dog that's been told to". The whole village is huddled round the one fire the innkeeper
+won't let die, feeding it one stick at a time. The Elder, this tall cold woman with a purple scarf,
+looks at you and says "Who would miss you?", and when you can't answer she says "Good" and sends
+you off for medicine for a sick little girl.
+
+It plays like Quest for Glory crossed with the old King's Quest parser: you type LOOK and TALK and
+ASK, there are wolves and robbers to fight with a guard button, you level up and pick perks, you
+die swimming in the river on screen one and laugh about it. But the clever bit is the magic. There
+are words cut into standing stones and you learn them by putting your hand on the stone. One of
+them holds things still, and when you first say it, the campfire next to you lies down flat and
+the warmth goes out of your fingers. And you go, oh. Oh no. And then an old herb-woman asks you
+whether the girl's breathing and you realise you've never seen her breathe.
+
+I won't tell you the ending, but it's not a fight and it's not a riddle. It's somebody having to
+let go, and you being the person she can bear to watch fail. I had to put it down for a minute.
+
+Things that'll annoy you: the parser trips on adjectives and some plain sentences ("tell marta to
+let go" — it didn't know "go"!), typing while a menu's open does the wrong thing, and in half the
+fights you can't see your own character because he's behind a tree. Night fights are murky. A side
+quest about stolen grain I never could finish, even with the hint book. But the writing — I'd play
+it for the writing alone. It's the best-written thing in this genre I've played in years.
