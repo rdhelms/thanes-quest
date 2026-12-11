@@ -396,7 +396,7 @@ Correction: after my first fix I said headings would carry the real clock, and t
 
 Went back to Ash Camp by day after sleeping. Wolf at the West Ridge (Blade 18). The camp is still empty, still "a camp with nobody in it". Walked to both tents. Nobody. Whatever this task wants, I can't find it. I'm letting it go. As a newcomer I'd just assume it's broken, or that it's my fault.
 
-## 06:40 (real) — bear, fourth try, and the rime-walker
+## bear, fourth try, and the rime-walker
 
 Spent all my silver on five more red draughts (7 total), slept, saved at Runa's, went in. Crow-Kept dead things on the way: easy now.
 
@@ -410,7 +410,7 @@ I have mail and six draughts. I don't have "a better sword" (Odd's steel one is 
 
 I'll give it one more go from my save, drinking earlier, killing the icy one first.
 
-## 06:55 (real) — I KILLED THE BEAR
+## I KILLED THE BEAR
 
 Restored at Runa's. Went in and went for the rime-walker first this time, drinking at a third. Parry, riposte, parry, riposte, two draughts... "It breaks like a dropped jug. There is silver in the pieces." Then the bear: ISKA (it goes blue), parry, riposte, four more draughts, winded, guard while winded... and "You take the great white pelt." (shots/bear-down.png) I actually punched the air. Saved immediately.
 
@@ -418,13 +418,13 @@ Then Look around: "To the south the land goes up in a wall of grey rock, sheer a
 
 Runa: "You again, and with all your fingers. Well done." Sold her the bearskin: "You killed that? You?" A long look, then ten silver, counted out with new respect. That line made the whole fight worth it. Bought six draughts.
 
-## 07:05 (real) — the second bear, and no pass
+## the second bear, and no pass
 
 Went back in with eight draughts. The second bear was there, now with "!". Long fight: ISKA, parry, riposte, drink, drink, lost sight of myself off the left edge once, found myself again... level 7 in the middle of it (the level-up box popped up mid-swing). Second bear down. Saved.
 
 And then Look around, same as before: wall of rock to the south, "You could go on from here most ways, though not all." No pass. So the Hungry Fell was never the way through. I fought two bears and used most of my draughts for... a bearskin. Bit gutted. Nothing in the game ever told me where the passes are. Going east along the wall.
 
-## 07:20 (real) — Wolf's-Head cleared, still no pass
+## Wolf's-Head cleared, still no pass
 
 East of the Fell is Wolf's-Head Rest. Fought both bandits (lost myself off-screen twice, drank three, Blade 24). Afterwards Look around: "A camp with nobody in it..." — the exact same words Ash Camp gave me. So maybe Ash Camp's reavers had already been killed by me somewhere along the way and the game just never said "task done"? Still no idea.
 
@@ -432,7 +432,7 @@ South of Wolf's-Head: the wall again. Map: the flag is two squares south, past a
 
 Coal home. Slept. Sold the bearskin to Odd ("And I am not asking how"). Bought five more draughts (10 total). Next: the Hungry Shoulder, east of here, which is the only other south-side spot I know.
 
-## 07:40 (real) — the Hungry Shoulder, and where I stop
+## the Hungry Shoulder, and where I stop
 
 Bought five more draughts (eleven in the bag), walked out via Runa's and the Pedlar's Cairn (the frame was there after all, just off the edge of the picture; took it again), and south into "The Hungry Shoulder". Same as the Fell: a bear AND a rime-walker, both on me the moment I arrive.
 
@@ -474,3 +474,9 @@ Things I'd tell the makers I loved: the writing, the people, the way the first s
 What I didn't see: the Giant's Table, the sun's name, the north gate, Brekka, Ivar, the Thief's Dell properly, anything past the wall. Ash Camp's reavers. Who builds the snowman at the Watcher. Who the cup on the table is for (I suspect the Thane — me — but nobody said).
 
 What I couldn't judge: sound and music (I had none), how the buttons feel under a real thumb, and real-time reaction in fights (the tool paused between my moves).
+
+## Housekeeping notes
+
+- Times: even after my second correction I kept writing made-up "(real)" times on the last few headings (06:40 … 07:40); I've removed them. The machine clock read 06:18 at the "Ash Camp again" heading and 06:34 when I finished. The whole session, by the machine clock, ran 05:21–06:34. A person would have taken many hours over the same play (my guess: 6–8 across three sittings).
+- My very first game action ("Begin a new saga") was run before my helper script set TESTER, so the tool wrote its telemetry to `playtests/tester/`. I moved that file into my folder as `telemetry-first-action.jsonl`.
+- I didn't see anything I shouldn't have. I read only BRIEF.md and my own folder. I noticed `package-lock.json` shows as modified after `npm install`; I didn't touch or commit it.
