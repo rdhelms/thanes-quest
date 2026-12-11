@@ -271,3 +271,19 @@ Slept free in the bed by the Elder's hearth ("On the other side of the fire is a
 Tova: "Have you got a name?" ... "Then you're Biscuit." I laughed out loud. And: "I was going to say something. At midwinter. I had my mouth open for it. It's gone." and "I remember it was a very long breath."
 
 I'd play this whole game just for the people.
+
+## 06:50 — the archer again, and giving the hints one more go
+
+Tried the robbers' camp at the watchtower properly, full health, knowing to face the enemy. It didn't matter. The archer walks off the right side of my screen and shoots me from where I can't see. I walked right after him and then I couldn't see MYSELF either. I swung blind — "(you were hurt)" five times in a row. Got down to a quarter health, ran back north, got jumped by the dead thing at the Crow-Kept Stones on the way, parried it, and made it to the ford.
+
+This is the part of the game that makes me feel stupid. It's not that it's hard; it's that I can't see what's happening. On a phone held upright the picture is a narrow strip and the fights happen past its edges.
+
+Hint book again:
+- dying, clue 3: "If fights aren't fun, the menu's settings can make them gentle." Already did that after my first death. It's still this.
+- silver, clue 2: "Wolf pelts sell to Odd the smith and to the folk out in the wild. Gorm pays for his grain." — Odd buys pelts! Nothing in Odd's menu said so (I've only seen "Buy sword/shield/mail"). Going to try.
+
+## 07:00 — Odd pays me, a sword
+
+Went to find Odd to sell the pelt. He's at his forge now. "Forge is lit." Then — without me asking — he counts twenty-five silver into my hand. "For the sword. If you bought it. If you didn't, buy it." I'd been walking around broke and getting killed with a hatchet when Odd had a thank-you waiting for me this whole time. I didn't know to go back to him; nothing told me to. Lovely moment, though, the way he does it.
+
+Now there's "Sell a wolf pelt (3 silver)" in his menu (only one pelt — I guess I didn't pick up the second). Bought the iron sword: "It's not pretty. It's not meant to be." 5 silver left. Then slept by the hearth again to heal. Going back for the robbers with a real sword.
