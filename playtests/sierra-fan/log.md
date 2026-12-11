@@ -703,3 +703,66 @@ let go" — it didn't know "go"!), typing while a menu's open does the wrong thi
 fights you can't see your own character because he's behind a tree. Night fights are murky. A side
 quest about stolen grain I never could finish, even with the hint book. But the writing — I'd play
 it for the writing alone. It's the best-written thing in this genre I've played in years.
+
+## 10:40 — after
+
+Leaving the hall triggered an epilogue scene: late that night Marta rakes one coal into "a little
+box of horn". "A coal knows its own hearth. Breathe on that and it'll bring you back to this one,
+wherever you are. One, and what you can carry in your arms. Don't sneeze." — "As far as you know,
+nothing has ever been made to bring you back anywhere." (A recall stone, done as character.)
+Then: "Thane" is an old word; there hasn't been one in Hollowmere since before the hall was built.
+The Elder before her gave her the ring and a BROOM and showed her a place in the barrow "swept
+clean with nobody in it. She told me to keep it swept. She didn't know who for. I've swept it
+forty years." — The footprints at the barrow door, the swept step! I saw those hours ago and
+guessed "somebody grieving". It was Marta keeping a place for a Thane nobody remembered. The cup,
+the bench "Not there", the swept place: all one empty seat waiting for somebody. And now it's me.
+"You can have the ring. I'll keep the broom." I got a lump in my throat about a broom.
+
+`sleep`: "You sleep nine hours without moving, and wake warm, which you had forgotten was possible."
+Smoke from every roof, Odd talking to his forge about iron, Halla and the Elder sleep a day and a
+night "and nobody says so", Tova names me "several times, none of them suitable". And then:
+"And it is still the coldest winter anyone can remember. It is colder every day."
+
+Act two. I didn't see that coming and it makes sense: Eldmark gave up because it got too cold to
+keep forty roofs, and that started long before Marta. `talk to marta` → "That is a thing, not a
+deed" (?!) but `talk to elder` worked: "I can count, Thane. One hearth doesn't mend that. Go down
+to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right." New task:
+**Where the Wind Stops**. Her new topic "The old words": she was nine, traced ISKA, the milk froze,
+and she never said it again "Not till midwinter, with the child going out of the world in front of
+me and nothing else in my hand... I knew what it was costing, by the second day. I could not stop."
+
+Also "Work for a Thane" → reavers at "Ash Camp", 25 silver: **The Elder's Work**. This one reads
+like a job-board quest, flatter in voice than everything around it ("Reavers... See to it").
+`ask marta about cold` gave me her line about the girl — the parser mapped "cold" to "lung-cold"?
+
+## 10:55 — Fenn's sum
+
+(After sleeping it was "morning", but by the time I'd walked to the tarn it was full night again.
+The day clock runs fast, or my walking is slow; either way I never quite know what time it is.)
+
+Fenn: "So you're the Thane. Hollowmere goes without one for longer than anybody can remember, and
+when it gets one at last, it has less history than a snowflake. Marta Coldhand. I taught that woman
+her letters. I should have taught her sums." Then: "One child. One word. One room. Every fire in a
+valley out in a night. Now. Every winter of my life has been colder than the one before it, and I
+have had eighty-odd. Do the sum." — "You do it. He watches you do it." — "Bigger than a child.
+Further off than a room. Longer than anybody could keep it up who has to stop for breath."
+
+So somebody, somewhere north, is saying ISKA over something enormous, and has been for longer than
+eighty years. North there's a gate "and the men on the gate have been dead longer than anybody
+remembers, and nobody has told them. Past it, the wind stops." The walking dead are what ISKA does
+to people? Theory #4: whatever's in the north is held the way Tova was held, and the dead are
+held too — not dead, just never allowed to finish. That would explain "It goes down and lies
+still. For now."
+
+He needs "a word the dead can't stand. It's under the Giant's Table, and it only shows itself at
+night, and it's in the south, which is the wrong way entirely. These things are always arranged
+like that." Ha. Then: "I was going to go for it. That was the spring I was going to go." — the
+spring his wife went through the ice. Oof. One sentence and a whole life un-lived.
+
+Journal: "Where the Wind Stops"... "The dead cannot stand the sun's name. It is cut under the
+Giant's Table, far to the south, beyond the first wall, and it shows only at night." Good journal;
+tells me what I need without doing my thinking.
+
+"Give back the books you have read": "A book in a pack is only a weight. A book on a shelf is a
+book." Bought Mend (15): "The only spell worth knowing, in the end." `read tome`: "It is less a
+spell than a kindness with rules." Every line in this game is doing work.
