@@ -1226,3 +1226,31 @@ the reavers goes down. The gap is open, and it will stay open: word gets about, 
 will want to sit in it." I like that line — it tells me my fighting changed the map for good.
 
 (Found I was carrying ten red draughts: reavers and dead things drop them. I'd never checked.)
+
+## North of the throat: the Raven Stand and the Raven Tor
+
+"The Raven Stand": two wolves and a bear at once. Took most of my Health even on gentle. Saved
+in slot 3 afterwards ("Ransom Throat, score 203").
+
+"The Raven Tor": three old white bears asleep in the snow and an ice-wraith. `look at bear`:
+"A bear the colour of the drifts, with a head like an anvil. It was asleep until you came... old
+things are hard to kill. Think before you close with it." Good warning, and I took it. SOL killed
+the wraith without waking anything, I tiptoed to the chest (35 silver), and went north.
+
+Then everything went wrong, and I don't think it was all my fault:
+- One bear followed me north into the next screen (a cairn with a red flag; another wraith
+  behind the bear). I parried a few times but a bear hits so hard on gentle that I was nearly
+  dead before I noticed. Health bar was a sliver.
+- **Parser:** `drink` → "With what?" With *a draught*, obviously; the button says "Drink a
+  draught" and I own eight. A parser that asks "with what?" for the only drinkable thing I'm
+  carrying is the kind of thing that makes an old Infocom player mutter. `drink draught` worked.
+  Two draughts and the bar was still only a third full.
+- `sol` while the wraith was there: no visible effect, only "(something is about to strike)".
+- I fled `s`, back into the Tor — all three bears now awake. Typed `s` again: my man stood
+  against the pine tree and didn't move. Arrow keys: still pinned at the tree. Dead.
+  "The bear does not hurry, because it does not have to. Afterwards it goes back to sleep."
+  Lovely line. Tenth death; third one where my character was stuck on scenery. (Kept as
+  shots/raven-tor-bears-tree.png.)
+
+The lesson the game wanted, I think: don't open the chest next to the sleeping bears. I'll take
+that. But the tree is the same old trouble.
