@@ -133,3 +133,21 @@ Marta sees the bottle and won't reach for it, she won't take her hand off the gi
 Buttons offered "Lay the log on the hearth" and "Light fire", so I did those. The flame lies down. "It won't take," says Marta, "while I—" and does not finish. YES. Confirmed. Then I held the flint out to her: "You have the feeling that if you knew what they were saying, you would know what it was you were asking of her."
 
 So the game wants me to have the word. I need to go back to the stone at the tower. Where the archer is. Sigh. Saving first this time.
+
+## 07:15 — it roars
+
+Went back out for the word. Night had fallen ("Out past the valley, the dead walk further in the dark"). The road was ford → Crow-Kept Stones → Watchtower, which I hadn't understood before (the first time I must have walked straight through). Took a hit from the archer while reading the stone but got ISKA. On the way back a dead thing attacked; I tried tapping ISKA at it — "ISKA!" and it went a bit blue — but I still couldn't tell if I was hurting it, so I just ran north. Running works.
+
+Into the hall, and this time: "You know that word. Your fingers remember it. ... You look at the girl, who has not finished the breath she was letting go, and has not been allowed to." (shots/the-word-in-the-hall.png)
+
+Then the scene does itself: I hold out Halla's flint. "If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by. And if it doesn't catch?" I strike the steel once so she can see the spark. "She looks at you for a long time: at somebody she would not miss." "When I stop. Not before." She stops. The cold goes out "the way water goes out of a pool when a sluice is lifted." Tova's breath comes out, "the end of the breath she began at midwinter."
+
+I panicked a little, I thought I had to hurry and light it. The "Light fire" button blinked away twice when I went for it — at the most tense moment of the game. A second later I got it.
+
+And then: the flame stands up and does not lie down. The girl's chest does not move. "Then it moves." She swallows the black stuff and cries "thin and furious, the best noise anyone has made in Hollowmere since midwinter." Marta takes off her brass ring and puts it on my finger: "Thane of Hollowmere." Everyone is crowded in the door to see if it would take. "It roars."
+
+OK. I teared up a little. Not kidding. "Somebody she would not miss" coming back at the end, the nobody from nowhere being made the Thane. That's the title of the game! I get it now. (shots/it-roars.png)
+
+Did I see it coming? I saw that Marta was holding the girl with the word — the game let me work that out, and I loved that. I did not see the Thane bit coming, and looking back it's perfect: "who would miss you?" → you're the one who gets the ring.
+
+Annoyance at the very end: the "Task complete" box popped up on top first, and the actual lovely writing came after I tapped. Also the picture changed (everyone appeared, fire lit) before I'd read what happened, which spoiled it slightly.
