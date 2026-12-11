@@ -167,3 +167,72 @@ plainly a deed. Bug. (`look at girl` worked.)
 
 The talk menu pops up after every typed ASK and I have to Esc out each time before typing the
 next one. Workable, but clunky for a typist.
+
+## 06:15 — out into the valley
+
+Saved to slot 2 (slot 1 said "The River Ford, score 0" — so that first screen is the Ford).
+Score 14 by now; I don't know what for. Points tick up for talking, arriving, finding. Fine, I
+like a score.
+
+MAP: a nice parchment-ish box, "The country so far", just the village icon and a flag. Arrow keys
+look about.
+
+East from the square: The Low Lane (a filler "stretch of the valley between one place and the
+next"), then — because I pressed E twice by mistake while a box was up — I walked straight through
+Gorm's farm and out to "The Bear Teeth": "You are off the edge of every map but your own." Rocks
+like teeth. A wolf. 
+
+FIRST FIGHT: the wolf trots up slowly. I swung (Ctrl), then saw a gold "!" over it and held Shift:
+"Parried!" (shots/wolf-parry.png). Swung twice more, guarded again, one more swing and it was
+down: "You take the pelt." Lost a sliver of health and stamina. That's satisfying and readable,
+QfG-lite. My man was half off the left edge of the picture the whole fight, which looked odd.
+Tool note: the fight paused between my commands, so it was easy. A real person would have had to
+react to the "!" in time; I can't judge how hard that is.
+
+Journal now: Runa's steading is "five ridges south of Hollowmere, out past the old watchtower:
+it is marked on the map." Wolves: two in the pinewood, at least one on the ridge. I bet this Bear
+Teeth wolf doesn't count. We'll see.
+
+Gorm's Farm: farmhouse, haystacks, three ewes "regard you without hope". `pet sheep`: "The nearest
+ewe leans on you with her whole weight, sighs, and goes back to staring at the snow." Lovely.
+`count sheep` → "That is a thing, not a deed. What do you want to do with it?" That's the parser's
+"I don't know that verb" message, and it's confusing — COUNT is a deed. I'd rather it said "I
+don't know the word 'count'."
+`enter house` → "Nobody home. Gorm is out here, and he looks like a man who would rather not go
+back in..." — but Gorm is NOT here, he's in the inn, and the room text just said "Nobody is here
+but the sheep." Continuity bug.
+
+## 06:35 — wolves, and a word
+
+Pinewood (west of Hayward's Path, west of the square): two wolves. My man arrived on the far right
+edge, half hidden behind a pine, and I could not see him at all until I stepped left. Same
+guard-on-"!" then swing. Both down. Only one pelt from the pair ("When a pelt is worth taking, you
+take it" when I typed `skin wolf`). `look at wolf` at the carcass → "You see nothing of the kind
+here." A body on the ground that the parser doesn't know about.
+
+`look` in the pinewood: "It is very quiet here, in the way a held breath is quiet." Nice.
+
+Saved slot 3. North: The Sledge Track, another wolf right on top of me. This one hurt — I lost
+almost half my health before I realised my man was facing AWAY from it (his back to the camera,
+swinging at air). Tapped Left to turn, then it went fine. A real player at speed would probably
+have noticed sooner; still, an auto-face-the-enemy on swing would help. Level 2! "What will you
+raise? Health / Mana / Stamina." Picked Health; the level-up also refilled me. `rest` outdoors:
+"Lie down here and you may not get up. Find a bed: the inn has one." Good.
+
+The West Ridge (shots/west-ridge-stone.png): a standing stone with one rune, another wolf (dead).
+`look at stone`: "older than the village by more years than the village has had winters... The
+wind seems to go around it." `read stone`: palm on the rune, the stone hums, the wind drops, and a
+word is standing in my mind: **VETH. Open. Away. Make room.** Score jumped to 34.
+
+THAT is the moment I sat up. A word of power learned from a stone — Loom, or the old Infocom
+spell-books. And "make room"... the fires "lay down like a dog told to." I wonder if VETH is the
+word that undoes what's pressing them flat. Or the word Marta used. Theory #3: Marta's lips moving
+= she's saying a word like this, over and over, to keep the child still.
+
+I typed `say veth` and the box flashed and my habitual Enter repeated it: "The word will not come
+again so soon." So I spent it and never saw what it did. That's on me (Enter-repeats is in the
+help), but it's a nasty trap for a box-dismissing Enter-masher: I'd make Enter on an empty line
+NOT repeat when the previous output was a message box I just closed. A real person would be
+furious to lose a one-shot like that. Skills screen now lists "Runewords: VETH". Lore went up.
+
+Three wolves now on the pinewood/ridge side plus one at the Bear Teeth. Back to Toke.
