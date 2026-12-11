@@ -878,3 +878,129 @@ wall". If the bear screen IS a pass, it doesn't look or read like one. A Sierra 
 SEE the path up the cliff, then die on it. Also, "ask the Elder about work" — her work didn't
 count when I did it (Ash Camp). So the grind loop the hint recommends is the one that's broken for
 me.
+
+## 12:40 — Fang Nick
+
+Went west along the wall: Wishing Stones → The Empty Mile ("climb wall" → "Nothing comes of it but
+cold hands"; `look at wall` → "You see nothing of the kind here", for a wall the room text just
+described) → **Fang Nick**: "The only way south through the wall is a narrow gap, and something has
+made its den in the throat of it. The snow is trodden flat and spotted with old blood, and there
+are bones." That's a pass, and it reads like one. (shots/fang-nick.png) Three big wolves. ISKA +
+sword + shield + guard, a few hairy exchanges, and: "Nothing is left alive in the gap. The way
+through the wall is open now, and the bones in it are all that says what lived here." Level 7.
+So the pass was one screen west of where I'd been beating my head. Fair enough — I should have
+walked the wall. The hint helped only by telling me passes exist.
+
+South of the gap: "Iron pegs have been driven into the face of one crag, one above another, like
+the rungs of a ladder." `climb pegs`: "The whole country you have crossed lies below you, white
+and folded, and at the far end of it, so small you nearly miss it, is Hollowmere, with smoke going
+straight up from all eleven of its roofs. It is a fine thing to see from a long way off. You sit
+and look at it for a while before you climb down."
+
+The opening of the game was "There is smoke from one roof." This is the answer to it, and it's
+hidden behind an optional typed command on a ledge most people won't climb. That is EXACTLY the
+kind of reward the vision promises typists. I sat and looked at it for a while too.
+
+## 13:00 — past the wall, and where I stopped
+
+South of Fang Nick it's a different game. "The Still Ring" (standing stones: "The wind drops as you
+come near, the way talk stops in a room"), "The Broken Marker" (three walking dead, one of them a
+tall ice-wraith: "It breaks like a dropped jug. There is silver in the pieces."), then the next
+screen east toward the Giant's Table had FOUR of them, two wraiths. I backed off; one followed and
+brought friends; I used my last draught, got "winded: your blows are weak until you catch your
+breath", hit level 8 mid-retreat (the level-up heal saved me — for the third time today), and
+fled. South of the Still Ring, a bear, a wolf and a dead thing together. Everything past the wall
+comes in packs of three or four and follows you across screen edges. With mail, shield, an iron
+sword, Riposte and Bulwark I can take two at a time, not four. The hint book's advice ("mail, a
+better sword and five or six red draughts") is honest. Breathed on the coal and went home.
+
+One last go at Gorm's grain, by the book: walked back to Thief's Dell, said ISKA in the camp,
+killed the robber while he was held, then `open chest`: "Empty. You saw to that." So the chest was
+the right chest, and I emptied it on day one — of silver. If the grain was ever in it, it wasn't
+when I opened it; I suspect the grain only appears if the camp's robbers are all dead in THAT
+room when the chest is opened, and my first fight there was one robber (the rest followed me in
+from elsewhere, or I killed them in the neighbouring camp). Whatever the rule is, I can't see it
+from the screen, and now it's too late in this save. The quest is stuck for me.
+
+I stop here, for the night, at the Kettle and Helm with 5 draughts, level 8, score 166, Day 4. A
+person would come back to this. I'd come back to this.
+
+## Retelling (final)
+
+Thane's Quest. You come over a pass at the end of the day with nothing, into a valley where every
+hearth has gone out at once — "lain down, like a dog that's been told to" — except the inn's, which
+the innkeeper hasn't slept for nine days to keep. The Elder, a tall cold woman, looks you over and
+asks "Who would miss you?" and when you can't answer, says "Good", and sends you for medicine for a
+sick child.
+
+It plays like an old Quest for Glory with a King's Quest parser bolted on: health/mana/stamina, a
+score in the corner, skills that go up as you use them, perks, wolves and robbers to fight with a
+guard-on-the-gold-! rhythm, an inn bed that heals you "under a fur that has opinions of its own",
+and deaths that are funny ("You are found in the spring, a long way downstream, looking
+surprised"; "The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as
+well"). Magic is words you read off standing stones with your palm. One opens and pushes. One holds
+things still — and the first time you say it, the campfire next to you lies down flat and the
+warmth goes out of your fingers, and you understand, all by yourself, what happened to the valley
+and who did it and why.
+
+The first act ends with a woman letting go of a child so that you, the one person she can bear to
+see fail, can strike a spark. I won't say more. It's one of the best-written endings to a chapter
+I've played in an adventure game, and the game never once says what it's about. Then it's
+"colder every day", and an old hermit sets you a sum, and you head south through a wall of ice to
+find the sun's name under a giant's table, and the game gets HARD — packs of bears and walking dead
+— and that's where I am.
+
+Would I recommend it? Yes, for the writing, the world, and the way the magic means something. It's
+an iceberg game: a cup nobody drinks from, a bench nobody sits on, a place in the barrow swept for
+forty years for nobody, a snowman somebody out in the wilds keeps mending. I want to know who for.
+
+What will annoy you: the parser trips on things it shouldn't ("tell marta to let go" — no word
+"go"; "take pack" when the room just said there's a pack; "read white tome"; it doesn't know words
+in its own exit list like "cellar"). Typing while a menu is open does the wrong thing. In half the
+fights you can't see your own man, because he walks in behind a tree. At night your man and the
+walking dead are the same colour. Two side quests got stuck for me with no clue why. And the world
+doesn't stop while you type, so typing a command mid-fight can kill you.
+
+## Notes for whoever reads this, in order of how much they bothered me
+
+1. **Can't see myself in fights.** The entry point on many outdoor screens puts the player behind
+   a foreground pine/tower, and fights happen there. Crow-Kept Stones (from the north), Old
+   Watchtower (right pine), Pinewood, Smoke Fire (right pine), Shepherd's Bottom (left pine), The
+   Watcher (left pine), Still Ring, Ash Camp/Drowned Wood. At night it's worse: the player's night
+   palette looks like the walking dead's. (shots/night-tower-cant-see-myself.png,
+   shots/dead-and-wolves.png)
+2. **Typing into an open menu** picks the highlighted row. Bought a stew by typing `inventory`;
+   asked the wrong question three times in my first conversation. For a typing game this is the
+   most common friction.
+3. **Parser misses at the key moments**: `tell marta to let go` (no "go"), `give speech` (Toke had
+   just said don't), `look at man` (Odd), `look at bed`, `count sheep`, `veth door`, `sell pelts to
+   odd`. Adjectives from item names aren't understood ("white", "singed", "small", "worn"). Words in
+   room text/exit lists aren't nouns: wall, cellar, tracks, wolf carcass, the pelt rug in the inn.
+   "That is a thing, not a deed" is a confusing message for an unknown verb.
+4. **Side quests that wouldn't complete**: A Stolen Spring (grain) and The Elder's Work (Ash Camp).
+   Both seem to need the kill/loot to happen on one specific screen; enemies chase across screens,
+   so the fight often isn't there. The hint book for the grain didn't help because its clues assume
+   you're losing the fight.
+5. **Real time while typing.** Died with ">breathe on c" half-typed.
+6. **Art/text mismatches**: Fenn's hut shows a lit fire under a steaming pot while the text says
+   the hearth is dead and swept (shots/fenn-hut-fire-burning.png). Gorm's farm says "Gorm is out
+   here" when he's at the inn. Sigga "the only person out of doors" with Odd standing outside.
+   "Task complete: The Cold Hearth" appeared BEFORE the climax narration, spoiling it by a box.
+   The day/night clock: woke "in the morning" to night more than once.
+7. **Smaller**: Enter-on-empty-line repeats the last command — it made me spend VETH the first time
+   without seeing what it did. Talk menus revert to stale topics after the climax. The "Breathe on
+   the coal" button shows while the coal is spent. The pedlar's frame says it carries my pack but
+   the load cap didn't change and it isn't in the bag. Ice on the tarn is walkable before ISKA (but
+   then "You are not close enough"). Respawning robbers at the Crow-Kept Stones every visit.
+
+And the things I'd tell everyone about: the hollow in the turf "about the size of two children
+sitting" paying off at Runa's; "You cannot remember having seen her breathe"; the wolves sitting
+down at the lip of the valley; "I'd forgotten it was so small"; the place in the barrow swept for
+forty years; "You can have the ring. I'll keep the broom."; the eleven smokes from the ledge above
+Fang Nick. Those are why I'd pay for this.
+
+What I couldn't judge: sound and music (none heard); how fast a real person reacts to the gold
+"!" (my tool paused the world between commands, which made fights much easier than they'd be in
+real time); I read every word, where a real player might skim the longer talk boxes.
+
+(I saw nothing I shouldn't have: no source, no other testers' folders, no debug commands.)
