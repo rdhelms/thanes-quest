@@ -1,3 +1,6 @@
 {"at":"2026-12-11T05:59:58.556Z","id":"grain","clue":0,"tick":22806,"room":"inn","quests":{"hearth":3,"stores":1,"wolves":2,"errand":2}}
 {"at":"2026-12-11T06:00:02.664Z","id":"grain","clue":1,"tick":22806,"room":"inn","quests":{"hearth":3,"stores":1,"wolves":2,"errand":2}}
 {"at":"2026-12-11T06:00:06.726Z","id":"grain","clue":2,"tick":22806,"room":"inn","quests":{"hearth":3,"stores":1,"wolves":2,"errand":2}}
+{"at":"2026-12-11T06:17:15.348Z","id":"wall","clue":0,"tick":31457,"room":"tower","quests":{"hearth":5,"stores":1,"wolves":2,"errand":2,"north":2,"bounty":1}}
+{"at":"2026-12-11T06:17:17.223Z","id":"wall","clue":1,"tick":31457,"room":"tower","quests":{"hearth":5,"stores":1,"wolves":2,"errand":2,"north":2,"bounty":1}}
+{"at":"2026-12-11T06:17:20.778Z","id":"wall","clue":2,"tick":31457,"room":"tower","quests":{"hearth":5,"stores":1,"wolves":2,"errand":2,"north":2,"bounty":1}}

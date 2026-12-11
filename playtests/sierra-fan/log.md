@@ -854,3 +854,27 @@ If you bought it. If you didn't, buy it." Ha, and lovely. New stock (steel longs
 40). Bought the shield ("It is the longest speech you have had from him" — not true, his first
 speech to me was much longer) and the mail shirt: "He did not die in it. He died out of it. Let
 that be a lesson." "His girl": "She's named the bellows. I'm not to tell you what."
+
+## 12:20 — the wall; HINT BOOK again
+
+South again in my new mail. Respawned robber at the Crow-Kept Stones (invisible fight again,
+won). South of Runa's, at the foot of the ice wall, the same two white bears and ice-wraith (they
+seem to roam the wall). ISKA, then the sword: I took half my health in a few exchanges and fled
+north to the Old Watchtower with VETH. (Status line shows "[iron sword]" only, though the bag says
+the shield is in hand too — the label dropped it after the fight.) Also: the pedlar's frame is not
+in my bag and my load cap is still 35 — either it isn't an item, or I lost it on restore.
+
+The map: the Giant's Table flag is just two screens past the wall south of Runa's. Every screen
+along the wall says "You could go on from here most ways, though not all", and I've seen no pass.
+Opened the hint book:
+- `wall` clue 1: "You may not be ready for it yet. Nothing has to be done in a hurry."
+- clue 2: "Ask the Elder about work: it pays, and it makes you tougher. Odd sells mail and better
+  blades; Halla sells red draughts. Watch for the gold ! and guard."
+- clue 3: "There are two passes on each side. Try another, or come back with mail, a better sword
+  and five or six red draughts."
+
+So there ARE passes and I haven't recognised one. Nothing on screen told me "here is a way up the
+wall". If the bear screen IS a pass, it doesn't look or read like one. A Sierra player wants to
+SEE the path up the cliff, then die on it. Also, "ask the Elder about work" — her work didn't
+count when I did it (Ash Camp). So the grind loop the hint recommends is the one that's broken for
+me.
