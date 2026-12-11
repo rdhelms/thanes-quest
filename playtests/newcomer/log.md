@@ -309,3 +309,13 @@ West of the ford: "Drovers' Brow", then two wolves at "The Crow Waste" (killed b
 Ran out east at about a fifth of my health. Alive, at least.
 
 Mood: better than before. I'm winning some. But the archers are the same unfair-feeling problem every time, and it's because of the narrow phone picture. There's a whole world off the sides of my screen.
+
+## 07:35 — the grain
+
+Bought three red draughts from Halla ("For when you're hurt, not when you're thirsty"), slept, saved, went back. Level 4 on the way from a dead thing (a parry-then-riposte felt great).
+
+Bandit camp, round two. Same dance with the archer — him off the left edge, me off the right edge, at one point neither of us in the picture. And: I'd tapped near the fire to walk toward him, and in the middle of the fight a box popped up describing the fire ("A fire that actually burns. Out here ... flames behave"). In a FIGHT. Tapping to walk and tapping to look are the same tap. But I got him — Guard, chase, hit hit hit. "You take 3 silver from the body." (The third bandit never showed up; maybe the one I killed last time counted.)
+
+Then: sacks "with a farm mark burned into them: a G inside a circle." Ha, Gorm. No button to take them though. The chest: "Open chest" → "A sack of seed grain with a G burned into it, twenty silver, and a red draught somebody was saving. All yours now, or at least nobody is left to argue."
+
+31 silver. I feel rich and capable. Taking it home.
