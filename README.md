@@ -291,6 +291,9 @@ npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass
 ```
 
+`playtests/` holds runs by play testers who saw only the screen (`tools/playtest/`); its README
+says how they were made and how to read them.
+
 ## Tests
 
 `npm test` runs engine tests (parser, rules, combat, magic, saving, validation, the frontier),
