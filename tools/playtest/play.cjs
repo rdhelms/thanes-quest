@@ -36,6 +36,8 @@
 // the browser into playtests/<tester>/browser-saves.json, and every few minutes the tester's folder
 // is committed and pushed in the background (AUTOSYNC=0 turns that off).
 //
+// A run stops short if the player dies or something new comes at them, as a person would.
+//
 // The world runs in real time only while a command is being carried out, and for a short while
 // after it (until a walk ends, a box comes up, a blow lands, or something starts to attack),
 // then pauses while you think, as the game itself does when its window loses focus.
@@ -172,17 +174,13 @@ const main = async (cmds) => {
     const t = await evalJs(SCREEN);
     if (t && said[said.length - 1] !== t) { said.push(t); console.log(t); }
   };
-  for (const c of cmds) {
+  for (let ci = 0; ci < cmds.length; ci++) {
+    const c = cmds[ci];
     console.log(`\n> ${c}`);
     stopped = '';
-    if (!c.startsWith(':')) {
-      await post([{ type: c }]);
-      stopped = await runWorld(SETTLE);
-      await showText();
-      continue;
-    }
-    const [op, ...a] = c.slice(1).split(' ');
-    if (op === 'look') { /* nothing: a screenshot follows */ }
+    const [op, ...a] = c.startsWith(':') ? c.slice(1).split(' ') : ['say'];
+    if (op === 'say') { await post([{ type: c }]); stopped = await runWorld(SETTLE); }
+    else if (op === 'look') { /* nothing: a screenshot follows */ }
     else if (op === 'enter') { await post([{ press: 'Enter' }]); stopped = await runWorld(SETTLE); }
     else if (op === 'key') { await post([{ press: keyName(a[0]), times: Number(a[1] ?? 1), gap: 80 }]); stopped = await runWorld(SETTLE); }
     else if (op === 'hold') {
@@ -224,6 +222,12 @@ const main = async (cmds) => {
     else { console.log(`(no such command: ${op})`); continue; }
     await showText();
     if (stopped) console.log(`(${stopped})`);
+    // A person who dies, or sees something new come at them, stops what they meant to do next.
+    const rest = cmds.length - ci - 1;
+    if (rest && (stopped === 'you died' || stopped === 'something has come')) {
+      console.log(`(${stopped}: the ${rest} command${rest > 1 ? 's' : ''} after this one ${rest > 1 ? 'were' : 'was'} not carried out)`);
+      break;
+    }
   }
   const shot = await screenshot();
   const buttons = await evalJs(BUTTONS);
