@@ -431,3 +431,46 @@ East of the Fell is Wolf's-Head Rest. Fought both bandits (lost myself off-scree
 South of Wolf's-Head: the wall again. Map: the flag is two squares south, past a dark unexplored row. No marking for any pass.
 
 Coal home. Slept. Sold the bearskin to Odd ("And I am not asking how"). Bought five more draughts (10 total). Next: the Hungry Shoulder, east of here, which is the only other south-side spot I know.
+
+## 07:40 (real) — the Hungry Shoulder, and where I stop
+
+Bought five more draughts (eleven in the bag), walked out via Runa's and the Pedlar's Cairn (the frame was there after all, just off the edge of the picture; took it again), and south into "The Hungry Shoulder". Same as the Fell: a bear AND a rime-walker, both on me the moment I arrive.
+
+First go: killed the rime-walker ("Long Reach" perk), then died to the bear while I was in the Bag drinking — the world doesn't stop while the bag is open, as far as I can tell, so drinking during a bear fight means taking a hit. Sixth death.
+Second go from "Last room": ISKA first (bear froze — good), rime-walker nearly dead, health draining from the bear anyway, went to drink... seventh death. (shots/last-death.png)
+
+This is where I stop, honestly. As the person I'm playing, I'd have stopped a good while ago — probably at death four, at the first bear, if not for the hint book. What's kept me going is the people and the writing, and wanting to know who's saying the word in the north. But to get to the next piece of story I have to get through a wall whose passes are each held by a bear plus an ice-ghost, and every attempt is ten minutes of guard-hit-drink on a phone where I can't always see myself. I've done the hint book to the end on fights and on the wall. I have mail, a shield, eleven draughts and level 7. I just can't do two-at-once reliably on this screen.
+
+Tool note: the play tool runs fights in bursts and pauses between them while I look. That probably made the timing of Guard-on-"!" easier than real life in some ways and harder in others (I can't react mid-burst — e.g., getting hit while the Bag was open). The bag-drinking deaths in particular might go differently with real fingers. I also can't feel how fiddly the real buttons are under a thumb; I'm guessing from how often my taps landed on the wrong thing.
+
+## Retelling (final)
+
+"OK, I gave up on it. But I'm not sorry I played it.
+
+It starts with you as a nobody, coming down into a frozen valley where every fire went out on one night. There's a little girl who stopped breathing halfway through a breath, and the scary old Elder has been holding her there with a magic word for nine days — and that word is what's freezing everything. The game lets you work that out yourself from little things people say, and when you finally get her to let go and you light the fire and the kid cries, I teared up. They make you the Thane. The kid names you Biscuit.
+
+After that it opens out: a big snowy country, a grumpy smith, a farmer whose seed grain was stolen, a herb-woman who was the Elder's childhood friend. Everyone has one perfect sad or funny line. And there's a bigger mystery — something up north is doing the same freezing thing to the whole world, and you need a word under a stone table in the south to deal with it.
+
+And that's where it lost me. To go south you have to fight through bears and ice-ghosts, and on a phone held upright the fights are a mess — the picture's a narrow strip, people walk off the sides and shoot you, and for ages I didn't realise my guy doesn't turn to face what he's hitting. I died seven times. I got better at it — I killed two bears! — but the next bit of story is always behind another fight.
+
+If you like stories, play the first hour. It's beautiful. If you hate fiddly fights, stop after you light the fire — it's a perfect ending on its own."
+
+## Anything else I want to say
+
+The things that made me feel smart: noticing Marta's lips moving; finding ISKA at the stone and realising what it meant; the hollow in the turf "the size of two children sitting" turning out to be Marta and Runa; trying VETH on the barrow door and the game having an answer for that; ISKA freezing the bear.
+
+The things that made me feel stupid (in order of how much):
+1. Fights at the edges of the picture: archers, and my own man, off-screen on a phone held upright.
+2. Not knowing my character doesn't turn to face the enemy — half my early swings went the wrong way, and nothing showed me.
+3. Two enemies at every pass, both striking at once.
+4. The quick buttons above the pad appearing and disappearing just as I reach for them ("Look around", "Light fire" at the big moment, "Talk to Elder Marta", "Drink a draught" never worked for me).
+5. Shop lists that pop back up after a conversation and sit over the picture, so a tap meant to walk buys a torch instead; and list items like "Farewell" scrolled out of sight.
+6. Ash Camp being empty with the task still open.
+7. Help that's almost entirely about keys and typing; Shift, Tab and "Tip: type ..." messages on a phone.
+8. The map being a tiny box that only shows what's near me, and flags that all say "Where you have been sent".
+
+Things I'd tell the makers I loved: the writing, the people, the way the first story is something I worked out rather than something I was told, the auto-saves ("Last room" / "Last safe place") which are the only reason I didn't quit at my first death, the coal that brings you home, "Look around" telling me which way places are, and every person in the hall after the fire.
+
+What I didn't see: the Giant's Table, the sun's name, the north gate, Brekka, Ivar, the Thief's Dell properly, anything past the wall. Ash Camp's reavers. Who builds the snowman at the Watcher. Who the cup on the table is for (I suspect the Thane — me — but nobody said).
+
+What I couldn't judge: sound and music (I had none), how the buttons feel under a real thumb, and real-time reaction in fights (the tool paused between my moves).
