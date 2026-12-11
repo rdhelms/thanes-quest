@@ -1,3 +1,6 @@
 {"at":"2026-12-11T06:04:28.440Z","id":"table","clue":0,"tick":17606,"room":"wild_1_6","quests":{"hearth":5,"north":2,"bounty":1,"stores":2,"errand":2,"wolves":2}}
 {"at":"2026-12-11T06:04:32.172Z","id":"wall","clue":0,"tick":17606,"room":"wild_1_6","quests":{"hearth":5,"north":2,"bounty":1,"stores":2,"errand":2,"wolves":2}}
 {"at":"2026-12-11T06:04:36.611Z","id":"dying","clue":0,"tick":17606,"room":"wild_1_6","quests":{"hearth":5,"north":2,"bounty":1,"stores":2,"errand":2,"wolves":2}}
+{"at":"2026-12-11T06:19:51.567Z","id":"wall","clue":1,"tick":27241,"room":"wild_3_6","quests":{"hearth":5,"north":2,"bounty":0,"stores":2,"errand":2,"wolves":2}}
+{"at":"2026-12-11T06:19:53.986Z","id":"wall","clue":2,"tick":27241,"room":"wild_3_6","quests":{"hearth":5,"north":2,"bounty":0,"stores":2,"errand":2,"wolves":2}}
+{"at":"2026-12-11T06:29:13.934Z","id":"table","clue":1,"tick":33256,"room":"dolmen","quests":{"hearth":5,"north":2,"bounty":1,"stores":2,"errand":2,"wolves":2}}
