@@ -50,3 +50,65 @@ Only option: "Begin a new saga". Clicking it.
 - Picked up a "singed book". Message: "He said he never liked it." Who said? I've never met the hermit. Felt like I missed a conversation.
 - Typed READ BOOK (there was no button for reading it): "You understand how fire is spoken to. It is mostly a matter of tone." Level up! to 2, picked Health. Now there's a "2 Cast Flame" button. Pressed it: a fireball flew out of me across the room. Score 20. OK, I have a fireball. Now I want something to throw it at.
 - Theory: Flame is going to be how I relight the hearths. But the fires "lie down" on their own so maybe not that simple.
+
+## 06:05 Marta, the job, heading south
+
+- Walked back (slow, a lot of screens and holding arrow keys; snagged on Gorm's sheep fence). No fast travel: typed GO TO HOLLOWMERE and got "The world regards you the way the pines do: patiently, and without help." Cute, but I'd have loved a fast travel.
+- Tried CAST FLAME AT HEARTH in the hermit's hut. Fireball just flew across the room. No effect on the hearth. OK so it's not that easy.
+- The Elder's hall (shot 07-hall): frost "feathers" on the walls all leaning toward the hearth. I sat on a bench by the door; "Not there," says the woman, and she can't say why. Hm! Spooky. Someone's place? The dead girl's? No, the girl is alive...
+- Marta: Odd's girl Tova (7) has "lung-cold". Go get the "black stuff" from Runa the herb-wife past the old watchtower. "I have nobody I can spare. You, I can spare." Cold. And: **her lips move without sound and a cold goes through the hall, and the frost feathers grow by a hair.** Every time she talks about the hearth, her lips move. My theory now is pretty firm: Marta is causing the cold (consciously or not). Maybe a spell she's holding on the girl? Feathers lean toward the hearth, toward the girl's bed. Maybe Marta's freezing the girl to keep her from dying? That'd be a twist.
+- Payment: "I have nothing to pay you with that you'd want." Booo. As a player I want loot. But it fits her.
+- I didn't even realise the thing in front of the hearth was the girl in a bed until the journal told me. In the picture it reads like a table with a cloth.
+- Journal is good: tells me Runa is five ridges south, marked on the map, and Halla has a flint.
+- Halla gave me flint and steel plus a horn with 3 coals. They were dead before the bridge, exactly as she said. Nice little moment, I didn't expect the game to actually do that.
+- SELL PELT typed in the inn told me Odd buys skins. His menu then had "Sell a wolf pelt (3 silver)". Only 3. Sword is 25. That's a grind. Odd also says "There's a sword on the bench, leave the silver on the anvil" which made me want to steal it, but TAKE SWORD says nothing like that here.
+- South past the Low Path: "You are off the edge of every map but your own." Cool line. Old watchtower. A guy (bandit?) jumped me immediately. Turned to face him (learned!), parry-hit, used one fireball too. "Blade is now 7." Took 3 silver from the body. Found a dead traveller's pack nearby: 3 silver, a flint, an unreadable letter. 9 silver now.
+- Who was the guy I killed? No name, no line. Just "a body". I'd kind of like to know.
+- Went into the tower: pitch dark, two little white dots (eyes?), "something is about to strike". Threw a fireball into the dark, no idea if it hit, no light from it. Noped out with LEAVE. Need a torch (Halla sells for 3). Will come back. That's actually a good feeling, a dungeon I'm not ready for.
+
+## 06:20 The real watchtower, an archer, Runa
+
+- Oops, the "worked stone" tower I fled from was NOT the old watchtower. One more screen south is the real one: broken tower, a rune stone, and a campfire that's actually lit ("you are past the valley now"). Lovely dusk lighting.
+- An archer in a green hood started shooting me from the right edge while I was clicking the stone. I didn't see him until the "!" was on me. Turned, threw fireballs: two fireballs killed him. **Fireball is super strong.** 3 silver.
+- "Night is falling. Out past the valley, the dead walk further in the dark." Ooh. Undead! Good.
+- Tried to REST at the lit campfire: "Lie down here and you may not get up. Find a bed: the inn has one." Hm. The fire is lit, I'm out of the valley... I wanted to rest by it, that's what campfires are for in every game I play. WARM UP BY THE FIRE gives a nice line but heals nothing. Mildly annoying.
+- Rune stone: "Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting." Huh.
+- One more screen south: Runa at the Lee Steading. (Journal said "five ridges south"; felt like 3-4 screens. Fine.)
+- Runa conversation is genuinely good. She asks "And she's breathing?" and the game says **"You think about it. You cannot remember having seen her breathe."** Chills. Theory is now: Tova is dead, Marta knows, and Marta's frost is keeping her body... or keeping her from being dead? Marta's "frightened of whatever's in that hall."
+- And the stone: Fenn taught Runa and Marta letters in front of it. Marta traced the rune, went white, and that night the milk froze in her mother's pail. So Marta has frost magic from the rune, since she was a kid. The two-children hollow = them. Paid off immediately, I like that.
+- Runa: "If you haven't put your hand on it, do, on your way back. And then go and look at that hall again." That's a clear next step. 
+- Bought a red draught (7 silver), drank it: "tastes the way a hearth feels." Healed.
+- Runa also mentions a "great stone table" one ridge east and three south, glowing at night. Side dungeon? I want to go.
+- Walking dead "only see what's warm." Noted, sounds like a mechanic (stealth by being cold?).
+
+## 06:40 Side trip east: the bandit camp (two deaths)
+
+- East of Runa's: "The Watcher": night now, aurora in the sky (shot 08-watcher-aurora, gorgeous). A carefully kept snowman facing the valley with a grey blanket scarf, and a cairn with an arrow and a little kettle-or-helmet carving (Kettle and Helm!). Someone out here points travellers to the inn. Nice touch.
+- Walked south toward Runa's "stone table" and walked into **Wolf's-Head Rest**, a bandit camp. Health went from full to a sliver in one walk-in, then I died trying to back out. "The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well." (shot 09-bandit-chief-death). Great death line, bad experience. I never saw the fight.
+  - Tool caveat: I was holding Down for 4 seconds and the world ran the whole time, so I walked deep into the camp while being hit. But a real player holding down would do the same thing. There's no warning before you're in it.
+- Tried again with a short step. Instantly flanked: a pale blue chief (glowing eye, maybe undead or frost-touched?) on my left, a red-hooded bandit on my right, a green archer at the tent. Backed out north, "It comes after you. Out here, a thing that has your scent does not give it up." They chased me to the next screen.
+- Fought: parried the chief, parried the red one, threw fireballs at the red one. But **you can only guard one side and they hit from both**. Every time I turned to parry one, the other one hit me in the back. Health from full to almost zero in ~4 exchanges. Mana ran low. Then the archer joined. Gave up and restored.
+- Feeling: this is the first time I felt "the game is unfair" rather than "I'm bad". Being flanked when I can only face one way, with no dodge/roll, is rough. I would *love* a dodge. I'll leave the camp for when I have the sword and shield. At least it's a clear "come back later" place, which I like in principle.
+- Autosave "Last safe place" is a lifesaver. Without it I'd be pretty mad.
+
+## 07:00 ISKA, and the hearth (the main quest, I think?)
+
+- Clicking the rune stone only *looks* at it. I typed TOUCH STONE because Runa literally said "put your hand on it". "You do not learn the word so much as find it already in your mouth. It is ISKA." After that, buttons: "Read rune", "Light fire", "ISKA". (So there was a Read rune button, which I hadn't noticed was new. A click-only player probably finds it fine.)
+- Pressed ISKA: all the falling snow **stops in the air**, the campfire lies down flat, heat drains out of my fingers. Then the word won't come again: there's a cooldown ("ISKA 22" counting down under the prompt). That was a WOW moment. Instantly I got it: Marta's lips moving = ISKA. She's holding something still. The fires lie down because of her.
+- Walked back. A walking dead was waiting at the ruined tower: the bandit I killed earlier, risen? Fought it (sword + one fireball), "It goes down and lies still. For now. There was old silver on it." 11 silver.
+- Lovely bit: "The wolves found you on the way back... at the lip of the valley they stop, all together, and sit down in the snow, and watch you go down without them. The valley is one thing nothing follows anybody into." Didn't see any wolves, just the text. Still a cool line.
+- Hall: walking in, this time I *hear* her word, and "the girl, who has not finished the breath she was letting go, and has not been allowed to." Then Odd's earlier line clicked hard: "She was going to say something. She had her mouth open for it." Oof. Did I see it coming? Halfway: Runa's "And she's breathing?" made me think Tova was dead. I didn't guess "frozen mid-breath". Looking back, it all fits: fires lie down, frost leans to the bed, "Not there" on the bench.
+- Tried GIVE BOTTLE TO GIRL: she can't swallow. Marta: "Put it on the table."
+- "Light fire" button: need a dry log and kindling, woodpile in the square. Clicking the woodpile only looks at it; there was a "Take wood" button though, and typing TAKE LOG worked too ("you split kindling with the hatchet"; nice, the hatchet I picked up at the start mattered!).
+- Back in the hall, "Light fire" said lay it first. Had to type LAY FIRE; I didn't see a "Lay fire" button. Then "Light fire": spark catches and lies down. "It won't take," says Marta, "while I—"
+- Then the scene. Marta: "If I stop, she breathes out. And there is no fire in here to breathe in by. And if it doesn't catch?" I strike the steel to show her the spark. "When I stop. Not before." She stops. Tova breathes out the end of the midwinter breath. I light the fire, it climbs the log, the chest doesn't move... then it does. Marta gets the bottle in, Tova coughs and cries "thin and furious, the best noise anyone has made in Hollowmere since midwinter."
+- Honestly: **goosebumps.** That's a good scene. And it was MY action that did it (lay the fire, light it, hold out the spark). Marta puts her brass ring on my finger: "Thane of Hollowmere." The whole village crowds in the door. Fire roars. Shot 10-fire-takes. Score 74.
+- Small bug: "Task complete: The Cold Hearth." popped up BEFORE the narration of the fire catching, which spoiled the suspense of "will it take" by about two seconds.
+- Also the "Who would miss you?" / "Good." from the start now reads totally differently: she needed someone she could bear to lose if the fire didn't catch and she'd let go for nothing. "at somebody she would not miss." Nice callback.
+- Journal: The Cold Hearth (done). No new task. Is that... the game? It's been maybe 1h40 of play. Hmm.
+
+## Retelling (first break)
+
+So there's this pixel-art game, Thane's Quest, it looks like an old Sierra thing but you don't have to type, you can click and use arrow keys and number buttons. You're a nobody who walks into a frozen village where every fire went out on midwinter night and won't relight, they just lie flat. The village elder, this super cold lady, picks you for an errand specifically because nobody would miss you, and sends you south to a herb-witch for medicine for a sick little girl. On the way you fight wolves and bandits and learn a fireball from a book in a hermit's hut. The witch drops hints that the elder has had frost magic since she was a kid, from a rune stone. You touch the stone and learn the word yourself, ISKA, and when you say it the snow literally freezes in the air. Then you get it: the girl isn't sick, she's dying, frozen mid-last-breath, and the elder has been holding her there for nine days with that word, and that's what's killing every fire in the valley. The ending of that bit is you laying a fire and the elder having to choose to let go. It's genuinely really good, like I got chills.
+The combat is... OK. Parry when you see a gold "!", Ctrl to hit, fireball is OP. But you have to be facing the enemy and nothing tells you, and when two guys flank you you just die. There's a bandit camp that wrecked me twice. And walking between screens holding an arrow key gets old.
+It's short so far, like an hour and a half for the main thing, but there's a barrow, a dark tower and that bandit camp I haven't done.
