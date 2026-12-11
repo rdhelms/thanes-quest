@@ -1394,3 +1394,73 @@ Problems around it, small next to the scene but real:
   sure whether I'd finished. Journal: "The word has ended. All the snow in the sky has come down,
   and there is a wind. Hollowmere is a very long way south."
 - `look at my ring` describes *her* ring.
+
+## After: the walk home, and where I stop
+
+- Walking south, the text changes: "The winter is breaking, and the thaw goes south faster than
+  you can walk. You walk out of the hanging country into wind, and out of wind into a thin,
+  astonishing rain." Back at the gate: "The doors of the towers stand open. Inside, the dead
+  guards are sitting with their backs against the stones, all in a row, like men at the end of
+  a long watch." They got relieved after all, just not by me typing it. That's a gorgeous
+  payoff, and it nearly makes up for the parser at the gate.
+- But past the gate, the country hasn't changed. The same bears are awake in the Raven Teeth
+  and the Tor, a bear follows me into the next screen, and a pack waits at the Raven Stand with
+  me wedged behind a tree at the screen edge. No coal (I gave it away; that was the point), and
+  Hollowmere is a dozen screens south. The prose says the thaw is outrunning me, but the snow
+  on screen is the same and so are the animals.
+
+I'm stopping here. I'd call this finishing the game rather than giving up: the story ended, and
+it ended well. What's left is a long walk through fights I've already complained about, so I
+don't need to suffer them again to report them. If the walk home has an epilogue at Hollowmere
+(Marta, Tova, the hall with its fire), I'd love to know, and I'd want the game to make sure a
+player gets there. Either let the thaw actually clear the road, or put the last scene
+somewhere a tired man with no draughts can reach.
+
+## Retelling (third sitting, and the whole game)
+
+I came to Hollowmere and lit their cold hearth and they made me Thane. Fenn told me about a
+gate in the north he couldn't pass in sixty years. I learned three words: VETH to open, ISKA to
+hold the living still, SOL the sun's name that the dead can't bear. I fought my way north through
+reavers and bears and a hanging tree, and was killed a dozen times, mostly by things I couldn't
+see. At the last wall, frozen guards stood "like men nobody ever came to relieve"; I said the
+sun's name and they went back into their towers. Past them a stone gave me a fourth word, ORUN,
+that shows what is hidden, and it showed me a woman's footprints and a child's on the road. The
+wind stopped, the snow hung in the air, and I pushed through it with VETH. At the end I found a
+woman kneeling in the snow saying ISKA over and over, for three hundred years, holding her son's
+last breath half out of him. She wore the same brass ring I do. I knelt and said the word with
+her so she could stop, and gave her the coal from our hearth. The snow fell, the boy finished
+breathing, she gathered him up and blew on the coal, and they were gone. The sun came up
+without my naming it, and I started the long walk home.
+
+What it was about, if I had to say it in one line (and nobody in the game does): love that won't
+let go is a kind of winter.
+
+## Third sitting: the short list (only things not already above)
+
+1. **The ending is superb.** Footprints, ORUN, the held breath, "say it with her", the coal.
+   It's among the best endings I've played in an adventure game, and I've played the ones
+   you're thinking of. Protect it.
+2. **The gate guards: the text invites a typed answer and the parser refuses it.** "Like men
+   nobody ever came to relieve" / "nobody has told it that it may go", and then "relieve",
+   "dismiss", "salute", "go" are all unknown, while the guards kill me in real time as I try.
+   Either accept those words (even with "they don't hear you, but..." pointing at SOL) or don't
+   let the guards attack while the player is typing at them.
+3. **Typing while a message box is up eats the first word.** `examine cairn` → "That is a thing,
+   not a deed." Message boxes pop up constantly in fights, so this bites when it hurts most.
+4. **Enter to page `[more]` re-runs the last command** once the text runs out. It re-gave the
+   coal and re-cast ORUN during the ending, and I lost a page of the ending text.
+5. **"Last room" autosave drops you back into a losing fight** (at the Tor and at the Gate),
+   sometimes wedged on scenery. A newcomer will restore into the same death and quit.
+6. **Animals follow you between screens and gather.** Twice I ended up with two bears, two
+   wolves and a wraith in one heap at a screen edge, my man invisible inside it, on gentle.
+7. **Runeword cooldown seems to pause while a message box is open**, so "The word will not come
+   again so soon" keeps firing after the counter says ready. Confusing at the gate, where SOL
+   was the answer.
+8. **No clear "the end".** No credits, and a stale "Kneel beside her" button. And the walk home
+   is the same country with the same animals, even though the prose says the thaw is coming.
+9. Small parser misses: `drink` → "With what?" while holding only draughts; `look at the red
+   flag` → no word "red" (I carry ten red draughts); `look at my ring` describes hers;
+   `where am i` opens the bag.
+
+Would I tell a friend about it? Yes, for the last hour alone. I'd also tell them to set fights to
+gentle early and to save before every screen in the north.
