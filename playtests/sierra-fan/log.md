@@ -1028,3 +1028,19 @@ Last note on the fights: the hold from ISKA lasts a few seconds; the walk to rea
 takes most of that, and a pine in the way takes the rest. ISKA from close range would be the
 answer — which means walking into reach first. That's a fair tactic for the game to teach; it
 never quite taught me it.
+
+---
+
+# Second sitting — the next evening
+
+## (came back) — the Still Ring
+
+Came back the next evening, as promised. The title menu gave me the death screen still up from
+last night; restored "Last safe place: The Still Ring" — six red draughts, 17 silver, level 8,
+iron sword, shield, mail. Re-read my own log to remember: the Giant's Table is one east and one
+south of the Broken Marker, the sun's name shows only at night, and the dead come in threes and
+fours out here.
+
+Thinking about it overnight: Runa said of the walking dead, "They don't see me. I think they only
+see what's warm, and I've been cold a long time." That's either colour, or a hint. If I could be
+cold enough... ISKA takes the warmth out of things. I'm going to try some silly things first.
