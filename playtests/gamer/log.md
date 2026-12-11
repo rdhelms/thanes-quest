@@ -183,3 +183,23 @@ It's short so far, like an hour and a half for the main thing, but there's a bar
 - Sold 4 pelts (12 silver). SELL PELTS only sold one at a time; had to type it 4 times.
 - Toke: "Three. I heard them go quiet, one after another." Gave me the yew bow; quiver "never seems to run dry, which you have decided not to question." LOL, I love that the game is self-aware about infinite arrows. Wolf Winter done. (Asking him about "The bow" afterward still says "Three wolves, and she's yours." Stale line.)
 - 51 silver. Haven't tried the bow on anything yet.
+
+## 09:10 Barrow attempt, spells
+
+- Barrow + VETH: "The great stone rocks a finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." OK so not yet. Good feedback at least; I know I'm on the right track.
+- Bow at point-blank on a wolf works fine (with "Parried!" too, somehow, while holding a bow). VETH on a wolf flashed "VETH!" but I didn't see the wolf get pushed. Not sure it did anything.
+- Fenn's hut now has the amulet hanging in the window. Love that little detail.
+- Bought Mend (15) and Ward (25) from Fenn. READ GREEN BOOK fails ("no use for the word green") but READ MEND works. The bag calls them "small green tome" and "grey tome", so the natural thing to type fails. Typed names should match what the bag shows.
+- **Bag menu trap**: I typed READY SWORD / READY SHIELD / GIVE BACK BOOKS while the bag was open, and each one was swallowed as "Enter" on whatever row was highlighted, toggling my shield on/off/on/off. Messy. I ended up with the shield put away and the bow in hand without meaning to. Typed commands should either work or be ignored when a menu is open, not press Enter on the menu.
+- Gave the books back to Fenn (weight). Then his shop listed Mend and Ward for sale **again**. Would I be paying twice for spells I know? Confusing.
+- Now have buttons for Cast Mend, Cast Ward and a "More ▾" for overflow. The button bar is getting long: VETH, ISKA, Look, Ready sword, Flame, Light, Mend, Ward, More... Number-key hotkeys shift around every screen, which makes them useless as muscle-memory hotkeys in a fight. I'd want fixed slots for spells.
+
+## 09:35 Revenge at Wolf's-Head Rest
+
+- Walked back down south (Hollowmere > Crow-Kept Stones > watchtower > Runa > the Watcher). Bandit + walking dead at the Crow-Kept Stones died in two Riposte swings. I'm strong now; that power curve feels good.
+- Bought draughts from Halla and Runa. Saved at the Watcher.
+- Wolf's-Head Rest again: the same spawn. You walk in and you're instantly *between* the chief and the red bandit. Cast Ward ("the air hardens around you"), parried the chief, Riposte, Riposte. **The chief is tanky.** Half his bar after 4 ripostes. Stamina ran out (guarding drains it).
+- **Hotkey shuffle nearly killed me**: mid-fight a "Drink a draught" button got inserted at 5, everything shifted right, and my "6 = Cast Flame" became "6 = Ready the iron sword". I wasted a turn re-readying the sword I was holding at 15% health. In a fight, buttons must not move. (Also "Ready the iron sword" shows up as a button while the sword is already in my hand. Stale.)
+- Drank, switched to typing CAST FLAME (reliable at least), perk **Thrift**. Chief went down: "It breaks like a dropped jug. There is silver in the pieces." So the chief was an ice thing, not a man. Ooh. The pale blue skin and glowing eye make sense now. Frost-touched bandit chief? Is the cold making monsters out of people?
+- Red bandit down with ripostes, then the green archer by the tent who had been ignoring me until I clicked him. Level 6. 34 silver. Shot 14-chief-down.
+- Feeling: **this is the best moment of the game for me so far as a gamer.** The place that wiped me twice, came back with shield + perks + spells + potions, and cleared it. Classic. Very satisfying. It took 3 draughts though; I'd have died without them.
