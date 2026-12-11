@@ -301,3 +301,15 @@ Would I tell a friend to play it? Yes, with: "stick with it through the first ho
 - Things I never tried: the iron pegs at the Lookout, "The Door" south of the Lookout, the Sleeper's Hollow, Trapper's Hut, Thief's Camp, the Ashen Copse bounty, the Frost spell book, the bow beyond a couple of shots, praying at other shrines, Deeds menu, Settings (I never turned fights gentler; a lot of people would have by the second bear death).
 - I never saw sound/music (can't hear it). The world pauses between my commands, so I can't judge real parry timing; I'd guess real-time it's harder than it was for me.
 - Nothing in the repo was read beyond BRIEF.md and my own folder.
+
+# Second sitting
+
+## 08:40 (next evening) Back for another go
+
+Came back after a night off. The browser had been closed, so I hit "Continue" on the title. Last time I died to an archer at The Last Steading after walking in at 5% health. Plan this time: load the Hare Shaw save, heal up fully *before* stepping north, Ward first, and kill the archer with fireballs before the swordsmen close.
+- Hare Shaw save had me at **31/110 health**. That's why I arrived at the Steading nearly dead last time: I'd saved hurt and didn't notice, because the H bar is tiny and I never read the numbers. Cast Mend x3: about +17 each, so **Mend is actually decent**; I'd misjudged it from the bar earlier. Ate 2 frostcaps.
+- Escape on the Character screen pages to the next page instead of closing it. Took 3-4 presses to get out.
+- The play tool now stops a chain when something appears, nice.
+- Last Steading, round 2: arrived healthy, killed the red bandit and the grey swordsman with ripostes, then the archer chipped me to ~5% while I was meleeing. Drink + 3 fireballs, archer dead, level 11. Chest: 31 silver.
+- Ward didn't seem to take when I pressed its number. Maybe I was out of mana and it said nothing.
+- Geography confusion: EXITS here says East is Ash Camp. But Ash Camp is way south, near the ridge. Either the map wraps or I've misunderstood it. The map screen doesn't help me build a mental picture.
