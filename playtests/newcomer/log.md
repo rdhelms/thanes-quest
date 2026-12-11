@@ -417,3 +417,9 @@ Restored at Runa's. Went in and went for the rime-walker first this time, drinki
 Then Look around: "To the south the land goes up in a wall of grey rock, sheer and glazed with ice, higher than the tallest pine." So THAT's the wall. And... a second bear walked up with a "!" right after. I fled north to Runa's. Levelled up (6 again — this happened before the save I restored, so I got the level twice-ish? it asked me again).
 
 Runa: "You again, and with all your fingers. Well done." Sold her the bearskin: "You killed that? You?" A long look, then ten silver, counted out with new respect. That line made the whole fight worth it. Bought six draughts.
+
+## 07:05 (real) — the second bear, and no pass
+
+Went back in with eight draughts. The second bear was there, now with "!". Long fight: ISKA, parry, riposte, drink, drink, lost sight of myself off the left edge once, found myself again... level 7 in the middle of it (the level-up box popped up mid-swing). Second bear down. Saved.
+
+And then Look around, same as before: wall of rock to the south, "You could go on from here most ways, though not all." No pass. So the Hungry Fell was never the way through. I fought two bears and used most of my draughts for... a bearskin. Bit gutted. Nothing in the game ever told me where the passes are. Going east along the wall.
