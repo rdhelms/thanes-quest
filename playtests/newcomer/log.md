@@ -319,3 +319,13 @@ Bandit camp, round two. Same dance with the archer — him off the left edge, me
 Then: sacks "with a farm mark burned into them: a G inside a circle." Ha, Gorm. No button to take them though. The chest: "Open chest" → "A sack of seed grain with a G burned into it, twenty silver, and a red draught somebody was saving. All yours now, or at least nobody is left to argue."
 
 31 silver. I feel rich and capable. Taking it home.
+
+## 07:45 — Gorm, shopping
+
+Coal home, walked to Gorm. "Gorm looks at the G burned into it, then at you, then at the sack again, and for a moment you think he is going to cry. He counts twenty-five silver into your hand instead, very carefully, and then adds a cheese." Task complete: A Stolen Spring. Sweet.
+
+Two more wolves on the way (Blade 13 — they're easy now).
+
+Odd: sold the pelts, bought the round shield (accidentally — the menu list sits right under where I tap to close the box, so I tapped "Buy the round shield" by mistake; I wanted it anyway) and the mail shirt: "He did not die in it. He died out of it. Let that be a lesson." Odd is a treasure. They put themselves on automatically. 2 silver left, 4 red draughts, a cheese.
+
+Now I feel ready for the bear.
