@@ -528,3 +528,41 @@ somebody's grief. Exactly right. And a mirror of Marta: an old man who has stare
 kept for forty years.
 
 Bought Odd's iron sword (25): "It's not pretty. It's not meant to be."
+
+## 09:40 — What the Ice Kept
+
+North past Gorm's: "Shepherd's Bottom" — a wolf, and once again I arrived hidden behind the left
+pine and swung at nothing until I stepped out. The iron sword kills a wolf in two hits, which
+makes the hatchet feel like a joke in hindsight. Level 5.
+
+The Frozen Tarn (shots/tarn.png): grey-green ice, a hermit's hut on the far bank, "Out in the middle
+of the ice something small glints." Lovely composition — you see the amulet before anyone tells
+you about it.
+
+I tried to be a fool on purpose (it's what I do): walked out onto the ice to see if I'd drown.
+I could walk right up next to the amulet on ice that "nothing heavier than a hare can cross" —
+nothing happened. `take amulet` → "You are not close enough." Standing on top of it. So the
+picture lets me walk where the story says I can't, and then a vague message stops me. I'd much
+rather the ice creaked and I was pushed back to the shore with a warning line, or — honestly — a
+death: "The ice is thinner than it looks, and so, it turns out, are you." That's what I wanted.
+
+`iska` on the shore: "The word leaves your mouth as frost. Out on the tarn the ice groans,
+whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a
+horse now." Then `take amulet`: "You kneel on the hardened ice and chip the amulet free with numb
+fingers. The stone in it is warm, which makes no sense at all." (A moonstone on a silver chain.)
+The puzzle itself is perfect: one word, used for something kind this time, solved with magic I
+already understand.
+
+Fenn's hut: books everywhere. `look`: "as cold as the shore outside. The hearth is dead and swept."
+`look at fire`: "A dead hearth, swept, with the ash in a bucket." BUT THE PICTURE SHOWS A FIRE
+BURNING under a steaming pot (shots/fenn-hut-fire-burning.png). In a game whose whole premise is
+that every fire in the valley is out, a lit hearth in the art is a real blunder. I spent a minute
+wondering if it was a clue.
+
+`take book` → "You pick up the singed book. He said he never liked it." `read book` → perk Echo,
+then "The letters crawl, then settle. You understand, suddenly, how fire is spoken to. It is mostly
+a matter of tone." New spell: FLAME. (`read singed book` → no word "singed", though the game just
+called it that.) `cast flame on hearth` did nothing at all; `cast flame` threw two fire-bolts
+across a room FULL OF BOOKS and nobody said a word. A Sierra game would have burned the hut down
+around me and given me a death message I'd quote for thirty years. Missed joke. Also: I'd love to
+know if Flame can light a fire in the valley (and watch it lie down).
