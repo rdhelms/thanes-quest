@@ -1281,3 +1281,53 @@ Mood: the story pulled me this far north and I want to see the gate. But the las
 fights I didn't choose, against things that follow me between rooms, where half the time I can't
 see my own man. On *gentle*. If I were at home I'd be getting up to make tea and deciding whether
 to come back. I'll try once more, the straight way: through the Tor, leave the chest alone.
+
+## The Gate
+
+- Typed `examine cairn` at the "Bear Knuckles" crags: "A waymark: flat stones piled chest-high,
+  with a rag on a stick. An arrow scratched on the top stone points south-west. Under it someone
+  has cut a small kettle, or possibly a helmet." Lovely little mystery. No idea yet.
+- **Reproducible input bug:** if a message box is still showing when I type, the first word goes
+  missing. `examine cairn` with a box up → "That is a thing, not a deed. What do you want to do
+  with it?"; same command after Escape → the cairn text. That's what ate my `drink draught` in
+  the fight earlier. A typist will hit this constantly, because the boxes come up mid-fight.
+- `look at the red flag` → "The saga has no use for the word 'red'." I'm carrying ten *red*
+  draughts.
+- `where am i` opened my bag. (I suppose it read the "i".) Wanted something like the room name.
+- Second try at the Tor, leaving the chest alone: killed the wraith (SOL plus sword; I had to
+  turn and face it, my swings weren't landing with my back to it), a bear woke anyway, ISKA,
+  walked north. At "The Raven Teeth" the map showed the flag one screen **west**, not north. The
+  quest text said "north... in the last wall you can see", and the wall here is sheer, so west
+  it was.
+
+**The Gate.** "The gate is where Fenn said it would be: two square towers in a gap in the last
+wall you can see, and between them, in a row, the guards of some kingdom that nobody has a name
+for any more. They are frost to the bone, and still at their posts, like men nobody ever came to
+relieve. When you come up the road they turn their heads all together to look at you, and lift
+what is left of their spears." Lump in the throat. This is the best paragraph in the game so far.
+
+So I typed what any of us would type: `relieve the guards` → "The saga has no use for the word
+'relieve'." `salute the guards`, `say you are relieved`, `dismiss guard`, `tell guards to go home`
+— none of those words known. `talk to guard` → "It does not answer. It looks at you the way a door
+looks at you. Nobody has come to relieve it, and nobody has told it that it may go."
+
+**This is the biggest disappointment of the game for me.** The text sets up the puzzle in plain
+English twice, *relieve them, tell them they may go*, and then the parser doesn't know "relieve",
+"dismiss", "salute" or "go". Meanwhile the guards are walking at me in real time and killed me
+while I was trying words (death 12). For a typed game this was the moment to reward the typist,
+and it punished me instead.
+
+HINT BOOK `gate`, two clues: "Its guards can't be beaten by fighting." / "The dead can't stand the
+sun's name." So: SOL. I *had* SOL, and its own description says it's the sun's name. In
+fairness, it's a fair solution I should have tried. I didn't, because the game had just spent a
+paragraph telling me these were men waiting to be relieved, which reads as an invitation to
+talk, not to cast.
+
+Getting SOL out took four tries: "The word will not come again so soon." The cooldown number
+under the runeword seemed to stop while a message box was up, so pressing it the moment it reached
+zero kept failing. (Also: my save in slot 1 restored with the cooldowns half-run, and Health at a
+quarter; the "Last room" autosave dropped me in with the guards already on me again.)
+
+When it worked: "You say the sun's name. They cannot bear it. They turn their faces from it and
+go back into the dark of their towers, and the road between is open." (shots/gate-opens.png).
+That's beautiful, and I wish I'd got to it by saying something kind to them. Score 222.
