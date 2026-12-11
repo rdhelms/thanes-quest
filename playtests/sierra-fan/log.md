@@ -1254,3 +1254,30 @@ Then everything went wrong, and I don't think it was all my fault:
 
 The lesson the game wanted, I think: don't open the chest next to the sleeping bears. I'll take
 that. But the tree is the same old trouble.
+
+## Restoring, and the pack that follows
+
+- The death menu offered "Last room: The Raven Tor, score 210". I took it. It put me back at
+  the tree, low on Health, three awake bears touching me, still wedged so I couldn't walk away.
+  **An autosave taken in the middle of a fight you're losing is a trap.** A careful player
+  wouldn't fall for it twice, but a newcomer would, and might quit right there. Restored slot 3.
+- Tried going around the Tor: west to "The Deep Holt" (bear, two wolves, a deer), slipped north
+  to "The Frost-Bit Jaw" (wraith, bear). The Holt's animals **followed me through two screens**,
+  picked up the Jaw's bear and wraith on the way, and I ended up with two bears, two wolves and
+  a wraith in one heap at the edge of the screen, with my man somewhere inside it. I could not see
+  him at all for several exchanges (shots/where-am-i-in-the-pile.png). On gentle.
+- Draughts: each one only seems to give back a sliver now. "It tastes the way a hearth feels"
+  every time, and the bar barely moves while four things chew on me.
+- Parser again, under pressure: two `drink draught` lines typed quickly → the second came back
+  "That is a thing, not a deed. What do you want to do with it?" — as if it only heard
+  "draught". `drink a draught` worked. Not sure what I did differently. Also the "winded"
+  message: "your blows are weak until you catch your breath." Fair, and I didn't know Stamina
+  mattered that much until then.
+- ISKA bought me a few seconds to run west into "The High Teeth". The wolves followed, then the
+  rest. "The wolf was hungry and you were slow. In the spring, something green grows where you
+  fell." Eleventh death. The death lines are still the best writing in any action game I've played.
+
+Mood: the story pulled me this far north and I want to see the gate. But the last hour has been
+fights I didn't choose, against things that follow me between rooms, where half the time I can't
+see my own man. On *gentle*. If I were at home I'd be getting up to make tea and deciding whether
+to come back. I'll try once more, the straight way: through the Tor, leave the chest alone.
