@@ -1134,3 +1134,25 @@ New this sitting, for the list:
 - `take off mail` not understood.
 - SOL hurt the dead but printed nothing I could read; one line of feedback would help.
 - Odd's "bellows" line is stale after the forge is lit.
+
+---
+
+# Third sitting — another evening
+
+## (came back) — Ash Camp
+
+The previous sitting was cut off by a usage limit. Same machine, nothing lost (all pushed). Set
+the server and browser up again; the title menu offered "Continue: Ash Camp, score 183". The
+autosave put me back at the moment I walked into Ash Camp, with the reaver and the dead thing both
+standing again — fair enough, I hadn't finished the fight.
+
+This time I clicked an open patch of snow FIRST so I wasn't behind the pine, said SOL, and fought
+in the open. Reaver down, dead thing down. Journal: "The Elder's Work — It is done at Ash Camp.
+Elder Marta will pay what she promised."
+
+So my theory from the first sitting was right: the job only counts if the camp's people die IN the
+camp's screen. Last time the fight started here and spilled north into the Drowned Wood, so it
+never counted, and the camp was left empty with nobody to kill. That's almost certainly what
+happened to Gorm's grain too. It's an easy trap to fall into because enemies chase you across
+screen edges. At minimum the journal should say something when the camp is empty but the task
+isn't done.
