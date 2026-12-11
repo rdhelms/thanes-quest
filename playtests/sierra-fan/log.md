@@ -445,3 +445,86 @@ Fights, overall: the guard-on-"!" rhythm is good and readable, and the perks/ski
 mid-fight ("Archery is now 9.") are classic QfG and I like them. But in three of the four outdoor
 fights I've arrived behind a foreground pine or tower and couldn't see myself. That needs fixing
 more than anything else I've seen.
+
+## 09:00 — the long way home, and the hall
+
+Heading home from Smoke Fire, I walked into a fresh mess at "The Crow Waste": two wolves, then
+TWO of the blue walking dead, then a robber, all on me at once at night, with my health already
+low. And here's a real problem: at night, under the blue palette, MY man and the walking dead are
+nearly the same colour and shape. For several exchanges I was shooting at what I thought was me
+and watching what I thought was a dead thing (shots/dead-and-wolves.png is the moment I finally
+picked myself out — blond, red tunic — after a VETH). I drank both draughts. ISKA seemed to do
+nothing useful in a fight (or I couldn't see what it did). I ran east, then north, with four of
+them on my heels, and then the game took over:
+
+"The wolves found you on the way back. They came out of the trees in a loose grey line and
+followed, at the distance wolves keep. Here, at the lip of the valley, they stop, all together,
+and sit down in the snow, and watch you go down without them. The valley is one thing nothing
+follows anybody into."
+
+Goosebumps. Partly relief, partly because it's a perfect, quiet, terrible line about what Marta's
+done to the valley. Even the wolves won't go in.
+
+Inn: `buy bed` (whole again), `buy torch` ("There are vaults out there, they say, under the old
+towers"), `buy draught` x2. Note: `go to the hall` from inside the inn worked the first time and
+this time gave me "Somewhere a crow laughs. It may be a coincidence." Same command, same place,
+different result.
+
+(The dev server and browser behind my test harness timed out here and I had to restart them; the
+title screen offered "Continue: The Elder's Hall, score 79" and put me back exactly where I was.
+Not the game's fault, and the game handled it well.)
+
+THE HALL. `enter hall`: "Marta is where you left her, on the stool, with her hand flat on the furs
+over the girl's chest. You stand inside the door with the bottle, and watch her lips move, and
+this time you hear what they say. You know that word. Your fingers remember it. You look at the
+frost feathers on the walls, all leaning toward the pallet. You look at the girl, who has not
+finished the breath she was letting go, and has not been allowed to."
+
+I had to stop for a minute after that one. "Has not finished the breath she was letting go." The
+game never says "Tova is dying and Marta is cheating death". It makes ME say ISKA and watch a fire
+lie down, and then lets me hear it from her lips. I knew, and the game knew I knew. That's the
+two-plus-two the old games almost never managed.
+
+`talk to marta`: "Marta sees the bottle. She does not reach for it. She keeps her hand where it is,
+flat on the furs over the girl's chest. 'Put it on the table,' she says."
+
+She won't take it, because taking it means letting go. Now I'm sitting here with VETH ("Open.
+Away. Make room.") and ISKA in my mouth and a bottle in my hand, and I don't know what I'm
+supposed to do, which is exactly where a game like this should leave me.
+
+## 09:20 — Fenn
+
+In the hall: `ask marta about iska` → "I have a child to keep. Bring me a bottle." (I'm holding
+the bottle; that line is stale now.) Her menu has not changed at all since my first visit — no
+new topic for what I now know. `tell marta to let go` → "The saga has no use for the word 'go'."
+That is THE sentence a typist will type at this moment, and the parser fell flat on it. It's the
+most important miss so far, because it's the moment the game most wants me to feel something and
+instead I got a dictionary error.
+
+`ask marta about fenn` gave me something though: "Clever, rude, and older than he has any right
+to be. He's down at the inn with the rest. Ask him some other winter." — so the old man in the
+inn I'd never spoken to is Fenn. (I'd have found him sooner if `look` in the inn listed him.)
+
+FENN: "You're in my light," though what light there is comes from behind him. "I am here for the
+fire and not for the company; do not confuse the two." Sells three spellbooks (Mend 15, Frost 20,
+Ward 25). On the old words: "Nobody can teach you one. You read it off the stone or you go
+without... I taught two little girls their letters off the one by the tower, one winter, because
+it was nearer than my hut. I've had sixty years to wonder whether that was wise."
+On ISKA: "Stillness. It stops a thing where it is... And the going has to be taken out of the
+thing and put somewhere. Hold a hand out the next time you hear it said, and feel which way the
+warmth goes." — So that's the cost. The heat of every hearth is being spent holding one breath.
+Sanderson would approve: the magic has a price, and I already knew the price before anyone
+explained it, because I felt my own fingers go cold when I said it.
+On his fire: "I have a theory about why, and no intention of saying it aloud in a room with eleven
+frightened people in it." He knows.
+On VETH: "It will knock a wolf off its feet, and open what is frozen shut, and make a way through
+what will not move aside." — Open what is frozen shut. I think I'm holding the key to the hall.
+
+New task: **What the Ice Kept**. Forty years ago his wife went through the tarn ice; her amulet came
+up and froze in, in the thin middle; nothing heavier than a hare can cross, "unless the ice were
+made to freeze harder; and there's a word for that, as this valley has cause to know." Bring it and
+he'll give me the word LIGHT. A puzzle built from the magic I already understand, out of
+somebody's grief. Exactly right. And a mirror of Marta: an old man who has stared at what the ice
+kept for forty years.
+
+Bought Odd's iron sword (25): "It's not pretty. It's not meant to be."
