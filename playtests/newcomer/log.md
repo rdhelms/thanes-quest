@@ -151,3 +151,35 @@ OK. I teared up a little. Not kidding. "Somebody she would not miss" coming back
 Did I see it coming? I saw that Marta was holding the girl with the word — the game let me work that out, and I loved that. I did not see the Thane bit coming, and looking back it's perfect: "who would miss you?" → you're the one who gets the ring.
 
 Annoyance at the very end: the "Task complete" box popped up on top first, and the actual lovely writing came after I tapped. Also the picture changed (everyone appeared, fire lit) before I'd read what happened, which spoiled it slightly.
+
+## 07:25 — after
+
+Everyone in the hall gets one little line. Tova asleep "with her mouth shut" (it was open the whole game! nice). Odd holding his daughter's foot "the way you would hold a tool you had thought was lost." Sigga giving me two loaves. Toke: "Don't give them a speech." Halla asleep on her feet with no fire left to feed. I tapped every one of them. This is the reward, more than the score.
+
+The quick buttons are really flickery in the full hall — "Talk to Elder Marta" vanished every time I went for it. Probably because people are moving around. Tapping the people themselves in the picture works better.
+
+Journal: "The Cold Hearth (done)". No new task. For a minute I thought: is that the end? It felt like an ending. If I hadn't tried leaving the hall I'd maybe have closed it here, happy.
+
+Tried to leave: Marta, late at night, gives me a coal in a horn box: "A coal knows its own hearth. Breathe on that and it'll bring you back to this one, wherever you are." "As far as you know, nothing has ever been made to bring you back anywhere." (sniff.) And: the cup on the table, and a place in the barrow swept clean "with nobody in it" for forty years, kept for a Thane. Ooh. So whoever the cup is for — it's me? Or the Thane. There's a barrow. That's a hook.
+
+## 07:45 — a second task, Fenn
+
+Slept by the fire. Morning: smoke from every roof, Tova names me herself "several times, none of them suitable" (ha). "And it is still the coldest winter anyone can remember. It is colder every day." Then Marta: one hearth doesn't mend that. "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right." New task: "Where the Wind Stops". Also, from "Work for a Thane", a second task: drive reavers out of a camp for 25 silver. I won't, unless I have to — fighting is the part I'm bad at.
+
+Marta tells her side: she traced the word at nine, the milk froze, she never said it again "till midwinter, with the child going out of the world in front of me and nothing else in my hand ... I knew what it was costing, by the second day. I could not stop." I liked her more after that.
+
+Finding the tarn: the map doesn't show it. I walked north out of the village to "Rowan Bottom" — Look around told me the path goes to the barrow. Went to the barrow (big mound, stone across the door, one pair of boots going up and back — Marta and her broom!). Can't get in. Back down, east to "Rowan Lane": Look around says the tarn is north-east. "Look around" is my best friend. Up to "Alder Brow", right to "The Frozen Tarn".
+
+Old Fenn: grumpy, funny. "It has less history than a snowflake." The sum: one child, one word, one room = every fire in a valley. Every winter for eighty years colder. "Bigger than a child. Further off than a room. Longer than anybody could keep it up who has to stop for breath." Oh no. Somebody/something up north is saying ISKA on the whole world? And there's a gate in the north kept by dead men; past it the wind stops. I need "the sun's own name", which the dead can't stand, cut under the Giant's Table in the far south, only at night. (Runa mentioned a stone table that was lit at night! Again two people's bits fit together.) "I was going to go for it. That was the spring I was going to go."
+
+The journal wrote all this down for me, and said the place is marked on the map. Thank goodness, because I wouldn't remember "beyond the first wall".
+
+Fenn's menu had more lines than fit on screen ("His fire", "Farewell") and when I tapped one that was off the bottom, nothing happened. Same bug as at the inn.
+
+## Retelling
+
+(To a friend, over coffee:) "So you know that game I sent— no wait, you sent it to me. OK so I played it for like two and a half hours on my phone, which I never do. You're a nobody walking into this frozen village where every fire went out on one night and won't stay lit. There's a little girl who got sick the same night and she's lying in the Elder's hall with frost on her eyelashes and nobody's seen her breathe. The Elder is this scary old woman who looks at you and goes 'Who would miss you?' and sends you to fetch medicine because you're expendable. And you work it out — you find this magic word on a stone that stops things, the snow just freezes in the air, and you realise the Elder's been saying it over the girl for nine days to stop her dying, and that's what's freezing everything. And at the end you have to get her to stop, and light the fire, and the kid breathes and cries — I actually teared up. And she gives you her ring and you're the Thane. And then it turns out the whole world is getting colder anyway, so there's a bigger version of the same thing up north.
+
+The writing is gorgeous. Everybody's sad in a really specific way. The fighting is bad though — on the phone you can't see who's hitting you half the time, and I died once and nearly quit, but luckily it saves for you. And don't bother reading the help, it's all about keyboard keys."
+
+Would I keep playing? Yes, tonight. I want to know who's saying the word in the north.
