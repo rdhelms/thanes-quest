@@ -13,6 +13,15 @@ The testers:
 - **gamer** plays modern action games and has never played the old adventures. Laptop, keyboard
   and mouse; types only when nothing else works.
 
+How far each got, on 11 December 2026 (each log ends with a final retelling and the tester's own
+list of what mattered most):
+
+- **sierra-fan**, three sittings: through both stories to the hollow in the north, then stopped
+  on the long walk home, believing the game was over, and never reached the feast in the hall.
+- **newcomer**, one sitting: the first story and Gorm's grain; gave up for good at the passes in
+  the first wall, after seven deaths and every clue the hint book had.
+- **gamer**, two sittings: the whole game, to the cup at the end of the bench.
+
 In each folder:
 
 | File | What it is |
