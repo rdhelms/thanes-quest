@@ -1331,3 +1331,66 @@ quarter; the "Last room" autosave dropped me in with the guards already on me ag
 When it worked: "You say the sun's name. They cannot bear it. They turn their faces from it and
 go back into the dark of their towers, and the road between is open." (shots/gate-opens.png).
 That's beautiful, and I wish I'd got to it by saying something kind to them. Score 222.
+
+## Beyond the gate: the ending
+
+I'm going to write this down carefully, because it's why I kept playing.
+
+- A standing stone just past the gate. `read rune`: "You read it, and stand in the road for a
+  while with your hand on it, thinking about Fenn, and sixty years, and this on the other side of
+  a gate he could not pass. The word is ORUN. It shows what is hidden." A new word right at the
+  end, but it's earned, and it's the same kind of thing as the others, so it doesn't feel
+  like a cheat.
+- `orun` on the road: "under it, many winters down, there are footprints. A woman's,
+  long-strided, and beside them, wandering from side to side, a child's." I stopped and
+  looked out of the window for a minute after that one.
+- "You know when you have come into it, because the wind stops. It does not die down. It
+  stops." Snowflakes hanging in the air "as fixed as nails". `touch flake` → "It is like
+  taking hold of a nail driven into the air." VETH pushes a path through them ("the flakes go
+  aside like a crowd"). That's VETH used for what it means, not as a key. A raven hanging at
+  the top of a wingbeat "it began before anybody's grandmother was born".
+- The footprints: "the small ones stop, and the large ones go on deeper, as if she was carrying
+  something." Two plus two. I did the sum and didn't want to.
+- She's kneeling in a hollow, hands flat on the drift "the way you would put your hands on
+  somebody's back to feel them breathing", saying ISKA, ISKA, ISKA "because the dead do not get
+  tired, and do not have to wait." A brass ring on her hand. "You look at your own hand."
+  (shots/she-is-kneeling.png)
+- `orun` on the drift: a small boy, curled up, "In front of his lips, hanging in the air, is his
+  breath: a small white cloud, halfway out of him, not finished. It has been halfway out of him
+  for three hundred winters." So *that's* what ISKA is, and what it costs. The whole frozen
+  north is one mother refusing to let her son finish dying. I'd learned ISKA as a combat freeze
+  on wolves, and here it turns out to be the saddest thing in the world. That's the
+  Sanderson rule done right: the climax runs on a power I'd been using for hours.
+- I typed `kneel beside her` → "You know the word. You are near enough, now, to say it with
+  her." Then `say iska with her`, and the parser understood the whole sentence. "For the space of
+  one word there are two people holding him. Her lips stop." She turns and looks at my ring. My
+  word thins "like the last heat going out of a stone".
+- `give the coal to her` (the hearth-ember, my way home): "The word ends. All the snow in the
+  sky comes down at once... with a sound like a long sigh, three hundred years of it... The
+  boy's breath finishes going out of him. In her hands the coal wakes... the smell of a hall with
+  a fire at one end and a door at the other... she gets him into her arms... and bends her head
+  over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She
+  breathes on it. Then there is a hollow in the snow in front of you, and the print of two knees,
+  and you."
+- "You did not say the sun's name. It comes up anyway." And: "You are further from anywhere
+  than you have ever been, with nothing but a brass ring, and it is a very long way back on
+  foot. You start walking."
+
+That's a real ending. It's surprising and it was always going to end that way: the coal, the
+ring, ISKA, the name of the quest. I don't know if I'd have found "say iska with her"
+without the "You are near enough, now, to say it with her" nudge, but I typed it in my own words
+and it worked, which is all I asked of the parser at the gate. This is the moment that pays
+the typist, and it's the moment that matters most. Score 297.
+
+Problems around it, small next to the scene but real:
+- **Pressing Enter to page through `[more]` text, one press too many, repeats my last command.**
+  Paging the ending, one extra Enter re-ran `give the coal to her` ("Nobody here wants it.") and
+  earlier re-ran ORUN ("The word will not come again so soon."). Worse, I'm sure I skipped a page
+  of the ending text this way. Every Sierra fan pages with Enter. The repeat should not fire
+  straight after a long text.
+- No credits, no "the end", no music cue that I noticed. The game just carries on, me in an
+  empty hollow with a stale "Kneel beside her" button that now prays ("You offer a few words to
+  whoever is listening"). Maybe that's intended, since walking home is part of it, but I wasn't
+  sure whether I'd finished. Journal: "The word has ended. All the snow in the sky has come down,
+  and there is a wind. Hollowmere is a very long way south."
+- `look at my ring` describes *her* ring.
