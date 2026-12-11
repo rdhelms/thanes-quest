@@ -287,3 +287,25 @@ Hint book again:
 Went to find Odd to sell the pelt. He's at his forge now. "Forge is lit." Then — without me asking — he counts twenty-five silver into my hand. "For the sword. If you bought it. If you didn't, buy it." I'd been walking around broke and getting killed with a hatchet when Odd had a thank-you waiting for me this whole time. I didn't know to go back to him; nothing told me to. Lovely moment, though, the way he does it.
 
 Now there's "Sell a wolf pelt (3 silver)" in his menu (only one pelt — I guess I didn't pick up the second). Bought the iron sword: "It's not pretty. It's not meant to be." 5 silver left. Then slept by the hearth again to heal. Going back for the robbers with a real sword.
+
+## 07:05 — the sword makes a difference
+
+Two dead things at the Crow-Kept Stones at night. With the sword, facing them, Guard on "!", Hit Hit: the first one went down ("You take 3 silver from the body"), then a perk popped up — "Bulwark. Your guard stops more" — and the second went down: "It goes down and lies still. For now. There was old silver on it." Level 3. 14 silver.
+
+First time a fight felt like something I was doing rather than something being done to me. Still couldn't really tell my hits were landing until things fell over, but OK!
+
+## 07:12 — the archer, finally
+
+Watchtower at night. The archer did the same walk-off-the-edge thing, and for a while both of us were off my screen again and I was swinging at nothing. Then for one screenshot I could see us both behind the tower, him with a "!": Guard → "Parried!" → run at him → Hit Hit Hit. "It was carrying a red draught." 17 silver. (shots/archer-down.png) I actually said "YES" out loud.
+
+But — no grain. The camp is just a bedroll and a pot. The journal says the bandits are "south-west, past the ford", and this is south. So the archer wasn't Gorm's robber after all, just someone camping there who shoots people? I'd built a whole theory. Bit deflated. And nobody ever says who that archer was.
+
+## 07:22 — the real bandit camp
+
+West of the ford: "Drovers' Brow", then two wolves at "The Crow Waste" (killed both — I'm getting it: look which side it's on, nudge that way, Guard on "!", Hit). "Look around" there finally said it: "west to the bandit camp". Drank my draught, saved, went in.
+
+"The Bandit Camp": tents, a fire, three of them. Killed the first one (Blade 11, another red draught, 23 silver). Drank that one too. Then the archer did the archer thing: back off, shoot, back off, until either he or I am outside the picture. I chased him left and lost sight of both of us. "(you were hurt)" over and over. I got a perk in the middle of it — "Riposte. The blow you strike just after turning an attack aside lands twice as hard" — which popped up as a box while I was being shot.
+
+Ran out east at about a fifth of my health. Alive, at least.
+
+Mood: better than before. I'm winning some. But the archers are the same unfair-feeling problem every time, and it's because of the narrow phone picture. There's a whole world off the sides of my screen.
