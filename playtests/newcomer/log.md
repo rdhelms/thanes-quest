@@ -409,3 +409,11 @@ Hint book, last clues:
 I have mail and six draughts. I don't have "a better sword" (Odd's steel one is 60 silver; I have 20). The other pass on this side was the Hungry Shoulder — also a bear.
 
 I'll give it one more go from my save, drinking earlier, killing the icy one first.
+
+## 06:55 (real) — I KILLED THE BEAR
+
+Restored at Runa's. Went in and went for the rime-walker first this time, drinking at a third. Parry, riposte, parry, riposte, two draughts... "It breaks like a dropped jug. There is silver in the pieces." Then the bear: ISKA (it goes blue), parry, riposte, four more draughts, winded, guard while winded... and "You take the great white pelt." (shots/bear-down.png) I actually punched the air. Saved immediately.
+
+Then Look around: "To the south the land goes up in a wall of grey rock, sheer and glazed with ice, higher than the tallest pine." So THAT's the wall. And... a second bear walked up with a "!" right after. I fled north to Runa's. Levelled up (6 again — this happened before the save I restored, so I got the level twice-ish? it asked me again).
+
+Runa: "You again, and with all your fingers. Well done." Sold her the bearskin: "You killed that? You?" A long look, then ten silver, counted out with new respect. That line made the whole fight worth it. Bought six draughts.
