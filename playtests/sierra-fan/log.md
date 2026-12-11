@@ -1044,3 +1044,14 @@ fours out here.
 Thinking about it overnight: Runa said of the walking dead, "They don't see me. I think they only
 see what's warm, and I've been cold a long time." That's either colour, or a hint. If I could be
 cold enough... ISKA takes the warmth out of things. I'm going to try some silly things first.
+
+`iska me` → the word fired at nothing ("The word will not come again so soon" on the repeat).
+`take off mail` → "That is a thing, not a deed." `sneak east` → "There is nowhere to hide that a
+wolf's nose would not find. You stand up again, with snow down your neck." So no sneaking.
+
+It's day, and the sun's name only shows at night. Fenn literally said "Wait for night." But:
+standing still two real minutes — still day. `wait` → "Time passes. It is still cold." (four
+times, still day). `wait for night` → "A bold idea. The saga will not be recording it." `make
+camp` → the fire-is-a-lamp line. `sleep` → find a bed. The only way I know to make the clock move
+is to walk between screens. A game that tells you to wait for night should have a WAIT UNTIL NIGHT
+(Sierra had it; so did every Infocom game with a clock).
