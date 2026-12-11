@@ -423,3 +423,11 @@ Runa: "You again, and with all your fingers. Well done." Sold her the bearskin: 
 Went back in with eight draughts. The second bear was there, now with "!". Long fight: ISKA, parry, riposte, drink, drink, lost sight of myself off the left edge once, found myself again... level 7 in the middle of it (the level-up box popped up mid-swing). Second bear down. Saved.
 
 And then Look around, same as before: wall of rock to the south, "You could go on from here most ways, though not all." No pass. So the Hungry Fell was never the way through. I fought two bears and used most of my draughts for... a bearskin. Bit gutted. Nothing in the game ever told me where the passes are. Going east along the wall.
+
+## 07:20 (real) — Wolf's-Head cleared, still no pass
+
+East of the Fell is Wolf's-Head Rest. Fought both bandits (lost myself off-screen twice, drank three, Blade 24). Afterwards Look around: "A camp with nobody in it..." — the exact same words Ash Camp gave me. So maybe Ash Camp's reavers had already been killed by me somewhere along the way and the game just never said "task done"? Still no idea.
+
+South of Wolf's-Head: the wall again. Map: the flag is two squares south, past a dark unexplored row. No marking for any pass.
+
+Coal home. Slept. Sold the bearskin to Odd ("And I am not asking how"). Bought five more draughts (10 total). Next: the Hungry Shoulder, east of here, which is the only other south-side spot I know.
