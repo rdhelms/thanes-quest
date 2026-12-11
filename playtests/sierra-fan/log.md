@@ -1195,3 +1195,34 @@ Two new interface problems from this one:
 - Scenery (that barrel) silently blocks walking, with the enemy standing just past it.
 
 Level 10, Blade 28, Block 22, 100 silver. Next perk "Finisher at 40". It's day 5.
+
+## The wall in the north, and giving in on difficulty
+
+North of the Hanging Tree: "The Snow-Bent Wood" (a bear and a wolf — easy now), then the wall again,
+and the pass east: **Ransom Throat**. "This is the only way north through the wall for miles, and
+reavers hold it: a barricade of piled stones, a fire behind it, and a toll that is whatever you are
+carrying." I tried to pay it — of course I did — `pay toll` → "The toll is only part of the
+scenery." `talk to reaver` → "There is nobody near enough to hear you." A Sierra game would have
+let me try, and probably robbed me blind. Fought instead: one reaver, then the other, four
+draughts gone, and the archer killed me again: "An arrow finds the one gap in your attention."
+
+Nine deaths now, five of them to archers I couldn't reach or couldn't see myself near. HINT BOOK
+(`dying`), one clue at a time:
+1. "Watch for a gold ! ... hold Shift (guard) ... Then hit back." — I know.
+2. "Buy red draughts ... Fight one at a time, and nothing follows you into the valley." — fair;
+   "one at a time" is easier said than done when three come at you on arrival.
+3. "If fights aren't fun, the menu's settings can make them gentle."
+
+Honest reaction: I came for the story, and the story is the best thing here. I'm patient with
+puzzles; I'm not patient with dying because my man is behind a barrel and I can't see it. So I'm
+turning the fights down, grumbling, the way I used to drop QfG to "easy" for the arcade bits.
+That's a decision a lot of people like me would make here, and I'd rather the game offered it
+when I died for the third time in one room than at the bottom of a hint book.
+
+Settings menu: Music, Sound effects, Walking ("hold the key"), Fights: fair / gentle. Set to
+gentle. Back at Ransom Throat: the two reavers went down quickly (gentle is noticeably gentler),
+the archer kept backing off as I walked at him, so I switched to the bow and shot him: "The last of
+the reavers goes down. The gap is open, and it will stay open: word gets about, and nobody else
+will want to sit in it." I like that line — it tells me my fighting changed the map for good.
+
+(Found I was carrying ten red draughts: reavers and dead things drop them. I'd never checked.)
