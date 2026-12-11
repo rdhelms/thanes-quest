@@ -1156,3 +1156,20 @@ never counted, and the camp was left empty with nobody to kill. That's almost ce
 happened to Gorm's grain too. It's an easy trap to fall into because enemies chase you across
 screen edges. At minimum the journal should say something when the camp is empty but the task
 isn't done.
+
+## The way north: SOL
+
+SOL is the answer to the dead, exactly as Fenn said, and it hits every dead thing on the screen at
+once: three walking dead in the Drowned Wood dropped to half in one word and I finished them in a
+few swings. Same at "The Old Teeth" (two, with a ruined wall and a rune-stone; perk Steady Advance,
+"You can walk, slowly, with your guard up") and "The Hanging Stand" (three; level 10 — took
+Stamina, because being winded has nearly killed me three times). The fights have gone from my worst
+experience to something like fun: wait for them in the open, SOL, guard long, riposte. That's the
+QfG feeling when you finally out-level a valley. Shame the game never shows me what SOL did in
+words — the "!"-and-health-bar language carries it, but a line ("They flinch from it as from a
+door opened on summer") would carry more.
+
+The Hanging Stand: "A wood that died standing. The snow lies on the branches in thin lines, like
+chalk on a slate." — chalk on a slate, like Fenn's two little girls. Chest, 18 silver (50 now).
+Exits name "The Hanging Tree" to the east, "The Shut House" to the south (I saw that name from the
+Drowned Wood last time; never visited).
