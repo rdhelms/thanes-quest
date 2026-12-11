@@ -387,3 +387,11 @@ Map: Ash Camp's flag was one north of the West Ridge. I held the pad up and walk
 Back to Ash Camp: "A camp with nobody in it. The fire is burning down, the tents hang open..." No reavers. Journal still says the task is open. Coal home, asked Marta: "Ash Camp ... It will not see to itself." So... where are they? Did I scare them off? Are they somewhere off the edge of my phone screen again? Nothing tells me. This is the "feel stupid" kind of stuck. No hint in the book for it either.
 
 Hint book, wall clue 2: "Ask the Elder about work: it pays, and it makes you tougher. Odd sells mail and better blades..." — fine, that's what I'm doing, but the work seems to be broken or hidden.
+
+## (note on times)
+
+Correction: after my first fix I said headings would carry the real clock, and then I went on writing guessed "persona" times (05:50 … 08:45). The machine clock now reads 06:18. Treat every heading time after "05:41" as a rough guess at how long a person would have been playing, not as the real clock. From here I'll write the real `date` time.
+
+## 06:18 (real) — Ash Camp again
+
+Went back to Ash Camp by day after sleeping. Wolf at the West Ridge (Blade 18). The camp is still empty, still "a camp with nobody in it". Walked to both tents. Nobody. Whatever this task wants, I can't find it. I'm letting it go. As a newcomer I'd just assume it's broken, or that it's my fault.
