@@ -139,3 +139,35 @@ It's short so far, like an hour and a half for the main thing, but there's a bar
 - But: earlier, TAKE GLINT told me "The glint is only part of the scenery. Leave it be." That's flat wrong. It's the amulet. That line actively told me to stop trying. (And the first time I wandered onto the tarn I died, the second time I was standing on the ice right on top of it and didn't die. Still confused about that.)
 - Typing ISKA while Fenn's menu was open got interpreted as a menu question. Fine, but I had to Escape first and that's not obvious.
 - Read the white tome: Light learned.
+
+## 07:50 The vault under the tower
+
+- Used the hearth-ember to recall to Marta's hall. Instant. "The coal has gone grey. It will want a while by its own fire." Then it was ready again a few screens later. Great fast-travel-home.
+- Bandit respawned at the Crow-Kept Stones (the tower screen). Sword kills them noticeably faster than the hatchet. Good feel of upgrade.
+- Tower + Light: "The Forgotten Cellar". Rune-framed doorway, a big glowing Y rune on the wall, a heap of grave-goods, two walking dead. Shot 11-vault-lit. This is the dungeon vibe I wanted.
+- **Died** (shot 12-vault-death): "The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be." Brrr, cool death line. My fault partly: I had a red draught and forgot. But also: with quick guard/swing alternation (300ms guard) I was getting hit through my guard a lot. With 600ms guards and only swinging after "Parried!", it went much better. So the rhythm is "wait, parry, then punish", not mash. Nobody told me that, but it's learnable, it's basically Souls-lite. (Tool caveat: the world pauses between my commands so my timing is weird; I can't really judge the parry window.)
+- The game did pop up "You are badly hurt. Tip: DRINK DRAUGHT, if you carry one." and a "Drink a draught" button appeared. Good, that saved me the second time.
+- Tried ISKA on the undead: no message, no visible effect. Hm. Either it does nothing to them or I can't tell. I'd want feedback.
+- Won: perk **Bulwark** ("your guard stops more"), level 4 (picked Mana this time for more fireballs), 17 silver.
+- Grave-goods pile: "arm-rings, a cup, coin gone green". TAKE GRAVE-GOODS: "only part of the scenery. Leave it be." Come ON. A pile of gold in a crypt I just fought through and I can't take it? That's the number one thing a gamer will try. Even a "you're not robbing the dead" line would feel better than "scenery".
+- Read the Y rune on the wall: "not a word of power, only a glimpse of how such words are made", Lore up. OK.
+- The runed doorway was just the exit. So the "vault" is one room. Slightly underwhelming for a dungeon after the buildup, but the fight was tense.
+
+## 08:15 Bandit camp, Gorm's grain
+
+- West of the ford: "The Bandit Camp" (shot 13-bandit-camp): two tents, a fire, barrels with Gorm's mark, a chest, three bandits (two blades, one archer). They didn't notice me at the edge, so I opened with fireballs. That felt *smart*. Fireballs are slow and travel across the screen, so you lob them early. Killed all three with fireballs + sword, ended at ~25% health.
+- Big readability problem: **at the right edge of the screen my character was hidden behind a foreground pine tree for the whole fight.** I was fighting blind; I only knew where I was from a few red pixels. For a while I honestly thought the archer walking with his back to me was me. In combat that's rough.
+- Chest: clicking only describes it, I typed OPEN CHEST: seed grain with a G, 20 silver, a red draught. Barrels are just description.
+- Coal recall: "wants time by a fire before it will do it again." Earlier the "Breathe on the coal" button showed up even though it might not have been ready, not sure. Walked back. Long walk again (ford, Low Path, Hollowmere, Low Lane, farm), but it's fine with click-to-walk + holding arrows.
+- GIVE GRAIN TO GORM: he almost cries, pays 25 and "adds a cheese." Lol. Nice. A Stolen Spring done.
+- 71 silver. Shopping time.
+
+## 08:30 Gearing up, Toke
+
+- Odd: bought round shield (15) and mail shirt (45). "He did not die in it. He died out of it. Let that be a lesson." Ha. Both auto-equip; the prompt now shows [iron sword + round shield]. Now he offers "Temper my armour" too. I like this shop a lot: few items, each one meaningful.
+- Dialogue menus re-open after a give/quest turn-in and block walking. I kept clicking the ground and nothing happened until I hit Escape. Clicking outside a menu should close it.
+- West of Hollowmere, the pinewood: two wolves jumped me from both sides, Toke the hunter standing nearby. With the shield and Bulwark the flank fight was fine this time. Facing is still finicky: a single tap of the arrow didn't turn me, I needed a short hold. And Shift+Arrow guarded but my sprite kept facing the old way. A real-time player would just hold the direction; my tool makes it awkward. Mostly a tool thing.
+- Toke: hand in rags, can't draw his bow. Kill three wolves for him and the bow's mine. "Two in this wood, one up on the ridge." I literally just killed the two. New task: **Wolf Winter.** A BOW. Archery skill finally makes sense.
+- His wolf tip ("hit them as they come in, or put your back to a tree") is the first actual combat advice anyone gave me. Should've been earlier.
+- He mentions a stone on the bare ridge, west and north, his dog wouldn't go near it. Another rune stone? Want.
+- Typing JOURNAL with a menu open asked Toke about something instead. Again: typing while a menu is up is a trap.
