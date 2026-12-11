@@ -829,3 +829,28 @@ answer that contradicted it.)
 So: the south needs more than I have. Three deaths in the last stretch (chief twice, bears once).
 I'm level 6 with an iron sword, no armour, no shield. I've got 12 silver; Odd's mail is 45. The
 classic answer is to go and earn it: the Elder's reaver job pays 25.
+
+## 12:00 — the Elder's work, and kitting out
+
+North of the West Ridge: a fight with a reaver and two walking dead that started at Ash Camp and
+spilled one screen north into "The Drowned Wood" ("Every tree here is dead... No bird has perched in
+them for a long time"). ISKA again didn't seem to hold the reaver who was already next to me — or
+I can't tell what it holds. Won; chest with 12 silver; went back south to Ash Camp: "Ash Camp. This
+is the place you were sent to." — "A camp with nobody in it." Walked home (`enter hall` from two
+screens away: "It is a long walk, and nobody is going to do it for you. The map shows the way." —
+that's a good refusal).
+
+Marta: "Ash Camp. two ridges west and three ridges north of here. It will not see to itself." (sic,
+lowercase "two"). So the job didn't count, though I killed the reavers and the camp is empty. Same
+shape as the grain: I fight the enemies, they're not counted, because (I'm guessing) the fight
+moved off the quest's screen. If that's it, it's a nasty trap — pursuit across screens is the
+game's own mechanic. Two side quests now stuck with no idea what I did wrong.
+
+The "Breathe on the coal" button was offered while the coal was still grey; pressing it just told
+me it wasn't ready. The button shouldn't be there.
+
+Odd, now the forge is lit: "Forge is lit." Then he counts 25 silver into my hand: "For the sword.
+If you bought it. If you didn't, buy it." Ha, and lovely. New stock (steel longsword 60, tempering
+40). Bought the shield ("It is the longest speech you have had from him" — not true, his first
+speech to me was much longer) and the mail shirt: "He did not die in it. He died out of it. Let
+that be a lesson." "His girl": "She's named the bellows. I'm not to tell you what."
