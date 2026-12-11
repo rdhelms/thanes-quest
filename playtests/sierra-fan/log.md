@@ -1173,3 +1173,25 @@ The Hanging Stand: "A wood that died standing. The snow lies on the branches in 
 chalk on a slate." — chalk on a slate, like Fenn's two little girls. Chest, 18 silver (50 now).
 Exits name "The Hanging Tree" to the east, "The Shut House" to the south (I saw that name from the
 Drowned Wood last time; never visited).
+
+## The Hanging Tree (shots/hanging-tree.png)
+
+"A dead oak the size of a hall stands alone on a rise, and from its boughs hang ropes: a dozen,
+more, each ending in a loop. Some of the loops are not empty. Below it reavers have pitched their
+tents, as if the tree were a banner." Grim, but told at the right distance for a teenage audience.
+
+The chief, a swordsman and the archer. First try: ISKA, swordsman, then the chief (Riposte takes
+a third of his bar each time) — both dead — then the archer killed me: "An arrow finds the one
+gap in your attention. It was not a small gap." Second try, same, and the archer again; and when
+my body fell I could see I'd been stuck behind the BARREL at the left edge the whole fight: every
+"walk right" did nothing, and I'd thought I was hidden behind him. (shots/death-archer-stuck-at-
+barrel.png) Third try I finished the two swordsmen and then shot the archer from where I stood with
+the bow. Won with a sliver of health. Deaths now: 8.
+
+Two new interface problems from this one:
+- The number buttons RENUMBER mid-fight. "Drink a draught" appears as 5 when you're hurt, which
+  pushes "Ready the hunting bow" from 6 to 7; I pressed 6 for the bow and drank a draught instead.
+  For panic buttons, the numbers should stay put.
+- Scenery (that barrel) silently blocks walking, with the enemy standing just past it.
+
+Level 10, Blade 28, Block 22, 100 silver. Next perk "Finisher at 40". It's day 5.
