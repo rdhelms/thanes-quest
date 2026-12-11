@@ -365,3 +365,83 @@ us behind the right-hand pine. Restored the autosave ("Last room" — very nice 
 one) and tried again with the hatchet; same story, the robber backs off behind the foreground
 pine, I follow, we both vanish, I take hits. Retreated north. This is where I'd start grumbling
 out loud. Not because it's hard — because I can't see it.
+
+## 08:15 — Runa
+
+Waited out my wounds at the Crow-Kept Stones, went back south with the bow ready, and this time
+I arrived in the open and could SEE: the archer by the fire. Turned right, three arrows, down —
+"You take 3 silver from the body" (he fell into the campfire, which made me laugh). So the fight is
+fine when the camera lets me see it. Re-read the stone (my restore had lost ISKA). `enter tower`:
+"The stair fell in a hundred years ago. There is nothing inside but snow, bird bones and a great
+deal of sky." Good.
+
+South: The Lee Steading, "the place you were sent to". Runa's hut, smoke from the chimney. RUNA:
+"She does not ask who you are. She asks who sent you, and when you tell her, she laughs once,
+without much pleasure in it." Is Halla still telling people the red draughts are Fenn's? "They're
+mine." Fills a stone bottle: "Three frostcaps and a long night." Asks who it's for, and: "And she's
+breathing?" — "You think about it. You cannot remember having seen her breathe." Runa stops
+pouring for a moment, and then goes on.
+
+Oh, that's good. That's very, very good. The player is asked a question by a character and the
+answer is in something I looked at an hour ago (`look at girl`: "Nothing about her moves at all").
+
+"Fenn taught the two of us our letters, Marta and me, the one winter. She was quicker than I was.
+She was always quicker." "If the girl can swallow it, it'll mend her." "If," you say. "If," says
+Runa.
+
+And the "winter Fenn taught her letters": he sat the two girls in front of the stone by the old
+watchtower with a slate. Runa traced the rune and it tasted of nothing. "Marta traced it and went
+white, and wouldn't say why, and that night the milk froze in her mother's pail." — THE HOLLOW IN
+THE TURF "ABOUT THE SIZE OF TWO CHILDREN SITTING". I saw that hollow and wondered, and here's the
+answer, from a different person, a different place, without anyone pointing at it. Two plus two.
+I punched the air a little. "If you haven't put your hand on it, do, on your way back. And then go
+and look at that hall again."
+
+On Marta: "Quicker than me at everything, and never once enjoyed it... Whatever's in that hall,
+she's frightened of it." On the walking dead (new!): "I've seen them, in the dead wood. They don't
+see me. I think they only see what's warm." On the country: a great stone table three ridges
+south, "woke in the night because it was light. I did not stay to see why." Hooks everywhere.
+
+Journal: "You have Runa's black bottle. If the girl can swallow it, it will mend her."
+
+So here's where I am: I know Marta is holding Tova with ISKA. I suspect Tova isn't breathing — she
+may already be dead, or held at the very edge of it. The medicine only works "if the girl can
+swallow". To swallow, Marta has to let go — and then the child either mends or dies. That's the
+choice coming, and I'm dreading it in the good way.
+
+West of Runa's: The Wishing Stones. `read stones`: kneel, nothing answers, but the ache goes out of
+your wounds — "the strength of everyone who ever knelt here before a fight, lent for an hour."
+The small cairn: `read small cairn` → "The small is only part of the scenery." (parser chewed
+"small" as a noun). `read writing`: "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I
+AM NOT FUSSY." I love this game. `make a wish`: I scratch LESS SNOW on a flat stone "It is what
+everybody else asked for. It seems only right to add your voice." `wish for spring` → "The spring
+is only part of the scenery. Leave it be." — ha, accidental poetry, but a miss.
+
+## 08:35 — robbers' camps
+
+North of the Wishing Stones, Thief's Dell: two hide tents, a fire, and a robber right on top of
+me. "The light is going. Night is falling." Guard/shoot; down; level 4. A chest: `open chest` —
+"You break the frozen hasp. Inside, 10 silver in a rotted purse." `enter tent` → "You try.
+Nothing comes of it but cold hands." `take grain` → nothing. No grain.
+
+West: "Smoke Fire" (shots/smoke-fire-camp.png). Three at once: a bearded swordsman, a hooded
+archer, and a BLUE thing with pale eyes. "A rough camp. Its owners heard you coming a long way
+off." Fought it from behind the right-hand pine again (I arrived behind it, again). Got "You are
+badly hurt. Tip: DRINK DRAUGHT, if you carry one" just after the swordsman dropped a red draught —
+nice timing, nicely told. `drink draught`: "It tastes the way a hearth feels." The blue one: "It
+goes down and lies still. For now. There was old silver on it." — one of Runa's walking dead,
+fighting alongside robbers? Or just wandering into their camp? Perk: Quick Draw ("You nock and
+loose nearly twice as fast"). Another chest, 13 silver. 47 silver now.
+
+Still no grain. `search camp` → "You see nothing of the kind here." In a room whose description
+starts "A camp...". `think` (good command!) lists the two tasks and "Within reach, you could:
+OPEN CHEST". The journal still says "camped south-west, past the ford" — I've cleared two camps
+south-west past the ford. Gorm said three robbers, one with a bow; I've now killed five plus a
+dead thing. The quest text hasn't moved at all, which leaves me wondering whether I missed the
+right camp or the right object. My guess: the "Forgotten Cellar" under the Crow-Kept Stones
+("Somebody still comes here: the snow is trodden"). I need a torch from Halla.
+
+Fights, overall: the guard-on-"!" rhythm is good and readable, and the perks/skill-ups popping
+mid-fight ("Archery is now 9.") are classic QfG and I like them. But in three of the four outdoor
+fights I've arrived behind a foreground pine or tower and couldn't see myself. That needs fixing
+more than anything else I've seen.
