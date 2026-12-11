@@ -207,3 +207,67 @@ Back at Runa's, saved (Slot 1). Health 50/50.
 The Giant's Table is (by Runa's directions) one east, three south of her place. The bear is straight south. The bandits are south-east. Everything between me and the next bit of story wants to kill me, and I'm not good at the fighting. I have 3 silver; Runa's healing draught costs 7.
 
 As the persona: this is where I'd put the phone down for the night. Not angry-quitting — I want to know who is saying the word in the north, and about the snowman — but the last half-hour has been dying and running away and that's not why I'm here. I'd come back tomorrow, probably.
+
+---
+
+# Second sitting
+
+## 06:00 — next day, back on the phone
+
+Opened the link again. It's where I left it (I'm guessing; I saved). Plan: the bear "goes back to sleep" — maybe it's asleep if I don't walk right up to it. I'll go into the Hungry Fell and immediately go right (east), away from it.
+
+## 06:05 — the bear again, and the hint book
+
+Went into the Hungry Fell again. The bear is standing exactly where I arrive. Guarded ("Parried!" once — good!), ran right, ran down; it followed and killed me. "The bear does not hurry..." Third death. Same line, less funny now.
+
+A real me would text my friend now: "how do I get past the bear??" So: hint book.
+- "I keep dying in fights", clue 1: "Watch for a gold ! over an enemy: hold Shift (guard) while it shows..." — I know that already, and Shift again, on a phone. Didn't help.
+- "How do I get the sun's name?", clue 1: "The Giant's Table is marked on your map: far south, beyond the first wall." — I know that too. The problem is the map on my phone only shows a little window, and I can't see the mark.
+
+Going to try the map properly once more, then try the bear-free way.
+
+## 06:10 — the map, the pedlar's frame
+
+Opened the map while standing at Runa's: now it's centred on me, and there's a flag. Tapped it: "Where you have been sent (3S 1E)". Oh! That's actually clear. The earlier map from the tarn just didn't show it. So it's 3 south, 1 east, and the bear and the bandit camp are in the way. I'll go wide: two east, then south.
+
+Two east: "The Pedlar's Cairn". A carrying-frame leans against a cairn. "Read the frame": ELDMARK TO THE COAST AND BACK, FORTY WINTERS. Under it, cut later with a knife: TAKE IT, IF YOU HAVE FURTHER TO GO THAN I DO. Oh. Somebody walked forty winters and stopped here. Took it: "the frame settles across your back as if it remembered the shape of one ... You have some way to go yet." I really like this game's little graves-that-aren't-graves. (The Watcher snowman, the cup on the table, the swept place in the barrow, this frame.)
+
+## 06:14 — fourth death, more hints
+
+South of the cairn: "The Hungry Shoulder". Another bear, right where I come in, already with a "!". I guarded, ran north, died. "The bear does not hurry..." Fourth death. I was a bit hurt before I even got there and didn't notice — the health bar is tiny at the top of the screen.
+
+Honest persona note: here is where I'd probably quit for good, if there were no hints. Nobody's around to ask. I'd feel stupid. Everything south wants to eat me.
+
+Hint book:
+- dying, clue 2: "Buy red draughts from Halla at the inn and drink one when hurt. Odd sells a sword, a shield and mail. Fight one at a time, and nothing follows you into the valley." — OK, this is actually useful: I'm fighting bears with a wood hatchet and no armour. That never occurred to me — I thought the swords were just flavour, and I've only got 3 silver anyway.
+- silver, clue 1: "People pay for things done and things brought." Vague. But Halla said Gorm had his seed grain taken and Toke got bitten. Maybe they'll pay.
+
+Plan: go home (that coal box!), ask Gorm and Toke.
+
+## 06:20 — home by the coal, Gorm
+
+"Breathe on the coal": "the snow, the cold and the long way back all fold up like a letter" and I'm on the Elder's hearthstone. Lovely, and useful. (The pedlar's frame was gone though — it was after the save I restored from. Small loss, sad loss.)
+
+Walked east to Gorm's Farm. He tells it: robbers came two nights after the fires went out, took all his seed grain — "From up on the pass it must have looked as if there was nobody left down here to mind." That's a good reason. "A farm can lose a winter. It can't lose a spring." 25 silver if I bring it back. New task: "A Stolen Spring". Three of them, one with a bow, "They laughed." And he's seen a light at the old watchtower lately.
+
+OH. The archer at the watchtower who killed me, with the campfire and the bedroll — that's them. That's the robbers. Looking back, it makes sense, and I like that the thing that killed me has a reason to be there. At the time, though, I had no idea; I thought it was a random person to talk to. If Gorm had been the first person I met, I'd have walked into that camp knowing.
+
+## 06:28 — a wolf, and finding out I'd been facing the wrong way
+
+Tried to walk west from Gorm's and ended up south ("The Low Holm"), then west to "Drovers' Way", where a wolf jumped me. Guard, Hit, Hit, Guard... nothing seemed to happen, no blood, no bar. Then in one screenshot I saw it: my man was swinging his hatchet to the LEFT and the wolf was on his RIGHT. I'd been hitting the air the whole time. Nothing turns you to face what you're fighting. I nudged the pad right for a split second, then hit — and a little red bar appeared over the wolf. "Parried!", "Blade is now 7", "You take the pelt."
+
+That's a big thing I only learned by accident. Maybe this is why the bears and the archer flattened me: half my swings went the wrong way. Felt good to finally win one on purpose, though.
+
+## 06:40 — a second wolf, the inn, Biscuit
+
+Another wolf at Rowan Lane — inside the valley, so "nothing follows you into the valley" isn't quite the whole story. This time I knew to turn and face it first. Killed it; Blade 8. I'm getting the hang of guard-then-hit, slowly. Health was down to a quarter though.
+
+Halla: free horn of ale "on the house, Thane. Don't get used to it." No way to sell pelts to her. Stew for 1 silver ("mostly hot, which just now is the best thing a food can be") didn't visibly heal me. "What people are saying" told me about a trapper, Brekka, and Old Ivar One-Glove out in the wild — "find one of them first". Two more places marked on the map.
+
+Then the SAME trap as before: after talking, Halla's shop list pops back up over the picture, I tap the picture to walk to the door, and instead I'm trying to buy a torch. Twice now. The ✕ is the only way out.
+
+Slept free in the bed by the Elder's hearth ("On the other side of the fire is another, a good deal smaller. Nobody has said anything about either." — they're making me family. Oh.) Woke healed. "Somebody small is already awake, and has been waiting for you to be." Tova wasn't in the picture — I think her bed is cut off the left side on my phone. Tapping where she should be worked eventually.
+
+Tova: "Have you got a name?" ... "Then you're Biscuit." I laughed out loud. And: "I was going to say something. At midwinter. I had my mouth open for it. It's gone." and "I remember it was a very long breath."
+
+I'd play this whole game just for the people.
