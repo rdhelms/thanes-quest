@@ -30,6 +30,11 @@
 //   :keep <name>           copy the last screenshot into your playtest folder as <name>.png
 //   :reload                reload the page, as a person pressing F5 would
 //   :view <W>x<H>          resize the window
+//   :resume                after a new container: put back the saves kept in your folder, and reload
+//
+// Nothing is lost if the session stops without warning. Every run copies the game's saves out of
+// the browser into playtests/<tester>/browser-saves.json, and every few minutes the tester's folder
+// is committed and pushed in the background (AUTOSYNC=0 turns that off).
 //
 // The world runs in real time only while a command is being carried out, and for a short while
 // after it (until a walk ends, a box comes up, a blow lands, or something starts to attack),
@@ -45,6 +50,29 @@ const OUT = path.join(ROOT, 'playtests', TESTER);
 const SHOTS = path.join(ROOT, 'node_modules', '.cache', 'thanes-quest', 'playtest', TESTER);
 const TELEMETRY = path.join(OUT, 'telemetry.jsonl');
 const SETTLE = Number(process.env.SETTLE || 6000); // longest the world runs after a command, unprompted
+const SAVES = path.join(OUT, 'browser-saves.json');
+const SYNC_EVERY = 3 * 60 * 1000;
+const SYNC_MARK = path.join(SHOTS, '.last-sync');
+
+/** The game's saves and settings, copied out of the browser, so that a new container can carry on. */
+const keepSaves = async () => {
+  const j = await evalJs(`JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith('thanes-quest:')).map((k) => [k, localStorage.getItem(k)])))`);
+  if (j && j !== '{}') fs.writeFileSync(SAVES, j + '\n');
+};
+/** Commit and push the tester's folder, now and then, in the background: a stopped session loses nothing. */
+const sync = () => {
+  if (process.env.AUTOSYNC === '0') return;
+  let last = 0;
+  try { last = fs.statSync(SYNC_MARK).mtimeMs; } catch {}
+  if (Date.now() - last < SYNC_EVERY) return;
+  fs.mkdirSync(SHOTS, { recursive: true });
+  fs.writeFileSync(SYNC_MARK, '');
+  const msg = `Playtest: ${TESTER}, as it went\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`;
+  const dir = path.relative(ROOT, OUT);
+  const sh = `git add -- '${dir}' && (git diff --cached --quiet || git commit -q -m "$MSG") ; for i in 1 2 3 4; do git push -q -u origin HEAD && exit 0; sleep $((i * 5)); done`;
+  const child = require('child_process').spawn('sh', ['-c', sh], { cwd: ROOT, detached: true, stdio: 'ignore', env: { ...process.env, MSG: msg } });
+  child.unref();
+};
 
 const post = async (acts) => {
   const r = await fetch(`http://127.0.0.1:${PORT}/`, { method: 'POST', body: JSON.stringify(acts) });
@@ -185,6 +213,12 @@ const main = async (cmds) => {
       console.log('kept ' + path.relative(ROOT, to));
       continue;
     }
+    else if (op === 'resume') {
+      if (!fs.existsSync(SAVES)) { console.log('(no saves kept in your folder yet)'); continue; }
+      const kept = JSON.parse(fs.readFileSync(SAVES, 'utf8'));
+      await post([{ eval: `(() => { const k = ${JSON.stringify(kept)}; for (const [a, b] of Object.entries(k)) localStorage.setItem(a, b); return 1; })()` }, { goto: process.env.GAME || 'http://localhost:5173/' }, { wait: 1500 }]);
+      console.log('(your saves are back in the browser; the page has been reloaded)');
+    }
     else if (op === 'reload') { await post([{ goto: process.env.GAME || 'http://localhost:5173/' }, { wait: 1500 }]); }
     else if (op === 'view') { const [w, h] = a[0].split('x').map(Number); await post([{ viewport: { width: w, height: h } }, { wait: 400 }]); }
     else { console.log(`(no such command: ${op})`); continue; }
@@ -198,7 +232,9 @@ const main = async (cmds) => {
   if (buttons) console.log('BUTTONS ON THE PAGE: ' + buttons);
   const tell = await evalJs(TELL);
   fs.appendFileSync(TELEMETRY, JSON.stringify({ at: new Date().toISOString(), cmds, ...(JSON.parse(tell) || {}), stopped: stopped || undefined, screen: said, shot: path.basename(shot) }) + '\n');
+  await keepSaves();
   await evalJs(PAUSE);
+  sync();
 };
 
 main(process.argv.slice(2)).catch((e) => {
