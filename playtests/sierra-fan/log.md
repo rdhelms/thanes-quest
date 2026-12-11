@@ -1004,3 +1004,27 @@ What I couldn't judge: sound and music (none heard); how fast a real person reac
 real time); I read every word, where a real player might skim the longer talk boxes.
 
 (I saw nothing I shouldn't have: no source, no other testers' folders, no debug commands.)
+
+## 13:25 — one more go (after the tooling update)
+
+(The session that set up the playtest sent a tooling update: merged `claude/gallant-franklin-9wsps4`
+into my branch as asked, read the new "Saving your work" section. The play tool now stops a chain
+of commands when something new arrives, which it did twice below — helpful.)
+
+A person comes back for one more try after writing "I stop here". I did. With five draughts I
+went back through Fang Nick (clear now) to the Still Ring and east to the Broken Marker: the same
+three dead, respawned, in daylight. ISKA held them; my walk stopped short and I snagged on the
+left-hand pine and swung at air, which winded me before I'd reached them. By the time I got there
+the hold had worn off. Two draughts later I'd cut it to one, turned to face it, and:
+
+"The dead thing is cold, and then everything is. In a while you get up again, with frost in your
+hair, and find that you too have somewhere to be." (shots/death-dead-thing.png)
+
+That's the best death line in the game, and it answers Theory #4 in one sentence: the dead out
+here are people the cold took and set walking north. I laughed and then I didn't. Sixth death.
+That really is where I'd put it down for the night, at 1 a.m., grinning, meaning to come back.
+
+Last note on the fights: the hold from ISKA lasts a few seconds; the walk to reach held enemies
+takes most of that, and a pine in the way takes the rest. ISKA from close range would be the
+answer — which means walking into reach first. That's a fair tactic for the game to teach; it
+never quite taught me it.
