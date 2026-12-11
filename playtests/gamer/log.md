@@ -265,3 +265,39 @@ But the vibe is great, the writing is way better than it needs to be, and the sm
 - **Night at the Table** (shot 19-table-night): aurora, the rune glowing like "a coal seen through a hand", and of course a rime-walker and a dead guy show up. Killed them at ~2% health. Read rune: **"The word is SOL, and it tastes like summer, which you do not remember ever having had."** Ugh, that line. Great.
 - Journal: "The gate is north: past the barrow, past the Hanging Tree, past the first wall, in the last wall you can see."
 - Note: WAIT should actually pass time ("wait until night" = "no use for the word until"). Waiting for night was the most boring part of the game so far. A "sleep/wait until dark" option at the Table (it even says people waited there!) would fix it.
+
+## 12:50 Heading north with SOL (and where I stopped)
+
+- Coal home. "Wipe your feet." Tova is learning to knit from Marta's purple muffler, unravelled. (The muffler was "the only colour in the room" in Marta's intro. Nice quiet payoff; I noticed it.)
+- Input got wedged: "talk to marta" answered "That is a thing, not a deed. What do you want to do with it?" several times in a row, and "sleep" came out as "tsleep". Leftover characters + menus eating commands. By now I'm double-Escaping before every typed command out of fear.
+- **Menu wraparound bit me for real**: I pressed Down from the bottom row meaning to go to "Sell a wolf pelt" and it wrapped to "Buy the iron sword" and bought it. Sold it back at a 15 silver loss.
+- Odd: mail +2 (70). Bearskin sells for 8 ("I am not asking how"). Bought 3 draughts.
+- Journal route: "past the barrow, past the Hanging Tree, past the first wall, in the last wall you can see". There's no north exit at the barrow, so I went the long way: ridge > Ash Camp > Drowned Wood > Old Teeth.
+- **Old Teeth at night: four walking dead surrounded me.** Pressed **SOL**: "SOL!" and all four took a chunk of damage at once. Didn't kill them, but it's a great panic button against the dead and it felt like the right tool. Still needed 2 draughts.
+- Facing bit me again: two fireballs flew off the wrong way while the enemy was behind me.
+- Wide Field (a rime-walker, killed with SOL + ripostes), Wolf Gate, Hare Shaw (bear + wolf + rime-walker, respawned), then north into **The Last Steading**: a hut, a chest, **and three bandits already on me when I arrive, my health already at ~5% on the first frame**. Killed two with draughts, then: **"An arrow finds the one gap in your attention. It was not a small gap."** Dead.
+- That's the sixth or so time I've walked onto a screen and been at single-digit health before I could act. In a real-time game that would be "I walked in, got focused before I even saw them". It's the pattern I hate most in this game.
+
+I'm stopping here. Real time ~7.5 hours of play. Honestly, this is where I'd put it down for the night: tired of dying on screen-entry, and the trek north through respawned enemies is long. I'd probably come back tomorrow, because I really want to see the gate and whoever is saying ISKA at the end of the world.
+
+## Final retelling
+
+So I played Thane's Quest for like seven and a half hours. It's a pixel-art fantasy game in a frozen north. It looks like an old-school point-and-click, but you play it like an action RPG: arrows or clicking to walk, Ctrl to swing, Shift to parry when an enemy flashes a gold "!", number keys for spells. You CAN type commands, and sometimes you have to (TOUCH STONE, LAY FIRE, OPEN CHEST, TIME), but mostly buttons cover it.
+
+The first act is honestly one of the best little stories I've played in a game. You're a drifter who walks into a village where every fire died on midwinter night and won't relight; they just lie flat. The village elder hires you specifically because "nobody would miss you." You go fetch medicine for a sick kid, and along the way you learn a magic word from a rune stone that freezes things in place, and you realize the elder has been saying that word nonstop for nine days to keep the kid from finishing her dying breath. And that's what's killing every fire. The fix is you laying a fire and her having to choose to let go. It worked on me.
+
+Then it opens up: the old teacher says it's not just her; something way bigger up north has been doing the same freeze to the whole world for decades, and it's getting closer. You need the sun's name, a word the dead can't stand, from a stone table far south that only glows at night. So you get stronger: bounties from the elder, side quests (wolves for a bow, a farmer's stolen grain, a drowned wife's amulet you reach by freezing the lake), a smith who sells and tempers swords and mail, spell books (fireball, heal, ward), use-based skills with perks like Riposte. I got to level 10, cleared the bandit chief who wrecked me early, found the passes through the great wall, got SOL at the stone table, and died trying to push north.
+
+What's great: the writing (every NPC has a voice, the smith Odd is my favourite character in ages), the art and the night/aurora lighting, the first story, the runewords being used in clever ways (freeze the lake to reach the amulet, push the barrow stone, damage the dead), and the gear/perk curve, which made coming back stronger to beat places that killed me feel really good.
+
+What's rough: combat readability (you can't tell which sprite is you, enemies stack on one spot, you must face the enemy and nothing tells you), the hotkey numbers shuffling mid-fight, enemies that are already on you when you enter a screen, way too much walking through respawned trash between places, menus eating your typing, and waiting for night being a dead zone until a hint told me TIME exists.
+
+Would I tell a friend to play it? Yes, with: "stick with it through the first hour, the story is amazing; the combat is clunky but gets good once you have a shield and the Riposte perk; and look for the western pass, not the eastern one."
+
+## Other things I want to say
+
+- Biggest asks, as a gamer, in order: (1) make my character unmistakable on screen; (2) fixed hotkey slots for spells/draughts that never move; (3) don't let me arrive on a screen already being hit (a beat of grace on entry); (4) tell me facing matters, or auto-face the nearest "!" when I guard; (5) let WAIT actually pass time ("wait until night") at least at places that say "people have waited here"; (6) typed commands while a menu is open should never press that menu's buttons.
+- The hint book was used 4 times: `wall` x3, `table` x2, `dying` x1. The `wall` clue 3 ("two passes on each side, try another") and `table` clue 2 ("time tells the hour") were the ones that actually unstuck me. Both are things the game could tell you itself.
+- Things I never tried: the iron pegs at the Lookout, "The Door" south of the Lookout, the Sleeper's Hollow, Trapper's Hut, Thief's Camp, the Ashen Copse bounty, the Frost spell book, the bow beyond a couple of shots, praying at other shrines, Deeds menu, Settings (I never turned fights gentler; a lot of people would have by the second bear death).
+- I never saw sound/music (can't hear it). The world pauses between my commands, so I can't judge real parry timing; I'd guess real-time it's harder than it was for me.
+- Nothing in the repo was read beyond BRIEF.md and my own folder.
