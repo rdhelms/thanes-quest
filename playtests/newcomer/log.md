@@ -329,3 +329,11 @@ Two more wolves on the way (Blade 13 — they're easy now).
 Odd: sold the pelts, bought the round shield (accidentally — the menu list sits right under where I tap to close the box, so I tapped "Buy the round shield" by mistake; I wanted it anyway) and the mail shirt: "He did not die in it. He died out of it. Let that be a lesson." Odd is a treasure. They put themselves on automatically. 2 silver left, 4 red draughts, a cheese.
 
 Now I feel ready for the bear.
+
+## 07:55 — the bear, armoured
+
+Slept, saved, walked south at night: Crow-Kept dead things (two parries, two ripostes, both down — I'm good at this now!), watchtower quiet, Runa's.
+
+Hungry Fell: the bear is right where I come in, same as always, and there's ALSO an icy blue person-shaped thing next to it with its own "!". Two at once. I got Parried/Riposte on the bear, "Blade is now 15", but then both of them had "!" and I couldn't guard both. Drank a draught mid-fight (the "Drink a draught" button never works for me when I tap it — I always have to go through Bag). "You are badly hurt. Tip: DRINK DRAUGHT, if you carry one." — a typing tip, while I'm in a fight on a phone. Ran north, made it to Runa's at a fifth of my health.
+
+Drank two more. Health 70/70, level 4. Two draughts left. I'll try the other way round: east, then south through the Wolf's-Head bandits, who I think I can handle now.
