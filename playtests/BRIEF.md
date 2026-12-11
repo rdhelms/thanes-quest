@@ -64,6 +64,7 @@ Enter, exactly as a person types it, whatever is on the screen at the time.
 | `:shot` | a screenshot now, as well as the one at the end |
 | `:keep <name>` | keep the last screenshot, in your folder's `shots/`, as `<name>.png` |
 | `:reload` | reload the page |
+| `:resume` | after a restart: put your saved games back in the browser (see below) |
 
 Every run ends with a screenshot, and prints its path. **Look at it** (read the image) before you
 decide what to do next, and decide from what you see. The tool also prints the words of any message
@@ -124,8 +125,20 @@ expect, and what makes them lose patience. Play them as a real person, not a car
 ## Saving your work
 
 You are a tester, not a developer: change nothing outside `playtests/$TESTER/`, and fix nothing in
-the game, however tempting. Commit your folder (log, kept screenshots, `telemetry.jsonl`,
-`hints.jsonl`) about every half hour and push it to your own branch. Never push to `main`.
+the game, however tempting. Never push to `main`.
+
+The session can stop without warning (a usage limit, a lost container), so keep nothing only in
+your head:
+
+- **Write to your log every few runs**, not in batches. What is not in the log is lost.
+- The play tool copies the game's saves out of the browser into your folder after every run, and
+  commits and pushes your folder to your branch every few minutes on its own. Still commit and
+  push yourself whenever you finish a stretch of writing.
+- **If you come back to a fresh machine** (the development server and browser are not running,
+  or your folder is missing things you remember writing): fetch and check out your own branch
+  first, then set up again as above, run `node tools/playtest/play.cjs :resume`, and choose to
+  continue from the title menu, as a person would after closing the browser. Read your own log to
+  remember where you were, and note in it that you came back.
 
 When you finish, end the log with a final retelling and anything else you want to say, commit, and
 push.

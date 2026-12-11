@@ -20,6 +20,7 @@ In each folder:
 | `log.md` | The tester's thoughts as they played, written as it happened, with retellings at the breaks |
 | `shots/` | Screenshots the tester chose to keep, named in the log |
 | `hints.jsonl` | Every clue taken from the hint book: where the tester got stuck, and how stuck |
+| `browser-saves.json` | The game's saves as they stood after the tester's last run (`:resume` puts them back) |
 | `telemetry.jsonl` | One line for each run of the tool: what was done, what the screen said, and what the tester was not shown (room, health, score, how each story stood, game time in ticks at 20 a second) |
 
 ## How it was done
