@@ -1086,3 +1086,51 @@ The purple muffler. "The only colour in the room" on the first night. I didn't n
 me what that means. "Wipe your feet" is the warmest thing she's ever said to me.
 
 That's the first time the game has felt like coming HOME, and it's because of a scrap of wool.
+
+## North, and where this sitting was cut off
+
+Journal after SOL: "You have the sun's name. The gate is north: past the barrow, past the Hanging
+Tree, past the first wall, in the last wall you can see. It is marked on the map." `ask marta
+about sol` → "I have a village to keep. Bring me questions that help." (Fair, and in voice.)
+
+Sold my last two pelts (Odd still says "If I ever need bellows again", though his forge is
+roaring now — stale line) and had Odd temper the iron sword for 40: "'Better,' he says... From
+Odd, that is a poem." The next temper costs 70.
+
+Pressed 7 by accident with the hearth-ember while already home: "You open the box. The coal glows
+contentedly. It is already where it wants to be." Somebody wrote a line for that. That's the
+King's Quest spirit exactly.
+
+The map: the cursor reading for the far north was "Unknown country"; the nearest flag was Ash
+Camp. North over the barrow road → West Ridge (a wolf, two swings with the tempered blade) → Ash
+Camp, at night, with a fresh reaver and one walking dead IN the camp this time. First try of SOL on
+the dead: its health bar dropped a good chunk (no text I could see; I'd like a line). Killed the
+reaver ("It was carrying a red draught"), and was trading parries with the dead thing, hidden as
+ever behind the right-hand pine, when my test harness's game server and browser hit their time
+limit and were shut down. I can't restart them from here, so this sitting ends mid-fight at Ash
+Camp: level 9, score 183, tempered iron sword, mail, shield, six draughts, words VETH / ISKA / SOL.
+The game autosaves ("Last room"), so the next sitting can pick up from there.
+
+Whether killing the reavers IN Ash Camp finally completes The Elder's Work, I didn't get to see.
+
+## Retelling (second sitting)
+
+Came back for one evening and it paid off. I finally learned to fight the way the game wants —
+step into the open, let them come, guard long, riposte — and cleared a group of three dead without
+a drink. Ran past the bandit chief in the dark to a dolmen on a hill, lay on my back on the only
+warm stone in the country, and learned the sun's name: "it tastes like summer, which you do not
+remember ever having had." Breathed on Marta's coal and was home, and Tova was learning to knit
+with Marta's purple muffler, unravelled. "Wipe your feet," Marta said. That got me more than any
+fight.
+
+Now the story points north, at a gate held by dead men who've never been told, past which the wind
+stops. I want to know who's saying ISKA up there, and over what. The game has earned another
+evening from me, and it's the writing that earned it, not the combat. The combat's merely okay,
+once you learn it, and the camera keeps putting you behind trees.
+
+New this sitting, for the list:
+- There's no WAIT UNTIL NIGHT, though Fenn tells you to wait for night; the day clock barely moves
+  while you stand still.
+- `take off mail` not understood.
+- SOL hurt the dead but printed nothing I could read; one line of feedback would help.
+- Odd's "bellows" line is stale after the forge is lit.
