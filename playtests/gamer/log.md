@@ -171,3 +171,15 @@ It's short so far, like an hour and a half for the main thing, but there's a bar
 - His wolf tip ("hit them as they come in, or put your back to a tree") is the first actual combat advice anyone gave me. Should've been earlier.
 - He mentions a stone on the bare ridge, west and north, his dog wouldn't go near it. Another rune stone? Want.
 - Typing JOURNAL with a menu open asked Toke about something instead. Again: typing while a menu is up is a trap.
+
+## 08:50 (tool crash, then) ridge, VETH, Ash Camp, bow
+
+- Tool note: the browser and dev server got killed by a time limit mid-wolf-fight. Not the game's fault. On reload the title screen offered "Continue: The Sledge Track, score 128" and put me right back in the fight. Nice that "Continue" exists.
+- Killed the wolf: perk **Riposte** ("the blow you strike just after turning an attack aside lands twice as hard"), level 5. The parry, then punish loop now has a real reward. Combat is getting genuinely satisfying now that I have shield + Bulwark + Riposte. A reaver at Ash Camp went down in two hits after a parry, "Riposte!" flashing. Felt great.
+- The ridge: rune stone + one more wolf. Read the rune: perk **Echo** (runewords give mana back), and the word **VETH: "Open. Away. Make room."** "Tip: type VETH to speak the word." Pressing VETH in the open with nothing around: no message, no effect. Same as ISKA on the undead. I want *some* feedback, even "the snow skitters away from you".
+- Look-around on the ridge: "to the east the ridge runs toward a great mound." The barrow! The barrow door is a stone "it takes a whole village to move". VETH = push. I'm 90% sure that's it.
+- Ash Camp (Marta's bounty): **one** reaver. Killed him, "It is done at Ash Camp." That's it? For a 25-silver "drive the reavers out of their camp" bounty I expected a fight like the bandit camp. Anticlimax.
+- Recall, Marta pays 25, "Work for a Thane" gives a new one: walking dead at the Drowned Wood, 40 silver. So it's a repeatable bounty board. Fine by me.
+- Sold 4 pelts (12 silver). SELL PELTS only sold one at a time; had to type it 4 times.
+- Toke: "Three. I heard them go quiet, one after another." Gave me the yew bow; quiver "never seems to run dry, which you have decided not to question." LOL, I love that the game is self-aware about infinite arrows. Wolf Winter done. (Asking him about "The bow" afterward still says "Three wolves, and she's yours." Stale line.)
+- 51 silver. Haven't tried the bow on anything yet.
