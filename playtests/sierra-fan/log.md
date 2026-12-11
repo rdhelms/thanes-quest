@@ -1055,3 +1055,34 @@ times, still day). `wait for night` → "A bold idea. The saga will not be recor
 camp` → the fire-is-a-lamp line. `sleep` → find a bed. The only way I know to make the clock move
 is to walk between screens. A game that tells you to wait for night should have a WAIT UNTIL NIGHT
 (Sierra had it; so did every Infocom game with a clock).
+
+## The sun's name
+
+Walking back and forth between two quiet screens for several minutes never brought night. So I
+went anyway. At the Broken Marker this time I stepped clear of the pine FIRST and let the three
+dead come to me in the open, then ISKA, then long guards. Riposte does the work: a long guard, a
+parry, one swing that lands double. Cleared it without a draught. Perk: Long Reach. I'd learned the
+fight, finally — it took about a dozen of them.
+
+South of it: "The Last Garth", a farmstead with smoke, and the red-hooded chief, a swordsman and
+the green archer in its yard. I came in from the north and was, of course, hidden behind the house
+itself. "The light is going. Night is falling." (So the clock is real, just slow; it turned while I
+was taking hits.) I didn't fight. I ran east with three of them on me, picked up level 9 on the
+way, and came out at:
+
+**The Giant's Table** (shots/giants-table.png): a dolmen on a rise, a green rune glowing under the
+capstone, the moon up. The chief had followed me right onto the screen. I typed `read rune` with
+him at my back: "You lie on your back on the frozen ground and put your palm flat against it, and
+it is warm. In all that country it is the only warm stone there is. The word is SOL, and it tastes
+like summer, which you do not remember ever having had."
+
+Then `7` (Breathe on the coal) — a button, because I'd learned my lesson about typing in a fight.
+
+"The hall is warm and smells of smoke and broth. Marta does not look up from her mending. 'Wipe
+your feet,' she says. Tova is sitting by the hearth with a lump of purple wool, which Marta is
+teaching her to knit, badly. It is Marta's own muffler, unravelled." (shots/muffler.png)
+
+The purple muffler. "The only colour in the room" on the first night. I didn't need anybody to tell
+me what that means. "Wipe your feet" is the warmest thing she's ever said to me.
+
+That's the first time the game has felt like coming HOME, and it's because of a scrap of wool.
