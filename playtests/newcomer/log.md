@@ -337,3 +337,19 @@ Slept, saved, walked south at night: Crow-Kept dead things (two parries, two rip
 Hungry Fell: the bear is right where I come in, same as always, and there's ALSO an icy blue person-shaped thing next to it with its own "!". Two at once. I got Parried/Riposte on the bear, "Blade is now 15", but then both of them had "!" and I couldn't guard both. Drank a draught mid-fight (the "Drink a draught" button never works for me when I tap it — I always have to go through Bag). "You are badly hurt. Tip: DRINK DRAUGHT, if you carry one." — a typing tip, while I'm in a fight on a phone. Ran north, made it to Runa's at a fifth of my health.
 
 Drank two more. Health 70/70, level 4. Two draughts left. I'll try the other way round: east, then south through the Wolf's-Head bandits, who I think I can handle now.
+
+## 08:05 — Wolf's-Head, no way through
+
+East to the Watcher, south to Wolf's-Head Rest: now there are three of them (an icy blue one, a red one, a green one), two with "!" at once. I tried to run straight through south — I got stuck against the bottom of the picture by their fire, like there's no way out that side. They followed me back north to the Watcher. Fled west to Runa's at a quarter health.
+
+Runa (lovely): "She swallowed it? All of it? Then she'll do. She'll be loud for a month." "And Marta stopped. I'd not have bet on that." She thinks. "No. For a child, I would." Bought a red draught from her ("Do not ask what is in it").
+
+So: straight south is two monsters (bear + ice thing), south-east is three bandits and maybe no exit. I can do one-on-one fights now. I can't do two-at-once.
+
+## Retelling
+
+(Second coffee with the friend:) "OK, I went back. The bit after the first story is different — now it's sort of an open map and you go wherever. It's really pretty and every person you meet has one little sad or funny line that makes them real. There's a grumpy smith who paid me for saving his daughter by saying 'For the sword. If you didn't, buy it.' There's a little girl who named me Biscuit. I got a farmer's seed grain back from bandits and he gave me a cheese.
+
+But the main story wants me to go far south to a stone table at night, and everything between me and it is a bear or a gang. I died four times. On a phone the fights are honestly half guessing — the picture's a little strip and people walk off the edges and shoot you from there, and for ages I didn't know my guy doesn't turn to face what he's hitting. Once I worked that out, and bought a sword and armour, it got much better. I still can't get past the bear though.
+
+Would I keep going? ... Probably once more. I want to know who's saying the cold word up north. If I can't get past this bit next time, I'll stop and ask you how it ends."
