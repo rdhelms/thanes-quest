@@ -51,7 +51,7 @@ const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const MAX_INPUT = 37;
 /** Lines of text a box can hold before it must continue on another. */
 const BOX_LINES = 13;
-const TICK_MS = 50;
+export const TICK_MS = 50;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
 
@@ -68,7 +68,19 @@ export class Shell {
   modals: Modal[] = [];
   /** Sounds to play, drained by the browser layer. */
   sounds: string[] = [];
-  settings = { sound: true, music: true, tapToWalk: false };
+  /**
+   * Moments in play worth counting (a game begun, a room reached, a score, a death), drained by the
+   * browser layer, which sends them on if the player allows it. `d` is what it was about: an id.
+   */
+  beats: { e: 'start' | 'continue' | 'restore' | 'room' | 'score' | 'died' | 'won'; d?: string }[] = [];
+  /** How the player has been doing things since the page was opened, for the same purpose. */
+  tally = { typed: 0, unparsed: 0, offered: 0, pointed: 0 };
+  /** Ticks of the world run since the page was opened. */
+  played = 0;
+  /** How many of the game's scores had been earned when last looked: the rest are new. */
+  private scoredSeen = 0;
+  /** `stats`: whether anonymous play statistics and crash reports may be sent. */
+  settings = { sound: true, music: true, tapToWalk: false, stats: true };
   /** Interface clock (cursor blink, flames). Not part of the simulation. */
   uiTick = 0;
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
@@ -95,6 +107,8 @@ export class Shell {
 
   constructor(private content: Content, private store: Store, private dev = false, private behaviours: Record<string, Behaviour> = {}) {
     this.sim = this.fresh();
+    // The room behind the title screen is no room reached: nobody has chosen to play yet.
+    this.beats = [];
     try {
       Object.assign(this.settings, JSON.parse(store.get('thanes-quest:settings') ?? '{}'));
     } catch {
@@ -123,6 +137,7 @@ export class Shell {
     this.talkingTo = null;
     this.after = [];
     this.sim = sim;
+    this.scoredSeen = sim.state.scored.length;
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -136,7 +151,7 @@ export class Shell {
     const items = auto ? ['Begin a new saga', `Continue: ${auto.label}`] : ['Begin a new saga'];
     this.modals.unshift({
       k: 'list', title: this.content.tagline, items, sel: auto ? 1 : 0, cancel: false, banner: this.content.title.toUpperCase(), front: true,
-      pick: (i) => void (i === 1 && this.restore('auto')),
+      pick: (i) => void (i === 1 ? this.restore('auto') && this.beats.push({ e: 'continue' }) : this.beats.push({ e: 'start' })),
     });
   }
 
@@ -217,6 +232,7 @@ export class Shell {
     const intents = this.queue;
     this.queue = [];
     const first = this.sim.state.tick === 0;
+    this.played++;
     this.sim.step(intents);
     this.absorb();
     if (first && this.startHint) {
@@ -329,6 +345,7 @@ export class Shell {
   point(x: number, y: number): void {
     if (this.modal) return;
     const at = this.under(x, y);
+    this.tally.pointed++;
     if (!at) return this.walkTo(x, y);
     if (at.k === 'fight') {
       // The arc of a swing, as the fight reckons it. With a bow, anything ahead and level is in range.
@@ -480,6 +497,7 @@ export class Shell {
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
       else if (e.t === 'sound') this.settings.sound && this.sounds.push(e.id);
       else if (e.t === 'room') {
+        this.beats.push({ e: 'room', d: e.id });
         this.talkingTo = null;
         this.bound = this.errand = null;
         // Not at the very start: a new game must not overwrite, or pose as, a game in progress.
@@ -499,6 +517,7 @@ export class Shell {
         }
       }
       else if (e.t === 'died') {
+        this.beats.push({ e: 'died', d: this.sim.state.room });
         this.talkingTo = null;
         this.bound = this.errand = null;
         this.after = [];
@@ -507,8 +526,13 @@ export class Shell {
           k: 'list', title: this.sim.text('deathPrompt'), items: ['Restore a saved game', 'Start again'], sel: 0, cancel: false,
           pick: (i) => (i === 0 ? this.restoreMenu(true) : this.restart()),
         });
-      } else if (e.t === 'won') this.message(e.text);
+      } else if (e.t === 'won') {
+        this.beats.push({ e: 'won' });
+        this.message(e.text);
+      }
     }
+    const scored = this.sim.state.scored;
+    for (; this.scoredSeen < scored.length; this.scoredSeen++) this.beats.push({ e: 'score', d: scored[this.scoredSeen] });
     // With nothing pressing: whatever news was kept back, and any level earned meanwhile. Neither
     // is worth being bitten for, and a level chosen by a key meant for a wolf is not chosen at all.
     const calm = !this.pressed();
@@ -581,7 +605,7 @@ export class Shell {
     // and quietly turn every number after it into typing. Further along a line it is only a digit.
     else if (this.digits && !this.input && key.length === 1 && key >= '0' && key <= '9') {
       const offer = this.suggest()[(Number(key) + 9) % 10];
-      if (offer) this.submit(offer.line);
+      if (offer) this.submit(offer.line, 'offered');
     }
     else if (key.length === 1 && this.input.length < MAX_INPUT) this.input += key;
     else return false;
@@ -606,12 +630,17 @@ export class Shell {
     this.modals.unshift({ k: 'msg', text: this.sim.text('paused'), any: true });
   }
 
-  /** A typed line. A few commands belong to the player's side and never reach the simulation. */
-  submit(line: string): void {
+  /**
+   * A typed line, or one of the offers chosen (`how`). A few commands belong to the player's side
+   * and never reach the simulation.
+   */
+  submit(line: string, how: 'typed' | 'offered' = 'typed'): void {
     this.input = '';
     if (!line.trim()) return;
     this.last = line;
     const r = this.sim.parser.parse(line);
+    this.tally[how]++;
+    if (how === 'typed' && !r.ok) this.tally.unparsed++;
     const verb = r.ok ? r.verb : '';
     if (verb === 'save') this.saveMenu();
     else if (verb === 'restore') this.restoreMenu(false);
@@ -874,7 +903,7 @@ export class Shell {
 
   private settingsMenu(sel = 0): void {
     const s = this.settings;
-    const flip = (k: 'music' | 'sound' | 'tapToWalk') => (i: number): void => {
+    const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats') => (i: number): void => {
       s[k] = !s[k];
       this.tapDir = [0, 0];
       this.store.set('thanes-quest:settings', JSON.stringify(s));
@@ -895,6 +924,7 @@ export class Shell {
           this.settingsMenu(i);
         },
       ],
+      [`Anonymous play statistics: ${s.stats ? 'on' : 'off'}`, flip('stats')],
       // Back to the menu these were opened from: closing them is enough.
       ['Back', () => {}],
     ];
@@ -955,7 +985,7 @@ export class Shell {
       if (i >= ids.length || !this.restore(ids[i])) {
         if (i < ids.length) this.message(this.sim.text('emptySlot'));
         back();
-      }
+      } else this.beats.push({ e: 'restore' });
     }, !afterDeath);
   }
 
@@ -965,6 +995,7 @@ export class Shell {
 
   restart(): void {
     this.fresh();
+    this.beats.push({ e: 'start', d: 'again' });
   }
 }
 

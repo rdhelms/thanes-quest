@@ -125,7 +125,7 @@ function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
           b.append(k);
         }
         b.append(s.label);
-        b.addEventListener('click', () => shell.submit(s.line));
+        b.addEventListener('click', () => shell.submit(s.line, 'offered'));
         return b;
       }),
     );

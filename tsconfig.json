@@ -10,5 +10,5 @@
     "isolatedModules": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "art-test", "tests"]
+  "include": ["src", "art-test", "tests", "worker"]
 }

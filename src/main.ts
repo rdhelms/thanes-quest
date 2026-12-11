@@ -7,6 +7,7 @@ import { behaviours } from './game/behaviours';
 import { content } from './game/content';
 import { Music, measure } from './music';
 import { playSound, unlockSound } from './sound';
+import { startStats } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -156,4 +157,6 @@ function frame(now: number): void {
 requestAnimationFrame(frame);
 
 if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure } });
+// Anonymous play statistics and crash reports: only from the hosted game, never from a copy run locally.
+else if (!/^(localhost|127\.|\[::1\]$)/.test(location.hostname)) startStats(shell, touch);
 

@@ -1,5 +1,6 @@
 {
-  // Static hosting for the built game. Deploy with: npm run deploy
+  // The built game, with a small Worker in front that takes in anonymous play events (worker/).
+  // Deploy with: npm run deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thanes-quest",
   "compatibility_date": "2026-11-01",
@@ -7,5 +8,9 @@
   // The workers.dev address stays on beside it (saves are tied to the address they were made at).
   "routes": [{ "pattern": "thanes-quest.daventry.io", "custom_domain": true }],
   "workers_dev": true,
-  "assets": { "directory": "./dist" }
+  "main": "worker/index.ts",
+  // Files are served first; the Worker only runs for /e and for addresses that are not there.
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  // Play events, read with Analytics Engine's SQL API: SELECT ... FROM thanes_quest_play
+  "analytics_engine_datasets": [{ "binding": "PLAY", "dataset": "thanes_quest_play" }]
 }

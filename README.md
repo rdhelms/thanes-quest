@@ -53,8 +53,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   read, use, ready, wear, take off, drop, or put in a chest. The bag also lists what lies on the
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, journal, character, deeds, save, restore, settings, how to
-  play, start again; the settings are music, sound effects, how walking works, and whether fights
-  are fair or gentle). Whatever the menu opens comes back to the menu when it is closed; Resume,
+  play, start again; the settings are music, sound effects, how walking works, whether fights
+  are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
@@ -172,7 +172,8 @@ manual slots. You can die. It is usually funny, and always your own fault.
 
 ## How it is built
 
-No runtime dependencies: TypeScript, a 320x200 indexed framebuffer drawn to a canvas, and WebAudio.
+TypeScript, a 320x200 indexed framebuffer drawn to a canvas, and WebAudio. The one runtime
+dependency is Sentry's browser SDK, for crash reports.
 
 ```
 src/main.ts          browser boot: canvas, keyboard, sound, frame loop
@@ -180,6 +181,7 @@ src/sound.ts         square-wave jingles
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
 src/music.ts         synthesiser and sequencer that plays the tunes
+src/stats.ts         anonymous play statistics and crash reports (see "Play statistics")
 src/engine/          the engine; nothing in here knows about this particular game
   sim.ts             the simulation: state, the tick, rooms, movement
   combat.ts magic.ts fighting, skills, spells, runewords
@@ -212,7 +214,30 @@ tools/               QA scripts: screenshots without a browser, and measurements
 public/              the web app manifest, home-screen icons and link-preview picture (card.png,
                      drawn by `npm run shot -- public/card.png card village --night`), copied as they are
 art-test/            the original three-style art comparison (reference only, not shipped)
+worker/              the Cloudflare Worker in front of the files, which takes in play statistics
 ```
+
+## Play statistics
+
+The hosted game sends a few anonymous facts about each visit, so that whoever works on it can see
+how far people get. Copies run on `localhost` send nothing. A player can turn it off in Settings,
+and a browser that sends Do Not Track or Global Privacy Control is never counted.
+
+- **Play events** go to `POST /e` on the game's own address (`worker/`), which writes them to the
+  Workers Analytics Engine dataset `thanes_quest_play`. A visit is a random id kept only in the
+  page's memory, so nothing is stored on the device for it. The events are: the page opened, a
+  game begun, continued or restored, each room reached and each score earned (once a visit),
+  deaths, a win, and a pulse every two minutes of play and when the page is put away. Each carries
+  the room, the score, minutes played, and how many lines were typed, typed and not understood,
+  chosen from the offers, and pointed at in the picture. Nothing typed is sent. Cloudflare adds
+  the country. Columns: `index1` visit; `blob1` event, `blob2` what it was about (a room or score
+  id), `blob3` room, `blob4` `keys` or `touch`, `blob5` country; `double1` score, `double2`
+  minutes, `double3` typed, `double4` not understood, `double5` offered, `double6` pointed. Read
+  them with the [SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/),
+  for example `SELECT blob2, count(DISTINCT index1) FROM thanes_quest_play WHERE blob1 = 'score'
+  GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
+- **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
+  without IP addresses or other personal data.
 
 Four rules shape the code, so that a larger, shared, growing world stays possible:
 
