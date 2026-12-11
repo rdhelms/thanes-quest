@@ -353,3 +353,37 @@ So: straight south is two monsters (bear + ice thing), south-east is three bandi
 But the main story wants me to go far south to a stone table at night, and everything between me and it is a bear or a gang. I died four times. On a phone the fights are honestly half guessing — the picture's a little strip and people walk off the edges and shoot you from there, and for ages I didn't know my guy doesn't turn to face what he's hitting. Once I worked that out, and bought a sword and armour, it got much better. I still can't get past the bear though.
 
 Would I keep going? ... Probably once more. I want to know who's saying the cold word up north. If I can't get past this bit next time, I'll stop and ask you how it ends."
+
+---
+
+# Third sitting
+
+## 08:10 — asking for help again
+
+Hint book:
+- table, clue 2: "The wall can only be crossed at a pass, and every pass is held. Beat whatever holds one and it stays open. The rune only shows at night."
+- wall, clue 1: "You may not be ready for it yet. Nothing has to be done in a hurry."
+
+A wall? I've never seen a wall. I think the bear place must be one of these "passes" — but nothing in the game ever said "wall" or "pass" to me except Fenn's "beyond the first wall". OK: I'm not ready. That's actually a relief to hear; I thought I was just bad. So I'll go do the Elder's job (reavers at Ash Camp, north-west) and come back stronger.
+
+## 08:20 — stumbling home
+
+Tried to use the coal at Runa's. The tap missed (the button row shifts as buttons come and go) and instead my earlier taps walked me north and then WEST into a new place, "Thief's Dell", with two enemies who jumped me at a third of my health. Drank a draught, ran. The "Breathe on the coal" button was showing, so I used it — "The coal has gone grey ... wants time by a fire". So why is the button there? Walked home through the Crow-Kept Stones (empty by day, thank goodness) and slept.
+
+## 08:30 — the west ridge, VETH
+
+Went north from the village and used Look around at every crossing (it names the directions — "The ridge lies north-west, the barrow north-east..."). That's how I navigate now; the map is too small to read.
+
+"The West Ridge": a big standing stone, and a wolf (dead in two parries). The stone: "Twice your height and older than the village by more years than the village has had winters ... The wind seems to go around it." Read rune: "VETH. Open. Away. Make room."
+
+Idea!! The barrow has "a great stone across its door". Open. Away. I'm going to try it. This is the kind of moment I like: I worked out a use for it myself (I hope).
+
+VETH at the barrow door: "The great stone rocks a finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." Didn't work — but the game KNEW I'd try it and had an answer ready. That felt respectful. (Also: level 5.)
+
+## 08:45 — Ash Camp is empty?
+
+Map: Ash Camp's flag was one north of the West Ridge. I held the pad up and walked straight THROUGH Ash Camp ("Ash Camp. This is the place you were sent to.") into "The Drowned Wood" — all dead grey trees, two icy dead things. Parry, riposte, parry, riposte — I'm actually good at this now. Both down; a chest with 12 silver and a red draught. Felt great.
+
+Back to Ash Camp: "A camp with nobody in it. The fire is burning down, the tents hang open..." No reavers. Journal still says the task is open. Coal home, asked Marta: "Ash Camp ... It will not see to itself." So... where are they? Did I scare them off? Are they somewhere off the edge of my phone screen again? Nothing tells me. This is the "feel stupid" kind of stuck. No hint in the book for it either.
+
+Hint book, wall clue 2: "Ask the Elder about work: it pays, and it makes you tougher. Odd sells mail and better blades..." — fine, that's what I'm doing, but the work seems to be broken or hidden.
