@@ -395,3 +395,17 @@ Correction: after my first fix I said headings would carry the real clock, and t
 ## 06:18 (real) — Ash Camp again
 
 Went back to Ash Camp by day after sleeping. Wolf at the West Ridge (Blade 18). The camp is still empty, still "a camp with nobody in it". Walked to both tents. Nobody. Whatever this task wants, I can't find it. I'm letting it go. As a newcomer I'd just assume it's broken, or that it's my fault.
+
+## 06:40 (real) — bear, fourth try, and the rime-walker
+
+Spent all my silver on five more red draughts (7 total), slept, saved at Runa's, went in. Crow-Kept dead things on the way: easy now.
+
+The Hungry Fell, again: bear + the icy thing. This time I used ISKA: "ISKA!" and the bear went blue and its little health bar started going down as I hit it. That felt clever — using the magic word in a fight on my own. Parry, riposte, drink, parry, riposte. Then "You are winded: your blows are weak until you catch your breath" — I didn't know there was such a thing (the green bar, I suppose). Retreated to Runa's, levelled up to 6 (chose Stamina, because of the winded thing), drank two, went back in. The bear had healed to full. Did it all again, got the bear frozen again — and the icy thing killed me from behind: "The rime-walker lays a hand on you, almost gently. The frost goes in at the shoulder and reaches your heart before you can be surprised." Fifth death.
+
+Hint book, last clues:
+- wall 3: "There are two passes on each side. Try another, or come back with mail, a better sword and five or six red draughts."
+- table 3: "Get stronger first ... Cross the wall at a pass, go to the stones, wait for dark, and read the rune."
+
+I have mail and six draughts. I don't have "a better sword" (Odd's steel one is 60 silver; I have 20). The other pass on this side was the Hungry Shoulder — also a bear.
+
+I'll give it one more go from my save, drinking earlier, killing the icy one first.
