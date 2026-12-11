@@ -59,3 +59,77 @@ THEORY: the girl is dead, or nearly, and Marta is doing something — a spell? �
 A "Light fire" button showed up; tapped it: I have nothing to light with, Halla has a flint round her neck. Noted, didn't chase it.
 
 Honestly: I'm hooked. The writing is lovely and short enough. I want to know about the girl.
+
+## 05:55 — menu, journal, map, help
+
+Opened the Bag: "Nothing but your wits, such as they are." Ha.
+
+Menu has Journal, Map, Character, Deeds, Save game... Journal is useful: it says Runa is five ridges south, past the watchtower, "marked on the map". Map is a tiny dark square in the corner of the picture. I could tap the flag and it says "Where you have been sent (5 south)". Readable but very small on my phone. Closing the map dumps me back into the menu, not the game, which is a bit confusing.
+
+Read "How to play", six pages. Almost all of it is about keys I don't have — Arrow keys, Ctrl, Shift, Tab, Esc, F1, F2... and typing words. The ONE page for me is the last one: "On a touch screen: the pad walks, Hit and Guard fight..." — it should be first. Page two says "numbered buttons by the picture" — I don't see numbers anywhere. The typing page made me feel like I'm missing half the game, but I'm not going to type on my phone.
+
+Didn't save. Nobody told me to and I don't think about it.
+
+## 06:05 — leaving, the watchtower, a fight I don't understand
+
+Picked up the hatchet stuck in the snow ("It is yours now, in the way things become yours" — ha). Took wood. Went back to Halla: she gave me her flint and steel off her neck, and a horn with three coals, "They'll be dead before the bridge." And they were — the game told me on the path. Small, sad, nice. So past the valley fire works again. The cold is just the valley. (Marta?)
+
+The inn menu: I tapped "Farewell" and the menu didn't close because Farewell was scrolled off the bottom of the list; then I tapped the picture to walk to the door and instead bought — tried to buy — a torch, because the menu was also drawn over the picture. Had to find the little ✕. Felt clumsy.
+
+Walking south from the ford took me to "The Old Watchtower". A message: "You are off the edge of every map but your own. MAP shows it." and "A gold ! means a blow is coming. Guard (Shift) as it shows..." — Shift? I'm on a phone. I guessed they meant the Guard button.
+
+There's a campfire with a person in green by it. I tapped them to talk. Instead a "!" came up over them — they were attacking me! I hit Guard: "Parried!" They went off to the right edge, then vanished. My red health bar is a bit shorter. I never found out who that was or why. No name, no words. It was kind of scary and kind of confusing. Was that the camper? Was it a wolf? I couldn't tell — the figure is tiny. 
+
+## 06:15 — a magic word, and then I died
+
+Tapped the tall stone. Lovely description: a hollow worn in the turf "about the size of two children sitting". Got a "Read rune" button. "You do not learn the word so much as find it already in your mouth. It is ISKA." Then a button "ISKA" appeared. Tapped it: the falling snow stops in the air, "fixed as nails", the campfire LIES DOWN FLAT, and heat goes out of my fingers. Then it wears off and I can't say it again for a while.
+
+OH. That's what happened to the village. Somebody is saying this word, and holding it. The fires lie down. The girl doesn't move. "She is not worse." Marta's lips moving. I'm now pretty sure: Marta is holding Tova with this word, so she won't die, and it's freezing the whole valley. I felt clever. Good moment. (It also said "Tip: type ISKA to speak the word" but there was a button, so fine.)
+
+Meanwhile somebody kept attacking me. I'd see a little "!" over a green figure at the edge of the picture; I'd press Guard; sometimes "Parried!", sometimes "(you were hurt)". I couldn't hit them — they kept going off the right side of the picture where I can't follow or even see. I checked Character: health 20/40. I tried to walk away south and "An arrow finds the one gap in your attention. It was not a small gap." I died. Nice line, but I'm annoyed: I never saw who it was, never got to fight properly, and I didn't know I was in a place where someone shoots you. The person at the campfire — I thought it was a person to talk to.
+
+Kept shot: shots/died-at-watchtower.png
+
+"Your saga ends here. For now." I never saved (didn't know I should). I tapped "Restore a saved game" hoping — and there are automatic ones: "Last room: The Old Watchtower" and "Last safe place: The River Ford". Huge relief. If those hadn't been there I would probably have closed the tab right here.
+
+## 06:30 — restored, saved, Runa
+
+Restored at the watchtower with full health. Lost the magic word (it was after that save point) — mildly annoying.
+
+Now I saved myself (Menu > Save game > Slot 1: "Your progress is carved in memory"). Also went into Settings because the help said they can make fights gentler — set "Fights: gentle". Nobody would have told me that otherwise; I only knew because I read all six help pages.
+
+Still getting hurt by somebody I cannot see at the tower. I just ran down the path at the bottom of the picture — and I was immediately at "The Lee Steading. This is the place you were sent to." Wait, the journal said FIVE ridges south? It was one step from the tower. Not complaining, but I'd braced for a long walk.
+
+Runa is great. She laughs at being sent for by Marta. Asks me if the girl is breathing — and "you cannot remember having seen her breathe." Chills. She fills the bottle: "If the girl can swallow it, it'll mend her." "If," you say. "If," says Runa.
+
+And then she told me about the stone by the watchtower: an old man, Fenn, taught her and Marta their letters there, "two children sitting" — the hollow in the turf! Runa traced the rune and it tasted of nothing; Marta traced it and went white and that night the milk froze in her mother's pail. She says: put your hand on it on the way back, "and then go and look at that hall again".
+
+So I was right. I'm so pleased. Marta learned ISKA as a girl. She's holding Tova. That's why "She is not worse". I love that two separate people's little details (the hollow in the turf, the milk) fit together. This is the best part so far.
+
+Also: "the walking dead" in the dead wood, who only see what's warm. Spooky. Not my business yet.
+
+## 06:45 — trying to go home, lost in fights
+
+Wanted to go back north to the tower stone and the hall. Got shot again at the tower by someone I can't see. Here's what I've worked out, I think: the picture on my phone is cut off at the sides. People (and me!) walk out of the picture to the right or left and I just can't see them. Several times I couldn't find MY OWN man anywhere on screen. The archer stands at the right edge where I can't see him and shoots me. That's not fun, that's just confusing.
+
+Also whenever I tapped near the top or bottom of the picture I went into a new place, sometimes not the one I wanted. I bounced Tower → Steading → Tower → "The Crow-Kept Stones", which is somewhere I didn't mean to go. I am now not sure where north is.
+
+At the Crow-Kept Stones a grey figure with a "!" was right beside me. This one I could see, so: Guard when "!", then Hit, Hit. It took a while. "Parried!" a few times, "Blade is now 6." Then it fell over. "It was carrying a red draught." 3 silver! First thing I've killed. Felt OK, honestly a little proud. (shots/first-kill.png) I don't know what it was — a bandit? a dead man? Nobody told me.
+
+A "Drink a draught" button appeared. I tapped it and nothing happened (health didn't change). Had to go Bag > red draught > Drink. "It tastes the way a hearth feels." Health back up.
+
+Mood: the fighting is the worst part. With the story I feel smart; with the fighting I feel clumsy and like the game is cheating.
+
+## 06:58 — back at the hall
+
+On the way home a lovely bit: wolves followed me at a distance and then stopped at the lip of the valley and sat down and watched me go. "The valley is one thing nothing follows anybody into." I keep getting little chills.
+
+I did NOT go back to put my hand on the stone like Runa said. Honestly, it's where I keep getting shot, and I went home the quickest way I could.
+
+In the hall: "Her lips move. ... It is a word, and the same word, over and over. It is not a word you know." Ahh. If I'd still had ISKA (lost when I restored after dying), would it say it? I bet it would.
+
+Marta sees the bottle and won't reach for it, she won't take her hand off the girl. "Put it on the table." OK — how? There's no button for that. Bag > black bottle > Use: I hold it out, she says "On the table", and "you keep it by you". Tapped the table in the picture: my man walked to the hearth instead. No "put on table" anywhere. Stuck on that.
+
+Buttons offered "Lay the log on the hearth" and "Light fire", so I did those. The flame lies down. "It won't take," says Marta, "while I—" and does not finish. YES. Confirmed. Then I held the flint out to her: "You have the feeling that if you knew what they were saying, you would know what it was you were asking of her."
+
+So the game wants me to have the word. I need to go back to the stone at the tower. Where the archer is. Sigh. Saving first this time.
