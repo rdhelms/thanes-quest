@@ -237,7 +237,8 @@ and a browser that sends Do Not Track or Global Privacy Control is never counted
   for example `SELECT blob2, count(DISTINCT index1) FROM thanes_quest_play WHERE blob1 = 'score'
   GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
 - **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
-  without IP addresses or other personal data.
+  without IP addresses or other personal data. Source maps are published with the build
+  (`vite.config.ts`), so the reports show the game's own code.
 
 Four rules shape the code, so that a larger, shared, growing world stays possible:
 
