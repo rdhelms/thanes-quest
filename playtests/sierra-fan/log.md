@@ -794,3 +794,38 @@ my man was invisible again (overlapping the chief / the left pine). Ran; he foll
 mid-flight. Second death to him. He's well beyond me at level 6 with an iron sword, or I'm doing it
 wrong. Is THIS the camp with Gorm's grain? "Its owners" / three robbers / a chief — maybe. But it's
 south-EAST of the ford, not south-west.
+
+## 11:35 — beyond my depth
+
+East of the Watcher, "The Pedlar's Cairn": "a carrying-frame of bent ash leans against a cairn
+here, as if somebody had set it down to get their breath." `read words`: "ELDMARK TO THE COAST AND
+BACK, FORTY WINTERS. Under it, cut later and less carefully with a knife: TAKE IT, IF YOU HAVE
+FURTHER TO GO THAN I DO." `take frame`: "It is lighter than it looks, the way good work is... the
+frame settles across your back as if it remembered the shape of one... Somebody walked forty
+winters under this. You have some way to go yet." — A carrying-capacity upgrade, written as a
+whole life. This is what I mean about the writing. Every object has somebody behind it.
+
+(`search frame` and `read crossbar` printed nothing at all. Blank responses are worse than "I don't
+understand".)
+
+South: "The Hungry Shoulder", against the ice wall — two white bears and a glassy ice-wraith.
+"The cold has teeth out here, and whatever lives in it has grown to match." I ran north; they
+followed through the Pedlar's Cairn to "The Lamp Tree" (bare trees, a lantern hung on a branch) and
+caught me. I typed `breathe on coal` to escape home and died while I was still typing it — the
+screenshot shows ">breathe on c" under my corpse. The world doesn't pause while you type. In a game
+that wants typing to be the richer way to play, letting a long typed command get you killed
+mid-sentence is a real tension. (I can't judge exactly how fast a real typist would be versus the
+tool; my tool types character by character. But a human typing "breathe on the coal" while a bear
+is on them is going to have the same problem.) Maybe pause the world while the input line is
+non-empty during a fight, or make the number keys the panic route and say so.
+
+Restored "Last safe place" (kept the frame), saved, and then `breathe on coal` for real: "the snow,
+the cold and the long way back all fold up like a letter, and when you can see again you are
+standing on the Elder's hearthstone, with smoke and broth in your nose. The coal has gone grey."
+Lovely. (And "smoke and broth in your nose" makes me think the "Nothing in the village smells of
+anything" line at the start WAS deliberate — the fires were out — and it was only SMELL's generic
+answer that contradicted it.)
+
+So: the south needs more than I have. Three deaths in the last stretch (chief twice, bears once).
+I'm level 6 with an iron sword, no armour, no shield. I've got 12 silver; Odd's mail is 45. The
+classic answer is to go and earn it: the Elder's reaver job pays 25.
