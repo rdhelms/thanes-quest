@@ -40,6 +40,11 @@ TOUCH=1 VIEW=390x844 PROFILE=$TESTER node tools/browser.cjs serve "http://localh
 
 Set `TESTER` to your tester name in every command below (`export TESTER=...`).
 
+Background commands are stopped after two hours at most. When the development server or the
+browser has stopped (the play tool says no browser is being served, or the page will not load),
+start them again exactly as above, with the same `PROFILE`: your saves are kept on disk. Then
+continue from the title menu, as a person would after a browser crash, and say so in your log.
+
 ## Playing
 
 ```bash
