@@ -766,3 +766,31 @@ tells me what I need without doing my thinking.
 "Give back the books you have read": "A book in a pack is only a weight. A book on a shelf is a
 book." Bought Mend (15): "The only spell worth knowing, in the end." `read tome`: "It is less a
 spell than a kindness with rules." Every line in this game is doing work.
+
+## 11:15 — south, and the chief
+
+Walking south toward the Giant's Table (map shows a flag ~10 screens south). Respawned robber +
+walking dead at the Crow-Kept Stones; this time I tried ISKA first like the hint said — it held
+them (they stopped walking) and I cut them down. Riposte perk, level 6 (took Mana this time).
+
+East of Runa's: "The Watcher". `look`: "A figure stands alone on the snow here, facing the valley.
+It does not move." — I'd walked right past it, so I went back. It's a snowman: "built with care and
+built to last: packed hard, glazed with water, and mended more than once. He wears a strip of grey
+blanket at his neck, and he is facing the valley. Nobody builds a thing like this for fun, this far
+out." `talk to snowman` → "You say good day to him. It seems the least you can do. He goes on
+watching the valley." Lovely little mystery; who keeps mending him? `take blanket` → nothing.
+The waymark cairn: an arrow north-west and "a small kettle, or possibly a helmet" — the inn's sign.
+Nice.
+
+The Watcher by day had a deer, two hooded robbers, and me — hidden behind the left-hand pine
+again — and a fight I couldn't follow. The red-hooded one is a CHIEF. I died:
+"The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well."
+(shots/death-chief.png) Ha! Good death line. Restored ("Last safe place" — glad that exists).
+
+South of the Watcher, "Wolf's-Head Rest": the chief's camp, tents, fire pit, gnawed bones, and to
+the south "a wall of grey rock, sheer and glazed with ice, higher than the tallest pine". The first
+wall. Chief and archer again. ISKA did not seem to slow the chief; my sword barely marked his bar;
+my man was invisible again (overlapping the chief / the left pine). Ran; he followed and killed me
+mid-flight. Second death to him. He's well beyond me at level 6 with an iron sword, or I'm doing it
+wrong. Is THIS the camp with Gorm's grain? "Its owners" / three robbers / a chief — maybe. But it's
+south-EAST of the ford, not south-west.
