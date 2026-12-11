@@ -4,11 +4,13 @@ Persona: thirties, rarely plays games (a few phone puzzle games). Friend sent a 
 
 ## 05:21 — first look
 
+(Note: I first wrote guessed times on the headings below; they were wrong, so I removed them. Real clock: started 05:21, first chapter finished by 05:41 by the machine clock — the tool runs fast, so this is far less than a person's play time; a person would have taken maybe 1.5–2.5 hours to here. From now on headings carry the real `date` time.)
+
 Opened the link. Little pixel picture at the top: a snowy lake, a guy in green standing by a cabin door, a signpost. Big gold letters THANE'S QUEST. Under it it says "A typing adventure in the north". Hmm. Typing? On my phone? My heart sinks a tiny bit — I don't want to type. But there's a big button "Begin a new saga" and a joystick thing and buttons (Menu, Bag, Hit, Guard, OK), so maybe I don't have to. Half the screen below the picture is just black and empty. The picture is small, kind of a strip.
 
 "Saga" — fine, I'll tap it.
 
-## 05:25 — the ford, the path
+## the ford, the path
 
 Tapped Begin. A box with nice writing: smoke from one roof, eleven roofs, I came north "with nothing". Pretty, sad-ish. I like "air too cold to bend it". Tapped the box to go on.
 
@@ -18,7 +20,7 @@ Look around: river, plank bridge north, a signpost. I tapped the signpost in the
 
 Walked north, the screen changed to "The Low Path" and Score went to 1. I got a point for walking? OK.
 
-## 05:32 — Hollowmere
+## Hollowmere
 
 Holding the pad up walks him, slowly — I had to hold a good while. When a text box is up, the pad does nothing; I have to tap the box first. Took me one go to figure out. Also: tapping just under the box doesn't close it, you have to tap on it.
 
@@ -34,7 +36,7 @@ Theory: the fires going out and the girl getting sick are the same thing. Someth
 
 Small annoyance: every speech shows up twice — tiny writing in a box over the picture, and big writing in the panel below. The box covers the picture, which is the nice part. The big one is the one I actually read.
 
-## 05:40 — the inn
+## the inn
 
 Odd the smith is the man on the step. He's Tova's dad. Ask about "His girl": "Seven. She was going to say something. She had her mouth open for it." Oof. He also wants to sell me a sword for 25 silver. I have 0 silver. Odd that a grieving dad does sales, but OK, it's a game.
 
@@ -46,7 +48,7 @@ Getting out of the inn: I walked down to the bottom of the room and got stuck. T
 
 Also, I'm not sure which little person is me. On the bridge I thought I was the guy in green. Now I seem to be the guy in red. ???
 
-## 05:48 — the Elder's hall
+## the Elder's hall
 
 Walked into the hall, sat on the bench by the door. "Not there," says the woman. She doesn't say why and "if you asked her, she could not tell you." Then Look around: there's a cup on the table set at the end nearest the door. Marta says the last Elder kept it filled, and the one before her, and nobody knows who for. That's the spot I sat in. Creepy-sad. Somebody's place is being kept.
 
@@ -60,7 +62,7 @@ A "Light fire" button showed up; tapped it: I have nothing to light with, Halla 
 
 Honestly: I'm hooked. The writing is lovely and short enough. I want to know about the girl.
 
-## 05:55 — menu, journal, map, help
+## menu, journal, map, help
 
 Opened the Bag: "Nothing but your wits, such as they are." Ha.
 
@@ -70,7 +72,7 @@ Read "How to play", six pages. Almost all of it is about keys I don't have — A
 
 Didn't save. Nobody told me to and I don't think about it.
 
-## 06:05 — leaving, the watchtower, a fight I don't understand
+## leaving, the watchtower, a fight I don't understand
 
 Picked up the hatchet stuck in the snow ("It is yours now, in the way things become yours" — ha). Took wood. Went back to Halla: she gave me her flint and steel off her neck, and a horn with three coals, "They'll be dead before the bridge." And they were — the game told me on the path. Small, sad, nice. So past the valley fire works again. The cold is just the valley. (Marta?)
 
@@ -80,7 +82,7 @@ Walking south from the ford took me to "The Old Watchtower". A message: "You are
 
 There's a campfire with a person in green by it. I tapped them to talk. Instead a "!" came up over them — they were attacking me! I hit Guard: "Parried!" They went off to the right edge, then vanished. My red health bar is a bit shorter. I never found out who that was or why. No name, no words. It was kind of scary and kind of confusing. Was that the camper? Was it a wolf? I couldn't tell — the figure is tiny. 
 
-## 06:15 — a magic word, and then I died
+## a magic word, and then I died
 
 Tapped the tall stone. Lovely description: a hollow worn in the turf "about the size of two children sitting". Got a "Read rune" button. "You do not learn the word so much as find it already in your mouth. It is ISKA." Then a button "ISKA" appeared. Tapped it: the falling snow stops in the air, "fixed as nails", the campfire LIES DOWN FLAT, and heat goes out of my fingers. Then it wears off and I can't say it again for a while.
 
@@ -92,7 +94,7 @@ Kept shot: shots/died-at-watchtower.png
 
 "Your saga ends here. For now." I never saved (didn't know I should). I tapped "Restore a saved game" hoping — and there are automatic ones: "Last room: The Old Watchtower" and "Last safe place: The River Ford". Huge relief. If those hadn't been there I would probably have closed the tab right here.
 
-## 06:30 — restored, saved, Runa
+## restored, saved, Runa
 
 Restored at the watchtower with full health. Lost the magic word (it was after that save point) — mildly annoying.
 
@@ -108,7 +110,7 @@ So I was right. I'm so pleased. Marta learned ISKA as a girl. She's holding Tova
 
 Also: "the walking dead" in the dead wood, who only see what's warm. Spooky. Not my business yet.
 
-## 06:45 — trying to go home, lost in fights
+## trying to go home, lost in fights
 
 Wanted to go back north to the tower stone and the hall. Got shot again at the tower by someone I can't see. Here's what I've worked out, I think: the picture on my phone is cut off at the sides. People (and me!) walk out of the picture to the right or left and I just can't see them. Several times I couldn't find MY OWN man anywhere on screen. The archer stands at the right edge where I can't see him and shoots me. That's not fun, that's just confusing.
 
@@ -120,7 +122,7 @@ A "Drink a draught" button appeared. I tapped it and nothing happened (health di
 
 Mood: the fighting is the worst part. With the story I feel smart; with the fighting I feel clumsy and like the game is cheating.
 
-## 06:58 — back at the hall
+## back at the hall
 
 On the way home a lovely bit: wolves followed me at a distance and then stopped at the lip of the valley and sat down and watched me go. "The valley is one thing nothing follows anybody into." I keep getting little chills.
 
@@ -134,7 +136,7 @@ Buttons offered "Lay the log on the hearth" and "Light fire", so I did those. Th
 
 So the game wants me to have the word. I need to go back to the stone at the tower. Where the archer is. Sigh. Saving first this time.
 
-## 07:15 — it roars
+## it roars
 
 Went back out for the word. Night had fallen ("Out past the valley, the dead walk further in the dark"). The road was ford → Crow-Kept Stones → Watchtower, which I hadn't understood before (the first time I must have walked straight through). Took a hit from the archer while reading the stone but got ISKA. On the way back a dead thing attacked; I tried tapping ISKA at it — "ISKA!" and it went a bit blue — but I still couldn't tell if I was hurting it, so I just ran north. Running works.
 
@@ -152,7 +154,7 @@ Did I see it coming? I saw that Marta was holding the girl with the word — the
 
 Annoyance at the very end: the "Task complete" box popped up on top first, and the actual lovely writing came after I tapped. Also the picture changed (everyone appeared, fire lit) before I'd read what happened, which spoiled it slightly.
 
-## 07:25 — after
+## after
 
 Everyone in the hall gets one little line. Tova asleep "with her mouth shut" (it was open the whole game! nice). Odd holding his daughter's foot "the way you would hold a tool you had thought was lost." Sigga giving me two loaves. Toke: "Don't give them a speech." Halla asleep on her feet with no fire left to feed. I tapped every one of them. This is the reward, more than the score.
 
@@ -162,7 +164,7 @@ Journal: "The Cold Hearth (done)". No new task. For a minute I thought: is that 
 
 Tried to leave: Marta, late at night, gives me a coal in a horn box: "A coal knows its own hearth. Breathe on that and it'll bring you back to this one, wherever you are." "As far as you know, nothing has ever been made to bring you back anywhere." (sniff.) And: the cup on the table, and a place in the barrow swept clean "with nobody in it" for forty years, kept for a Thane. Ooh. So whoever the cup is for — it's me? Or the Thane. There's a barrow. That's a hook.
 
-## 07:45 — a second task, Fenn
+## a second task, Fenn
 
 Slept by the fire. Morning: smoke from every roof, Tova names me herself "several times, none of them suitable" (ha). "And it is still the coldest winter anyone can remember. It is colder every day." Then Marta: one hearth doesn't mend that. "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right." New task: "Where the Wind Stops". Also, from "Work for a Thane", a second task: drive reavers out of a camp for 25 silver. I won't, unless I have to — fighting is the part I'm bad at.
 
@@ -183,3 +185,25 @@ Fenn's menu had more lines than fit on screen ("His fire", "Farewell") and when 
 The writing is gorgeous. Everybody's sad in a really specific way. The fighting is bad though — on the phone you can't see who's hitting you half the time, and I died once and nearly quit, but luckily it saves for you. And don't bother reading the help, it's all about keyboard keys."
 
 Would I keep playing? Yes, tonight. I want to know who's saying the word in the north.
+
+## 05:50 — going south, a bear
+
+The map is no help finding the Giant's Table on the phone: it only shows a small window around where I am, and the pad moves a little box one square per press. I gave up and walked.
+
+Day is coming ("The sky is paling in the east") — and Fenn said the word only shows at night. I'll be there in daylight. Hmm.
+
+Village → ford → Crow-Kept Stones (something attacked; I kept tapping south and eventually slipped through) → Watchtower → Runa's. Then south of Runa's: "The Hungry Fell". A big white bear with a "!" right on top of me. Guard. It still took half my health in one go. I tried ISKA and ran: "The bear does not hurry, because it does not have to. Afterwards it goes back to sleep." Dead again. (shots/bear.png) Funny line, but I'm cross. I didn't get any warning that this place had a bear, and I couldn't even get away.
+
+Restored to "Last safe place: The Lee Steading". Those automatic saves are the only reason I'm still playing. Going round the bear: east first.
+
+## 05:58 — round the bear, into bandits
+
+East of Runa's: "The Watcher". Open snow, and "a figure stands alone ... facing the valley. It does not move." It's a snowman, "built with care and built to last ... mended more than once. He wears a strip of grey blanket at his neck ... Nobody builds a thing like this for fun, this far out." Who builds it? I want to know. No way to ask anyone. Noted.
+
+South of that: "Wolf's-Head Rest", tents, two people, and immediately a "!". Ran back north; "It comes after you. Out here, a thing that has your scent does not give it up." They followed. Then I genuinely lost track of which figure was me — there was a red one, a green one, one with a bow. I just mashed Guard and Hit and ran left. Somewhere in there I must have killed one, because: "You have grown stronger: level 2. What will you raise?" I picked Health. I don't really know what I did to earn it.
+
+Back at Runa's, saved (Slot 1). Health 50/50.
+
+The Giant's Table is (by Runa's directions) one east, three south of her place. The bear is straight south. The bandits are south-east. Everything between me and the next bit of story wants to kill me, and I'm not good at the fighting. I have 3 silver; Runa's healing draught costs 7.
+
+As the persona: this is where I'd put the phone down for the night. Not angry-quitting — I want to know who is saying the word in the north, and about the snowman — but the last half-hour has been dying and running away and that's not why I'm here. I'd come back tomorrow, probably.
