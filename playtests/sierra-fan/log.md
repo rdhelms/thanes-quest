@@ -1,0 +1,169 @@
+# sierra-fan — play log
+
+Persona: late forties, grew up on typed-parser Sierra games. Laptop, 1280x800, keyboard first,
+types a lot, mostly ignores buttons.
+
+## 05:21 — first sitting
+
+Title screen (shots/title.png). "THANE'S QUEST — A typing adventure in the north." Score: 0 at the
+top left, silver, and H / M / S bars on the right. Oh, that's a Quest for Glory status line, and a
+score counter in the top bar like King's Quest. I'm grinning already. Snowy lake, a little dock, a
+blond fellow in green with his back to me, a signpost. Pixel art is nicely done, chunky in the
+right way. Only one menu option: "Begin a new saga". No restore on the title, fine, it's a new game.
+
+Intro box: "There is smoke from one roof." Then a short paragraph — came north on foot with
+nothing, a valley, a frozen tarn, eleven roofs, one thread of smoke. Good, spare prose. "Air too cold
+to bend it" — I like that. I'm a nobody walking into a village. Classic.
+
+First screen: dock/bridge over a black river, signpost. Hint line "Arrows walk. Click, press 1-9,
+or type." Buttons "Look around", "Map" at the bottom; I'll ignore them.
+
+- `look` — good room description.
+- `read sign` — "HOLLOWMERE, north. Below, in a different hand: 'Everywhere else: at your own
+  risk.'" Ha. Someone's a wag.
+- `look at me` / `look at myself` — "You see nothing of the kind here." First let-down. Every
+  parser I ever loved had something for LOOK AT ME. Minor, but it's the first thing I type in any
+  game.
+- `inventory` — "Nothing but your wits, such as they are." Load 0/35. Nice.
+- `look river`, `drink water` ("so cold your teeth ring") — good.
+- `swim` — "You wade in. The river takes the breath out of you, then the feet from under you, then
+  the rest. You are found in the spring, a long way downstream, looking surprised." DEAD. Laughed
+  out loud. That's exactly the right Sierra death, and on screen one. Corpse sprite lying on the
+  dock (shots/first-death-swim.png). "Your saga ends here. For now." Restore / Start again.
+  Score was 1 when I died — something I did earned a point (the sign? drinking?).
+- Tool note: my next typed command went into the death menu and picked "Restore" → "There is
+  nothing saved there." That's the tool racing ahead, not the game. Lesson: save early, save often.
+  Started again.
+
+## 05:35 — Hollowmere
+
+Saved to slot 1 straight away (`save` works, "Your progress is carved in memory."). Read the help
+(F1 / HELP): six pages. Liked: F3 brings back your last line — somebody here played AGI games.
+Enter on an empty line repeats the last command; I'll have to watch that, because I hit Enter to
+dismiss boxes out of habit.
+
+`skills`: Level 1, Health 40, Mana 20, Stamina 30; Blade, Block, Archery, Sorcery, Mending, Lore,
+each 5, with perks at 10-12. QfG-ish skill-by-use. Good.
+
+The Low Path: `follow tracks` — "all of them turn out to be yours." Ha. But `look at tracks` →
+"You see nothing of the kind here," and the room description is the one that MENTIONS the wolf
+tracks. If you describe it I want to be able to look at it. `make snowball` has an answer
+("look round for somebody to throw it at, and think better of it"). Delighted.
+
+Hollowmere: lovely screen. Log halls, smoke from one chimney, a well, a woodpile, an anvil, a man
+by the hall door, a woman by a board of dough. Score went to 2 on arriving.
+
+Room text: "Nothing in the village smells of anything." Then I type `smell`: "Woodsmoke and pine.
+Cold has a smell too, you are learning." Those two contradict each other. Or the room line is a
+clue and SMELL is a generic answer that doesn't know? Either way it jarred.
+
+Sigga (the dough woman) — "I make it every morning. In case." Eleven loaves, one per roof, frozen
+on the board. The fires all "lay down, like a dog that's been told to" on midwinter night, nine
+days ago. Odd the smith's girl Tova, seven, took the lung-cold the same night; Marta Coldhand, the
+Elder, sits with her up at the hall. "Don't ask her how the child is. Nobody does twice." Sigga
+baked the sick child her own little loaf and it's on the board with the rest. Oof. That's good
+writing; I felt that one.
+
+PARSER TROUBLE #1: when the talk menu is open, anything I type is ignored and Enter picks the
+highlighted row. I typed `ask sigga about bread`, `ask sigga about eldmark`, `ask sigga about
+halla` and got "The fires" three times. A typist will hit this constantly: you ask one thing, the
+menu pops up, you type the next question, and you get the wrong answer. Either let typed words
+pick the topic or close the menu when I start typing.
+
+`look at man` — got Sigga's description ("She is the only person out of doors in Hollowmere"),
+while a man is plainly standing by the hall. `talk to man` → Sigga. `look at the bald man` → "The
+saga has no use for the word 'bald'." So I could not reach him by typing at all; I had to click
+him. He's Odd the smith, Tova's father. "Seven." That is all he says for some time. "She was going
+to say something. She had her mouth open for it." Okay, game. That got me.
+Also: Sigga's look text says she's the only person out of doors, and the room text says a man is
+sitting on the step. One of them is wrong (he's standing, in the picture).
+
+Odd sells sword 25, shield 15, mail 45. I have 0 silver.
+
+`take hatchet` — "It is yours now, in the way things become yours." Readied it. Score 3.
+`hug odd` (once I'd escaped the menu) → "You think better of it, which is the wisest thing you
+have done all day." Generic, but funny enough.
+`take bucket` → "It is not yours, not loose, or not worth the trouble." Generic. The text made a
+point of the bucket frozen to the rope; I wanted a line about it.
+
+## 05:50 — The Kettle and Helm
+
+`go to the inn` (straight from the help page!) → "That is a thing, not a deed. What do you want to
+do with it?" Huh. The help literally says GO TO THE INN. `enter inn` worked. Annoying, first time
+the parser failed on its own example.
+
+The inn (shots/inn.png) is gorgeous: a stone hearth with a tiny flat fire, cloaks on pegs, shelves
+of jars, barrels, a curtained bed, a white pelt on the floor. Score 4.
+`look`: "The fire is small and low, and it lies flat, as if a wind were pressing on it, though
+there is no wind." The whole village is in here — though the picture shows five people standing
+about, not a crowd in blankets. `look at rug` / `look at fish` / `look at bearskin` → no word for
+the white pelt on the floor. `look at people` printed nothing at all.
+
+Halla (innkeeper): "Don't stand in its light. It doesn't like being watched." Puts a bowl in my
+hands. Nine days feeding it a stick at a time, hasn't slept. Then the door opens and Marta
+Coldhand comes in — purple muffler, "the only colour in the room" — looks only at me and says:
+"Who would miss you?" I have no answer. "Good," she says. "Come up to the hall."
+
+Chills. That is a great hook. She's picking me because I'm expendable. I'm already suspicious and
+I'm already in.
+
+Tasks now: **The Cold Hearth** (Marta), **A Stolen Spring** (Gorm's seed grain, robbers camped
+south-west past the ford, 25 silver), **Wolf Winter** (Toke the hunter: kill three wolves, two in
+the pinewood west of the square, one on the ridge; I get his bow).
+
+Theory #1: the fires went out only in the valley. Gorm: "They can keep a fire, out there," and
+"a fire'll light, out there" about the old watchtower. Toke won't go near "the stone on the ridge",
+nor would his dog. So something in the valley — maybe that stone — is pressing the fires down.
+And Marta wants someone nobody would miss to go and deal with it. 
+
+Good answers: `sit by fire` ("The cold comes up through you like a rumour"), `warm hands`
+("Nobody goes nearer: it would be taking it from the fire") — that one is lovely, it says
+something about these people. `dance` ("Nobody applauds, but nobody stops you either").
+Weak: `blow on fire` gives a generic breath line that ignores the fire. `put stick on fire` →
+"The stick is only part of the scenery." In a room where the woman is feeding a fire one stick at
+a time and the whole point is "not two; it smothers", I expected an answer — even a "Halla slaps
+your hand away".
+`kiss halla` / `hug odd` → the same "You think better of it" line. Fine once.
+Toke's line on the white deer — "I didn't loose. I've never been sure whether that was wisdom." Nice.
+
+Menus: the talk menus don't wrap from the top for repeat topics and the cursor stays on the last
+topic, which is good. But again: typed questions are ignored while a menu is up.
+
+## 06:00 — The Elder's hall
+
+`go to the hall` worked from inside the inn (walked out and over). Cutscene: the hall is colder
+inside than out; frost feathers on the walls all lean toward the hearth "the way grass leans in a
+stream." I sit on the end of the bench by the door. "Not there," says the woman at the far end.
+She does not say why. "If you asked her, she could not tell you." Score jumped to 9.
+(shots/elder-hall.png)
+
+`look at girl`: Tova on the pallet under every fur in the village, mouth a little open "as if she
+had been about to say something" (echoes Odd!), frost on her eyelashes, nothing moves at all.
+`touch girl`: "no warmth coming off the child at all, and none going in."
+
+Marta: Tova took the lung-cold; there's a herb-wife, Runa, out past the old watchtower, who makes
+"a black stuff" for what the cold does to people. Bring a bottle. "I have nobody I can spare. You,
+I can spare." Then: "her lips move once, without a sound you can catch, and a cold goes through
+the hall like a door left open, and the frost feathers on the walls grow by a hair."
+
+THEORY #2 (strong): Marta is doing this. She's holding the child still — "She is not worse" — and
+whatever she's doing to stop Tova getting worse is what made every fire in the valley lie down at
+midwinter. The frost leans toward the hearth, toward the child. `ask marta about spell` / `about
+frost` → "I have a child to keep." I think the game wants me to fetch the medicine and then face
+the real question: what has Marta done, and what will it cost to undo? If Tova's actually dead
+and Marta can't let go, that will hurt. I hope it's not that simple.
+
+The cup at the end of the table: ale frozen in it, nobody sits in front of it. It was the last
+Elder's to see filled, and the one before her's; nobody knows who for. And "Not there" about the
+bench by the door. Iceberg stuff. I love it. `ask marta about bench` had its own answer ("I
+couldn't tell you why. I only know I'd sooner you didn't.") — that's the kind of thing that makes
+me keep typing.
+
+`light fire` → "You have nothing to strike a light with. Halla has a flint. She has had it round
+her neck for nine days." Good: tells me a fact and a person.
+
+Parser: `look at bed` → "That is a thing, not a deed. What do you want to do with it?" That's
+plainly a deed. Bug. (`look at girl` worked.)
+
+The talk menu pops up after every typed ASK and I have to Esc out each time before typing the
+next one. Workable, but clunky for a typist.
