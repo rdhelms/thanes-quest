@@ -566,3 +566,27 @@ called it that.) `cast flame on hearth` did nothing at all; `cast flame` threw t
 across a room FULL OF BOOKS and nobody said a word. A Sierra game would have burned the hut down
 around me and given me a death message I'd quote for thirty years. Missed joke. Also: I'd love to
 know if Flame can light a fire in the valley (and watch it lie down).
+
+## 10:00 — Light, and a cellar
+
+Fenn and the amulet: "Forty years I've looked at this from the shore, every morning. I'd
+forgotten it was so small." Then, brisk, "as if you had caught him at something", a slim white
+book: Light. Task complete. Another small perfect beat. "I'd forgotten it was so small" will stay
+with me. It's the same story as Marta's, with forty more years on it.
+
+Parser: `read white book` → "You see nothing special about the white." `read white tome` → "The
+white is only part of the scenery." `read tome` worked ("The page seems brighter than the room.
+When you look up, a little of it comes with you.") The parser is choking on adjectives the game
+itself uses in item names (singed, white, small, worn). That's a systematic bug, not a one-off.
+
+The Forgotten Cellar (shots/cellar.png): another respawned robber at the Crow-Kept Stones (again I
+was hidden behind the pine for the whole fight). `cast light`, walked into the doorway: a crypt,
+coffins, a teal-glowing rune on the wall, a heap of something gold in the corner, and two of the
+walking dead. Flame hurts them; the sword finishes them: "It goes down and lies still. For now."
+`look`: "Whoever built the tower built it on top of this, and knew what they were sitting on."
+The gold heap is grave-goods (`look at heap` → nothing; clicking it worked). `take grave-goods` →
+"The goods is only part of the scenery." `read rune` → "not a word of power, only a glimpse of how
+such words are made." Lore up. Small dungeon, nice mood, nothing to take, and no grain.
+
+I've now cleared everything south-west of the ford I can find and Gorm's grain is nowhere. The
+journal hasn't changed since he gave me the job. I'll ask him again.
