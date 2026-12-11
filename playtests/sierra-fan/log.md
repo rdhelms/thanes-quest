@@ -236,3 +236,132 @@ NOT repeat when the previous output was a message box I just closed. A real pers
 furious to lose a one-shot like that. Skills screen now lists "Runewords: VETH". Lore went up.
 
 Three wolves now on the pinewood/ridge side plus one at the Bear Teeth. Back to Toke.
+
+## 06:55 — the barrow, and a night at the inn
+
+East along the ridge ("The Long Way", another identical filler screen — I've now read "A stretch
+of the valley between one place and the next..." three times word for word, which is the one thing
+I'd call lazy so far) to **The Barrow** (shots/barrow.png): a great mound, a slab across its door
+with a glowing rune, two worn warden-stones. "Where Hollowmere puts its dead."
+"The snow in front of it has been trodden by one pair of boots, going up and coming back."
+`follow footprints`: "Whoever it was stood a while in front of the stone, with the heels together.
+And then, by the scuffing, swept the step." Oh. Somebody's grieving up here. Marta? For whom?
+"Who would miss you?" — maybe she's asking because she knows what it is to miss someone.
+
+The game offered VETH as a button. First I said `veth` from the edge of the screen: "The word goes
+out across the snow and is lost." `veth door` → "That is a thing, not a deed." (Bad: VERB-OBJECT
+for a spell is the first thing I'd try.) Walked up to the slab and said VETH: "The great stone
+rocks a finger's breadth in its bed, and settles back. It was set there by a whole village leaning
+on it together, and it wants the same again before it will move. That is rather the point of it."
+I love that. It rewards trying, tells me no, and tells me something about the place. The
+word has a cooldown (shown under the prompt as "VETH 14", counting down). Night fell while I
+waited: an aurora over the barrow. Gorgeous.
+
+`go to the inn` from the barrow: "You try it. The north remains unimpressed." Ha — fine, I walked.
+
+Toke: "Three. I heard them go quiet, one after another." Gives me the bow: "She pulls a little to
+the left. You'll get used to it." Task complete: Wolf Winter. `look at bow`: "a quiver that never
+seems to run dry, which you have decided not to question." That's a lovely wink at the genre.
+`ask toke about pelts` → "I hunt. The rest is other people's business." A HUNTER with nothing to
+say about pelts. Bit of a let-down. 
+Halla on Marta: "She comes down once a day and counts us." On the barrow: "Where we'll all end
+up, if Marta lets us. She says not this winter." — That's the theme, isn't it. A woman who won't
+let anybody go.
+
+`sell pelt` at the inn: "Nobody here is buying. Odd the smith takes skins." Good signposting.
+`sell pelts to odd` → "The world regards you the way the pines do: patiently, and without help."
+(nice line, wrong place — the parser didn't get a perfectly plain sentence.) `sell pelt` worked:
+3 silver each. "Bellows leather. If I ever need bellows again." Odd's grief again, in one line.
+Only 2 pelts from 5 wolves. 
+
+`buy bed` (4 silver): "You sleep like a felled tree, under a fur that has opinions of its own. In
+the morning you are whole again, and only slightly bitten." Laughed. 2 silver left. Day 2.
+
+## 07:15 — Halla's gift, and a bad fight in the dark
+
+Talking to Halla once more: she "hears where you are going, without turning round", takes the
+flint and steel from round her own neck and hands them back to me without looking, and a cow's
+horn stopped with clay holding three coals from her fire. "They'll be dead before the bridge. They
+always are. Out past the valley you can light your own." That's a beautiful little scene. She's
+giving away the one thing she's guarded for nine days. Theory #1 confirmed: the cold is only in
+the valley.
+
+ANNOYANCE: the talk menu stayed open after that, I typed `inventory`, and it bought me a second
+bowl of stew. The menu ate my typing AND my silver (down to 0). This is now the most common
+problem I've hit. Please: when a menu is open and I type letters, either filter the menu or close
+it and send the line to the parser.
+
+Walked south. A box: "You unstop the horn to look. The three coals from Halla's fire are black and
+cold, all three. They were dead before the bridge, as she said." (It fired on the Low Path, before
+I reached the bridge, but okay.) Over the Ford, south: ruins of "worked stone", an old stone
+tower — the watchtower — and it's NIGHT with the aurora up. I slept at the inn and was told "In
+the morning you are whole again" but every screen since has been night. Did I walk all day? Clock
+seems off, or I don't understand it.
+
+THEN a fight I could not see. Two gold "!" by the tower's left edge, attackers I couldn't make out,
+and — worse — I could not find my own man on the screen at all (shots/night-tower-cant-see-
+myself.png). Everyone was behind the tower/pine in the dark. I guarded and swung blind. Health
+dropped to a sliver. Typed VETH in desperation: "VETH!" and a bearded man came into view, knocked
+back, I think. Then I pressed N to run and got "level 3" mid-flight, which refilled me. I ended up
+back at the River Ford, full health. Lucky, not skilful. I'd have died there if the level-up hadn't
+landed. A real player in real time would be even more lost: the night palette makes dark figures
+against the dark tower close to invisible, and the fight was happening behind scenery.
+
+So the watchtower's where the robbers are (Gorm said "somebody has been lately; I've seen a light").
+
+## 07:45 — the towers, and fighting what I can't see
+
+Waited at the Ford for health to tick back (slow, ~1 HP every couple of seconds). `wait until
+morning` → no word "until". `wait` → "Time passes. It is still cold." Charming but no use. The
+skills screen still said Day 1 even after the inn bed told me "In the morning..." Then, walking
+south again, it was suddenly broad day. So the bed/day clock seems out of step somewhere.
+
+South of the Ford is NOT the watchtower; it's "The Crow-Kept Stones", a stump of a tower with a
+stair down to "The Forgotten Cellar". In daylight I could finally see the problem from last
+night: arriving from the north puts my man BEHIND the stump/the pine at its left, and he is
+completely invisible. The robber who fights me there also stands behind it. I killed him (bow,
+guard-on-"!"), "You take 3 silver from the body", and only found myself again by clicking an
+open patch of snow to walk to. That's a bug in the scene, not my clumsiness: the entry point from
+the north is hidden behind scenery, and so is the fight. (shots/watchtower-day.png is after.)
+
+Bones by the path: "Somebody sat down here to rest and never got up. The snow has kept them tidy.
+A pack lies under one arm." `take pack` → "You see nothing of the kind here." `open pack` opened
+MY bag. `search bones` repeated the description. CLICKING the bones did it: "You ease the pack
+free, with an apology. Inside: 3 silver, a flint, and a letter the damp has made unreadable." Lovely
+text, but the parser should have taken TAKE PACK when the description just told me there's a pack.
+This is the classic Sierra sin and the vision says typing is the richer way to play.
+
+`exits` lists "A door to: The Forgotten Cellar", then `enter cellar` → "The saga has no use for
+the word 'cellar'." The game's own exit list uses a word the parser doesn't know! `go down` → "Walk
+in at the doorway, if you are going, and take a light." `make torch` → "You have no torch. Halla
+sells them at the inn." `light fire` → "a fire out here is a lamp in the window for everything with
+teeth." Good answers, once I find the right words.
+
+South again: **The Old Watchtower** (shots/old-watchtower-fire.png) — a broken tower, a live
+campfire ("their fire is still alight: you are past the valley now"), and a second rune stone.
+`warm hands`: "You hold your hands to a fire that is only a fire. It is the first time since you
+came over the pass that you have been warm on one side." Lovely.
+`look at rune`: "Somebody has worn a hollow in the turf in front of it, a long time ago, about the
+size of two children sitting." Ooh. Two children, long ago. Marta and someone?
+`look at fire` → it described dead HEATHER. Parser picked the wrong thing.
+
+`read stone` → "You do not learn the word so much as find it already in your mouth. It is ISKA."
+No meaning given this time (VETH came with "Open. Away. Make room."). So I said it:
+"The snow that is falling in front of you stops... each flake where it was, hanging in the air like
+seed in a jar... Over by the tower wall, the camp-fire lies down flat on its sticks; and the heat
+goes out of your fingers as if somebody had drawn it out on a thread." Then the snow falls again
+"and the camp-fire picks itself up."
+
+THAT'S IT. That's what happened to Hollowmere. ISKA holds things still — and the fire lies down
+when it's said. Marta, lips moving, saying ISKA over Tova, over and over, nine days, holding the
+child exactly where she is ("She is not worse"), and every hearth in the valley lies down with
+her. I called it in my theory #2 and the game let me prove it with my own mouth instead of telling
+me. I'm genuinely thrilled by that. It's the best moment so far. And now the question: what costs
+what if it stops? Does Tova die when Marta lets go? That's going to hurt.
+
+Then the archer robber. "A thin robber with a short bow, who keeps their distance and means to go
+on keeping it." He shot me to bits while I couldn't land anything; twice I lost sight of both of
+us behind the right-hand pine. Restored the autosave ("Last room" — very nice touch that it keeps
+one) and tried again with the hatchet; same story, the robber backs off behind the foreground
+pine, I follow, we both vanish, I take hits. Retreated north. This is where I'd start grumbling
+out loud. Not because it's hard — because I can't see it.
