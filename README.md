@@ -171,9 +171,11 @@ the game:
 
 `deeds` lists what you have done so far. It only ever grows.
 
-The game saves itself each time you enter a room ("Last room" in the restore menu), keeps a
-second save from the last place nothing was hunting you ("Last safe place"), and has three
-manual slots. You can die. It is usually funny, and always your own fault.
+The game saves itself each time you enter a room, and every few seconds while nothing is hunting
+you, at once when you earn anything, and when the page is put away: "Continue" on the title screen
+takes up that game ("Latest" in the restore menu). It keeps a second save from the last place
+nothing was hunting you ("Last safe place"), which is the first thing offered when you die, and
+has three manual slots. You can die. It is usually funny, and always your own fault.
 
 ### Debug commands (development server only)
 

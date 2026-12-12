@@ -52,6 +52,8 @@ const MAX_INPUT = 37;
 /** Lines of text a box can hold before it must continue on another. */
 const BOX_LINES = 13;
 export const TICK_MS = 50;
+/** How often, in ticks, a game with nothing hunting in it keeps itself. */
+const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
 
@@ -90,6 +92,9 @@ export class Shell {
   played = 0;
   /** How many of the game's scores had been earned when last looked: the rest are new. */
   private scoredSeen = 0;
+  /** The tick and the score of the game the last time it kept itself while nothing was hunting. */
+  private keptAt = 0;
+  private keptScore = 0;
   /** `stats`: whether anonymous play statistics and crash reports may be sent. */
   settings = { sound: true, music: true, tapToWalk: false, stats: true };
   /** Interface clock (cursor blink, flames). Not part of the simulation. */
@@ -151,6 +156,11 @@ export class Shell {
     this.after = [];
     this.sim = sim;
     this.scoredSeen = sim.state.scored.length;
+    this.keptAt = sim.state.tick;
+    this.keptScore = sim.state.score;
+    // Whatever was said under the picture belonged to the game just left: name where this one is.
+    this.noteText = sim.room.name;
+    this.noteUntil = this.uiTick + 60;
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -251,6 +261,7 @@ export class Shell {
     this.played++;
     this.sim.step(intents);
     this.absorb();
+    if (this.sim.state.score !== this.keptScore || this.sim.state.tick - this.keptAt >= KEEP_EVERY) this.keep();
     if (first && this.startHint) {
       this.noteText = this.startHint;
       this.noteUntil = this.uiTick + 160;
@@ -538,10 +549,7 @@ export class Shell {
         this.bound = this.errand = null;
         this.after = [];
         this.message(e.text);
-        this.modals.push({
-          k: 'list', title: this.sim.text('deathPrompt'), items: ['Restore a saved game', 'Start again'], sel: 0, cancel: false,
-          pick: (i) => (i === 0 ? this.restoreMenu(true) : this.restart()),
-        });
+        this.deathMenu();
       } else if (e.t === 'won') {
         this.beats.push({ e: 'won' });
         this.message(e.text);
@@ -1031,6 +1039,21 @@ export class Shell {
     }
   }
 
+  /**
+   * Keep the game as it stands, if nothing in the room is hostile: as the latest game, and as the
+   * last safe place. It is done every few seconds, at once when something is earned, and when the
+   * page is put away, so "Continue" takes up the game where it was left, not where the room began.
+   * A game not yet begun (nothing earned) is not kept: it must not pose as a game in progress.
+   */
+  keep(): void {
+    const sim = this.sim;
+    if (!sim.state.score || sim.p.dead || sim.rs.actors.some((a) => hostile(sim, a))) return;
+    this.keptAt = sim.state.tick;
+    this.keptScore = sim.state.score;
+    this.save('auto', true);
+    this.save('safe', true);
+  }
+
   save(slot: string, quiet = false): void {
     const st = this.sim.state;
     if (st.player.dead) return;
@@ -1048,7 +1071,7 @@ export class Shell {
 
   private slotLabels(withAuto: boolean): { ids: string[]; labels: string[] } {
     const ids = withAuto ? ['auto', 'safe', ...SLOTS] : SLOTS;
-    const names: Record<string, string> = { auto: 'Last room', safe: 'Last safe place' };
+    const names: Record<string, string> = { auto: 'Latest', safe: 'Last safe place' };
     const labels = ids.map((id) => `${names[id] ?? id}: ${this.read(id)?.label ?? 'empty'}`);
     return { ids, labels };
   }
@@ -1058,15 +1081,27 @@ export class Shell {
     this.list('Save to which slot?', [...labels, 'Back'], (i) => i < ids.length && this.save(ids[i]));
   }
 
+  /**
+   * What a dead player may do. First, as a rule, the last place nothing was hunting them: a fight
+   * lost is better tried again from before it began than from the middle of it.
+   */
+  private deathMenu(): void {
+    const safe = this.read('safe');
+    const where = safe && roomOf(this.content, safe.state.room)?.name;
+    const rows: [string, () => void][] = [
+      ...(where ? [[`Try again from ${where}`, () => this.restore('safe') && this.beats.push({ e: 'restore' })] as [string, () => void]] : []),
+      ['Restore a saved game', () => this.restoreMenu(true)],
+      ['Start again', () => this.restart()],
+    ];
+    this.modals.push({ k: 'list', title: this.sim.text('deathPrompt'), items: rows.map((r) => r[0]), sel: 0, cancel: false, pick: (i) => rows[i][1]() });
+  }
+
   private restoreMenu(afterDeath: boolean): void {
     const { ids, labels } = this.slotLabels(true);
     const back = (): void => {
       if (!afterDeath) return;
       // Dead players must choose again; there is no game to go back to.
-      this.modals.push({
-        k: 'list', title: this.sim.text('deathPrompt'), items: ['Restore a saved game', 'Start again'], sel: 0, cancel: false,
-        pick: (i) => (i === 0 ? this.restoreMenu(true) : this.restart()),
-      });
+      this.deathMenu();
     };
     this.list('Restore which game?', [...labels, 'Back'], (i) => {
       if (i >= ids.length || !this.restore(ids[i])) {
