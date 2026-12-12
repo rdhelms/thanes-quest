@@ -77,7 +77,6 @@ export const hangtree: RoomDef = {
     kind: 'outdoor', horizon: 62, walkTop: 96,
     layers: [...far(62, 521), { t: 'path', w: 10, pts: [[160, 172], [150, 148], [130, 134]] }, { t: 'tufts', count: 10, seed: 524 }],
     props: [
-      { t: 'deadtree', x: 174, y: 122, h: 112, seed: 14, v: 'ropes' },
       { t: 'tent', x: 70, y: 122, w: 46 },
       { t: 'tent', x: 262, y: 120, w: 42 },
       { t: 'campfire', x: 110, y: 152 },
@@ -85,6 +84,14 @@ export const hangtree: RoomDef = {
       { t: 'barrel', x: 40, y: 150 },
       { t: 'pine', x: 12, y: 186, h: 92, seed: 526 },
       { t: 'pine', x: 308, y: 186, h: 96, seed: 527 },
+    ],
+    when: [
+      { if: [{ not: { flag: 'tree.cut' } }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'ropes' }] },
+      // The dead you cut down, laid straight side by side.
+      {
+        if: [{ flag: 'tree.cut' }],
+        props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'cut' }, ...[0, 1, 2, 3].map((k) => ({ t: 'folk', x: 204 + (k % 2) * 3, y: 127 + k * 12, v: 'dead-right', seed: [0, 2, 7, 5][k] }))],
+      },
     ],
   },
   spawns: [
@@ -97,7 +104,7 @@ export const hangtree: RoomDef = {
       lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it. It is only a tree again.' }],
     },
     {
-      id: 'laid', nouns: ['wight', 'bones'], x: 150, y: 150, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. You did not know any of their names. All of them had been hanging with their faces to the north.',
+      id: 'laid', nouns: ['wight', 'bones'], x: 204, y: 144, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. You did not know any of their names. All of them had been hanging with their faces to the north.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' }],
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },

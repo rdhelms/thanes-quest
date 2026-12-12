@@ -88,6 +88,9 @@ export function sceneColour(ramp: number, shade: number, x: number, y: number): 
 }
 
 /** Sprite colour for a material at one of four tones (0 dark .. 3 light). */
+/** How many colours a ramp has. */
+export const rampSize = (ramp: number): number => rampIdx[ramp].length;
+
 export function spriteColour(ramp: number, tone: number): number {
   const c = rampIdx[ramp];
   return c[Math.round((clamp(tone, 0, 3) / 3) * (c.length - 1))];
