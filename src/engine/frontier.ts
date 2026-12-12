@@ -108,6 +108,19 @@ export function nameAt(c: Content, X: number, Y: number): string {
   return n.at.get(`${X},${Y}`)!;
 }
 
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const ridges = (n: number, way: string): string => `${COUNT[n] ?? n} ${n === 1 ? 'ridge' : 'ridges'} ${way}`;
+
+/** "two ridges east and one north", as someone who walks the country would put it. */
+export function wayTo(dx: number, dy: number): string {
+  const parts: string[] = [];
+  if (dx) parts.push(ridges(Math.abs(dx), dx > 0 ? 'east' : 'west'));
+  if (dy) parts.push(ridges(Math.abs(dy), dy > 0 ? 'south' : 'north'));
+  // The longer way first: "ten ridges south and one west".
+  if (Math.abs(dy) > Math.abs(dx)) parts.reverse();
+  return parts.join(' and ') || 'right here';
+}
+
 /** "a brooch", "an iron torc". */
 export const withArticle = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 

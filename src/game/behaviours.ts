@@ -2,19 +2,10 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { gainSkill, hostile } from '../engine/combat';
-import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wildId } from '../engine/frontier';
+import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wayTo, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
-const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
-const ridges = (n: number, way: string): string => `${COUNT[n] ?? n} ${n === 1 ? 'ridge' : 'ridges'} ${way}`;
-
-/** "two ridges east and one north", as someone who walks the country would put it. */
-export function wayTo(dx: number, dy: number): string {
-  const parts: string[] = [];
-  if (dx) parts.push(ridges(Math.abs(dx), dx > 0 ? 'east' : 'west'));
-  if (dy) parts.push(ridges(Math.abs(dy), dy > 0 ? 'south' : 'north'));
-  return parts.join(' and ') || 'right here';
-}
+export { wayTo };
 
 /** What Odd charges for the next tempering, having done `n` already. */
 export const TEMPER_COST = (n: number): number => 40 + 30 * n;

@@ -603,6 +603,11 @@ export const chars: Record<string, CharDef> = {
         { if: [{ quest: 'north', min: 2 }], say: `"The sun's own name. The dead can't stand it. Under the Giant's Table, in the south, beyond the first wall, and only after dark. Wait for night, and look under the capstone."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
+      // The Giant's Table is where SOL is; asked about, he says where, as he would of the word.
+      dolmen: [
+        { if: [{ quest: 'north', min: 2 }], say: `"The sun's own name. The dead can't stand it. Under the Giant's Table, in the south, beyond the first wall, and only after dark. Wait for night, and look under the capstone."` },
+        { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
+      ],
       orun: [
         { if: [{ flag: 'fenn.told' }], say: `"Past the gate. Sixty years." He shakes his head, and goes back to his book, and does not turn the page.` },
         { if: [{ knows: 'word:orun' }], say: `"You have it." He puts the book down. "Where? No. Sit. Tell me where."`, do: [{ cmd: 'talk fenn' }] },
