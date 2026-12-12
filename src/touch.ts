@@ -409,7 +409,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
       // With nothing to answer, pointing at the picture means: go there, and talk to whoever or
       // take or look at whatever was pointed at.
       const at = spot(e);
-      if (at) shell.point(...at);
+      if (at) shell.point(...at, e.pointerType !== 'mouse');
       return;
     }
     e.preventDefault();

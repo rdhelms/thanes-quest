@@ -289,10 +289,10 @@ export class Shell {
   walkTo(x: number, y: number, typed = false, doorAt?: number, side?: 'n' | 's' | 'e' | 'w'): void {
     if (this.modal) return;
     this.errand = null;
-    const sc = this.sim.scene();
     const p = this.sim.p;
     const ways: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
-    const on: [number, number] | null = side ? ways[side] : x < 12 ? [-1, 0] : x > PW - 13 ? [1, 0] : y >= PH - 7 ? [0, 1] : y <= sc.walkTop + 3 ? [0, -1] : null;
+    const off = side ?? this.edgeAt(x, y);
+    const on: [number, number] | null = off ? ways[off] : null;
     // Pointing anywhere on a door means its threshold.
     const doors = this.sim.room.doors ?? [];
     // (A walk off one side, though, goes by the doors and not into them.)
@@ -302,6 +302,22 @@ export class Shell {
     const from = !!door && p.x >= door.x0 && p.x <= door.x1 && p.y >= door.y0 && p.y <= door.y1;
     this.bound = { x, y, paces: [], i: 0, on: door ? null : on, ticks: 0, stuck: 0, lastX: p.x, lastY: p.y, typed, ...(door ? { door: at, from } : {}) };
     this.plan();
+  }
+
+  /**
+   * Which side of the picture pointing at this spot walks off: near either side or the foot of
+   * it, or above the ground at its far edge. Up there, only open sky, the far country or the
+   * ground itself are the way on: a building, a tree or a wall standing in the scene is a thing
+   * pointed at, and the walk goes only as near to it as the ground allows.
+   */
+  edgeAt(x: number, y: number): 'n' | 's' | 'e' | 'w' | null {
+    const sc = this.sim.scene();
+    if (x < 12) return 'w';
+    if (x > PW - 13) return 'e';
+    if (y >= PH - 7) return 's';
+    if (y > sc.walkTop + 3) return null;
+    const foot = sc.pri[Math.max(0, Math.min(PH - 1, y)) * PW + Math.max(0, Math.min(PW - 1, x))];
+    return foot === 0 || foot <= sc.walkTop + 6 ? 'n' : null;
   }
 
   /** The door a point in the picture is on: anywhere on its leaf or its threshold. */
@@ -314,9 +330,13 @@ export class Shell {
    * front of, and a door before the things about it, so that pointing at a door still goes
    * through it. Scenery that can be seen from anywhere (snow, sky, the far trees) is nothing to
    * point at: its place in the picture is only somewhere to hang its description. Nor is
-   * anything in the dark.
+   * anything in the dark. A finger (`loose`) covers more of the picture than a mouse's point,
+   * so for one, a figure or a thing is reckoned a little bigger than it is drawn.
    */
-  private under(x: number, y: number): Pointed | null {
+  private under(x: number, y: number, loose = false): Pointed | null {
+    const w = loose ? 1.5 : 1;
+    const low = loose ? 10 : 4;
+    const high = loose ? 6 : 0;
     const sim = this.sim;
     const c = this.content;
     if (sim.isDark()) return null;
@@ -327,7 +347,7 @@ export class Shell {
       if (!spec) continue;
       const four = !!spec.body && spec.body !== 'human';
       const size = spec.size ?? 1;
-      if (Math.abs(x - a.x) > (four ? 14 : 10) * size || y > a.y + 4 || y < a.y - (four ? 24 : 40) * size) continue;
+      if (Math.abs(x - a.x) > (four ? 14 : 10) * size * w || y > a.y + low || y < a.y - (four ? 24 : 40) * size - high) continue;
       if (!who || Math.abs(x - a.x) < Math.abs(x - who.x)) who = a;
     }
     if (who?.kind === 'npc') {
@@ -347,7 +367,7 @@ export class Shell {
       const icon = t.icon ? ICONS[t.icon] : undefined;
       const hw = icon ? (icon.w >> 1) + 4 : Math.max(8, Math.min(14, Math.round(reach / 3)));
       const top = icon ? icon.h + (t.lift ?? 0) + 4 : hw * 2 + 4;
-      if (Math.abs(x - t.x) > hw || y > t.y + 5 || y < t.y - top) continue;
+      if (Math.abs(x - t.x) > hw * w || y > t.y + low + 1 || y < t.y - top - high) continue;
       if (!best || hw < best.hw) best = { t, hw };
     }
     if (!best) return null;
@@ -369,9 +389,10 @@ export class Shell {
    * something that means harm: strike if it is within the blow, and otherwise close with it.
    * Anywhere else it is `walkTo`: bare ground, a door, the way off the edge of the picture.
    */
-  point(x: number, y: number): void {
+  point(x: number, y: number, loose = false): void {
     if (this.modal) return;
-    const at = this.under(x, y);
+    // A finger that only nearly covers somebody or something means them, unless it is on a door.
+    const at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
     this.tally.pointed++;
     if (!at) return this.walkTo(x, y);
     if (at.k === 'fight') {
