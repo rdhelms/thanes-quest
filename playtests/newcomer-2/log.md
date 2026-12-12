@@ -37,3 +37,29 @@ Tapped the man on the left: Odd the smith. "He talks to you, though you have not
 Then I tapped what I thought was the hall's lit window and the man walked straight off the side of the screen into "Rowan Bottom", an empty snowy field. Tapped the left edge to go back and ended up on "The Common Road" instead, another empty field. Opened the map: tiny, a few blobs, hard to read on the phone. Tapped my way back. Lost a minute and felt a bit silly. Tapping near the edge of the picture = leaving the place, it seems, and the picture is small enough that that's easy to do.
 
 Got into the hall (the Kettle and Helm): busy, warm, LOTS of tiny people, I couldn't tell which one was me. A "Talk to Halla" button showed up, then vanished before I tapped it. I tapped a person near the fire to talk to them and... I was outside again. I think that was me, standing in the doorway, and tapping myself walked me out? Mildly irritating now.
+
+## 08:15 — Halla, Marta, the Elder's hall
+
+Got "Talk to Halla" this time. "Don't stand in its light... It doesn't like being watched." She puts a bowl in my hands: "It's mostly hot." Ha. Nine days since every hearth lay down; hers is the only one she didn't let go out. "Nine days, and she hasn't slept." "I've slept," says Halla. Nobody believes her. I liked that.
+
+Then the door opens and a tall woman in a purple muffler stares at me: "Who would miss you?" says Marta Coldhand. I had no answer. "Good," she says. "Come up to the hall." OOH. That's creepy and I want to know why. Best moment so far. "New task: The Cold Hearth."
+
+Then the bother: Halla's shop menu came up, "Farewell" was scrolled off the bottom so I used the X. I couldn't see Marta anywhere and didn't know where "the hall" was. Found the Journal in Menu: "up at her hall, on the west side of the square." Clear, good. But walking there I got thrown out to Rowan Bottom AGAIN (second time — I tapped the building, the man took the path out the top). Back, tapped right at the left building's door, and in.
+
+Elder's hall: frost on the walls "in long white feathers... all lean one way... toward the hearth". Lovely and a bit eerie. I sat on the bench by the door and someone said "Not there." Why? Someone used to sit there, I bet. 
+
+Buttons now: "Drink from the cup", "Sit down". There's a bed with someone in it. No Marta button.
+
+## 08:20 — the job, and a wolf
+
+Tapped the person by the bed — it was Marta (I'd thought the bed person was Tova; still not sure who's in the bed). She "speaks as if she were reading out a list of stores": the girl Tova has lung-cold, there's a herb-wife called Runa past the old watchtower who makes "a black stuff", bring a bottle. Why me? "Toke can't draw his bow. Gorm's no use to me dead... I have nobody I can spare. You, I can spare." Oof. Cold, and I kind of respect it. Then her lips move without a sound and a cold goes through the hall and the frost feathers grow. So SHE does something to the cold? **Theory: Marta is somehow behind the fires going out, or at least keeping something cold on purpose.**
+
+Asked about "the cup on the table": every Elder sees it filled, nobody knows who for. Creepy-nice. There was a "Drink from the cup" button. I didn't dare.
+"Payment": "I have nothing to pay you with that you'd want." Ha, fine.
+Tried "Light fire" on the cold hearth: Halla has the only flint, round her neck. OK.
+
+Map doesn't show any watchtower — only places I've been. Wandered north: The Barrow, a burial mound with a big stone door, "trodden by one pair of boots, going up and coming back." Someone visits a grave alone. (Marta? Odd?) Nothing to do there.
+
+Back to the crossroads (Common Road): its "Look around" helpfully says ridge NW, barrow NE, village SE, pinewood SW. Watchtower sounds like a high place so I went NW. "The Sledge Track" — and a WOLF. "(something has come)". I've got no sword, 0 silver. I ran back the way I came and it didn't follow. Heart rate up a tiny bit, in a fun way. Shot: shots/first-wolf.png.
+
+Nobody told me where the watchtower is. I'll try the other way.
