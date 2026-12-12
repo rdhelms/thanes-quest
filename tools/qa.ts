@@ -775,3 +775,51 @@ function runner(ticks: number): void {
   }
 }
 if (mode === 'run') runner(Number(process.argv[3] ?? 12000));
+
+// ---------------------------------------------------------------------------------------------
+// Talk and looks: what everybody says, and what everything looks like, at each point of the story.
+// `STATES=<dir> npm test` keeps the game at fifteen points along the walkthrough; then
+//   npm run qa -- talk <dir>    every person's greeting and every topic, typed or offered
+//   npm run qa -- looks <dir>   every hand-made room and thing a player can LOOK at
+// For each, which branch answers at each point (a string of letters, one per point; '-' for no
+// answer, '.' for a thing not there), and the words of each branch used. A line written for early
+// in the story and still said late is the thing to look for.
+
+import { readdirSync } from 'node:fs';
+import { all as allOf } from '../src/engine/rules';
+
+function story(dir: string): { sims: Sim[]; key: string } {
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  const sims = files.map((f) => new Sim(content, { saved: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')), behaviours }));
+  return { sims, key: files.map((f, i) => `${String.fromCharCode(97 + i)}=${f.replace('.json', '')}`).join(' ') };
+}
+type Branch = { if?: Parameters<typeof allOf>[1]; text: string };
+function branches(label: string, list: Branch[], sims: Sim[], present: (s: Sim) => boolean = () => true): void {
+  if (!list.length) return;
+  const picks = sims.map((s) => (present(s) ? list.findIndex((b) => allOf(s, b.if)) : -2));
+  console.log(`\n## ${label}: ${picks.map((p) => (p === -2 ? '.' : p < 0 ? '-' : String(p))).join('')}`);
+  for (const i of [...new Set(picks)].filter((i) => i >= 0)) {
+    const at = picks.map((p, j) => (p === i ? String.fromCharCode(97 + j) : '')).join('');
+    console.log(`  [${i}] (${at}) ${list[i].text.replace(/\n+/g, ' ')}`);
+  }
+}
+if (mode === 'talk' || mode === 'looks') {
+  const { sims, key } = story(process.argv[3] ?? '.');
+  console.log(`points: ${key}`);
+  if (mode === 'talk')
+    for (const ch of Object.values(content.chars))
+      for (const [k, t] of [['(talk)', ch.talk], ...Object.entries(ch.topics ?? {})] as const) {
+        if (!t) continue;
+        branches(`${ch.id} / ${k}`, typeof t === 'string' ? [{ text: t }] : t.map((b) => ({ if: b.if, text: b.say })), sims);
+      }
+  else
+    for (const r of Object.values(content.rooms)) {
+      const looks = (o: { look?: string; lookWhen?: { if?: Branch['if']; look: string }[] }): Branch[] => [...(o.lookWhen ?? []).map((b) => ({ if: b.if, text: b.look })), ...(o.look ? [{ text: o.look }] : [])];
+      branches(`ROOM ${r.id}`, looks(r), sims);
+      for (const t of r.things ?? [])
+        branches(`${r.id} / ${t.id}`, looks(t), sims, (s) => {
+          const rs = s.state.rooms[r.id];
+          return !rs || (!rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
+        });
+    }
+}

@@ -4,6 +4,16 @@ import { content } from '../src/game/content';
 import { Bot, awardsOnOffer, game, offered, played, pointsOnOffer } from './helpers';
 
 /**
+ * STATES=<dir> npm test keeps the game as it stands at each point of the story, in <dir>, for
+ * `npm run qa -- talk <dir>` and `npm run qa -- looks <dir>`.
+ */
+function keep(name: string, bot: Bot): void {
+  const node = (globalThis as { process?: { env: Record<string, string | undefined>; getBuiltinModule(id: string): { writeFileSync(f: string, s: string): void } } }).process;
+  const dir = node?.env.STATES;
+  if (dir) node!.getBuiltinModule('node:fs').writeFileSync(`${dir}/${name}.json`, JSON.stringify(bot.sim.state));
+}
+
+/**
  * Plays the whole game from a new start, earning every point on offer, using nothing but the intents a
  * keyboard sends: no teleporting, no flags set by hand. If any room, rule, fight or quest is
  * broken, this fails.
@@ -43,6 +53,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.meet('fenn');
   bot.say('talk to fenn');
   expect(bot.say('ask fenn about the tarn')).toContain('amulet');
+  keep('a-cold-inn', bot);
   bot.door('village');
 
   // The hall: a girl under every fur in Hollowmere, and an errand.
@@ -61,6 +72,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.walkTo(146, 124, 12);
   expect(bot.say('take wood')).toContain('dry all through');
   expect(has('log')).toBe(true);
+  keep('b-errand', bot);
   // A fire will not take here. Not even laid properly, on the Elder's own hearth.
   bot.door('hall');
   bot.walkTo(160, 112, 10);
@@ -101,6 +113,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(bot.say('ask runa about the stone')).toContain('milk froze');
   expect(sim.state.flags[questKey('hearth')]).toBe(3);
 
+  keep('c-bottle', bot);
   // Back by the robbers' camp, with a word now that stops three of them where they stand: Gorm's grain.
   bot.travel('camp');
   bot.fight();
@@ -144,6 +157,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
     bot.say('equip sword');
   }
 
+  keep('d-before-hall', bot);
   // The hall. This time the word on her lips is one the stranger knows.
   bot.door('hall');
   expect(said()).toContain('You know that word');
@@ -170,6 +184,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(has('ember')).toBe(true);
   expect(sim.state.room).toBe('hall');
   expect(said()).toContain('smoke from every roof');
+  keep('e-lit', bot);
   bot.meet('tova');
   expect(bot.say('talk to tova')).toContain('Biscuit');
   return bot;
@@ -254,6 +269,7 @@ describe('a Thane', () => {
       bot.meet('marta');
     };
 
+    keep('f-morning', bot);
     // The morning after: it is colder every day, and the Elder can count.
     bot.meet('marta');
     expect(bot.say('talk to elder')).toContain("He'll be half right");
@@ -292,6 +308,7 @@ describe('a Thane', () => {
     expect(bot.say('return the books to fenn')).toContain('on a shelf is a book');
     bot.door('tarn');
 
+    keep('g-sum', bot);
     // The Elder's work: out to wherever she names, and back to be paid. It is how a Thane comes by silver.
     const work = (): void => {
       elder();
@@ -425,6 +442,7 @@ describe('a Thane', () => {
     expect(bot.say('ring the bell')).toContain('one note');
     expect(sim.p.maxMp).toBe(mana + 10);
 
+    keep('h-before-table', bot);
     // South, beyond the first wall: the Giant's Table, which keeps what it has until dark.
     bot.travel('dolmen');
     bot.walkTo(160, 136, 10);
@@ -437,6 +455,7 @@ describe('a Thane', () => {
     expect(sim.state.flags[questKey('north')]).toBe(3);
     expect(sim.state.flags['goal.gate']).toBe('northgate');
 
+    keep('i-sol', bot);
     // It is a month back north the way you came. The coal is quicker.
     bot.fight();
     expect(bot.say('breathe on the coal')).toContain("Elder's hearthstone");
@@ -450,6 +469,7 @@ describe('a Thane', () => {
     while (sim.p.gold >= 6 && (sim.p.inv.potion ?? 0) < 8 && sim.fits('potion')) bot.say('buy potion');
     bot.door('village');
 
+    keep('j-home-sol', bot);
     // North: the tree of ropes.
     bot.travel('hangtree');
     bot.walkTo(174, 136, 14);
@@ -467,6 +487,7 @@ describe('a Thane', () => {
     expect(sim.rs.actors.length).toBe(0);
     expect(sim.state.flags[questKey('north')]).toBe(4);
 
+    keep('k-gate', bot);
     // The stone Fenn looked sixty years for, and what it shows on the road.
     bot.exit('n');
     expect(sim.state.room).toBe('oldroad');
@@ -494,6 +515,7 @@ describe('a Thane', () => {
     expect(bot.say('veth')).toContain('a small dry sound');
     bot.exit('n');
 
+    keep('l-hollow', bot);
     // The hollow.
     expect(sim.state.room).toBe('hollow');
     expect(bot.log.join(' ')).toContain('You look at your own hand');
@@ -526,6 +548,7 @@ describe('a Thane', () => {
     expect(bot.say('look')).toContain('the smell of a feast');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(0);
 
+    keep('m-thaw-home', bot);
     // Hollowmere, and the end of the bench nearest the door: offered from the doorway, to anyone who never types.
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
@@ -553,6 +576,7 @@ describe('a Thane', () => {
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(4);
     expect(bot.say('deeds')).toBe('');
 
+    keep('n-feast', bot);
     // The barrow, where a place was kept swept.
     bot.travel('barrow');
     bot.waitFor('word:orun');
@@ -590,6 +614,7 @@ describe('a Thane', () => {
     bot.walkTo(150, 160, 12);
     expect(bot.say('open chest')).toContain('forty silver');
 
+    keep('o-end', bot);
     // Nothing the content offers has been left undone.
     for (const q of Object.values(content.quests)) if (!q.repeats) expect(sim.state.flags[questKey(q.id)], q.name).toBe(q.done);
     for (const id of awardsOnOffer().keys()) expect(sim.state.scored, id).toContain(id);
