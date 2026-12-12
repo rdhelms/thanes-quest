@@ -128,7 +128,8 @@ sent to stays there, to be dealt with there.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
-reavers, a wolf pack or the dead, and nobody goes through while one of them stands. Once beaten, a
+reavers or a wolf pack, and nobody goes through while one of them stands. Anywhere under the wall,
+LOOK says which way the nearest pass lies. Once beaten, a
 pass stays open. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has
 no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
@@ -155,7 +156,7 @@ the game:
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour; the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` lets one go by; the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that

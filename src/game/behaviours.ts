@@ -2,7 +2,7 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { gainSkill, hostile } from '../engine/combat';
-import { cellOf, depthOf, findNear, homes, lair, parseWild, roomOf, wildId } from '../engine/frontier';
+import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
@@ -122,6 +122,18 @@ export const behaviours: Record<string, Behaviour> = {
     p.sp = p.maxSp;
   },
 
+  /**
+   * Time passes: `arg` ticks of it, or with `dusk`, until the stars are out. Whatever has a
+   * deadline (a boon, a cooldown, a lit torch) has it all the same.
+   */
+  pass: (sim, arg) => {
+    const phase = ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
+    const ticks = arg === 'dusk' ? Math.round((((0.66 - phase + 1) % 1) || 1) * DAY_LENGTH) : Number(arg ?? 0);
+    sim.state.tick += ticks;
+    const p = sim.p;
+    for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
+  },
+
   /** A shrine in the wild: once a day it mends whoever asks, and stands over them for a while. */
   bless: (sim, arg) => {
     const key = `blessed.${arg}`;
@@ -156,7 +168,10 @@ export const behaviours: Record<string, Behaviour> = {
     if (at && marks.length) {
       const [id, cell] = marks[0];
       sim.state.flags[`goal.${id}`] = id;
-      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])), who);
+      // With a wall between, the way through it is worth more than the way to it.
+      const pass = passBetween(sim.content, at, cell);
+      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
+      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
       sim.note('The place is marked on your map.');
       return;
     }

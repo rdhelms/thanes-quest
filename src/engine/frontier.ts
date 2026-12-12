@@ -205,6 +205,52 @@ export function edgeOf(c: Content, X: number, Y: number, side: Side): 'open' | '
   return isPass(c, ix, iy) && outward(ix, iy) === out ? 'pass' : 'wall';
 }
 
+type Hold = NonNullable<NonNullable<Content['frontier']>['marches']>['holds'][number];
+
+/** Whoever holds the pass in this cell, if it is one. From the cell's position alone. */
+function holdAt(c: Content, X: number, Y: number): Hold | null {
+  const holds = c.frontier?.marches?.holds ?? [];
+  return isPass(c, X, Y) && holds.length ? holds[mix(X, Y, c.frontier!.seed, 23) % holds.length] : null;
+}
+
+/**
+ * From a place under the wall of a march, the nearest way through that same stretch of wall:
+ * a pass, or a gate made by hand. Which way along the wall it lies, how far, and where.
+ */
+function wayThrough(c: Content, X: number, Y: number, wall: Side): { way: Side; far: number; at: [number, number]; gate: boolean } | null {
+  const r = ringOf(X, Y);
+  const along: Side[] = wall === 'n' || wall === 's' ? ['w', 'e'] : ['n', 's'];
+  for (let k = 1; k <= 2 * r; k++)
+    for (const way of along) {
+      const [x, y] = [X + STEP[way][0] * k, Y + STEP[way][1] * k];
+      if (ringOf(x, y) !== r) continue;
+      const hand = handAt(c, x, y);
+      // A wall with no passes is crossed only at a place made by hand: its gate.
+      if (hand && wall === 'n' && c.frontier?.northWall === r) return { way, far: k, at: [x, y], gate: true };
+      if (isPass(c, x, y) && outward(x, y) === wall) return { way, far: k, at: [x, y], gate: false };
+    }
+  return null;
+}
+
+/**
+ * Going from one cell to another beyond the wall of a march, the pass to go by: on the first
+ * wall between them, the one that makes the shortest way of it. Null if no wall is in the way.
+ */
+export function passBetween(c: Content, from: [number, number], to: [number, number]): [number, number] | null {
+  const [a, b] = [ringOf(from[0], from[1]), ringOf(to[0], to[1])];
+  const r = c.frontier?.marches?.rings.find((m) => a <= m && m < b);
+  if (r === undefined) return null;
+  let best: [number, number] | null = null;
+  let cost = Infinity;
+  for (let y = -r; y <= r; y++)
+    for (let x = -r; x <= r; x++) {
+      if (!isPass(c, x, y)) continue;
+      const d = Math.hypot(x - from[0], y - from[1]) + Math.hypot(to[0] - x, to[1] - y);
+      if (d < cost) [best, cost] = [[x, y], d];
+    }
+  return best;
+}
+
 /** The biome a cell of the frontier will be, without building it. Cheap enough to scan with. */
 export function kindAt(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;
@@ -401,8 +447,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const road = valley ? roadOf(c, X, Y) : null;
   // Whoever holds this pass, if it is one, and which way it leads out; and where the walls of a
   // march close the country off. These come from the cell's position alone, never from a retry.
-  const holds = f.marches?.holds ?? [];
-  const hold = biome === 'pass' && holds.length ? holds[mix(X, Y, f.seed, 23) % holds.length] : null;
+  const hold = biome === 'pass' ? holdAt(c, X, Y) : null;
   const out = hold ? outward(X, Y) : null;
   const walls = (['n', 's', 'e', 'w'] as Side[]).filter((w) => edgeOf(c, X, Y, w) !== 'open');
 
@@ -742,12 +787,27 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const scarp =
     (told.length && f.text.scarp ? ' ' + f.text.scarp.replace('%s', listed(told.map((w) => WAY[w]))) : '') +
     (gaps.length && f.text.scarpGap ? ' ' + f.text.scarpGap.replace('%s', listed(gaps.map((w) => WAY[w]))) : '');
+  // Where there is no way through here, which way the nearest one lies along the wall: told by
+  // what can be seen or heard of whoever holds it, and once they are beaten, plainly.
+  const through = gaps.length
+    ? null
+    : told.map((w) => wayThrough(c, X, Y, w)).reduce<ReturnType<typeof wayThrough>>((a, b) => (!a || (b && b.far < a.far) ? b : a), null);
+  const along = through ? `${through.far === 1 ? 'close by ' : through.far >= 4 ? 'a long way ' : ''}to the ${WAY[through.way]}` : '';
+  const keeper = through && !through.gate ? holdAt(c, through.at[0], through.at[1]) : null;
+  const toward = !through ? '' : through.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
+  const opened = keeper && f.text.scarpWay ? { flag: `pass.${wildId(through!.at[0], through!.at[1])}`, says: ' ' + f.text.scarpWay.replace('%s', along) } : null;
   // A place's name is always drawn, so that the same numbers follow whether or not a sight took it.
   const called = placeName(pick(text.first), text.second, pick);
-  const look = `${pick(text.look)}${hold ? ' ' + hold.look.replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp} ${ways === 4 ? f.text.waysAll : f.text.waysSome}`;
+  const opening = pick(text.look);
+  const describe = (way: string): string =>
+    `${opening}${hold ? ' ' + hold.look.replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way} ${ways === 4 ? f.text.waysAll : f.text.waysSome}`;
+  const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
+  const lookOpen = opened ? describe(opened.says) : look;
   const lookWhen: LookWhen[] = [
+    ...(rested && f.text.deadRestSeen && opened ? [{ if: [...c.rest!, { flag: opened.flag }], look: `${lookOpen} ${f.text.deadRestSeen}` }] : []),
     ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
+    ...(opened ? [{ if: [{ flag: opened.flag }], look: lookOpen }] : []),
   ];
   return {
     id,

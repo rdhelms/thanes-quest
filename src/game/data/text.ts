@@ -72,6 +72,7 @@ export const text: Record<string, string> = {
   'rumour.bellmere': '"There is a mere, %s of here, with a bell in it. A bell! Big as a hut, stuck in the ice at a slant. Nobody put it there in my time, nor my mother\'s. I have never dared walk out to it. The ice there is not to be trusted."',
   'rumour.hangtree': '"Keep clear of the dead oak, %s of here. Reavers have made it theirs, and they have a use for its branches that I will not describe before I have eaten. They are rich, though, by what they take. Somebody ought to do something."',
   'rumour.dolmen': '"There is a great stone table on a rise, %s of here. Three stones, each bigger than my hut. I slept under it once, and woke in the night because it was light. I did not stay to see why."',
+  'rumour.through': '"Not that you can walk straight there. There is a wall of rock in the way, and the gap through it is %s of here. Something always lives in a gap."',
   'rumour.northgate': '"There is a gate in the north wall, %s of here: two towers, and a row of men standing in the gap who have been dead since before my grandmother. They turn their heads. That was near enough for me."',
   nightSky: 'More stars than you have ever seen, hard and close, and a moon like a worn coin. On some nights a green light walks along the northern sky, and nobody in Hollowmere will say what it is.',
   homeWay: 'Hollowmere lies to the %s.',
