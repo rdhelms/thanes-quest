@@ -601,3 +601,30 @@ and it tastes like summer, which you do not remember ever having had." That last
 (SOL is a little on the nose next to ISKA and VETH, but fine.)
 THEORY: Fenn's wife's amulet had a warm stone in it - "which makes no sense at all". Same stuff?
 She went looking for this? Nobody's mentioned it since.
+
+### 14:40 (clock 3:52)
+Coal home. Marta: "Wipe your feet." Tova is learning to knit "with a lump of purple wool... It is
+Marta's own muffler, unravelled." Oh. The "only colour in the room", given to the child. That
+re-frames the line I'd been grumbling about (the pictures still don't match it, but now it means
+something). Lovely, and nobody comments on it. `ask marta about sol` -> "Bring me questions that
+help." again. The fallback line is wearing thin; she's the one person who knows about old words.
+`where is the gate`: "ten ridges north... the way through it is six ridges north and one ridge east,
+at Thieves' Nick." Ten. My heart sank a little. Saved, slot 2.
+
+North of Shepherd's Bottom, the Cold Camp (night): a ring of stones and a kettle "with its lid frozen
+on... Whoever lit this fire meant to be back before it boiled." `open kettle` -> "It wants a fire."
+`light fire` -> "Out here, flames behave... It is tea: black, stewed, and some winters old. You drink
+all of it. For as long as that takes, somebody is expected back at this fire, and it is you." That
+is the best thing typing has given me. I wanted to tell someone about it.
+
+The Shut House: "The door is frozen into its frame... like the seal on a jar." Tried SOL first (warmth
+should melt ice?): "For a moment it is noon here, whatever the hour." - and the door stayed shut.
+Fair enough, but `melt ice with sol` -> 'The saga has no use for the word "melt".' In a game about
+ice and warmth, "melt" should be a word it knows. VETH from too far: "the house does not hear it.
+You would need to be nearer the door" - but it still spent the word, so I had to wait out the
+cooldown. Then VETH at the door: "The ice round the door lets go all at once, like a held breath".
+Inside, a dead man in his chair, boots set side by side: "He is the only one of the dead you have met
+out here who is where he was left." That sentence tells me the pale things I've been killing were
+people who got up and walked. Chilling; good.
+`enter house`: "You sleep on his floor... He does not seem to mind the company... You set his boots
+straight, which they were already". A bed on the road, earned with a word. Good design.
