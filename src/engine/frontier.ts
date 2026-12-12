@@ -572,7 +572,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       boulders(1 + Math.floor(roll() * 2));
     } else if (biome === 'crags') {
       mark = 'crag';
-      const first = place('crag', 116, 122, 34, { w: 58 + Math.floor(roll() * 26), h: 44 + Math.floor(roll() * 26) });
+      const big = (): Partial<PropDef> => ({ w: 58 + Math.floor(roll() * 26), h: 44 + Math.floor(roll() * 26) });
+      // Crags are what the place is called for: if the back of the picture has no room for one, it stands nearer.
+      const first = place('crag', 116, 122, 34, big()) ?? place('crag', 112, 123, 26, big()) ?? place('crag', 110, 123, 18, big());
       place('crag', 114, 122, 26, { w: 40 + Math.floor(roll() * 20), h: 30 + Math.floor(roll() * 20) });
       if (roll() < 0.5) place('crag', 114, 120, 20, { w: 30 + Math.floor(roll() * 12), h: 22 + Math.floor(roll() * 14) });
       if (first) things.push({ id: 'crags', nouns: ['crag', 'boulder'], x: first.x, y: first.y + 4, reach: 400, look: f.text.crag });
