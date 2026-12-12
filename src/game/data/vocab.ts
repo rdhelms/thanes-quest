@@ -5,7 +5,7 @@ import type { VocabDef } from '../../engine/types';
 export const vocab: VocabDef = {
   verbs: {
     look: ['l', 'examine', 'x', 'inspect', 'study', 'search', 'look at', 'look in', 'look inside', 'look around', 'loot', 'rob'],
-    take: ['get', 'grab', 'pick up', 'pick', 'steal', 'collect', 'gather', 'chip'],
+    take: ['get', 'grab', 'pick up', 'pick', 'steal', 'collect', 'gather', 'chip', 'carry'],
     talk: ['speak', 'greet', 'hail', 'hello', 'hi', 'chat', 'talk to', 'speak to', 'speak with', 'talk with'],
     ask: ['question', 'ask about', 'tell'],
     inventory: ['i', 'inv', 'items', 'pack', 'bag', 'check inventory', 'show inventory', 'open bag', 'open pack', 'check pack'],
@@ -110,7 +110,7 @@ export const vocab: VocabDef = {
     door: ['doors', 'doorway', 'slab', 'doorframe', 'door frame', 'doorpost', 'lintel', 'latch'],
     window: ['shutters', 'shutter'],
     woodpile: ['wood', 'firewood', 'pile', 'logs', 'stack'],
-    tree: ['trees', 'pine', 'pines', 'forest', 'woods', 'bough', 'boughs', 'branch', 'branches', 'limb', 'limbs', 'trunk', 'bark', 'oak', 'roots'],
+    tree: ['trees', 'pine', 'pines', 'forest', 'woods', 'bough', 'boughs', 'branch', 'branches', 'limb', 'limbs', 'trunk', 'bark', 'oak', 'roots', 'hanging tree'],
     rope: ['ropes', 'noose', 'nooses', 'loop', 'loops'],
     mountain: ['mountains', 'peaks', 'peak', 'hills', 'ridge', 'cliff', 'edge'],
     snow: ['drift', 'drifts', 'snowdrift', 'snowball', 'snowballs', 'flake', 'flakes', 'snowflake', 'snowflakes'],

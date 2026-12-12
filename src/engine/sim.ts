@@ -10,7 +10,7 @@ import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
 import { nearestGround } from './walk';
 import type {
-  ActorState, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, ThingDef, Value,
+  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, ThingDef, Value,
 } from './types';
 
 /** How close to a side edge the player gets before stepping into the next room. */
@@ -159,6 +159,11 @@ export class Sim {
     return def.lookWhen?.find((v) => all(this, v.if))?.look ?? def.look;
   }
 
+  /** What is worth offering to try on a thing, as things stand. */
+  triesOf(def: { try?: string[]; tryWhen?: { if: Cond[]; try: string[] }[] }): string[] {
+    return def.tryWhen?.find((v) => all(this, v.if))?.try ?? def.try ?? [];
+  }
+
   /** Fill {flag.name} in a piece of text with that flag's value, as it stands (or stood at the start). */
   fill(text: string): string {
     return text.replace(/\{([\w.]+)\}/g, (_, k: string) => String(this.state.flags[k] ?? this.content.flags?.[k] ?? ''));
@@ -173,8 +178,13 @@ export class Sim {
   }
   /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
   sayWhenIdle(text: string): void {
-    this.out.push({ t: 'say', text, idle: true });
+    // Inside a rule's effects, after whatever the rule tells (a perk learned while reading a rune
+    // comes after the rune).
+    if (this.questNews) this.idleNews.push(text);
+    else this.out.push({ t: 'say', text, idle: true });
   }
+  /** What a rule's effects would say when idle, kept until the rule has told its own story. */
+  idleNews: string[] = [];
   talked(char: string): void {
     this.out.push({ t: 'talk', char });
   }

@@ -507,6 +507,19 @@ function updateShots(sim: Sim): void {
   });
 }
 
+/**
+ * What comes back to the player over `ticks` of time: mana always, health out of a fight (or in
+ * one, with the perk for it), and a little more from whatever is worn.
+ */
+export function mend(sim: Sim, ticks: number, fighting = false): void {
+  const p = sim.p;
+  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
+  if (!fighting) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.02);
+  else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
+  // Health per hundred seconds, from whatever is worn.
+  p.hp = Math.min(p.maxHp, p.hp + ticks * worn(sim, 'regen') / 2000);
+}
+
 /** Everything about a fight that happens each tick. */
 export function updateCombat(sim: Sim): void {
   const p = sim.p;
@@ -516,11 +529,7 @@ export function updateCombat(sim: Sim): void {
 
   const fighting = rs.actors.some((a) => hostile(sim, a));
   if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100));
-  p.mp = Math.min(p.maxMp, p.mp + 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
-  if (!fighting) p.hp = Math.min(p.maxHp, p.hp + 0.02);
-  else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + 0.012);
-  // Health per hundred seconds, from whatever is worn.
-  p.hp = Math.min(p.maxHp, p.hp + worn(sim, 'regen') / 2000);
+  mend(sim, 1, fighting);
 
   for (const a of rs.actors) {
     if (a.kind !== 'enemy') continue;

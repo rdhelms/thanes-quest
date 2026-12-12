@@ -771,7 +771,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1 });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
-    things.push({ id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', WAY[out!]) });
+    const way = WAY[out!];
+    things.push({ id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way), lookWhen: [{ if: [{ flag: `pass.${id}` }], look: hold.beaten.replace('%s', way) }] });
+    // What they leave in the picture, between them and the gap, off to one side of the way through.
+    const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [112, 150];
+    if (hold.mark === 'fire') props.push({ t: 'campfire', x: mx, y: my });
+    else things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
     rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${WAY[out!]}: walk on through it, if they let you.` }] });
     rules.push({ cleared: true, if: [{ not: { flag: `pass.${id}` } }], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });
   }
@@ -880,8 +885,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     rules.push({ enter: true, if: c.rest, do: [{ show: 'atrest' }] });
   }
 
-  const ways = Object.keys(exits).length;
-  const far = level >= 3 && !inside ? ' ' + f.text.deep : '';
+  // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
+  const homeward = (w: Side): boolean => (w === 'n' ? Y > 0 : w === 's' ? Y < 0 : w === 'e' ? X < 0 : X > 0);
+  const far = level >= 3 && !inside && walls.some(homeward) ? ' ' + f.text.deep : '';
   // The walls, as the country round them describes them.
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
@@ -902,8 +908,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // given out by nameAt, so that no two places near each other share one.
   placeName(pick(text.first), text.second, pick);
   const opening = pick(text.look);
-  const describe = (way: string): string =>
-    `${opening}${hold ? ' ' + hold.look.replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way} ${ways === 4 ? f.text.waysAll : f.text.waysSome}`;
+  const describe = (way: string, beaten = false): string =>
+    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
   const lookOpen = opened ? describe(opened.says) : look;
   const lookWhen: LookWhen[] = [
@@ -911,6 +917,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
     ...(opened ? [{ if: [{ flag: opened.flag }], look: lookOpen }] : []),
+    ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),
   ];
   return {
     id,

@@ -434,7 +434,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!target) sim.say(sim.text('notHere'));
       else if (target.k === 'enemy') {
         // A creature grown tougher than its kind looks it: fair warning, far from home.
-        const lv = target.actor.ai.lv ?? 0;
+        const lv = target.def.alone ? 0 : target.actor.ai.lv ?? 0;
         const size = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
         sim.say(sim.lookOf(target.def) + (size ? ' ' + sim.text(size) : ''));
       } else if (target.k === 'thing' && target.def.store) sim.say(`${sim.lookOf(target.def)} ${storeText(sim)}`);
@@ -661,7 +661,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         for (const t of sim.things()) {
           if (!sim.within(t.x, t.y, t.reach ?? 30) || (t.reach ?? 30) > 100) continue;
           if (t.take) here.push(`TAKE ${t.nouns[0].toUpperCase()}`);
-          for (const line of t.try ?? []) here.push(line.toUpperCase());
+          for (const line of sim.triesOf(t)) here.push(line.toUpperCase());
         }
       const near = here.length ? `\n\n${sim.text('couldDo')} ${[...new Set(here)].slice(0, 4).join(', ')}.` : '';
       sim.say((open.length ? open.map(({ q, stage }) => `${q.name}: ${sim.fill(q.stages[stage])}`).join('\n\n') : idle) + near);
@@ -755,17 +755,15 @@ function placeAsked(sim: Sim, line: string): boolean {
   if (!m || !f) return false;
   const asked = plain(m[1]).replace(/ (lie|lies|from here)$/, '');
   if (!asked) return false;
-  // Something of that name here is what is meant.
-  const here = sim.parser.parse(`look ${m[1]}`);
-  if (here.ok && here.nouns[0] && find(sim, here.nouns[0])) return false;
   const c = sim.content;
   const flags = sim.state.flags;
   const goals = new Set(Object.entries(flags).flatMap(([k, v]) => ((k === 'goal' || k.startsWith('goal.')) && typeof v === 'string' ? [v] : [])));
   // Known: every place in the valley and the rooms within them, the old watchtower, anywhere
-  // been, and anywhere sent.
+  // been, anywhere sent, and anywhere the journal names.
+  const journal = ` ${plain(Object.values(c.quests).map((q) => q.stages[Number(flags[questKey(q.id)] ?? 0)] ?? '').join(' '))} `;
   const known = (id: string): boolean => {
     const at = cellOf(c, id);
-    return !!at && (sim.state.rooms[id] !== undefined || goals.has(id) || (Math.max(Math.abs(at[0]), Math.abs(at[1])) <= (f.valley?.reach ?? 0) + 2 && !!(f.grid[id] || !parseWild(id))));
+    return !!at && (sim.state.rooms[id] !== undefined || goals.has(id) || (!parseWild(id) && !!c.rooms[id] && journal.includes(` ${plain(c.rooms[id].name)} `)) || (Math.max(Math.abs(at[0]), Math.abs(at[1])) <= (f.valley?.reach ?? 0) + 2 && !!(f.grid[id] || !parseWild(id))));
   };
   const places: [string, string[]][] = [];
   for (const [id, def] of Object.entries(c.rooms)) {
@@ -776,6 +774,10 @@ function placeAsked(sim: Sim, line: string): boolean {
   for (const id of new Set([...Object.keys(sim.state.rooms), ...goals])) if (parseWild(id)) places.push([id, [plain(roomOf(c, id)?.name ?? '')]]);
   const hit = places.find(([id, names]) => names.includes(asked) && known(id));
   if (!hit) return false;
+  // Something of that name here is what is meant, unless the place was asked for by its whole
+  // name: "the tree" is the one in front of you, "the Hanging Tree" is not.
+  const here = sim.parser.parse(`look ${m[1]}`);
+  if (here.ok && here.nouns[0] && find(sim, here.nouns[0]) && asked !== plain(roomOf(c, hit[0])?.name ?? '')) return false;
   const [id] = hit;
   const from = cellOf(c, sim.state.room);
   const to = cellOf(c, id);
