@@ -628,3 +628,28 @@ out here who is where he was left." That sentence tells me the pale things I've 
 people who got up and walked. Chilling; good.
 `enter house`: "You sleep on his floor... He does not seem to mind the company... You set his boots
 straight, which they were already". A bed on the road, earned with a word. Good design.
+
+### 15:00 (clock 4:06)
+North of the Shut House it's a fight on every screen: the Burnt Grove (three dead; `say sol` at them -
+no text at all, but one vanished and the others' bars dropped, so I gather SOL hurts the dead; I
+wish the game had *said* so, this is the word I crossed the map for), a chest; the Crowding Thicket
+(a bear, two wolves and a dead man at once - two draughts and a very long bear); the Hare Holt (dead
+man and two wolves); Thieves' Nick (three reavers at a fire: "a toll that is whatever you are
+carrying"). Level 8, perks Long Reach and Steady Advance. 150 silver I have nothing to spend on out
+here.
+"It goes down and lies still. For now. There was old silver on it." - "For now" at least explains
+why the dead come back. But reavers get "it" too: `talk to thief` -> "It does not answer. Things
+rarely do."; "It was carrying a red draught." DOESN'T FIT: these are men by a fire, and the game
+calls them things. Small, but it makes the killing cheaper than the valley taught me to feel it.
+DOESN'T FIT: `wear shield` -> "You ready the round shield." and the HUD keeps showing only
+"[iron sword]" (it showed "[iron sword + round shield]" earlier today). I don't know if I'm
+carrying it or not. Cost: confusion in two fights.
+DOESN'T FIT (parser): `where is thieves' nick` -> 'The saga has no use for the word "thieves".'
+The game had just told me the name.
+"The Burnt Grove: A wood that died standing. The snow lies on the branches in thin lines, like chalk
+on a slate." - nice, one of the few good wilderness lines.
+
+How I'm feeling: the last forty minutes by my clock have been almost all combat. The combat is
+fine - guard on the "!", riposte - but it's the same fight each time and the screens between are
+interchangeable. I'm going on because I want to see the Gate, not because the walk is fun. If the
+Gate isn't something, I'm done.
