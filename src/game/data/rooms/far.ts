@@ -77,7 +77,6 @@ export const hangtree: RoomDef = {
     kind: 'outdoor', horizon: 62, walkTop: 96,
     layers: [...far(62, 521), { t: 'path', w: 10, pts: [[160, 172], [150, 148], [130, 134]] }, { t: 'tufts', count: 10, seed: 524 }],
     props: [
-      { t: 'deadtree', x: 174, y: 122, h: 112, seed: 14, v: 'ropes' },
       { t: 'tent', x: 70, y: 122, w: 46 },
       { t: 'tent', x: 262, y: 120, w: 42 },
       { t: 'campfire', x: 110, y: 152 },
@@ -85,6 +84,14 @@ export const hangtree: RoomDef = {
       { t: 'barrel', x: 40, y: 150 },
       { t: 'pine', x: 12, y: 186, h: 92, seed: 526 },
       { t: 'pine', x: 308, y: 186, h: 96, seed: 527 },
+    ],
+    when: [
+      { if: [{ not: { flag: 'tree.cut' } }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'ropes' }] },
+      // The dead you cut down, laid straight side by side.
+      {
+        if: [{ flag: 'tree.cut' }],
+        props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'cut' }, ...[0, 1, 2, 3].map((k) => ({ t: 'folk', x: 204 + (k % 2) * 3, y: 127 + k * 12, v: 'dead-right', seed: [0, 2, 7, 5][k] }))],
+      },
     ],
   },
   spawns: [
@@ -97,19 +104,20 @@ export const hangtree: RoomDef = {
       lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it. It is only a tree again.' }],
     },
     {
-      id: 'laid', nouns: ['wight', 'bones'], x: 150, y: 150, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. You did not know any of their names. All of them had been hanging with their faces to the north.',
+      id: 'laid', nouns: ['wight', 'bones'], x: 204, y: 144, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. You did not know any of their names. All of them had been hanging with their faces to the north.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' }],
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
     { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
-    { id: 'sky', nouns: ['sky', 'mountain'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.' },
+    { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.' },
   ],
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.hangtree' } }], do: [{ set: 'seen.hangtree' }, { score: 5, id: 'seen.hangtree' }] },
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ quiet: false }], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     { enter: true, if: [{ flag: 'tree.cut' }], do: [{ show: 'laid' }] },
+    { on: ['look bones', 'look wight'], if: [{ not: { flag: 'tree.cut' } }], do: [{ say: 'You do not look closely; only closely enough to see that every one of them hangs facing the same way.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ flag: 'tree.cut' }], do: [{ say: 'There is nothing left up there but rope.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ near: 'oak', d: 60 }], do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if the wind had turned them; though nothing up there has moved in a long time.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], do: [{ say: 'You are not close enough.' }] },
@@ -139,8 +147,8 @@ export const dolmen: RoomDef = {
     ],
     when: [
       // The rune shows after dark, and for good once it has been read.
-      { if: [{ not: { knows: 'word:sol' } }, { night: false }], props: [{ t: 'dolmen', x: 160, y: 124, w: 76, h: 56, seed: 6 }] },
-      { if: [{ any: [{ knows: 'word:sol' }, { night: true }] }], props: [{ t: 'dolmen', x: 160, y: 124, w: 76, h: 56, seed: 6, v: 'lit' }] },
+      { if: [{ not: { knows: 'word:sol' } }, { night: false }], props: [{ t: 'dolmen', x: 160, y: 124, w: 116, h: 92, seed: 6 }] },
+      { if: [{ any: [{ knows: 'word:sol' }, { night: true }] }], props: [{ t: 'dolmen', x: 160, y: 124, w: 116, h: 92, seed: 6, v: 'lit' }] },
     ],
   },
   spawns: [

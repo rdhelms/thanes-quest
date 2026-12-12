@@ -137,7 +137,7 @@ const sights: SightDef[] = [
   {
     id: 'sleeper', name: "The Sleeper's Hollow", biomes: ['crags', 'pines'], minDepth: 3,
     seen: 'There is a long hump under the snow here that the wind has not drifted the way it has drifted everything else.',
-    when: [{ if: [{ not: { flag: 'sight.sleeper' } }], prop: { t: 'hump' } }],
+    when: [{ if: [{ not: { flag: 'sight.sleeper' } }], prop: { t: 'hump', v: 'bear' } }],
     thing: {
       nouns: ['hump'], try: ['listen to the hump'], reach: 40,
       look: 'A long, low hump of snow in the lee of the rocks. In the top of it is a hole the size of a fist, with frost furred all round the rim. As you watch, a little steam comes out. Then, after a long while, a little more.',
@@ -157,7 +157,7 @@ const sights: SightDef[] = [
   {
     id: 'shuthouse', name: 'The Shut House', biomes: ['open', 'pines'], minDepth: 2,
     seen: 'A house stands here by itself, drifted to the eaves, with no smoke at its roof.',
-    prop: { t: 'hall', w: 60, v: 'cold' },
+    prop: { t: 'hall', w: 60, v: 'drifted' },
     thing: {
       nouns: ['hall', 'door'], reach: 60, try: ['open door', 'sleep'],
       look: 'A turf-roofed house of logs, drifted to the eaves. The door is frozen into its frame: a skin of ice runs right round it, like the seal on a jar. No smoke, and no tracks but yours.',
@@ -356,6 +356,7 @@ const sights: SightDef[] = [
     id: 'pedlar', name: "The Pedlar's Cairn", biomes: ['open', 'pines', 'crags'], minDepth: 3,
     seen: 'A carrying-frame of bent ash leans against a cairn here, as if somebody had set it down to get their breath.',
     prop: { t: 'cairn', seed: 23 },
+    when: [{ if: [{ not: { flag: 'sight.pedlar' } }], prop: { t: 'cairn', seed: 23, v: 'frame' } }],
     thing: {
       nouns: ['frame'], try: ['read the frame', 'take the frame'],
       look: "A pedlar's frame: two uprights of ash, bent and pegged, with a shelf at the foot and straps of plaited hide worn dark by somebody's shoulders. It leans against a cairn of flat stones, waist high. There are words burned into the crossbar.",

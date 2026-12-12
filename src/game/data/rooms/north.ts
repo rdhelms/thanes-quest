@@ -50,6 +50,8 @@ export const northgate: RoomDef = {
       { t: 'boulder', x: 272, y: 156, r: 7, seed: 606 },
       { t: 'deadtree', x: 292, y: 140, h: 44, seed: 607 },
     ],
+    // After the thaw, the guards are to be seen sitting just inside the doors.
+    when: [{ if: [BROKEN], props: [{ t: 'folk', x: 113, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, { t: 'folk', x: 209, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }] }],
   },
   exits: { n: 'oldroad' },
   holds: { n: 'The dead guards close the way. They were posted here to let nobody through, and nobody has ever told them otherwise.' },

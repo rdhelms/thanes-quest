@@ -4,12 +4,14 @@
 //
 // For anything that stands against the back wall, y is the floor line; for the rest, y is the foot.
 
-import { R, isRamp } from './palette';
+import { R, isRamp, rampSize } from './palette';
+import { charSprite } from './doll';
 import { LAYERS } from './layers';
 import { PROPS } from './props';
 import { PH, PW, Scene, line } from './scene';
 import { clamp, fbm, hash2, vnoise } from './noise';
-import type { LayerDef, PropDef } from './types';
+import type { RampName } from './palette';
+import type { Act, CharSpec, LayerDef, PropDef } from './types';
 
 type P = PropDef;
 
@@ -804,7 +806,8 @@ function fireplace(sc: Scene, p: P): void {
   // A dead hearth is swept: no log on it, and nothing alight.
   if (!dead) line(sc, x - 7, y - 4, x + 6, y - 6, R.wood, 0.1, y, 2.4);
   if (lit > 0) line(sc, x + 7, y - 4, x - 5, y - 7, R.wood, 0.14, y, 2.4);
-  if (!dead) sc.flames.push({ x, y: y + 1, up: 4, size: lit === 2 ? 1.05 : lit ? 0.85 : 0.45 });
+  // Unlit but not dead is a fire kept in by hand, lying flat as if a wind were on it.
+  if (!dead) sc.flames.push({ x, y: y + 1, up: 4, size: lit === 2 ? 1.05 : lit ? 0.85 : 0.6, flat: lit ? 0 : 0.8 });
   if (hut) {
     // A crane swung over the fire, and the pot on its hook.
     const cx = x + ow - 1;
@@ -1182,6 +1185,50 @@ function writing(sc: Scene, p: P): void {
   sc.put(x + 17, y - 2, R.earth, 0.4, p.y);
 }
 
+/**
+ * Folk with no part to play but being there: one of the village, wrapped in a blanket, drawn as
+ * any character is but held still in the picture. `v` is the pose and the way they face, as
+ * 'sit-up' (the back to the viewer), 'sit-left', 'sit-right', 'sit-down', 'kneel-up'; `seed`
+ * picks who it is. They take up the floor they sit on.
+ */
+const FOLK: { skin: RampName; hair: RampName; style: CharSpec['hairStyle']; wrap: RampName; beard?: boolean }[] = [
+  { skin: 'skin', hair: 'brown', style: 'hood', wrap: 'grey' },
+  { skin: 'skin', hair: 'blond', style: 'long', wrap: 'leather' },
+  { skin: 'skin', hair: 'grey', style: 'short', wrap: 'fur', beard: true },
+  { skin: 'skin', hair: 'brown', style: 'long', wrap: 'red' },
+  { skin: 'skin', hair: 'white', style: 'hood', wrap: 'cream' },
+  { skin: 'skin', hair: 'brown', style: 'short', wrap: 'blue', beard: true },
+  { skin: 'skin', hair: 'blond', style: 'hood', wrap: 'green' },
+  { skin: 'skin', hair: 'grey', style: 'long', wrap: 'brown' },
+  // The last is no villager: a guard of the old kingdom, frost to the bone, off watch at last.
+  { skin: 'ice', hair: 'white', style: 'short', wrap: 'ice', beard: true },
+];
+function folk(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const f = FOLK[(p.seed ?? 0) % FOLK.length];
+  const guard = f.skin === 'ice';
+  const spec: CharSpec = guard
+    ? { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', armed: true, ragged: true }
+    : { skin: f.skin, hair: f.hair, hairStyle: f.style, beard: f.beard, tunic: f.wrap, legs: 'leather', boots: 'leather', cloak: f.wrap, hunch: true, bias: -0.1 };
+  // `lit` below 1 puts them in the shadow of wherever they are.
+  const dim = p.lit ?? 1;
+  const [act, dir] = (p.v ?? 'sit-up').split('-') as [Act, string];
+  const sp = charSprite(spec, dir === 'left' || dir === 'right' ? 'side' : dir === 'down' ? 'down' : 'up', act, 0);
+  const flip = dir === 'left';
+  const bx = x - (flip ? sp.w - 1 - sp.ox : sp.ox);
+  const by = y - sp.oy;
+  for (let j = 0; j < sp.h; j++)
+    for (let i = 0; i < sp.w; i++) {
+      const c = sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
+      if (!c) continue;
+      const ramp = (c - 1) >> 2;
+      const n = rampSize(ramp) - 1;
+      // The tone a sprite would show, as the one shade of the ramp that gives it, so that it is not dithered.
+      sc.put(bx + i, by + j, ramp, (n > 0 ? Math.round((((c - 1) & 3) / 3) * n) / n : 1) * dim, y);
+    }
+  if (dim === 1) sc.blockEllipse(x, y - 1, 6, 3);
+}
+
 // ---------------------------------------------------------------------------------------------
 
 const draw = (fn: (sc: Scene, p: P) => void) => ({ draw: fn });
@@ -1215,6 +1262,7 @@ Object.assign(PROPS, {
   amulet: draw(amulet),
   threshold: draw(threshold),
   writing: draw(writing),
+  folk: draw(folk),
 });
 
 // Referenced so bundlers keep the registration above when this file is imported for its effect.

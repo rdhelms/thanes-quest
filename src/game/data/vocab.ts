@@ -98,7 +98,8 @@ export const vocab: VocabDef = {
     south: ['s'],
     east: ['e'],
     west: ['w'],
-    person: ['man', 'people', 'someone', 'somebody', 'stranger', 'him', 'them', 'folk', 'villagers'],
+    person: ['man', 'people', 'someone', 'somebody', 'stranger', 'him', 'them', 'folk'],
+    crowd: ['villagers', 'everybody', 'everyone'],
     // Places and scenery
     well: [],
     water: [],
@@ -125,7 +126,7 @@ export const vocab: VocabDef = {
     crag: ['crags', 'outcrop', 'tor', 'scar', 'ledge', 'den', 'cave', 'lair'],
     cairn: ['waymark', 'waymarker', 'marker', 'rag'],
     shrine: ['altar', 'circle', 'hallow', 'stone circle', 'ring of stones', 'offerings', 'offering', 'blessing', 'bead'],
-    bones: ['skeleton', 'remains', 'traveller', 'traveler', 'body'],
+    bones: ['skeleton', 'remains', 'traveller', 'traveler', 'body', 'bodies', 'hanged'],
     ground: ['floor', 'earth'],
     river: ['stream', 'ford', 'bank'],
     bridge: ['planks'],

@@ -9,6 +9,14 @@ import type { LightDef } from './types';
 export const PW = 320;
 export const PH = 168;
 
+export interface Flame {
+  x: number;
+  y: number;
+  up: number;
+  size: number;
+  flat?: number;
+}
+
 export class Scene {
   ramp = new Uint8Array(PW * PH);
   shade = new Float32Array(PW * PH);
@@ -26,8 +34,8 @@ export class Scene {
   /** Light level per pixel, when the scene is lit. Used to darken sprites. */
   light: Float32Array | null = null;
   walkTop = 0;
-  /** Animated fires: foot point and size. Drawn every frame by the renderer. */
-  flames: { x: number; y: number; up: number; size: number }[] = [];
+  /** Animated fires: foot point and size. Drawn every frame by the renderer. `flat` (0..1) presses one down, as if a wind were on it. */
+  flames: Flame[] = [];
 
   put(x: number, y: number, ramp: number, shade: number, base = 0): void {
     x = Math.floor(x);

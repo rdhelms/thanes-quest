@@ -77,6 +77,8 @@ export const hall: RoomDef = {
       },
       { if: [NOFEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110 }] },
       { if: [FEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110, v: 'feast' }] },
+      // The night the fire took, the rest of Hollowmere stands about in its blankets to look at it.
+      { if: [{ flag: 'hall.feast' }], props: [{ t: 'folk', x: 182, y: 140, v: 'idle-up', seed: 0 }, { t: 'folk', x: 214, y: 162, v: 'idle-up', seed: 3 }, { t: 'folk', x: 124, y: 170, v: 'idle-up', seed: 4 }, { t: 'folk', x: 156, y: 176, v: 'idle-up', seed: 6 }, { t: 'folk', x: 94, y: 172, v: 'idle-up', seed: 2 }, { t: 'folk', x: 190, y: 178, v: 'idle-up', seed: 7 }, { t: 'folk', x: 300, y: 170, v: 'idle-left', seed: 5 }] },
       { if: [{ flag: 'hall.thaw' }], props: [{ t: 'stool', x: 158, y: 145 }] },
       { if: [{ flag: 'hall.rug' }], props: [{ t: 'bearskin', x: 254, y: 124 }] },
     ],
@@ -317,7 +319,17 @@ export const inn: RoomDef = {
     lights: [{ x: 250, y: 104, r: 46, i: 0.45, kind: 'warm' }],
     when: [
       // The last fire in the valley, kept in by hand, with a stool before it; after the hearth is lit, a fire like any other.
-      { if: [COLD], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'bearskin', x: 190, y: 158, v: 'children' }, { t: 'bookstack', x: 287, y: 150, h: 4, seed: 11 }], lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }] },
+      // The whole village round it, as near as they dare: on the floor with their backs to the room, on stools, at the table.
+      {
+        if: [COLD],
+        props: [
+          { t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'stool', x: 61, y: 122 }, { t: 'bearskin', x: 92, y: 117, v: 'children' }, { t: 'bookstack', x: 287, y: 150, h: 4, seed: 11 },
+          { t: 'folk', x: 66, y: 140, v: 'sit-up', seed: 0 }, { t: 'folk', x: 118, y: 141, v: 'sit-up', seed: 4 }, { t: 'folk', x: 236, y: 150, v: 'sit-left', seed: 3 }, { t: 'folk', x: 142, y: 126, v: 'sit-left', seed: 2 },
+          { t: 'folk', x: 112, y: 154, v: 'sit-left', seed: 1 }, { t: 'folk', x: 36, y: 156, v: 'sit-right', seed: 5 },
+          { t: 'bench', x: 74, y: 160, w: 50 }, { t: 'folk', x: 62, y: 162, v: 'sit-up', seed: 6 }, { t: 'folk', x: 86, y: 162, v: 'sit-up', seed: 7 },
+        ],
+        lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }],
+      },
       { if: [LIT], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn', lit: 1 }], lights: [{ x: 104, y: 98, r: 80, i: 1, kind: 'warm' }] },
     ],
   },
@@ -326,7 +338,7 @@ export const inn: RoomDef = {
     { char: 'halla', x: 129, y: 118, dir: 'left', pose: 'sit', if: [COLD] },
     { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
-    { char: 'toke', x: 206, y: 122, dir: 'left', if: [COLD] },
+    { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD] },
     { char: 'fenn', x: 286, y: 152, dir: 'left', pose: 'sit', if: [COLD] },
   ],
   things: [
@@ -334,7 +346,8 @@ export const inn: RoomDef = {
       id: 'hearth', nouns: ['hearth'], x: 104, y: 106, reach: 40, look: 'A small fire, lying flat on its sticks as if a wind were on it. It is the only one in the valley that did not go out at midwinter, and only because Halla did not let it.',
       lookWhen: [{ if: [LIT], look: 'A good fire, burning by itself like any other. Halla still looks at it every few minutes, out of habit, and then looks away again, pleased.' }],
     },
-    { id: 'children', nouns: ['girl', 'boy'], x: 190, y: 156, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
+    { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'The rest of Hollowmere, in everything they own, with their faces to the fire.' },
+    { id: 'children', nouns: ['girl', 'boy'], x: 92, y: 117, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
     { id: 'counter', nouns: ['counter'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
     { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel. It is the one thing in Hollowmere that has not run short.' },
     { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a fur blanket. Four silver a night, fleas at no extra charge.' },
@@ -348,8 +361,9 @@ export const inn: RoomDef = {
   ],
   rules: [
     firstVisit('inn'),
-    { enter: true, if: [COLD], do: [{ show: 'children' }] },
-    { enter: true, if: [LIT], do: [{ hide: 'children' }] },
+    { enter: true, if: [COLD], do: [{ show: 'children' }, { show: 'crowd' }] },
+    { enter: true, if: [LIT], do: [{ hide: 'children' }, { hide: 'crowd' }] },
+    { on: ['talk crowd', 'ask crowd', 'ask crowd *'], if: [COLD], do: [{ say: 'Nobody here is saying much. Talk lets the warm out.' }] },
     { on: ['talk girl', 'talk boy', 'pet girl', 'pet boy', 'take girl'], if: [COLD], do: [{ say: 'They are asleep, in the one coat. Let them be. It is the warmest either of them will be today.' }] },
     { on: ['warm', 'warm *'], if: [COLD], do: [{ say: 'You hold your hands out, from as far back as everybody else does. There is not much to be had. Nobody goes nearer: it would be taking it from the fire.' }] },
     { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to the fire until the feeling comes back into them, which hurts, and then stops hurting, which is better than anything.' }] },

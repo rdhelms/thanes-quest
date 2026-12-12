@@ -165,19 +165,26 @@ function icehole(sc: Scene, p: P): void {
 /** A long hump of drifted snow with something asleep under it: a breathing-hole on top, and a little steam. */
 function hump(sc: Scene, p: P): void {
   const { x, y } = p;
-  for (let dy = -11; dy <= 0; dy++)
-    for (let dx = -20; dx <= 20; dx++) {
-      const top = -10 * Math.sqrt(Math.max(0, 1 - (dx / 20) ** 2)) * (0.86 + 0.14 * Math.cos(dx * 0.3));
+  // A bear's ('bear') is longer, and lit from the left, so that its far side shows blue against the snow behind it.
+  const bear = p.v === 'bear';
+  const rx = bear ? 26 : 20;
+  const ht = bear ? 11 : 10;
+  for (let dy = -ht - 1; dy <= 0; dy++)
+    for (let dx = -rx; dx <= rx; dx++) {
+      const top = -ht * Math.sqrt(Math.max(0, 1 - (dx / rx) ** 2)) * (0.86 + 0.14 * Math.cos(dx * (bear ? 0.25 : 0.3)));
       if (dy < top) continue;
       const edge = dy - top < 1.2;
-      sc.put(x + dx, y + dy, R.snow, edge ? 1 : 0.9 - 0.34 * clamp((dx + 6) / 26) - 0.02 * dy + 0.05 * hash2(x + dx, y + dy, 71), y);
+      const shade = bear
+        ? edge ? (dx < 8 ? 1 : 0.78) : dy >= -1 ? 0.5 : 0.84 - 0.42 * clamp((dx + 10) / 30) - 0.18 * clamp((dy + 5) / 5) + 0.05 * hash2(x + dx, y + dy, 71)
+        : edge ? 1 : 0.9 - 0.34 * clamp((dx + 6) / 26) - 0.02 * dy + 0.05 * hash2(x + dx, y + dy, 71);
+      sc.put(x + dx, y + dy, R.snow, shade, y);
     }
   // The hole, rimmed with frost, and what comes out of it.
   for (let dx = -1; dx <= 1; dx++) sc.put(x - 3 + dx, y - 9, R.rock, 0.05, y);
   sc.put(x - 5, y - 9, R.ice, 1, y);
   sc.put(x - 1, y - 9, R.ice, 1, y);
   for (let k = 0; k < 7; k++) if (k % 2 === 0) sc.put(x - 3 + (k > 3 ? 1 : 0), y - 11 - k, R.rock, 0.86, y);
-  sc.blockEllipse(x, y - 1, 19, 4);
+  sc.blockEllipse(x, y - 1, rx - 1, 4);
 }
 
 /**
@@ -186,9 +193,10 @@ function hump(sc: Scene, p: P): void {
  */
 function post(sc: Scene, p: P): void {
   const { x, y } = p;
-  const tall = p.v === 'horn' ? 30 : 24;
+  const tall = p.v === 'horn' ? 34 : 24;
   const tar = p.v === 'horn';
-  const half = tar ? 2 : 1;
+  // The ferry-post is as thick as a man.
+  const half = tar ? 3 : 1;
   for (let py = y - tall; py < y; py++)
     for (let dx = -half; dx <= half; dx++) sc.put(x + dx, py, R.wood, (tar ? 0.08 : 0.3) + (dx < 0 ? 0.18 : 0) + 0.06 * hash2(dx, py, 63), y);
   for (let dx = -half; dx <= half; dx++) sc.put(x + dx, y - tall - 1, R.snow, 0.97, y);
@@ -210,17 +218,17 @@ function post(sc: Scene, p: P): void {
     }
   } else if (tar) {
     // The mooring ring, low down, and the horn hung on a cord near the top.
-    for (let a = 0; a < 10; a++) sc.put(Math.round(x + 4 + Math.cos((a / 10) * Math.PI * 2) * 2.2), Math.round(y - 9 + Math.sin((a / 10) * Math.PI * 2) * 2.2), R.metal, 0.4, y);
-    line(sc, x + 2, y - 26, x + 5, y - 19, R.thatch, 0.6, y, 1);
+    for (let a = 0; a < 10; a++) sc.put(Math.round(x + 5 + Math.cos((a / 10) * Math.PI * 2) * 2.2), Math.round(y - 9 + Math.sin((a / 10) * Math.PI * 2) * 2.2), R.metal, 0.4, y);
+    line(sc, x + 3, y - 28, x + 6, y - 19, R.thatch, 0.6, y, 1);
     // The horn: wide at the mouth, curling up to a dark tip.
     for (let k = 0; k < 11; k++) {
-      const hx = x + 3 + k;
+      const hx = x + 4 + k;
       const hy = y - 18 - Math.round(Math.sin((k / 10) * Math.PI * 0.75) * 4);
       const thick = k < 4 ? 3 : k < 8 ? 2 : 1;
       for (let j = 0; j < thick; j++) sc.put(hx, hy + j - (k < 4 ? 1 : 0), k > 8 ? R.wood : R.cream, k > 8 ? 0.15 : j === 0 ? 0.62 : 0.36, y);
     }
   }
-  sc.blockEllipse(x, y - 1, 3, 2);
+  sc.blockEllipse(x, y - 1, half + 2, 2);
 }
 
 /** A domed bread oven of fired clay, its mouth to the front. With v: 'lit', there is fire in it. */
@@ -686,6 +694,103 @@ function deadtree(sc: Scene, p: P): void {
   sc.blockEllipse(x, y - 1, Math.max(3, h * 0.05), 2.5);
 }
 
+/**
+ * A great dead oak alone on a rise: a trunk as broad as a door, and limbs that spread wider than
+ * a hall. h is its height, w the spread of its crown. v: 'ropes' hangs a dozen ropes from the
+ * limbs, some with somebody in the loop and crows over the top; 'cut' leaves only the cut ends.
+ */
+function greatoak(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const h = p.h ?? 110;
+  const spread = p.w ?? 170;
+  const seed = p.seed ?? 1;
+  // The rise it stands on.
+  for (let dy = -9; dy <= 0; dy++)
+    for (let dx = -70; dx <= 70; dx++) {
+      const top = -8 * Math.sqrt(Math.max(0, 1 - (dx / 70) ** 2));
+      if (dy < top) continue;
+      sc.put(x + dx, y + dy, R.snow, dy - top < 1.2 ? 1 : 0.92 - 0.3 * clamp((dx + 20) / 90) + 0.04 * hash2(x + dx, y + dy, seed + 3), y - 6);
+    }
+  const trunkH = h * 0.42;
+  const fork = y - trunkH;
+  const at = (py: number): number => x + Math.sin((y - py) * 0.09 + seed) * 1.5;
+  for (let py = Math.floor(fork); py < y - 2; py++) {
+    const t = (y - py) / trunkH;
+    const hw = 7 + 5 * (1 - t) + (t < 0.14 ? 7 * (1 - t / 0.14) ** 2 : 0);
+    const cx = at(py);
+    for (let px = Math.floor(cx - hw); px <= cx + hw; px++) {
+      const u = (px - cx) / hw;
+      const furrow = hash2(Math.round(px * 0.7), py >> 2, seed) < 0.3 ? -0.12 : 0;
+      sc.put(px, py, R.wood, 0.42 - 0.24 * u + furrow + 0.06 * hash2(px, py, seed + 1), y);
+    }
+  }
+  // Limbs, forking as they go; where one runs out level, a rope can hang from it.
+  const hangs: [number, number][] = [];
+  const limb = (x0: number, y0: number, ang: number, len: number, thick: number, depth: number, k: number): void => {
+    const bend = (hash2(seed, k, 41) - 0.5) * 0.5;
+    const mx = x0 + Math.cos(ang) * len * 0.5;
+    const my = y0 - Math.sin(ang) * len * 0.5;
+    const ex = mx + Math.cos(ang + bend) * len * 0.5;
+    const ey = my - Math.sin(ang + bend) * len * 0.5;
+    line(sc, x0, y0, mx, my, R.wood, 0.3, y, thick);
+    line(sc, mx, my, ex, ey, R.wood, 0.34, y, thick * 0.85);
+    if (thick > 1.6 && Math.abs(Math.sin(ang + bend)) < 0.75) line(sc, mx, my - thick / 2, ex, ey - thick * 0.42, R.snow, 0.95, y, 1);
+    if (depth > 0 && depth < 3 && Math.abs(Math.sin(ang)) < 0.7) hangs.push([Math.round(mx), Math.round(my)]);
+    if (depth >= 3 || thick < 1.1) return;
+    const n = depth === 0 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      const turn = (i - (n - 1) / 2) * 0.7 + (hash2(seed, k * 7 + i, 42) - 0.5) * 0.4;
+      // Branches turn up, as an oak's do, but never back past the vertical.
+      let a = ang + turn * (depth === 0 ? 0.8 : 1);
+      a = a + (Math.PI / 2 - a) * 0.12;
+      limb(ex, ey, a, len * (0.55 + 0.15 * hash2(seed, k * 7 + i, 43)), thick * 0.6, depth + 1, k * 7 + i + 1);
+    }
+  };
+  const reach = spread / 2;
+  const limbs: [number, number, number][] = [
+    [Math.PI * 0.93, reach * 0.62, 6],
+    [Math.PI * 0.78, reach * 0.56, 5.5],
+    [Math.PI * 0.55, h * 0.36, 5],
+    [Math.PI * 0.3, reach * 0.58, 5.5],
+    [Math.PI * 0.08, reach * 0.62, 6],
+  ];
+  limbs.forEach(([a, len, th], k) => limb(at(fork) + Math.cos(a) * 4, fork + 2 + (k === 0 || k === 4 ? 6 : 0), a, len, th, 0, 100 + k));
+  if (p.v === 'ropes' || p.v === 'cut') {
+    // A dozen ropes and more, from the level limbs, spread across the tree.
+    hangs.sort((a, b) => a[0] - b[0]);
+    const step = Math.max(1, hangs.length / 14);
+    for (let f = 0; f < hangs.length; f += step) {
+      const [rx, ry] = hangs[Math.floor(f)];
+      const k = Math.floor(f);
+      if (p.v === 'cut') {
+        line(sc, rx, ry, rx, ry + 3 + hash2(seed, k, 44) * 4, R.cream, 0.45, y, 1);
+        continue;
+      }
+      const drop = 10 + Math.round(hash2(seed, k, 45) * 14);
+      line(sc, rx, ry, rx, ry + drop, R.cream, 0.5, y, 1);
+      if (hash2(seed, k, 46) < 0.4) {
+        // Somebody in it, with their back to you: a dark shape, nothing more.
+        const top = ry + drop;
+        for (let dy = 0; dy < 12; dy++)
+          for (let dx = -2; dx <= 2; dx++) {
+            const w = dy < 3 ? 1 : dy < 9 ? 2 : dx === 0 ? -1 : 1;
+            if (Math.abs(dx) > w || (dy >= 9 && dx === 0)) continue;
+            sc.put(rx + dx, top + 1 + dy, dy < 3 ? R.brown : R.leather, 0.12 + 0.06 * (dx < 0 ? 1 : 0), y);
+          }
+      } else for (let a = 0; a < 8; a++) sc.put(Math.round(rx + Math.cos((a / 8) * Math.PI * 2) * 2), Math.round(ry + drop + 3 + Math.sin((a / 8) * Math.PI * 2) * 3), R.cream, 0.5, y);
+    }
+  }
+  if (p.v === 'ropes') {
+    // Crows, going round the top of it.
+    for (let k = 0; k < 7; k++) {
+      const cx = Math.round(x + (hash2(seed, k, 47) - 0.5) * spread * 0.8);
+      const cy = Math.round(y - h - 4 + hash2(seed, k, 48) * 18);
+      for (const [dx, dy] of [[-2, -1], [-1, 0], [0, 0], [1, 0], [2, -1]]) sc.put(cx + dx, cy + dy, R.ink, 0, y);
+    }
+  }
+  sc.blockEllipse(x, y - 1, 14, 3.5);
+}
+
 /** A dolmen: two uprights and a capstone, big enough to walk under. */
 function dolmen(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -697,10 +802,10 @@ function dolmen(sc: Scene, p: P): void {
   for (const side of [-1, 1]) {
     const cx = x + side * (w * 0.32);
     for (let py = Math.floor(y - h * 0.72); py < y; py++) {
-      const hw = 6 + (vnoise(py * 0.2, side, seed) - 0.5) * 2;
+      const hw = w * 0.08 + (vnoise(py * 0.2, side, seed) - 0.5) * 2;
       for (let px = Math.floor(cx - hw); px <= cx + hw; px++) rock(px, py, (px - cx) / hw, y);
     }
-    sc.blockEllipse(cx, y - 1, 8, 3);
+    sc.blockEllipse(cx, y - 1, w * 0.1, 3);
   }
   for (let px = Math.floor(x - w / 2); px <= x + w / 2; px++) {
     const nx = (px - x) / (w / 2);
@@ -712,7 +817,7 @@ function dolmen(sc: Scene, p: P): void {
     }
   }
   // The rune under the capstone shows only with v: 'lit': dull red, like a coal seen through a hand.
-  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', 1.6, R.fire, 0.22, y - 2);
+  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', h / 35, R.fire, 0.22, y - 2);
 }
 
 /** A great bronze bell, canted over and sunk to its shoulder. */
@@ -787,6 +892,13 @@ function cairn(sc: Scene, p: P): void {
         if (k === 4 && py === cy - 2) sc.put(px, py, R.snow, 0.96, y);
         else sc.put(px, py, R.rock, 0.6 - 0.28 * nx - 0.18 * ny + (hash2(px, py, seed) - 0.5) * 0.1, y);
       }
+  }
+  if (p.v === 'frame') {
+    // A pedlar's carrying-frame of bent ash leaning on it: two uprights, rungs, a shelf at the foot, and the straps.
+    for (const dx of [8, 15]) line(sc, x + dx, y - 1, x + dx - 5, y - 25, R.wood, 0.62, y + 1, 1.6);
+    for (const t of [0.35, 0.65, 0.92]) line(sc, x + 8 - 5 * t, y - 1 - 24 * t, x + 15 - 5 * t, y - 1 - 24 * t, R.wood, 0.5, y + 1, 1.2);
+    line(sc, x + 7, y - 3, x + 18, y - 3, R.wood, 0.4, y + 1, 1.8);
+    for (const dx of [10, 13]) line(sc, x + dx, y - 6, x + dx - 3, y - 20, R.leather, 0.3, y + 1, 1);
   }
   if (p.v === 'pole') {
     line(sc, x + 1, y - 15, x + 2, y - 34, R.wood, 0.3, y, 1.5);
@@ -957,6 +1069,7 @@ Object.assign(PROPS, {
   rune: draw(rune),
   icegate: { draw: icegate, shadow: (sc: Scene, p: P, def: { kind: string }): void => void (def.kind === 'outdoor' && sc.shadowEllipse(p.x + 10, p.y + 2, (p.w ?? 100) * 0.56, 5)) },
   deadtree: shaded(deadtree, 6, 10, 2.5),
+  greatoak: draw(greatoak),
   bell: shaded(bell, 8, 22, 3.5),
   dolmen: shaded(dolmen, 10, 40, 5),
   cairn: shaded(cairn, 5, 12, 2.5),

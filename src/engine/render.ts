@@ -9,7 +9,7 @@ import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile } from './combat';
 import { all } from './rules';
-import { PH, PW, flameAt, type Scene } from './scene';
+import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH } from './sim';
 import type { Act, CharSpec, Dir } from './types';
@@ -177,10 +177,14 @@ export class Renderer {
       }
   }
 
-  private drawFlame(sc: Scene, f: { x: number; y: number; up: number; size: number }, tick: number, seed: number): void {
-    for (let up = 0; up <= 15 * f.size; up++)
-      for (let dx = Math.floor(-8 * f.size); dx <= 8 * f.size; dx++) {
-        const s = flameAt(dx / f.size, up / f.size, tick, seed);
+  private drawFlame(sc: Scene, f: Flame, tick: number, seed: number): void {
+    // A flame pressed flat is squat and wide, and its tongues lie over to one side.
+    const sy = f.size * (1 - (f.flat ?? 0) * 0.7);
+    const sx = f.size * (1 + (f.flat ?? 0) * 0.4);
+    const lean = (f.flat ?? 0) * 1.6;
+    for (let up = 0; up <= 15 * sy; up++)
+      for (let dx = Math.floor(-8 * sx); dx <= 8 * sx + lean * up; dx++) {
+        const s = flameAt((dx - lean * up) / sx, up / sy, tick, seed);
         if (s <= 0) continue;
         const x = f.x + dx;
         const y = f.y - f.up - up;
@@ -675,7 +679,9 @@ export class Renderer {
       // In some places the snow does not fall at all: it hangs where it was, until the weather breaks.
       const hung = !still ? sim.room.hung : undefined;
       // Out in the country, once it has broken, the weather comes as rain; where the snow hung, the last of it falls.
-      if (still && at && depthOf(sim.content, at[0], at[1]) > 0 && !sim.room.hung) {
+      // That holds for the places made by hand out there too (the gate, the Hanging Tree), not only the generated country.
+      const cell = at ?? sim.content.frontier?.grid[st.room] ?? null;
+      if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
         for (let i = 0, n = 70 + Math.min(80, far * 10); i < n; i++) {
           const near = i % 3 === 0;
           const x = Math.floor(hash2(i, 1, 9) * PW - t * 0.6);
