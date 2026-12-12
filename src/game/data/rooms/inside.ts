@@ -228,13 +228,15 @@ export const hall: RoomDef = {
     { on: 'veth', if: [COLD], do: [{ say: 'VETH. The furs lift on the pallet, and Marta\'s free hand comes down on them like a lid. She looks at you. You find that you have nothing further to say.' }] },
     { on: ['veth', 'iska', 'sol'], do: [{ say: '"Not under this roof," says Marta, without turning round. "This roof has had enough of words."' }] },
 
-    // --- The night the hearth is lit. Making for the door ends it: the hall empties, and Marta has something to hand over.
+    // --- The night the hearth is lit. Making for the door ends it: the hall empties, Marta has
+    // something to hand over, and the Thane sleeps till morning, the morning everybody will talk about.
     {
       zone: 'leaving', if: [{ flag: 'hall.feast' }],
       do: [
-        { set: 'hall.feast', to: false }, { muster: true }, { give: 'ember' }, { sound: 'quest' }, { goto: 'hall', x: 236, y: 150, dir: 'up' },
+        { set: 'hall.feast', to: false }, { muster: true }, { give: 'ember' }, { sound: 'quest' }, { goto: 'hall', x: 228, y: 140, dir: 'up' },
         { say: 'Late that night, when the hall has emptied and the fire has settled into the kind of red that will last till morning, Marta rakes out one coal with the tongs and drops it into a little box of horn and shuts the lid.\n\n"A coal knows its own hearth," she says. "Breathe on that and it\'ll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don\'t sneeze."\n\nYou hold the box in both hands. It is warm. As far as you know, nothing has ever been made to bring you back anywhere.\n\nYou turn the ring on your finger. It is old, and worn smooth by a good many hands.\n\n"It\'s an old word, Thane," says Marta. "There hasn\'t been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." She looks at the fire. "The Elder before me gave me that ring and a broom, and took me up to the barrow, and showed me a place in it that was swept clean with nobody in it. She told me to keep it swept. She didn\'t know who for. I\'ve swept it forty years."\n\nShe stands up, and her knees crack.\n\n"You can have the ring," says Marta. "I\'ll keep the broom."' },
-        { note: 'A bed has been made up for you beside the hearth.' },
+        { run: 'rest' }, { run: 'pass', arg: 'dawn' },
+        { say: 'You sleep nine hours without moving, and wake warm, which you had forgotten was possible.\n\nIn the morning there is smoke from every roof. Odd\'s forge is roaring, and Odd is talking to it about iron. Halla sleeps for a day and a night. So does the Elder, in her chair, and nobody says so. In the bed on the other side of the hearth, Tova asks you whether you have a name, and accepts that you have not, and names you herself, several times, none of them suitable.\n\nAnd it is still the coldest winter anyone can remember. It is colder every day.' },
       ],
     },
     // --- The feast for the thaw, and the end of the bench nearest the door.
@@ -279,11 +281,7 @@ export const hall: RoomDef = {
       do: [{ lose: 'bearskin' }, { set: 'hall.rug' }, { gold: 20 }, { heal: 10 }, { sound: 'take' }, { say: 'You unroll the white bearskin in front of the Elder\'s chair. Marta looks at it for a while. "My father had one of those," she says. "It went for boots, the winter I was nine." She puts her feet on it, experimentally, and her face does something it has not done in your hearing. "Twenty silver. Don\'t tell the smith what I paid; he\'ll want the same for nails."' }],
     },
     { on: ['sleep', 'sleep *'], if: [FEAST], do: [{ say: 'With all of Hollowmere round the bed? They would only watch.' }] },
-    {
-      on: ['sleep', 'sleep *'], if: [LIT, { not: { flag: 'hall.slept' } }],
-      do: [{ set: 'hall.slept' }, { run: 'rest' }, { say: 'You sleep nine hours without moving, and wake warm, which you had forgotten was possible.\n\nIn the morning there is smoke from every roof. Odd\'s forge is roaring, and Odd is talking to it about iron. Halla sleeps for a day and a night. So does the Elder, in her chair, and nobody says so. In the bed on the other side of the hearth, Tova asks you whether you have a name, and accepts that you have not, and names you herself, several times, none of them suitable.\n\nAnd it is still the coldest winter anyone can remember. It is colder every day.' }],
-    },
-    { on: ['sleep', 'sleep *'], if: [LIT], do: [{ run: 'rest' }, { say: 'You sleep in the bed by the Elder\'s hearth, and wake warm. On the other side of the fire somebody small is already awake, and has been waiting for you to be.' }] },
+    { on: ['sleep', 'sleep *'], if: [LIT], do: [{ run: 'rest' }, { run: 'pass', arg: 'dawn' }, { say: 'You sleep in the bed by the Elder\'s hearth, and wake warm. On the other side of the fire somebody small is already awake, and has been waiting for you to be.' }] },
     { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down in this hall and you would not get up. Even the frost in here is leaning away from where you are standing.' }] },
     { on: ['warm', 'warm *', 'sit hearth'], if: [LIT], do: [{ say: 'You stand in front of the fire and let it soak into you. It is a thing you could get used to.' }] },
     { on: ['read tome', 'take tome', 'look tome', 'read shelf'], do: [{ say: 'You open one at random. It is about sheep. So is the next.' }] },

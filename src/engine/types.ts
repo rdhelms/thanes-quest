@@ -367,6 +367,8 @@ export interface WordDef {
   kind: 'push' | 'freeze' | 'reveal' | 'smite';
   /** Ticks before it can be spoken again. */
   cooldown: number;
+  /** What is seen when it is said where nothing answers it: no rule of the room's, and nothing hostile about. */
+  bare?: string;
 }
 
 export interface PerkDef {

@@ -86,6 +86,7 @@ export const chars: Record<string, CharDef> = {
       ],
       work: [
         { if: [LIT], say: `"Marta has work for a Thane; she has work for everybody. And there are people out past the valley who'd pay for a strong arm, Halla says."` },
+        { if: [{ quest: 'hearth', min: 2 }], say: `"She found you something, then. She finds everybody something."` },
         { say: `"Work? There's no work. There's keeping warm." She considers you. "Marta will find you something. She finds everybody something."` },
       ],
       name: `"Sigga. I bake, when there's a fire to bake with."`,
@@ -233,7 +234,7 @@ export const chars: Record<string, CharDef> = {
       {
         // The morning after: the second part of the story begins.
         if: [LIT, { quest: 'north', max: 0 }],
-        say: `There is smoke from every roof this morning, and frost on the inside of the shutters all the same. Marta is looking at it.\n\n"It's still the coldest winter anyone can remember," she says. "It's colder every day. I can count, Thane. One hearth doesn't mend that." She turns round. "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right."`,
+        say: `There is smoke from every roof, and frost on the inside of the shutters all the same. Marta is looking at it.\n\n"It's still the coldest winter anyone can remember," she says. "It's colder every day. I can count, Thane. One hearth doesn't mend that." She turns round. "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right."`,
         do: [{ quest: 'north', stage: 1 }, { score: 2, id: 'north.start' }],
       },
       { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending as you come in, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },

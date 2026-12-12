@@ -648,6 +648,8 @@ export class Shell {
         m.dy = Math.max(y0, Math.min(y1, m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0)));
       } else if (key === 'Enter' || key === 'Escape' || (key === ' ' && !typed) || (m.k === 'msg' && m.any)) {
         this.modals.shift();
+        // Esc puts the whole of a page away, not just the sheet of it showing.
+        if (key === 'Escape' && m.k === 'page') while (this.modal?.k === 'page' && this.modal.title === m.title) this.modals.shift();
         // A line typed while the box was up is sent, and carried out once any boxes still to come are read.
         if (key === 'Enter' && this.input) this.submit(this.input);
       }

@@ -169,7 +169,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(said()).toContain("I'll keep the broom");
   expect(has('ember')).toBe(true);
   expect(sim.state.room).toBe('hall');
-  expect(bot.say('sleep')).toContain('smoke from every roof');
+  expect(said()).toContain('smoke from every roof');
   bot.meet('tova');
   expect(bot.say('talk to tova')).toContain('Biscuit');
   return bot;

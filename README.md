@@ -141,7 +141,8 @@ tougher. On its north side the second is the last: it runs on east and west with
 no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
 names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
 with a gold pennant, and the walls of the marches with the gaps where passes go through; the
-arrow keys look about it. There is a day and a night, it snows, and there is music (Esc opens the menu to
+arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
+of view, and a click or tap on it looks there; a red one points back to where you stand. There is a day and a night, it snows, and there is music (Esc opens the menu to
 switch music or sound effects off).
 
 The first story, The Cold Hearth, ends with a fire lit and a ring given. That does not finish

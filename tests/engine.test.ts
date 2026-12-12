@@ -2039,12 +2039,14 @@ describe('a Thane at home', () => {
     sim.state.flags['hearth.lit'] = true;
     sim.enterRoom('hall', 160, 120);
     expect(type(sim, 'look at the bed')[0]).toContain("A bed made up for you beside the Elder's hearth");
-    // The first night in it is the one that ends the first part of the story.
-    expect(type(sim, 'sleep')[0]).toContain('In the morning there is smoke from every roof');
-    expect(sim.p.hp).toBe(sim.p.maxHp);
+    // (The first night in it is told where the first part of the story ends, at the door.)
+    // A night in it mends you, and you wake in the morning.
     sim.p.hp = 3;
+    sim.state.tick += 6000;
+    expect(sim.daylight()).toBe(0);
     expect(type(sim, 'sleep')[0]).toContain('somebody small is already awake');
     expect(sim.p.hp).toBe(sim.p.maxHp);
+    expect(sim.daylight()).toBe(1);
     stand(sim, 'tova');
     expect(type(sim, 'talk to tova')[0]).toContain("you're Biscuit");
     expect(type(sim, 'talk to tova')[0]).toContain("You're Door");
@@ -3436,7 +3438,10 @@ describe('the night the hearth is lit', () => {
     // The night ends by the fire, not out in the square. Everybody has gone home: the hall has only its Elder and the girl.
     expect(shell.sim.state.room).toBe('hall');
     expect(folk(shell)).toEqual(['marta', 'tova']);
-    expect(typed(shell, 'sleep')[0]).toContain('In the morning there is smoke from every roof');
+    // And sleeps till the morning everybody will talk about: the night is over.
+    expect(farewell).toContain('In the morning there is smoke from every roof');
+    expect(shell.sim.daylight()).toBe(1);
+    expect(typed(shell, 'sleep')[0]).toContain('somebody small is already awake');
     expect(typed(shell, 'talk to elder').join(' ')).toContain("He'll be half right");
     shell.keyDown('Escape');
     typed(shell, 'leave');
