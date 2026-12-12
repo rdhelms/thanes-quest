@@ -36,7 +36,9 @@ steading where somebody lives) or at the lip of the valley, which nothing follow
 A long day's walk out, past every place with a name, the land goes up in a wall of sheer rock that
 runs right round the country, and beyond it there is another. Each wall is crossed only at a few
 passes, and every pass is held, by reavers who take a toll of whatever a traveller carries or by a
-pack denned in the gap. Once beaten, a pass stays open. On its north side the second wall is the
+pack denned in the gap. All along the wall the way to the nearest pass can be told by its keepers'
+fire or their howling, and folk who tell of a place beyond the wall tell the way through it. Once
+beaten, a pass stays open. On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
 
 Old words of power are cut into standing stones. A word cannot be taught. A person learns it by
@@ -381,7 +383,8 @@ between its roots.
 
 **The Giant's Table**, far to the south, beyond the first wall. Two stones the height of a house
 stand on a bare rise, with a third laid across them. A scratched line says "It shows itself when the
-sun is gone."
+sun is gone." Whoever sits under the capstone to wait for that is not the first: the rock is worn
+where they sat.
 
 **The white hart.** A long way out there is a deer as white as the drifts. Toke saw it once at dusk
 and did not loose, and has never been sure whether that was wisdom.

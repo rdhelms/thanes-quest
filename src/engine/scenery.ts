@@ -696,8 +696,8 @@ function dolmen(sc: Scene, p: P): void {
       else rock(px, py, nx * 0.7 + (py - top) / (foot - top) * 0.5, y);
     }
   }
-  // The rune under the capstone: dull by day, alight with v: 'lit'.
-  glyph(sc, x, Math.round(y - h * 0.36), 'b', 1.6, p.v === 'lit' ? R.glow : R.rock, p.v === 'lit' ? 0.95 : 0.2, y - 2);
+  // The rune under the capstone shows only with v: 'lit': dull red, like a coal seen through a hand.
+  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', 1.6, R.fire, 0.22, y - 2);
 }
 
 /** A great bronze bell, canted over and sunk to its shoulder. */
