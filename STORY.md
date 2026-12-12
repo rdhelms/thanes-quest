@@ -27,7 +27,9 @@ Three things are kept in Hollowmere, and nobody knows who for.
   ring by for when there is.
 
 Beyond the valley is the wild. It belongs to nobody, and it holds trappers, reavers, beasts, and the
-dead. Out there the ground is frozen too deep for a spade, so nobody buries anybody, and the dead do
+dead. Reavers live on whatever they can take from whoever walks past, and do not ask first. Most of
+the wild is empty country, and what is killed out there stays dead a while before something else
+moves in. Nothing hunts on the valley's own roads. Out there the ground is frozen too deep for a spade, so nobody buries anybody, and the dead do
 not stay where they are put. They walk, with frost in their beards, at the pace of people who have
 been going somewhere a long time and are no nearer. They all go one way: north. Whatever catches a
 traveller's scent follows it from place to place, and gives up only at a haven (a shrine, or a
@@ -107,7 +109,8 @@ watchtower, for a bottle of the black stuff that Runa makes, which puts back wha
 out. Halla gives the hero her flint and steel, and a horn with three coals from her fire, which are
 dead before the hero is out of the valley, as she said they would be. Out past the valley a fire lights.
 
-By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
+A robber with a bow has made camp in the lee of the old watchtower, among other people's emptied
+packs, and comes at the hero up the road. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
 the air, each flake as fixed as a nail; a fire beside the speaker lies down and goes out, and the
 heat is drawn from the speaker's fingers. Runa fills a stone bottle and asks whether the girl is
 breathing. The hero cannot remember having seen her breathe. Runa says that Marta was always quicker
@@ -225,6 +228,10 @@ place there is: the end of the bench nearest the door. Halla's hand goes out to 
 it," says Marta. She comes the length of the hall and puts down a purse from every household, and
 the horn box. "It came back without you. Don't do that again." The Thane drinks the cup that nobody
 drinks, and Halla fills it again.
+
+Then Marta tells it. The woman came by the coal onto the Elder's hearthstone in the middle of supper,
+with the boy in her arms, and Tova saw the ring before anybody. The whole village took them up to
+the barrow the next morning. The place was swept.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Of the
 woman he says only that Marta managed nine days of it, and that he knows a little about not being

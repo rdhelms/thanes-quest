@@ -292,7 +292,7 @@ export const inn: RoomDef = {
   id: 'inn',
   music: 'hearth',
   name: 'The Kettle and Helm',
-  look: 'The whole of Hollowmere is in the common room of the inn: in blankets, on benches, on the floor, as close to the hearth as they can be without touching it. The fire is small and low, and it lies flat, as if a wind were pressing on it, though there is no wind. A woman sits on a stool in front of it and feeds it one stick at a time. Nothing in here smells of anything but people.',
+  look: 'The whole of Hollowmere is in the common room of the inn: at the table, on the benches, on the floor, and every one of them turned toward the hearth. The fire is small and low, and it lies flat, as if a wind were pressing on it, though there is no wind. A woman sits on a stool at the side of it and feeds it one stick at a time. Nothing in here smells of anything but people.',
   lookWhen: [{ if: [LIT], look: 'The inn: one room, a counter, a table, a bed in the corner that is let by the night. The fire burns without being begged to. It smells of ale, wet wool and bread, and of having been scrubbed.' }],
   scene: {
     kind: 'indoor', walkTop: 104, ambient: 0.6,

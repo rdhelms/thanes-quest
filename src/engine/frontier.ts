@@ -108,6 +108,48 @@ export function nameAt(c: Content, X: number, Y: number): string {
   return n.at.get(`${X},${Y}`)!;
 }
 
+/** How far apart two generated places of a kind must be before they may open their descriptions alike. */
+const OPEN_APART = 4;
+type Openings = { at: Map<string, string>; used: Map<string, [number, number][]>; ring: number };
+const openCache = new WeakMap<Content, Openings>();
+
+/**
+ * The sentence a generated place's description opens with. Handed out from home outward like
+ * names: each place takes, of its kind's sentences, one that no place within OPEN_APART has, or
+ * failing that the one used least nearby; where it starts in the list comes from its position.
+ */
+export function openingAt(c: Content, X: number, Y: number): string {
+  const f = c.frontier!;
+  let o = openCache.get(c);
+  if (!o) openCache.set(c, (o = { at: new Map(), used: new Map(), ring: -1 }));
+  const want = ringOf(X, Y);
+  for (let r = o.ring + 1; r <= want; r++) {
+    const ring: [number, number][] = [];
+    for (let k = -r; k <= r; k++) ring.push([k, -r]);
+    for (let k = -r + 1; k <= r; k++) ring.push([r, k]);
+    for (let k = r - 1; k >= -r; k--) ring.push([k, r]);
+    for (let k = r - 1; k > -r; k--) ring.push([-r, k]);
+    for (const [x, y] of r ? ring : [[0, 0] as [number, number]]) {
+      const biome = kindAt(c, x, y);
+      if (!biome || biome === 'valley') continue;
+      const all = (f.text[biome as Biome] ?? f.text.crags).look;
+      const start = mix(x, y, f.seed, 47) % all.length;
+      const nearby = (line: string): number => (o!.used.get(line) ?? []).filter(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART).length;
+      let line = all[start];
+      let best = Infinity;
+      for (let k = 0; k < all.length && best; k++) {
+        const cand = all[(start + k) % all.length];
+        const score = nearby(cand);
+        if (score < best) [line, best] = [cand, score];
+      }
+      o.at.set(`${x},${y}`, line);
+      (o.used.get(line) ?? o.used.set(line, []).get(line)!).push([x, y]);
+    }
+    o.ring = r;
+  }
+  return o.at.get(`${X},${Y}`) ?? (f.text[kindAt(c, X, Y) as Biome] ?? f.text.crags).look[0];
+}
+
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const ridges = (n: number, way: string): string => `${COUNT[n] ?? n} ${n === 1 ? 'ridge' : 'ridges'} ${way}`;
 
@@ -612,6 +654,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(valley ? [] : [{ enter: true, if: [{ not: { flag: 'hint.wild' } }], do: [{ set: 'hint.wild' }, { note: f.text.firstStep }] } as Rule]),
   ];
   if (road) things.push({ id: 'path', nouns: ['path'], x: 160, y: 136, reach: 400, look: road.says });
+  for (const [k, t] of (valley?.roads?.[`${X},${Y}`]?.things ?? []).entries()) things.push({ id: `road${k}`, nouns: t.nouns, x: 160, y: 140, reach: 400, look: t.look });
   const npcs: NpcDef[] = [];
   const doors: DoorDef[] = [];
   let mark: string = valley ? (ground === 'pines' ? 'wood' : ground) : biome;
@@ -728,7 +771,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const sx = walls.includes('e') ? 306 : walls.includes('w') ? 14 : 160;
     const sy = walls.includes('s') ? 160 : walls.includes('n') ? walkTop + 6 : 134;
     // "Wall" is the word for an inscription, the way the vocabulary has it, but under a march it means the march.
-    things.push({ id: 'scarp', nouns: ['scarp', 'inscription'], x: sx, y: sy, reach: 400, look: (walls.some((w) => edgeOf(c, X, Y, w) === 'pass') && f.text.scarpLookPass) || f.text.scarpLook || f.text.scarp.replace('%s', WAY[walls[0]]) });
+    things.push({ id: 'scarp', nouns: ['scarp', 'inscription'], x: sx, y: sy, reach: 400, look: (walls.some((w) => edgeOf(c, X, Y, w) === 'pass') && f.text.scarpLookPass) || f.text.scarpLook || String(f.text.scarp).replace('%s', WAY[walls[0]]) });
     rules.push({ on: ['climb scarp', 'climb inscription', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
   }
   if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
@@ -763,7 +806,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const count = empty || hold ? 0 : Math.min(might, crowd);
   const spawns: SpawnDef[] = [];
   for (let k = 0; k < might; k++) {
-    const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: 3000, level, ...(valley ? { when: 'day' as const } : {}) };
+    const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, ...(valley ? { when: 'day' as const } : {}) };
     if (k < count) spawns.push(s);
   }
   // A pass is held instead by whatever holds it, and once they are beaten they stay beaten.
@@ -802,7 +845,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (might && night?.length && !valley) {
     const abroad = night[tier(night.length)];
     if (abroad.length) {
-      const s: SpawnDef = { id: `${id}:night`, kind: pick(abroad), x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: 3000, level, when: 'night', if: f.nightIf };
+      const s: SpawnDef = { id: `${id}:night`, kind: pick(abroad), x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, when: 'night', if: f.nightIf };
       if (dark && !hold) spawns.push(s);
     }
   }
@@ -894,13 +937,16 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
   const homeward = (w: Side): boolean => (w === 'n' ? Y > 0 : w === 's' ? Y < 0 : w === 'e' ? X < 0 : X > 0);
-  const far = level >= 3 && !inside && walls.some(homeward) ? ' ' + f.text.deep : '';
+  const far = level >= 3 && !inside && walls.some((w) => homeward(w) && edgeOf(c, X, Y, w) === 'pass') ? ' ' + f.text.deep : '';
   // The walls, as the country round them describes them.
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
   const gaps = told.filter((w) => edgeOf(c, X, Y, w) === 'pass');
+  // Neighbours along a wall say it in different words: the cells along it differ by one in X or Y.
+  const scarps = typeof f.text.scarp === 'string' ? [f.text.scarp] : f.text.scarp ?? [];
+  const scarpSays = scarps.length ? scarps[(((X + Y) % scarps.length) + scarps.length) % scarps.length] : '';
   const scarp =
-    (told.length && f.text.scarp ? ' ' + f.text.scarp.replace('%s', listed(told.map((w) => WAY[w]))) : '') +
+    (told.length && scarpSays ? ' ' + scarpSays.replace('%s', listed(told.map((w) => WAY[w]))) : '') +
     (gaps.length && f.text.scarpGap ? ' ' + f.text.scarpGap.replace('%s', listed(gaps.map((w) => WAY[w]))) : '');
   // Where there is no way through here, which way the nearest one lies along the wall: told by
   // what can be seen or heard of whoever holds it, and once they are beaten, plainly.
@@ -914,7 +960,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // A name is drawn here as it always was, so that the same numbers follow; the place's name is
   // given out by nameAt, so that no two places near each other share one.
   placeName(pick(text.first), text.second, pick);
-  const opening = pick(text.look);
+  const drawn = pick(text.look);
+  const byHand = valley?.roads?.[`${X},${Y}`];
+  const opening = byHand?.look ?? (valley ? drawn : openingAt(c, X, Y));
   const describe = (way: string, beaten = false): string =>
     `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');

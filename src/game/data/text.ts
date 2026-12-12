@@ -4,6 +4,7 @@ export const text: Record<string, string> = {
   unknownWord: 'The saga has no use for the word "%s".',
   noVerb: 'That is a thing, not a deed. What do you want to do with it?',
   notHere: 'You see nothing of the kind here.',
+  deadFoe: 'It is dead. There is nothing more on it worth the taking.',
   notClose: 'You are not close enough.',
   takeWhat: 'Take what, exactly?',
   haveIt: 'You already have it.',

@@ -16,6 +16,8 @@ const COLD: Cond = { not: LIT };
 const THAW: Cond = { flag: 'thaw.home' };
 /** The woman with the ring came home by the coal, and Hollowmere knows it. */
 const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
+/** What Marta tells of the woman who came home by the coal. */
+const SHE_CAME = `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up the next morning. All of us. The place was swept. I'd seen to that much, at least, without knowing."`;
 
 export const chars: Record<string, CharDef> = {
   sigga: {
@@ -23,7 +25,7 @@ export const chars: Record<string, CharDef> = {
     name: 'Sigga',
     nouns: ['sigga'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'blue', legs: 'blue', boots: 'leather', dress: true, apron: 'cream', collar: 'cream' },
-    look: 'A woman in three shawls, stamping her feet beside a board of dough: eleven loaves\' worth, gone hard and white as river stones. She is the only person out of doors in Hollowmere.',
+    look: 'A woman in three shawls, stamping her feet beside a board of dough: eleven loaves\' worth, gone hard and white as river stones.',
     lookWhen: [
       { if: [THAW], look: 'A woman in a blue wool dress, down to one shawl, with flour to the elbows and bread to give away.' },
       { if: [LIT], look: 'A woman in a blue wool dress and two shawls, with flour on her apron and the look of somebody with an oven to get back to.' },
@@ -201,7 +203,7 @@ export const chars: Record<string, CharDef> = {
     name: 'Elder Marta',
     nouns: ['elder'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'long', tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, collar: 'purple' },
-    look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour in the room. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
+    look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour about her. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
     lookWhen: [
       { if: [THAW], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back. She has lost the muffler somewhere and does not seem to miss it.' },
       { if: [LIT], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with her mending in her lap. She has the look of somebody who has slept, once, and means to be sparing with it.' },
@@ -212,6 +214,9 @@ export const chars: Record<string, CharDef> = {
       // The night the hearth is lit, with everybody in the hall.
       { if: [{ flag: 'hall.feast' }], brief: true, say: `"Let them shout," says Marta. She is still on the stool, though there is no need for it now, with her hand on the furs, feeling them go up and down. "They've been quiet long enough." Her eyes are on the open door, and the cold coming in at it.` },
       // The feast for the thaw. What she has to say is said when the Thane sits down.
+      // Once the cup is drunk, she tells what became of the woman, without being asked.
+      { if: [{ flag: 'home.cup' }, ...CAME, { not: { flag: 'marta.told' } }], say: SHE_CAME, do: [{ set: 'marta.told' }] },
+      { if: [{ flag: 'hall.thaw' }, { flag: 'home.cup' }], brief: true, say: `"Eat," says Marta. "There'll be work tomorrow. There always is."` },
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"Shut the door," says Marta, from the far end of the table, without looking up.` },
       // First meeting, if it was not at the inn.
       {
@@ -221,7 +226,7 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [{ quest: 'hearth', max: 1 }],
-        say: `"Odd's girl. Tova. She took the lung-cold at midwinter." She speaks as if she were reading out a list of stores. "There's a herb-wife called Runa, down the south road past the old watchtower, who makes a black stuff for what the cold does to people. Two days there and back if the wolves are busy elsewhere. Bring me a bottle of it."\n\nYou ask why nobody from the village has gone.\n\n"Toke can't draw his bow. Gorm's no use to me dead. I don't intend to lose anybody this winter." She looks at you, with nothing in her face at all. "I have nobody I can spare. You, I can spare."\n\nWhile you stand there her lips move once, without a sound you can catch, and a cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair.`,
+        say: `"Odd's girl. Tova. She took the lung-cold at midwinter." She speaks as if she were reading out a list of stores. "There's a herb-wife called Runa, down the south road past the old watchtower, who makes a black stuff for what the cold does to people. There and back in a day, if the wolves are busy elsewhere. Bring me a bottle of it."\n\nYou ask why nobody from the village has gone.\n\n"Toke can't draw his bow. Gorm's no use to me dead. I don't intend to lose anybody this winter." She looks at you, with nothing in her face at all. "I have nobody I can spare. You, I can spare."\n\nWhile you stand there her lips move once, without a sound you can catch, and a cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair.`,
         do: [{ run: 'home', arg: 'runa' }, { run: 'mark', arg: 'runa' }, { quest: 'hearth', stage: 2 }, { score: 5, id: 'hearth.start' }, { note: "Runa's steading is marked on your map." }],
       },
       { if: [{ quest: 'hearth', is: 2 }], say: `"The south road. Past the old watchtower. A black stuff, in a bottle." She does not look up. "You are still here."` },
@@ -251,12 +256,31 @@ export const chars: Record<string, CharDef> = {
         { if: [{ quest: 'message', is: 2 }], say: `"You have the glove. Take it to him. And remember what you're not to tell him."` },
         { say: `"A hunter. He went north forty years ago, and a bear had him, or so the trappers said." Her face gives nothing away, which from Marta is a kind of answer.` },
       ],
+      // Once the woman has come home, until Marta has told of it, she is the woman anybody asks about.
+      sigga: [{ if: [...CAME, { not: { flag: 'marta.told' } }], say: SHE_CAME, do: [{ set: 'marta.told' }] }, { say: `"Sigga bakes. She'll tell you so herself, and everything else besides."` }],
+      kneeler: [{ if: CAME, say: SHE_CAME }, { if: [{ flag: 'sol.said' }, THAW], say: `"A ring like that one," says Marta. "I know a little more than I did about a broom. That will do me."` }],
+      chest: [{ if: CAME, say: SHE_CAME }],
+      boy: [
+        { if: CAME, say: SHE_CAME },
+        { if: [{ flag: 'boy.home' }], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing."` },
+        { say: `"Which boy? Hollowmere has a few, and every one of them is in somebody's way."` },
+      ],
+      ember: [
+        { if: CAME, say: SHE_CAME },
+        { if: [LIT], say: `"A coal knows its own hearth. Breathe on it, and it'll bring you back to this one. One, and what you can carry. Don't waste it."` },
+      ],
+      stop: [
+        { if: [{ flag: 'hall.laid' }, COLD, { not: { flag: 'marta.stopped' } }, { quest: 'hearth', is: 3 }, { knows: 'word:iska' }], say: '', do: [{ cmd: 'give flint elder' }] },
+        { if: [COLD, { knows: 'word:iska' }], say: `"If I stop, she breathes out," says Marta. "And there is nothing in this hall to breathe in by." Her lips move again.` },
+        { if: [COLD], say: `"Stop what?" says Marta. Her lips go on moving.` },
+        { say: `"I did," says Marta. "Once. It was enough."` },
+      ],
       tova: [
         { if: [LIT], say: `"Mending. Loud. She has named the bellows, the hearth and you, and none of you asked."` },
         { say: `"She is seven. She took the lung-cold at midwinter. She is not worse." Marta's hand does not move on the furs. "That is all there is to tell."` },
       ],
       barrow: [
-        { if: CAME, say: `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up the next morning. All of us. The place was swept. I'd seen to that much, at least, without knowing."` },
+        { if: CAME, say: SHE_CAME },
         { if: [{ flag: 'boy.home' }, THAW], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing." Marta looks at the fire. "It was swept for more than him. There's room beside him yet, and I sweep it. It isn't for you or me to say that nobody's coming."` },
         { if: [{ flag: 'sol.said' }, THAW], say: `"I went up and swept it, the morning the wind changed. I shall go on. It isn't for you or me to say that nobody's coming."` },
         { if: [LIT], say: `"I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty. She didn't know who for." Marta looks at the fire. "You can have the ring. I'll keep the broom."` },
@@ -329,6 +353,7 @@ export const chars: Record<string, CharDef> = {
     },
     shrug: [
       { if: [LIT], say: `"I have a village to keep," says Marta. "Bring me questions that help."` },
+      { if: [{ quest: 'hearth', min: 3 }], say: `"Not now," says Marta. Her lips move.` },
       { say: `"I have a child to keep," says Marta. "Bring me a bottle."` },
     ],
     menu: [
@@ -348,7 +373,7 @@ export const chars: Record<string, CharDef> = {
   odd: {
     id: 'odd',
     name: 'Odd the smith',
-    nouns: ['odd'],
+    nouns: ['odd', 'man'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', apron: 'leather' },
     look: 'A broad, bald man in a leather apron, on the step of the hall with his hands hanging between his knees. A smith, by the forearms. He is not looking at anything.',
     lookWhen: [
@@ -373,7 +398,7 @@ export const chars: Record<string, CharDef> = {
       { if: [THAW], say: `"Iron works sweeter since the wind changed. Don't ask me why. I only hit it." He jerks his head at the forge. "Edge or mail, whenever you've the silver."` },
       { if: [LIT, { not: { flag: 'odd.cheer' } }], say: `"Forge is lit." It is the most cheerful you have ever seen him, which is to say he very nearly looks at you. "Bring me a blade and silver and I'll put a better edge on it than it came with. Mail too."`, do: [{ set: 'odd.cheer' }] },
       { if: [LIT], say: `He jerks his head at the forge. "Edge or mail, whenever you've the silver."` },
-      { say: `"There's a sword on the bench by the anvil. Twenty-five. Shield's fifteen. Leave the silver on the anvil." He does not look round. "I made them before. They're still good. Things keep, cold. That's the trouble with it."` },
+      { say: `"I've a sword put by. Twenty-five. Shield's fifteen. Leave the silver on the anvil." He does not look round. "I made them before. They're still good. Things keep, cold. That's the trouble with it."` },
     ],
     topics: {
       sword: `"Iron. Sharp on both sides, pointed at one end. Twenty-five silver, and it'll outlast you."`,
@@ -435,7 +460,7 @@ export const chars: Record<string, CharDef> = {
     name: 'Halla',
     nouns: ['halla'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'green', boots: 'leather', dress: true, apron: 'cream' },
-    look: 'A big woman on a stool in front of the fire, feeding it one stick at a time, the way you would feed a lamb that has stopped wanting to eat. Her eyes are red to the rims.',
+    look: 'A big woman on a stool at the side of the fire, feeding it one stick at a time, the way you would feed a lamb that has stopped wanting to eat. Her eyes are red to the rims.',
     lookWhen: [{ if: [LIT], look: 'The innkeeper: a big woman with her sleeves rolled, who has plainly slept, and washed, and is enjoying both.' }],
     talk: [
       { if: [{ flag: 'hall.feast' }], brief: true, say: 'Halla, with no fire left to feed, is asleep on her feet at the back of the hall. Nobody wakes her. You do not either.' },
@@ -509,6 +534,10 @@ export const chars: Record<string, CharDef> = {
         { say: `"In the corner with his books, complaining about the light. He walked in from the tarn the second day with a sack on his back. I thought it was food."` },
       ],
       runa: `"Born here. She brews a black stuff that puts back what the cold takes. The red ones are Fenn's, whatever she tells you."`,
+      toke: [
+        { if: [LIT], say: `"Out in the pinewood, where he'd sooner be. Nine nights on my floor with his hand in a rag, and he thanked me for the floor."` },
+        { say: `"Over there, with his hand in a rag. He's slept on my floor nine nights and drunk nothing. I don't know what I'm keeping him for."` },
+      ],
     },
     shrug: `"That's past what I know," says Halla. "I know ale, and who drinks too much of it."`,
     full: `"You'll rattle," says Halla, looking at your pack. "Put something down first. There's a chest by the bed for lodgers, and the floor is free."`,
@@ -527,7 +556,7 @@ export const chars: Record<string, CharDef> = {
   fenn: {
     id: 'fenn',
     name: 'Old Fenn',
-    nouns: ['fenn'],
+    nouns: ['fenn', 'man'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, cloak: 'grey' },
     look: 'The oldest person you have ever seen, in a grey robe, with a white beard to his belt and ink on every finger. He looks at you as if you were a footnote.',
     lookWhen: [
@@ -580,6 +609,7 @@ export const chars: Record<string, CharDef> = {
           do: [{ quest: 'errand', stage: 1 }, { score: 2, id: 'errand.start' }],
         },
         { if: [{ quest: 'errand', is: 2 }], say: `"It's only ice now. Forty years I went down to that shore every morning, to look at one bright thing I couldn't reach." Fenn turns a page. "I shall have to find something else to do with my mornings. I'm told that is what books are for."` },
+        { if: [{ knows: 'word:iska' }], say: `"Thin in the middle. It wouldn't hold you unless something froze it harder." He looks at you over the top of the book. "And you have the word for it now. Don't stand there telling me so. Go and say it."` },
         { say: `"Thin in the middle. It wouldn't hold you unless something froze it harder. ISKA would, if you had it. The stone that holds ISKA stands by the old watchtower, out past the ford."` },
       ],
       amulet: [
@@ -662,7 +692,7 @@ export const chars: Record<string, CharDef> = {
   toke: {
     id: 'toke',
     name: 'Toke the hunter',
-    nouns: ['toke'],
+    nouns: ['toke', 'man'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A lean man in a green hood, nursing a hand bound up in rags. He is watching the door, not you.',
     lookWhen: [
@@ -806,7 +836,7 @@ export const chars: Record<string, CharDef> = {
   ivar: {
     id: 'ivar',
     name: 'Ivar One-Glove',
-    nouns: ['ivar'],
+    nouns: ['ivar', 'man'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'short', beard: true, tunic: 'green', legs: 'grey', boots: 'fur', cloak: 'leather' },
     look: 'An old hunter, lean as a rail. His right sleeve is pinned up at the wrist, and his left hand is bare and the colour of oak. He leans on a spear he plainly no longer needs for walking.',
     lookWhen: [{ if: [{ quest: 'message', is: 3 }], look: 'An old hunter, lean as a rail. His right sleeve is pinned up at the wrist, and on his left hand is a glove of good grey wool, which he keeps looking at. His spear is yours now, and he does not seem to miss it.' }],
@@ -932,7 +962,7 @@ export const chars: Record<string, CharDef> = {
   gorm: {
     id: 'gorm',
     name: 'Gorm the farmer',
-    nouns: ['gorm'],
+    nouns: ['gorm', 'man'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'short', beard: true, tunic: 'leather', legs: 'grey', boots: 'leather', collar: 'white' },
     look: 'A big, slow farmer in a sheepskin jerkin, with the stunned look of a man who has been robbed and has not finished being angry about it.',
     lookWhen: [{ if: [{ quest: 'stores', is: 2 }], look: 'A big, slow farmer in a sheepskin jerkin, with straw in his beard.' }, { if: [COLD], look: 'A big man in a sheepskin jerkin, sitting with his head in his hands. Somebody tells you, as if it explained him, that robbers took his seed grain.' }],
