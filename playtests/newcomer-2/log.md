@@ -255,3 +255,15 @@ What I was doing: standing at the entrance of Fang Nick, at night, just restored
 Why I stopped: since the lovely Fenn scene (about 1 h 27), I've spent nearly half an hour walking the same snowy screens and fighting — robbers, a dead man, two wolves, die, restore, the same two wolves and the same dead man. That's exactly the bit of this game I don't enjoy, and dying put me straight back into it, not before it. On my phone, at this point, I go back to my TV episode. I don't feel bad about it.
 
 Would I open it again tomorrow without anybody reminding me? **No.** The first story was wonderful and I'd tell people about it, but what's in front of me now is "fight past the wolves in the gap, then find a stone table three screens south in the dark, with a map that doesn't show it". I'd need someone to tell me the fighting gets easier, or that I can skip it. If my friend asked "did you get to the giant's table?" I might try once more. On my own, no.
+
+## From memory
+
+A frozen valley with one chimney smoking. A village called Hollowmere where every fire "lay down like a dog that's been told to" on midwinter night. Sigga the baker who talks before you've asked and makes dough every morning "in case". Odd the smith whose little girl Tova "was going to say something, she had her mouth open for it". Halla at the inn who hasn't let her fire go out in nine days and keeps the flint round her neck, and gave it to me. Toke the hunter with the bitten hand. Old Fenn the grumpy hermit: "You're in my light."
+
+Marta Coldhand, the Elder, purple muffler, picks me because "who would miss you?" — "Good." She sends me for medicine from Runa, the herb-woman past the watchtower. On the way I learn a word, ISKA, from a stone where Marta and Runa sat as children, and work out that Marta has been holding Tova in the middle of her last breath with that word, and that's why no fire will light. She has to choose to stop, and trust a stranger to get a fire going in time. She does. The girl cries. Marta gives me her ring: Thane of Hollowmere. The village crowds in "to see whether it would take. It roars."
+
+Then: she's been sweeping an empty place in the barrow for forty years for a Thane nobody remembers; the cup filled every day for nobody; the bench by the door I mustn't sit on. A coal in a horn box that brings me back to her fire. And it's still getting colder. Fenn: something much bigger than Marta, north past a gate guarded by dead men; a word the dead can't stand, under a giant's stone table, far south, at night.
+
+Also: a pike living in a boot. Wolves that sit down at the edge of the valley and won't come in. A fingerpost: ELDMARK, THREE DAYS — NOT ANY MORE.
+
+What I still wonder: Who was the Thane the cup and the bench and the swept place were for? What happened to Eldmark? Who are the dead men and why do they want to come into the valley? What was the glinting thing on the ice? Who was the "figure facing the valley" at The Watcher that I never saw? And who were the men I killed at the towers?
