@@ -273,3 +273,13 @@ What I still wonder: Who was the Thane the cup and the bench and the swept place
 It's a little pixel-art adventure on your phone, all snow and pine trees and northern lights, and it's beautifully written — like a short story you get to walk around in. You're a drifter who turns up at a frozen village where the fires won't light, and a hard old woman sends you off for medicine for a sick girl because you're the one person nobody would miss. The first hour is a proper, complete little story, and the ending — I won't spoil it — got me. Everyone in it talks like a real person and says one line you remember. It's also quietly funny.
 
 But. It's really a game for people who already play games. You walk by tapping and it's easy to wander off the edge of a screen into the wrong field; nobody tells you where anything is, so I had to look up where the first place was; the map is tiny; and there's a lot of fighting wolves and walking dead with Hit and Guard buttons, which I got OK at but never enjoyed. In the second evening I hit a gap full of wolves, died, came back right in the middle of the same fight, and gave up. So: play the first hour. It's worth it for that alone.
+
+## Against the alternatives
+
+1. **An episode of the TV drama.** It's what I actually went back to, twice. No effort, no getting lost, and a good episode moves me about as much as Marta's ending did, without the half hour of wolves either side.
+2. **Thane's Quest (the first hour).** The best *story* I've had on my phone, by a mile, and on the night I played up to the fire I'd have put it first. But it costs a lot of effort and patience to get the good bits, and the second evening was mostly effort.
+3. **The cosy farming game.** Less memorable, but it never makes me feel lost or stupid and I can stop any time. It's what I'd pick for ten minutes on the sofa.
+4. **The daily word puzzle.** Two minutes, done, satisfying. Not a whole evening, so it's not really competing — it's here because it's what I'd do first, before anything else.
+5. **Scrolling my feeds.** Last, always. Even the worst wolf fight here was more worth my time than that.
+
+Thane's Quest sits in the middle because its high points are higher than anything else on the list except a good episode, but its low points (lost, fighting, dying, the Continue button losing my ending) are lower than anything else on the list too.
