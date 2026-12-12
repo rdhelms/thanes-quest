@@ -432,6 +432,8 @@ export interface SightDef {
   side?: 'n' | 's' | 'e' | 'w';
   /** A sentence for the place's description, so that it is noticed. */
   seen: string;
+  /** No path is drawn through it: what is written there says nobody comes this way. */
+  untrodden?: boolean;
   /** What is drawn there; and other things drawn only while their conditions hold. */
   prop?: PropKind;
   when?: { if: Cond[]; prop: PropKind }[];

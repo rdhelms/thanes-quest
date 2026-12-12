@@ -545,6 +545,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const out = hold ? outward(X, Y) : null;
   const walls = (['n', 's', 'e', 'w'] as Side[]).filter((w) => edgeOf(c, X, Y, w) !== 'open');
 
+  // Something written by hand, if this is where one of them stands.
+  const sight = bare ? undefined : sights(c).get(id);
+
   const hz = 60 + Math.floor(roll() * 10);
   const walkTop = hz + 30;
 
@@ -558,7 +561,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // A mere beside a road lies off to one side of it, small enough to walk round.
     ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
     ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
-    ...(valley ? [] : roll() < (biome === 'steading' ? 1 : 0.45) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
+    ...(valley ? [] : roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
     // A valley road always has its path, trodden wide, running through to the places on either side.
     ...(road && (road.ways.includes('e') || road.ways.includes('w')) ? [{ t: 'path', w: 11, pts: [[-6, 134 + Math.floor(roll() * 6)], [96, 136 + Math.floor(roll() * 4)], [224, 134 + Math.floor(roll() * 4)], [326, 134 + Math.floor(roll() * 6)]] }] : []),
     ...(road && (road.ways.includes('n') || road.ways.includes('s')) ? [{ t: 'path', w: 10, pts: [[156 + Math.floor(roll() * 8), 176], [160, 150], [158 + Math.floor(roll() * 6), 118], [160 + Math.floor(roll() * 6) - 3, walkTop - 6], [162, hz + 8]] }] : []),
@@ -704,10 +707,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const w = 62 + Math.floor(roll() * 14);
       const cx = 160 + side * (62 + Math.floor(roll() * 30));
       const y = 118;
-      props.push({ t: 'hall', x: cx - (w >> 1), y, w });
+      const who = Object.entries(homes(c)).find(([, at]) => at[0] === X && at[1] === Y)?.[0] ?? null;
+      // Smoke only where somebody lives to make it.
+      props.push({ t: 'hall', x: cx - (w >> 1), y, w, ...(who ? {} : { v: 'cold' }) });
       props.push({ t: 'woodpile', x: cx + (side < 0 ? -(w >> 1) - 40 : (w >> 1) + 4), y: y + 1 });
       props.push({ t: 'barrel', x: cx + (side < 0 ? (w >> 1) + 6 : -(w >> 1) - 8), y: y + 3 });
-      const who = Object.entries(homes(c)).find(([, at]) => at[0] === X && at[1] === Y)?.[0] ?? null;
       peaceful = !!who;
       chest = !who;
       if (who) npcs.push({ char: who, x: cx, y: 134, wander: [cx - 26, 130, cx + 26, 140] });
@@ -815,8 +819,6 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     else if (f.gates[hand]?.includes(BACK[way])) exits[way] = hand;
   }
 
-  // Something written by hand, if this is where one of them stands.
-  const sight = bare ? undefined : sights(c).get(id);
   const when: NonNullable<RoomDef['scene']['when']> = [];
   if (sight) {
     const at = spot() ?? [side < 0 ? 70 : 250, 158];
