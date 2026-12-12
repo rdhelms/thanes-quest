@@ -484,3 +484,81 @@ know I had (17-silver chest gave me one?). Still: three wolves at once, at level
 two on the previous screen, is a long fight.
 "Try again from The Sleeper's Hollow" - a retry from one screen back. Generous; thank you. Back in
 daylight, though; I'd been waiting for night.
+
+### 18:30 (clock 2:53)
+Den Notch, second try. The three wolves lie in the throat of the gap and don't come at me. I swung
+at them a while: one died, the others just stood. `look at wolves`: "This one has grown old out here,
+and old things are hard to kill. Think before you close with it." So I thought: VETH - "Open. Away.
+Make room." `say veth` -> "VETH!" and the den broke and they came at me, and died fast. I don't
+know if that was the intended answer or I just woke them up, but it felt like the game took my
+idea. "Nothing is left alive in the gap... the bones in it are all that says what lived here."
+Riposte perk (guard, then the next blow lands twice as hard) - from here on fights are guard/riposte.
+
+South of the gap, The Lookout, at night: a pale figure (the walking dead, I assume - Runa: "they only
+see what's warm"). It took me from full to nearly nothing in two exchanges. "You are badly hurt. Tip:
+DRINK DRAUGHT, if you carry one." Drank the one red draught ("It tastes the way a hearth feels."
+Nice.) Ran north; "It comes after you. Out here, a thing that has your scent does not give it up."
+Cast Light on it hoping the dead hate light: "A pale light gathers around you." Nothing else. Guard
+and riposte killed it. Level 5 (full heal).
+Two screens east, The Leaning Marker: two pale dead AND a long-haired human (robber?) together, all
+three on me. Retreated into a tree. ISKA in combat: no text, no visible effect. VETH: some push, no
+text. `breathe on coal`: "The coal dims, as if to say: not while something is trying to kill you."
+Fair, and well put. Guarded and riposted until all three were down, at 11 of 70 health. Honestly,
+that fight was tense in a good way. The human carried silver; "You take 3 silver from the body."
+Who was she, travelling with the dead? No word.
+
+Room text out here is a template and it shows: three rooms in a row end with "The cold has teeth
+out here, and whatever lives in it has grown to match. To the north the land goes up in a wall of
+grey rock, sheer and glazed with ice, higher than the tallest pine." Leaning Marker: "Old stonework
+stands here, half buried, set up by people nobody remembers for reasons nobody knows." That's
+generic fantasy, the opposite of the valley's writing.
+Day and night flip every few minutes. Night fell during the Den Notch fight, and it was broad
+daylight two screens later.
+
+`rest` -> "Lie down here and you may not get up. Find a bed: the inn has one." 11/70 health doesn't
+come back on its own. So the coal: "the snow, the cold and the long way back all fold up like a
+letter, and when you can see again you are standing on the Elder's hearthstone, with smoke and broth
+in your nose." Lovely. Slept in my bed by the hearth.
+
+Tova, in the morning: "Have you got a name?" ... "She accepts this at once, as a thing that can be
+mended. 'Then you're Biscuit.'" Laughed out loud.
+"What she was going to say": "I was going to say something. At midwinter. I had my mouth open for
+it." She frowns. "It's gone."
+That's the right ending for that thread - no clever line, just the loss. It stayed with me more than
+a reveal would have. Saved, slot 3.
+
+## Stopped (Friday)
+
+Clock 2:53. Stopping for the night after the coal took me home and Tova named me Biscuit. A natural
+place: I'm safe, warm, saved, and the next thing is a long walk back south to a place I nearly died
+near. I'm stopping because it's late and that's a good place to stop, not because I'm bored.
+
+Would I open it again tomorrow without anyone reminding me? Yes. The main thread has me: what is
+stopping the wind in the north, what's under the Giant's Table, what the dead are. And Fenn and
+Marta and Runa are people I want to see again. What would stop me is the walk: the Table is ~9
+screens from the hall, with respawning wolves on the Bare Lea every time, and the coal only goes
+one way.
+
+## Retelling
+
+So the first hour is a short story I'd recommend to anyone: a valley where every fire went out on
+midwinter night, an Elder who's been whispering one word over a dying child for nine days, and you
+work out what she's doing before anyone tells you, by learning the word yourself at a standing
+stone and watching a campfire lie down. Then you're made Thane - which turns out to be an empty
+office the village has kept a cup and a swept grave for, for longer than anybody remembers - and
+the story opens up: it's still getting colder every year, there's a gate in the north manned by
+the dead, and the word that beats them is under a stone table far south that only shows at night.
+That part is a Quest-for-Glory-style RPG: you fight wolves and bandits and pale dead things with a
+guard-and-counter system that's simple but tense when there are three of them, you level up, you
+buy a sword off the grieving smith. The writing in the valley is the best I've read in a game in
+years, every person sounds like themselves; out in the wilds it goes generic, with copy-paste room
+descriptions. The parser is good when it knows a thing and rude when it doesn't. And a little girl
+names you Biscuit.
+
+Against the bar:
+- Nearest to wow: still ISKA at the watchtower. Close: Marta stopping; Tova's "It's gone."
+- Furthest: the wilderness rooms - "set up by people nobody remembers for reasons nobody knows",
+  "The cold has teeth out here" three times - and the unexplained hostile humans I kill and loot.
+  Also the glowing rune on the barrow door that the game says isn't there.
+- What would stay with me: the frost feathers leaning toward the hearth; "You can have the ring.
+  I'll keep the broom."; Tova's lost word.
