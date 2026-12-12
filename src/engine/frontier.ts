@@ -727,8 +727,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (walls.length && f.text.scarp) {
     const sx = walls.includes('e') ? 306 : walls.includes('w') ? 14 : 160;
     const sy = walls.includes('s') ? 160 : walls.includes('n') ? walkTop + 6 : 134;
-    things.push({ id: 'scarp', nouns: ['scarp'], x: sx, y: sy, reach: 400, look: f.text.scarpLook ?? f.text.scarp.replace('%s', WAY[walls[0]]) });
-    rules.push({ on: ['climb scarp', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
+    // "Wall" is the word for an inscription, the way the vocabulary has it, but under a march it means the march.
+    things.push({ id: 'scarp', nouns: ['scarp', 'inscription'], x: sx, y: sy, reach: 400, look: f.text.scarpLook ?? f.text.scarp.replace('%s', WAY[walls[0]]) });
+    rules.push({ on: ['climb scarp', 'climb inscription', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
   }
   if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
   else things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: f.text.deadtrees });
