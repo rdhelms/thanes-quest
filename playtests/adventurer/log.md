@@ -568,3 +568,36 @@ Against the bar:
 ### 14:00 (clock 3:25)
 Reloaded the page; title menu offered "Continue: The Elder's Hall, score 120". Straight back in.
 Plan: buy draughts and a shield, then walk south for the Giant's Table.
+
+### 14:25 (clock 3:43)
+Odd, buying the shield: "Keep it between you and whatever wants you dead." ... "It is the longest
+speech you have had from him." DOESN'T FIT: he gave me a whole paragraph about heat and iron on the
+first day, and another about his father's forge. Small, but it's the narrator telling me something
+I know is false.
+Bought 4 draughts (Halla, 6 each), sold pelts to Runa ("She swallowed it?... And Marta stopped. I'd
+not have bet on that. No. For a child, I would." - Runa is consistently good).
+
+The walk back south: the Bare Lea wolves (fourth time), the Sleeper's Hollow wolves (second time),
+then the Leaning Marker trio again, all respawned, and then at The Grey Ward an identical trio -
+two pale dead and one long-haired human - in the same formation. With the shield and riposte they're
+no longer dangerous, just in the way. This is where it started to feel like a toll road rather than
+a journey. Every screen out here is "kill the three things, look, walk on", and the descriptions
+are the same sentence ("The cold has teeth out here..."). If I had to make this walk a third time I
+would start resenting it. (Walking off a screen edge often jams me behind a foreground tree and I
+have to find the gap, which adds to it.)
+
+The one good thing on the walk: at The Lookout, `climb pegs`: "The whole country you have crossed
+lies below you, white and folded, and at the far end of it, so small you nearly miss it, is
+Hollowmere, with smoke going straight up from all eleven of its roofs." The first image of the game,
+paid off from the other end. That's how a callback should work. Want, not have-to.
+
+The Giant's Table. "The snow under the capstone has never been snowed on." Good. `wait for night` ->
+"You think about it very hard, which turns out to be the whole of what happens." `wait` -> "You sit
+out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes
+down." DOESN'T FIT (parser, mild): "wait for night" is the phrase Fenn put in my head ("Wait for
+night, and look under the capstone") and it got the brush-off.
+`read rune`: "it is warm. In all that country it is the only warm stone there is. The word is SOL,
+and it tastes like summer, which you do not remember ever having had." That last clause is good.
+(SOL is a little on the nose next to ISKA and VETH, but fine.)
+THEORY: Fenn's wife's amulet had a warm stone in it - "which makes no sense at all". Same stuff?
+She went looking for this? Nobody's mentioned it since.
