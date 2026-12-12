@@ -727,17 +727,18 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (walls.length && f.text.scarp) {
     const sx = walls.includes('e') ? 306 : walls.includes('w') ? 14 : 160;
     const sy = walls.includes('s') ? 160 : walls.includes('n') ? walkTop + 6 : 134;
-    things.push({ id: 'scarp', nouns: ['scarp'], x: sx, y: sy, reach: 400, look: f.text.scarpLook ?? f.text.scarp.replace('%s', WAY[walls[0]]) });
-    rules.push({ on: ['climb scarp', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
+    // "Wall" is the word for an inscription, the way the vocabulary has it, but under a march it means the march.
+    things.push({ id: 'scarp', nouns: ['scarp', 'inscription'], x: sx, y: sy, reach: 400, look: f.text.scarpLook ?? f.text.scarp.replace('%s', WAY[walls[0]]) });
+    rules.push({ on: ['climb scarp', 'climb inscription', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
   }
   if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
   else things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: f.text.deadtrees });
   // Trees in the foreground frame the picture and block nothing: their feet are off the screen.
-  // Not where the wall of a march stands, which wants to be seen.
+  // Not where the wall of a march stands, which wants to be seen, nor in front of one.
   for (const x of [4 + Math.floor(roll() * 20), 296 + Math.floor(roll() * 20)])
     if (roll() < 0.75) {
       const tree: PropDef = { t: biome === 'deadwood' && !bare ? 'deadtree' : 'pine', x, y: 180 + Math.floor(roll() * 8), h: 86 + Math.floor(roll() * 30), seed: Math.floor(roll() * 900) };
-      if (!walls.includes(x < 160 ? 'w' : 'e')) props.push(tree);
+      if (!walls.includes(x < 160 ? 'w' : 'e') && !walls.includes('s')) props.push(tree);
     }
 
   // What lives here. Further out, more of it, and tougher.
@@ -770,7 +771,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const m = marchOf(c, ringOf(X, Y));
     const band = hold.life[Math.min(hold.life.length - 1, m)];
     // They stand across the gap, between the player and the way out.
-    const [gx, gy] = out === 'e' ? [250, 134] : out === 'w' ? [70, 134] : out === 'n' ? [160, walkTop + 24] : [160, 150];
+    const [gx, gy] = out === 'e' ? [250, 134] : out === 'w' ? [70, 134] : out === 'n' ? [160, walkTop + 24] : [160, 140];
     band.forEach((kind, k) => {
       const off = (k - (band.length - 1) / 2) * 16;
       const [x, y] = out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)];
@@ -780,7 +781,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const way = WAY[out!];
     things.push({ id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way), lookWhen: [{ if: [{ flag: `pass.${id}` }], look: hold.beaten.replace('%s', way) }] });
     // What they leave in the picture, between them and the gap, off to one side of the way through.
-    const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [112, 150];
+    const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [148, 160];
     if (hold.mark === 'fire') props.push({ t: 'campfire', x: mx, y: my });
     else things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
     rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${WAY[out!]}: walk on through it, if they let you.` }] });
