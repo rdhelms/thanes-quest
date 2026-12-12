@@ -79,7 +79,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('sound' in e) sim.sound(e.sound);
     else if ('run' in e) sim.behaviours[e.run]?.(sim, e.arg);
     else if ('cmd' in e) command(sim, e.cmd);
-    else if ('win' in e) sim.win(e.win);
+    else if ('win' in e) sim.win(e.win, e.end);
     else if ('chance' in e) sim.rand() < e.chance && run(sim, e.do);
   }
 }

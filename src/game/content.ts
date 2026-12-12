@@ -399,6 +399,7 @@ const rules: Rule[] = [
 ];
 
 // What a skald would sing of. Only the ones done are ever shown, so the list can grow without end.
+// The end of the story is last, because the list is sung again when the story ends.
 const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
@@ -422,12 +423,13 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'tree.looted' }], text: 'Robbed the robbers under the Hanging Tree.' },
   { if: [{ flag: 'gate.open' }], text: "Said the sun's name at the north gate, to guards nobody ever came to relieve." },
   { if: [{ knows: 'word:orun' }], text: 'Read ORUN from a stone that nobody living had read, on the far side of a gate that an old man could not pass.' },
-  { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
-  { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended a winter three hundred years long." },
-  { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
   { if: [{ flag: 'hart.killed' }], text: 'Brought down the white hart, which most hunters never so much as see.' },
   { if: [{ flag: 'deer.killed' }], text: 'Hunted your own supper, and brought it down.' },
   { if: [{ flag: 'kills', min: 1 }], text: 'Felled {kills} foes, and walked away from each.' },
+  { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
+  { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended a winter three hundred years long." },
+  { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
+  { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
 ];
 
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];

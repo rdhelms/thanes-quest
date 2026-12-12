@@ -127,7 +127,8 @@ export type Effect =
   | { run: string; arg?: Value }
   /** Carry on as if this line had been typed instead: one phrasing standing for another. */
   | { cmd: string }
-  | { win: string }
+  /** A story won. `end`: the last of the story, after which comes the end card. */
+  | { win: string; end?: boolean }
   /** Run the effects only some of the time (0..1), by the game's seeded dice. */
   | { chance: number; do: Effect[] };
 
@@ -839,7 +840,7 @@ export type SimEvent =
   | { t: 'sound'; id: string }
   | { t: 'room'; id: string }
   | { t: 'died'; text: string }
-  | { t: 'won'; text: string }
+  | { t: 'won'; text: string; end: boolean }
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */
   | { t: 'page'; title: string; lines: string[]; heads?: number[] }
   /** The player has asked to see the map. */
