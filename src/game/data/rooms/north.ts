@@ -440,7 +440,7 @@ export const hollow: RoomDef = {
       zone: 'away', if: [BROKEN, { not: { flag: 'hollow.left' } }],
       do: [
         { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' },
-        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley. There is smoke at every roof in Hollowmere, and a noise coming from the hall.' },
+        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
         { goto: 'village', x: 160, y: 120, dir: 'down' },
       ],
     },

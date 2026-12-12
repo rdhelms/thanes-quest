@@ -124,8 +124,8 @@ export const hall: RoomDef = {
         { if: [{ flag: 'hall.feast' }], look: 'Somebody has found a cask and somebody else has found the horns, and the long table is doing what it was built for. At the end nearest the door stands the one cup, with a clear space on the bench in front of it, even tonight.' },
       ],
     },
-    // The cup that nobody drinks, at the end of the table nearest the door. Sitting down and
-    // drinking are answered from anywhere in the hall, so both are offered from the doorway.
+    // The cup that nobody drinks, and the end of the bench nearest the door. Both are offered
+    // from the doorway; either walks over to the bench before it is done.
     {
       id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 70, try: ['drink from the cup'],
       look: 'A plain horn cup at the end of the long table nearest the door, with its ale frozen solid in it. Nobody sits on the bench in front of it.',
@@ -231,14 +231,14 @@ export const hall: RoomDef = {
     },
     // --- The feast for the thaw, and the end of the bench nearest the door.
     {
-      on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }],
+      on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
         { set: 'home.sat' }, { give: 'ember' }, { gold: 80 }, { sound: 'quest' },
         { say: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door, where somebody coming in out of the cold would sit down first. In front of you is the cup. Halla filled it this morning, as she does every feast-day, with the best she has.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup from habit, to move it.\n\n"Leave it," says Marta.\n\nShe has looked up now. She gets to her feet and comes the whole length of the hall, with the whole of Hollowmere watching her do it, and puts down two things by the cup. One is a purse, lumpy with all the different things that every household in the valley has put into it. The other is a little box of horn, warm to the touch.\n\n"It came back without you," says Marta Coldhand. "Don\'t do that again."\n\nShe goes back to her place.' },
       ],
     },
     {
-      on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'sol.said' }, { not: { flag: 'home.sat' } }],
+      on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'sol.said' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
         { set: 'home.sat' }, { set: 'home.done' }, { set: 'marta.thaw' }, { gold: 80 }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'quest' },
         { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy with all the different things that every household in the valley has put into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand, and she does not ask about the boy a second time. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.' },
@@ -256,7 +256,7 @@ export const hall: RoomDef = {
         { win: 'You pick up the cup that nobody drinks, and you drink it, all of it.\n\nThen Halla fills it again.' },
       ],
     },
-    { on: DRINK, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }], do: [{ cmd: 'sit bench' }] },
+    { on: DRINK, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }], do: [{ cmd: 'sit bench' }] },
     { on: DRINK, if: [{ flag: 'home.cup' }], do: [{ heal: 6 }, { say: 'You drink. It is the best Halla has. By the time you have set the cup down, somebody has filled it.' }] },
     { on: DRINK, if: [LIT], do: [{ say: '"Not that one," says Marta, without turning round. "That one is for whoever it\'s for."' }] },
     { on: DRINK, do: [{ say: 'The ale is frozen solid in it. "And it\'s not for you," says Marta, without turning round. "It\'s not for anybody, so far as I was ever able to learn. Leave it be."' }] },

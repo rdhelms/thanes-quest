@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questKey } from '../src/engine/rules';
 import { content } from '../src/game/content';
-import { Bot, awardsOnOffer, game, offered, pointsOnOffer } from './helpers';
+import { Bot, awardsOnOffer, game, offered, played, pointsOnOffer } from './helpers';
 
 /**
  * Plays the whole game from a new start, earning every point on offer, using nothing but the intents a
@@ -523,11 +523,15 @@ describe('a Thane', () => {
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
-    expect(offered(sim)).toContain('sit down');
-    expect(bot.say('sit down')).toContain('It came back without you');
+    expect(offered(sim).slice(0, 2)).toEqual(['drink from the cup', 'sit down']);
+    // Chosen at the door, it walks over to the bench before anything is done there.
+    // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
+    const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);
+    expect(told).toContain('It came back without you');
+    expect(told).not.toContain('Not there');
+    expect(Math.hypot(sim.p.x - 80, (sim.p.y - 156) * 2)).toBeLessThan(30);
     expect(has('ember')).toBe(true);
     expect(offered(sim)).toContain('drink from the cup');
-    bot.walkTo(80, 162, 14);
     const silver = sim.p.gold;
     const done = bot.say('drink from the cup');
     expect(done).toContain('Where the Wind Stops');
