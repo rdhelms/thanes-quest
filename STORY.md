@@ -232,7 +232,7 @@ able to leave a thing where it lies.
 ## Side stories
 
 **A Stolen Spring.** A farm can lose a winter, but it cannot lose a spring. The hero takes Gorm's
-seed grain back from the robbers' camp past the ford. Gorm pays twenty-five silver, which is
+seed grain back from the robbers' camp below the pinewood. Gorm pays twenty-five silver, which is
 everything he has, and adds a cheese.
 
 **Wolf Winter.** Toke asks the hero to kill three wolves and gives his yew bow for it. If the hero

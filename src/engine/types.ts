@@ -206,6 +206,8 @@ export interface NpcDef {
   dir?: Dir;
   /** Box to stroll around in: x0, y0, x1, y1. */
   wander?: [number, number, number, number];
+  /** Sitting or kneeling where they are, facing `dir`, and staying so. */
+  pose?: 'sit' | 'kneel';
   if?: Cond[];
 }
 
@@ -661,7 +663,7 @@ export interface Content {
 // ---------------------------------------------------------------------------------------------
 // Saved state: plain data in three parts (player, rooms, world flags)
 
-export type Act = 'idle' | 'walk' | 'swing' | 'block' | 'dead';
+export type Act = 'idle' | 'walk' | 'swing' | 'block' | 'dead' | 'sit' | 'kneel';
 
 export interface ActorState {
   id: string;

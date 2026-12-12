@@ -96,7 +96,7 @@ function raster(shapes: Shape[], W: number, H0: number, xs: number, ox: number, 
 // ---------------------------------------------------------------------------------------------
 
 export type Facing = 'down' | 'up' | 'side';
-export type Action = 'idle' | 'walk' | 'swing';
+export type Action = 'idle' | 'walk' | 'swing' | 'sit' | 'kneel';
 
 /** A CharSpec with its material names resolved to ramp ids. */
 interface HumanSpec {
@@ -134,7 +134,10 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
   const f = act === 'walk' ? frame & 3 : act === 'swing' ? Math.min(2, frame) : 1;
   const walk = act === 'walk';
   const swing = act === 'swing';
-  const b = walk && f & 1 ? -1 : 0;
+  // Sitting folds the thighs forward and lowers everything above them; kneeling puts the shins on the ground.
+  const sit = act === 'sit';
+  const kneel = act === 'kneel';
+  const b = (walk && f & 1 ? -1 : 0) + (sit ? 5 : kneel ? 7 : 0);
   const bias = sp.bias ?? 0;
   const eye: [number, number] = sp.eyes ?? [R.ink, 0];
   const blade = (hx: number, hy: number, dx: number, dy: number): void => {
@@ -153,14 +156,40 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     const sw = walk ? -st * 0.85 : 0;
     const hx = sp.hunch ? 1.5 : 0;
     P.bias = bias;
+    // Where the hands go: at the sides, on the knees, or down flat on the ground in front.
+    const [hx2, hy2] = sit ? [CX + 4, 28 + b - 2] : kneel ? [CX + 5.5, G - 2] : [CX - 0.5 + sw, 23 + b];
     // far arm
     if (!swing) {
-      P.seg(CX + 0.5, 17 + b, CX + 0.5 - sw, 23 + b, 2.2, sp.tunic, 0);
+      if (sit || kneel) P.seg(CX + 0.5, 17 + b, hx2 - 1, hy2, 2.2, sp.tunic, 0);
+      else P.seg(CX + 0.5, 17 + b, CX + 0.5 - sw, 23 + b, 2.2, sp.tunic, 0);
       P.bias = 0;
-      P.ell(CX + 0.5 - sw, 24.3 + b, 1.2, 1.2, sp.skin, 0, true);
+      P.ell(sit || kneel ? hx2 - 1 : CX + 0.5 - sw, sit || kneel ? hy2 + 1.3 : 24.3 + b, 1.2, 1.2, sp.skin, 0, true);
       P.bias = bias;
     }
-    if (sp.dress) {
+    if (sit && sp.dress) {
+      // A lap, and the skirt falling from the knee.
+      P.rect(CX - 4, 25 + b, CX + 3, 29 + b, sp.tunic, 1, 1);
+      P.rect(CX - 4, 29 + b - 2, CX + 7, 29 + b + 1, sp.tunic, 2, 1);
+      P.rect(CX + 2, 29 + b + 1, CX + 7, G - 2, sp.tunic, 1, 2);
+      P.rect(CX + 3, G - 2, CX + 8, G, sp.boots, 1);
+    } else if (kneel && sp.dress) {
+      P.rect(CX - 5, 25 + b, CX + 4, G - 1, sp.tunic, 1, 2);
+      P.rect(CX - 7, G - 3, CX + 6, G - 1, sp.tunic, 0);
+    } else if (sit) {
+      // thigh out level from the hip, shin straight down, for each leg
+      for (const [dx, tone] of [[-1, 0], [0, 1]] as const) {
+        P.seg(CX - 0.5 + dx, 27 + b, CX + 5 + dx, 27 + b, 3.2, sp.legs, tone);
+        P.seg(CX + 5 + dx, 27 + b, CX + 5.5 + dx, G - 3, 3, sp.legs, tone);
+        P.rect(CX + 3.9 + dx, G - 3, CX + 8.7 + dx, G, sp.boots, tone);
+      }
+    } else if (kneel) {
+      // thigh down to a knee on the ground, shin laid back along it
+      for (const [dx, tone] of [[-1, 0], [0, 1]] as const) {
+        P.seg(CX - 0.5 + dx, 27 + b - 2, CX + 4 + dx, G - 2, 3.2, sp.legs, tone);
+        P.seg(CX + 4 + dx, G - 1.5, CX - 4 + dx, G - 1.5, 2.6, sp.legs, tone);
+        P.rect(CX - 8 + dx, G - 3, CX - 4 + dx, G, sp.boots, tone);
+      }
+    } else if (sp.dress) {
       P.rect(CX - 1 - st * 0.4, G - 2, CX + 3 - st * 0.4, G - liftFar, sp.boots, 0);
       P.rect(CX - 1 + st * 0.4, G - 2, CX + 4 + st * 0.4, G - liftNear, sp.boots, 1);
       P.rect(CX - 4, 25 + b, CX + 3, 31 + b, sp.tunic, 1, 1);
@@ -183,9 +212,9 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     }
     // torso
     P.rect(CX - 3, 15 + b, CX + 2, 25 + b, sp.tunic, 2, 1);
-    if (!sp.dress) P.rect(CX - 3, 25 + b, CX + 3, 28 + b, sp.tunic, 1);
+    if (!sp.dress) P.rect(CX - 3, 25 + b, CX + 3, 28 + b - (sit || kneel ? 2 : 0), sp.tunic, 1);
     P.rect(CX - 3, 23 + b, CX + 2, 24 + b, R.leather, 1);
-    if (sp.apron !== undefined) P.rect(CX, 19 + b, CX + 3, G - 5, sp.apron, 2, 1);
+    if (sp.apron !== undefined) P.rect(CX, 19 + b, CX + 3, sit || kneel ? 28 + b : G - 5, sp.apron, 2, 1);
     if (sp.collar !== undefined) P.rect(CX - 4, 14 + b, CX + 3, 17 + b, sp.collar, 2, 2);
     // head
     P.bias = 0;
@@ -216,6 +245,10 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       blade(ax, ay, sx, sy);
       P.bias = 0;
       P.ell(ax, ay, 1.4, 1.4, sp.skin, 2, true);
+    } else if (sit || kneel) {
+      P.seg(CX - 0.5, 16.5 + b, hx2, hy2, 2.6, sp.tunic, 3);
+      P.bias = 0;
+      P.ell(hx2, hy2 + 1.3, 1.3, 1.3, sp.skin, 2, true);
     } else {
       const ax = CX - 0.5 + sw;
       P.seg(CX - 0.5, 16.5 + b, ax, 23 + b, 2.6, sp.tunic, 3);
@@ -231,8 +264,27 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     const aL = walk ? [-1, 0, 1, 0][f] : 0;
     const aR = -aL;
     P.bias = bias;
-    if (sp.cloak !== undefined && front) P.rect(CX - 5, 16 + b, CX + 5, 29 + b, sp.cloak, 0);
-    if (sp.dress) {
+    if (sp.cloak !== undefined && front) P.rect(CX - 5, 16 + b, CX + 5, (sit || kneel ? 27 : 29) + b, sp.cloak, 0);
+    if (sit && sp.dress) {
+      // The skirt over the knees, and the boots under its hem.
+      P.rect(CX - 3, G - 2, CX - 0.5, G, sp.boots, 1);
+      P.rect(CX + 0.5, G - 2, CX + 3, G, sp.boots, 0);
+      P.rect(CX - 5, 25 + b, CX + 5, G - 2, sp.tunic, 1, 3);
+    } else if (kneel && sp.dress) {
+      P.rect(CX - 5, 25 + b, CX + 5, G - 1, sp.tunic, 1, 3);
+      P.rect(CX - 6, G - 3, CX + 6, G - 1, sp.tunic, 0);
+    } else if (sit) {
+      // Shins down to the boots; the knees come forward over the hem.
+      P.rect(CX - 4, 28 + b - 2, CX - 0.5, G - 3, sp.legs, 1);
+      P.rect(CX + 0.5, 28 + b - 2, CX + 4, G - 3, sp.legs, 1, 1);
+      P.rect(CX - 4.5, G - 3, CX - 0.5, G, sp.boots, 1);
+      P.rect(CX + 0.5, G - 3, CX + 4.5, G, sp.boots, 0);
+    } else if (kneel) {
+      // Thighs straight down to knees on the ground; the feet are behind.
+      P.rect(CX - hw, 26 + b - 2, CX - 0.5, G - 1, sp.legs, 1);
+      P.rect(CX + 0.5, 26 + b - 2, CX + hw, G - 1, sp.legs, 1, 1);
+      P.rect(CX - hw - 0.5, G - 2, CX + hw + 0.5, G - 1, sp.legs, 0);
+    } else if (sp.dress) {
       P.rect(CX - 3, G - 2 - liftL, CX - 1, G - liftL, sp.boots, 1);
       P.rect(CX + 1, G - 2 - liftR, CX + 3, G - liftR, sp.boots, 0);
       P.rect(CX - 4, 25 + b, CX + 4, 31 + b, sp.tunic, 1, 2);
@@ -248,7 +300,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     // torso
     P.rect(CX - 4, 15 + b, CX + 4, 25 + b, sp.tunic, 2, 2);
     if (!sp.dress) {
-      P.rect(CX - 4, 25 + b, CX + 4, 28 + b, sp.tunic, 1, 2);
+      P.rect(CX - 4, 25 + b, CX + 4, 28 + b - (sit || kneel ? 2 : 0), sp.tunic, 1, 2);
       if (sp.ragged) for (let k = -4; k < 4; k++) if (hash2(k, 3, 7) > 0.5) P.rect(CX + k, 28 + b, CX + k + 1, 30 + b, sp.tunic, 0);
     }
     P.rect(CX - 4, 23 + b, CX + 4, 24 + b, R.leather, 1);
@@ -257,18 +309,36 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX - 1, 23 + b, CX + 1, 24 + b, R.metal, 3);
       P.bias = bias;
     }
-    if (sp.apron !== undefined && front) P.rect(CX - 2, 19 + b, CX + 2, G - 5, sp.apron, 2, 1);
+    if (sp.apron !== undefined && front) P.rect(CX - 2, 19 + b, CX + 2, sit || kneel ? 27 + b : G - 5, sp.apron, 2, 1);
+    // Knees, forward over the lap.
+    if (sit && !sp.dress && front) {
+      P.rect(CX - 4, 26 + b, CX - 0.5, 28 + b, sp.legs, 2);
+      P.rect(CX + 0.5, 26 + b, CX + 4, 28 + b, sp.legs, 2, 1);
+    }
     if (sp.cloak !== undefined && !front) {
       P.rect(CX - 5, 15 + b, CX + 5, 30 + b, sp.cloak, 1, 2);
       P.rect(CX - 0.5, 19 + b, CX + 0.5, 30 + b, sp.cloak, 0);
     }
     // arms
     const swingArm = swing;
+    if (sit || kneel) {
+      // Hands on the knees; or, kneeling, reaching down in front, to lie flat on whatever is there.
+      const end = sit ? 25 + b : G - 5;
+      for (const [x0, tone] of [[CX - 6, 3], [CX + 4, 1]] as const) {
+        const inward = x0 < CX ? 1 : -1;
+        P.rect(x0, 15 + b, x0 + 2, 21 + b, sp.tunic, tone);
+        P.rect(x0 + inward, 21 + b, x0 + 2 + inward, end, sp.tunic, tone);
+        P.bias = 0;
+        P.rect(x0 + inward * (kneel ? 2 : 1), end, x0 + 2 + inward * (kneel ? 2 : 1) + (kneel ? 1 : 0), end + 2, sp.skin, tone === 3 ? 2 : 1);
+        P.bias = bias;
+      }
+    } else {
     P.rect(CX - 6, 15 + b + aL, CX - 4, 23 + b + aL, sp.tunic, 3);
     P.bias = 0;
     P.rect(CX - 6, 23 + b + aL, CX - 4, 25 + b + aL, sp.skin, 2);
     P.bias = bias;
-    if (!swingArm) {
+    }
+    if (!swingArm && !sit && !kneel) {
       P.rect(CX + 4, 15 + b + aR, CX + 6, 23 + b + aR, sp.tunic, 1);
       if (sp.armed) blade(CX + 5, 24 + b + aR, 3, 9);
       P.bias = 0;
@@ -483,7 +553,7 @@ function fallen(s: Sprite): Sprite {
 /** The sprite for a character in a pose. Callers cache the result. */
 export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: number): Sprite {
   // A guard is the middle of a swing, held.
-  const pose: Action = act === 'walk' ? 'walk' : act === 'swing' || act === 'block' ? 'swing' : 'idle';
+  const pose: Action = act === 'walk' ? 'walk' : act === 'swing' || act === 'block' ? 'swing' : act === 'sit' || act === 'kneel' ? act : 'idle';
   if (act === 'block') frame = 1;
   const size = spec.size ?? 1;
   if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer') {

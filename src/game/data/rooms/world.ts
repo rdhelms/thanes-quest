@@ -128,8 +128,7 @@ export const village: RoomDef = {
       { t: 'pine', x: 150, y: 93, h: 48, seed: 2 },
       { t: 'pine', x: 184, y: 96, h: 56, seed: 3 },
       { t: 'pine', x: 314, y: 98, h: 64, seed: 7 },
-      // The Elder's hall has no smoke at its roof until its hearth is lit; the inn's fire never went out.
-      { t: 'hall', x: 14, y: 116, w: 112, v: 'cold' },
+      // The inn's fire never went out. (The Elder's hall is drawn below, cold or lit.)
       { t: 'hall', x: 204, y: 112, w: 96 },
       { t: 'signpost', x: 236, y: 117 },
       { t: 'woodpile', x: 130, y: 117 },
@@ -142,8 +141,10 @@ export const village: RoomDef = {
       { t: 'pine', x: 316, y: 186, h: 96, seed: 12 },
     ],
     when: [
+      // The Elder's hall has no smoke at its roof and no light at its window until its hearth is lit.
+      { if: [COLD], props: [{ t: 'hall', x: 14, y: 116, w: 112, v: 'cold' }] },
       // Once the hearths will hold a flame again, the smith's forge is alight and the hall has smoke at its roof.
-      { if: [{ flag: 'hearth.lit' }], props: [{ t: 'brazier', x: 68, y: 150 }, { t: 'hall', x: 14, y: 116, w: 112, v: 'smoke' }] },
+      { if: [LIT], props: [{ t: 'brazier', x: 68, y: 150 }, { t: 'hall', x: 14, y: 116, w: 112 }] },
       // When the winter breaks: wet thatch showing, the snow drawn back from the doors and the
       // well, and something being built out of what is left of it.
       // While the fires are out, Sigga's board of dough stands in the square.
@@ -220,7 +221,7 @@ export const village: RoomDef = {
     { char: 'girl', x: 240, y: 165, dir: 'right', if: [THAW, HOME] },
     { char: 'boy', x: 266, y: 164, dir: 'left', if: [THAW, HOME] },
     // On the hall step while his daughter lies inside; at his forge once it will light.
-    { char: 'odd', x: 92, y: 126, dir: 'down', if: [COLD] },
+    { char: 'odd', x: 84, y: 121, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'odd', x: 124, y: 154, wander: [116, 152, 140, 158], if: [LIT, HOME] },
   ],
   rules: [
@@ -429,7 +430,8 @@ export const farm: RoomDef = {
       on: ['give herb sheep', 'give sheep herb', 'use herb sheep', 'give herb'], if: [{ near: 'sheep', d: 70 }, { has: 'herb' }, { not: { flag: 'farm.ewe' } }],
       do: [{ lose: 'herb' }, { set: 'farm.ewe' }, { gold: 6 }, { sound: 'take' }, { say: 'You hold the frostcaps out through the rails. The nearest ewe considers them, and you, with the weariness of a creature that has been disappointed before; and then eats them with the first real enthusiasm you have seen in Hollowmere. She gets up to look for more. Where she was lying, pressed into the straw, is a little purse of six silver that must have fallen from a robber\'s belt. She does not appear to want it.' }],
     },
-    { on: ['open door', 'knock door', 'enter hall', 'enter door'], do: [{ say: 'Nobody home. Gorm is out here, and he looks like a man who would rather not go back in and count what is missing.' }] },
+    { on: ['open door', 'knock door', 'enter hall', 'enter door'], if: [{ near: 'gorm', d: 400 }], do: [{ say: 'Nobody home. Gorm is out here, and he looks like a man who would rather not go back in and count what is missing.' }] },
+    { on: ['open door', 'knock door', 'enter hall', 'enter door'], do: [{ say: 'Shut, and nobody behind it. Gorm is down at the inn, where there is a fire.' }] },
     { on: ['look haystack', 'take haystack'], if: [{ near: 'hay' }, { not: { flag: 'farm.hay' } }], do: [{ set: 'farm.hay' }, { gold: 2 }, { sound: 'take' }, { say: 'You push an arm into the hay, on the theory that people hide things in haystacks. Two silver, tied in a rag. Somebody\'s rainy day. You look round for Gorm, and then you do not look round for Gorm.' }] },
     { on: ['sleep haystack', 'enter haystack', 'climb haystack', 'jump haystack'], do: [{ say: 'You burrow in for a moment. It is warm, it is scratchy, and a ewe is watching you with open contempt.' }] },
   ],
@@ -516,7 +518,7 @@ export const camp: RoomDef = {
   id: 'camp',
   mark: 'camp',
   name: 'The Bandit Camp',
-  look: 'Two hide tents and a fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
+  look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
   scene: {
     kind: 'outdoor', horizon: 60, walkTop: 92,
     layers: [
@@ -536,7 +538,8 @@ export const camp: RoomDef = {
       { t: 'pine', x: 296, y: 100, h: 68, seed: 98 },
       { t: 'tent', x: 70, y: 124, w: 50 },
       { t: 'tent', x: 126, y: 116, w: 40 },
-      { t: 'campfire', x: 104, y: 144 },
+      // Inside the valley, where nothing burns while the hearths are out; and nobody has lit it since.
+      { t: 'campfire', x: 104, y: 144, v: 'cold' },
       { t: 'barrel', x: 40, y: 146 },
       { t: 'barrel', x: 30, y: 152 },
       { t: 'fence', x: 180, y: 160, x1: 250, y1: 162 },
@@ -552,10 +555,10 @@ export const camp: RoomDef = {
   things: [
     { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
     { id: 'tents', nouns: ['tent'], x: 80, y: 126, reach: 60, look: 'Hide tents, stinking of smoke and wet dog. Nobody has aired them since autumn.' },
-    { id: 'fire', nouns: ['hearth'], x: 104, y: 146, reach: 40, look: 'A fire that actually burns. Out here, away from the village, flames behave. That is worth remembering.' },
+    { id: 'fire', nouns: ['hearth'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.' },
     { id: 'barrels', nouns: ['barrel', 'grain'], x: 36, y: 152, reach: 40, look: 'Barrels and sacks with a farm mark burned into them: a G inside a circle.' },
     { id: 'trees', nouns: ['tree'], x: 240, y: 104, reach: 400, look: 'Thick pines all around. A good place not to be found.' },
-    ...scenery('Churned to mud around the fire.', 'A thread of smoke climbs out of the hollow and gives the whole camp away.'),
+    ...scenery('Trodden hard around the fire, and yellow behind the tents.', 'Pine-tops and a grey sky. Nobody would see a camp in this hollow until they were in it.'),
   ],
   rules: [
     firstVisit('camp'),
@@ -709,7 +712,7 @@ export const tarn: RoomDef = {
   },
   doors: [{ x0: 254, y0: 109, x1: 270, y1: 111, to: 'hut', x: 262, y: 112, dir: 'down' }],
   // Every morning for forty years, until he has back what he was looking at.
-  npcs: [{ char: 'fenn', x: 196, y: 146, dir: 'left', if: [LIT, { quest: 'errand', max: 1 }] }],
+  npcs: [{ char: 'fenn', x: 196, y: 146, dir: 'left', pose: 'kneel', if: [LIT, { quest: 'errand', max: 1 }] }],
   zones: [{ id: 'thin', x0: 84, y0: 128, x1: 164, y1: 144 }],
   things: [
     // The amulet's reach stays inside the thin ice: from the very edge of it, it is still a hand too far.

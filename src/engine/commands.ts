@@ -712,6 +712,10 @@ function devCommand(sim: Sim, line: string): boolean {
     sim.say(`[dev] ${a} = ${sim.state.flags[a]}`);
     return true;
   }
+  if (cmd === '/teach' && a) {
+    sim.teach(a);
+    return true;
+  }
   if (cmd === '/pos') {
     sim.say(`[dev] ${sim.state.room} ${sim.p.x},${sim.p.y}`);
     return true;

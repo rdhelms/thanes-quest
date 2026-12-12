@@ -260,7 +260,7 @@ const quests: Record<string, QuestDef> = {
   },
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
-    stages: { 1: "Bandits took Gorm's seed grain. They are camped south-west, past the ford.", 2: 'Gorm has his grain back, and there will be a spring.' },
+    stages: { 1: "Bandits took Gorm's seed grain. They are camped south-west of the village, below the pinewood.", 2: 'Gorm has his grain back, and there will be a spring.' },
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
@@ -355,6 +355,7 @@ const rules: Rule[] = [
   { on: ['light *', 'light', 'use flint', 'use flint *'], if: [{ has: 'flint' }], do: [{ say: 'You strike a spark, and it would take, too. But there is nothing here you want burnt, and a fire out here is a lamp in the window for everything with teeth.' }] },
   { on: ['light *', 'light'], do: [{ say: 'You have nothing to light it with, and it would not thank you.' }] },
   { on: ['use ring', 'look ring', 'take ring'], if: [{ has: 'ring' }], do: [{ say: 'You turn the ring on your finger. It is old, and worn smooth by a good many hands.' }] },
+  { on: ['relieve', 'relieve *'], do: [{ say: 'Nobody here is waiting for you to say they may go.' }] },
   { on: ['dance', 'dance *'], do: [{ say: 'You dance a few steps. Nobody applauds, but nobody stops you either.' }] },
   { on: ['sing', 'sing *'], do: [{ say: 'You sing the one verse you know. The echo improves it slightly.' }] },
   { on: ['pray', 'pray *'], do: [{ say: 'You offer a few words to whoever is listening. The cold does not let up, but you feel a little better.' }] },
@@ -402,7 +403,7 @@ const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
   { if: [{ flag: 'wolves.killed', min: 3 }], text: 'Quieted the pinewood, and was given a bow for it.' },
-  { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers past the ford." },
+  { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers below the pinewood." },
   { if: [{ quest: 'errand', is: 2 }], text: 'Froze the tarn with a word, and gave Fenn back what the ice kept.' },
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },

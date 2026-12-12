@@ -68,7 +68,7 @@ export const hall: RoomDef = {
     lights: [{ x: 112, y: 122, r: 34, i: 0.5, kind: 'warm' }],
     when: [
       // Cold: frost on the walls, a pallet before the dead hearth, and a stool beside it.
-      { if: [COLD], props: [{ t: 'greathearth', x: 160, y: FL }, { t: 'rime', x: 0, y: 1, w: FL, h: 30 }, { t: 'bed', x: 150, y: 124, ramp: 'cream' }, { t: 'stool', x: 196, y: 126 }] },
+      { if: [COLD], props: [{ t: 'greathearth', x: 160, y: FL }, { t: 'rime', x: 0, y: 1, w: FL, h: 30 }, { t: 'bed', x: 150, y: 124, ramp: 'cream', v: 'sleeper' }, { t: 'stool', x: 186, y: 126 }] },
       // Lit: a bed on either side of it.
       {
         if: [LIT],
@@ -77,6 +77,7 @@ export const hall: RoomDef = {
       },
       { if: [NOFEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110 }] },
       { if: [FEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110, v: 'feast' }] },
+      { if: [{ flag: 'hall.thaw' }], props: [{ t: 'stool', x: 158, y: 145 }] },
       { if: [{ flag: 'hall.rug' }], props: [{ t: 'bearskin', x: 254, y: 124 }] },
     ],
   },
@@ -84,17 +85,22 @@ export const hall: RoomDef = {
   zones: [{ id: 'leaving', x0: 40, y0: 105, x1: 80, y1: 114 }],
   npcs: [
     // By the pallet until the fire is lit; at the far end of the table for the thaw feast; otherwise by her hearth.
-    { char: 'marta', x: 204, y: 124, dir: 'left', if: [COLD] },
+    { char: 'marta', x: 186, y: 127, dir: 'left', pose: 'sit', if: [COLD] },
     { char: 'marta', x: 222, y: 120, wander: [196, 118, 236, 128], if: [LIT, { not: { flag: 'hall.thaw' } }] },
     { char: 'marta', x: 216, y: 150, dir: 'left', if: [{ flag: 'hall.thaw' }] },
-    // Sitting up in it: drawn behind the bed, so that it covers her to the waist.
-    { char: 'tova', x: 110, y: 123, dir: 'down', if: [LIT] },
+    // Sitting on the edge of her bed, in front of it.
+    { char: 'tova', x: 112, y: 129, dir: 'down', pose: 'sit', if: [LIT] },
     { char: 'halla', x: 30, y: 130, dir: 'right', if: [{ flag: 'hall.feast' }] },
     { char: 'halla', x: 132, y: 160, dir: 'left', if: [{ flag: 'hall.thaw' }] },
-    { char: 'sigga', x: 144, y: 152, dir: 'up', if: [FEAST] },
-    { char: 'odd', x: 170, y: 160, dir: 'up', if: [FEAST] },
-    { char: 'gorm', x: 196, y: 152, dir: 'up', if: [FEAST] },
-    { char: 'toke', x: 236, y: 140, dir: 'left', if: [FEAST] },
+    // The night the fire took, everybody stands to look at it; at the thaw feast they sit down to the table.
+    { char: 'sigga', x: 144, y: 152, dir: 'up', if: [{ flag: 'hall.feast' }] },
+    { char: 'odd', x: 170, y: 160, dir: 'up', if: [{ flag: 'hall.feast' }] },
+    { char: 'gorm', x: 196, y: 152, dir: 'up', if: [{ flag: 'hall.feast' }] },
+    { char: 'toke', x: 236, y: 140, dir: 'left', if: [{ flag: 'hall.feast' }] },
+    { char: 'sigga', x: 82, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'odd', x: 96, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'gorm', x: 110, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'toke', x: 158, y: 146, dir: 'left', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
   ],
   things: [
     {
@@ -136,7 +142,7 @@ export const hall: RoomDef = {
       ],
     },
     {
-      id: 'seat', nouns: ['bench'], x: 80, y: 156, reach: 96, try: ['sit down'],
+      id: 'seat', nouns: ['bench'], x: 64, y: 158, reach: 96, try: ['sit down'],
       look: 'The end of the bench nearest the door: the first place anybody would sit, coming in. Nobody does. The wood is worn everywhere else.',
       lookWhen: [{ if: [{ flag: 'home.cup' }], look: 'The end of the bench nearest the door, where somebody coming in out of the cold would sit down first. It is your place.' }],
     },
@@ -171,7 +177,7 @@ export const hall: RoomDef = {
     // --- The hearth. A fire is laid; it will not take while she is holding the child still; she has to be asked to stop.
     {
       on: LAY, if: [COLD, { has: 'log' }, { not: { flag: 'hall.laid' } }, { near: 'hearth', d: 70 }],
-      do: [{ lose: 'log' }, { set: 'hall.laid' }, { sound: 'take' }, { say: 'You kneel down at the cold hearth beside the pallet, and lay a fire, carefully, the way it should be laid: the kindling you split, and the dry log across it.\n\nMarta watches you do it.\n\n"It won\'t take," she says.' }],
+      do: [{ lose: 'log' }, { set: 'hall.laid' }, { set: 'hero.pose', to: 'kneel' }, { sound: 'take' }, { say: 'You kneel down at the cold hearth beside the pallet, and lay a fire, carefully, the way it should be laid: the kindling you split, and the dry log across it.\n\nMarta watches you do it.\n\n"It won\'t take," she says.' }],
     },
     { on: LAY, if: [COLD, { has: 'log' }, { not: { flag: 'hall.laid' } }], do: [{ say: 'You are not close enough to the hearth.' }] },
     { on: LAY, if: [COLD, { flag: 'hall.laid' }], do: [{ say: 'It is laid, and laid properly. It wants a spark.' }] },
@@ -233,20 +239,20 @@ export const hall: RoomDef = {
     {
       on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
-        { set: 'home.sat' }, { give: 'ember' }, { gold: 80 }, { sound: 'quest' },
+        { set: 'home.sat' }, { goto: 'hall', x: 64, y: 158, dir: 'up' }, { set: 'hero.pose', to: 'sit' }, { give: 'ember' }, { gold: 80 }, { sound: 'quest' },
         { say: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door, where somebody coming in out of the cold would sit down first. In front of you is the cup. Halla filled it this morning, as she does every feast-day, with the best she has.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup from habit, to move it.\n\n"Leave it," says Marta.\n\nShe has looked up now. She gets to her feet and comes the whole length of the hall, with the whole of Hollowmere watching her do it, and puts down two things by the cup. One is a purse, lumpy with all the different things that every household in the valley has put into it. The other is a little box of horn, warm to the touch.\n\n"It came back without you," says Marta Coldhand. "Don\'t do that again."\n\nShe goes back to her place.' },
       ],
     },
     {
       on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'sol.said' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
-        { set: 'home.sat' }, { set: 'home.done' }, { set: 'marta.thaw' }, { gold: 80 }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'quest' },
+        { set: 'home.sat' }, { goto: 'hall', x: 64, y: 158, dir: 'up' }, { set: 'hero.pose', to: 'sit' }, { set: 'home.done' }, { set: 'marta.thaw' }, { gold: 80 }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'quest' },
         { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy with all the different things that every household in the valley has put into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand, and she does not ask about the boy a second time. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.' },
       ],
     },
-    { on: SIT, if: [{ flag: 'home.sat' }, { flag: 'hall.thaw' }], do: [{ say: 'You are sitting. The cup is in front of you.' }] },
-    { on: SIT, if: [{ flag: 'home.cup' }], do: [{ say: 'You sit down at the end of the bench nearest the door. It is your place. The cup has been filled.' }] },
-    { on: SIT, if: [{ flag: 'marta.thaw' }], do: [{ say: 'You sit down at the end of the bench nearest the door. Nobody says anything. The cup has been set back where it always stands, a hand\'s breadth out of your reach.' }] },
+    { on: SIT, if: [{ flag: 'home.sat' }, { flag: 'hall.thaw' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You are sitting. The cup is in front of you.' }] },
+    { on: SIT, if: [{ flag: 'home.cup' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit down at the end of the bench nearest the door. It is your place. The cup has been filled.' }] },
+    { on: SIT, if: [{ flag: 'marta.thaw' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit down at the end of the bench nearest the door. Nobody says anything. The cup has been set back where it always stands, a hand\'s breadth out of your reach.' }] },
     { on: ['sit throne'], do: [{ say: 'Marta looks at you. You discover you were only admiring the carving.' }] },
     { on: SIT, do: [{ say: '"Not there," says Marta.\n\nShe does not say why. If you asked her, she could not tell you.' }] },
     {
@@ -311,17 +317,17 @@ export const inn: RoomDef = {
     lights: [{ x: 250, y: 104, r: 46, i: 0.45, kind: 'warm' }],
     when: [
       // The last fire in the valley, kept in by hand, with a stool before it; after the hearth is lit, a fire like any other.
-      { if: [COLD], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'bearskin', x: 190, y: 158 }], lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }] },
+      { if: [COLD], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'bearskin', x: 190, y: 158, v: 'children' }, { t: 'bookstack', x: 287, y: 150, h: 4, seed: 11 }], lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }] },
       { if: [LIT], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn', lit: 1 }], lights: [{ x: 104, y: 98, r: 80, i: 1, kind: 'warm' }] },
     ],
   },
   doors: [{ x0: 152, y0: 105, x1: 168, y1: 107, to: 'village', x: 252, y: 120, dir: 'down' }],
   npcs: [
-    { char: 'halla', x: 132, y: 118, dir: 'left', if: [COLD] },
+    { char: 'halla', x: 129, y: 118, dir: 'left', pose: 'sit', if: [COLD] },
     { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
-    { char: 'gorm', x: 62, y: 124, dir: 'right', if: [COLD] },
+    { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'toke', x: 206, y: 122, dir: 'left', if: [COLD] },
-    { char: 'fenn', x: 286, y: 152, dir: 'left', if: [COLD] },
+    { char: 'fenn', x: 286, y: 152, dir: 'left', pose: 'sit', if: [COLD] },
   ],
   things: [
     {
@@ -406,7 +412,7 @@ export const hut: RoomDef = {
     ],
     lights: [{ x: 226, y: 48, r: 22, i: 0.35, kind: 'glow' }],
     when: [
-      { if: [COLD], props: [{ t: 'fireplace', x: 176, y: FL, w: 54, v: 'hut' }] },
+      { if: [COLD], props: [{ t: 'fireplace', x: 176, y: FL, w: 54, v: 'hut', lit: -1 }] },
       { if: [LIT], props: [{ t: 'fireplace', x: 176, y: FL, w: 54, v: 'hut', lit: 2 }], lights: [{ x: 176, y: 100, r: 96, i: 1.2, kind: 'warm' }, { x: 106, y: 122, r: 24, i: 0.35, kind: 'warm' }] },
       // After he has it back, his wife's amulet hangs on a nail by the window.
       { if: [{ quest: 'errand', is: 2 }], props: [{ t: 'amulet', x: 244, y: 38 }] },
