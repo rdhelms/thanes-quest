@@ -70,7 +70,9 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   round whatever is in the way and never onto ground that would hurt you; an arrow key stops the
   walk. Looking is done from where you stand. Walking can be typed too: `go north` (or `n`) walks
   off that side of the picture, `go to the inn` or `enter hall` goes in at its door, `leave` goes
-  back out, and `go to sigga` walks over to her.
+  back out, and `go to sigga` walks over to her. `where is the tarn` (or `go to` a place not in
+  sight) tells the way to anywhere in the valley, anywhere you have been, and anywhere you have
+  been sent, and the way through any wall between.
 - **F1** is help, **F2** turns sound on and off, **F3** brings back your last line to edit, **F4**
   is the map.
 - **The mouse** also answers a message (click it), picks a row from a menu, and looks about the
@@ -124,7 +126,8 @@ next, so the valley is five screens by five. (The ninth, the old watchtower, sta
 beyond its mouth, on the south road.) The roads are generated, and
 gentle: a path through, and its description says where it leads; by day perhaps a wolf, by night
 nothing. Walk off the valley's edge and new country is generated a screen at a time: the same
-place every time you return, and tougher the further you go. It comes in nine kinds (pinewoods,
+place every time you return, and tougher the further you go. No two places within fourteen
+screens of each other share a name. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
 their own creatures, people to trade with, and things to find. Near home much of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. Whatever is
@@ -314,6 +317,7 @@ npm run shot -- out.png room camp 200 150 --spawn bear --cmd "look" --keep
 npm run poses -- out.png odd marta hero                             # characters standing, sitting and kneeling, enlarged
 
 npm run play -- :new look ":go north" "talk to sigga" ":pick 2"   # play in text; tools/play.ts lists the commands
+npm run play -- :new ":state save.json" look                    # ...from a saved game's state
 
 node tools/browser.cjs serve &                                     # play in a real browser: one kept open...
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)

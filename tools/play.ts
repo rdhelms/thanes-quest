@@ -10,6 +10,7 @@
 // answered for you; a menu is printed and waits for :pick N (or :esc). After the last command
 // the tool says where you are, how you are, and what is about.
 //
+// :state <file> begins from a game state kept in a file (the JSON of a save, or of its state).
 // Other commands: :walk <north|south|east|west> <ticks>, :go <x> <y>, :hit [times], :guard <ticks>,
 // :wait <ticks>, :status. Twenty ticks are one second.
 //
@@ -36,10 +37,11 @@ const DIRS: Record<string, [string, number, number]> = {
 class Play {
   shell: Shell;
   out: string[] = [];
+  mem!: Map<string, string>;
   private lastNote = '';
 
   constructor() {
-    const mem = new Map<string, string>();
+    const mem = (this.mem = new Map<string, string>());
     this.shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
     this.shell.startHint = '';
     this.shell.showTitle();
@@ -256,6 +258,15 @@ class Play {
     }
     const [verb, ...args] = cmd.slice(1).trim().split(/\s+/);
     const n = (i: number, d: number): number => (Number.isFinite(Number(args[i])) && args[i] !== undefined ? Math.max(1, Math.min(2000, Number(args[i]))) : d);
+    if (verb === 'state') {
+      // Begin from a game state written to a file (a save's `state`), as if restored from it.
+      const st = JSON.parse(readFileSync(args[0], 'utf8')) as { state?: unknown };
+      this.mem.set('thanes-quest:save:play', JSON.stringify({ v: 1, content: content.saveVersion, label: 'play', state: st.state ?? st }));
+      shell.restore('play');
+      this.settle();
+      this.say(`Restored from ${args[0]}.`);
+      return true;
+    }
     if (verb === 'pick') {
       const m = shell.modal;
       if (m?.k !== 'list') {

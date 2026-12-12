@@ -2,7 +2,7 @@
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
 import { hostile, playerAttack } from './combat';
-import { beyond, parseWild, roomOf } from './frontier';
+import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { cast, invoke } from './magic';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
@@ -740,6 +740,63 @@ function looking(sim: Sim, line: string): boolean {
   return verb === 'look' || !verb;
 }
 
+/** A place's name as it might be typed: "the giant's table" and "Giants Table" are the same. */
+const plain = (s: string): string =>
+  s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z]+/g, ' ').trim().replace(/^the /, '');
+
+/**
+ * "Where is the tarn?", "go to the Giant's Table": a place the player knows of, somewhere other
+ * than where they stand, is answered with the way to it, and the way through any wall between.
+ * Anything named here (a door, a thing, a person) is left to the rest of the game.
+ */
+function placeAsked(sim: Sim, line: string): boolean {
+  const m = /^\s*(?:where(?:'s|s| is| are| does| lies| lie)?|which way(?: is| to)?|what way(?: is| to)?|the way to|way to|go to|walk to|head to|head for|travel to|find|how do i get to|how to get to|take me to|lead me to|show me)\s+(.+?)\s*[?.!]*\s*$/i.exec(line);
+  const f = sim.content.frontier;
+  if (!m || !f) return false;
+  const asked = plain(m[1]).replace(/ (lie|lies|from here)$/, '');
+  if (!asked) return false;
+  // Something of that name here is what is meant.
+  const here = sim.parser.parse(`look ${m[1]}`);
+  if (here.ok && here.nouns[0] && find(sim, here.nouns[0])) return false;
+  const c = sim.content;
+  const flags = sim.state.flags;
+  const goals = new Set(Object.entries(flags).flatMap(([k, v]) => ((k === 'goal' || k.startsWith('goal.')) && typeof v === 'string' ? [v] : [])));
+  // Known: every place in the valley and the rooms within them, the old watchtower, anywhere
+  // been, and anywhere sent.
+  const known = (id: string): boolean => {
+    const at = cellOf(c, id);
+    return !!at && (sim.state.rooms[id] !== undefined || goals.has(id) || (Math.max(Math.abs(at[0]), Math.abs(at[1])) <= (f.valley?.reach ?? 0) + 2 && !!(f.grid[id] || !parseWild(id))));
+  };
+  const places: [string, string[]][] = [];
+  for (const [id, def] of Object.entries(c.rooms)) {
+    const called = f.valley?.called[id];
+    const words = plain(def.name).split(' ');
+    places.push([id, [plain(def.name), id, ...(called ? [plain(called)] : []), ...(f.grid[id] && !['snow', 'stops'].includes(words[words.length - 1]) ? [words[words.length - 1]] : [])]]);
+  }
+  for (const id of new Set([...Object.keys(sim.state.rooms), ...goals])) if (parseWild(id)) places.push([id, [plain(roomOf(c, id)?.name ?? '')]]);
+  const hit = places.find(([id, names]) => names.includes(asked) && known(id));
+  if (!hit) return false;
+  const [id] = hit;
+  const from = cellOf(c, sim.state.room);
+  const to = cellOf(c, id);
+  if (!from || !to || id === sim.state.room) return false;
+  const def = roomOf(c, id)!;
+  const outer = f.grid[id] || parseWild(id) ? null : (Object.entries(f.grid).find(([, at]) => at[0] === to[0] && at[1] === to[1])?.[0] ?? wildId(to[0], to[1]));
+  if (from[0] === to[0] && from[1] === to[1]) {
+    // Close by: going there is the rest of the game's to do (out of a door, and over to another);
+    // asking where it is gets told.
+    if (!/^\s*(where|which|what)/i.test(line)) return false;
+    sim.say(outer ? sim.text('placeBy', def.name).replace('%o', roomOf(c, outer)?.name ?? outer) : sim.text('placeOut', def.name));
+    return true;
+  }
+  const way = wayTo(to[0] - from[0], to[1] - from[1]);
+  let said = outer ? sim.text('placeIn', def.name).replace('%o', roomOf(c, outer)?.name ?? outer).replace('%w', way) : sim.text('placeWay', def.name).replace('%w', way);
+  const pass = passBetween(c, from, to) ?? passBetween(c, to, from);
+  if (pass && !(pass[0] === from[0] && pass[1] === from[1])) said += ' ' + sim.text('placeThrough', nameAt(c, pass[0], pass[1])).replace('%w', wayTo(pass[0] - from[0], pass[1] - from[1]));
+  sim.say(said);
+  return true;
+}
+
 /**
  * Carry out a typed line. With `afoot`, a line that would only be told its object is too far
  * away asks to be walked there instead (see Sim.approach). Looking is always done from where
@@ -747,6 +804,7 @@ function looking(sim: Sim, line: string): boolean {
  */
 export function command(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
+  if (placeAsked(sim, line)) return;
   // "put the pelts down" is "put down the pelts" said the other way about.
   line = line.replace(/^\s*(put|set|lay)\s+(.+?)\s+down\s*$/i, '$1 down $2');
   let r = sim.parser.parse(line);

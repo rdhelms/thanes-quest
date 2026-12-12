@@ -17,6 +17,11 @@ export const text: Record<string, string> = {
   unequipped: 'You put it away.',
   noHint: 'Nothing presses. Talk to people: in this valley somebody always wants something.',
   wayTo: 'To the %s lies %r.',
+  placeWay: '%s lies %w.',
+  placeIn: '%s is in %o, %w.',
+  placeBy: '%s is here in %o.',
+  placeOut: 'You are in %s.',
+  placeThrough: 'There is a wall between: the way through it is %w, at %s.',
   noWay: 'There is no way %s from here.',
   walkHint: 'GO NORTH (or N, S, E, W) walks off that side of the picture.',
   shrug: 'That gets you a blank look.',
@@ -129,7 +134,7 @@ export const text: Record<string, string> = {
   deathPrompt: 'Your saga ends here. For now.',
   dark: 'It is pitch dark. Something nearby is breathing, and you hope it is you.',
   help:
-    'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
+    'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
     'Nothing has to be typed. The numbered buttons by the picture offer what can be done here: click one, or press its number on an empty typing line. Your runewords, spells and draughts keep the same numbers wherever you are.\n\n' +
     'Hold Shift to guard. Raise it when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
     'Tab opens your bag: what each thing weighs, and how full your pack is. Choose a thing to drink, eat, read, use, ready, wear, drop or store it; a full pack takes nothing more. Esc opens the menu; its Settings can make fights gentler, or stop the anonymous play statistics the game sends. Whatever the menu opens goes back to it when closed.\n\n' +

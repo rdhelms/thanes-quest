@@ -519,7 +519,7 @@ export const frontier: FrontierDef = {
       ],
     },
     ruin: {
-      first: ['The Broken', 'The Old', 'The Leaning', 'The Forgotten', 'The Crow-Kept', 'The Last'],
+      first: ['The Broken', 'The Old', 'The Leaning', 'The Forgotten', 'The Crow-Kept', 'The Last', 'The Fallen', 'The Grey'],
       second: ['Watch', 'Stones', 'Ward', 'Marker', 'Teeth', 'Vigil'],
       look: [
         'Old stonework stands here, half buried, set up by people nobody remembers for reasons nobody knows.',
@@ -528,7 +528,7 @@ export const frontier: FrontierDef = {
       ],
     },
     camp: {
-      first: ["Cutpurse", "Reaver's", 'Ash', "Wolf's-Head", 'Smoke', "Thief's"],
+      first: ["Cutpurse", "Reaver's", 'Ash', "Wolf's-Head", 'Smoke', "Thief's", "Raider's", 'Bone', "Crow's"],
       second: ['Hollow', 'Camp', 'Rest', 'Fire', 'Dell'],
       look: [
         'A camp in a fold of the ground: hide tents, a fire, and the smell of people who have not washed since the leaves fell.',
@@ -555,7 +555,7 @@ export const frontier: FrontierDef = {
       ],
     },
     shrine: {
-      first: ['The Quiet', 'The Old', 'The Kept', 'The Listening', 'The Still'],
+      first: ['The Quiet', 'The Old', 'The Kept', 'The Listening', 'The Still', 'The Grey', 'The Silent', 'The Watching'],
       second: ['Ring', 'Stones', 'Circle', 'Hallow', 'Moot'],
       look: [
         'A ring of low stones stands here with a cairn in its midst. The snow inside the ring is unmarked. Nothing has crossed it but you.',
@@ -564,7 +564,7 @@ export const frontier: FrontierDef = {
       ],
     },
     steading: {
-      first: ["Trapper's", 'The Lone', 'The Last', 'Smoke-Hole', 'The Lee'],
+      first: ["Trapper's", 'The Lone', 'The Last', 'Smoke-Hole', 'The Lee', 'The High', 'The Cold', 'The Far'],
       second: ['Steading', 'Croft', 'Hut', 'Hold', 'Garth'],
       look: [
         'A single hut of logs stands here, a long way from any other roof, with a woodpile against its wall.',

@@ -175,3 +175,26 @@ describe('the valley', () => {
     expect(sim.drain().some((e) => e.t === 'note' && e.text === f.text.firstStep)).toBe(true);
   });
 });
+
+describe('asking the way', () => {
+  it('tells the way to any place in the valley, from anywhere, and leaves what is here to the rest of the game', () => {
+    const sim = game('hall', 160, 140);
+    expect(type(sim, 'where is the tarn?').join(' ')).toBe('The Frozen Tarn lies two ridges east and two ridges north.');
+    expect(type(sim, "go to gorm's farm").join(' ')).toContain("Gorm's Farm lies two ridges east");
+    expect(type(sim, 'where is the inn').join(' ')).toBe('The Kettle and Helm is here in Hollowmere.');
+    expect(type(sim, 'where is the old watchtower').join(' ')).toContain('four ridges south');
+    // Not been there, nor been sent there: nobody has said where it is.
+    expect(type(sim, "where is the giant's table").join(' ')).not.toContain('lies');
+    // In the village the hall is in sight, and going to it is going in.
+    sim.enterRoom('village', 160, 150);
+    expect(type(sim, 'go to the hall').join(' ')).not.toContain('lies');
+  });
+
+  it('gives the way through a wall to anywhere beyond it that the player has been sent', () => {
+    const sim = game('tarn', 160, 150);
+    sim.state.flags['goal.dolmen'] = 'dolmen';
+    const said = type(sim, "where's the Giant's Table?").join(' ');
+    expect(said).toContain("The Giant's Table lies ten ridges south and one ridge west.");
+    expect(said).toMatch(/the way through it is .+, at [A-Z]/);
+  });
+});

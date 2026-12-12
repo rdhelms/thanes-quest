@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { edgeOf, homes, isPass, kindAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { edgeOf, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
 import { wayTo } from '../src/game/behaviours';
 import type { Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
@@ -112,6 +112,23 @@ describe('a place the player was sent to', () => {
     expect(sim.state.room).toBe(roomOf(content, from)!.exits!.e);
     expect(foes(sim).filter((a) => (a.ai.lag ?? 0) > 0)).toEqual([]);
     expect(sim.state.rooms[from].dead).not.toContain(wolf);
+  });
+});
+
+describe('names', () => {
+  it('never gives two places within days of each other the same name, nor any the name of a place made by hand', () => {
+    const named = new Map<string, [number, number][]>();
+    const hand = new Set(Object.keys(f.grid).map((id) => roomOf(content, id)!.name));
+    for (let r = 0; r <= 24; r++)
+      for (const [x, y] of cells(r)) {
+        const id = Object.entries(f.grid).find(([, at]) => at[0] === x && at[1] === y)?.[0] ?? wildId(x, y);
+        const name = nameAt(content, x, y);
+        // (Building every place out to the fourth wall would take too long: near home, the places are asked.)
+        if (r <= 3) expect(roomOf(content, id)!.name).toBe(name);
+        if (parseWild(id)) expect(hand.has(name), `${id} is called ${name}`).toBe(false);
+        for (const [u, v] of named.get(name) ?? []) expect(ring(u - x, v - y), `${name} at ${u},${v} and ${x},${y}`).toBeGreaterThan(14);
+        (named.get(name) ?? named.set(name, []).get(name)!).push([x, y]);
+      }
   });
 });
 
