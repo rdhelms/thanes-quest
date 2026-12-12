@@ -468,3 +468,19 @@ The Sleeper's Hollow: two wolves (level 4), a chest with 17 silver. "a long hump
 that the wind has not drifted"... `look at hump`: a fist-sized hole furred with frost, "a little steam
 comes out. Then, after a long while, a little more." A bear asleep. I'm leaving it alone. That's
 good environmental storytelling: I worked it out and chose.
+
+### 18:05 (clock 2:29)
+Den Notch: "something has made its den in the throat of it... spotted with old blood, and there are
+bones." TOLD by Runa: "Something always lives in a gap." Held - three wolves in the throat of the
+gap, lying in a heap. Good.
+Tried `say iska` on them, hoping to hold them still (it holds snowflakes in the air, why not wolves?)
+- no message at all, the word just went on cooldown. If it did something, the game didn't say. A
+sensible try that got silence. Then a long fight; night fell in the middle of it (moon, everything
+blue - lovely), and I died: "The wolf was hungry and you were slow. In the spring, something green
+grows where you fell." Good death line.
+Honesty: the death was mostly the tool and me - I sent a batch of swings and guards without looking
+at my health between them. A real player would have seen the bar and drunk the red draught I didn't
+know I had (17-silver chest gave me one?). Still: three wolves at once, at level 4, after a pack of
+two on the previous screen, is a long fight.
+"Try again from The Sleeper's Hollow" - a retry from one screen back. Generous; thank you. Back in
+daylight, though; I'd been waiting for night.
