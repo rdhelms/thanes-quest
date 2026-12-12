@@ -1002,21 +1002,38 @@ function scarp(sc: Scene, p: P): void {
     }
     return;
   }
-  // Across the back of the picture, or along the very front of it.
-  const back = side === 'n';
+  if (side === 's') {
+    // Along the very front of the picture: the near face of the wall, close enough to fill the
+    // foot of the frame and rise up past the edges of it. Where there is a pass, the rock stands
+    // sheer either side of a throat at the middle, and the way south is down that.
+    for (let px = 0; px < PW; px++) {
+      const off = Math.abs(px - 160) - gap / 2;
+      if (gap && off < 0) continue;
+      const e = Math.abs(px - 160) / 160;
+      const jag = (vnoise(px * 0.3, 5, seed + 6) - 0.5) * 7;
+      let tall = 22 + vnoise(px * 0.06, 3, seed) * 10 + 42 * e ** 2.2 + jag;
+      if (gap) tall = Math.max(tall, 66 - off * 0.9 + jag);
+      const foot = PH + 4;
+      const top = foot - tall;
+      const lit = 0.4 + 0.12 * (vnoise(px * 0.06, 8, seed + 8) - 0.5);
+      for (let py = Math.floor(top); py < foot; py++) rock(px, py, top, lit, 255);
+      sc.blockRect(px, Math.max(top + 3, 148), px + 1, PH);
+    }
+    return;
+  }
+  // Across the back of the picture.
   for (let px = 0; px < PW; px++) {
     const off = Math.abs(px - 160) - gap / 2;
     if (gap && off < 0) continue;
     // Either side of a gap the rock comes down in a slope, like the shoulders of a notch.
     const shoulder = gap ? 0.3 + 0.7 * Math.min(1, off / 34) : 1;
     const jag = vnoise(px * 0.2, 1, seed + 7) * 3;
-    const foot = back ? wt + 9 + jag : PH + 4;
-    const tall = (back ? 40 + vnoise(px * 0.05, 3, seed) * 30 : 15 + vnoise(px * 0.08, 3, seed) * 9) * shoulder + (vnoise(px * 0.3, 5, seed + 6) - 0.5) * 5;
+    const foot = wt + 9 + jag;
+    const tall = (40 + vnoise(px * 0.05, 3, seed) * 30) * shoulder + (vnoise(px * 0.3, 5, seed + 6) - 0.5) * 5;
     const top = foot - tall;
     const lit = 0.56 + 0.14 * (vnoise(px * 0.06, 8, seed + 8) - 0.5);
-    for (let py = Math.floor(top); py < foot; py++) rock(px, py, top, lit, back ? foot : 255);
-    if (back) sc.blockRect(px, 0, px + 1, foot + 1);
-    else sc.blockRect(px, top + 3, px + 1, PH);
+    for (let py = Math.floor(top); py < foot; py++) rock(px, py, top, lit, foot);
+    sc.blockRect(px, 0, px + 1, foot + 1);
   }
 }
 
