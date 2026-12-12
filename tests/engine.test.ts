@@ -880,6 +880,19 @@ describe('fighting with some skill', () => {
     expect(sim.p.mp).toBeCloseTo(20 - 6 * 0.75 + 0.04, 1);
   });
 
+  it('sends a spell at the foe, wherever it stands', () => {
+    const { sim, foe } = arena();
+    sim.teach('flame');
+    sim.p.dir = 'right';
+    foe.x = sim.p.x - 50;
+    foe.y = sim.p.y + 20;
+    const hp = foe.hp;
+    type(sim, 'cast flame');
+    expect(sim.p.dir).toBe('left');
+    for (let i = 0; i < 20; i++) sim.step();
+    expect(foe.hp).toBeLessThan(hp);
+  });
+
   it('wears armour', () => {
     const sim = game();
     hurtPlayer(sim, 10, sim.p.x, sim.p.y + 5, 'x');
@@ -3214,7 +3227,8 @@ describe('typed lines and walking', () => {
 
   it('never walks the player onto ground that would kill them', () => {
     const shell = playing('tarn', 238, 116);
-    expect(typed(shell, 'take amulet')).toEqual([content.text.notClose]);
+    // The walk would stop at the thin ice; the tarn says so before setting out.
+    expect(typed(shell, 'take amulet').join(' ')).toContain('nearly as thin');
     expect(shell.sim.p.dead).toBe(false);
     expect(shell.sim.p.inv.amulet).toBeUndefined();
     // With the ice hardened, the same line walks out and fetches it.
@@ -3447,11 +3461,12 @@ describe('walking over for a typed line, everywhere', () => {
         expect(shell.busy, where).toBe(false);
         expect(shell.sim.p.dead, where).toBe(false);
         expect(shell.sim.state.room, where).toBe(room.id);
-        // Nothing offered should be out of reach of a walk, except across ground that would kill.
+        // Nothing offered should be out of reach of a walk. (Across ground that would kill, the
+        // room itself says why: the amulet on the tarn's thin ice.)
         if (said.includes(content.text.notClose)) missed.push(where);
       }
     }
-    expect(missed).toEqual(['tarn: take amulet']);
+    expect(missed).toEqual([]);
   }, 60000);
 });
 

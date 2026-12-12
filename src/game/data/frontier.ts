@@ -85,7 +85,7 @@ const sights: SightDef[] = [
   },
   {
     id: 'watcher', name: 'The Watcher', biomes: ['open', 'crags'], minDepth: 3,
-    seen: 'A figure stands alone on the snow here, facing the valley. It does not move.',
+    seen: 'A man of snow stands alone here, facing the valley.',
     prop: { t: 'snowman', ramp: 'grey' },
     thing: {
       nouns: ['snowman'], try: ['look snowman'],
@@ -437,8 +437,9 @@ export const frontier: FrontierDef = {
   },
   folk: ['brekka', 'ivar', 'runa'],
   // Runa lives out past the old watchtower: the next screen down the south road is her steading.
+  // The screen before the watchtower is open fell, so that the first tower on that road is the old one.
   folkPast: { runa: 'tower' },
-  kinds: { '0,5': 'steading' },
+  kinds: { '0,5': 'steading', '0,3': 'open' },
   // The second wall is the last on its north side: it runs on without end, and has one gate.
   northWall: 10,
   haunts: [{ kind: 'greyback', near: 'brekka', biome: 'crags', if: [{ quest: 'greyback', is: 1 }] }],

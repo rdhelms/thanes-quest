@@ -494,7 +494,9 @@ export class Renderer {
         for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) if (on(i, j)) this.fill(mx + i * s, my + j * s, s, s, spriteColour(ramp, tone));
       }
       if (c.goal) {
-        // Somewhere you have been sent: a gold pennant on a pole, at the tile's corner.
+        // Somewhere you have been sent: a gold pennant on a pole, at the tile's corner, and a
+        // frame round the tile that blinks gold, so that it is found at a glance on a small screen.
+        if (!c.here) this.frame(x - 1, y - 1, CW + 2, CH + 2, (shell.uiTick >> 3) & 1 ? UI.gold : UI.black, 2);
         const fx = x + CW - 8;
         this.fill(fx - 1, y + 1, 3, 13, UI.black);
         this.fill(fx, y + 2, 1, 11, spriteColour(R.wood, 3));

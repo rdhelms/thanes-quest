@@ -16,6 +16,7 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
   document.documentElement.classList.add('touch');
   shell.startHint = 'Pad walks. Tap a button below, or type.';
   shell.roomy = true;
+  shell.helpText = 'helpTouch';
   // These buttons carry no numbers, so a keyboard's digits are only digits here.
   shell.digits = false;
 
