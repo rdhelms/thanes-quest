@@ -424,6 +424,23 @@ describe('playing without typing', () => {
     return shell;
   }
 
+  it('offers a draught first in a fight, once there is a wound for it', () => {
+    const shell = playing('pinewood', 200, 132);
+    const sim = shell.sim;
+    sim.give('potion');
+    sim.give('potion');
+    const foe = sim.rs.actors.find((a) => a.kind === 'enemy')!;
+    sim.rs.actors = [foe];
+    foe.x = sim.p.x + 40;
+    foe.y = sim.p.y;
+    expect(shell.suggest().map((o) => o.line)).not.toContain('drink potion');
+    sim.p.hp = sim.p.maxHp - 5;
+    expect(shell.suggest()[0]).toEqual({ label: 'Drink a draught (2)', line: 'drink potion' });
+    // Out of the fight it waits for a worse wound.
+    sim.rs.actors = [];
+    expect(shell.suggest().map((o) => o.line)).not.toContain('drink potion');
+  });
+
   it('runs the offer of that number from a digit key, on an empty line with nothing open', () => {
     const offers = learned().suggest();
     expect(offers.length).toBeGreaterThanOrEqual(10);

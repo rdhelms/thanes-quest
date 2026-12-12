@@ -2,7 +2,7 @@
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
 import { buildScene } from './build';
-import { hasPerk, hostile, playerAttack, swingHit, updateCombat } from './combat';
+import { hasPerk, hostile, playerAttack, raiseGuard, swingHit, updateCombat } from './combat';
 import { command } from './commands';
 import { cellOf, depthOf, parseWild, roomOf } from './frontier';
 import { Parser } from './parser';
@@ -626,6 +626,7 @@ export class Sim {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
         if (it.on && !p.blocking) {
           p.guardT = this.state.tick;
+          raiseGuard(this);
           if (!hasPerk(this, 'ironarm')) p.sp = Math.max(0, p.sp - 1.5);
         }
         p.blocking = it.on;
@@ -749,9 +750,13 @@ export class Sim {
    * Whatever is hunting the player closely enough to come after them out of this room and into
    * another. Out in the wild, things do not forget a scent because it went out of sight; but
    * nothing follows anyone into the valley or a haven, nor away from a place it was set to keep.
+   * Nor does anything leave a place the player was sent to deal with: what is there holds its
+   * ground, so that the place cannot be emptied by walking through it.
    */
   private hunters(to: string): ActorState[] {
     if (!parseWild(this.state.room)) return [];
+    const sent = Object.entries(this.state.flags).some(([name, room]) => (name === 'goal' || name.startsWith('goal.')) && room === this.state.room);
+    if (sent) return [];
     const p = this.p;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];

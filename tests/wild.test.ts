@@ -101,6 +101,19 @@ describe('the wild remembers', () => {
   });
 });
 
+describe('a place the player was sent to', () => {
+  it('holds its ground, so it cannot be emptied by walking through it', () => {
+    const from = wolfCountry('e');
+    const sim = chased(from, 300);
+    const wolf = sim.rs.actors[0].id;
+    sim.state.flags.goal = from;
+    walk(sim, 1, 0, 14);
+    expect(sim.state.room).toBe(roomOf(content, from)!.exits!.e);
+    expect(foes(sim).filter((a) => (a.ai.lag ?? 0) > 0)).toEqual([]);
+    expect(sim.state.rooms[from].dead).not.toContain(wolf);
+  });
+});
+
 describe('the marches', () => {
   const rings = f.marches!.rings;
 

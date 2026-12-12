@@ -104,7 +104,10 @@ computer. Added to a phone's home
 screen, the game opens full screen.
 
 Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
-and the blow is parried, leaving the attacker open. The health bar flashes when you are badly
+and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
+foe first, if one is within reach and you are not facing it. You, and anything hostile, are
+outlined where a tree or a wall stands in front of you. In a fight, once you are hurt, the first
+button offered is a draught. The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
@@ -120,7 +123,8 @@ open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lo
 their own creatures, people to trade with, and things to find. Near home much of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. Whatever is
 hunting you follows you from one screen into the next, a little behind, until you are back in the
-valley or at a haven (a shrine, or a steading where somebody lives).
+valley or at a haven (a shrine, or a steading where somebody lives). What holds a place you were
+sent to stays there, to be dealt with there.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by

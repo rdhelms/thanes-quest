@@ -7,6 +7,7 @@ import { chart, depthOf, edgeOf, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
+import { hostile } from './combat';
 import { all } from './rules';
 import { PH, PW, flameAt, type Scene } from './scene';
 import type { Shell } from './shell';
@@ -129,8 +130,12 @@ export class Renderer {
     for (let y = Math.max(0, y0); y < Math.min(SH, y0 + h); y++) this.fb.fill(c, y * SW + Math.max(0, x0), y * SW + Math.min(SW, x0 + w));
   }
 
-  /** Sprite with its foot point at (ax, ay) in picture coordinates, hidden behind nearer props. */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean): void {
+  /**
+   * Sprite with its foot point at (ax, ay) in picture coordinates, hidden behind nearer props.
+   * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
+   * be followed behind a tree or a wall.
+   */
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -142,7 +147,14 @@ export class Renderer {
         const c = sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
         if (!c) continue;
         const x = bx + i;
-        if (x < 0 || x >= PW || sc.pri[y * PW + x] > fy) continue;
+        if (x < 0 || x >= PW) continue;
+        if (sc.pri[y * PW + x] > fy) {
+          if (ghost < 0) continue;
+          const at = (u: number, v: number): number => (u < 0 || u >= sp.w || v < 0 || v >= sp.h ? 0 : sp.cells[v * sp.w + (flip ? sp.w - 1 - u : u)]);
+          if (at(i - 1, j) && at(i + 1, j) && at(i, j - 1) && at(i, j + 1)) continue;
+          this.fb[(y + PIC_Y) * SW + x] = ghost;
+          continue;
+        }
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
         const tone = ((c - 1) & 3) - (ramp === R.glow ? 0 : dark);
@@ -586,7 +598,7 @@ export class Renderer {
       const l = sc.light[Math.max(0, Math.min(PH - 1, Math.round(y))) * PW + Math.max(0, Math.min(PW - 1, Math.round(x)))];
       return l < 0.3 ? 2 : l < 0.7 ? 1 : 0;
     };
-    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean): void => {
+    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean, ghost = -1): void => {
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
         y: key === 'hero' ? a.y + 0.5 : a.y,
@@ -594,7 +606,7 @@ export class Renderer {
           if (!dark) this.groundShadow(sc, a.x, a.y, Math.round((beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost);
         },
       });
     };
@@ -602,7 +614,8 @@ export class Renderer {
       const spec = a.kind === 'npc' ? sim.content.chars[a.ref]?.spec : sim.content.enemies[a.ref]?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
-      person(a.ref, spec, a, a.ai.flash > 0);
+      // Whatever is out to hurt the player can be followed behind things, in red.
+      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1);
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.
@@ -643,7 +656,8 @@ export class Renderer {
           },
         });
       // Just after a blow the hero flickers, which is also when he cannot be hit again.
-      if (!(p.hurtT > 0 && shell.uiTick & 1)) person('hero', sim.content.hero, p, false);
+      // And so can the hero, in white.
+      if (!(p.hurtT > 0 && shell.uiTick & 1)) person('hero', sim.content.hero, p, false, UI.self);
       sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, f, shell.uiTick, k) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
