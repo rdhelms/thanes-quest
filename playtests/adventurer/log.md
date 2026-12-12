@@ -193,3 +193,45 @@ Help is clear and short. Saved in slot 1. Skills: level 1, H40 M20 S30, six skil
 TOLD: Runa the herb-wife, down the south road past the old watchtower; a black stuff for what the
 cold does; "Two days there and back if the wolves are busy elsewhere." Marta: "I have nothing to
 pay you with that you'd want."
+
+### 16:35 (clock 0:54)
+South from the ford: the Bare Lea. "You are off the edge of every map but your own." Two wolves
+(drawn on top of each other so it looked like one fat wolf) and a red stag. First fight: gold "!"
+means guard, Ctrl swings. Simple, readable. I got through it on a hatchet, health down a bit,
+stamina drained. Fine. It's QfG-lite combat; not why I'm here, but not in my way.
+DOESN'T FIT (minor): `search wolf` with the carcass at my feet -> "You see nothing of the kind
+here." The stag: "It has not seen you yet." - I'd just hacked a wolf to death ten feet from it.
+Cairn: "an arrow scratched on the top stone points north. Under it someone has cut a small kettle,
+or possibly a helmet." Ha - the Kettle and Helm. Small joy.
+
+The Old Watchtower. Dusk, snow, a broken tower, a standing stone with a rune, a fire, and a figure
+in a green hood by it. Text: "their fire is still alight: you are past the valley now." That pays
+off Gorm's "A fire'll light, out there." Good.
+`look at stranger` -> nothing. I clicked him to talk and he came at me with a sword, then backed
+off and shot me. No word, no warning, no name. I killed him with the hatchet. "You take 3 silver
+from the body." `look at body` -> "You see nothing of the kind here."
+That sat badly. Every person in this game so far has been a person, with a grief and a voice;
+this one was a monster with a hood. Who was he? One of Gorm's robbers? A traveller I attacked by
+clicking? I genuinely don't know whether I murdered a man for 3 silver. If that's the intent, it
+should cost me something; if not, he needed one line.
+DOESN'T FIT: `look at fire` (the burning campfire, right there) -> "Dead heather, brown and dry,
+standing out of the snow in the lee of the stone. A handful of it would make tinder." Wrong thing.
+
+The stone: "leaning as if listening... Somebody has worn a hollow in the turf in front of it, a
+long time ago, about the size of two children sitting." Fenn's two girls. That's exactly how to do
+it - I did the sum myself and it landed. One of my favourite moments.
+`read rune`: "You do not learn the word so much as find it already in your mouth. It is ISKA."
+Level 2 (health). `say iska`:
+"The snow that is falling in front of you stops. It does not land; it stops, each flake where it
+was, hanging in the air like seed in a jar... Over by the tower wall, the camp-fire lies down flat
+on its sticks; and the heat goes out of your fingers as if somebody had drawn it out on a thread."
+Then the word "will not come... like a tongue after a long day of talking. You have to wait."
+
+WOW, honestly. Close to it. The fire LIES DOWN - the exact phrase everyone in the village uses.
+Without anyone telling me, I now know what Marta is whispering over Tova. ISKA holds things still,
+and it costs heat, and the cost is paid by every hearth in the valley. Magic defined by its cost,
+and I worked it out from a campfire. This is the moment that'd make me text my friend.
+(The repeated "lies down" from three villagers I complained about earlier: now I see it was a clue.
+Withdrawn, mostly.)
+THEORY: Marta has been saying ISKA over Tova for nine days, to keep her from dying. Cure the
+child (Runa's black stuff) and Marta can stop, and the fires come back. Or the cure is a pretext.
