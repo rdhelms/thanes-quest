@@ -807,7 +807,7 @@ export class Shell {
     };
     for (const t of close) {
       if (t.take) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of t.try ?? []) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
+      for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The weapon put away, if there is still one of it in the pack and it is not the one in hand.

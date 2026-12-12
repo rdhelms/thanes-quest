@@ -1,7 +1,7 @@
 // Named behaviours: the few things rooms and items need that the rule language cannot express.
 // Data refers to them by name with { run: 'name' }.
 
-import { gainSkill, hostile } from '../engine/combat';
+import { gainSkill, hostile, mend } from '../engine/combat';
 import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wayTo, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
@@ -125,6 +125,9 @@ export const behaviours: Record<string, Behaviour> = {
     sim.state.tick += ticks;
     const p = sim.p;
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
+    // Wounds mend and breath comes back, as they would have standing still that long.
+    mend(sim, ticks);
+    p.sp = p.maxSp;
   },
 
   /** A shrine in the wild: once a day it mends whoever asks, and stands over them for a while. */
@@ -221,12 +224,13 @@ export const behaviours: Record<string, Behaviour> = {
     }
     f['ember.ready'] = sim.state.tick + DAY_LENGTH / 2;
     sim.sound('word');
-    sim.enterRoom('hall', 160, 124, 'down');
+    // Said before the hall is entered, so that whatever is said there on arrival comes after it.
     sim.say(
       f['sol.said'] && !f['thaw.home']
         ? 'You breathe on the coal. It flares; the snow, the wind and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. Nothing has changed here. Weather walks; it will be a day yet before any of this has heard.'
         : 'You breathe on the coal. It flares; the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with smoke and broth in your nose. The coal has gone grey. It will want a while by its own fire before it does that again.',
     );
+    sim.enterRoom('hall', 160, 124, 'down');
   },
 
   /** The bell's note stays with whoever rang it: more mana, for good. */

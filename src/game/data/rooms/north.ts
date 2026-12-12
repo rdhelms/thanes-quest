@@ -284,7 +284,7 @@ export const hanging: RoomDef = {
     {
       enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
       do: [
-        { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' },
+        { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' }, { run: 'rest' },
         { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
         { goto: 'village', x: 160, y: 120, dir: 'down' },
       ],
@@ -314,7 +314,7 @@ export const hanging: RoomDef = {
 const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.includes('kneeler') ? [p, p.replace('kneeler', 'sigga')] : [p]));
 
 const GIVE = her(['give ember', 'give ember kneeler', 'give kneeler ember', 'use ember kneeler', 'drop ember', 'give ember boy']);
-const TAKE = ['take boy', 'pull boy', 'pet boy', 'take boy ember', 'use ember boy'];
+const TAKE = ['take boy', 'pull boy', 'open boy', 'pet boy', 'take boy ember', 'use ember boy'];
 
 export const hollow: RoomDef = {
   id: 'hollow',
@@ -351,7 +351,7 @@ export const hollow: RoomDef = {
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
     { id: 'fall', nouns: ['snow', 'ground'], x: 160, y: 136, reach: 400, hidden: true, look: 'Snow, falling into a hollow, and filling it.' },
     {
-      id: 'boy', nouns: ['boy', 'breath'], x: 160, y: 132, reach: 40, hidden: true,
+      id: 'boy', nouns: ['boy', 'breath'], x: 160, y: 132, reach: 40, hidden: true, try: ['take the boy'],
       look: 'A small boy, curled on his side under her hands, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished. It has been halfway out of him for three hundred winters.',
       lookWhen: [{ if: [BROKEN], look: 'A small boy, curled on his side in a hollow the snow is filling. He has finished his breath. He weighs nothing; you can see that from here.' }],
     },
@@ -392,7 +392,7 @@ export const hollow: RoomDef = {
     {
       on: 'sol', if: [HELD],
       do: [
-        { set: 'sol.said' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
+        { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
         { say: 'You say the sun\'s name.\n\nShe cannot bear it. Her lips stop. She takes her hands off the snow, for the first time in three hundred winters, and puts them over her face; and whatever she is goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, three hundred years of it, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
@@ -436,10 +436,13 @@ export const hollow: RoomDef = {
     {
       on: TAKE, if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }, { has: 'ember' }, { near: 'boy', d: 60 }],
       do: [
-        { set: 'boy.home' }, { set: 'marta.asked' }, { hide: 'boy' }, { sound: 'word' }, { run: 'emberReady' }, { goto: 'hall', x: 160, y: 124, dir: 'down' },
+        // Not a homecoming for "Wipe your feet": the hall's line for coming home by the coal is spent.
+        { set: 'boy.home' }, { set: 'marta.asked' }, { set: 'hall.wiped' }, { hide: 'boy' }, { sound: 'word' }, { run: 'emberReady' },
         { say: 'You get him up out of the hollow. He weighs nothing. It takes one, and what one can carry. You open the horn box, and the coal in it is awake, and you breathe on it.\n\nThen you are standing on the Elder\'s hearthstone, in the middle of supper, with a small boy in your arms who finished his breath three hundred winters late. Marta is on her feet before the bowl she dropped has stopped rolling. She looks at the boy, and at you, and asks nothing yet. Tova, in the bed on the other side of the hearth, says: "He can have my blanket."\n\nLater you tell Marta the rest: the footprints, the hollow, the hands flat on the snow, the brass ring; what you said, and what went off into the white with its hands over its face.\n\n"A ring like that one," says Marta. She is quiet for a long time. "There is a place swept. It was swept for more than him. He shall have it, and I shall go on sweeping the rest."' },
+        { goto: 'hall', x: 160, y: 124, dir: 'down' },
       ],
     },
+    { on: ['use ember', 'blow ember', 'open ember', 'light ember', 'warm ember', 'pet ember'], if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }, { has: 'ember' }, { near: 'boy', d: 60 }], do: [{ say: 'You open the box. The coal is awake. It takes one, and what one can carry.\n\nYou look at the boy.' }] },
     { on: TAKE, if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }], do: [{ say: 'You get your hands under him. He weighs nothing. It is fourteen days to anywhere, on foot, and snowing. You would need another way home than walking.' }] },
     // Other things people try.
     { on: her(['attack kneeler', 'push kneeler', 'pull kneeler']), if: [HELD], do: [{ say: 'No.' }] },

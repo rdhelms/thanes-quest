@@ -10,7 +10,7 @@ import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
 import { nearestGround } from './walk';
 import type {
-  ActorState, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, ThingDef, Value,
+  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, ThingDef, Value,
 } from './types';
 
 /** How close to a side edge the player gets before stepping into the next room. */
@@ -157,6 +157,11 @@ export class Sim {
   /** How something looks just now: its usual description, unless events have changed it. */
   lookOf(def: { look: string; lookWhen?: LookWhen[] }): string {
     return def.lookWhen?.find((v) => all(this, v.if))?.look ?? def.look;
+  }
+
+  /** What is worth offering to try on a thing, as things stand. */
+  triesOf(def: { try?: string[]; tryWhen?: { if: Cond[]; try: string[] }[] }): string[] {
+    return def.tryWhen?.find((v) => all(this, v.if))?.try ?? def.try ?? [];
   }
 
   /** Fill {flag.name} in a piece of text with that flag's value, as it stands (or stood at the start). */

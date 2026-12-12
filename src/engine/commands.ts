@@ -661,7 +661,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         for (const t of sim.things()) {
           if (!sim.within(t.x, t.y, t.reach ?? 30) || (t.reach ?? 30) > 100) continue;
           if (t.take) here.push(`TAKE ${t.nouns[0].toUpperCase()}`);
-          for (const line of t.try ?? []) here.push(line.toUpperCase());
+          for (const line of sim.triesOf(t)) here.push(line.toUpperCase());
         }
       const near = here.length ? `\n\n${sim.text('couldDo')} ${[...new Set(here)].slice(0, 4).join(', ')}.` : '';
       sim.say((open.length ? open.map(({ q, stage }) => `${q.name}: ${sim.fill(q.stages[stage])}`).join('\n\n') : idle) + near);

@@ -168,6 +168,8 @@ export interface ThingDef {
   lift?: number;
   /** Commands worth offering when the player stands by it (shown as tappable suggestions). */
   try?: string[];
+  /** Other commands to offer instead while their conditions hold. The first that fits wins. */
+  tryWhen?: { if: Cond[]; try: string[] }[];
   /** A place to keep things in: PUT them IN it, TAKE them FROM it. One to a room. */
   store?: boolean;
   /** Set on the things the engine makes of what lies on the ground: how many there are. */
@@ -519,8 +521,13 @@ export interface FrontierDef {
     within?: number[];
     /** The most that live in one place inside each wall, counted as `within` is. Four beyond. */
     crowd?: number[];
-    /** Who may be holding a pass: what stands in it at each march (the last list serves for all beyond), and what is said, `far` being what can be seen or heard of them from along the wall (%s being "to the west"). */
-    holds: { id: string; life: string[][]; look: string; held: string; open: string; first: string[]; far: string }[];
+    /**
+     * Who may be holding a pass: what stands in it at each march (the last list serves for all
+     * beyond), and what is said, `far` being what can be seen or heard of them from along the wall
+     * (%s being "to the west"), and `beaten` how the pass looks once they are gone. `mark` is what
+     * they leave in the picture: a fire they keep, or the bones of what they ate.
+     */
+    holds: { id: string; life: string[][]; look: string; beaten: string; held: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones' }[];
   };
   /** Trinkets that may be found among the grave-goods in a vault. */
   trinkets?: string[];

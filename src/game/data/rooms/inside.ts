@@ -106,7 +106,7 @@ export const hall: RoomDef = {
   ],
   things: [
     {
-      id: 'hearth', nouns: ['hearth'], x: 160, y: 106, reach: 44, try: ['lay the log on the hearth', 'light fire'],
+      id: 'hearth', nouns: ['hearth'], x: 160, y: 106, reach: 44, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
       look: 'A hearth you could roast an ox in. There is no fire on it, and the ash is nine days cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
       lookWhen: [
         { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that. Nobody in Hollowmere is going to let you forget it, in the kindest way.' },
@@ -169,7 +169,7 @@ export const hall: RoomDef = {
     { enter: true, if: [LIT], do: [{ show: 'bench' }, { hide: 'pallet' }, { hide: 'stool' }, { hide: 'rime' }] },
     {
       enter: true, if: [LIT, { knows: 'word:sol' }, { not: { flag: 'hall.wiped' } }, NOFEAST],
-      do: [{ set: 'hall.wiped' }, { say: 'The hall is warm and smells of smoke and broth. Marta does not look up from her mending.\n\n"Wipe your feet," she says.\n\nTova is sitting by the hearth with a lump of purple wool, which Marta is teaching her to knit, badly. It is Marta\'s own muffler, unravelled.' }],
+      do: [{ set: 'hall.wiped' }, { say: 'Marta does not look up from her mending.\n\n"Wipe your feet," she says.\n\nTova is sitting by the hearth with a lump of purple wool, which Marta is teaching her to knit, badly. It is Marta\'s own muffler, unravelled.' }],
     },
     {
       enter: true, if: [{ flag: 'hall.thaw' }, { not: { flag: 'home.door' } }],
