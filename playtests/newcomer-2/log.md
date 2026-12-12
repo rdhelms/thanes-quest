@@ -113,3 +113,15 @@ Cast Flame in the hut: a tiny spark, no message. Didn't know if it worked or wha
 East of the tarn: "You are off the edge of every map but your own." A glowing blue DEAD MAN shambling at me (shots/first-dead.png). Tried Cast Flame on it twice — nothing visibly happened, no message. Then fought with the hatchet: guard on the gold !, hit. I was swinging the wrong way at first (he was behind me) — took me a while to understand I had to nudge the pad to turn round. Health went down to about a quarter. Ran; "It comes after you. Out here, a thing that has your scent does not give it up." Got stuck at the edge of the next field with him on me, turned round, hit him one more time and — "You have grown stronger: level 2", "It goes down and lies still. For now. There was old silver on it." 6 silver! shots/first-kill.png.
 
 That fight was tense and, at the end, fun — I was properly relieved. But I don't really know why I won; I wasn't sure I was hurting him at all until he fell (his little health bar is hard to read on a phone). ~39 min.
+
+## 08:55 — fishing, the fingerpost, and giving in to a hint
+
+Pond south of the fingerpost: a hole in the ice with a rod in it, "The rod bends a little, now and then, by itself." "Pull rod": I haul up a boot, "There is a pike in it, which has plainly been living there, and which regards you with the outrage of a householder." Four silver in the toe. "You feel you have been paid to go away." I actually laughed out loud. Best joke so far. 10 silver now.
+
+The fingerpost: HOLLOWMERE; THE FERRY "toward the sunrise, where there is no river"; ELDMARK, THREE DAYS, and under it "NOT ANY MORE." Sigga said nobody's from Eldmark any more. So something happened to Eldmark. Gave me a shiver.
+
+**Stuck.** 41 min by the clock, about 25 of them spent looking for this watchtower. I've talked to everybody I can find, read the journal ("up at her hall" — it never updated to say where Runa is), and the map only shows where I've been. I still want to know what happens to Tova, so as myself I'd google it now rather than quit. Hint book:
+- Clue 1 (runa): "The map marks where you've been sent with a gold pennant." — I opened the map and moved its cursor around: **no gold pennant anywhere.** So either it's broken or I haven't been "sent" anywhere in the game's eyes.
+- Clue 2 (runa): "Runa's steading is out past the old watchtower, which stands south of the ford on the south road."
+
+South of the ford! Where I STARTED. Nobody in the game said south. The ford description said the bridge leads north, and "too cold to cross" the river — I assumed the south was where I'd come from and was closed. Feels a bit unfair; a single line from Marta like "down past the ford, south" would have saved me 25 minutes and two wolf fights.
