@@ -95,3 +95,21 @@ Went east instead: on the way, the horn of coals — "black and cold, all three.
 How it felt: the guard thing is understandable and it was a little exciting, but I'm clearly not meant to be fighting wolves with my fists, and I have no money to buy a sword. (Tool note: the gold ! seemed to appear right as my guard-press ended, so some of the clumsiness may be the tool's timing, not the game.)
 
 Where I am in my head, 27 min in: the story has hooked me (Marta, the sick girl, the fires lying down), but the *getting around* is wearing on me. I don't know where the watchtower is, the edges of the picture take me places I didn't mean to go, every way out has a wolf, and I'm hurt with no money to rest at the inn.
+
+## 08:50 — help pages, a hatchet, a book, a dead man
+
+Opened How to play. Page 1: "Arrow keys walk... Ctrl (or Space) swings your weapon." Page 2: "Hold Shift to guard". Page 3: "Tab opens your bag... Esc opens the menu". Page 4: a list of things to TYPE. Page 5: more typed words. The touch-screen bit ("the pad walks, Hit and Guard fight...") is on the LAST page, page 6. On my phone, I don't have arrow keys or Shift or Tab. Honestly, as myself I'd have stopped reading on page 2 — the only reason I went on is page 3 said Settings can make fights gentler, and page 4 said "TAKE HATCHET", which made me remember there was a hatchet stuck in a block in the village. I set Fights: gentle.
+
+Walked back: "Night is falling. Out past the valley, the dead walk further in the dark." THE DEAD?? Tapped the hatchet: "You work the hatchet out of the frozen snow. Nobody is watching. It is yours now, in the way things become yours." Ha, I'm a thief. I like the game's dry voice. It went straight into my hand.
+
+Saved. (Annoying again: after saving, the menu reopens and I have to tap Resume.)
+
+Night now — the picture went blue with green northern lights. Genuinely beautiful. Went to the Frozen Tarn. "Something small glints" out on the ice; I tapped it: "You are not close enough." Walked right onto it: still "not close enough", and no button to pick it up. Gave up on it. Annoying — the game told me it was there.
+
+Fenn's hut: cosy, books everywhere. Tapped the book on his table: "You pick up the singed book." Read it from the bag: "FLAME, and How to Mean It"... "You understand, suddenly, how fire is spoken to. It is mostly a matter of tone." Lovely line. A "Cast Flame" button appeared. Tips kept saying "Tip: READ TOME", "Tip: CAST FLAME" in capitals, which are typing instructions — I just used the buttons.
+
+Cast Flame in the hut: a tiny spark, no message. Didn't know if it worked or what it was for.
+
+East of the tarn: "You are off the edge of every map but your own." A glowing blue DEAD MAN shambling at me (shots/first-dead.png). Tried Cast Flame on it twice — nothing visibly happened, no message. Then fought with the hatchet: guard on the gold !, hit. I was swinging the wrong way at first (he was behind me) — took me a while to understand I had to nudge the pad to turn round. Health went down to about a quarter. Ran; "It comes after you. Out here, a thing that has your scent does not give it up." Got stuck at the edge of the next field with him on me, turned round, hit him one more time and — "You have grown stronger: level 2", "It goes down and lies still. For now. There was old silver on it." 6 silver! shots/first-kill.png.
+
+That fight was tense and, at the end, fun — I was properly relieved. But I don't really know why I won; I wasn't sure I was hurting him at all until he fell (his little health bar is hard to read on a phone). ~39 min.
