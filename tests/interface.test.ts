@@ -379,6 +379,28 @@ describe('the map', () => {
     expect(m.dx).toBe(10 - 2 + 1);
   });
 
+  it('points to anywhere you have been sent that is out of view, and a tap on the arrow goes there', () => {
+    const shell = playing('tarn');
+    // Fenn sends you to the Giant's Table, far to the south, beyond the first wall.
+    shell.sim.state.flags['goal.dolmen'] = 'dolmen';
+    shell.keyDown('F4');
+    shell.tick();
+    const m = shell.modal;
+    if (m?.k !== 'map') throw new Error('expected the map');
+    const r = new Renderer();
+    r.draw(shell);
+    const arrows = (r as unknown as { mapArrows: { x: number; y: number; dx: number; dy: number }[] }).mapArrows;
+    expect(arrows).toHaveLength(1);
+    const [dx, dy] = r.hitMap(arrows[0].x, arrows[0].y)!;
+    expect(dy).toBeGreaterThan(6);
+    [m.dx, m.dy] = [dx, dy];
+    r.draw(shell);
+    // The view has gone there; now a red arrow points back to where you stand.
+    expect(arrows).not.toBe((r as unknown as { mapArrows: unknown[] }).mapArrows);
+    const back = (r as unknown as { mapArrows: { x: number; y: number; dx: number; dy: number }[] }).mapArrows;
+    expect(back.map((a) => [a.dx, a.dy])).toEqual([[0, 0]]);
+  });
+
   it('marks places with names of their own', async () => {
     const { chart } = await import('../src/engine/frontier');
     const shell = playing('village');

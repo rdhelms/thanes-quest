@@ -3,6 +3,7 @@
 // feeds the same key presses and typed lines a keyboard would. Also here, for every kind of
 // device: pointing at the picture, and the same suggestions as numbered buttons for a desktop.
 
+import { chart } from './engine/frontier';
 import { SH, SW, type Renderer } from './engine/render';
 import type { Modal, Shell } from './engine/shell';
 
@@ -312,6 +313,20 @@ function setupPanel(shell: Shell): void {
     } else {
       [c, body] = card('map', 'The map');
       body.append(el('p', 'words', 'Tap a place on the map to see its name. The pad moves about it.'));
+      // Each place you have been sent, to find on the map with one tap, however far off it is.
+      const cells = chart(shell.sim.content, shell.sim.state.flags, shell.sim.state.room);
+      const here = cells.find((g) => g.here);
+      for (const g of cells) {
+        if (!g.goal || g.here || !here) continue;
+        const b = el('button', 'row', `Show: ${g.name || 'where you were sent'}`);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          if (shell.modal !== m) return;
+          m.dx = g.x - here.x;
+          m.dy = g.y - here.y;
+        });
+        body.append(b);
+      }
       const b = el('button', 'row', 'Close the map');
       b.type = 'button';
       b.addEventListener('click', () => shell.modal === m && shell.press());

@@ -86,9 +86,13 @@ export class Renderer {
 
   /** Where the map's grid is on screen, so a tap can pick a cell. */
   private mapAt: { x: number; y: number; cw: number; ch: number; cols: number; rows: number; x0: number; y0: number } | null = null;
+  /** The arrows at the map's edge, pointing to where you have been sent: where each is drawn, and the cell it points to. */
+  private mapArrows: { x: number; y: number; dx: number; dy: number }[] = [];
 
   /** Which cell of the open map a framebuffer point is in, as an offset from the middle; or null. */
   hitMap(x: number, y: number): [number, number] | null {
+    // An arrow at the edge, pointing to somewhere you have been sent that is out of view, goes there.
+    for (const a of this.mapArrows) if (Math.abs(x - a.x) <= 9 && Math.abs(y - a.y) <= 9) return [a.dx, a.dy];
     const m = this.mapAt;
     if (!m || x < m.x || y < m.y || x >= m.x + m.cols * m.cw || y >= m.y + m.rows * m.ch) return null;
     return [Math.floor((x - m.x) / m.cw) + m.x0, Math.floor((y - m.y) / m.ch) + m.y0];
@@ -291,6 +295,7 @@ export class Renderer {
     const m = shell.modal;
     this.listRows = null;
     this.mapAt = null;
+    this.mapArrows = [];
     this.overlay = null;
     if (!m) return;
     const { fb } = this;
@@ -512,6 +517,20 @@ export class Renderer {
         this.frame(x - 1, y - 1, CW + 2, CH + 2, UI.red, 2);
       }
     }
+    // Somewhere you have been sent that lies out of view: a gold arrow at the edge, pointing to it;
+    // and once the view has gone far from where you stand, a red one pointing back.
+    const pointTo = (gx: number, gy: number, colour: number): void => {
+      const ux = (gx - x0 + 0.5) * CW - W / 2;
+      const uy = (gy - y0 + 0.5) * CH - H / 2;
+      const t = Math.min(ux ? (W / 2 - 8) / Math.abs(ux) : Infinity, uy ? (H / 2 - 8) / Math.abs(uy) : Infinity);
+      const ax = Math.round(left + W / 2 + ux * t);
+      const ay = Math.round(top + H / 2 + uy * t);
+      this.arrow(ax, ay, ux, uy, colour);
+      this.mapArrows.push({ x: ax, y: ay, dx: gx - cx, dy: gy - cy });
+    };
+    const outOfView = (c: { x: number; y: number }): boolean => c.x < x0 || c.x >= x0 + COLS || c.y < y0 || c.y >= y0 + ROWS;
+    for (const c of cells) if (c.goal && !c.here && outOfView(c)) pointTo(c.x, c.y, (shell.uiTick >> 3) & 1 ? UI.gold : spriteColour(R.wood, 4));
+    if (here && outOfView(here)) pointTo(here.x, here.y, UI.red);
     // The cursor: white outside and black inside, so it shows against any ground.
     if (m.dx || m.dy) {
       const kx = left + (m.dx + cx - x0) * CW;
@@ -525,13 +544,31 @@ export class Renderer {
 
     const under = at.get(`${cx + m.dx},${cy + m.dy}`);
     const away = [m.dy < 0 ? `${-m.dy} north` : m.dy > 0 ? `${m.dy} south` : '', m.dx < 0 ? `${-m.dx} west` : m.dx > 0 ? `${m.dx} east` : ''].filter(Boolean).join(', ');
-    const name = !(m.dx || m.dy) ? (here ? here.name : sim.room.name) : under?.mark ? under.name : under ? (under.goal ? 'Where you have been sent' : 'Not yet walked') : 'Unknown country';
+    const name = !(m.dx || m.dy) ? (here ? here.name : sim.room.name) : under?.mark || under?.goal ? under.name || 'Where you have been sent' : under ? 'Not yet walked' : 'Unknown country';
     // Too long to say in full, the way there is shortened to compass letters.
     const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
     const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;
     drawText(fb, SW, o.x, top + H + 4, said.slice(0, 36), UI.black);
     const how = shell.roomy ? `Tap a place to name it. ${this.leave(shell)}` : `Arrows look about. ${this.leave(shell)}`;
     this.hint(o.x + 36 * 8, top + H + 13, how);
+  }
+
+  /** A small arrowhead centred on x, y and pointing along ux, uy: edged in black, so it shows on any ground. */
+  private arrow(x: number, y: number, ux: number, uy: number, c: number): void {
+    // Turned to the nearest of the eight winds: at any other angle so few pixels make no clear arrow.
+    const turn = (Math.round(Math.atan2(uy, ux) / (Math.PI / 4)) * Math.PI) / 4;
+    const [fx, fy] = [Math.cos(turn), Math.sin(turn)];
+    const inside = (px: number, py: number, grow: number): boolean => {
+      // Along the arrow from its base (-3) to its tip (+6); across it, narrowing to the tip.
+      const a = px * fx + py * fy;
+      const b = Math.abs(-px * fy + py * fx);
+      return a >= -3 - grow && a <= 6 + grow && b <= ((6 - a) / 9) * 5 + grow;
+    };
+    for (let j = -9; j <= 9; j++)
+      for (let i = -9; i <= 9; i++) {
+        if (inside(i, j, 0)) this.fill(x + i, y + j, 1, 1, c);
+        else if (inside(i, j, 1.2)) this.fill(x + i, y + j, 1, 1, UI.black);
+      }
   }
 
   /** On some nights the sky itself is lit: slow green curtains, high up. */

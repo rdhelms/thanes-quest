@@ -136,7 +136,10 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     if (!goal) continue;
     const k = key(goal[0], goal[1]);
     if (!cells.has(k)) cells.set(k, { x: goal[0], y: goal[1], mark: '', name: '', here: false });
-    cells.get(k)!.goal = true;
+    const cell = cells.get(k)!;
+    cell.goal = true;
+    // You were told its name when you were sent, so the map can say it before you have been.
+    cell.name ||= roomOf(c, room)?.name ?? '';
   }
   return [...cells.values()];
 }
