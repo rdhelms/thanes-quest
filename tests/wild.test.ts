@@ -176,6 +176,34 @@ describe('the marches', () => {
     expect(foes(sim).filter((a) => !a.id.includes(':night'))).toEqual([]);
   });
 
+  it('says, all along a wall, which way the nearest way through it lies', () => {
+    for (const r of rings.slice(0, 2))
+      for (const [x, y] of cells(r)) {
+        const here = roomOf(content, wildId(x, y));
+        if (!here || isPass(content, x, y)) continue;
+        // Every place under the wall points along it, toward a pass or the gate, unless the way through is right here.
+        const said = here.look.match(/(?:, )((?:close by |a long way )?to the (north|south|east|west))/);
+        const gap = (['n', 's', 'e', 'w'] as const).some((w) => edgeOf(content, x, y, w) === 'pass');
+        if (gap) continue;
+        expect(said, `${x},${y}: ${here.look}`).not.toBeNull();
+        // Following it along the wall comes to the way through, never further from it.
+        const STEP = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] } as const;
+        let [cx, cy] = [x, y];
+        for (let k = 0; k < 2 * r && roomOf(content, wildId(cx, cy)) && !isPass(content, cx, cy); k++) {
+          const d = STEP[said![2] as keyof typeof STEP];
+          [cx, cy] = [cx + d[0], cy + d[1]];
+        }
+        const end = roomOf(content, wildId(cx, cy));
+        expect(!end || isPass(content, cx, cy), `${x},${y} leads to ${cx},${cy}`).toBe(true);
+      }
+    // Once the pass is beaten, the place says so plainly.
+    const fell = roomOf(content, wildId(0, rings[0]))!;
+    const open = fell.lookWhen!.find((w) => w.if.some((c) => 'flag' in c && String(c.flag).startsWith('pass.')) && w.if.length === 1)!;
+    const sim = game(wildId(0, rings[0]));
+    sim.state.flags[(open.if[0] as { flag: string }).flag] = true;
+    expect(sim.lookOf(sim.room)).toMatch(/There is a gap through it/);
+  });
+
   it('keeps everything the first story needs inside the first march, and the rest where the second says it is', () => {
     const north = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'];
     for (const [name, [x, y]] of Object.entries(f.grid)) if (name !== 'dolmen' && !north.includes(name)) expect(ring(x, y), name).toBeLessThan(rings[0]);

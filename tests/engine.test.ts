@@ -11,7 +11,7 @@ import { validate } from '../src/engine/validate';
 import { mainGround } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
-import { game, says, type, walk } from './helpers';
+import { game, offered, says, type, walk } from './helpers';
 
 function memoryStore(): { get(k: string): string | null; set(k: string, v: string): void } {
   const m = new Map<string, string>();
@@ -2288,6 +2288,27 @@ describe('nobody stuck in the furniture', () => {
 });
 
 describe('the fourth word', () => {
+  it('can be waited for, under the capstone, as the place says', () => {
+    const sim = game('dolmen', 160, 136);
+    expect(sim.daylight()).toBe(1);
+    expect(offered(sim)).toContain('wait');
+    expect(type(sim, 'wait').join(' ')).toContain('something has begun to glow');
+    expect(sim.daylight()).toBeLessThan(0.35);
+    expect(type(sim, 'look')[0]).toContain('a rune has lit');
+    // Once it is dark, waiting does not skip a night and a day.
+    const now = sim.state.tick;
+    expect(type(sim, 'wait')[0]).toContain('worn where they sat');
+    expect(sim.state.tick - now).toBeLessThan(10);
+    expect(type(sim, 'read rune').join(' ')).toContain('The word is SOL');
+  });
+
+  it('passes time anywhere, when nothing is about', () => {
+    const sim = game('village');
+    const now = sim.state.tick;
+    type(sim, 'wait');
+    expect(sim.state.tick - now).toBeGreaterThan(300);
+  });
+
   it('is only to be read after dark', async () => {
     const { DAY_LENGTH } = await import('../src/engine/sim');
     const sim = game('dolmen', 160, 136);

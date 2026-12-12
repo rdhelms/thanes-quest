@@ -122,6 +122,18 @@ export const behaviours: Record<string, Behaviour> = {
     p.sp = p.maxSp;
   },
 
+  /**
+   * Time passes: `arg` ticks of it, or with `dusk`, until the stars are out. Whatever has a
+   * deadline (a boon, a cooldown, a lit torch) has it all the same.
+   */
+  pass: (sim, arg) => {
+    const phase = ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
+    const ticks = arg === 'dusk' ? Math.round((((0.66 - phase + 1) % 1) || 1) * DAY_LENGTH) : Number(arg ?? 0);
+    sim.state.tick += ticks;
+    const p = sim.p;
+    for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
+  },
+
   /** A shrine in the wild: once a day it mends whoever asks, and stands over them for a while. */
   bless: (sim, arg) => {
     const key = `blessed.${arg}`;

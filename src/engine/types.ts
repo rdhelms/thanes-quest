@@ -505,8 +505,8 @@ export interface FrontierDef {
     rings: number[];
     /** Passes on each side of a ring. */
     passes: number;
-    /** Who may be holding a pass: what stands in it at each march (the last list serves for all beyond), and what is said. */
-    holds: { id: string; life: string[][]; look: string; held: string; open: string; first: string[] }[];
+    /** Who may be holding a pass: what stands in it at each march (the last list serves for all beyond), and what is said, `far` being what can be seen or heard of them from along the wall (%s being "to the west"). */
+    holds: { id: string; life: string[][]; look: string; held: string; open: string; first: string[]; far: string }[];
   };
   /** Trinkets that may be found among the grave-goods in a vault. */
   trinkets?: string[];
@@ -528,6 +528,9 @@ export interface FrontierDef {
     scarp?: string;
     /** Where the wall is broken by a pass, %s being the side. */
     scarpGap?: string;
+    /** Along the wall, which way its nearest way through lies once nobody holds it (%s being "to the west"), and the gate in a wall with no passes. */
+    scarpWay?: string;
+    scarpGate?: string;
     /** The wall, looked at; and climbed. */
     scarpLook?: string;
     scarpClimb?: string;
