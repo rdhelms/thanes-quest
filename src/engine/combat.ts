@@ -81,6 +81,8 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (!def || !alive(a)) return;
   a.hp -= dmg;
   a.ai.flash = 4;
+  // Struck, it leaves its post: there is no more holding ground against this one.
+  a.ai.post = 0;
   // The living stagger and lose their swing, but not twice running: having just recovered, a foe
   // keeps its feet for a moment. The dead barely notice blows, and a great foe not at all.
   if (def.ai === 'wight') {
@@ -317,6 +319,12 @@ const AI = {
 
 function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: number, beast: boolean): void {
   const sc = sim.scene();
+  // Something holding its ground goes no further from its post than it will answer for.
+  const post = a.ai.post ?? 0;
+  if (post > 0) {
+    const far = Math.hypot(tx - a.ai.px, (ty - a.ai.py) * 2);
+    if (far > post) [tx, ty] = [a.ai.px + ((tx - a.ai.px) * post) / far, a.ai.py + ((ty - a.ai.py) * post) / far];
+  }
   const dx = tx - a.x;
   const dy = ty - a.y;
   const sx = Math.max(-speed, Math.min(speed, dx));
@@ -425,6 +433,16 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.throws && def.ai !== 'archer' && dist > 64 && Math.abs(dy) <= 4 && !(ai.cool > 0) && !(ai.atk > 0)) {
     a.dir = dx >= 0 ? 'right' : 'left';
     ai.draw = 14;
+    return;
+  }
+
+  // Holding its ground: it stays at its post, facing whoever is about, until they come near it.
+  if (ai.post > 0 && Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) > ai.post) {
+    if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
+    else {
+      a.act = 'idle';
+      face();
+    }
     return;
   }
 
@@ -546,7 +564,8 @@ export function updateCombat(sim: Sim): void {
   const sc = sim.scene();
   for (const a of pack)
     for (const b of pack) {
-      if (a === b || Math.abs(a.x - b.x) > 16 || Math.abs(a.y - b.y) > 5) continue;
+      // One standing its ground at a post is gone by, not shouldered aside, nor shouldering.
+      if (a === b || Math.abs(a.x - b.x) > 16 || Math.abs(a.y - b.y) > 5 || a.ai.post > 0 || b.ai.post > 0) continue;
       const ny = a.y + (a.y > b.y || (a.y === b.y && a.id > b.id) ? 0.7 : -0.7);
       if (ny > sc.walkTop + 1 && ny < PH - 3 && !sc.blocked(a.x, ny)) a.y = ny;
     }

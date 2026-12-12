@@ -172,6 +172,23 @@ describe('the marches', () => {
     }
   });
 
+  it('has those who hold a gap to the south keep to it, until they are come at or struck', () => {
+    const sim = game('wild_3_6', 160, 100);
+    const at = (): string => foes(sim).map((a) => `${Math.round(a.x)},${Math.round(a.y)}`).join(' ');
+    const before = at();
+    expect(foes(sim).length).toBe(3);
+    // Walking in from the north, the player is not rushed from both hands at once.
+    for (let i = 0; i < 100; i++) sim.step([]);
+    expect(at()).toBe(before);
+    expect(sim.p.hp).toBe(sim.p.maxHp);
+    // Whoever is struck comes on; the others hold.
+    const [left] = foes(sim).sort((a, b) => a.x - b.x);
+    hitEnemy(sim, left, 1, 'archery');
+    for (let i = 0; i < 60; i++) sim.step([]);
+    expect(left.y).toBeLessThan(130);
+    expect(foes(sim).filter((a) => a !== left).map((a) => `${Math.round(a.x)},${Math.round(a.y)}`).join(' ')).toBe(before.split(' ').slice(1).join(' '));
+  });
+
   it('can only be got through by beating whoever holds the pass', () => {
     const [x, y] = cells(rings[0]).find(([cx, cy]) => isPass(content, cx, cy) && cx === rings[0])!;
     const id = wildId(x, y);

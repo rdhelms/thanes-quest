@@ -228,6 +228,11 @@ export interface SpawnDef {
   level?: number;
   /** Only abroad after dark, or only by daylight. */
   when?: 'night' | 'day';
+  /**
+   * It holds its ground: it leaves its place only for someone who comes within this distance of
+   * it, or once it has been struck, and goes no further from it than this until then.
+   */
+  post?: number;
 }
 
 export interface RoomDef {
