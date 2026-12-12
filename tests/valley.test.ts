@@ -68,32 +68,26 @@ describe('the valley', () => {
     expect(Object.keys(bot.sim.state.flags).filter((k) => k.startsWith('seen.wild_')).length).toBeGreaterThanOrEqual(8);
   }, 60000);
 
-  it('has nothing on its roads at night, and by day a single wolf at most', () => {
-    let empty = 0;
+  it('has nothing hostile on its roads, by day or by night: nothing follows anybody into the valley', () => {
+    const descriptions = new Set<string>();
     for (const [id] of roads) {
       const def = roomOf(content, id)!;
-      const foes = (def.spawns ?? []).filter((s) => hostile(s.kind));
-      expect(foes.length, id).toBeLessThanOrEqual(1);
-      for (const s of foes) {
-        expect(s.kind, id).toBe('wolf');
-        expect(s.when, id).toBe('day');
-        expect(s.level ?? 0, id).toBe(0);
+      expect((def.spawns ?? []).filter((s) => hostile(s.kind)), id).toEqual([]);
+      for (const at of [0.3, 0.68]) {
+        const sim = game();
+        sim.state.tick = Math.round(DAY_LENGTH * at);
+        sim.enterRoom(id, 160, 140);
+        expect(sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(a.ref)), id).toEqual([]);
       }
-      if (!foes.length) empty++;
-      // Walked into after dark, there is nothing there.
-      const sim = game();
-      sim.state.tick = Math.round(DAY_LENGTH * 0.68);
-      expect(sim.daylight()).toBe(0);
-      sim.enterRoom(id, 160, 140);
-      expect(sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(a.ref)), id).toEqual([]);
       // Nor anything to loot, nor any of the wild's hand-written sights.
       expect((def.things ?? []).some((t) => t.id === 'cache' || t.id === 'bones'), id).toBe(false);
       expect(sights(content).has(id), id).toBe(false);
       expect(def.music, id).toBe(f.valley!.music);
+      // Every road is somewhere in particular: no two open alike.
+      const opening = def.look.split('. ')[0];
+      expect(descriptions.has(opening), id).toBe(false);
+      descriptions.add(opening);
     }
-    // Roughly half the roads are empty, and the four into Hollowmere always are.
-    expect(empty).toBeGreaterThanOrEqual(6);
-    for (const id of ['wild_0_-1', 'wild_0_1', 'wild_1_0', 'wild_-1_0']) expect((roomOf(content, id)!.spawns ?? []).filter((s) => hostile(s.kind)), id).toEqual([]);
   });
 
   it('says on every road where its path leads, naming the place that lies each way', () => {

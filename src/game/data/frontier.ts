@@ -416,6 +416,28 @@ export const frontier: FrontierDef = {
       village: 'Hollowmere', barrow: 'the barrow', tarn: 'the tarn', ridge: 'the ridge', pinewood: 'the pinewood',
       farm: "Gorm's farm", camp: 'the bandit camp', ford: 'the ford',
     },
+    // Every road in the valley is somewhere in particular, to the people who walk it every day.
+    roads: {
+      '0,1': {
+        look: 'The last of the road up from the ford, where the valley opens and the roofs come into sight. Wolf tracks cross the path now and then. They do not follow it.',
+        things: [{ nouns: ['tracks'], look: 'Big, splayed prints, coming down off the fell on one side and going back up on the other. Where they cross the path they cross it straight, without stopping, the way you would cross a yard that is not yours.' }],
+      },
+      '0,-1': { look: 'The path climbs gently from the village toward the barrow. Every burying in Hollowmere has gone up this way, and it is kept wide for them.' },
+      '-1,0': { look: 'Open grazing west of the village, under the snow. The boulders beside the path are rubbed smooth at the height of a sheep.' },
+      '1,0': { look: "Flat ground east of the village: Gorm's lower field, under the snow. The path between the farm and the square has been walked so often that it has sunk below the drifts on either side." },
+      '-1,-2': { look: 'A sheltered hollow under the ridge, out of the wind. The snow lies soft and deep here, and the path goes through it in a trench.' },
+      '1,-2': { look: 'The path from the barrow to the tarn goes round a pond that freezes first every winter and thaws last. The children of Hollowmere slide on it. Nobody has, this year.' },
+      '-2,-1': { look: 'The west side of the valley, where the pines come down off the ridge to meet the path. The snow under them is speckled with fallen needles.' },
+      '2,-1': { look: "The way down from the tarn to Gorm's farm, steep in places. Somebody has cut steps in the worst of it with a spade, and the snow has filled them in again." },
+      '-2,1': { look: "The path south from the pinewood toward the robbers' camp. There was a lot of coming and going on it the night Gorm's grain went, and the snow has not quite covered it." },
+      '2,1': { look: "A pond below Gorm's farm, where his sheep drink in summer. The path comes down to it from the farm and stops: nobody has had a reason to go further." },
+      '-1,2': { look: 'A rise of rough ground west of the ford, where the village cuts its peat. The stacks are under the snow somewhere. Somebody will find them in the spring.' },
+      '1,2': { look: 'The path from the ford gives out here among the pines. Past this, nobody from Hollowmere has ever needed to go.' },
+      '-1,-1': { look: 'A frozen pond in the middle of the valley, where every cow in Hollowmere drinks in summer and argues about it.' },
+      '1,-1': { look: 'Close pines between the barrow and the tarn. The paths are cut back through them every summer, and every summer the trees come in again.' },
+      '-1,1': { look: 'The pines grow thick here, and the paths go between them as best they can.' },
+      '1,1': { look: 'Open ground east of the ford, with a boulder in it that every child in Hollowmere has climbed and fallen off.' },
+    },
   },
   music: 'wild',
   calm: 'haven',
@@ -425,13 +447,14 @@ export const frontier: FrontierDef = {
     pines: [['wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'bear'], ['bear', 'wolf', 'wolf', 'bear']],
     open: [['wolf', 'wolf'], ['wolf', 'bear'], ['bear', 'rimewalker']],
     mere: [['wolf', 'wolf'], ['wolf', 'wolf', 'bear']],
-    ruin: [['bandit', 'archer'], ['wight', 'wight', 'bandit'], ['wight', 'rimewalker', 'wight']],
+    // The living and the dead do not keep company: a ruin holds one or the other.
+    ruin: [['bandit', 'archer'], ['wight', 'wight'], ['wight', 'rimewalker', 'wight']],
     camp: [['bandit', 'archer', 'bandit'], ['bandit', 'archer', 'chief'], ['chief', 'archer', 'bandit', 'archer']],
     crags: [['wolf', 'bear'], ['wolf', 'bear'], ['bear', 'rimewalker', 'bear']],
     deadwood: [['wight'], ['wight', 'wight'], ['rimewalker', 'wight', 'wight']],
     shrine: [[]],
-    // A wolf crossing a valley road by day, now and then. Nothing walks there after dark.
-    valley: [['wolf']],
+    // Nothing hunts on the valley's roads, by day or by night: it is the one place nothing follows anybody into.
+    valley: [[]],
     // What walks in any country after dark.
     night: [['wight'], ['wight'], ['rimewalker']],
     crypt: [['wight'], ['wight', 'wight'], ['wight', 'rimewalker', 'wight']],
@@ -453,21 +476,23 @@ export const frontier: FrontierDef = {
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
   // little does. A reaver camp is never empty.
   quiet: {
-    odds: { pines: 0.55, open: 0.6, mere: 0.55, crags: 0.45, ruin: 0.25, camp: 0, deadwood: 0.15, steading: 0.3 },
-    far: 0.35,
-    farDepth: 10,
+    odds: { pines: 0.7, open: 0.75, mere: 0.7, crags: 0.6, ruin: 0.4, camp: 0, deadwood: 0.35, steading: 0.3 },
+    far: 0.5,
+    farDepth: 14,
     music: 'valley',
   },
+  // What is killed out there stays dead for two days and nights before something else moves in.
+  respawn: 19200,
   // Walls of rock round the valley's country, one beyond another, each crossed only at a pass that
   // somebody holds. The first stands a long day's walking out: past every place with a name.
   marches: {
     rings: [6, 10, 15, 21, 28, 36, 45],
     passes: 2,
-    // Tougher by steps. Inside the first wall, nothing is harder than the passes through it; between
-    // it and the second, three to a place at most and nothing of the toughest kind (the walking
+    // Tougher by steps. Inside the first wall, nothing is harder than the passes through it, and
+    // two to a place at most; between it and the second, three to a place at most and nothing of the toughest kind (the walking
     // frost comes out only at the Giant's Table by night); beyond the second, anything.
     within: [1, 1],
-    crowd: [3, 3],
+    crowd: [2, 3],
     holds: [
       {
         id: 'reavers',
@@ -504,6 +529,11 @@ export const frontier: FrontierDef = {
         'Pines on every side, their lower boughs bowed to the snow.',
         'A stand of old firs. The snow under them is pocked where their loads have fallen.',
         'Trees, and more trees, and the sense of something moving just beyond the nearest of them.',
+        'Pinewood, close and dark. Under the trees the snow is shallow and full of needles; between them it is up to the knee.',
+        'Tall pines, standing well apart. The wind gets in among them, and the whole wood creaks.',
+        'A wood of firs all of a height, where a fire went through once and they came up together after it.',
+        'Old firs, hung with grey lichen like the beards of very old men.',
+        'Pines, and somewhere up in them a squirrel, scolding you for being here.',
       ],
     },
     open: {
@@ -513,6 +543,10 @@ export const frontier: FrontierDef = {
         'Open snow, scoured into ridges by the wind. There is nowhere here to hide, for you or for anything else.',
         'A wide white fell under a wide sky.',
         'Bare ground, drifted smooth. The mountains watch from a distance and offer no opinion.',
+        'A long slope of snow with the wind going over it, lifting the loose snow and laying it down again a little further on.',
+        'A shallow bowl of snow among low hills, so quiet that you can hear the snow settle.',
+        'Moorland under the snow. Here and there a tuft of dead heather pokes through, the only thing for a mile that is not white.',
+        'High open ground, where the country goes on in folds, white on white, further than you would want to walk.',
       ],
     },
     mere: {
@@ -522,15 +556,19 @@ export const frontier: FrontierDef = {
         'A pond lies frozen in a dip of the ground.',
         'Ice, milky as a blind eye. Nothing has drunk here since autumn.',
         'A small frozen water, drifted over at the edges. It creaks to itself now and then.',
+        'Still water, stopped by the cold in the middle of whatever it was doing. Bubbles hang in the ice a hand down, like beads.',
+        'A tarn in a hollow of the land. The ice booms once as you come near, deep down, and then thinks better of it.',
+        'A mere, frozen hard and swept bare by the wind. Something has scratched long curving lines across it, going round and round.',
       ],
     },
     ruin: {
       first: ['The Broken', 'The Old', 'The Leaning', 'The Forgotten', 'The Crow-Kept', 'The Last', 'The Fallen', 'The Grey'],
       second: ['Watch', 'Stones', 'Ward', 'Marker', 'Teeth', 'Vigil'],
       look: [
-        'Old stonework stands here, half buried, set up by people nobody remembers for reasons nobody knows.',
+        'Dressed stone, squared and fitted, sticking up out of the snow. Whoever cut it took more trouble than anybody would now.',
         'Something was built here once. What is left of it stands in the snow and waits to fall down.',
-        'Worked stone among the drifts. Somebody still comes here: the snow is trodden.',
+        'Fallen stonework, half under the snow. Whoever built here meant to stay.',
+        'A ruin. The frost has been taking it apart a stone at a time, and has most of the way still to go.',
       ],
     },
     camp: {
@@ -540,6 +578,7 @@ export const frontier: FrontierDef = {
         'A camp in a fold of the ground: hide tents, a fire, and the smell of people who have not washed since the leaves fell.',
         'Tents, a fire pit, gnawed bones. Whoever lives here does not grow what they eat.',
         'A rough camp. Its owners heard you coming a long way off.',
+        'Tents pitched in the lee of the ground, with the fire between them kept high. People who live like this sleep in their boots.',
       ],
     },
     crags: {
@@ -549,6 +588,9 @@ export const frontier: FrontierDef = {
         'Bare rock breaks out of the snow here in grey teeth, taller than a house. The wind has scoured the ground between them.',
         'Crags. Their ledges hold a little snow and a great many shadows, any one of which might have something in it.',
         'The ground rises into split and tumbled rock, and something has made a den in it: you can smell it.',
+        'Rocks stand up out of the snow like the knuckles of a buried fist.',
+        'A tumble of grey rock, split by the frost into blocks as square as if they had been cut. Ice hangs in the cracks.',
+        'Crags, and the wind going through the gaps between them in two notes, one high and one low.',
       ],
     },
     deadwood: {
@@ -558,6 +600,8 @@ export const frontier: FrontierDef = {
         'Every tree here is dead: bare trunks, bare limbs, bark gone grey. No bird has perched in them for a long time.',
         'A wood that died standing. The snow lies on the branches in thin lines, like chalk on a slate.',
         'Dead trees. It is too quiet, and the quiet has the feeling of being kept.',
+        'Dead trees, stripped of their bark by the wind and worn smooth, like wood the sea has had.',
+        'Trees that died all at once, by the look of them, and have stood here dead ever since, too stubborn to fall.',
       ],
     },
     shrine: {
@@ -567,6 +611,7 @@ export const frontier: FrontierDef = {
         'A ring of low stones stands here with a cairn in its midst. The snow inside the ring is unmarked. Nothing has crossed it but you.',
         'Standing stones in a rough circle. The wind drops as you come near, the way talk stops in a room.',
         'Somebody raised these stones and heaped that cairn, and somebody still comes: there is a sprig of pine laid on top, fresh.',
+        'A ring of stones on a rise, each about the height of a sitting man, with a cairn in the middle. People leave things here.',
       ],
     },
     steading: {
@@ -587,7 +632,12 @@ export const frontier: FrontierDef = {
         'Rock on both hands, and the sky a narrow strip between. Your footsteps come back to you off the stone.',
       ],
     },
-    scarp: 'To the %s the land goes up in a wall of grey rock, sheer and glazed with ice, higher than the tallest pine.',
+    scarp: [
+      'To the %s the land goes up in a wall of grey rock, sheer and glazed with ice, higher than the tallest pine.',
+      'The wall of rock closes off the %s, grey and sheer, with ice hanging down its face.',
+      'To the %s is the wall, as it has been for miles.',
+      'The wall stands to the %s, too steep to hold snow.',
+    ],
     scarpGap: 'A gap goes through it to the %s.',
     scarpWay: 'There is a gap through it %s.',
     scarpGate: 'Two towers stand in it, %s.',
@@ -657,7 +707,7 @@ export const frontier: FrontierDef = {
     tents: 'A rough camp: hide tents, a fire pit, and the leavings of people who live by taking.',
     crag: 'Grey rock, split by frost into blocks and blades. High up, a ledge is littered with small bones.',
     deadtrees: 'Dead, every one. The bark comes away in your hand like wet paper, and there is frost under it.',
-    shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it over the years: a bead, a bent coin, a twist of wool. The place has the stillness of a held breath.',
+    shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it over the years: a bead, a bent coin, a twist of wool.',
     shrineFar: 'You say a few words. From here the stones do not seem to hear them.',
     hutLived: 'A hut, low and tight, with smoke at the roof-hole.',
     hutEmpty: 'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',

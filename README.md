@@ -123,14 +123,14 @@ Light).
 
 Eight hand-made outdoor screens are the valley, with a screen of road between each and the
 next, so the valley is five screens by five. (The ninth, the old watchtower, stands two screens
-beyond its mouth, on the south road.) The roads are generated, and
-gentle: a path through, and its description says where it leads; by day perhaps a wolf, by night
-nothing. Walk off the valley's edge and new country is generated a screen at a time: the same
+beyond its mouth, on the south road.) The roads are generated, each with a description written by
+hand, and nothing hunts on them: a path through, and its description says where it leads. Walk off the valley's edge and new country is generated a screen at a time: the same
 place every time you return, and tougher the further you go. No two places within fourteen
 screens of each other share a name. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
-their own creatures, people to trade with, and things to find. Near home much of it has nothing
-living in it by day (the quieter music says so); further out, less and less does. Whatever is
+their own creatures, people to trade with, and things to find. Near home most of it has nothing
+living in it by day (the quieter music says so); further out, less and less does. What is killed
+stays dead for two days and nights. Whatever is
 hunting you follows you from one screen into the next, a little behind, until you are back in the
 valley or at a haven (a shrine, or a steading where somebody lives). What holds a place you were
 sent to stays there, to be dealt with there.

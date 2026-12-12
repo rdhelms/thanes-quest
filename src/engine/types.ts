@@ -480,6 +480,11 @@ export interface FrontierDef {
     quiet?: number;
     /** How each hand-made place is named in a sentence when a road points the way to it. */
     called: Record<string, string>;
+    /**
+     * Each road written by hand, by its cell ("x,y"): how it opens its description, and anything
+     * else on it worth looking at. A road not listed here opens with one of the valley's looks.
+     */
+    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[] }>;
   };
   /** What is met in each kind of country: lists to draw from, the later ones further from home. */
   life: Record<string, string[][]>;
@@ -513,6 +518,8 @@ export interface FrontierDef {
    * odds fall away with distance, to `far` of what they were by `farDepth` cells out.
    */
   quiet?: { odds: Record<string, number>; far: number; farDepth: number; music: string };
+  /** How long, in ticks, what was killed in a place stays dead before something else moves in. */
+  respawn?: number;
   /**
    * Marches: rings of country, counted out from the middle of the map, along whose outer edge the
    * land rises in a wall that cannot be climbed. A ring is crossed only at its passes, a few to
@@ -555,8 +562,11 @@ export interface FrontierDef {
     steading: BiomeText;
     /** A pass through a march. */
     pass?: BiomeText;
-    /** The wall along a march, %s being the sides it closes ("east and north"). */
-    scarp?: string;
+    /**
+     * The wall along a march, %s being the sides it closes ("east and north"). Several may be
+     * given: neighbours along the wall then say it in different words.
+     */
+    scarp?: string | string[];
     /** Where the wall is broken by a pass, %s being the side. */
     scarpGap?: string;
     /** Along the wall, which way its nearest way through lies once nobody holds it (%s being "to the west"), and the gate in a wall with no passes. */
@@ -586,7 +596,7 @@ export interface FrontierDef {
     snow: string[];
     sky: string[];
     trees: string[];
-    /** Added to descriptions far from home. */
+    /** Added to the description of the first place through a pass, where the country gets harder. */
     deep: string;
     /** How a description ends: when every side can be walked out of, and when not all can. */
     // Descriptions of the things generated country can hold. %s is filled in where it appears.
