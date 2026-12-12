@@ -199,3 +199,27 @@ Why: it's a natural ending. The story I was following is finished, and it finish
 Would I open it again tomorrow without anybody reminding me? **Probably yes, once** — but it's closer than it sounds. For: that ending was the best thing I've played on my phone in ages, and there are loose threads I'm curious about — "the dead walk further in the dark", the fingerpost to Eldmark "NOT ANY MORE", the one pair of boots up to the barrow, the cup that's always filled for nobody knows who, the bench by the door where I mustn't sit. And I'm "Thane" now; I'd want to know what that means. Against: the game didn't hand me a next thing, and the only listed job is fighting wolves. If tomorrow's first ten minutes are wandering fields getting bitten, I'm out. I'd text my friend "ok the bit with the little girl, wow" before I'd reopen it, to be honest.
 
 Coming back the next evening: reloading the page and continuing from the title menu.
+
+## Second evening — 1 h 06 min, came back
+
+Reloaded the page. Title menu: "Continue: The Elder's Hall, score 53". I tapped Continue and... the hearth was COLD again. The fire was out, no crowd, score 53. My stomach dropped: I thought the game had lost the whole ending I'd just played. (shots/continue-lost-ending.png) The panel also said "The River Ford" for no reason I could see.
+
+I had saved after the fire, so I went Menu → Restore game and found "Slot 1: The Elder's Hall, score 78" above two other things called "Last room" and "Last safe place", both at 53. Restored slot 1 and got my roaring fire back. Phew.
+
+But: the big obvious "Continue" button on the title screen took me to the WRONG, older game. If I hadn't happened to save by hand, or hadn't thought to look in Restore, I'd have assumed it was broken and quit for good. That's the single worst thing that's happened so far. (I'm not sure if it's because the "Last room" save was only made when I walked into the hall, and never again after.)
+
+## 1 h 21 — after the fire
+
+Little moments with everyone in the hall, and they're all lovely:
+- Toke: "They'll want a speech. Don't give them one. Nobody ever went back out into a winter the better for a speech."
+- Halla "with no fire left to feed, is asleep on her feet at the back of the hall. Nobody wakes her. You do not either." Aww.
+- Odd "sitting on the edge of the pallet with his daughter's foot in his hand, the way you would hold a tool you had thought was lost... For once he has nothing to say about iron." That one got me.
+- Sigga, two loaves: "Nine days I've made dough that wouldn't rise." — so THAT's what "I make it every morning. In case." meant. Clicked nicely.
+
+Walking to the door triggered a scene: Marta gives me a horn box with one coal from her fire. "Breathe on that and it'll bring you back to this one, wherever you are." "As far as you know, nothing has ever been made to bring you back anywhere." Oof. Then the ring: there hasn't been a Thane in Hollowmere since before the hall was built; the Elder before her gave her the ring and a broom and showed her a place in the barrow "swept clean with nobody in it... I've swept it forty years." — so the one pair of boots in the snow at the barrow was HER. And the cup, the bench by the door: all kept for a Thane who never came. I put that together myself and felt clever. "You can have the ring. I'll keep the broom." Lovely.
+
+Sleep: "wake warm, which you had forgotten was possible." Smoke from every roof. Tova names me "several times, none of them suitable". Ha. "And it is still the coldest winter anyone can remember. It is colder every day."
+
+Marta, morning: "One hearth doesn't mend that... Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right." New task: Where the Wind Stops.
+
+THIS is what I needed last night — a clear next thing, and to a place I already know how to get to. Good. I'm in.
