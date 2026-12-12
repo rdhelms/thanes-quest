@@ -424,7 +424,7 @@ export const frontier: FrontierDef = {
     mere: [['wolf', 'wolf'], ['wolf', 'wolf', 'bear']],
     ruin: [['bandit', 'archer'], ['wight', 'wight', 'bandit'], ['wight', 'rimewalker', 'wight']],
     camp: [['bandit', 'archer', 'bandit'], ['bandit', 'archer', 'chief'], ['chief', 'archer', 'bandit', 'archer']],
-    crags: [['wolf', 'bear'], ['bear', 'wolf'], ['bear', 'rimewalker', 'bear']],
+    crags: [['wolf', 'bear'], ['wolf', 'bear'], ['bear', 'rimewalker', 'bear']],
     deadwood: [['wight'], ['wight', 'wight'], ['rimewalker', 'wight', 'wight']],
     shrine: [[]],
     // A wolf crossing a valley road by day, now and then. Nothing walks there after dark.
@@ -459,8 +459,11 @@ export const frontier: FrontierDef = {
   marches: {
     rings: [6, 10, 15, 21, 28, 36, 45],
     passes: 2,
-    // Bears and the walking frost are for the far side of the first wall, as everyone says.
-    within: 1,
+    // Tougher by steps. Inside the first wall, nothing is harder than the passes through it; between
+    // it and the second, three to a place at most and nothing of the toughest kind (the walking
+    // frost comes out only at the Giant's Table by night); beyond the second, anything.
+    within: [1, 1],
+    crowd: [3, 3],
     holds: [
       {
         id: 'reavers',

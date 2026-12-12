@@ -508,10 +508,13 @@ export interface FrontierDef {
     /** Passes on each side of a ring. */
     passes: number;
     /**
-     * The toughest tier of `life` (counting from 0) that lives inside the first wall, along its
-     * foot included, so that nothing there is harder than the passes through it.
+     * The toughest tier of `life` (counting from 0) that lives inside each wall, along its foot
+     * included: the first for inside the first wall, the second for between it and the next, and
+     * so on. Beyond the last given, there is no limit.
      */
-    within?: number;
+    within?: number[];
+    /** The most that live in one place inside each wall, counted as `within` is. Four beyond. */
+    crowd?: number[];
     /** Who may be holding a pass: what stands in it at each march (the last list serves for all beyond), and what is said, `far` being what can be seen or heard of them from along the wall (%s being "to the west"). */
     holds: { id: string; life: string[][]; look: string; held: string; open: string; first: string[]; far: string }[];
   };
