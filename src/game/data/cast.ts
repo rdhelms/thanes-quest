@@ -38,6 +38,8 @@ export const chars: Record<string, CharDef> = {
       },
       { if: [THAW], say: `"They're saying the winter broke because of you. I said: nonsense, winters break by themselves." Sigga hands you a loaf, still warm. "And then I baked you this, so you can see how much I believe it."`, do: [{ set: 'sigga.met' }, { heal: 15 }] },
       { if: [LIT], say: `"Thane." She tries the word for size, then grins. "There's bread again. Here. Don't argue."`, do: [{ set: 'sigga.met' }, { heal: 10 }] },
+      { if: [{ quest: 'hearth', is: 2 }], say: `"Runa's, is it?" Sigga points her chin down the path to the ford. "South road, past the old tower. And don't eat anything she gives you till you've asked what it is."` },
+      { if: [{ flag: 'halla.met' }], say: `"Still out here? So am I. Somebody has to mind the dough." She stamps her feet.` },
       { say: `"Still out here? So am I. Somebody has to mind the dough." She stamps her feet. "Go in, go in. The Kettle and Helm. The one with the smoke."` },
     ],
     topics: {
@@ -210,10 +212,10 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [{ quest: 'hearth', max: 1 }],
-        say: `"Odd's girl. Tova. She took the lung-cold at midwinter." She speaks as if she were reading out a list of stores. "There's a herb-wife called Runa, out past the old watchtower, who makes a black stuff for what the cold does to people. Two days there and back if the wolves are busy elsewhere. Bring me a bottle of it."\n\nYou ask why nobody from the village has gone.\n\n"Toke can't draw his bow. Gorm's no use to me dead. I don't intend to lose anybody this winter." She looks at you, with nothing in her face at all. "I have nobody I can spare. You, I can spare."\n\nWhile you stand there her lips move once, without a sound you can catch, and a cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair.`,
+        say: `"Odd's girl. Tova. She took the lung-cold at midwinter." She speaks as if she were reading out a list of stores. "There's a herb-wife called Runa, down the south road past the old watchtower, who makes a black stuff for what the cold does to people. Two days there and back if the wolves are busy elsewhere. Bring me a bottle of it."\n\nYou ask why nobody from the village has gone.\n\n"Toke can't draw his bow. Gorm's no use to me dead. I don't intend to lose anybody this winter." She looks at you, with nothing in her face at all. "I have nobody I can spare. You, I can spare."\n\nWhile you stand there her lips move once, without a sound you can catch, and a cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair.`,
         do: [{ run: 'home', arg: 'runa' }, { run: 'mark', arg: 'runa' }, { quest: 'hearth', stage: 2 }, { score: 5, id: 'hearth.start' }, { note: "Runa's steading is marked on your map." }],
       },
-      { if: [{ quest: 'hearth', is: 2 }], say: `"Out past the old watchtower. A black stuff, in a bottle." She does not look up. "You are still here."` },
+      { if: [{ quest: 'hearth', is: 2 }], say: `"The south road. Past the old watchtower. A black stuff, in a bottle." She does not look up. "You are still here."` },
       { if: [{ flag: 'marta.stopped' }, COLD], brief: true, say: `Marta does not say anything. She is looking at the flint in your hand.` },
       { if: [{ flag: 'hall.laid' }, COLD], say: '', do: [{ cmd: 'give flint elder' }] },
       { if: [{ quest: 'hearth', is: 3 }], say: `Marta sees the bottle. She does not reach for it. She keeps her hand where it is, flat on the furs over the girl's chest.\n\n"Put it on the table," she says.` },
@@ -259,12 +261,12 @@ export const chars: Record<string, CharDef> = {
       ],
       runa: [
         { if: [LIT], say: `"Her stuff did what she said it would. Tell her so, if you pass. Not from me."` },
-        { say: `"Out past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
+        { say: `"Down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
-        { say: `"You have your work. A bottle. Out past the watchtower." She looks at you. "And I have nothing to pay you with that you'd want."` },
+        { say: `"You have your work. A bottle. Down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
       ],
       village: `"Eleven roofs. I've known every soul under them since they were born. I don't intend to lose any this winter."`,
       wolf: `"A nuisance. Toke was dealing with it until one of them dealt with Toke."`,

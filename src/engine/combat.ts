@@ -232,6 +232,22 @@ export function playerAttack(sim: Sim): void {
   sim.sound('swing');
 }
 
+/**
+ * A spell is sent at whatever is there to be fought: the nearest foe, wherever it stands, the
+ * player turning to it. With nothing about it goes the way they face, as an arrow does.
+ */
+export function castAt(sim: Sim, kind: Shot['kind'], dmg: number): void {
+  const p = sim.p;
+  const near = nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
+  if (!near) return shoot(sim, kind, dmg);
+  const dx = near.x - p.x;
+  const dy = near.y - p.y;
+  p.dir = towards(dx, dy);
+  // The same pace as any other bolt: six across a tick, or three up or down the picture.
+  const v = 6 / (Math.hypot(dx, dy * 2) || 1);
+  sim.rs.shots.push({ x: p.x + dx * v * 2, y: p.y + dy * v, dx: dx * v, dy: dy * v, from: 'player', kind, dmg, life: 60 });
+}
+
 /** Send a missile from the player in the direction they face. */
 export function shoot(sim: Sim, kind: Shot['kind'], dmg: number): void {
   const p = sim.p;

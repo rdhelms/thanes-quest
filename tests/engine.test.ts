@@ -880,6 +880,19 @@ describe('fighting with some skill', () => {
     expect(sim.p.mp).toBeCloseTo(20 - 6 * 0.75 + 0.04, 1);
   });
 
+  it('sends a spell at the foe, wherever it stands', () => {
+    const { sim, foe } = arena();
+    sim.teach('flame');
+    sim.p.dir = 'right';
+    foe.x = sim.p.x - 50;
+    foe.y = sim.p.y + 20;
+    const hp = foe.hp;
+    type(sim, 'cast flame');
+    expect(sim.p.dir).toBe('left');
+    for (let i = 0; i < 20; i++) sim.step();
+    expect(foe.hp).toBeLessThan(hp);
+  });
+
   it('wears armour', () => {
     const sim = game();
     hurtPlayer(sim, 10, sim.p.x, sim.p.y + 5, 'x');

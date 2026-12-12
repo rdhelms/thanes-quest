@@ -1,7 +1,7 @@
 // Spells (learned from tomes, cast with mana) and runewords (found in the world, spoken by
 // typing the word itself, limited by a cooldown).
 
-import { gainSkill, hasPerk, hitEnemy, shoot } from './combat';
+import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
 
@@ -17,7 +17,7 @@ export function cast(sim: Sim, noun: string | undefined): void {
   const sorcery = 1 + p.skills.sorcery.lv / 40;
   const mending = 1 + p.skills.mending.lv / 40;
   if (spell.kind === 'bolt') {
-    shoot(sim, spell.shot ?? 'flame', spell.power * sorcery);
+    castAt(sim, spell.shot ?? 'flame', spell.power * sorcery);
     gainSkill(sim, 'sorcery', 2);
   } else if (spell.kind === 'heal') {
     p.hp = Math.min(p.maxHp, p.hp + spell.power * mending * (hasPerk(sim, 'hale') ? 1.5 : 1));
