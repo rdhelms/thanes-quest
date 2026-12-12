@@ -413,6 +413,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
   const p = sim.p;
   // "Put the pelts in the chest" is keeping them there.
   if (verb === 'use' && nouns.length === 2 && storeHere(sim)?.nouns.includes(nouns[1])) verb = 'store';
+  // "Drink", "eat", with only one kind of thing carried that would do: that one.
+  if (!nouns.length && (verb === 'drink' || verb === 'eat')) {
+    const fit = Object.keys(p.inv).filter((id) => (p.inv[id] ?? 0) > 0 && sim.content.items[id]?.use && USE_VERBS[verb].includes(sim.content.items[id].kind));
+    if (fit.length === 1) nouns = [sim.content.items[fit[0]].nouns[0]];
+  }
   const target = nouns.length ? find(sim, nouns[0], MINE.includes(verb)) : null;
   const needNear = (x: number, y: number, d: number): boolean => {
     if (sim.within(x, y, d)) return true;
@@ -828,6 +833,11 @@ export function command(sim: Sim, line: string, afoot = false): void {
     return;
   }
   const { verb, nouns } = r;
+  // "Look at my ring": the one carried, whatever else here answers to the word.
+  if (verb === 'look' && nouns.length === 1 && typed.includes('my') && !sim.isDark()) {
+    const own = carriedItem(sim, nouns[0]);
+    if (own) return void sim.say(sim.lookOf(own.def));
+  }
   // A runeword does its work first; the room may then react to having heard it. It can be typed
   // bare ("veth") or spoken ("say veth", "shout veth").
   const words = Object.values(sim.content.words);

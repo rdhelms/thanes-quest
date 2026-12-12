@@ -77,6 +77,7 @@ export const chars: Record<string, CharDef> = {
       ],
       well: [
         { if: [THAW], say: `"Running. I drew a bucket this morning and stood and looked at it like a fool."` },
+        { if: [LIT], say: `"Frozen solid, bucket and all. We melt snow, a pot at a time."` },
         { say: `"Frozen solid, bucket and all. We melt snow, at Halla's fire, a pot at a time."` },
       ],
       village: `"Hollowmere. Eleven roofs, one well, and more goats than sense."`,
@@ -278,7 +279,10 @@ export const chars: Record<string, CharDef> = {
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
         { say: `"You have your work. A bottle. Down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
       ],
-      village: `"Eleven roofs. I've known every soul under them since they were born. I don't intend to lose any this winter."`,
+      village: [
+        { if: [THAW], say: `"Eleven roofs. I've known every soul under them since they were born. I lost none this winter."` },
+        { say: `"Eleven roofs. I've known every soul under them since they were born. I don't intend to lose any this winter."` },
+      ],
       wolf: `"A nuisance. Toke was dealing with it until one of them dealt with Toke."`,
       name: [
         { if: [LIT], say: `"Marta. They call me Coldhand. They've called me that since I was nine years old." She looks at the hand. "Nobody remembers why. I do."` },
@@ -318,7 +322,10 @@ export const chars: Record<string, CharDef> = {
         { say: `"It is winter. We have had them before."` },
       ],
       north: [{ if: [{ quest: 'north', min: 5 }], say: `"You've been up it." She does not ask what is there.` }, { say: `"There's a road north out of this valley that nobody takes. It goes to a gate. Ask Fenn; he's wanted to go up it since before I was born."` }],
-      wild: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who don't stay where they're put any more. Nobody out there buries anybody. The ground's too hard for a spade."`,
+      wild: [
+        { if: [{ flag: 'winter.broken' }], say: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who have stopped. Somebody will have to dig."` },
+        { say: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who don't stay where they're put any more. Nobody out there buries anybody. The ground's too hard for a spade."` },
+      ],
     },
     shrug: [
       { if: [LIT], say: `"I have a village to keep," says Marta. "Bring me questions that help."` },
@@ -364,7 +371,8 @@ export const chars: Record<string, CharDef> = {
         do: [{ set: 'odd.thanks' }, { set: 'odd.met' }, { gold: 25 }],
       },
       { if: [THAW], say: `"Iron works sweeter since the wind changed. Don't ask me why. I only hit it." He jerks his head at the forge. "Edge or mail, whenever you've the silver."` },
-      { if: [LIT], say: `"Forge is lit." It is the most cheerful you have ever seen him, which is to say he very nearly looks at you. "Bring me a blade and silver and I'll put a better edge on it than it came with. Mail too."` },
+      { if: [LIT, { not: { flag: 'odd.cheer' } }], say: `"Forge is lit." It is the most cheerful you have ever seen him, which is to say he very nearly looks at you. "Bring me a blade and silver and I'll put a better edge on it than it came with. Mail too."`, do: [{ set: 'odd.cheer' }] },
+      { if: [LIT], say: `He jerks his head at the forge. "Edge or mail, whenever you've the silver."` },
       { say: `"There's a sword on the bench by the anvil. Twenty-five. Shield's fifteen. Leave the silver on the anvil." He does not look round. "I made them before. They're still good. Things keep, cold. That's the trouble with it."` },
     ],
     topics: {
@@ -466,7 +474,7 @@ export const chars: Record<string, CharDef> = {
       ],
       barrow: [{ if: CAME, say: `"We all went up. Marta said not this winter, and then she said yes."` }, { say: `"Where we'll all end up, if Marta lets us. She says not this winter."` }],
       elder: [
-        { if: [LIT], say: `"Asleep in her chair, a day and a night. Nobody said so."` },
+        { if: [LIT], say: `"Slept in her chair, a day and a night. Nobody said so."` },
         { say: `"She comes down once a day and counts us. She doesn't say anything. She looks at each one, and goes back up." Halla puts a stick on. "Don't ask her about the child."` },
       ],
       tova: [
@@ -571,8 +579,7 @@ export const chars: Record<string, CharDef> = {
           say: `"Forty years ago my wife went through that ice. Her amulet came up the next winter and froze in where you can see it, right in the thin middle, and I've looked at it every day since. Nine days I have not, sitting in that inn." He does not look at you. "I can't reach it. Nothing heavier than a hare can cross there. Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to know. Bring me the amulet, and I'll give you Light. You'll want it, in the dark places."`,
           do: [{ quest: 'errand', stage: 1 }, { score: 2, id: 'errand.start' }],
         },
-        { if: [{ quest: 'errand', is: 2 }, COLD], say: `"It's only ice now. Forty years I went down to that shore every morning, to look at one bright thing I couldn't reach." Fenn turns a page. "I shall have to find something else to do with my mornings. I'm told that is what books are for."` },
-        { if: [{ quest: 'errand', is: 2 }], say: `"It's only ice now. Forty years I went down to that shore every morning, to look at one bright thing I couldn't reach." Fenn turns a page. "This week I've stayed in and read. I'm told that is what books are for."` },
+        { if: [{ quest: 'errand', is: 2 }], say: `"It's only ice now. Forty years I went down to that shore every morning, to look at one bright thing I couldn't reach." Fenn turns a page. "I shall have to find something else to do with my mornings. I'm told that is what books are for."` },
         { say: `"Thin in the middle. It wouldn't hold you unless something froze it harder. ISKA would, if you had it. The stone that holds ISKA stands by the old watchtower, out past the ford."` },
       ],
       amulet: [
@@ -613,6 +620,7 @@ export const chars: Record<string, CharDef> = {
       ],
       // The Giant's Table is where SOL is; asked about, he says where, as he would of the word.
       dolmen: [
+        { if: [{ knows: 'word:sol' }], say: `"SOL." Fenn says it under his breath, and the fire stands up straight for a moment. "Day. I had it from a book, as a rumour of a rumour, and you've had it from the stone. I shan't ask you to say it in here."` },
         { if: [{ quest: 'north', min: 2 }], say: `"The sun's own name. The dead can't stand it. Under the Giant's Table, in the south, beyond the first wall, and only after dark. Wait for night, and look under the capstone."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
@@ -685,7 +693,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'wolves', is: 1 }], say: `"Not three yet. There are two in the west of the pinewood and at least one up on the ridge. Don't let them get behind you."` },
       { if: [THAW, { flag: 'toke.mended' }], say: `"I heard a thrush this morning. In the pinewood, in this month." Toke shakes his head slowly. "And my hand's whole. I could take that bow back." He very nearly smiles. "No. Keep her. You've fed her better than I ever did."` },
       { if: [THAW], say: `"I heard a thrush this morning. In the pinewood, in this month." Toke shakes his head slowly. "My hand's mending, too. Another week and I'll want that bow back." He very nearly smiles. "No. Keep her. You've fed her better than I ever did."` },
-      { if: [LIT, { quest: 'wolves', is: 2 }], say: `"Thane, they tell me. The wolves will have heard; they hear everything." He looks you over. "There are deer again, out past the valley. Halla pays for venison, if you can get near enough to loose."` },
+      { if: [LIT, { quest: 'wolves', is: 2 }, { not: { flag: 'toke.thane' } }], do: [{ set: 'toke.thane' }], say: `"Thane, they tell me. The wolves will have heard; they hear everything." He looks you over. "There are deer again, out past the valley. Halla pays for venison, if you can get near enough to loose."` },
       { if: [COLD], say: `"Nine days in one room with eleven people." Toke looks at the door. "I'd sooner the wolves."` },
       { say: `"Quiet wood, for once. I could get used to it."` },
     ],

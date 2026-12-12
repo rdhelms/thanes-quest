@@ -408,7 +408,11 @@ export const farm: RoomDef = {
   things: [
     {
       id: 'sheep', nouns: ['sheep'], x: 100, y: 142, reach: 60, look: 'Three ewes, huddled together and chewing at nothing. They regard you without hope.',
-      lookWhen: [{ if: [{ flag: 'farm.stray' }], look: 'Four ewes. Three of them are huddled together. The fourth stands a little apart, as one who has seen the world.' }],
+      lookWhen: [
+        { if: [THAW, { flag: 'farm.stray' }], look: 'Four ewes, with their heads up. The fourth stands a little apart, as one who has seen the world.' },
+        { if: [THAW], look: 'Three ewes, with their heads up.' },
+        { if: [{ flag: 'farm.stray' }], look: 'Four ewes. Three of them are huddled together. The fourth stands a little apart, as one who has seen the world.' },
+      ],
     },
     { id: 'fence', nouns: ['fence'], x: 100, y: 142, reach: 60, look: 'A sheep pen, mended many times with whatever was to hand.' },
     { id: 'hay', nouns: ['haystack'], x: 124, y: 118, reach: 40, look: 'Two haystacks under caps of snow. The smaller one has been pulled at; winter is eating into the stores.' },

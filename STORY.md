@@ -135,9 +135,10 @@ own hearth: breathed on, it brings its carrier back to that one. It takes one, a
 carry. She tells the Thane about the ring, the broom, and the swept place. "You can have the ring.
 I'll keep the broom."
 
-The Thane sleeps in a bed made up beside the Elder's hearth, and wakes to smoke from every roof. In
-the bed on the other side of it, Tova finds that the Thane has no name and gives
-one, several times, none of them suitable.
+The Thane sleeps a day and a night in a bed made up beside the Elder's hearth, as long as Halla
+sleeps, and the Elder in her chair, and wakes to smoke from every roof. In the bed on the other
+side of it, Tova finds that the Thane has no name and gives one, several times, none of them
+suitable.
 
 ## Where the Wind Stops
 
