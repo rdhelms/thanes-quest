@@ -750,9 +750,13 @@ export class Sim {
    * Whatever is hunting the player closely enough to come after them out of this room and into
    * another. Out in the wild, things do not forget a scent because it went out of sight; but
    * nothing follows anyone into the valley or a haven, nor away from a place it was set to keep.
+   * Nor does anything leave a place the player was sent to deal with: what is there holds its
+   * ground, so that the place cannot be emptied by walking through it.
    */
   private hunters(to: string): ActorState[] {
     if (!parseWild(this.state.room)) return [];
+    const sent = Object.entries(this.state.flags).some(([name, room]) => (name === 'goal' || name.startsWith('goal.')) && room === this.state.room);
+    if (sent) return [];
     const p = this.p;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];

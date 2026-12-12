@@ -123,7 +123,8 @@ open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lo
 their own creatures, people to trade with, and things to find. Near home much of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. Whatever is
 hunting you follows you from one screen into the next, a little behind, until you are back in the
-valley or at a haven (a shrine, or a steading where somebody lives).
+valley or at a haven (a shrine, or a steading where somebody lives). What holds a place you were
+sent to stays there, to be dealt with there.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
