@@ -30,6 +30,84 @@ function placeName(first: string, seconds: string[], pick: <T>(list: T[]) => T):
   return `${first} ${echo(second) ? seconds.find((s) => !echo(s)) ?? second : second}`;
 }
 
+/**
+ * How far apart two generated places must be before they may share a name. A name is how a place
+ * is found again, by the player and by whoever sends them there: two of them within a few days'
+ * walk of each other would send somebody to the wrong one.
+ */
+const NAME_APART = 14;
+
+type Names = { at: Map<string, string>; used: Map<string, [number, number][]>; reserved: Set<string>; ring: number };
+const nameCache = new WeakMap<Content, Names>();
+
+/** Every name a generated place could have, as the names of its kind are put together. */
+function namesFor(c: Content, X: number, Y: number): string[] {
+  const f = c.frontier!;
+  const biome = kindAt(c, X, Y)!;
+  const text = f.text[biome as Biome] ?? f.text.crags;
+  const hold = biome === 'pass' ? holdAt(c, X, Y) : null;
+  const firsts = hold ? hold.first : text.first;
+  const out: string[] = [];
+  for (const first of firsts)
+    for (const second of text.second) {
+      if (first.toLowerCase().includes(second.toLowerCase())) continue;
+      out.push(`${first} ${second}`);
+    }
+  return out;
+}
+
+/**
+ * The name of the generated place in a cell. Names are handed out from home outward, ring by
+ * ring, and a place never takes a name already given to one within NAME_APART of it, nor the name
+ * of any place made by hand or any sight. Which of its kind's names it tries first, and in what
+ * order it goes on, come from its position alone.
+ */
+export function nameAt(c: Content, X: number, Y: number): string {
+  const f = c.frontier!;
+  let n = nameCache.get(c);
+  if (!n) {
+    const at = new Map<string, string>();
+    for (const [id, [x, y]] of Object.entries(f.grid)) if (c.rooms[id]) at.set(`${x},${y}`, c.rooms[id].name);
+    for (const [id, s] of sights(c)) at.set(parseWild(id)!.join(','), s.name);
+    nameCache.set(c, (n = { at, used: new Map(), reserved: new Set(at.values()), ring: -1 }));
+  }
+  const want = ringOf(X, Y);
+  for (let r = n.ring + 1; r <= want; r++) {
+    const ring: [number, number][] = [];
+    for (let k = -r; k <= r; k++) ring.push([k, -r]);
+    for (let k = -r + 1; k <= r; k++) ring.push([r, k]);
+    for (let k = r - 1; k >= -r; k--) ring.push([k, r]);
+    for (let k = r - 1; k > -r; k--) ring.push([-r, k]);
+    for (const [x, y] of r ? ring : [[0, 0] as [number, number]]) {
+      if (n.at.has(`${x},${y}`)) continue;
+      const all = namesFor(c, x, y);
+      const start = mix(x, y, f.seed, 43) % all.length;
+      // A step through the list that is coprime with its length visits every name once, and
+      // seldom two that share a half one after the other.
+      const step = [7, 11, 13, 17, 19, 23, 29, 31, 37].find((p) => all.length % p !== 0) ?? 1;
+      const near = (name: string): boolean => n!.reserved.has(name) || (n!.used.get(name) ?? []).some(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= NAME_APART);
+      // Better still, a name with as few words as can be like a word of any place within two screens.
+      // ("Watch" is too like "Watchtower" to stand beside it.)
+      const words = (name: string): string[] => name.split(' ').filter((w) => w && w !== 'The');
+      const beside: string[] = [];
+      for (let v = y - 2; v <= y + 2; v++)
+        for (let u = x - 2; u <= x + 2; u++) beside.push(...words(n.at.get(`${u},${v}`) ?? ''));
+      const like = (cand: string): number => words(cand).filter((w) => beside.some((b) => b.startsWith(w) || w.startsWith(b))).length;
+      let name = all[start];
+      let best = Infinity;
+      for (let k = 0; k < all.length && best; k++) {
+        const cand = all[(start + k * step) % all.length];
+        const score = near(cand) ? Infinity : like(cand);
+        if (score < best) [name, best] = [cand, score];
+      }
+      n.at.set(`${x},${y}`, name);
+      (n.used.get(name) ?? n.used.set(name, []).get(name)!).push([x, y]);
+    }
+    n.ring = r;
+  }
+  return n.at.get(`${X},${Y}`)!;
+}
+
 /** "a brooch", "an iron torc". */
 export const withArticle = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 
@@ -807,8 +885,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const keeper = through && !through.gate ? holdAt(c, through.at[0], through.at[1]) : null;
   const toward = !through ? '' : through.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
   const opened = keeper && f.text.scarpWay ? { flag: `pass.${wildId(through!.at[0], through!.at[1])}`, says: ' ' + f.text.scarpWay.replace('%s', along) } : null;
-  // A place's name is always drawn, so that the same numbers follow whether or not a sight took it.
-  const called = placeName(pick(text.first), text.second, pick);
+  // A name is drawn here as it always was, so that the same numbers follow; the place's name is
+  // given out by nameAt, so that no two places near each other share one.
+  placeName(pick(text.first), text.second, pick);
   const opening = pick(text.look);
   const describe = (way: string): string =>
     `${opening}${hold ? ' ' + hold.look.replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way} ${ways === 4 ? f.text.waysAll : f.text.waysSome}`;
@@ -822,7 +901,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   ];
   return {
     id,
-    name: hold ? placeName(hold.first[mix(X, Y, f.seed, 29) % hold.first.length], text.second, pick) : sight ? sight.name : called,
+    name: sight ? sight.name : nameAt(c, X, Y),
     music: valley ? valley.music : peaceful ? f.calm : empty && q ? q.music : f.music,
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
