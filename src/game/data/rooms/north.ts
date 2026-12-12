@@ -273,6 +273,15 @@ export const hanging: RoomDef = {
     stillSky('You cannot see it. There is only the snow, hanging, as far up as you can look.', 'There is a sky again. It is grey, and it is moving.'),
   ],
   rules: [
+    // The walk home, the first time anybody leaves the hollow after the winter has broken: told, not walked.
+    {
+      enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
+      do: [
+        { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' },
+        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
+        { goto: 'village', x: 160, y: 120, dir: 'down' },
+      ],
+    },
     { enter: true, if: [{ not: { flag: 'seen.hanging' } }], do: [{ set: 'seen.hanging' }, { score: 3, id: 'seen.hanging' }] },
     {
       enter: true, if: [HELD, { not: { flag: 'still.deep' } }],
@@ -330,11 +339,10 @@ export const hollow: RoomDef = {
   things: [
     {
       id: 'drift', nouns: ['snow', 'ground'], x: 160, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
-      lookWhen: [
-        { if: [BROKEN], look: 'Snow, falling into a hollow, and filling it.' },
-        { if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' },
-      ],
+      lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
+    // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
+    { id: 'fall', nouns: ['snow', 'ground'], x: 160, y: 136, reach: 400, hidden: true, look: 'Snow, falling into a hollow, and filling it.' },
     {
       id: 'boy', nouns: ['boy', 'breath'], x: 160, y: 138, reach: 40, hidden: true,
       look: 'A small boy, curled on his side under her hands, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished. It has been halfway out of him for three hundred winters.',
@@ -377,7 +385,7 @@ export const hollow: RoomDef = {
     {
       on: 'sol', if: [HELD],
       do: [
-        { set: 'sol.said' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
+        { set: 'sol.said' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
         { say: 'You say the sun\'s name.\n\nShe cannot bear it. Her lips stop. She takes her hands off the snow, for the first time in three hundred winters, and puts them over her face; and whatever she is goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, three hundred years of it, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
@@ -404,7 +412,7 @@ export const hollow: RoomDef = {
     {
       on: GIVE, if: [HELD, { flag: 'hollow.joined' }, { has: 'ember' }],
       do: [
-        { lose: 'ember' }, { set: 'coal.given' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { muster: true }, { hide: 'boy' }, { score: 25, id: 'winter.coal' }, { quest: 'north', stage: 7 }, { sound: 'win' },
+        { lose: 'ember' }, { set: 'coal.given' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { hide: 'boy' }, { score: 25, id: 'winter.coal' }, { quest: 'north', stage: 7 }, { sound: 'win' },
         { say: 'You put the box into her hands.\n\nThe word ends.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, three hundred years of it, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.\n\nIn her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face that has not moved in a very long time.\n\nAnd she gathers him up. Stiffly at first, and then not stiffly, the way she must have done it a thousand times, she gets him into her arms, and holds him against her, and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it.\n\nThen there is a hollow in the snow in front of you, and the print of two knees, and you.' },
         { say: 'You did not say the sun\'s name. It comes up anyway.\n\nYou are further from anywhere than you have ever been, with nothing but a brass ring, and it is a very long way back on foot. You start walking.' },
       ],
@@ -435,6 +443,8 @@ export const hollow: RoomDef = {
     { on: ['listen', 'listen *'], if: [HELD], do: [{ say: 'Nothing. It is the first silence there has been here in three hundred winters, and you are the only thing holding it up.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up. It is not that kind of holding.' }] },
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
+    // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
+    { enter: true, if: [BROKEN], do: [{ set: 'hollow.left' }, { hide: 'drift' }, { show: 'fall' }] },
     // Nobody walks away from a sky they are holding up.
     { zone: 'away', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 184, y: 130, dir: 'left' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
     ...noFire(['hollow'])!.slice(0, 2),

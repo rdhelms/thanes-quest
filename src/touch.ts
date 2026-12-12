@@ -86,10 +86,18 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
     e.preventDefault();
     const line = field.value;
     field.value = '';
-    shell.input = '';
     field.blur();
-    if (shell.modal) shell.keyDown('Enter');
-    else if (line.trim()) shell.submit(line);
+    // Over an open box or menu the line is kept, and sent as it is put away.
+    const m = shell.modal;
+    // A choice that must be made (a level, or what now after dying) is made by its own rows.
+    if (m?.k === 'list' && !m.cancel) shell.input = '';
+    else if (m) {
+      shell.input = line.trim() ? line : '';
+      shell.keyDown('Enter');
+    } else {
+      shell.input = '';
+      if (line.trim()) shell.submit(line);
+    }
   });
 
   // --- suggestions
@@ -224,7 +232,7 @@ function setupPanel(shell: Shell): void {
     c.addEventListener('click', () => {
       if (shell.modal !== seen) return;
       if (hidden()) body.scrollBy({ top: body.clientHeight - 24, behavior: 'smooth' });
-      else shell.keyDown('Enter');
+      else shell.press();
     });
   };
 
@@ -273,7 +281,7 @@ function setupPanel(shell: Shell): void {
         b.addEventListener('click', () => {
           if (shell.modal !== m) return;
           m.sel = i;
-          shell.keyDown('Enter');
+          shell.press();
         });
         return b;
       });
@@ -285,7 +293,7 @@ function setupPanel(shell: Shell): void {
       body.append(el('p', 'words', 'Tap a place on the map to see its name. The pad moves about it.'));
       const b = el('button', 'row', 'Close the map');
       b.type = 'button';
-      b.addEventListener('click', () => shell.modal === m && shell.keyDown('Enter'));
+      b.addEventListener('click', () => shell.modal === m && shell.press());
       c.append(b);
     }
     // At the title and the main menu, under the rows: the ways out, to the rest of Daventry and to the source.
@@ -399,7 +407,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
       if (row < 0) return;
       m.sel = row;
     }
-    shell.keyDown('Enter');
+    shell.press();
   });
 }
 

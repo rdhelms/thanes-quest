@@ -674,3 +674,61 @@ describe('the front of the game', () => {
     expect(list(talk).front).toBeFalsy();
   });
 });
+
+describe('typing over what is open', () => {
+  const type = (shell: Shell, text: string): void => void [...text].forEach((k) => shell.keyDown(k));
+
+  it('keeps every letter typed while a message is up, and sends the line with the Enter that puts it away', () => {
+    const shell = playing();
+    shell.message('A wolf howls.');
+    type(shell, 'look at sign');
+    expect(shell.modal?.k).toBe('msg');
+    expect(shell.input).toBe('look at sign');
+    shell.keyDown('Enter');
+    expect(shell.modal).toBeUndefined();
+    expect(shell.input).toBe('');
+    expect(shell.tally.typed).toBe(1);
+    expect(settle(shell).join(' ')).toContain('sign');
+  });
+
+  it('still puts a message away with a space, on an empty line', () => {
+    const shell = playing();
+    shell.message('A wolf howls.');
+    shell.keyDown(' ');
+    expect(shell.modal).toBeUndefined();
+    expect(shell.input).toBe('');
+  });
+
+  it('does not repeat the last line for an Enter pressed just after the last box went', () => {
+    const shell = playing();
+    shell.submit('look');
+    settle(shell);
+    shell.message('One more.');
+    shell.keyDown('Enter');
+    shell.keyDown('Enter');
+    expect(shell.tally.typed).toBe(1);
+    for (let i = 0; i < 30; i++) shell.tick();
+    shell.keyDown('Enter');
+    expect(shell.tally.typed).toBe(2);
+  });
+
+  it('sends a line typed over a conversation, and puts the conversation away instead of choosing from it', () => {
+    const shell = playing();
+    shell.submit('talk to sigga');
+    for (let i = 0; i < 200 && shell.modal?.k !== 'list'; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
+    const talk = list(shell);
+    const gold = shell.sim.p.gold;
+    type(shell, 'look');
+    shell.keyDown('Enter');
+    expect(shell.modal).not.toBe(talk);
+    expect(shell.tally.typed).toBe(2);
+    expect(shell.sim.p.gold).toBe(gold);
+  });
+
+  it('types nothing into a choice that has to be made', () => {
+    const shell = playing();
+    shell.modals.unshift({ k: 'list', title: 'Choose', items: ['Health', 'Mana'], sel: 0, cancel: false, pick: () => {} });
+    type(shell, 'look');
+    expect(shell.input).toBe('');
+  });
+});
