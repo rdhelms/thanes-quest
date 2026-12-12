@@ -356,6 +356,7 @@ const sights: SightDef[] = [
     id: 'pedlar', name: "The Pedlar's Cairn", biomes: ['open', 'pines', 'crags'], minDepth: 3,
     seen: 'A carrying-frame of bent ash leans against a cairn here, as if somebody had set it down to get their breath.',
     prop: { t: 'cairn', seed: 23 },
+    when: [{ if: [{ not: { flag: 'sight.pedlar' } }], prop: { t: 'cairn', seed: 23, v: 'frame' } }],
     thing: {
       nouns: ['frame'], try: ['read the frame', 'take the frame'],
       look: "A pedlar's frame: two uprights of ash, bent and pegged, with a shelf at the foot and straps of plaited hide worn dark by somebody's shoulders. It leans against a cairn of flat stones, waist high. There are words burned into the crossbar.",

@@ -165,19 +165,20 @@ function icehole(sc: Scene, p: P): void {
 /** A long hump of drifted snow with something asleep under it: a breathing-hole on top, and a little steam. */
 function hump(sc: Scene, p: P): void {
   const { x, y } = p;
-  for (let dy = -11; dy <= 0; dy++)
-    for (let dx = -20; dx <= 20; dx++) {
-      const top = -10 * Math.sqrt(Math.max(0, 1 - (dx / 20) ** 2)) * (0.86 + 0.14 * Math.cos(dx * 0.3));
+  // Long and low, lit from the left, so that its far side shows blue against the snow behind it.
+  for (let dy = -12; dy <= 0; dy++)
+    for (let dx = -26; dx <= 26; dx++) {
+      const top = -11 * Math.sqrt(Math.max(0, 1 - (dx / 26) ** 2)) * (0.86 + 0.14 * Math.cos(dx * 0.25));
       if (dy < top) continue;
       const edge = dy - top < 1.2;
-      sc.put(x + dx, y + dy, R.snow, edge ? 1 : 0.9 - 0.34 * clamp((dx + 6) / 26) - 0.02 * dy + 0.05 * hash2(x + dx, y + dy, 71), y);
+      sc.put(x + dx, y + dy, R.snow, edge ? (dx < 8 ? 1 : 0.78) : dy >= -1 ? 0.5 : 0.84 - 0.42 * clamp((dx + 10) / 30) - 0.18 * clamp((dy + 5) / 5) + 0.05 * hash2(x + dx, y + dy, 71), y);
     }
   // The hole, rimmed with frost, and what comes out of it.
   for (let dx = -1; dx <= 1; dx++) sc.put(x - 3 + dx, y - 9, R.rock, 0.05, y);
   sc.put(x - 5, y - 9, R.ice, 1, y);
   sc.put(x - 1, y - 9, R.ice, 1, y);
   for (let k = 0; k < 7; k++) if (k % 2 === 0) sc.put(x - 3 + (k > 3 ? 1 : 0), y - 11 - k, R.rock, 0.86, y);
-  sc.blockEllipse(x, y - 1, 19, 4);
+  sc.blockEllipse(x, y - 1, 25, 4);
 }
 
 /**
@@ -186,9 +187,10 @@ function hump(sc: Scene, p: P): void {
  */
 function post(sc: Scene, p: P): void {
   const { x, y } = p;
-  const tall = p.v === 'horn' ? 30 : 24;
+  const tall = p.v === 'horn' ? 34 : 24;
   const tar = p.v === 'horn';
-  const half = tar ? 2 : 1;
+  // The ferry-post is as thick as a man.
+  const half = tar ? 3 : 1;
   for (let py = y - tall; py < y; py++)
     for (let dx = -half; dx <= half; dx++) sc.put(x + dx, py, R.wood, (tar ? 0.08 : 0.3) + (dx < 0 ? 0.18 : 0) + 0.06 * hash2(dx, py, 63), y);
   for (let dx = -half; dx <= half; dx++) sc.put(x + dx, y - tall - 1, R.snow, 0.97, y);
@@ -210,17 +212,17 @@ function post(sc: Scene, p: P): void {
     }
   } else if (tar) {
     // The mooring ring, low down, and the horn hung on a cord near the top.
-    for (let a = 0; a < 10; a++) sc.put(Math.round(x + 4 + Math.cos((a / 10) * Math.PI * 2) * 2.2), Math.round(y - 9 + Math.sin((a / 10) * Math.PI * 2) * 2.2), R.metal, 0.4, y);
-    line(sc, x + 2, y - 26, x + 5, y - 19, R.thatch, 0.6, y, 1);
+    for (let a = 0; a < 10; a++) sc.put(Math.round(x + 5 + Math.cos((a / 10) * Math.PI * 2) * 2.2), Math.round(y - 9 + Math.sin((a / 10) * Math.PI * 2) * 2.2), R.metal, 0.4, y);
+    line(sc, x + 3, y - 28, x + 6, y - 19, R.thatch, 0.6, y, 1);
     // The horn: wide at the mouth, curling up to a dark tip.
     for (let k = 0; k < 11; k++) {
-      const hx = x + 3 + k;
+      const hx = x + 4 + k;
       const hy = y - 18 - Math.round(Math.sin((k / 10) * Math.PI * 0.75) * 4);
       const thick = k < 4 ? 3 : k < 8 ? 2 : 1;
       for (let j = 0; j < thick; j++) sc.put(hx, hy + j - (k < 4 ? 1 : 0), k > 8 ? R.wood : R.cream, k > 8 ? 0.15 : j === 0 ? 0.62 : 0.36, y);
     }
   }
-  sc.blockEllipse(x, y - 1, 3, 2);
+  sc.blockEllipse(x, y - 1, half + 2, 2);
 }
 
 /** A domed bread oven of fired clay, its mouth to the front. With v: 'lit', there is fire in it. */
@@ -794,10 +796,10 @@ function dolmen(sc: Scene, p: P): void {
   for (const side of [-1, 1]) {
     const cx = x + side * (w * 0.32);
     for (let py = Math.floor(y - h * 0.72); py < y; py++) {
-      const hw = 6 + (vnoise(py * 0.2, side, seed) - 0.5) * 2;
+      const hw = w * 0.08 + (vnoise(py * 0.2, side, seed) - 0.5) * 2;
       for (let px = Math.floor(cx - hw); px <= cx + hw; px++) rock(px, py, (px - cx) / hw, y);
     }
-    sc.blockEllipse(cx, y - 1, 8, 3);
+    sc.blockEllipse(cx, y - 1, w * 0.1, 3);
   }
   for (let px = Math.floor(x - w / 2); px <= x + w / 2; px++) {
     const nx = (px - x) / (w / 2);
@@ -809,7 +811,7 @@ function dolmen(sc: Scene, p: P): void {
     }
   }
   // The rune under the capstone shows only with v: 'lit': dull red, like a coal seen through a hand.
-  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', 1.6, R.fire, 0.22, y - 2);
+  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', h / 35, R.fire, 0.22, y - 2);
 }
 
 /** A great bronze bell, canted over and sunk to its shoulder. */
@@ -884,6 +886,13 @@ function cairn(sc: Scene, p: P): void {
         if (k === 4 && py === cy - 2) sc.put(px, py, R.snow, 0.96, y);
         else sc.put(px, py, R.rock, 0.6 - 0.28 * nx - 0.18 * ny + (hash2(px, py, seed) - 0.5) * 0.1, y);
       }
+  }
+  if (p.v === 'frame') {
+    // A pedlar's carrying-frame of bent ash leaning on it: two uprights, rungs, a shelf at the foot, and the straps.
+    for (const dx of [8, 15]) line(sc, x + dx, y - 1, x + dx - 5, y - 25, R.wood, 0.62, y + 1, 1.6);
+    for (const t of [0.35, 0.65, 0.92]) line(sc, x + 8 - 5 * t, y - 1 - 24 * t, x + 15 - 5 * t, y - 1 - 24 * t, R.wood, 0.5, y + 1, 1.2);
+    line(sc, x + 7, y - 3, x + 18, y - 3, R.wood, 0.4, y + 1, 1.8);
+    for (const dx of [10, 13]) line(sc, x + dx, y - 6, x + dx - 3, y - 20, R.leather, 0.3, y + 1, 1);
   }
   if (p.v === 'pole') {
     line(sc, x + 1, y - 15, x + 2, y - 34, R.wood, 0.3, y, 1.5);
