@@ -235,3 +235,15 @@ Journal is clear this time — "far to the south, beyond the first wall, and it 
 Marta also gave me a second job ("Work for a Thane"): drive reavers out of Ash Camp, 25 silver. Not interested — that's a fight.
 
 Annoyance: I said ISKA in Marta's hall by accident — a tap meant for closing a menu went through onto the ISKA button. ("Not under this roof... This roof has had enough of words." Nice reaction though.) The buttons under the picture shuffle about so much that I keep tapping the wrong one.
+
+## 1 h 39 — south, and dying at Fang Nick
+
+Walked back across the valley (tapping Gorm at the farm walked me straight off the top of the screen instead of talking to him — skipped him). At the ford it was night; the word "shows only at night" so, good. Saved.
+
+Crow-Kept Stones: a dead man AND a robber together. Couldn't run past — they caught me. Fought: guard, turn, hit... and won both. Level 4, 15 silver. I felt quite tough.
+
+Runa remembered: "She swallowed it? All of it? Then she'll do. She'll be loud for a month." and "And Marta stopped. I'd not have bet on that. No. For a child, I would." Lovely. "The country round about" first gave nothing, then on the next tap gave REAL directions: the table is "one ridge east and three ridges south", but there's a wall of rock, and "the gap through it is two ridges west and one ridge south... Something always lives in a gap." Directions in ridges = screens, I guess. I could count those. Sold the pelt, bought a draught. "You again, and with all your fingers. Well done." Ha.
+
+West: The Wishing Stones (fresh pine sprig on a cairn — someone still comes; didn't stop). West: The Sleeper's Hollow — two wolves and a dead man. South, running: "Fang Nick" — the gap. Both wolves came with me. Long fight. A "Drink a draught" button popped up by itself when I was low — very handy, though my first tap on it didn't take. Killed one wolf ("You take the pelt"), "Riposte" (no idea), and then: "The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be." — I died. Great line for a death, at least. (shots/died-at-fang-nick.png) I never saw the dead man come in; I thought I was fighting wolves.
+
+"Your saga ends here. For now." Restore → "Last room: Fang Nick". Back at the entrance to the gap, full health, with BOTH wolves and the dead man there again. The clock says I'm near two hours. Here's where I check in with myself honestly: same fight again, on a phone, at 1 h 53. I'll give it one go.
