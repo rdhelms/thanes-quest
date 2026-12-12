@@ -653,3 +653,66 @@ How I'm feeling: the last forty minutes by my clock have been almost all combat.
 fine - guard on the "!", riposte - but it's the same fight each time and the screens between are
 interchangeable. I'm going on because I want to see the Gate, not because the walk is fun. If the
 Gate isn't something, I'm done.
+
+### 15:25 (clock 4:29) - the north
+Two more bear-and-wolf screens (the Black Brake, the Eagle Shelf, the Broken Crags - three in a row,
+same trio). One bear just stood there while I swung at nothing for a minute: I was facing the wrong
+way. The facing of the little figure isn't obvious when you've backed up.
+
+The Gate: "the guards of some kingdom that nobody has a name for any more. They are frost to the
+bone, and still at their posts, like men nobody ever came to relieve." `say sol`: "They cannot bear
+it. They turn their faces from it and go back into the dark of their towers, and the road between is
+open." After the walk, that's a small payoff - two sentences for the thing the whole second act was
+about. I was a little let down in the moment. Then:
+
+The Old Road: a rune stone - ORUN, "It shows what is hidden." ("thinking about Fenn, and sixty years,
+and this on the other side of a gate he could not pass" - tells me what to think, but I was thinking
+it.) Then "You know when you have come into it, because the wind stops. It does not die down. It
+stops, the way the snow stopped at the watchtower." A wall of hanging snow; VETH opens a path, the
+flakes "go aside like a crowd, and stay where they are pushed." "A raven hangs above you with its
+wings half open, at the top of a beat it began before anybody's grandmother was born." Footprints,
+fresh-looking: "the small ones stop, and the large ones go on deeper, as if she was carrying
+something." I knew then. I said "oh no" out loud.
+
+She is kneeling in a hollow, eyes white, hands flat on the drift "the way you would put your hands on
+somebody's back to feel them breathing... She is saying ISKA, ISKA, ISKA, without a breath between,
+because the dead do not get tired, and do not have to wait. On one of her hands is a brass ring.
+You look at your own hand."
+
+That's the wow. Everything I'd shrugged at turned over at once: the cup nobody drinks, the bench
+"Not there", the clean-swept place in the barrow nobody knows who for, the ring kept "for when there
+is" a Thane. She was the last Thane. She walked north with her boy and has been holding him for three
+hundred years, and the winters get colder every year because of it. Fenn's sum - "Bigger than a
+child. Further off than a room. Longer than anybody could keep it up who has to stop for breath." I
+didn't see it coming, and looking back it was in plain sight from the first hour. Surprising and
+inevitable. Kept: shots/the-kneeling-thane.png.
+
+ORUN: "Under her hands a small boy lies curled on his side, facing her, with his mouth a little open.
+In front of his lips, hanging in the air, is his breath... It has been halfway out of him for three
+hundred winters." Tova again, three hundred years long.
+
+The puzzle: I guessed the shape from Marta (stop, with a fire to breathe by), and Marta's coal ("One,
+and what you can carry in your arms") was the fire. `give coal to her` first: "She does not see
+it... Nothing wakes here while that word is being said." Fair: she has to stop. `kneel beside her`:
+"You are near enough, now, to say it with her." `say iska`: I put my word in beside hers, feel the
+warmth drawn off "on a thread" (the watchtower phrase, paid off), "For the space of one word there
+are two people holding him. Her lips stop." Then a real clock: "Your word is going." `talk to woman`:
+"Whatever she had to say, she has been saying it for three hundred winters, and she has stopped."
+`take the boy`: "He is not yours to carry. She is looking at you. Her hands are empty, and yours have
+a box in them." That nudge was exactly enough. `give coal to her`: "The word ends. All the snow in the
+sky comes down at once... three hundred years of it... the raven drops out of the air, and catches
+itself, and flaps away north, complaining. The boy's breath finishes going out of him. In her hands
+the coal wakes... the smell of a hall with a fire at one end and a door at the other." She gathers
+him up, "bends her head over the open box the way a woman bends over a hearth on a cold morning to
+blow it awake. She breathes on it. Then there is a hollow in the snow in front of you, and the print
+of two knees, and you."
+"You did not say the sun's name. It comes up anyway."
+
+I had to stop and walk around the room. That is the best ending to a puzzle I've played in a long
+time, and it was fair: every piece was given me hours ago - the coal, Marta stopping, the word that
+costs heat, the ring. The solution is an act of trust and a gift, not a key. The raven "complaining"
+is the perfect little release valve.
+Small things: "It comes up anyway" - the screen is still night-blue with the moon icon. And the box
+going means I've given up my way home: "it is a very long way back on foot. You start walking."
+That's right for the story and I'm dreading it as a player, with every screen between here and
+Hollowmere full of bears.
