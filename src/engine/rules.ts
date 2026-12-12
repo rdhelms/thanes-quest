@@ -39,6 +39,19 @@ export function test(sim: Sim, c: Cond): boolean {
 export const all = (sim: Sim, conds?: Cond[]): boolean => !conds || conds.every((c) => test(sim, c));
 
 export function run(sim: Sim, effects: Effect[]): void {
+  // "Task complete" comes after the telling of whatever completed it, never a box before.
+  if (sim.questNews) return carry(sim, effects);
+  sim.questNews = [];
+  try {
+    carry(sim, effects);
+  } finally {
+    const news = sim.questNews;
+    sim.questNews = null;
+    for (const line of news) sim.say(line);
+  }
+}
+
+function carry(sim: Sim, effects: Effect[]): void {
   const s = sim.state;
   const p = s.player;
   for (const e of effects) {

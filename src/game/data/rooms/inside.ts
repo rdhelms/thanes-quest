@@ -124,9 +124,10 @@ export const hall: RoomDef = {
         { if: [{ flag: 'hall.feast' }], look: 'Somebody has found a cask and somebody else has found the horns, and the long table is doing what it was built for. At the end nearest the door stands the one cup, with a clear space on the bench in front of it, even tonight.' },
       ],
     },
-    // The cup that nobody drinks, at the end of the table nearest the door.
+    // The cup that nobody drinks, at the end of the table nearest the door. Sitting down and
+    // drinking are answered from anywhere in the hall, so both are offered from the doorway.
     {
-      id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 34, try: ['drink from the cup'],
+      id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 70, try: ['drink from the cup'],
       look: 'A plain horn cup at the end of the long table nearest the door, with its ale frozen solid in it. Nobody sits on the bench in front of it.',
       lookWhen: [
         { if: [{ flag: 'home.cup' }], look: 'A plain horn cup at the end of the table, by the door, filled. It is yours. It seems to have been yours for some time before you got here.' },
@@ -135,7 +136,7 @@ export const hall: RoomDef = {
       ],
     },
     {
-      id: 'seat', nouns: ['bench'], x: 80, y: 156, reach: 34, try: ['sit down'],
+      id: 'seat', nouns: ['bench'], x: 80, y: 156, reach: 96, try: ['sit down'],
       look: 'The end of the bench nearest the door: the first place anybody would sit, coming in. Nobody does. The wood is worn everywhere else.',
       lookWhen: [{ if: [{ flag: 'home.cup' }], look: 'The end of the bench nearest the door, where somebody coming in out of the cold would sit down first. It is your place.' }],
     },

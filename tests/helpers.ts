@@ -1,6 +1,7 @@
 import { PH, PW } from '../src/engine/scene';
 import { roomOf } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
+import { Shell } from '../src/engine/shell';
 import { Sim } from '../src/engine/sim';
 import type { ActorState, Intent, SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
@@ -14,6 +15,15 @@ export function game(room?: string, x = 160, y = 140): Sim {
   if (room) sim.enterRoom(room, x, y);
   sim.drain();
   return sim;
+}
+
+/** What the buttons under the picture would offer, standing where the player stands: the lines they send. */
+export function offered(sim: Sim): string[] {
+  const mem = new Map<string, string>();
+  const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
+  shell.sim = sim;
+  shell.modals = [];
+  return shell.suggest().map((o) => o.line);
 }
 
 /** Send one typed line and return what was said back. */

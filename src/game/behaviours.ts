@@ -77,7 +77,7 @@ export const behaviours: Record<string, Behaviour> = {
   thawComes: (sim) => {
     const f = sim.state.flags;
     if (!f['winter.broken'] || f['thaw.home']) return;
-    if (!f['coal.given'] && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2) return;
+    if (!f['coal.given'] && !f['home.walked'] && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2) return;
     f['thaw.home'] = true;
     f['hall.thaw'] = true;
     // It arrives as the player does: the place is come into again, as the thaw has it, so that

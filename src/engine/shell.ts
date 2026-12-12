@@ -555,10 +555,22 @@ export class Shell {
   keyDown(key: string): boolean {
     const m = this.modal;
     if (m) {
+      const open = this.modals.length;
+      // Typing goes on to the typing line whatever is open over the picture, short of a choice that
+      // must be made (a level, or what to do after dying). A space only types once something has been.
+      const typed = key.length === 1 && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
+      if (typed) this.input += key;
+      else if (key === 'Backspace' && (m.k !== 'list' || m.cancel)) this.input = this.input.slice(0, -1);
       if (m.k === 'list') {
         if (key === 'ArrowUp') m.sel = (m.sel + m.items.length - 1) % m.items.length;
         else if (key === 'ArrowDown') m.sel = (m.sel + 1) % m.items.length;
-        else if (key === 'Enter') {
+        else if (key === 'Enter' && this.input && m.cancel) {
+          // A line typed over a menu is sent, and the menu put away: never a row picked by its Enter.
+          this.modals.shift();
+          m.onCancel?.();
+          this.after = [];
+          this.submit(this.input);
+        } else if (key === 'Enter') {
           this.modals.shift();
           m.pick(m.sel);
         } else if (key === 'Escape' && m.cancel) {
@@ -570,7 +582,12 @@ export class Shell {
         const [x0, y0, x1, y1] = this.mapBounds();
         m.dx = Math.max(x0, Math.min(x1, m.dx + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0)));
         m.dy = Math.max(y0, Math.min(y1, m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0)));
-      } else if (key === 'Enter' || key === 'Escape' || key === ' ' || (m.k === 'msg' && m.any)) this.modals.shift();
+      } else if (key === 'Enter' || key === 'Escape' || (key === ' ' && !typed) || (m.k === 'msg' && m.any)) {
+        this.modals.shift();
+        // A line typed while the box was up is sent, and carried out once any boxes still to come are read.
+        if (key === 'Enter' && this.input) this.submit(this.input);
+      }
+      if (this.modals.length < open) this.closed = this.uiTick;
       // The last box closed: back to the menu or the bag it was opened from, if it was, and nothing is still to come.
       if (!this.modal) this.resume();
       return true;
@@ -598,7 +615,11 @@ export class Shell {
     else if (key === ' ' && !this.input) this.queue.push({ t: 'attack' });
     else if (key === 'Tab') this.bag();
     else if (key === 'Escape') this.menu();
-    else if (key === 'Enter') this.submit(this.input || this.last);
+    // An empty Enter repeats the last line; but not straight after a box was closed, when it is
+    // only one press more than there were boxes, and would give the coal away a second time.
+    else if (key === 'Enter') {
+      if (this.input || this.uiTick - this.closed > 20) this.submit(this.input || this.last);
+    }
     else if (key === 'Backspace') this.input = this.input.slice(0, -1);
     // A digit on an empty line is the offer of that number (1 to 9, then 0 for the tenth), and
     // never the start of a line: a number pressed a moment late would otherwise sit on the line
@@ -610,6 +631,16 @@ export class Shell {
     else if (key.length === 1 && this.input.length < MAX_INPUT) this.input += key;
     else return false;
     return true;
+  }
+
+  /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
+  press(): void {
+    const m = this.modal;
+    if (!m) return;
+    this.modals.shift();
+    if (m.k === 'list') m.pick(m.sel);
+    this.closed = this.uiTick;
+    if (!this.modal) this.resume();
   }
 
   keyUp(key: string): void {
@@ -708,6 +739,8 @@ export class Shell {
   }
 
   private fightUntil = 0;
+  /** When a box or a menu was last put away (uiTick). */
+  private closed = -100;
   /** News kept back until the fight is over. */
   private waiting: string[] = [];
 

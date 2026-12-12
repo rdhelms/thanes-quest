@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questKey } from '../src/engine/rules';
 import { content } from '../src/game/content';
-import { Bot, awardsOnOffer, game, pointsOnOffer } from './helpers';
+import { Bot, awardsOnOffer, game, offered, pointsOnOffer } from './helpers';
 
 /**
  * Plays the whole game from a new start, earning every point on offer, using nothing but the intents a
@@ -511,39 +511,28 @@ describe('a Thane', () => {
     expect(sim.state.flags['winter.broken']).toBe(true);
     expect(sim.state.flags[questKey('north')]).toBe(7);
 
-    // It is a very long way back on foot. The thaw goes south faster.
-    bot.exit('s');
-    bot.exit('s');
-    expect(bot.log.join(' ')).toContain('a thin, astonishing rain');
-    bot.exit('s');
-    bot.exit('s');
-    expect(sim.state.room).toBe('northgate');
-    expect(bot.say('look')).toContain('like men at the end of a long watch');
-    bot.travel('hangtree');
-    expect(bot.say('look')).toContain('as if into a bed');
-    bot.waitFor('word:orun');
-    expect(bot.say('orun')).toContain('a lid');
-    bot.walkTo(204, 140, 12);
-    expect(bot.say('open chest')).toContain('Seventy silver');
-    expect(has('torc')).toBe(true);
-    // The barrow, where a place was kept swept.
-    bot.travel('barrow');
-    bot.waitFor('word:orun');
-    expect(bot.say('look')).toContain('The whole village has been up here');
-    expect(bot.say('orun')).toContain('not empty any more');
-
-    // Hollowmere, and the end of the bench nearest the door.
-    bot.travel('village');
+    // It is a very long way back on foot, and it is told, not walked: the thaw goes south faster.
+    expect(offered(sim)).not.toContain('kneel beside her');
+    bot.walkTo(160, 161, 2);
+    expect(sim.state.room).toBe('village');
+    expect(bot.log.join(' ')).toContain('Fourteen days, on foot');
     expect(bot.say('look')).toContain('the smell of a feast');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(0);
+
+    // Hollowmere, and the end of the bench nearest the door: offered from the doorway, to anyone who never types.
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
-    bot.walkTo(80, 162, 14);
+    expect(offered(sim)).toContain('sit down');
     expect(bot.say('sit down')).toContain('It came back without you');
     expect(has('ember')).toBe(true);
+    expect(offered(sim)).toContain('drink from the cup');
+    bot.walkTo(80, 162, 14);
     const silver = sim.p.gold;
-    expect(bot.say('drink the cup')).toContain('Where the Wind Stops');
+    const done = bot.say('drink from the cup');
+    expect(done).toContain('Where the Wind Stops');
+    // The task is said to be done after the telling, not a box before it.
+    expect(done.indexOf('Halla fills it again')).toBeLessThan(done.indexOf('Where the Wind Stops'));
     expect(sim.state.flags['home.cup']).toBe(true);
     expect(sim.p.gold).toBe(silver);
     bot.meet('marta');
@@ -552,6 +541,22 @@ describe('a Thane', () => {
     expect(bot.say('look')).toContain('a drip at every eave');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(4);
     expect(bot.say('deeds')).toBe('');
+
+    // The barrow, where a place was kept swept.
+    bot.travel('barrow');
+    bot.waitFor('word:orun');
+    expect(bot.say('look')).toContain('The whole village has been up here');
+    expect(bot.say('orun')).toContain('not empty any more');
+    // Back north, after: the gate, the tree, and what the thaw has uncovered.
+    bot.travel('northgate');
+    expect(bot.say('look')).toContain('like men at the end of a long watch');
+    bot.travel('hangtree');
+    expect(bot.say('look')).toContain('as if into a bed');
+    bot.waitFor('word:orun');
+    expect(bot.say('orun')).toContain('a lid');
+    bot.walkTo(204, 140, 12);
+    expect(bot.say('open chest')).toContain('Seventy silver');
+    expect(has('torc')).toBe(true);
 
     // Loose ends, for every last point: Fenn hears where his stone was, and sells his last books; the cache by the watchtower.
     bot.travel('tarn');

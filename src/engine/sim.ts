@@ -361,10 +361,14 @@ export class Sim {
     this.state.flags[key] = stage;
     const q = this.content.quests[id];
     if (!q) return;
-    if (now === 0) this.say(this.text('questStart', q.name));
-    else if (stage >= q.done) this.say(this.text('questDone', q.name));
+    const news = now === 0 ? this.text('questStart', q.name) : stage >= q.done ? this.text('questDone', q.name) : '';
+    if (news && this.questNews) this.questNews.push(news);
+    else if (news) this.say(news);
     this.sound('quest');
   }
+
+  /** While a rule is being carried out, news of tasks begun and ended waits until what happened has been told. */
+  questNews: string[] | null = null;
 
   teach(id: string): void {
     const list = id.startsWith('word:') ? this.p.words : this.p.spells;
