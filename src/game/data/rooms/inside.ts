@@ -256,7 +256,7 @@ export const hall: RoomDef = {
         { win: 'You pick up the cup that nobody drinks, and you drink it, all of it.\n\nThen Halla fills it again.' },
       ],
     },
-    { on: DRINK, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }], do: [{ cmd: 'sit bench' }] },
+    { on: DRINK, if: [{ flag: 'hall.thaw' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }], do: [{ cmd: 'sit bench' }] },
     { on: DRINK, if: [{ flag: 'home.cup' }], do: [{ heal: 6 }, { say: 'You drink. It is the best Halla has. By the time you have set the cup down, somebody has filled it.' }] },
     { on: DRINK, if: [LIT], do: [{ say: '"Not that one," says Marta, without turning round. "That one is for whoever it\'s for."' }] },
     { on: DRINK, do: [{ say: 'The ale is frozen solid in it. "And it\'s not for you," says Marta, without turning round. "It\'s not for anybody, so far as I was ever able to learn. Leave it be."' }] },

@@ -273,6 +273,15 @@ export const hanging: RoomDef = {
     stillSky('You cannot see it. There is only the snow, hanging, as far up as you can look.', 'There is a sky again. It is grey, and it is moving.'),
   ],
   rules: [
+    // The walk home, the first time anybody leaves the hollow after the winter has broken: told, not walked.
+    {
+      enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
+      do: [
+        { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' },
+        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
+        { goto: 'village', x: 160, y: 120, dir: 'down' },
+      ],
+    },
     { enter: true, if: [{ not: { flag: 'seen.hanging' } }], do: [{ set: 'seen.hanging' }, { score: 3, id: 'seen.hanging' }] },
     {
       enter: true, if: [HELD, { not: { flag: 'still.deep' } }],
@@ -434,16 +443,8 @@ export const hollow: RoomDef = {
     { on: ['listen', 'listen *'], if: [HELD], do: [{ say: 'Nothing. It is the first silence there has been here in three hundred winters, and you are the only thing holding it up.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up. It is not that kind of holding.' }] },
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
-    // The walk home, once the winter has broken: told, not walked. Whoever comes back up here later has already made it.
+    // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
     { enter: true, if: [BROKEN], do: [{ set: 'hollow.left' }, { hide: 'drift' }, { show: 'fall' }] },
-    {
-      zone: 'away', if: [BROKEN, { not: { flag: 'hollow.left' } }],
-      do: [
-        { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' },
-        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
-        { goto: 'village', x: 160, y: 120, dir: 'down' },
-      ],
-    },
     // Nobody walks away from a sky they are holding up.
     { zone: 'away', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 184, y: 130, dir: 'left' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
     ...noFire(['hollow'])!.slice(0, 2),

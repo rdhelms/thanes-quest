@@ -1776,6 +1776,8 @@ describe('where the wind stops', () => {
   it('is still country only while the word lasts: afterward there is weather, and a fire lights', () => {
     const sim = north('windend', 160, 150, 7);
     sim.state.flags['winter.broken'] = true;
+    // Back up here after the walk home, which is told the first time the hollow is left.
+    sim.state.flags['hollow.left'] = true;
     sim.give('flint');
     sim.enterRoom('windend', 160, 150);
     expect(notes(sim)).toContain('a thin, astonishing rain');
@@ -1785,6 +1787,27 @@ describe('where the wind stops', () => {
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
     expect(type(sim, 'look at the raven')[0]).toContain('Gone');
+  });
+});
+
+describe('the walk home', () => {
+  it('is told, not walked, the first time the hollow is left after the sun is named; and the thaw is home first', () => {
+    const sim = thane('hollow', 160, 164);
+    sim.state.flags['quest:north'] = 6;
+    for (const w of ['iska', 'sol']) sim.teach(`word:${w}`);
+    sim.enterRoom('hollow', 160, 164);
+    type(sim, 'sol');
+    sim.p.cd = {};
+    expect(type(sim, 'sol').join(' ')).toContain('She cannot bear it');
+    // Standing at the foot of the picture already, the player walks straight off it.
+    walk(sim, 0, 1, 40);
+    expect(sim.state.room).toBe('village');
+    expect(sim.state.flags['hall.thaw']).toBe(true);
+    // Walking back up later, the hollow is only a hollow: nothing is told twice.
+    sim.enterRoom('hollow', 160, 150);
+    sim.drain();
+    walk(sim, 0, 1, 40);
+    expect(sim.state.room).toBe('hanging');
   });
 });
 

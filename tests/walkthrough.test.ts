@@ -513,7 +513,7 @@ describe('a Thane', () => {
 
     // It is a very long way back on foot, and it is told, not walked: the thaw goes south faster.
     expect(offered(sim)).not.toContain('kneel beside her');
-    bot.walkTo(160, 161, 2);
+    bot.exit('s');
     expect(sim.state.room).toBe('village');
     expect(bot.log.join(' ')).toContain('Fourteen days, on foot');
     expect(bot.say('look')).toContain('the smell of a feast');

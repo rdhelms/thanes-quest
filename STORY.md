@@ -206,7 +206,8 @@ into her hands. The word ends, the snow comes down, the boy's breath finishes, a
 coal wakes. She gathers him up, breathes on it, and is gone. The sun comes up anyway. The Thane is
 left with a brass ring and a very long walk.
 
-The thaw goes south faster than anybody can walk. The dead have stopped walking: the guards sit in a
+The walk home takes fourteen days, for anybody who walks it. The thaw goes south faster than
+anybody can walk. The dead have stopped walking: the guards sit in a
 row inside their towers like men at the end of a long watch, the dead under the Hanging Tree sink
 into the soft snow as into a bed, and those on the roads have sat down where they were, facing
 north. At the barrow the stone has been moved and set back, and the snow is trodden by the whole
