@@ -706,6 +706,12 @@ export class Shell {
     const p = sim.p;
     const c = this.content;
     const out: { label: string; line: string }[] = [];
+    // In a fight, a draught is the first thing offered once there is a wound for it to mend, and
+    // it stays first, so that a thumb can find it without looking.
+    const draughts = p.inv.potion ?? 0;
+    const fight = draughts > 0 && p.hp < p.maxHp && this.pressed();
+    const drink = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
+    if (fight) out.push(drink);
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
     const who = sim.rs.actors
       .filter((a) => a.kind === 'npc' && c.chars[a.ref] && dist(a.x, a.y) <= 48)
@@ -724,7 +730,7 @@ export class Shell {
     for (const w of Object.values(c.words)) if (p.words.includes(w.id) && !(p.cd[w.id] > 0)) out.push({ label: w.verb.toUpperCase(), line: w.verb });
     out.push({ label: 'Look around', line: 'look' });
     if (sim.room.scene.kind === 'outdoor') out.push({ label: 'Map', line: 'map' });
-    if (p.inv.potion && p.hp < p.maxHp * 0.6) out.push({ label: 'Drink a draught', line: 'drink potion' });
+    if (!fight && draughts > 0 && p.hp < p.maxHp * 0.6) out.push(drink);
     if (p.inv.torch && sim.isDark()) out.push({ label: 'Light the torch', line: 'light torch' });
     const spare = p.other && p.inv[p.other] ? c.items[p.other] : null;
     if (spare) out.push({ label: `Ready the ${spare.name}`, line: 'swap' });
