@@ -189,3 +189,13 @@ The writing is honestly the best thing about it. The getting-around is the worst
 Right now — yes, I'd keep it, probably. Not for the game part; for that ending. Twenty minutes ago I'd have said no and been close to switching to my TV show: I'd been wandering 25 minutes looking for a tower that turned out to be one screen south of where I started, I was getting chewed by wolves with no weapon, and the help screen was all keyboard keys. If I hadn't looked it up I think I'd have quit around 40 minutes. What saved it is that every person in it says something I want to remember, and the story paid off properly. I'd want the $5 to buy me less getting lost.
 
 Taking a break. It's a good stopping place and the TV's calling.
+
+## Stopped — 1 h 05 min by the clock
+
+What I was doing: standing in the hall after the fire took, Marta with her hand on the furs "feeling them go up and down." Saved in slot 1 and put the phone down.
+
+Why: it's a natural ending. The story I was following is finished, and it finished well. The journal now only has "Wolf Winter" (kill three wolves for Toke), which is exactly the part of the game I like least. Nothing new pulled me on: Marta just says "Let them shout." There's no "and now..." hook — no new task, nobody asking me for anything. I watched my episode.
+
+Would I open it again tomorrow without anybody reminding me? **Probably yes, once** — but it's closer than it sounds. For: that ending was the best thing I've played on my phone in ages, and there are loose threads I'm curious about — "the dead walk further in the dark", the fingerpost to Eldmark "NOT ANY MORE", the one pair of boots up to the barrow, the cup that's always filled for nobody knows who, the bench by the door where I mustn't sit. And I'm "Thane" now; I'd want to know what that means. Against: the game didn't hand me a next thing, and the only listed job is fighting wolves. If tomorrow's first ten minutes are wandering fields getting bitten, I'm out. I'd text my friend "ok the bit with the little girl, wow" before I'd reopen it, to be honest.
+
+Coming back the next evening: reloading the page and continuing from the title menu.
