@@ -559,6 +559,8 @@ export interface FrontierDef {
     scarpGate?: string;
     /** The wall, looked at; and climbed. */
     scarpLook?: string;
+    /** The same, looked at where the way through it is. */
+    scarpLookPass?: string;
     scarpClimb?: string;
     /** Said the first time something follows the player out of one picture into the next. */
     followed?: string;
