@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { inventoryPage, itemActions, weighed } from '../src/engine/commands';
 import { Renderer } from '../src/engine/render';
-import { Shell, type Modal } from '../src/engine/shell';
+import { type Offer, Shell, type Modal } from '../src/engine/shell';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 
@@ -424,7 +424,7 @@ describe('playing without typing', () => {
     return shell;
   }
 
-  it('offers a draught first in a fight, once there is a wound for it', () => {
+  it('offers a draught first in a fight, once there is a wound for it, at a number that does not change', () => {
     const shell = playing('pinewood', 200, 132);
     const sim = shell.sim;
     sim.give('potion');
@@ -433,32 +433,72 @@ describe('playing without typing', () => {
     sim.rs.actors = [foe];
     foe.x = sim.p.x + 40;
     foe.y = sim.p.y;
-    expect(shell.suggest().map((o) => o.line)).not.toContain('drink potion');
+    const drink = (): Offer => shell.suggest().find((o) => o.line === 'drink potion')!;
+    // Carried, it is always offered, with the count on it.
+    expect(drink()).toMatchObject({ label: 'Drink a draught (2)' });
+    const key = drink().key;
+    expect(shell.suggest()[0].line).not.toBe('drink potion');
     sim.p.hp = sim.p.maxHp - 5;
-    expect(shell.suggest()[0]).toEqual({ label: 'Drink a draught (2)', line: 'drink potion' });
-    // Out of the fight it waits for a worse wound.
+    expect(shell.suggest()[0]).toEqual({ label: 'Drink a draught (2)', line: 'drink potion', key });
+    // Out of the fight it goes back among the rest, still at the same number.
     sim.rs.actors = [];
-    expect(shell.suggest().map((o) => o.line)).not.toContain('drink potion');
+    expect(shell.suggest()[0].line).not.toBe('drink potion');
+    expect(drink().key).toBe(key);
   });
 
-  it('runs the offer of that number from a digit key, on an empty line with nothing open', () => {
+  it('keeps a draught pressed by mistake at full health', () => {
+    const shell = playing('village', 160, 150);
+    shell.sim.give('potion');
+    shell.submit('drink potion');
+    settle(shell);
+    expect(shell.sim.p.inv.potion).toBe(1);
+    shell.sim.p.hp -= 10;
+    shell.submit('drink potion');
+    settle(shell);
+    expect(shell.sim.p.inv.potion ?? 0).toBe(0);
+  });
+
+  it('runs the offer showing a digit from that key, on an empty line with nothing open', () => {
     const offers = learned().suggest();
     expect(offers.length).toBeGreaterThanOrEqual(10);
-    // 1 to 9 are the first nine, and 0 is the tenth.
-    for (const [key, i] of [['1', 0], ['4', 3], ['9', 8], ['0', 9]] as const) {
+    const keys = offers.map((o) => o.key).filter(Boolean);
+    expect(new Set(keys).size).toBe(10);
+    for (const key of ['1', '4', '9', '0']) {
       const s = learned();
       s.keyDown(key);
       expect(s.input, key).toBe('');
-      expect(lastLine(s), key).toBe(offers[i].line);
+      expect(lastLine(s), key).toBe(offers.find((o) => o.key === key)!.line);
     }
     // And it does what typing the line does.
     const [a, b] = [learned(), learned()];
-    const look = offers.findIndex((o) => o.line === 'look');
-    a.keyDown(String((look + 1) % 10));
-    b.submit('look');
+    const word = offers.find((o) => o.line === 'veth')!;
+    a.keyDown(word.key!);
+    b.submit('veth');
     const said = settle(a);
     expect(said).toEqual(settle(b));
     expect(said.length).toBeGreaterThan(0);
+  });
+
+  it('keeps the numbers of what is known and carried while what is about comes and goes', () => {
+    const shell = learned(false);
+    const sim = shell.sim;
+    sim.give('potion');
+    const keys = (): Record<string, string | undefined> => Object.fromEntries(shell.suggest().map((o) => [o.line, o.key]));
+    const alone = keys();
+    // Beside somebody, with something lying in reach, and dark coming on: more is offered...
+    const who = sim.rs.actors.find((a) => a.kind === 'npc' && content.chars[a.ref])!;
+    sim.p.x = who.x - 16;
+    sim.p.y = who.y;
+    sim.putDown('cheese', 1, sim.p.x - 10, sim.p.y);
+    const busy = keys();
+    expect('take cheese' in busy).toBe(true);
+    // ...but the words, the spells and the draught keep their keys.
+    for (const line of [...Object.values(content.words).map((w) => w.verb), 'cast flame', 'drink potion']) expect(busy[line], line).toBe(alone[line]);
+    // A word just spoken stays where it was, with the wait on it.
+    const veth = shell.suggest().findIndex((o) => o.line === 'veth');
+    expect(shell.suggest()[veth].wait).toBeUndefined();
+    sim.p.cd['word:veth'] = 40;
+    expect(shell.suggest()[veth]).toMatchObject({ line: 'veth', key: alone.veth, wait: 2 });
   });
 
   it('leaves digits to be typed further along a line, and never starts a line with one', () => {
@@ -507,18 +547,19 @@ describe('playing without typing', () => {
     sim.putDown('cheese', 1, sim.p.x - 10, sim.p.y);
     sim.give('potion');
     sim.p.hp = 5;
-    const lines = shell.suggest().map((s) => s.line);
+    const offers = shell.suggest();
+    const lines = offers.map((s) => s.line);
     const at = (line: string): number => lines.indexOf(line);
     const words = Object.values(content.words).map((w) => w.verb);
     const spells = Object.keys(content.spells).map((id) => `cast ${id}`);
     expect(lines[0]).toBe(`talk to ${content.chars[who.ref].nouns[0]}`);
     expect(at('take cheese')).toBeGreaterThan(0);
-    for (const w of words) expect(at(w), w).toBeGreaterThan(at('take cheese'));
-    for (const w of words) expect(at(w), w).toBeLessThan(at('look'));
-    for (const rest of ['map', 'drink potion', ...spells]) expect(at(rest), rest).toBeGreaterThan(at('look'));
-    // A word that cannot be spoken again yet is not offered.
-    sim.p.cd[Object.values(content.words)[0].id] = 40;
-    expect(shell.suggest().map((s) => s.line)).not.toContain(words[0]);
+    expect(at('look')).toBeGreaterThan(at('take cheese'));
+    for (const w of [...words, ...spells, 'drink potion']) expect(at(w), w).toBeGreaterThan(at('look'));
+    for (const s of spells) expect(at(s), s).toBeGreaterThan(Math.max(...words.map(at)));
+    // The words and spells hold the first numbers; what is here is numbered after them.
+    expect(offers[at(words[0])].key).toBe('1');
+    expect(offers[0].key).toBeUndefined();
   });
 
   it('never offers more than will fit, and it is spells that go unshown, not runewords', () => {
@@ -537,7 +578,7 @@ describe('playing without typing', () => {
     for (const w of Object.values(content.words)) expect(lines).toContain(w.verb);
     expect(lines).toContain('look');
     expect(new Set(lines).size).toBe(lines.length);
-    for (const o of offers) expect(Object.keys(o).sort()).toEqual(['label', 'line']);
+    for (const o of offers) expect(['label', 'line', 'key', 'wait']).toEqual(expect.arrayContaining(Object.keys(o)));
   });
 
   it('walks over and talks to somebody who is clicked on, as typing it would', () => {

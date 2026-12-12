@@ -57,7 +57,7 @@ const items: Record<string, ItemDef> = {
     id: 'ember', weight: 0, keep: 'You would sooner leave your own hand behind. It is the way home.', name: 'hearth-ember', nouns: ['ember'], kind: 'misc',
     look: "A little box of horn. Inside, on a bed of ash, one coal from the Elder's hearth. A coal knows its own hearth: breathe on it and it brings you back to that one. It takes one, and what one can carry. The box is warm in your hand. As far as you know, nothing has ever been made to bring you back anywhere.",
     use: [{ run: 'emberHome' }],
-    offer: { label: 'Breathe on the coal', say: 'use ember', if: [{ quiet: true }, { afield: true }] },
+    offer: { label: 'Breathe on the coal', say: 'use ember', if: [{ quiet: true }, { afield: true }, { due: 'ember.ready' }] },
   },
   glove: { id: 'glove', weight: 0, keep: 'It was made for somebody, and you are only carrying it to him.', name: 'grey glove', nouns: ['glove'], kind: 'misc', look: "A man's glove of good grey wool, the left. Somebody knitted it with care a long time ago, and it has never been worn.", don: [{ say: 'It was knitted for one hand in particular, forty years ago, and yours is not the hand. You fold it away again.' }] },
   spear: { id: 'spear', weight: 10, name: 'boar-spear', nouns: ['spear'], kind: 'weapon', power: 12, look: "Ivar's boar-spear: an ash shaft as thick as your wrist, and a blade like a willow leaf. It has stopped things a good deal bigger than you." },

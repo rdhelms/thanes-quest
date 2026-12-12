@@ -561,6 +561,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // Reading a stone, or drinking from a well, is the room's to answer, or the game's.
       else if (target.k !== 'item') return false;
       else if (!target.def.use || !USE_VERBS[verb].includes(target.def.kind)) sim.say(sim.text('cantUse'));
+      // A draught that only mends is not poured into somebody with nothing to mend: kept, it is a life later.
+      else if (target.def.kind === 'potion' && target.def.consumed && p.hp >= p.maxHp && target.def.use.some((e) => 'heal' in e) && target.def.use.every((e) => 'heal' in e || 'say' in e)) sim.say(sim.text('notHurt'));
       else {
         const id = target.def.id;
         run(sim, target.def.use);

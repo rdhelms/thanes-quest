@@ -43,7 +43,10 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
   the runewords and spells you know, the map. Click one, or press its number on an empty typing
-  line (1 to 9, then 0). Bag and Menu buttons sit at the end of the row.
+  line (1 to 9, then 0). The runewords, the spells and the draughts hold the first numbers, in the
+  order they were learned, and keep them wherever you are; a word not ready yet stays in its place,
+  dimmed, with the seconds left on it. What belongs to the spot comes first in the row, numbered
+  after them. Bag and Menu buttons sit at the end of the row.
 - **Ctrl** swings your weapon, or looses an arrow if a bow is in hand. **Space** does the same
   when the typing line is empty.
 - **Shift** (held) raises a guard: you cannot walk, but you can turn, and blows from the front
@@ -108,7 +111,7 @@ Fights reward timing. An enemy about to strike shows a gold `!`; raise your guar
 and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
 outlined where a tree or a wall stands in front of you. In a fight, once you are hurt, the first
-button offered is a draught. The health bar flashes when you are badly
+button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,

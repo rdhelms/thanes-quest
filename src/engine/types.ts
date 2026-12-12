@@ -96,6 +96,8 @@ export type Cond =
   | { at: string[] }
   /** True out beyond the valley (or, with false, inside it, indoors included). */
   | { afield: boolean }
+  /** True once the game's clock has reached the tick this flag holds (or it was never set). */
+  | { due: string }
   | { not: Cond }
   | { any: Cond[] };
 

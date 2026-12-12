@@ -350,7 +350,7 @@ class Play {
     ];
     if (ways.length) lines.push(`Ways out: ${ways.join('; ')}. (EXITS says more.)`);
     const offers = this.shell.suggest();
-    if (offers.length) lines.push(`The game offers: ${offers.map((o) => o.label).join(' | ')}.`);
+    if (offers.length) lines.push(`The game offers: ${offers.map((o) => `${o.key ? `[${o.key}] ` : ''}${o.label}${o.wait ? ` (${o.wait}s)` : ''}`).join(' | ')}.`);
     return lines.join('\n');
   }
 }
