@@ -283,3 +283,30 @@ But. It's really a game for people who already play games. You walk by tapping a
 5. **Scrolling my feeds.** Last, always. Even the worst wolf fight here was more worth my time than that.
 
 Thane's Quest sits in the middle because its high points are higher than anything else on the list except a good episode, but its low points (lost, fighting, dying, the Continue button losing my ending) are lower than anything else on the list too.
+
+## Public review
+
+★★★☆☆ — **Recommended, with a warning.** About 2 hours played.
+
+"The first hour of this is one of the most moving little stories I've found on my phone — a frozen village, a sick girl, a hard old woman who has to let go of something, and writing that made me laugh and well up. Every character gets a line you'll remember. It's gorgeous at night. But it's made for people who already play games: you get lost a lot, nothing tells you where to go, the map is tiny on a phone, and there's a lot of wolf-fighting with Hit and Guard buttons. Also, on my phone the Continue button on the title screen took me back to before the ending I'd just played — save by hand and use Restore. Play it for the first story. I stopped in the second, after dying to the same wolves twice."
+
+## Paying
+
+Would I pay $5 for it? **Yes — just.** I'd pay it for the first hour, the way I'd pay for a good short film. I wouldn't ask for my money back. But if I'd paid and *then* spent the 25 minutes lost looking for the watchtower without being able to look it up, I might have.
+
+Would I tell a friend? Yes, the right friend — the one who sent it to me plays games and would love it. To a friend like me I'd say: "Play the first bit, the frozen village and the little girl. It's beautiful. When it gets to the wolves, you can stop, you've had the good part."
+
+## Anything else
+
+- **The writing is the reason to play.** It's the thing that kept me in when I'd otherwise have quit, twice. Lines that stuck: "lain down, like a dog that's been told to"; "It's mostly hot"; "You, I can spare"; "You cannot remember having seen her breathe"; "'Don't,' says Marta. It is the only thing you have heard her ask for"; "at somebody she would not miss"; "the best noise anyone has made in Hollowmere since midwinter"; the pike "with the outrage of a householder"; "You can have the ring. I'll keep the broom." Nobody sounded like anybody else. The only lines that left me cold were the repeated field descriptions ("The valley floor, drifted deep...") — I stopped reading them by the third.
+- **The first job never says which way to go.** "Out past the old watchtower" and nobody, anywhere, says south — and south is back the way I came in, over a river the game had described as "too cold to cross". That cost me 25 minutes and two wolf fights and was my closest brush with quitting. The hint book's first clue said the map marks it with a gold pennant; there was no pennant for Runa when I looked.
+- **"Continue" on the title screen took me to an autosave from before the ending**, not my latest progress. I only got my ending back because I'd saved by hand. For someone like me this is the worst thing in the test.
+- **Tap-to-walk near the picture's edge leaves the screen.** I left the village by accident four times, and tapping a person near the edge (Gorm) walked me off instead of talking to him. The diagonal directions the "Look around" text gave (north-west, south-west) didn't match where the edges actually took me.
+- **The buttons above the pad vanish and reshuffle whenever anything moves.** I kept tapping the wrong thing (I said ISKA in Marta's hall by accident), and in fights "Drink a draught" and "Look around" didn't respond.
+- **How to play** is five pages of keyboard keys before the one page about touch, which is last.
+- **Things the game showed me and then said nothing about:** the glint on the tarn ice ("You are not close enough" even when standing on it); "Cast Flame" (a spark, no message, no visible effect even on the dead man); "ISKA" outside the hall (no message); "Look snowman" (nothing); the "figure facing the valley" I never saw; "Lay the log on the hearth" doing nothing for a minute while an "ISKA 7, 6..." counter ran down in the status line.
+- **Fights:** I set Fights to gentle early. Guard-on-the-gold-! is easy to understand and became satisfying. Turning round to face an enemy behind me with the pad was not obvious. I could never read the enemies' tiny health bars on a phone, so I didn't know if I was winning. Some clumsiness was the tool's timing (the gold ! tended to appear just as a guard-press ended), not the game.
+- **Who did I kill?** The men at the two towers were never named or explained; I took silver "from the body" and moved on. That sat oddly next to a story about not losing anybody.
+- **Small mismatches:** Marta called the hearth "laid, dry, and dead"; when I looked, there was nothing on it but ash. Sigga kept telling me to "go in, go in" to the inn after I'd been in and had the job. The coals were "dead before the bridge" though I'd walked east, not over the bridge.
+- **What I couldn't judge:** sound and music (there's a music setting; I heard nothing); how the buttons feel under a real thumb; and I read every word, where a real me would have skimmed even more of Fenn's speech and the field descriptions.
+- Nothing I saw was outside what the brief allows. I used the hint book once (runa, clues 1 and 2).
