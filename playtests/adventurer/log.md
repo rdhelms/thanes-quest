@@ -330,3 +330,85 @@ First hour - would I pay $20? Right now, yes. If the next hour is wolves and ban
 good as the first act, I'd start to feel I paid for a great short story with a generic RPG bolted
 on. But I would not ask for my money back after this hour. The first act is better than most of
 what I've paid twenty for.
+
+### 17:20 (clock 1:39)
+Leaving the hall triggered a night scene: Marta gives me a horn box with a coal from her hearth -
+"Breathe on that and it'll bring you back to this one, wherever you are. One, and what you can
+carry in your arms. Don't sneeze." A recall item, written as a gift. "As far as you know, nothing
+has ever been made to bring you back anywhere." That one got me.
+Then the ring: "It's an old word, Thane... There hasn't been one in Hollowmere since before this
+hall was built. The Elder keeps a ring by for when there is." The previous Elder gave her the ring
+and a broom and showed her a clean-swept place in the barrow "with nobody in it... I've swept it
+forty years." "You can have the ring. I'll keep the broom."
+This CHANGED how I saw the thane moment: it's not a reward, it's an empty office kept warm for
+somebody who never came - like the cup and the bench - and she's put me in it. I didn't see it
+coming and in hindsight it fits. Withdraw most of my "too cheap" complaint. And Fenn, later: "when
+it gets one at last, it has less history than a snowflake." Somebody said the dry thing. Good.
+Next morning: smoke from every roof, Odd talking to the forge. Tova names me "several times, none of
+them suitable." "And it is still the coldest winter anyone can remember. It is colder every day."
+Act two. Marta: "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half
+right." New task: Where the Wind Stops.
+
+Odd paid me back 25 silver "For the sword. If you bought it. If you didn't, buy it." Bought it.
+DOESN'T FIT: walking east out of the village: "You unstop the horn to look. The three coals from
+Halla's fire are black and cold, all three, as she said they would be." She said "dead before the
+bridge" - I wasn't going to the bridge, and the reason they died (the valley's curse) has just
+been lifted; every roof is smoking. Cost: a moment of "wait, so is it still happening?"
+
+DOESN'T FIT: a wolf on the Sledge Road between Gorm's farm and the tarn - inside the valley, after
+the game twice made a point that wolves sit down at the lip and "The valley is one thing nothing
+follows anybody into." (Toke also says two are in the pinewood west of the square. Same problem.)
+Cost: it undid a lovely image. Killed it easily with the sword.
+Transit rooms share a template voice: "A stretch of the valley between one place and the next",
+"Quiet country between places with names", "Nobody lives here, but everybody passes through." By
+the third, I noticed the formula. Sledge Road: "The path is wide and packed hard" - drawn narrow.
+
+The tarn. Fenn is home, kneeling. "So you're the Thane... it has less history than a snowflake...
+I taught that woman her letters. I should have taught her sums." Then: "One child. One word. One
+room. Every fire in a valley out in a night. Now. Every winter of my life has been colder than the
+one before it... Do the sum." "You do it. He watches you do it." - the game is a little pleased with
+itself there, but it's Fenn, and Fenn is pleased with himself, so it fits.
+The quest: a gate in the north, "the men on the gate have been dead longer than anybody remembers,
+and nobody has told them. Past it, the wind stops." A word the dead can't stand under the Giant's
+Table, in the south, only at night ("These things are always arranged like that."). "I was going
+to go for it. That was the spring I was going to go." Two plus two: his wife died that spring.
+Good. "I got within a bowshot, at thirty. They turned their heads, all together. I found I had
+business at home." Ha.
+Small: Fenn on the tarn: "ISKA would, if you had it." I have it; we'd just discussed it.
+`say iska`: the ice "thickens from shore to shore with a sound like a slow door closing." Took the
+amulet; "The stone in it is warm, which makes no sense at all." (Noting that - a hook?)
+Fenn: "I'd forgotten it was so small." Good. He gives Light. "The page seems brighter than the
+room" - I'm outdoors. Tiny.
+The side quest itself was one word and one click once I had ISKA. Well clued, no puzzle.
+
+TOLD: the Giant's Table: Runa said three ridges south and one east of her steading, wall of rock
+in the way, gap two ridges west and one south of her place, "Something always lives in a gap."
+Fenn: under the capstone, only after dark. Gate in the north with dead men.
+
+### 17:28 (clock 1:45)
+Another wolf on the Alder Track (the valley again). Level 3, took Stamina. Alder Track's description
+is word for word the Sledge Road's: "Nobody lives here, but everybody passes through. The path is
+wide and packed hard..." Copy-paste. A frozen pond is drawn here and not mentioned.
+
+The Barrow. Big snowy mound, a slab door with a glowing teal rune, two flanking stones.
+"The snow in front of it has been trodden by one pair of boots, going up and coming back." Marta,
+sweeping. Nice.
+DOESN'T FIT: the door "takes a whole village leaning together to move it", and `open door`: "It is
+a door for the dead, and for a village carrying one of them. It is not for one person". But Marta
+told me she goes in and sweeps a place clean, and has for forty years, and those are one pair of
+boots. How does she get in? Maybe there's an answer (VETH?), and if so it's a nice clue; for now it
+reads as a contradiction. Cost: I'll ask her.
+DOESN'T FIT: the door has a big glowing teal rune drawn on it, the brightest thing on the screen.
+`look at rune` -> "You see nothing of the kind here." `read rune` -> nothing at all. The flanking
+stones: "Their runes are worn past reading" - but the right-hand one is drawn with a crisp rune
+like the watchtower's. `look at left stone` -> 'The saga has no use for the word "left".'
+Screenshot: shots/barrow-glowing-rune.png. Cost: two or three minutes trying words on it; this is
+the "prominent thing the game has nothing to say about" that annoys me most.
+
+Journal now says: "The word VETH, which opens and pushes, is cut in the stone on the west ridge."
+Not told to me by anybody I remember - the journal just knows. Fine, a hint. Opens and pushes ->
+the barrow door, surely.
+Wolf Winter: I've killed four wolves (two on the lea, one on the Sledge Road, one on the Alder
+Track) and the journal still says "wants three wolves killed: two in the pinewood, at least one on
+the ridge" with no count. Do the wrong wolves not count? If so that's the designer's answer, not
+mine. Will ask Toke.
