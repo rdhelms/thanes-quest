@@ -251,6 +251,27 @@ describe('quiet country', () => {
     expect(share(12)).toBeGreaterThan(0.1);
   });
 
+  it('grows tougher by steps: between the first wall and the second, three at most, and nothing of the toughest kind', () => {
+    const [first, second] = f.marches!.rings;
+    // The walking frost is the toughest thing in the country's toughest places.
+    expect(Object.values(f.life).some((tiers) => tiers.length > 1 && tiers[tiers.length - 1].includes('rimewalker') && !tiers.slice(0, -1).flat().includes('rimewalker'))).toBe(true);
+    let seen = 0;
+    for (let r = first + 1; r <= second; r++)
+      for (const [x, y] of cells(r)) {
+        if (kindAt(content, x, y) === 'pass') continue;
+        const def = roomOf(content, wildId(x, y));
+        if (!def || !parseWild(def.id)) continue;
+        const by = (when: 'day' | 'night') => (def.spawns ?? []).filter((s) => (when === 'night') === (s.when === 'night') && content.enemies[s.kind]?.ai !== 'prey' && s.kind !== 'greyback');
+        expect(by('day').length, def.id).toBeLessThanOrEqual(3);
+        for (const s of [...by('day'), ...by('night')]) expect(s.kind, def.id).not.toBe('rimewalker');
+        seen++;
+      }
+    expect(seen).toBeGreaterThan(100);
+    // Beyond the second wall there is no such limit.
+    const far = cells(second + 3).map(([x, y]) => roomOf(content, wildId(x, y))).filter((d) => d && parseWild(d.id));
+    expect(far.some((d) => (d!.spawns ?? []).filter((s) => s.when !== 'night' && content.enemies[s.kind]?.ai !== 'prey').length === 4)).toBe(true);
+  });
+
   it('plays the quiet music where nothing lives', () => {
     let quiet = 0;
     for (const [x, y] of cells(4)) {

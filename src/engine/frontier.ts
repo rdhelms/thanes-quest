@@ -641,9 +641,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
 
   // What lives here. Further out, more of it, and tougher.
-  // Inside the first wall, and along its foot, nothing is tougher than what holds the way through.
-  const inside = f.marches?.within !== undefined && ringOf(X, Y) <= f.marches.rings[0];
-  const tier = (n: number): number => Math.min(n - 1, Math.ceil(level / 2), inside ? f.marches!.within! : Infinity);
+  // Inside each wall, and along its foot, nothing is tougher than that march allows.
+  const march = f.marches?.rings.findIndex((r) => ringOf(X, Y) <= r) ?? -1;
+  const inside = march === 0;
+  const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
+  const tier = (n: number): number => Math.min(n - 1, Math.ceil(level / 2), cap);
   const tiers = f.life[biome] ?? [[]];
   const kinds = tiers[tier(tiers.length)];
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
@@ -656,7 +658,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const empty = !valley && !hold && !!q && still() < (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
   // How many would live here: drawn even where none do, so the rest of the place comes out the same.
   const might = peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
-  const count = empty || hold ? 0 : might;
+  const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
+  const count = empty || hold ? 0 : Math.min(might, crowd);
   const spawns: SpawnDef[] = [];
   for (let k = 0; k < might; k++) {
     const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: 3000, level, ...(valley ? { when: 'day' as const } : {}) };
