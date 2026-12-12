@@ -55,6 +55,17 @@ export const TICK_MS = 50;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
 
+/**
+ * Something offered as a button: its label, the line it stands for, the digit key that does the
+ * same (if it has one), and for a word not ready yet, how many seconds until it is.
+ */
+export interface Offer {
+  label: string;
+  line: string;
+  key?: string;
+  wait?: number;
+}
+
 /** What stands at a point in the picture, and what pointing at it does. */
 type Pointed =
   | { k: 'talk' | 'take' | 'look'; label: string; line: string; x: number; y: number; d: number }
@@ -624,11 +635,11 @@ export class Shell {
       if (this.input || this.uiTick - this.closed > 20) this.submit(this.input || this.last);
     }
     else if (key === 'Backspace') this.input = this.input.slice(0, -1);
-    // A digit on an empty line is the offer of that number (1 to 9, then 0 for the tenth), and
+    // A digit on an empty line is the offer showing that number (see `suggest`), and
     // never the start of a line: a number pressed a moment late would otherwise sit on the line
     // and quietly turn every number after it into typing. Further along a line it is only a digit.
     else if (this.digits && !this.input && key.length === 1 && key >= '0' && key <= '9') {
-      const offer = this.suggest()[(Number(key) + 9) % 10];
+      const offer = this.suggest().find((o) => o.key === key);
       if (offer) this.submit(offer.line, 'offered');
     }
     else if (key.length === 1 && this.input.length < MAX_INPUT) this.input += key;
@@ -697,29 +708,44 @@ export class Shell {
   /**
    * Things worth doing right here, as ready-made commands: who to talk to, what to pick up or
    * examine, which spells and words are to hand. They are shown as buttons: by the picture where
-   * there is a keyboard (the first ten answer to the digit keys), above the pad on a touch screen.
+   * there is a keyboard (with the digit key that does the same), above the pad on a touch screen.
    *
-   * What belongs to this spot comes first, then the runewords, then what can be done anywhere.
-   * If there are more than will fit it is the last of those that go unshown, and never a word
-   * that a story may be waiting on.
+   * Two kinds, kept apart so that a key pressed in a hurry does what it did a moment ago. What is
+   * known and carried (the runewords, the spells, the draughts) holds the first numbers, in the
+   * order it was learned, and keeps them: a word that is not ready yet stays where it is, with
+   * the wait on it. What belongs to this spot (somebody to talk to, a thing to take or try, LOOK,
+   * the map) comes first in the row, numbered after them, and is free to come and go.
+   *
+   * In a fight with a wound, the draught goes to the very front, so that a thumb finds it without
+   * looking; its number does not change. If there are more than will fit it is spells that go
+   * unshown, never a word that a story may be waiting on.
    */
-  suggest(): { label: string; line: string }[] {
+  suggest(): Offer[] {
     if (this.modal) return [];
     const sim = this.sim;
     const p = sim.p;
     const c = this.content;
-    const out: { label: string; line: string }[] = [];
-    // In a fight, a draught is the first thing offered once there is a wound for it to mend, and
-    // it stays first, so that a thumb can find it without looking.
+    const belt: Offer[] = [];
+    for (const id of p.words) {
+      const w = Object.values(c.words).find((x) => x.id === id);
+      if (!w) continue;
+      const left = p.cd[id] ?? 0;
+      belt.push(left > 0 ? { label: w.verb.toUpperCase(), line: w.verb, wait: Math.ceil(left / 20) } : { label: w.verb.toUpperCase(), line: w.verb });
+    }
+    for (const id of p.spells) belt.push({ label: `Cast ${c.spells[id]?.name ?? id}`, line: `cast ${id}` });
     const draughts = p.inv.potion ?? 0;
-    const fight = draughts > 0 && p.hp < p.maxHp && this.pressed();
-    const drink = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
-    if (fight) out.push(drink);
+    const drink: Offer = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
+    if (draughts > 0) belt.push(drink);
+
+    const here: Offer[] = [];
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
-    const who = sim.rs.actors
-      .filter((a) => a.kind === 'npc' && c.chars[a.ref] && dist(a.x, a.y) <= 48)
-      .sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
-    if (who) out.push({ label: `Talk to ${c.chars[who.ref].name}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
+    const people = sim.rs.actors.filter((a) => a.kind === 'npc' && c.chars[a.ref]);
+    // Whoever was offered last stays offered a little further off, so that a button does not
+    // blink out under a thumb as somebody shifts their feet, or the nearest changes by a step.
+    const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= 64);
+    const who = kept ?? people.filter((a) => dist(a.x, a.y) <= 48).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
+    this.talkOffer = who?.ref ?? null;
+    if (who) here.push({ label: `Talk to ${c.chars[who.ref].name}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
     const close = sim.things().filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
     const lacking = (line: string): boolean => {
@@ -727,25 +753,41 @@ export class Shell {
       return r.ok && r.nouns.some((n) => !sim.things().some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
     for (const t of close) {
-      if (t.take) out.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of t.try ?? []) if (!lacking(line)) out.push({ label: line[0].toUpperCase() + line.slice(1), line });
+      if (t.take) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      for (const line of t.try ?? []) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }
-    for (const w of Object.values(c.words)) if (p.words.includes(w.id) && !(p.cd[w.id] > 0)) out.push({ label: w.verb.toUpperCase(), line: w.verb });
-    out.push({ label: 'Look around', line: 'look' });
-    if (sim.room.scene.kind === 'outdoor') out.push({ label: 'Map', line: 'map' });
-    if (!fight && draughts > 0 && p.hp < p.maxHp * 0.6) out.push(drink);
-    if (p.inv.torch && sim.isDark()) out.push({ label: 'Light the torch', line: 'light torch' });
-    const spare = p.other && p.inv[p.other] ? c.items[p.other] : null;
-    if (spare) out.push({ label: `Ready the ${spare.name}`, line: 'swap' });
+    if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
+    // The weapon put away, if there is still one of it in the pack and it is not the one in hand.
+    const spare = p.other && p.other !== p.weapon && p.inv[p.other] ? c.items[p.other] : null;
+    if (spare) here.push({ label: `Ready the ${spare.name}`, line: 'swap' });
     for (const [id, n] of Object.entries(p.inv)) {
       // Things carried that are worth using where the player now stands, as the game's data marks them.
       const it = c.items[id];
-      if (n > 0 && it?.offer && all(sim, it.offer.if)) out.push({ label: it.offer.label, line: it.offer.say });
+      if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
-    for (const id of p.spells) out.push({ label: `Cast ${c.spells[id]?.name ?? id}`, line: `cast ${id}` });
+    here.push({ label: 'Look around', line: 'look' });
+    if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
+
     const seen = new Set<string>();
-    return out.filter((o) => !seen.has(o.line) && seen.add(o.line)).slice(0, OFFERS);
+    const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));
+    const fixed = once(belt);
+    const free = once(here);
+    // The numbers: the belt's first, in its own order; then what is here, in the order shown.
+    [...fixed, ...free].slice(0, 10).forEach((o, i) => (o.key = String((i + 1) % 10)));
+    const flask = fixed.find((o) => o.line === drink.line);
+    const front = flask && p.hp < p.maxHp && this.pressed() ? [flask] : [];
+    const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
+    if (shown.length <= OFFERS) return shown;
+    // Too many: spells are dropped from the end before anything else.
+    const spells = new Set(p.spells.map((id) => `cast ${id}`));
+    let over = shown.length - OFFERS;
+    const out = [...shown];
+    for (let i = out.length - 1; i >= 0 && over > 0; i--) if (spells.has(out[i].line)) out.splice(i, 1), over--;
+    return out.slice(0, OFFERS);
   }
+
+  /** Who "Talk to" was last offered for, so that the offer holds while they are still about. */
+  private talkOffer: string | null = null;
 
   private fightUntil = 0;
   /** When a box or a menu was last put away (uiTick). */

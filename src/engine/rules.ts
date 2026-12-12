@@ -32,6 +32,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('quiet' in c) return !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet;
   if ('at' in c) return c.at.includes(s.room);
   if ('afield' in c) return sim.afield() === c.afield;
+  if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
   if ('not' in c) return !test(sim, c.not);
   return c.any.some((x) => test(sim, x));
 }

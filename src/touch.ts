@@ -112,33 +112,51 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
 
 /**
  * Keep a row of buttons showing what can be done where the player stands: the shell's
- * suggestions, rebuilt only when they change. With `numbered`, the first ten show the digit key
- * that does the same. The shell answers that key itself, from what it would suggest at that
- * moment, so a numbered row is brought up to date more often: what it shows is what a key does.
+ * suggestions. With `numbered`, each shows the digit key that does the same. A button stays the
+ * same button for as long as its offer stands, and only its words change (a word's wait counting
+ * down), so that a tap is never lost to the row being built again under the finger.
  */
 function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
-  let shown = '';
+  const made = new Map<string, HTMLButtonElement>();
+  let order = '';
   setInterval(() => {
     const list = shell.suggest();
-    const sig = list.map((s) => `${s.label}=${s.line}`).join('|');
-    if (sig === shown) return;
-    shown = sig;
-    row.replaceChildren(
-      ...list.map((s, i) => {
-        const b = document.createElement('button');
+    const buttons = list.map((s) => {
+      let b = made.get(s.line);
+      if (!b) {
+        b = document.createElement('button');
         b.type = 'button';
-        if (numbered && i < 10) {
+        b.addEventListener('click', () => shell.submit(s.line, 'offered'));
+        made.set(s.line, b);
+      }
+      const look = `${numbered ? s.key ?? '' : ''}|${s.label}|${s.wait ?? ''}`;
+      if (b.dataset.look !== look) {
+        b.dataset.look = look;
+        b.replaceChildren();
+        if (numbered && s.key) {
           const k = document.createElement('kbd');
-          k.textContent = String((i + 1) % 10);
+          k.textContent = s.key;
           b.append(k);
         }
         b.append(s.label);
-        b.addEventListener('click', () => shell.submit(s.line, 'offered'));
-        return b;
-      }),
-    );
+        // A word not ready yet keeps its place, dimmed, with the seconds until it is.
+        b.classList.toggle('wait', s.wait !== undefined);
+        if (s.wait !== undefined) {
+          const w = document.createElement('small');
+          w.textContent = ` ${s.wait}`;
+          b.append(w);
+        }
+      }
+      return b;
+    });
+    for (const line of [...made.keys()]) if (!list.some((s) => s.line === line)) made.delete(line);
+    const now = list.map((s) => s.line).join('|');
+    if (now === order) return;
+    order = now;
+    row.replaceChildren(...buttons);
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
     row.scrollTop = 0;
+    row.scrollLeft = 0;
   }, numbered ? 100 : 250);
 }
 

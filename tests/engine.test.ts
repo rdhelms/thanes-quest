@@ -756,7 +756,7 @@ describe('conversation, hints and first run', () => {
     expect(lines).toContain('look');
     shell.sim.p.x = 220;
     shell.sim.p.y = 156;
-    expect(shell.suggest()[0]).toEqual({ label: 'Talk to Sigga', line: 'talk to sigga' });
+    expect(shell.suggest()[0]).toMatchObject({ label: 'Talk to Sigga', line: 'talk to sigga' });
     shell.sim.teach('flame');
     shell.sim.teach('word:veth');
     expect(shell.suggest().map((s) => s.label)).toEqual(expect.arrayContaining(['Cast Flame', 'VETH']));
