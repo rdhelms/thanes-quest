@@ -158,6 +158,9 @@ export class Shell {
     this.scoredSeen = sim.state.scored.length;
     this.keptAt = sim.state.tick;
     this.keptScore = sim.state.score;
+    // Whatever was said under the picture belonged to the game just left: name where this one is.
+    this.noteText = sim.room.name;
+    this.noteUntil = this.uiTick + 60;
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
