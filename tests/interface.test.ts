@@ -671,6 +671,39 @@ describe('playing without typing', () => {
     expect(out.sim.state.room).toBe(north);
   });
 
+  it('does not walk off the top of the picture for a click on a building that stands in it', () => {
+    const shell = playing('village', 160, 150);
+    const sim = shell.sim;
+    sim.rs.actors = [];
+    const sc = sim.scene();
+    // Up on a wall of the hall, above the ground, away from its door: no way north.
+    const doors = sim.room.doors ?? [];
+    let wall: [number, number] | null = null;
+    for (let y = 20; y < sc.walkTop && !wall; y++)
+      for (let x = 20; x < 140 && !wall; x++)
+        if (sc.pri[y * 320 + x] > sc.walkTop + 6 && !doors.some((d) => x >= d.x0 - 8 && x <= d.x1 + 8)) wall = [x, y];
+    expect(wall).not.toBeNull();
+    expect(shell.edgeAt(...wall!)).toBeNull();
+    shell.point(...wall!);
+    for (let i = 0; i < 400; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
+    expect(sim.state.room).toBe('village');
+    // The open sky over the way between the halls still is the way north.
+    expect(shell.edgeAt(160, 10)).toBe('n');
+  });
+
+  it('lets a finger that only nearly covers somebody talk to them, where a mouse would walk', () => {
+    const near = (loose: boolean): Shell => {
+      const s = playing('village', 160, 150);
+      const who = s.sim.rs.actors.find((k) => k.kind === 'npc' && content.chars[k.ref] && Math.abs(k.x - 160) > 40)!;
+      s.sim.rs.actors = [who];
+      s.point(Math.round(who.x) + 13, Math.round(who.y) + 7, loose);
+      s.tick();
+      return s;
+    };
+    expect(near(true).busy).toBe(true);
+    expect(near(false).busy).toBe(false);
+  });
+
   it('strikes up no conversation with something that means harm: a click closes with it, then strikes', () => {
     const shell = playing('village', 100, 150);
     const sim = shell.sim;

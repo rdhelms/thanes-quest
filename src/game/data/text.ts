@@ -138,7 +138,7 @@ export const text: Record<string, string> = {
     'On a touch screen: the pad walks, Hit and Guard fight, OK answers, Bag opens your bag, Menu goes back, and the buttons above the pad offer what can be done where you stand.\n\n' +
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
   helpTouch:
-    'The pad walks, and so does a tap on the place you want to go. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
+    'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
     'Hold Guard when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
