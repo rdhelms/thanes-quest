@@ -159,3 +159,33 @@ The buttons above the pad keep disappearing whenever anything moves (e.g. while 
 Ran north and, for no reason I could see, "You have grown stronger: level 3." Health back to full. Fine by me.
 
 ~53 min. I have the black bottle. Going back to Marta. I'm curious enough to keep going — the story is doing it. The fighting and finding-my-way are what's costing me.
+
+## 09:20 — the hall again (the ending of the first story)
+
+The wolves "found you on the way back... Here, at the lip of the valley, they stop, all together, and sit down in the snow, and watch you go down without them. The valley is one thing nothing follows anybody into." (Those lines went by as I walked, in the panel. I nearly missed them. Nice though.)
+
+Walked into the hall and the game took over: Marta's lips move "and this time you hear what they say. You know that word. Your fingers remember it." Then: "You look at the girl, who has not finished the breath she was letting go, and has not been allowed to."
+
+THERE it is. My theory from Runa's was right, and Odd's line "She had her mouth open for it" came back and hit me. I saw it coming about ten minutes before, and it still worked, because it made sense of all the little things (the fires, the frost leaning toward her, "She is not worse"). shots/the-breath.png.
+
+Then a puzzle. Marta won't take the bottle ("Put it on the table") because she'd have to lift her hand. Tried "Use" on the bottle in my bag: same. Tried Halla's flint on the hearth: "nothing on the hearth but ash... There is a woodpile out in the square." (Small thing: Marta had told me the hearth was "Laid, dry, and dead.") Tapped ISKA in the hall — "Across the hall Marta's head comes round as if you had called her by a name nobody has used in fifty years... 'Don't,' says Marta. It is the only thing you have heard her ask for." Brilliant line.
+
+Went to the woodpile ("Take wood": "you split kindling off it with the hatchet"). Back in the hall, tapped "Lay the log on the hearth" — and NOTHING happened, twice, no message. There was an "ISKA 7, 6..." number counting down next to my hatchet in the status line; maybe the word I'd said was still hanging in the air and blocking it? The game didn't tell me. A minute later it worked. Then Light fire: the flame "lies down flat... 'It won't take,' says Marta, 'while I—' and does not finish."
+
+Tapped Marta: she won't take the flint either. "If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by... And if it doesn't catch?" I strike the steel so she can see the spark. "She looks at you for a long time: at somebody she would not miss." — the line from the inn, turned round. Oh, that's good writing. "When I stop. Not before." She stops. The frost softens. I light the fire; it doesn't lie down. "The girl's chest does not move. Marta's hand is on it. Then it moves." Tova swallows, coughs and cries, "thin and furious, the best noise anyone has made in Hollowmere since midwinter."
+
+I'd be a bit teary on the sofa here, honestly. Marta gives me her brass ring: "Thane of Hollowmere." The whole village crowded inside the door "to see whether it would take. It roars." The picture: the hall full of little people round a roaring fire. shots/it-roars.png. "Task complete: The Cold Hearth."
+
+The thing I like most: *I* didn't solve it with a trick — the answer was a person deciding to let go. I just had to be there with the spark.
+
+## Retelling
+
+So my friend sent me this game, and it's like a little old-fashioned picture game on your phone, pixel art, snow everywhere — really pretty, especially at night when the sky goes green. You're a nobody who walks into a frozen village where every fire went out on the same night and won't relight. There's this grim old woman in charge, Marta, who picks you for a job literally because "nobody would miss you". You go off past wolves and robbers to fetch medicine from a herb-woman for a sick little girl, and on the way you work out — from bits people say — that the girl isn't really sick; she died, or was dying, and Marta has been holding her mid-breath with frost magic for nine days, and that's what's killing all the fires. And the ending of that bit is Marta having to let go and trust you to light the fire in time. I got a bit choked up. It's funny, too — I fished a boot out of a frozen pond with an angry pike living in it.
+
+The writing is honestly the best thing about it. The getting-around is the worst: I got lost a lot, and nobody tells you where anything is, and I had to look one thing up.
+
+## First hour: would I pay $5?
+
+Right now — yes, I'd keep it, probably. Not for the game part; for that ending. Twenty minutes ago I'd have said no and been close to switching to my TV show: I'd been wandering 25 minutes looking for a tower that turned out to be one screen south of where I started, I was getting chewed by wolves with no weapon, and the help screen was all keyboard keys. If I hadn't looked it up I think I'd have quit around 40 minutes. What saved it is that every person in it says something I want to remember, and the story paid off properly. I'd want the $5 to buy me less getting lost.
+
+Taking a break. It's a good stopping place and the TV's calling.
