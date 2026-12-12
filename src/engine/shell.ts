@@ -224,6 +224,9 @@ export class Shell {
       this.openTalk();
       if (this.modal) return;
     }
+    // While a line is being typed the world waits for it, as the old typing adventures did: nobody
+    // should be eaten halfway through a word.
+    if (this.input && this.sim.state.tick > 0) return;
     const [dx, dy] = this.direction();
     if (dx !== this.sent[0] || dy !== this.sent[1]) {
       this.queue.push({ t: 'move', dx, dy });

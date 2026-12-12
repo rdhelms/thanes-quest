@@ -459,6 +459,8 @@ export const frontier: FrontierDef = {
   marches: {
     rings: [6, 10, 15, 21, 28, 36, 45],
     passes: 2,
+    // Bears and the walking frost are for the far side of the first wall, as everyone says.
+    within: 1,
     holds: [
       {
         id: 'reavers',

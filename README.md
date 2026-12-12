@@ -58,8 +58,9 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
-  most of the jokes. Enter sends the line; Enter on an empty line repeats the last one. Typing
-  goes on while a message, the bag or a conversation is open, and Enter sends it.
+  most of the jokes. Enter sends the line; Enter on an empty line repeats the last one. While
+  anything is on the typing line the world waits, as it does while a box, the bag or a menu is
+  open. Typing goes on while a message, the bag or a conversation is open, and Enter sends it.
   Naming something across the picture (`talk to smith`, `read sign`) walks you over to it first,
   round whatever is in the way and never onto ground that would hurt you; an arrow key stops the
   walk. Looking is done from where you stand. Walking can be typed too: `go north` (or `n`) walks
