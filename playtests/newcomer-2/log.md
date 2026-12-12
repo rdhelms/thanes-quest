@@ -125,3 +125,37 @@ The fingerpost: HOLLOWMERE; THE FERRY "toward the sunrise, where there is no riv
 - Clue 2 (runa): "Runa's steading is out past the old watchtower, which stands south of the ford on the south road."
 
 South of the ford! Where I STARTED. Nobody in the game said south. The ford description said the bridge leads north, and "too cold to cross" the river — I assumed the south was where I'd come from and was closed. Feels a bit unfair; a single line from Marta like "down past the ford, south" would have saved me 25 minutes and two wolf fights.
+
+## 09:02 — the watchtower, Runa
+
+South over the bridge: "The Crow-Kept Stones" — a ruined tower — and a man went for me straight away. Guard, turn, hit; it's starting to feel like a rhythm I can do. Got a perk, "Bulwark. Your guard stops more", and "You take 3 silver from the body." Who was he? Never found out. A robber, I guess. It was a bit odd to kill a person and get no word about who he was.
+
+One more screen south: "The Old Watchtower" — ANOTHER tower. (Two towers in a row, the first wasn't the watchtower. Confusing.) A campfire burning — a real fire, outside the valley. A man by it attacked, then backed off to the edge and kept hitting me from there (the bow one Toke mentioned, I think). The worst bit: every time something's "about to strike", my tapped walk just... stops. I had to hold Guard and then drag the pad to get away. Health down to a third.
+
+"The Lee Steading. This is the place you were sent to." Runa! She's sharp and funny: "Is Halla still telling people the red draughts are Fenn's? ... They're mine." Fills a stone bottle: "It puts back what the cold takes out." She asks "And she's breathing?" and then:
+
+"You think about it. You cannot remember having seen her breathe."
+
+That one landed. Properly. I sat up a bit. **Theory, firmer now: Tova isn't sick, or not only sick — she's dead or nearly, and Marta is holding her there with the cold, and that's why every fire in the valley lay down at midwinter. The cup that's always filled, the bench by the door "not there" — somebody she lost before?**
+
+"If the girl can swallow it, it'll mend her." "If," you say. "If," says Runa. Good.
+
+Asked about Marta: "Quicker than me at everything, and never once enjoyed it... Whatever's in that hall, she's frightened of it." Then the winter Fenn taught them letters in front of a stone by the old watchtower: Runa traced it and "it tasted of nothing. Marta traced it and went white... and that night the milk froze in her mother's pail." She tells me to put my hand on that stone on the way back, "And then go and look at that hall again." Ooh. I'm hooked now. I WANT to do that, not have to.
+
+Bought a red draught (7 silver): "It works. Do not ask what is in it."
+
+## 09:10 — the stone, ISKA
+
+Drank the red draught: "It tastes the way a hearth feels." Saved.
+
+Tried to go back to the watchtower from Runa's and went the wrong way AGAIN — "The Watcher", an empty field with a cairn and a deer. "A figure stands alone on the snow here, facing the valley. It does not move." I couldn't see any figure. A "Look snowman" button appeared, I tapped it, nothing happened. The cairn has a scratched kettle-or-helmet pointing NW (the inn, cute). Opened the map to work out where I was. Back to Runa's, up to the tower.
+
+The archer by the campfire was hitting me the whole time I was there ("(you were hurt)", "(you were hurt)"). I never really saw what was hitting me or from where.
+
+The standing stone: "Frost has gathered in the cut and nowhere else. Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting." Oh — that's Marta and Runa as kids. That's lovely, it made the place feel lived in. "Read rune": "You do not learn the word so much as find it already in your mouth. It is ISKA." Then a tip: "type ISKA to speak the word." A button called ISKA appeared, so I tapped it. Nothing I could see happened. Did I say it? Didn't I? No message at all. Hmm.
+
+The buttons above the pad keep disappearing whenever anything moves (e.g. while that man walked about). I had to wait for them to come back before I could tap Read rune. With someone shooting at me, that was stressful in a bad way.
+
+Ran north and, for no reason I could see, "You have grown stronger: level 3." Health back to full. Fine by me.
+
+~53 min. I have the black bottle. Going back to Marta. I'm curious enough to keep going — the story is doing it. The fighting and finding-my-way are what's costing me.
