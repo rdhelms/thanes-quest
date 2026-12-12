@@ -445,3 +445,26 @@ Halla: three people know the wild: Brekka the trapper, Old Ivar One-Glove, Runa.
 
 Now going south for the Giant's Table, at night. The main thread is the thing pulling me; the
 bounties aren't.
+
+### 17:50 (clock 2:04)
+Bare Lea again: two wolves and the stag again, same places, same pose. Respawning. I fought them
+again because they were in my way, not because I wanted to. "Bulwark" perk. The red stag stands
+there unbothered through two wolf fights now.
+
+Runa's place -> west. Moving between screens by typing a direction sometimes stops me at the edge by
+a tree and I have to hold the arrow. A little friction every few screens.
+
+The Wishing Stones: `make a wish` (typed on a whim): "You find a flat stone, scratch LESS SNOW on it
+with the point of your knife... It is what everybody else asked for." Then `read writing`: "LESS
+SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." That is exactly the kind of
+reward for typing that I came for. Made me laugh.
+DOESN'T FIT: the room points at "a second, smaller cairn, of flat stones with writing on them", and
+`read the second cairn` -> "The second is only part of the scenery. Leave it be." Then `look at
+small cairn` -> "You see nothing special about the small." Only `read writing` worked. Cost: two
+tries and a moment of being told off for doing what the room invited.
+"The place has the stillness of a held breath." Generic; cut it.
+
+The Sleeper's Hollow: two wolves (level 4), a chest with 17 silver. "a long hump under the snow here
+that the wind has not drifted"... `look at hump`: a fist-sized hole furred with frost, "a little steam
+comes out. Then, after a long while, a little more." A bear asleep. I'm leaving it alone. That's
+good environmental storytelling: I worked it out and chose.
