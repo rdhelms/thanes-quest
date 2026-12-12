@@ -81,8 +81,9 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (!def || !alive(a)) return;
   a.hp -= dmg;
   a.ai.flash = 4;
-  // Struck, it leaves its post: there is no more holding ground against this one.
-  a.ai.post = 0;
+  // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
+  // stands, keeps his.
+  if (def.ai !== 'archer') a.ai.post = 0;
   // The living stagger and lose their swing, but not twice running: having just recovered, a foe
   // keeps its feet for a moment. The dead barely notice blows, and a great foe not at all.
   if (def.ai === 'wight') {
