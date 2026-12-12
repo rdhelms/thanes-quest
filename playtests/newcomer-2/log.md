@@ -83,3 +83,15 @@ So: wolves everywhere, no weapon, no money, no idea where the watchtower is, and
 Bag: flint and steel, horn of coals. Silver 0. No weapon. Everyone sells things and I can't buy anything. Nobody has mentioned how to make money.
 
 Still nobody's told me where the old watchtower is. I keep picking topics hoping one of them will say. 22 min in.
+
+## 08:38 — Gorm's farm, my first fight
+
+Asked Toke about "the stone on the ridge" (he won't go near it, "My dog wouldn't either, when I had a dog") and "the robbers" (SW below the pinewood, three of them, one with a bow). Still no watchtower.
+
+Went east instead: on the way, the horn of coals — "black and cold, all three. They were dead before the bridge, as she said." I liked that; Halla was right and it made her feel real. (Though I didn't cross any bridge going east. Small thing.) "The Low Lane", then Gorm's Farm: pretty, sheep in a pen, nobody home. Look around says a track runs north to a frozen tarn — that's where Fenn's free book is! A free thing! Went north.
+
+"Shepherd's Bottom" — wolf. It came at me. Tapped Hit. A hint popped up: "A gold ! means a blow is coming. Hold Guard as it shows, to turn it aside." Clear enough. Held Guard → "Parried!" (I don't know what parried means but it sounded good.) Hit it, got bitten. Guarded again, parried again, and there was ANOTHER ! straight away. I couldn't find the gap to hit. My health bar was down to about a third, the wolf's barely moved — I'm hitting it with my bare hands, I suppose. Ran away south and it let me go.
+
+How it felt: the guard thing is understandable and it was a little exciting, but I'm clearly not meant to be fighting wolves with my fists, and I have no money to buy a sword. (Tool note: the gold ! seemed to appear right as my guard-press ended, so some of the clumsiness may be the tool's timing, not the game.)
+
+Where I am in my head, 27 min in: the story has hooked me (Marta, the sick girl, the fires lying down), but the *getting around* is wearing on me. I don't know where the watchtower is, the edges of the picture take me places I didn't mean to go, every way out has a wolf, and I'm hurt with no money to rest at the inn.
