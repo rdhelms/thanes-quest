@@ -530,7 +530,7 @@ export const frontier: FrontierDef = {
         'Pines on every side, their lower boughs bowed to the snow.',
         'A stand of old firs. The snow under them is pocked where their loads have fallen.',
         'Trees, and more trees, and the sense of something moving just beyond the nearest of them.',
-        'Pinewood, close and dark. Under the trees the snow is shallow and full of needles; between them it is up to the knee.',
+        'Pinewood. Under the trees the snow is shallow and full of needles; between them it is up to the knee.',
         'Tall pines, standing well apart. The wind gets in among them, and the whole wood creaks.',
         'A wood of firs all of a height, where a fire went through once and they came up together after it.',
         'Old firs, hung with grey lichen like the beards of very old men.',

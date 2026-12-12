@@ -263,7 +263,7 @@ export const chars: Record<string, CharDef> = {
       boy: [
         { if: CAME, say: SHE_CAME },
         { if: [{ flag: 'boy.home' }], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing."` },
-        { say: `"Which one? There are four under these roofs, and every one of them is in somebody's way."` },
+        { say: `"Which boy? Hollowmere has a few, and every one of them is in somebody's way."` },
       ],
       ember: [
         { if: CAME, say: SHE_CAME },
