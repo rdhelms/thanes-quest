@@ -223,3 +223,15 @@ Sleep: "wake warm, which you had forgotten was possible." Smoke from every roof.
 Marta, morning: "One hearth doesn't mend that... Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right." New task: Where the Wind Stops.
 
 THIS is what I needed last night — a clear next thing, and to a place I already know how to get to. Good. I'm in.
+
+## 1 h 29 — Fenn, a new quest
+
+Took the wolf at Shepherd's Bottom with the hatchet this time — four or five guard/hit and it was down. "You take the pelt." I'm getting the hang of guard-then-hit and that felt good, a little "look at me".
+
+Fenn's hut was empty ("He is down on the shore"), found him on the ice. Long speech. Skimmed. What I got: he's grumpy that the Thane "has less history than a snowflake" (ha), "One child. One word. One room. Every fire in a valley out in a night... Do the sum." Something much bigger than Marta is making every winter colder. North, a gate "kept by the dead", past it "the wind stops". "There's a word the dead can't stand", under the Giant's Table, far south, "which is the wrong way entirely. These things are always arranged like that." Ha. And the sad bit: "I was going to go for it. That was the spring I was going to go." Then "Go on, then. You're in my light." Same joke as the first time I met him, and it still worked.
+
+Journal is clear this time — "far to the south, beyond the first wall, and it shows only at night. The place is marked on the map." There's a gold pennant on the map now — but only for Marta's reaver camp (top-left). I couldn't find a southern one: the map only shows a window, and the pad moves a little cursor ONE square at a time no matter how long I hold. The watchtower area I'd explored isn't even in the window. I gave up on the map.
+
+Marta also gave me a second job ("Work for a Thane"): drive reavers out of Ash Camp, 25 silver. Not interested — that's a fight.
+
+Annoyance: I said ISKA in Marta's hall by accident — a tap meant for closing a menu went through onto the ISKA button. ("Not under this roof... This roof has had enough of words." Nice reaction though.) The buttons under the picture shuffle about so much that I keep tapping the wrong one.
