@@ -761,3 +761,247 @@ Untouched at the end: Wolf Winter (Toke vanished from the inn; I killed ~25 wolv
 pinewood), A Stolen Spring (Gorm's grain; I never found the camp), The Elder's Work (Ash Dell
 reavers), Fenn's books, Gorm's sheep, Brekka and Old Ivar One-Glove, the white stag, the warm stone
 in the amulet, the glowing rune on the barrow door (ORUN, probably - I never went back).
+
+## Stopped
+
+Clock 4:38, Saturday afternoon. I reached the end of the game (the feast, the cup, the list of deeds)
+and stayed a few minutes to ask Marta what became of the woman and the boy. That's the end of the
+test. Would I open it again tomorrow? Only to finish Gorm's grain or see the barrow, and honestly,
+probably not: the story is done, and the side tasks are the fights I was tired of. I'd come back for
+a second story in this valley in a heartbeat.
+
+## From memory
+
+(Written before reading back.)
+
+You come over a pass with nothing and see one thread of smoke in a valley of eleven roofs. Every fire
+in Hollowmere went out on midwinter night except the inn's, which Halla has been feeding a stick at a
+time for nine days. Sigga makes eleven loaves every morning on a board in the square "in case", and
+one small one for the sick girl. Odd the smith sits on a step talking about how you can't hold a heat.
+Fenn the hermit is rude and clever and sells spellbooks. The Elder, Marta Coldhand, walks in, asks
+"Who would miss you?" and when you can't answer says "Good" and sends you for medicine from Runa, the
+herb-wife down south who is clearly her old friend and rival.
+
+At the watchtower a man by a fire attacks you (I never found out who he was). You read a rune, ISKA,
+and when you say it the snow stops in the air and the campfire lies down flat - and you understand
+that Marta has been saying ISKA over Tova for nine days, holding her on the edge of a breath, and it's
+taking the heat out of every hearth. You come back; you need a flint, a split log; Marta finally
+stops; the fire takes; Tova swallows the medicine and screams. You're made Thane with a brass ring
+the Elders have kept for nobody, and given a coal that will bring you home once. Tova names you
+Biscuit. She can't remember what she was going to say.
+
+Then it's colder every year anyway. Fenn: one child, one word, one room - do the sum. North, past a
+gate of dead guards, the wind stops. You walk south to a stone table for the sun's name, SOL, which
+only shows at night, and north again, through a great many wolves, bears, walking dead and reavers,
+to the gate. Past it the snow hangs in the air, a raven frozen mid-wingbeat, and a dead woman kneels
+over a boy saying ISKA, ISKA, ISKA, for three hundred years, with a brass ring on her hand. You say
+the word with her so she can stop, and give her the coal, and she breathes on it and is gone with her
+son. The snow comes down. "You did not say the sun's name. It comes up anyway." You walk home in a
+paragraph, past the dead sitting by the road facing north. Marta: "It came back without you. Don't do
+that again." You drink the cup nobody drinks. They buried her in the swept place in the barrow.
+
+Things I remember that aren't plot: the frost feathers on the hall walls all leaning toward the
+hearth; the kettle of old tea at the Cold Camp; the dead man in the Shut House with his boots set
+side by side; LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY; Marta's muffler unravelled for Tova to
+knit; the snowman with purple wool.
+
+Still wondering: who was the man at the watchtower fire? Why does the amulet's stone stay warm? What
+is the glowing rune on the barrow door? Why did the pale dead walk with reavers? Where did Toke go?
+Who was the woman before she went north - is there a story of the Thane who left?
+
+## A last retelling
+
+I played this little Norse-winter adventure over a weekend, about four and a half hours. It looks like
+a Sierra game and plays like Quest for Glory: you type or click, there's a parser that's sometimes
+brilliant and sometimes deaf, and there's a simple block-and-counter sword fight. The story is about
+one word that holds things still - it stops snow in the air, it stops a dying child mid-breath, and
+it costs heat, which the whole valley pays. The first hour is a perfect short story about an old
+woman who can't let a child die. The ending is the same story three hundred years bigger, and when
+you see the ring on the dead woman's hand, everything you shrugged at for four hours - a cup nobody
+drinks, a bench you're told not to sit on, a grave somebody sweeps for no one - turns over at once.
+The solution is a gift, not a key. It made me stand up and walk around the room. In between, there's
+a long middle of walking through near-identical snowy screens killing the same three monsters, and
+that's where I nearly gave up.
+
+Against the bar:
+- Nearest to wow: the dead woman with the brass ring, and giving her the coal. Then ISKA at the
+  watchtower. Then "It came back without you. Don't do that again."
+- Furthest: the middle hour - bear, two wolves, next screen, bear, two wolves - with "The cold has
+  teeth out here" pasted under each. And the deeds list crediting me with a bow I never got.
+- What stays with me: the raven held at the top of a wingbeat; the boy's breath "halfway out of him
+  for three hundred winters"; Marta stopping.
+
+## What didn't fit
+
+Most costly first.
+
+1. **The middle-game wilderness is a template** (words against pictures / padding). Room after room
+   ends "The cold has teeth out here, and whatever lives in it has grown to match. To the north the
+   land goes up in a wall of grey rock..." (Quiet Ring, Leaning Marker, Grey Ward); "Old stonework
+   stands here, half buried, set up by people nobody remembers for reasons nobody knows" (twice);
+   Alder Track = Sledge Road word for word; Shepherd's Bottom = Rowan Holm word for word. Cost: about
+   an hour of my weekend felt like filler, and it's the stretch where I nearly quit. Not a single
+   contradiction, but the biggest break in belief: the valley is a real place, and out here isn't.
+2. **The deeds list at the end is false** (said vs happened). "Quieted the pinewood, and was given a
+   bow for it." I never did Wolf Winter or saw Toke again. Cost: a crack in the ending at the one
+   moment the game asks me to look back on what I did.
+3. **The woman's fate is hidden behind a menu topic** (puzzles and story). `ask marta about the
+   woman / the boy / the box` -> "I have a village to keep. Bring me questions that help." The answer
+   exists only under "The barrow". Cost: I nearly finished without knowing, and the fallback line
+   made Marta seem to be stonewalling at the emotional peak.
+4. **Respawning enemies on the same screens** (said vs happens). The game made a point that "the valley
+   is one thing nothing follows anybody into" and that the gap "will stay open"; I killed the Bare Lea
+   wolves four times and the Leaning Marker trio twice. Wolves also appear inside the valley (Sledge
+   Road, Alder Track), after two separate texts said they sit down at its lip. Cost: undid one of the
+   best images, and turned walking into grinding.
+5. **The nameless man at the watchtower fire** (puzzles and story). I clicked a figure by a fire to talk
+   to him; he attacked; I killed him; "You take 3 silver from the body"; `look at body` -> "You see
+   nothing of the kind here." Reavers later are "it": "It does not answer. Things rarely do." Cost:
+   moral whiplash. In a game this careful about people, unexplained humans I kill and loot feel wrong.
+6. **"look at man" / "talk to man" went to Sigga**, the woman, with Odd sitting right there. Cost: a
+   couple of minutes and my first doubt about the parser, in the first ten minutes.
+7. **"Nothing in the village smells of anything." / `smell` -> "Woodsmoke and pine."** Same room.
+   Cost: deflated a hook I'd noted as a mystery.
+8. **The glowing rune on the barrow door** (words against pictures). The brightest thing on the screen;
+   `look at rune` -> "You see nothing of the kind here."; `read rune` -> nothing. Flanking stones'
+   "runes are worn past reading" while one is drawn crisp. Cost: several minutes. shots/barrow-glowing-rune.png
+9. **"tell marta to stop" -> "The saga has no use for the word 'stop'."** At the climax of act one.
+   Also `melt ice with sol` ("melt"), `where is thieves' nick` ("thieves", a name the game had just
+   given me), `wait for night` (only `wait` works, and Fenn told me to wait for night). Cost: a minute
+   each, and irritation at the moments I most wanted the parser to be with me.
+10. **Marta: "Bring me a bottle."** (`ask marta about iska`) while I'm holding the bottle she just told
+    me to put on the table. Cost: a jolt.
+11. **The shield**: `wear shield` -> "You ready the round shield." while the HUD shows only "[iron
+    sword]". Cost: confusion over two fights.
+12. **The inn picture**: text puts everyone "as close to the hearth as they can be" and Halla on a stool
+    in front of it; the picture spreads people around tables and I couldn't find Halla by the fire.
+    The "bearskin" with two children reads as a white fish skeleton on a table. shots/inn-common-room.png
+13. **"a muffler of purple wool that is the only colour in the room"**, twice (inn, hall), in rooms drawn
+    full of colour - red banners, shields, cloaks. (Later redeemed by the muffler being unravelled for
+    Tova; still contradicts the picture.)
+14. **Smoke "straight up into air too cold to bend it"** (three times) vs smoke drawn leaning hard.
+    shots/hollowmere-sigga.png
+15. **Halla's coals died** "as she said they would" - on the road east, after every fire in the valley
+    was lit again. Odd's shield line: "It is the longest speech you have had from him" - he'd given me
+    paragraphs. Fenn: "ISKA would, if you had it" after we'd discussed my having it. `ask halla about
+    toke` -> "That's past what I know" (he slept in her inn nine days). Each a blink.
+16. **Prominent things that don't answer**: the foreground rock at the river, the wolf tracks the room
+    mentions, the smoke the room mentions, the sword "on the bench", the burning campfire at the
+    watchtower (`look at fire` describes dead heather), the wolf carcass at my feet, the second cairn
+    ("only part of the scenery. Leave it be."), "look at small cairn" -> "nothing special about the
+    small". Noticed only, but they add up.
+17. **Time**: Marta's "two days there and back" was three screens; day and night flip every few
+    minutes; "It comes up anyway" (the sun) on a screen still drawn at night.
+
+TOLD that turned out false or never checked:
+- "The valley is one thing nothing follows anybody into" / wolves "sit down up there and watch" - false
+  (wolves inside the valley, respawning).
+- "The gap is open, and it will stay open" (Thieves' Nick) - didn't go back to check; Leaning Marker
+  respawned, so I doubt it.
+- Toke: two wolves in the pinewood, one on the ridge; three for the bow - never checked; Toke vanished;
+  the end says I got the bow anyway.
+- Gorm: bandits SW below the pinewood, grain for 25 silver - never checked.
+- Marta: reavers at Ash Dell, 25 silver - never checked.
+- Halla: Brekka the trapper, Old Ivar One-Glove know the country - never met them.
+- Runa: "Something always lives in a gap" - true. Fenn: SOL under the capstone after dark - true. Fenn:
+  the dead can't bear the sun's name - true. Marta's coal brings "one, and what you can carry in your
+  arms" - true, and the whole ending turns on it. Gorm: "A fire'll light, out there" - true.
+
+## Puzzles
+
+1. **The cold hearth.** Told by Sigga/Halla (fires lay down), Marta (fetch Runa's black stuff).
+   Clued by Odd ("Things keep, cold"), the frost feathers leaning toward the hearth, Marta's moving
+   lips, Runa ("If the girl can swallow it"), and ISKA at the watchtower. Solved: flint from Halla,
+   log split with the hatchet, lay fire, talk to Marta until she stops, light fire. Fair, beautifully
+   told. Should have taken: "tell marta to stop", "ask marta to stop".
+2. **The tarn amulet.** Told by Fenn ("there's a word for that"). Solved: ISKA at the tarn, take
+   amulet. Fair, trivial once you have the word.
+3. **The barrow door.** VETH rocks it; "it wants a whole village". Not a puzzle - a story beat that
+   pays off at the end ("All of us"). I didn't find out what the glowing rune does.
+4. **Den Notch wolves.** They block the gap and don't fight; "Think before you close with it." VETH woke
+   them; then a normal fight. Half-fair; I'm not sure what was intended.
+5. **The Giant's Table.** Told by Runa (directions, light at night) and Fenn (capstone, after dark).
+   Solved: `wait`. Fair. Should have taken "wait for night".
+6. **The Shut House.** Frozen door. Tried SOL (sensible: warmth vs ice) - "For a moment it is noon".
+   VETH at the door opens it. Fair; the "too far away" VETH still spent the word, which stung.
+   Should have taken "melt ice".
+7. **The Gate.** SOL. Told by Fenn. Fair, a little thin as a climax.
+8. **The hanging snow.** VETH pushes a path, twice. Fair and lovely.
+9. **The kneeling Thane.** Learned of the cold's cause from Fenn's sum; the answer is Marta's story
+   played again: she must stop, the boy needs a fire to breathe by, the coal is that fire. Giving the
+   coal first gets "Nothing wakes here while that word is being said" (fair); saying ISKA with her
+   lets her stop, under a real time limit; "take the boy" -> "He is not yours to carry... yours have a
+   box in them" (a perfect nudge). Best puzzle in the game, maybe the best I've played in years:
+   everything I needed I'd had for hours, and the answer is kindness.
+
+## Against the bar
+
+Where it reached it: the first act (watchtower to Marta stopping), and the last twenty minutes (the
+Gate to the cup). The prose in the valley - "The fire had lain down... like a dog that's been told
+to"; "You can have the ring. I'll keep the broom."; "It came back without you. Don't do that again."
+- is as good as anything in the narrative indies I love, and the voices are distinct: Sigga chatty and
+nosy, Odd all iron, Halla practical, Fenn rude and clever, Runa sour and proud, Marta clipped. The
+magic is defined by its cost, and the plot is that cost. The ending is surprising and inevitable. The
+environmental storytelling (hollow the size of two children; boots side by side; the tea) is the real
+thing.
+
+Where it fell short: the middle. Between the Table and the Gate it becomes a mid-2000s RPG: identical
+encounters, template room text, enemies with no story (who are the reavers? why do the dead travel
+with them?), respawns, and a parser that falls back on "Bring me questions that help" exactly when I
+had questions. The pictures and words disagree in small ways often enough that by the second hour I
+stopped trusting "look" to tell me what was drawn. The side quests (wolves, grain, reavers) are the
+Quest for Glory template and I never felt pulled toward any of them.
+
+The one change, as a player: cut or rewrite the wilderness between the valley and the Gate so that
+every screen is a place with something that happened there (like the Shut House, the Cold Camp, the
+Sleeper's Hollow) and far fewer, more meaningful fights. Half the walk, twice the story. The game
+already knows how to do it - it did it in the valley.
+
+## Against the alternatives
+
+1. **The best adventure game I remember from childhood** - still first, for the sheer density of
+   things to poke at and the fact that every screen was a place.
+2. **This game's story** - honestly, the first act and the ending would sit alongside the recent
+   narrative indie I loved; the kneeling Thane is a better reveal than that game's.
+3. **A recent narrative indie I loved** - more consistent and better paced front to back, which is
+   why it sits above this game *as a whole*. Put this game here if you count the whole weekend:
+   the middle hour costs it the place.
+4. **An episode of a prestige TV drama** - this game moved me more in its best twenty minutes than most
+   episodes do, but an episode doesn't make me fight forty bears to get to the good part.
+5. **The novel on my bedside table** - the prose here is better than I expected and worse than a good
+   novel's on average; the novel doesn't contradict itself.
+6. **A big open-world RPG** - last. This game's wilderness is the weakest version of what those games do
+   well; its strength is everything they do badly.
+
+## Public review
+
+**Recommended.** 4.6 hrs on record.
+
+A small, handsome typed-parser adventure in a Norse winter, with Quest for Glory combat. The first
+hour is a near-perfect short story: a village where every fire went out, an Elder whispering one word
+over a dying child, and you work out what's happening before anyone tells you. The ending is one of
+the best puzzle-resolutions I've played - fair, earned, and kind - and I won't spoil it. In between
+there's a long walk through samey snowy screens fighting the same wolves, bears and pale dead, and
+the parser is hit and miss (it doesn't know "stop", or "melt"). Type everything; the game rewards it
+with lovely small moments (make a wish; light the old campfire). Push through the middle. It's worth
+it.
+
+## Paying
+
+Yes, I'd pay twenty dollars, a little grudgingly for the middle hour and gladly for the rest. I'd tell
+my friend - the one who recommended it - "you were right about the ending; the bit with the ring got
+me. Tell people to type, and tell them the middle drags." To someone who doesn't play games I'd say:
+the first hour is a short story you play, and you can stop there if the fighting isn't your thing -
+except then you'd miss the best part.
+
+## Anything else
+
+- I could not hear the sound or music. The ending's silence ("larger than any you have ever heard")
+  and the raven "complaining" might land even harder with sound - or be undercut by a loop.
+- I read every word; a skimmer would miss Odd's "She had her mouth open for it", which is the seed of
+  the whole game. Most of the best clues are in second sentences.
+- The tool made fights feel slower and more deliberate than they would by hand, and my one death was
+  mostly the tool (blind batch of swings). The facing-direction problem with the bear was real,
+  though.
+- Nothing I shouldn't have seen. I created a stray `playtests/tester/` folder at the start by running
+  the play tool without TESTER set; I deleted it before reading anything in it.
