@@ -136,6 +136,14 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
   for (let py = y - 2; py < y + 2; py++)
     for (let px = dx0 - 5; px < dx0 + dw + 5; px++)
       sc.put(px, py, R.rock, py === y - 2 ? 0.8 : 0.5 + 0.12 * hash2(px >> 2, py, 9), y);
+  // v: 'drifted' is a house nobody has dug out: snow banked up to the eaves, all but the door.
+  if (p.v === 'drifted')
+    for (let px = x - 12; px < x + w + 12; px++) {
+      const dc = Math.abs(px - (dx0 + dw / 2));
+      const fall = px < x + 4 ? clamp(1 - (x + 4 - px) / 16) : px >= x + w - 4 ? clamp(1 - (px - x - w + 5) / 16) : 1;
+      const h = (3 + 33 * clamp((dc - 10) / 12) ** 0.7) * fall + (vnoise(px * 0.3, 2, 8) - 0.5) * 2;
+      for (let py = Math.floor(y - h); py < y + 1; py++) sc.put(px, py, R.snow, py < y - h + 1.2 ? 1 : 0.9 - 0.2 * clamp((px - x) / w) - 0.12 * clamp((py - y + h) / 8), y);
+    }
 
   if (w >= 84) {
   // Window with shutters
@@ -220,7 +228,7 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
       sc.put(ex - 5, ry - 9, R.snow, 1, y);
     }
   }
-  if (p.v !== 'cold') hallSmoke(sc, p);
+  if (p.v !== 'cold' && p.v !== 'drifted') hallSmoke(sc, p);
 
   sc.blockRect(x - 3, y - 7, x + w + 3, y + 1);
 }

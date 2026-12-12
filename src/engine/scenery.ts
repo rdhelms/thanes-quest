@@ -165,20 +165,26 @@ function icehole(sc: Scene, p: P): void {
 /** A long hump of drifted snow with something asleep under it: a breathing-hole on top, and a little steam. */
 function hump(sc: Scene, p: P): void {
   const { x, y } = p;
-  // Long and low, lit from the left, so that its far side shows blue against the snow behind it.
-  for (let dy = -12; dy <= 0; dy++)
-    for (let dx = -26; dx <= 26; dx++) {
-      const top = -11 * Math.sqrt(Math.max(0, 1 - (dx / 26) ** 2)) * (0.86 + 0.14 * Math.cos(dx * 0.25));
+  // A bear's ('bear') is longer, and lit from the left, so that its far side shows blue against the snow behind it.
+  const bear = p.v === 'bear';
+  const rx = bear ? 26 : 20;
+  const ht = bear ? 11 : 10;
+  for (let dy = -ht - 1; dy <= 0; dy++)
+    for (let dx = -rx; dx <= rx; dx++) {
+      const top = -ht * Math.sqrt(Math.max(0, 1 - (dx / rx) ** 2)) * (0.86 + 0.14 * Math.cos(dx * (bear ? 0.25 : 0.3)));
       if (dy < top) continue;
       const edge = dy - top < 1.2;
-      sc.put(x + dx, y + dy, R.snow, edge ? (dx < 8 ? 1 : 0.78) : dy >= -1 ? 0.5 : 0.84 - 0.42 * clamp((dx + 10) / 30) - 0.18 * clamp((dy + 5) / 5) + 0.05 * hash2(x + dx, y + dy, 71), y);
+      const shade = bear
+        ? edge ? (dx < 8 ? 1 : 0.78) : dy >= -1 ? 0.5 : 0.84 - 0.42 * clamp((dx + 10) / 30) - 0.18 * clamp((dy + 5) / 5) + 0.05 * hash2(x + dx, y + dy, 71)
+        : edge ? 1 : 0.9 - 0.34 * clamp((dx + 6) / 26) - 0.02 * dy + 0.05 * hash2(x + dx, y + dy, 71);
+      sc.put(x + dx, y + dy, R.snow, shade, y);
     }
   // The hole, rimmed with frost, and what comes out of it.
   for (let dx = -1; dx <= 1; dx++) sc.put(x - 3 + dx, y - 9, R.rock, 0.05, y);
   sc.put(x - 5, y - 9, R.ice, 1, y);
   sc.put(x - 1, y - 9, R.ice, 1, y);
   for (let k = 0; k < 7; k++) if (k % 2 === 0) sc.put(x - 3 + (k > 3 ? 1 : 0), y - 11 - k, R.rock, 0.86, y);
-  sc.blockEllipse(x, y - 1, 25, 4);
+  sc.blockEllipse(x, y - 1, rx - 1, 4);
 }
 
 /**

@@ -77,6 +77,8 @@ export const hall: RoomDef = {
       },
       { if: [NOFEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110 }] },
       { if: [FEAST], props: [{ t: 'longtable', x: 92, y: 142, w: 110, v: 'feast' }] },
+      // The night the fire took, the rest of Hollowmere stands about in its blankets to look at it.
+      { if: [{ flag: 'hall.feast' }], props: [{ t: 'folk', x: 182, y: 140, v: 'idle-up', seed: 0 }, { t: 'folk', x: 214, y: 162, v: 'idle-up', seed: 3 }, { t: 'folk', x: 124, y: 170, v: 'idle-up', seed: 4 }, { t: 'folk', x: 156, y: 176, v: 'idle-up', seed: 6 }, { t: 'folk', x: 94, y: 172, v: 'idle-up', seed: 2 }, { t: 'folk', x: 190, y: 178, v: 'idle-up', seed: 7 }, { t: 'folk', x: 300, y: 170, v: 'idle-left', seed: 5 }] },
       { if: [{ flag: 'hall.thaw' }], props: [{ t: 'stool', x: 158, y: 145 }] },
       { if: [{ flag: 'hall.rug' }], props: [{ t: 'bearskin', x: 254, y: 124 }] },
     ],
