@@ -295,13 +295,14 @@ against the vocabulary, tries what each offers, and walks to each from across it
 
 ## QA tools
 
-Four scripts stand in for hours of play. (Three are bundled with the esbuild that Vite brings. The
-fourth drives a real browser on the development server, and needs Playwright and a Chromium, which
+Five scripts stand in for hours of play. (Four are bundled with the esbuild that Vite brings. The
+fifth drives a real browser on the development server, and needs Playwright and a Chromium, which
 are not dependencies of the game.)
 
 ```
 npm run shot -- out.png sheet village inn wild_2_1 --night   # screens as a PNG, no browser
 npm run shot -- out.png room camp 200 150 --spawn bear --cmd "look" --keep
+npm run poses -- out.png odd marta hero                             # characters standing, sitting and kneeling, enlarged
 
 npm run play -- :new look ":go north" "talk to sigga" ":pick 2"   # play in text; tools/play.ts lists the commands
 

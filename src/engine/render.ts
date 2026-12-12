@@ -674,6 +674,18 @@ export class Renderer {
       const wind = still ? 0 : Math.min(2.4, far * 0.4);
       // In some places the snow does not fall at all: it hangs where it was, until the weather breaks.
       const hung = !still ? sim.room.hung : undefined;
+      // Out in the country, once it has broken, the weather comes as rain; where the snow hung, the last of it falls.
+      if (still && at && depthOf(sim.content, at[0], at[1]) > 0 && !sim.room.hung) {
+        for (let i = 0, n = 70 + Math.min(80, far * 10); i < n; i++) {
+          const near = i % 3 === 0;
+          const x = Math.floor(hash2(i, 1, 9) * PW - t * 0.6);
+          const y = Math.floor(hash2(i, 2, 9) * PH + t * (near ? 5 : 3.5));
+          for (let k = 0; k < (near ? 4 : 2); k++) {
+            const yy = (((y - k) % PH) + PH) % PH;
+            fb[(PIC_Y + yy) * SW + ((((x + (k >> 1)) % PW) + PW) % PW)] = spriteColour(R.ice, near ? 1 : 0);
+          }
+        }
+      } else
       for (let i = 0, n = hung ?? (still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {
         const near = i % 3 === 0;
         const speed = hung ? 0 : (near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5;
