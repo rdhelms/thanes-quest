@@ -218,10 +218,10 @@ const spells: Record<string, SpellDef> = {
 };
 
 const words: Record<string, WordDef> = {
-  veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300 },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600 },
-  orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200 },
-  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500 },
+  veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.' },
+  orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
+  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.' },
 };
 
 // Perks: what practice earns. Each is named here; what it does is written where it applies in

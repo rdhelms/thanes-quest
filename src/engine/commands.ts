@@ -1,7 +1,7 @@
 // What happens to a typed line. Order: the room's own rules, then the standard behaviour of
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
-import { playerAttack } from './combat';
+import { hostile, playerAttack } from './combat';
 import { beyond, parseWild, roomOf } from './frontier';
 import { cast, invoke } from './magic';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
@@ -776,7 +776,13 @@ export function command(sim: Sim, line: string, afoot = false): void {
     // What saying it here would mean can be weighed before it is said: a room may answer the
     // thought of it ("say sol"), and then the word stays unspoken and costs nothing.
     if (sim.p.words.includes(word.id) && fire(sim, sim.room.rules, 'say', [word.verb])) return;
-    if (invoke(sim, word)) fire(sim, sim.room.rules, word.verb, []) || sim.note(`${word.verb.toUpperCase()}!`);
+    // Where the room has nothing to say to it, what the word did is said: in a box when nothing
+    // is about to be held or struck by it, and in passing when something is.
+    if (invoke(sim, word) && !fire(sim, sim.room.rules, word.verb, [])) {
+      const calm = !sim.rs.actors.some((a) => hostile(sim, a));
+      if (calm && word.bare) sim.say(word.bare);
+      else sim.note(`${word.verb.toUpperCase()}!`);
+    }
     return;
   }
   const walk = afoot && verb !== 'look';
