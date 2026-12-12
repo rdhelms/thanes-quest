@@ -201,7 +201,7 @@ export const chars: Record<string, CharDef> = {
     ],
     talk: [
       // The night the hearth is lit, with everybody in the hall.
-      { if: [{ flag: 'hall.feast' }], brief: true, say: `"Let them shout," says Marta. She is still on the stool, though there is no need for it now, with her hand on the furs, feeling them go up and down. "They've been quiet long enough."` },
+      { if: [{ flag: 'hall.feast' }], brief: true, say: `"Let them shout," says Marta. She is still on the stool, though there is no need for it now, with her hand on the furs, feeling them go up and down. "They've been quiet long enough." Her eyes are on the open door, and the cold coming in at it.` },
       // The feast for the thaw. What she has to say is said when the Thane sits down.
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"Shut the door," says Marta, from the far end of the table, without looking up.` },
       // First meeting, if it was not at the inn.
@@ -253,7 +253,7 @@ export const chars: Record<string, CharDef> = {
       ],
       hearth: [
         { if: [LIT], say: `"It burns. I sit by it of an evening and do nothing at all, which I haven't done in forty years. I find I'm rather good at it."` },
-        { say: `"Laid, dry, and dead. Light it and it lies down." She does not say any more. Her lips move.` },
+        { say: `"Dead. Light it and it lies down." She does not say any more. Her lips move.` },
       ],
       fenn: [
         { if: [LIT], say: `"Clever, rude, and older than he has any right to be. He taught me my letters, one winter, me and Runa. I was quicker than she was." It does not sound like a boast. It sounds like something she has had cause to be sorry for.` },

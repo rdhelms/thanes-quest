@@ -3227,7 +3227,8 @@ describe('typed lines and walking', () => {
 
   it('never walks the player onto ground that would kill them', () => {
     const shell = playing('tarn', 238, 116);
-    expect(typed(shell, 'take amulet')).toEqual([content.text.notClose]);
+    // The walk would stop at the thin ice; the tarn says so before setting out.
+    expect(typed(shell, 'take amulet').join(' ')).toContain('nearly as thin');
     expect(shell.sim.p.dead).toBe(false);
     expect(shell.sim.p.inv.amulet).toBeUndefined();
     // With the ice hardened, the same line walks out and fetches it.
@@ -3460,11 +3461,12 @@ describe('walking over for a typed line, everywhere', () => {
         expect(shell.busy, where).toBe(false);
         expect(shell.sim.p.dead, where).toBe(false);
         expect(shell.sim.state.room, where).toBe(room.id);
-        // Nothing offered should be out of reach of a walk, except across ground that would kill.
+        // Nothing offered should be out of reach of a walk. (Across ground that would kill, the
+        // room itself says why: the amulet on the tarn's thin ice.)
         if (said.includes(content.text.notClose)) missed.push(where);
       }
     }
-    expect(missed).toEqual(['tarn: take amulet']);
+    expect(missed).toEqual([]);
   }, 60000);
 });
 

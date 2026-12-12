@@ -102,10 +102,10 @@ A hero who sits down at the end of the bench by the door is told "Not there," an
 say why.
 
 Marta asks who would miss the hero, and gets no answer, and says "Good." She cannot spare anybody
-from the village, and she can spare a stranger. She sends the hero for a bottle of the black stuff
-that Runa makes, which puts back what the cold takes out. Halla gives the hero her flint and steel,
-and a horn with three coals from her fire, which are dead before the bridge, as she said they would
-be. Out past the valley a fire lights.
+from the village, and she can spare a stranger. She sends the hero down the south road, past the old
+watchtower, for a bottle of the black stuff that Runa makes, which puts back what the cold takes
+out. Halla gives the hero her flint and steel, and a horn with three coals from her fire, which are
+dead before the hero is out of the valley, as she said they would be. Out past the valley a fire lights.
 
 By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
 the air, each flake as fixed as a nail; a fire beside the speaker lies down and goes out, and the
