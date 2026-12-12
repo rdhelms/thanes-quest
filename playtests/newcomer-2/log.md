@@ -63,3 +63,23 @@ Map doesn't show any watchtower — only places I've been. Wandered north: The B
 Back to the crossroads (Common Road): its "Look around" helpfully says ridge NW, barrow NE, village SE, pinewood SW. Watchtower sounds like a high place so I went NW. "The Sledge Track" — and a WOLF. "(something has come)". I've got no sword, 0 silver. I ran back the way I came and it didn't follow. Heart rate up a tiny bit, in a fun way. Shot: shots/first-wolf.png.
 
 Nobody told me where the watchtower is. I'll try the other way.
+
+## 08:30 — wandering, wolves, back to ask
+
+Saved in slot 1 ("Your progress is carved in memory." cute). After saving, the menu popped back up again, which confused me for a sec.
+
+Tried to go to the pinewood (SW). Tapping the bottom-left corner of the crossroads sent me WEST to the wolf again, not south-west. Ran back. Tapped the bottom edge: "Hayward's Path". Every one of these fields has the same "The valley floor, drifted deep on either side of a beaten path. The wind has been at the drifts..." description. By the third time I stopped reading it.
+
+West again → "The Pinewood": TWO wolves, one with a red outline. I genuinely couldn't find my own little man on the screen. Ran east. No damage, I think.
+
+So: wolves everywhere, no weapon, no money, no idea where the watchtower is, and the map only shows where I've been. This is the point where on my phone I'd start to feel "hm, what am I supposed to do". I went back to the village to ask around (only because I couldn't type "where is the watchtower").
+
+- Sigga: same "Still out here? ...Go in, go in, the one with the smoke" — but I've BEEN in and got the job. Feels like she didn't notice. Her topics haven't changed, no watchtower one. "The Elder": "Don't ask her how the child is. Nobody does twice." Nice line.
+- Odd: "Things keep, cold. That's the trouble with it." Lovely. Still can't afford anything.
+- Halla, unprompted, gave me her flint and steel and a horn with three coals: "They'll be dead before the bridge. They always are. Out past the valley you can light your own." That was a nice moment — she gave me the thing she's been guarding for nine days. "What people are saying": Gorm lost seed grain, Toke got bitten, "And Marta's been looking for somebody she can spare. She found you, then."
+- Old Fenn the hermit in the corner: grumpy, funny ("I am here for the fire and not for the company; do not confuse the two"). Sells magic books (Mend 15, Frost 20, Ward 25 silver). Says there's a singed free one on his table at the tarn.
+- Toke the hunter: kill three wolves and I get his bow. "New task: Wolf Winter." His tip: hit them as they come in, or back to a tree and guard. And: "They stop at the lip of the valley, lately. They sit down up there and watch. I've never known a wolf not follow a thing into a place before." Ooh. Something about this valley. **Theory: whatever put the fires out also keeps the wolves out — the valley's under some spell (Marta's?).**
+
+Bag: flint and steel, horn of coals. Silver 0. No weapon. Everyone sells things and I can't buy anything. Nobody has mentioned how to make money.
+
+Still nobody's told me where the old watchtower is. I keep picking topics hoping one of them will say. 22 min in.
