@@ -568,6 +568,7 @@ export class Sim {
       const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * (s.level ?? 0))));
       a.ai.lv = s.level ?? 0;
       a.ai.max = a.hp;
+      if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
       rs.actors.push(a);
     }
 

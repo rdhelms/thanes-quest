@@ -775,7 +775,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     band.forEach((kind, k) => {
       const off = (k - (band.length - 1) / 2) * 16;
       const [x, y] = out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)];
-      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1 });
+      // Across a gap to the north or south, they keep to it: whoever walks in from the far side of
+      // the picture is not rushed from both hands at once, and can choose which of them to go at.
+      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, ...(out === 'n' || out === 's' ? { post: 36 } : {}) });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
     const way = WAY[out!];

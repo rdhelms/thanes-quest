@@ -157,7 +157,13 @@ function fights(): void {
           sim.p.maxHp = sim.p.hp = kit.hp;
           sim.p.skills.blade.lv = kit.blade;
           sim.state.flags.light = 1e9;
-          sim.enterRoom(room, 300, 140, 'left');
+          // ENTER=n (or s, e, w): arrive as a player walking in from that side does, not at 300,140.
+          const side = process.env.ENTER;
+          if (side === 'n') sim.enterRoom(room, 160, sim.scene(room).walkTop + 2, 'down');
+          else if (side === 's') sim.enterRoom(room, 160, 196, 'up');
+          else if (side === 'e') sim.enterRoom(room, 300, 150, 'left');
+          else if (side === 'w') sim.enterRoom(room, 20, 150, 'right');
+          else sim.enterRoom(room, 300, 140, 'left');
           sim.drain();
           const r = brawl(sim, who);
           if (r.hp > 0) wins++;
