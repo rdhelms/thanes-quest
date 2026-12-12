@@ -267,3 +267,9 @@ Then: she's been sweeping an empty place in the barrow for forty years for a Tha
 Also: a pike living in a boot. Wolves that sit down at the edge of the valley and won't come in. A fingerpost: ELDMARK, THREE DAYS — NOT ANY MORE.
 
 What I still wonder: Who was the Thane the cup and the bench and the swept place were for? What happened to Eldmark? Who are the dead men and why do they want to come into the valley? What was the glinting thing on the ice? Who was the "figure facing the valley" at The Watcher that I never saw? And who were the men I killed at the towers?
+
+## A last retelling
+
+It's a little pixel-art adventure on your phone, all snow and pine trees and northern lights, and it's beautifully written — like a short story you get to walk around in. You're a drifter who turns up at a frozen village where the fires won't light, and a hard old woman sends you off for medicine for a sick girl because you're the one person nobody would miss. The first hour is a proper, complete little story, and the ending — I won't spoil it — got me. Everyone in it talks like a real person and says one line you remember. It's also quietly funny.
+
+But. It's really a game for people who already play games. You walk by tapping and it's easy to wander off the edge of a screen into the wrong field; nobody tells you where anything is, so I had to look up where the first place was; the map is tiny; and there's a lot of fighting wolves and walking dead with Hit and Guard buttons, which I got OK at but never enjoyed. In the second evening I hit a gap full of wolves, died, came back right in the middle of the same fight, and gave up. So: play the first hour. It's worth it for that alone.
