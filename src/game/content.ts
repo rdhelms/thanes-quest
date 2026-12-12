@@ -178,7 +178,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'bearskin', took: 'You take the great white pelt.' }],
   },
   greyback: {
-    id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', reach: 34, hp: 110, dmg: 15, speed: 1.2,
+    id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2,
     spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'A grey bear the size of a hay-cart, with a white scar across his face from brow to jaw. He has been robbing traps for six winters and has never once been made to regret it.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
@@ -200,7 +200,7 @@ const enemies: Record<string, EnemyDef> = {
   },
   // The guards of the north gate. They are not to be beaten: whatever is knocked down gets up again.
   gateguard: {
-    id: 'gateguard', name: 'gate guard', nouns: ['guard', 'wight'], ai: 'wight', undead: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
+    id: 'gateguard', name: 'gate guard', nouns: ['guard', 'wight'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
     hail: 'It does not answer. It looks at you the way a door looks at you. Nobody has come to relieve it, and nobody has told it that it may go.',
     spec: { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', eyes: 'glow', armed: true, outline: 'ice', size: 1.15, ragged: true },
     look: 'A guard of some kingdom that nobody has a name for any more. He is frost to the bone, and still at his post, with what is left of a spear. He has the look of a man nobody ever came to relieve.',

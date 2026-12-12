@@ -347,6 +347,8 @@ export interface EnemyDef {
   kills: string;
   /** Effects run when it dies. */
   death?: Effect[];
+  /** Met nowhere but where it is put: LOOK does not measure it against others of its kind. */
+  alone?: boolean;
 }
 
 export interface SpellDef {
@@ -577,8 +579,6 @@ export interface FrontierDef {
     /** Added to descriptions far from home. */
     deep: string;
     /** How a description ends: when every side can be walked out of, and when not all can. */
-    waysAll: string;
-    waysSome: string;
     // Descriptions of the things generated country can hold. %s is filled in where it appears.
     pond: string;
     tower: string;

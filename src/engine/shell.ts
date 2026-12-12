@@ -798,7 +798,7 @@ export class Shell {
     const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= 64);
     const who = kept && (!nearest || dist(nearest.x, nearest.y) > dist(kept.x, kept.y) - 6) ? kept : nearest;
     this.talkOffer = who?.ref ?? null;
-    if (who) here.push({ label: `Talk to ${c.chars[who.ref].name}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
+    if (who) here.push({ label: `Talk to ${c.chars[who.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
     const close = sim.things().filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
     const lacking = (line: string): boolean => {

@@ -49,6 +49,7 @@ export function run(sim: Sim, effects: Effect[]): void {
     const news = sim.questNews;
     sim.questNews = null;
     for (const line of news) sim.say(line);
+    for (const line of sim.idleNews.splice(0)) sim.sayWhenIdle(line);
   }
 }
 

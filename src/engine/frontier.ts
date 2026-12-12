@@ -885,8 +885,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     rules.push({ enter: true, if: c.rest, do: [{ show: 'atrest' }] });
   }
 
-  const ways = Object.keys(exits).length;
-  const far = level >= 3 && !inside ? ' ' + f.text.deep : '';
+  // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
+  const homeward = (w: Side): boolean => (w === 'n' ? Y > 0 : w === 's' ? Y < 0 : w === 'e' ? X < 0 : X > 0);
+  const far = level >= 3 && !inside && walls.some(homeward) ? ' ' + f.text.deep : '';
   // The walls, as the country round them describes them.
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
@@ -908,7 +909,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   placeName(pick(text.first), text.second, pick);
   const opening = pick(text.look);
   const describe = (way: string, beaten = false): string =>
-    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way} ${ways === 4 ? f.text.waysAll : f.text.waysSome}`;
+    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
   const lookOpen = opened ? describe(opened.says) : look;
   const lookWhen: LookWhen[] = [

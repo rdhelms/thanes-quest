@@ -166,7 +166,7 @@ the game:
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` lets one go by; the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` lets one go by, and mends what an hour would; the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that

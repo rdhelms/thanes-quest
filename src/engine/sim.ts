@@ -178,8 +178,13 @@ export class Sim {
   }
   /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
   sayWhenIdle(text: string): void {
-    this.out.push({ t: 'say', text, idle: true });
+    // Inside a rule's effects, after whatever the rule tells (a perk learned while reading a rune
+    // comes after the rune).
+    if (this.questNews) this.idleNews.push(text);
+    else this.out.push({ t: 'say', text, idle: true });
   }
+  /** What a rule's effects would say when idle, kept until the rule has told its own story. */
+  idleNews: string[] = [];
   talked(char: string): void {
     this.out.push({ t: 'talk', char });
   }

@@ -110,7 +110,7 @@ export const vocab: VocabDef = {
     door: ['doors', 'doorway', 'slab', 'doorframe', 'door frame', 'doorpost', 'lintel', 'latch'],
     window: ['shutters', 'shutter'],
     woodpile: ['wood', 'firewood', 'pile', 'logs', 'stack'],
-    tree: ['trees', 'pine', 'pines', 'forest', 'woods', 'bough', 'boughs', 'branch', 'branches', 'limb', 'limbs', 'trunk', 'bark', 'oak', 'roots'],
+    tree: ['trees', 'pine', 'pines', 'forest', 'woods', 'bough', 'boughs', 'branch', 'branches', 'limb', 'limbs', 'trunk', 'bark', 'oak', 'roots', 'hanging tree'],
     rope: ['ropes', 'noose', 'nooses', 'loop', 'loops'],
     mountain: ['mountains', 'peaks', 'peak', 'hills', 'ridge', 'cliff', 'edge'],
     snow: ['drift', 'drifts', 'snowdrift', 'snowball', 'snowballs', 'flake', 'flakes', 'snowflake', 'snowflakes'],

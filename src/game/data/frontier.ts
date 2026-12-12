@@ -642,8 +642,6 @@ export const frontier: FrontierDef = {
       'Dark boughs, white loads, and now and then the thump of one letting go.',
     ],
     deep: 'The cold has teeth out here, and whatever lives in it has grown to match.',
-    waysAll: 'You could go on from here in any direction.',
-    waysSome: 'You could go on from here most ways, though not all.',
     pond: 'A pond, frozen to the bottom. Reeds stand up out of the ice like a comb.',
     tower: 'A stump of a tower. Whoever it guarded against has long since stopped coming, or arrived.',
     stones: 'Old stones, set upright by someone with a reason. The runes on them have weathered to a rumour.',

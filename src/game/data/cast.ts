@@ -239,6 +239,8 @@ export const chars: Record<string, CharDef> = {
       },
       { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending as you come in, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 1 }], say: `"The tarn. Fenn. Why." Marta bites off a thread. "I've other work for a Thane, if you'd sooner be paid than told."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
+      { if: [{ quest: 'north', is: 2 }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. Meanwhile there's work."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
+      { if: [{ quest: 'north', min: 3, max: 6 }], say: `"North, then." Marta does not look up from her mending. "Nobody has come back down that road. Be the first. Till you're ready, there's work."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
       { say: `"Thane." Marta does not look up from her mending. "You have the look of someone with idle hands."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
     ],
     topics: {
