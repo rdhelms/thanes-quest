@@ -123,6 +123,7 @@ export const text: Record<string, string> = {
   wordTired: 'The word will not come again so soon.',
   noBow: 'You have nothing in hand that shoots.',
   noSwap: 'You have nothing else to fight with.',
+  notHurt: 'You are not hurt. You put the stopper back in, for later.',
   saved: 'Your progress is carved in memory.',
   emptySlot: 'There is nothing saved there.',
   deathPrompt: 'Your saga ends here. For now.',

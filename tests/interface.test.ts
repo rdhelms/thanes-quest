@@ -446,6 +446,18 @@ describe('playing without typing', () => {
     expect(drink().key).toBe(key);
   });
 
+  it('keeps a draught pressed by mistake at full health', () => {
+    const shell = playing('village', 160, 150);
+    shell.sim.give('potion');
+    shell.submit('drink potion');
+    settle(shell);
+    expect(shell.sim.p.inv.potion).toBe(1);
+    shell.sim.p.hp -= 10;
+    shell.submit('drink potion');
+    settle(shell);
+    expect(shell.sim.p.inv.potion ?? 0).toBe(0);
+  });
+
   it('runs the offer showing a digit from that key, on an empty line with nothing open', () => {
     const offers = learned().suggest();
     expect(offers.length).toBeGreaterThanOrEqual(10);
