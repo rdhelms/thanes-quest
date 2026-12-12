@@ -119,3 +119,77 @@ New task: The Cold Hearth.
 TOLD: Halla: "a stick every quarter hour"; Tova at the hall "under every fur in the village";
 "Gorm there had his seed grain taken. Toke got himself bitten. And Marta's been looking for
 somebody she can spare." Marta: come up to the hall.
+
+### 16:10 (clock 0:34)
+Worked the inn room. Everyone has a job for me. It's Quest for Glory's opening, almost beat for
+beat: hermit with spells for sale and a favour, hunter wants three wolves dead, farmer robbed by
+bandits. I don't mind the shape - I grew up on it - but I notice it.
+
+Old Fenn the hermit (bald, corner): dry and educated, "I am here for the fire and not for the
+company; do not confuse the two." Good voice. Sells books: Mend 15, Frost 20, Ward 25; gives Light
+for a kindness. Old words are cut in standing stones: one by the old watchtower, one on the west
+ridge. "I taught two little girls their letters off the one by the tower, one winter... I've had
+sixty years to wonder whether that was wise." <- that's the iceberg; I'd bet one girl is Marta.
+His wife went through the tarn ice forty years ago; her amulet froze into the thin middle. "Nothing
+heavier than a hare can cross there. Unless the ice were made to freeze harder; and there's a word
+for that." So: learn Frost, freeze the ice, fetch the amulet, get Light. Fairly told. Good.
+"His fire": "I have a theory about why, and no intention of saying it aloud in a room with eleven
+frightened people in it." Lovely.
+
+Toke the hunter: hand in rags. Three wolves for his yew bow. "Two in the pinewood, west of the
+square, and one at least up on the ridge." Wolves "stop at the lip of the valley... sit down up
+there and watch" - ties to the Alder Way tracks. Deer only by day, a white one far out. Stone on
+the ridge: "My dog wouldn't either." Robbers SW below the pinewood, three, one with a bow.
+
+Voices: Toke's "I didn't loose. I've never been sure whether that was wisdom." landed right after
+Fenn's "sixty years to wonder whether that was wise." Same sentence twice from two men. A hard
+editor cuts one.
+
+Gorm: "A farm can lose a winter. It can't lose a spring." Good line. 25 silver for the grain.
+"One chimney smoking in a whole valley. From up on the pass it must look as if there's nobody left
+down here to mind." Watchtower: "out past the ford, a morning down the south road... I've seen a
+light. A fire'll light, out there."
+THEORY: whatever killed the fires is local to the valley - fires light outside it, wolves won't
+come in. Something in Hollowmere is drinking heat. Tova? Marta "Coldhand"?
+
+Tasks so far: The Cold Hearth, What the Ice Kept, Wolf Winter, A Stolen Spring.
+
+### 16:20 (clock 0:43)
+The Elder's hall. "Frost has grown on the inside of the walls in long white feathers, and the
+feathers all lean one way, the way grass leans in a stream, toward the hearth at the far end."
+That's the best image in the game so far, and it's a clue. The frost is drawn on the walls too.
+I sat on the bench by the door: "Not there," says the woman. "She does not say why. If you asked
+her, she could not tell you." The last sentence over-explains - let me wonder - but the beat is good.
+A horn cup at that end, ale frozen in it; nobody sits before it; each Elder sees it filled and
+none knows who for. Lovely, and the kind of thing I hope is never fully explained.
+
+Tova: "lying on her back with her mouth a little open, as if she had been about to say something
+and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all."
+Odd said exactly this. So Odd has seen her, while Halla says "Nobody's seen her." Fine - he's her
+father, of course he has. That's consistent, I think, and it hit.
+
+Marta: "I have nobody I can spare. You, I can spare." Then her lips move, "a cold goes through the
+hall like a door left open, and the frost feathers on the walls grow by a hair."
+`ask marta about frost`: "I have a child to keep." KEEP. Odd: "Things keep, cold. That's the
+trouble with it."
+THEORY (strong now): Marta is holding Tova on the edge of death with Frost, whispering it over and
+over, and it's drawing the heat out of every hearth in the valley. The medicine errand is her
+cover, or her hope. And Runa ("born under one of these roofs and found it too loud. She'll know who
+sent you.") is the other little girl Fenn taught letters to - Marta's sister? I'm hooked. This is
+the "what happened here?" feeling the old Sierra games rarely managed.
+
+DOESN'T FIT: `look at marta`: "a muffler of purple wool that is the only colour in the room". The
+hall is drawn with a purple banner, a red banner with a gold sign, a red-and-white shield, a
+blue-and-white shield, a shelf of coloured books - and Marta herself drawn grey with barely a fleck
+of purple. Second time the line has been used, and here the picture plainly contradicts it.
+Also "under what looks like every fur in Hollowmere" - drawn as one white sheet. Cost: noticed;
+it makes the words feel written for a different picture.
+
+Parser: "ask marta about her lips" -> 'The saga has no use for the word "lips".' Same for "sister".
+`ask marta about fenn` worked: "Clever, rude, and older than he has any right to be." Nice.
+
+Help is clear and short. Saved in slot 1. Skills: level 1, H40 M20 S30, six skills at 5.
+
+TOLD: Runa the herb-wife, down the south road past the old watchtower; a black stuff for what the
+cold does; "Two days there and back if the wolves are busy elsewhere." Marta: "I have nothing to
+pay you with that you'd want."
