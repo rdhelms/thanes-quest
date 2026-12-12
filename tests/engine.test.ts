@@ -301,12 +301,28 @@ describe('combat', () => {
     expect(foe.hp).toBeLessThan(hp);
     expect(sim.p.skills.blade.xp + sim.p.skills.blade.lv).toBeGreaterThan(5);
 
+    // Out of reach, a swing is a swing at the air, and nobody turns for it.
     const after = foe.hp;
     sim.p.dir = 'left';
-    foe.x = sim.p.x + 16;
+    foe.x = sim.p.x + 60;
     sim.step([{ t: 'attack' }]);
     for (let i = 0; i < 8; i++) sim.step();
     expect(foe.hp).toBe(after);
+    expect(sim.p.dir).toBe('left');
+  });
+
+  it('turns a swing on a foe within reach behind, rather than strike the air', () => {
+    const { sim, foe } = arena();
+    sim.give('sword');
+    type(sim, 'equip sword');
+    sim.p.dir = 'left';
+    foe.x = sim.p.x + 16;
+    foe.y = sim.p.y;
+    const hp = foe.hp;
+    sim.step([{ t: 'attack' }]);
+    for (let i = 0; i < 8; i++) sim.step();
+    expect(sim.p.dir).toBe('right');
+    expect(foe.hp).toBeLessThan(hp);
   });
 
   it('kills, and the kill is remembered when the room is re-entered', () => {
@@ -982,6 +998,17 @@ describe('answering a blow', () => {
     sim.step();
     expect(sim.p.dir).toBe('left');
     expect(sim.p.x).toBe(x);
+  });
+
+  it('raises a guard toward a blow coming from behind', () => {
+    const { sim, foe } = duel();
+    sim.p.dir = 'left';
+    while (!(foe.ai.wind > 0)) sim.step();
+    sim.step([{ t: 'block', on: true }]);
+    expect(sim.p.dir).toBe('right');
+    for (let i = 0; i < 20 && !(foe.ai.stun > 0); i++) sim.step();
+    expect(sim.p.hp).toBe(40);
+    expect(foe.ai.stun).toBeGreaterThan(10);
   });
 
   it('explains the warning the first time one is given', () => {

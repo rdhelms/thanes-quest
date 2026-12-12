@@ -68,7 +68,12 @@ export const UI = {
   mana: PALETTE.push([52, 96, 200]) - 1,
   stamina: PALETTE.push([56, 150, 70]) - 1,
   gold: PALETTE.push([220, 174, 52]) - 1,
+  /** The outlines of the hero and of a foe, where something stands in front of them. */
+  self: PALETTE.push([250, 250, 240]) - 1,
+  foe: PALETTE.push([255, 92, 72]) - 1,
 };
+// Those outlines are there to be seen, so night does not dim them.
+GLOWING.add(UI.self).add(UI.foe);
 
 /** Background colour for a material at a brightness (0..1): neighbouring steps blend by ordered dither. */
 export function sceneColour(ramp: number, shade: number, x: number, y: number): number {

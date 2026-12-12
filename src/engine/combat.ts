@@ -4,7 +4,7 @@
 import { all, run } from './rules';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
-import type { ActorState, EnemyDef, Shot } from './types';
+import type { ActorState, Dir, EnemyDef, Shot } from './types';
 
 /** Practice needed for the next skill level: gentle at first, steep for a master. */
 const skillNeed = (lv: number): number => 8 + lv * 2 + Math.floor(Math.max(0, lv - 10) ** 2 * 0.06);
@@ -120,6 +120,67 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (def.ai !== 'prey' && !sim.rs.actors.some((k) => hostile(sim, k))) for (const r of [...(sim.room.rules ?? []), ...sim.content.rules]) if (r.cleared && all(sim, r.if) && !sim.p.dead) run(sim, r.do);
 }
 
+const swingReach = (sim: Sim): number => (hasPerk(sim, 'reach') ? 34 : 28);
+
+/** Whether something this far from the player is in the arc of a swing made facing `dir`. */
+function inArc(dir: Dir, dx: number, dy: number, reach: number): boolean {
+  return dir === 'right' ? dx > -4 && dx < reach && Math.abs(dy) <= 8
+    : dir === 'left' ? dx < 4 && dx > -reach && Math.abs(dy) <= 8
+    : dir === 'down' ? dy > -3 && dy < reach / 2 && Math.abs(dx) <= 15
+    : dy < 3 && dy > -reach / 2 && Math.abs(dx) <= 15;
+}
+
+/** The way to face something this far off: across, unless it is nearly straight above or below. */
+const towards = (dx: number, dy: number): Dir => (Math.abs(dx) >= Math.abs(dy) * 1.5 ? (dx >= 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
+
+const nearest = <T extends { x: number; y: number }>(sim: Sim, list: T[]): T | undefined => {
+  const p = sim.p;
+  let best: T | undefined;
+  let d = Infinity;
+  for (const a of list) {
+    const k = Math.hypot(a.x - p.x, (a.y - p.y) * 2);
+    if (k < d) [best, d] = [a, k];
+  }
+  return best;
+};
+
+/**
+ * A swing, a shot or a guard is made at whatever is there to be fought. Facing it already, or
+ * with nothing about, the player stays as they are; otherwise they turn to it first, so that a
+ * blow is never wasted on empty air with a foe at the player's back.
+ */
+function turnToFoe(sim: Sim, how: 'swing' | 'shoot' | 'guard'): void {
+  const p = sim.p;
+  const foes = sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a));
+  if (!foes.length) return;
+  if (how === 'swing') {
+    const reach = swingReach(sim);
+    if (foes.some((a) => inArc(p.dir, a.x - p.x, a.y - p.y, reach))) return;
+    const near = nearest(sim, foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => inArc(d, a.x - p.x, a.y - p.y, reach))));
+    if (near) p.dir = towards(near.x - p.x, near.y - p.y);
+    return;
+  }
+  if (how === 'shoot') {
+    // An arrow flies straight: at whatever stands nearest across the same stretch of ground.
+    const level = foes.filter((a) => Math.abs(a.y - p.y) <= 6);
+    const ahead = (a: ActorState): boolean => (p.dir === 'right' ? a.x > p.x : p.dir === 'left' ? a.x < p.x : false);
+    if (level.some(ahead)) return;
+    const near = nearest(sim, level);
+    if (near) p.dir = near.x >= p.x ? 'right' : 'left';
+    return;
+  }
+  // A guard goes up against whatever is about to land: a blow being wound up, then anything
+  // flying in, then simply the nearest foe.
+  const shots = sim.rs.shots.filter((s) => s.from === 'enemy' && Math.sign(p.x - s.x) === Math.sign(s.dx) && Math.abs(s.y - p.y) <= 8);
+  const threat = nearest(sim, foes.filter((a) => a.ai.wind > 0 || a.ai.atk > 0)) ?? nearest(sim, shots) ?? nearest(sim, foes.filter((a) => Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 60));
+  if (threat) p.dir = towards(threat.x - p.x, threat.y - p.y);
+}
+
+/** Raise the guard, turned to meet whatever is coming. */
+export function raiseGuard(sim: Sim): void {
+  turnToFoe(sim, 'guard');
+}
+
 /** The moment a swing connects: everything in the arc in front of the player is struck. */
 export function swingHit(sim: Sim): void {
   const p = sim.p;
@@ -132,19 +193,12 @@ export function swingHit(sim: Sim): void {
     p.cd.winded = 240;
     sim.note(sim.text('winded'));
   }
-  const reach = hasPerk(sim, 'reach') ? 34 : 28;
+  const reach = swingReach(sim);
   // A blow struck just after a parry lands twice as hard, for those who have learned how.
   const riposte = (p.cd.riposte ?? 0) > 0 && hasPerk(sim, 'riposte');
   for (const a of sim.rs.actors) {
     if (!alive(a) || coming(a)) continue;
-    const dx = a.x - p.x;
-    const dy = a.y - p.y;
-    const inArc =
-      p.dir === 'right' ? dx > -4 && dx < reach && Math.abs(dy) <= 8
-      : p.dir === 'left' ? dx < 4 && dx > -reach && Math.abs(dy) <= 8
-      : p.dir === 'down' ? dy > -3 && dy < reach / 2 && Math.abs(dx) <= 15
-      : dy < 3 && dy > -reach / 2 && Math.abs(dx) <= 15;
-    if (!inArc) continue;
+    if (!inArc(p.dir, a.x - p.x, a.y - p.y, reach)) continue;
     // Those who have learned to finish things hit the half-beaten harder.
     const finish = hasPerk(sim, 'executioner') && a.hp < (a.ai.max ?? sim.content.enemies[a.ref]?.hp ?? 0) / 2 ? 1.25 : 1;
     const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish;
@@ -164,12 +218,14 @@ export function playerAttack(sim: Sim): void {
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   if (w?.kind === 'bow') {
     if ((p.cd.bow ?? 0) > 0) return;
+    turnToFoe(sim, 'shoot');
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
     shoot(sim, 'arrow', (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'hawkeye') ? 1.25 : 1));
     sim.sound('swing');
     return;
   }
+  turnToFoe(sim, 'swing');
   p.act = 'swing';
   p.t = 0;
   p.frame = 0;

@@ -112,7 +112,12 @@ function fit(): void {
   canvas.style.width = `${SW * scale}px`;
   canvas.style.height = `${SH * scale}px`;
 }
-if (touch) setupTouch(shell, renderer, canvas, fit);
+if (touch) {
+  // There is no Shift key on a phone: the button says Guard.
+  content.text.parryHint = 'A gold ! means a blow is coming. Hold Guard as it shows, to turn it aside.';
+  content.text.shieldHint = 'Shield on your arm. Hold Guard to raise it.';
+  setupTouch(shell, renderer, canvas, fit);
+}
 else setupBar(shell);
 setupPointer(shell, renderer, canvas);
 window.addEventListener('resize', fit);

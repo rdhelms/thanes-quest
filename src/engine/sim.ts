@@ -2,7 +2,7 @@
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
 import { buildScene } from './build';
-import { hasPerk, hostile, playerAttack, swingHit, updateCombat } from './combat';
+import { hasPerk, hostile, playerAttack, raiseGuard, swingHit, updateCombat } from './combat';
 import { command } from './commands';
 import { cellOf, depthOf, parseWild, roomOf } from './frontier';
 import { Parser } from './parser';
@@ -626,6 +626,7 @@ export class Sim {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
         if (it.on && !p.blocking) {
           p.guardT = this.state.tick;
+          raiseGuard(this);
           if (!hasPerk(this, 'ironarm')) p.sp = Math.max(0, p.sp - 1.5);
         }
         p.blocking = it.on;
