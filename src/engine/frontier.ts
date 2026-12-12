@@ -232,6 +232,25 @@ function wayThrough(c: Content, X: number, Y: number, wall: Side): { way: Side; 
   return null;
 }
 
+/**
+ * Going from one cell to another beyond the wall of a march, the pass to go by: on the first
+ * wall between them, the one that makes the shortest way of it. Null if no wall is in the way.
+ */
+export function passBetween(c: Content, from: [number, number], to: [number, number]): [number, number] | null {
+  const [a, b] = [ringOf(from[0], from[1]), ringOf(to[0], to[1])];
+  const r = c.frontier?.marches?.rings.find((m) => a <= m && m < b);
+  if (r === undefined) return null;
+  let best: [number, number] | null = null;
+  let cost = Infinity;
+  for (let y = -r; y <= r; y++)
+    for (let x = -r; x <= r; x++) {
+      if (!isPass(c, x, y)) continue;
+      const d = Math.hypot(x - from[0], y - from[1]) + Math.hypot(to[0] - x, to[1] - y);
+      if (d < cost) [best, cost] = [[x, y], d];
+    }
+  return best;
+}
+
 /** The biome a cell of the frontier will be, without building it. Cheap enough to scan with. */
 export function kindAt(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;

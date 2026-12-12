@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { edgeOf, isPass, kindAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { edgeOf, homes, isPass, kindAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { wayTo } from '../src/game/behaviours';
 import type { Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
-import { game, walk } from './helpers';
+import { game, type, walk } from './helpers';
 
 const f = content.frontier!;
 const ring = (x: number, y: number): number => Math.max(Math.abs(x), Math.abs(y));
@@ -202,6 +203,20 @@ describe('the marches', () => {
     const sim = game(wildId(0, rings[0]));
     sim.state.flags[(open.if[0] as { flag: string }).flag] = true;
     expect(sim.lookOf(sim.room)).toMatch(/There is a gap through it/);
+  });
+
+  it('is told of, by whoever tells of a place beyond it, with the way through', () => {
+    const at = homes(content).runa;
+    const sim = game(wildId(at[0], at[1]));
+    const runa = sim.rs.actors.find((a) => a.ref === 'runa')!;
+    [sim.p.x, sim.p.y] = [runa.x + 14, runa.y];
+    sim.state.flags['runa.met'] = true;
+    const said = type(sim, 'ask runa about work').join(' ');
+    expect(said).toContain('stone table');
+    // The pass she names is one, and is the way to go.
+    const pass = passBetween(content, at, f.grid.dolmen)!;
+    expect(isPass(content, pass[0], pass[1])).toBe(true);
+    expect(said).toContain(`the gap through it is ${wayTo(pass[0] - at[0], pass[1] - at[1])} of here`);
   });
 
   it('keeps everything the first story needs inside the first march, and the rest where the second says it is', () => {

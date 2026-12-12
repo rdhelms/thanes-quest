@@ -2,7 +2,7 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { gainSkill, hostile } from '../engine/combat';
-import { cellOf, depthOf, findNear, homes, lair, parseWild, roomOf, wildId } from '../engine/frontier';
+import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
@@ -168,7 +168,10 @@ export const behaviours: Record<string, Behaviour> = {
     if (at && marks.length) {
       const [id, cell] = marks[0];
       sim.state.flags[`goal.${id}`] = id;
-      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])), who);
+      // With a wall between, the way through it is worth more than the way to it.
+      const pass = passBetween(sim.content, at, cell);
+      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
+      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
       sim.note('The place is marked on your map.');
       return;
     }
