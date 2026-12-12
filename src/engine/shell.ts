@@ -742,8 +742,9 @@ export class Shell {
     const people = sim.rs.actors.filter((a) => a.kind === 'npc' && c.chars[a.ref]);
     // Whoever was offered last stays offered a little further off, so that a button does not
     // blink out under a thumb as somebody shifts their feet, or the nearest changes by a step.
+    const nearest = people.filter((a) => dist(a.x, a.y) <= 48).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
     const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= 64);
-    const who = kept ?? people.filter((a) => dist(a.x, a.y) <= 48).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
+    const who = kept && (!nearest || dist(nearest.x, nearest.y) > dist(kept.x, kept.y) - 6) ? kept : nearest;
     this.talkOffer = who?.ref ?? null;
     if (who) here.push({ label: `Talk to ${c.chars[who.ref].name}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
     const close = sim.things().filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));

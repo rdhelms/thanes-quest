@@ -154,6 +154,8 @@ function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
     if (now === order) return;
     order = now;
     row.replaceChildren(...buttons);
+    // A little room before what is known and carried, where its numbers start again from 1.
+    buttons.forEach((b, i) => b.classList.toggle('belt', numbered && i > 0 && list[i].key === '1'));
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
     row.scrollTop = 0;
     row.scrollLeft = 0;
