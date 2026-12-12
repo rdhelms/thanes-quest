@@ -35,11 +35,13 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 ## How to play
 
 - **Arrow keys** walk. (The menu can switch this to tap-to-start, tap-to-stop.) A click or a tap on
-  the picture walks to that spot, round whatever is in the way; on a door it goes in, and at the
-  edge of the picture it walks off into the next one. On somebody, it walks over and talks to
+  the picture walks to that spot, round whatever is in the way; on a door it goes in; on a
+  building or a tree, to the foot of it. Near a side or the foot of the picture, or on the open sky
+  above the way on, it walks off into the next one. On somebody, it walks over and talks to
   them; on a thing, it takes it, or looks at it; on something hostile, it strikes if it is within
   the blow and closes with it if not. A mouse shows a hand over whatever a click would do more
-  than walk to.
+  than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
+  and a tap on a row that costs or fetches silver only marks it: a second tap trades.
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
   the runewords and spells you know, the map. Click one, or press its number on an empty typing

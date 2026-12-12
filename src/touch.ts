@@ -424,8 +424,22 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     }
     if (m.k === 'list') {
       const r = canvas.getBoundingClientRect();
-      const row = renderer.hitList(((e.clientX - r.left) / r.width) * SW, ((e.clientY - r.top) / r.height) * SH);
-      if (row < 0) return;
+      const [x, y] = [((e.clientX - r.left) / r.width) * SW, ((e.clientY - r.top) / r.height) * SH];
+      const row = renderer.hitList(x, y);
+      if (row < 0) {
+        // A tap off a list that can be put away puts it away.
+        const o = renderer.overlay;
+        if (m.cancel && o && (x < o.x || x >= o.x + o.w || y < o.y || y >= o.y + o.h)) shell.keyDown('Escape');
+        return;
+      }
+      if (shell.justShown) return;
+      // A finger that lands on a row that costs or fetches silver only marks it: a second tap trades.
+      if (e.pointerType !== 'mouse' && row !== m.sel && /\(\d+ silver\)/.test(m.items[row])) {
+        m.sel = row;
+        shell.noteText = 'Tap it again to trade.';
+        shell.noteUntil = shell.uiTick + 60;
+        return;
+      }
       m.sel = row;
     }
     shell.press();

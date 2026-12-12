@@ -182,6 +182,18 @@ export class Shell {
     return this.modals[0];
   }
 
+  /** The box showing, and when it came up. */
+  private shown: Modal | undefined;
+  private shownAt = 0;
+
+  /**
+   * True for a moment after a box comes up: a tap then was meant for whatever was there before
+   * it, a box just answered or the picture, and must not choose anything in this one.
+   */
+  get justShown(): boolean {
+    return this.modal !== this.shown || this.uiTick - this.shownAt < 8;
+  }
+
   /** Show a message, split across several boxes if it is long. */
   message(text: string, who?: string): void {
     const lines = wrap(text, 32);
@@ -238,6 +250,7 @@ export class Shell {
 
   tick(): void {
     this.uiTick++;
+    if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     if (this.modal) return;
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
@@ -394,7 +407,13 @@ export class Shell {
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
     const at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
     this.tally.pointed++;
-    if (!at) return this.walkTo(x, y);
+    if (!at) {
+      // Pointing at a building or a tree standing in the scene means: go to the foot of it, in
+      // front, and not round behind it to wherever is nearest the spot pointed at.
+      const foot = this.sim.scene().pri[Math.max(0, Math.min(PH - 1, y)) * PW + Math.max(0, Math.min(PW - 1, x))];
+      if (foot > y && !this.edgeAt(x, y) && !this.doorAt(x, y)) y = Math.min(PH - 3, foot + 2);
+      return this.walkTo(x, y);
+    }
     if (at.k === 'fight') {
       // The arc of a swing, as the fight reckons it. With a bow, anything ahead and level is in range.
       const p = this.sim.p;
