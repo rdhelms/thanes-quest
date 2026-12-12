@@ -173,7 +173,7 @@ manual slots. You can die. It is usually funny, and always your own fault.
 
 ### Debug commands (development server only)
 
-`/tp <room>` jumps to a room, `/give <item>` adds an item, `/set <flag> [value]` sets a world flag,
+`/tp <room>` jumps to a room, `/give <item>` adds an item, `/teach <word:iska or spell>` teaches it, `/set <flag> [value]` sets a world flag,
 `/pos` reports where you are.
 
 ## How it is built

@@ -30,6 +30,7 @@ export const vocab: VocabDef = {
     push: ['shove', 'press', 'move'],
     pull: ['tug', 'drag', 'yank'],
     sit: ['sit down', 'sit on', 'sit in'],
+    relieve: ['dismiss', 'release', 'salute', 'stand down', 'discharge'],
     sleep: ['rest', 'nap', 'lie down', 'lie'],
     pet: ['stroke', 'pat', 'touch', 'feel'],
     kiss: ['hug', 'embrace'],

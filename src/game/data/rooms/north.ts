@@ -95,6 +95,11 @@ export const northgate: RoomDef = {
         { say: 'You say the sun\'s name.\n\nThey cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
       ],
     },
+    // What the gate makes a person want to try. Only somebody who posted them could stand them down.
+    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [BROKEN], do: [{ say: 'They have been relieved. Somebody bigger than you told them.' }] },
+    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
+    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same. Whatever they are waiting to see, it is not a ring.' }] },
+    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], do: [{ say: 'You tell them they are relieved. They come on all the same. You are not who posted them.' }] },
     { on: 'sol', if: [BROKEN], do: [{ say: 'SOL. In the towers nobody stirs. They have been told already, and by something bigger than a word.' }] },
     { on: 'sol', do: [{ say: 'SOL. In the dark of the towers there is a sound like a row of men turning their faces to the wall.' }] },
     { on: 'iska', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'ISKA. They stop where they stand; but they were not going anywhere. When the word lets go of them they are exactly as they were. Stillness is no news to these.' }] },

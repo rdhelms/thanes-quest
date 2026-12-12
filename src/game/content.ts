@@ -355,6 +355,7 @@ const rules: Rule[] = [
   { on: ['light *', 'light', 'use flint', 'use flint *'], if: [{ has: 'flint' }], do: [{ say: 'You strike a spark, and it would take, too. But there is nothing here you want burnt, and a fire out here is a lamp in the window for everything with teeth.' }] },
   { on: ['light *', 'light'], do: [{ say: 'You have nothing to light it with, and it would not thank you.' }] },
   { on: ['use ring', 'look ring', 'take ring'], if: [{ has: 'ring' }], do: [{ say: 'You turn the ring on your finger. It is old, and worn smooth by a good many hands.' }] },
+  { on: ['relieve', 'relieve *'], do: [{ say: 'Nobody here is waiting for you to say they may go.' }] },
   { on: ['dance', 'dance *'], do: [{ say: 'You dance a few steps. Nobody applauds, but nobody stops you either.' }] },
   { on: ['sing', 'sing *'], do: [{ say: 'You sing the one verse you know. The echo improves it slightly.' }] },
   { on: ['pray', 'pray *'], do: [{ say: 'You offer a few words to whoever is listening. The cold does not let up, but you feel a little better.' }] },

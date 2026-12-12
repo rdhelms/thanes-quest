@@ -156,7 +156,7 @@ export const chars: Record<string, CharDef> = {
     name: 'Tova',
     nouns: ['tova'],
     spec: { size: 0.7, skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'cream', legs: 'cream', boots: 'fur', dress: true, collar: 'fur' },
-    look: 'A girl of about seven, sitting up in the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
+    look: 'A girl of about seven, sitting on the edge of the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
     lookWhen: [{ if: [{ knows: 'word:sol' }], look: 'A girl of about seven, by the hearth, with a lump of purple wool in her lap and two needles going at it like somebody killing a snake.' }],
     talk: [
       { if: [{ flag: 'hall.feast' }], brief: true, say: 'Tova is asleep: properly asleep, with her mouth shut and her fists up by her face. Every so often somebody comes and looks at her breathing, and goes away again.' },
