@@ -100,7 +100,7 @@ export const hangtree: RoomDef = {
     { id: 'treearcher', kind: 'archer', x: 60, y: 140, level: 2 },
   ],
   things: [
-    { id: 'oak', nouns: ['tree', 'rope'], x: 174, y: 126, reach: 40, try: ['cut rope'], look: 'An oak, dead these hundred years and hard as iron. The ropes are newer. Some are very new. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way.',
+    { id: 'oak', nouns: ['tree', 'rope'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [{ flag: 'tree.cut' }], try: [] }], look: 'An oak, dead these hundred years and hard as iron. The ropes are newer. Some are very new. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way.',
       lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it. It is only a tree again.' }],
     },
     {
@@ -109,7 +109,7 @@ export const hangtree: RoomDef = {
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
-    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
+    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ flag: 'tree.looted' }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
     { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.' },
   ],
   rules: [
@@ -158,7 +158,7 @@ export const dolmen: RoomDef = {
   things: [
     { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall. It has lain up there, level as a board, since before anybody was counting winters.' },
     {
-      id: 'rune', nouns: ['rune', 'inscription'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'],
+      id: 'rune', nouns: ['rune', 'inscription'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },

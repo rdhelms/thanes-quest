@@ -91,9 +91,17 @@ describe('the second story', () => {
     expect(said.indexOf('You breathe on the coal')).toBeLessThan(said.indexOf('Wipe your feet'));
   });
 
-  it('does not offer to light a hearth that is burning', () => {
+  it('does not offer what is already done: a hearth that burns, ropes cut, a rune read', () => {
     const sim = thane('hall', 160, 124);
     expect(offered(sim)).not.toContain('light fire');
+    const tree = thane('hangtree', 174, 132);
+    tree.state.flags['tree.cut'] = true;
+    expect(offered(tree)).not.toContain('cut rope');
+    const table = thane('dolmen', 160, 136);
+    expect(offered(table)).toContain('wait');
+    table.teach('word:sol');
+    expect(offered(table)).not.toContain('wait');
+    expect(offered(table)).not.toContain('read rune');
   });
 
   it('knows the way to a place the journal names', () => {
