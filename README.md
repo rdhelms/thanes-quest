@@ -321,6 +321,7 @@ npm run play -- :new ":state save.json" look                    # ...from a save
 
 node tools/browser.cjs serve &                                     # play in a real browser: one kept open...
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)
+TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a play tester, seeing only the screen
 
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
@@ -332,6 +333,9 @@ npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- words      # words used in descriptions that the parser does not know
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
+STATES=dir npm test      # ...keeps the game at fifteen points of the story, in dir, for these two:
+npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
+npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass

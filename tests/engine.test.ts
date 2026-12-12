@@ -3504,8 +3504,8 @@ describe('the night the hearth is lit', () => {
     // The night ends by the fire, not out in the square. Everybody has gone home: the hall has only its Elder and the girl.
     expect(shell.sim.state.room).toBe('hall');
     expect(folk(shell)).toEqual(['marta', 'tova']);
-    // And sleeps till the morning everybody will talk about: the night is over.
-    expect(farewell).toContain('In the morning there is smoke from every roof');
+    // And sleeps a day and a night, as Halla and the Elder do, till the morning everybody will talk about.
+    expect(farewell).toContain('There is smoke from every roof');
     expect(shell.sim.daylight()).toBe(1);
     expect(typed(shell, 'sleep')[0]).toContain('somebody small is already awake');
     expect(typed(shell, 'talk to elder').join(' ')).toContain("He'll be half right");

@@ -30,7 +30,8 @@
 // Real keys and clicks go to the page. The development build's `window.game` is read only to know
 // when a box or a menu is up, where things stand, and when a walk is over. PORT moves the control
 // port (7777) and GAME the address of the game (http://localhost:5173/), so that two can run side by
-// side; VIEW=WxH and TOUCH=1 set the window, for the phone layout (add ?touch to the address).
+// side; VIEW=WxH and TOUCH=1 set the window, for the phone layout (add ?touch to the address), and
+// PROFILE names the browser profile kept on disk, so that one player's saves are not another's.
 //
 // Needs Playwright and a Chromium, which are not dependencies of the game: `npm i -D playwright`
 // and `npx playwright install chromium` where they are not already on the machine.
@@ -51,7 +52,7 @@ const serve = async () => {
   const touch = !!process.env.TOUCH;
   const [vw, vh] = (process.env.VIEW || '640x430').split('x').map(Number);
   // A profile kept on disk, so saved games outlive this process.
-  const ctx = await chromium.launchPersistentContext(path.join(CACHE, 'profile'), { viewport: { width: vw, height: vh }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch });
+  const ctx = await chromium.launchPersistentContext(path.join(CACHE, process.env.PROFILE || 'profile'), { viewport: { width: vw, height: vh }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch });
   let page = await ctx.newPage();
   const logs = [];
   const hook = (p) => {
@@ -73,6 +74,16 @@ const serve = async () => {
       else if (a.wait) { await page.waitForTimeout(a.wait); }
       else if (a.click) { await page.mouse.click(a.click[0], a.click[1]); }
       else if (a.tap) { await page.touchscreen.tap(a.tap[0], a.tap[1]); }
+      else if (a.touchHold) {
+        // A finger held down on one spot, as a thumb on the walking pad or the Guard button.
+        const [x, y, ms] = a.touchHold;
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        await page.waitForTimeout(ms ?? 500);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await cdp.detach();
+      }
+      else if (a.shotTo) { await page.screenshot({ path: a.shotTo }); out.push(a.shotTo); }
       else if (a.tapText) { const el = page.getByText(a.tapText, { exact: !!a.exact }).first(); await el.tap(); }
       else if (a.shot) { const f = path.join(CACHE, a.shot + '.png'); await page.screenshot({ path: f }); out.push(f); }
       else if (a.eval) { out.push(await page.evaluate(a.eval)); }

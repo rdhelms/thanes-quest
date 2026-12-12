@@ -39,7 +39,7 @@ const items: Record<string, ItemDef> = {
   },
   ring: {
     id: 'ring', weight: 0, keep: 'It does not come off as easily as it went on.', name: 'brass ring', nouns: ['ring'], kind: 'misc',
-    look: 'A plain ring of brass, old, and worn smooth by a good many hands. It was on Marta\'s finger, and before that it was kept by. It fits.',
+    look: 'A plain ring of brass, old, and worn smooth by a good many hands. It was on Marta\'s finger. It fits.',
     don: [{ say: 'It is on your finger, where Marta put it. You turn it. It is worn smooth, inside and out.' }],
   },
   hatchet: { id: 'hatchet', weight: 4, icon: 'hatchet', name: 'hatchet', nouns: ['hatchet'], kind: 'weapon', power: 4, look: 'A wood-hatchet with a nicked edge. Made for kindling, but it has no opinions about what it splits.' },
