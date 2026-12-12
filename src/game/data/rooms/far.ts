@@ -176,9 +176,9 @@ export const dolmen: RoomDef = {
     { on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
     {
       on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ night: false }, { not: { knows: 'word:sol' } }],
-      do: [{ run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
+      do: [{ set: 'hero.pose', to: 'sit' }, { run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
     },
-    { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },
+    { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },
     { on: ['push table', 'push menhir', 'pull table'], do: [{ say: 'You lean on it. It has stood through everything the sky could think of for longer than there have been people to lean on it.' }] },
   ],
 };

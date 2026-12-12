@@ -531,6 +531,7 @@ export class Sim {
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];
+      this.state.flags['hero.pose'] = false;
     }
     this.state.room = id;
     const rs = this.roomState(id);
@@ -698,10 +699,13 @@ export class Sim {
       return;
     }
     const { mdx, mdy } = p;
+    // A rule can sit the player down, or put them on their knees (the flag `hero.pose`), until they move.
+    const pose = this.state.flags['hero.pose'];
     if (!mdx && !mdy) {
-      p.act = 'idle';
+      p.act = pose === 'sit' || pose === 'kneel' ? pose : 'idle';
       return;
     }
+    if (pose) this.state.flags['hero.pose'] = false;
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
     const room = this.state.room;
     const mx = mdx ? this.tryStep(mdx * 2, 0) : false;
@@ -810,8 +814,15 @@ export class Sim {
     const sc = this.scene();
     for (const a of this.rs.actors) {
       if (a.kind !== 'npc') continue;
-      const def = (this.room.npcs ?? []).find((n) => n.char === a.ref);
+      // The one of their places that holds as things stand now (somebody may be in a room in more than one way).
+      const def = (this.room.npcs ?? []).find((n) => n.char === a.ref && all(this, n.if)) ?? (this.room.npcs ?? []).find((n) => n.char === a.ref);
       const box = def?.wander;
+      // Whoever sits or kneels stays as they are, and does not turn round for anybody.
+      if (def?.pose) {
+        a.act = def.pose;
+        a.dir = def.dir ?? 'down';
+        continue;
+      }
       if (a.wait > 0) {
         a.wait--;
         a.act = 'idle';

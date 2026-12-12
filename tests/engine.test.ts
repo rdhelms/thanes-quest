@@ -3711,7 +3711,9 @@ describe('the thaw, where it can be seen', () => {
     expect(shown(sim, 'village')).not.toContain('hall:smoke');
     expect(shown(sim, 'farm')).not.toContain('hall:smoke');
     sim.state.flags['hearth.lit'] = true;
-    expect(shown(sim, 'village')).toContain('hall:smoke');
+    expect(shown(sim, 'village')).toContain('hall');
+    expect(shown(sim, 'village')).not.toContain('hall:cold');
+    expect(shown(sim, 'farm')).toContain('hall:smoke');
     expect(shown(sim, 'village')).not.toContain('melt');
     // The winter breaking far to the north changes nothing here until the thaw has come south.
     sim.state.flags['winter.broken'] = true;

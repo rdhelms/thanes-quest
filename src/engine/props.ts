@@ -152,6 +152,8 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
         if (lx >= -2 && lx < ww + 2) sc.put(px, py, thaw ? R.wood : R.snow, thaw ? 0.5 : 0.96, y);
       } else if (glass) {
         if (lx === 5 || lx === 6 || lyy === 5) sc.put(px, py, R.wood, 0.16, y);
+        // A cold hall shows nothing at its window: there is no fire behind it.
+        else if (p.v === 'cold') sc.put(px, py, R.ink, 0.1 + 0.08 * ((lx + lyy) & 1), y);
         else sc.put(px, py, R.fire, 0.62 + 0.3 * (1 - Math.hypot(lx - 5.5, lyy - 5) / 8), y);
       } else if (lx >= -1 && lx <= ww) sc.put(px, py, R.wood, 0.78, y);
       else sc.put(px, py, R.wood, (py & 1 ? 0.5 : 0.34) - (lx < -6 || lx > ww + 5 ? 0.12 : 0), y);

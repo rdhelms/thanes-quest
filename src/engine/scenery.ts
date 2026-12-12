@@ -478,6 +478,21 @@ function bed(sc: Scene, p: P): void {
       }
     }
   }
+  // Somebody in it, under every fur there is: a head on the pillow, and the shape of a small body.
+  if (p.v === 'sleeper') {
+    const hx = l + 3 + Math.round(0.16 * span);
+    const hy = y - 18;
+    for (let dy = -2; dy <= 2; dy++)
+      for (let dx = -3; dx <= 3; dx++) {
+        if ((dx / 3.2) ** 2 + (dy / 2.4) ** 2 > 1) continue;
+        sc.put(hx + dx, hy + dy, dx < -1 || dy === -2 ? R.brown : R.skin, dx < -1 || dy === -2 ? 0.4 : 0.7 - 0.08 * dy, y);
+      }
+    for (let px = hx + 5; px < hx + 26; px++) {
+      const t = (px - hx - 5) / 21;
+      const lift = Math.round(2 * Math.sin(Math.PI * Math.min(1, t * 1.3)));
+      for (let k = 0; k < lift; k++) sc.put(px + 1, hy - 1 - k, R.cream, 0.95, y);
+    }
+  }
   // headboard and footboard
   for (let py = y - 33; py < y; py++)
     for (let px = l - 4; px <= l; px++) {

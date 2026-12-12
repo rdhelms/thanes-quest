@@ -912,12 +912,12 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [{ quest: 'stores', is: 0 }, LIT],
-        say: `"They came at night, two nights after the fires went. Took the seed grain. All of it." Gorm looks at the barrel by the door, which is very empty. "There was smoke from the one roof in the whole valley, then. From up on the pass it must have looked as if there was nobody left down here to mind." He breathes out. "A farm can lose a winter. It can't lose a spring. They're camped south-west, past the ford; I saw their smoke. I'm no fighter. Bring back my grain and I'll pay you everything I have, which is twenty-five silver."`,
+        say: `"They came at night, two nights after the fires went. Took the seed grain. All of it." Gorm looks at the barrel by the door, which is very empty. "There was smoke from the one roof in the whole valley, then. From up on the pass it must have looked as if there was nobody left down here to mind." He breathes out. "A farm can lose a winter. It can't lose a spring. They're camped south-west, past the ford, in the trees. I'm no fighter. Bring back my grain and I'll pay you everything I have, which is twenty-five silver."`,
         do: [{ quest: 'stores', stage: 1 }, { score: 2, id: 'stores.start' }],
       },
       {
         if: [{ quest: 'stores', is: 0 }],
-        say: `"They came at night, two nights after the fires went. Took the seed grain. All of it." Gorm does not lift his head far out of his hands. "One chimney smoking in a whole valley. From up on the pass it must look as if there's nobody left down here to mind." He breathes out. "A farm can lose a winter. It can't lose a spring. They're camped south-west, past the ford; I saw their smoke. Smoke! They can keep a fire, out there. I'm no fighter. Bring back my grain and I'll pay you everything I have, which is twenty-five silver."`,
+        say: `"They came at night, two nights after the fires went. Took the seed grain. All of it." Gorm does not lift his head far out of his hands. "One chimney smoking in a whole valley. From up on the pass it must look as if there's nobody left down here to mind." He breathes out. "A farm can lose a winter. It can't lose a spring. They're camped south-west, past the ford, as cold as we are. I'm no fighter. Bring back my grain and I'll pay you everything I have, which is twenty-five silver."`,
         do: [{ quest: 'stores', stage: 1 }, { score: 2, id: 'stores.start' }],
       },
       {
@@ -925,7 +925,7 @@ export const chars: Record<string, CharDef> = {
         say: `You swing the sack down off your shoulder. Gorm looks at the G burned into it, then at you, then at the sack again, and for a moment you think he is going to cry. He counts twenty-five silver into your hand instead, very carefully, and then adds a cheese.`,
         do: [{ lose: 'grain' }, { gold: 25 }, { give: 'cheese' }, { quest: 'stores', stage: 2 }, { score: 10, id: 'stores.done' }],
       },
-      { if: [{ quest: 'stores', is: 1 }], say: `"South-west, past the ford. You'll see their smoke. Mind yourself."` },
+      { if: [{ quest: 'stores', is: 1 }], say: `"South-west, past the ford, in the trees. Mind yourself."` },
       { if: [THAW], say: `"The snow on the south field has gone soft. Soft! I put my hand in it." Gorm holds the hand up, as if it might still be wet. "I'll be sowing in a month. You'll have the first loaf, Thane, and the second."` },
       { if: [COLD], say: `"There'll be a spring now, thanks to you. If there's a spring." Gorm looks at Halla's little fire. "I'd give the grain back to see that stand up straight."` },
       { say: `"There'll be a spring now, thanks to you. Have you met the sheep? They like you. As much as they like anything."` },
@@ -937,7 +937,7 @@ export const chars: Record<string, CharDef> = {
       ],
       grain: `"Seed for the whole east field, in a sack with my mark on it: a G in a ring."`,
       bandit: `"Three of them, I think. One with a bow. They laughed, that's what I remember."`,
-      camp: `"South-west, past the ford, in the trees. I saw smoke."`,
+      camp: `"South-west, past the ford, in the trees. I followed the drag-marks."`,
       work: `"Bring back my grain. That's all the work I have, and all I can pay for."`,
       tarn: `"North-east. Old Fenn lives on the shore. Don't cross the ice: it looks sound and isn't."`,
       tower: `"The old watchtower, out past the ford, a morning down the south road. Nobody goes there. Somebody has been lately; I've seen a light. A fire'll light, out there."`,

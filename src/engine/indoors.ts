@@ -734,7 +734,8 @@ function ashlar(x: number, y: number, seed: number, ch = 6): number {
 
 /**
  * A fireplace against the back wall, with a chimney breast up through the ceiling and a plank
- * mantel. `w` is the outside width. `lit`: 0 a sulking fire, 1 a good one, 2 a roaring one.
+ * mantel. `w` is the outside width. `lit`: -1 a dead hearth, swept, 0 a sulking fire, 1 a good one,
+ * 2 a roaring one.
  * v: 'inn' coursed stone, a kettle on the hob and the bellows; 'hut' fieldstone and a pot on a crane.
  */
 function fireplace(sc: Scene, p: P): void {
@@ -744,6 +745,7 @@ function fireplace(sc: Scene, p: P): void {
   const oh = 24;
   const hut = p.v === 'hut';
   const lit = p.lit ?? 0;
+  const dead = lit < 0;
   const stoneAt = (px: number, py: number): number => (hut ? cobble(px, py, 301, 11, 8) : ashlar(px, py, 302));
   const mantel = y - oh - 8;
   const mat = hut ? R.stone : R.earth;
@@ -777,7 +779,7 @@ function fireplace(sc: Scene, p: P): void {
         const side = ow - ax < 3;
         let s = side ? 0.24 : 0.06 + 0.08 * depth;
         const g = clamp(1 - Math.hypot((px - x) / (ow * 0.9), (py - y) / 10));
-        if (g > 0.2 && hash2(px, py, 303) < g * (lit ? 1 : 0.6)) {
+        if (!dead && g > 0.2 && hash2(px, py, 303) < g * (lit ? 1 : 0.6)) {
           sc.put(px, py, R.fire, 0.05 + (lit ? 0.3 : 0.15) * g, y);
           continue;
         }
@@ -789,11 +791,12 @@ function fireplace(sc: Scene, p: P): void {
   for (let py = y - 2; py < y + 1; py++) for (let px = Math.floor(x - jw - 3); px <= x + jw + 3; px++) sc.put(px, py, mat, py === y - 2 ? 0.66 : 0.32, y + 1);
   for (let px = x - ow + 3; px <= x + ow - 3; px++) {
     const ember = hash2(px, 1, 305);
-    sc.put(px, y - 3, ember > (lit ? 0.4 : 0.7) ? R.fire : R.rock, ember > 0.5 ? 0.3 + 0.4 * ember : 0.4, y);
+    sc.put(px, y - 3, !dead && ember > (lit ? 0.4 : 0.7) ? R.fire : R.rock, ember > 0.5 ? 0.3 + 0.4 * ember : 0.4, y);
   }
-  line(sc, x - 7, y - 4, x + 6, y - 6, R.wood, 0.1, y, 2.4);
-  if (lit) line(sc, x + 7, y - 4, x - 5, y - 7, R.wood, 0.14, y, 2.4);
-  sc.flames.push({ x, y: y + 1, up: 4, size: lit === 2 ? 1.05 : lit ? 0.85 : 0.45 });
+  // A dead hearth is swept: no log on it, and nothing alight.
+  if (!dead) line(sc, x - 7, y - 4, x + 6, y - 6, R.wood, 0.1, y, 2.4);
+  if (lit > 0) line(sc, x + 7, y - 4, x - 5, y - 7, R.wood, 0.14, y, 2.4);
+  if (!dead) sc.flames.push({ x, y: y + 1, up: 4, size: lit === 2 ? 1.05 : lit ? 0.85 : 0.45 });
   if (hut) {
     // A crane swung over the fire, and the pot on its hook.
     const cx = x + ow - 1;
@@ -806,8 +809,8 @@ function fireplace(sc: Scene, p: P): void {
         if (py > y - oh + 9 && d > 1) continue;
         sc.put(px, py, R.metal, py === y - oh + 8 ? 0.55 : 0.28 - 0.025 * (px - x) - (d > 0.7 ? 0.1 : 0), y);
       }
-    // Steam off the pot.
-    for (let k = 0; k < 8; k++) if (k % 3 !== 1) sc.put(x - 2 + Math.round(Math.sin(k * 0.8) * 1.5), y - oh + 6 - k, R.white, 0.75, y);
+    // Steam off the pot, if there is anything under it.
+    if (!dead) for (let k = 0; k < 8; k++) if (k % 3 !== 1) sc.put(x - 2 + Math.round(Math.sin(k * 0.8) * 1.5), y - oh + 6 - k, R.white, 0.75, y);
   } else {
     // A kettle on the hob, and the bellows that keep the fire alive.
     const kx = x - ow + 4;
