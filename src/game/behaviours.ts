@@ -27,7 +27,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (f['marta.met']) return;
     f['marta.met'] = true;
     sim.say(
-      `The door opens and lets the cold in, and the room goes quiet the way a room does for one person. The woman who comes in is tall and thin and very straight in the back, with a muffler of purple wool that is the only colour in the room. She looks at nobody but you, for long enough that you start to feel the cold again.\n\n"Who would miss you?" says Marta Coldhand.\n\nYou have no answer to that${f['sigga.met'] ? ' either' : ''}.\n\n"Good," she says. "Come up to the hall."`,
+      `The door opens and lets the cold in, and the room goes quiet the way a room does for one person. The woman who comes in is tall and thin and very straight in the back, with a muffler of purple wool that is the only colour about her. She looks at nobody but you, for long enough that you start to feel the cold again.\n\n"Who would miss you?" says Marta Coldhand.\n\nYou have no answer to that${f['sigga.met'] ? ' either' : ''}.\n\n"Good," she says. "Come up to the hall."`,
     );
     sim.setQuest('hearth', 1);
   },

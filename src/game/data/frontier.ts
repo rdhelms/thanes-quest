@@ -172,7 +172,8 @@ const sights: SightDef[] = [
         on: 'veth', if: [near('shuthouse'), { not: { flag: 'sight.shuthouse' } }],
         do: [{ set: 'sight.shuthouse' }, { sound: 'door' }, { say: 'VETH. The ice round the door lets go all at once, like a held breath, and the door swings in.\n\nInside there is one room, a cold hearth, and a man in a chair in front of it, with his boots off and set side by side by the door, as a man sets them who has come in for the night. He has been dead some winters. He is the only one of the dead you have met out here who is where he was left.' }],
       },
-      { on: 'veth', if: [{ not: { flag: 'sight.shuthouse' } }], do: [{ say: 'The word goes out across the snow, and the house does not hear it. You would need to be nearer the door.' }] },
+      // Weighed before it is said, so that it costs nothing: from out here, the house would not hear it.
+      { on: 'say veth', if: [{ not: { flag: 'sight.shuthouse' } }, { not: near('shuthouse') }], do: [{ say: 'You have the word ready, and stop. From out here the house would not hear it. You would need to be nearer the door.' }] },
       {
         on: ['sleep', 'sleep hall', 'enter hall', 'enter door', 'enter', 'open door'], if: [{ flag: 'sight.shuthouse' }, { quiet: true }, near('shuthouse')],
         do: [{ run: 'rest' }, { say: 'You sleep on his floor, out of the wind, with the door pushed to. He does not seem to mind the company. In the morning you are whole again. You set his boots straight, which they were already, and shut the door behind you as well as it will shut.' }],

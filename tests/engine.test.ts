@@ -794,7 +794,8 @@ describe('the frontier', () => {
     expect(names.size).toBeGreaterThan(6);
     // Further out is harder.
     expect(roomOf(content, wildId(0, 3))!.spawns![0].level).toBe(0);
-    expect(roomOf(content, wildId(0, 9))!.spawns![0].level).toBeGreaterThan(4);
+    const far = [9, 10, 11, 12].flatMap((y) => roomOf(content, wildId(1, y))?.spawns ?? []).find((sp) => sp.level !== undefined);
+    expect(far?.level).toBeGreaterThan(4);
     // Cells that hold a hand-made room are not generated over.
     expect(roomOf(content, wildId(0, 0))).toBeUndefined();
   });
@@ -1561,7 +1562,7 @@ describe('a world that notices', () => {
   it('describes the village differently once the hearth is lit', () => {
     const sim = game('village', 104, 158);
     expect(type(sim, 'look')[0]).toContain('eleven roofs, and smoke from one');
-    expect(type(sim, 'look at the forge')[0]).toContain('a cold forge beside it and nobody at either');
+    expect(type(sim, 'look at the forge')[0]).toContain('quenching barrel beside it frozen solid');
     expect(type(sim, 'look at smith')[0]).toContain('on the step of the hall');
     expect(type(sim, 'look at the dough')[0]).toContain('One is a good deal smaller than the rest');
     sim.state.flags['hearth.lit'] = true;

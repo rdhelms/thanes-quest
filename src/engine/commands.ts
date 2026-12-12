@@ -28,7 +28,10 @@ function find(sim: Sim, noun: string, mine = false): Target | null {
   }
   const thing = sim.things().find((t) => t.nouns.includes(noun));
   if (thing) return { k: 'thing', def: thing };
-  for (const actor of sim.rs.actors) {
+  // Of several people a word fits ("the man"), the nearest.
+  const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+  const npcs = sim.rs.actors.filter((a) => a.kind === 'npc').sort((a, b) => near(a) - near(b));
+  for (const actor of [...npcs, ...sim.rs.actors.filter((a) => a.kind !== 'npc')]) {
     if (actor.kind === 'npc') {
       const def = c.chars[actor.ref];
       if (def?.nouns.includes(noun)) return { k: 'char', def, actor };
@@ -38,6 +41,19 @@ function find(sim: Sim, noun: string, mine = false): Target | null {
     }
   }
   return carriedItem(sim, noun);
+}
+
+/** How whatever lies dead here that answers to a noun looks ("the body" is the nearest of them). */
+function fallen(sim: Sim, noun: string): string | null {
+  let best: string | null = null;
+  let bd = Infinity;
+  for (const actor of sim.rs.actors) {
+    const def = actor.kind === 'enemy' && actor.act === 'dead' ? sim.content.enemies[actor.ref] : undefined;
+    if (!def || !(def.nouns.includes(noun) || noun === 'bones')) continue;
+    const d = Math.hypot(sim.p.x - actor.x, sim.p.y - actor.y);
+    if (d < bd) [best, bd] = [def.dead ?? sim.text('deadFoe'), d];
+  }
+  return best;
 }
 
 /** Something carried that answers to a noun. */
@@ -436,6 +452,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // After dark the sky is a different thing to look at.
       else if (nouns[0] === 'sky' && outside && sim.daylight() < 0.4) sim.say(sim.text('nightSky'));
+      else if (!target && fallen(sim, nouns[0])) sim.say(fallen(sim, nouns[0])!);
       else if (!target) sim.say(sim.text('notHere'));
       else if (target.k === 'enemy') {
         // A creature grown tougher than its kind looks it: fair warning, far from home.
@@ -768,7 +785,7 @@ function placeAsked(sim: Sim, line: string): boolean {
   const journal = ` ${plain(Object.values(c.quests).map((q) => q.stages[Number(flags[questKey(q.id)] ?? 0)] ?? '').join(' '))} `;
   const known = (id: string): boolean => {
     const at = cellOf(c, id);
-    return !!at && (sim.state.rooms[id] !== undefined || goals.has(id) || (!parseWild(id) && !!c.rooms[id] && journal.includes(` ${plain(c.rooms[id].name)} `)) || (Math.max(Math.abs(at[0]), Math.abs(at[1])) <= (f.valley?.reach ?? 0) + 2 && !!(f.grid[id] || !parseWild(id))));
+    return !!at && (sim.state.rooms[id] !== undefined || goals.has(id) || !!flags[`told.${id}`] || (!parseWild(id) && !!c.rooms[id] && journal.includes(` ${plain(c.rooms[id].name)} `)) || (Math.max(Math.abs(at[0]), Math.abs(at[1])) <= (f.valley?.reach ?? 0) + 2 && !!(f.grid[id] || !parseWild(id))));
   };
   const places: [string, string[]][] = [];
   for (const [id, def] of Object.entries(c.rooms)) {
@@ -776,7 +793,9 @@ function placeAsked(sim: Sim, line: string): boolean {
     const words = plain(def.name).split(' ');
     places.push([id, [plain(def.name), id, ...(called ? [plain(called)] : []), ...(f.grid[id] && !['snow', 'stops'].includes(words[words.length - 1]) ? [words[words.length - 1]] : [])]]);
   }
-  for (const id of new Set([...Object.keys(sim.state.rooms), ...goals])) if (parseWild(id)) places.push([id, [plain(roomOf(c, id)?.name ?? '')]]);
+  // And anywhere the game has named in telling the way somewhere else.
+  const told = Object.keys(flags).flatMap((k) => (k.startsWith('told.') && flags[k] ? [k.slice(5)] : []));
+  for (const id of new Set([...Object.keys(sim.state.rooms), ...goals, ...told])) if (parseWild(id)) places.push([id, [plain(roomOf(c, id)?.name ?? '')]]);
   const hit = places.find(([id, names]) => names.includes(asked) && known(id));
   if (!hit) return false;
   // Something of that name here is what is meant, unless the place was asked for by its whole
@@ -799,7 +818,10 @@ function placeAsked(sim: Sim, line: string): boolean {
   const way = wayTo(to[0] - from[0], to[1] - from[1]);
   let said = outer ? sim.text('placeIn', def.name).replace('%o', roomOf(c, outer)?.name ?? outer).replace('%w', way) : sim.text('placeWay', def.name).replace('%w', way);
   const pass = passBetween(c, from, to) ?? passBetween(c, to, from);
-  if (pass && !(pass[0] === from[0] && pass[1] === from[1])) said += ' ' + sim.text('placeThrough', nameAt(c, pass[0], pass[1])).replace('%w', wayTo(pass[0] - from[0], pass[1] - from[1]));
+  if (pass && !(pass[0] === from[0] && pass[1] === from[1])) {
+    said += ' ' + sim.text('placeThrough', nameAt(c, pass[0], pass[1])).replace('%w', wayTo(pass[0] - from[0], pass[1] - from[1]));
+    flags[`told.${wildId(pass[0], pass[1])}`] = true;
+  }
   sim.say(said);
   return true;
 }
@@ -851,7 +873,7 @@ export function command(sim: Sim, line: string, afoot = false): void {
     if (invoke(sim, word) && !fire(sim, sim.room.rules, word.verb, [])) {
       const calm = !sim.rs.actors.some((a) => hostile(sim, a));
       if (calm && word.bare) sim.say(word.bare);
-      else sim.note(`${word.verb.toUpperCase()}!`);
+      else sim.note(word.struck ?? `${word.verb.toUpperCase()}!`);
     }
     return;
   }

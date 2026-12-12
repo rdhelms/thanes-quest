@@ -336,6 +336,8 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: string;
+  /** How it looks once it is dead and still lying there. */
+  dead?: string;
   spec: CharSpec;
   look: string;
   hp: number;
@@ -379,6 +381,8 @@ export interface WordDef {
   cooldown: number;
   /** What is seen when it is said where nothing answers it: no rule of the room's, and nothing hostile about. */
   bare?: string;
+  /** Said in passing when it is spoken with something hostile about. */
+  struck?: string;
 }
 
 export interface PerkDef {

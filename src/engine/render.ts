@@ -768,7 +768,9 @@ export class Renderer {
     // hands is shortened to the weapon alone, or left out, before a word is.
     const room = 40 - (boons ? boons.length + 1 : 0);
     const weapon = p.weapon ? `[${sim.content.items[p.weapon]?.name ?? p.weapon}]` : '';
-    const line = [hands, weapon, ''].map((h) => [h, ...words].filter(Boolean).join('  ')).find((l) => l.length <= room) ?? words.join(' ');
+    // Crowded, each thing in hand by its last word ("[sword+shield]"), so that a shield is never left out for want of room.
+    const short = held.length > 1 ? `[${held.map((n) => n.split(' ').pop()).join('+')}]` : '';
+    const line = [hands, short, weapon, ''].map((h) => [h, ...words].filter(Boolean).join('  ')).find((l) => l.length <= room) ?? words.join(' ');
     drawText(fb, SW, 0, PIC_Y + PH + 16, line.slice(0, room), UI.dim);
 
     // Something that takes a whole fight to bring down gets its name and its health across the top.

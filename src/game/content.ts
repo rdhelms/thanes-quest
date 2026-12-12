@@ -131,13 +131,16 @@ const enemies: Record<string, EnemyDef> = {
     id: 'wolf', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1,
     spec: { body: 'wolf', skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'Lean, grey, and entirely focused on you. Its ribs show. Winter has been hard on everyone.',
+    dead: 'A dead wolf, stiffening already. Its ribs show worse now than they did.',
     kills: 'The wolf was hungry and you were slow. In the spring, something green grows where you fell.',
     death: [{ add: 'wolves.killed', n: 1 }, { chance: 0.6, do: [{ give: 'pelt', took: 'You take the pelt.' }] }],
   },
   bandit: {
     id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
-    look: 'A hard-faced man in a stolen cloak, holding a stolen sword as if he had paid for it.',
+    look: 'A hard-faced man in a stolen cloak, holding a stolen sword as if he had paid for it. Out here a reaver lives on what he can take from whoever walks past, and he has seen you walking.',
+    hail: '"Everything you\'re carrying," he says, "and then we\'ll see." He has not stopped coming.',
+    dead: 'A man in a stolen cloak, dead in the snow. Nothing on him says who he was, or who he took it from.',
     kills: 'The bandit goes through your pockets, finds almost nothing, and is briefly sorry he bothered.',
     death: [...robber],
   },
@@ -145,6 +148,8 @@ const enemies: Record<string, EnemyDef> = {
     id: 'archer', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
+    hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
+    dead: 'A thin robber, dead, with the short bow still in one hand and the arrows spilled out of the quiver.',
     kills: 'You never do find out where the last arrow came from.',
     death: [...robber],
   },
@@ -152,6 +157,7 @@ const enemies: Record<string, EnemyDef> = {
     id: 'wight', name: 'dead walker', nouns: ['wight'], ai: 'wight', undead: true, hp: 34, dmg: 9, speed: 0.75,
     hail: 'It does not answer. It was going somewhere when it caught your scent, and it will be going there again when it has done with you.',
     spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'fur', eyes: 'glow', hunch: true, armed: true, bias: -1, outline: 'ice', ragged: true },
+    dead: 'One of the dead, lying still in the snow, with its face to the north. For now.',
     look: 'One of the dead, with frost in its beard. It has the walk of somebody who has been going to the same place for a long time and is no nearer. Nobody buried it: the ground was too hard for a spade.',
     kills: 'The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be.',
     death: [{ gold: 6 }, { note: 'It goes down and lies still. For now. There was old silver on it.' }],
@@ -173,6 +179,7 @@ const enemies: Record<string, EnemyDef> = {
   bear: {
     id: 'bear', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1,
     spec: { body: 'bear', size: 1.5, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
+    dead: 'The bear, dead, like a drift with fur on it.',
     look: 'A bear the colour of the drifts, with a head like an anvil. It was asleep until you came. It would like you to know that.',
     kills: 'The bear does not hurry, because it does not have to. Afterwards it goes back to sleep.',
     death: [{ give: 'bearskin', took: 'You take the great white pelt.' }],
@@ -195,6 +202,8 @@ const enemies: Record<string, EnemyDef> = {
     id: 'chief', name: 'reaver chief', nouns: ['reaver', 'bandit'], ai: 'melee', reach: 24, hp: 58, dmg: 10, speed: 1.3,
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', beard: true, tunic: 'red', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.15 },
     look: 'Bigger than the others, better fed, and wearing somebody else\'s good cloak. The rest watch him before they do anything.',
+    hail: '"Toll," says the chief. "It\'s whatever you\'ve got. Today that\'s all of it."',
+    dead: 'The reaver chief, dead, in somebody else\'s good cloak. Somebody else can have it back.',
     kills: 'The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well.',
     death: [{ add: 'bandits.killed', n: 1 }, { gold: 14 }, { give: 'potion', took: 'He carried silver, and a red draught.' }],
   },
@@ -218,10 +227,10 @@ const spells: Record<string, SpellDef> = {
 };
 
 const words: Record<string, WordDef> = {
-  veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.' },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.' },
+  veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.', struck: 'VETH! What is near you is thrown back.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is.' },
   orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
-  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.' },
+  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow.' },
 };
 
 // Perks: what practice earns. Each is named here; what it does is written where it applies in
@@ -330,6 +339,7 @@ const rules: Rule[] = [
   // The thaw comes south behind whoever ended the winter.
   { enter: true, if: [{ flag: 'winter.broken' }, { not: { flag: 'thaw.home' } }], do: [{ run: 'thawComes' }] },
   // Three coals from Halla's fire never get as far as the bridge.
+  { enter: true, if: [{ has: 'coals' }, { flag: 'hearth.lit' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. Halla's three coals have gone out in it, the way coals do that nobody feeds. There are fires enough in Hollowmere now. You tip them out into the snow." }] },
   { enter: true, if: [{ has: 'coals' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. The three coals from Halla's fire are black and cold, all three, as she said they would be. You tip them out into the snow." }] },
   { on: ['blow', 'blow *'], do: [{ say: 'You breathe out. Your breath hangs in the air a moment, considers freezing, and drifts off.' }] },
   { on: ['temper', 'temper *'], do: [{ say: 'That is smith\'s work, and the only smith is Odd, in Hollowmere.' }] },
@@ -361,6 +371,8 @@ const rules: Rule[] = [
   { on: ['pray', 'pray *'], do: [{ say: 'You offer a few words to whoever is listening. The cold does not let up, but you feel a little better.' }] },
   { on: ['jump', 'jump *'], do: [{ say: 'You jump. You come down again. So far the saga is unmoved.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
+  // "Wait for night", "wait till morning": waiting is waiting.
+  { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
   { on: 'wait', if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
   { on: 'wait', if: [{ flag: 'winter.broken' }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
   { on: 'wait', do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. It is still cold.' }] },
@@ -379,6 +391,8 @@ const rules: Rule[] = [
   { on: ['yes', 'no'], do: [{ say: 'Nobody asked. But your position is noted.' }] },
   { on: ['curse', 'curse *'], do: [{ say: 'Your grandmother would be ashamed. The mountains have heard worse.' }] },
   { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Runewords are learned by reading the standing stones that hold them.' }] },
+  { on: ['melt', 'melt *', 'melt * *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'Give it a week. Everything else is.' }] },
+  { on: ['melt', 'melt *', 'melt * *'], do: [{ say: 'You breathe on it until your lips are numb. It does not notice. Nothing you carry is hot enough to argue with a winter like this one.' }] },
   { on: ['freeze', 'freeze *'], do: [{ say: 'It is frozen enough already. Everything here is.' }] },
   { on: ['skate', 'skate *'], do: [{ say: 'There is nothing here smooth enough to slide on.' }] },
   { on: ['fish', 'fish *'], do: [{ say: 'You have no line, no hook, and no patience. The fish are safe.' }] },
@@ -403,7 +417,7 @@ const rules: Rule[] = [
 const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
-  { if: [{ flag: 'wolves.killed', min: 3 }], text: 'Quieted the pinewood, and was given a bow for it.' },
+  { if: [{ quest: 'wolves', is: 2 }], text: 'Killed three wolves for Toke, and was given his bow for it.' },
   { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers below the pinewood." },
   { if: [{ quest: 'errand', is: 2 }], text: 'Froze the tarn with a word, and gave Fenn back what the ice kept.' },
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },

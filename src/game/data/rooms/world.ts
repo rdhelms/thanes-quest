@@ -49,7 +49,7 @@ export const ford: RoomDef = {
   mark: 'water',
   music: 'valley',
   name: 'The River Ford',
-  look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward one grey thread of smoke going straight up into air too cold to bend it. A signpost leans beside the path.',
+  look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the one thread of smoke. A signpost leans beside the path.',
   lookWhen: [
     { if: [THAW], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
     { if: [LIT], look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
@@ -79,6 +79,11 @@ export const ford: RoomDef = {
     { id: 'bridge', nouns: ['bridge'], x: 160, y: 126, reach: 400, look: 'Split logs laid over two trunks. Whoever built it did not trust it either: there are handrails.' },
     { id: 'sign', nouns: ['sign'], x: 196, y: 158, reach: 34, try: ['read sign'], look: 'It reads: HOLLOWMERE, north. Below, in a different hand: "Everywhere else: at your own risk."' },
     { id: 'trees', nouns: ['tree'], x: 160, y: 100, reach: 400, look: 'Pines on both banks, leaning in as if to watch you try the bridge.' },
+    { id: 'rock', nouns: ['boulder'], x: 100, y: 160, reach: 400, look: 'A grey rock with a cap of snow, worn smooth on top by everybody who has sat on it to get their boots off before the bridge.' },
+    {
+      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'From here it is one grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
+      lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'Smoke over the trees to the north, from a good many roofs, and bending: there is a wind.' }, { if: [{ flag: 'hearth.lit' }], look: 'Smoke over the trees to the north, from every roof in Hollowmere, going straight up.' }],
+    },
     ...scenery('The snow on the bank is crusted hard. Your boots break through at every step.', 'The mountains north of here have a look of unfinished business.'),
   ],
   rules: [
@@ -201,11 +206,11 @@ export const village: RoomDef = {
     { id: 'woodpile', nouns: ['woodpile'], x: 146, y: 120, reach: 34, try: ['take wood'], tryWhen: [{ if: [LIT], try: [] }, { if: [{ has: 'log' }], try: [] }], look: 'Split pine, stacked with the care of someone expecting a long winter, and a chopping block. Nobody has taken a log from it in nine days. There has been nothing to do with one.', lookWhen: [{ if: [LIT], look: 'Split pine, stacked with the care of someone expecting a long winter. It is going down fast, now, and nobody minds.' }] },
     { id: 'hatchet', nouns: ['hatchet'], x: 172, y: 122, reach: 30, icon: 'hatchet', take: 'hatchet', takeSay: 'You work the hatchet out of the frozen snow. Nobody is watching. It is yours now, in the way things become yours.', look: 'A hatchet left lying by the woodpile, half buried.' },
     {
-      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth'], x: 104, y: 154, reach: 34, look: "The smith's anvil, set on a stump in the open, with a cold forge beside it and nobody at either. A sword and a shield lie on the bench, finished before the fire went out.",
+      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth'], x: 104, y: 154, reach: 34, look: "The smith's anvil, set on a stump in the open, with his quenching barrel beside it frozen solid, and nobody at either. Whatever he finished before the fire went out, he has put away out of the snow.",
       lookWhen: [{ if: [{ flag: 'hearth.lit' }], look: "The smith's anvil, ringing. The forge beside it is lit and has not been allowed to cool since. Odd feeds it like a man making up for lost time." }],
     },
     {
-      id: 'smoke', nouns: ['smoke'], x: 252, y: 116, reach: 400, look: "One grey thread, from the inn's roof and no other, going straight up into air too cold to bend it.",
+      id: 'smoke', nouns: ['smoke'], x: 252, y: 116, reach: 400, look: "One grey thread, from the inn's roof and no other, going straight up.",
       lookWhen: [
         { if: [THAW], look: 'Smoke from every roof, and bending now, because there is a wind.' },
         { if: [LIT], look: 'Good thick smoke from every roof, going straight up.' },
@@ -225,6 +230,8 @@ export const village: RoomDef = {
     { char: 'odd', x: 124, y: 154, wander: [116, 152, 140, 158], if: [LIT, HOME] },
   ],
   rules: [
+    { on: ['smell', 'smell *'], if: [COLD], do: [{ say: 'You breathe in through your nose, and get nothing: no smoke, no bread, no beasts, no midden. The one fire in the valley is behind a shut door, and the cold has had the rest.' }] },
+    { on: ['take sword'], if: [COLD, { not: { has: 'sword' } }], do: [{ say: 'Odd has it put away out of the snow. Twenty-five silver, he says, left on the anvil.' }] },
     firstVisit('village', 1),
     { enter: true, if: [COLD], do: [{ show: 'dough' }] },
     { enter: true, if: [LIT], do: [{ hide: 'dough' }] },
@@ -259,7 +266,7 @@ export const village: RoomDef = {
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ say: '"You have a sword. Use that one till it breaks," says Odd. "Then come back."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { gold: 25 }], do: [{ gold: -25 }, { give: 'sword' }, { sound: 'take' }, { score: 3, id: 'sword' }, { say: 'Twenty-five silver for an iron sword. "It\'s not pretty," says Odd. "It\'s not meant to be."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }], do: [{ say: '"The sword is twenty-five silver," says Odd, "and you don\'t have twenty-five silver."' }] },
-    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd. It is the longest speech you have had from him.' }] },
+    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd, and goes back to looking at nothing.' }] },
     { on: ['buy shield'], if: [{ near: 'odd' }], do: [{ say: '"Fifteen silver for the shield. One to a customer."' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ say: '"You are holding the only one I have made," says Odd.' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { gold: 60 }], do: [{ gold: -60 }, { give: 'longsword' }, { sound: 'take' }, { say: 'Sixty silver. Odd unwraps the longsword from an oiled cloth and holds it out hilt first. For once he looks you in the eye. "Do not chop wood with it."' }] },
@@ -447,7 +454,8 @@ export const tower: RoomDef = {
   id: 'tower',
   mark: 'tower',
   name: 'The Old Watchtower',
-  look: "The old watchtower is a broken tooth on a hill over the south road, a morning beyond the valley's mouth. Beside it stands a stone as tall as a man, with a rune cut deep in its face, and snow drifted against its back. Someone has been camping in the lee of the wall, and their fire is still alight: you are past the valley now.",
+  look: "The old watchtower is a broken tooth on a hill over the south road, a morning beyond the valley's mouth. Beside it stands a stone as tall as a man, with a rune cut deep in its face, and snow drifted against its back. Someone has been camping in the lee of the wall, and their fire is still alight: you are past the valley now. The camper is on his feet, with a bow, and is watching you come up the road the way a robber watches a road.",
+  lookWhen: [{ if: [{ quiet: true }], look: "The old watchtower is a broken tooth on a hill over the south road, a morning beyond the valley's mouth. Beside it stands a stone as tall as a man, with a rune cut deep in its face, and snow drifted against its back. Someone has been camping in the lee of the wall, and their fire is still alight: you are past the valley now." }],
   scene: {
     kind: 'outdoor', horizon: 64, walkTop: 90,
     layers: [...backdrop(64, 81), { t: 'path', w: 10, pts: [[-6, 140], [80, 144], [170, 136], [216, 124]] }, { t: 'path', w: 9, pts: [[170, 136], [160, 110], [164, 90]] }, { t: 'path', w: 9, pts: [[170, 136], [164, 160], [160, 172]] }, { t: 'tufts', count: 28, seed: 82 }],
@@ -475,11 +483,11 @@ export const tower: RoomDef = {
     { id: 'tower', nouns: ['tower', 'door'], x: 222, y: 124, reach: 50, look: 'It watched this road once. Now the top third lies around its feet and snow has drifted into the doorway.' },
     { id: 'stone', nouns: ['menhir', 'rune'], x: 100, y: 134, reach: 34, try: ['read rune'], look: 'A stone as tall as a man, leaning as if listening, with one rune cut deep in its face. Frost has gathered in the cut and nowhere else. Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting.' },
     {
-      id: 'heather', nouns: ['heather', 'hearth'], x: 126, y: 148, reach: 30, try: ['light fire'],
+      id: 'heather', nouns: ['heather'], x: 126, y: 148, reach: 30, try: ['light fire'],
       look: 'Dead heather, brown and dry, standing out of the snow in the lee of the stone. A handful of it would make tinder.',
       lookWhen: [{ if: [{ flag: 'tower.fire' }], look: 'Your fire: a handful of heather and some dead pine, burning as if it had never heard of any difficulty.' }],
     },
-    { id: 'camp', nouns: ['camp'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
+    { id: 'camp', nouns: ['camp', 'hearth'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, a heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
     { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.' },
     { id: 'rubble', nouns: ['boulder'], x: 262, y: 130, reach: 50, look: 'Fallen blocks, each cut square by somebody who expected them to stay up.' },
     { id: 'trees', nouns: ['tree'], x: 30, y: 100, reach: 400, look: 'The pines keep back from the tower. Trees remember things.' },
@@ -659,7 +667,7 @@ export const barrow: RoomDef = {
   },
   things: [
     {
-      id: 'door', nouns: ['door'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat. It takes a whole village leaning together to move it, and a whole village only comes up here for one thing.',
+      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it and the frost in the cut shining. It takes a whole village leaning together to move it, and a whole village only comes up here for one thing.',
       lookWhen: [{ if: CAME, look: 'The great stone has been moved, and set back, not long ago: the frost is broken all round its edge, and there are the marks of rollers in the slush.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     { id: 'mound', nouns: ['barrow'], x: 160, y: 120, reach: 400, look: 'A barrow: a hill somebody built, to put people in. Forty generations of Hollowmere are under it, the Elder says, and room kept for the rest.' },
@@ -667,10 +675,11 @@ export const barrow: RoomDef = {
       id: 'prints', nouns: ['tracks'], x: 162, y: 140, reach: 60, look: "One pair of boots, narrow, with a long stride for their size: up to the door and back again, not very long ago. Beside them, all the way, the snow is scuffed, as if something light had been carried bristles-down.",
       lookWhen: [{ if: CAME, look: 'A great many feet, large and small, all of Hollowmere\'s, going up together and coming back in ones and twos. And the ruts of a sledge.' }].flatMap((v) => [v, boyLaid(v)]),
     },
-    { id: 'stones', nouns: ['menhir'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens. Their runes are worn past reading.' },
+    { id: 'stones', nouns: ['menhir'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.' },
     ...scenery('Clean snow, on a place where nobody comes without a reason.', 'Even the sky seems to keep its distance from this place.'),
   ],
   rules: [
+    { on: ['read rune', 'read door', 'pet rune', 'pet door', 'read menhir', 'pet menhir'], do: [{ say: 'You trace it with a finger. It is cold enough to hurt, and it gives you nothing: it is not a word of power, or not one meant for the living. Whoever cut it was speaking to whoever lies behind the door.' }] },
     firstVisit('barrow'),
     {
       on: 'orun', if: [...CAME, { not: { flag: 'barrow.looked' } }],

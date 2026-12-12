@@ -234,12 +234,15 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
 }
 
 /** Smoke from a hall's roof vent. */
-function hallSmoke(sc: Scene, p: { x: number; y: number; w: number }): void {
+function hallSmoke(sc: Scene, p: { x: number; y: number; w: number; v?: string }): void {
   const { x, y, w } = p;
   const ry = y - 40 - Math.min(50, Math.round(w * 0.45));
   const vx = x + w * 0.5;
+  // In the frost the air is too still to bend it: the smoke goes straight up. Once the snow lets
+  // go there is a wind, and it leans.
+  const lean = p.v === 'thaw' ? 0.9 : 0.08;
   for (let k = 0; k < 30; k++) {
-    const cx = vx + k * 0.9 + Math.sin(k * 0.45) * 2.5;
+    const cx = vx + k * lean + Math.sin(k * 0.45) * (p.v === 'thaw' ? 2.5 : 1.2);
     const cy = ry - 2 - k * 1.25;
     const rad = 1.6 + k * 0.17;
     for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
