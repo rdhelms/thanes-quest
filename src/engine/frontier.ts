@@ -548,6 +548,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Something written by hand, if this is where one of them stands.
   const sight = bare ? undefined : sights(c).get(id);
 
+  // Whether a path is drawn across it, away from the valley's roads.
+  let trodden = false;
   const hz = 60 + Math.floor(roll() * 10);
   const walkTop = hz + 30;
 
@@ -561,7 +563,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // A mere beside a road lies off to one side of it, small enough to walk round.
     ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
     ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
-    ...(valley ? [] : roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
+    ...(valley ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
     // A valley road always has its path, trodden wide, running through to the places on either side.
     ...(road && (road.ways.includes('e') || road.ways.includes('w')) ? [{ t: 'path', w: 11, pts: [[-6, 134 + Math.floor(roll() * 6)], [96, 136 + Math.floor(roll() * 4)], [224, 134 + Math.floor(roll() * 4)], [326, 134 + Math.floor(roll() * 6)]] }] : []),
     ...(road && (road.ways.includes('n') || road.ways.includes('s')) ? [{ t: 'path', w: 10, pts: [[156 + Math.floor(roll() * 8), 176], [160, 150], [158 + Math.floor(roll() * 6), 118], [160 + Math.floor(roll() * 6) - 3, walkTop - 6], [162, hz + 8]] }] : []),
@@ -626,7 +628,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       } else if (ground === 'mere') {
         pines(2 + Math.floor(roll() * 3));
         boulders(Math.floor(roll() * 2));
-        things.push({ id: 'mere', nouns: ['tarn'], x: 160, y: 156, reach: 400, look: f.text.pond });
+        things.push({ id: 'mere', nouns: ['tarn', 'water'], x: 160, y: 156, reach: 400, look: f.text.pond });
       } else {
         pines(Math.floor(roll() * 3));
         boulders(1 + Math.floor(roll() * 2));
@@ -641,7 +643,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     } else if (biome === 'mere') {
       pines(2 + Math.floor(roll() * 3));
       boulders(1 + Math.floor(roll() * 2));
-      things.push({ id: 'mere', nouns: ['tarn'], x: 160, y: 156, reach: 400, look: f.text.pond });
+      things.push({ id: 'mere', nouns: ['tarn', 'water'], x: 160, y: 156, reach: 400, look: f.text.pond });
     } else if (biome === 'ruin') {
       const tower = roll() < 0.5 ? place('tower', 118, 122, 28, { w: 46, h: 84 + Math.floor(roll() * 26) }) : null;
       mark = tower ? 'tower' : 'stone';
@@ -913,6 +915,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const describe = (way: string, beaten = false): string =>
     `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
+  // Whatever else is drawn large enough to be looked at answers when it is. Added last, so that
+  // nothing placed earlier moves for it.
+  const at = (t: string): PropDef | undefined => props.find((p) => p.t === t);
+  const has = (noun: string): boolean => things.some((t) => t.nouns.includes(noun));
+  const boulder = at('boulder');
+  if (boulder && !has('boulder') && f.text.boulders) things.push({ id: 'boulders', nouns: ['boulder'], x: boulder.x, y: boulder.y, reach: 400, look: f.text.boulders });
+  if (trodden && !has('path') && f.text.trodden) things.push({ id: 'path', nouns: ['path'], x: 160, y: 138, reach: 400, look: f.text.trodden });
+  const pile = biome === 'steading' && at('woodpile');
+  if (pile && f.text.woodpile) things.push({ id: 'woodpile', nouns: ['woodpile'], x: pile.x + 16, y: pile.y, reach: 400, look: npcs.length ? f.text.woodpile : f.text.woodpileLeft ?? f.text.woodpile });
+  const barrel = biome === 'steading' && at('barrel');
+  if (barrel && f.text.barrel) things.push({ id: 'barrel', nouns: ['barrel'], x: barrel.x, y: barrel.y, reach: 400, look: f.text.barrel });
   const lookOpen = opened ? describe(opened.says) : look;
   const lookWhen: LookWhen[] = [
     ...(rested && f.text.deadRestSeen && opened ? [{ if: [...c.rest!, { flag: opened.flag }], look: `${lookOpen} ${f.text.deadRestSeen}` }] : []),
