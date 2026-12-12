@@ -641,8 +641,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
 
   // What lives here. Further out, more of it, and tougher.
+  // Inside the first wall, and along its foot, nothing is tougher than what holds the way through.
+  const inside = f.marches?.within !== undefined && ringOf(X, Y) <= f.marches.rings[0];
+  const tier = (n: number): number => Math.min(n - 1, Math.ceil(level / 2), inside ? f.marches!.within! : Infinity);
   const tiers = f.life[biome] ?? [[]];
-  const kinds = tiers[Math.min(tiers.length - 1, Math.ceil(level / 2))];
+  const kinds = tiers[tier(tiers.length)];
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
   // The roads straight into the middle of the valley are kept clear altogether.
   const quiet = valley && Math.abs(X) + Math.abs(Y) <= (valley.quiet ?? 0);
@@ -686,7 +689,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Where nothing lives by day, something may still pass through by night.
   const dark = count > 0 || (empty && still() < 0.5);
   if (might && night?.length && !valley) {
-    const abroad = night[Math.min(night.length - 1, Math.ceil(level / 2))];
+    const abroad = night[tier(night.length)];
     if (abroad.length) {
       const s: SpawnDef = { id: `${id}:night`, kind: pick(abroad), x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: 3000, level, when: 'night', if: f.nightIf };
       if (dark && !hold) spawns.push(s);
@@ -781,7 +784,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   }
 
   const ways = Object.keys(exits).length;
-  const far = level >= 3 ? ' ' + f.text.deep : '';
+  const far = level >= 3 && !inside ? ' ' + f.text.deep : '';
   // The walls, as the country round them describes them.
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
