@@ -790,3 +790,41 @@ describe('typing over what is open', () => {
     expect(shell.input).toBe('');
   });
 });
+
+describe('keeping the game', () => {
+  it('keeps what was earned in a room, not only what there was on entering it', () => {
+    const store = memoryStore();
+    const shell = playing('village', 220, 154, store);
+    shell.submit('talk to sigga');
+    settle(shell);
+    shell.keyDown('Escape');
+    for (let i = 0; i < 3; i++) shell.tick();
+    const earned = shell.sim.state.score;
+    expect(earned).toBeGreaterThan(0);
+    const fresh = new Shell(content, store, false, behaviours);
+    fresh.showTitle();
+    expect(list(fresh).items[1]).toBe(`Continue: Hollowmere, score ${earned}`);
+    expect(fresh.restore('auto')).toBe(true);
+    expect(fresh.sim.state.score).toBe(earned);
+  });
+
+  it('is not kept while something is hunting, and a death is tried again from before the fight', () => {
+    const store = memoryStore();
+    const shell = playing('village', 160, 150, store);
+    shell.sim.state.score = 5;
+    shell.keep();
+    shell.sim.enterRoom('pinewood', 300, 140);
+    shell.tick();
+    const entered = store.get('thanes-quest:save:auto');
+    shell.sim.state.score = 9;
+    shell.keep();
+    expect(store.get('thanes-quest:save:auto')).toBe(entered);
+    shell.sim.die('The cold takes you.');
+    shell.tick();
+    settle(shell);
+    expect(list(shell).items).toEqual(['Try again from Hollowmere', 'Restore a saved game', 'Start again']);
+    choose(shell, 'Try again');
+    expect(shell.sim.state.room).toBe('village');
+    expect(shell.sim.p.dead).toBe(false);
+  });
+});

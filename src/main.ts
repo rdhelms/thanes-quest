@@ -135,7 +135,9 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => shell.keyUp(e.key));
 // Looking away pauses the game: the world is real-time, and wolves do not wait.
 window.addEventListener('blur', () => shell.pause());
-document.addEventListener('visibilitychange', () => document.hidden && shell.pause());
+// A phone puts a page away without warning, and may never give it back: keep the game first.
+document.addEventListener('visibilitychange', () => document.hidden && (shell.keep(), shell.pause()));
+window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
 
 let last = performance.now();
