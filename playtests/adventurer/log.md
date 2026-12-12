@@ -562,3 +562,9 @@ Against the bar:
   Also the glowing rune on the barrow door that the game says isn't there.
 - What would stay with me: the frost feathers leaning toward the hearth; "You can have the ring.
   I'll keep the broom."; Tova's lost word.
+
+## Saturday afternoon
+
+### 14:00 (clock 3:25)
+Reloaded the page; title menu offered "Continue: The Elder's Hall, score 120". Straight back in.
+Plan: buy draughts and a shield, then walk south for the Giant's Table.
