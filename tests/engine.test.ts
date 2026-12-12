@@ -3332,6 +3332,72 @@ describe('the conversation menu', () => {
   });
 });
 
+describe('the end of the story', () => {
+  const LIT = { 'hearth.lit': true, 'quest:hearth': 5 };
+  /** Read every box up to the next menu, pressing Enter as a player in a hurry would. */
+  const through = (shell: Shell): { said: string[]; pages: string[] } => {
+    const said: string[] = [];
+    const pages: string[] = [];
+    for (let i = 0; i < 600; i++) {
+      const m = shell.modal;
+      if (m?.k === 'list') break;
+      if (m?.k === 'msg') said.push(m.text.replace(/\s+/g, ' '));
+      if (m?.k === 'page') pages.push(m.title, ...m.lines);
+      m ? shell.keyDown('Enter') : shell.tick();
+    }
+    return { said, pages };
+  };
+
+  it('sings the deeds done, then says it is the end, and the game goes on if the player stays', () => {
+    const shell = playing();
+    Object.assign(shell.sim.state.flags, LIT, { 'winter.broken': true, 'coal.given': true, 'thaw.home': true, 'hall.thaw': true, kills: 12 });
+    shell.sim.enterRoom('hall', 64, 150);
+    shell.tick();
+    shell.modals = [];
+    through(shell);
+    shell.submit('sit down');
+    expect(through(shell).said.join(' ')).toContain('Don\'t do that again');
+    expect(shell.modal).toBeUndefined();
+    shell.submit('drink from the cup');
+    const { said, pages } = through(shell);
+    expect(said.join(' ')).toContain('Then Halla fills it again.');
+    // The deeds of this saga, and none that were not done, with the end of the story last.
+    expect(pages[0]).toBe('Thane of Hollowmere');
+    const sung = pages.join(' ');
+    expect(sung).toContain('Felled 12 foes');
+    expect(sung).not.toContain('white hart');
+    expect(pages.filter((l) => l && l !== 'Thane of Hollowmere').at(-1)).toBe('Drank the cup that nobody drinks.');
+    const card = shell.modal;
+    expect(card?.k === 'list' && card.title).toBe('The end.');
+    expect(card?.k === 'list' && card.banner).toBe("THANE'S QUEST");
+    // An Enter pressed as it comes up, one more than there were boxes, does not put it away.
+    shell.keyDown('Enter');
+    expect(shell.modal).toBe(card);
+    for (let i = 0; i < 40; i++) shell.tick();
+    shell.keyDown('Enter');
+    expect(shell.modal).toBeUndefined();
+    expect(shell.sim.state.room).toBe('hall');
+    expect(shell.sim.state.flags['home.cup']).toBe(true);
+  });
+
+  it('does not come after the first story, which the game goes on from', () => {
+    const shell = playing();
+    Object.assign(shell.sim.state.flags, { 'marta.met': true, 'hall.sat': true, 'halla.flint': true, 'quest:hearth': 3 });
+    shell.sim.teach('word:iska');
+    for (const item of ['log', 'flint', 'bottle']) shell.sim.give(item);
+    shell.sim.enterRoom('hall', 120, 150);
+    shell.tick();
+    shell.modals = [];
+    for (const line of ['lay the log on the hearth', 'hold out the flint to the elder', 'strike the flint']) {
+      shell.submit(line);
+      const { pages } = through(shell);
+      expect(pages).toEqual([]);
+      expect(shell.modal).toBeUndefined();
+    }
+    expect(shell.sim.state.won).toBe(true);
+  });
+});
+
 describe('the night the hearth is lit', () => {
   /** In the hall with the bottle, a dry log, Halla's flint, and the word Marta is saying: everything but the asking. */
   const ready = (): Shell => {

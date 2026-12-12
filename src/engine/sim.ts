@@ -405,10 +405,10 @@ export class Sim {
     this.out.push({ t: 'died', text });
   }
 
-  win(text: string): void {
+  win(text: string, end = false): void {
     this.state.won = true;
     this.sound('win');
-    this.out.push({ t: 'won', text });
+    this.out.push({ t: 'won', text, end });
   }
 
   /** Hide or show a thing. "room/thing" reaches into another room. */

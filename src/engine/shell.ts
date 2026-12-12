@@ -33,7 +33,7 @@ export type Modal =
    * `top`: the first row in view, when there are more rows than fit; the picture keeps it.
    * `front`: the title screen or the main menu, where the page may show what lies outside the game.
    */
-  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean };
+  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number };
 
 /** Somewhere to come back to once every box is closed: the menu, at the row chosen from it, or the bag. */
 type Return = { to: 'menu'; sel: number } | { to: 'bag'; item: string; room: string };
@@ -540,6 +540,7 @@ export class Shell {
 
   /** Turn simulation events into boxes and sounds. */
   private absorb(): void {
+    let ended = false;
     for (const e of this.sim.drain()) {
       if (e.t === 'say') {
         // News that keeps is not told in the middle of a fight: a word of it under the picture, the rest after.
@@ -593,7 +594,16 @@ export class Shell {
       } else if (e.t === 'won') {
         this.beats.push({ e: 'won' });
         this.message(e.text);
+        ended ||= e.end;
       }
+    }
+    // The end of the story: after its last words, the saga as a skald would sing it (what this
+    // player did, and nothing they did not), and then the game's name, as at the start.
+    if (ended) {
+      const deeds = (this.content.deeds ?? []).filter((d) => all(this.sim, d.if)).map((d) => this.sim.fill(d.text));
+      if (deeds.length) this.pageOut(this.sim.text('endDeeds'), deeds.flatMap((d, i) => (i ? ['', d] : [d])));
+      const rows: [string, () => void][] = [[this.sim.text('endStay'), () => {}], ['Start again', () => this.confirmRestart()]];
+      this.modals.push({ k: 'list', title: this.sim.text('endTitle'), items: rows.map((r) => r[0]), sel: 0, cancel: true, banner: this.content.title.toUpperCase(), front: true, hold: 30, pick: (i) => rows[i][1]() });
     }
     const scored = this.sim.state.scored;
     for (; this.scoredSeen < scored.length; this.scoredSeen++) this.beats.push({ e: 'score', d: scored[this.scoredSeen] });
@@ -625,6 +635,9 @@ export class Shell {
       const typed = key.length === 1 && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
       if (typed) this.input += key;
       else if (key === 'Backspace' && (m.k !== 'list' || m.cancel)) this.input = this.input.slice(0, -1);
+      // A card that must be seen (the end) is not put away by a key pressed as it comes up, by
+      // somebody still pressing on through the boxes before it.
+      if (m.k === 'list' && m.hold && (m !== this.shown || this.uiTick - this.shownAt < m.hold) && (key === 'Enter' || key === 'Escape' || key === ' ')) return true;
       if (m.k === 'list') {
         if (key === 'ArrowUp') m.sel = (m.sel + m.items.length - 1) % m.items.length;
         else if (key === 'ArrowDown') m.sel = (m.sel + 1) % m.items.length;

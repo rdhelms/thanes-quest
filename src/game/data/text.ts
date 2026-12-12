@@ -132,6 +132,10 @@ export const text: Record<string, string> = {
   saved: 'Your progress is carved in memory.',
   emptySlot: 'There is nothing saved there.',
   deathPrompt: 'Your saga ends here. For now.',
+  // The end of the story: the deeds done, under the name they were done by, and then the last card.
+  endDeeds: 'Thane of Hollowmere',
+  endTitle: 'The end.',
+  endStay: 'Stay at the feast',
   dark: 'It is pitch dark. Something nearby is breathing, and you hope it is you.',
   help:
     'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +

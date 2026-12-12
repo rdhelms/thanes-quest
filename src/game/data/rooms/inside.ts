@@ -251,7 +251,7 @@ export const hall: RoomDef = {
       on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'sol.said' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
         { set: 'home.sat' }, { goto: 'hall', x: 64, y: 158, dir: 'up' }, { set: 'hero.pose', to: 'sit' }, { set: 'home.done' }, { set: 'marta.thaw' }, { gold: 80 }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'quest' },
-        { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy with all the different things that every household in the valley has put into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand, and she does not ask about the boy a second time. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.' },
+        { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy with all the different things that every household in the valley has put into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand, and she does not ask about the boy a second time. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.', end: true },
       ],
     },
     { on: SIT, if: [{ flag: 'home.sat' }, { flag: 'hall.thaw' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You are sitting. The cup is in front of you.' }] },
@@ -263,7 +263,7 @@ export const hall: RoomDef = {
       on: DRINK, if: [{ flag: 'hall.thaw' }, { flag: 'home.sat' }, { flag: 'coal.given' }, { not: { flag: 'home.cup' } }],
       do: [
         { set: 'home.cup' }, { set: 'home.done' }, { set: 'marta.thaw' }, { heal: 40 }, { score: 30, id: 'home.cup' }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'win' },
-        { win: 'You pick up the cup that nobody drinks, and you drink it, all of it.\n\nThen Halla fills it again.' },
+        { win: 'You pick up the cup that nobody drinks, and you drink it, all of it.\n\nThen Halla fills it again.', end: true },
       ],
     },
     { on: DRINK, if: [{ flag: 'hall.thaw' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }], do: [{ cmd: 'sit bench' }] },

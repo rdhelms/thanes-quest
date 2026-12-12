@@ -592,6 +592,7 @@ export const frontier: FrontierDef = {
     scarpWay: 'There is a gap through it %s.',
     scarpGate: 'Two towers stand in it, %s.',
     scarpLook: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways. Somewhere along it there will be a way through. There always is, and there is always somebody sitting in it.',
+    scarpLookPass: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways.',
     scarpClimb: 'You get a hand on the rock, and then a foot, and then the ice decides the matter for you. You sit in the snow at the bottom of it and think kindly of passes.',
     followed: 'It comes after you. Out here, a thing that has your scent does not give it up because you have gone out of its sight.',
     shaken: 'Whatever was after you stops short of this place, and after a while it turns away.',
