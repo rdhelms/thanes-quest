@@ -96,7 +96,7 @@ export const hall: RoomDef = {
     { char: 'halla', x: 132, y: 160, dir: 'left', if: [{ flag: 'hall.thaw' }] },
     // The night the fire took, everybody stands to look at it; at the thaw feast they sit down to the table.
     { char: 'sigga', x: 144, y: 152, dir: 'up', if: [{ flag: 'hall.feast' }] },
-    { char: 'odd', x: 170, y: 160, dir: 'up', if: [{ flag: 'hall.feast' }] },
+    { char: 'odd', x: 132, y: 130, dir: 'left', pose: 'sit', if: [{ flag: 'hall.feast' }] },
     { char: 'gorm', x: 196, y: 152, dir: 'up', if: [{ flag: 'hall.feast' }] },
     { char: 'toke', x: 236, y: 140, dir: 'left', if: [{ flag: 'hall.feast' }] },
     { char: 'sigga', x: 82, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
@@ -135,7 +135,7 @@ export const hall: RoomDef = {
     // The cup that nobody drinks, and the end of the bench nearest the door. Both are offered
     // from the doorway; either walks over to the bench before it is done.
     {
-      id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 70, try: ['drink from the cup'],
+      id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 70, try: ['drink from the cup'], tryWhen: [{ if: [{ not: { any: [{ flag: 'hall.thaw' }, { flag: 'home.cup' }] } }], try: [] }],
       look: 'A plain horn cup at the end of the long table nearest the door, with its ale frozen solid in it. Nobody sits on the bench in front of it.',
       lookWhen: [
         { if: [{ flag: 'home.cup' }], look: 'A plain horn cup at the end of the table, by the door, filled. It is yours. It seems to have been yours for some time before you got here.' },
@@ -144,7 +144,7 @@ export const hall: RoomDef = {
       ],
     },
     {
-      id: 'seat', nouns: ['bench'], x: 64, y: 158, reach: 96, try: ['sit down'],
+      id: 'seat', nouns: ['bench'], x: 64, y: 158, reach: 96, try: ['sit down'], tryWhen: [{ if: [{ not: { any: [{ flag: 'hall.thaw' }, { flag: 'home.cup' }] } }], try: [] }],
       look: 'The end of the bench nearest the door: the first place anybody would sit, coming in. Nobody does. The wood is worn everywhere else.',
       lookWhen: [{ if: [{ flag: 'home.cup' }], look: 'The end of the bench nearest the door, where somebody coming in out of the cold would sit down first. It is your place.' }],
     },

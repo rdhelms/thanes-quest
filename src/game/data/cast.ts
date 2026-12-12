@@ -43,7 +43,8 @@ export const chars: Record<string, CharDef> = {
         do: [{ set: 'sigga.met' }, { score: 1, id: 'sigga' }],
       },
       { if: [THAW], say: `"They're saying the winter broke because of you. I said: nonsense, winters break by themselves." Sigga hands you a loaf, still warm. "And then I baked you this, so you can see how much I believe it."`, do: [{ set: 'sigga.met' }, { heal: 15 }] },
-      { if: [LIT], say: `"Thane." She tries the word for size, then grins. "There's bread again. Here. Don't argue."`, do: [{ set: 'sigga.met' }, { heal: 10 }] },
+      { if: [LIT, { not: { flag: 'sigga.thane' } }], say: `"Thane." She tries the word for size, then grins. "There's bread again. Here. Don't argue."`, do: [{ set: 'sigga.met' }, { set: 'sigga.thane' }, { heal: 10 }] },
+      { if: [LIT], say: `"Bread," says Sigga, and puts some in your hand.`, do: [{ set: 'sigga.met' }, { heal: 10 }] },
       { if: [{ quest: 'hearth', is: 2 }], say: `"Runa's, is it?" Sigga points her chin down the path to the ford. "South road, past the old tower. And don't eat anything she gives you till you've asked what it is."` },
       { if: [{ flag: 'halla.met' }], say: `"Still out here? So am I. Somebody has to mind the dough." She stamps her feet.` },
       { say: `"Still out here? So am I. Somebody has to mind the dough." She stamps her feet. "Go in, go in. The Kettle and Helm. The one with the smoke."` },
@@ -228,7 +229,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'hearth', is: 3 }], say: `Marta sees the bottle. She does not reach for it. She keeps her hand where it is, flat on the furs over the girl's chest.\n\n"Put it on the table," she says.` },
       {
         if: [{ quest: 'message', is: 1 }],
-        say: `You tell her. Marta Coldhand says nothing for the space of three breaths, which for her is a long speech. "Not dead," she says at last. "No. He wouldn't be. He never did anything he was expected to." She goes to the chest by the wall, and comes back with one grey glove. "I made him a pair, forty years ago, and never sent them. He'll only want the one now. Don't tell him I kept it."`,
+        say: `You tell her. Marta Coldhand says nothing for the space of three breaths, which for her is a long speech. "Not dead," she says at last. "No. He wouldn't be. He never did anything he was expected to." She goes behind the high seat, and comes back with one grey glove. "I made him a pair, forty years ago, and never sent them. He'll only want the one now. Don't tell him I kept it."`,
         do: [{ give: 'glove' }, { quest: 'message', stage: 2 }, { run: 'mark', arg: 'ivar' }],
       },
       {
@@ -316,7 +317,7 @@ export const chars: Record<string, CharDef> = {
         { if: [LIT], say: `"Colder every day. One hearth doesn't mend that."` },
         { say: `"It is winter. We have had them before."` },
       ],
-      north: `"There's a road north out of this valley that nobody takes. It goes to a gate. Ask Fenn; he's wanted to go up it since before I was born."`,
+      north: [{ if: [{ quest: 'north', min: 5 }], say: `"You've been up it." She does not ask what is there.` }, { say: `"There's a road north out of this valley that nobody takes. It goes to a gate. Ask Fenn; he's wanted to go up it since before I was born."` }],
       wild: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who don't stay where they're put any more. Nobody out there buries anybody. The ground's too hard for a spade."`,
     },
     shrug: [
@@ -343,9 +344,13 @@ export const chars: Record<string, CharDef> = {
     nouns: ['odd'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', apron: 'leather' },
     look: 'A broad, bald man in a leather apron, on the step of the hall with his hands hanging between his knees. A smith, by the forearms. He is not looking at anything.',
-    lookWhen: [{ if: [LIT], look: 'A broad, bald man in a leather apron, red to the elbows with forge-light, hammering as if the iron owed him nine days and talking to it under his breath.' }],
+    lookWhen: [
+      { if: [{ flag: 'hall.feast' }], look: "A broad, bald man in a leather apron, sitting on his daughter's bed." },
+      { if: [{ flag: 'hall.thaw' }], look: 'A broad, bald man in a leather apron, at the long table with a horn the size of a bucket.' },
+      { if: [LIT], look: 'A broad, bald man in a leather apron, red to the elbows with forge-light, hammering as if the iron owed him nine days and talking to it under his breath.' },
+    ],
     talk: [
-      { if: [{ flag: 'hall.feast' }], brief: true, say: `Odd is sitting on the edge of the pallet with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. He looks up at you. For once he has nothing to say about iron.` },
+      { if: [{ flag: 'hall.feast' }], brief: true, say: `Odd is sitting on the edge of the bed with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. He looks up at you. For once he has nothing to say about iron.` },
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"Thane," says Odd. He has brought his own horn, which is the size of a bucket. "Iron's the same, hot. People aren't. I've been thinking about that." It is, for Odd, a toast.` },
       {
         if: [{ not: { flag: 'odd.met' } }, COLD],
@@ -439,7 +444,8 @@ export const chars: Record<string, CharDef> = {
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is six, a torch is three, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },
       { if: [THAW], say: `"There was a drip off the eaves this morning. A drip! In this month!" Halla pushes a horn across the counter without being asked. "I don't know what you did, and I've decided I don't want to. Drink that."`, do: [{ heal: 6 }] },
-      { if: [LIT], say: `"I slept. A day and a night, they tell me. I'd forgotten what it was like." She pushes a horn of ale across the counter. "That one's on the house, Thane. Don't get used to it."`, do: [{ heal: 4 }] },
+      { if: [LIT, { not: { flag: 'halla.slept' } }], do: [{ set: 'halla.slept' }, { heal: 4 }], say: `"I slept. A day and a night, they tell me. I'd forgotten what it was like." She pushes a horn of ale across the counter. "That one's on the house, Thane. Don't get used to it."` },
+      { if: [LIT], say: `"Thane." Halla is already reaching for a horn.`, do: [{ heal: 4 }] },
       { say: `"Mind the door," says Halla. She puts a stick on. "Stew's a silver. It's mostly hot."` },
     ],
     topics: {
@@ -458,7 +464,7 @@ export const chars: Record<string, CharDef> = {
         { if: [LIT], say: `"Four silver. You'll sleep like the dead, which I say more carefully than I used to."` },
         { say: `"Four silver. It's the one place in here that nobody is, because it's furthest from the fire."` },
       ],
-      barrow: `"Where we'll all end up, if Marta lets us. She says not this winter."`,
+      barrow: [{ if: CAME, say: `"We all went up. Marta said not this winter, and then she said yes."` }, { say: `"Where we'll all end up, if Marta lets us. She says not this winter."` }],
       elder: [
         { if: [LIT], say: `"Asleep in her chair, a day and a night. Nobody said so."` },
         { say: `"She comes down once a day and counts us. She doesn't say anything. She looks at each one, and goes back up." Halla puts a stick on. "Don't ask her about the child."` },
@@ -652,6 +658,7 @@ export const chars: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A lean man in a green hood, nursing a hand bound up in rags. He is watching the door, not you.',
     lookWhen: [
+      { if: [{ any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] }], look: 'A lean man in a green hood, with his back to the wall and his eyes on the door.' },
       { if: [{ quest: 'wolves', is: 2 }, { flag: 'toke.mended' }], look: 'A lean man in a green hood. The bite on his hand has closed to a pink seam, and his bow is yours now. He is watching the trees, not you.' },
       { if: [{ quest: 'wolves', is: 2 }], look: 'A lean man in a green hood with a bandage on one hand. His bow is yours now. He is watching the trees, not you.' },
       { if: [{ flag: 'toke.mended' }], look: 'A lean man in a green hood with a bow on his back. The bite on his hand has closed to a pink seam. He is watching the trees, not you.' },
@@ -683,15 +690,18 @@ export const chars: Record<string, CharDef> = {
       { say: `"Quiet wood, for once. I could get used to it."` },
     ],
     topics: {
-      wolf: `"They lunge, bite, and dance back out of reach. Hit them as they come in, or put your back to a tree and let them break their teeth on your guard." He looks at the door. "They stop at the lip of the valley, lately. They sit down up there and watch. I've never known a wolf not follow a thing into a place before."`,
-      bow: `"Yew. Draws heavy, shoots true. Three wolves, and she's yours."`,
-      stag: `"There are deer yet, out past the valley: in the pinewoods and by the meres, and only by day. Loose from as far off as you can see them. Come one step too near and all you'll have is the white of a tail." He flexes the bandaged hand. "Halla pays for venison. So does your belly." He lowers his voice. "And a long way out, they say, there's a white one. I saw it once, at dusk, forty paces off. I didn't loose. I've never been sure whether that was wisdom."`,
-      camp: `"South-west, below the pinewood. Robbers. They hit Gorm's farm two nights after the fires went. Three of them, and one has a bow, so don't stand about in the open."`,
-      bandit: `"Three, in the hollow below the pinewood. Kill the one with the bow first, or he'll make you regret every step."`,
+      wolf: `"They lunge, bite, and dance back out of reach. Hit them as they come in, or put your back to a tree and let them break their teeth on your guard. They stop at the lip of the valley, lately. They sit down up there and watch. I've never known a wolf not follow a thing into a place before."`,
+      bow: [
+        { if: [{ quest: 'wolves', is: 2 }], say: `"Yours now. Keep her dry."` },
+        { say: `"Yew. Draws heavy, shoots true. Three wolves, and she's yours."` },
+      ],
+      stag: `"There are deer yet, out past the valley: in the pinewoods and by the meres, and only by day. Loose from as far off as you can see them. Come one step too near and all you'll have is the white of a tail." He flexes the hand. "Halla pays for venison. So does your belly." He lowers his voice. "And a long way out, they say, there's a white one. I saw it once, at dusk, forty paces off. I didn't loose. I've never been sure whether that was wisdom."`,
+      camp: [{ if: [{ quest: 'stores', is: 2 }], say: `"Empty, now. You saw to that."` }, { say: `"South-west, below the pinewood. Robbers. They hit Gorm's farm two nights after the fires went. Three of them, and one has a bow, so don't stand about in the open."` }],
+      bandit: [{ if: [{ quest: 'stores', is: 2 }], say: `"Empty, now. You saw to that."` }, { say: `"Three, in the hollow below the pinewood. Kill the one with the bow first, or he'll make you regret every step."` }],
       dog: `"A grey bitch, called Ash. Best nose in the valley. She wouldn't go up that ridge for meat nor shouting, and I never had a dog that was wrong about a place."`,
       menhir: `"On the bare ridge, west and north. I don't go near it. My dog wouldn't either, when I had a dog."`,
-      tree: `"I've hunted that wood thirty years. It's never been this quiet, or this cold."`,
-      work: `"Three wolves. That's the work."`,
+      tree: [{ if: [THAW], say: `"I've hunted that wood thirty years. It's never been this loud."` }, { say: `"I've hunted that wood thirty years. It's never been this quiet, or this cold."` }],
+      work: [{ if: [{ quest: 'wolves', is: 2 }], say: `"Not from me. Ask Marta."` }, { say: `"Three wolves. That's the work."` }],
       elder: [
         { if: [LIT], say: `"She told me I couldn't draw my bow. She was right." Toke flexes the hand. "She told you that you could be spared. I'd not have liked to be told that. You went anyway."` },
         { say: `"She says I can't draw my bow. She's right. She said it as if she'd counted my fingers."` },
@@ -710,7 +720,7 @@ export const chars: Record<string, CharDef> = {
       ask('toke', 'The bow', 'bow'),
       ask('toke', 'Hunting deer', 'stag'),
       ask('toke', 'The stone on the ridge', 'menhir'),
-      ask('toke', 'The robbers', 'camp'),
+      ask('toke', 'The robbers', 'camp', [{ quest: 'stores', max: 1 }]),
     ],
   },
 
@@ -807,15 +817,15 @@ export const chars: Record<string, CharDef> = {
       bear: `"He gave me fair warning. He stood up, and he took his time, the way they do. I was young and thought I was quicker." He holds up the hand he has left. "Watch for the moment before the blow. There's always a moment."`,
       weather: [
         { if: [{ flag: 'winter.broken' }], say: `"There's a north wind again. An honest one, with snow in it that lands. I stood out in it like a fool." Ivar shakes his head. "I don't know what you did up there, and at my age I've learned not to ask."` },
-        { say: `"Forty winters, and each worse than the one before. And the wind's moved. When I was young it was the north wind you feared. Now you can walk north for a week and it gets quieter, and quieter, till you can hear your own eyelids." He looks at the fire. "I turned round. A hunter knows when a wood is too quiet."` },
+        { say: `"Forty winters, and each worse than the one before. And the wind's moved. When I was young it was the north wind you feared. Now you can walk north for a week and it gets quieter, and quieter, till you can hear your own eyelids. I turned round. A hunter knows when a wood is too quiet."` },
       ],
       north: `"Quiet. No wind, no birds. I saw snow up there that wasn't falling. It was just there, in the air, like flies in amber. I'm not a man who turns round, and I turned round."`,
-      village: `"Is Marta still Elder? Then it's still standing. Tell her Ivar's not dead, if she asks. She'll not ask."`,
+      village: [{ if: [{ quest: 'message', min: 1 }], say: `"Is Marta still Elder? Then it's still standing."` }, { say: `"Is Marta still Elder? Then it's still standing. Tell her Ivar's not dead, if she asks. She'll not ask."` }],
       pelt: `"Four silver a wolf. Ten for a bear, and I'll want to hear how you did it."`,
       potion: `"Seven silver. Runa brews them, out past the old tower. I only sell them on."`,
       name: `"Ivar. The rest you can see for yourself."`,
       rhyme: `"Marta sang once, at a midsummer fire, before she was Elder and while she still sang. She'll tell you she never sang in her life." He grins. "Ask her."`,
-      glove: `"The right one went with the hand, into a bear. I kept the left out of spite, and then I lost that too, crossing the mere. So now I'm One-Glove with no gloves at all, and the name's stuck anyway."`,
+      glove: [{ if: [{ quest: 'message', is: 3 }], say: `"The left, and it fits." He holds it up. "She always did know my size."` }, { say: `"The right one went with the hand, into a bear. I kept the left out of spite, and then I lost that too, crossing the mere. So now I'm One-Glove with no gloves at all, and the name's stuck anyway."` }],
       trap: `"Hunting is waiting, mostly. You wait till the thing you want is where you want it, and then you don't miss. Fighting is the same, only the waiting is shorter. Watch for the moment before the blow."`,
       wild: `"There are towers out there that nobody remembers building, and vaults under them that somebody was at pains to keep shut. Take a light, if you go down. And there are walls: rock, right round the country, one outside another. Somebody holds every gap."`,
       wight: [
@@ -839,7 +849,7 @@ export const chars: Record<string, CharDef> = {
       { label: 'Sell a bearskin (10 silver)', say: 'sell bearskin', if: [{ has: 'bearskin' }] },
       { label: 'Sell frostcaps (2 silver)', say: 'sell herb', if: [{ has: 'herb' }] },
       ask('ivar', 'The country round about', 'work'),
-      ask('ivar', 'His missing glove', 'bear'),
+      ask('ivar', 'The bear', 'bear'),
       ask('ivar', 'The Elder', 'elder'),
       ask('ivar', 'The north', 'north'),
     ],
@@ -855,7 +865,7 @@ export const chars: Record<string, CharDef> = {
       {
         // The errand the Elder sent: this comes before any greeting.
         if: [{ quest: 'hearth', is: 2 }],
-        say: `She does not ask who you are. She asks who sent you, and when you tell her, she laughs once, without much pleasure in it.\n\n"Marta Coldhand wants something from me. Is Halla still telling people the red draughts are Fenn's?"\n\nYou say you would not know.\n\n"They're mine." She takes down a stone bottle and begins to fill it from a pot. "Three frostcaps and a long night. It puts back what the cold takes out, and it stays put back. Who is it for?"\n\nYou tell her about the girl under the furs, and the hall, and the frost on the walls.\n\n"And she's breathing?"\n\nYou think about it. You cannot remember having seen her breathe.\n\nRuna stops pouring for a moment, and then goes on.\n\n"Fenn taught the two of us our letters, Marta and me, the one winter," she says. "She was quicker than I was. She was always quicker." She stops the bottle and puts it in your hands. "If the girl can swallow it, it'll mend her."\n\n"If," you say.\n\n"If," says Runa.`,
+        say: `She does not ask who you are. She asks who sent you, and when you tell her, she laughs once, without much pleasure in it.\n\n"Marta Coldhand wants something from me. Is Halla still telling people the red draughts are Fenn's?"\n\nYou say you would not know.\n\n"They're mine." She goes in, and comes out filling a stone bottle from a jug. "Three frostcaps and a long night. It puts back what the cold takes out, and it stays put back. Who is it for?"\n\nYou tell her about the girl under the furs, and the hall, and the frost on the walls.\n\n"And she's breathing?"\n\nYou think about it. You cannot remember having seen her breathe.\n\nRuna stops pouring for a moment, and then goes on.\n\n"Fenn taught the two of us our letters, Marta and me, the one winter," she says. "She was quicker than I was. She was always quicker." She stops the bottle and puts it in your hands. "If the girl can swallow it, it'll mend her."\n\n"If," you say.\n\n"If," says Runa.`,
         do: [{ set: 'runa.met' }, { run: 'home', arg: 'runa' }, { give: 'bottle' }, { quest: 'hearth', stage: 3 }, { score: 5, id: 'hearth.bottle' }, { set: 'goal.runa', to: false }, { sound: 'quest' }],
       },
       { if: [{ not: { flag: 'runa.met' } }], say: `"Mind where you put your feet, there are frostcaps under that snow." She looks up at last. "Oh. A person. I'm Runa. I gather, I dry, I brew. If you've picked anything on your way, I'll pay for it, and if anything has picked at you, I can mend that too."`, do: [{ set: 'runa.met' }, { run: 'home', arg: 'runa' }] },
@@ -917,7 +927,7 @@ export const chars: Record<string, CharDef> = {
     nouns: ['gorm'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'short', beard: true, tunic: 'leather', legs: 'grey', boots: 'leather', collar: 'white' },
     look: 'A big, slow farmer in a sheepskin jerkin, with the stunned look of a man who has been robbed and has not finished being angry about it.',
-    lookWhen: [{ if: [COLD], look: 'A big man in a sheepskin jerkin, sitting with his head in his hands. Somebody tells you, as if it explained him, that robbers took his seed grain.' }],
+    lookWhen: [{ if: [{ quest: 'stores', is: 2 }], look: 'A big, slow farmer in a sheepskin jerkin, with straw in his beard.' }, { if: [COLD], look: 'A big man in a sheepskin jerkin, sitting with his head in his hands. Somebody tells you, as if it explained him, that robbers took his seed grain.' }],
     talk: [
       { if: [{ flag: 'hall.feast' }], brief: true, say: `Gorm stands looking at the fire the way he looks at a field in a good year. "That will do," he says, to nobody in particular. "That will do."` },
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"I've a ewe leaning on my leg in a field gone soft," says Gorm, "and I left her to come and eat with you. Don't tell her."` },
@@ -954,7 +964,7 @@ export const chars: Record<string, CharDef> = {
       grain: `"Seed for the whole east field, in a sack with my mark on it: a G in a ring."`,
       bandit: `"Three of them, I think. One with a bow. They laughed, that's what I remember."`,
       camp: `"Below the pinewood, in the trees. I followed the drag-marks."`,
-      work: `"Bring back my grain. That's all the work I have, and all I can pay for."`,
+      work: [{ if: [{ quest: 'stores', is: 2 }], say: `"You did it. It's in the barn."` }, { say: `"Bring back my grain. That's all the work I have, and all I can pay for."` }],
       tarn: `"North-east. Old Fenn lives on the shore. Don't cross the ice: it looks sound and isn't."`,
       tower: `"The old watchtower, out past the ford, a morning down the south road. Nobody goes there. Somebody has been lately; I've seen a light. A fire'll light, out there."`,
       name: `"Gorm. That's my mark on the sack."`,
@@ -968,7 +978,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"Never had a feast at my place to set one at. If I did, I'd set one for my seed grain, and see if it came home."` },
       ],
     },
-    shrug: `"I only know sheep and soil," says Gorm. "And that my grain is gone."`,
+    shrug: `"I only know sheep and soil," says Gorm.`,
     menu: [
       ask('gorm', 'The stolen grain', 'grain'),
       ask('gorm', 'The robbers', 'bandit'),

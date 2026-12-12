@@ -102,6 +102,14 @@ export class Shell {
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
   noteText = '';
   noteUntil = 0;
+  /** A note waiting for the boxes said before it to be read. */
+  private noteHeld = '';
+
+  private showNote(text: string): void {
+    this.noteText = text;
+    // Long enough to read: hints are a sentence, not a word.
+    this.noteUntil = this.uiTick + Math.max(70, text.length * 4);
+  }
   private held = new Set<string>();
   private tapDir: [number, number] = [0, 0];
   private sent: [number, number] = [0, 0];
@@ -251,6 +259,10 @@ export class Shell {
   tick(): void {
     this.uiTick++;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
+    if (this.noteHeld && this.modal?.k !== 'msg') {
+      this.showNote(this.noteHeld);
+      this.noteHeld = '';
+    }
     if (this.modal) return;
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
@@ -557,9 +569,9 @@ export class Shell {
       } else if (e.t === 'approach') this.goFor(e);
       else if (e.t === 'walk') this.walkTo(e.x, e.y, true, e.door, e.side);
       else if (e.t === 'note') {
-        this.noteText = e.text;
-        // Long enough to read: hints are a sentence, not a word.
-        this.noteUntil = this.uiTick + Math.max(70, e.text.length * 4);
+        // A note that follows something said is shown once that has been read, not under it.
+        if (this.modal?.k === 'msg') this.noteHeld = e.text;
+        else this.showNote(e.text);
       }
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
