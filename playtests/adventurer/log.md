@@ -716,3 +716,48 @@ Small things: "It comes up anyway" - the screen is still night-blue with the moo
 going means I've given up my way home: "it is a very long way back on foot. You start walking."
 That's right for the story and I'm dreading it as a player, with every screen between here and
 Hollowmere full of bears.
+
+### 15:35 (clock 4:38) - home, and the end
+I'd been dreading the walk back. `south`: "Fourteen days, on foot. The thaw goes south ahead of you...
+All along the old road, and the roads after it, the dead are sitting at the side of the way, facing
+north, and not one of them gets up. The snow goes grey, and then goes to water." Thank you. One
+paragraph instead of fourteen screens, and it's the best paragraph in the game.
+Hollowmere thawing; "a figure made of the last good snow, with a very straight back and a scrap of
+purple wool at its neck... It is the Elder. Nobody has dared to tell her." Ha. (Drawn, without the
+purple.)
+The hall: "Shut the door," says Marta, without looking up. A space on the bench by the door, and the
+cup. `sit down` - the bench where she said "Not there" on the first night. Halla's hand goes out to
+move the cup from habit. "Leave it," says Marta. She walks the length of the hall and puts down a
+purse from every household and the horn box: "It came back without you. Don't do that again."
+"Who would miss you?" / "Good." -> "It came back without you. Don't do that again." I didn't see it
+coming and it is exactly the right last line for her. That's the arc of the whole game in two lines.
+`drink from the cup`: "You pick up the cup that nobody drinks, and you drink it, all of it. Then
+Halla fills it again." Task complete. A list of my deeds. "The end. Stay at the feast / Start again".
+
+DOESN'T FIT (the costliest one, because it's at the end): the deeds list says "Quieted the pinewood,
+and was given a bow for it." I never went to the pinewood, never saw Toke again after the first
+night, never got a bow. The record of what I did, at the moment the game asks me to look back on it,
+contains a thing I didn't do. Screenshot is the text above. Cost: it put a crack in the ending. For
+a second I wondered if the rest of the list was boilerplate too. (The other lines are all true and
+lovely: "Held a whole sky on one word, for the space of a breath; and gave away the way home.")
+"Felled 49 foes, and walked away from each." - that one reads oddly; the game never made me feel
+those 49.
+
+Stayed at the feast. `talk to marta`: "Shut the door" again (stale; I've been sitting here).
+DOESN'T FIT (parser): `ask marta about the woman`, `about the boy`, `about the box` -> all "I have a
+village to keep. Bring me questions that help." Those are the only questions left that matter. The
+answer is there, but only under the menu topic "The barrow": "She came by the coal, onto my
+hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did...
+We took them up the next morning. All of us. The place was swept. I'd seen to that much, at least,
+without knowing." That's devastating, and it also answers my old question about the barrow door
+("a whole village carrying one of them"). But a typing player who asks the natural question gets
+told off, and a player who doesn't think to click "The barrow" never learns what happened to her.
+It should be said to me, not filed.
+The cup: "Yours. It has been for longer than either of us has been alive. Don't ask me how that
+works. I only see it filled." Fine; slightly muddles what the cup was (hers? the office's?), but I
+can live with "the office's".
+
+Untouched at the end: Wolf Winter (Toke vanished from the inn; I killed ~25 wolves, none in the
+pinewood), A Stolen Spring (Gorm's grain; I never found the camp), The Elder's Work (Ash Dell
+reavers), Fenn's books, Gorm's sheep, Brekka and Old Ivar One-Glove, the white stag, the warm stone
+in the amulet, the glowing rune on the barrow door (ORUN, probably - I never went back).
