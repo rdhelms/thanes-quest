@@ -32,6 +32,12 @@ export const chars: Record<string, CharDef> = {
       { if: [{ flag: 'hall.feast' }], brief: true, say: `"Nine days I've made dough that wouldn't rise." Sigga has a loaf in each hand and has plainly forgotten which one was meant for you. "Tomorrow you'll not be able to cross the square for bread. Here. Take both."` },
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `Sigga is cutting bread at the long table as fast as it is taken. She looks you up and down with great interest, as she did the first time. "Well, I know where you're from now," she says. "Sit down before you fall down."` },
       {
+        // Met only after the inn, where Marta found the hero: the way to the inn is no news.
+        if: [{ not: { flag: 'sigga.met' } }, COLD, { flag: 'halla.met' }],
+        say: `"I make it every morning," she says, before you have asked. "In case." She looks you up and down with great interest. "So you're the one Marta found. You're not from over the ridge, I'd know you. And you're not from Eldmark, nobody is, any more."`,
+        do: [{ set: 'sigga.met' }, { score: 1, id: 'sigga' }],
+      },
+      {
         if: [{ not: { flag: 'sigga.met' } }, COLD],
         say: `"I make it every morning," she says, before you have asked. "In case." She looks you up and down with great interest. "You're not from over the ridge, I'd know you. And you're not from Eldmark, nobody is, any more. Where are you from?"\n\nYou have no answer, and she does not seem to mind.\n\n"Well, it isn't here. Kettle and Helm, the one with the smoke. Everybody's there. There's nowhere else to be." She lowers her voice. "Don't stand between Halla and the fire."`,
         do: [{ set: 'sigga.met' }, { score: 1, id: 'sigga' }],

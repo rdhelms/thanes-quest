@@ -85,7 +85,7 @@ const sights: SightDef[] = [
   },
   {
     id: 'watcher', name: 'The Watcher', biomes: ['open', 'crags'], minDepth: 3,
-    seen: 'A figure stands alone on the snow here, facing the valley. It does not move.',
+    seen: 'A man of snow stands alone here, facing the valley.',
     prop: { t: 'snowman', ramp: 'grey' },
     thing: {
       nouns: ['snowman'], try: ['look snowman'],

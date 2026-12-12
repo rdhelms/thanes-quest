@@ -130,6 +130,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(has('bow')).toBe(true);
   bot.meet('gorm');
   expect(bot.say('talk to farmer')).toContain('twenty-five silver');
+  while (bot.sim.load() + 6 > bot.sim.limit() && has('pelt')) bot.say('drop pelt');
   bot.meet('fenn');
   expect(bot.say('give amulet to fenn')).toContain('Light');
   bot.say('read tome');

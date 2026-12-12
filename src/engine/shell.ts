@@ -110,6 +110,8 @@ export class Shell {
   startHint = 'Arrows walk. Click, press 1-9, or type.';
   /** Space list rows further apart, for fingers. */
   roomy = false;
+  /** The text the help page is read from. The browser layer swaps in one written for touch screens. */
+  helpText = 'help';
   /**
    * A digit pressed on an empty typing line does the thing of that number among those offered
    * (see `suggest`). The browser layer turns this off where the offers are shown without numbers.
@@ -614,7 +616,7 @@ export class Shell {
       return true;
     }
     // Function keys, after the fashion of the old typing adventures.
-    if (key === 'F1') this.pageOut('How to play', this.sim.text('help').split('\n'));
+    if (key === 'F1') this.pageOut('How to play', this.sim.text(this.helpText).split('\n'));
     else if (key === 'F2') {
       const on = !(this.settings.music || this.settings.sound);
       this.settings.music = this.settings.sound = on;
@@ -690,7 +692,7 @@ export class Shell {
     if (verb === 'save') this.saveMenu();
     else if (verb === 'restore') this.restoreMenu(false);
     else if (verb === 'restart') this.confirmRestart();
-    else if (verb === 'help') this.pageOut('How to play', this.sim.text('help').split('\n'));
+    else if (verb === 'help') this.pageOut('How to play', this.sim.text(this.helpText).split('\n'));
     else if (verb === 'quit') this.menu();
     else if (verb === 'inventory' && r.ok && !r.nouns.length) this.bag();
     else this.send(line);
@@ -880,7 +882,7 @@ export class Shell {
       ['Save game', () => this.saveMenu()],
       ['Restore game', () => this.restoreMenu(false)],
       ['Settings', () => this.settingsMenu()],
-      ['How to play', () => this.pageOut('How to play', this.sim.text('help').split('\n'))],
+      ['How to play', () => this.pageOut('How to play', this.sim.text(this.helpText).split('\n'))],
       ['Start again', () => this.confirmRestart()],
     ];
     this.list(this.content.title, rows.map((r) => r[0]), (i) => {
