@@ -244,7 +244,8 @@ describe('a Thane', () => {
         if (!stage || !q.stages[stage]) continue;
         const line = sim.fill(q.stages[stage]);
         expect(line, q.name).not.toMatch(/\{|  | ,| \.|at , /);
-        for (const hole of q.stages[stage].match(/\{[\w.]+\}/g) ?? []) expect(String(sim.state.flags[hole.slice(1, -1)] ?? content.flags?.[hole.slice(1, -1)] ?? ''), `${q.name} ${hole}`).not.toBe('');
+        // A blank with a value given in the content is an aside, there until it is cleared on purpose.
+        for (const hole of q.stages[stage].match(/\{[\w.]+\}/g) ?? []) if (content.flags?.[hole.slice(1, -1)] === undefined) expect(String(sim.state.flags[hole.slice(1, -1)] ?? content.flags?.[hole.slice(1, -1)] ?? ''), `${q.name} ${hole}`).not.toBe('');
       }
     };
     const elder = (): void => {
@@ -284,6 +285,9 @@ describe('a Thane', () => {
     expect(bot.say('talk to fenn')).toContain('Do the sum');
     expect(sim.state.flags[questKey('north')]).toBe(2);
     expect(sim.state.flags['goal.dolmen']).toBe('dolmen');
+    // A Thane who has VETH already is not sent to learn it.
+    expect(sim.fill(content.quests.north.stages[2])).toContain('Giant\'s Table');
+    expect(sim.fill(content.quests.north.stages[2])).not.toContain('VETH');
     journalReads();
     expect(bot.say('return the books to fenn')).toContain('on a shelf is a book');
     bot.door('tarn');

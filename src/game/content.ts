@@ -270,7 +270,7 @@ const quests: Record<string, QuestDef> = {
     id: 'north', name: 'Where the Wind Stops', done: 8,
     stages: {
       1: 'There is smoke from every roof, and it is still the coldest winter anyone can remember. It is colder every day. Marta says to go down to the tarn and ask Fenn why.',
-      2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map. (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)",
+      2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map.{veth.where}",
       3: "You have the sun's name. The gate is north: past the barrow, past the Hanging Tree, past the first wall, in the last wall you can see. It is marked on the map.",
       4: 'The dead of the gate have gone back into their towers. The road north is open. Nobody living has gone up it in a very long time.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north, the way nobody goes. So do you.",
@@ -436,7 +436,7 @@ export const content: Content = {
   title: "Thane's Quest",
   tagline: 'A typing adventure in the north',
   saveVersion: 2,
-  flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40 },
+  flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
   vocab,
