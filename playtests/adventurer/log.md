@@ -235,3 +235,98 @@ and I worked it out from a campfire. This is the moment that'd make me text my f
 Withdrawn, mostly.)
 THEORY: Marta has been saying ISKA over Tova for nine days, to keep her from dying. Cure the
 child (Runa's black stuff) and Marta can stop, and the fires come back. Or the cure is a pretext.
+
+### 16:55 (clock 1:13)
+High Garth, Runa's steading - one screen south of the tower. DOESN'T FIT (mild): the watchtower
+screen is dusk, the next screen is bright noon, and back again when I return. Marta said "Two days
+there and back"; it took me twenty minutes and the day counter never moved. I don't need realism,
+but "two days" was a promise of a journey and it was three screens.
+
+Runa: "She does not ask who you are. She asks who sent you." Sharp, sour, proud ("Is Halla still
+telling people the red draughts are Fenn's?... They're mine."). Distinct voice again - this game is
+good at that. "And she's breathing?" ... "You cannot remember having seen her breathe." Then
+"Fenn taught the two of us our letters, Marta and me" - confirmed my guess, said a touch more
+plainly than it needed to be, but it's natural for her to say it. "If the girl can swallow it,
+it'll mend her." "If," you say. "If," says Runa. Good.
+Her story about the stone: Marta traced the rune "and went white... and that night the milk froze in
+her mother's pail." So Marta has had ISKA since she was a child. Lovely.
+"The walking dead... I think they only see what's warm, and I've been cold a long time." A bit
+neat, but I'll take it. Sold the one wolf pelt for 4. (Selling a second when I had none:
+'"Pelts, bearskins and frostcaps. I have no use for anything else"' - wrong answer, minor.)
+
+Walking back: "The wolves found you on the way back... at the lip of the valley, they stop, all
+together, and sit down in the snow, and watch you go down without them." Good. Then "The valley is
+one thing nothing follows anybody into." - a hard editor cuts that sentence; the picture before it
+already said it.
+
+The hall, returning: "you hear what they say. You know that word. Your fingers remember it." And
+Tova "has not finished the breath she was letting go, and has not been allowed to." I saw it
+coming from the watchtower onwards, and the game let me get there first and then confirmed it. That
+is exactly right. Surprising yet inevitable.
+
+Then the puzzle:
+- `talk to marta`: "Put it on the table." `give bottle to marta`: she won't take her hand off.
+- DOESN'T FIT: `ask marta about iska` -> "I have a child to keep," says Marta. "Bring me a bottle."
+  I'm standing there holding the bottle she just told me to put on the table. Cost: a jolt, small.
+- `tell marta to stop` -> 'The saga has no use for the word "stop".' DOESN'T FIT (parser): the
+  single most obvious thing to type at the climax. Cost: a minute, and irritation at exactly the
+  moment I most wanted the parser to be with me.
+- `ask marta about the word`: "I don't know what you mean," says Marta, and her lips are still for
+  exactly as long as it takes her to say it. Perfect.
+- A "Light fire" button appeared. Needed Halla's flint ("She has had it round her neck for nine
+  days" - the journal had told me so already). Halla handed it over with a horn of three coals:
+  "They'll be dead before the bridge... Out past the valley you can light your own." (She "hears
+  where you are going" - I hadn't said. Fine.) Then a log split for kindling at the woodpile with
+  the hatchet I'd picked up for no reason - nice, it rewarded picking it up. Laid the fire; it lay
+  down. "It won't take," says Marta, "while I-" and does not finish.
+- Talked to her again: she explains: "If I stop, she breathes out... And there is no fire in here
+  to breathe in by." I strike the steel once so she can see the spark. "She looks at you for a long
+  time: at somebody she would not miss." Then she stops. The cold goes out "the way water goes out
+  of a pool when a sluice is lifted." Tova breathes out "the end of the breath she began at
+  midwinter." Light fire: "It does not lie down. It eats the kindling." Tova swallows, cries, "the
+  best noise anyone has made in Hollowmere since midwinter."
+
+That whole sequence is the best thing I've played in a while that wasn't by a studio I know. The
+puzzle came out of the story, every step was told before I needed it, and it was solved by trust,
+not by a key. Fair, and moving. Small reservations: the solution is mostly clicking "talk" at the
+right time - I didn't *choose* anything. The emotional decision is Marta's, not mine. And
+"the best noise anyone has made" tells me what to feel a little. But I sat back from the laptop.
+
+Then she puts her brass ring on my finger: "Thane of Hollowmere." DOESN'T FIT (story): a stranger
+she picked because nobody would miss them, an hour ago, is made thane for running an errand and
+striking a flint. It's the title of the game, so I see why, but it came too cheap. Nobody in the
+room reacts to it. I'd want somebody - Halla, Fenn - to say something dry about it.
+
+Tova afterwards: "properly asleep, with her mouth shut." Odd holds her foot "the way you would hold a
+tool you had thought was lost... For once he has nothing to say about iron." Good. Marta's "eyes are
+on the open door, and the cold coming in at it." So there's more cold to come.
+Saved slot 3.
+
+## Retelling
+
+So there's this little pixel-art game, looks like an old Sierra game in a Norse winter. You walk
+down into a valley where every fire went out on midwinter night, all at once, and the only one
+left is in the inn, where a woman has been feeding it one stick every quarter hour for nine days.
+Everybody's sitting in there. The Elder comes in and asks "who would miss you?" and when you can't
+answer she says "Good," and sends you for medicine for a sick little girl. On the way you find a
+rune stone, learn a word, say it, and the snow stops in the air and the campfire beside you lies
+down flat - and you suddenly understand what the Elder has been whispering over that girl for nine
+days and why the whole valley's cold. You come back and it's not a fetch quest at all, it's about
+getting her to let go. It's a short story, maybe an hour, and it's really good. Then it turns into
+a Quest-for-Glory sort of thing - kill three wolves, get the farmer's grain back from bandits.
+Combat's simple, a block-and-swing thing. The writing is mostly sharp, everybody sounds like
+themselves. The parser's a bit hit-and-miss: it doesn't know "man" or "stop", and half the
+things the description mentions it says aren't there.
+
+Against the bar:
+- Nearest to wow: saying ISKA at the watchtower - the snow hanging "like seed in a jar" and the
+  campfire lying down, and me working out Marta's secret from it. Close second: Marta stopping.
+- Furthest: killing the nameless hooded man at the watchtower fire and taking "3 silver from the
+  body", and `look at body` saying there's nothing there. Also "look at man" talking to Sigga.
+- What would stay with me: the frost feathers on the walls all leaning toward the hearth, and the
+  hollow in the turf the size of two children sitting.
+
+First hour - would I pay $20? Right now, yes. If the next hour is wolves and bandits and nothing as
+good as the first act, I'd start to feel I paid for a great short story with a generic RPG bolted
+on. But I would not ask for my money back after this hour. The first act is better than most of
+what I've paid twenty for.
