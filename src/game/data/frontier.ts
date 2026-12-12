@@ -33,6 +33,7 @@ const sights: SightDef[] = [
   {
     id: 'fingerpost', name: 'The Fingerpost', biomes: ['open', 'pines'], minDepth: 1,
     seen: 'A signpost stands here, at a place where, to judge by the snow, no roads meet.',
+    untrodden: true,
     prop: { t: 'signpost' },
     thing: { nouns: ['sign'], try: ['read sign'], look: 'An oak post with three arms, each cut to a point and carved deep. The names are worn, but they can still be read.' },
     rules: [
@@ -157,6 +158,7 @@ const sights: SightDef[] = [
   {
     id: 'shuthouse', name: 'The Shut House', biomes: ['open', 'pines'], minDepth: 2,
     seen: 'A house stands here by itself, drifted to the eaves, with no smoke at its roof.',
+    untrodden: true,
     prop: { t: 'hall', w: 60, v: 'drifted' },
     thing: {
       nouns: ['hall', 'door'], reach: 60, try: ['open door', 'sleep'],
@@ -499,7 +501,7 @@ export const frontier: FrontierDef = {
       first: ['The Hollow', 'The Crowding', 'The Silent', 'The Leaning', 'The Black', 'The Winter', 'The Listening', 'The Wolf', 'The Hare', 'The Owl', 'The Deep', 'The Fox', 'The Raven', 'The Snow-Bent', 'The Long'],
       second: ['Pines', 'Wood', 'Stand', 'Thicket', 'Boughs', 'Firs', 'Holt', 'Grove', 'Shaw', 'Brake'],
       look: [
-        'Pines close in on every side, their lower boughs bowed to the snow.',
+        'Pines on every side, their lower boughs bowed to the snow.',
         'A stand of old firs. The snow under them is pocked where their loads have fallen.',
         'Trees, and more trees, and the sense of something moving just beyond the nearest of them.',
       ],
@@ -509,7 +511,7 @@ export const frontier: FrontierDef = {
       second: ['Reach', 'Fell', 'Field', 'Shoulder', 'Waste', 'Mile', 'Lea', 'Flat', 'Moor'],
       look: [
         'Open snow, scoured into ridges by the wind. There is nowhere here to hide, for you or for anything else.',
-        'A wide white fell under a wide white sky. Your tracks are the only marks on it. So far.',
+        'A wide white fell under a wide sky.',
         'Bare ground, drifted smooth. The mountains watch from a distance and offer no opinion.',
       ],
     },
@@ -517,8 +519,8 @@ export const frontier: FrontierDef = {
       first: ['Greywater', 'Stillwater', 'Reedglass', 'Crow', 'Hollow', 'Blind', 'Heron', 'Otter', 'Black', 'Lost', 'Moon'],
       second: ['Mere', 'Pool', 'Tarn', 'Water', 'Lough', 'Sump'],
       look: [
-        'A pond lies frozen in a dip of the ground, reeds standing stiff along its edge.',
-        'Ice, grey as a blind eye, with dead reeds round it. Nothing has drunk here since autumn.',
+        'A pond lies frozen in a dip of the ground.',
+        'Ice, milky as a blind eye. Nothing has drunk here since autumn.',
         'A small frozen water, drifted over at the edges. It creaks to itself now and then.',
       ],
     },
@@ -546,7 +548,7 @@ export const frontier: FrontierDef = {
       look: [
         'Bare rock breaks out of the snow here in grey teeth, taller than a house. The wind has scoured the ground between them.',
         'Crags. Their ledges hold a little snow and a great many shadows, any one of which might have something in it.',
-        'The ground rises into split and tumbled rock. Something has made a den here: you can smell it before you see it.',
+        'The ground rises into split and tumbled rock, and something has made a den in it: you can smell it.',
       ],
     },
     deadwood: {
@@ -555,7 +557,7 @@ export const frontier: FrontierDef = {
       look: [
         'Every tree here is dead: bare trunks, bare limbs, bark gone grey. No bird has perched in them for a long time.',
         'A wood that died standing. The snow lies on the branches in thin lines, like chalk on a slate.',
-        'Dead trees, close together. It is too quiet, and the quiet has the feeling of being kept.',
+        'Dead trees. It is too quiet, and the quiet has the feeling of being kept.',
       ],
     },
     shrine: {
@@ -608,10 +610,10 @@ export const frontier: FrontierDef = {
       ],
       sky: [
         'The mountains round the valley, the same ones Hollowmere has looked at for as long as there has been a Hollowmere.',
-        'A white sky, low over the valley, with more snow in it.',
+        'A low sky over the valley, with more snow in it.',
       ],
       trees: [
-        'Pines, heavy with snow. The lower boughs have been lopped for firewood as far up as a man can reach.',
+        'Pines, heavy with snow.',
         'Dark boughs, white loads, and now and then the thump of one letting go.',
       ],
     },
@@ -628,7 +630,7 @@ export const frontier: FrontierDef = {
     },
     snow: [
       'Snow, to the knee and deeper in the drifts. It squeaks underfoot.',
-      'Clean snow, marked only by small tracks going about their own affairs.',
+      'Clean snow, and small tracks across it going about their own affairs.',
       'The crust holds for one step in three. The other two, you go in to the shin.',
     ],
     sky: [
@@ -642,17 +644,22 @@ export const frontier: FrontierDef = {
       'Dark boughs, white loads, and now and then the thump of one letting go.',
     ],
     deep: 'The cold has teeth out here, and whatever lives in it has grown to match.',
-    pond: 'A pond, frozen to the bottom. Reeds stand up out of the ice like a comb.',
-    tower: 'A stump of a tower. Whoever it guarded against has long since stopped coming, or arrived.',
-    stones: 'Old stones, set upright by someone with a reason. The runes on them have weathered to a rumour.',
+    pond: 'A pond, frozen to the bottom.',
+    boulders: 'Boulders under caps of snow, where the ice left them.',
+    trodden: 'A path trodden into the snow. Whoever made it comes this way more than once.',
+    woodpile: 'Split logs, stacked against the wall.',
+    woodpileLeft: 'Split logs, stacked against the wall by somebody who did not stay to burn them.',
+    barrel: 'A water barrel, frozen solid.',
+    tower: 'A tower with its top broken off. Whoever it guarded against has long since stopped coming, or arrived.',
+    stones: 'Old stones, set upright by someone with a reason, and a rune cut in each. None of them is a word you know.',
     campQuiet: 'A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took from other people is lying about for the snow to cover.',
     tents: 'A rough camp: hide tents, a fire pit, and the leavings of people who live by taking.',
     crag: 'Grey rock, split by frost into blocks and blades. High up, a ledge is littered with small bones.',
     deadtrees: 'Dead, every one. The bark comes away in your hand like wet paper, and there is frost under it.',
     shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it over the years: a bead, a bent coin, a twist of wool. The place has the stillness of a held breath.',
     shrineFar: 'You say a few words. From here the stones do not seem to hear them.',
-    hutLived: 'A trapper\'s hut, low and tight, with smoke at the roof-hole and pelts stretched on frames by the door.',
-    hutEmpty: 'A hut with its door hanging and snow drifted over the sill. Nobody has lit a fire here this winter. Somebody has been in since, though.',
+    hutLived: 'A hut, low and tight, with smoke at the roof-hole.',
+    hutEmpty: 'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
     waymark: 'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',

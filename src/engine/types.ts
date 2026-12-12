@@ -432,6 +432,8 @@ export interface SightDef {
   side?: 'n' | 's' | 'e' | 'w';
   /** A sentence for the place's description, so that it is noticed. */
   seen: string;
+  /** No path is drawn through it: what is written there says nobody comes this way. */
+  untrodden?: boolean;
   /** What is drawn there; and other things drawn only while their conditions hold. */
   prop?: PropKind;
   when?: { if: Cond[]; prop: PropKind }[];
@@ -581,6 +583,12 @@ export interface FrontierDef {
     /** How a description ends: when every side can be walked out of, and when not all can. */
     // Descriptions of the things generated country can hold. %s is filled in where it appears.
     pond: string;
+    /** What answers LOOK at what is drawn: boulders, a path away from the roads, and at a steading its woodpile (where somebody lives, and where nobody does) and barrel. */
+    boulders?: string;
+    trodden?: string;
+    woodpile?: string;
+    woodpileLeft?: string;
+    barrel?: string;
     tower: string;
     stones: string;
     tents: string;

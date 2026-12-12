@@ -123,6 +123,14 @@ const KITS: Kit[] = [
   { name: 'longsword+mail', items: ['longsword', 'shield', 'mail'], hp: 70, blade: 16 },
   { name: 'veteran', items: ['longsword', 'shield', 'mail'], hp: 120, blade: 30 },
 ];
+// KITS=saga: what the end of the first story leaves a player with, and what its silver and the
+// Elder's first jobs buy.
+const SAGA: Kit[] = [
+  { name: 'saga sword', items: ['sword'], hp: 60, blade: 14 },
+  { name: 'sword+shield', items: ['sword', 'shield'], hp: 60, blade: 14 },
+  { name: '+mail', items: ['sword', 'shield', 'mail'], hp: 70, blade: 16 },
+  { name: 'longsword+mail', items: ['longsword', 'shield', 'mail'], hp: 80, blade: 18 },
+];
 
 function fights(): void {
   // The story's fights, two of the valley's roads, then the frontier at one, two, three, four
@@ -133,11 +141,11 @@ function fights(): void {
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
   for (const who of [NOVICE, DECENT]) {
     console.log(`\n${who === NOVICE ? 'NOVICE: slow, never guards' : 'DECENT: guards when a blow is coming'}   (wins/10, health left, seconds)`);
-    row(['room', ...KITS.map((k) => k.name)]);
+    row(['room', ...(process.env.KITS === 'saga' ? SAGA : KITS).map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
       const cells = [room];
-      for (const kit of KITS) {
+      for (const kit of process.env.KITS === 'saga' ? SAGA : KITS) {
         let wins = 0;
         let hp = 0;
         let secs = 0;
@@ -545,9 +553,11 @@ function campaign(rounds: number): void {
       }
       bot.door('hall');
       bot.meet('marta');
-      bot.say('ask elder about work');
+      let asked = bot.say('ask elder about work');
+      // Asking about work when there is pay owed is answered with the pay: ask again.
+      if (!sim.state.flags['bounty.room']) asked = bot.say('ask elder about work');
       const target = String(sim.state.flags['bounty.room'] ?? '');
-      if (!target) throw new Error('no work offered');
+      if (!target) throw new Error(`no work offered: ${asked}`);
       bot.minHp = {};
       bot.door('village');
       bot.travel(target);

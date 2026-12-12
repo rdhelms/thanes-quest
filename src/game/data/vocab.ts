@@ -138,7 +138,7 @@ export const vocab: VocabDef = {
     menhir: ['standing stone', 'stone', 'stones', 'runestone', 'monolith'],
     rune: ['runes', 'glyph', 'mark'],
     inscription: ['plaque', 'writing', 'letters', 'words', 'riddle', 'wall', 'walls', 'line', 'scratch', 'scratches', 'tally', 'tallies', 'count', 'notch', 'notches'],
-    tarn: ['lake', 'pond', 'ice'],
+    tarn: ['lake', 'pond', 'ice', 'mere', 'pool', 'lough'],
     haystack: ['hay', 'haystacks', 'straw'],
     sheep: ['ewe', 'ewes', 'flock'],
     tent: ['tents'],
