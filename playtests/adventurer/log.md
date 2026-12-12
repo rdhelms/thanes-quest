@@ -412,3 +412,36 @@ Wolf Winter: I've killed four wolves (two on the lea, one on the Sledge Road, on
 Track) and the journal still says "wants three wolves killed: two in the pinewood, at least one on
 the ridge" with no count. Do the wrong wolves not count? If so that's the designer's answer, not
 mine. Will ask Toke.
+
+### 17:40 (clock 1:56)
+West Ridge (with a wolf at the stone - killed it). `read rune`: "a word is standing in your mind as
+if it had always been there: VETH. Open. Away. Make room." Same conceit as ISKA ("find it already
+in your mouth") - second time it's a formula. Shepherd's Bottom has Rowan Holm's text word for word.
+Typed `east` twice and stayed on the same screen; had to click the far edge. Small friction.
+
+Barrow, `say veth`: "The great stone rocks a finger's breadth in its bed, and settles back. It was set
+there by a whole village leaning on it together... That is rather the point of it." Good answer -
+it rewards the try and tells me no. But it sharpens the question of how Marta gets in to sweep.
+`ask marta about the barrow` repeats the ring-and-broom line. `ask marta about the door` and `about
+veth`: "I have a village to keep. Bring me questions that help." DOESN'T FIT (said vs happens):
+those were good questions and the fallback answer makes her sound like she's dodging a question the
+game itself raised. Cost: I gave up on it, with a little irritation. Unresolved.
+
+Marta's "old words": "I was nine. I never said it again. Not till midwinter, with the child going
+out of the world in front of me and nothing else in my hand... I knew what it was costing, by the
+second day. I could not stop." It tells me what I'd already worked out, but as a confession it's
+earned. I was moved by "nothing else in my hand".
+"Work for a Thane": reavers at Ash Dell, 25 silver. New task: The Elder's Work. This is a bounty
+board. After everything else Marta has said, "See to it, and there is 25 silver for you" is a
+different, flatter writer.
+
+Inn after: empty but for Halla. "That one's on the house, Thane. Don't get used to it." Ha.
+Halla won't take the flint back: "I never want to strike that thing again as long as I live." Good.
+Toke is gone from the inn and I can't find him (`where is toke` just lists the inn's exits).
+DOESN'T FIT: `ask halla about toke` -> "That's past what I know. I know ale, and who drinks too much
+of it." He slept in her common room for nine days. The fallback breaks her.
+So my Wolf Winter question stays open: five wolves dead, none counted that I can see.
+Halla: three people know the wild: Brekka the trapper, Old Ivar One-Glove, Runa.
+
+Now going south for the Giant's Table, at night. The main thread is the thing pulling me; the
+bounties aren't.
