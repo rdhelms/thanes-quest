@@ -260,7 +260,7 @@ const quests: Record<string, QuestDef> = {
   },
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
-    stages: { 1: "Bandits took Gorm's seed grain. They are camped south-west, past the ford.", 2: 'Gorm has his grain back, and there will be a spring.' },
+    stages: { 1: "Bandits took Gorm's seed grain. They are camped south-west of the village, below the pinewood.", 2: 'Gorm has his grain back, and there will be a spring.' },
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
@@ -403,7 +403,7 @@ const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
   { if: [{ flag: 'wolves.killed', min: 3 }], text: 'Quieted the pinewood, and was given a bow for it.' },
-  { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers past the ford." },
+  { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers below the pinewood." },
   { if: [{ quest: 'errand', is: 2 }], text: 'Froze the tarn with a word, and gave Fenn back what the ice kept.' },
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },

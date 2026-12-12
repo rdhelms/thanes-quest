@@ -317,13 +317,13 @@ export const inn: RoomDef = {
     lights: [{ x: 250, y: 104, r: 46, i: 0.45, kind: 'warm' }],
     when: [
       // The last fire in the valley, kept in by hand, with a stool before it; after the hearth is lit, a fire like any other.
-      { if: [COLD], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'bearskin', x: 190, y: 158 }, { t: 'bookstack', x: 287, y: 150, h: 4, seed: 11 }], lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }] },
+      { if: [COLD], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn' }, { t: 'stool', x: 128, y: 116 }, { t: 'bearskin', x: 190, y: 158, v: 'children' }, { t: 'bookstack', x: 287, y: 150, h: 4, seed: 11 }], lights: [{ x: 104, y: 98, r: 56, i: 0.7, kind: 'warm' }] },
       { if: [LIT], props: [{ t: 'fireplace', x: 104, y: FL, w: 50, v: 'inn', lit: 1 }], lights: [{ x: 104, y: 98, r: 80, i: 1, kind: 'warm' }] },
     ],
   },
   doors: [{ x0: 152, y0: 105, x1: 168, y1: 107, to: 'village', x: 252, y: 120, dir: 'down' }],
   npcs: [
-    { char: 'halla', x: 132, y: 118, dir: 'left', if: [COLD] },
+    { char: 'halla', x: 129, y: 118, dir: 'left', pose: 'sit', if: [COLD] },
     { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'toke', x: 206, y: 122, dir: 'left', if: [COLD] },

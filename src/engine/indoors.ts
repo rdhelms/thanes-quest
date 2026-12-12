@@ -408,6 +408,14 @@ function bearskin(sc: Scene, p: P): void {
   sc.put(x + 24, y - 1, R.ink, 0, 0);
   sc.put(x + 24, y + 1, R.ink, 0, 0);
   sc.put(x + 26, y, R.ink, 0, 0);
+  // 'children': two of them asleep on it under one coat, heads together at the tail end.
+  if (p.v === 'children') {
+    for (let dy = -3; dy <= 3; dy++)
+      for (let dx = -8; dx <= 9; dx++) if ((dx / 9) ** 2 + (dy / 3.6) ** 2 < 1) sc.put(x + dx, y + dy, R.leather, 0.45 + 0.1 * hash2(x + dx, y + dy, 272) - 0.05 * dy, 0);
+    for (const hy of [-2, 2])
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -2; dx <= 1; dx++) sc.put(x - 11 + dx, y + hy + dy, dx < 0 ? R.brown : R.skin, dx < 0 ? 0.5 : 0.7, 0);
+  }
 }
 
 /** A round shield hung on the wall: two colours quartered, with an iron boss. */
