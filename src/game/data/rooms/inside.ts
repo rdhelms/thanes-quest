@@ -174,7 +174,7 @@ export const hall: RoomDef = {
     firstVisit('hall'),
     {
       enter: true, if: [COLD, { not: { flag: 'hall.sat' } }],
-      do: [{ set: 'hall.sat' }, { say: 'The Elder\'s hall is colder inside than the square was. Frost has grown on the inside of the walls in long white feathers, and the feathers all lean one way, the way grass leans in a stream, toward the hearth at the far end.\n\nYou are so tired that you sit down at the first place you come to, the end of the bench by the door.\n\n"Not there," says the woman at the far end of the hall.\n\nYou get up. She does not say why.' }],
+      do: [{ set: 'hall.sat' }, { say: 'Inside, the hall is colder than the square. Frost has grown on the walls in long white feathers, all leaning toward the hearth at the far end.\n\nYou are so tired that you sit down at the first place you come to, the end of the bench by the door.\n\n"Not there," says the woman at the far end of the hall.\n\nYou get up. She does not say why.' }],
     },
     {
       enter: true, if: [COLD, { quest: 'hearth', is: 3 }, { knows: 'word:iska' }, { not: { flag: 'hall.heard' } }],
@@ -209,7 +209,7 @@ export const hall: RoomDef = {
         { lose: 'bottle' }, { set: 'hearth.lit' }, { give: 'ring' }, { sound: 'win' }, { score: 25, id: 'hearth.done' }, { quest: 'hearth', stage: 5 },
         { set: 'hall.feast' }, { muster: true }, { show: 'bench' }, { hide: 'pallet' }, { hide: 'stool' }, { hide: 'rime' }, { hide: 'tabled' },
         { win: 'You strike. The spark falls into the tinder and you bend and blow on it, and it smokes, and the smoke thickens, and a flame stands up out of it.\n\nIt does not lie down. It eats the kindling. It finds the log and climbs it.\n\nThe girl\'s chest does not move. Marta\'s hand is on it.\n\nThen it moves.\n\nMarta has the bottle open before you have seen her reach for it. She tips the girl\'s head and puts the stuff in her mouth, and Tova swallows, and coughs, and screws her whole face up and cries, thin and furious. It is the best noise you have heard in this valley.\n\nMarta sits back on the stool and looks at the fire for a while. Then she works the brass ring off her finger, where it was loose, and takes your hand, and puts the ring on yours.\n\n"Thane of Hollowmere," she says.\n\nBehind you the hall has filled up quietly. You did not hear them come: Odd first, and then all of them, in their blankets, crowded inside the door to see whether it would take. It roars.' },
-        { note: 'They came to see if it would take. The door is there when you have had enough.' },
+        { note: 'The door is there when you have had enough.' },
       ],
     },
     { on: STRIKE, if: [COLD, { flag: 'marta.stopped' }], do: [{ say: 'You have nothing to strike a light with.' }] },
@@ -264,7 +264,7 @@ export const hall: RoomDef = {
       zone: 'leaving', if: [{ flag: 'hall.feast' }],
       do: [
         { set: 'hall.feast', to: false }, { muster: true }, { give: 'ember' }, { sound: 'quest' }, { goto: 'hall', x: 228, y: 140, dir: 'up' },
-        { say: 'Late that night, when the hall has emptied and the fire has settled into the kind of red that will last till morning, Marta rakes out one coal with the tongs and drops it into a little box of horn and shuts the lid.\n\n"A coal knows its own hearth," she says. "Breathe on that and it\'ll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don\'t sneeze."\n\nYou hold the box in both hands. It is warm. As far as you know, nothing has ever been made to bring you back anywhere.\n\n"It\'s an old word, Thane," says Marta. "There hasn\'t been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." She looks at the fire. "The Elder before me gave me that ring and a broom, and took me up to the barrow, and showed me a place in it that was swept clean with nobody in it. She told me to keep it swept. She didn\'t know who for. I\'ve swept it forty years."\n\nShe stands up, and her knees crack.\n\n"You can have the ring," says Marta. "I\'ll keep the broom."' },
+        { say: 'Late that night, when the hall has emptied and the fire has settled into the kind of red that will last till morning, Marta rakes out one coal with the tongs and drops it into a little box of horn and shuts the lid.\n\n"A coal knows its own hearth," she says. "Breathe on that and it\'ll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don\'t sneeze."\n\nYou hold the box in both hands. It is warm. As far as you know, nothing has ever been made to bring you back anywhere.\n\nYou turn the ring on your finger. It is worn smooth by a good many hands.\n\n"It\'s an old word, Thane," says Marta. "There hasn\'t been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." She looks at the fire. "The Elder before me gave me that ring and a broom, and took me up to the barrow, and showed me a place in it that was swept clean with nobody in it. She told me to keep it swept. She didn\'t know who for. I\'ve swept it forty years."\n\nShe stands up, and her knees crack.\n\n"You can have the ring," says Marta. "I\'ll keep the broom."' },
         { run: 'rest' }, { run: 'pass', arg: 'dawn' }, { run: 'pass', arg: 'dawn' },
         { say: 'You sleep a day and a night without moving, and wake warm, which you had forgotten was possible.\n\nThere is smoke from every roof. Out in the square Odd\'s forge is roaring. In the bed on the other side of the hearth, Tova is awake, and watching you, and has plainly been waiting for you to wake up too.\n\nThere is frost on the inside of the shutters, all the same.' },
       ],
@@ -377,7 +377,7 @@ export const inn: RoomDef = {
     { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'Men, women and children, in all the clothes they own, with their faces to the fire.' },
     { id: 'children', nouns: ['girl', 'boy'], x: 92, y: 117, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
     { id: 'counter', nouns: ['counter'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
-    { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel. It is the one thing in Hollowmere that has not run short.' },
+    { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel, and a full one.' },
     { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a fur blanket. Four silver a night, fleas at no extra charge.' },
     {
       id: 'chest', nouns: ['chest'], x: 44, y: 112, reach: 30, icon: 'chest', store: true, try: ['open chest'],

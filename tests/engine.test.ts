@@ -122,7 +122,7 @@ describe('simulation', () => {
     sim.p.y = who.y;
     expect(type(sim, 'talk to woman')[0]).toContain('I make it every morning');
     expect(type(sim, 'talk to woman')[0]).toContain('Still out here?');
-    expect(type(sim, 'ask sigga about the barrow')[0]).toContain('The mound up north');
+    expect(type(sim, 'ask sigga about the barrow')[0]).toContain('the mound up north');
     expect(type(sim, 'ask sigga about snow')[0]).toContain("I wouldn't know about that");
   });
 
