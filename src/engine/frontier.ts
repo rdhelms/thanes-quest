@@ -841,7 +841,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // After dark, something else is abroad as well.
   const night = f.life.night;
   // Where nothing lives by day, something may still pass through by night.
-  const dark = count > 0 || (empty && still() < 0.5);
+  const dark = count > 0 || (empty && still() < 0.2);
   if (might && night?.length && !valley) {
     const abroad = night[tier(night.length)];
     if (abroad.length) {

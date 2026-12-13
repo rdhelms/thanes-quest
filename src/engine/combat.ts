@@ -389,9 +389,37 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const dx = p.x - a.x;
   const dy = p.y - a.y;
   const dist = Math.hypot(dx, dy * 2);
+  // Whether the player is running from it: moving away from it, and toward nothing else that is
+  // after them. Somebody crossing a fight to get at another foe is fighting, not running.
+  const fled = !!(p.mdx || p.mdy) && p.mdx * dx + p.mdy * dy > 0 &&
+    !sim.rs.actors.some((b) => b !== a && b.kind === 'enemy' && b.act !== 'dead' && b.ai.seen && !(b.ai.lag > 0) && p.mdx * (b.x - p.x) + p.mdy * (b.y - p.y) > 0 && Math.hypot(b.x - p.x, (b.y - p.y) * 2) < 140);
   const face = (): void => {
     a.dir = beast || Math.abs(dx) > Math.abs(dy) * 2 ? (dx >= 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
   };
+
+  // A creature has not seen anybody until somebody comes near it, or hurts it, and then it does
+  // not stop: whatever is with it comes too. Until then it keeps to its own business, and can be
+  // gone round. Whatever follows the player in from another screen has seen them already.
+  if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
+    const notice = def.ai === 'archer' ? 170 : 120;
+    if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
+      for (const b of sim.rs.actors)
+        if (b === a || (b.kind === 'enemy' && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) b.ai.seen = 1;
+    } else {
+      // Nosing about, a few steps at a time.
+      if (!(ai.walk > 0)) {
+        if (ai.cool > 0) {
+          a.act = 'idle';
+          return;
+        }
+        ai.walk = 10 + Math.floor(sim.rand() * 20);
+        ai.tx = a.x + (sim.rand() - 0.5) * 40;
+      }
+      moveToward(sim, a, ai.tx, a.y, 0.4, beast);
+      if (--ai.walk <= 0) ai.cool = 60 + Math.floor(sim.rand() * 90);
+      return;
+    }
+  }
 
   // Game: it grazes until somebody comes too near or draws blood, and then it is gone.
   if (def.ai === 'prey') {
@@ -457,9 +485,12 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
 
-  // Mid-attack: wind up (plainly, so it can be answered), strike, recover.
+  // Mid-attack: wind up (plainly, so it can be answered), strike, recover. Somebody who has
+  // turned their back and run is followed through the wind-up: stepping back from a blow, facing
+  // it, still takes a body out of reach; running from it does not.
   if (ai.atk > 0) {
     ai.atk++;
+    if (fled && ai.atk < k.windup) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
     a.act = 'swing';
     a.frame = ai.atk < k.windup ? 0 : ai.atk < k.windup + 2 ? 1 : 2;
     if (ai.atk < k.windup) ai.wind = 1;
@@ -483,9 +514,10 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
     return;
   }
-  // Wolves dart back after a bite; everything else presses in.
-  if (def.ai === 'wolf' && ai.cool > 8) moveToward(sim, a, a.x - Math.sign(dx || 1) * 30, a.y + (ai.slide || 1) * 6, speed, true);
-  else moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed, beast);
+  // Wolves dart back after a bite from anyone facing them; anyone running, they stay on. Everything else presses in.
+  if (def.ai === 'wolf' && ai.cool > 8 && !fled) moveToward(sim, a, a.x - Math.sign(dx || 1) * 30, a.y + (ai.slide || 1) * 6, speed, true);
+  // At a distance it comes on as fast as it can; close to, it fights at its own pace.
+  else moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, (dist > reach + 30 || fled) && def.run ? speed * (def.run / def.speed) : speed, beast);
 
   // A great foe calls the dead as he weakens.
   if (def.ai === 'boss') {

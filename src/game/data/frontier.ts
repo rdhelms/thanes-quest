@@ -477,7 +477,7 @@ export const frontier: FrontierDef = {
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
   // little does. A reaver camp is never empty.
   quiet: {
-    odds: { pines: 0.7, open: 0.75, mere: 0.7, crags: 0.6, ruin: 0.4, camp: 0, deadwood: 0.35, steading: 0.3 },
+    odds: { pines: 0.8, open: 0.85, mere: 0.8, crags: 0.7, ruin: 0.5, camp: 0, deadwood: 0.45, steading: 0.3 },
     far: 0.5,
     farDepth: 14,
     music: 'valley',

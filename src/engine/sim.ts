@@ -18,7 +18,7 @@ type Side = 'n' | 's' | 'e' | 'w';
 const EDGE = 6;
 /** How near a hunter must be to follow the player out of a room, and through how many rooms it will. */
 const CHASE_RANGE = 150;
-const CHASE_ROOMS = 4;
+const CHASE_ROOMS = 12;
 
 /** Somewhere to stand near: a point, and how close counts as within reach of it. */
 export interface Spot {
@@ -775,7 +775,7 @@ export class Sim {
     const p = this.p;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];
-      if (!def || !hostile(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
+      if (!def || !hostile(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
       // A thing with a home of its own, that does not come back once beaten, stays where it was put.
       if (!a.id.startsWith('dyn:') && !(this.room.spawns ?? []).find((sp) => sp.id === a.id)?.respawn) return false;
       return (a.ai.lag ?? 0) > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) <= CHASE_RANGE;
@@ -811,7 +811,7 @@ export class Sim {
         side === 'e' ? [EDGE + 4, p.y + oy] : side === 'w' ? [PW - EDGE - 5, p.y + oy] : side === 'n' ? [p.x + ox, PH - 5] : [p.x + ox, sc.walkTop + 3];
       const [gx, gy] = nearestGround(sc, Math.max(EDGE + 4, Math.min(PW - EDGE - 5, x)), Math.max(sc.walkTop + 3, Math.min(PH - 5, y)), 10);
       const b = this.makeActor(`dyn:${this.state.tick}:after${k}`, 'enemy', a.ref, gx, gy, a.dir, a.hp);
-      b.ai = { lv: a.ai.lv ?? 0, max: a.ai.max ?? a.hp, chase: (a.ai.chase ?? 0) + 1, lag: Math.round((a.ai.lag ?? 0) + behind / Math.max(0.3, def.speed)) + 8 };
+      b.ai = { lv: a.ai.lv ?? 0, max: a.ai.max ?? a.hp, chase: (a.ai.chase ?? 0) + 1, seen: 1, lag: Math.round((a.ai.lag ?? 0) + behind / Math.max(0.3, def.run ?? def.speed)) + 2 };
       this.rs.actors.push(b);
     });
     if (!this.state.flags['hint.followed']) {

@@ -128,7 +128,7 @@ const robber: Effect[] = [{ add: 'bandits.killed', n: 1 }, { gold: 3 }, { chance
 
 const enemies: Record<string, EnemyDef> = {
   wolf: {
-    id: 'wolf', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1,
+    id: 'wolf', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1, run: 2.7,
     spec: { body: 'wolf', skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'Lean, grey, and entirely focused on you. Its ribs show. Winter has been hard on everyone.',
     dead: 'A dead wolf, stiffening already. Its ribs show worse now than they did.',
@@ -136,7 +136,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ add: 'wolves.killed', n: 1 }, { chance: 0.6, do: [{ give: 'pelt', took: 'You take the pelt.' }] }],
   },
   bandit: {
-    id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2,
+    id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
     look: 'A hard-faced man in a stolen cloak, holding a stolen sword as if he had paid for it. Out here a reaver lives on what he can take from whoever walks past, and he has seen you walking.',
     hail: '"Everything you\'re carrying," he says, "and then we\'ll see." He has not stopped coming.',
@@ -177,7 +177,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'antlers' }, { give: 'venison', n: 2 }, { set: 'hart.killed' }, { say: 'The white hart runs a dozen strides with your arrows in it, and then, quite slowly, kneels. You stand over it for a long time before you take out your knife. Hunters in this country go their whole lives without seeing one.' }],
   },
   bear: {
-    id: 'bear', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1,
+    id: 'bear', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1, run: 2.5,
     spec: { body: 'bear', size: 1.5, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     dead: 'The bear, dead, like a drift with fur on it.',
     look: 'A bear the colour of the drifts, with a head like an anvil. It was asleep until you came. It would like you to know that.',
@@ -185,7 +185,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'bearskin', took: 'You take the great white pelt.' }],
   },
   greyback: {
-    id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2,
+    id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
     spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'A grey bear the size of a hay-cart, with a white scar across his face from brow to jaw. He has been robbing traps for six winters and has never once been made to regret it.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
@@ -199,7 +199,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ gold: 10 }, { note: 'It breaks like a dropped jug. There is silver in the pieces.' }, { chance: 0.3, do: [{ give: 'potion' }] }],
   },
   chief: {
-    id: 'chief', name: 'reaver chief', nouns: ['reaver', 'bandit'], ai: 'melee', reach: 24, hp: 58, dmg: 10, speed: 1.3,
+    id: 'chief', name: 'reaver chief', nouns: ['reaver', 'bandit'], ai: 'melee', reach: 24, hp: 58, dmg: 10, speed: 1.3, run: 2.4,
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', beard: true, tunic: 'red', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.15 },
     look: 'Bigger than the others, better fed, and wearing somebody else\'s good cloak. The rest watch him before they do anything.',
     hail: '"Toll," says the chief. "It\'s whatever you\'ve got. Today that\'s all of it."',
