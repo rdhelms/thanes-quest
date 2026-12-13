@@ -93,6 +93,15 @@ const ART: Record<string, string[]> = {
     'kBBbbk',
     '.kkkk.',
   ],
+  stonebottle: [
+    '..ll..',
+    '..kk..',
+    '.kssk.',
+    'ksSSsk',
+    'ksSSsk',
+    'kssssk',
+    '.kkkk.',
+  ],
   key: [
     '.kkk......',
     'kgGgkkkkkk',

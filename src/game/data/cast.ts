@@ -232,6 +232,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'hearth', is: 2 }], say: `"The south road. Past the old watchtower. A black stuff, in a bottle." She does not look up. "You are still here."` },
       { if: [{ flag: 'marta.stopped' }, COLD], brief: true, say: `Marta does not say anything. She is looking at the flint in your hand.` },
       { if: [{ flag: 'hall.laid' }, COLD], say: '', do: [{ cmd: 'give flint elder' }] },
+      { if: [{ quest: 'hearth', is: 3 }, { flag: 'hall.bottle' }], say: `Marta's eyes go to the bottle on the table, and back to the girl. Her lips go on moving.` },
       { if: [{ quest: 'hearth', is: 3 }], say: `Marta sees the bottle. She does not reach for it. She keeps her hand where it is, flat on the furs over the girl's chest.\n\n"Put it on the table," she says.` },
       {
         if: [{ quest: 'message', is: 1 }],
@@ -252,6 +253,7 @@ export const chars: Record<string, CharDef> = {
     ],
     topics: {
       ivar: [
+        { if: [{ quest: 'message', is: 1 }], say: '', do: [{ cmd: 'talk elder' }] },
         { if: [{ quest: 'message', is: 3 }], say: `"Laughed, did he. He would." Marta looks at the fire for some time. "If his knees ever mend, there's a chair by this hearth." She does not say whose.` },
         { if: [{ quest: 'message', is: 2 }], say: `"You have the glove. Take it to him. And remember what you're not to tell him."` },
         { say: `"A hunter. He went north forty years ago, and a bear had him, or so the trappers said." Her face gives nothing away, which from Marta is a kind of answer.` },
@@ -296,11 +298,13 @@ export const chars: Record<string, CharDef> = {
       ],
       runa: [
         { if: [LIT], say: `"Her stuff did what she said it would. Tell her so, if you pass. Not from me."` },
+        { if: [{ flag: 'runa.met' }], say: `"And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what."` },
         { say: `"Down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
+        { if: [{ quest: 'hearth', min: 3 }], say: `"When she's breathing," says Marta, "ask me again."` },
         { say: `"You have your work. A bottle. Down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
       ],
       village: [
@@ -476,7 +480,7 @@ export const chars: Record<string, CharDef> = {
         do: [{ set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }],
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is six, a torch is three, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },
-      { if: [THAW], say: `"There was a drip off the eaves this morning. A drip! In this month!" Halla pushes a horn across the counter without being asked. "I don't know what you did, and I've decided I don't want to. Drink that."`, do: [{ heal: 6 }] },
+      { if: [THAW], say: `"There was a drip off the eaves this morning. A drip! In this month!" Halla pushes a horn across the counter without being asked. "I don't know what you did, and I've decided I don't want to. Drink that."`, do: [{ heal: 6 }, { set: 'halla.horn' }] },
       { if: [LIT, { not: { flag: 'halla.slept' } }], do: [{ set: 'halla.slept' }, { heal: 4 }], say: `"I slept. A day and a night, they tell me. I'd forgotten what it was like." She pushes a horn of ale across the counter. "That one's on the house, Thane. Don't get used to it."` },
       { if: [LIT], say: `"Thane." Halla is already reaching for a horn.`, do: [{ heal: 4 }] },
       { say: `"Mind the door," says Halla. She puts a stick on. "Stew's a silver. It's mostly hot."` },
@@ -593,6 +597,7 @@ export const chars: Record<string, CharDef> = {
       { say: `"Well? I have four hundred books to get through and one lifetime, most of it used."` },
     ],
     topics: {
+      weather: [{ if: [{ quest: 'north', is: 1 }], say: '', do: [{ cmd: 'talk to fenn' }] }],
       barrow: `"A grave. A big one, and well kept. Marta sweeps it. Ask her what for and she'll tell you: the floor."`,
       menhir: [
         { if: [{ knows: 'word:orun' }], say: `"West ridge. The old watchtower. The Giant's Table. And one on the wrong side of a gate, as I now know."` },

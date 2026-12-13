@@ -88,7 +88,7 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
     e.preventDefault();
     const line = field.value;
     field.value = '';
-    field.blur();
+    // The keyboard stays up, for the next line: what is said back is shown above it.
     // Over an open box or menu the line is kept, and sent as it is put away.
     const m = shell.modal;
     // A choice that must be made (a level, or what now after dying) is made by its own rows.
@@ -107,7 +107,25 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
 
   setupPanel(shell);
 
-  window.visualViewport?.addEventListener('resize', refit);
+  // Android's back gesture puts the keyboard away and leaves the field holding the focus: once
+  // what can be seen is back to its full height, the field lets go, and the pad comes back.
+  let full = 0;
+  let up = false;
+  field.addEventListener('focus', () => ([full, up] = [window.visualViewport?.height ?? window.innerHeight, false]));
+  const viewport = (): void => {
+    const h = window.visualViewport?.height ?? window.innerHeight;
+    if (document.activeElement !== field) [full, up] = [h, false];
+    else if (h < full - 150) up = true;
+    else if (up && h > full - 60) {
+      up = false;
+      field.blur();
+    }
+    refit();
+  };
+  window.visualViewport?.addEventListener('resize', viewport);
+  window.visualViewport?.addEventListener('scroll', refit);
+  // A tap on the picture, with nothing open, is a move in the world: the keyboard goes away.
+  canvas.addEventListener('pointerdown', () => !shell.modal && field.blur());
   // Safari ignores the page's "no zooming"; a pinch would otherwise zoom the whole game.
   document.addEventListener('gesturestart', (e) => e.preventDefault());
 }

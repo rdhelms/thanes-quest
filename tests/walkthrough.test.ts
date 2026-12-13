@@ -163,6 +163,11 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(said()).toContain('You know that word');
   bot.walkTo(160, 112, 10);
   expect(bot.say('give the bottle to the girl')).toContain("She can't swallow");
+  // She said the table, and the table it is: the bottle stays there, in the picture and in LOOK.
+  expect(bot.say('put the bottle on the table')).toContain('where Marta can reach it');
+  expect(has('bottle')).toBe(false);
+  expect(bot.say('look at the table')).toContain("Runa's bottle");
+  expect(bot.say('take the bottle')).toContain('Leave it');
   expect(bot.say('light the fire')).toContain('while I');
   bot.meet('marta');
   expect(bot.say('hold out the flint to the elder')).toContain('She stops.');
@@ -298,7 +303,7 @@ describe('a Thane', () => {
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(1);
     expect(bot.say('look')).toContain('moonstone');
     bot.meet('fenn');
-    expect(bot.say('talk to fenn')).toContain('Do the sum');
+    expect(bot.say('ask fenn why')).toContain('Do the sum');
     expect(sim.state.flags[questKey('north')]).toBe(2);
     expect(sim.state.flags['goal.dolmen']).toBe('dolmen');
     // A Thane who has VETH already is not sent to learn it.
@@ -369,12 +374,12 @@ describe('a Thane', () => {
     bot.say('talk to ivar');
     expect(bot.say('ask ivar about the elder')).toContain('not dead yet');
     elder();
-    expect(bot.say('talk to elder')).toContain('grey glove');
+    expect(bot.say('tell the elder about ivar')).toContain('grey glove');
     journalReads();
     bot.door('village');
     bot.travel(cell(at.ivar));
     bot.meet('ivar');
-    expect(bot.say('talk to ivar')).toContain('boar-spear');
+    expect(bot.say('give the glove to ivar')).toContain('boar-spear');
     expect(sim.p.weapon).toBe('spear');
 
     // Brekka's bear.
@@ -408,7 +413,7 @@ describe('a Thane', () => {
     bot.travel(cell(at.brekka));
     bot.meet('brekka');
     const room = sim.limit();
-    expect(bot.say('ask brekka about a pack')).toContain('They can carry yours');
+    expect(bot.say('give the pelts to brekka')).toContain('They can carry yours');
     expect(sim.limit()).toBe(room + 20);
 
     // Frostcaps for Runa: gathered wherever they grow nearest.

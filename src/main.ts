@@ -73,24 +73,37 @@ const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
  * Largest whole-pixel scale that fits the window, leaving room for the touch controls if shown,
  * or else for the buttons that offer what can be done.
  */
+const steady = { w: 0, h: 0 };
 function fit(): void {
   const dpr = window.devicePixelRatio || 1;
   const vw = window.innerWidth;
-  // On phones the visible height shrinks when the on-screen keyboard opens.
-  const vh = window.visualViewport?.height ?? window.innerHeight;
+  // On phones the visible height shrinks when the on-screen keyboard opens. Android shrinks the
+  // window; Safari leaves it, and pans what can be seen down over it to keep the typing line in
+  // sight. Either way the page is fitted to what can be seen, and moved to where that is.
+  const vv = window.visualViewport;
+  const vh = vv?.height ?? window.innerHeight;
   let w = vw;
   let h = vh;
   if (touch) {
     document.body.style.height = `${vh}px`;
-    const landscape = vw > vh;
+    document.body.style.top = `${vv?.offsetTop ?? 0}px`;
+    // Which way up the phone is, and whether it is a short one, are judged from the screen without
+    // the keyboard: a short phone with its keyboard up is still upright.
+    const root = document.documentElement;
+    if (!root.classList.contains('typing') || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
+    const landscape = steady.w > steady.h;
+    root.classList.toggle('upright', !landscape);
+    root.classList.toggle('sideways', landscape);
+    root.classList.toggle('low', steady.h <= 700);
     // Sideways, the pad and buttons sit either side of the picture; upright, they sit below it.
     if (landscape) w -= 2 * 156;
     h -= (document.getElementById('ui')?.offsetHeight ?? 0) + 24;
     // Upright, the pad is pinned to the foot of the screen and takes no room in the column above it.
     const pads = document.getElementById('pads');
     if (!landscape && pads && getComputedStyle(pads).position === 'fixed') h -= pads.offsetHeight + 30;
-    // And it leaves the panel that shows the words between picture and controls room to be read.
-    if (!landscape && !document.documentElement.classList.contains('typing')) h -= 120;
+    // And it leaves the panel that shows the words between picture and controls room to be read:
+    // with the keyboard up too, so that what was said back to a typed line can be read over it.
+    if (!landscape) h -= root.classList.contains('typing') ? 100 : 120;
   }
   // With a keyboard, snap to whole device pixels for even lettering. On a phone, size matters more:
   // fill the width.

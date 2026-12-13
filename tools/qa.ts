@@ -686,7 +686,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['words', 'fights', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run'];
+const MODES = ['words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -698,7 +698,7 @@ if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 function runner(ticks: number): void {
   const PWx = 320;
   for (const way of ['e', 'n', 'w', 's'] as const) {
-    for (const seed of [1]) {
+    for (const seed of [1, 2, 3]) {
       const sim = new Sim(content, { behaviours, seed });
       const p = sim.p;
       const [vx, vy] = { e: [1, 0], w: [-1, 0], n: [0, -1], s: [0, 1] }[way];
@@ -706,6 +706,9 @@ function runner(ticks: number): void {
       let paces: { dx: number; dy: number }[] = [];
       let hops = 0;
       let calm = 0;
+      let reached = 0;
+      let followed = 0;
+      let low = p.hp;
       let drift = way === 'e' || way === 'w' ? 'n' : 'e';
       let lastRoom = '';
       let spot: [number, number] | null = null;
@@ -764,17 +767,71 @@ function runner(ticks: number): void {
         if (!paces.length) [dx, dy] = [{ e: 1, w: -1 }[goal as 'e'] ?? 0, { n: -1, s: 1 }[goal as 'n'] ?? 0];
         const room = sim.state.room;
         sim.step([{ t: 'move', dx, dy }]);
+        low = Math.min(low, p.hp);
         if (sim.state.room !== room) {
           paces = [];
           if (goal !== way) (hops++, (calm = 20));
+          if (far() > best) reached = t;
           best = Math.max(best, far());
+          // Whatever came after them into this screen.
+          if (sim.rs.actors.some((a) => (a.ai.lag ?? 0) > 0)) followed++;
         }
       }
-      console.log(`${way}: ${best} screens out (${p.dead ? 'dead' : 'alive'}) after ${Math.round(t / 20)}s, ${hops} hops, ${Math.round(p.hp)} hp left`);
+      console.log(`${way} seed ${seed}: ${best} screens out (${p.dead ? 'dead' : 'alive'}), the furthest reached at ${Math.round(reached / 20)}s; ${followed} screens entered with something on their heels, ${hops} hops aside; lowest ${Math.round(low)} hp, ${Math.round(p.hp)} at the end (${Math.round(t / 20)}s)`);
     }
   }
 }
 if (mode === 'run') runner(Number(process.argv[3] ?? 12000));
+
+// ---------------------------------------------------------------------------------------------
+// Flee: something has seen a new Thane, ninety paces off, and the Thane turns and runs east,
+// straight, through three screens of country emptied of everything else. Is it ever caught?
+function flee(): void {
+  const packs: [string, string[]][] = [['wolf', ['wolf']], ['two wolves', ['wolf', 'wolf']], ['bandit', ['bandit']], ['bear', ['bear']], ['dead walker', ['wight']]];
+  for (const [name, foes] of packs) {
+    let caught = 0;
+    let hits = 0;
+    let lost = 0;
+    let screens = 0;
+    for (let seed = 1; seed <= 10; seed++) {
+      const sim = new Sim(content, { behaviours, seed });
+      const p = sim.p;
+      let room = '';
+      const clear = (): void => {
+        if (sim.state.room === room) return;
+        room = sim.state.room;
+        sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy' || a.id.startsWith('dyn:'));
+      };
+      sim.enterRoom('wild_3_0', 120, 150, 'right');
+      sim.drain();
+      clear();
+      foes.forEach((f, k) => {
+        const a = (sim as any).makeActor(`dyn:test${k}`, 'enemy', f, 30, 150 + k * 10, 'right', content.enemies[f].hp);
+        a.ai.seen = 1;
+        sim.rs.actors.push(a);
+      });
+      const hp0 = p.hp;
+      let struck = 0;
+      let last = p.hp;
+      let t = 0;
+      for (; t < 20 * 30 && !p.dead; t++) {
+        sim.step([{ t: 'move', dx: 1, dy: 0 }]);
+        sim.drain();
+        clear();
+        if (p.hp < last) struck++;
+        if (process.env.DBG && seed === 1 && t % 20 === 0) console.log(t, sim.state.room, Math.round(p.x), sim.rs.actors.filter((a) => a.kind === 'enemy').map((a) => `${a.ref}@${Math.round(a.x)} lag${a.ai.lag ?? 0} seen${a.ai.seen ?? 0} act${a.act}`).join(' '));
+        last = p.hp;
+        if (/^wild_6_/.test(sim.state.room)) break;
+      }
+      if (struck) caught++;
+      hits += struck;
+      lost += hp0 - p.hp;
+      screens += Number(/^wild_(-?\d+)/.exec(sim.state.room)?.[1] ?? 3) - 3;
+    }
+    console.log(`${name.padEnd(12)} caught ${caught}/10, ${(hits / 10).toFixed(1)} blows taken, ${Math.round(lost / 10)} health lost of 40, ${(screens / 10).toFixed(1)} screens run`);
+  }
+}
+if (mode === 'flee') flee();
 
 // ---------------------------------------------------------------------------------------------
 // Talk and looks: what everybody says, and what everything looks like, at each point of the story.

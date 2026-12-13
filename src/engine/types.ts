@@ -343,6 +343,8 @@ export interface EnemyDef {
   hp: number;
   dmg: number;
   speed: number;
+  /** How fast it comes on at somebody it has seen and is not yet close to, if faster than it fights. */
+  run?: number;
   /** How it behaves. Prey is not hostile: it grazes, and runs from anyone who comes near. */
   ai: 'wolf' | 'melee' | 'archer' | 'wight' | 'boss' | 'prey';
   /** How far its blows carry, if not the usual for its kind. Big things reach further. */

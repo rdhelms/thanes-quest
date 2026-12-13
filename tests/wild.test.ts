@@ -66,7 +66,8 @@ describe('the wild remembers', () => {
     for (let k = 0; k < 4; k++) {
       walk(sim, k % 2 ? -1 : 1, 0, 14);
       expect(sim.state.room).toBe(k % 2 ? from : roomOf(content, from)!.exits!.e);
-      expect(foes(sim).some((a) => a.ref === 'wolf' && (a.ai.lag ?? 0) > 0)).toBe(true);
+      // On its way, or already at the player's heels.
+      expect(foes(sim).some((a) => a.ref === 'wolf' && ((a.ai.lag ?? 0) > 0 || Math.abs(a.x - sim.p.x) < 40))).toBe(true);
     }
     expect(wolves()).toBeGreaterThanOrEqual(1);
     // The one that was chasing is not also back at its post.
@@ -196,7 +197,9 @@ describe('the marches', () => {
     walk(sim, 1, 0, 30);
     expect(sim.state.room).toBe(id);
     expect(sim.drain().some((e) => e.t === 'note')).toBe(true);
-    // Not by luring them off, either: they keep their ground.
+    // Not by luring them off, either: they keep their ground. (They run down whoever turns away
+    // from them, so this Thane is a hardy one.)
+    sim.p.maxHp = sim.p.hp = 9999;
     walk(sim, -1, 0, 160);
     expect(sim.state.room).not.toBe(id);
     expect(foes(sim).filter((a) => (a.ai.lag ?? 0) > 0)).toEqual([]);

@@ -107,7 +107,8 @@ On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu bu
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
 stand. Held upright, the space between the picture and the controls shows the game's words in
 large type: the open message or page (tap it to go on), the open menu as rows to tap, and with
-nothing open, the last few things said. Add `?touch` to the address to see that layout on a
+nothing open, the last few things said. While typing, the keyboard stays up from one line to the
+next, with the picture and what was said back above it; a tap on the picture puts it away. Add `?touch` to the address to see that layout on a
 computer. Added to a phone's home
 screen, the game opens full screen.
 
@@ -130,9 +131,12 @@ screens of each other share a name. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
 their own creatures, people to trade with, and things to find. Near home most of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. What is killed
-stays dead for two days and nights. Whatever is
-hunting you follows you from one screen into the next, a little behind, until you are back in the
-valley or at a haven (a shrine, or a steading where somebody lives). What holds a place you were
+stays dead for two days and nights. A creature keeps to its own business until you come near it
+or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
+and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
+back from a blow still works. Only the slow dead can be outrun. Whatever is hunting you follows
+you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
+steading where somebody lives). What holds a place you were
 sent to stays there, to be dealt with there.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
@@ -341,6 +345,7 @@ npm run qa -- fights     # how players of two skill levels fare in each fight, b
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- run        # a new Thane who never fights runs for it each way: how far do they get?
+npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- phrases    # plausible things to type that got no proper answer

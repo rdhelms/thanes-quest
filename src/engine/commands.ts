@@ -854,7 +854,11 @@ export function command(sim: Sim, line: string, afoot = false): void {
     else if (r.why === 'noverb') DIRS[r.nouns[0]] ? goWay(sim, r.nouns[0]) : sim.say(sim.text('noVerb'));
     return;
   }
-  const { verb, nouns } = r;
+  const { nouns } = r;
+  let { verb } = r;
+  // "Take the bottle to Marta" is giving it to her; "leave the silver on the anvil" is putting it there.
+  if (verb === 'take' && nouns.length === 2 && carriedItem(sim, nouns[0]) && find(sim, nouns[1])?.k === 'char') verb = 'give';
+  if (verb === 'leave' && nouns.length === 2) verb = 'use';
   // "Look at my ring": the one carried, whatever else here answers to the word.
   if (verb === 'look' && nouns.length === 1 && typed.includes('my') && !sim.isDark()) {
     const own = carriedItem(sim, nouns[0]);
