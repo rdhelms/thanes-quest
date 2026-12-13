@@ -274,6 +274,11 @@ export const village: RoomDef = {
     { on: ['buy mail'], if: [{ near: 'odd' }, { has: 'mail' }], do: [{ say: '"One shirt is enough for one fool," says Odd.' }] },
     { on: ['buy mail'], if: [{ near: 'odd' }, { gold: 45 }], do: [{ gold: -45 }, { give: 'mail' }, { sound: 'take' }, { say: 'Forty-five silver buys a mail shirt that has plainly belonged to somebody else. "He did not die in it," says Odd. "He died out of it. Let that be a lesson."' }] },
     { on: ['buy mail'], if: [{ near: 'odd' }], do: [{ say: '"Forty-five silver for the mail."' }] },
+    // "Bring me a blade and silver": a blade or mail brought to him, with the forge lit, is for tempering, not selling.
+    { on: ['give mail odd', 'give odd mail', 'give bearcloak odd', 'use mail anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper mail' }] },
+    { on: ['give sword odd', 'give odd sword', 'give longsword odd', 'give odd longsword', 'give spear odd', 'give hatchet odd', 'use sword anvil', 'use longsword anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper' }] },
+    // "Leave the silver on the anvil": the silver is for what he has put by.
+    { on: ['use work anvil', 'drop work anvil', 'give work odd', 'give odd work', 'give work', 'buy odd'], if: [{ near: 'odd' }, { not: { flag: 'hearth.lit' } }], do: [{ cmd: 'buy' }] },
     { on: ['temper mail', 'temper bearcloak'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ run: 'temper', arg: 'armor' }] },
     { on: ['temper', 'temper *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ run: 'temper', arg: 'weapon' }] },
     { on: ['temper', 'temper *'], if: [{ near: 'odd' }], do: [{ say: '"With what fire?" says Odd. "You can\'t work it cold. You only break things."' }] },
@@ -286,10 +291,10 @@ export const village: RoomDef = {
     { on: ['sell trinket', 'sell token', 'sell torc', 'sell hearthstone', 'sell brooch', 'sell harefoot', 'sell antlers'], if: [{ near: 'odd' }], do: [{ run: 'sellTrinket' }] },
     { on: ['sell bearskin', 'give bearskin'], if: [{ near: 'odd' }, { has: 'bearskin' }], do: [{ lose: 'bearskin' }, { gold: 8 }, { sound: 'take' }, { say: 'Odd runs a thumb through the white fur and almost whistles. "Eight silver. And I am not asking how."' }] },
     // What Odd made he will buy back, for less than he sold it; what he did not make, he will not.
-    { on: ['sell sword', 'give sword odd'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ run: 'buyBack', arg: 'sword=10' }] },
-    { on: ['sell longsword', 'sell sword', 'give longsword odd'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ run: 'buyBack', arg: 'longsword=25' }] },
-    { on: ['sell mail', 'give mail odd'], if: [{ near: 'odd' }, { has: 'mail' }], do: [{ run: 'buyBack', arg: 'mail=18' }] },
-    { on: ['sell shield', 'give shield odd'], if: [{ near: 'odd' }, { has: 'shield' }], do: [{ run: 'buyBack', arg: 'shield=6' }] },
+    { on: ['sell sword'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ run: 'buyBack', arg: 'sword=10' }] },
+    { on: ['sell longsword', 'sell sword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ run: 'buyBack', arg: 'longsword=25' }] },
+    { on: ['sell mail'], if: [{ near: 'odd' }, { has: 'mail' }], do: [{ run: 'buyBack', arg: 'mail=18' }] },
+    { on: ['sell shield'], if: [{ near: 'odd' }, { has: 'shield' }], do: [{ run: 'buyBack', arg: 'shield=6' }] },
     { on: ['sell hatchet', 'give hatchet odd'], if: [{ near: 'odd' }, { has: 'hatchet' }], do: [{ say: '"If you mean the one from the woodpile, I never saw it, and I do not want it back," says Odd. "Leave it where you found it. Somebody has to split the kindling."' }] },
     { on: ['sell spear', 'sell bow', 'sell bearcloak', 'sell tome', 'sell flame', 'sell frost', 'sell mend', 'sell light', 'sell ward'], if: [{ near: 'odd' }], do: [{ say: '"I did not make it, and I do not buy what I did not make," says Odd. "Then I would have to know what it was worth."' }] },
   ],

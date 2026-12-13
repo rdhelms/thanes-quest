@@ -239,6 +239,9 @@ export const hall: RoomDef = {
     { on: OFFER, if: [LIT, { has: 'flint' }], do: [{ say: '"It\'s Halla\'s," says Marta. "And she tells me she never wants to see it again."' }] },
     // Nobody walks out between her stopping and the spark.
     { zone: 'leaving', if: [{ flag: 'marta.stopped' }, COLD], do: [{ goto: 'hall', x: 120, y: 126, dir: 'right' }, { say: 'You have your hand on the door. Behind you Marta says nothing at all. You turn round.' }] },
+    { on: ['close door', 'close'], if: [{ flag: 'hall.thaw' }], do: [{ say: 'You shut it. Marta does not look up; but she has stopped saying so.' }] },
+    { on: ['close door', 'close'], do: [{ say: 'You shut the door. The cold stays out, for now.' }] },
+    { on: ['eat', 'eat food', 'eat cheese', 'take food', 'eat table'], if: [FEAST], do: [{ say: 'Somebody puts bread in your hand before you have finished reaching for it, and somebody else fills your cup. You eat. Nobody asks you to pay for anything.' }] },
     // The bottle. Marta will not lift her hand from the girl to take it: it goes on the table, by her.
     { on: GIVE, if: [COLD, { has: 'bottle' }, { flag: 'marta.stopped' }], do: [{ say: 'Not yet. She has to breathe in first; and there is nothing in this hall to breathe in by.' }] },
     { on: ['give bottle tova', 'give tova bottle', 'give bottle girl', 'use bottle tova', 'use bottle girl'], if: [COLD, { has: 'bottle' }], do: [{ say: 'You go down on one knee with the bottle. The girl\'s mouth is a little open. Nothing goes in, and nothing comes out.\n\n"She can\'t swallow," says Marta. "Put it on the table."' }] },
@@ -393,6 +396,8 @@ export const inn: RoomDef = {
     { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Halla\'s fire goes down flat on its sticks like a dog that has been shouted at, and for a moment you think you have killed it. Halla is off her stool and between you and the hearth before you have shut your mouth. She does not say anything. She does not need to.\n\nIt is some time before anybody in the room breathes out. In the corner, the old man with the books is looking at you with great attention.' }] },
     { on: ['veth', 'iska', 'sol', 'orun'], do: [{ say: '"Not in here," says Halla, without turning round, in the voice of a woman who has put out a great many drunks. "Whatever that was. I have one fire and I\'m fond of it."' }] },
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ say: 'It is lit. That is the whole of what can be said for it, and Halla is the only one who goes near it.' }] },
+    // The horn Halla pushed across the counter, the morning the wind changed.
+    { on: ['drink', 'drink ale', 'take ale', 'drink cup'], if: [{ flag: 'halla.horn' }], do: [{ set: 'halla.horn', to: false }, { say: 'You drink it. It is not the thin stuff. Halla does not say where she has been keeping it.' }] },
     { on: ['buy potion'], if: [{ gold: 6 }], do: [{ gold: -6 }, { give: 'potion' }, { sound: 'take' }, { say: 'Six silver. Halla hands you a red draught. "For when you\'re hurt, not when you\'re thirsty."' }] },
     { on: ['buy potion'], do: [{ say: '"Six silver for a draught," says Halla, "and you haven\'t got six silver."' }] },
     { on: ['buy torch'], if: [{ has: 'torch' }], do: [{ say: '"One torch is plenty."' }] },
@@ -406,7 +411,8 @@ export const inn: RoomDef = {
     { on: ['sell herb', 'give herb', 'give herb halla'], if: [{ has: 'herb' }], do: [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }, { say: '"Frostcaps!" Halla has two silver out before you have finished unwrapping them. "That\'s the stew saved. Bring more."' }] },
     // While the fires are out Gorm is here, and so is where his grain comes home to.
     { on: ['give grain', 'give grain gorm', 'give gorm grain', 'use grain', 'use grain gorm', 'drop grain'], if: [{ has: 'grain' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
-    { on: ['give sheep', 'give sheep gorm', 'give gorm sheep', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ say: 'Gorm looks at her, and at you, and at her again, as if one of you might not be real. "Bryn," he says. "That\'s Bryn." He gets half up, and thinks of Halla, and sits down again. "Not in here. Take her up to the pen. I\'ll be along."' }] },
+    { on: ['give sheep', 'give sheep gorm', 'give gorm sheep', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }, { say: 'Gorm looks at her, and at you, and at her again, as if one of you might not be real. "Bryn," he says. "That\'s Bryn. She went through the fence the night they took the grain." He gets up, Halla or no Halla, and takes her out to the pen himself. When he comes back he gives you everything he has in his pockets, which is nine silver and the end of a cheese. "I can count to four again."' }] },
+    { on: ['close door', 'close'], do: [{ say: 'You shut the door. The cold stays out, for now.' }] },
     { on: ['give flint halla', 'give halla flint', 'give flint'], if: [LIT, { has: 'flint' }], do: [{ say: '"Keep it," says Halla. "I never want to strike that thing again as long as I live."' }] },
     { on: ['sleep', 'sleep bed', 'buy bed', 'use bed'], if: [{ gold: 4 }], do: [{ gold: -4 }, { run: 'rest' }, { say: 'Four silver. You sleep like a felled tree, under a fur that has opinions of its own. In the morning you are whole again, and only slightly bitten.' }] },
     { on: ['sleep', 'sleep bed', 'buy bed', 'use bed'], do: [{ say: '"Four silver for the bed," says Halla. "The floor is free, and so is the door."' }] },

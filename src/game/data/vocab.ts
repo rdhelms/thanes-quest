@@ -42,7 +42,7 @@ export const vocab: VocabDef = {
     cast: ['conjure', 'invoke'],
     shoot: ['fire', 'loose'],
     attack: ['kill', 'hit', 'fight', 'slay', 'stab', 'strike', 'punch', 'kick', 'break', 'smash', 'hunt'],
-    give: ['offer', 'hand', 'show', 'return'],
+    give: ['offer', 'hand', 'show', 'return', 'bring', 'deliver'],
     buy: ['purchase', 'pay', 'trade', 'order', 'rent'],
     light: ['ignite', 'kindle', 'burn', 'make', 'build', 'start'],
     dig: ['shovel'],
@@ -179,7 +179,7 @@ export const vocab: VocabDef = {
     sarcophagus: ['coffin', 'coffins', 'casket', 'sarcophagi'],
     treasure: ['hoard', 'gold', 'riches', 'coins'],
     stag: ['deer', 'hart'],
-    weather: ['cold', 'winter', 'chill', 'wind'],
+    weather: ['cold', 'winter', 'chill', 'wind', 'why', 'colder'],
     village: ['hollowmere', 'town', 'square'],
     camp: ['hollow'],
     // People and creatures
