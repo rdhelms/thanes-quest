@@ -584,7 +584,8 @@ export class Shell {
   /** Turn simulation events into boxes and sounds. */
   private absorb(): void {
     let ended = false;
-    for (const e of this.sim.drain()) {
+    const events = this.sim.drain();
+    for (const [i, e] of events.entries()) {
       if (e.t === 'say') {
         // News that keeps is not told in the middle of a fight: a word of it under the picture, the rest after.
         if (e.idle && this.pressed()) {
@@ -600,8 +601,9 @@ export class Shell {
       } else if (e.t === 'approach') this.goFor(e);
       else if (e.t === 'walk') this.walkTo(e.x, e.y, true, e.door, e.side);
       else if (e.t === 'note') {
-        // A note that follows something said is shown once that has been read, not under it.
-        if (this.modal?.k === 'msg') this.noteHeld = e.text;
+        // A note that goes with something said is shown once that has been read, not in the
+        // middle of it: whether it came just after the words or just before them.
+        if (this.modal?.k === 'msg' || events.slice(i + 1).some((x) => x.t === 'say')) this.noteHeld = this.noteHeld ? `${this.noteHeld} ${e.text}` : e.text;
         else this.showNote(e.text);
       }
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);

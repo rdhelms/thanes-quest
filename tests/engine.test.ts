@@ -3135,6 +3135,28 @@ function typed(shell: Shell, line: string): string[] {
   return said;
 }
 
+describe('notes and what is said', () => {
+  it('keeps a note that comes with something said until the whole of it has been read', () => {
+    const shell = playing('tower', 110, 140);
+    shell.submit('read the rune');
+    for (let i = 0; i < 400; i++) {
+      shell.tick();
+      if (shell.modal) shell.keyDown('Enter');
+    }
+    shell.submit('iska');
+    let pages = 0;
+    for (let i = 0; i < 40 && pages < 10; i++) {
+      shell.tick();
+      if (shell.modal?.k === 'msg') {
+        expect((shell as unknown as { noteText: string; noteUntil: number; uiTick: number }).noteUntil).toBeLessThan((shell as unknown as { uiTick: number }).uiTick + 1);
+        pages++;
+        shell.keyDown('Enter');
+      }
+    }
+    expect(pages).toBeGreaterThan(1);
+  });
+});
+
 describe('typed lines and walking', () => {
   it('goes where it is told: off an edge, in at a door, and out again', () => {
     const shell = playing('village', 160, 160);
