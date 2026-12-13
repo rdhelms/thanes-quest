@@ -402,6 +402,8 @@ export interface QuestDef {
   done: number;
   /** Work that comes round again and is never finished for good. */
   repeats?: boolean;
+  /** One of the game's main stories, in the order they are told (said with a player's feedback). */
+  main?: boolean;
 }
 
 export interface VocabDef {

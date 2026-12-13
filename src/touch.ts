@@ -262,6 +262,8 @@ function setupPanel(shell: Shell): void {
     keep = null;
     rows = [];
     sel = -1;
+    // The feedback box stands over everything, and the panel makes way for it.
+    if (m?.k === 'feedback') return void panel.replaceChildren();
     if (!m) {
       // Nothing open: what was said lately, dimmed, newest at the foot.
       const [c, body] = card('past');
@@ -297,7 +299,7 @@ function setupPanel(shell: Shell): void {
       rows = m.items.map((item, i) => {
         // A row laid out in two columns (a thing and its weight) keeps the second at the right.
         const cols = /^(.*\S) {2,}(\S+)$/.exec(item);
-        const b = el('button', 'row', cols ? cols[1] : item);
+        const b = el('button', m.quiet?.includes(i) ? 'row quiet' : 'row', cols ? cols[1] : item);
         if (cols) b.append(el('span', 'num', cols[2]));
         b.type = 'button';
         b.addEventListener('click', () => {

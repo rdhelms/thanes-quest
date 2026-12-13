@@ -7,7 +7,8 @@ import { behaviours } from './game/behaviours';
 import { content } from './game/content';
 import { Music, measure } from './music';
 import { playSound, unlockSound } from './sound';
-import { startStats } from './stats';
+import { setupFeedback } from './feedback';
+import { outbox, sendFeedback, startSentry, startStats } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -125,8 +126,8 @@ fit();
 
 window.addEventListener('keydown', (e) => {
   wake();
-  // Typing in the touch command field is handled by the field itself.
-  if (e.target instanceof HTMLInputElement) return;
+  // Typing in the touch command field, or in the feedback box, is handled there.
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
   if (e.metaKey || e.altKey || (e.ctrlKey && e.key !== 'Control')) return;
   // A held arrow key repeats; only the first press counts, so walking can be halted at a door.
   if (e.repeat && (e.key.startsWith('Arrow') || e.key === 'Control' || e.key === 'Shift')) return void e.preventDefault();
@@ -163,7 +164,12 @@ function frame(now: number): void {
 }
 requestAnimationFrame(frame);
 
-if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure } });
-// Anonymous play statistics and crash reports: only from the hosted game, never from a copy run locally.
-else if (!/^(localhost|127\.|\[::1\]$)/.test(location.hostname)) startStats(shell, touch);
+// Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
+// locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
+const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+startSentry(shell, touch, !hosted);
+if (hosted) startStats(shell, touch);
+setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
+
+if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure, outbox } });
 

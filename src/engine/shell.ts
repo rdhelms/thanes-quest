@@ -7,9 +7,9 @@ import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weig
 import { wrap } from './font';
 import { chart, roomOf } from './frontier';
 import { ICONS } from './icons';
-import { all } from './rules';
+import { all, questKey } from './rules';
 import { PH, PW } from './scene';
-import { Sim, type Behaviour } from './sim';
+import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, Content, DoorDef, GameState, Intent } from './types';
 import { routeTo, type Pace } from './walk';
 
@@ -33,7 +33,25 @@ export type Modal =
    * `top`: the first row in view, when there are more rows than fit; the picture keeps it.
    * `front`: the title screen or the main menu, where the page may show what lies outside the game.
    */
-  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number };
+  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[] }
+  /**
+   * A word to whoever makes the game. The box itself is drawn and typed into by the browser layer;
+   * while it is open every key belongs to it, and the world waits.
+   */
+  | { k: 'feedback' };
+
+/**
+ * Lines that ask to send a word to whoever makes the game: FEEDBACK, BUG, REPORT A BUG and the
+ * like. They are the player's side's, and never reach the world.
+ */
+export function asksFeedback(line: string): boolean {
+  const s = line.toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return (
+    /^(?:i (?:want to |would like to |d like to )?)?(?:send|give|leave|write|make|post|submit|have)? ?(?:some |a |my )?(?:feedback|comment|comments|suggestion|suggestions)(?: please)?$/.test(s) ||
+    /^(?:(?:i )?(?:found|find|report|file|send|submit|log|have)|there s|there is|theres)? ?(?:a |an |another )?(?:bug|bugs|bug report|glitch)(?: report)?(?: please)?$/.test(s) ||
+    /^report (?:a )?(?:problem|bug|glitch|issue)$/.test(s)
+  );
+}
 
 /** Somewhere to come back to once every box is closed: the menu, at the row chosen from it, or the bag. */
 type Return = { to: 'menu'; sel: number } | { to: 'bag'; item: string; room: string };
@@ -104,6 +122,17 @@ export class Shell {
   noteUntil = 0;
   /** A note waiting for the boxes said before it to be read. */
   private noteHeld = '';
+  /**
+   * The last few lines of play: what the player typed (after a "> ") and what the game said back.
+   * Kept only in memory, and sent only with a word the player chooses to send (see `whereabouts`).
+   */
+  recent: string[] = [];
+  private remember(line: string): void {
+    this.recent.push(line.length > 400 ? `${line.slice(0, 400)}...` : line);
+    if (this.recent.length > 10) this.recent.shift();
+  }
+  /** What to do once a word sent from the feedback box has been thanked for. */
+  private afterFeedback: (() => void) | null = null;
 
   private showNote(text: string): void {
     this.noteText = text;
@@ -204,6 +233,7 @@ export class Shell {
 
   /** Show a message, split across several boxes if it is long. */
   message(text: string, who?: string): void {
+    this.remember(who ? `${who}: ${text}` : text);
     const lines = wrap(text, 32);
     for (let i = 0; i < lines.length; i += BOX_LINES) {
       const part = lines.slice(i, i + BOX_LINES);
@@ -218,6 +248,7 @@ export class Shell {
 
   /** A page to read, over as many boxes as it takes. A line that is only "\f" starts a new box. */
   private pageOut(title: string, lines: string[], heads: number[] = []): void {
+    this.remember(`[${title}]`);
     const PAGE = BOX_LINES - 1;
     const boxes: { text: string; head: boolean }[][] = [[]];
     lines.forEach((l, n) => {
@@ -614,8 +645,7 @@ export class Shell {
     if (ended) {
       const deeds = (this.content.deeds ?? []).filter((d) => all(this.sim, d.if)).map((d) => this.sim.fill(d.text));
       if (deeds.length) this.pageOut(this.sim.text('endDeeds'), deeds.flatMap((d, i) => (i ? ['', d] : [d])));
-      const rows: [string, () => void][] = [[this.sim.text('endStay'), () => {}], ['Start again', () => this.confirmRestart()]];
-      this.modals.push({ k: 'list', title: this.sim.text('endTitle'), items: rows.map((r) => r[0]), sel: 0, cancel: true, banner: this.content.title.toUpperCase(), front: true, hold: 30, pick: (i) => rows[i][1]() });
+      this.modals.push(this.endCard());
     }
     const scored = this.sim.state.scored;
     for (; this.scoredSeen < scored.length; this.scoredSeen++) this.beats.push({ e: 'score', d: scored[this.scoredSeen] });
@@ -635,11 +665,83 @@ export class Shell {
     if (this.modal) this.held.clear();
   }
 
+  /**
+   * The last card: stay, or start again; and under them, quietly, a word to whoever made the game,
+   * which brings the card back once it is sent.
+   */
+  private endCard(): Modal {
+    const rows: [string, () => void][] = [
+      [this.sim.text('endStay'), () => {}],
+      ['Start again', () => this.confirmRestart()],
+      [this.sim.text('endFeedback'), () => this.feedback(() => this.modals.push(this.endCard()))],
+    ];
+    return { k: 'list', title: this.sim.text('endTitle'), items: rows.map((r) => r[0]), sel: 0, cancel: true, banner: this.content.title.toUpperCase(), front: true, hold: 30, quiet: [2], pick: (i) => rows[i][1]() };
+  }
+
+  // -------------------------------------------------------------------------------------------
+  // Feedback
+
+  /** Open the box for a word to whoever makes the game. `then`: what comes once it is closed. */
+  feedback(then?: () => void): void {
+    if (this.modal?.k === 'feedback') return;
+    this.input = '';
+    this.held.clear();
+    this.tapDir = [0, 0];
+    this.afterFeedback = then ?? null;
+    this.modals.unshift({ k: 'feedback' });
+  }
+
+  /** The feedback box is closed: sent (and thanked for), or put away. */
+  closeFeedback(sent: boolean): void {
+    if (this.modal?.k !== 'feedback') return;
+    this.modals.shift();
+    this.closed = this.uiTick;
+    if (sent) this.message(this.sim.text('feedbackThanks'));
+    const then = this.afterFeedback;
+    this.afterFeedback = null;
+    then?.();
+    if (!this.modal) this.resume();
+  }
+
+  /**
+   * Where the player is in the game, as sent with their words: the room by its id and the name
+   * they know it by, how far along each story is, the score, minutes played, and the last few
+   * lines of play.
+   */
+  whereabouts(): { room: string; place: string; story: string; quests: Record<string, string>; score: number; minutes: number; day: number; recent: string[] } {
+    const sim = this.sim;
+    const quests: Record<string, string> = {};
+    for (const q of Object.values(this.content.quests)) {
+      const stage = Number(sim.state.flags[questKey(q.id)] ?? 0);
+      if (stage > 0) quests[q.id] = `${stage}/${q.done}${q.repeats ? '' : stage >= q.done ? ' (done)' : ''}`;
+    }
+    // The story: the first of the main ones not yet finished, at its stage; or the last, finished.
+    const mains = Object.values(this.content.quests).filter((q) => q.main).map((q) => ({ id: q.id, stage: Number(sim.state.flags[questKey(q.id)] ?? 0), done: q.done }));
+    const open = mains.find((m) => m.stage < m.done);
+    const story = sim.state.tick === 0 ? 'title' : open ? `${open.id} ${open.stage}` : mains.length ? `${mains[mains.length - 1].id} done` : 'none';
+    return {
+      room: sim.state.room,
+      place: sim.room.name,
+      story,
+      quests,
+      score: sim.state.score,
+      minutes: Math.round((this.played * TICK_MS) / 6000) / 10,
+      day: Math.floor(sim.state.tick / DAY_LENGTH) + 1,
+      recent: [...this.recent],
+    };
+  }
+
   // -------------------------------------------------------------------------------------------
   // Keys
 
   keyDown(key: string): boolean {
     const m = this.modal;
+    // The feedback box takes every key itself. One that strays here (the box has lost the focus)
+    // does nothing, but Esc, which puts the box away.
+    if (m?.k === 'feedback') {
+      if (key === 'Escape') this.closeFeedback(false);
+      return true;
+    }
     if (m) {
       const open = this.modals.length;
       // Typing goes on to the typing line whatever is open over the picture, short of a choice that
@@ -649,7 +751,7 @@ export class Shell {
       else if (key === 'Backspace' && (m.k !== 'list' || m.cancel)) this.input = this.input.slice(0, -1);
       // A card that must be seen (the end) is not put away by a key pressed as it comes up, by
       // somebody still pressing on through the boxes before it.
-      if (m.k === 'list' && m.hold && (m !== this.shown || this.uiTick - this.shownAt < m.hold) && (key === 'Enter' || key === 'Escape' || key === ' ')) return true;
+      if (m.k === 'list' && this.holding(m) && (key === 'Enter' || key === 'Escape' || key === ' ' || key.startsWith('Arrow'))) return true;
       if (m.k === 'list') {
         if (key === 'ArrowUp') m.sel = (m.sel + m.items.length - 1) % m.items.length;
         else if (key === 'ArrowDown') m.sel = (m.sel + 1) % m.items.length;
@@ -724,10 +826,15 @@ export class Shell {
     return true;
   }
 
+  /** A card that must be seen, in its first moments: a key or a tap then was meant for what came before it. */
+  private holding(m: Modal): boolean {
+    return m.k === 'list' && !!m.hold && (m !== this.shown || this.uiTick - this.shownAt < m.hold);
+  }
+
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {
     const m = this.modal;
-    if (!m) return;
+    if (!m || m.k === 'feedback' || this.holding(m)) return;
     this.modals.shift();
     if (m.k === 'list') m.pick(m.sel);
     this.closed = this.uiTick;
@@ -760,6 +867,8 @@ export class Shell {
     this.input = '';
     if (!line.trim()) return;
     this.last = line;
+    this.remember(`> ${line}`);
+    if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
     const r = this.sim.parser.parse(line);
     this.tally[how]++;
     if (how === 'typed' && !r.ok) this.tally.unparsed++;
@@ -958,6 +1067,7 @@ export class Shell {
       ['Restore game', () => this.restoreMenu(false)],
       ['Settings', () => this.settingsMenu()],
       ['How to play', () => this.pageOut('How to play', this.sim.text(this.helpText).split('\n'))],
+      ['Send feedback', () => this.feedback()],
       ['Start again', () => this.confirmRestart()],
     ];
     this.list(this.content.title, rows.map((r) => r[0]), (i) => {

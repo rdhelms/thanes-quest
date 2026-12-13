@@ -212,6 +212,54 @@
         .touch #acts { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: 12px; grid-template-columns: repeat(2, 62px); }
         .touch #acts .hit { grid-row: auto; grid-column: span 2; }
       }
+
+      /* The feedback box (src/feedback.ts), over everything, drawn like the game's own boxes: pale,
+         with a red rule inside a black edge. Upright on a phone it keeps to what the keyboard leaves. */
+      #feedback {
+        position: fixed; left: 0; right: 0; top: var(--fb-top, 0); height: var(--fb-h, 100%); z-index: 10; display: flex;
+        align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; background: rgba(5, 6, 12, 0.6);
+      }
+      #feedback[hidden] { display: none; }
+      #feedback .box {
+        display: flex; flex-direction: column; gap: 8px; width: min(560px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box;
+        margin: 0; padding: 16px 18px; background: #f2f4f8; color: #0b0d16; border: 1px solid #0b0d16; border-radius: 2px;
+        box-shadow: inset 0 0 0 3px #f2f4f8, inset 0 0 0 5px #b02c2a, 0 8px 30px rgba(0, 0, 0, 0.5);
+        font: 15px/1.4 system-ui, sans-serif; overscroll-behavior: contain;
+      }
+      #feedback h2 {
+        margin: 2px 0 0; align-self: flex-start; font: 700 16px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.04em;
+        color: #b02c2a; border-bottom: 1px solid #b02c2a; padding-bottom: 2px;
+      }
+      #feedback p { margin: 0; }
+      #feedback .lead { color: #262b3d; }
+      #feedback textarea, #feedback input {
+        width: 100%; box-sizing: border-box; font: 16px/1.4 system-ui, sans-serif; color: #0b0d16; background: #fff;
+        border: 1px solid #788294; border-radius: 2px; padding: 8px 10px; -webkit-user-select: text; user-select: text;
+      }
+      #feedback textarea { min-height: 7.5em; resize: vertical; }
+      #feedback textarea:focus, #feedback input:focus { outline: 2px solid #3c59a8; outline-offset: 0; border-color: #3c59a8; }
+      #feedback label { margin-top: 2px; font-size: 14px; color: #262b3d; }
+      #feedback .what { font-size: 13px; line-height: 1.4; color: #50545e; }
+      #feedback .err { font-size: 14px; color: #b02c2a; font-weight: 600; }
+      #feedback .buttons { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+      #feedback .keys { flex: 1; font-size: 12px; color: #7c808a; }
+      #feedback kbd { font: 600 11px/1 ui-monospace, Menlo, monospace; color: #50545e; }
+      #feedback button {
+        min-width: 92px; min-height: 40px; padding: 0 16px; font: 600 15px/1 ui-monospace, Menlo, Consolas, monospace; border-radius: 2px;
+        cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      #feedback .cancel { color: #0b0d16; background: transparent; border: 1px solid #0b0d16; }
+      #feedback .send { color: #f2f4f8; background: #0b0d16; border: 1px solid #0b0d16; }
+      #feedback .send:disabled { opacity: 0.4; cursor: default; }
+      #feedback button:not(:disabled):hover { border-color: #b02c2a; }
+      #feedback button:focus-visible { outline: 2px solid #3c59a8; outline-offset: 2px; }
+      @media (orientation: portrait) and (max-width: 600px) {
+        #feedback { align-items: flex-start; padding: max(8px, env(safe-area-inset-top)) 8px 8px; }
+        #feedback .box { padding: 14px 14px; }
+        #feedback .buttons button { flex: 1; }
+      }
+      /* The end card's invitation to say what you thought: there, but quieter than the rows above it. */
+      #panel .row.quiet { color: #9aa0ad; background: transparent; border-style: dashed; }
     </style>
   </head>
   <body>

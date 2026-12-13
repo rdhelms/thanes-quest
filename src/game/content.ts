@@ -258,7 +258,7 @@ const perks: PerkDef[] = [
 
 const quests: Record<string, QuestDef> = {
   hearth: {
-    id: 'hearth', name: 'The Cold Hearth', done: 5,
+    id: 'hearth', name: 'The Cold Hearth', done: 5, main: true,
     stages: {
       1: "Marta Coldhand, the Elder, wants you up at her hall, on the west side of the square.",
       2: "A girl of seven lies in the Elder's hall, under every fur in Hollowmere, with frost on her eyelashes. Marta wants a bottle of the black stuff that Runa the herb-wife makes. Runa's steading is {runa.way} of Hollowmere, out past the old watchtower: it is marked on the map. Halla at the inn has a flint.",
@@ -276,7 +276,7 @@ const quests: Record<string, QuestDef> = {
     stages: { 1: 'Toke the hunter wants three wolves killed: two in the pinewood, at least one on the ridge.', 2: 'The wood is quiet, and Toke\'s bow is yours.' },
   },
   north: {
-    id: 'north', name: 'Where the Wind Stops', done: 8,
+    id: 'north', name: 'Where the Wind Stops', done: 8, main: true,
     stages: {
       1: 'There is smoke from every roof, and it is still the coldest winter anyone can remember. It is colder every day. Marta says to go down to the tarn and ask Fenn why.',
       2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map.{veth.where}",

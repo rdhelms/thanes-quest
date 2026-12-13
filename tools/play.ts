@@ -94,6 +94,9 @@ class Play {
         this.say(this.mapText());
         this.shell.keyDown('Escape');
         quiet = 0;
+      } else if (m?.k === 'feedback') {
+        this.say('FEEDBACK: the box for a word to whoever makes the game is open (:esc to close).');
+        return;
       } else if (m?.k === 'list') {
         this.say([`MENU: ${m.title}`, ...m.items.map((it, i) => `  ${i + 1}. ${it}`), m.cancel ? '(:pick N to choose, :esc to close)' : '(:pick N to choose)'].join('\n'));
         return;

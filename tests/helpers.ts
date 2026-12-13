@@ -41,7 +41,7 @@ export function played(sim: Sim, line: string, done: () => boolean): string {
     const m = shell.modal;
     if (m?.k === 'msg') said.push(m.text);
     else if (m?.k === 'page') said.push(m.lines.join(' '));
-    if (m) shell.keyDown(m.k === 'list' ? 'Escape' : 'Enter');
+    if (m) shell.keyDown(m.k === 'list' || m.k === 'feedback' ? 'Escape' : 'Enter');
     else shell.tick();
   }
   return said.join(' ');

@@ -3381,6 +3381,40 @@ describe('the end of the story', () => {
     expect(shell.sim.state.flags['home.cup']).toBe(true);
   });
 
+  it('asks, quietly and last, what the player thought, and comes back once it is answered', () => {
+    const shell = playing();
+    Object.assign(shell.sim.state.flags, LIT, { 'winter.broken': true, 'coal.given': true, 'thaw.home': true, 'hall.thaw': true });
+    shell.sim.enterRoom('hall', 64, 150);
+    shell.tick();
+    shell.modals = [];
+    through(shell);
+    shell.submit('sit down');
+    through(shell);
+    shell.submit('drink from the cup');
+    through(shell);
+    const card = shell.modal;
+    if (card?.k !== 'list') throw new Error('no end card');
+    expect(card.items).toEqual(['Stay at the feast', 'Start again', 'What did you think?']);
+    expect(card.quiet).toEqual([2]);
+    // Keys pressed as it comes up (an arrow still held from walking, an Enter in a hurry) neither
+    // move the cursor onto it nor choose anything.
+    shell.keyDown('ArrowUp');
+    shell.keyDown('Enter');
+    expect(shell.modal).toBe(card);
+    expect(card.sel).toBe(0);
+    for (let i = 0; i < 40; i++) shell.tick();
+    shell.keyDown('ArrowUp');
+    expect(card.items[card.sel]).toBe('What did you think?');
+    shell.keyDown('Enter');
+    expect(shell.modal?.k).toBe('feedback');
+    shell.closeFeedback(true);
+    expect(shell.modal?.k === 'msg' && shell.modal.text).toContain('Thank you');
+    shell.keyDown('Enter');
+    const again = shell.modal;
+    expect(again?.k === 'list' && again.title).toBe('The end.');
+    expect(again?.k === 'list' && again.sel).toBe(0);
+  });
+
   it('does not come after the first story, which the game goes on from', () => {
     const shell = playing();
     Object.assign(shell.sim.state.flags, { 'marta.met': true, 'hall.sat': true, 'halla.flint': true, 'quest:hearth': 3 });
