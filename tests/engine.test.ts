@@ -3073,7 +3073,7 @@ describe('what to do next, as the story goes', () => {
     sim.behaviours.home(sim, 'runa');
     next('out past the old watchtower', { 'quest:hearth': 2 });
     expect(seen[2]).toContain(`${sim.state.flags['runa.way']} of Hollowmere`);
-    next("Take it to the Elder's hall", { 'quest:hearth': 3 });
+    next("is for the girl in the Elder's hall", { 'quest:hearth': 3 });
     next('no fire in the hall to breathe in by', { 'quest:hearth': 4, 'marta.stopped': true });
     next('The Elder had something more to say', { 'quest:hearth': 5, 'hearth.lit': true });
     next('ask Fenn why', { 'quest:north': 1 });
