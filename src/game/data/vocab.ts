@@ -150,7 +150,7 @@ export const vocab: VocabDef = {
     hearth: ['fire', 'fires', 'flames', 'fireplace', 'brazier', 'braziers', 'campfire', 'ash', 'ashes'],
     throne: ['chair', 'seat'],
     banner: ['banners', 'flag', 'flags'],
-    table: ['candle', 'trestles'],
+    table: ['candle', 'trestles', 'long table'],
     cup: ['mug', 'cups', 'goblet', 'beaker', 'chalice', 'horn cup'],
     bench: ['benches', 'end of the bench', 'place'],
     stool: ['stools'],

@@ -232,6 +232,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'hearth', is: 2 }], say: `"The south road. Past the old watchtower. A black stuff, in a bottle." She does not look up. "You are still here."` },
       { if: [{ flag: 'marta.stopped' }, COLD], brief: true, say: `Marta does not say anything. She is looking at the flint in your hand.` },
       { if: [{ flag: 'hall.laid' }, COLD], say: '', do: [{ cmd: 'give flint elder' }] },
+      { if: [{ quest: 'hearth', is: 3 }, { flag: 'hall.bottle' }], say: `Marta's eyes go to the bottle on the table, and back to the girl. Her lips go on moving.` },
       { if: [{ quest: 'hearth', is: 3 }], say: `Marta sees the bottle. She does not reach for it. She keeps her hand where it is, flat on the furs over the girl's chest.\n\n"Put it on the table," she says.` },
       {
         if: [{ quest: 'message', is: 1 }],
@@ -296,11 +297,13 @@ export const chars: Record<string, CharDef> = {
       ],
       runa: [
         { if: [LIT], say: `"Her stuff did what she said it would. Tell her so, if you pass. Not from me."` },
+        { if: [{ flag: 'runa.met' }], say: `"And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what."` },
         { say: `"Down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
+        { if: [{ quest: 'hearth', min: 3 }], say: `"When she's breathing," says Marta, "ask me again."` },
         { say: `"You have your work. A bottle. Down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
       ],
       village: [

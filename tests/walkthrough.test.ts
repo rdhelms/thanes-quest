@@ -163,6 +163,11 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(said()).toContain('You know that word');
   bot.walkTo(160, 112, 10);
   expect(bot.say('give the bottle to the girl')).toContain("She can't swallow");
+  // She said the table, and the table it is: the bottle stays there, in the picture and in LOOK.
+  expect(bot.say('put the bottle on the table')).toContain('where Marta can reach it');
+  expect(has('bottle')).toBe(false);
+  expect(bot.say('look at the table')).toContain("Runa's bottle");
+  expect(bot.say('take the bottle')).toContain('Leave it');
   expect(bot.say('light the fire')).toContain('while I');
   bot.meet('marta');
   expect(bot.say('hold out the flint to the elder')).toContain('She stops.');

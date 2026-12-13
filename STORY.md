@@ -116,7 +116,9 @@ heat is drawn from the speaker's fingers. Runa fills a stone bottle and asks whe
 breathing. The hero cannot remember having seen her breathe. Runa says that Marta was always quicker
 than she was, and that the stuff will mend the girl if she can swallow it.
 
-Back in the hall, the hero hears the word on Marta's lips, and knows it. Marta has been holding the
+Back in the hall, Marta will not take her hand off the furs to take the bottle; she says to put it
+on the table, and the hero sets it on the end nearest the pallet, where she can reach it. The hero
+hears the word on Marta's lips, and knows it. Marta has been holding the
 child still since midwinter, at the end of a breath, so that she should not finish dying; and the
 holding has drunk every fire in the valley. She cannot stop: if she stops, Tova breathes out, in a
 hall with no fire to breathe in by. And no fire will take while she holds.
@@ -126,7 +128,7 @@ hearth. Marta says it won't take. The hero holds the flint out to her: it is her
 not take it. She asks what happens if it doesn't catch, and the hero has no answer, and strikes the
 steel once so that she can see the spark. She says "When I stop. Not before." Then she stops. The
 cold goes out of the hall, and Tova's breath comes out of her. The hero strikes the spark, and the
-flame does not lie down. The girl's chest moves. Marta gives her the bottle, and she swallows, and
+flame does not lie down. The girl's chest moves. Marta has the bottle open before the hero sees her reach for it, and she swallows, and
 cries.
 
 Marta takes the brass ring from her own finger and puts it on the hero's: Thane of Hollowmere. The
