@@ -3147,6 +3147,13 @@ describe('typed lines and walking', () => {
     expect(room()).toBe('inn');
     typed(shell, 'go out');
     expect(room()).toBe('village');
+    // From inside one house, going to the other starts with the way out of this one.
+    typed(shell, 'enter the inn');
+    typed(shell, 'go to the hall');
+    expect(room()).toBe('village');
+    typed(shell, 'go to the hall');
+    expect(room()).toBe('hall');
+    typed(shell, 'leave');
     typed(shell, 'n');
     expect(room()).toBe('wild_0_-1');
     typed(shell, 'go south');

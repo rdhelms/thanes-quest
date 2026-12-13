@@ -471,7 +471,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `Halla is coming down the table with a jug. "Sit," she says. "Anywhere. There's room."` },
       {
         if: [{ not: { flag: 'halla.met' } }, COLD],
-        say: `"Shut the door behind you, and don't stand in its light," says the woman by the fire, without turning round. "It doesn't like being watched." She puts a bowl in your hands. "Get that down you. It's mostly hot."\n\nYou ask how long it has been like this.\n\n"Nine days. On midwinter night every hearth in the valley lay down at once and went out. All but this one; this one I didn't let go. You can light a fire now, if you like. It lies down and dies while you watch it." She puts a stick on. "So I don't let this one out of my sight."\n\n"Nine days, Halla," says a man by the door, "and you've not slept once."\n\n"I've slept," says Halla. Nobody answers that.`,
+        say: `"Shut the door behind you, and don't stand in its light," says the woman by the fire, without turning round. "It doesn't like being watched." She puts a bowl in your hands. "Get that down you. It's mostly hot."\n\nYou ask how long it has been like this.\n\n"Nine days. On midwinter night every hearth in the valley lay down flat and went out, all at once. All but this one. You can light a fire now, if you like, and it lies down and dies while you watch it." She puts a stick on. "So I don't let this one out of my sight."\n\n"Nine days, Halla," says a man by the door, "and you've not slept once."\n\n"I've slept," says Halla. Nobody answers that.`,
         do: [{ set: 'halla.met' }, { heal: 6 }, { run: 'martaEnters' }],
       },
       {
