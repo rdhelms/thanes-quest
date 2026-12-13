@@ -830,6 +830,10 @@ export class Shell {
   private holding(m: Modal): boolean {
     return m.k === 'list' && !!m.hold && (m !== this.shown || this.uiTick - this.shownAt < m.hold);
   }
+  /** Is the box in front such a card, still in its first moments? A tap on a row of it then marks nothing. */
+  get holdingCard(): boolean {
+    return !!this.modal && this.holding(this.modal);
+  }
 
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {

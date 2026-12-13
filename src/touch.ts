@@ -303,7 +303,7 @@ function setupPanel(shell: Shell): void {
         if (cols) b.append(el('span', 'num', cols[2]));
         b.type = 'button';
         b.addEventListener('click', () => {
-          if (shell.modal !== m) return;
+          if (shell.modal !== m || shell.holdingCard) return;
           m.sel = i;
           shell.press();
         });
@@ -449,7 +449,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
         if (m.cancel && o && (x < o.x || x >= o.x + o.w || y < o.y || y >= o.y + o.h)) shell.keyDown('Escape');
         return;
       }
-      if (shell.justShown) return;
+      if (shell.justShown || shell.holdingCard) return;
       // A finger that lands on a row that costs or fetches silver only marks it: a second tap trades.
       if (e.pointerType !== 'mouse' && row !== m.sel && /\(\d+ silver\)/.test(m.items[row])) {
         m.sel = row;

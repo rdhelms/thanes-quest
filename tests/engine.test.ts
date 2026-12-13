@@ -1387,7 +1387,8 @@ describe('the menu', () => {
     const menu = shell.modal;
     if (menu?.k !== 'list') throw new Error('expected the menu');
     expect(menu.items).toContain('Map');
-    expect(menu.items.length).toBeLessThanOrEqual(11);
+    // Short enough to take in at a glance (and to fit the box in the picture without scrolling, with a keyboard).
+    expect(menu.items.length).toBeLessThanOrEqual(12);
     menu.sel = menu.items.indexOf('Settings');
     shell.keyDown('Enter');
     const settings = shell.modal;

@@ -102,7 +102,10 @@ export function setupFeedback(shell: Shell, touch: boolean, deliver: Deliver): v
   // On a phone the keyboard takes half the screen: the box keeps to what is left of it.
   const fit = (): void => {
     const vv = window.visualViewport;
-    root.style.setProperty('--fb-h', `${vv?.height ?? window.innerHeight}px`);
+    const h = vv?.height ?? window.innerHeight;
+    root.style.setProperty('--fb-h', `${h}px`);
+    // With little height left, the box gives up its opening words and some of the writing space, so Send stays in sight.
+    root.classList.toggle('short', h < 600);
     root.style.setProperty('--fb-top', `${vv?.offsetTop ?? 0}px`);
   };
   window.visualViewport?.addEventListener('resize', fit);
