@@ -100,6 +100,9 @@
       /* Touch controls: hidden unless the device has no keyboard to speak of. */
       #ui { display: none; }
       .touch body { justify-content: flex-start; padding-top: max(6px, env(safe-area-inset-top)); box-sizing: border-box; }
+      /* The page is pinned to the part of the screen that can be seen: with a phone's keyboard up,
+         Safari pans that part down over a page that stays where it was (main.ts moves the page with it). */
+      .touch body { position: fixed; left: 0; right: 0; top: 0; }
       .touch #ui {
         display: flex; flex-direction: column; gap: 8px; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
         font: 15px/1.2 system-ui, sans-serif; color: #e4e4e4; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -134,25 +137,20 @@
       #acts .hit { grid-row: span 2; background: #4a1a1c; border-color: #b02c2a; font-weight: 600; }
       #acts .hit.down { background: #b02c2a; }
       /* Upright, the pad and buttons sit at the foot of the screen, where thumbs are. */
-      @media (orientation: portrait) {
-        .touch #pads {
-          position: fixed; left: 50%; transform: translateX(-50%); width: min(calc(100vw - 20px), 500px); box-sizing: border-box;
-          bottom: max(18px, env(safe-area-inset-bottom));
-        }
+      .upright.touch #pads {
+        position: fixed; left: 50%; transform: translateX(-50%); width: min(calc(100vw - 20px), 500px); box-sizing: border-box;
+        bottom: max(18px, env(safe-area-inset-bottom));
       }
       /* Upright, the game's words are also shown in the space between the picture and the controls,
          in type large enough to read: the open message, page or menu, or else what was said lately. */
       #panel { display: none; }
-      @media (orientation: portrait) {
-        .touch body { padding-bottom: calc(146px + max(18px, env(safe-area-inset-bottom))); overscroll-behavior: none; }
-        .touch canvas { flex: none; }
-        .touch #panel {
-          display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
-          font: 17px/1.45 system-ui, sans-serif; color: #ecebe6; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-        }
-        .touch #ui { flex: none; }
-        .typing body { padding-bottom: 6px; }
+      .upright.touch body { padding-bottom: calc(146px + max(18px, env(safe-area-inset-bottom))); overscroll-behavior: none; }
+      .upright.touch canvas { flex: none; }
+      .upright.touch #panel {
+        display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
+        font: 17px/1.45 system-ui, sans-serif; color: #ecebe6; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
       }
+      .upright.touch #ui { flex: none; }
       #panel .card {
         display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; max-height: 100%; overflow: hidden;
         background: #14161f; border: 1px solid #474d5d; border-radius: 10px; padding: 12px 14px; box-sizing: border-box;
@@ -185,33 +183,31 @@
       #panel .past b { font-weight: 600; color: #a8934f; }
       /* While a box is open the panel answers it, so the empty suggestion row and the command field
          make way for it (a field already in use stays). */
-      @media (orientation: portrait) { .touch #chips:empty, .boxed:not(.typing) #say { display: none; } }
+      .upright.touch #chips:empty, .touch.upright.boxed:not(.typing) #say { display: none; }
       /* On a short phone the pad and buttons give up a little room to the words. */
-      @media (orientation: portrait) and (max-height: 700px) {
-        .touch body { padding-bottom: calc(130px + max(14px, env(safe-area-inset-bottom))); gap: 8px; }
-        .touch #pads { bottom: max(14px, env(safe-area-inset-bottom)); }
-        .touch #dpad { width: 122px; height: 122px; }
-        .touch #dpad .u, .touch #dpad .d { left: 52px; }
-        .touch #dpad .l, .touch #dpad .r { top: 52px; }
-        .touch #acts { grid-auto-rows: 50px; }
-        .touch #panel { font-size: 16px; line-height: 1.4; }
-        .touch #panel .row { min-height: 40px; font-size: 16px; }
-      }
+      .upright.low.touch body { padding-bottom: calc(130px + max(14px, env(safe-area-inset-bottom))); gap: 8px; }
+      .upright.low.touch #pads { bottom: max(14px, env(safe-area-inset-bottom)); }
+      .upright.low.touch #dpad { width: 122px; height: 122px; }
+      .upright.low.touch #dpad .u, .upright.low.touch #dpad .d { left: 52px; }
+      .upright.low.touch #dpad .l, .upright.low.touch #dpad .r { top: 52px; }
+      .upright.low.touch #acts { grid-auto-rows: 50px; }
+      .upright.low.touch #panel { font-size: 16px; line-height: 1.4; }
+      .upright.low.touch #panel .row { min-height: 40px; font-size: 16px; }
 
-      /* While the phone's keyboard is up there is no room for the pad. */
+      /* While the phone's keyboard is up there is no room for the pad. (Upright and sideways, and
+         short, are set by main.ts from the screen as it is without the keyboard.) */
       .typing #pads, .typing #chips { display: none; }
+      .upright.touch.typing body { padding-bottom: 6px; }
 
-      @media (orientation: landscape) {
-        .touch.front #out-corner { display: flex; flex-direction: column; align-items: flex-end; gap: 0; position: fixed; top: max(6px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 13px; }
-        .touch.front #out-corner a { padding: 7px 2px; }
-        .touch.front #out-corner .dot { display: none; }
-        .touch body { justify-content: center; padding-top: 0; }
-        .touch #ui { gap: 6px; width: min(520px, calc(100vw - 300px)); }
-        .touch #pads { display: block; }
-        .touch #dpad { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: 12px; }
-        .touch #acts { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: 12px; grid-template-columns: repeat(2, 62px); }
-        .touch #acts .hit { grid-row: auto; grid-column: span 2; }
-      }
+      .sideways.touch.front #out-corner { display: flex; flex-direction: column; align-items: flex-end; gap: 0; position: fixed; top: max(6px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 13px; }
+      .sideways.touch.front #out-corner a { padding: 7px 2px; }
+      .sideways.touch.front #out-corner .dot { display: none; }
+      .sideways.touch body { justify-content: center; padding-top: 0; }
+      .sideways.touch #ui { gap: 6px; width: min(520px, calc(100vw - 300px)); }
+      .sideways.touch #pads { display: block; }
+      .sideways.touch #dpad { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: 12px; }
+      .sideways.touch #acts { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: 12px; grid-template-columns: repeat(2, 62px); }
+      .sideways.touch #acts .hit { grid-row: auto; grid-column: span 2; }
 
       /* The feedback box (src/feedback.ts), over everything, drawn like the game's own boxes: pale,
          with a red rule inside a black edge. Upright on a phone it keeps to what the keyboard leaves. */
