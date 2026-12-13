@@ -297,7 +297,8 @@ export class Renderer {
     this.mapAt = null;
     this.mapArrows = [];
     this.overlay = null;
-    if (!m) return;
+    // The feedback box is the browser's own, over the picture.
+    if (!m || m.k === 'feedback') return;
     const { fb } = this;
     if (m.k === 'msg') {
       // Speech carries the speaker's name above it.
@@ -348,7 +349,8 @@ export class Renderer {
         const y = top + k * pitch;
         const on = i === m.sel;
         if (on) this.fill(o.x - 2, y - 1 - ((pitch - 9) >> 1), cols * 8 + 4, pitch, UI.black);
-        drawText(fb, SW, o.x, y, (on ? '> ' : '  ') + it.slice(0, 35), on ? UI.white : UI.black);
+        // A quiet row (the end card's invitation to say what you thought) is there, but does not ask.
+        drawText(fb, SW, o.x, y, (on ? '> ' : '  ') + it.slice(0, 35), on ? UI.white : m.quiet?.includes(i) ? UI.dim : UI.black);
       });
       // Small arrows at the right-hand edge say there are more rows above or below.
       const ax = o.x + cols * 8 + 1;

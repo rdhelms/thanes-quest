@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { inventoryPage, itemActions, weighed } from '../src/engine/commands';
 import { Renderer } from '../src/engine/render';
-import { type Offer, Shell, type Modal } from '../src/engine/shell';
+import { asksFeedback, type Offer, Shell, type Modal } from '../src/engine/shell';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 
@@ -44,7 +44,7 @@ function settle(shell: Shell): string[] {
   const said: string[] = [];
   for (let i = 0, quiet = 0; i < 400 && quiet < 3; i++) {
     const m = shell.modal;
-    if (m?.k === 'list' || m?.k === 'map') break;
+    if (m?.k === 'list' || m?.k === 'map' || m?.k === 'feedback') break;
     if (m) {
       said.push(m.k === 'msg' ? m.text : m.lines.join(' '));
       shell.keyDown('Enter');
@@ -881,5 +881,76 @@ describe('keeping the game', () => {
     choose(shell, 'Try again');
     expect(shell.sim.state.room).toBe('village');
     expect(shell.sim.p.dead).toBe(false);
+  });
+});
+
+describe('feedback', () => {
+  it('is asked for by typing it, in the ways people put it, and not by lines that mean something else', () => {
+    for (const line of ['feedback', 'Feedback!', 'send feedback', 'give feedback', 'leave some feedback', 'bug', 'BUG', 'report a bug', 'report bug', 'bug report', 'I found a bug', 'there is a bug', "there's a bug", 'file a bug', 'report a problem'])
+      expect(asksFeedback(line), line).toBe(true);
+    for (const line of ['look', 'talk to sigga', 'look at bug', 'kill bug', 'feedback the wolf', 'report to marta', 'ask fenn about bug'])
+      expect(asksFeedback(line), line).toBe(false);
+  });
+
+  it('opens the same box from the menu and from typing, and while it is open the world waits and no key acts in it', () => {
+    const shell = playing();
+    shell.keyDown('Escape');
+    choose(shell, 'Send feedback');
+    expect(shell.modal?.k).toBe('feedback');
+    shell.closeFeedback(false);
+    // Put away unsent, it goes back to the menu it was opened from.
+    expect(list(shell).title).toBe(content.title);
+    shell.keyDown('Escape');
+    expect(shell.modal).toBeUndefined();
+
+    shell.submit('report a bug');
+    expect(shell.modal?.k).toBe('feedback');
+    const tick = shell.sim.state.tick;
+    const { x, y } = shell.sim.p;
+    for (const key of ['ArrowLeft', 'a', 'w', 'Control', ' ', 'Tab', 'Enter', '1', 'F4', 'Shift']) shell.keyDown(key);
+    shell.point(20, 100);
+    shell.press();
+    for (let i = 0; i < 60; i++) shell.tick();
+    expect(shell.sim.state.tick).toBe(tick);
+    expect([shell.sim.p.x, shell.sim.p.y]).toEqual([x, y]);
+    expect(shell.input).toBe('');
+    expect(shell.modals.map((m) => m.k)).toEqual(['feedback']);
+    expect(shell.suggest()).toEqual([]);
+    // Esc that strays past the box puts it away; nothing else does.
+    shell.keyDown('Escape');
+    expect(shell.modal).toBeUndefined();
+    shell.keyUp('ArrowLeft');
+    shell.keyUp('Shift');
+    shell.tick();
+    expect(shell.sim.state.tick).toBe(tick + 1);
+  });
+
+  it('thanks the player once their words are sent', () => {
+    const shell = playing();
+    shell.submit('feedback');
+    shell.closeFeedback(true);
+    expect(shell.modal?.k === 'msg' && shell.modal.text).toContain('Thank you');
+  });
+
+  it('says where the player is: the place by name, the story, the score, and the last lines of play', () => {
+    const shell = playing();
+    shell.submit('look');
+    for (let i = 0; i < 20 && !shell.modal; i++) shell.tick();
+    shell.keyDown('Enter');
+    shell.submit('xyzzy');
+    for (let i = 0; i < 20 && !shell.modal; i++) shell.tick();
+    shell.keyDown('Enter');
+    const w = shell.whereabouts();
+    expect(w.room).toBe('village');
+    expect(w.place).toBe(shell.sim.room.name);
+    expect(w.story).toBe('hearth 0');
+    expect(w.score).toBe(shell.sim.state.score);
+    expect(w.recent).toContain('> look');
+    expect(w.recent).toContain('> xyzzy');
+    expect(w.recent.length).toBeGreaterThanOrEqual(4);
+    Object.assign(shell.sim.state.flags, { 'quest:hearth': 5, 'quest:north': 2, 'quest:wolves': 2 });
+    const later = shell.whereabouts();
+    expect(later.story).toBe('north 2');
+    expect(later.quests).toMatchObject({ hearth: '5/5 (done)', north: '2/8', wolves: '2/2 (done)' });
   });
 });

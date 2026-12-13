@@ -58,7 +58,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   read, use, ready, wear, take off, drop, or put in a chest. The bag also lists what lies on the
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, journal, character, deeds, save, restore, settings, how to
-  play, start again; the settings are music, sound effects, how walking works, whether fights
+  play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
   are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
@@ -177,6 +177,9 @@ the game:
 
 `deeds` lists what you have done so far. It only ever grows.
 
+`feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
+end) opens a box for a few words to whoever makes the game. The world waits while it is open.
+
 The game saves itself each time you enter a room, and every few seconds while nothing is hunting
 you, at once when you earn anything, and when the page is put away: "Continue" on the title screen
 takes up that game ("Latest" in the restore menu). It keeps a second save from the last place
@@ -199,7 +202,8 @@ src/sound.ts         square-wave jingles
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
 src/music.ts         synthesiser and sequencer that plays the tunes
-src/stats.ts         anonymous play statistics and crash reports (see "Play statistics")
+src/stats.ts         anonymous play statistics, crash reports and feedback (see "Play statistics")
+src/feedback.ts      the box a player writes feedback in
 src/engine/          the engine; nothing in here knows about this particular game
   sim.ts             the simulation: state, the tick, rooms, movement
   combat.ts magic.ts fighting, skills, spells, runewords
@@ -235,11 +239,12 @@ art-test/            the original three-style art comparison (reference only, no
 worker/              the Cloudflare Worker in front of the files, which takes in play statistics
 ```
 
-## Play statistics
+## Play statistics and feedback
 
 The hosted game sends a few anonymous facts about each visit, so that whoever works on it can see
 how far people get. Copies run on `localhost` send nothing. A player can turn it off in Settings,
-and a browser that sends Do Not Track or Global Privacy Control is never counted.
+and a browser that sends Do Not Track or Global Privacy Control is never counted (no play events,
+crash reports or Sentry sessions).
 
 - **Play events** go to `POST /e` on the game's own address (`worker/`), which writes them to the
   Workers Analytics Engine dataset `thanes_quest_play`. A visit is a random id kept only in the
@@ -256,7 +261,16 @@ and a browser that sends Do Not Track or Global Privacy Control is never counted
   GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
 - **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
   without IP addresses or other personal data. Source maps are published with the build
-  (`vite.config.ts`), so the reports show the game's own code.
+  (`vite.config.ts`), so the reports show the game's own code. Each build is tagged with its
+  commit as the release.
+- **Feedback** is only what a player writes and chooses to send. It goes to the same Sentry
+  project as user feedback, whatever the settings say, since pressing Send is asking for it;
+  nothing else goes with it. With it: the email if one is given; tags `room`, `story` (the main
+  story not yet finished and its stage, as `hearth 2`), `controls` and `version`; a `game` context
+  (the place's name, score, minutes played, day, every quest's stage); a `recent` context (the last
+  ten lines typed and said); and the browser's user agent. The clicks and console lines before it,
+  the locale and time zone are stripped. A copy run locally sends none of it to Sentry: each
+  envelope it would have sent is in `game.outbox` (development server) and the console.
 
 Four rules shape the code, so that a larger, shared, growing world stays possible:
 
