@@ -81,7 +81,7 @@ export const ford: RoomDef = {
     { id: 'trees', nouns: ['tree'], x: 160, y: 100, reach: 400, look: 'Pines on both banks, leaning in as if to watch you try the bridge.' },
     { id: 'rock', nouns: ['boulder'], x: 100, y: 160, reach: 400, look: 'A grey rock with a cap of snow, worn smooth on top by everybody who has sat on it to get their boots off before the bridge.' },
     {
-      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'From here it is one grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
+      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'Smoke over the trees to the north, from a good many roofs, and bending: there is a wind.' }, { if: [{ flag: 'hearth.lit' }], look: 'Smoke over the trees to the north, from every roof in Hollowmere, going straight up.' }],
     },
     ...scenery('The snow on the bank is crusted hard. Your boots break through at every step.', 'The mountains north of here have a look of unfinished business.'),
@@ -89,7 +89,7 @@ export const ford: RoomDef = {
   rules: [
     {
       enter: true, if: [{ has: 'bottle' }, { not: { flag: 'ford.wolves' } }],
-      do: [{ set: 'ford.wolves' }, { say: 'The wolves found you on the way back. They came out of the trees in a loose grey line and followed, at the distance wolves keep. Here, at the lip of the valley, they stop, all together, and sit down in the snow, and watch you go down without them.\n\nThe valley is one thing nothing follows anybody into.' }],
+      do: [{ set: 'ford.wolves' }, { say: 'Wolves found you on the way back. They came out of the trees in a loose grey line and followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and sit down in the snow, and watch you go on without them.' }],
     },
     { on: ['read sign'], if: [{ near: 'sign' }], do: [{ say: 'HOLLOWMERE, north. Below, in a different hand: "Everywhere else: at your own risk."' }, { score: 1, id: 'sign' }] },
     { on: ['read sign'], do: [{ say: 'You cannot make it out from here.' }] },
@@ -111,7 +111,7 @@ export const village: RoomDef = {
   mark: 'village',
   music: 'village',
   name: 'Hollowmere',
-  look: "Hollowmere: eleven roofs, and smoke from one. Nothing in the village smells of anything. The well has its bucket frozen to the rope. The Elder's hall squats to the west under a hat of snow, with a man sitting on its step; the inn, the one with the smoke, stands east of it. In the square a woman in three shawls is stamping her feet beside a board of dough.",
+  look: "Eleven roofs round a square, and smoke from only one: a house on the east side with a painted sign. On the west side a long hall squats under a hat of snow, with no smoke at all and a man sitting on its step. A woman in three shawls is stamping her feet in the square beside a board of dough. Nothing here smells of anything.",
   lookWhen: [
     { if: [{ flag: 'hall.thaw' }], look: "Hollowmere, with a drip at every eave. Snow slides off the thatch in long soft slabs and lands with a thump. In the square stands a figure made of the last good snow, with a very straight back and a scrap of purple wool at its neck. There is nobody about. There is noise coming from the hall, and light, and the smell of a feast." },
     { if: [{ flag: 'hall.feast' }], look: "Hollowmere, at night, with every door standing open and nobody at home. They are all up at the Elder's hall, where there is a light in the smoke-hole for the first time in nine days." },
@@ -184,17 +184,17 @@ export const village: RoomDef = {
       lookWhen: [{ if: [THAW], look: 'The rope runs, and the bucket comes up full. Nobody in Hollowmere has got tired of that yet.' }],
     },
     {
-      id: 'hall', nouns: ['hall', 'roof'], x: 69, y: 120, reach: 70, look: "The Elder's hall: old logs, a deep roof, and crossed beams at each gable to keep ill luck off. There is no smoke at its roof. A man is sitting on the step.",
+      id: 'hall', nouns: ['hall', 'roof'], x: 69, y: 120, reach: 70, look: "A long hall of old logs under a deep roof, with crossed beams at each gable. There is no smoke at its roof. A man is sitting on the step.",
       lookWhen: [
         { if: [THAW], look: "The Elder's hall, with the thatch showing dark and wet where the snow has slid off it, and water running from the eaves in a row of bright threads." },
-        { if: [{ flag: 'hearth.lit' }], look: "The Elder's hall: old logs, a deep roof, and crossed beams at each gable to keep ill luck off. There is smoke at the roof again. Perhaps they work after all." },
+        { if: [{ flag: 'hearth.lit' }], look: "The Elder's hall: old logs, a deep roof, and crossed beams at each gable. There is smoke at the roof again." },
       ],
     },
     {
       id: 'snowman', nouns: ['snowman'], x: 252, y: 164, reach: 34, hidden: true, look: 'A figure built out of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder. Nobody has dared to tell her.',
     },
     {
-      id: 'inn', nouns: ['inn', 'sign'], x: 252, y: 116, reach: 70, look: 'The inn. The sign shows a kettle, or possibly a helmet. It is the one roof in Hollowmere with smoke at it, and the snow is trodden to its door from every other door in the village.',
+      id: 'inn', nouns: ['inn', 'sign'], x: 252, y: 116, reach: 70, look: 'An inn, by its sign, which shows a kettle or possibly a helmet. It is the one roof with smoke at it, and the snow is trodden to its door from every other door in the village.',
       lookWhen: [{ if: [LIT], look: 'The inn. The sign shows a kettle, or possibly a helmet. Either way it means "warm inside", which is no longer a boast.' }],
     },
     {
@@ -203,10 +203,10 @@ export const village: RoomDef = {
     },
     { id: 'door', nouns: ['door'], x: 69, y: 120, reach: 400, look: 'Two doors face the square: the hall to the west, the inn to the east. Neither is locked. Nobody here has anything left to steal.' },
     { id: 'shield', nouns: ['shield'], x: 36, y: 120, reach: 50, look: 'A painted shield hangs on the hall wall, red and white in quarters. The paint is older than anyone living.' },
-    { id: 'woodpile', nouns: ['woodpile'], x: 146, y: 120, reach: 34, try: ['take wood'], tryWhen: [{ if: [LIT], try: [] }, { if: [{ has: 'log' }], try: [] }], look: 'Split pine, stacked with the care of someone expecting a long winter, and a chopping block. Nobody has taken a log from it in nine days. There has been nothing to do with one.', lookWhen: [{ if: [LIT], look: 'Split pine, stacked with the care of someone expecting a long winter. It is going down fast, now, and nobody minds.' }] },
+    { id: 'woodpile', nouns: ['woodpile'], x: 146, y: 120, reach: 34, try: ['take wood'], tryWhen: [{ if: [LIT], try: [] }, { if: [{ has: 'log' }], try: [] }], look: 'Split pine, stacked with care, and a chopping block. The snow lies on it unbroken. Nobody has taken a log from it in days.', lookWhen: [{ if: [LIT], look: 'Split pine, stacked with the care of someone expecting a long winter. It is going down fast, now, and nobody minds.' }] },
     { id: 'hatchet', nouns: ['hatchet'], x: 172, y: 122, reach: 30, icon: 'hatchet', take: 'hatchet', takeSay: 'You work the hatchet out of the frozen snow. Nobody is watching. It is yours now, in the way things become yours.', look: 'A hatchet left lying by the woodpile, half buried.' },
     {
-      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth'], x: 104, y: 154, reach: 34, look: "The smith's anvil, set on a stump in the open, with his quenching barrel beside it frozen solid, and nobody at either. Whatever he finished before the fire went out, he has put away out of the snow.",
+      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth'], x: 104, y: 154, reach: 34, look: "A smith's anvil, set on a stump in the open, with a quenching barrel beside it frozen solid. Nobody is at either. There is nothing on the anvil, and the snow on it is old.",
       lookWhen: [{ if: [{ flag: 'hearth.lit' }], look: "The smith's anvil, ringing. The forge beside it is lit and has not been allowed to cool since. Odd feeds it like a man making up for lost time." }],
     },
     {
@@ -230,7 +230,7 @@ export const village: RoomDef = {
     { char: 'odd', x: 124, y: 154, wander: [116, 152, 140, 158], if: [LIT, HOME] },
   ],
   rules: [
-    { on: ['smell', 'smell *'], if: [COLD], do: [{ say: 'You breathe in through your nose, and get nothing: no smoke, no bread, no beasts, no midden. The one fire in the valley is behind a shut door, and the cold has had the rest.' }] },
+    { on: ['smell', 'smell *'], if: [COLD], do: [{ say: 'You breathe in through your nose, and get nothing: no smoke, no bread, no beasts, no midden. Only cold.' }] },
     { on: ['take sword'], if: [COLD, { not: { has: 'sword' } }], do: [{ say: 'Odd has it put away out of the snow. Twenty-five silver, he says, left on the anvil.' }] },
     firstVisit('village', 1),
     { enter: true, if: [COLD], do: [{ show: 'dough' }] },
@@ -245,7 +245,7 @@ export const village: RoomDef = {
     { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], if: [THAW], do: [{ say: 'You haul up a bucket and drink from your hands. It is so cold it makes your teeth ring, and it is the best thing you have ever tasted.' }, { heal: 3 }] },
     { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], do: [{ say: 'The rope will not move and the bucket will not come up. Winter has the well and is not giving it back.' }] },
     { on: 'climb tree', do: [{ say: 'You get a boot on the lowest bough. It drops its entire load of snow down your neck, and you reconsider.' }] },
-    { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Nothing in the square moves that a word could stop: the washing was stiff as a board already. But over the inn the one thread of smoke kinks in the middle, like a reed in a current, and is a long moment straightening.' }] },
+    { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Nothing in the square was moving for the word to stop. But over the inn the one thread of smoke kinks in the middle, like a reed in a current, and is a long moment straightening.' }] },
     { on: 'iska', if: [FEAST], do: [{ say: 'ISKA. The noise from the hall stops dead, for as long as one word lasts. Then it starts up again, louder.' }] },
     { on: 'iska', do: [{ say: 'ISKA. Every head in the square turns. "We had enough of that at midwinter," says a voice, not quite under its breath. Nobody looks toward the hall as they say it.' }] },
     { on: 'veth', do: [{ say: 'VETH. Shutters bang, a dog starts up three roofs away, and the snow slides off the inn in one piece. You resolve to practise somewhere with fewer witnesses.' }] },
@@ -459,8 +459,8 @@ export const tower: RoomDef = {
   id: 'tower',
   mark: 'tower',
   name: 'The Old Watchtower',
-  look: "The old watchtower is a broken tooth on a hill over the south road, a morning beyond the valley's mouth. Beside it stands a stone as tall as a man, with a rune cut deep in its face, and snow drifted against its back. Someone has been camping in the lee of the wall, and their fire is still alight: you are past the valley now. The camper is on his feet, with a bow, and is watching you come up the road the way a robber watches a road.",
-  lookWhen: [{ if: [{ quiet: true }], look: "The old watchtower is a broken tooth on a hill over the south road, a morning beyond the valley's mouth. Beside it stands a stone as tall as a man, with a rune cut deep in its face, and snow drifted against its back. Someone has been camping in the lee of the wall, and their fire is still alight: you are past the valley now." }],
+  look: "A broken tower on a hill over the south road, like a snapped tooth. Beside it stands a stone as tall as a man, with a rune cut deep in its face. Somebody has made camp in the lee of the tower wall, and their fire is burning well. The camper is on his feet with a bow, watching you come up the road.",
+  lookWhen: [{ if: [{ quiet: true }], look: "A broken tower on a hill over the south road, like a snapped tooth. Beside it stands a stone as tall as a man, with a rune cut deep in its face. Somebody has made camp in the lee of the tower wall, and their fire is burning well." }],
   scene: {
     kind: 'outdoor', horizon: 64, walkTop: 90,
     layers: [...backdrop(64, 81), { t: 'path', w: 10, pts: [[-6, 140], [80, 144], [170, 136], [216, 124]] }, { t: 'path', w: 9, pts: [[170, 136], [160, 110], [164, 90]] }, { t: 'path', w: 9, pts: [[170, 136], [164, 160], [160, 172]] }, { t: 'tufts', count: 28, seed: 82 }],
@@ -510,18 +510,18 @@ export const tower: RoomDef = {
     { on: ['light hearth', 'light heather', 'light', 'use flint', 'use flint heather', 'light camp'], if: [{ flag: 'tower.fire' }], do: [{ say: 'It is burning. You hold your hands over it. You had forgotten that a fire gives something back.' }] },
     {
       on: ['light hearth', 'light heather', 'light', 'use flint', 'use flint heather', 'light camp'], if: [{ has: 'flint' }],
-      do: [{ set: 'tower.fire' }, { heal: 10 }, { sound: 'take' }, { say: 'You are past the valley now, and when you strike a spark into a handful of dead heather it catches as if it had been waiting all its life to. You hold your hands over it.' }],
+      do: [{ set: 'tower.fire' }, { heal: 10 }, { sound: 'take' }, { say: 'You strike a spark into a handful of dead heather, and it catches as if it had been waiting all its life to. You hold your hands over it.' }],
     },
     { on: ['light hearth', 'light heather', 'light camp'], do: [{ say: 'You have nothing to strike a light with. But somebody has: there is a fire in the lee of the tower wall, burning as fires are supposed to.' }] },
     {
       on: 'iska', if: [{ flag: 'tower.fire' }],
-      do: [{ set: 'tower.fire', to: false }, { set: 'tower.still' }, { say: 'ISKA.\n\nThe snow that is falling in front of you stops. It does not land; it stops, each flake where it was, hanging in the air like seed in a jar. You put out a hand and the flakes do not move aside for it. They are as fixed as nails. Your fire lies down flat, and goes out without smoking, and the heat goes out of your fingers as if somebody had drawn it out on a thread.\n\nIt is a whole sky of snow for one word to hold, and the word does not hold it long. The snow begins again to fall.\n\nYou try to say the word again, to see, and it will not come. Your tongue is thick and slow with it, like a tongue after a long day of talking. You have to wait.\n\nYou sit by the dead fire and wait, and look at the place where the snow hung, and think about it.' }],
+      do: [{ set: 'tower.fire', to: false }, { set: 'tower.still' }, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Your fire lies down flat and goes out without smoking, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.\n\nThen the snow begins to fall again.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
     },
     {
       on: 'iska',
-      do: [{ set: 'tower.still' }, { say: 'ISKA.\n\nThe snow that is falling in front of you stops. It does not land; it stops, each flake where it was, hanging in the air like seed in a jar. You put out a hand and the flakes do not move aside for it. They are as fixed as nails. Over by the tower wall, the camp-fire lies down flat on its sticks; and the heat goes out of your fingers as if somebody had drawn it out on a thread.\n\nIt is a whole sky of snow for one word to hold, and the word does not hold it long. The snow begins again to fall, and the camp-fire picks itself up.\n\nYou try to say the word again, to see, and it will not come. Your tongue is thick and slow with it, like a tongue after a long day of talking. You have to wait.' }],
+      do: [{ set: 'tower.still' }, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.\n\nThen the snow begins to fall again, and the campfire picks itself up.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
     },
-    { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to a fire that is only a fire. It is the first time since you came over the pass that you have been warm on one side.' }] },
+    { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to the fire. It is the first time since you came over the pass that you have been warm on one side.' }] },
     { on: ['enter tower', 'enter door', 'climb tower', 'open door'], do: [{ say: 'The stair fell in a hundred years ago. There is nothing inside but snow, bird bones and a great deal of sky.' }] },
     { on: 'orun', if: [{ not: { flag: 'tower.cache' } }], do: [{ set: 'tower.cache' }, { show: 'cache' }, { score: 6, id: 'cache' }, { say: 'ORUN. The word goes out of you like breath on glass, and the world shows its seams. By the path, half in the snow, a chest stands where nothing stood.' }] },
     { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tower.cache' }, { not: { flag: 'tower.looted' } }, { near: 'cache' }], do: [{ set: 'tower.looted' }, { gold: 40 }, { give: 'potion', n: 2 }, { sound: 'take' }, { say: "Inside: forty silver, two red draughts, and a note. \"If you can read this you can see what is hidden, so you don't need my advice. Take the money.\"" }] },

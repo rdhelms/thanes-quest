@@ -30,7 +30,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.walkTo(196, 162, 20);
   expect(bot.say('read sign')).toContain('HOLLOWMERE');
   bot.travel('village');
-  expect(bot.say('look')).toContain('smoke from one');
+  expect(bot.say('look')).toContain('smoke from only one');
   bot.walkTo(172, 126, 12);
   bot.say('take hatchet');
   bot.say('equip hatchet');
@@ -66,7 +66,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.door('village');
   bot.door('inn');
   bot.meet('halla');
-  expect(bot.say('talk to halla')).toContain('dead before the bridge');
+  expect(bot.say('talk to halla')).toContain('dead before you\'re over the bridge');
   expect(has('flint') && has('coals')).toBe(true);
   bot.door('village');
   bot.walkTo(146, 124, 12);
@@ -78,7 +78,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.walkTo(160, 112, 10);
   expect(bot.say('lay the log on the hearth')).toContain("It won't take");
   expect(bot.say('light the fire')).toContain('while I');
-  expect(bot.say('give the flint to the elder')).toContain('if you knew what they were saying');
+  expect(bot.say('give the flint to the elder')).toContain('If you knew what they were saying');
   bot.door('village');
 
   // West: wolves for Toke, and the word on the ridge.
