@@ -122,7 +122,7 @@ describe('simulation', () => {
     sim.p.y = who.y;
     expect(type(sim, 'talk to woman')[0]).toContain('I make it every morning');
     expect(type(sim, 'talk to woman')[0]).toContain('Still out here?');
-    expect(type(sim, 'ask sigga about the barrow')[0]).toContain('The mound up north');
+    expect(type(sim, 'ask sigga about the barrow')[0]).toContain('the mound up north');
     expect(type(sim, 'ask sigga about snow')[0]).toContain("I wouldn't know about that");
   });
 
@@ -687,7 +687,7 @@ describe('conversation, hints and first run', () => {
     const first = shell.modal;
     if (first?.k !== 'msg') throw new Error('expected speech');
     expect(first.who).toBe('Odd the smith');
-    expect(first.text).toContain('Forge is cold');
+    expect(first.text).toContain('My forge is cold');
     // What he says runs to more than one box.
     for (let i = 0; i < 9 && (shell.modal as { k: string } | undefined)?.k === 'msg'; i++) shell.keyDown('Enter');
     shell.tick();
@@ -1565,7 +1565,7 @@ describe('ways back', () => {
 describe('a world that notices', () => {
   it('describes the village differently once the hearth is lit', () => {
     const sim = game('village', 104, 158);
-    expect(type(sim, 'look')[0]).toContain('eleven roofs, and smoke from one');
+    expect(type(sim, 'look')[0]).toContain('Eleven roofs round a square, and smoke from only one');
     expect(type(sim, 'look at the forge')[0]).toContain('quenching barrel beside it frozen solid');
     expect(type(sim, 'look at smith')[0]).toContain('on the step of the hall');
     expect(type(sim, 'look at the dough')[0]).toContain('One is a good deal smaller than the rest');
@@ -3135,6 +3135,28 @@ function typed(shell: Shell, line: string): string[] {
   return said;
 }
 
+describe('notes and what is said', () => {
+  it('keeps a note that comes with something said until the whole of it has been read', () => {
+    const shell = playing('tower', 110, 140);
+    shell.submit('read the rune');
+    for (let i = 0; i < 400; i++) {
+      shell.tick();
+      if (shell.modal) shell.keyDown('Enter');
+    }
+    shell.submit('iska');
+    let pages = 0;
+    for (let i = 0; i < 40 && pages < 10; i++) {
+      shell.tick();
+      if (shell.modal?.k === 'msg') {
+        expect((shell as unknown as { noteText: string; noteUntil: number; uiTick: number }).noteUntil).toBeLessThan((shell as unknown as { uiTick: number }).uiTick + 1);
+        pages++;
+        shell.keyDown('Enter');
+      }
+    }
+    expect(pages).toBeGreaterThan(1);
+  });
+});
+
 describe('typed lines and walking', () => {
   it('goes where it is told: off an edge, in at a door, and out again', () => {
     const shell = playing('village', 160, 160);
@@ -3147,6 +3169,13 @@ describe('typed lines and walking', () => {
     expect(room()).toBe('inn');
     typed(shell, 'go out');
     expect(room()).toBe('village');
+    // From inside one house, going to the other starts with the way out of this one.
+    typed(shell, 'enter the inn');
+    typed(shell, 'go to the hall');
+    expect(room()).toBe('village');
+    typed(shell, 'go to the hall');
+    expect(room()).toBe('hall');
+    typed(shell, 'leave');
     typed(shell, 'n');
     expect(room()).toBe('wild_0_-1');
     typed(shell, 'go south');
@@ -3487,7 +3516,7 @@ describe('the night the hearth is lit', () => {
     const unread = ready();
     unread.sim.p.words = [];
     typed(unread, 'lay the log on the hearth');
-    expect(typed(unread, 'give the flint to the elder').join(' ')).toContain('if you knew what they were saying');
+    expect(typed(unread, 'give the flint to the elder').join(' ')).toContain('If you knew what they were saying');
     expect(unread.sim.state.flags['marta.stopped']).toBeUndefined();
     const empty = ready();
     empty.sim.lose('bottle');
@@ -3745,7 +3774,7 @@ describe('found by playing on past the cold hearth', () => {
     // Odd counts the price of a sword back into the hand that lit his forge.
     const odd = first('odd', 'village');
     expect(odd.said).toContain('Forge is lit');
-    expect(odd.said).not.toContain('Forge is cold');
+    expect(odd.said).not.toContain('My forge is cold');
     expect(odd.sim.p.gold).toBe(25);
     expect(type(odd.sim, 'talk to odd').join(' ')).not.toContain('twenty-five silver into your hand');
     expect(odd.sim.p.gold).toBe(25);

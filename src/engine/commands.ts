@@ -810,8 +810,9 @@ function placeAsked(sim: Sim, line: string): boolean {
   const outer = f.grid[id] || parseWild(id) ? null : (Object.entries(f.grid).find(([, at]) => at[0] === to[0] && at[1] === to[1])?.[0] ?? wildId(to[0], to[1]));
   if (from[0] === to[0] && from[1] === to[1]) {
     // Close by: going there is the rest of the game's to do (out of a door, and over to another);
-    // asking where it is gets told.
-    if (!/^\s*(where|which|what)/i.test(line)) return false;
+    // asking where it is gets told. From indoors, going somewhere else close by starts with the
+    // way out.
+    if (!/^\s*(where|which|what)/i.test(line)) return sim.room.scene.kind === 'indoor' && goOut(sim);
     sim.say(outer ? sim.text('placeBy', def.name).replace('%o', roomOf(c, outer)?.name ?? outer) : sim.text('placeOut', def.name));
     return true;
   }

@@ -174,11 +174,11 @@ export const hall: RoomDef = {
     firstVisit('hall'),
     {
       enter: true, if: [COLD, { not: { flag: 'hall.sat' } }],
-      do: [{ set: 'hall.sat' }, { say: 'The Elder\'s hall is colder inside than the square was. Frost has grown on the inside of the walls in long white feathers, and the feathers all lean one way, the way grass leans in a stream, toward the hearth at the far end.\n\nYou are so tired that you sit down at the first place you come to, the end of the bench by the door.\n\n"Not there," says the woman at the far end of the hall.\n\nYou get up. She does not say why. If you asked her, she could not tell you.' }],
+      do: [{ set: 'hall.sat' }, { say: 'Inside, the hall is colder than the square. Frost has grown on the walls in long white feathers, all leaning toward the hearth at the far end.\n\nYou are so tired that you sit down at the first place you come to, the end of the bench by the door.\n\n"Not there," says the woman at the far end of the hall.\n\nYou get up. She does not say why.' }],
     },
     {
       enter: true, if: [COLD, { quest: 'hearth', is: 3 }, { knows: 'word:iska' }, { not: { flag: 'hall.heard' } }],
-      do: [{ set: 'hall.heard' }, { say: 'Marta is where you left her, on the stool, with her hand flat on the furs over the girl\'s chest. You stand inside the door and watch her lips move, and this time you hear what they say.\n\nYou know that word. Your fingers remember it.\n\nYou look at the frost feathers on the walls, all leaning toward the pallet. You look at the girl, who has not finished the breath she was letting go, and has not been allowed to.' }],
+      do: [{ set: 'hall.heard' }, { say: 'Marta is where you left her, on the stool, with her hand flat on the furs over the girl\'s chest. You stand inside the door and watch her lips move, and this time you hear what they say.\n\nYou know that word. Your fingers remember it.\n\nYou look at the frost feathers on the walls, all leaning toward the pallet. You look at the girl, who has not moved, or breathed, since you first saw her.' }],
     },
     {
       enter: true, if: [COLD, { quest: 'hearth', is: 3 }, { not: { knows: 'word:iska' } }, { not: { flag: 'hall.lips' } }],
@@ -208,8 +208,8 @@ export const hall: RoomDef = {
       do: [
         { lose: 'bottle' }, { set: 'hearth.lit' }, { give: 'ring' }, { sound: 'win' }, { score: 25, id: 'hearth.done' }, { quest: 'hearth', stage: 5 },
         { set: 'hall.feast' }, { muster: true }, { show: 'bench' }, { hide: 'pallet' }, { hide: 'stool' }, { hide: 'rime' }, { hide: 'tabled' },
-        { win: 'You strike. The spark falls into the tinder and you bend and blow on it, and it smokes, and the smoke thickens, and a flame stands up out of it.\n\nIt does not lie down. It eats the kindling. It finds the log and climbs it.\n\nThe girl\'s chest does not move. Marta\'s hand is on it.\n\nThen it moves.\n\nMarta has the bottle open before you have seen her reach for it. She tips the girl\'s head and puts the stuff in her mouth, and Tova swallows, and coughs, and screws her whole face up and cries, thin and furious, the best noise anyone has made in Hollowmere since midwinter.\n\nMarta sits back on the stool. She looks at the fire for a while. Then she works the brass ring off her own finger, which has grown thin enough this winter that it comes easily, and takes your hand, and puts the ring on your finger.\n\n"Thane of Hollowmere," she says.\n\nBehind you the hall has filled up quietly. You did not hear them come: Odd first, and then all of them, in their blankets, crowded inside the door to see whether it would take. It roars.' },
-        { note: 'They came to see if it would take. The door is there when you have had enough.' },
+        { win: 'You strike. The spark falls into the tinder and you bend and blow on it, and it smokes, and the smoke thickens, and a flame stands up out of it.\n\nIt does not lie down. It eats the kindling. It finds the log and climbs it.\n\nThe girl\'s chest does not move. Marta\'s hand is on it.\n\nThen it moves.\n\nMarta has the bottle open before you have seen her reach for it. She tips the girl\'s head and puts the stuff in her mouth, and Tova swallows, and coughs, and screws her whole face up and cries, thin and furious. It is the best noise you have heard in this valley.\n\nMarta sits back on the stool and looks at the fire for a while. Then she works the brass ring off her finger, where it was loose, and takes your hand, and puts the ring on yours.\n\n"Thane of Hollowmere," she says.\n\nBehind you the hall has filled up quietly. You did not hear them come: Odd first, and then all of them, in their blankets, crowded inside the door to see whether it would take. It roars.' },
+        { note: 'The door is there when you have had enough.' },
       ],
     },
     { on: STRIKE, if: [COLD, { flag: 'marta.stopped' }], do: [{ say: 'You have nothing to strike a light with.' }] },
@@ -232,11 +232,11 @@ export const hall: RoomDef = {
       on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }, { knows: 'word:iska' }, { quest: 'hearth', is: 3 }],
       do: [
         { set: 'marta.stopped' }, { quest: 'hearth', stage: 4 }, { sound: 'word' },
-        { say: 'You hold out Halla\'s flint to her. It is her hearth.\n\nShe does not take it. She keeps both her hands on the girl.\n\n"If I stop," says Marta, "she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." She looks at the bottle, and at the kindling, and at you. "And if it doesn\'t catch?"\n\nYou have nothing to say to that. You came here with nothing. You strike the steel once, so that she can see the spark.\n\nShe looks at you for a long time: at somebody she would not miss. Then she looks down at Tova.\n\n"When I stop," she says. "Not before."\n\nShe stops.\n\nNothing happens, and then something does. The cold goes out of the hall the way water goes out of a pool when a sluice is lifted. The frost feathers on the walls soften at the edges. Tova\'s breath comes out of her, a long thin thread of white: the end of the breath she began at midwinter.' },
+        { say: 'You hold out Halla\'s flint to her. It is her hearth.\n\nShe does not take it. She keeps both her hands on the girl.\n\n"If I stop," says Marta, "she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." She looks at the bottle, and at the kindling, and at you. "And if it doesn\'t catch?"\n\nYou have nothing to say to that. You came here with nothing. You strike the steel once, so that she can see the spark.\n\nShe looks at you for a long time. Then she looks down at Tova.\n\n"When I stop," she says. "Not before."\n\nShe stops.\n\nThe cold goes out of the hall the way water goes out of a pool when a sluice is lifted. The frost feathers on the walls soften at the edges. Tova\'s breath comes out of her in a long thin thread of white, and goes on coming, longer than any breath you have seen.' },
       ],
     },
     { on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }, { knows: 'word:iska' }], do: [{ say: 'You hold out the flint to her. It is her hearth.\n\nShe does not take it. "If I stop, she breathes out," says Marta. "With the lung-cold on her, and nothing to put back what it has taken." She does not look at the flint, or at you. "Bring me the bottle."' }] },
-    { on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }], do: [{ say: 'You hold out the flint. Marta looks at it, and at you. "It won\'t take," she says, and her lips go on moving. You have the feeling that if you knew what they were saying, you would know what it was you were asking of her.' }] },
+    { on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }], do: [{ say: 'You hold out the flint. Marta looks at it, and at you. "It won\'t take," she says, and her lips go on moving. If you knew what they were saying, you think, you would know what you were asking of her.' }] },
     { on: OFFER, if: [COLD, { has: 'flint' }], do: [{ say: 'You hold out the flint. Marta looks at the hearth, where there is nothing but ash nine days cold, and then at you, and says nothing at all.' }] },
     { on: OFFER, if: [LIT, { has: 'flint' }], do: [{ say: '"It\'s Halla\'s," says Marta. "And she tells me she never wants to see it again."' }] },
     // Nobody walks out between her stopping and the spark.
@@ -254,7 +254,7 @@ export const hall: RoomDef = {
     { on: ['talk tova', 'talk girl', 'pet tova', 'pet girl', 'pet pallet', 'take tova', 'take girl', 'kiss tova'], if: [COLD], do: [{ say: 'You put out a hand. Marta\'s eyes come up, and you take it back. But you were near enough to know that there was no warmth coming off the child at all, and none going in.' }] },
     { on: ['talk elder'], if: [COLD, { flag: 'hall.laid' }, { not: { flag: 'marta.stopped' } }, { quest: 'hearth', is: 3 }, { knows: 'word:iska' }], do: [{ cmd: 'give flint elder' }] },
     // Words spoken in the hall while she is saying hers.
-    { on: 'iska', if: [COLD], do: [{ set: 'hall.said' }, { say: 'ISKA. Across the hall Marta\'s head comes round as if you had called her by a name nobody has used in fifty years. For a moment the cold of your word and the cold of hers are in the room together, and the frost on the walls grows a finger\'s breadth while you watch.\n\n"Don\'t," says Marta. It is the only thing you have heard her ask for.' }] },
+    { on: 'iska', if: [COLD], do: [{ set: 'hall.said' }, { say: 'ISKA. Across the hall Marta\'s head comes round as if you had called her by her name. The frost on the walls grows a finger\'s breadth while you watch.\n\n"Don\'t," says Marta. "Please. Not in here."' }] },
     { on: 'veth', if: [COLD], do: [{ say: 'VETH. The furs lift on the pallet, and Marta\'s free hand comes down on them like a lid. She looks at you. You find that you have nothing further to say.' }] },
     { on: ['veth', 'iska', 'sol'], do: [{ say: '"Not under this roof," says Marta, without turning round. "This roof has had enough of words."' }] },
 
@@ -264,9 +264,9 @@ export const hall: RoomDef = {
       zone: 'leaving', if: [{ flag: 'hall.feast' }],
       do: [
         { set: 'hall.feast', to: false }, { muster: true }, { give: 'ember' }, { sound: 'quest' }, { goto: 'hall', x: 228, y: 140, dir: 'up' },
-        { say: 'Late that night, when the hall has emptied and the fire has settled into the kind of red that will last till morning, Marta rakes out one coal with the tongs and drops it into a little box of horn and shuts the lid.\n\n"A coal knows its own hearth," she says. "Breathe on that and it\'ll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don\'t sneeze."\n\nYou hold the box in both hands. It is warm. As far as you know, nothing has ever been made to bring you back anywhere.\n\nYou turn the ring on your finger. It is old, and worn smooth by a good many hands.\n\n"It\'s an old word, Thane," says Marta. "There hasn\'t been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." She looks at the fire. "The Elder before me gave me that ring and a broom, and took me up to the barrow, and showed me a place in it that was swept clean with nobody in it. She told me to keep it swept. She didn\'t know who for. I\'ve swept it forty years."\n\nShe stands up, and her knees crack.\n\n"You can have the ring," says Marta. "I\'ll keep the broom."' },
+        { say: 'Late that night, when the hall has emptied and the fire has settled into the kind of red that will last till morning, Marta rakes out one coal with the tongs and drops it into a little box of horn and shuts the lid.\n\n"A coal knows its own hearth," she says. "Breathe on that and it\'ll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don\'t sneeze."\n\nYou hold the box in both hands. It is warm. As far as you know, nothing has ever been made to bring you back anywhere.\n\nYou turn the ring on your finger. It is worn smooth by a good many hands.\n\n"It\'s an old word, Thane," says Marta. "There hasn\'t been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." She looks at the fire. "The Elder before me gave me that ring and a broom, and took me up to the barrow, and showed me a place in it that was swept clean with nobody in it. She told me to keep it swept. She didn\'t know who for. I\'ve swept it forty years."\n\nShe stands up, and her knees crack.\n\n"You can have the ring," says Marta. "I\'ll keep the broom."' },
         { run: 'rest' }, { run: 'pass', arg: 'dawn' }, { run: 'pass', arg: 'dawn' },
-        { say: 'You sleep a day and a night without moving, and wake warm, which you had forgotten was possible.\n\nThere is smoke from every roof. Odd\'s forge is roaring, and Odd is talking to it about iron. Halla has slept as long as you. So has the Elder, in her chair, and nobody says so. In the bed on the other side of the hearth, Tova asks you whether you have a name, and accepts that you have not, and names you herself, several times, none of them suitable.\n\nAnd it is still the coldest winter anyone can remember. It is colder every day.' },
+        { say: 'You sleep a day and a night without moving, and wake warm, which you had forgotten was possible.\n\nThere is smoke from every roof. Out in the square Odd\'s forge is roaring. In the bed on the other side of the hearth, Tova is awake, and watching you, and has plainly been waiting for you to wake up too.\n\nThere is frost on the inside of the shutters, all the same.' },
       ],
     },
     // --- The feast for the thaw, and the end of the bench nearest the door.
@@ -288,7 +288,7 @@ export const hall: RoomDef = {
     { on: SIT, if: [{ flag: 'home.cup' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit down at the end of the bench nearest the door. It is your place. The cup has been filled.' }] },
     { on: SIT, if: [{ flag: 'marta.thaw' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit down at the end of the bench nearest the door. Nobody says anything. The cup has been set back where it always stands, a hand\'s breadth out of your reach.' }] },
     { on: ['sit throne'], do: [{ say: 'Marta looks at you. You discover you were only admiring the carving.' }] },
-    { on: SIT, do: [{ say: '"Not there," says Marta.\n\nShe does not say why. If you asked her, she could not tell you.' }] },
+    { on: SIT, do: [{ say: '"Not there," says Marta.\n\nShe does not say why.' }] },
     {
       on: DRINK, if: [{ flag: 'hall.thaw' }, { flag: 'home.sat' }, { flag: 'coal.given' }, { not: { flag: 'home.cup' } }],
       do: [
@@ -322,7 +322,7 @@ export const inn: RoomDef = {
   id: 'inn',
   music: 'hearth',
   name: 'The Kettle and Helm',
-  look: 'The whole of Hollowmere is in the common room of the inn: at the table, on the benches, on the floor, and every one of them turned toward the hearth. The fire is small and low, and it lies flat, as if a wind were pressing on it, though there is no wind. A woman sits on a stool at the side of it and feeds it one stick at a time. Nothing in here smells of anything but people.',
+  look: 'The room is full of people: at the table, on the benches, on the floor, and every one of them turned toward the hearth. The fire is small, and it lies flat on its sticks as if a wind were pressing on it, though there is no wind. A woman on a stool beside it feeds it one stick at a time.',
   lookWhen: [{ if: [LIT], look: 'The inn: one room, a counter, a table, a bed in the corner that is let by the night. The fire burns without being begged to. It smells of ale, wet wool and bread, and of having been scrubbed.' }],
   scene: {
     kind: 'indoor', walkTop: 104, ambient: 0.6,
@@ -371,17 +371,17 @@ export const inn: RoomDef = {
   ],
   things: [
     {
-      id: 'hearth', nouns: ['hearth'], x: 104, y: 106, reach: 40, look: 'A small fire, lying flat on its sticks as if a wind were on it. It is the only one in the valley that did not go out at midwinter, and only because Halla did not let it.',
+      id: 'hearth', nouns: ['hearth'], x: 104, y: 106, reach: 40, look: 'A small fire, lying flat on its sticks as if a wind were on it. The woman on the stool beside it does not take her eyes off it.',
       lookWhen: [{ if: [LIT], look: 'A good fire, burning by itself like any other. Halla still looks at it every few minutes, out of habit, and then looks away again, pleased.' }],
     },
-    { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'The rest of Hollowmere, in everything they own, with their faces to the fire.' },
+    { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'Men, women and children, in all the clothes they own, with their faces to the fire.' },
     { id: 'children', nouns: ['girl', 'boy'], x: 92, y: 117, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
     { id: 'counter', nouns: ['counter'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
-    { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel. It is the one thing in Hollowmere that has not run short.' },
+    { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel, and a full one.' },
     { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a fur blanket. Four silver a night, fleas at no extra charge.' },
     {
       id: 'chest', nouns: ['chest'], x: 44, y: 112, reach: 30, icon: 'chest', store: true, try: ['open chest'],
-      look: "A plank chest at the foot of the bed, with a hasp and no lock, for lodgers' things. In Hollowmere nobody steals: partly from virtue, and partly because everybody would know by supper.",
+      look: "A plank chest at the foot of the bed, with a hasp and no lock, for lodgers' things.",
     },
     { id: 'table', nouns: ['table'], x: 74, y: 148, reach: 44, look: 'One table. The regulars carved their names in it. Several of the names have been crossed out.' },
     { id: 'shelf', nouns: ['shelf'], x: 252, y: 106, reach: 400, look: 'Bottles, crocks, and a row of red draughts with wax stoppers.' },
@@ -395,7 +395,7 @@ export const inn: RoomDef = {
     { on: ['talk girl', 'talk boy', 'pet girl', 'pet boy', 'take girl'], if: [COLD], do: [{ say: 'They are asleep, in the one coat. Let them be. It is the warmest either of them will be today.' }] },
     { on: ['warm', 'warm *'], if: [COLD], do: [{ say: 'You hold your hands out, from as far back as everybody else does. There is not much to be had. Nobody goes nearer: it would be taking it from the fire.' }] },
     { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to the fire until the feeling comes back into them, which hurts, and then stops hurting, which is better than anything.' }] },
-    { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Halla\'s fire goes down flat on its sticks like a dog that has been shouted at, and for a moment you think you have killed it. Halla is off her stool and between you and the hearth before you have shut your mouth. She does not say anything. She does not need to.\n\nIt is some time before anybody in the room breathes out. In the corner, the old man with the books is looking at you with great attention.' }] },
+    { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Halla\'s fire goes down flat on its sticks like a dog that has been shouted at, and for a moment you think you have killed it. Halla is off her stool and between you and the hearth before you have shut your mouth. She does not say anything.\n\nIt is some time before anybody in the room breathes out. In the corner, the old man with the books is looking at you with great attention.' }] },
     { on: ['veth', 'iska', 'sol', 'orun'], do: [{ say: '"Not in here," says Halla, without turning round, in the voice of a woman who has put out a great many drunks. "Whatever that was. I have one fire and I\'m fond of it."' }] },
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ say: 'It is lit. That is the whole of what can be said for it, and Halla is the only one who goes near it.' }] },
     // The horn Halla pushed across the counter, the morning the wind changed.

@@ -172,5 +172,5 @@ export const fallbacks: string[] = [
 ];
 
 export const intro =
-  'There is smoke from one roof.\n\nYou see it from the top of the pass: a valley full of snow, a tarn frozen white, eleven roofs, and one grey thread going straight up into air too cold to bend it. You have come north on foot with nothing, and that thread is the first thing in many days that looks as if it might have room for you. You go down toward it.';
+  'There is smoke from one roof.\n\nFrom the top of the pass you can see the whole valley: snow, a tarn frozen white, eleven roofs, and one grey thread of smoke going straight up into the still air. You have walked north for a long time with nothing. You go down toward the smoke.';
 

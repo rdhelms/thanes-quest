@@ -107,7 +107,8 @@ Marta asks who would miss the hero, and gets no answer, and says "Good." She can
 from the village, and she can spare a stranger. She sends the hero down the south road, past the old
 watchtower, for a bottle of the black stuff that Runa makes, which puts back what the cold takes
 out. Halla gives the hero her flint and steel, and a horn with three coals from her fire, which are
-dead before the hero is out of the valley, as she said they would be. Out past the valley a fire lights.
+dead before the hero is out of the valley, as she said they would be. Out past the valley, she has
+heard, a fire will still take; and it does.
 
 A robber with a bow has made camp in the lee of the old watchtower, among other people's emptied
 packs, and comes at the hero up the road. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
@@ -141,9 +142,9 @@ carry. She tells the Thane about the ring, the broom, and the swept place. "You 
 I'll keep the broom."
 
 The Thane sleeps a day and a night in a bed made up beside the Elder's hearth, as long as Halla
-sleeps, and the Elder in her chair, and wakes to smoke from every roof. In the bed on the other
-side of it, Tova finds that the Thane has no name and gives one, several times, none of them
-suitable.
+sleeps, and the Elder in her chair, and wakes to smoke from every roof, and frost on the inside of
+the shutters all the same. In the bed on the other side of it, Tova is awake and waiting, and
+when she finds that the Thane has no name she gives one, several times, none of them suitable.
 
 ## Where the Wind Stops
 

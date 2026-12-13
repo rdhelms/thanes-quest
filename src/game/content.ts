@@ -24,17 +24,17 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 const items: Record<string, ItemDef> = {
   log: { id: 'log', weight: 0, keep: 'You chose it with some care, and you know whose hearth it is for.', name: 'dry log', nouns: ['log'], kind: 'misc', look: 'A split pine log, dry all through, and a fistful of kindling you split off it. It ought to burn well. Nothing does, here.' },
   flint: {
-    id: 'flint', weight: 0, keep: 'It is Halla\'s, and it has been struck more in nine days than in the nine years before. You will be giving it back, not leaving it in the snow.', name: 'flint and steel', nouns: ['flint'], kind: 'misc',
-    look: 'A flint and a curl of steel on a thong, worn bright where a thumb goes. Halla has struck it every quarter hour for nine days.',
+    id: 'flint', weight: 0, keep: 'It is Halla\'s. You mean to give it back, not leave it in the snow.', name: 'flint and steel', nouns: ['flint'], kind: 'misc',
+    look: 'A flint and a curl of steel on a thong, worn bright where a thumb goes.',
     use: [{ cmd: 'light hearth' }],
   },
   coals: {
     id: 'coals', weight: 0, keep: 'Three coals from the last fire in Hollowmere. You would not put them down in the snow.', name: 'horn of coals', nouns: ['coals'], kind: 'misc',
-    look: "A cow's horn, stopped with clay, with three coals from Halla's fire in it. They are red yet. She did not seem to think they would stay so.",
+    look: "A cow's horn, stopped with clay, with three coals from Halla's fire in it. They are still red.",
   },
   bottle: {
     id: 'bottle', weight: 0, keep: 'It is for the girl under the furs. It is not going anywhere but the Elder\'s hall.', name: 'black bottle', nouns: ['bottle', 'tonic'], kind: 'misc',
-    look: "A stone bottle, stopped and still warm from Runa's pot. It puts back what the cold takes out. If the girl can swallow it.",
+    look: "A stone bottle, stopped, and still warm from Runa's pot. It will mend the girl, Runa said, if she can swallow it.",
     use: [{ say: 'It is not yours to drink. Three frostcaps and a long night went into it, and it is for a girl of seven.' }],
   },
   ring: {
