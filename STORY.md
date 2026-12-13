@@ -292,7 +292,8 @@ walking, beasts taking sheep, and something living in old stones.
 **The stray.** One of Gorm's lost ewes, Bryn, went through the fence the night the grain was taken.
 She is still alive, out in the wild, and has been trying to walk home in circles. A hero who finds
 her and holds out a hand finds they have a sheep. Gorm goes down on one knee in the snow to her, and
-can count to four again.
+can count to four again. (While the fires are out he is in the inn, and gets up, Halla or no Halla,
+and takes her out to the pen himself.)
 
 **The sledge.** A loaded sledge stands frozen into a drift, with a cradle lashed on top and its
 traces cut. Under the quilt is a horse carved from pine, with one ear chewed. ORUN shows that the

@@ -125,6 +125,8 @@ export const hall: RoomDef = {
     },
     {
       id: 'pallet', nouns: ['tova', 'girl', 'pallet'], x: 152, y: 124, reach: 40,
+      // Where Marta says to put the bottle is offered from beside her, too.
+      try: [], tryWhen: [{ if: [COLD, { has: 'bottle' }], try: ['put the bottle on the table'] }],
       look: 'On the pallet, under what looks like every fur in Hollowmere, is a girl of about seven, lying on her back with her mouth a little open, as if she had been about to say something and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all.',
       lookWhen: [{ if: [{ flag: 'marta.stopped' }], look: "Her breath has come out of her: a long thin thread of white, the end of the breath she began at midwinter. Her chest does not move. Marta's hand is on it." }],
     },

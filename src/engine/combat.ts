@@ -398,13 +398,13 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   };
 
   // A creature has not seen anybody until somebody comes near it, or hurts it, and then it does
-  // not stop: whatever is with it comes too. Until then it keeps to its own business, and can be
+  // not stop: others of its kind with it come too. Until then it keeps to its own business, and can be
   // gone round. Whatever follows the player in from another screen has seen them already.
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     const notice = def.ai === 'archer' ? 170 : 120;
     if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
       for (const b of sim.rs.actors)
-        if (b === a || (b.kind === 'enemy' && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) b.ai.seen = 1;
+        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) b.ai.seen = 1;
     } else {
       // Nosing about, a few steps at a time.
       if (!(ai.walk > 0)) {
