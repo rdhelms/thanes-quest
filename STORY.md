@@ -245,13 +245,17 @@ able to leave a thing where it lies.
 
 ## Side stories
 
-**A Stolen Spring.** A farm can lose a winter, but it cannot lose a spring. The hero takes Gorm's
-seed grain back from the robbers' camp below the pinewood. Gorm pays twenty-five silver, which is
-everything he has, and adds a cheese.
+**A Stolen Spring.** A farm can lose a winter, but it cannot lose a spring. When the robbers came
+for Gorm's seed grain he went out to them in his shirt, and they laughed at him. The hero takes the
+grain back from their camp below the pinewood. Gorm pays twenty-five silver, every coin in the
+house, and adds a cheese, as if that might make it more.
 
-**Wolf Winter.** Toke asks the hero to kill three wolves and gives his yew bow for it. If the hero
-gives him a red draught, the bite on his hand closes, and he teaches the hero how to draw a bow.
-After the thaw he talks of taking the bow back, and then tells the hero to keep it.
+**Wolf Winter.** Toke cannot draw his bow since a wolf bit his hand. He asks the hero to kill three
+of the pack, and gives his yew bow for it: he would sooner it went out with somebody than hung on a
+peg where he can see it. A red draught is six silver, which he has not got, and he will not ask
+anybody for it. If the hero gives him one all the same, the bite closes, and he teaches the hero to
+draw with the back and not the arm. After the thaw he talks of taking the bow back, and then tells
+the hero to keep it.
 
 **What the Ice Kept.** Asa's amulet came up the winter after she drowned and froze into the thin
 middle of the tarn. Fenn has looked at it every morning for forty years and cannot reach it. The
@@ -266,7 +270,7 @@ ice at the shore.
 A bear took his right hand, and he supposes she thinks it took all of him. He asks the hero to tell
 her he is not dead. Marta says nothing for three breaths. Then she fetches one grey glove, the left:
 she knitted him a pair forty years ago and never sent them. "Don't tell him I kept it." Ivar laughs
-until he has to sit down, puts the glove on, and gives the hero his boar-spear. Told that he
+until he has to wipe his eyes, puts the glove on, and gives the hero his boar-spear. Told that he
 laughed, Marta looks at the fire for some time, and says that if his knees ever mend there is a
 chair by her hearth. She does not say whose. Ivar says she sang once, at a midsummer fire, before
 she was Elder; Marta says she does not sing. Ivar once walked north until it got so quiet that he
@@ -290,8 +294,9 @@ shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 hero's own use. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
 them.
 
-**The Elder's Work.** Marta always has more work for a Thane: reavers camped too near, the dead
-walking, beasts taking sheep, and something living in old stones.
+**The Elder's Work.** Marta always has more work for a Thane, and pays for it slowly: reavers camped
+too near, the dead walking, a beast denned too near Gorm's last ewes, and something living in old
+stones. Brekka, Ivar and Runa each tell of the country round their steadings, in their own way.
 
 **The stray.** One of Gorm's lost ewes, Bryn, went through the fence the night the grain was taken.
 She is still alive, out in the wild, and has been trying to walk home in circles. A hero who finds
@@ -309,10 +314,10 @@ horse can be given to the boy in the square, who names it Ear.
 
 Each of these stands once, somewhere in the country beyond the valley. None is needed for anything.
 
-**The cold camp.** A ring of stones with a kettle still hanging over it. Whoever lit the fire meant
-to be back before it boiled. A hero with a flint who lights it again drinks tea some winters old.
-ORUN shows one pair of boots going round and round the fire, then once into the trees at a run, and
-not coming back.
+**The cold camp.** A ring of stones with a kettle still hanging over it, full and frozen. A hero
+with a flint who lights it again drinks the tea, which tastes very old. ORUN shows one pair of boots
+going round and round the fire, then once straight off into the trees, long in the stride, and none
+coming back.
 
 **The fingerpost.** A signpost where no roads meet. One arm says HOLLOWMERE. One says THE FERRY, and
 points east, toward the Sunken Bell. One says ELDMARK, THREE DAYS, and under it, cut later: NOT ANY
@@ -326,7 +331,7 @@ child's, going north. Here the small ones are still keeping up.
 **The shut house.** A house drifted to the eaves, with its door frozen into its frame. VETH opens
 it. Inside, a man sits dead in his chair by a cold hearth, with his boots set side by side by the
 door: the only one of the dead out there who is where he was left. A hero can sleep on his floor,
-out of the wind. ORUN shows a crock of seed corn under the hearthstone, and his winters cut on the
+out of the wind. ORUN shows a crock of seed corn under the hearthstone, and a tally cut on the
 lintel in fives, stopping at thirty-one.
 
 **The watcher.** A man of snow, built to last and mended more than once, stands facing the valley.

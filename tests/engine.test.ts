@@ -520,7 +520,7 @@ describe("the cup at the end of the Elder's table", () => {
       const shrugs = [content.chars[who === 'elder' ? 'marta' : who].shrug ?? []].flat().map((t) => (typeof t === 'string' ? t : t.say));
       expect(said, who).not.toBe('');
       expect(shrugs, `${who} on the cup`).not.toContain(said);
-      expect(said, who).not.toContain('no use for the word');
+      expect(said, who).not.toContain('does not know the word');
       answers.add(said);
     }
     expect(answers.size).toBe(Object.keys(at).length);
@@ -617,7 +617,7 @@ describe('things found in QA', () => {
       ['inn', 'rent room', 'Four silver', 'halla'],
       ['inn', 'ask fenn about magic', 'two kinds', 'fenn'],
       ['village', 'unequip', 'already empty', 'sigga'],
-      ['village', 'sell hatchet', 'silver to spare', 'sigga'],
+      ['village', 'sell hatchet', 'Nobody here is buying', 'sigga'],
       ['tarn', 'freeze lake', 'With what?'],
     ];
     for (const [room, line, expected, who] of lines) {
@@ -1072,7 +1072,7 @@ describe('words the scenery uses', () => {
     const sim = game();
     expect(type(sim, 'look at the handrails')[0]).toBe('You see nothing special about the handrails.');
     expect(type(sim, 'take plates')[0]).toContain('only part of the scenery');
-    expect(type(sim, 'look at the gazebo')[0]).toContain('no use for the word');
+    expect(type(sim, 'look at the gazebo')[0]).toContain('does not know the word');
   });
 
   it('keeps hints short enough to show', () => {
@@ -1212,7 +1212,7 @@ describe('once the hearth is lit', () => {
     type(sim, 'temper sword');
     expect(sim.p.gold).toBe(90);
     expect(sim.state.flags['temper.weaponCost']).toBe(100);
-    expect(type(sim, 'temper sword')[0]).toContain('you are short');
+    expect(type(sim, 'temper sword')[0]).toContain("you're short of it");
     expect(type(sim, 'temper mail')[0]).toContain('wool');
     sim.give('mail');
     expect(combat.armourOf(sim)).toBe(25);
@@ -1254,7 +1254,7 @@ describe('once the hearth is lit', () => {
     expect(type(sim, 'journal')).toEqual([]);
     expect(type(sim, 'think')[0]).toContain(String(sim.state.flags['bounty.name']));
     // Asked again, she only repeats herself.
-    expect(type(sim, 'ask elder about work').join(' ')).toContain('will not see to itself');
+    expect(type(sim, 'ask elder about work').join(' ')).toContain("won't see to itself");
 
     // Go there and deal with it.
     sim.enterRoom(first, 160, 140);
@@ -1650,7 +1650,7 @@ describe('a world that notices', () => {
   // everything with teeth. Better to keep moving, or find a roof." That is said in the square at
   // Hollowmere, beside the woodpile, with Halla's flint in hand, in a valley nothing follows
   // anybody into; only a bare LIGHT gets the flame that lies down. The same older rule also hides
-  // the second fire rule ("You strike a spark, and it would take, too") everywhere beyond the valley.
+  // the second fire rule ("You strike a spark, and out here it would take") everywhere beyond the valley.
   it('lays a flame flat for anybody who tries to light a fire in the valley, however they put it', () => {
     for (const room of ['village', 'farm', 'ford']) {
       const sim = game(room, 160, 150);
@@ -1829,7 +1829,7 @@ describe('where the wind stops', () => {
     expect(notes(sim)).toContain('out of the wind into a thin rain');
     expect(type(sim, 'look')[0]).toContain('big and wet and slow');
     expect(type(sim, 'light a fire')[0]).not.toContain('little red seeds');
-    expect(type(sim, 'light')[0]).toContain('it would take, too');
+    expect(type(sim, 'light')[0]).toContain('out here it would take');
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
     expect(type(sim, 'look at the raven')[0]).toContain('Gone');
@@ -2149,7 +2149,7 @@ describe('vaults that differ', () => {
     const hoard = sim.room.things!.find((t) => t.id === 'hoard')!;
     sim.p.x = hoard.x - 20;
     sim.p.y = hoard.y;
-    expect(type(sim, 'take treasure').join(' ')).toContain('waiting to see what you would do');
+    expect(type(sim, 'take treasure').join(' ')).toContain('The lids are moving');
     expect(sim.rs.actors.filter((a) => a.kind === 'enemy').length).toBeGreaterThan(0);
 
     // The other kind: a stone that gives.
@@ -2430,10 +2430,10 @@ describe('fair warning', () => {
   it('says so when a creature has grown tougher than its kind', () => {
     const sim = game('farm', 100, 150);
     sim.spawn('wolf', 140, 150);
-    expect(type(sim, 'look at the wolf')[0]).not.toContain('bigger and meaner');
+    expect(type(sim, 'look at the wolf')[0]).not.toContain('bigger than any of its kind');
     sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy');
     sim.spawn('wolf', 140, 150, 2);
-    expect(type(sim, 'look at the wolf')[0]).toContain('bigger and meaner');
+    expect(type(sim, 'look at the wolf')[0]).toContain('bigger than any of its kind');
     sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy');
     sim.spawn('wolf', 140, 150, 10);
     expect(type(sim, 'look at the wolf')[0]).toContain('never seen one like it');
@@ -2713,12 +2713,22 @@ describe('giving things to people who could use them', () => {
     beside(sim, 'toke');
     sim.give('potion', 2);
     const archery = sim.p.skills.archery.lv;
-    expect(type(sim, 'give the draught to toke')[0]).toContain('Draw with your back');
+    expect(type(sim, 'give the draught to toke')[0]).toContain('draw with your back');
     expect(sim.p.skills.archery.lv).toBeGreaterThan(archery + 2);
     expect(sim.p.inv.potion).toBe(1);
     // Once is enough: after that a draught offered is just a draught kept.
-    expect(type(sim, 'give potion to toke')[0]).not.toContain('Draw with your back');
+    expect(type(sim, 'give potion to toke')[0]).not.toContain('draw with your back');
     expect(sim.p.inv.potion).toBe(1);
+  });
+
+  it('mends the hunter at the inn too, while the fires are out: he will not ask, but he will take it', () => {
+    const sim = game('inn', 160, 140);
+    beside(sim, 'toke');
+    sim.give('potion');
+    expect(type(sim, 'ask toke about draught')[0]).toContain("I'll not ask anybody for it");
+    expect(type(sim, 'give potion to toke')[0]).toContain('draw with your back');
+    expect(type(sim, 'look at toke')[0]).toContain('watching the door');
+    expect(type(sim, 'ask toke about draught')[0]).toContain("I'd not have asked for it");
   });
 
   it('gets mittens for a pelt, silver for a rug, and a surprise from a ewe', () => {
@@ -4287,6 +4297,11 @@ describe('the hollow', () => {
     sim.enterRoom('hollow', 160, 150);
     expect(type(sim, 'look')[0]).toContain('a smaller hollow in front of them');
     expect(type(sim, 'look at the boy')).toEqual([content.text.notHere]);
+    // One night by the Elder's hearth is enough for the thaw to come, however late the word ended.
+    sim.enterRoom('hall', 160, 140);
+    expect(sim.state.flags['thaw.home']).toBeUndefined();
+    expect(type(sim, 'sleep').join(' ')).toContain('dripping off the eaves');
+    expect(sim.state.flags['thaw.home']).toBe(true);
   });
 
   // GAME: the boy who is carried home is promised the swept place, and never gets it. STORY.md has

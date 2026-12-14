@@ -76,6 +76,16 @@ export const behaviours: Record<string, Behaviour> = {
     sim.enterRoom(sim.state.room, sim.p.x, sim.p.y, sim.p.dir);
   },
 
+  /**
+   * A night's sleep by the Elder's hearth after the word has ended: it lasts until the thaw has come,
+   * however late the word ended, so that one night is always enough.
+   */
+  sleepTillThaw: (sim) => {
+    const f = sim.state.flags;
+    behaviours.pass(sim, 'dawn');
+    for (let i = 0; i < 3 && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2; i++) behaviours.pass(sim, 'dawn');
+  },
+
   /** The coal has carried somebody, and wants time by a fire. */
   emberReady: (sim) => {
     sim.state.flags['ember.ready'] = sim.state.tick + DAY_LENGTH / 2;
@@ -171,8 +181,11 @@ export const behaviours: Record<string, Behaviour> = {
       sim.note('The place is marked on your map.');
       return;
     }
-    if (!at || !found) sim.say(sim.text('rumour.kind.none'), who);
-    else sim.say(sim.text(`rumour.kind.${found.kind}`, wayTo(found.x - at[0], found.y - at[1])), who);
+    // Each of them says it in their own words, where they have any: "Brekka the trapper" says rumour.kind.camp.brekka.
+    const voice = who.split(' ')[0].toLowerCase();
+    const said = (key: string): string => (sim.content.text[`${key}.${voice}`] ? `${key}.${voice}` : key);
+    if (!at || !found) sim.say(sim.text(said('rumour.kind.none')), who);
+    else sim.say(sim.text(said(`rumour.kind.${found.kind}`), wayTo(found.x - at[0], found.y - at[1])), who);
   },
 
   /** On first meeting one of the frontier's folk: remember where they live, for the journal. */
@@ -244,14 +257,14 @@ export const behaviours: Record<string, Behaviour> = {
     const p = sim.p;
     const spare = Object.keys(p.inv).find((id) => sim.content.items[id]?.kind === 'trinket' && (p.trinket !== id || p.inv[id] > 1));
     if (!spare) {
-      sim.say('"Take it off first, if you mean to sell it," says Odd. "I do not buy things off a customer\'s neck."', 'Odd the smith');
+      sim.say('"Take it off first, if you mean to sell it," says Odd. "I don\'t buy things off a customer\'s neck."', 'Odd the smith');
       return;
     }
     sim.lose(spare);
     if (p.trinket === spare && !p.inv[spare]) p.trinket = null;
     p.gold += 12;
     sim.sound('take');
-    sim.say(`Odd weighs the ${sim.content.items[spare].name} in his palm, bites it, and shrugs. "Twelve silver. I can melt it or sell it on; either way it is worth twelve."`);
+    sim.say(`Odd weighs the ${sim.content.items[spare].name} in his palm, bites it, and shrugs. "Twelve silver. I can melt it or sell it on, and either way it's worth twelve."`);
   },
 
   /** Odd buys back something he made. `arg` is "item=price". What is in hand comes out of it first. */
@@ -268,7 +281,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.lose(id);
     p.gold += Number(price);
     sim.sound('take');
-    sim.say(`Odd takes the ${it.name}, turns it over once, and grunts. "${price} silver. It will be somebody else's soon enough. Most things are."`, 'Odd the smith');
+    sim.say(`Odd takes the ${it.name}, turns it over once, and grunts. "${price} silver. It'll be somebody else's soon enough. Most things are."`, 'Odd the smith');
   },
 
   /** Fenn takes back the books that have been read: they go back on his shelf, and teach a little on the way. */
@@ -316,17 +329,17 @@ export const behaviours: Record<string, Behaviour> = {
     const temper = (p.temper ??= { weapon: 0, armor: 0 });
     const cost = TEMPER_COST(temper[what]);
     if (!item || (what === 'weapon' && item.kind !== 'weapon')) {
-      sim.say(what === 'armor' ? '"Temper what? You are wearing wool," says Odd. "I cannot harden wool."' : '"Put a blade in your hand and I will look at it," says Odd. "I do not do bows. Bows are carpentry."', 'Odd the smith');
+      sim.say(what === 'armor' ? '"Temper what? You\'re wearing wool," says Odd. "I can\'t harden wool."' : '"Put a blade in your hand and I\'ll look at it," says Odd. "I don\'t do bows. Bows are carpentry."', 'Odd the smith');
       return;
     }
     // Mail can only be made so thick; an edge can always be made a little truer.
     const done = what === 'armor' ? (item.power ?? 0) + 4 * temper.armor >= 70 : temper.weapon >= 40;
     if (done) {
-      sim.say('"There is nothing more I can do to that," says Odd, and for once he sounds sorry. "It is as good as iron gets. Anything better, you will have to find a better smith, and there is not one."', 'Odd the smith');
+      sim.say('"There\'s nothing more I can do to that," says Odd, and for once he sounds sorry. "It\'s as good as iron gets. For anything better you\'d want a better smith, and there isn\'t one."', 'Odd the smith');
       return;
     }
     if (p.gold < cost) {
-      sim.say(`"${cost} silver for the work," says Odd, "and you are short. Fire costs. Charcoal costs. My time costs most."`, 'Odd the smith');
+      sim.say(`"It's ${cost} silver for the work," says Odd, "and you're short of it. Charcoal costs, and my time costs more."`, 'Odd the smith');
       return;
     }
     p.gold -= cost;
@@ -336,9 +349,9 @@ export const behaviours: Record<string, Behaviour> = {
     sim.award(`temper.${what}.${temper[what]}`, 1);
     sim.say(
       what === 'armor' && item.id !== 'mail'
-        ? `Odd looks at the ${item.name} as if it had insulted him, takes your ${cost} silver anyway, and spends an hour sewing iron rings under the hide where a blade would land. "It will turn more than it did. Do not tell anyone I sew."`
+        ? `Odd looks at the ${item.name} as if it had insulted him, takes your ${cost} silver anyway, and spends an hour sewing iron rings under the hide where a blade would land. "It'll turn more than it did. Don't tell anyone I sew."`
         : what === 'armor'
-        ? `Odd takes the ${item.name} and your ${cost} silver, and for an hour the square rings. He closes every link that had opened and doubles the rings across the shoulders. "It will turn more than it did. Try not to test it on purpose."`
+        ? `Odd takes the ${item.name} and your ${cost} silver, and for an hour the square rings. He closes every link that had opened and doubles the rings across the shoulders. "It'll turn more than it did. Try not to test it on purpose."`
         : `Odd takes the ${item.name} and your ${cost} silver. The forge roars; he draws the edge out, quenches it, and tests it on a hair from his own arm. "Better," he says, handing it back. From Odd, that is a poem.`,
     );
     sim.note(`${item.name} +${temper[what]}`);

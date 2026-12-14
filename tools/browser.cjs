@@ -20,7 +20,9 @@
 //   :wait <ms>          :settle (read whatever boxes are up)          :status
 //   :tap <words>        tap the on-screen button or text with these words (touch layout)
 //   :view <W>x<H>       resize the window (e.g. turn a phone sideways: 844x390)
+//   BOXES=<name>        (in the environment) a picture of every box before it is answered: <name>-1, <name>-2...
 //   :new                start a new game                             :load <file>   continue a saved game from a file
+//   :eval <js>          run a line in the page (window.game is the shell's game), and print what it gives
 //   :warp <room> [x y]  go straight to a room, as if walked in (to skip a long walk to a place being tested)
 //
 // If the page has been reloaded (the development server does that when a file changes), the title
@@ -124,6 +126,7 @@ const status = async () => {
   return s;
 };
 // Answer message boxes (printing them) until a menu is waiting or nothing is.
+let boxes = 0;
 const settle = async () => {
   let quiet = 0;
   for (let i = 0; i < 60 && quiet < 3; i++) {
@@ -131,7 +134,12 @@ const settle = async () => {
     const m = await modal();
     if (!m) { const [busy] = await post([{ eval: 'game.shell.busy' }]); quiet = busy ? 0 : quiet + 1; continue; }
     quiet = 0;
-    if (m.k === 'msg') { console.log((m.who ? `[${m.who}] ` : '') + m.text + (m.more ? ' (more)' : '')); await post([{ press: 'Enter' }]); }
+    if (m.k === 'msg') {
+      console.log((m.who ? `[${m.who}] ` : '') + m.text + (m.more ? ' (more)' : ''));
+      // BOXES=<name> keeps a picture of every box before it is answered, as <name>-1, <name>-2...
+      if (process.env.BOXES) { await post([{ wait: 300 }]); console.log((await post([{ shot: `${process.env.BOXES}-${++boxes}` }]))[0]); }
+      await post([{ press: 'Enter' }]);
+    }
     else if (m.k === 'page') { console.log(`== ${m.title} ==\n` + m.lines.join('\n')); await post([{ press: 'Enter' }]); }
     else if (m.k === 'list') { console.log(`MENU ${m.title}: ` + m.items.map((t, n) => (n === m.sel ? '>' : '') + t).join(' / ')); return; }
     else { console.log('MODAL ' + JSON.stringify(m)); return; }
@@ -251,6 +259,7 @@ const play = async (cmds) => {
     else if (op === 'view') { const [w, h] = a[0].split('x').map(Number); await post([{ viewport: { width: w, height: h } }, { wait: 400 }]); }
     else if (op === 'shot') { console.log((await post([{ shot: a[0] }]))[0]); }
     else if (op === 'settle') { await settle(); }
+    else if (op === 'eval') { console.log((await post([{ eval: a.join(' ') }]))[0]); await settle(); }
     else if (op === 'fight') { await fight(Number(a[0] ?? 20000), Number(a[1] ?? 12)); await settle(); }
     else if (op === 'travel') { await travel(a[0], Number(a[1] ?? 1)); }
     else if (op === 'go') { await post([{ eval: `game.shell.walkTo(${Number(a[0])}, ${Number(a[1])}), 1` }]); for (let i = 0; i < 60; i++) { await post([{ wait: 150 }]); const [w] = await post([{ eval: '!!game.shell.heading || !!game.shell.modal' }]); if (!w || (await modal())) break; } await settle(); }

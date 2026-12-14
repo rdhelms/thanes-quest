@@ -139,7 +139,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.meet('toke');
   // A long walk can fill the pack with pelts; a player makes room for a bow and a book.
   while (bot.sim.load() + 6 > bot.sim.limit() && has('pelt')) bot.say('drop pelt');
-  expect(bot.say('talk to hunter')).toContain("A bargain's a bargain");
+  expect(bot.say('talk to hunter')).toContain("You'll get used to her");
   expect(has('bow')).toBe(true);
   bot.meet('gorm');
   expect(bot.say('talk to farmer')).toContain('twenty-five silver');
