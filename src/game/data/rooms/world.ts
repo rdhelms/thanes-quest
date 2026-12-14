@@ -351,10 +351,6 @@ export const pinewood: RoomDef = {
   ],
   rules: [
     firstVisit('pinewood'),
-    {
-      on: ['give potion toke', 'give toke potion', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
-      do: [{ lose: 'potion' }, { set: 'toke.mended' }, { run: 'practise', arg: 'archery=90' }, { sound: 'take' }, { say: 'Toke looks at the flask, and at you, and then pulls the stopper with his teeth and drinks it off. He unwinds the bandage. The bite has closed to a pink seam. He flexes the hand, slowly, as if it belonged to somebody else. "Well," he says. "Stand there. No: there. Feet apart. You have been drawing with your arm. Draw with your back." It is the longest speech you have had from him, and it lasts most of an hour.' }, { note: 'You shoot a good deal better than you did.' }],
-    },
     { on: 'climb tree', do: [{ say: 'The lowest boughs are well out of reach, and the bark is glazed with ice.' }] },
     { on: 'listen', do: [{ say: 'Wind in the needles. Under it, far off, something that might be a howl and might be your nerves.' }] },
     { on: 'orun', if: [{ not: { flag: 'orun.pinewood' } }], do: [{ set: 'orun.pinewood' }, { give: 'venison' }, { sound: 'take' }, { say: 'ORUN. High in the fork of a pine, where you have walked past it a dozen times, a bundle hangs wrapped in bark: a hunter\'s cache, out of the reach of wolves. Smoked venison. Toke\'s, very likely. You take one piece and leave the rest, which is nearly honest.' }] },

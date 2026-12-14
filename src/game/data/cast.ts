@@ -247,7 +247,7 @@ export const chars: Record<string, CharDef> = {
         do: [{ quest: 'north', stage: 1 }, { score: 2, id: 'north.start' }],
       },
       { if: [{ flag: 'boy.home' }, { not: THAW }], brief: true, say: `Marta has not taken up her mending again. "We'll take him up to the barrow in the morning, all of us," she says. "Tova says he's to keep the blanket. I said he could."` },
-      { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending as you come in, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
+      { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 1 }], say: `"I sent you to the tarn to ask Fenn why." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 2 }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. Meanwhile there's work."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', min: 3, max: 6 }], say: `"North, then." Marta does not look up from her mending. "Nobody has ever come back down that road. Be the first, Thane. Until you're ready, there's work here."`
@@ -257,7 +257,7 @@ export const chars: Record<string, CharDef> = {
     topics: {
       ivar: [
         { if: [{ quest: 'message', is: 1 }], say: '', do: [{ cmd: 'talk elder' }] },
-        { if: [{ quest: 'message', is: 3 }], say: `"Laughed, did he. He would." Marta looks at the fire for some time. "If his knees ever mend, there's a chair by this hearth." She does not say whose.` },
+        { if: [{ quest: 'message', is: 3 }], say: `"He laughed, did he? He would." Marta looks at the fire for some time. "If his knees ever mend, there's a chair by this hearth." She does not say whose.` },
         { if: [{ quest: 'message', is: 2 }], say: `"You have the glove. Take it to him. And remember what you're not to tell him."` },
         { say: `"A hunter. He went north forty years ago, and a bear had him, or so the trappers said." Her face gives nothing away.` },
       ],
@@ -707,6 +707,8 @@ export const chars: Record<string, CharDef> = {
     look: 'A lean man in a green hood, nursing a hand bound up in rags. He is watching the door, not you.',
     lookWhen: [
       { if: [{ any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] }], look: 'A lean man in a green hood, with his back to the wall and his eyes on the door.' },
+      { if: [COLD, { flag: 'toke.mended' }], look: 'A lean man in a green hood. The bite on his hand has closed to a pink seam, and he keeps opening and shutting the hand. He is watching the door, not you.' },
+      { if: [COLD, { quest: 'wolves', is: 2 }], look: 'A lean man in a green hood, nursing a hand bound up in rags, with no bow. He is watching the door, not you.' },
       { if: [{ quest: 'wolves', is: 2 }, { flag: 'toke.mended' }], look: 'A lean man in a green hood. The bite on his hand has closed to a pink seam, and his bow is yours now. He is watching the trees, not you.' },
       { if: [{ quest: 'wolves', is: 2 }], look: 'A lean man in a green hood with a bandage on one hand. His bow is yours now. He is watching the trees, not you.' },
       { if: [{ flag: 'toke.mended' }], look: 'A lean man in a green hood with a bow on his back. The bite on his hand has closed to a pink seam. He is watching the trees, not you.' },
@@ -758,7 +760,7 @@ export const chars: Record<string, CharDef> = {
       cup: `"I've never been to a feast I didn't leave early."`,
       potion: [
         { if: [{ flag: 'toke.mended' }], say: `"That flask you gave me." He opens and shuts the hand. "I'd not have asked for it. You knew that, I suppose."` },
-        { say: `"Halla's red stuff? It's six silver a flask." He looks at the rag on his hand. "I'll not buy one, and I'll not be bought one. Don't ask me which is the stupider."` },
+        { say: `"Halla's red stuff? It's six silver a flask." He looks at the rag on his hand. "I've not got six silver, and I'll not ask anybody for it."` },
       ],
       wight: [
         { if: [{ flag: 'winter.broken' }], say: `"Sat down. All along the north road, at the side of it, facing the way they were going. I walked past forty of them and not one got up." Toke watches the trees for a while. "I'm glad I never loosed at one. I'd have wondered about it, after."` },
@@ -820,7 +822,7 @@ export const chars: Record<string, CharDef> = {
           say: `"Six. Lay them out." She goes over each pelt as if it owed her money, and throws none of them back. Then she sits down by the fire with an awl and a hank of sinew and does not speak again until the light has gone. What she hands you at the end of it is a pack of grey wolf-hide, fur turned in, with a frame of willow sewn into the back and a strap across the chest. "There. Six wolves carried their own winters on their backs all their lives," she says. "They can carry yours."`,
           do: [{ lose: 'pelt', n: 6 }, { give: 'trappack' }, { score: 3, id: 'brekka.pack' }, { sound: 'quest' }],
         },
-        { say: `"That bag." She looks at it as she looked at you the first time, as at a pelt, and finds it wanting. "You carry like somebody who means to come back for things. Out here nobody comes back for things. Bring me six wolf pelts, sound ones, and I'll make you something worth carrying." She is already measuring your shoulders with her eye.` },
+        { say: `"That bag." She looks it over the way she looked you over, and finds it wanting. "You carry like somebody who means to come back for things. Out here nobody comes back for things. Bring me six wolf pelts, sound ones, and I'll make you something worth carrying." She is already measuring your shoulders with her eye.` },
       ],
       potion: `"It's seven silver, and my own brewing: frostcap, red moss, and a thing I'll not name. It'll close a wound."`,
       name: `"It's Brekka. My mother had hopes for me. They didn't include this."`,
@@ -858,7 +860,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ not: { flag: 'ivar.met' } }], say: `"Sit down, if you can find something to sit on." He does not get up. "I'm Ivar. They call me One-Glove; the other one is inside a bear, and I hope it disagreed with him. I hunted this country for forty years. Now I mostly sit here and watch it."`, do: [{ set: 'ivar.met' }, { run: 'home', arg: 'ivar' }] },
       {
         if: [{ quest: 'message', is: 2 }, { has: 'glove' }],
-        say: `You hold out the glove. Ivar looks at it for a long time, and then at his bare hand, and then he laughs until he has to sit down. "Forty years! And the left one, too. She kept count." He pulls it on. It fits. "Here. I'm past using this, and you're plainly not." He puts his boar-spear into your hands, and closes your fingers round it.`,
+        say: `You hold out the glove. Ivar looks at it for a long time, and then at his bare hand, and then he laughs until he has to wipe his eyes with the back of it. "Forty years! And the left one, too. She kept count." He pulls it on. It fits. "Here. I'm past using this, and you're plainly not." He puts his boar-spear into your hands, and closes your fingers round it.`,
         do: [{ lose: 'glove' }, { give: 'spear' }, { quest: 'message', stage: 3 }, { score: 8, id: 'message.done' }, { set: 'goal.ivar', to: false }],
       },
       { say: `"Back again? Then you're harder to kill than you look, and I meant that kindly."` },
@@ -1001,7 +1003,7 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [{ quest: 'stores', is: 1 }, { has: 'grain' }],
-        say: `You swing the sack down off your shoulder. Gorm looks at the G burned into it, then at you, then at the sack again, and for a moment you think he is going to cry. He counts twenty-five silver into your hand instead, very carefully, and then adds a cheese.`,
+        say: `You swing the sack down off your shoulder. Gorm looks at the G burned into it, then at you, then at the sack again, and for a moment you think he is going to cry. He counts twenty-five silver into your hand instead, very carefully. "That's every coin in the house," he says. Then he adds a cheese, as if that might make it more.`,
         do: [{ lose: 'grain' }, { gold: 25 }, { give: 'cheese' }, { quest: 'stores', stage: 2 }, { score: 10, id: 'stores.done' }],
       },
       { if: [{ quest: 'stores', is: 1 }], say: `"They're south-west, below the pinewood. Mind yourself; one of them has a bow."` },

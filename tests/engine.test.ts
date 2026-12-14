@@ -2713,12 +2713,22 @@ describe('giving things to people who could use them', () => {
     beside(sim, 'toke');
     sim.give('potion', 2);
     const archery = sim.p.skills.archery.lv;
-    expect(type(sim, 'give the draught to toke')[0]).toContain('Draw with your back');
+    expect(type(sim, 'give the draught to toke')[0]).toContain('draw with your back');
     expect(sim.p.skills.archery.lv).toBeGreaterThan(archery + 2);
     expect(sim.p.inv.potion).toBe(1);
     // Once is enough: after that a draught offered is just a draught kept.
-    expect(type(sim, 'give potion to toke')[0]).not.toContain('Draw with your back');
+    expect(type(sim, 'give potion to toke')[0]).not.toContain('draw with your back');
     expect(sim.p.inv.potion).toBe(1);
+  });
+
+  it('mends the hunter at the inn too, while the fires are out: he will not ask, but he will take it', () => {
+    const sim = game('inn', 160, 140);
+    beside(sim, 'toke');
+    sim.give('potion');
+    expect(type(sim, 'ask toke about draught')[0]).toContain("I'll not ask anybody for it");
+    expect(type(sim, 'give potion to toke')[0]).toContain('draw with your back');
+    expect(type(sim, 'look at toke')[0]).toContain('watching the door');
+    expect(type(sim, 'ask toke about draught')[0]).toContain("I'd not have asked for it");
   });
 
   it('gets mittens for a pelt, silver for a rug, and a surprise from a ewe', () => {

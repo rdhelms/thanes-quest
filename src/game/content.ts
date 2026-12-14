@@ -358,6 +358,11 @@ const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Ef
 
 const rules: Rule[] = [
   { cleared: true, do: [{ run: 'bountyCheck' }] },
+  // Toke will not ask for a draught, but he will take one, wherever he is.
+  {
+    on: ['give potion toke', 'give toke potion', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
+    do: [{ lose: 'potion' }, { set: 'toke.mended' }, { run: 'practise', arg: 'archery=90' }, { sound: 'take' }, { say: 'Toke looks at the flask, and at you, and then pulls the stopper with his teeth and drinks it off. He unwinds the rag. The bite has closed to a pink seam. He opens and shuts the hand, slowly. "Well," he says. "Stand there. No, there. Feet apart. Now draw with your back, not your arm." It is the longest speech you have had from him, and it lasts most of an hour.' }, { note: 'You shoot a good deal better than you did.' }],
+  },
   { on: ['price', 'price *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. The steel is sixty. Tempering starts at forty and climbs, because iron does not get easier to improve," says Odd.' }] },
   { on: ['price', 'price *'], if: [{ near: 'odd' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. The steel is sixty, to someone who has earned it," says Odd.' }] },
   { on: ['price', 'price *'], if: [{ near: 'halla' }], do: [{ say: '"Ale is a silver. So is stew. A red draught is six, a torch is three, and the bed is four a night," says Halla. "Same as yesterday."' }] },
@@ -394,6 +399,7 @@ const rules: Rule[] = [
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }]),
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }, { has: 'herb', n: 3 }], do: [{ lose: 'herb', n: 3 }, { give: 'tonic' }, { sound: 'take' }, { score: 3, id: 'tonic' }, { say: 'Runa takes the three frostcaps, bruises them in a little mortar with something black from a jar, and pours it into a bottle the size of your thumb. "Drink it when you\'re sitting down."' }] },
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two."' }] },
+  { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
   { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
