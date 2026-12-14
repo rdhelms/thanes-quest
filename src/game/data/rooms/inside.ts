@@ -119,7 +119,7 @@ export const hall: RoomDef = {
       id: 'hearth', nouns: ['hearth'], x: 160, y: 106, reach: 44, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
       look: 'A hearth you could roast an ox in. There is no fire on it, and the ash is nine days cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
       lookWhen: [
-        { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that. Nobody in Hollowmere is going to let you forget it, in the kindest way.' },
+        { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that fire.' },
         { if: [{ flag: 'hall.laid' }], look: 'A fire is laid on the hearth, as it should be laid: kindling, and a dry log across it. It wants a spark; and it wants the spark to be let live.' },
       ],
     },
@@ -152,9 +152,9 @@ export const hall: RoomDef = {
       id: 'cup', nouns: ['cup'], x: 78, y: 142, reach: 70, try: ['drink from the cup'], tryWhen: [{ if: [{ not: { any: [{ flag: 'hall.thaw' }, { flag: 'home.cup' }] } }], try: [] }],
       look: 'A plain horn cup at the end of the long table nearest the door, with its ale frozen solid in it. Nobody sits on the bench in front of it.',
       lookWhen: [
-        { if: [{ flag: 'home.cup' }], look: 'A plain horn cup at the end of the table, by the door, filled. It is yours. It seems to have been yours for some time before you got here.' },
-        { if: [{ flag: 'hall.thaw' }], look: 'The cup that nobody drinks. Halla filled it this morning, as she does every feast-day, with the best she has.' },
-        { if: [LIT], look: 'A plain horn cup at the end of the long table nearest the door, filled to the brim and not touched. Nobody sits on the bench in front of it. Ask anybody in Hollowmere who it is for, and you will get a different answer from each, and a look.' },
+        { if: [{ flag: 'home.cup' }], look: 'A plain horn cup at the end of the table, by the door, filled. Nobody moves it out of your way now.' },
+        { if: [{ flag: 'hall.thaw' }], look: 'The cup that nobody drinks, filled to the brim.' },
+        { if: [LIT], look: 'A plain horn cup at the end of the long table nearest the door, filled to the brim and not touched. Nobody sits on the bench in front of it.' },
       ],
     },
     {
@@ -274,14 +274,14 @@ export const hall: RoomDef = {
       on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'coal.given' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
         { set: 'home.sat' }, { goto: 'hall', x: 64, y: 158, dir: 'up' }, { set: 'hero.pose', to: 'sit' }, { give: 'ember' }, { gold: 80 }, { sound: 'quest' },
-        { say: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door, where somebody coming in out of the cold would sit down first. In front of you is the cup. Halla filled it this morning, as she does every feast-day, with the best she has.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup from habit, to move it.\n\n"Leave it," says Marta.\n\nShe has looked up now. She gets to her feet and comes the whole length of the hall, with the whole of Hollowmere watching her do it, and puts down two things by the cup. One is a purse, lumpy with all the different things that every household in the valley has put into it. The other is a little box of horn, warm to the touch.\n\n"It came back without you," says Marta Coldhand. "Don\'t do that again."\n\nShe goes back to her place.' },
+        { say: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door, where somebody coming in out of the cold would sit down first. In front of you is the cup, filled to the brim.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, to move it.\n\n"Leave it," says Marta.\n\nShe has looked up now. She gets to her feet and comes the whole length of the hall, with the whole of Hollowmere watching her do it, and puts down two things by the cup. One is a purse, lumpy, as if a good many people had each put something different into it. The other is a little box of horn, warm to the touch.\n\n"It came back without you," says Marta Coldhand. "Don\'t do that again."\n\nShe goes back to her place.' },
       ],
     },
     {
       on: SIT, if: [{ flag: 'hall.thaw' }, { flag: 'sol.said' }, { not: { flag: 'home.sat' } }, { near: 'seat', d: 30 }],
       do: [
         { set: 'home.sat' }, { goto: 'hall', x: 64, y: 158, dir: 'up' }, { set: 'hero.pose', to: 'sit' }, { set: 'home.done' }, { set: 'marta.thaw' }, { gold: 80 }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 }, { sound: 'quest' },
-        { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy with all the different things that every household in the valley has put into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand, and she does not ask about the boy a second time. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.', end: true },
+        { win: 'You are very tired, and you sit down at the first place you come to: the end of the bench nearest the door. In front of you is the cup.\n\nHalla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.\n\nMarta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy, as if a good many people had each put something different into it.\n\n"What was it?" she says. "Up there."\n\nYou tell her: the footprints, the hollow, the hands flat on the snow, the brass ring. You tell her what you said, and what went off into the white with its hands over its face. Marta hears all of it standing up.\n\n"A ring like that one," she says at last. She looks at your hand. "Then I know a little more than I did about a broom." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."\n\nShe goes back to her place.', end: true },
       ],
     },
     { on: SIT, if: [{ flag: 'home.sat' }, { flag: 'hall.thaw' }], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You are sitting. The cup is in front of you.' }] },
@@ -304,7 +304,7 @@ export const hall: RoomDef = {
     { zone: 'leaving', if: [{ flag: 'hall.thaw' }, { flag: 'home.done' }], do: [{ set: 'hall.thaw', to: false }] },
     {
       on: 'orun',
-      do: [{ say: 'ORUN. The table gives up its wear. Under the cup the board is worn into a shallow ring; and round it, fainter and fainter, one laid over another, are the rings of other cups on other tables, older than this one, older than the hall. Always in the same place: at the end nearest the door, where somebody coming in out of the cold would sit down first.' }],
+      do: [{ say: 'ORUN. The table gives up its wear. Under the cup the board is worn into a shallow ring; and round it, fainter and fainter, one laid over another, are the rings of other cups on other tables, older than this one. Always in the same place: at the end nearest the door, where somebody coming in out of the cold would sit down first.' }],
     },
     {
       on: ['give bearskin elder', 'give elder bearskin', 'give bearskin', 'use bearskin', 'drop bearskin'], if: [LIT, { has: 'bearskin' }, { not: { flag: 'hall.rug' } }],

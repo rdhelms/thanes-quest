@@ -109,7 +109,6 @@ export const northgate: RoomDef = {
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], if: [BROKEN], do: [{ say: 'You stand in the doorway a moment. They are sitting in a row along the wall, and one of them has let his head go back against the stone. You do not go in.' }] },
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], do: [{ say: 'The doorways are dark, and what is in the dark belongs there. You stay on the road.' }] },
     { on: ['climb scarp', 'climb gap', 'climb'], do: [{ say: 'The rock is sheer and glazed with ice. There is no way up it. There is the gate.' }] },
-
   ],
 };
 
@@ -143,7 +142,6 @@ export const oldroad: RoomDef = {
     {
       id: 'prints', nouns: ['tracks'], x: 160, y: 130, reach: 60, hidden: true,
       look: 'Footprints, under the snow of the road, many winters down. A woman\'s, long in the stride. And beside them, wandering from one side of the road to the other, as a child goes who has been walking a long time: a child\'s. They come up the road from the gate behind you, and go on north.',
-
       lookWhen: [{ if: [BROKEN], look: 'The thaw has let the old snow down, layer after layer, and the footprints are going with it. In a day they will be water.' }],
     },
     { id: 'road', nouns: ['path', 'snow', 'ground'], x: 160, y: 150, reach: 400, look: 'A road, flagged, by the feel of it underfoot, and as wide as a cart. It runs north as straight as a rule. Somebody meant people to go this way, once.' },
@@ -307,7 +305,6 @@ export const hanging: RoomDef = {
     { on: 'orun', if: [HELD], do: [{ say: 'ORUN. There is nothing hidden here. The prints are on the top of the snow, plain as writing: where the small ones stop, and the large ones sink.' }] },
     { on: ['listen', 'listen *'], if: [HELD, { flag: 'still.path2' }], do: [{ say: 'A small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next. It is a voice. It is saying one word.' }] },
     { on: ['take raven', 'pet raven', 'push raven', 'attack raven', 'talk raven'], if: [HELD], do: [{ say: 'It hangs a little higher than you can reach. Its eye does not follow you. It is looking at something a long way off, that you cannot see.' }] },
-
     { on: ['push snow', 'attack snow', 'take snow', 'pet snow'], if: [HELD], do: [{ say: 'It is like pushing at a wall of nails.' }] },
     ...noFire(['hanging'])!,
   ],
@@ -397,7 +394,6 @@ export const hollow: RoomDef = {
       do: [
         { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
         { say: 'You say the sun\'s name.\n\nShe cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
-
       ],
     },
     { on: 'sol', do: [{ say: 'SOL. Nobody is here to hear it. The sun is coming up anyway.' }] },
@@ -449,17 +445,14 @@ export const hollow: RoomDef = {
     },
     { on: ['use ember', 'blow ember', 'open ember', 'light ember', 'warm ember', 'pet ember'], if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }, { has: 'ember' }, { near: 'boy', d: 60 }], do: [{ say: 'You open the box. The coal is awake. It takes one, and what one can carry.\n\nYou look at the boy.' }] },
     { on: TAKE, if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }], do: [{ say: 'You get your hands under him. He weighs nothing. But it is a very long way home on foot, and snowing. You would need another way home than walking.' }] },
-
     // Other things people try.
     { on: her(['attack kneeler', 'push kneeler', 'pull kneeler']), if: [HELD], do: [{ say: 'No.' }] },
     { on: her(['pet kneeler', 'kiss kneeler', 'warm kneeler']), if: [HELD], do: [{ say: 'You put your hand on her shoulder, through the frost. There is no warmth coming off her at all, and none going in. You have felt that once before, in a hall, with a child under every fur in Hollowmere.' }] },
     { on: ['take ring', 'pet ring'], if: [HELD], do: [{ say: 'It is hers. It is like yours: brass, old, and worn smooth.' }] },
-
     { on: her(['give ring', 'give ring kneeler', 'use ring']), if: [HELD], do: [{ say: 'She has one already, on her hand, just like it. She does not look at yours.' }] },
     { on: ['listen', 'listen *'], if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ say: 'ISKA, ISKA, ISKA: a small dry sound, like ice settling in a cold night, with no space at all between one and the next.' }] },
     { on: ['listen', 'listen *'], if: [HELD], do: [{ say: 'Nothing. Not a sound anywhere, and you are the only thing holding it up.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
-
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
     // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
     { enter: true, if: [BROKEN], do: [{ set: 'hollow.left' }, { hide: 'drift' }, { show: 'fall' }] },

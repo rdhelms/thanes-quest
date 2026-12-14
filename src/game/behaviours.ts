@@ -228,7 +228,6 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say(
       f['sol.said'] && !f['thaw.home']
         ? 'You breathe on the coal. It flares; the snow, the wind and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. There is frost on the inside of the shutters, as there was when you left.'
-
         : 'You breathe on the coal. It flares; the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with smoke and broth in your nose. The coal has gone grey. It will want a while by its own fire before it does that again.',
     );
     sim.enterRoom('hall', 160, 124, 'down');

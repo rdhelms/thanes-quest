@@ -284,7 +284,7 @@ describe('a Thane', () => {
     expect(bot.say('look')).toContain('smoke standing straight up from every roof');
     // Odd is at his forge, and has something to say that is not about iron.
     bot.meet('odd');
-    expect(bot.say('talk to the smith')).toContain('For the sword');
+    expect(bot.say('talk to the smith')).toContain('for the sword');
     if (!has('sword')) {
       expect(bot.say('buy sword')).toContain('iron sword');
       bot.say('equip sword');
@@ -526,13 +526,13 @@ describe('a Thane', () => {
     expect(bot.log.join(' ')).toContain('You look at your own hand');
     expect(sim.state.flags[questKey('north')]).toBe(6);
     bot.waitFor('word:orun');
-    expect(bot.say('orun')).toContain('three hundred winters');
+    expect(bot.say('orun')).toContain('halfway out of him, not finished');
     // Two things that could be done, and are thought about, and are not done.
     bot.waitFor('word:sol');
     expect(bot.say('sol')).toContain('You have not said it');
     expect(sim.p.cd['word:sol'] ?? 0).toBe(0);
     expect(bot.say('take the boy')).toContain('You take your hands back');
-    expect(bot.say('give the coal to the woman')).toContain('She does not see it');
+    expect(bot.say('give the coal to the woman')).toContain('She does not look at it');
     // Her word, said with her; and the way home, given away.
     bot.waitFor('word:iska');
     bot.meet('kneeler');
@@ -585,7 +585,7 @@ describe('a Thane', () => {
     // The barrow, where a place was kept swept.
     bot.travel('barrow');
     bot.waitFor('word:orun');
-    expect(bot.say('look')).toContain('The whole village has been up here');
+    expect(bot.say('look')).toContain('trodden into slush by a great many feet');
     expect(bot.say('orun')).toContain('not empty any more');
     // Back north, after: the gate, the tree, and what the thaw has uncovered.
     bot.travel('northgate');

@@ -104,7 +104,7 @@ export const hangtree: RoomDef = {
       lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it. It is only a tree again.' }],
     },
     {
-      id: 'laid', nouns: ['wight', 'bones'], x: 204, y: 144, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. You did not know any of their names. All of them had been hanging with their faces to the north.',
+      id: 'laid', nouns: ['wight', 'bones'], x: 204, y: 144, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. All of them had been hanging with their faces to the north.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' }],
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
@@ -119,7 +119,7 @@ export const hangtree: RoomDef = {
     { enter: true, if: [{ flag: 'tree.cut' }], do: [{ show: 'laid' }] },
     { on: ['look bones', 'look wight'], if: [{ not: { flag: 'tree.cut' } }], do: [{ say: 'You do not look closely; only closely enough to see that every one of them hangs facing the same way.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ flag: 'tree.cut' }], do: [{ say: 'There is nothing left up there but rope.' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ near: 'oak', d: 60 }], do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if the wind had turned them; though nothing up there has moved in a long time.' }] },
+    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ near: 'oak', d: 60 }], do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if a wind had turned them; though there is no wind.' }] },
     { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], do: [{ say: 'You are not close enough.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
@@ -133,7 +133,7 @@ export const dolmen: RoomDef = {
   mark: 'stone',
   music: 'wild',
   name: "The Giant's Table",
-  look: "Two stones the height of a house, and a third laid across them like a lintel, stand alone on a bare rise. Whoever raised them was either very many or very large. The snow under the capstone has never been snowed on.",
+  look: "Two stones the height of a house, and a third laid across them like a lintel, stand alone on a bare rise. Whoever raised them was either very many or very large. There is no snow under the capstone at all.",
   lookWhen: [{ if: [{ night: true }], look: "Two stones the height of a house and a third laid across them, black against the stars. Under the capstone, where by day there was only bare rock, a rune has lit: dull red, like a coal seen through a hand." }],
   scene: {
     kind: 'outdoor', horizon: 70, walkTop: 100,
@@ -175,7 +175,7 @@ export const dolmen: RoomDef = {
       on: ['read rune', 'pet rune', 'read inscription', 'pet inscription'],
       do: [
         { teach: 'word:sol' }, { run: 'study', arg: 40 }, { sound: 'word' }, { score: 10, id: 'word.sol' },
-        { say: 'You lie on your back on the frozen ground and put your palm flat against it, and it is warm. In all that country it is the only warm stone there is.\n\nThe word is SOL, and it tastes like summer, which you do not remember ever having had.' },
+        { say: 'You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north.\n\nThe word is SOL, and it tastes like summer, which you do not remember ever having had.' },
         { quest: 'north', stage: 3 }, { set: 'goal.gate', to: 'northgate' }, { note: 'The gate in the north is marked on your map.' },
         { note: 'Tip: type SOL to speak the word.' },
       ],

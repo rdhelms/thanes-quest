@@ -447,9 +447,9 @@ describe("the cup at the end of the Elder's table", () => {
   it('is a thing on the table, and what it means changes as the story is told', () => {
     const looks = STORY.map((f) => type(hall(...f), 'look at the cup')[0]);
     expect(looks[0]).toContain('its ale frozen solid in it');
-    expect(looks[1]).toContain('a different answer from each, and a look');
+    expect(looks[1]).toContain('filled to the brim and not touched');
     expect(looks[2]).toContain('The cup that nobody drinks');
-    expect(looks[3]).toContain('It is yours');
+    expect(looks[3]).toContain('Nobody moves it out of your way now');
     expect(new Set(looks).size).toBe(4);
     // Nobody drinks from it, or sits in front of it, and what Marta says about that is the last thing to change.
     expect(type(hall(), 'drink from the cup')[0]).toContain("It's not for anybody");
@@ -1761,7 +1761,7 @@ describe('where the wind stops', () => {
     walk(sim, 0, -1, 60);
     expect(sim.state.room).toBe('northgate');
     // The other words are no news to them.
-    expect(type(sim, 'iska')[0]).toContain('Stillness is no news to these');
+    expect(type(sim, 'iska')[0]).toContain('When the word lets go of them they are exactly as they were');
     expect(type(sim, 'veth')[0]).toContain('walk back to their places in the row');
     expect(sim.rs.actors.filter((a) => a.ref === 'gateguard').length).toBe(4);
     const score = sim.state.score;
@@ -1799,7 +1799,7 @@ describe('where the wind stops', () => {
     // Nothing burns here, and the other words change nothing.
     sim.give('flint');
     expect(type(sim, 'light a fire')[0]).toContain('little red seeds');
-    expect(type(sim, 'iska')[0]).toContain('it is being said already');
+    expect(type(sim, 'iska')[0]).toContain('like pouring a cup of water into a lake');
     expect(type(sim, 'sol')[0]).toContain('nothing has moved');
     const before = sim.sceneKey();
     expect(type(sim, 'veth')[0]).toContain('pushes a path open');
@@ -1826,7 +1826,7 @@ describe('where the wind stops', () => {
     sim.state.flags['hollow.left'] = true;
     sim.give('flint');
     sim.enterRoom('windend', 160, 150);
-    expect(notes(sim)).toContain('a thin, astonishing rain');
+    expect(notes(sim)).toContain('out of the wind into a thin rain');
     expect(type(sim, 'look')[0]).toContain('big and wet and slow');
     expect(type(sim, 'light a fire')[0]).not.toContain('little red seeds');
     expect(type(sim, 'light')[0]).toContain('it would take, too');
@@ -3084,7 +3084,7 @@ describe('what to do next, as the story goes', () => {
     next("under the Giant's Table", { 'quest:north': 2 });
     next('The gate is north', { 'quest:north': 3 });
     next('The road north is open', { 'quest:north': 4 });
-    next('They go north, the way nobody goes. So do you.', { 'quest:north': 5 });
+    next('They go north. So do you.', { 'quest:north': 5 });
     next('She kneels in a hollow in the snow', { 'quest:north': 6 });
     next('Hollowmere is a very long way south', { 'quest:north': 7, 'winter.broken': true, 'sol.said': true });
     next('The winter has broken. The Elder always has work', { 'quest:north': 8, 'marta.thaw': true });
@@ -3745,10 +3745,10 @@ describe('found by playing on past the cold hearth', () => {
 
   it('lets the dead of the gate be named, looked at and spoken to, and answers for the woman in the hollow', () => {
     const sim = game('northgate', 160, 150);
-    expect(type(sim, 'look at the guard')[0]).toContain('frost to the bone, and still at his post');
-    expect(type(sim, 'look at the spearmen')[0]).toContain('nobody ever came to relieve');
+    expect(type(sim, 'look at the guard')[0]).toContain('frost to the bone, still at his post');
+    expect(type(sim, 'look at the spearmen')[0]).toContain('a man waiting to be relieved');
     expect(type(sim, 'talk to the guards')[0]).toContain('the way a door looks at you');
-    expect(type(sim, 'look at the towers')[0]).toContain('forgot to send word');
+    expect(type(sim, 'look at the towers')[0]).toContain('Whoever built them built to last');
     // "The woman" is the baker in the square; in the hollow it can only be one person.
     const home = game('village', 220, 156);
     expect(type(home, 'look at the woman')[0]).toContain('three shawls');
@@ -3773,7 +3773,7 @@ describe('found by playing on past the cold hearth', () => {
     expect(sigga.said).not.toContain('Kettle and Helm');
     // Odd counts the price of a sword back into the hand that lit his forge.
     const odd = first('odd', 'village');
-    expect(odd.said).toContain('Forge is lit');
+    expect(odd.said).toContain('My forge is lit');
     expect(odd.said).not.toContain('My forge is cold');
     expect(odd.sim.p.gold).toBe(25);
     expect(type(odd.sim, 'talk to odd').join(' ')).not.toContain('twenty-five silver into your hand');
@@ -3940,7 +3940,7 @@ describe('the thaw, where it can be seen', () => {
     // The sun's name said, and the coal kept: breathed on, it has the Thane home before the weather.
     const carried = thane('hollow');
     Object.assign(carried.state.flags, { 'winter.broken': true, 'sol.said': true, 'winter.tick': carried.state.tick });
-    expect(type(carried, 'breathe on the coal')[0]).toContain('it will be a day yet before any of this has heard');
+    expect(type(carried, 'breathe on the coal')[0]).toContain('frost on the inside of the shutters, as there was when you left');
     expect(carried.state.room).toBe('hall');
     expect(carried.state.flags['thaw.home']).toBeUndefined();
     carried.enterRoom('ford', 160, 150);
@@ -4182,11 +4182,11 @@ describe('the hollow', () => {
     expect(sim.rs.actors.map((a) => a.ref)).toEqual(['kneeler']);
     expect(type(sim, 'look at the boy')).toEqual([content.text.notHere]);
     // Nothing wakes or burns while that word is being said.
-    expect(type(sim, 'give the coal to the woman')[0]).toContain('She does not see it');
+    expect(type(sim, 'give the coal to the woman')[0]).toContain('She does not look at it');
     expect(type(sim, 'breathe on the coal')[0]).toContain('dull as an old eye');
     expect(sim.state.room).toBe('hollow');
     expect(type(sim, 'listen')[0]).toContain('ISKA, ISKA, ISKA');
-    expect(type(sim, 'orun')[0]).toContain('It has been halfway out of him for three hundred winters');
+    expect(type(sim, 'orun')[0]).toContain('halfway out of him, not finished');
     expect(type(sim, 'look at the boy')[0]).toContain('his breath');
     // The sun's name is thought about before it is said: the first time, the word is not spent, and nothing is ended.
     expect(type(sim, 'sol')[0]).toContain('You have not said it');
@@ -4197,7 +4197,7 @@ describe('the hollow', () => {
     expect(type(sim, 'take the boy')[0]).toContain('You take your hands back');
     expect(sim.state.room).toBe('hollow');
     expect(type(sim, 'attack the woman')).toEqual(['No.']);
-    expect(type(sim, 'take the ring')[0]).toContain('It is the same as yours');
+    expect(type(sim, 'take the ring')[0]).toContain('It is like yours');
   });
 
   it('can be ended with her own word, said with her, and the way home given away', () => {
@@ -4208,7 +4208,7 @@ describe('the hollow', () => {
     expect(joined).toContain('Her lips stop');
     expect([sim.p.x, sim.p.y]).toEqual([184, 130]);
     expect(type(sim, 'look')[0]).toContain('held up now by nothing but you');
-    expect(type(sim, 'talk to the woman')[0]).toContain('she has stopped');
+    expect(type(sim, 'talk to the woman')[0]).toContain('She is looking at you, and at the ring on your hand');
     // Nobody walks away from a sky they are holding up; and there is nobody left to say the sun's name to.
     walk(sim, 0, 1, 60);
     expect([sim.p.x, sim.p.y]).toEqual([184, 130]);
@@ -4236,7 +4236,7 @@ describe('the hollow', () => {
     // She is home before the Thane has left the hanging country, and Hollowmere has carried her up to the barrow.
     sim.enterRoom('barrow', 160, 140);
     expect(sim.state.flags['thaw.home']).toBe(true);
-    expect(type(sim, 'look')[0]).toContain('The whole village has been up here');
+    expect(type(sim, 'look')[0]).toContain('trodden into slush by a great many feet');
     expect(type(sim, 'look at the door')[0]).toContain('the marks of rollers in the slush');
     rested(sim);
     expect(type(sim, 'orun')[0]).toContain('The place that was kept swept is not empty any more');
@@ -4264,10 +4264,10 @@ describe('the hollow', () => {
     expect(sim.state.flags['quest:north']).toBe(7);
     expect(sim.p.inv.ember).toBe(1);
     expect(type(sim, 'look')[0]).toContain('He has finished his breath. A track goes off north into the white');
-    expect(deeds(sim)).toContain('ended a winter three hundred years long');
+    expect(deeds(sim)).toContain('ended the longest winter there ever was');
     // Her word is only a word now.
     expect(type(sim, 'iska')[0]).toContain('for as long as one word lasts');
-    // He can be left. Or lifted: but it is fourteen days to anywhere on foot, and only the coal is quicker.
+    // He can be left. Or lifted: but it is a very long way home on foot, and only the coal is quicker.
     const coal = sim.p.inv.ember;
     delete sim.p.inv.ember;
     [sim.p.x, sim.p.y] = [160, 148];
@@ -4276,7 +4276,7 @@ describe('the hollow', () => {
     sim.p.inv.ember = coal;
     const home = type(sim, 'take the boy').join(' ');
     expect(home).toContain('"He can have my blanket."');
-    expect(home).toContain('He shall have it, and I shall go on sweeping the rest');
+    expect(home).toContain('He can have it. I\'ll go on sweeping the rest of it.');
     expect(sim.state.room).toBe('hall');
     expect(sim.state.flags['boy.home']).toBe(true);
     expect(sim.p.inv.ember).toBe(1);
@@ -4356,7 +4356,7 @@ describe('the hollow', () => {
     sim.enterRoom('northgate', 160, 150);
     expect(type(sim, 'look')[0]).toContain('like men at the end of a long watch');
     sim.teach('word:sol');
-    expect(type(sim, 'sol')[0]).toContain('They have been told already');
+    expect(type(sim, 'sol')[0]).toContain('They sit with their heads against the stone');
     sim.state.flags['tree.cut'] = true;
     sim.enterRoom('hangtree', 160, 160);
     sim.rs.actors = [];

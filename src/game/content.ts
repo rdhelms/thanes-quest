@@ -446,7 +446,6 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'kills', min: 1 }], text: 'Felled {kills} foes, and walked away from each.' },
   { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
   { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended the longest winter there ever was." },
-
   { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
   { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
 ];
