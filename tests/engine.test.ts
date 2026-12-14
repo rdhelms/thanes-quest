@@ -3754,7 +3754,7 @@ describe('found by playing on past the cold hearth', () => {
     expect(type(home, 'look at the woman')[0]).toContain('three shawls');
     const hollow = game('hollow', 160, 140);
     expect(type(hollow, 'look at the woman')[0]).toContain('Frost has grown over her shoulders like a fur');
-    expect(type(hollow, 'talk to the woman')[0]).toContain('She does not hear you');
+    expect(type(hollow, 'talk to the woman')[0]).toContain('She does not answer, or turn her head');
     expect(type(hollow, 'push the woman')).toEqual(['No.']);
     expect(type(hollow, 'look at the ring')[0]).toContain('You look at your own hand');
     // In the square, the smith is still Odd.
