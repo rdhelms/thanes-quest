@@ -1031,7 +1031,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"Never had a feast at my place to set one at. If I did, I'd set one for my seed grain, and see if it came home."` },
       ],
     },
-    shrug: `"You'd want somebody cleverer than me for that," says Gorm. "Ask me about sheep."`,
+    shrug: `"You'd want somebody cleverer than me for that," says Gorm. "Now, sheep, I could tell you about."`,
     menu: [
       ask('gorm', 'The stolen grain', 'grain'),
       ask('gorm', 'The robbers', 'bandit'),

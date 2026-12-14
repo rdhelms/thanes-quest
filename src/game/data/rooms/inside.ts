@@ -318,6 +318,11 @@ export const hall: RoomDef = {
       do: [{ lose: 'bearskin' }, { set: 'hall.rug' }, { gold: 20 }, { heal: 10 }, { sound: 'take' }, { say: 'You unroll the white bearskin in front of the Elder\'s chair. Marta looks at it for a while. "My father had one of those," she says. "It went for boots, the winter I was nine." She puts her feet on it, experimentally, and her face does something it has not done in your hearing. "Twenty silver. Don\'t tell the smith what I paid; he\'ll want the same for nails."' }],
     },
     { on: ['sleep', 'sleep *'], if: [FEAST], do: [{ say: 'With all of Hollowmere round the bed? They would only watch.' }] },
+    // Home before the thaw, the Thane sleeps until it comes: it is half a day behind, and one night is enough.
+    {
+      on: ['sleep', 'sleep *'], if: [LIT, { flag: 'winter.broken' }, { not: { flag: 'thaw.home' } }],
+      do: [{ run: 'rest' }, { run: 'sleepTillThaw' }, { say: 'You sleep in the bed by the Elder\'s hearth, a long time, and wake to a sound you do not know at first. It is water, dripping off the eaves.' }, { run: 'thawComes' }],
+    },
     { on: ['sleep', 'sleep *'], if: [LIT], do: [{ run: 'rest' }, { run: 'pass', arg: 'dawn' }, { say: 'You sleep in the bed by the Elder\'s hearth, and wake warm. On the other side of the fire somebody small is already awake, and has been waiting for you to be.' }] },
     { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down in this hall and you would not get up. Even the frost in here is leaning away from where you are standing.' }] },
     { on: ['warm', 'warm *', 'sit hearth'], if: [LIT], do: [{ say: 'You stand in front of the fire and let it soak into you. It is a thing you could get used to.' }] },

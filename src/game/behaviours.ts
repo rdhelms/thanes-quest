@@ -76,6 +76,16 @@ export const behaviours: Record<string, Behaviour> = {
     sim.enterRoom(sim.state.room, sim.p.x, sim.p.y, sim.p.dir);
   },
 
+  /**
+   * A night's sleep by the Elder's hearth after the word has ended: it lasts until the thaw has come,
+   * however late the word ended, so that one night is always enough.
+   */
+  sleepTillThaw: (sim) => {
+    const f = sim.state.flags;
+    behaviours.pass(sim, 'dawn');
+    for (let i = 0; i < 3 && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2; i++) behaviours.pass(sim, 'dawn');
+  },
+
   /** The coal has carried somebody, and wants time by a fire. */
   emberReady: (sim) => {
     sim.state.flags['ember.ready'] = sim.state.tick + DAY_LENGTH / 2;
@@ -171,8 +181,11 @@ export const behaviours: Record<string, Behaviour> = {
       sim.note('The place is marked on your map.');
       return;
     }
-    if (!at || !found) sim.say(sim.text('rumour.kind.none'), who);
-    else sim.say(sim.text(`rumour.kind.${found.kind}`, wayTo(found.x - at[0], found.y - at[1])), who);
+    // Each of them says it in their own words, where they have any: "Brekka the trapper" says rumour.kind.camp.brekka.
+    const voice = who.split(' ')[0].toLowerCase();
+    const said = (key: string): string => (sim.content.text[`${key}.${voice}`] ? `${key}.${voice}` : key);
+    if (!at || !found) sim.say(sim.text(said('rumour.kind.none')), who);
+    else sim.say(sim.text(said(`rumour.kind.${found.kind}`), wayTo(found.x - at[0], found.y - at[1])), who);
   },
 
   /** On first meeting one of the frontier's folk: remember where they live, for the journal. */
