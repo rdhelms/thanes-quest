@@ -2149,7 +2149,7 @@ describe('vaults that differ', () => {
     const hoard = sim.room.things!.find((t) => t.id === 'hoard')!;
     sim.p.x = hoard.x - 20;
     sim.p.y = hoard.y;
-    expect(type(sim, 'take treasure').join(' ')).toContain('waiting to see what you would do');
+    expect(type(sim, 'take treasure').join(' ')).toContain('The lids are moving');
     expect(sim.rs.actors.filter((a) => a.kind === 'enemy').length).toBeGreaterThan(0);
 
     // The other kind: a stone that gives.
