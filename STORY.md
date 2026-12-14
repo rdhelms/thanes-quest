@@ -167,16 +167,17 @@ muffler, unravelled.
 Northward, under the Hanging Tree, reavers camp beneath a dead oak hung with ropes. The Thane cuts
 down the dead and lays them straight. Every one had been hanging with its face to the north.
 
-At the gate, two square towers stand in the gap in the last wall, and between them stand the guards
-of a kingdom nobody has a name for, frost to the bone, like men nobody came to relieve. They cannot
+At the gate, two square towers stand in the gap in the last wall, and between them stand dead men
+in old mail of a make the Thane has never seen, frost to the bone, like men waiting to be relieved. They cannot
 be beaten: one that is knocked down gets up again. The Thane says the sun's name, and they turn
 their faces from it and go back into the dark of their towers. (From a stranger the word only turns
 them: they turn back, and stand where they stood, and the nearest looks at the speaker's bare hand.
 They stand aside for the brass ring.)
 
 Beyond the gate, at the side of the old road, is the stone Fenn looked sixty years for. The Thane
-reads ORUN and says it at the road. Under the snow, many winters down, there are footprints: a
-woman's, long in the stride, and a child's beside them, going north.
+reads ORUN and says it at the road. The snow goes clear, with a fine grey line between each winter's
+snow and the next, more than can be counted, and under them all there are footprints: a woman's, long
+in the stride, and a child's beside them, going north.
 
 Further on the wind stops. Then the snow stops, and hangs in the air, a few flakes and then a whole
 sky of it, and a raven with its wings half open. A long way off are the towers and roofs of a town,
@@ -236,7 +237,8 @@ Then Marta tells it. The woman came by the coal onto the Elder's hearthstone in 
 with the boy in her arms, and Tova saw the ring before anybody. The whole village took them up to
 the barrow the next morning. The place was swept.
 
-Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Of the
+Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. From the
+lines of old snow over the footprints he reckons it at three hundred winters, give or take. Of the
 woman he says only that Marta managed nine days of it, and that he knows a little about not being
 able to leave a thing where it lies.
 

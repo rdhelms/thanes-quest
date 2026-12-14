@@ -100,7 +100,7 @@ export const northgate: RoomDef = {
     // What the gate makes a person want to try. Only somebody who posted them could stand them down.
     { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [BROKEN], do: [{ say: 'They are sitting down, with their spears across their knees. Nobody needs to tell them anything now.' }] },
     { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same. Whatever they are waiting to see, it is not a ring.' }] },
+    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same.' }] },
     { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], do: [{ say: 'You tell them they are relieved. They come on all the same.' }] },
     { on: 'sol', if: [BROKEN], do: [{ say: 'SOL. In the towers nobody stirs. They sit with their heads against the stone.' }] },
     { on: 'sol', do: [{ say: 'SOL. In the dark of the towers there is a sound like a row of men turning their faces to the wall.' }] },
@@ -422,7 +422,7 @@ export const hollow: RoomDef = {
         { lose: 'ember' }, { set: 'coal.given' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { hide: 'boy' }, { score: 25, id: 'winter.coal' }, { quest: 'north', stage: 7 }, { sound: 'win' },
         { say: 'You put the box into her hands.\n\nThe word ends.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.\n\nIn her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.\n\nAnd she gathers him up. Stiffly at first, and then not stiffly, she gets him into her arms, and holds him against her, and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it.\n\nThen there is a hollow in the snow in front of you, and the print of two knees, and you.' },
         { run: 'pass', arg: 'dawn' },
-        { say: 'You did not say the sun\'s name. It comes up anyway.\n\nYou have a brass ring, and nothing else, and it is a very long way back on foot. You start walking.' },
+        { say: 'You did not say the sun\'s name. It comes up anyway.\n\nThe box is gone. You have the ring on your finger, and it is a very long way back on foot. You start walking.' },
       ],
     },
     { on: GIVE, if: [HELD, { has: 'ember' }], do: [{ say: 'You hold the box out to her. She does not look at it. Her hands are on the snow, and her lips are moving, and the coal in the box is as dull as an old eye.' }] },

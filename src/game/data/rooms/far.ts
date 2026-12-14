@@ -100,7 +100,7 @@ export const hangtree: RoomDef = {
     { id: 'treearcher', kind: 'archer', x: 60, y: 140, level: 2 },
   ],
   things: [
-    { id: 'oak', nouns: ['tree', 'rope'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [{ flag: 'tree.cut' }], try: [] }], look: 'An oak, dead these hundred years and hard as iron. The ropes are newer. Some are very new. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way.',
+    { id: 'oak', nouns: ['tree', 'rope'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [{ flag: 'tree.cut' }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way.',
       lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it. It is only a tree again.' }],
     },
     {
@@ -156,7 +156,7 @@ export const dolmen: RoomDef = {
     { id: 'tablewarden2', kind: 'wight', x: 214, y: 144, level: 2, when: 'night', respawn: 4000 },
   ],
   things: [
-    { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall. It has lain up there, level as a board, since before anybody was counting winters.' },
+    { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.' },
     {
       id: 'rune', nouns: ['rune', 'inscription'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',

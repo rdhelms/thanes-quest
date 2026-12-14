@@ -21,6 +21,7 @@
 //   :tap <words>        tap the on-screen button or text with these words (touch layout)
 //   :view <W>x<H>       resize the window (e.g. turn a phone sideways: 844x390)
 //   :new                start a new game                             :load <file>   continue a saved game from a file
+//   :warp <room> [x y]  go straight to a room, as if walked in (to skip a long walk to a place being tested)
 //
 // If the page has been reloaded (the development server does that when a file changes), the title
 // menu is up: ":choose continue" takes the game up again from its last room.
@@ -262,8 +263,12 @@ const play = async (cmds) => {
     else if (op === 'load') {
       // A saved game from a file (the JSON a save slot holds), put where "Continue" will find it.
       const save = fs.readFileSync(a[0], 'utf8');
-      await post([{ eval: `localStorage.setItem('thanes-quest:save:auto', ${JSON.stringify(save)}), 1` }, { goto: URL0 }, { wait: 1200 }, { press: 'Enter' }, { wait: 600 }]);
+      // Restored in place: a reload would keep the game being left over it, as the page does when it is put away.
+      const [ok] = await post([{ eval: `(localStorage.setItem('thanes-quest:save:qa', ${JSON.stringify(save)}), game.shell.restore('qa'))` }, { wait: 600 }]);
+      if (!ok) console.log('could not restore ' + a[0]);
+      await settle();
     }
+    else if (op === 'warp') { await post([{ eval: `(game.shell.sim.enterRoom('${a[0]}', ${Number(a[1] ?? 160)}, ${Number(a[2] ?? 150)}, 'up'), game.shell.sim.drain(), game.shell.save('qa', true), game.shell.restore('qa'))` }, { wait: 400 }]); await settle(); }
     else if (op === 'new') { await post([{ goto: URL0 }, { wait: 1200 }, { press: 'ArrowUp' }, { press: 'Enter' }, { wait: 500 }]); await settle(); }
     else if (op === 'status') { /* printed below */ }
     else console.log('unknown ' + op);
