@@ -246,6 +246,7 @@ export const chars: Record<string, CharDef> = {
         say: `There is smoke from every roof, and frost on the inside of the shutters all the same. Marta is looking at it.\n\n"It's still the coldest winter anyone can remember," she says. "It's colder every day. I can count, Thane. One hearth doesn't mend that." She turns round. "Go down to the tarn and ask Fenn why. He'll tell you it's my fault. He'll be half right."`,
         do: [{ quest: 'north', stage: 1 }, { score: 2, id: 'north.start' }],
       },
+      { if: [{ flag: 'boy.home' }, { not: THAW }], brief: true, say: `Marta has not taken up her mending again. "We'll take him up to the barrow in the morning, all of us," she says. "Tova says he's to keep the blanket. I said he could."` },
       { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending as you come in, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 1 }], say: `"I sent you to the tarn to ask Fenn why." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 2 }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. Meanwhile there's work."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },

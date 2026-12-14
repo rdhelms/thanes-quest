@@ -265,7 +265,7 @@ export const hanging: RoomDef = {
   zones: [{ id: 'curtain', x0: 0, y0: 86, x1: 320, y1: 100 }],
   things: [
     {
-      id: 'raven', nouns: ['raven'], x: 160, y: 70, reach: 400, look: 'A raven, hanging in the air above the road with its wings half open, at the top of a beat. One eye is toward you. Not a feather on it stirs.',
+      id: 'raven', nouns: ['raven'], x: 160, y: 70, reach: 400, look: 'A raven, hanging in the air above the road with its wings half open, at the top of a beat. One eye is toward you. It does not move.',
       lookWhen: [{ if: [BROKEN], look: 'Gone. It dropped out of the air when the snow did, and caught itself, and went off north, complaining.' }],
     },
     {

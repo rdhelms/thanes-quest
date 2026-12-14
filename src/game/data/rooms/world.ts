@@ -191,7 +191,7 @@ export const village: RoomDef = {
       ],
     },
     {
-      id: 'snowman', nouns: ['snowman'], x: 252, y: 164, reach: 34, hidden: true, look: 'A figure built out of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is plainly the Elder.',
+      id: 'snowman', nouns: ['snowman'], x: 252, y: 164, reach: 34, hidden: true, look: 'A figure built out of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder.',
     },
     {
       id: 'inn', nouns: ['inn', 'sign'], x: 252, y: 116, reach: 70, look: 'An inn, by its sign, which shows a kettle or possibly a helmet. It is the one roof with smoke at it, and the snow is trodden to its door from every other door in the village.',
