@@ -206,7 +206,8 @@ Thane can lift him, breathe on the coal, and bring him home to the Elder's heart
 him her blanket and Marta gives him the swept place, and goes on sweeping the rest. The thaw is half
 a day behind anybody who comes home that way. At the feast for it, Halla moves the cup out of the
 Thane's way, as she always does. Marta hears about the ring, and knows a little more than she did
-about a broom.
+about a broom; or, if the boy came home, she has heard it already, and says only that they took him
+up to the barrow that morning, all of them.
 
 **Her word, said with her.** The Thane kneels beside her and says ISKA with her. For the space of
 one word two people are holding him, and her lips stop. Now the whole sky hangs on the Thane's one
