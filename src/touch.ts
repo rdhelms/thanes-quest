@@ -386,9 +386,12 @@ function setupPanel(shell: Shell): void {
       noted = note;
       const last = said[said.length - 1];
       if (shell.noteText && !(last?.note && last.text === shell.noteText)) {
-        said.push({ text: shell.noteText, raw: shell.noteText, open: false, note: true });
+        // While a message is still running over its boxes, the remark goes before it, not into the middle of it.
+        const entry = { text: shell.noteText, raw: shell.noteText, open: false, note: true };
+        if (last?.open) said.splice(said.length - 1, 0, entry);
+        else said.push(entry);
         if (said.length > KEEP) said.shift();
-        if (!m) build(m);
+        if (!m || last?.open) build(m);
       }
     }
     keep?.();

@@ -181,7 +181,7 @@ export const village: RoomDef = {
     },
     {
       id: 'bucket', nouns: ['bucket', 'rope'], x: 196, y: 154, reach: 36, look: 'The bucket is frozen to the rope, and the rope to the windlass.',
-      lookWhen: [{ if: [THAW], look: 'The rope runs, and the bucket comes up full. Nobody in Hollowmere has got tired of that yet.' }],
+      lookWhen: [{ if: [THAW], look: 'The rope runs, and the bucket comes up full.' }],
     },
     {
       id: 'hall', nouns: ['hall', 'roof'], x: 69, y: 120, reach: 70, look: "A long hall of old logs under a deep roof, with crossed beams at each gable. There is no smoke at its roof. A man is sitting on the step.",
@@ -191,7 +191,7 @@ export const village: RoomDef = {
       ],
     },
     {
-      id: 'snowman', nouns: ['snowman'], x: 252, y: 164, reach: 34, hidden: true, look: 'A figure built out of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder. Nobody has dared to tell her.',
+      id: 'snowman', nouns: ['snowman'], x: 252, y: 164, reach: 34, hidden: true, look: 'A figure built out of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder.',
     },
     {
       id: 'inn', nouns: ['inn', 'sign'], x: 252, y: 116, reach: 70, look: 'An inn, by its sign, which shows a kettle or possibly a helmet. It is the one roof with smoke at it, and the snow is trodden to its door from every other door in the village.',
@@ -654,8 +654,8 @@ export const barrow: RoomDef = {
   name: 'The Barrow',
   look: 'A great mound fills the north, too regular to be a hill: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has been trodden by one pair of boots, going up and coming back. The village lies south.',
   lookWhen: [
-    { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The whole village has been up here. The village lies south.' },
-    { if: LAID, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The whole village has been up here. The village lies south.' },
+    { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south.' },
+    { if: LAID, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south.' },
     { if: [THAW], look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has gone to slush, with one pair of boot-prints in it, going up and coming back. The village lies south.' },
   ],
   scene: {
@@ -672,7 +672,7 @@ export const barrow: RoomDef = {
   },
   things: [
     {
-      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it and the frost in the cut shining. It takes a whole village leaning together to move it, and a whole village only comes up here for one thing.',
+      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it and the frost in the cut shining. It would take a great many people leaning on it together to move it.',
       lookWhen: [{ if: CAME, look: 'The great stone has been moved, and set back, not long ago: the frost is broken all round its edge, and there are the marks of rollers in the slush.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     { id: 'mound', nouns: ['barrow'], x: 160, y: 120, reach: 400, look: 'A barrow: a hill somebody built, to put people in. Forty generations of Hollowmere are under it, the Elder says, and room kept for the rest.' },
@@ -691,9 +691,9 @@ export const barrow: RoomDef = {
       do: [{ set: 'barrow.looked' }, { sound: 'quest' }, { score: 5, id: 'barrow.looked' }, { say: 'You stand at the door and say ORUN.\n\nThe place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child\'s blanket you have seen before, on a pallet by the Elder\'s hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning.' }],
     },
     { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. Somebody has been up since, and swept round them.' }] },
-    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, forty generations of them, laid in rows with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean. A birch broom leans in the corner. It has been used this week.' }] },
-    { on: 'orun', if: [{ flag: 'sol.said' }], do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, forty generations of them, laid in rows with their feet to the door. And one place among them, swept clean, with nobody in it. A birch broom leans in the corner. It has been used this week.' }] },
-    { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, forty generations of them, laid in rows with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
+    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean. A birch broom leans in the corner. It has been used this week.' }] },
+    { on: 'orun', if: [{ flag: 'sol.said' }], do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it. A birch broom leans in the corner. It has been used this week.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
     { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it.' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands.' }] },
