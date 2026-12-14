@@ -1212,7 +1212,7 @@ describe('once the hearth is lit', () => {
     type(sim, 'temper sword');
     expect(sim.p.gold).toBe(90);
     expect(sim.state.flags['temper.weaponCost']).toBe(100);
-    expect(type(sim, 'temper sword')[0]).toContain('you are short');
+    expect(type(sim, 'temper sword')[0]).toContain("you're short of it");
     expect(type(sim, 'temper mail')[0]).toContain('wool');
     sim.give('mail');
     expect(combat.armourOf(sim)).toBe(25);
