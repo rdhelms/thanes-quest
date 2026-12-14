@@ -47,7 +47,7 @@ export const behaviours: Record<string, Behaviour> = {
       a.ai.stun = 40;
     }
     sim.state.flags.kills = Math.max(0, Number(sim.state.flags.kills ?? 1) - 1);
-    sim.note('He goes down. Then, without hurry, he gets up again. Nobody has come to relieve him.');
+    sim.note('He goes down. Then, without hurry, he gets up again, and goes back to his place in the row.');
   },
 
   /** The sun's name is said at the gate: the guards go back into their towers. */
@@ -227,7 +227,8 @@ export const behaviours: Record<string, Behaviour> = {
     // Said before the hall is entered, so that whatever is said there on arrival comes after it.
     sim.say(
       f['sol.said'] && !f['thaw.home']
-        ? 'You breathe on the coal. It flares; the snow, the wind and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. Nothing has changed here. Weather walks; it will be a day yet before any of this has heard.'
+        ? 'You breathe on the coal. It flares; the snow, the wind and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. There is frost on the inside of the shutters, as there was when you left.'
+
         : 'You breathe on the coal. It flares; the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with smoke and broth in your nose. The coal has gone grey. It will want a while by its own fire before it does that again.',
     );
     sim.enterRoom('hall', 160, 124, 'down');

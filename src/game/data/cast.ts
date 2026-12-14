@@ -1037,11 +1037,12 @@ export const chars: Record<string, CharDef> = {
     // "Woman" is one of the baker's words; out here it can only mean this one.
     nouns: ['kneeler', 'sigga'],
     spec: { skin: 'ice', hair: 'white', hairStyle: 'long', tunic: 'snow', legs: 'snow', boots: 'snow', dress: true, cloak: 'snow', eyes: 'ice', hunch: true, outline: 'ice', ragged: true },
-    look: 'The cold has kept her as she was the hour she knelt down, and she might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody\'s back to feel them breathing, and her lips are moving. On one of her hands is a brass ring.',
+    look: 'She might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody\'s back to feel them breathing, and her lips are moving. On one of her hands is a brass ring.',
     lookWhen: [{ if: [{ flag: 'hollow.joined' }], look: 'Her lips have stopped. She is looking at you, and at your hand, and at the ring on it.' }],
     talk: [
-      { if: [{ flag: 'hollow.joined' }], brief: true, say: 'She does not speak. Whatever she had to say, she has been saying it for three hundred winters, and she has stopped.' },
-      { brief: true, say: 'She does not hear you. Her lips are moving, and they have been moving for longer than Hollowmere has had a hall. She is saying ISKA, ISKA, ISKA, without a breath between, because the dead do not get tired, and do not have to wait.' },
+      { if: [{ flag: 'hollow.joined' }], brief: true, say: 'She does not speak. She is looking at you, and at the ring on your hand.' },
+      { brief: true, say: 'She does not answer, or turn her head. Her lips go on moving: ISKA, ISKA, ISKA, without a breath between.' },
+
     ],
     shrug: 'She does not hear you. She is saying the one word.',
   },
