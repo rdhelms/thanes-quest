@@ -509,3 +509,34 @@ Yes, right now I'd pay $5, and not ask for it back. The Tova story was worth it 
 me feel something, it was short, and it ended properly. What would make me regret it is if the next
 hour is mostly walking about and getting hurt by things I can't see. I'd pay for the story, not for
 the game bits: the controls on the phone have cost me maybe eight of my sixty minutes in fiddling.
+
+## 1:03–1:10 (22:10) Where's the tarn?
+
+Marta's topic menu after that was suddenly long: The girl, The hearth, The ring, The barrow, The cup,
+The old words, Work for a Thane, Farewell. When I tapped her again she said "If you'd sooner be paid
+than told, I've other work for a Thane" and the next OK gave me a second task straight away: reavers
+at "Ash Dell, three ridges north and two ridges west... See to it, and there's 25 silver for you."
+New task: The Elder's Work. I didn't ask for that. I don't want to go and fight reavers. It's in my
+journal now anyway.
+
+The village by day: smoke from every roof, Odd's forge going. "Somebody has swept the snow from the
+well." Odd counts 25 silver into my hand: "That's for the sword, if you bought it. If you didn't, buy
+it." Ha, I like him. Bought the iron sword ("It's not pretty. It's not meant to be.") because I'm
+scared of the watchtower. It went into my hand by itself. Good.
+
+Then: where is the tarn? The map has no gold flag for it (it did for the reavers). Marta's line
+doesn't say which way. I walked north (the Common Brow, then the Barrow: a huge mound with a stone
+door and "one pair of boots, going up and coming back"; kept `shots/barrow.png`), east (Rowan Holm,
+"Gorm's lower field"), west (Drovers' Road, "boulders... rubbed smooth at the height of a sheep" —
+lovely), each one place out and back. None of them mention a tarn. About six minutes by the clock.
+
+I was ready to give up. What I did instead was type "where is the tarn" in the box, because typing
+"leave" had worked before. Answer: "The Frozen Tarn lies two ridges east." So typing saved me again.
+But a me who never typed would have been stuck, and nothing on the buttons would have told me.
+
+DOESN'T FIT (costly): "Go down to the tarn and ask Fenn why" — with no direction, no map flag (the
+side job got a flag, the main story didn't), and nobody on the buttons I could ask. Cost: ~6 minutes
+of wandering and nearly quitting.
+
+Also: "two ridges east" of where? Of here (the barrow)? Of the village? I'll guess the village and go
+east past Gorm's.
