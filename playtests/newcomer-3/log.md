@@ -1,0 +1,89 @@
+# newcomer-3 — play log
+
+Persona: a woman in her forties who rarely plays video games. Word puzzles and the odd farming game
+on her phone in the evening. A friend sent her the link. Phone upright (390x844), taps only, never
+types unless the game makes typing feel easy and worth it. Skims long text, gets lost easily,
+dislikes fights she can't see the point of, stops when it stops being pleasant. Would pay $5 for a
+game she enjoyed.
+
+Times below are the play tool's "as a person plays" clock (h:mm), with the wall clock in brackets.
+
+## 0:00 (19:29) Title screen
+
+Pretty little snowy picture at the top, a man in green by a wooden building. Under it a box: "A
+TYPING ADVENTURE IN THE NORTH", and one button, "Begin a new saga". Bottom half of the phone is a
+round pad and five buttons (Menu, Bag, Guard, OK, and a big red Hit).
+
+First thought: "typing adventure"... my friend didn't say I'd have to type. I nearly close it right
+there. But there's only one button and the picture is nice, so fine. "Saga" sounds long. The big red
+"Hit" button makes me think there's fighting.
+
+The picture only fills the top quarter of my screen; there's a big black empty middle. Feels like a
+computer game squeezed onto a phone.
+
+## 0:00–0:01 (19:31) The River Ford
+
+"Begin a new saga" gives a box: "There is smoke from one roof. From the top of the pass you can see
+the whole valley: snow, a tarn frozen white, eleven roofs, and one grey thread of smoke..." I read it
+because it's short. I don't know what a tarn is. The same words are printed twice, once in a box
+over the picture and once in the panel under it. Tap to go on.
+
+Then I'm at "The River Ford". It says "Pad walks. Tap a button below, or type." Good, I don't have
+to type. "Look around" tells me about a black river, a plank bridge north, a signpost. I tapped the
+signpost in the picture and it read it to me: "HOLLOWMERE, north. Below, in a different hand:
+'Everywhere else: at your own risk.'" That made me smile. Tapping things in the picture works, which
+is how I'd expect a phone game to work.
+
+DOESN'T FIT (small): the opening says "From the top of the pass you can see the whole valley ...
+eleven roofs" and then the first place is called "The River Ford" and the picture is a river, a
+bridge and one little hut-thing. I don't see eleven roofs or a frozen lake. I only noticed it; the
+text did say "you go down toward the smoke".
+
+Walking: I held the pad up. He walked onto the bridge and stopped in the middle of it. I held it
+again twice (about 7 seconds of holding) and he didn't move at all. I didn't know why. Then I tapped
+the snow on the far bank in the picture and he walked straight there, into the next place, "Alder
+Way". So tap-to-walk works and the pad got stuck. (Might be the test tool's pad press, not the game,
+but from where I sit it just felt broken for half a minute.) The score went 0 -> 1 for crossing.
+
+The text panel keeps piling up everything that happened, so the new thing ("Alder Way") is a tiny
+gold line at the bottom under old paragraphs. I'd look at the picture, not the panel.
+
+## 0:02–0:05 (19:38) Hollowmere
+
+Walked up Alder Way by tapping the top of the path. "Wolf tracks cross the path now and then. They
+do not follow it." I liked that, a little shiver. Then the village: really pretty picture, two log
+houses with snow on the roofs, a well, a woodpile, smoke from the right-hand chimney, a man sitting
+on the left step, a woman in shawls by a table. Kept as `shots/hollowmere-arrive.png`. This is the
+first moment I thought "oh, this is nice".
+
+"Look around" needed two taps this time; the first did nothing. Small, but on a phone you think you
+missed.
+
+Look around: "Eleven roofs round a square, and smoke from only one... Nothing here smells of
+anything." That last line made me sit up.
+
+Tapped the woman: Sigga. "I make it every morning," she says, before you have asked. "In case."
+Then she asks where I'm from and doesn't mind that I don't answer. I like her: she's chatty and
+odd and kind. She tells me to go into the Kettle and Helm, "the house with the smoke", and "don't
+stand between Halla and her fire."
+
+TOLD: the Kettle and Helm is the house with the smoke; everybody's in there; Halla has a fire.
+
+After she finishes, a list of topics pops up: The fires, The dough, The Elder, Odd's girl, Eldmark,
+Work, Farewell. Nice that I can just tap. I picked "The fires": "The fire had lain down. That's the
+only way I can say it: lain down, like a dog that's been told to. They all had." Good line, I could
+see it. Then "Odd's girl": a seven-year-old, Tova, took the lung-cold the night the fires went;
+Sigga baked her "a little loaf of her own, the first morning. It's on the board with the rest." That
+got me. A sick child and a loaf nobody is eating. I want to know if the little girl is all right.
+
+Tapped the man on the step: Odd the smith. "My forge is cold... You work it while it's in the metal,
+and then it's gone, and you've had what you're going to get. That's the trade." He's not talking
+about iron. Asked about "His girl": "She's seven... She was going to say something. She had her mouth
+open for it." That's the best line so far. I'd tell my friend about that one.
+
+DOESN'T FIT (tone, small): straight after he talks about his dying girl, his menu opens with "Buy the
+iron sword (25 silver)", "Buy the round shield", "Buy the mail shirt". It made him feel like a shop
+for a second. And he's just said his forge is cold and iron is no good cold, so where are these
+swords coming from? Probably made before. I only noticed it.
+
+Want/have to: I want to. So far I'm here because of the girl.
