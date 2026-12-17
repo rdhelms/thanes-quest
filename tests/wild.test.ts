@@ -58,6 +58,15 @@ describe('the wild remembers', () => {
     expect(Math.abs(after[0].x - sim.p.x)).toBeLessThan(60);
   });
 
+  it('lets a player whose fights are gentle walk out of one', () => {
+    const from = wolfCountry('e');
+    const sim = chased(from, 300);
+    sim.state.flags.gentle = 1;
+    walk(sim, 1, 0, 14);
+    expect(sim.state.room).toBe(roomOf(content, from)!.exits!.e!);
+    expect(foes(sim).some((a) => a.ref === 'wolf' && (a.ai.lag ?? 0) > 0)).toBe(false);
+  });
+
   it('cannot be shaken off by stepping back and forth over an edge', () => {
     const from = wolfCountry('e');
     const sim = chased(from, 300);
@@ -286,6 +295,11 @@ describe('quiet country', () => {
     expect(share(3)).toBeGreaterThan(0.4);
     expect(share(12)).toBeLessThan(share(3) - 0.15);
     expect(share(12)).toBeGreaterThan(0.1);
+  });
+
+  it("leaves the four screens round the Giant's Table empty by day", () => {
+    const [x, y] = f.grid.dolmen;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) expect(lived(wildId(x + dx, y + dy))).toBe(false);
   });
 
   it('grows tougher by steps: between the first wall and the second, three at most, and nothing of the toughest kind', () => {

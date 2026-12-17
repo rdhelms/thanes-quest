@@ -574,10 +574,10 @@ describe('playing without typing', () => {
     const at = (line: string): number => lines.indexOf(line);
     const words = Object.values(content.words).map((w) => w.verb);
     const spells = Object.keys(content.spells).map((id) => `cast ${id}`);
-    expect(lines[0]).toBe(`talk to ${content.chars[who.ref].nouns[0]}`);
-    expect(at('take cheese')).toBeGreaterThan(0);
-    expect(at('look')).toBeGreaterThan(at('take cheese'));
-    for (const w of [...words, ...spells, 'drink potion']) expect(at(w), w).toBeGreaterThan(at('look'));
+    // Looking about and the map never move from the front; what is here comes straight after them.
+    expect(lines.slice(0, 3)).toEqual(['look', 'map', `talk to ${content.chars[who.ref].nouns[0]}`]);
+    expect(at('take cheese')).toBeGreaterThan(2);
+    for (const w of [...words, ...spells, 'drink potion']) expect(at(w), w).toBeGreaterThan(at('take cheese'));
     for (const s of spells) expect(at(s), s).toBeGreaterThan(Math.max(...words.map(at)));
     // The words and spells hold the first numbers; what is here is numbered after them.
     expect(offers[at(words[0])].key).toBe('1');
@@ -952,5 +952,69 @@ describe('feedback', () => {
     const later = shell.whereabouts();
     expect(later.story).toBe('north 2');
     expect(later.quests).toMatchObject({ hearth: '5/5 (done)', north: '2/8', wolves: '2/2 (done)' });
+  });
+});
+
+describe('a newcomer who only taps', () => {
+  /** Let the world run, reading whatever boxes come up; what was noted under the picture is kept. */
+  const run = (shell: Shell, ticks: number): void => {
+    for (let i = 0; i < ticks; i++) {
+      if (shell.modal) shell.keyDown('Enter');
+      else shell.tick();
+    }
+  };
+
+  it('can always get out of a room with a roof on: a button, or a tap at the edge of the picture', () => {
+    for (const room of ['inn', 'hall', 'hut']) {
+      const shell = playing(room, 200, 150);
+      expect(shell.suggest().map((o) => o.label)).toContain('Go out');
+      shell.point(160, 197);
+      run(shell, 400);
+      expect(shell.sim.room.scene.kind).toBe('outdoor');
+      const side = playing(room, 200, 150);
+      side.point(316, 150);
+      run(side, 400);
+      expect(side.sim.room.scene.kind).toBe('outdoor');
+    }
+  });
+
+  it('is shown where the tarn is when sent to it, and the mark goes once Fenn is found', () => {
+    const shell = playing('hall', 200, 140);
+    const sim = shell.sim;
+    for (const f of ['hearth.lit', 'marta.met']) sim.state.flags[f] = true;
+    sim.state.flags['quest:hearth'] = 5;
+    sim.enterRoom('hall', 200, 140);
+    shell.submit('talk to marta');
+    run(shell, 200);
+    expect(sim.state.flags['goal.fenn']).toBe('tarn');
+    expect(sim.state.flags['quest:north']).toBe(1);
+  });
+
+  it('is warned off by the camper at the watchtower, and not shot from the road', () => {
+    // Come in off the road from the north, and walk down it.
+    const shell = playing('tower', 164, 94);
+    shell.point(160, 150);
+    let said = '';
+    for (let i = 0; i < 400; i++) {
+      if (shell.modal) shell.keyDown('Enter');
+      else shell.tick();
+      said += ' ' + shell.noteText;
+    }
+    expect(said).toContain('Far enough');
+    expect(shell.sim.p.hp).toBe(shell.sim.p.maxHp);
+    expect(shell.suggest().map((o) => o.label)).toContain('Talk to the camper');
+  });
+
+  it('is told in words what has seen them, and what is hurting them', () => {
+    const shell = playing('pinewood', 240, 128);
+    shell.point(100, 122);
+    let said = '';
+    for (let i = 0; i < 300; i++) {
+      if (shell.modal) shell.keyDown('Enter');
+      else shell.tick();
+      said += ' ' + shell.noteText;
+    }
+    expect(said).toMatch(/have seen you, and are coming|lifted its head/);
+    expect(said).toContain('teeth in you');
   });
 });

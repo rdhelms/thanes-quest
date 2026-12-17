@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as combat from '../src/engine/combat';
-import { gainSkill, hurtPlayer, levelNeed } from '../src/engine/combat';
+import { GENTLE, gainSkill, hurtPlayer, levelNeed } from '../src/engine/combat';
 import { homes, kindAt, roomOf, sights, wildId, withArticle } from '../src/engine/frontier';
 import { Parser, matches } from '../src/engine/parser';
 import { all } from '../src/engine/rules';
@@ -694,10 +694,12 @@ describe('conversation, hints and first run', () => {
     const menu = shell.modal;
     if (menu?.k !== 'list') throw new Error('expected the conversation menu');
     expect(menu.title).toBe('Odd the smith');
-    expect(menu.items).toEqual(['Buy the iron sword (25 silver)', 'Buy the round shield (15 silver)', 'Buy the mail shirt (45 silver)', 'His girl', 'The cold forge', 'Farewell']);
+    // While his girl lies in the hall, he talks of her before he sells anything.
+    expect(menu.items).toEqual(['His girl', 'The cold forge', 'Buy the iron sword (25 silver)', 'Buy the round shield (15 silver)', 'Buy the mail shirt (45 silver)', 'Farewell']);
 
     // Buying from the menu works, and the bought thing leaves the menu.
     shell.sim.p.gold = 30;
+    menu.sel = 2;
     shell.keyDown('Enter');
     shell.tick();
     expect(shell.sim.p.inv.sword).toBe(1);
@@ -706,7 +708,7 @@ describe('conversation, hints and first run', () => {
     shell.tick();
     const after = shell.modal;
     if (after?.k !== 'list') throw new Error('expected the menu again');
-    expect(after.items[0]).toBe('Buy the round shield (15 silver)');
+    expect(after.items[2]).toBe('Buy the round shield (15 silver)');
     shell.keyDown('Escape');
     shell.tick();
     expect(shell.modal).toBeUndefined();
@@ -758,7 +760,8 @@ describe('conversation, hints and first run', () => {
     expect(lines).toContain('look');
     shell.sim.p.x = 220;
     shell.sim.p.y = 156;
-    expect(shell.suggest()[0]).toMatchObject({ label: 'Talk to Sigga', line: 'talk to sigga' });
+    // Looking about and the map stand first, always; then whoever is here to talk to.
+    expect(shell.suggest().slice(0, 3)).toMatchObject([{ line: 'look' }, { line: 'map' }, { label: 'Talk to Sigga', line: 'talk to sigga' }]);
     shell.sim.teach('flame');
     shell.sim.teach('word:veth');
     expect(shell.suggest().map((s) => s.label)).toEqual(expect.arrayContaining(['Cast Flame', 'VETH']));
@@ -1244,8 +1247,10 @@ describe('once the hearth is lit', () => {
     // The first thing she has to say, the morning after, is not about work.
     expect(type(sim, 'talk to elder')[0]).toContain("He'll be half right");
     expect(sim.state.flags['bounty.room']).toBeUndefined();
-    const offer = type(sim, 'talk to elder');
-    expect(offer[0]).toContain("I've other work for a Thane");
+    // She says there is other work, and gives it only to whoever asks for it.
+    expect(type(sim, 'talk to elder')[0]).toContain("I've other work for a Thane");
+    expect(sim.state.flags['bounty.room']).toBeUndefined();
+    const offer = type(sim, 'ask elder about work');
     expect(offer.join(' ')).toMatch(/ridges? (north|south|east|west)/);
     expect(offer.join(' ')).toContain("New task: The Elder's Work");
     const first = String(sim.state.flags['bounty.room']);
@@ -2649,7 +2654,7 @@ describe('gentle fights', () => {
     shell.sim.p.hp = 40;
     shell.sim.p.hurtT = 0;
     hurtPlayer(shell.sim, 10, shell.sim.p.x + 10, shell.sim.p.y, 'x');
-    expect(40 - shell.sim.p.hp).toBeCloseTo(fair * 0.6, 5);
+    expect(40 - shell.sim.p.hp).toBeCloseTo(fair * GENTLE.taken, 5);
     shell.save('Slot 1', true);
     expect(JSON.parse(store.get('thanes-quest:save:Slot 1')!).state.flags.gentle).toBe(true);
   });

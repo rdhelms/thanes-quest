@@ -69,6 +69,32 @@ const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const MAX_INPUT = 37;
 /** Lines of text a box can hold before it must continue on another. */
 const BOX_LINES = 13;
+
+/**
+ * Words too long for one box, shared out over several. A box ends where a paragraph or a sentence
+ * does, so that no box opens on the tail of a sentence (which, under a speaker's name, reads as if
+ * they had said it). Only a sentence too long for a box of its own is broken in the middle.
+ */
+export function boxed(text: string, rows: number, cols = 32): string[] {
+  const out: string[] = [];
+  let box = '';
+  const fits = (t: string): boolean => wrap(t, cols).length <= rows;
+  const flush = (): void => void (box.trim() && out.push(box.trim()), (box = ''));
+  for (const [n, para] of text.split(/\n\n+/).entries()) {
+    const sentences = para.match(/[^.!?]+(?:[.!?]+["”’')]*|$)\s*/g) ?? [para];
+    sentences.forEach((sentence, k) => {
+      const joint = !box ? '' : k === 0 && n > 0 ? '\n\n' : '';
+      if (fits(box + joint + sentence.trimEnd())) return void (box += joint + sentence);
+      flush();
+      if (fits(sentence.trimEnd())) return void (box = sentence);
+      // A sentence longer than a box: by the line, then.
+      const lines = wrap(sentence.trim(), cols);
+      for (let i = 0; i < lines.length; i += rows) out.push(lines.slice(i, i + rows).join('\n'));
+    });
+  }
+  flush();
+  return out;
+}
 export const TICK_MS = 50;
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
 const KEEP_EVERY = 100;
@@ -198,6 +224,9 @@ export class Shell {
     // Whatever was said under the picture belonged to the game just left: name where this one is.
     this.noteText = sim.room.name;
     this.noteUntil = this.uiTick + 60;
+    // A game taken up again, perhaps a day later: one line of where the story had got to.
+    const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
+    if (story) this.showNote(`${sim.room.name}. ${story.name}: ${sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])])}`);
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -234,16 +263,9 @@ export class Shell {
   /** Show a message, split across several boxes if it is long. */
   message(text: string, who?: string): void {
     this.remember(who ? `${who}: ${text}` : text);
-    const lines = wrap(text, 32);
-    for (let i = 0; i < lines.length; i += BOX_LINES) {
-      const part = lines.slice(i, i + BOX_LINES);
-      // Blank lines at a break would only waste a box.
-      while (part.length && !part[0]) part.shift();
-      if (!part.length) continue;
-      const more = i + BOX_LINES < lines.length;
-      if (lines.length <= BOX_LINES) this.modals.push({ k: 'msg', text, who });
-      else this.modals.push({ k: 'msg', text: part.join('\n'), more, who });
-    }
+    if (wrap(text, 32).length <= BOX_LINES) return void this.modals.push({ k: 'msg', text, who });
+    const parts = boxed(text, BOX_LINES);
+    parts.forEach((part, i) => this.modals.push({ k: 'msg', text: part, more: i < parts.length - 1, who }));
   }
 
   /** A page to read, over as many boxes as it takes. A line that is only "\f" starts a new box. */
@@ -347,10 +369,16 @@ export class Shell {
     this.errand = null;
     const p = this.sim.p;
     const ways: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
-    const off = side ?? this.edgeAt(x, y);
-    const on: [number, number] | null = off ? ways[off] : null;
+    let off = side ?? this.edgeAt(x, y);
     // Pointing anywhere on a door means its threshold.
     const doors = this.sim.room.doors ?? [];
+    // Indoors, the edge of the picture is a wall: pointing at it means the way out, by the nearest door.
+    if (off && !side && doorAt === undefined && this.sim.room.scene.kind === 'indoor' && !this.sim.room.exits?.[off] && doors.length) {
+      const near = doors.map((d, i) => ({ i, d: Math.hypot((d.x0 + d.x1) / 2 - p.x, (d.y0 + d.y1) / 2 - p.y) })).sort((a, b) => a.d - b.d)[0];
+      doorAt = near.i;
+      off = null;
+    }
+    const on: [number, number] | null = off ? ways[off] : null;
     // (A walk off one side, though, goes by the doors and not into them.)
     const at = doorAt ?? (side ? -1 : doors.findIndex((d) => x >= d.x0 - 6 && x <= d.x1 + 6 && y >= d.y0 - 40 && y <= d.y1 + 4));
     const door = doors[at];
@@ -410,6 +438,11 @@ export class Shell {
       const def = c.chars[who.ref];
       return { k: 'talk', label: `Talk to ${def.name}`, line: `talk to ${def.nouns[0]}`, x: who.x, y: who.y, d: 48 };
     }
+    // One holding its ground, with something to say, is spoken to from outside it: to go for it is to go up to it.
+    if (who && this.parley(who)) {
+      const def = c.enemies[who.ref];
+      return { k: 'talk', label: `Talk to the ${def.name}`, line: `talk to ${def.nouns[def.nouns.length - 1]}`, x: who.x, y: who.y, d: 400 };
+    }
     // Some are named with their article ("the Greyback"), and most are not ("wolf").
     if (who) return { k: 'fight', label: `Fight the ${c.enemies[who.ref].name.replace(/^the /, '')}`, foe: who };
     if (this.doorAt(x, y)) return null;
@@ -434,6 +467,13 @@ export class Shell {
     return t.take ? { k: 'take', label: `Take the ${noun}`, line: `take ${noun}`, ...at } : { k: 'look', label: `Look at the ${noun}`, line: `look at ${noun}`, ...at };
   }
 
+  /** Something hostile that holds a post, has words, and has not been come at: it can be talked to from where the player stands. */
+  private parley(a: ActorState): boolean {
+    const def = this.content.enemies[a.ref];
+    const p = this.sim.p;
+    return !!def?.hail && a.act !== 'dead' && a.ai.post > 0 && !(a.ai.atk > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
+  }
+
   /** What pointing at this spot in the picture would do, in a few words; null where it would only walk there. */
   aim(x: number, y: number): string | null {
     return this.modal ? null : this.under(x, y)?.label ?? null;
@@ -448,7 +488,11 @@ export class Shell {
   point(x: number, y: number, loose = false): void {
     if (this.modal) return;
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
-    const at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
+    let at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
+    // At the very foot or side of the picture, the way on comes before a thing lying there: a
+    // thumb at the edge means to go, and a stone in the gap must not stop it. Not before somebody.
+    const edge = this.edgeAt(x, y);
+    if (edge && edge !== 'n' && (at?.k === 'look' || at?.k === 'take')) at = null;
     this.tally.pointed++;
     if (!at) {
       // Pointing at a building or a tree standing in the scene means: go to the foot of it, in
@@ -905,8 +949,9 @@ export class Shell {
    * Two kinds, kept apart so that a key pressed in a hurry does what it did a moment ago. What is
    * known and carried (the runewords, the spells, the draughts) holds the first numbers, in the
    * order it was learned, and keeps them: a word that is not ready yet stays where it is, with
-   * the wait on it. What belongs to this spot (somebody to talk to, a thing to take or try, LOOK,
-   * the map) comes first in the row, numbered after them, and is free to come and go.
+   * the wait on it. What belongs to this spot comes first in the row, numbered after them: LOOK
+   * and the map (or the way out, indoors), which never move, then somebody to talk to and things
+   * to take or try, which are free to come and go.
    *
    * In a fight with a wound, the draught goes to the very front, so that a thumb finds it without
    * looking; its number does not change. If there are more than will fit it is spells that go
@@ -929,7 +974,11 @@ export class Shell {
     const drink: Offer = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
     if (draughts > 0) belt.push(drink);
 
-    const here: Offer[] = [];
+    // Looking about, and the map (or the way out, indoors), always stand first and in the same
+    // place, so that a thumb going to them does not land on something that has just come in ahead.
+    const here: Offer[] = [{ label: 'Look around', line: 'look' }];
+    if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
+    else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
     const people = sim.rs.actors.filter((a) => a.kind === 'npc' && c.chars[a.ref]);
     // Whoever was offered last stays offered a little further off, so that a button does not
@@ -939,6 +988,9 @@ export class Shell {
     const who = kept && (!nearest || dist(nearest.x, nearest.y) > dist(kept.x, kept.y) - 6) ? kept : nearest;
     this.talkOffer = who?.ref ?? null;
     if (who) here.push({ label: `Talk to ${c.chars[who.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
+    // Somebody hostile who has words and is keeping to their own ground can be spoken to, rather than fought.
+    const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
+    if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
     const close = sim.things().filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
     const lacking = (line: string): boolean => {
@@ -958,8 +1010,6 @@ export class Shell {
       const it = c.items[id];
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
-    here.push({ label: 'Look around', line: 'look' });
-    if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));

@@ -37,18 +37,20 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **Arrow keys** walk. (The menu can switch this to tap-to-start, tap-to-stop.) A click or a tap on
   the picture walks to that spot, round whatever is in the way; on a door it goes in; on a
   building or a tree, to the foot of it. Near a side or the foot of the picture, or on the open sky
-  above the way on, it walks off into the next one. On somebody, it walks over and talks to
-  them; on a thing, it takes it, or looks at it; on something hostile, it strikes if it is within
-  the blow and closes with it if not. A mouse shows a hand over whatever a click would do more
+  above the way on, it walks off into the next one; indoors, it goes out by the door. On somebody,
+  it walks over and talks to them; on a thing, it takes it, or looks at it; on something hostile,
+  it strikes if it is within the blow and closes with it if not (one keeping to its own ground,
+  with something to say, is spoken to instead). A mouse shows a hand over whatever a click would do more
   than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
   and a tap on a row that costs or fetches silver only marks it: a second tap trades.
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
-  the runewords and spells you know, the map. Click one, or press its number on an empty typing
-  line (1 to 9, then 0). The runewords, the spells and the draughts hold the first numbers, in the
-  order they were learned, and keep them wherever you are; a word not ready yet stays in its place,
-  dimmed, with the seconds left on it. What belongs to the spot comes first in the row, numbered
-  after them. Bag and Menu buttons sit at the end of the row.
+  the runewords and spells you know, the map, and indoors the way out. Click one, or press its
+  number on an empty typing line (1 to 9, then 0). The runewords, the spells and the draughts hold
+  the first numbers, in the order they were learned, and keep them wherever you are; a word not
+  ready yet stays in its place, dimmed, with the seconds left on it. What belongs to the spot comes
+  first in the row, numbered after them: Look around and Map (or Go out) always first and in the
+  same place, then the rest. Bag and Menu buttons sit at the end of the row.
 - **Ctrl** swings your weapon, or looses an arrow if a bow is in hand. **Space** does the same
   when the typing line is empty.
 - **Shift** (held) raises a guard: you cannot walk, but you can turn, and blows from the front
@@ -112,7 +114,10 @@ next, with the picture and what was said back above it; a tap on the picture put
 computer. Added to a phone's home
 screen, the game opens full screen.
 
-Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
+Every fight starts with words: what has seen you is said under the picture, and so, now and then,
+is what is hurting you. A foe that has been hit shows a burst where the blow landed and a bar of
+what fight it has left. Gentle fights (in Settings) take about two thirds off every blow you take
+and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
 and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
 outlined where a tree or a wall stands in front of you. In a fight, once you are hurt, the first
@@ -136,8 +141,9 @@ or hurt it, and can be gone round; once it has seen you, it and its pack come, a
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. Only the slow dead can be outrun. Whatever is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
-steading where somebody lives). What holds a place you were
-sent to stays there, to be dealt with there.
+steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
+sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
+living in them by day.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
@@ -156,8 +162,8 @@ The first story, The Cold Hearth, ends with a fire lit and a ring given. That do
 the game:
 
 - **The forge.** With the hearth lit, Odd will temper your blade and armour, for more silver each time.
-- **The Elder's work.** Marta sends a Thane to places in the wild that want dealing with, each
-  further out and better paid than the last. They are marked on the map.
+- **The Elder's work.** Asked for it, Marta sends a Thane to places in the wild that want dealing
+  with, each further out and better paid than the last. They are marked on the map.
 - **People.** Three live out at lone steadings (a trapper, an old hunter, a herb-wife). Each
   trades, tells what lies nearby, and has something they want and something worth having.
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
@@ -341,7 +347,7 @@ node tools/browser.cjs serve &                                     # play in a r
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)
 TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a play tester, seeing only the screen
 
-npm run qa -- fights     # how players of two skill levels fare in each fight, by kit
+npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- run        # a new Thane who never fights runs for it each way: how far do they get?

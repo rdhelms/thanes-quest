@@ -1,7 +1,7 @@
 // QA tool: measurements a person would otherwise have to play for hours to get.
 //
 //   npm run qa -- words      words used in descriptions that the parser does not know
-//   npm run qa -- fights     how a player of ordinary skill fares in each fight
+//   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
@@ -49,6 +49,8 @@ function words(): void {
 interface Skill { react: number; guards: boolean; drinks: boolean }
 const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 const DECENT: Skill = { react: 6, guards: true, drinks: true };
+/** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
+const TAPPER: Skill = { react: 16, guards: false, drinks: false };
 
 const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead';
 
@@ -125,6 +127,13 @@ const KITS: Kit[] = [
 ];
 // KITS=saga: what the end of the first story leaves a player with, and what its silver and the
 // Elder's first jobs buy.
+// KITS=newcomer: a newcomer as the first story leaves them, who has bought the sword and nothing else.
+const NEWCOMER: Kit[] = [
+  { name: 'fists', items: [], hp: 40, blade: 3 },
+  { name: 'hatchet', items: ['hatchet'], hp: 40, blade: 4 },
+  { name: 'sword', items: ['sword'], hp: 40, blade: 4 },
+  { name: 'sword, lvl 3', items: ['sword'], hp: 60, blade: 8 },
+];
 const SAGA: Kit[] = [
   { name: 'saga sword', items: ['sword'], hp: 60, blade: 14 },
   { name: 'sword+shield', items: ['sword', 'shield'], hp: 60, blade: 14 },
@@ -139,13 +148,14 @@ function fights(): void {
   const named = process.argv.slice(3);
   const rooms = named.length ? named : ['pinewood', 'ridge', 'tower', 'camp', 'hangtree', 'dolmen', 'northgate', 'wild_2_1', 'wild_1_-2', 'wild_3_1', 'wild_3_0', 'wild_4_1', 'wild_-4_2', 'wild_1_-5', 'wild_6_2', 'wild_-6_-3', 'wild_9_0', 'wild_0_9'];
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
-  for (const who of [NOVICE, DECENT]) {
-    console.log(`\n${who === NOVICE ? 'NOVICE: slow, never guards' : 'DECENT: guards when a blow is coming'}   (wins/10, health left, seconds)`);
-    row(['room', ...(process.env.KITS === 'saga' ? SAGA : KITS).map((k) => k.name)]);
+  // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
+  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT] : [NOVICE, DECENT]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+    row(['room', ...(process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS).map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
       const cells = [room];
-      for (const kit of process.env.KITS === 'saga' ? SAGA : KITS) {
+      for (const kit of process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS) {
         let wins = 0;
         let hp = 0;
         let secs = 0;
@@ -157,6 +167,7 @@ function fights(): void {
           sim.p.maxHp = sim.p.hp = kit.hp;
           sim.p.skills.blade.lv = kit.blade;
           sim.state.flags.light = 1e9;
+          if (process.env.GENTLE) sim.state.flags.gentle = 1;
           // ENTER=n (or s, e, w): arrive as a player walking in from that side does, not at 300,140.
           const side = process.env.ENTER;
           if (side === 'n') sim.enterRoom(room, 160, sim.scene(room).walkTop + 2, 'down');

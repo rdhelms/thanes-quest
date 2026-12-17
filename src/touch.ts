@@ -179,7 +179,7 @@ function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
     row.scrollTop = 0;
     row.scrollLeft = 0;
-  }, numbered ? 100 : 250);
+  }, 100);
 }
 
 /**

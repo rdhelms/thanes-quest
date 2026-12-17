@@ -176,7 +176,7 @@ export const dolmen: RoomDef = {
       do: [
         { teach: 'word:sol' }, { run: 'study', arg: 40 }, { sound: 'word' }, { score: 10, id: 'word.sol' },
         { say: 'You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north.\n\nThe word is SOL, and it tastes like summer, which you do not remember ever having had.' },
-        { quest: 'north', stage: 3 }, { set: 'goal.gate', to: 'northgate' }, { note: 'The gate in the north is marked on your map.' },
+        { quest: 'north', stage: 3 }, { set: 'goal.dolmen', to: false }, { set: 'goal.gate', to: 'northgate' }, { note: 'The gate in the north is marked on your map.' },
         { note: 'Tip: type SOL to speak the word.' },
       ],
     },

@@ -217,6 +217,7 @@ export const vocab: VocabDef = {
     runa: ['herb wife', 'herbwife'],
     wight: ['wights', 'dead', 'corpse', 'sleeper', 'sleepers'],
     bandit: ['bandits', 'robber', 'robbers', 'thief', 'archer', 'lookout'],
+    camper: ['campers'],
     log: ['split log', 'dry log'],
     flint: ['flint and steel', 'striker', 'tinderbox', 'spark', 'sparks'],
     coals: ['horn of coals', 'three coals'],

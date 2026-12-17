@@ -481,6 +481,8 @@ export const frontier: FrontierDef = {
     far: 0.5,
     farDepth: 14,
     music: 'valley',
+    // The living keep away from where the dead walk by night: round the Giant's Table, open snow.
+    round: ['dolmen'],
   },
   // What is killed out there stays dead for two days and nights before something else moves in.
   respawn: 19200,
@@ -552,13 +554,13 @@ export const frontier: FrontierDef = {
     },
     mere: {
       first: ['Greywater', 'Stillwater', 'Reedglass', 'Crow', 'Hollow', 'Blind', 'Heron', 'Otter', 'Black', 'Lost', 'Moon'],
-      second: ['Mere', 'Pool', 'Tarn', 'Water', 'Lough', 'Sump'],
+      second: ['Mere', 'Pool', 'Flash', 'Water', 'Lough', 'Sump'],
       look: [
         'A pond lies frozen in a dip of the ground.',
         'Ice, milky as a blind eye, with no tracks at its edge.',
         'A small frozen water, drifted over at the edges. It creaks to itself now and then.',
         'A mere frozen clear. Bubbles hang in the ice a hand down, like beads.',
-        'A tarn in a hollow of the land. The ice booms once as you come near, deep down, and then is quiet.',
+        'A pool in a hollow of the land. The ice booms once as you come near, deep down, and then is quiet.',
         'A mere, frozen hard and swept bare by the wind. Something has scratched long curving lines across it, going round and round.',
       ],
     },
@@ -628,9 +630,9 @@ export const frontier: FrontierDef = {
       first: ['Wind', 'High'],
       second: ['Gap', 'Hause', 'Nick', 'Gate', 'Pass', 'Notch', 'Throat'],
       look: [
-        'The fell closes in on both hands here, and the snow underfoot has been packed hard by traffic.',
-        'A cold wind comes through here without ever stopping, the way water goes through a sluice.',
-        'Rock on both hands, and the sky a narrow strip between. Your footsteps come back to you off the stone.',
+        'The wall is broken here, and the snow in the gap has been packed hard by traffic.',
+        'A cold wind comes through the gap in the wall without ever stopping, the way water goes through a sluice.',
+        'There is a gap in the wall here no wider than a cart, with rock on both hands of it. A shout in it would come back to you off the stone.',
       ],
     },
     scarp: [

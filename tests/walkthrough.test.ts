@@ -558,7 +558,7 @@ describe('a Thane', () => {
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
-    expect(offered(sim).slice(0, 2)).toEqual(['drink from the cup', 'sit down']);
+    expect(offered(sim).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
     const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);
