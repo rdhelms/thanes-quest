@@ -49,7 +49,10 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.meet('gorm');
   expect(bot.say('talk to farmer')).toContain('seed grain');
   bot.meet('toke');
-  expect(bot.say('talk to hunter')).toContain('Kill three');
+  expect(bot.say('talk to hunter')).toContain('Clear that wood');
+  // Whoever asks Halla for the news hears what Toke has not said: his dog went out, and did not come back.
+  bot.meet('halla');
+  expect(bot.say('ask halla about work')).toContain('Ash');
   bot.meet('fenn');
   bot.say('talk to fenn');
   expect(bot.say('ask fenn about the tarn')).toContain('amulet');
@@ -81,9 +84,33 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(bot.say('give the flint to the elder')).toContain('If you knew what they were saying');
   bot.door('village');
 
-  // West: wolves for Toke, and the word on the ridge.
-  bot.travel('pinewood');
-  bot.fight();
+  // West: Toke's wood, where one of the two lying up is not a wolf. Called by her name, she comes;
+  // and the wolf she ran with goes off up the hill without her.
+  bot.travel('wild_-1_0');
+  bot.truce.add('wolf');
+  bot.truce.add('ash');
+  bot.exit('w');
+  expect(sim.state.room).toBe('pinewood');
+  expect(bot.say('call ash')).toContain('walked into a wall');
+  bot.truce.clear();
+  expect(has('dog')).toBe(true);
+  expect(sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead').length).toBe(0);
+  // Below the pinewood, the three who took Gorm's grain. Asked rather than fought, they say what it
+  // is for; Gorm works out the rest; and they bring it back themselves, and go to him.
+  for (const k of ['eyvind', 'sigrun', 'oda']) bot.truce.add(k);
+  bot.travel('camp');
+  expect(bot.say('talk to robber')).toContain("You don't eat seed");
+  bot.travel('village');
+  bot.door('inn');
+  bot.meet('gorm');
+  expect(bot.say('talk to farmer')).toContain('He wants a field');
+  bot.door('village');
+  bot.travel('camp');
+  expect(bot.say('talk to robber')).toContain('Halves');
+  expect(has('grain')).toBe(true);
+  bot.truce.clear();
+  bot.walkTo(56, 162, 14);
+  expect(bot.say('open chest')).toContain('None of it was theirs');
   bot.travel('ridge');
   bot.fight();
   bot.walkTo(152, 132, 12);
@@ -114,11 +141,6 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(sim.state.flags[questKey('hearth')]).toBe(3);
 
   keep('c-bottle', bot);
-  // Back by the robbers' camp, with a word now that stops three of them where they stand: Gorm's grain.
-  bot.travel('camp');
-  bot.fight();
-  bot.walkTo(56, 162, 14);
-  expect(bot.say('open chest')).toContain('seed grain');
 
   // Home by the tarn: freeze it, and take what the ice kept.
   bot.travel('tarn');
@@ -133,7 +155,8 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(bot.say('read tome')).toContain('how fire is spoken to');
   bot.door('tarn');
 
-  // The inn again: a bow, twenty-five silver and a cheese, a book for the amulet, and a sword.
+  // The inn again: Toke's dog home and his bow given, twenty-five silver from Gorm (and no cheese,
+  // with three more to feed), a book for the amulet, and a sword.
   bot.travel('village');
   bot.door('inn');
   bot.meet('toke');
@@ -331,6 +354,37 @@ describe('a Thane', () => {
       expect(sim.p.gold).toBe(gold + pay);
       bot.door('village');
     };
+    // The first time, the reavers she names are bringing their dead home, and would sooner ask than fight.
+    elder();
+    bot.say('talk to elder');
+    if (!sim.state.flags['bounty.room']) bot.say('ask elder about work');
+    const dell = String(sim.state.flags['bounty.room']);
+    // Come at it from the side nearest home, so the way there does not run through it.
+    const far = (id: string): number => id.split('_').slice(1).reduce((a, n) => a + Math.abs(Number(n)), 0);
+    const [side, next] = (Object.entries(roomOf(content, dell)!.exits!) as ['n' | 's' | 'e' | 'w', string][]).sort((a, b) => far(a[1]) - far(b[1]))[0];
+    const back = ({ n: 's', s: 'n', e: 'w', w: 'e' } as const)[side];
+    const bier = (): void => {
+      bot.door('village');
+      bot.travel(next);
+      bot.exit(back);
+      expect(sim.state.room).toBe(dell);
+    };
+    bot.truce.add('mourner');
+    bot.truce.add('bearer');
+    bier();
+    expect(bot.say('talk to reaver')).toContain('my mother');
+    journalReads();
+    elder();
+    expect(bot.say('talk to elder')).toContain('Ragna Toft');
+    bier();
+    expect(bot.say('talk to reaver')).toContain('sit where she was told');
+    bot.truce.clear();
+    expect(sim.state.flags['bounty.done']).toBe(true);
+    elder();
+    expect(bot.say('talk to elder')).toContain('the ford at first light');
+    bot.door('village');
+    bot.meet('odd');
+    sellAll(bot, 'pelt');
     work();
     bot.meet('odd');
     sellAll(bot, 'pelt');
@@ -381,6 +435,8 @@ describe('a Thane', () => {
     bot.meet('ivar');
     expect(bot.say('give the glove to ivar')).toContain('boar-spear');
     expect(sim.p.weapon).toBe('spear');
+    // He asks whether she made it new, and is told.
+    expect(bot.say('tell ivar the truth')).toContain('have to be told');
 
     // Brekka's bear.
     bot.travel(cell(at.brekka));
@@ -399,15 +455,19 @@ describe('a Thane', () => {
     // the pack down now: they are left with Brekka, who has a use for everything.
     expect(bot.say('drop mail')).not.toContain('not');
     bot.say('drop longsword');
+    // A bearskin is ten silver to Brekka, and a great deal of room in a pack.
+    if (has('bearskin')) bot.say('sell bearskin');
     // Six wolf pelts are worth more to Brekka than to anybody: she makes a pack of them.
     const wolves = (x: number, y: number): boolean =>
       !!roomOf(content, cell([x, y]))?.spawns?.some((s) => s.kind === 'wolf' && !s.when) && !sim.state.rooms[cell([x, y])]?.dead.length;
-    for (let r = 3; r <= 5 && (sim.p.inv.pelt ?? 0) < 6; r++)
+    for (let r = 3; r <= 7 && (sim.p.inv.pelt ?? 0) < 6; r++)
       for (let y = -r; y <= r; y++)
         for (let x = -r; x <= r && (sim.p.inv.pelt ?? 0) < 6; x++)
           if (Math.max(Math.abs(x), Math.abs(y)) === r && wolves(x, y)) {
             bot.travel(cell([x, y]));
             bot.fight();
+            // A bear met on the way is worth less than the room its skin takes up.
+            if (has('bearskin')) bot.say('drop bearskin');
           }
     expect(sim.p.inv.pelt ?? 0, `${sim.load()}/${sim.limit()} ${JSON.stringify(sim.p.inv)} wolves killed ${sim.state.flags['wolves.killed']}`).toBeGreaterThanOrEqual(6);
     bot.travel(cell(at.brekka));
@@ -557,7 +617,8 @@ describe('a Thane', () => {
     // Hollowmere, and the end of the bench nearest the door: offered from the doorway, to anyone who never types.
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
+    // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
     expect(offered(sim).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.

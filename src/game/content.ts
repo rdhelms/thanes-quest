@@ -324,10 +324,12 @@ enemies.oda = {
 // Reavers camped too near Hollowmere, the first time the Elder sends a Thane to see to some: they
 // have brought their dead a long way, roped to a sledge, and keep to their fire beside it.
 enemies.mourner = {
-  ...enemies.chief,
+  ...enemies.bandit,
   id: 'mourner',
   name: 'old reaver',
   nouns: ['reaver', 'bandit'],
+  hp: 30,
+  dmg: 7,
   spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05 },
   look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He sits on the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
   warn: '"That\'s far enough," calls an old reaver from the end of a sledge by the fire. He does not get up, or take his hand off the sledge. "We\'re not here for anything of yours."',
