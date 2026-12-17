@@ -188,3 +188,38 @@ on "Map" hit "Look around" instead. Buttons that slide about under your thumb ar
 
 Map: a gold flag two squares south, "The High Garth (2 south)". I'm guessing that's Runa's. Nobody
 said "High Garth" to me, they said "past the old watchtower", but the flag is clear. Off I go.
+
+## 0:18–0:20 (20:20) The Old Watchtower: a fight I didn't understand
+
+"(something has come)" and I'm at The Old Watchtower: a broken round tower, a standing stone with a
+rune, and a campfire burning brightly with a man in green beside it. Kept `shots/watchtower-fire.png`.
+Look around: "Somebody has made camp in the lee of the tower wall, and their fire is burning well.
+The camper is on his feet with a bow, watching you come up the road."
+
+THEORY / maybe DOESN'T FIT: every fire in the valley "lay down", even ones you light now, but this
+stranger's campfire burns fine. I'm guessing that's on purpose (a clue: who is he?). If it isn't on
+purpose it's a big contradiction. I wanted to ask him about it.
+
+But I couldn't. I tapped him to talk and got "(something is about to strike)", then "(you were
+hurt)". There was never a "Talk to" button for him. After that it was a mess: my own man kept
+vanishing from the picture (twice I couldn't see myself at all), a figure with a red outline and a
+gold "!" stood at the very right edge of the picture, I pressed Guard when I saw the "!" and still
+"(you were hurt)". I pressed Hit twice (no weapon, so fists I suppose) and nothing told me whether I
+hit anything. Look around still says "The camper is on his feet with a bow, watching you come up the
+road", as if nothing had happened. Once, a tap on the fight gave me "Fallen blocks, each cut square
+by somebody who expected them to stay up" (I must have tapped some stones), which popped up in the
+middle of being hit.
+
+`shots/watchtower-confusion.png`
+
+DOESN'T FIT (costly): a man described as a camper "watching you", whom I tapped to talk to, turned
+out to be something that hurts me, with no words at all: nobody said "he draws his bow" or "get off
+my fire" or anything. I still don't know if the camper hurt me, or something else on the right edge
+did, or if I started it by tapping him. The look-around text never changed. Cost: about two minutes
+of confusion, a chunk of my health bar, and a bad taste. This is exactly the sort of fight I don't
+see the point of.
+
+I tapped the bottom of the picture to get away, and it let me. Next place: "The High Garth. This is
+the place you were sent to." Good, clear.
+
+Want/have to: still want to, for Tova. But that fight made me less keen to wander.
