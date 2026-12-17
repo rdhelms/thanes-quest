@@ -591,7 +591,7 @@ describe('a Thane', () => {
     bot.travel('northgate');
     expect(bot.say('look')).toContain('like men at the end of a long watch');
     bot.travel('hangtree');
-    expect(bot.say('look')).toContain('as if into a bed');
+    expect(bot.say('look')).toContain('before they went');
     bot.waitFor('word:orun');
     expect(bot.say('orun')).toContain('a lid');
     bot.walkTo(204, 140, 12);

@@ -549,6 +549,10 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const who = target?.k === 'char' ? target : anyone || !target || verb === 'ask' ? nearestChar(sim) : null;
       if (away) sim.say(sim.text('personAway'));
       else if (target && target.k !== 'char' && verb === 'talk') sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
+      // Asking something that will not answer what it is asked: it answers as it would be spoken to.
+      else if (!who && target?.k === 'enemy' && target.def.hail) sim.say(target.def.hail);
+      // Asking about something with nobody to ask: what the hero knows of it.
+      else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
       else if (needNear(who.actor.x, who.actor.y, 48)) {
         const topic = verb === 'ask' ? nouns[target?.k === 'char' || anyone ? 1 : 0] : undefined;
@@ -827,6 +831,63 @@ function placeAsked(sim: Sim, line: string): boolean {
   return true;
 }
 
+const QUESTION = /^\s*(?:who|whom|whose|what|why|where|how|when|which)\b(?:'s|'re)?/i;
+
+/**
+ * A question put to nobody in particular: "who are the reavers?", "what do the dead want?". It is
+ * asked of whoever is near enough to hear it, about the first thing it names that they have
+ * something to say about; with nobody near, the hero answers it from what they have seen and been
+ * told. A question the game already understands ("what time is it", "where am I") is left to it.
+ */
+function questionAsked(sim: Sim, line: string, afoot: boolean): boolean {
+  if (!QUESTION.test(line) && !/\?\s*$/.test(line)) return false;
+  const plainly = sim.parser.parse(line);
+  const nouns = sim.parser.nounsIn(line.replace(QUESTION, ' '));
+  const who = nearestChar(sim);
+  const near = who && sim.within(who.actor.x, who.actor.y, 90) ? who : null;
+  // "Why do the dead walk north?" is a question about the dead, though "walk north" is a command.
+  const wondered = QUESTION.test(line) && nouns.some((n) => sim.content.wonder?.[n]);
+  if (plainly.ok && plainly.verb !== 'exits' && plainly.verb !== 'ask' && (plainly.verb === 'look' || !wondered)) return false;
+  // "Which way is home" is the way there; "where are the reavers" is a question about reavers.
+  if (plainly.ok && plainly.verb === 'exits' && !nouns.some((n) => sim.content.wonder?.[n] || near?.def.topics?.[n])) return false;
+  if (!nouns.length) {
+    // "Who are you?", "what's this?": to somebody near, a word with them. "What does it want?",
+    // with nobody near: the creature in view, if there is one, and otherwise the place.
+    if (near) command(sim, `talk to ${near.def.nouns[0]}`, afoot);
+    else {
+      const it = sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]);
+      const def = it && sim.content.enemies[it.ref];
+      const noun = def?.nouns?.[0];
+      // One that would answer, near enough to hear, is asked; anything else is wondered about.
+      if (it && def?.hail && !def.undead && sim.within(it.x, it.y, 120)) command(sim, `talk to ${noun}`, afoot);
+      else if (noun && sim.content.wonder?.[noun]) wonder(sim, noun);
+      else command(sim, noun ? `look at ${noun}` : 'look', afoot);
+    }
+    return true;
+  }
+  const about = nouns.filter((n) => !near?.def.nouns.includes(n));
+  const named = Object.values(sim.content.chars).find((ch) => nouns[0] !== about[0] && ch.nouns.includes(nouns[0]));
+  if (near) {
+    const topic = about.find((n) => near.def.topics?.[n]) ?? about[0] ?? 'name';
+    command(sim, `ask ${near.def.nouns[0]} about ${topic}`, afoot);
+    return true;
+  }
+  // "What is that rune?": something in view is looked at.
+  if (about[0] && !sim.content.wonder?.[about[0]] && find(sim, about[0])) {
+    command(sim, `look at ${about[0]}`, afoot);
+    return true;
+  }
+  // Somebody named who is not here: what the hero knows of them, or that they would have to be asked.
+  wonder(sim, about.find((n) => sim.content.wonder?.[n]) ?? (named ? named.nouns[0] : about[0] ?? nouns[0]));
+  return true;
+}
+
+/** What the hero makes of something, with nobody to ask. */
+export function wonder(sim: Sim, topic: string): void {
+  const known = sim.content.wonder?.[topic];
+  if (!(known && speak(sim, known))) sim.say(sim.text('wonderNot'));
+}
+
 /**
  * Carry out a typed line. With `afoot`, a line that would only be told its object is too far
  * away asks to be walked there instead (see Sim.approach). Looking is always done from where
@@ -835,6 +896,7 @@ function placeAsked(sim: Sim, line: string): boolean {
 export function command(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
   if (placeAsked(sim, line)) return;
+  if (questionAsked(sim, line, afoot)) return;
   // "put the pelts down" is "put down the pelts" said the other way about.
   line = line.replace(/^\s*(put|set|lay)\s+(.+?)\s+down\s*$/i, '$1 down $2');
   let r = sim.parser.parse(line);

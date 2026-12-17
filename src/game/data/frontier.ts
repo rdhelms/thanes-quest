@@ -486,6 +486,10 @@ export const frontier: FrontierDef = {
   },
   // What is killed out there stays dead for two days and nights before something else moves in.
   respawn: 19200,
+  // Between the first wall and the last, on the way to the gate, is the road the dead walk, all of
+  // them going north. The living keep out of their way: a few of the dead, now and then, and
+  // nothing else.
+  deadRoad: { side: 'n', from: 6, to: 10, life: [['wight']], quiet: 0.6, most: 2 },
   // Walls of rock round the valley's country, one beyond another, each crossed only at a pass that
   // somebody holds. The first stands a long day's walking out: past every place with a name.
   marches: {
@@ -507,6 +511,15 @@ export const frontier: FrontierDef = {
         held: 'The reavers are between you and the gap, and they are not moving aside.',
         open: 'The last of the reavers goes down, and the gap is open.',
         far: 'Somebody has a fire going at the foot of it, %s.',
+        // What they hold it for is what anybody going through is carrying, and they will take it as a toll.
+        toll: {
+          on: ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy work', 'give work', 'give work reaver', 'give work bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy work reaver', 'buy work bandit', 'buy gap', 'buy'],
+          offer: 'pay the toll',
+          keeper: 'tollman',
+          ask: 'The biggest of them holds out a hand. "All of it," he says. "Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
+          paid: 'You put your purse in his hand. He weighs it without opening it, and jerks his head at the gap. "Go on, then," he says. "Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
+          broke: '"Nothing?" The biggest of them looks you up and down. "Then you\'re no use to us, and you\'re not going through."',
+        },
       },
       {
         id: 'pack',
@@ -522,6 +535,31 @@ export const frontier: FrontierDef = {
     ],
   },
   text: {
+    deadRoad: [
+      'Many feet have crossed this snow, slowly, every one of them going the same way: north. None of the tracks comes back.',
+      'A broad trail has been trodden through the snow here by a great many people walking one behind another. It goes north, and nobody has come back down it.',
+      'The snow is scuffed into a trail by feet that dragged. It runs north. Nothing on it is going the other way.',
+      'Tracks cross the snow here, a few at a time and a great many altogether, and every one of them points north.',
+    ],
+    deadTrack: [
+      'Boots, and feet bound up in rags, and bare feet: a great many of them, and some of them small. Every one is going north. Not one comes back.',
+      'You follow the tracks north a while. They do not turn aside for anything, not for a drift or a rock or a fallen tree; they go over it, or through it, and on.',
+    ],
+    wallDead: {
+      seen: 'At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round.',
+      restedSeen: 'At the foot of the wall the dead have sat down where they stood, with their faces to the rock, like people at the end of a long wait who have been told they need not wait any more.',
+      look: 'Men and women, old and young, in the clothes they died in, with frost in their hair. Every one of them stands with its face to the wall, as near to it as it can get, as if the rock were a door. You walk the length of them. Not one of them turns its head. Whatever they came here for, they are nearer to it than they are to you.',
+      rested: 'They have sat down at the foot of the wall where they stood, with their faces to the rock and their hands in their laps. The frost is going out of their hair. They do not look as if they mean to get up again.',
+      nouns: ['wight'],
+      seed: 9,
+      on: ['attack wight', 'push wight', 'pull wight', 'take wight', 'talk wight', 'pet wight', 'shout', 'shout wight'],
+      // The sun's name, said along the wall.
+      word: 'sol',
+      said: 'SOL. For a moment it is noon along the foot of the wall, and the dead lean into the rock as if the light were a wind at their backs. When the word has gone, they are standing as they stood.',
+      saidRested: 'SOL. The light lies along the wall for a moment, on a row of the dead sitting with their hands in their laps. Not one of them looks up.',
+      tried: 'You take the nearest of them by the shoulder and try to turn it round. It is like trying to turn a post. When you let go, it is facing the rock again, as near to it as it can get.',
+      restedTry: 'They have sat down, and they have earned it. You let them be.',
+    },
     deadRestSeen: 'One of the dead has sat down here, at the side of the way, facing north, and does not get up as you pass.',
     deadRest: 'One of the dead, sitting where it stopped, with its back against a drift and its face to the north: the way it was going. It does not get up. It has the look of somebody who walked a long way to hear a thing, and has heard it.',
     deadRestNouns: ['wight'],
@@ -647,8 +685,9 @@ export const frontier: FrontierDef = {
     scarpLook: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways, and you can see no way up it.',
     scarpLookPass: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways.',
     scarpClimb: 'You get a hand on the rock, and then a foot, and then the ice decides the matter for you. You sit in the snow at the bottom of it and think kindly of passes.',
-    followed: 'It comes after you, nose down, on your track.',
+    followed: 'What saw you back there has come on after you, following your track.',
     shaken: 'Whatever was after you stops short of this place, and after a while it turns away.',
+    deadTurn: 'Behind you, the dead have stopped coming. They stand a while where your track goes, and then they turn north again, the way they were going before you crossed it.',
     valley: {
       first: ['The Low', 'The Long', "Drovers'", "Shepherd's", 'The Sledge', 'Alder', 'Rowan', 'Birch', 'The Peat', "Hayward's", 'The Common'],
       second: ['Lane', 'Way', 'Track', 'Bottom', 'Brow', 'Holm', 'Path', 'Road'],

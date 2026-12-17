@@ -355,17 +355,38 @@ function holdAt(c: Content, X: number, Y: number): Hold | null {
  */
 function wayThrough(c: Content, X: number, Y: number, wall: Side): { way: Side; far: number; at: [number, number]; gate: boolean } | null {
   const r = ringOf(X, Y);
+  // From outside a wall, looking back toward home, the passes are the cells on the far side of it.
+  const outside = ringOf(X + STEP[wall][0], Y + STEP[wall][1]) < r;
   const along: Side[] = wall === 'n' || wall === 's' ? ['w', 'e'] : ['n', 's'];
   for (let k = 1; k <= 2 * r; k++)
     for (const way of along) {
       const [x, y] = [X + STEP[way][0] * k, Y + STEP[way][1] * k];
       if (ringOf(x, y) !== r) continue;
+      if (outside) {
+        const [px, py] = [x + STEP[wall][0], y + STEP[wall][1]];
+        if (isPass(c, px, py) && outward(px, py) === BACK[wall]) return { way, far: k, at: [px, py], gate: false };
+        continue;
+      }
       const hand = handAt(c, x, y);
       // A wall with no passes is crossed only at a place made by hand: its gate.
       if (hand && wall === 'n' && c.frontier?.northWall === r) return { way, far: k, at: [x, y], gate: true };
       if (isPass(c, x, y) && outward(x, y) === wall) return { way, far: k, at: [x, y], gate: false };
     }
   return null;
+}
+
+/**
+ * Is this cell on the road the dead walk: the country on one side of home between two walls,
+ * where the living keep out of their way? Hand-made places, passes, and places where somebody
+ * lives or camps keep their own life.
+ */
+export function onDeadRoad(c: Content, X: number, Y: number): boolean {
+  const d = c.frontier?.deadRoad;
+  if (!d || handAt(c, X, Y)) return false;
+  const r = ringOf(X, Y);
+  if (r <= d.from || r > d.to) return false;
+  const lies = d.side === 'n' ? Y < 0 && -Y >= Math.abs(X) : d.side === 's' ? Y > 0 && Y >= Math.abs(X) : d.side === 'e' ? X > 0 && X >= Math.abs(Y) : X < 0 && -X >= Math.abs(Y);
+  return lies && !['camp', 'steading', 'shrine', 'pass'].includes(kindAt(c, X, Y) ?? '');
 }
 
 /**
@@ -590,8 +611,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Something written by hand, if this is where one of them stands.
   const sight = bare ? undefined : sights(c).get(id);
 
-  // Whether a path is drawn across it, away from the valley's roads.
+  // Whether a path is drawn across it, away from the valley's roads. On the dead's road it is
+  // their trail, and it runs north.
   let trodden = false;
+  const theirs = !bare && !!c.frontier?.text.deadTrack && onDeadRoad(c, X, Y);
   const hz = 60 + Math.floor(roll() * 10);
   const walkTop = hz + 30;
 
@@ -605,7 +628,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // A mere beside a road lies off to one side of it, small enough to walk round.
     ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
     ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
-    ...(valley ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
+    ...(theirs ? [{ t: 'path', w: 12, pts: [[150 + Math.floor(roll() * 20), 204], [158, 160], [154 + Math.floor(roll() * 12), 118], [160, hz + 8]] }] : []),
+    ...(valley || theirs ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
     // A valley road always has its path, trodden wide, running through to the places on either side.
     ...(road && (road.ways.includes('e') || road.ways.includes('w')) ? [{ t: 'path', w: 11, pts: [[-6, 134 + Math.floor(roll() * 6)], [96, 136 + Math.floor(roll() * 4)], [224, 134 + Math.floor(roll() * 4)], [326, 134 + Math.floor(roll() * 6)]] }] : []),
     ...(road && (road.ways.includes('n') || road.ways.includes('s')) ? [{ t: 'path', w: 10, pts: [[156 + Math.floor(roll() * 8), 176], [160, 150], [158 + Math.floor(roll() * 6), 118], [160 + Math.floor(roll() * 6) - 3, walkTop - 6], [162, hz + 8]] }] : []),
@@ -657,6 +681,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   for (const [k, t] of (valley?.roads?.[`${X},${Y}`]?.things ?? []).entries()) things.push({ id: `road${k}`, nouns: t.nouns, x: 160, y: 140, reach: 400, look: t.look });
   const npcs: NpcDef[] = [];
   const doors: DoorDef[] = [];
+  const when: NonNullable<RoomDef['scene']['when']> = [];
   let mark: string = valley ? (ground === 'pines' ? 'wood' : ground) : biome;
   let peaceful = false;
   // Nobody leaves a chest of silver beside a road everybody walks.
@@ -790,7 +815,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const inside = march === 0;
   const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
   const tier = (n: number): number => Math.min(n - 1, Math.ceil(level / 2), cap);
-  const tiers = f.life[biome] ?? [[]];
+  const deadRoad = !bare && onDeadRoad(c, X, Y) ? f.deadRoad! : null;
+  // Under the last wall the dead stand at the foot of it, as far as they can go, and nothing else is there.
+  const atWall = !!deadRoad && f.northWall !== undefined && deadRoad.side === 'n' && Y === -f.northWall && walls.includes('n');
+  const tiers = deadRoad ? deadRoad.life : f.life[biome] ?? [[]];
   const kinds = tiers[tier(tiers.length)];
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
   // The roads straight into the middle of the valley are kept clear altogether.
@@ -799,14 +827,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // cell's own numbers, apart from everything else, so a place's look does not hang on it.
   const still = stream(mix(X, Y, f.seed, 211));
   const q = f.quiet;
-  const odds = !q ? 0 : (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
+  const odds = deadRoad ? (atWall ? 1 : deadRoad.quiet) : !q ? 0 : (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
   // The country right round some places is let alone, so that the way to them is open ground.
   const round = (q?.round ?? []).some((at) => { const g = f.grid[at]; return !!g && Math.abs(g[0] - X) + Math.abs(g[1] - Y) === 1; });
-  const empty = !valley && !hold && !!q && (still() < odds || round);
+  const empty = !valley && !hold && !!q && (still() < odds || round || atWall);
   // How many would live here: drawn even where none do, so the rest of the place comes out the same.
   const might = peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
-  const count = empty || hold ? 0 : Math.min(might, crowd);
+  const count = empty || hold ? 0 : Math.min(might, crowd, deadRoad?.most ?? Infinity);
   const spawns: SpawnDef[] = [];
   for (let k = 0; k < might; k++) {
     const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, ...(valley ? { when: 'day' as const } : {}) };
@@ -818,16 +846,29 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const band = hold.life[Math.min(hold.life.length - 1, m)];
     // They stand across the gap, between the player and the way out.
     const [gx, gy] = out === 'e' ? [250, 134] : out === 'w' ? [70, 134] : out === 'n' ? [160, walkTop + 24] : [160, 140];
+    // The one who asks for the toll speaks for the rest.
+    const asks = hold.toll?.keeper ? band.indexOf('bandit') : -1;
     band.forEach((kind, k) => {
+      if (k === asks) kind = hold.toll!.keeper!;
       const off = (k - (band.length - 1) / 2) * 16;
       const [x, y] = out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)];
       // Across a gap to the north or south, they keep to it: whoever walks in from the far side of
       // the picture is not rushed from both hands at once, and can choose which of them to go at.
-      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, ...(out === 'n' || out === 's' ? { post: 36 } : {}) });
+      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [{ not: { flag: `pass.${id}` } }], ...(out === 'n' || out === 's' ? { post: 36 } : {}) });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
     const way = WAY[out!];
-    things.push({ id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way), lookWhen: [{ if: [{ flag: `pass.${id}` }], look: hold.beaten.replace('%s', way) }] });
+    const toll = hold.toll;
+    things.push({
+      id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way), lookWhen: [{ if: [{ flag: `pass.${id}` }], look: hold.beaten.replace('%s', way) }],
+      ...(toll ? { try: [toll.offer], tryWhen: [{ if: [{ flag: `pass.${id}` }], try: [] }] } : {}),
+    });
+    // Whoever holds a pass for what can be taken off travellers will take it as a toll, and let them by.
+    if (toll) {
+      rules.push({ on: toll.on, if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
+      // Whoever speaks to them is told the price.
+      rules.push({ on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *'], if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: `${id}:ask` }] });
+    }
     // What they leave in the picture, between them and the gap, off to one side of the way through.
     const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [148, 160];
     if (hold.mark === 'fire') props.push({ t: 'campfire', x: mx, y: my });
@@ -839,12 +880,16 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // By day there may be game, for anyone with a bow and the patience to use it.
   const game = f.game?.[biome];
   const rare = f.rareGame && depth >= f.rareGame.minDepth && roll() < f.rareGame.odds ? f.rareGame.kind : null;
-  if (game && !bare && roll() < 0.45) spawns.push({ id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' });
+  if (game && !bare && roll() < 0.45 && !deadRoad) spawns.push({ id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' });
 
   // After dark, something else is abroad as well.
   const night = f.life.night;
-  // Where nothing lives by day, something may still pass through by night.
-  const dark = count > 0 || (empty && still() < 0.2);
+  // Where nothing lives by day, something may still pass through by night; and where the dead
+  // are by day, more of them by night. The living and the dead do not keep company: where
+  // something living is, it is alone with whatever comes after dark. On the dead's own road
+  // there are no more of them by night than by day: they are always on it.
+  const living = spawns.some((sp) => sp.when !== 'day' && !c.enemies[sp.kind]?.undead);
+  const dark = (count > 0 && !living && !deadRoad) || (empty && still() < 0.3 && !atWall);
   if (might && night?.length && !valley) {
     const abroad = night[tier(night.length)];
     if (abroad.length) {
@@ -870,7 +915,6 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     else if (f.gates[hand]?.includes(BACK[way])) exits[way] = hand;
   }
 
-  const when: NonNullable<RoomDef['scene']['when']> = [];
   if (sight) {
     const at = spot() ?? [side < 0 ? 70 : 250, 158];
     if (sight.prop) props.push({ ...sight.prop, x: at[0], y: at[1] });
@@ -878,6 +922,29 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     things.push({ reach: 34, ...sight.thing, id: sight.id, x: at[0], y: at[1] + 2 });
     for (const r of sight.rules ?? [])
       rules.push({ ...r, do: r.do.map((e) => ('spawn' in e ? { ...e, x: at[0] + e.x, y: at[1] + e.y, level: e.level ?? level + 1 } : e)) });
+  }
+
+  // At the foot of the last wall, the dead who walked as far as they could, standing with their
+  // faces to the rock; once they walk no more, sitting where they stood.
+  if (atWall && f.text.wallDead) {
+    const top = walkTop + 12;
+    const stood: PropDef[] = [];
+    const wr = stream(mix(X, Y, f.seed, 401));
+    for (let x = 26 + Math.floor(wr() * 10); x < 296; x += 11 + Math.floor(wr() * 9)) {
+      if (wr() < 0.18) continue;
+      stood.push({ t: 'folk', x, y: top + Math.floor(wr() * 5), seed: f.text.wallDead.seed, v: 'idle-up' });
+    }
+    const rest = c.rest ?? [];
+    when.push({ if: rest.length ? [{ any: rest.map((r) => ({ not: r })) }] : [], props: stood });
+    if (rest.length) when.push({ if: rest, props: stood.map((p) => ({ ...p, v: 'sit-up' })) });
+    things.push({ id: 'walldead', nouns: f.text.wallDead.nouns, x: 160, y: top + 2, reach: 400, look: f.text.wallDead.look, ...(rest.length ? { lookWhen: [{ if: rest, look: f.text.wallDead.rested }] } : {}) });
+    const w = f.text.wallDead;
+    rules.push(
+      ...(rest.length ? [{ on: w.word, if: rest, do: [{ say: w.saidRested }] }, { on: w.on, if: rest, do: [{ say: w.restedTry }] }] : []),
+      { on: w.word, do: [{ say: w.said }] },
+      { on: w.on, do: [{ say: w.tried }] },
+      { enter: true, do: [{ set: 'seen.walldead' }] },
+    );
   }
 
   // Small things to find.
@@ -966,8 +1033,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const drawn = pick(text.look);
   const byHand = valley?.roads?.[`${X},${Y}`];
   const opening = byHand?.look ?? (valley ? drawn : openingAt(c, X, Y));
-  const describe = (way: string, beaten = false): string =>
-    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${far}${road ? ' ' + road.says : ''}${scarp}${way}`;
+  // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
+  const trail = deadRoad && f.text.deadRoad?.length ? ' ' + f.text.deadRoad[mix(X, Y, f.seed, 307) % f.text.deadRoad.length] : '';
+  const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';
+  const describe = (way: string, beaten = false, still = standing): string =>
+    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${deadRoad ? '' : far}${atWall ? '' : trail}${road ? ' ' + road.says : ''}${scarp}${way}${still}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
   // Whatever else is drawn large enough to be looked at answers when it is. Added last, so that
   // nothing placed earlier moves for it.
@@ -976,12 +1046,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const boulder = at('boulder');
   if (boulder && !has('boulder') && f.text.boulders) things.push({ id: 'boulders', nouns: ['boulder'], x: boulder.x, y: boulder.y, reach: 400, look: f.text.boulders });
   if (trodden && !has('path') && f.text.trodden) things.push({ id: 'path', nouns: ['path'], x: 160, y: 138, reach: 400, look: f.text.trodden });
+  if (theirs && f.text.deadTrack) {
+    things.push({ id: 'path', nouns: ['path', 'tracks'], x: 160, y: 150, reach: 400, look: f.text.deadTrack[0] });
+    rules.push({ on: ['follow', 'follow *'], do: [{ say: f.text.deadTrack[1] }] });
+  }
   const pile = biome === 'steading' && at('woodpile');
   if (pile && f.text.woodpile) things.push({ id: 'woodpile', nouns: ['woodpile'], x: pile.x + 16, y: pile.y, reach: 400, look: npcs.length ? f.text.woodpile : f.text.woodpileLeft ?? f.text.woodpile });
   const barrel = biome === 'steading' && at('barrel');
   if (barrel && f.text.barrel) things.push({ id: 'barrel', nouns: ['barrel'], x: barrel.x, y: barrel.y, reach: 400, look: f.text.barrel });
   const lookOpen = opened ? describe(opened.says) : look;
   const lookWhen: LookWhen[] = [
+    ...(atWall && f.text.wallDead && c.rest?.length ? [{ if: c.rest, look: describe(toward ? ' ' + toward.replace('%s', along) : '', false, ' ' + f.text.wallDead.restedSeen) }] : []),
     ...(rested && f.text.deadRestSeen && opened ? [{ if: [...c.rest!, { flag: opened.flag }], look: `${lookOpen} ${f.text.deadRestSeen}` }] : []),
     ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),

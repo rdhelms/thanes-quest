@@ -32,6 +32,30 @@ export const behaviours: Record<string, Behaviour> = {
     sim.setQuest('hearth', 1);
   },
 
+  /**
+   * The toll at a pass held by reavers: all the silver a traveller carries. Asked for the first
+   * time, it is named; the second time, it is paid, and they let the traveller by and go off along
+   * the wall to wait for somebody else. With nothing to pay, there is nothing to be done but fight.
+   */
+  payToll: (sim, arg) => {
+    const [id, only] = String(arg ?? '').split(':');
+    const at = parseWild(id);
+    const hold = sim.content.frontier?.marches?.holds.find((h) => h.toll && sim.rs.actors.some((a) => a.id.startsWith(`${id}:hold`) && hostile(sim, a)));
+    if (!at || !hold?.toll) return;
+    const f = sim.state.flags;
+    if (sim.p.gold <= 0) return void sim.say(hold.toll.broke);
+    if (!f[`toll.${id}`] || only === 'ask') {
+      f[`toll.${id}`] = true;
+      return void sim.say(hold.toll.ask.replace('%n', String(sim.p.gold)));
+    }
+    sim.p.gold = 0;
+    sim.rs.actors = sim.rs.actors.filter((a) => !a.id.startsWith(`${id}:hold`));
+    f[`pass.${id}`] = true;
+    sim.award(`pass.${id}`, 5);
+    sim.sound('quest');
+    sim.say(hold.toll.paid);
+  },
+
   /** A guard of the north gate, knocked down, gets up again; and is the harder for it. */
   guardRises: (sim) => {
     const def = sim.content.enemies.gateguard;

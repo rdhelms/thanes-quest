@@ -27,18 +27,28 @@ Three things are kept in Hollowmere, and nobody knows who for.
   ring by for when there is.
 
 Beyond the valley is the wild. It belongs to nobody, and it holds trappers, reavers, beasts, and the
-dead. Reavers live on whatever they can take from whoever walks past, and do not ask first. Most of
+dead. Reavers live on whatever they can take from whoever walks past, and do not ask first. They are
+what is left of towns that grew too cold to keep, Eldmark's most of all: when a town thins, those
+with somewhere to go go there, and those with nowhere go as far as the first wall and stand in the
+gaps in it. Every one of them wears on a thong round the neck the iron key of a door a long way off.
+Some drink at the inn, and say Hollowmere as if it were a long word. Most of
 the wild is empty country, and what is killed out there stays dead a while before something else
 moves in. Nothing hunts on the valley's own roads. Out there the ground is frozen too deep for a spade, so nobody buries anybody, and the dead do
 not stay where they are put. They walk, with frost in their beards, at the pace of people who have
-been going somewhere a long time and are no nearer. They all go one way: north. Whatever catches a
+been going somewhere a long time and are no nearer. They all go one way: north. They turn off it
+only for something warm that comes close, follow it a little way, and then go back to their road.
+Between the first wall and the last, their road is trodden broad by a great many feet, all going
+north and none coming back, and at the foot of the last wall they stand close together with their
+faces to the rock, as near to it as they can get, on either side of the gate. Nobody living knows
+what they go to. Whatever else catches a
 traveller's scent follows it from place to place, and gives up only at a haven (a shrine, or a
 steading where somebody lives) or at the lip of the valley, which nothing follows anybody into.
 
 A long day's walk out, past every place with a name, the land goes up in a wall of sheer rock that
 runs right round the country, and beyond it there is another. Each wall is crossed only at a few
-passes, and every pass is held, by reavers who take a toll of whatever a traveller carries or by a
-pack denned in the gap. All along the wall the way to the nearest pass can be told by its keepers'
+passes, and every pass is held, by reavers or by a pack denned in the gap. Reavers let anybody
+through who pays their toll, which is every coin a traveller has, and then go off along the wall to
+wait somewhere else. All along the wall the way to the nearest pass can be told by its keepers'
 fire or their howling, and folk who tell of a place beyond the wall tell the way through it. Once
 beaten, a pass stays open. On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
@@ -167,8 +177,13 @@ The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and i
 where Marta says "Wipe your feet," and Tova is learning to knit, badly, on Marta's own purple
 muffler, unravelled.
 
-Northward, under the Hanging Tree, reavers camp beneath a dead oak hung with ropes. The Thane cuts
-down the dead and lays them straight. Every one had been hanging with its face to the north.
+Northward, under the Hanging Tree, reavers camp beneath a dead oak hung with ropes, with a name cut
+into the bark over each: ASLAUG, ORM, HILD, KETIL'S BOY, MOTHER. They are the reavers' own dead,
+hung up where they can be seen, because left lying they would get up and walk off north; the
+reavers warn the Thane off the tree, and let anybody go round. The Thane may get past them and cut
+the dead down and lay them straight under their names. Every one had been hanging with its face to
+the north. Cut down while the dead still walk, they walk: when the Thane comes back that way the snow
+is pressed flat where they lay, and their tracks go north.
 
 At the gate, two square towers stand in the gap in the last wall, and between them stand dead men
 in old mail of a make the Thane has never seen, frost to the bone, like men waiting to be relieved. They cannot
@@ -222,9 +237,9 @@ left with a brass ring and a very long walk.
 
 The walk home takes fourteen days, for anybody who walks it. The thaw goes south faster than
 anybody can walk. The dead have stopped walking: the guards sit in a
-row inside their towers like men at the end of a long watch, the dead under the Hanging Tree sink
+row inside their towers like men at the end of a long watch, the dead still lying under the Hanging Tree sink
 into the soft snow as into a bed, and those on the roads have sat down where they were, facing
-north. At the barrow the stone has been moved and set back, and the snow is trodden by the whole
+north, and those at the last wall with their heads against the stone. At the barrow the stone has been moved and set back, and the snow is trodden by the whole
 village. ORUN shows the swept place: a woman with a brass ring, a small boy in the crook of her arm,
 and Tova's blanket over both.
 

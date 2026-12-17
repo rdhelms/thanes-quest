@@ -1,6 +1,7 @@
 // Real-time fighting: swings, blocking and parrying, arrows and bolts, enemy behaviour, and the
 // learn-by-doing skills (and their perks) that all of it feeds.
 
+import { parseWild } from './frontier';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
@@ -364,6 +365,24 @@ function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: numb
   const free = (x: number, y: number): boolean =>
     x > 6 && x < PW - 7 && y > sc.walkTop && y < PH - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
   let moved = false;
+  // Blocked going up or down, with next to nothing to make up across: step round it, and keep on
+  // round it until the way is clear, rather than straight back into it.
+  if (Math.abs(dx) < 4 && Math.abs(sy) > 0.05 && !free(a.x + sx, a.y + sy)) {
+    if (free(a.x, a.y + sy)) a.y += sy;
+    else {
+      const slide = a.ai.slide || (sim.rand() < 0.5 ? 1 : -1);
+      const nx = a.x + slide * speed;
+      // Only the side it is stepping toward has to be clear: it may be wedged against the other.
+      if (nx > 6 && nx < PW - 7 && !sc.blocked(nx, a.y) && !sc.blocked(nx + slide * 4, a.y)) {
+        a.x = nx;
+        a.ai.slide = slide;
+      } else a.ai.slide = -slide;
+    }
+    a.act = 'walk';
+    a.t++;
+    a.frame = Math.floor(a.t / (beast ? 2 : 4)) & 3;
+    return;
+  }
   if (Math.abs(sx) > 0.05 && free(a.x + sx, a.y)) {
     a.x += sx;
     moved = true;
@@ -432,13 +451,29 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // not stop: others of its kind with it come too. Until then it keeps to its own business, and can be
   // gone round. Whatever follows the player in from another screen has seen them already.
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
-    const notice = def.ai === 'archer' ? 170 : 120;
+    // The dead on their way north turn only for somebody who comes close, and each for itself.
+    const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
     if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
       let pack = 0;
       for (const b of sim.rs.actors)
-        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) (b.ai.seen = 1), pack++;
+        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;
       // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
       if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
+    } else if (def.drift && !def.alone && !(ai.post > 0)) {
+      // On its way north, at the pace of somebody who has been going there a long time. Out in
+      // the wild it walks on out of the picture; where there is no way on north, or in a place
+      // made by hand, it stands at the back of it, facing the way it was going.
+      // Each at its own pace, on its own line and stopping at its own place, so that they go
+      // strung out and spread apart, not in a rank.
+      const own = (sim.rs.actors.indexOf(a) * 3) % 5;
+      const top = sim.scene().walkTop + 3 + own * 6;
+      if (a.y > top + 1) moveToward(sim, a, a.x + (own - 2) * 14, top, Math.min(0.35, speed * 0.45) * (0.6 + own * 0.1), beast);
+      else if (parseWild(sim.state.room) && sim.room.exits?.n) ai.gone = 1;
+      else {
+        a.act = 'idle';
+        a.dir = 'up';
+      }
+      return;
     } else {
       // Nosing about, a few steps at a time.
       if (!(ai.walk > 0)) {
@@ -503,9 +538,10 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Somebody coming close is told so first, in so many words.
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
   if (ai.post > 0 && !ai.warned && (def.warn ? fromPost < ai.post + 90 : fromPost <= ai.post)) {
-    // One word for the pack: those keeping the same ground with it have had their say too.
+    // One word for the pack: those keeping the same ground with it have had their say too. A
+    // warning in so many words speaks for everybody keeping that ground, of whatever kind.
     let pack = 0;
-    for (const b of sim.rs.actors) if (b.ref === a.ref && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
+    for (const b of sim.rs.actors) if ((b.ref === a.ref || def.warn) && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
     sim.note(def.warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
   }
   if (ai.post > 0 && fromPost > ai.post) {

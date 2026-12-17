@@ -124,7 +124,9 @@ const items: Record<string, ItemDef> = {
   tomeWard: tome('tomeWard', 'ward', 'grey tome', 'A book bound in grey iron-cloth. WARD: Against What Is Coming.', 'You feel the air around you consider hardening, and wait to be asked.'),
 };
 
-const robber: Effect[] = [{ add: 'bandits.killed', n: 1 }, { gold: 3 }, { chance: 0.25, do: [{ give: 'potion', took: 'It was carrying a red draught.' }] }];
+const robber: Effect[] = [{ add: 'bandits.killed', n: 1 }, { gold: 3 }, { chance: 0.25, do: [{ give: 'potion', took: 'There was a red draught on the body.' }] }];
+/** A reaver out in the wild carries a key on a thong, for a door a long way off. */
+const reaver: Effect[] = [...robber, { set: 'reaver.key' }];
 
 const enemies: Record<string, EnemyDef> = {
   wolf: {
@@ -144,9 +146,9 @@ const enemies: Record<string, EnemyDef> = {
     hail: '"Everything you\'re carrying," he says, "and then we\'ll see." He has not stopped coming.',
     notice: 'A man with a sword has seen you, and is coming, looking at your pack and not your face.',
     strikes: 'The bandit\'s sword finds you.',
-    dead: 'A man in a cloak too short for him, dead in the snow. Nothing on him says who he was.',
+    dead: 'A man in a cloak too short for him, dead in the snow. Round his neck, on a thong, is a big iron door-key, worn bright with handling.',
     kills: 'The bandit goes through your pockets, finds almost nothing, and is briefly sorry he bothered.',
-    death: [...robber],
+    death: [...reaver],
   },
   archer: {
     id: 'archer', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
@@ -155,9 +157,9 @@ const enemies: Record<string, EnemyDef> = {
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
     notice: 'Somebody with a bow has seen you, and is drawing.',
     strikes: 'An arrow. You did not see where from until it hit.',
-    dead: 'A thin robber, dead, with the short bow still in one hand and the arrows spilled out of the quiver.',
+    dead: 'A thin robber, dead, with the short bow still in one hand and the arrows spilled out of the quiver. There is a door-key on a thong round the neck.',
     kills: 'You never do find out where the last arrow came from.',
-    death: [...robber],
+    death: [...reaver],
   },
   // The one who keeps the watchtower: a robber with a fire, who wants the road left to him and his fire to himself.
   lookout: {
@@ -173,7 +175,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [...robber],
   },
   wight: {
-    id: 'wight', name: 'dead walker', nouns: ['wight'], ai: 'wight', undead: true, hp: 34, dmg: 9, speed: 0.75,
+    id: 'wight', name: 'dead walker', nouns: ['wight'], ai: 'wight', undead: true, drift: true, hp: 34, dmg: 9, speed: 0.75,
     hail: 'It does not answer. It has turned off its way to come at you.',
     notice: 'One of the dead has stopped walking. It turns, slowly, toward you.',
     strikes: 'The dead thing\'s blow lands, and the cold of it goes in further than the blade.',
@@ -217,7 +219,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { say: 'The Greyback goes down like a wall falling. For a moment the crags are very quiet. Then, somewhere, a crow starts telling everyone.' }],
   },
   rimewalker: {
-    id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker'], ai: 'wight', undead: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
+    id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker'], ai: 'wight', undead: true, drift: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
     spec: { skin: 'ice', hair: 'white', hairStyle: 'long', tunic: 'ice', legs: 'ice', boots: 'snow', cloak: 'snow', eyes: 'glow', armed: true, outline: 'ice', size: 1.2, ragged: true },
     look: 'Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it.',
     notice: 'Something in a coat of ice has turned toward you.',
@@ -232,19 +234,40 @@ const enemies: Record<string, EnemyDef> = {
     hail: '"Toll," says the chief. "It\'s whatever you\'ve got. Today that\'s all of it."',
     notice: '"Toll," calls a big man in a fur cloak, and the rest of them get up.',
     strikes: 'The chief\'s blade.',
-    dead: 'The reaver chief, dead, in a good cloak that was not made for him.',
+    dead: 'The reaver chief, dead, in a good cloak that was not made for him. On a thong round his neck is a ring of iron door-keys, a dozen of them, for a dozen doors.',
     kills: 'The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well.',
-    death: [{ add: 'bandits.killed', n: 1 }, { gold: 14 }, { give: 'potion', took: 'He carried silver, and a red draught.' }],
+    death: [{ add: 'bandits.killed', n: 1 }, { gold: 14 }, { give: 'potion', took: 'He carried silver, and a red draught.' }, { set: 'reaver.key' }],
   },
   // The guards of the north gate. They are not to be beaten: whatever is knocked down gets up again.
   gateguard: {
-    id: 'gateguard', name: 'gate guard', nouns: ['guard', 'wight'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
+    id: 'gateguard', name: 'gate guard', nouns: ['guard'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
     hail: 'It does not answer. It looks at you the way a door looks at you.',
     spec: { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', eyes: 'glow', armed: true, outline: 'ice', size: 1.15, ragged: true },
     look: 'A dead man in old mail of a make you do not know, frost to the bone, still at his post with what is left of a spear. He has the look of a man waiting to be relieved.',
     kills: 'The guard does what he was posted to do. Afterwards he goes back to his place in the row, and you are found a place at the end of it.',
     death: [{ run: 'guardRises' }],
   },
+};
+
+// The reavers who hold a gap in the wall will let anybody through who pays, and one of them says so.
+enemies.tollman = {
+  ...enemies.bandit,
+  id: 'tollman',
+  name: 'reaver',
+  nouns: ['reaver', 'bandit'],
+  spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur', size: 1.08 },
+  look: 'The biggest of them, in a fur cloak that was made for somebody else. The others look at him before they look at you.',
+  warn: '"Far enough," says the biggest of the reavers, and gets up from the fire. "Nobody goes through here for nothing. The toll is whatever you\'ve got on you. Pay it, or go round."',
+  hail: '"You heard me," says the big reaver. "Everything you\'ve got, and the gap\'s yours. Or go round."',
+};
+
+// The reavers under the Hanging Tree keep to it. Whoever goes round is let go round; whoever comes
+// up to the tree has to get past them.
+enemies.treechief = {
+  ...enemies.chief,
+  id: 'treechief',
+  warn: '"That\'s far enough," calls a big man in a fur cloak, from under the tree. The others are getting up. "Go round."',
+  hail: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."',
 };
 
 const spells: Record<string, SpellDef> = {
@@ -492,6 +515,36 @@ const rules: Rule[] = [
 
 // What a skald would sing of. Only the ones done are ever shown, so the list can grow without end.
 // The end of the story is last, because the list is sung again when the story ends.
+// What the hero makes of a thing, with nobody to ask: only what they have seen, and been told.
+const reaverWonder: Content['wonder'] = {
+  reaver: [
+    { if: [{ flag: 'reaver.key' }], say: 'Robbers, who live on what they take from whoever walks past, and hold the gaps in the wall to take it. They wear other people\'s cloaks, and round their necks, every one of them, they carry the key of a door. Wherever the doors are, they are a long way off. Somebody who has been here longer than you may know whose they were.' },
+    { say: 'Robbers, who live on what they take from whoever walks past. Where they were before that, you have no idea. Somebody who has been here longer than you may know.' },
+  ],
+};
+const wonder: Content['wonder'] = {
+  ...reaverWonder,
+  bandit: reaverWonder!.reaver,
+  wight: [
+    { if: [{ flag: 'winter.broken' }], say: 'They have stopped walking. Wherever the end of the word found them, they sat down, facing north, like people who have heard what they came to hear.' },
+    { if: [{ flag: 'hollow.seen' }], say: 'They walk north, every one of them, the way the warmth of the whole country goes. You have seen where it goes.' },
+    { if: [{ any: [{ flag: 'seen.northgate' }, { flag: 'seen.walldead' }] }], say: 'Out here the ground is too hard for a spade, so nobody buries anybody, and the dead get up and walk: north, every one of them, as far as the last wall, and there they stand with their faces to the rock. On the way they come at anything warm. What they are going to, you do not know yet.' },
+    { say: 'Out here the ground is too hard for a spade, so nobody buries anybody, and the dead get up and walk. Every one you have seen was walking north, until it saw you, and then it came at you instead.' },
+  ],
+  eldmark: [
+    { if: [{ flag: 'sight.fingerpost' }], say: 'A town. The fingerpost said three days to it, and somebody cut NOT ANY MORE underneath. You have only ever heard of it as a place people came from.' },
+    { say: 'A town, once. You have only ever heard of it as a place people came from.' },
+  ],
+  gap: [
+    { if: [{ flag: 'gate.open' }], say: 'The guards went back into their towers for the sun\'s name, and the road north is open.' },
+    { if: [{ quest: 'north', min: 2 }], say: 'Fenn says there is a gate in the last wall, kept by men who have been dead longer than anybody remembers, and that past it the wind stops.' },
+  ],
+  north: [{ if: [{ quest: 'north', min: 2 }], say: 'A road, a gate in the last wall, and past it a place where the wind stops. Fenn has it from six books and one liar.' }],
+  sol: [{ if: [{ knows: 'word:sol' }], say: 'The sun\'s own name, which the dead cannot stand. You had it from under the Giant\'s Table, where it shows only after dark.' }],
+  tree: [{ if: [{ flag: 'seen.hangtree' }], say: 'A dead oak, hung with ropes, with a name cut into the bark over each one, and reavers camped as close under it as they can get.' }],
+  key: [{ if: [{ flag: 'reaver.key' }], say: 'An iron door-key, worn bright, on a thong round a reaver\'s neck. Whatever door it opens is a long way from where you found it.' }],
+};
+
 const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
@@ -511,7 +564,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'sight.shuthouse' }], text: "Opened a dead man's door with a word, and slept a night out of the wind." },
   { if: [{ flag: 'bell.rung' }], text: 'Rang the Sunken Bell, which had waited a long time to be answered.' },
   { if: [{ knows: 'word:sol' }], text: "Waited for dark at the Giant's Table, and read what only shows then." },
-  { if: [{ flag: 'tree.cut' }], text: 'Cut down the dead under the Hanging Tree, and laid them straight.' },
+  { if: [{ flag: 'tree.walked' }], text: 'Cut down the reavers\' dead from the Hanging Tree and laid them straight; and they got up and went north.' },
+  { if: [{ flag: 'tree.cut' }, { not: { flag: 'tree.walked' } }], text: 'Cut down the dead under the Hanging Tree, and laid them straight.' },
   { if: [{ flag: 'tree.looted' }], text: 'Robbed the robbers under the Hanging Tree.' },
   { if: [{ flag: 'gate.open' }], text: "Said the sun's name at the north gate, to dead men still waiting to be relieved." },
   { if: [{ knows: 'word:orun' }], text: 'Read ORUN from the stone an old man looked sixty years for, on the far side of a gate he turned back from.' },
@@ -562,6 +616,7 @@ export const content: Content = {
     { text: 'There is smoke from one roof. Whoever is under it will know what has happened here.' },
   ],
   deeds,
+  wonder,
   fallbacks,
   intro,
 };

@@ -1192,7 +1192,7 @@ function writing(sc: Scene, p: P): void {
  * 'sit-up' (the back to the viewer), 'sit-left', 'sit-right', 'sit-down', 'kneel-up'; `seed`
  * picks who it is. They take up the floor they sit on.
  */
-const FOLK: { skin: RampName; hair: RampName; style: CharSpec['hairStyle']; wrap: RampName; beard?: boolean }[] = [
+const FOLK: { skin: RampName; hair: RampName; style: CharSpec['hairStyle']; wrap: RampName; beard?: boolean; spec?: CharSpec }[] = [
   { skin: 'skin', hair: 'brown', style: 'hood', wrap: 'grey' },
   { skin: 'skin', hair: 'blond', style: 'long', wrap: 'leather' },
   { skin: 'skin', hair: 'grey', style: 'short', wrap: 'fur', beard: true },
@@ -1203,14 +1203,16 @@ const FOLK: { skin: RampName; hair: RampName; style: CharSpec['hairStyle']; wrap
   { skin: 'skin', hair: 'grey', style: 'long', wrap: 'brown' },
   // The last is no villager: a guard of the old kingdom, frost to the bone, off watch at last.
   { skin: 'ice', hair: 'white', style: 'short', wrap: 'ice', beard: true },
+  // Nor this: one of the dead who walk north, come as far as they can.
+  { skin: 'wight', hair: 'white', style: 'short', wrap: 'fur', beard: true, spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'grey', hunch: true, ragged: true, bias: -0.4 } },
 ];
 function folk(sc: Scene, p: P): void {
   const { x, y } = p;
   const f = FOLK[(p.seed ?? 0) % FOLK.length];
   const guard = f.skin === 'ice';
-  const spec: CharSpec = guard
+  const spec: CharSpec = f.spec ?? (guard
     ? { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', armed: true, ragged: true }
-    : { skin: f.skin, hair: f.hair, hairStyle: f.style, beard: f.beard, tunic: f.wrap, legs: 'leather', boots: 'leather', cloak: f.wrap, hunch: true, bias: -0.1 };
+    : { skin: f.skin, hair: f.hair, hairStyle: f.style, beard: f.beard, tunic: f.wrap, legs: 'leather', boots: 'leather', cloak: f.wrap, hunch: true, bias: -0.1 });
   // `lit` below 1 puts them in the shadow of wherever they are.
   const dim = p.lit ?? 1;
   const [act, dir] = (p.v ?? 'sit-up').split('-') as [Act, string];

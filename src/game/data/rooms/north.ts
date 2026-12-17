@@ -27,6 +27,9 @@ const noFire = (ids: string[]): RoomDef['rules'] => [
   { on: ['listen', 'listen *'], if: [HELD, { at: ids }], do: [{ say: 'Nothing. No wind. You can hear your own eyelids.' }] },
 ];
 
+/** The dead who came up the road as far as the gate, standing along the foot of the wall on either side of it. */
+const WALLDEAD: NonNullable<RoomDef['scene']['when']>[number]['props'] & object = [28, 41, 57, 66, 80, 241, 254, 263, 279, 292].map((x, k) => ({ t: 'folk', x, y: 121 + ((k * 3) % 5), v: 'idle-up', seed: 9 }));
+
 const stillSky = (held: string, broken: string): ThingDef => ({ id: 'sky', nouns: ['sky', 'weather', 'mountain'], x: 160, y: 60, reach: 400, look: held, lookWhen: [{ if: [BROKEN], look: broken }] });
 
 export const northgate: RoomDef = {
@@ -34,10 +37,10 @@ export const northgate: RoomDef = {
   mark: 'gate',
   music: 'barrow',
   name: 'The Gate',
-  look: 'The last wall you can see runs right across the north, and in the one gap in it stands a gate: two square towers, and no doors between them. In the gap, in a row, stand dead men in old mail of a make you have never seen. They are frost to the bone, and still at their posts.',
+  look: 'The last wall you can see runs right across the north, and in the one gap in it stands a gate: two square towers, and no doors between them. In the gap, in a row, stand dead men in old mail of a make you have never seen. They are frost to the bone, and still at their posts. On either side of the towers, all along the foot of the wall, more of the dead are standing with their faces to the rock.',
   lookWhen: [
-    { if: [BROKEN], look: 'Two square towers stand in the one gap in the north wall, and the road runs between them. The doors of the towers stand open. Inside, the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. There is a thin rain.' },
-    { if: [{ flag: 'gate.open' }], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. The guards have gone back into the dark of their towers. Past the gate the old road goes on north, and there is no track on it.' },
+    { if: [BROKEN], look: 'Two square towers stand in the one gap in the north wall, and the road runs between them. The doors of the towers stand open. Inside, the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. Along the foot of the wall the rest of the dead have sat down where they stood. There is a thin rain.' },
+    { if: [{ flag: 'gate.open' }], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. The guards have gone back into the dark of their towers. Along the foot of the wall on either side the dead still stand with their faces to the rock. Past the gate the old road goes on north, and there is no track on it.' },
   ],
   scene: {
     kind: 'outdoor', horizon: 60, walkTop: 112,
@@ -50,8 +53,12 @@ export const northgate: RoomDef = {
       { t: 'boulder', x: 272, y: 156, r: 7, seed: 606 },
       { t: 'deadtree', x: 292, y: 140, h: 44, seed: 607 },
     ],
-    // After the thaw, the guards are to be seen sitting just inside the doors.
-    when: [{ if: [BROKEN], props: [{ t: 'folk', x: 113, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, { t: 'folk', x: 209, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }] }],
+    // After the thaw, the guards are to be seen sitting just inside the doors, and the dead along
+    // the wall sitting where they stood.
+    when: [
+      { if: [BROKEN], props: [{ t: 'folk', x: 113, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, { t: 'folk', x: 209, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, ...WALLDEAD.map((p) => ({ ...p, v: 'sit-up' }))] },
+      { if: [HELD], props: WALLDEAD },
+    ],
   },
   exits: { n: 'oldroad' },
   holds: { n: 'The dead guards close the way, shoulder to shoulder, with their spears up.' },
@@ -72,7 +79,12 @@ export const northgate: RoomDef = {
       lookWhen: [{ if: [BROKEN], look: 'The dead guards are sitting with their backs against the stones, all in a row, with what is left of their spears across their knees, like men at the end of a long watch.' }],
     },
     { id: 'wall', nouns: ['scarp', 'mountain'], x: 160, y: 100, reach: 400, look: 'Sheer rock, east and west as far as you can see, and nothing but this one gap in it. There is no other wall beyond it, only a sky of a different white.' },
-    { id: 'snow', nouns: ['snow', 'ground', 'path'], x: 160, y: 150, reach: 400, look: 'The old road, under the snow, running up to the gate. Nothing has trodden it this winter but you; nor, by the look of it, for a good many winters before.' },
+    { id: 'snow', nouns: ['snow', 'ground', 'path'], x: 160, y: 150, reach: 400, look: 'The old road, under the snow, running up to the gate. A great many feet have come up it, and every track turns off short of the towers and goes along under the wall, east or west. Not one goes between them.' },
+    {
+      id: 'walldead', nouns: ['wight'], x: 52, y: 124, reach: 400,
+      look: 'Men and women, old and young, in the clothes they died in, with frost in their hair. They came up the road as far as the towers, and no further, and stand along the foot of the wall with their faces to the rock, as near to it as they can get. Not one of them turns its head.',
+      lookWhen: [{ if: [BROKEN], look: 'They have sat down along the foot of the wall where they stood, with their faces to the rock and their hands in their laps. The frost is going out of their hair.' }],
+    },
     stillSky('North of the wall the sky is very white, and very even. Nothing moves in it. You can stand here and see where the wind stops.', 'There is weather over the wall: cloud, moving, and rain coming out of it.'),
   ],
   rules: [
@@ -109,6 +121,8 @@ export const northgate: RoomDef = {
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], if: [BROKEN], do: [{ say: 'You stand in the doorway a moment. They are sitting in a row along the wall, and one of them has let his head go back against the stone. You do not go in.' }] },
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], do: [{ say: 'The doorways are dark, and what is in the dark belongs there. You stay on the road.' }] },
     { on: ['climb scarp', 'climb gap', 'climb'], do: [{ say: 'The rock is sheer and glazed with ice. There is no way up it. There is the gate.' }] },
+    { on: ['attack wight', 'push wight', 'pull wight', 'take wight', 'talk wight', 'pet wight'], if: [BROKEN], do: [{ say: 'They have sat down, and they have earned it. You let them be.' }] },
+    { on: ['attack wight', 'push wight', 'pull wight', 'take wight', 'talk wight', 'pet wight'], do: [{ say: 'You take the nearest of them by the shoulder and try to turn it round. It is like trying to turn a post. When you let go, it is facing the rock again, as near to it as it can get.' }] },
   ],
 };
 
@@ -156,7 +170,7 @@ export const oldroad: RoomDef = {
       do: [
         { teach: 'word:orun' }, { run: 'study', arg: 40 }, { sound: 'word' }, { score: 10, id: 'word.orun' },
         { say: 'You read the worn rune, and stand in the road for a while with your hand on the stone, thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from.\n\nThe word is ORUN. It shows what is hidden.' },
-        { note: 'Tip: type ORUN to speak the word.' },
+        { note: 'Tip: ORUN is on the buttons now. It can be typed, too.' },
       ],
     },
     { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune'], if: [{ near: 'stone' }], do: [{ say: 'The rune glows faintly now. It has given you what it had.' }] },

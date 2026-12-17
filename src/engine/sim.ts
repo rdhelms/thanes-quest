@@ -774,18 +774,24 @@ export class Sim {
     const sent = Object.entries(this.state.flags).some(([name, room]) => (name === 'goal' || name.startsWith('goal.')) && room === this.state.room);
     if (sent) return [];
     const p = this.p;
+    // The dead have somewhere to be: one picture behind the living they turn from, and go on north.
+    let turned = false;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];
       if (!def || !hostile(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
       // A thing with a home of its own, that does not come back once beaten, stays where it was put.
       if (!a.id.startsWith('dyn:') && !(this.room.spawns ?? []).find((sp) => sp.id === a.id)?.respawn) return false;
-      return (a.ai.lag ?? 0) > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) <= CHASE_RANGE;
+      const after = (a.ai.lag ?? 0) > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) <= CHASE_RANGE;
+      if (after && def.drift && (a.ai.chase ?? 0) >= 1) return !(turned = true);
+      return after;
     });
     if (close.length && (!parseWild(to) || roomOf(this.content, to)?.haven)) {
       const shaken = this.content.frontier?.text.shaken;
       if (shaken) this.note(shaken);
       return [];
     }
+    const turn = this.content.frontier?.text.deadTurn;
+    if (turned && turn) this.note(turn);
     return close;
   }
 
