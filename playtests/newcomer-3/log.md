@@ -842,7 +842,7 @@ bit with the little girl and the fire. It's lovely. Then tell me if you got past
   fixed next. I read it before playing. It didn't steer where I went (the game sent me to the
   Giant's Table on its own) but I knew the name of the place before Fenn said it. I opened nothing
   else outside this brief and my folder, and used no hints.
-- **Typing.** I typed three times, each time because the buttons had failed me ("leave" twice,
+- **Typing.** I typed four times, each time because the buttons had failed me ("leave" twice,
   "where is the tarn" twice). Each time it worked first go and felt easy. It never felt like the
   richer way to play; it felt like the rescue. If the game had shown me a typed command that did
   something fun, I might have tried more.
