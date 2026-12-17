@@ -540,3 +540,45 @@ of wandering and nearly quitting.
 
 Also: "two ridges east" of where? Of here (the barrow)? Of the village? I'll guess the village and go
 east past Gorm's.
+
+## 1:10–1:16 (22:30) Fenn
+
+"Two ridges east" — I took that to mean east of the village. East of Gorm's Farm I passed "The
+Hungry Teeth" (rocks) and "Lost Lough", which looks like a little frozen pond and whose Look around
+says "A tarn in a hollow of the land." So I thought I'd found the tarn, but there's no Fenn. Went one
+more east (The Long Boughs, a deer), typed "where is the tarn" again: "The Frozen Tarn lies three
+ridges west and two ridges north." So it was two east of the BARROW, where I'd asked. I'd gone the
+wrong way and the tarn I found was the wrong tarn.
+
+DOESN'T FIT (costly-ish): Lost Lough's own description calls it "A tarn in a hollow of the land"
+while I'm hunting for "the tarn". Cost: I thought I was there, and then thought Fenn had gone.
+Two more minutes. Also "ridges" turns out to mean "screens", which I worked out but my friend
+wouldn't.
+
+North from Gorm's farm: The Sledge Road, then The Frozen Tarn: a round frozen lake, an old man
+ice-fishing, a cabin with smoke. Kept `shots/frozen-tarn.png`. (Old Fenn was a name on a button in
+the Kettle earlier; now he's here. Fine, people move.)
+
+Fenn: "So you're the Thane... when it gets one at last, it has less history than a snowflake. I taught
+Marta Coldhand her letters. I should have taught her sums." Good grumpy voice, very different from
+everyone else. "One child, one word, one room, and every fire in a valley out in a night... every
+winter of my life has been colder than the one before it... Do the sum." "You do it. He watches you
+do it." I liked being trusted to do the sum: something bigger, further off, holding something for a
+very long time.
+
+Then it got long. A gate to the north with dead men on it "and nobody has told them"; past it the
+wind stops; "a word the dead can't stand. It's under the Giant's Table, and it only shows itself at
+night, and it's in the south, which is the wrong way entirely. These things are always arranged like
+that." Ha. Then "That was the spring I was going to go." He turns his back: "You're in my light."
+Four boxes. I skimmed the middle two and got: gate north, dead men, a word under a Giant's Table in
+the south at night.
+
+His menu is now long (old words, ISKA, the sun's name, the gate, the tarn, three spell books to buy,
+his fire). I didn't read them. The Journal is good though: it wrote down everything I skimmed: "The
+dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the
+first wall, and it shows only at night. The place is marked on the map." Thank you, journal.
+
+Map: "The Giant's Table (10 south, 1 west)". Ten! Past the watchtower that hurts me.
+
+TOLD: the word is under the Giant's Table, 10 south 1 west, only at night, beyond the first wall.
+TOLD: the gate is north; the men on it are dead.
