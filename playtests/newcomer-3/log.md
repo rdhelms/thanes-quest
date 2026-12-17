@@ -223,3 +223,83 @@ I tapped the bottom of the picture to get away, and it let me. Next place: "The 
 the place you were sent to." Good, clear.
 
 Want/have to: still want to, for Tova. But that fight made me less keen to wander.
+
+## 0:20–0:24 (20:35) Runa, and being shot at on the way home
+
+The High Garth: a little hut with smoke going up from its chimney, a woman in green, a woodpile.
+"A steading, small and stubborn, where the path gives out." Nice and short.
+
+Runa! She doesn't ask who I am, she asks who sent me, and laughs: "Marta Coldhand wants something
+from me." (Coldhand! So I'm not the only one who thinks it.) She fills a stone bottle, asks who it's
+for. "And she's breathing?" "You think about it. You cannot remember having seen her breathe."
+That stopped me. I sat with my phone for a second. Then: "If the girl can swallow it, it'll mend
+her." "If," you say. "If," says Runa. Lovely. That's the kind of thing I'd tell my friend about.
+
+Asked about Marta: "Quicker than me at everything, and never once enjoyed it... Whatever's in that
+hall, she's frightened of it." And the winter old Fenn taught them letters in front of the rune
+stone by the watchtower: Runa traced it, "it tasted of nothing"; Marta traced it "and went white...
+and that night the milk froze in her mother's pail." "If you haven't put your hand on it, do, on your
+way back. And then go and look at that hall again."
+
+TOLD: touch the rune stone at the watchtower on the way back; then look at the hall again.
+TOLD: if the girl can swallow it, it'll mend her.
+
+Runa and Marta sound different from each other, and both different from Halla and Sigga. Runa is
+dry and a bit bitter. I liked her.
+
+DOESN'T FIT (maybe): Runa's hut has smoke coming out of its chimney, like the camper's fire. "Every
+hearth in the valley" went out. Maybe the Garth is outside the valley. Only noticed; I'm starting to
+wonder if fires outside the village are fine.
+
+Back at the watchtower: "(you were hurt)" the second I arrived. I worked out now that my man
+"vanishing" is him flashing because he's been hit. Nobody hit me that I could see; I think it's the
+camper shooting arrows, but no arrows were drawn, no words said so, and he's crouching by his fire.
+I tapped the rune stone: "Frost has gathered in the cut and nowhere else. Somebody has worn a hollow
+in the turf in front of it, a long time ago, about the size of two children sitting." Lovely, and it
+matches Runa's story. Buttons offered "Read rune" and "Light fire". I tapped "Read rune" and got
+"(you were hurt)" again instead. My health bar is under half now. There's no "touch" button for
+"put your hand on it".
+
+So I ran. Tapped the top of the picture and got out to the Bare Lea. I did NOT touch the stone,
+because something I can't see keeps hurting me there and I've got the girl's medicine and half my
+health. I'm not going back. That's what I'd really do.
+
+DOESN'T FIT (costly): Runa tells me to go and touch the stone; the stone sits next to a man who
+(silently) shoots me. Nobody warned me about him, and the place description still calls him "the
+camper ... watching you come up the road". Cost: I skipped what Runa asked, and I'm nervous of
+going anywhere new.
+
+## 0:24–0:28 (20:50) Back to the hall with the bottle
+
+Walking home: "Wolves found you on the way back. They came out of the trees in a loose grey line and
+followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and
+sit down in the snow, and watch you go on without them." I liked that a lot, though no wolves were
+drawn anywhere; I only read about them. (Not a problem for me, it felt like a story being told.)
+
+Into the hall: "Marta is where you left her... with her hand flat on the furs over the girl's chest.
+Her lips move... it is a word, and the same word, over and over. It is not a word you know."
+
+Tapped Marta with the bottle: "She does not reach for it... 'Put it on the table,' she says."
+"The girl": "she is no worse than she was." No worse. Hmm.
+
+THEORY (stronger now): Marta is keeping the girl from dying by holding everything still, and that's
+what put the fires out. The cold is her doing, and she's scared to let go, because if she lets go
+the girl might die. That's why she won't take the medicine in her hand.
+
+A "Put the bottle on the table" button appeared, half cut off at the right edge of the row ("Put
+the bottle"). I tapped it: "You set the bottle on the end of the table nearest the pallet, where
+Marta can reach it without lifting her hand from the furs. Her eyes go to it once, and back to the
+girl."
+
+And now... nothing. Journal: "Runa's black bottle is for the girl in the Elder's hall. If she can
+swallow it, it will mend her." No button to give it to the girl, no button to pick it back up.
+Tapping the bottle just describes it. Talking to Marta: "Her eyes go to the bottle on the table, and
+back to the girl. Her lips go on moving."
+
+So I've done the errand and the game has gone quiet. The only idea on offer is the "Light fire"
+button by the hearth, and the hearth said "Halla has a flint. She has had it round her neck for nine
+days." And Runa said "look at that hall again", which I have. So I'll go and ask Halla for her flint,
+though Sigga warned me not to stand between Halla and her fire.
+
+Small annoyance again: the row of buttons changes length, so "Look around" is in a different place
+every time, and twice I tapped "Talk to Elder Marta" by accident.
