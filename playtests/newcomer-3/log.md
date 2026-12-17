@@ -652,3 +652,15 @@ Why?). Where I came from; why I have no name. What Tova was going to say.
 
 I don't remember: anything about Gorm or Toke's stories, the reavers beyond one line, or what the
 three spell books Fenn sells do.
+
+## Last retelling
+
+"Remember that game you sent me? I played it two evenings. The first forty minutes are genuinely
+lovely, like a short story you play: a frozen village, a little girl who's ill, a grumpy elder, and
+you work out why none of the fires will light, and when you get the fire going and the girl starts
+crying I actually welled up a bit. The writing is really good, people talk like people. The little
+girl decides you're called Biscuit. Then it opens out into a bigger adventure, some old man tells you
+the whole world's getting colder and sends you miles south, and that's where I lost interest: lots of
+walking from screen to screen, and wolves that beat me even on the easy setting. Also the phone
+controls are fiddly: I couldn't find the door out of the pub and had to type 'leave'. Play it for the
+first bit. I'm not sure I'll finish it."
