@@ -607,6 +607,10 @@ function doorway(sc: Scene, p: P): void {
     }
   sc.put(x + 6, y - 17, R.metal, 0.85, y);
   sc.put(x + 6, y - 16, R.metal, 0.5, y);
+  // Snow-light under the door, and a little snow blown in across the threshold: the way out.
+  for (let px = x - 9; px <= x + 9; px++) sc.put(px, y - 1, R.snow, 0.9, y);
+  for (let dy = 0; dy < 4; dy++)
+    for (let px = x - 9 + dy * 2; px <= x + 9 - dy * 2; px++) if (hash2(px, y + dy, 613) > 0.25 + dy * 0.15) sc.put(px, y + dy, R.snow, 0.78 - dy * 0.1, 0);
 }
 
 function banner(sc: Scene, p: P): void {

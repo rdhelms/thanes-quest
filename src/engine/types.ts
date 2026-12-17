@@ -336,6 +336,15 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: string;
+  /**
+   * Said under the picture when it first takes notice of the player, so that no fight starts
+   * without words. Without it, a plain line says that it has seen them.
+   */
+  notice?: string;
+  /** Said under the picture when it is holding a post and the player comes near it: a warning, before it fights. */
+  warn?: string;
+  /** Said now and then when one of its blows lands, so that whoever is hurt knows what by. */
+  strikes?: string;
   /** How it looks once it is dead and still lying there. */
   dead?: string;
   spec: CharSpec;
@@ -771,6 +780,8 @@ export interface Shot {
   kind: 'arrow' | 'flame' | 'frost';
   dmg: number;
   life: number;
+  /** The kind of foe that loosed it, if a foe did. */
+  by?: string;
 }
 
 export interface Skill {

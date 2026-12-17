@@ -111,7 +111,8 @@ dead before the hero is out of the valley, as she said they would be. Out past t
 heard, a fire will still take; and it does.
 
 A robber with a bow has made camp in the lee of the old watchtower, among other people's emptied
-packs, and comes at the hero up the road. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
+packs, and keeps a good fire. He calls out to anybody who comes up the road that the road is theirs,
+and the stone, and the fire is his; he shoots only at whoever comes up to his camp, or goes for him. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
 the air, each flake as fixed as a nail; a fire beside the speaker lies down and goes out, and the
 heat is drawn from the speaker's fingers. Runa fills a stone bottle and asks whether the girl is
 breathing. The hero cannot remember having seen her breathe. Runa says that Marta was always quicker
@@ -149,7 +150,8 @@ when she finds that the Thane has no name she gives one, several times, none of 
 ## Where the Wind Stops
 
 It is still the coldest winter anyone can remember, and colder every day. Marta can count: one
-hearth does not mend that. She sends the Thane to ask Fenn why. "He'll tell you it's my fault. He'll
+hearth does not mend that, and next winter will be colder than this one, and Tova will be eight.
+She sends the Thane up past Gorm's to the tarn, to ask Fenn why. "He'll tell you it's my fault. He'll
 be half right."
 
 Fenn is on his knees on the shore of the tarn, looking at something in the ice. He sets the Thane a
@@ -157,7 +159,8 @@ sum: one child, one word, one room, and every fire in a valley out in a night; a
 his eighty-odd colder than the last. The answer is something bigger than a child, further off than a
 room, held for longer than anybody could who has to stop for breath. North there is a gate across a
 road, kept by men who have been dead longer than anybody remembers, and past it the wind stops. When
-Fenn was a boy it stopped a week past the gate; now it can be seen from the gate. The dead cannot
+Fenn was a boy it stopped a week past the gate; now it can be seen from the gate. The last Thane, the
+songs say, went up that road, and none of the songs has the Thane come home. The dead cannot
 stand the sun's name, which is under the Giant's Table, in the south, the wrong way entirely.
 
 The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
@@ -294,7 +297,7 @@ shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 hero's own use. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
 them.
 
-**The Elder's Work.** Marta always has more work for a Thane, and pays for it slowly: reavers camped
+**The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for it slowly: reavers camped
 too near, the dead walking, a beast denned too near Gorm's last ewes, and something living in old
 stones. Brekka, Ivar and Runa each tell of the country round their steadings, in their own way.
 

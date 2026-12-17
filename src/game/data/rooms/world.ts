@@ -479,7 +479,8 @@ export const tower: RoomDef = {
     ],
     lights: [{ x: 244, y: 140, r: 30, i: 0.6, kind: 'warm' }],
   },
-  spawns: [{ id: 'lookout', kind: 'archer', x: 270, y: 150 }],
+  // He keeps his fire and leaves the road alone: only somebody who comes up to his camp, or goes for him, is shot at.
+  spawns: [{ id: 'lookout', kind: 'lookout', x: 270, y: 150, post: 60 }],
   things: [
     { id: 'tower', nouns: ['tower', 'door'], x: 222, y: 124, reach: 50, look: 'It watched this road once. Now the top third lies around its feet and snow has drifted into the doorway.' },
     { id: 'stone', nouns: ['menhir', 'rune'], x: 100, y: 134, reach: 34, try: ['read rune'], look: 'A stone as tall as a man, leaning as if listening, with one rune cut deep in its face. Frost has gathered in the cut and nowhere else. Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting.' },

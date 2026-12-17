@@ -220,7 +220,12 @@ export class Renderer {
     if (s.kind === 'arrow') {
       const sx = Math.sign(s.dx);
       const sy = Math.sign(s.dy);
-      for (let k = 0; k < 7; k++) put(cx - sx * k, cy - sy * k, spriteColour(k === 0 ? R.metal : R.wood, k === 0 ? 3 : 1));
+      // Thick enough to see coming on a phone: a dark shaft with a pale fletch, and a bright head.
+      for (let k = 0; k < 9; k++) {
+        const c = k < 2 ? spriteColour(R.metal, 3) : k > 6 ? spriteColour(R.white, 2) : spriteColour(R.wood, 1);
+        put(cx - sx * k, cy - sy * k, c);
+        put(cx - sx * k + (sy ? 1 : 0), cy - sy * k + (sx ? 1 : 0), k > 6 ? spriteColour(R.white, 1) : UI.black);
+      }
       return;
     }
     const ramp = s.kind === 'frost' ? R.ice : R.fire;
@@ -670,13 +675,30 @@ export class Renderer {
         items.push({ y: 998, draw: () => (this.fill(wx - 1, wy - 1, 9, 10, UI.black), drawText(fb, SW, wx, wy, '!', UI.gold)) });
       }
       if (!dark && a.act !== 'dead' && a.hp < full) {
-        const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1));
-        const left = Math.round(a.x) - 8;
+        const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2;
+        const left = Math.round(a.x) - 11;
         items.push({
           y: 999,
           draw: () => {
-            this.fill(left, top + PIC_Y, 16, 3, UI.black);
-            this.fill(left + 1, top + PIC_Y + 1, Math.max(1, Math.round((14 * Math.max(0, a.hp)) / full)), 1, UI.health);
+            // Big enough to read on a phone: what a blow took off it shows at once.
+            this.fill(left, top + PIC_Y, 22, 5, UI.black);
+            this.fill(left + 1, top + PIC_Y + 1, 20, 3, UI.grey);
+            this.fill(left + 1, top + PIC_Y + 1, Math.max(1, Math.round((20 * Math.max(0, a.hp)) / full)), 3, UI.health);
+          },
+        });
+      }
+      // A blow that lands shows where it landed: a burst of white on the one struck.
+      if (!dark && a.kind === 'enemy' && a.ai.flash > 0) {
+        const hx = Math.round(a.x);
+        const hy = Math.round(a.y) - Math.round((beast(spec) ? 9 : 18) * (spec.size ?? 1)) + PIC_Y;
+        const r = 5 - a.ai.flash;
+        items.push({
+          y: 997,
+          draw: () => {
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+              const k = dx && dy ? r - 1 : r + 1;
+              for (let j = Math.max(1, k - 2); j <= k; j++) this.fill(hx + dx * j, hy + dy * j, 1, 1, j === k ? UI.gold : UI.white);
+            }
           },
         });
       }
@@ -702,7 +724,8 @@ export class Renderer {
         });
       // Just after a blow the hero flickers, which is also when he cannot be hit again.
       // And so can the hero, in white.
-      if (!(p.hurtT > 0 && shell.uiTick & 1)) person('hero', sim.content.hero, p, false, UI.self);
+      // (Never out of sight: somebody watching a small screen must not lose themselves in the middle of a fight.)
+      person('hero', sim.content.hero, p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
       sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, f, shell.uiTick, k) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }

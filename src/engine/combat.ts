@@ -79,6 +79,7 @@ function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
+  if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
   a.hp -= dmg;
   a.ai.flash = 4;
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
@@ -199,9 +200,11 @@ export function swingHit(sim: Sim): void {
   const reach = swingReach(sim);
   // A blow struck just after a parry lands twice as hard, for those who have learned how.
   const riposte = (p.cd.riposte ?? 0) > 0 && hasPerk(sim, 'riposte');
+  let landed = false;
   for (const a of sim.rs.actors) {
     if (!alive(a) || coming(a)) continue;
     if (!inArc(p.dir, a.x - p.x, a.y - p.y, reach)) continue;
+    landed = true;
     // Those who have learned to finish things hit the half-beaten harder.
     const finish = hasPerk(sim, 'executioner') && a.hp < (a.ai.max ?? sim.content.enemies[a.ref]?.hp ?? 0) / 2 ? 1.25 : 1;
     const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish;
@@ -211,6 +214,11 @@ export function swingHit(sim: Sim): void {
       p.cd.riposte = 0;
       sim.note('Riposte!');
     }
+  }
+  // A blow at nothing, with something to be fought about, is said to have missed, now and then, and why.
+  if (!landed && sim.rs.actors.some((a) => alive(a) && hostile(sim, a) && Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 90) && sim.state.tick - Number(sim.state.flags['told.miss'] ?? -999) > 200) {
+    sim.state.flags['told.miss'] = sim.state.tick;
+    sim.note(sim.text('missed'));
   }
 }
 
@@ -265,8 +273,19 @@ export function shoot(sim: Sim, kind: Shot['kind'], dmg: number): void {
  */
 const PARRY_WINDOW = 8;
 
-/** `by` is whoever struck the blow, if it was struck by hand. */
-export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, why: string, by?: ActorState): void {
+const NUMBERS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+/** A foe, or a pack of them, as a sentence would begin with them: "A wolf", "Three wolves", "The Greyback". */
+function plural(name: string, n: number): string {
+  const bare = name.replace(/^the /, '');
+  const many = n > 1 ? `${NUMBERS[n] ?? n} ${bare.endsWith('f') ? bare.slice(0, -1) + 'ves' : bare + 's'}` : name.startsWith('the ') ? `the ${bare}` : `${/^[aeiou]/.test(bare) ? 'an' : 'a'} ${bare}`;
+  return many[0].toUpperCase() + many.slice(1);
+}
+
+/** What the gentle setting does: to the blows the player takes, and to the ones they strike. */
+export const GENTLE = { taken: 0.35, dealt: 1.5 };
+
+/** `by` is whoever struck the blow, if it was struck by hand; `from`, the kind of whatever loosed it from afar. */
+export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, why: string, by?: ActorState, from?: string): void {
   const p = sim.p;
   if (p.hurtT > 0 || p.dead) return;
   const dx = fromX - p.x;
@@ -295,13 +314,25 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
     gainSkill(sim, 'block', 4);
     sim.sound('block');
   } else sim.sound('hurt');
+  // Whoever is hurt is told what by, now and then: often enough to know, not so often as to drown the rest.
+  const foe = by ? sim.content.enemies[by.ref] : from ? sim.content.enemies[from] : undefined;
+  if (foe && sim.state.tick - Number(sim.state.flags['told.hurt'] ?? -999) > 60) {
+    sim.state.flags['told.hurt'] = sim.state.tick;
+    sim.note(foe.strikes ?? sim.text('foeStrikes', plural(foe.name, 1).replace(/^An? /, 'The ')));
+  }
   if (Number(sim.state.flags.ward ?? 0) > sim.state.tick) dmg *= 0.5;
-  // For those who came for the adventure rather than the fighting.
-  if (sim.state.flags.gentle) dmg *= 0.6;
+  // For those who came for the adventure rather than the fighting: a blow that would have hurt now
+  // only stings, and what the player strikes goes down sooner.
+  if (sim.state.flags.gentle) dmg *= GENTLE.taken;
   const armour = armourOf(sim);
   dmg *= 1 - armour / 100;
   p.hurtT = 10;
   sim.hurt(dmg, why);
+  // The first time a fight goes badly, say that it need not be like this.
+  if (!p.dead && !sim.state.flags.gentle && !sim.state.flags['hint.gentle'] && p.hp < p.maxHp * 0.4) {
+    sim.state.flags['hint.gentle'] = true;
+    sim.note(sim.text('gentleHint'));
+  }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -403,8 +434,11 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     const notice = def.ai === 'archer' ? 170 : 120;
     if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
+      let pack = 0;
       for (const b of sim.rs.actors)
-        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) b.ai.seen = 1;
+        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) (b.ai.seen = 1), pack++;
+      // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
+      if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(def.notice ?? sim.text(pack > 1 ? 'foesSeen' : 'foeSeen', plural(def.name, pack)));
     } else {
       // Nosing about, a few steps at a time.
       if (!(ai.walk > 0)) {
@@ -453,7 +487,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       ai.cool = def.ai === 'archer' ? k.rest : 30;
       const d = a.dir === 'left' ? -5 : 5;
       const kind = def.throws ?? 'arrow';
-      sim.rs.shots.push({ x: a.x + d * 2, y: a.y, dx: d, dy: 0, from: 'enemy', kind, dmg: def.dmg * might(a) * (def.ai === 'archer' ? 1 : 0.7), life: 70 });
+      sim.rs.shots.push({ x: a.x + d * 2, y: a.y, dx: d, dy: 0, from: 'enemy', kind, dmg: def.dmg * might(a) * (def.ai === 'archer' ? 1 : 0.7), life: 70, by: a.ref });
       sim.sound(kind === 'arrow' ? 'swing' : 'cast');
     }
     return;
@@ -466,7 +500,13 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
 
   // Holding its ground: it stays at its post, facing whoever is about, until they come near it.
-  if (ai.post > 0 && Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) > ai.post) {
+  // Somebody coming close is told so first, in so many words.
+  const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
+  if (ai.post > 0 && !ai.warned && def.warn && fromPost < ai.post + 90) {
+    ai.warned = 1;
+    sim.note(def.warn);
+  }
+  if (ai.post > 0 && fromPost > ai.post) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
     else {
       a.act = 'idle';
@@ -551,7 +591,7 @@ function updateShots(sim: Sim): void {
       return false;
     }
     if (Math.abs(p.x - s.x) < 7 && Math.abs(p.y - s.y) < 5) {
-      hurtPlayer(sim, s.dmg, s.x - s.dx, s.y, s.kind === 'arrow' ? 'An arrow finds the one gap in your attention. It was not a small gap.' : 'It takes you full in the chest. You have time to notice how cold it is, and no time for anything else.');
+      hurtPlayer(sim, s.dmg, s.x - s.dx, s.y, s.kind === 'arrow' ? 'An arrow finds the one gap in your attention. It was not a small gap.' : 'It takes you full in the chest. You have time to notice how cold it is, and no time for anything else.', undefined, s.by);
       return false;
     }
     return true;
