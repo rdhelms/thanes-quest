@@ -303,3 +303,43 @@ though Sigga warned me not to stand between Halla and her fire.
 
 Small annoyance again: the row of buttons changes length, so "Look around" is in a different place
 every time, and twice I tapped "Talk to Elder Marta" by accident.
+
+## 0:28–0:34 (21:05) Fire that won't take
+
+Halla, before I'd asked anything: "Halla has heard where you are going. She does not turn round. She
+takes the flint and steel from round her neck and holds them out behind her." Plus a cow's horn with
+three coals in it. "They'll be dead before you're over the bridge; they always are... Out past the
+valley, though, they say a fire will still take. You can light your own."
+
+That answered my worry about the camper's fire and Runa's chimney. Good, it fits after all.
+
+DOESN'T FIT (small): "Halla has heard where you are going." Where am I going? Nobody had told me I
+was going anywhere; I was coming to ask her for the flint. It read like I'd missed a scene. Cost: a
+moment of "did I skip something?"
+
+"What people are saying": "Gorm there had his seed grain taken. Toke got himself bitten. And Marta's
+been looking for somebody she can spare." She glances at you, for the first time. "She found you,
+then." Ha.
+
+It's night now in the square, with a moon. Pretty.
+
+Back at the hall hearth, "Light fire": "A fire wants laying first: a log that is dry all through, and
+kindling split from it. There is a woodpile out in the square." Clear. I liked being told plainly.
+The woodpile: "The snow lies on it unbroken. Nobody has taken a log from it in days." "Take wood"
+split me kindling. Back in: "Lay the log on the hearth", Marta: "It won't take." Then "Light fire":
+
+"You strike the steel. The spark falls into the tinder, and catches; and then the little flame lies
+down flat, as if a wind were pressing on it, and goes out without smoking. 'It won't take,' says
+Marta, 'while I—' and does not finish. The hall is very quiet."
+
+That's the best moment of the game so far. I knew it would fail and it still got me, and "while I—"
+confirmed my guess about Marta without saying it. I felt clever. Kept as I went.
+
+Then holding the flint out to Marta: "If you knew what they were saying, you think, you would know
+what you were asking of her." So I need the word she's saying. Runa told me to put my hand on the
+rune stone... which is where the camper kept hurting me. So I have to go back. Fair, really: Runa did
+tell me, and I chickened out. But I'm not looking forward to it.
+
+Character: Health 40/40 again (it came back on its own; nobody said so). A big table of skills
+(Blade, Block, Archery, Sorcery, Mending, Lore, "Riposte at 12") that means nothing to me. Saved in
+slot 1. "Saved." Good.
