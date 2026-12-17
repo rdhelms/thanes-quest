@@ -624,3 +624,31 @@ it: I loved the first forty minutes. But what's waiting for me is a long walk an
 the other job I've been handed is "drive out the reavers", which is more fighting. If my friend
 texted "did you get past the wolves?" I might try once more. On my own, I'd go back to my word
 puzzles and remember the girl and the fire.
+
+## From memory
+
+A snowy valley where every fire went out on midwinter night and won't relight. I come over the pass
+with nothing and no name. Sigga is out in the square with her dough "in case", and baked the sick
+girl a little loaf of her own. Odd the smith sits on the hall step talking about iron because he
+can't talk about his daughter: "She had her mouth open for it." Halla keeps the one fire going at the
+inn and hasn't slept in nine days, "I've slept." The Elder, Marta, in her purple muffler, asks me who
+would miss me, says "Good", and sends me for medicine because I'm the one she can spare.
+
+Runa the herb-wife down south, dry and a bit bitter, who calls her Marta Coldhand and asks "And she's
+breathing?" and I realise I've never seen the girl breathe. The rune stone by the watchtower where
+the two of them learned their letters as children, with a hollow in the turf the size of two children
+sitting. The word ISKA. Then Marta's been holding the girl's last breath for nine days and that's what
+put every fire out. She lets go, the fire takes, the girl cries "thin and furious", and I'm Thane.
+Tova names me Biscuit.
+
+Then Fenn at the tarn, a grumpy old man who taught them letters: the winters have been getting colder
+for eighty years, so something much bigger is being held somewhere much further off. A gate in the
+north kept by dead men; a word the dead can't stand under the Giant's Table in the south, at night.
+And wolves in a gap in a wall that beat me.
+
+What I still wonder: who the camper at the watchtower was and why he hurt me (if it was him). Whose
+cup it is on the hall table, and whose place in the barrow Marta has swept for forty years (mine?
+Why?). Where I came from; why I have no name. What Tova was going to say.
+
+I don't remember: anything about Gorm or Toke's stories, the reavers beyond one line, or what the
+three spell books Fenn sells do.
