@@ -582,3 +582,45 @@ Map: "The Giant's Table (10 south, 1 west)". Ten! Past the watchtower that hurts
 
 TOLD: the word is under the Giant's Table, 10 south 1 west, only at night, beyond the first wall.
 TOLD: the gate is north; the men on it are dead.
+
+## 1:17–1:23 (22:50) South to the wall, and the wolves
+
+Saved. Walking back from the tarn I went the wrong way (the menu was still open and ate my taps, and
+I came out in "Alder Track"); the map sorted me out. Then south: village, Alder Way, ford, Bare Lea,
+the watchtower (the rune on the stone glows blue now, nice; nobody hurt me this time), High Garth,
+and "The Hungry Flat": "To the south is the wall, as it has been for miles. Something howls at the
+foot of it, to the west, and is answered." So I followed it west. "The Wind-Cut Reach. The light is
+going. Night is falling." Then "Den Notch": three wolves with red outlines lying in a gap in the
+wall. "A narrow gap goes south through the wall here, and something has made its den in the throat
+of it. The snow is trodden flat and spotted with old blood, and there are bones." Clear enough: the
+way south is through the wolves. Kept `shots/den-notch-wolves.png`.
+
+DOESN'T FIT (small): Den Notch says "Rock on both hands, and the sky a narrow strip between", but the
+picture is a wide open snowfield with mountains far off and a low line of rocks along the bottom.
+
+I walked up to them with my new sword and fights set to "gentle". A gold "!" over a wolf and a tip
+in gold: "A gold ! means a blow is coming. Hold Guard as it shows, to turn it aside." Good tip. I
+held Guard each time I saw the "!", pressed Hit a few times. In about twenty seconds my health bar
+went from full to about a fifth. I never saw a wolf hurt; nothing told me if my swings landed. My
+man kept flashing out of sight. One "Parried!" as I ran away east, and they let me go.
+
+That's my limit. Three wolves, on the only way to where I've been sent, after a six-minute walk, and
+on the gentle setting they took most of my health before I could tell whether I'd hit one. I don't
+see how I win that, and I don't want to learn.
+
+Breathed on Marta's coal: "the snow, the cold and the long way back all fold up like a letter, and
+when you can see again you are standing on the Elder's hearthstone, with smoke and broth in your
+nose." Lovely, and kind of the game: it didn't make me walk back. Saved in slot 1.
+
+## Stopped — 1:23 by the clock
+
+I'm stopping, in the Elder's hall, with the Giant's Table still ten screens south and a pack of
+wolves in the way. It stopped being pleasant at Den Notch. The story part of tonight (Fenn, the sum,
+the gate of dead men) made me want to go on; the game part (finding the tarn by typing, a long walk,
+a fight I lost badly on the easy setting) made me not want to.
+
+Would I open it tomorrow without anyone reminding me? No, I don't think so. Not because I didn't like
+it: I loved the first forty minutes. But what's waiting for me is a long walk and those wolves, and
+the other job I've been handed is "drive out the reavers", which is more fighting. If my friend
+texted "did you get past the wolves?" I might try once more. On my own, I'd go back to my word
+puzzles and remember the girl and the fire.
