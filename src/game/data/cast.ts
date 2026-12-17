@@ -247,6 +247,13 @@ export const chars: Record<string, CharDef> = {
         do: [{ quest: 'north', stage: 1 }, { score: 2, id: 'north.start' }, { set: 'goal.fenn', to: 'tarn' }, { note: 'The tarn is marked on your map.' }],
       },
       { if: [{ flag: 'boy.home' }, { not: THAW }], brief: true, say: `Marta has not taken up her mending again. "We'll take him up to the barrow in the morning, all of us," she says. "Tova says he's to keep the blanket. I said he could."` },
+      // The reavers with the sledge want her asked.
+      {
+        if: [{ flag: 'bier.asked' }, { not: { flag: 'bier.yes' } }, { not: { flag: 'bier.fought' } }],
+        say: `You tell Marta about the sledge, and the old reaver with his hand on it, and what he wants.\n\nMarta puts her mending down. "What name did he give?"\n\nYou tell her: Ragna.\n\n"Ragna Toft." She says it as if she had not said it in a long time. "Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch." She picks the mending up again, and does not sew. "It's Sigga's bakehouse now, the Toft house."\n\nFor a while she says nothing at all.\n\n"Reavers who'd sit a fortnight in the snow sooner than walk in without asking," she says. "I didn't know there were any." She bites off a thread. "Tell him the ford, at first light, and the spears left on the far side. The barrow stone won't move for her: it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly. But the Toft stone is by the barrow door, and there's room under it. Odd and I will carry the stones."`,
+        do: [{ set: 'bier.yes' }, { set: 'bounty.news', to: ' Marta says they may bring her to the ford at first light, with their spears left on the far side, and she can lie under the Toft stone by the barrow door.' }],
+      },
+      { if: [{ flag: 'bier.yes' }, { not: { flag: 'bier.gone' } }, { not: { flag: 'bier.fought' } }], say: `"The ford, at first light, and the spears on the far side," says Marta. "Go and tell him. He's sat in the snow long enough."` },
       { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 1 }, { not: { flag: 'bounty.room' } }], say: `"I sent you to the tarn to ask Fenn why. It's up past Gorm's." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane. Ask."` },
       { if: [{ quest: 'north', is: 2 }, { not: { flag: 'bounty.room' } }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. If you want work meanwhile, ask."` },
@@ -256,7 +263,9 @@ export const chars: Record<string, CharDef> = {
     topics: {
       ivar: [
         { if: [{ quest: 'message', is: 1 }], say: '', do: [{ cmd: 'talk elder' }] },
-        { if: [{ quest: 'message', is: 3 }], say: `"He laughed, did he? He would." Marta looks at the fire for some time. "If his knees ever mend, there's a chair by this hearth." She does not say whose.` },
+        { if: [THAW, { flag: 'ivar.told' }], say: `"He came down the day the snow went off the road," says Marta. "He'd been told, I gather." She looks at you, and you cannot tell what she thinks of you. "He sits there. I let him."` },
+        { if: [{ flag: 'ivar.told' }], say: `"You told him." Marta does not look up. "I asked you one thing." She sews to the end of the seam. "What did he say?"\n\nYou tell her: that his knees would have to be told.\n\n"His knees," says Marta. "They always did have opinions."` },
+        { if: [{ quest: 'message', is: 3 }], say: `"It fitted, did it?" Marta looks at the fire for some time. "If his knees ever mend, there's a chair by this hearth." She does not say whose.` },
         { if: [{ quest: 'message', is: 2 }], say: `"You have the glove. Take it to him. And remember what you're not to tell him."` },
         { say: `"A hunter. He went north forty years ago, and a bear had him, or so the trappers said." Her face gives nothing away.` },
       ],
@@ -313,6 +322,11 @@ export const chars: Record<string, CharDef> = {
         { if: [THAW], say: `"There are eleven roofs, and I've known every soul under them since they were born. I lost none of them this winter."` },
         { say: `"There are eleven roofs in Hollowmere, and I've known every soul under them since they were born. I don't intend to lose any of them this winter."` },
       ],
+      ragna: [
+        { if: [{ flag: 'bier.buried' }], say: `"She's under the Toft stone. I go past her on the way up to sweep." Marta threads her needle. "I didn't like her, you know. I was too small to like anybody that loud."` },
+        { if: [{ flag: 'bier.asked' }], say: '', do: [{ cmd: 'talk elder' }] },
+        { say: `"There was a Ragna once. Not for a long time."` },
+      ],
       wolf: `"They're a nuisance. Toke was dealing with them, until one of them dealt with Toke."`,
       name: [
         { if: [LIT], say: `"Marta. They call me Coldhand. They've called me that since I was nine years old." She looks at the hand. "Nobody remembers why. I do."` },
@@ -357,7 +371,10 @@ export const chars: Record<string, CharDef> = {
         { say: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who don't stay where they're put any more. Nobody out there buries anybody. The ground's too hard for a spade."` },
       ],
       reaver: `"They took Gorm's seed grain, and they'd have the roofs off us if roofs would carry." Marta bites off a thread. "Every one of them was somebody's, once, somewhere that got too cold to keep. That doesn't make them less trouble. It makes them more."`,
-      bandit: `"They took Gorm's seed grain, two nights after the fires went. A valley with one chimney smoking looks like a valley with nobody left to mind it."`,
+      bandit: [
+        { if: [{ flag: 'thieves.farm' }], say: `"Gorm's three? Gorm's three now, it seems. He'll be robbed blind at halves, and he knows it, and he whistles going past my door."` },
+        { say: `"They took Gorm's seed grain, two nights after the fires went. A valley with one chimney smoking looks like a valley with nobody left to mind it."` },
+      ],
       wight: [
         { if: [{ flag: 'winter.broken' }], say: `"Sat down, Toke says, where they stood." Marta looks toward the door. "Somebody will have to dig, out there, when the ground lets them. It won't be me."` },
         { say: `"Out there nobody buries anybody. The ground won't take a spade, and the dead don't stay where they're put." She looks toward the door, and the barrow beyond it. "Ours do. They lie behind a stone it takes the whole village to move. That is what the stone is for."` },
@@ -560,7 +577,11 @@ export const chars: Record<string, CharDef> = {
         { say: `"Over there, with his hand in a rag. He's slept on my floor nine nights and drunk nothing, and every time that door opens he looks up." She puts a stick on. "His dog went out the night the fires went, and didn't come back. Ash, he called her. A grey bitch with the best nose in the valley. He went into the pinewood after her two nights later, and came back with his hand like that. He's not said a word about her since."`, do: [{ set: 'ash.named' }, { set: 'wolves.news', to: ' Halla says his dog went out the night the fires went, and never came back: a grey bitch called Ash.' }] },
       ],
       reaver: `"They drink here now and then, the ones from the near passes. They pay, with other people's silver, and they don't start anything, because I'd stop serving them." Halla wipes the bar. "Eldmark folk, some of them, or their children. You can tell by how they say Hollowmere, as if it were a long word."`,
-      bandit: `"The ones that took Gorm's grain? Not regulars. Regulars know better than to rob a man whose ale I pour."`,
+      bandit: [
+        { if: [{ flag: 'thieves.farm' }, LIT], say: `"Gorm's three? Up at the farm. He's teaching the big one to milk, and the ewes have opinions."` },
+        { if: [{ flag: 'thieves.farm' }], say: `"Gorm's three? Sitting by my door, eating my bread, and Gorm paying for it. Don't ask me how that came about. I know exactly how it came about."` },
+        { say: `"The ones that took Gorm's grain? Not regulars. Regulars know better than to rob a man whose ale I pour."` },
+      ],
       eldmark: `"Before my time, mostly. My grandmother said they came through a family a winter, going south, with everything they had on their backs, for longer than she could count. Then there weren't any more of them to come."`,
       wight: `"Not in here, they don't. Ask Runa. She lives out among them."`,
     },
@@ -815,7 +836,10 @@ export const chars: Record<string, CharDef> = {
         { if: [{ flag: 'winter.broken' }], say: `"Sat down. All along the north road, at the side of it, facing the way they were going. I walked past forty of them and not one got up." Toke watches the trees for a while. "I'm glad I never loosed at one. I'd have wondered about it, after."` },
         { say: `"I hunt things that are alive. Those are somebody else's trouble. They don't come into the valley, I'll say that. Nothing does, lately, that doesn't have to."` },
       ],
-      reaver: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood came for Gorm's grain, when there was one chimney smoking." He flexes the hand. "I'd not try them. You might."`,
+      reaver: [
+        { if: [{ flag: 'thieves.farm' }], say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood did, and now they're Gorm's." He flexes the hand. "There's more than one way to empty a wood."` },
+        { say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood came for Gorm's grain, when there was one chimney smoking." He flexes the hand. "I'd not try them. You might."` },
+      ],
       name: `"It's Toke," he says, and leaves it there.`,
     },
     shrug: `"Ask somebody who sits indoors," says Toke.`,
@@ -850,7 +874,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ not: { flag: 'brekka.met' } }], say: `"Well, here's a face." She looks you over the way she might look over a pelt. "I'm Brekka. I trap, and I skin what I trap, and I keep to myself. You're the first thing on two legs I've seen since the leaves fell that wasn't dead or trying to rob me." She waits. "You're not trying to rob me. Good. Then we can trade."`, do: [{ set: 'brekka.met' }, { run: 'home', arg: 'brekka' }] },
       {
         if: [{ quest: 'greyback', is: 2 }],
-        say: `"Dead? The Greyback?" She makes you tell it twice, and the second time she wants the details. Then she is gone, with a sledge and a knife, and back before dark with the hide. She cuts and stitches by the fire while you wait, and does not say a word until it is done. "There." She hangs it round your shoulders. "He kept me cold for six winters. He can keep you warm."`,
+        say: `"Dead? The Greyback?" She makes you tell it twice, and the second time she wants the details. Then she is gone, with a sledge and a knife, and back before dark with the hide. She cuts and stitches by the fire while you wait, and does not say a word until it is done. "There." She hangs it round your shoulders. "He kept me cold for six winters. He can keep you warm."\n\nThen she opens her other hand. In it is a dog's tooth, broken off short, yellow with age.\n\n"It was in the scar," she says. "Under the eye. It's been in there six winters." She sits a while, turning it over. "He couldn't see on that side. He couldn't hunt. So he followed my lines, and ate what I'd caught for him."\n\nShe gets up and threads the tooth onto the collar on the peg by the door.\n\n"Stone did that," she says. "Good dog."`,
         do: [{ give: 'bearcloak' }, { quest: 'greyback', stage: 3 }, { score: 8, id: 'greyback.done' }, { set: 'goal.brekka', to: false }],
       },
       { say: `"You're still alive, then. Out here that's most of the news there is."` },
@@ -868,7 +892,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"White, big as a shed, and bad-tempered about being woken. Stay in front of one and keep your guard up: it swings slow, but it only has to land once."` },
       ],
       dog: [
-        { if: [{ quest: 'greyback', is: 3 }], say: `"Stone. He'd have liked that cloak. He liked anything that smelled of bear, right up to the end."` },
+        { if: [{ quest: 'greyback', is: 3 }], say: `"Stone." She touches the tooth on the collar by the door. "He had the last word. He generally did. He'd have liked that cloak; he liked anything that smelled of bear, right up to the end."` },
         { say: `"Stone. Ugly as a boot, and worth two of me on a trap-line." She looks at the peg by the door, where a collar hangs. "Six winters he kept that bear off the catch. The seventh, he was slower."` },
       ],
       weather: [
@@ -924,9 +948,13 @@ export const chars: Record<string, CharDef> = {
       { if: [{ not: { flag: 'ivar.met' } }], say: `"Sit down, if you can find something to sit on." He does not get up. "I'm Ivar. They call me One-Glove; the other one is inside a bear, and I hope it disagreed with him. I hunted this country for forty years. Now I mostly sit here and watch it."`, do: [{ set: 'ivar.met' }, { run: 'home', arg: 'ivar' }] },
       {
         if: [{ quest: 'message', is: 2 }, { has: 'glove' }],
-        say: `You hold out the glove. Ivar looks at it for a long time, and then at his bare hand, and then he laughs until he has to wipe his eyes with the back of it. "Forty years! And the left one, too. She kept count." He pulls it on. It fits. "Here. I'm past using this, and you're plainly not." He puts his boar-spear into your hands, and closes your fingers round it.`,
-        do: [{ lose: 'glove' }, { give: 'spear' }, { quest: 'message', stage: 3 }, { score: 8, id: 'message.done' }, { set: 'goal.ivar', to: false }],
+        say: `You hold out the glove. Ivar looks at it for a long time, and then at his bare hand. "The left," he says. "She'd remember that." He pulls it on. It fits, the way a thing fits that was made to measure a long time ago. "Here. I'm past using this, and you're plainly not." He puts his boar-spear into your hands, and closes your fingers round it.\n\nThen he looks at the cuff of the glove again, where the wool has gone soft and a little yellow, the way wool goes that has been put away.\n\n"Did she make this new?" he says. "Or has she had it by her?"`,
+        do: [{ lose: 'glove' }, { give: 'spear' }, { quest: 'message', stage: 3 }, { score: 8, id: 'message.done' }, { set: 'goal.ivar', to: false }, { set: 'ivar.asked' }],
       },
+      // Down in Hollowmere, once he has been told and the snow is off the road: in the chair by Marta's hearth.
+      { if: [THAW, { flag: 'ivar.told' }], say: `"She's let me have the chair," says Ivar. "She says it's because it's nearest the door, and I'll be first out of it." He does not look like a man who is going anywhere.` },
+      { if: [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }], say: `Ivar is still looking at the cuff of the glove. "New?" he says. "Or put by?"` },
+      { if: [THAW, { quest: 'message', is: 3 }], say: `"Snow's off the road," says Ivar. "My knees say it's still too far." He looks at the glove. "They're probably right."` },
       { say: `"Back again? Then you're harder to kill than you look, and I meant that kindly."` },
     ],
     topics: {
@@ -943,6 +971,24 @@ export const chars: Record<string, CharDef> = {
       potion: `"They're seven silver. Runa brews them, out past the old tower; I only sell them on. I'd not drink anything I'd brewed myself."`,
       name: `"It's Ivar. The rest you can see for yourself."`,
       rhyme: `"Marta sang once, at a midsummer fire, before she was Elder and while she still sang. She'll tell you she never sang in her life." He grins. "Ask her."`,
+      truth: [
+        { if: [{ flag: 'ivar.told' }], say: `"I told my knees," says Ivar. "They said: when the snow goes."` },
+        {
+          if: [{ quest: 'message', is: 3 }],
+          say: `You tell him: forty years, behind the high seat, and she asked you not to say.\n\nIvar does not say anything for a long time. He turns the hand over, and back.\n\n"Forty years," he says. "I asked her to marry me, and she said she'd sooner marry the weather. And then she went home and knitted." He looks down the road toward Hollowmere, and then at his knees. "Well. They'll have to be told."`,
+          do: [{ set: 'ivar.told' }, { set: 'ivar.answered' }],
+        },
+        { say: `"The truth's a young man's game," says Ivar. "I only play it on Sundays."` },
+      ],
+      promise: [
+        { if: [{ flag: 'ivar.told' }], say: `"Too late for that," says Ivar, not unkindly.` },
+        {
+          if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.answered' } }],
+          say: `You tell him you couldn't say.\n\nIvar looks at you for a while. "No," he says. "You couldn't." He flexes the hand in the glove. "Tell her it fits. Don't tell her anything else. She'd only take it badly."`,
+          do: [{ set: 'ivar.answered' }],
+        },
+        { if: [{ quest: 'message', is: 3 }], say: `"It fits," says Ivar. "That's all she needs to know, and all I'm asking."` },
+      ],
       glove: [{ if: [{ quest: 'message', is: 3 }], say: `"The left, and it fits." He holds it up. "She always did know my size."` }, { say: `"The right one went with the hand, into a bear. I kept the left out of spite, and then I lost that too, crossing the mere. So now I'm One-Glove with no gloves at all, and the name's stuck anyway."` }],
       trap: `"Hunting is waiting, mostly. You wait till the thing you want is where you want it, and then you don't miss. Fighting is the same, only the waiting is shorter. Watch for the moment before the blow."`,
       wild: `"There are towers out there that nobody remembers building, and vaults under them that somebody was at pains to keep shut. Take a light, if you go down. And there are walls: rock, right round the country, one outside another. Somebody holds every gap."`,
@@ -968,6 +1014,8 @@ export const chars: Record<string, CharDef> = {
       { label: 'Sell a wolf pelt (4 silver)', say: 'sell pelt', if: [{ has: 'pelt' }] },
       { label: 'Sell a bearskin (10 silver)', say: 'sell bearskin', if: [{ has: 'bearskin' }] },
       { label: 'Sell frostcaps (2 silver)', say: 'sell herb', if: [{ has: 'herb' }] },
+      ask('ivar', 'Tell him she kept it forty years', 'truth', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
+      ask('ivar', "Keep Marta's secret", 'promise', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
       ask('ivar', 'The country round about', 'work'),
       ask('ivar', 'The bear', 'bear'),
       ask('ivar', 'The Elder', 'elder'),
@@ -1109,7 +1157,10 @@ export const chars: Record<string, CharDef> = {
         { if: [{ flag: 'thieves.fought' }], say: `Gorm shakes his head, and does not want to talk about them.` },
         { say: `"There were three of them, and one had a bow. I went out to them in my shirt, and they laughed at me." He looks at his hands. "That's what I remember. They laughed."` },
       ],
-      reaver: `"Took my seed grain, and laughed at me." Gorm turns his hat round in his hands. "I've thought about it since. What does a man who's got no field want with seed grain?" He puts the hat back on. "He wants a field. That's what he wants."`,
+      reaver: [
+        { if: [{ flag: 'thieves.farm' }], say: `"Eyvind stood in a gap in the wall one winter. He told me so himself, the first night, as if I'd want to know. I told him I'd stood in the sheep-pen in my shirt. We're neither of us proud of it."` },
+        { say: `"Took my seed grain, and laughed at me." Gorm turns his hat round in his hands. "I've thought about it since. They never went near the ewes. You'd think a robber would take the ewes."` },
+      ],
       camp: [
         { if: [{ flag: 'thieves.farm' }], say: `"Empty. They brought the tents' worth of nothing up here with them, and left the tents."` },
         { say: `"It's in the hollow below the pinewood. I followed the drag-marks that far, and heard them trying to get a fire to take, and came home."` },

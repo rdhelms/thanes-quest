@@ -3,9 +3,10 @@
 
 import type { FrontierDef, SightDef } from '../../engine/types';
 
-// Things written by hand that stand, once each, somewhere out in the generated country. None is
-// needed for anything. Each has something to read, something to try, and something that only
-// ORUN shows. (No score is given for any of them: they are found, not earned.)
+// Things written by hand that stand, once each, somewhere out in the generated country. Each has
+// something to read, something to try, and something that only ORUN shows. All but the last are
+// needed for nothing, and give no score: they are found, not earned. The last is where the Elder
+// first sends a Thane to see to some reavers.
 const near = (id: string) => ({ near: id });
 const sights: SightDef[] = [
   {
@@ -378,6 +379,47 @@ const sights: SightDef[] = [
         do: [{ set: 'sight.pedlar' }, { give: 'frame' }, { sound: 'take' }, { say: 'You lift it. It is lighter than it looks, the way good work is. You shrug the straps on, and the frame settles across your back as if it remembered the shape of one, and your pack rides up onto its shelf with room to spare. Somebody walked forty winters under this. You have some way to go yet.' }],
       },
     ],
+  },  // The Elder's first errand in the wild: reavers camped too near Hollowmere. They are bringing
+  // their dead home, and have sat a fortnight at the fire working out how to ask.
+  {
+    id: 'bier', name: 'Thorn Dell', biomes: ['camp'], minDepth: 1,
+    seen: 'Beside the fire a sledge stands with one long thing roped down on it, under a hide.',
+    when: [{ if: [{ not: { flag: 'bier.gone' } }], prop: { t: 'sledge', v: 'bier' } }],
+    life: [
+      { id: 'mourner', kind: 'mourner', x: 22, y: -6, post: 40, if: [{ not: { flag: 'bier.gone' } }] },
+      { id: 'bearer1', kind: 'bearer', x: -28, y: -8, post: 40, if: [{ not: { flag: 'bier.gone' } }] },
+      { id: 'bearer2', kind: 'bearer', x: 4, y: -24, post: 40, if: [{ not: { flag: 'bier.gone' } }] },
+    ],
+    thing: {
+      nouns: ['sledge', 'bones', 'ragna'], reach: 48, try: [],
+      look: 'A sledge, and on it one long shape under a hide, roped down at the head, the middle and the feet. It is the length of a person. The old reaver keeps a hand on it.',
+      lookWhen: [
+        { if: [{ flag: 'bier.gone' }], look: 'Where the sledge stood, the snow is pressed flat, and its runners go away south toward Hollowmere, with three pairs of boots beside them.' },
+        { if: [{ flag: 'bier.fought' }], look: 'The sledge, with its long load under the hide.' },
+      ],
+      tryWhen: [{ if: [{ flag: 'bier.fought' }, { not: { flag: 'bier.named' } }], try: ['look at the sledge'] }],
+    },
+    rules: [
+      { on: 'orun', if: [{ flag: 'bier.gone' }], do: [{ say: 'ORUN. The trodden snow gives up its marks: a fire, sat round for a long time, and a sledge, and three sets of boots going away beside it, south, slowly, as if nobody wanted to be the first to get there.' }] },
+      { on: 'orun', do: [{ say: 'ORUN. The snow gives up the sledge-marks, back the way they came: out of the north, a long way, past the Hanging Tree without stopping. Two sets of boots pulling, the whole way, and a third walking beside with one hand on the load.' }] },
+      // Afterwards, what they had roped to the sledge.
+      {
+        on: ['look sledge', 'look bones', 'look ragna', 'look under sledge', 'open sledge', 'search sledge', 'take sledge', 'read sledge', 'look key', 'take key'], if: [{ quiet: true }, { flag: 'bier.fought' }, near('bier')],
+        do: [{ set: 'bier.named' }, { set: 'bounty.news', to: ' On the sledge, under a hide, is an old woman, and a name cut into the crossbar: RAGNA, HOLLOWMERE.' }, { say: 'You lift the hide. An old woman, laid straight, with her hands put together, and her face to the south. Somebody has combed her hair. Round her neck, on a thong, is an iron door-key, like theirs.\n\nCut into the crossbar of the sledge, fresh, in careful capitals: RAGNA. HOLLOWMERE.' }],
+      },
+      { on: ['take sledge', 'pull sledge', 'push sledge', 'use sledge', 'take bones', 'open sledge'], if: [{ quiet: false }], do: [{ say: 'Not while the old reaver has his hand on it.' }] },
+      // The first time anybody asks them anything.
+      {
+        on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *', 'talk', 'greet bandit', 'greet reaver'], if: [{ quiet: false }, { not: { flag: 'bier.asked' } }, { not: { flag: 'bier.fought' } }],
+        do: [
+          { set: 'bier.asked' },
+          { set: 'bounty.news', to: ' The reavers there are bringing an old woman home on a sledge, to be buried in Hollowmere, where she was born. Her name was Ragna. Her son wants the Elder asked.' },
+          { say: '"Say it from there," says the old reaver.\n\nYou say the Elder of Hollowmere wants them gone.\n\n"She\'ll have it." He does not take his hand off the sledge. "This is my mother. She was born in Hollowmere, and she\'s going home to be put with her own people, and not hung up on the oak with ours."\n\nThe two younger ones do not look at you. They look at the fire.\n\n"We\'ve sat a fortnight at this fire, working out how a reaver asks a village for anything. We\'d not got far." He nods at the spears. "We go in with those, they\'ll think we\'ve come for what reavers come for. We go in without them, we\'ll not come out. So we sit."\n\nHe looks straight at you. "Ask your Elder. Tell her the name was Ragna, and see what she says."' },
+        ],
+      },
+      { on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *', 'talk', 'greet bandit', 'greet reaver'], if: [{ quiet: false }, { flag: 'bier.yes' }, { not: { flag: 'bier.fought' } }], do: [{ run: 'bierGo' }, { score: 5, id: 'bier.peace' }] },
+      { on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *', 'talk', 'greet bandit', 'greet reaver'], if: [{ quiet: false }, { not: { flag: 'bier.fought' } }], do: [{ say: '"Ask her," says the old reaver. "We\'ll be here. We\'ve nowhere else to be."' }] },
+    ],
   },
 ];
 
@@ -465,6 +507,8 @@ export const frontier: FrontierDef = {
   // Runa lives out past the old watchtower: the next screen down the south road is her steading.
   // The screen before the watchtower is open fell, so that the first tower on that road is the old one.
   folkPast: { runa: 'tower' },
+  // Told what Marta kept, Ivar goes down to Hollowmere when the snow lets him, and sits by her hearth.
+  folkAway: { ivar: [{ flag: 'thaw.home' }, { flag: 'ivar.told' }] },
   kinds: { '0,5': 'steading', '0,3': 'open' },
   // The second wall is the last on its north side: it runs on without end, and has one gate.
   northWall: 10,

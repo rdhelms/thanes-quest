@@ -234,7 +234,7 @@ const enemies: Record<string, EnemyDef> = {
   greyback: {
     id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
     spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
-    look: 'A grey bear the size of a hay-cart, with a white scar across his face from brow to jaw. He is in no hurry at all.',
+    look: 'A grey bear the size of a hay-cart, old, with his ribs showing through the fur. A white scar runs across his face from brow to jaw, and the eye under it is white as well. He is in no hurry at all.',
     notice: 'The Greyback has seen you. He does not hurry.',
     strikes: 'The Greyback hits you.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
@@ -457,7 +457,7 @@ const quests: Record<string, QuestDef> = {
     stages: {
       1: "A great grey bear has been robbing Brekka's traps. He dens at {greyback.name}, {greyback.way} of her steading.",
       2: 'The Greyback is dead. Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
-      3: "Brekka has made you a cloak of the Greyback's hide.",
+      3: "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.",
     },
   },
   bounty: {
@@ -661,7 +661,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },
   { if: [{ flag: 'boy.horse' }], text: 'Carried a carved horse in from a sledge in the snow, and found it somebody to belong to.' },
   { if: [{ flag: 'bounty.n', min: 1 }], text: "Did the Elder's work in the wild. Jobs done so far: {bounty.n}." },
-  { if: [{ flag: 'bier.buried' }], text: "Carried a reaver's word to the Elder, and saw the barrow opened for his mother, who was born in Hollowmere." },
+  { if: [{ flag: 'bier.buried' }, { flag: 'bier.gone' }], text: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." },
+  { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
   { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
   { if: [{ quest: 'message', is: 3 }, { flag: 'ivar.told' }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and told him the one thing she asked you not to.' },
   { if: [{ quest: 'greyback', min: 2 }], text: 'Killed the Greyback, who had robbed traps for six winters.' },

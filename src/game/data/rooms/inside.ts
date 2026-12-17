@@ -113,6 +113,8 @@ export const hall: RoomDef = {
     { char: 'odd', x: 96, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'gorm', x: 110, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'toke', x: 158, y: 146, dir: 'left', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    // Told what Marta kept, Ivar came down when the snow went off the road, and has the chair by her hearth.
+    { char: 'ivar', x: 196, y: 118, dir: 'left', pose: 'sit', if: [{ flag: 'thaw.home' }, { flag: 'ivar.told' }] },
   ],
   things: [
     {

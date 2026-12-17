@@ -131,6 +131,19 @@ function sledge(sc: Scene, p: P): void {
   }
   // The runner curls up at the front.
   for (let k = 0; k < 4; k++) sc.put(x + 13 + Math.min(k, 2), y - 1 - k, R.wood, 0.4, y);
+  // A bier: one long, low load under a hide, roped down, and nothing else on it.
+  if (p.v === 'bier') {
+    for (let dy = 2; dy <= 6; dy++)
+      for (let dx = -11; dx <= 10; dx++) {
+        const top = dx < -8 ? 4 : dx > 7 ? 5 : dx > 4 ? 6 : 5;
+        if (dy > top) continue;
+        const rope = dx === -5 || dx === 1 || dx === 7;
+        sc.put(x + dx, y - dy, rope ? R.thatch : R.leather, rope ? 0.6 : 0.28 + 0.25 * hash2(dx >> 1, dy, 63), y);
+      }
+    for (let dx = -10; dx <= 9; dx++) if (hash2(dx, 5, 64) > 0.45) sc.put(x + dx, y - (dx > 4 && dx < 8 ? 7 : 6), R.snow, 0.96, y);
+    sc.blockRect(x - 13, y - 3, x + 14, y + 1);
+    return;
+  }
   for (let dy = 2; dy <= 9; dy++)
     for (let dx = -11; dx <= 9; dx++) {
       const top = 9 - (Math.abs(dx + 1) > 7 ? 3 : 0);

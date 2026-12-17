@@ -784,7 +784,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       props.push({ t: 'barrel', x: cx + (side < 0 ? (w >> 1) + 6 : -(w >> 1) - 8), y: y + 3 });
       peaceful = !!who;
       chest = !who;
-      if (who) npcs.push({ char: who, x: cx, y: 134, wander: [cx - 26, 130, cx + 26, 140] });
+      const away = who ? f.folkAway?.[who] : undefined;
+      if (who) npcs.push({ char: who, x: cx, y: 134, wander: [cx - 26, 130, cx + 26, 140], ...(away ? { if: [{ any: away.map((w) => ({ not: w })) }] } : {}) });
       things.push({ id: 'hut', nouns: ['hut', 'hall', 'door', 'roof', 'smoke'], x: cx, y: y + 4, reach: 400, look: who ? f.text.hutLived : f.text.hutEmpty });
       rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : f.text.hutDoorEmpty }] });
       pines(2 + Math.floor(roll() * 3));
@@ -922,6 +923,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     things.push({ reach: 34, ...sight.thing, id: sight.id, x: at[0], y: at[1] + 2 });
     for (const r of sight.rules ?? [])
       rules.push({ ...r, do: r.do.map((e) => ('spawn' in e ? { ...e, x: at[0] + e.x, y: at[1] + e.y, level: e.level ?? level + 1 } : e)) });
+    if (sight.life) {
+      spawns.length = 0;
+      for (const s of sight.life) spawns.push({ ...s, id: `${id}:${s.id}`, x: Math.max(20, Math.min(300, at[0] + s.x)), y: Math.max(walkTop + 8, Math.min(170, at[1] + s.y)), level: s.level ?? level });
+    }
   }
 
   // At the foot of the last wall, the dead who walked as far as they could, standing with their

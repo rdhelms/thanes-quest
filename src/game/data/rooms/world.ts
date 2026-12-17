@@ -626,7 +626,7 @@ export const camp: RoomDef = {
     { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }], do: [{ say: '"You\'ve had our answer," says the big man. "Take it to him, or don\'t. It comes to the same for him, this spring."' }] },
     { on: ['open chest', 'take chest', 'take grain', 'look chest'], if: [{ flag: 'camp.looted' }], do: [{ say: 'The chest is empty. You were thorough.' }] },
     // What the three leave behind them is other people's, and nobody is left to argue.
-    { on: ['open chest', 'take chest'], if: [{ quiet: true }, { near: 'chest' }, { flag: 'thieves.farm' }], do: [{ set: 'camp.looted' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { say: 'You kick the lid up. Twenty silver, and a red draught somebody was saving: other people\'s, the big man said, and none of it wanted where they were going.' }] },
+    { on: ['open chest', 'take chest'], if: [{ quiet: true }, { near: 'chest' }, { flag: 'thieves.farm' }], do: [{ set: 'camp.looted' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { say: 'You lift the lid. Twenty silver, and a red draught somebody was saving. None of it was theirs, and they have left all of it.' }] },
     { on: ['open chest', 'take chest', 'take grain'], if: [{ quiet: true }, { near: 'chest' }], do: [{ set: 'camp.looted' }, { hide: 'sack' }, { give: 'grain' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { set: 'stores.news', to: ' You have the sack. Gorm will want it.' }, { say: 'You take Gorm\'s sack off the lid and kick the lid up. Twenty silver, and a red draught somebody was saving. All yours now, or at least nobody is left to argue.' }] },
     { on: ['open chest', 'take chest', 'take grain'], if: [{ quiet: true }], do: [{ say: 'You are not close enough.' }] },
     { on: ['open chest', 'take chest', 'take grain'], do: [{ say: 'Its owners are still very much here, and they have noticed you looking.' }] },
@@ -705,6 +705,7 @@ export const barrow: RoomDef = {
     { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south.' },
     { if: LAID, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south.' },
     { if: [THAW], look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has gone to slush, with one pair of boot-prints in it, going up and coming back. The village lies south.' },
+    { if: [{ flag: 'bier.buried' }], look: 'A great mound fills the north, too regular to be a hill: the barrow, where Hollowmere puts its dead. A great stone stands across its door. Beside the left-hand door-stone is a new cairn, and the snow round it has been trodden by a great many feet. The village lies south.' },
   ],
   scene: {
     kind: 'outdoor', horizon: 66, walkTop: 118,
@@ -716,7 +717,12 @@ export const barrow: RoomDef = {
       { t: 'boulder', x: 40, y: 152, r: 8, seed: 113 },
       { t: 'boulder', x: 280, y: 156, r: 10, seed: 114 },
     ],
-    when: [{ if: CAME, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] }, { if: LAID, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] }],
+    when: [
+      { if: CAME, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
+      { if: LAID, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
+      // Ragna Toft, under the stone of her own people, outside the door.
+      { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 76, y: 150, seed: 31 }] },
+    ],
   },
   things: [
     {
@@ -728,7 +734,13 @@ export const barrow: RoomDef = {
       id: 'prints', nouns: ['tracks'], x: 162, y: 140, reach: 60, look: "One pair of boots, narrow, with a long stride for their size: up to the door and back again, not very long ago. Beside them, all the way, the snow is scuffed, as if something light had been carried bristles-down.",
       lookWhen: [{ if: CAME, look: 'A great many feet, large and small, all of Hollowmere\'s, going up together and coming back in ones and twos. And the ruts of a sledge.' }].flatMap((v) => [v, boyLaid(v)]),
     },
-    { id: 'stones', nouns: ['menhir'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.' },
+    {
+      id: 'stones', nouns: ['menhir', 'cairn', 'ragna', 'key'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.',
+      lookWhen: [
+        { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door. An iron door-key hangs on a thong from the top stone.' },
+        { if: [{ flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door.' },
+      ],
+    },
     ...scenery('Clean snow, on a place where nobody comes without a reason.', 'Even the sky seems to keep its distance from this place.'),
   ],
   rules: [
@@ -744,6 +756,7 @@ export const barrow: RoomDef = {
     { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
     { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it.' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
+    { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
     { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands.' }] },
     { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: THAW }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
