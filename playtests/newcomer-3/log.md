@@ -343,3 +343,70 @@ tell me, and I chickened out. But I'm not looking forward to it.
 Character: Health 40/40 again (it came back on its own; nobody said so). A big table of skills
 (Blade, Block, Archery, Sorcery, Mending, Lore, "Riposte at 12") that means nothing to me. Saved in
 slot 1. "Saved." Good.
+
+## 0:34–0:37 (21:15) The word
+
+Walking out of the square: "You unstop the horn to look. The three coals from Halla's fire are black
+and cold, all three, as she said they would be." TOLD held true. Nice that the game remembered.
+
+Back at the watchtower at night, with green northern lights over it. Gorgeous. Kept
+`shots/watchtower-night.png`. I went straight to the stone and tapped "Read rune": "You put your hand
+on the stone, and read it. You do not learn the word so much as find it already in your mouth. It is
+ISKA." Then "Lore is now 6. Tip: type ISKA to speak the word." And an "ISKA" button turned up in the
+row, so I don't have to type it. Good.
+
+And then "(you were hurt)" again, the moment I tapped OK. I left at once. I still have never seen
+what hurts me at the watchtower.
+
+The word didn't feel like a big moment, honestly. "Find it already in your mouth" is nice but the
+"Lore is now 6" straight after flattened it into a game-y number.
+
+## 0:37–0:41 (21:25) The fire takes
+
+Walked home. In the hall: "You stand inside the door and watch her lips move, and this time you hear
+what they say. You know that word. Your fingers remember it. You look at the frost feathers on the
+walls, all leaning toward the pallet. You look at the girl, who has not moved, or breathed, since you
+first saw her."
+
+Oh. So it's not just Marta being cold; she's holding the girl's last breath. I half had it (my theory
+at 0:13 was "she's keeping the girl from dying by holding everything still"), and it still landed.
+Looking back it all fits: "no worse than she was", "You cannot remember having seen her breathe",
+"while I—".
+
+I tapped Marta. "If I stop, she breathes out. She has been breathing out since midwinter. And there
+is no fire in here to breathe in by... And if it doesn't catch?" I strike the steel once so she can
+see the spark. "When I stop," she says. "Not before." She stops. "The cold goes out of the hall the
+way water goes out of a pool when a sluice is lifted... Tova's breath comes out of her in a long thin
+thread of white, and goes on coming, longer than any breath you have seen."
+
+I held my breath there, honestly. Then the game went quiet with only "Look around" and "ISKA" on
+the buttons, and NO "Light fire" button, at the very moment I most wanted to light the fire. I had to
+walk to the hearth and tap it for "Light fire" to come back ("It wants a spark; and it wants the
+spark to be let live" — nice). Then I tapped "Light fire" twice and nothing happened at all, no
+message. Third go (by its name) worked. For a few seconds I thought I'd broken it at the worst
+possible moment. (Might be the tool's taps on that button; from the chair it felt like the game
+ignoring me while a child wasn't breathing.)
+
+DOESN'T FIT (costly, timing): right after "Tova's breath comes out of her... longer than any breath
+you have seen", the Light fire button vanished and needed me to walk to the hearth; then two taps did
+nothing. Cost: about half a minute of panic and the tension leaking away at the climax.
+
+Then: "It does not lie down. It eats the kindling. It finds the log and climbs it. The girl's chest
+does not move. Marta's hand is on it. Then it moves." Marta gets the bottle into her; "Tova swallows,
+and coughs, and screws her whole face up and cries, thin and furious. It is the best noise you have
+heard in this valley."
+
+That's it. That's the wow. A real lump in my throat. "Thin and furious" is perfect.
+
+Marta puts her brass ring on my hand: "Thane of Hollowmere." The whole village has crowded in at the
+door to see if it would take. "It roars." Task complete. The picture changes: a great orange fire in
+the hearth, everyone in the hall, warm light. Kept `shots/fire-roars.png`. Then in gold: "The door is
+there when you have had enough."
+
+DOESN'T FIT (small): a "Talk to Odd the smith" button now, but the crowd is so many little figures I
+can't tell which is Odd. Also "ISKA" is now printed on the game's own command line under the picture
+(">ISKA") as if I'd typed it. I didn't.
+
+Was it my win? Mostly. I fetched, I laid the fire, I learned the word. But the big turn, Marta
+stopping, happened when I tapped her; I didn't choose to say ISKA or do anything with the word
+myself. It felt like the word was a key for a cutscene. I'm not complaining much; it was lovely.
