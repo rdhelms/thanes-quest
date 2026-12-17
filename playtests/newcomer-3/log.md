@@ -664,3 +664,72 @@ the whole world's getting colder and sends you miles south, and that's where I l
 walking from screen to screen, and wolves that beat me even on the easy setting. Also the phone
 controls are fiddly: I couldn't find the door out of the pub and had to type 'leave'. Play it for the
 first bit. I'm not sure I'll finish it."
+
+## What didn't fit (most costly first)
+
+1. **No way out of the Kettle and Helm (0:07–0:12).** Halla says "Shut the door behind you", but no
+   door is drawn in the inn picture, and tapping the bottom, the bottom edge, the left wall, the right
+   wall and the corner by the bed never left. "How to play" says "a tap near a side of the picture
+   walks off it", which didn't work here. I got out only by typing "leave". *Words against pictures.*
+   Cost: about five minutes by the clock in the first quarter-hour, and the nearest I came to
+   quitting in the first sitting. A tap-only player is stuck for good. (`shots/kettle-inside.png`)
+2. **"Go down to the tarn" with no way to find it (1:03–1:14).** Marta doesn't say which way; the map
+   flags the side job (Ash Dell) and the Giant's Table but never the tarn; no button lets me ask
+   anyone. I tried north (the barrow), east (Gorm's), west (Drovers' Road). Typing "where is the
+   tarn" gave "two ridges east" — of where I happened to be standing, the barrow, which I read as the
+   village. Then **Lost Lough**, east of Gorm's, describes itself as "A tarn in a hollow of the land",
+   so I thought I'd arrived and Fenn was gone. *Said against happens.* Cost: about ten minutes and
+   two lots of typing; a tap-only player would be stuck.
+3. **The camper at the Old Watchtower (0:18–0:24, 0:37).** Look around: "The camper is on his feet
+   with a bow, watching you come up the road." I tapped him to talk and got "(something is about to
+   strike)" and "(you were hurt)" with no words at all; there's never a "Talk to" for him; my man
+   flashes out of sight when hit, which I first read as vanishing; I never saw an arrow or what hit
+   me; the description never changed after the fight. Later Runa sends me back to touch the stone
+   right beside him, and I was hurt again on arrival and on reading it. *Said against happens* and
+   *words against pictures.* Cost: two or three minutes of confusion, most of my health twice, I
+   skipped Runa's instruction the first time and had to make a second round trip, and from then on
+   I was afraid of new places. (`shots/watchtower-fire.png`, `shots/watchtower-confusion.png`)
+4. **Buttons that flicker and swallow taps in crowded rooms.** In the Kettle and in the full hall,
+   the button row vanished and came back every second or so; taps on "Talk to Elder Marta", "Open
+   chest", "Look around" did nothing several times. Worst at the climax: right after Tova's long
+   breath, "Light fire" was gone until I walked to the hearth, then two taps on it did nothing. (Some
+   of this may be the test tool's taps landing during a redraw; from the chair it is the game
+   ignoring you.) Cost: half a minute of panic at the most important moment, and many small "did I
+   miss?" moments. Related: new buttons appear at the front of the row and push the others along,
+   so a tap meant for "Map" hit "Look around".
+5. **Halla "has heard where you are going" (0:28).** I hadn't been told I was going anywhere; I'd come
+   to ask for her flint. *Who knows what.* Cost: a moment of "did I skip a scene?"
+6. **Lines split across boxes so a box reads wrong.** "Halla: answers that." (meaning *nobody*
+   answers that) and "Elder Marta: sound you can catch." The speaker label lands on the tail of a
+   sentence. Cost: a moment's misreading each time. (`shots/halla-answers-that.png`)
+7. **"Open chest" by the Kettle's bed does nothing.** Three taps, no message at all. Cost: small;
+   felt broken.
+8. **Den Notch: "Rock on both hands, and the sky a narrow strip between"** — the picture is a wide
+   open snowfield with far mountains and a low line of rocks. Only noticed.
+   (`shots/den-notch-wolves.png`)
+9. **Marta's purple muffler**, "the only colour about her", isn't visible on her in the hall; she's
+   drawn grey and white. Might be phone size. Only noticed. (`shots/elders-hall.png`)
+10. **Opening: "eleven roofs... a tarn frozen white"**, then the first place is the River Ford with
+    one hut. The text does say you go down. Only noticed.
+11. **Odd's menu leads with "Buy the iron sword"** straight after "She's seven." Tone jolt; he later
+    explains the swords were made before the fires went, which I liked.
+12. Outside the Kettle the buttons still offered "Talk to Halla"; after the climax ">ISKA" sits on
+    the game's own command line under the picture as if I'd typed it. Only noticed.
+
+Things I thought didn't fit and that turned out fine: the camper's campfire and Runa's chimney
+burning when "every hearth in the valley" went out (Halla: "Out past the valley... a fire will still
+take"); Odd selling swords with a cold forge ("I made them before the fires went").
+
+### TOLD
+
+Held: the Kettle is the house with the smoke; the hall is the long one across the square; Runa is
+past the watchtower and it's there and back easily; touch the rune and "then go and look at that
+hall again" (both paid off); Halla's coals "will be dead before you're over the bridge" (they were,
+and the game remembered); "if the girl can swallow it, it'll mend her"; Fenn "will tell you it's my
+fault. He'll be half right" (he did); the coal brings you back to the hearth.
+
+Doubtful: How to play says Settings "can make fights gentler". On "gentle", three wolves took about
+80% of my health in twenty seconds. If that's gentle, I'd never manage fair.
+
+Never checked: the Giant's Table (10 south, 1 west, at night, beyond the wall); the gate in the
+north kept by the dead; the reavers at Ash Dell; whatever Gorm's seed grain and Toke's bite are.
