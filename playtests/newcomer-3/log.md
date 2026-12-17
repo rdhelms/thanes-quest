@@ -410,3 +410,56 @@ can't tell which is Odd. Also "ISKA" is now printed on the game's own command li
 Was it my win? Mostly. I fetched, I laid the fire, I learned the word. But the big turn, Marta
 stopping, happened when I tapped her; I didn't choose to say ISKA or do anything with the word
 myself. It felt like the word was a key for a cutscene. I'm not complaining much; it was lovely.
+
+## 0:41–0:43 (21:35) After
+
+Odd: "sitting on the edge of the bed with his daughter's foot in his hand, the way you would hold a
+tool you had thought was lost. He looks up at you. For once he has nothing to say about iron." Oh,
+that's lovely. That's the payoff for "she had her mouth open for it".
+
+Look around: "Nobody is in any hurry to go home." Marta: "Let them shout... They've been quiet long
+enough." Her eyes are on the open door, and the cold coming in at it. Hmm. Something's still out
+there.
+
+Journal: "The Cold Hearth (done). The Elder's hearth burns, Tova is mending, and you are Thane of
+Hollowmere." No new task. Nobody tells me what's next. Saved to slot 1.
+
+## Stopped (first sitting) — 0:43 by the clock
+
+I'm stopping for tonight. It's not because it got unpleasant: it's because that was an ending. A fire
+roaring, a crying child, a ring on my finger and "The door is there when you have had enough." That
+reads like the game telling me I can put it down, and forty-odd minutes is about what I give my phone
+in an evening anyway.
+
+Would I open it again tomorrow without anyone reminding me? Yes, I think so, but only just, and
+mostly because of tonight's ending. I want to know what "Thane of Hollowmere" means and why Marta is
+staring at the door. What would stop me: there's no next thing written down for me, and the only
+places I know outside the village are the watchtower where something invisible keeps hurting me and
+an empty field. If I opened it tomorrow and spent ten minutes wandering about not knowing what to do,
+I'd stop for good.
+
+## Retelling (after the first sitting)
+
+"You know that game you sent me? It's a little old-fashioned picture game, snowy village, you tap
+things. You turn up in this village where all the fires went out at midwinter and won't relight.
+There's a little girl who's sick, seven, and her dad's the blacksmith and he just sits outside on the
+step talking about iron, and you know he's talking about her. The village elder is this terrifying
+woman who asks you 'who would miss you?' and when you say nobody she says 'good', and sends you off
+to fetch medicine because she can spare you. Then — I won't spoil it — but you work out why the fires
+won't light, and it's to do with the girl, and when the fire finally catches and she cries, I had a
+lump in my throat. Honestly. It's only about forty minutes to get to that bit. It's fiddly on the phone
+though: I couldn't find the door out of the pub and had to type 'leave', and there's a bloke at a
+watchtower who keeps hurting you and you never see why."
+
+### Against the bar (first sitting)
+
+Nearest to wow: Tova crying "thin and furious" after the fire takes, and the picture changing to the
+roaring hearth full of people. Close second: "It won't take," says Marta, "while I—" and does not
+finish.
+
+Furthest from wow: five minutes walking round the Kettle and Helm unable to find the door; and being
+hurt over and over at the watchtower by something I never saw, with the place description still
+saying the camper is "watching you come up the road".
+
+What would stay with me: Odd holding his daughter's foot "the way you would hold a tool you had
+thought was lost". And "She had her mouth open for it."
