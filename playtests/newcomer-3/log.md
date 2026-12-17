@@ -135,3 +135,56 @@ all. No message. (The tool also said "no button says open chest" once while it w
 Tapping the bed gave "Four silver a night, fleas at no extra charge." Ha.
 
 Also: once outside, the buttons still said "Talk to Halla", though Halla is inside.
+
+## 0:12–0:17 (20:05) The Elder's Hall, and off south
+
+Outside, Odd (unasked) explains the swords: "I made them before the fires went. They're still good.
+Things keep, in the cold. That's the trouble with it." So my earlier puzzle was answered. Nice.
+
+Tapped the door of the left-hand long house (this one has a door drawn, and it worked first time).
+The Elder's Hall: "Frost has grown on the walls in long white feathers, all leaning toward the
+hearth." I sit on the bench by the door, "Not there," says the woman. "You get up. She does not say
+why." Picture: a big black stone hearth, banners, a long table, a little white bed by the fire with
+a grey woman beside it. Kept `shots/elders-hall.png`.
+
+Tapped her: Elder Marta. The girl in the bed is Tova. A herb-wife, Runa, "down the south road past
+the old watchtower", makes "a black stuff for what the cold does to people. It's there and back in a
+day, if the wolves are busy elsewhere." Why not send a villager? "There's nobody in Hollowmere I can
+spare. You, I can spare." Oof. That's why she asked who'd miss me. That landed.
+
+Then "Her lips move once, without a sound you can catch. A cold goes through the hall like a door
+left open, and the frost feathers on the walls grow by a hair." Again split so one box starts
+"Elder Marta: sound you can catch." (Same presentation problem as Halla's.)
+
+THEORY: Marta is doing the cold somehow. Her lips move and the frost grows. Something about the
+empty cup and the seat I wasn't allowed to sit in.
+
+"The cup on the table": "It was the last Elder's to see filled, and the one's before her. I asked her
+once who for. She didn't know." I liked that I don't get told.
+
+TOLD: Runa the herb-wife lives down the south road past the old watchtower; there and back in a day;
+wolves. Marta has nothing to pay me with.
+
+DOESN'T FIT (small): in the Kettle the Elder had "a purple muffler, the only colour about her". In
+the hall picture she is drawn all grey and white; I couldn't see any purple. On a phone at this size
+I might be wrong. Only noticed.
+
+Tried "Light fire" by the hearth: "You have nothing to strike a light with. Halla has a flint. She
+has had it round her neck for nine days." Good: it tells me something without telling me what to
+do.
+
+Bag: "Nothing but the clothes you stand in." No sword, no silver, and I've been told about wolves.
+I'm a bit worried, but I set fights to gentle.
+
+Walked out (tapping the hall door), down to the ford by tapping the bottom of the picture each time.
+Then south of the ford it says "You are off the edge of every map but your own. MAP shows it." A
+wide white field with a deer and a cairn with a red rag. Look around says only "Bare ground, drifted
+smooth, with mountains a long way off." No name for the place in the panel. Tapping the cairn: "An
+arrow scratched on the top stone points north. Under it someone has cut a small kettle, or possibly
+a helmet." Cute.
+
+Annoyance: a new button ("Look cairn") appeared at the front of the row just as I tapped, so my tap
+on "Map" hit "Look around" instead. Buttons that slide about under your thumb are a phone pet hate.
+
+Map: a gold flag two squares south, "The High Garth (2 south)". I'm guessing that's Runa's. Nobody
+said "High Garth" to me, they said "past the old watchtower", but the flag is clear. Off I go.
