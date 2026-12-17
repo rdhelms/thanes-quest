@@ -733,3 +733,116 @@ Doubtful: How to play says Settings "can make fights gentler". On "gentle", thre
 
 Never checked: the Giant's Table (10 south, 1 west, at night, beyond the wall); the gate in the
 north kept by the dead; the reavers at Ash Dell; whatever Gorm's seed grain and Toke's bite are.
+
+## Puzzles
+
+1. **Getting out of the Kettle and Helm.** Not meant as a puzzle. Learned of it by trying to leave.
+   Got past by typing "leave" after ~5 minutes. Not fair for a tap-only player: no door drawn, side
+   and bottom taps don't leave. Should take: a tap at the bottom edge, or a drawn door to tap.
+2. **Fetch Runa's medicine.** Learned from Marta, clearly, with a direction ("south road past the
+   old watchtower") and a map flag. Got there. Fair and easy; the obstacle on the way (the camper)
+   wasn't part of it and wasn't explained.
+3. **Marta won't take the bottle / the fire won't light.** The best part of the game. I learned of it
+   when she said "Put it on the table" and the errand went quiet. Every step was told or shown before
+   I needed it: Halla has the flint (the hearth says so), the hearth wants a dry log and kindling
+   (the hearth says so, and where the woodpile is), the fire lies down and Marta says "while I—", she
+   says "if you knew what they were saying...", and Runa had already told me to put my hand on the
+   stone. It made sense afterwards and the answer was moving. Fair. What I tried that the game
+   could have taken: "Read rune" the first time, which was interrupted by being hurt; there's no
+   "touch stone" button for "put your hand on it". I never thought to press the ISKA button in front
+   of Marta myself; I just tapped her and it played out. I'd have liked the moment to be mine (say the
+   word, or hold out the flint as a choice) rather than a tap on her that ran the scene.
+4. **Find the Frozen Tarn.** Learned from Marta. Not fairly told: no direction, no flag, a pond on the
+   way called "a tarn". Got there only by typing "where is the tarn" twice. Should take: a flag on
+   the map like the other tasks, or a direction in Marta's line, or Sigga/anyone on a button.
+5. **Get south past Den Notch.** Learned from the Look around (fairly: "something has made its den in
+   the throat of it... there are bones"). Didn't get past: three wolves, on gentle, took most of my
+   health while I couldn't tell if I hit anything. I don't know if there's another way (another gap,
+   a spell from Fenn's books, waiting for them to leave). If there is, nothing pointed me to it. This
+   is where I stopped.
+
+## Against the bar
+
+**Where it reached it.** The Cold Hearth, start to finish, is the real thing. "She had her mouth open
+for it." "You cannot remember having seen her breathe." "It won't take," says Marta, "while I—". The
+fire that does not lie down, "The girl's chest does not move. Marta's hand is on it. Then it moves",
+and Tova crying "thin and furious. It is the best noise you have heard in this valley." Then Odd
+holding her foot "the way you would hold a tool you had thought was lost" and "For once he has
+nothing to say about iron". That is a story that stays with you, told by two-plus-two: I worked out
+Marta before the game said it and it still landed. The voices are distinct: Sigga chatty and kind,
+Halla clipped, Marta flat, Runa dry, Fenn cantankerous, Toke laconic, Tova seven. The village by night
+and the watchtower under the northern lights are beautiful even at phone size.
+
+Hard-editor honesty: a few lines tell you what to feel or are stock fantasy. "It is the best noise
+you have heard in this valley" tells me; I'd already felt it. "You do not learn the word so much as
+find it already in your mouth" is pretty but generic. "Thane of Hollowmere", the old ring kept for
+someone nobody knew, the swept empty place in the barrow: that's chosen-one material, well dressed.
+Fenn's speech is four boxes where two would do; I skimmed it and leaned on the journal. "Lore is now
+6" straight after finding the word in your mouth breaks the spell.
+
+**Where it fell short.** As a game on a phone for someone like me. Getting stuck in a pub; a fight
+at the watchtower with no words, no visible attacker and no way to talk to the "camper"; the tarn
+with no direction; buttons that won't take a tap in a crowd; and then a long walk to wolves I
+couldn't beat on the easy setting. The world feels deep in its words (every place has a good line:
+the boulders "rubbed smooth at the height of a sheep", one pair of boots up to the barrow and back)
+but the places themselves are mostly empty screens to walk through, and "vast" felt like "a lot of
+tapping the edge of the picture".
+
+**The one change.** Make the second chapter as well told as the first, and don't let a fight stand
+between a non-fighter and the story. Concretely: give the main thread a map flag and a direction
+every time, and give every hostile thing words (what it is, why it attacks, what you could do instead
+of fighting) — or a way round it for someone who won't fight. The Cold Hearth works because every
+obstacle *is* the story. The wolves at Den Notch and the camper at the watchtower are just in the way.
+
+## Against the alternatives (best first, for my evening)
+
+1. **A TV drama episode.** Reliable, no fiddling, and I know I'll get to the end in an hour. This
+   game's first forty minutes were as good as a good episode, better in one way: I worked it out
+   myself. But over the whole two evenings, the drama wins because it never makes me fight wolves.
+2. **Thane's Quest.** The first sitting alone would be number one. The second sitting pulled it down.
+3. **My word puzzle app.** Ten minutes, always pleasant, never stuck, never hurt; but nothing stays
+   with me afterwards. The game gave me something to think about the next day; the puzzles never do.
+4. **A cosy farming game.** Pleasant routine, but I've done it before; this was new.
+5. **Scrolling my phone.** Last, as always.
+
+## A public review
+
+**Recommended, with a warning.** 1.4 hours played.
+
+"Came for a friend, stayed for a little girl called Tova. The first chapter of this is a beautiful,
+sad, short story you play with your thumb, and the writing is better than most books I read. When
+the fire finally caught I had a lump in my throat. After that it opens into a big wintry world, and I
+got lost, couldn't find where I was supposed to go without typing, and got eaten by wolves on the
+easy setting. Play it for the first hour; you'll know by then. Fiddly on a phone (I got stuck in a
+pub)."
+
+## Paying
+
+Would I pay $5? Yes, for the first chapter alone, and I'd say so after the fact too. I'd feel I got
+my money's worth from the Cold Hearth and stopped there. I wouldn't feel cheated; I'd feel like I
+didn't get to finish a book because the middle was hard going.
+
+Would I tell a friend? Yes, the friend who sent it, and probably one more: "Play the first bit, the
+bit with the little girl and the fire. It's lovely. Then tell me if you got past the wolves."
+
+## Anything else
+
+- **What I couldn't judge.** I couldn't hear any music or sound; the inn and the fire roaring might
+  carry a lot more with sound. I couldn't feel the phone: how small the people are in the crowded
+  rooms (I couldn't pick out which figure was me in the Kettle) would matter more in a hand than in a
+  screenshot. And I read every word, where I said I'd skim; I've tried to act only on what I'd have
+  skimmed (I skimmed Fenn's long speech and used the journal).
+- **Tool vs game.** The pad sometimes moved only a step or two per hold, and stalled once on the
+  bridge; some button taps did nothing and the tool's ":button" often said a visible button wasn't
+  there. I think the button row is being rebuilt every second or so in crowded rooms (it visibly
+  blinked out in screenshots), which would explain both. I've counted it as the game's in the costs
+  above because that's what a player feels, but some of it may be the tool.
+- **What I shouldn't have seen.** Before I started, the session that set this test up showed me a
+  project note that named "Giant's Table to Gate" as a stretch with "enemies with no story" being
+  fixed next. I read it before playing. It didn't steer where I went (the game sent me to the
+  Giant's Table on its own) but I knew the name of the place before Fenn said it. I opened nothing
+  else outside this brief and my folder, and used no hints.
+- **Typing.** I typed three times, each time because the buttons had failed me ("leave" twice,
+  "where is the tarn" twice). Each time it worked first go and felt easy. It never felt like the
+  richer way to play; it felt like the rescue. If the game had shown me a typed command that did
+  something fun, I might have tried more.
