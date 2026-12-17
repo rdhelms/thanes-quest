@@ -87,3 +87,51 @@ for a second. And he's just said his forge is cold and iron is no good cold, so 
 swords coming from? Probably made before. I only noticed it.
 
 Want/have to: I want to. So far I'm here because of the girl.
+
+## 0:05–0:12 (19:50) The Kettle and Helm, and not being able to get out
+
+Tapped the house with the smoke and walked in. Picture is lovely and busy: a big stone hearth, a
+long table, shelves of jars, cloaks on pegs, about fifteen little people. Kept as
+`shots/kettle-inside.png`. On a phone they are very small; I couldn't tell which one was me.
+
+Look around: "every one of them turned toward the hearth. The fire is small, and it lies flat on its
+sticks as if a wind were pressing on it". Halla: "Shut the door behind you, and don't stand in its
+light. It doesn't like being watched." She gives me a bowl. "It's mostly hot." I liked her. Nine
+days since midwinter, every hearth went out but hers; "Nine days, Halla, and you've not slept once."
+"I've slept," says Halla. Nobody answers that. Good.
+
+DOESN'T FIT (presentation): that last bit was split over two boxes so the second box reads, alone,
+"Halla: answers that." It sounds like Halla answers it, which is the opposite of what it means. I had
+to go back in my head to get it. `shots/halla-answers-that.png`. Cost: a moment's confusion.
+
+Then the Elder comes in: tall, thin, purple muffler, looks at only me. "Who would miss you?" I have
+no answer. "Good," she says. "Finish your bowl, and then come up to the hall." That gave me a proper
+chill. Best moment so far. "New task: The Cold Hearth."
+
+TOLD: come to the hall, the long one across the square.
+
+Halla's menu: ale, stew, a red draught, pitch torch, bed for the night, The fire, Odd's girl, What
+people are saying, Farewell. Farewell was below the fold of the list and I had to find the little x.
+
+Then I couldn't get out. This is the bad part. I walked down with the pad (it only goes a step or two
+per hold), tapped the bottom of the picture, tapped the bottom edge, walked to the left wall, walked
+to the right wall, walked into the corner by the bed. There is no door drawn that I can see. Halla
+told me to "shut the door behind you" so there is a door, but where? "How to play" says "a tap near
+a side of the picture walks off it" and I tried every side. I opened Menu > How to play (which is
+short and clear, I liked it), saw that Settings can make fights gentler, and set Fights to gentle
+because I don't want to fight. The Map is a tiny smudge with one red house on it; no help.
+
+By the clock I spent about five minutes walking round a pub looking for the door. A real me would
+have been ready to give up here; what kept me was the little girl and the Elder's question. In the
+end I typed "leave" in the box, because the box was right there and it was one word, and that
+worked. So typing saved me, but only because I gave up on the buttons.
+
+DOESN'T FIT (costly): "Shut the door behind you" / there is no door to be seen in the Kettle and
+Helm picture, and none of the taps on the sides or bottom leave. Cost: ~5 minutes by the clock, and
+nearly the end of my evening with it.
+
+Also: by the bed there was an "Open chest" button. I tapped it three times and nothing happened at
+all. No message. (The tool also said "no button says open chest" once while it was on the screen.)
+Tapping the bed gave "Four silver a night, fleas at no extra charge." Ha.
+
+Also: once outside, the buttons still said "Talk to Halla", though Halla is inside.
