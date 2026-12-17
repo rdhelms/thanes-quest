@@ -1006,14 +1006,15 @@ describe('a newcomer who only taps', () => {
   });
 
   it('is told in words what has seen them, and what is hurting them', () => {
-    const shell = playing('pinewood', 130, 128);
+    const shell = playing('pinewood', 240, 128);
+    shell.point(100, 122);
     let said = '';
     for (let i = 0; i < 300; i++) {
       if (shell.modal) shell.keyDown('Enter');
       else shell.tick();
       said += ' ' + shell.noteText;
     }
-    expect(said).toMatch(/has seen you|have seen you|is coming|lifted its head/);
+    expect(said).toMatch(/have seen you, and are coming|lifted its head/);
     expect(said).toContain('teeth in you');
   });
 });

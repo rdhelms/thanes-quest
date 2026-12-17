@@ -438,7 +438,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       for (const b of sim.rs.actors)
         if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 140)) (b.ai.seen = 1), pack++;
       // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
-      if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(def.notice ?? sim.text(pack > 1 ? 'foesSeen' : 'foeSeen', plural(def.name, pack)));
+      if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
     } else {
       // Nosing about, a few steps at a time.
       if (!(ai.walk > 0)) {
@@ -502,9 +502,11 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Holding its ground: it stays at its post, facing whoever is about, until they come near it.
   // Somebody coming close is told so first, in so many words.
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
-  if (ai.post > 0 && !ai.warned && def.warn && fromPost < ai.post + 90) {
-    ai.warned = 1;
-    sim.note(def.warn);
+  if (ai.post > 0 && !ai.warned && (def.warn ? fromPost < ai.post + 90 : fromPost <= ai.post)) {
+    // One word for the pack: those keeping the same ground with it have had their say too.
+    let pack = 0;
+    for (const b of sim.rs.actors) if (b.ref === a.ref && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
+    sim.note(def.warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
   }
   if (ai.post > 0 && fromPost > ai.post) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);

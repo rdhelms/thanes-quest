@@ -481,6 +481,8 @@ export const frontier: FrontierDef = {
     far: 0.5,
     farDepth: 14,
     music: 'valley',
+    // The living keep away from where the dead walk by night: round the Giant's Table, open snow.
+    round: ['dolmen'],
   },
   // What is killed out there stays dead for two days and nights before something else moves in.
   respawn: 19200,

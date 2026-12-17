@@ -405,7 +405,7 @@ together.
 between its roots.
 
 **The Giant's Table**, far to the south, beyond the first wall. Two stones the height of a house
-stand on a bare rise, with a third laid across them. A scratched line says "It shows itself when the
+stand on a bare rise, with a third laid across them. Nothing living keeps the country round it. A scratched line says "It shows itself when the
 sun is gone." Whoever sits under the capstone to wait for that is not the first: the rock is worn
 where they sat.
 

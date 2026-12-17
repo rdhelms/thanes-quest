@@ -488,7 +488,11 @@ export class Shell {
   point(x: number, y: number, loose = false): void {
     if (this.modal) return;
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
-    const at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
+    let at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
+    // At the very foot or side of the picture, the way on comes before a thing lying there: a
+    // thumb at the edge means to go, and a stone in the gap must not stop it. Not before somebody.
+    const edge = this.edgeAt(x, y);
+    if (edge && edge !== 'n' && (at?.k === 'look' || at?.k === 'take')) at = null;
     this.tally.pointed++;
     if (!at) {
       // Pointing at a building or a tree standing in the scene means: go to the foot of it, in

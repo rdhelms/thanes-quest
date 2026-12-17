@@ -799,7 +799,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // cell's own numbers, apart from everything else, so a place's look does not hang on it.
   const still = stream(mix(X, Y, f.seed, 211));
   const q = f.quiet;
-  const empty = !valley && !hold && !!q && still() < (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
+  const odds = !q ? 0 : (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
+  // The country right round some places is let alone, so that the way to them is open ground.
+  const round = (q?.round ?? []).some((at) => { const g = f.grid[at]; return !!g && Math.abs(g[0] - X) + Math.abs(g[1] - Y) === 1; });
+  const empty = !valley && !hold && !!q && (still() < odds || round);
   // How many would live here: drawn even where none do, so the rest of the place comes out the same.
   const might = peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;

@@ -117,7 +117,7 @@ screen, the game opens full screen.
 Every fight starts with words: what has seen you is said under the picture, and so, now and then,
 is what is hurting you. A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left. Gentle fights (in Settings) take about two thirds off every blow you take
-and add half to every blow you land. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
+and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
 and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
 outlined where a tree or a wall stands in front of you. In a fight, once you are hurt, the first
@@ -141,8 +141,9 @@ or hurt it, and can be gone round; once it has seen you, it and its pack come, a
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. Only the slow dead can be outrun. Whatever is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
-steading where somebody lives). What holds a place you were
-sent to stays there, to be dealt with there.
+steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
+sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
+living in them by day.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by

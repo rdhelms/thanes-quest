@@ -534,7 +534,11 @@ export interface FrontierDef {
    * How often a cell of each kind of country has nothing living in it by day, near home. The
    * odds fall away with distance, to `far` of what they were by `farDepth` cells out.
    */
-  quiet?: { odds: Record<string, number>; far: number; farDepth: number; music: string };
+  quiet?: {
+    odds: Record<string, number>; far: number; farDepth: number; music: string;
+    /** Hand-made places whose four neighbouring screens have nothing living in them by day. */
+    round?: string[];
+  };
   /** How long, in ticks, what was killed in a place stays dead before something else moves in. */
   respawn?: number;
   /**
