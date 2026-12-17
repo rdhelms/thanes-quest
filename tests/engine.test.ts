@@ -3848,7 +3848,7 @@ describe('found by playing on past the cold hearth', () => {
     sim.state.flags['quest:message'] = 3;
     expect(type(sim, 'ask elder about ivar')[0]).toContain("there's a chair by this hearth");
     sim.state.flags['hearth.lit'] = true;
-    expect(type(sim, 'ask elder about sheep')[0]).toContain('a village to keep');
+    expect(type(sim, 'ask elder about sheep')[0]).toContain('Ask Fenn');
     // Ivar says she sang once. She says otherwise.
     expect(type(sim, 'ask elder about the rhyme')[0]).toContain("I don't sing");
   });
@@ -4386,5 +4386,103 @@ describe('the hollow', () => {
     stand(sim, 'brekka', 14);
     sim.state.flags['brekka.met'] = true;
     expect(type(sim, 'ask brekka about the dead')[0]).toContain('by moonlight');
+  });
+});
+
+describe('the road north, between the Table and the Gate', () => {
+  it('answers questions asked of nobody with what the hero knows, and sends them to people who would know', () => {
+    const sim = thane('wild_2_1', 160, 150);
+    sim.rs.actors = [];
+    expect(type(sim, 'who are the reavers?')[0]).toContain('Somebody who has been here longer than you may know');
+    expect(type(sim, 'what do the dead want')[0]).toContain('walking north');
+    expect(type(sim, 'why do the dead walk north?')[0]).toContain('walking north');
+    expect(type(sim, 'who is fenn')[0]).toContain('nobody here to ask');
+    sim.spawn('wight', 100, 150);
+    expect(type(sim, 'what does it want?')[0]).toContain('walking north');
+    // Somebody who knows is asked instead.
+    const inn = thane('inn', 160, 130);
+    stand(inn, 'halla', 16);
+    expect(type(inn, 'who are the reavers?')[0]).toContain('Eldmark folk');
+    // Ordinary lines that happen to be questions still do what they did.
+    expect(type(inn, 'how much is the ale')[0]).toContain('Ale is a silver');
+    expect(type(inn, 'which way is home')[0]).not.toContain('nobody here to ask');
+  });
+
+  it('lets the dead walk on north, spread out, and turn only on somebody who comes close', () => {
+    const sim = thane('wild_1_-5', 300, 190);
+    sim.rs.actors = [];
+    sim.spawn('wight', 120, 160);
+    sim.spawn('wight', 128, 162);
+    const [a, b] = sim.rs.actors.filter((k) => k.ref === 'wight');
+    for (let t = 0; t < 120; t++) sim.step([]);
+    expect(a.y).toBeLessThan(160);
+    expect(Math.abs(a.x - b.x)).toBeGreaterThan(20);
+    expect(a.ai.seen ?? 0).toBe(0);
+    for (let t = 0; t < 2000; t++) sim.step([]);
+    expect(sim.rs.actors.filter((k) => k.ref === 'wight' && !k.ai.gone)).toEqual([]);
+  });
+
+  it('shows the dead\'s own road between the walls, and the dead at the last wall', () => {
+    const sim = thane('wild_1_-9', 160, 160);
+    sim.rs.actors = [];
+    expect(type(sim, 'look at the tracks')[0]).toContain('Not one comes back');
+    expect(type(sim, 'follow the tracks')[0]).toContain('do not turn aside');
+    sim.enterRoom('wild_1_-10', 160, 160);
+    sim.rs.actors = [];
+    expect(type(sim, 'look')[0]).toContain('faces to the rock');
+    expect(type(sim, 'what do the dead want?')[0]).toContain('as far as the last wall');
+  });
+
+  it('lets a pass held by reavers be paid through, with everything the player carries', () => {
+    let cell = '';
+    for (let y = -10; y <= 10 && !cell; y++)
+      for (let x = -10; x <= 10 && !cell; x++)
+        if (roomOf(content, wildId(x, y))?.rules?.some((r) => r.do.some((e) => 'run' in e && e.run === 'payToll'))) cell = wildId(x, y);
+    expect(cell).not.toBe('');
+    const sim = thane(cell, 160, 190);
+    sim.p.gold = 40;
+    const held = sim.rs.actors.filter((k) => k.kind === 'enemy').length;
+    expect(held).toBeGreaterThan(0);
+    expect(type(sim, 'pay the toll')[0]).toContain('Every coin you have');
+    expect(sim.p.gold).toBe(40);
+    expect(type(sim, 'pay the toll')[0]).toContain('Nobody comes back through to pay twice');
+    expect(sim.p.gold).toBe(0);
+    expect(sim.rs.actors.filter((k) => k.kind === 'enemy' && k.act !== 'dead').length).toBe(0);
+    sim.enterRoom(cell, 160, 190);
+    expect(sim.rs.actors.filter((k) => k.kind === 'enemy').length).toBe(0);
+  });
+
+  it('has the reavers under the tree say why it is theirs, and warn before they fight', () => {
+    const sim = thane('hangtree', 160, 190);
+    const notes: string[] = [];
+    for (let t = 0; t < 60; t++) {
+      sim.step([{ t: 'move', dx: 0, dy: -1 }]);
+      for (const e of sim.drain()) if (e.t === 'note' || e.t === 'say') notes.push(e.text);
+    }
+    expect(notes.join(' ')).toContain('Go round');
+    expect(type(sim, 'ask the big man about the tree')[0]).toContain("My mother's up there");
+  });
+});
+
+describe('the reavers\' dead', () => {
+  it('get up and go north once they are cut down, as the reavers said; and after the thaw they lie', () => {
+    const sim = thane('hangtree', 174, 150);
+    sim.rs.actors = [];
+    expect(type(sim, 'cut rope')[0]).toContain('lay them straight');
+    expect(type(sim, 'look')[0]).toContain('laid straight in the snow');
+    sim.enterRoom('wild_0_-5', 160, 150);
+    sim.enterRoom('hangtree', 160, 190);
+    sim.rs.actors = [];
+    expect(type(sim, 'look')[0]).toContain('goes away north');
+    sim.state.flags['winter.broken'] = true;
+    expect(type(sim, 'look')[0]).toContain('before they went');
+    const late = thane('hangtree', 174, 150);
+    late.state.flags['winter.broken'] = true;
+    late.rs.actors = [];
+    type(late, 'cut rope');
+    late.enterRoom('wild_0_-5', 160, 150);
+    late.enterRoom('hangtree', 160, 190);
+    late.rs.actors = [];
+    expect(type(late, 'look')[0]).toContain('as if into a bed');
   });
 });

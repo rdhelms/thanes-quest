@@ -368,6 +368,11 @@ export interface EnemyDef {
   death?: Effect[];
   /** Met nowhere but where it is put: LOOK does not measure it against others of its kind. */
   alone?: boolean;
+  /**
+   * Going somewhere: until it is after anybody it walks slowly north, and out in the generated
+   * country it walks on out of the picture. (Whatever keeps a post, or is met nowhere else, stays.)
+   */
+  drift?: boolean;
 }
 
 export interface SpellDef {
@@ -565,8 +570,24 @@ export interface FrontierDef {
      * (%s being "to the west"), and `beaten` how the pass looks once they are gone. `mark` is what
      * they leave in the picture: a fire they keep, or the bones of what they ate.
      */
-    holds: { id: string; life: string[][]; look: string; beaten: string; held: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones' }[];
+    holds: {
+      id: string; life: string[][]; look: string; beaten: string; held: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones';
+      /**
+       * Those who hold a pass for a toll let anybody by who pays it: all the silver they carry.
+       * `on` is what pays it (asked once, paid the second time); `offer` the way it is offered among
+       * what can be done; `ask` what is said the first time, `paid` once it is paid, and `broke`
+       * to somebody with nothing to pay with.
+       */
+      toll?: { on: string[]; offer: string; ask: string; paid: string; broke: string; keeper?: string };
+    }[];
   };
+  /**
+   * The road the dead walk: on one side of home, the country between two walls (rings `from`,
+   * exclusive, to `to`). There, apart from passes and where people live or camp, the living keep
+   * out of the way: what is met by day is drawn from `life`, `most` at a time, and this often
+   * (`quiet`) nothing is.
+   */
+  deadRoad?: { side: 'n' | 's' | 'e' | 'w'; from: number; to: number; life: string[][]; quiet: number; most: number };
   /** Trinkets that may be found among the grave-goods in a vault. */
   trinkets?: string[];
   /** Things worth finding, each written by hand and each met once, somewhere out in the country. */
@@ -602,6 +623,19 @@ export interface FrontierDef {
     followed?: string;
     /** Said when the player gets into a haven with something still close behind. */
     shaken?: string;
+    /** Said when the dead give up following, and go back to their way north. */
+    deadTurn?: string;
+    /** What the snow says on the dead's road, one of these to each place. */
+    deadRoad?: string[];
+    /** On the dead's road: their trail looked at, and followed. */
+    deadTrack?: [string, string];
+    /**
+     * Under a wall with no passes, on the dead's road: the dead standing at the foot of it. What is
+     * said of them in the place's description, and once they walk no more (Content.rest); how they
+     * look, what they are called, which folk prop draws them, what is said to anything tried on
+     * them, and to a runeword said there.
+     */
+    wallDead?: { seen: string; restedSeen: string; look: string; rested: string; nouns: string[]; seed: number; on: string[]; tried: string; restedTry: string; word: string; said: string; saidRested: string };
     /** Where the dead walked, once they walk no longer (Content.rest): what is seen there, and how it looks. */
     deadRestSeen?: string;
     deadRest?: string;
@@ -719,6 +753,11 @@ export interface Content {
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
   hints?: { if?: Cond[]; text: string }[];
+  /**
+   * What the hero knows of a subject, by its noun, when there is nobody to ask: said to a question
+   * ("who are the reavers?") or to ASK with nobody near. Only what the hero has seen or been told.
+   */
+  wonder?: Record<string, Topic>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   /** Replies when nothing else understood the command. */

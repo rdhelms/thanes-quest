@@ -46,6 +46,28 @@ export class Parser {
     return !!one && (this.nouns.get(w) ?? one) === one && w !== one;
   }
 
+  /**
+   * The things a line mentions, whatever else is in it: words the game does not know and words
+   * that do things are passed over. For a question, where only what it is about matters.
+   */
+  nounsIn(line: string): string[] {
+    const words = line.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(' ').map((w) => w.replace(/'s$/, '').replace(/^'+|'+$/g, '')).filter(Boolean);
+    const nouns: string[] = [];
+    for (let i = 0; i < words.length; ) {
+      let n = Math.min(MAX_PHRASE, words.length - i);
+      for (; n >= 1; n--) {
+        const phrase = words.slice(i, i + n).join(' ');
+        const noun = this.nouns.get(phrase) ?? (n === 1 && !this.ignore.has(phrase) ? this.nouns.get(phrase.replace(/s$/, '')) ?? this.nouns.get(phrase.replace(/es$/, '')) : undefined);
+        if (noun) {
+          nouns.push(noun);
+          break;
+        }
+      }
+      i += Math.max(1, n);
+    }
+    return nouns;
+  }
+
   parse(line: string): Parsed {
     const words = line
       .toLowerCase()

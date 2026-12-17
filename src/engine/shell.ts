@@ -675,6 +675,10 @@ export class Shell {
       }
       else if (e.t === 'died') {
         this.beats.push({ e: 'died', d: this.sim.state.room });
+        // "Continue" on the title page must not bring back the fight that was just lost: from now
+        // on it takes up the game where "Try again" would, at the last safe place.
+        const safe = this.store.get('thanes-quest:save:safe');
+        if (safe) this.store.set('thanes-quest:save:auto', safe);
         this.talkingTo = null;
         this.bound = this.errand = null;
         this.after = [];

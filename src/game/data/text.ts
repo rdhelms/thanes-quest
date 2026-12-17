@@ -13,6 +13,7 @@ export const text: Record<string, string> = {
   taken: 'Taken: %s.',
   talkThing: 'It does not answer. Things rarely do.',
   talkNoOne: 'There is nobody near enough to hear you.',
+  wonderNot: 'You have no answer to that yourself, and there is nobody here to ask. Somebody who has lived here longer than you might know.',
   personAway: 'There is nobody of that name here.',
   handsEmpty: 'Your hands are already empty.',
   unequipped: 'You put it away.',

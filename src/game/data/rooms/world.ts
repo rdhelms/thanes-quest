@@ -499,7 +499,7 @@ export const tower: RoomDef = {
     firstVisit('tower'),
     {
       on: ['read menhir', 'read rune', 'pet menhir', 'pet rune', 'look rune'], if: [{ near: 'stone' }, { not: { knows: 'word:iska' } }],
-      do: [{ teach: 'word:iska' }, { run: 'study', arg: 30 }, { sound: 'word' }, { score: 8, id: 'word.iska' }, { say: 'You put your hand on the stone, and read it.\n\nYou do not learn the word so much as find it already in your mouth. It is ISKA.' }, { note: 'Tip: type ISKA to speak the word.' }],
+      do: [{ teach: 'word:iska' }, { run: 'study', arg: 30 }, { sound: 'word' }, { score: 8, id: 'word.iska' }, { say: 'You put your hand on the stone, and read it.\n\nYou do not learn the word so much as find it already in your mouth. It is ISKA.' }, { note: 'Tip: ISKA is on the buttons now. It can be typed, too.' }],
     },
     { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune'], if: [{ near: 'stone' }], do: [{ say: 'The rune glows faintly now. It has given you what it had.' }] },
     { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune'], do: [{ say: 'You are not close enough.' }] },
@@ -626,7 +626,7 @@ export const ridge: RoomDef = {
   ],
   rules: [
     firstVisit('ridge'),
-    { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune', 'look rune'], if: [{ near: 'stone' }, { not: { knows: 'word:veth' } }], do: [{ teach: 'word:veth' }, { set: 'veth.where', to: '' }, { run: 'study', arg: 30 }, { sound: 'word' }, { score: 10, id: 'word.veth' }, { say: 'You lay your palm on the rune. The stone hums, the wind drops, and a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room.' }, { note: 'Tip: type VETH to speak the word.' }] },
+    { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune', 'look rune'], if: [{ near: 'stone' }, { not: { knows: 'word:veth' } }], do: [{ teach: 'word:veth' }, { set: 'veth.where', to: '' }, { run: 'study', arg: 30 }, { sound: 'word' }, { score: 10, id: 'word.veth' }, { say: 'You lay your palm on the rune. The stone hums, the wind drops, and a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room.' }, { note: 'Tip: VETH is on the buttons now. It can be typed, too.' }] },
     { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune'], if: [{ near: 'stone' }], do: [{ say: 'The rune glows faintly now. It has given you what it had.' }] },
     { on: ['read menhir', 'read rune', 'pet menhir', 'pet rune'], do: [{ say: 'You are not close enough.' }] },
     { on: 'orun', if: [{ not: { flag: 'orun.ridge' } }], do: [{ set: 'orun.ridge' }, { gold: 5 }, { run: 'study', arg: 20 }, { sound: 'take' }, { say: 'ORUN. At the foot of the standing stone the packed snow turns clear, and under it lie the things people have left here, one layer under another: beads, a bone comb, coins worn smooth as river pebbles. You take five of the coins. You leave the comb.' }] },

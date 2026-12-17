@@ -74,7 +74,9 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   off that side of the picture, `go to the inn` or `enter hall` goes in at its door, `leave` goes
   back out, and `go to sigga` walks over to her. `where is the tarn` (or `go to` a place not in
   sight) tells the way to anywhere in the valley, anywhere you have been, and anywhere you have
-  been sent, and the way through any wall between.
+  been sent, and the way through any wall between. A question (`who are the reavers?`, `what do
+  the dead want?`) is put to whoever is beside you; with nobody there, you get what the hero knows,
+  or are told who might.
 - **F1** is help, **F2** turns sound on and off, **F3** brings back your last line to edit, **F4**
   is the map.
 - **The mouse** also answers a message (click it), picks a row from a menu, and looks about the
@@ -139,7 +141,10 @@ living in it by day (the quieter music says so); further out, less and less does
 stays dead for two days and nights. A creature keeps to its own business until you come near it
 or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
-back from a blow still works. Only the slow dead can be outrun. Whatever is hunting you follows
+back from a blow still works. Only the slow dead can be outrun. The dead walk north, spread out,
+and turn only for somebody who comes close; they follow one screen, then go back to their road.
+Between the first and the last wall, north of the valley, the old road is theirs: their track runs
+north, they walk it day and night, and at the last wall they stand facing the rock. Whatever else is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
 steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
 sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
@@ -147,7 +152,8 @@ living in them by day.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
-reavers or a wolf pack, and nobody goes through while one of them stands. Anywhere under the wall,
+reavers or a wolf pack, and nobody goes through while one of them stands. Reavers will let you by
+for every coin you carry (`pay the toll`, or the button). Anywhere under the wall,
 LOOK says which way the nearest pass lies. Once beaten, a
 pass stays open. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has

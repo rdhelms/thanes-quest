@@ -878,6 +878,10 @@ describe('keeping the game', () => {
     shell.tick();
     settle(shell);
     expect(list(shell).items).toEqual(['Try again from Hollowmere', 'Restore a saved game', 'Start again']);
+    // Leaving the page now and continuing from the title must not bring the fight back either.
+    const later = new Shell(content, store, false, behaviours);
+    later.showTitle();
+    expect(list(later).items[1]).toBe('Continue: Hollowmere, score 5');
     choose(shell, 'Try again');
     expect(shell.sim.state.room).toBe('village');
     expect(shell.sim.p.dead).toBe(false);
