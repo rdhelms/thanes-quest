@@ -466,3 +466,46 @@ thought was lost". And "She had her mouth open for it."
 
 ## Second sitting — the next evening (reloaded the page, Continue from the title menu)
 
+## 0:50–1:03 (21:50) Waking up a Thane
+
+Continue put me back in the hall with the fire. The text panel only shows "The River Ford / The
+Elder's Hall", no reminder of what happened or what I was doing. Coming back the next evening I'd
+have liked one line of "last time".
+
+The buttons in the crowded hall kept flickering: the row vanished and came back every second or so,
+and my taps on "Talk to Elder Marta" did nothing three times. Tapping people in the picture worked
+instead. (I think the same thing happened in the Kettle and Helm, which is also crowded, and with
+"Light fire" at the climax.) On a phone this reads as "the game ignores me".
+
+Tapped people: Halla "with no fire left to feed, is asleep on her feet at the back of the hall.
+Nobody wakes her. You do not either." Ha, after "I've slept." Toke: "They'll want a speech. Don't
+give them one. Nobody ever went back out into a winter the better for a speech."
+
+When I tapped the door to leave, the game moved on: late that night Marta gives me a coal in a horn
+box: "Breathe on that and it'll bring you back to this one, wherever you are. One, and what you can
+carry in your arms. Don't sneeze." I laughed at "Don't sneeze". Then the ring: the Elder before her
+gave her the ring and a broom, and a swept place in the barrow "with nobody in it. She told me to keep
+it swept. She didn't know who for. I've swept it forty years." "You can have the ring. I'll keep the
+broom." That's the cup and the seat again. I liked that I'm somebody the village had been waiting for
+without knowing it. A bit "chosen one" though.
+
+"You sleep a day and a night without moving, and wake warm, which you had forgotten was possible.
+There is smoke from every roof... There is frost on the inside of the shutters, all the same." Good.
+
+Tova, in bed, watching me: "Have you got a name?" I haven't. "She accepts this at once, as a thing
+that can be mended. 'Then you're Biscuit,' she says." I laughed out loud. I want to be Biscuit.
+"What she was going to say": "I had my mouth open for it." She frowns. "It's gone." Oh, that's sad and
+right, after Odd's line.
+
+Marta: "It's still the coldest winter anyone can remember. It's colder every day. I can count, Thane.
+One hearth doesn't mend that... Go down to the tarn and ask Fenn why. He'll tell you it's my fault.
+He'll be half right." New task: Where the Wind Stops.
+
+TOLD: Fenn is at the tarn; he'll say it's Marta's fault and be half right.
+
+### The first hour: would I pay $5?
+
+Yes, right now I'd pay $5, and not ask for it back. The Tova story was worth it on its own: it made
+me feel something, it was short, and it ended properly. What would make me regret it is if the next
+hour is mostly walking about and getting hurt by things I can't see. I'd pay for the story, not for
+the game bits: the controls on the phone have cost me maybe eight of my sixty minutes in fiddling.
