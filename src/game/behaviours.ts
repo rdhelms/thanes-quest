@@ -381,6 +381,45 @@ export const behaviours: Record<string, Behaviour> = {
     sim.note(`${item.name} +${temper[what]}`);
   },
 
+  /**
+   * Toke's dog, called by her name in the pinewood: she comes, and the wolf she ran with goes
+   * off up the hill without her. Nothing runs in that wood after.
+   */
+  ashComes: (sim) => {
+    const f = sim.state.flags;
+    const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead');
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && (a.ref === 'ash' || a.ref === 'wolf') && a.act !== 'dead'));
+    f['ash.called'] = true;
+    f['ash.named'] = true;
+    f['pinewood.clear'] = true;
+    f['wolves.news'] = ' Ash is at your heel. Toke will want to see her.';
+    sim.give('dog');
+    sim.sound('quest');
+    sim.say(
+      `You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you. Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there.${wolf ? '\n\nThe wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself.' : ''}`,
+    );
+  },
+
+  /**
+   * The three below the pinewood are told what Gorm said: they give back the sack for the Thane to
+   * carry, and go up to the farm, or while there is only one fire in the valley, to the inn.
+   */
+  thievesGo: (sim) => {
+    const f = sim.state.flags;
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)));
+    sim.setThing('sack', false);
+    f['thieves.farm'] = true;
+    f['stores.news'] = ' They have given the sack back, for you to carry to Gorm, and gone to him with everything they own.';
+    sim.give('grain');
+    // The youngest of them had been keeping something back from the other two.
+    if (!f['orun.camp']) sim.p.gold += 12;
+    f['orun.camp'] = true;
+    sim.sound('quest');
+    sim.say(
+      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire that is not burning, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for nine days.\n\n"Halves," he says. "He'll be robbed."\n\nThe woman with the bow takes the arrow off the string. She picks the sack up off the chest herself and puts it into your arms. "You carry it in," she says. "He'll want to see it come back over his own doorstep. Not in our hands."\n\nThey go up out of the hollow with everything they own on their backs, which is not much. The youngest comes back at a run and pushes a sock into your hand, heavy with silver. "I was keeping it," she says. "Don't tell the others." Then she runs after them.`,
+    );
+  },
+
   /** The Elder names a place in the wild that wants dealing with. `arg` is who is speaking. */
   bountyOffer: (sim, arg) => {
     const f = sim.state.flags;

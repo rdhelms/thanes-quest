@@ -734,7 +734,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const tent = place('tent', 116, 122, 26, { w: 44 });
       place('tent', 114, 122, 22, { w: 38 });
       place('campfire', 154, 160, 12);
-      if (tent) things.push({ id: 'tents', nouns: ['tent', 'hearth'], x: tent.x, y: tent.y + 4, reach: 400, look: f.text.tents });
+      if (tent) things.push({ id: 'tents', nouns: ['tent', 'hearth', 'ash'], x: tent.x, y: tent.y + 4, reach: 400, look: f.text.tents });
       pines(2 + Math.floor(roll() * 3));
       boulders(1 + Math.floor(roll() * 2));
     } else if (biome === 'crags') {

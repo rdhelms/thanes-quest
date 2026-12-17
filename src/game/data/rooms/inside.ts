@@ -116,7 +116,7 @@ export const hall: RoomDef = {
   ],
   things: [
     {
-      id: 'hearth', nouns: ['hearth'], x: 160, y: 106, reach: 60, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
+      id: 'hearth', nouns: ['hearth', 'ash'], x: 160, y: 106, reach: 60, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
       look: 'A hearth you could roast an ox in. There is no fire on it, and the ash is nine days cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
       lookWhen: [
         { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that fire.' },
@@ -379,11 +379,16 @@ export const inn: RoomDef = {
     { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD] },
+    { char: 'ash', x: 210, y: 134, dir: 'left', if: [COLD, { flag: 'ash.home' }] },
+    // The three who took Gorm's grain, let in by the door, once Gorm has said they are his.
+    { char: 'eyvind', x: 196, y: 112, dir: 'down', pose: 'sit', if: [COLD, { flag: 'thieves.farm' }] },
+    { char: 'sigrun', x: 222, y: 114, dir: 'left', if: [COLD, { flag: 'thieves.farm' }] },
+    { char: 'oda', x: 176, y: 152, dir: 'up', pose: 'sit', if: [COLD, { flag: 'thieves.farm' }] },
     { char: 'fenn', x: 286, y: 152, dir: 'left', pose: 'sit', if: [COLD] },
   ],
   things: [
     {
-      id: 'hearth', nouns: ['hearth'], x: 104, y: 106, reach: 40, look: 'A small fire, lying flat on its sticks as if a wind were on it. The woman on the stool beside it does not take her eyes off it.',
+      id: 'hearth', nouns: ['hearth', 'ash'], x: 104, y: 106, reach: 40, look: 'A small fire, lying flat on its sticks as if a wind were on it. The woman on the stool beside it does not take her eyes off it.',
       lookWhen: [{ if: [LIT], look: 'A good fire, burning by itself like any other. Halla still looks at it every few minutes, out of habit, and then looks away again, pleased.' }],
     },
     { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'Men, women and children, in all the clothes they own, with their faces to the fire.' },
@@ -481,7 +486,7 @@ export const hut: RoomDef = {
   things: [
     { id: 'tome', nouns: ['tome'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
     {
-      id: 'hearth', nouns: ['hearth'], x: 176, y: 106, reach: 40, look: 'A dead hearth, swept, with the ash in a bucket. Whoever lives here went out the same night as everybody else\'s fire did, and was tidy about it.',
+      id: 'hearth', nouns: ['hearth', 'ash'], x: 176, y: 106, reach: 40, look: 'A dead hearth, swept, with the ash in a bucket. Whoever lives here went out the same night as everybody else\'s fire did, and was tidy about it.',
       lookWhen: [{ if: [LIT], look: 'A proper fire, steady and hot, in a hearth that has plainly been told what is expected of it.' }],
     },
     { id: 'shelf', nouns: ['shelf'], x: 70, y: 106, reach: 50, look: 'Books two deep, in six scripts. Some have locks. One has teeth marks, from the inside.' },

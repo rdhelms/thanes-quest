@@ -206,7 +206,7 @@ export const village: RoomDef = {
     { id: 'woodpile', nouns: ['woodpile'], x: 146, y: 120, reach: 34, try: ['take wood'], tryWhen: [{ if: [LIT], try: [] }, { if: [{ has: 'log' }], try: [] }], look: 'Split pine, stacked with care, and a chopping block. The snow lies on it unbroken. Nobody has taken a log from it in days.', lookWhen: [{ if: [LIT], look: 'Split pine, stacked with the care of someone expecting a long winter. It is going down fast, now, and nobody minds.' }] },
     { id: 'hatchet', nouns: ['hatchet'], x: 172, y: 122, reach: 30, icon: 'hatchet', take: 'hatchet', takeSay: 'You work the hatchet out of the frozen snow. Nobody is watching. It is yours now, in the way things become yours.', look: 'A hatchet left lying by the woodpile, half buried.' },
     {
-      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth'], x: 104, y: 154, reach: 34, look: "A smith's anvil, set on a stump in the open, with a quenching barrel beside it frozen solid. Nobody is at either. There is nothing on the anvil, and the snow on it is old.",
+      id: 'anvil', nouns: ['anvil', 'barrel', 'hearth', 'ash'], x: 104, y: 154, reach: 34, look: "A smith's anvil, set on a stump in the open, with a quenching barrel beside it frozen solid. Nobody is at either. There is nothing on the anvil, and the snow on it is old.",
       lookWhen: [{ if: [{ flag: 'hearth.lit' }], look: "The smith's anvil, ringing. The forge beside it is lit and has not been allowed to cool since. Odd feeds it like a man making up for lost time." }],
     },
     {
@@ -308,6 +308,9 @@ export const pinewood: RoomDef = {
   music: 'wild',
   name: 'The Pinewood',
   look: 'Old pines crowd the path, boughs bent low with snow. It is very quiet here, in the way a held breath is quiet. The path forks: north uphill, south into shadow. Hollowmere lies east.',
+  lookWhen: [
+    { if: [{ not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], look: 'Old pines crowd the path, boughs bent low with snow. Under them two grey shapes are lying up together, watching you: a wolf, and something smaller, with a collar on. The path forks: north uphill, south into shadow. Hollowmere lies east.' },
+  ],
   scene: {
     kind: 'outdoor', horizon: 62, walkTop: 96,
     layers: [
@@ -336,23 +339,41 @@ export const pinewood: RoomDef = {
       { t: 'pine', x: 312, y: 186, h: 96, seed: 54 },
     ],
   },
-  // With everybody else at the inn until the hearth is lit; and up at the hall for a feast.
-  npcs: [{ char: 'toke', x: 276, y: 142, wander: [262, 138, 300, 150], if: [LIT, HOME] }],
+  // With everybody else at the inn until the hearth is lit; and up at the hall for a feast. His dog
+  // lies across his feet, once she is home.
+  npcs: [
+    { char: 'toke', x: 276, y: 142, wander: [262, 138, 300, 150], if: [LIT, HOME] },
+    { char: 'ash', x: 292, y: 156, wander: [270, 150, 306, 160], if: [LIT, HOME, { flag: 'ash.home' }] },
+  ],
+  // A wolf, and Toke's dog running with it, until the wood is cleared or she is called home.
   spawns: [
-    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400 },
-    { id: 'wolf2', kind: 'wolf', x: 90, y: 116, respawn: 2400 },
+    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }] },
+    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }] },
   ],
   things: [
     { id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: 'Pines as far as you can see, which is not far. Something has scraped the bark off one, high up. Higher than you would like.' },
-    { id: 'tracks', nouns: ['tracks'], x: 180, y: 132, reach: 60, look: 'Paw prints cross the path, each as broad as your hand. They are fresh, and there are a lot of them.' },
+    {
+      id: 'tracks', nouns: ['tracks'], x: 180, y: 132, reach: 400, look: 'Paw prints cross the path, two sets of them, going round and round under the trees. One set is a wolf\'s, each print as broad as your hand. The other is smaller, and the claws show less.',
+      lookWhen: [{ if: [{ flag: 'pinewood.clear' }], look: 'Old paw prints under the trees, filling with snow. Nothing has made new ones.' }],
+      // Whoever knows her name can call her by it.
+      try: [], tryWhen: [{ if: [{ flag: 'ash.named' }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], try: ['call Ash'] }],
+    },
     { id: 'path', nouns: ['path'], x: 190, y: 130, reach: 400, look: 'East to the village. North, the path climbs toward a bare ridge. South, it drops into thicker trees, and somebody has been dragging things along it.' },
     { id: 'boulder', nouns: ['boulder'], x: 106, y: 150, reach: 50, look: 'A boulder the frost has split almost in two.' },
     ...scenery('Deep, clean, and marked with tracks that are not yours.', 'What little sky the trees allow is the colour of cold iron.'),
   ],
   rules: [
     firstVisit('pinewood'),
+    { cleared: true, do: [{ set: 'pinewood.clear' }] },
+    // What is lying up under the trees is plain to see, for whoever looks: one of them has a collar on.
+    { enter: true, if: [{ not: { flag: 'ash.seen' } }, { flag: 'ash.named' }, { not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], do: [{ set: 'ash.seen' }, { set: 'wolves.news', to: ' One of the two lying up in the pinewood is not a wolf, but a grey bitch with a collar on: Toke\'s Ash, by the look of her.' }] },
+    { enter: true, if: [{ not: { flag: 'ash.seen' } }, { not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], do: [{ set: 'ash.seen' }, { set: 'wolves.news', to: ' One of the two lying up in the pinewood is not a wolf, but a grey bitch with a collar of plaited leather.' }] },
     { on: 'climb tree', do: [{ say: 'The lowest boughs are well out of reach, and the bark is glazed with ice.' }] },
-    { on: 'listen', do: [{ say: 'Wind in the needles. Under it, far off, something that might be a howl and might be your nerves.' }] },
+    { on: 'listen', if: [{ not: { flag: 'pinewood.clear' } }], do: [{ say: 'Wind in the needles. Under it, somewhere in the trees, something whines, like a dog shut out of a house.' }] },
+    { on: 'listen', do: [{ say: 'Wind in the needles, and nothing under it.' }] },
+    // Toke's dog answers to her name, and to nothing else.
+    { on: ['call ash', 'say ash', 'shout ash', 'talk ash', 'sing ash', 'ask ash', 'ask dog ash', 'call dog ash', 'call wolf ash'], if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], do: [{ run: 'ashComes' }] },
+    { on: ['call', 'call dog', 'call wolf', 'sing', 'talk dog', 'shout', 'shout dog', 'pet dog', 'give dog'], if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], do: [{ say: 'The grey dog\'s ears come up at the sound of you. Then they go back down. Whatever she answers to, it is not that.' }] },
     { on: 'orun', if: [{ not: { flag: 'orun.pinewood' } }], do: [{ set: 'orun.pinewood' }, { give: 'venison' }, { sound: 'take' }, { say: 'ORUN. High in the fork of a pine, where you have walked past it a dozen times, a bundle hangs wrapped in bark: a hunter\'s cache, out of the reach of wolves. Smoked venison. Toke\'s, very likely. You take one piece and leave the rest, which is nearly honest.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The wood has no more secrets, or none it is willing to part with.' }] },
   ],
@@ -412,7 +433,13 @@ export const farm: RoomDef = {
       },
     ],
   },
-  npcs: [{ char: 'gorm', x: 168, y: 142, wander: [140, 136, 200, 150], if: [LIT, HOME] }],
+  // Gorm, and once they have come to him, the three who took his grain.
+  npcs: [
+    { char: 'gorm', x: 168, y: 142, wander: [140, 136, 200, 150], if: [LIT, HOME] },
+    { char: 'eyvind', x: 250, y: 150, wander: [226, 142, 290, 162], if: [LIT, HOME, { flag: 'thieves.farm' }] },
+    { char: 'sigrun', x: 112, y: 168, wander: [100, 164, 150, 172], if: [LIT, HOME, { flag: 'thieves.farm' }] },
+    { char: 'oda', x: 70, y: 166, wander: [40, 164, 96, 170], if: [LIT, HOME, { flag: 'thieves.farm' }] },
+  ],
   things: [
     {
       id: 'sheep', nouns: ['sheep'], x: 100, y: 142, reach: 60, look: 'Three ewes, huddled together and chewing at nothing. They regard you without hope.',
@@ -489,7 +516,7 @@ export const tower: RoomDef = {
       look: 'Dead heather, brown and dry, standing out of the snow in the lee of the stone. A handful of it would make tinder.',
       lookWhen: [{ if: [{ flag: 'tower.fire' }], look: 'Your fire: a handful of heather and some dead pine, burning as if it had never heard of any difficulty.' }],
     },
-    { id: 'camp', nouns: ['camp', 'hearth'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, a heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
+    { id: 'camp', nouns: ['camp', 'hearth', 'ash'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, a heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
     { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.' },
     { id: 'rubble', nouns: ['boulder'], x: 262, y: 130, reach: 50, look: 'Fallen blocks, each cut square by somebody who expected them to stay up.' },
     { id: 'trees', nouns: ['tree'], x: 30, y: 100, reach: 400, look: 'The pines keep back from the tower. Trees remember things.' },
@@ -532,7 +559,11 @@ export const camp: RoomDef = {
   id: 'camp',
   mark: 'camp',
   name: 'The Bandit Camp',
-  look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
+  look: 'Two hide tents and a dead fire in a hollow among the pines, and three people sitting round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
+  lookWhen: [
+    { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and taken nothing with them but themselves. The path climbs north to the pinewood and runs east to the ford.' },
+    { if: [{ quiet: true }], look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
+  ],
   scene: {
     kind: 'outdoor', horizon: 60, walkTop: 92,
     layers: [
@@ -561,28 +592,48 @@ export const camp: RoomDef = {
       { t: 'pine', x: 310, y: 186, h: 94, seed: 100 },
     ],
   },
+  // Three of them, keeping to their cold fire, until they go up to Gorm's.
   spawns: [
-    { id: 'bandit1', kind: 'bandit', x: 90, y: 150 },
-    { id: 'bandit2', kind: 'bandit', x: 130, y: 132 },
-    { id: 'bandit3', kind: 'archer', x: 56, y: 140 },
+    { id: 'bandit1', kind: 'eyvind', x: 96, y: 150, post: 46, if: [{ not: { flag: 'thieves.farm' } }] },
+    { id: 'bandit2', kind: 'oda', x: 130, y: 140, post: 46, if: [{ not: { flag: 'thieves.farm' } }] },
+    { id: 'bandit3', kind: 'sigrun', x: 56, y: 140, post: 46, if: [{ not: { flag: 'thieves.farm' } }] },
   ],
   things: [
     { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
     { id: 'tents', nouns: ['tent'], x: 80, y: 126, reach: 60, look: 'Hide tents, stinking of smoke and wet dog. Nobody has aired them since autumn.' },
-    { id: 'fire', nouns: ['hearth'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.' },
-    { id: 'barrels', nouns: ['barrel', 'grain'], x: 36, y: 152, reach: 40, look: 'Barrels and sacks with a farm mark burned into them: a G inside a circle.' },
+    { id: 'fire', nouns: ['hearth', 'ash'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.' },
+    { id: 'barrels', nouns: ['barrel'], x: 36, y: 152, reach: 40, look: 'Barrels and sacks with other people\'s marks burned into them, every one of them empty. There is nothing left in this camp to eat. Somebody has been boiling bark: there are strips of it in the snow, chewed and spat out.' },
+    {
+      id: 'sack', nouns: ['grain'], x: 58, y: 150, reach: 40, icon: 'sack',
+      look: 'On the lid of the chest, apart from everything else, sits a sack with a G in a ring burned into it. It is still tied at the neck, with a farmer\'s knot. Nobody has untied it.',
+      lookWhen: [{ if: [{ quiet: true }], look: 'Gorm\'s sack, on the lid of the chest, with the G in a ring burned into it. It is still tied at the neck, with a farmer\'s knot, the way it was tied when it was taken.' }],
+    },
     { id: 'trees', nouns: ['tree'], x: 240, y: 104, reach: 400, look: 'Thick pines all around. A good place not to be found.' },
     ...scenery('Trodden hard around the fire, and yellow behind the tents.', 'Pine-tops and a grey sky. Nobody would see a camp in this hollow until they were in it.'),
   ],
   rules: [
     firstVisit('camp'),
+    // Somebody who stops to talk is told what the sack is for; and, once Gorm has an answer, given it to carry.
+    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'give bandit', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }, { flag: 'stores.offer' }], do: [{ run: 'thievesGo' }, { score: 5, id: 'stores.peace' }] },
+    {
+      on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }, { not: { flag: 'thieves.heard' } }],
+      do: [
+        { set: 'thieves.heard' },
+        { set: 'stores.news', to: ' They have not opened the sack. It is seed, the big man says, and you do not eat seed: they mean to sow it south of the wall, and pay Gorm out of the first harvest, if there is one.' },
+        { say: '"Say it from there," says the big man. He has not got up, and you are not sure he can.\n\nYou say you have come about Gorm\'s grain.\n\n"The farmer\'s sack." He nods at it, on the lid of the chest. "Tied the way he tied it. We\'ve not had a grain of it." Behind him the woman with the bow has not lowered it, and the youngest has not let go of the knife. "It\'s seed. You don\'t eat seed. You put it in the ground, and if you\'re lucky you get a year out of it."\n\nHe looks at the fire, which is not burning, and has not been. "There\'s land going begging south of the wall, they say, where it\'s not so cold yet. We\'ll sow it there, when the snow lets us, and pay him back out of the first harvest, if there is one, and if he\'s anywhere we can find him. Tell him that."\n\n"And tell him we\'re sorry Sigrun laughed," says the youngest. "She laughs when she\'s frightened."\n\n"I wasn\'t frightened," says the woman with the bow.' },
+      ],
+    },
+    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }], do: [{ say: '"You\'ve had our answer," says the big man. "Take it to him, or don\'t. It comes to the same for him, this spring."' }] },
     { on: ['open chest', 'take chest', 'take grain', 'look chest'], if: [{ flag: 'camp.looted' }], do: [{ say: 'The chest is empty. You were thorough.' }] },
-    { on: ['open chest', 'take chest', 'take grain'], if: [{ quiet: true }, { near: 'chest' }], do: [{ set: 'camp.looted' }, { give: 'grain' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { say: 'You kick the lid up. A sack of seed grain with a G burned into it, twenty silver, and a red draught somebody was saving. All yours now, or at least nobody is left to argue.' }] },
+    // What the three leave behind them is other people's, and nobody is left to argue.
+    { on: ['open chest', 'take chest'], if: [{ quiet: true }, { near: 'chest' }, { flag: 'thieves.farm' }], do: [{ set: 'camp.looted' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { say: 'You kick the lid up. Twenty silver, and a red draught somebody was saving: other people\'s, the big man said, and none of it wanted where they were going.' }] },
+    { on: ['open chest', 'take chest', 'take grain'], if: [{ quiet: true }, { near: 'chest' }], do: [{ set: 'camp.looted' }, { hide: 'sack' }, { give: 'grain' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { set: 'stores.news', to: ' You have the sack. Gorm will want it.' }, { say: 'You take Gorm\'s sack off the lid and kick the lid up. Twenty silver, and a red draught somebody was saving. All yours now, or at least nobody is left to argue.' }] },
     { on: ['open chest', 'take chest', 'take grain'], if: [{ quiet: true }], do: [{ say: 'You are not close enough.' }] },
     { on: ['open chest', 'take chest', 'take grain'], do: [{ say: 'Its owners are still very much here, and they have noticed you looking.' }] },
-    { on: 'orun', if: [{ quiet: true }, { not: { flag: 'orun.camp' } }], do: [{ set: 'orun.camp' }, { gold: 12 }, { sound: 'take' }, { say: 'ORUN. Under the flap of the nearer tent the ground has been dug and stamped flat again. One of the robbers was robbing the other two: twelve silver in a sock, buried a hand deep. You take it, sock and all.' }] },
-    { on: 'orun', if: [{ quiet: false }], do: [{ say: 'ORUN. What is hidden here would show itself, if the people who hid it were not busy trying to kill you.' }] },
-    { on: ['enter tent', 'sleep tent', 'look tent'], do: [{ say: 'You put your head in. A bedroll, a gnawed bone, and a smell you will be some time forgetting.' }] },
+    { on: 'orun', if: [{ quiet: true }, { flag: 'thieves.farm' }], do: [{ say: 'ORUN. Under the flap of the nearer tent the ground has been dug and filled in again. Whatever was buried there has been taken up.' }] },
+    { on: 'orun', if: [{ quiet: true }, { not: { flag: 'orun.camp' } }], do: [{ set: 'orun.camp' }, { gold: 12 }, { sound: 'take' }, { say: 'ORUN. Under the flap of the nearer tent the ground has been dug and stamped flat again. One of the three was keeping something from the other two: twelve silver in a sock, buried a hand deep. You take it, sock and all.' }] },
+    { on: 'orun', if: [{ quiet: false }], do: [{ say: 'ORUN. Under the flap of the nearer tent, the ground has been dug and stamped flat again. Whatever is there will keep. The three by the fire have not taken their eyes off you.' }] },
+    { on: ['enter tent', 'sleep tent', 'look tent'], do: [{ say: 'You put your head in. Three bedrolls, laid close together for the warmth, and a smell you will be some time forgetting.' }] },
   ],
 };
 

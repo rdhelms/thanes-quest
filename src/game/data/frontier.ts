@@ -14,7 +14,7 @@ const sights: SightDef[] = [
     prop: { t: 'campfire', v: 'cold' },
     when: [{ if: [{ flag: 'sight.kettle' }], prop: { t: 'campfire', v: 'kettle' } }],
     thing: {
-      nouns: ['hearth', 'inn'], try: ['light fire'],
+      nouns: ['hearth', 'ash', 'inn'], try: ['light fire'],
       look: 'A ring of blackened stones under a tripod of green sticks, and an iron kettle hanging from it with its lid frozen on. Whatever was in it is in it still.',
       lookWhen: [{ if: [{ flag: 'sight.kettle' }], look: 'The fire is burning down and the kettle is empty. You leave both as near as you can to how you found them, in case.' }],
     },
@@ -574,7 +574,7 @@ export const frontier: FrontierDef = {
         'Tall pines, standing well apart. The wind gets in among them, and the whole wood creaks.',
         'A wood of young firs, all of a height, with black stumps among them.',
         'Old firs, hung with long grey lichen.',
-        'Pines, and somewhere up in them a squirrel, scolding you for being here.',
+        'Pines, with the husks of their cones scattered over the snow under them, and small tracks running from trunk to trunk. A squirrel has been busy here.',
       ],
     },
     open: {
