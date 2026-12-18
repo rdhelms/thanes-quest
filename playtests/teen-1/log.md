@@ -626,3 +626,31 @@ Long hit/guard/hit/guard fight, maybe 10 rounds. "Blade is now 6. Blade is now 7
 another wolf in the den. Honestly this is where I'm getting tired. Fights are just tap tap tap and
 hold, with no real choice in them.
 
+## 05:34 (1:34)
+
+Second wolf jumped me the moment I cast Frost at it (Frost: no words, couldn't tell it did
+anything). Got down to a sliver of health, kept doing hold-Guard / tap-Hit, and won: "Nothing is
+left alive in the gap. The way through the wall is open." Then "Bulwark. Your guard stops more" and
+TWO level-ups in a row (3 and 4), both Health. The level-ups seem to have filled my health back up.
+Ok that felt good, like a proper "phew".
+
+But honestly: the Den Notch fight was ~3 minutes of the same two buttons. No moves, no choice. I
+won because I kept holding Guard. In a phone game I'd expect something to make it feel cool.
+
+Through the wall: The Lookout. Rocky. Going south.
+
+## 05:35 (1:35)
+
+"The Door": "A door stands by itself in the snow, shut, in a frame with no house round it."
+`open door`: "You are standing in the snow, exactly as cold as you were a moment ago, on the other
+side of nothing. You wipe your boots anyway." HAHA. `knock on door`: "Nobody answers, as you knew
+nobody would, but you notice you were listening all the same." This is the kind of typing secret
+I like. (Also: the reaver hung his door-key on a cairn, and "I don't suppose he has a door to go
+with it". And here's a door with no house, next to a cairn. I checked the cairn: no key. If there's
+a joke there I didn't get the payoff.)
+
+
+(The browser closed here — the test machine's time limit, like the app getting killed. Reopened, the title menu said 'Continue: The Door, score 102'. Autosave kept everything. Good.)
+
+(The play clock jumped from 1:36 to 2:09 across that restart. That 33 minutes is the machine, not me playing. From here I'll give both: clock, and my estimate ~clock minus 0:33.)
+
