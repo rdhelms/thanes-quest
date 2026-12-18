@@ -436,3 +436,21 @@ Then he says it anyway: "She didn't know me. I came at her out of the dark with 
 Wolf Winter done, without killing the wolves. The task said "clear the wood"; the real answer was "call the dog by her name". That's rewarding the player for listening. If I'd gone in swinging, would I have killed Ash? I'd like to know, and I'm not going to reload to find out (I'm a player, not a tester... well).
 
 Honest feeling: this is the second story in this game that moved me (after Tova). Both are about someone holding on to something past sense. That's a theme, and nobody's said it out loud. Good.
+
+### 14:18 (clock 2h35)
+The Bandit Camp, night. Three people round a fire pit. LOOK: "Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people's marks... A man with a sword keeps to his own ground, and watches you. A man with a sword keeps to his own ground, and watches you." The generated sentence printed twice in a row. The hand-written first half is good; the tail is a machine.
+TOLD (Toke): three of them. TRUE. (Gorm: one has a bow. TRUE.)
+
+DOESN'T FIT (said vs happens): "a dead fire... as if it were lit", and the big man "looks at the fire, which is not burning, and has not been." But I fixed that: Marta stopped, and there is "smoke from every roof" in Hollowmere. Fenn's fire burns, the other camp's fire burned. Why is this one still dead? It's the scene from before the cure, unchanged. Unless they've no dry wood, but nobody says so. Cost: a beat of "wait, didn't I...?" and it took a little of the shine off having saved the valley.
+
+TALK TO BANDIT. "Say it from there," says the big man. He has not got up, and you are not sure he can. "The farmer's sack... Tied the way he tied it. We've not had a grain of it... It's seed. You don't eat seed... There's land going begging south of the wall, they say, where it's not so cold yet. We'll sow it there, when the snow lets us, and pay him back out of the first harvest, if there is one, and if he's anywhere we can find him. Tell him that."
+"And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow.
+That's good. Three voices in four lines, all different. Robbers who are just people going south, like the Eldmark folk who "didn't stop". The cold is emptying the north, and this is one more family of it. Two plus two, again.
+
+Then nothing: no choice menu. TALK again: "You've had our answer. Take it to him, or don't. It comes to the same for him, this spring." So the choice is mine, by action. I like that it isn't a menu.
+I tried the D&D thing first:
+- GIVE SILVER TO BANDIT: "Nobody here wants it." Hmm. Desperate people who don't want 51 silver? That was my best idea (buy the grain back for Gorm, or buy them seed). It got a stock line. Cost: my creative option shut with no reason.
+- ASK BANDIT ABOUT HOLLOWMERE: "Past Eldmark, and smaller. You'll not have heard of it. Nobody will, now." DOESN'T FIT: I'm standing a mile from Hollowmere, and its Thane. He talks as if it's somewhere far off and forgotten. I think the line was written for some other place, or for before. Cost: confusion; broke the scene a little.
+- TAKE SACK: "Its owners are still very much here, and they have noticed you looking." Fair.
+
+So: fight three hungry people for a sack of seed, or walk away and tell Gorm. I'm a Thane now; "the village feeds you, and you bleed for the village." I'm going to tell Gorm what they said and let him decide. That's what I'd do at a table.
