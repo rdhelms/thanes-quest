@@ -690,3 +690,8 @@ Against the bar (so far):
   daughter's foot "the way you would hold a tool you had thought was lost". "Halves," he says. "He'll be
   robbed."
 
+## 00:37 — second sitting (clock 2:45)
+
+Reloaded the page and chose "Continue: The Frozen Tarn, score 156" from the title menu, as I would
+the next morning. Came back where I left off.
+
