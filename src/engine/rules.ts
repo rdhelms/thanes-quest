@@ -5,6 +5,7 @@ import type { Cond, Effect, Rule, Topic } from './types';
 import { hasPerk, hostile, threat } from './combat';
 import { command } from './commands';
 import { fireNear, stage, warm, woodHere } from './cold';
+import { brewable, brewKit, drinkBrew, learn } from './brew';
 import { matches } from './parser';
 import { nearestGround } from './walk';
 
@@ -18,7 +19,13 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.min !== undefined) return Number(v ?? 0) >= c.min;
     return !!v;
   }
-  if ('has' in c) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
+  if ('brewable' in c) return brewable(sim) === c.brewable;
+  if ('brewkit' in c) return brewKit(sim) === c.brewkit;
+  if ('has' in c) {
+    if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
+    const pre = c.has.slice(0, -1);
+    return Object.entries(s.player.inv).reduce((n, [id, k]) => n + (id.startsWith(pre) ? k : 0), 0) >= (c.n ?? 1);
+  }
   if ('gold' in c) return s.player.gold >= c.gold;
   if ('near' in c) return sim.isNear(c.near, c.d);
   if ('quest' in c) {
@@ -99,6 +106,8 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('win' in e) sim.win(e.win, e.end);
     else if ('chance' in e) sim.rand() < e.chance && run(sim, e.do);
     else if ('warm' in e) warm(sim, e.warm);
+    else if ('brewed' in e) drinkBrew(sim, e.brewed);
+    else if ('learn' in e) learn(sim, ...(e.learn.split(':') as [string, string]));
   }
 }
 

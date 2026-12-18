@@ -61,7 +61,8 @@ export function invoke(sim: Sim, word: WordDef): boolean {
   gainSkill(sim, 'lore', 8);
   sim.state.flags.spoke = sim.state.tick;
   if (hasPerk(sim, 'echo')) p.mp = Math.min(p.maxMp, p.mp + 8);
-  const long = hasPerk(sim, 'longvoice') ? 1.5 : 1;
+  // A voice made long by a perk, and held steady by something drunk (`still`), says a word for longer.
+  const long = (hasPerk(sim, 'longvoice') ? 1.5 : 1) * (Number(sim.state.flags.still ?? 0) > sim.state.tick ? 1.4 : 1);
   const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && !((a.ai.lag ?? 0) > 0));
   if (word.kind === 'push') {
     for (const a of foes) {

@@ -688,6 +688,8 @@ function tries(): void {
         const sim = new Sim(content, { behaviours });
         sim.state.flags.light = 1e9;
         for (const w of Object.values(content.words)) sim.teach(w.id);
+        // A flower that is open only at night is tried at night.
+        if (t.when === 'night') sim.state.tick = 6000;
         sim.enterRoom(id, 160, 140);
         sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
         if (t.hidden) sim.setThing(t.id, true);

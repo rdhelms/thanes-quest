@@ -407,6 +407,14 @@ hero's own use, which warms whoever drinks it all through and keeps the cold out
 them. Asked about it, or asked for it short, she says where frostcaps grow: under the pines, in the dead
 wood, round still water, wherever something keeps the wind off. "Look at your feet."
 
+**What grows wild.** Runa sells the hero a little iron pot and tells what she knows: two different
+things over a fire, and what they both have in them is what comes out. She knows frostcaps mend and
+warm (her tonic is that, and patience), and that red moss is what makes the red draughts red. The
+rest the hero finds by tasting, smelling and brewing. Runa buys whatever is picked, because her
+knees would rather somebody else picked it. Halla will not have brewing in her kitchen, buys what is
+brewed for three silver and sells it on for six, and says the pot Runa sold is one of hers that Runa
+never paid for.
+
 **The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for
 it slowly: reavers camped too near, the dead walking, a beast denned too near Gorm's last ewes, and
 something living in old stones. Brekka, Ivar and Runa each tell of the country round their

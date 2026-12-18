@@ -60,7 +60,18 @@ export const hostile = (sim: Sim, a: ActorState): boolean => alive(a) && sim.con
 export function keeping(sim: Sim, a: ActorState): boolean {
   const def = sim.content.enemies[a.ref];
   const p = sim.p;
-  return !!def && alive(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
+  return !!def && alive(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > postOf(sim, a);
+}
+
+/** Going quietly (a `hush` drunk), nothing hears the player coming until they are much nearer. */
+export const hushed = (sim: Sim): boolean => Number(sim.state.flags.hush ?? 0) > sim.state.tick;
+
+/**
+ * How much ground something keeping a post answers for, against the player as they are: less for
+ * somebody going quietly. Whoever holds a pass holds the whole gap, quiet or not.
+ */
+export function postOf(sim: Sim, a: ActorState): number {
+  return a.ai.post > 0 && hushed(sim) && !a.id.includes(':hold') ? a.ai.post * 0.6 : a.ai.post;
 }
 
 /** Hostile, and out to hurt the player now: not merely keeping its own ground. */
@@ -550,7 +561,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
-    const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
+    const notice = (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) ? 0.5 : 1);
     // The dead before warded ground have eyes for nothing else, until somebody lays a hand on them.
     const rapt = !!def.drift && !!warded(sim, a);
     // The dead on their road turn for somebody coming at them, or brushing past them: not for
@@ -626,7 +637,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
 
   // Game: it grazes until somebody comes too near or draws blood, and then it is gone.
   if (def.ai === 'prey') {
-    if (dist < 78 || ai.flash > 0) ai.flee = 50;
+    if (dist < (hushed(sim) ? 30 : 78) || ai.flash > 0) ai.flee = 50;
     if (ai.flee > 0) {
       ai.flee--;
       moveToward(sim, a, a.x - Math.sign(dx || 1) * 60, a.y - Math.sign(dy) * 6, speed, true);
@@ -672,7 +683,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Somebody coming close is told so first, in so many words.
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
   const warn = ai.post > 0 ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.warn ?? def.warn : undefined;
-  if (ai.post > 0 && !ai.warned && (warn ? fromPost < ai.post + 90 : fromPost <= ai.post)) {
+  const ground = postOf(sim, a);
+  if (ai.post > 0 && !ai.warned && (warn ? fromPost < ground + 90 : fromPost <= ground)) {
     // One word for the pack: those keeping the same ground with it have had their say too. A
     // warning in so many words speaks for everybody keeping that ground, of whatever kind.
     let pack = 0;
@@ -680,7 +692,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     sim.note(warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
     sim.emit({ t: 'warned' });
   }
-  if (ai.post > 0 && fromPost > ai.post) {
+  if (ai.post > 0 && fromPost > ground) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
     else {
       a.act = 'idle';
@@ -845,7 +857,9 @@ export function updateCombat(sim: Sim): void {
 
   keepStill(sim);
   const fighting = rs.actors.some((a) => hostile(sim, a));
-  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim));
+  // A deep wind (a `wind` drunk) brings breath back twice as fast.
+  const wind = Number(sim.state.flags.wind ?? 0) > sim.state.tick ? 2 : 1;
+  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim) * wind);
   mend(sim, 1, fighting);
 
   for (const a of rs.actors) {

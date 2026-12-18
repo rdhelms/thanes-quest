@@ -416,6 +416,28 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** Runa's tonic: a little more health, for good; and what the cold took out put back, and kept back for half a day. */
+  /** Runa buys whatever has been picked out in the country (frostcaps have their own row): two silver each. */
+  sellPicked: (sim) => {
+    const b = sim.content.brew;
+    const ids = Object.keys(b?.plants ?? {}).filter((id) => id !== 'herb' && (sim.p.inv[id] ?? 0) > 0);
+    if (!ids.length) return void sim.say('"You\'ve nothing I\'d buy," says Runa. "Frostcaps I\'ll always take."');
+    const n = ids.reduce((k, id) => k + sim.p.inv[id], 0);
+    for (const id of ids) sim.lose(id, sim.p.inv[id]);
+    sim.p.gold += 2 * n;
+    sim.sound('take');
+    sim.say(`Runa goes through what you have picked, a handful at a time, and smells some of it. "${n === 1 ? 'Two silver' : `${2 * n} silver`}. I'd have picked it myself, but my knees would rather you did."`);
+  },
+
+  /** Halla buys a draught that was brewed: one, the first in the pack, for three silver. */
+  sellBrew: (sim) => {
+    const id = Object.keys(sim.p.inv).find((k) => k.startsWith('brew:') && sim.p.inv[k] > 0);
+    if (!id) return;
+    sim.lose(id);
+    sim.p.gold += 3;
+    sim.sound('take');
+    sim.say(`Halla unstops the ${sim.content.items[id]?.name ?? 'draught'}, smells it, and stops it again. "Three silver." It goes on the shelf behind her, with the red ones. "If anybody dies of it, I never saw you."`);
+  },
+
   tonic: (sim) => {
     sim.state.flags.tonic = true;
     sim.p.maxHp += 5;

@@ -1,0 +1,379 @@
+import { brewNouns } from '../../engine/brew';
+import type { BrewDef, Cond, ItemDef, Rule } from '../../engine/types';
+
+// What grows out in the country, and what it does brewed. Eight things grow wild, each in its own
+// kind of country (and one only at night, and one only under the ground), and each does three
+// things: the first is known by tasting it, the second by smelling it or asking Runa, the third only
+// by brewing it with something that shares it. Two or three different things brewed in a pot at a
+// fire make a draught of what two of them have in common. Frostcap and red moss make a red draught,
+// as Runa has always said they do. Nothing brewed can kill anybody: the bad ones cost breath, a
+// little health, or a little warmth.
+
+export const brew: BrewDef = {
+  pot: 'brewpot',
+  regrow: 19200,
+  known: { mend: 'potion' },
+  effects: {
+    mend: {
+      name: 'mending', heal: 20, taste: 0.4,
+      felt: 'Your hurts ease, the way they would after a night in a bed.',
+      smelt: 'Under that is something clean, like the smell of a wound that is going to heal.',
+    },
+    warm: {
+      name: 'warmth', warm: 35, hold: 1200, taste: 0.3,
+      felt: 'Warmth spreads out from the middle of you into your hands and feet, and stays there.',
+      smelt: 'Under that, faintly, it smells of a hearth you have been sitting by.',
+    },
+    wind: {
+      name: 'wind', breath: 1, boon: 'wind', ticks: 2400, taste: 0.25,
+      felt: 'Your chest opens, and your breath comes deep and easy, and keeps coming.',
+      smelt: 'Breathing it in, your chest goes wider than it was.',
+    },
+    still: {
+      name: 'calm', boon: 'still', ticks: 2400, taste: 0.25,
+      felt: 'Your heart slows, and your breath goes long and even. A word said now would be said for longer.',
+      smelt: 'There is something slow under it, like a breath held and let go.',
+    },
+    hush: {
+      name: 'hush', boon: 'hush', ticks: 2400, taste: 0.25,
+      felt: 'Your own steps go quiet in your ears, as if the snow were deeper than it is. Nothing will hear you coming until you are close.',
+      smelt: 'Under that it smells of nothing at all, so much so that you find you are holding your breath to listen.',
+    },
+    keen: {
+      name: 'scent', boon: 'keen', ticks: 2400, taste: 0.25,
+      felt: 'Your nose comes awake all at once: smoke, fur, frost and old blood, from every side.',
+      smelt: 'One breath of it and you can smell your own hands, and the snow, and something a long way off.',
+    },
+    light: {
+      name: 'sight', boon: 'light', ticks: 2400, taste: 0.25,
+      felt: 'Everything goes grey at the edges, and then clear, as if your eyes had been rinsed. The dark under the ground will be no darker than dusk.',
+      smelt: 'It has a faint glimmer to its smell, if a smell can glimmer.',
+    },
+    sick: {
+      name: 'bile', bad: true, heal: -4, breath: 0, taste: 0.5,
+      felt: 'Your stomach turns over, and goes on turning. It passes, and leaves you without a breath in your body.',
+      smelt: 'Under that it smells of a cellar where something has gone off.',
+    },
+    chill: {
+      name: 'chill', bad: true, warm: -25, taste: 0.4,
+      felt: 'A cold goes through you from the inside, out to the ends of your fingers.',
+      smelt: 'Under that it smells of the wind off a mere.',
+    },
+  },
+  plants: {
+    herb: {
+      effects: ['mend', 'warm', 'still'], icon: 'frostcap', nouns: ['herb'],
+      taste: 'It tastes of cold earth and old pennies.',
+      smell: 'It smells of cold earth.',
+      where: 'Frostcaps come up under the snow in the lee of trees and beside still water.',
+      look: [[], []], took: '', here: ["frostcaps up under the snow", "a few frostcaps under a tree, out of the wind", "pale frostcaps pushing up through the snow"],
+    },
+    moss: {
+      effects: ['wind', 'mend', 'sick'], icon: 'moss', nouns: ['moss'],
+      taste: 'It is dry and gritty, and tastes of iron.',
+      smell: 'It smells of iron and summer, the way the red draughts do.',
+      where: 'Red moss grows on the north side of old stones.',
+      look: [
+        [
+          'Red moss, the colour of rust, grows thick on the north side of an old stone',
+          'The north face of a fallen stone is furred with red moss',
+          'A cushion of red moss sits in the lee of a stone half sunk in the snow',
+          'Red moss has crept over the shaded side of a standing stone',
+          'Where the snow has slid off an old stone, there is red moss under it',
+        ],
+        [
+          ', dry and bright as a coal.',
+          ', the only colour for a mile.',
+          ', the kind the red draughts are made from.',
+          '; it comes away from the stone in one piece, like a pelt.',
+          ', and nothing grows on the south side at all.',
+        ],
+      ],
+      took: 'You peel a handful of red moss off the stone. The stone under it is pale, like skin under a bandage.',
+      here: ["red moss on the stones", "red moss on the north side of a stone", "rust-red moss on an old stone"],
+    },
+    resin: {
+      effects: ['warm', 'hush', 'sick'], icon: 'resin', nouns: ['resin'],
+      taste: 'You chew a bead of it. It is bitter, and sticky, and it gets into your teeth.',
+      smell: 'It smells of pine, strongly.',
+      where: 'Resin weeps from pines where the bark is torn.',
+      look: [
+        [
+          'A pine has wept resin down its bark where a branch tore away',
+          'Where something has scored the bark of a pine, resin has run',
+          'A broken pine stump has bled resin all down one side',
+          'Amber resin has oozed from a split in a pine trunk',
+          'A pine scarred by an old fall of snow has wept resin over the scar',
+        ],
+        [
+          ' and set in yellow tears.',
+          ', frozen hard in beads.',
+          '; it smells of summer, even now.',
+          ', gold against the dark bark.',
+          ', thick enough to pick off with a nail.',
+        ],
+      ],
+      took: 'You prise a few beads of resin off the bark with your nail. They are sticky again by the time they are in your hand.',
+      here: ["beads of resin on a torn pine", "resin weeping from a pine", "amber resin on a pine where it is torn"],
+    },
+    lichen: {
+      effects: ['keen', 'chill', 'hush'], icon: 'lichen', nouns: ['lichen'],
+      taste: 'It is like chewing a dry sponge that has been left out in the frost.',
+      smell: 'It smells of dry wood and the wind.',
+      where: "Wolf's-beard hangs from dead trees.",
+      look: [
+        [
+          'Grey-green lichen hangs in long beards from a dead branch',
+          "Wolf's-beard, the grey lichen, hangs off the dead wood here",
+          'A dead tree is bearded with lichen, grey-green and dry',
+          'Lichen drips in grey strands from the lowest dead limbs',
+          'A fallen bough is shaggy with grey lichen',
+        ],
+        [
+          "; the trappers call it wolf's-beard.",
+          ", like old men's whiskers.",
+          ', stirring in the wind.',
+          ', light as smoke.',
+          ', dry enough to crackle.',
+        ],
+      ],
+      took: 'You pull down a beard of lichen. It is dry and light, and weighs nothing at all.',
+      here: ["wolf's-beard hanging from dead wood", "grey wolf's-beard on a dead tree", "wolf's-beard stirring on dead wood"],
+    },
+    crowberry: {
+      effects: ['sick', 'keen', 'wind'], icon: 'berries', nouns: ['crowberry'],
+      taste: 'They are sour enough to make your eyes water, and your stomach does not like them either.',
+      smell: 'They smell sour and dark.',
+      where: 'Crowberries grow low on open ground, where the wind blows the snow thin.',
+      look: [
+        [
+          'Low crowberry grows here, where the wind has blown the ground half bare',
+          'A mat of crowberry lies under a skin of snow',
+          'Crowberries, black and frozen, grow on stems no higher than your boot',
+          'In a hollow out of the wind, crowberry creeps over the ground',
+          'Where a drift has blown away, there are crowberries',
+        ],
+        [
+          ', the berries still on it.',
+          ', the berries black and shining like beads.',
+          '; the birds have left some.',
+          ', frozen hard as shot.',
+          ', more black berries than leaves.',
+        ],
+      ],
+      took: 'You strip a handful of black berries off the stems. They are frozen hard, like shot.',
+      here: ["crowberries, low on the snow", "black crowberries where the snow is thin", "crowberries showing through the snow"],
+    },
+    reed: {
+      effects: ['still', 'chill', 'wind'], icon: 'reeds', nouns: ['reed'],
+      taste: 'The root is crisp, and tastes of very cold water.',
+      smell: 'It smells of mud under ice.',
+      where: 'Reeds stand in the ice at the edges of meres.',
+      look: [
+        [
+          'Reeds stand up out of the ice at the edge of the mere',
+          'A stand of dead reeds is frozen in where it grew',
+          'Pale reeds, stiff with frost, make a ragged line along the edge of the ice',
+          'Where the ice meets the shore, reeds stand in a thick clump',
+          'Dry reeds lean out over the ice',
+        ],
+        [
+          ', rattling when the wind gets in among them.',
+          ', the white roots showing under the ice.',
+          ', the colour of old straw.',
+          ', taller than you are.',
+          ', each one with a cap of snow.',
+        ],
+      ],
+      took: 'You break off a few reeds at the ice, and the white roots come up with them.',
+      here: ["reeds standing in the ice", "reeds frozen into the ice", "dry reeds rattling in the ice"],
+    },
+    glowcap: {
+      effects: ['light', 'still', 'sick'], icon: 'glowcap', nouns: ['glowcap'],
+      taste: 'It tastes of a cellar.',
+      smell: 'It smells of damp stone.',
+      where: 'Glowcaps grow in the dark under the ground.',
+      look: [
+        [
+          'Pale mushrooms grow in a crack of the floor',
+          'A cluster of glowcaps grows where the damp comes through',
+          'Glowcaps have come up in the dirt between two stones',
+        ],
+        [
+          ', giving off a faint green light of their own, not enough to see by.',
+          ', glimmering green.',
+          ', each one lit from inside like a coal gone cold and green.',
+        ],
+      ],
+      took: 'You pick the glowcaps. They go on glowing in your hand, fainter now.',
+      here: ["glowcaps, faintly lit, in the dark", "glowcaps glimmering low down", "glowcaps giving off a little light"],
+    },
+    starwort: {
+      effects: ['hush', 'light', 'keen'], icon: 'starwort', nouns: ['starwort'],
+      taste: 'The petals taste of nothing, and then, a long while after, of honey.',
+      smell: 'It has almost no smell, and you lean closer for it.',
+      where: 'Starwort flowers on crags and by old stones, and only at night.',
+      look: [
+        [
+          'A small white flower has opened on a stalk above the snow',
+          'A few stalks of white starwort are open on the bare ground',
+          'Starwort has opened in a crack of the rock',
+          'White flowers no bigger than a fingernail stand open in the dark',
+          'Pale starwort flowers stand up out of the snow',
+        ],
+        [
+          ', as no flower should in winter.',
+          ', pale as frost.',
+          '; they open only at night.',
+          ', and shut a little as you look at them.',
+          ', each one like a star come down.',
+        ],
+      ],
+      took: 'You pick the white flowers. By the time they are in your hand they have closed, like fists.',
+      here: ["starwort open in the snow", "white starwort open on the snow", "starwort flowers, open to the night"],
+    },
+  },
+  grow: [
+    { item: 'moss', in: ['shrine'], chance: 0.6 },
+    { item: 'moss', in: ['ruin'], chance: 0.35 },
+    { item: 'resin', in: ['pines'], chance: 0.4 },
+    { item: 'lichen', in: ['deadwood'], chance: 0.5 },
+    { item: 'lichen', in: ['pines'], chance: 0.12 },
+    { item: 'crowberry', in: ['open'], chance: 0.45 },
+    { item: 'crowberry', in: ['steading'], chance: 0.25 },
+    { item: 'reed', in: ['mere'], chance: 0.55 },
+    { item: 'starwort', in: ['crags', 'shrine'], chance: 0.4, when: 'night' },
+    { item: 'starwort', in: ['open'], chance: 0.15, when: 'night' },
+  ],
+  under: { item: 'glowcap', chance: 0.3 },
+  words: {
+    noFire: 'You need a fire to brew at: one of your own, or a hearth.',
+    tasteFirst: 'You would have to pick some of the %s first.',
+    fewer: 'Brewing wants two different things at least, and you have only the one kind with you.',
+    same: 'More %s in the pot is only more %s. It is things that are not the same that do something to each other.',
+    notCarried: 'You have no %s with you.',
+    nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. You tip it into the snow.',
+    made: 'You brew the %s over the fire, stirring, until it goes dark and smells of what it is, and pour it off into a flask: a %d.',
+    found: 'You can tell now what each of them brought to it (%s).',
+    badMade: 'By the smell of it, some of it is not going to be pleasant.',
+    learned: '(%p: %e. It is in your journal.)',
+    pickFirst: 'Brew: what goes in first?',
+    pickNext: 'The %s, and what with it?',
+    pickThird: '%s. Brew them, or put in a third?',
+    brewTwo: 'Brew these two',
+    journal: 'What grows wild, and what it does',
+    nothingOf: '%s: nothing in common.',
+    recipes: 'Of what you carry, by what you know so far:',
+    noRecipes: 'Nothing you carry has anything in common with anything else, by what you know so far. Taste things, smell them, ask Runa, and brew them, to find out more.',
+    firstBrew: 'Tip: what two things have in common is what the draught does, and brewing shows you which. The journal keeps what you have found out.',
+    knownLine: 'Known: %s.',
+    noneKnown: 'You do not know yet what it does. There are three things in it to find: a taste would tell you one, and a smell another.',
+    oneLeft: 'There is one thing more to it, that brewing will show.',
+    left: 'There are %n things more to it to find out.',
+    about: ['You notice %s.', 'Growing here: %s.', 'Close by: %s.'],
+    keen: {
+      lead: 'On the wind:',
+      none: 'Your nose is keen, and there is nothing on the wind but snow.',
+      ways: {},
+      kinds: {
+        wolf: 'wolves', bear: 'bear', greyback: 'bear, a big one', deer: 'deer', whitehart: 'deer',
+        bandit: 'men and woodsmoke', archer: 'men and woodsmoke', lookout: 'woodsmoke', chief: 'men and woodsmoke', treechief: 'men and woodsmoke',
+        wight: 'something long dead', rimewalker: 'something long dead and colder than the snow',
+      },
+    },
+  },
+};
+
+const plantItem = (id: string, name: string, look: string, plural?: string): ItemDef => ({
+  id, weight: 1, name, nouns: brew.plants[id].nouns, kind: 'food', consumed: true, icon: brew.plants[id].icon, look, use: [], ...(plural ? { plural } : {}),
+});
+
+export const brewItems: Record<string, ItemDef> = {
+  brewpot: {
+    id: 'brewpot', weight: 2, name: 'little iron pot', nouns: ['pot'], kind: 'misc', icon: 'pot',
+    look: 'A little iron pot with a bail handle, black from a good many fires. With a fire under it, and two different things in it, it brews a draught.',
+    use: [{ cmd: 'brew' }],
+  },
+  moss: plantItem('moss', 'red moss', 'A handful of red moss, peeled off a stone. It is the colour of rust, and dry as paper.', 'handfuls of red moss'),
+  resin: plantItem('resin', 'pine resin', 'A few beads of pine resin, amber and sticky.', 'beads of pine resin'),
+  lichen: plantItem('lichen', "wolf's-beard", "A beard of grey-green lichen off a dead tree. It weighs nothing.", "beards of wolf's-beard"),
+  crowberry: plantItem('crowberry', 'crowberries', 'A handful of black crowberries, frozen hard.', 'handfuls of crowberries'),
+  reed: plantItem('reed', 'reed root', 'A few reeds with their white roots, broken off at the ice.', 'reed roots'),
+  glowcap: plantItem('glowcap', 'glowcap', 'A pale mushroom that glows faintly green, even out of the dark.'),
+  starwort: plantItem('starwort', 'starwort', 'A few white flowers, closed tight. They open only at night.'),
+};
+
+const RUNA: Cond = { near: 'runa', d: 400 };
+const HALLA: Cond = { near: 'halla', d: 400 };
+const PLANTS = ['moss', 'resin', 'lichen', 'crowberry', 'reed', 'glowcap', 'starwort'];
+
+/** What Runa says of each thing that grows, asked: and what she says is then known. */
+const runaOn: Record<string, { say: string; learn: string[] }> = {
+  herb: { say: `"Frostcaps. They come up under the snow, in the lee of trees and beside still water, never in the open. Two silver, and I'll take as many as you bring." She turns one over. "They mend, and brewed right they'll warm you through. That's what the tonic is, and patience."`, learn: ['mend', 'warm'] },
+  moss: { say: `"It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back." She relents a little. "It's what makes the draughts red, and what makes them mend."`, learn: ['mend'] },
+  resin: { say: `"Pine tears. Chew it and you're warm for as long as you're chewing. Brewed with the right thing it takes the noise out of your feet, which is worth more."`, learn: ['warm', 'hush'] },
+  lichen: { say: `"Wolf's-beard. The wolves don't grow it, whatever it's called. It sharpens a nose, and it'll put a cold in you if you're careless with it."`, learn: ['keen', 'chill'] },
+  crowberry: { say: `"Crowberries. Eat a handful raw and you'll be sorry for an hour. Brewed with sense, they sharpen a nose." She sniffs. "Mine's sharp enough."`, learn: ['sick', 'keen'] },
+  reed: { say: `"Reed root. It slows the heart, which is a good thing more often than you'd think. It'll chill you, too, so don't drink it out on the ice."`, learn: ['still', 'chill'] },
+  glowcap: { say: `"Glowcaps? Where were you, to find those?" She does not wait to be told. "Under the ground. They'll show you the dark, and they'll steady you. I don't pick them. I don't like the places they grow."`, learn: ['light', 'still'] },
+  starwort: { say: `"Starwort. It opens at night and shuts if you look at it too hard. It goes quiet in you, and brewed it'll show you the dark. Pick it in the dark, and go home quietly."`, learn: ['hush', 'light'] },
+};
+
+/** Runa's say on brewing, on pots, and on each thing that grows; Halla's on brewing, pots and draughts. */
+export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; say: string; do?: Rule['do'] }[]>> = {
+  runa: {
+    brew: `"Two different things in a pot over a fire, and what they've both got in them is what you get. Not what either one does on its own: what they both do." She holds up two fingers, then a third. "Taste a thing and you'll know one thing about it. Smell it, if you've a nose, and you'll know another. The rest you find with a pot."`,
+    pot: [
+      { if: [{ has: 'brewpot' }], say: `"You've a pot. Scour it now and then. Not with snow; with sand, if you can find any."` },
+      { say: `"I've two. The small one's four silver, and you'll scour it after."` },
+    ],
+    ...Object.fromEntries(Object.entries(runaOn).map(([id, r]) => [id, [{ say: r.say, do: [...r.learn.map((e) => ({ learn: `${id}:${e}` })), { set: `runa.told.${id}` }] }]])),
+    // What she makes of whatever has been picked that she has not been asked about.
+    plant: [
+      ...[...PLANTS, 'herb'].map((id) => ({ if: [{ has: id }, { not: { flag: `runa.told.${id}` } }], say: '', do: [{ cmd: `ask runa about ${brewItems[id]?.nouns[0] ?? 'herb'}` }] })),
+      { say: `"Nothing you've got that I haven't told you about. The rest you find out with a pot, like anybody."` },
+    ],
+  },
+  halla: {
+    brew: `"In my kitchen? You'll not." Halla wipes the counter. "Out by your own fire, if you must, and bring me what comes of it. Three silver a flask, and I sell it on for six, and that's business."`,
+    pot: [
+      { if: [{ has: 'brewpot' }, { flag: 'pot.halla' }], say: `"You've one of mine. I know my pots."` },
+      { if: [{ has: 'brewpot' }], say: `She looks at the pot hanging off your pack. "That's one of mine. Runa had it off me before you were born, and she's never paid for it either."` },
+      { say: `"I've a spare. Four silver, and you'll never bring it back. Nobody does."` },
+    ],
+  },
+};
+
+/** Rows for Runa's and Halla's menus. */
+export const brewMenus: Record<string, { label: string; say: string; if?: Cond[] }[]> = {
+  runa: [
+    { label: 'Buy a little pot (4 silver)', say: 'buy pot', if: [{ not: { has: 'brewpot' } }] },
+    { label: 'How brewing is done', say: 'ask runa about brew' },
+    { label: "What she makes of what you picked", say: 'ask runa about plant', if: [{ any: [...PLANTS, 'herb'].map((id) => ({ has: id })) }] },
+    { label: 'Sell your pickings (2 silver each)', say: 'sell plant', if: [{ any: PLANTS.map((id) => ({ has: id })) }] },
+  ],
+  halla: [
+    { label: 'Buy a little pot (4 silver)', say: 'buy pot', if: [{ not: { has: 'brewpot' } }] },
+    { label: 'Sell a brewed draught (3 silver)', say: 'sell brew', if: [{ has: 'brew:*' }] },
+  ],
+};
+
+// Any brewed draught, by any of its names.
+const DRAUGHT = Object.keys(brewNouns(brew)).join('|');
+export const brewRules: Rule[] = [
+  // A pot, from either of them.
+  { on: ['buy pot'], if: [{ has: 'brewpot' }], do: [{ say: 'You have a pot already. One is plenty to carry.' }] },
+  { on: ['buy pot'], if: [RUNA, { gold: 4 }], do: [{ gold: -4 }, { give: 'brewpot' }, { sound: 'take' }, { say: 'Runa takes a little iron pot down off a nail, knocks something dried out of it, and hands it over. "Two different things in it, and a fire under it. Taste what you pick before you brew it, and don\'t eat anything that glows."' }, { note: 'Tip: at a fire, BREW two different things you have gathered.' }] },
+  { on: ['buy pot'], if: [RUNA], do: [{ say: '"Four silver," says Runa. "I\'m fond of that pot."' }] },
+  { on: ['buy pot'], if: [HALLA, { gold: 4 }], do: [{ gold: -4 }, { give: 'brewpot' }, { sound: 'take' }, { say: 'Halla fetches a little iron pot from the back, looks into it, and wipes it out with her apron before she hands it over. "Four silver. Brew outside."' }, { set: 'pot.halla' }, { note: 'Tip: at a fire, BREW two different things you have gathered.' }] },
+  { on: ['buy pot'], if: [HALLA], do: [{ say: '"Four silver," says Halla. "It\'s a good pot."' }] },
+// What has been picked, sold to the one who has a use for all of it.
+  { on: ['sell plant'], if: [RUNA], do: [{ run: 'sellPicked' }] },
+  { on: ['sell plant runa', 'give plant runa'], if: [RUNA], do: [{ run: 'sellPicked' }] },
+  ...PLANTS.map((id): Rule => ({ on: [`sell ${brewItems[id].nouns[0]}`, `sell|give ${brewItems[id].nouns[0]} runa`], if: [RUNA, { has: id }], do: [{ lose: id }, { gold: 2 }, { sound: 'take' }, { say: '"Two silver. I\'ll find a use for it, if you don\'t."' }] })),
+  // A draught brewed, sold to the one who sells draughts.
+  { on: [`sell ${DRAUGHT}`, `sell|give ${DRAUGHT} halla`, `give ${DRAUGHT}`], if: [HALLA, { has: 'brew:*' }], do: [{ run: 'sellBrew' }] },
+  { on: ['sell brew', 'sell brew halla'], if: [HALLA], do: [{ say: '"Brew me one first," says Halla. "Then we\'ll talk."' }] },
+];
+
+export { RUNA, HALLA };
