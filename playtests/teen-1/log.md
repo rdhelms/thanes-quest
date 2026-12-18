@@ -335,3 +335,33 @@ that was swept clean... I've swept it forty years." But the door needs a whole v
 does an old woman get in to sweep every year? Maybe there's another way in. Cost: none, it just made
 me go "huh?". Noting it in case it's a clue.
 
+## 04:54 (0:54)
+
+Walking east from the barrow: pad pushed me into a tree at the edge of the screen and I just stood
+there for 6 seconds. Tapping the far edge on the path got me through.
+
+Frozen Tarn. Old Fenn ice-fishing. He's grumpy and funny: "it has less history than a snowflake. I
+taught Marta Coldhand her letters. I should have taught her sums." (She told me "I could count,
+Thane." He says she couldn't. Two people disagreeing about her = nice.)
+
+"One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my
+life has been colder than the one before it... Do the sum." / You do it. He watches you do it.
+-> Something way bigger is being held with ISKA somewhere north, for like a hundred years. The cold
+is coming from that. Ok THAT's a cool hook, and he let me do the sum. I like Fenn.
+
+TOLD: North, a gate across the old road, guarded by men "dead longer than anybody remembers, and
+nobody has told them." Past it the wind stops, and the place where it stops is getting closer.
+TOLD: "The last Thane went up that road, the songs say. None of the songs has the Thane come home."
+(-> the empty swept place in the barrow and the cup are for the last Thane. Ohh. And I'm the new
+Thane. Uh oh.)
+TOLD: "There's a word the dead can't stand. It's under the Giant's Table... in the south... it only
+shows after dark. Wait for night, and look under the capstone." "These things are always arranged
+like that." lol.
+TOLD: two ways through "the first wall" in the south: reavers keep one ("will have everything you
+carry"), wolves keep the other ("and will have the rest"). ha.
+
+He sells spell books: Mend 15, Frost 20, Ward 25 silver. I have 0. WANT. The reaver job pays 25.
+
+Theory: Up north there's the old Thane, frozen mid-something with ISKA, like Tova was. Holding back
+something (the dead?). If you stop it, something bad comes out. Marta's story but huge.
+
