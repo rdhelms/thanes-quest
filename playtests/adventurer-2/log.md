@@ -299,3 +299,97 @@ DOESN'T FIT (said vs happens): I stopped the camper's fire with a word, right in
 camper about iska" → the same speech as always: "That's near enough to talk..." No reaction at all.
 Cost: the magic moment wobbles; the world didn't notice.
 
+## 00:21 — the first story's end (clock 1:02)
+
+Back in the hall: "this time you hear what they say. You know that word. Your fingers remember it."
+Then "You look at the girl, who has not moved, or breathed, since you first saw her." — that second
+line is the game doing the sum for me. A hard editor cuts it; the first line is enough.
+
+"ask marta about iska" → "Not now," says Marta. Her lips go on moving. Good.
+"tell marta to stop" → "If I stop, she breathes out. And there is nothing in this hall to breathe in
+by." — Typed, unprompted, and it answered exactly. That's the reward for typing I wanted. I loved it.
+"ask marta about word" → "I don't know what you mean," says Marta, and her lips are still for exactly
+as long as it takes her to say it. — Excellent. That's character revealed in a lie.
+
+Then the puzzle: THINK suggested "LAY THE LOG ON THE HEARTH". "The hall wood is damp through ... There is
+a pile of split pine out in the square, and a hatchet by it."
+DOESN'T FIT (said vs happens): I had already taken that hatchet; it's in my hand ("[hatchet]" shows
+under the prompt). Cost: a second's confusion; the right idea anyway.
+"take log" at the woodpile: I split kindling with the hatchet on the block. Good.
+"lay log on hearth" → Marta: "It won't take." "light fire" → need Halla's flint.
+At the inn, "ask halla about flint" → "It's a flint, and it makes a spark well enough. The spark was
+never the trouble." (good). "ask halla for the flint" — same line. Then "talk to halla" gave it: she
+holds flint and steel out behind her without turning round, and a horn with three coals.
+DOESN'T FIT (said vs situation): she adds "They'll be dead before you're over the bridge; they always
+are ... Out past the valley, though, they say a fire will still take. You can light your own." I'm
+not going over any bridge; I'm going across the square to the hall. The speech is written for some
+other moment. Cost: a moment of "wait, am I supposed to go somewhere?"
+
+"light fire" in the hall: the flame lies down. "It won't take," says Marta, "while I—" and does not
+finish. Lovely. Then a blank "Elder Marta" box with nothing in it sat on the screen
+(shots/empty-marta-box.png); I pressed Escape and the scene went on. Glitch or pause, I couldn't tell.
+
+The scene: "If I stop," says Marta, "she breathes out. She has been breathing out since midwinter."
+"And if it doesn't catch?" / "You have nothing to say to that. You came here with nothing. You strike
+the steel once, so that she can see the spark." / "When I stop," she says. "Not before." / She stops.
+"Tova's breath comes out of her in a long thin thread of white, and goes on coming, longer than any
+breath you have seen." — That held me completely. Then — a talk menu ("The girl / The hearth /
+Runa ...") popped up in the middle of the girl's dying breath and I had to arrow down to Farewell to
+strike the light. DOESN'T FIT (pacing): a menu at the climax. Cost: it broke the held breath.
+Then the fire takes; "The girl's chest does not move. Marta's hand is on it. Then it moves." Tova
+swallows, "screws her whole face up and cries, thin and furious." 
+"It is the best noise you have heard in this valley." — this tells me what to feel; cut it and the
+scene is stronger.
+Marta gives me her brass ring: "Thane of Hollowmere." Hmm. A stranger of one afternoon, made thane for
+lighting a fire. The title of the game made this inevitable, but it isn't earned inside the story;
+she has just finished telling me I'm expendable. Her later answer helps: "It means the village feeds
+you, and you bleed for the village. It's not a good bargain. It's the only one I have." And: "The
+Elder before me gave me that ring and a broom. You can have the ring." Ha. But the jump was abrupt.
+The fire picture afterwards is lovely (shots/hall-fire-lit.png): the whole village crowded in.
+Odd: "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost."
+Perfect — his register. Tova "properly asleep, with her mouth shut and her fists up by her face."
+Marta: "Her eyes are on the open door, and the cold coming in at it." Ominous. Good.
+
+DOESN'T FIT (who knows what), the costliest so far: "ask marta about iska" AFTER the story →
+"That's past what I know," says Marta, "and I don't guess. Ask Fenn. He does." She has said ISKA under
+her breath for nine days; it is the whole story. It reads as her generic don't-know line. Maybe it's
+meant as evasion, but her real evasion earlier was a crafted line; this one is the template. It
+cost me a real jolt: "does the game know what just happened?"
+
+Her menu now has new rows: The ring, The barrow, The old words, Work for a Thane. Saved in slot 1.
+
+## Retelling
+
+You walk into a frozen valley with nothing. Eleven houses, one chimney smoking. Every fire went out on
+midwinter night — "lay down, like a dog that's been told to" — and won't stay lit. A baker makes
+eleven loaves every morning that freeze on the board, "in case". The smith sits on a step and talks
+about iron because he can't talk about his daughter, who is lying in the hall, not breathing, frost
+on her eyelashes. The Elder, a terrifying woman with a purple scarf, looks at you and asks "Who would
+miss you?" and sends you for medicine because you're the one she can spare. And the twist is that you
+work out yourself, by touching an old rune-stone and saying the word on it, that the Elder is the one
+doing it: she's been holding the child still with a word for nine days so she wouldn't die, and it
+froze every fire in the valley. You don't fight anybody; you light a fire and talk her into letting go.
+The writing is really good in places — better than most games — and it lets you do the sum.
+But: the typing, which it says is the richer way, often fails at the obvious ("ask about bread" to the
+baker gets "I wouldn't know about that"); half the people drawn in the rooms don't exist when you look
+at them; and the shopkeeping menus (buy a sword from the grieving smith) sit oddly on top of the drama.
+
+Against the bar:
+- Nearest to "wow": saying ISKA at the stone, and the snow stopping in the air "like seed in a jar",
+  the camp fire lying down — and realising what Marta was doing. Close second: "If," you say. / "If,"
+  says Runa.
+- Furthest: "talk to woman in red" → "The red is only part of the scenery. Leave it be." And Marta, after
+  all that, saying she doesn't know what ISKA is.
+- What stays with me: the horn cup of frozen ale at the end of the table that the Elder sees filled
+  "all the same", for nobody knows who. And Sigga's little loaf for Tova on the board with the rest.
+
+## The first hour — would I pay $20?
+
+Yes, on the strength of this hour, I'd keep it and not ask for a refund — with reservations. This was
+a complete, moving little story with a fair, story-made puzzle I solved by thinking, which is what I
+wanted from the old Sierra games and rarely got. If the next hours are this good I'll be glad I paid.
+If the next hours are wolves and robbers and fetch quests from the task list (Wolf Winter, A Stolen
+Spring), I'll feel I paid $20 for one good hour. The parser is the thing most likely to sour me: I
+type a lot, and it told me "The game does not know the word" about a dozen times in an hour, several
+of them for words that were on its own menus.
+
