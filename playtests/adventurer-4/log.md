@@ -366,3 +366,19 @@ ASK CHIEF ABOUT THE HANGED: "My mother's up there. And Ketil's boy, and Orm, and
 That's the third "wow". I'd assumed a gallows, the reavers' victims. It's a grave. They hang their own dead so they won't get up and walk north. Surprising and, looking back, inevitable: the dead "walking north" south of the wall; Runa's "they only see what's warm"; the barrow door "for the dead, and for a village carrying one of them" with a rune "speaking to whoever lies behind the door". The barrow is to keep the dead IN. Everything clicks into place, and nobody said it.
 ASK CHIEF ABOUT THE GATE gave the same mother speech. He only has two answers. Fine; he's not chatty.
 Is this Marta's "reavers at Thorn Dell"? I don't think so (wrong place), and either way I'm not killing people for burying their mother. I'll go round, as told.
+
+## 20:27 Eldmark Nick
+
+WHERE IS THE GATE: "five ridges north. There is a wall between: the way through it is one ridge east and one ridge north, at Eldmark Nick." Good, clear.
+The Nick: "A sledge stands at the mouth of it, piled with house-timbers: beams, a lintel, a pair of doorposts with the marks of hinges on them. On top of all is a door, studded with iron. Reavers hold the nick, round a fire of somebody's house. They feed it one beam at a time, and the door on the sledge they do not touch." Then a template line: "A reaver, a bandit and a bandit archer stand between you and the nick." ("a bandit and a bandit archer" is spreadsheet language in the middle of good prose.)
+LOOK AT DOOR: "cut all over with names, every one in a different hand."
+TALK TO REAVER: "Is that wood? Put it down here, and keep your silver. Silver doesn't burn." She's looking at my armful of firewood "as if it were a meal". (The armful I picked up making my fire south of the wall. The cold system and the story meet. I loved that.)
+GIVE WOOD TO REAVER: '"Wood," she says. "Or silver."' GIVE FIREWOOD TO WOMAN: "Nobody here wants it." Then the hidden button "Pay the toll" (under More) did it.
+DOESN'T FIT (parser): she asks for wood by name, I offer the wood by name twice, and the game says nobody wants it. Cost: two minutes and real anger; the second time this session a typed GIVE failed for the exact thing asked for (Runa's frostcaps). If I hadn't thought to open "More" I'd have been stuck or fought.
+PAY THE TOLL: "She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight." That sentence is worth the trouble.
+ASK WOMAN ABOUT THE DOOR: "There is nobody of that name here." (The parser doesn't know "woman" again.) ASK REAVER ABOUT THE DOOR: she's Asgerd. "The moot-hall door. Every name in Eldmark is cut in it, and some that aren't in Eldmark any more. When the last beam's gone, we burn it."
+So these "reavers" are what's left of Eldmark (Sigga: "Forty roofs, they had. It got too cold to keep forty."), dragging their hall north and burning it a beam at a time, the empty houses first. Eyvind's iron key: "There's a door. That's about all there is, now." Different village, same story. I put that together myself and it hurt.
+"My mother went up it, the first winter, while we were asleep. That's why somebody sits up now."
+I tried TELL ASGERD ABOUT HOLLOWMERE / ASK ABOUT HOLLOWMERE, because Hollowmere has ten empty roofs and the game taught me, with Gorm, that carrying words can house people. "Ask the door. It knows more names than I do." The game doesn't take it.
+Sensible thing the game should have taken: offering Eldmark's last people the empty roofs of Hollowmere. After the grain story, it's the obvious, humane move, and its absence made the world feel smaller for a moment.
+Also wondering: are these Marta's "reavers... every week they come a little nearer"? If so, Marta's job is to drive off refugees, which would be a strong, dark beat. The game hasn't said.
