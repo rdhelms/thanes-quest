@@ -229,3 +229,9 @@ Would she pay $5 now? Yes. Honestly, the first story alone was worth $5 to me, t
 Where: at the Frozen Tarn, just after giving Fenn the amulet; saved. Why: it's been an hour, it's late, and this is a natural place: the first story is finished, a little side story is finished, and the next thing is clearly "a new chapter". Also the next part sounds like fighting dead men and a long walk south, and I'd rather start that fresh.
 
 Would she open it tomorrow without anyone reminding her? Yes, I think so. "She'll be eight" is the hook, and I want to see Tova again. And I'd want to tell my friend she was right. I'd come back after the kids are in bed tomorrow.
+
+(Note: the wall-clock times in my headings so far were wrong; I wrote guesses instead of running `date`. The real time is 15:16 now; I started at 15:01. The "clock" times, the person's playing time, are the ones that matter and are right. From here on the heading times are real.)
+
+## 15:17 Next evening: back to the game
+
+Reloading the page, as if I'd closed my phone and opened the link again the next evening.
