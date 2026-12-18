@@ -469,3 +469,29 @@ That's the best quest in the game. No fight. I didn't pick "spare them" from a m
 My only regret: my own idea (buy them seed with my silver) got "Nobody here wants it". The game's answer was better than mine, but it should have let me be wrong in a more interesting way.
 
 Score: I've now done every hand-written thread in reach: Tova, Fenn, Ash, the grain. Left: the Elder's "Work for a Thane" (reavers at Thorn Dell, sounds like a generated job), the dead walking north, the great dead tree, the Wall, the warm stone in Fenn's amulet, the swept place in the barrow, the frost on the shutters.
+
+### 14:33 (clock 2h51)
+GO TO THE ELDER'S HALL from the square: "Nothing happens, though you were quite sure about it." EXITS lists "Doors to: The Elder's Hall". DOESN'T FIT (third time): GO TO a door named in EXITS doesn't work; clicking does.
+
+Marta: "There is smoke from every roof, and frost on the inside of the shutters all the same... It's still the coldest winter anyone can remember. It's colder every day. I can count, Thane. One hearth doesn't mend that." Her eyes go to Tova "pretending to be asleep". "Next winter will be colder than this one. She'll be eight." That last line. Yes.
+"Go up past Gorm's to the tarn... ask Fenn why. He'll tell you it's my fault. He'll be half right." Task: Where the Wind Stops.
+The shutters line from the morning I woke up paid off. I saw it coming, and it's the right next step: the small story was a model of the big one.
+
+The tarn: "There is the print of two knees in the snow at the edge of the ice, and nobody in it." Oh, that's good. He's stopped kneeling there. Two plus two.
+
+Fenn's hut: "One snug room, mostly books... by the window, on a nail, where the light gets at it, hangs a moonstone on a silver chain." (The amulet.) 
+Fenn: "So you're the Thane. Hollowmere goes without one longer than anybody can remember, and when it gets one at last, it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums." Ha.
+"One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. Do the sum." / "You do it. He watches you do it."
+"Something bigger than a child. Further off than a room. Held longer than anybody could who has to stop for breath. North, there's a gate across the old road... the men on the gate have been dead longer than anybody remembers, and nobody has told them. Past it, the wind stops... The last Thane went up that road, the songs say. None of the songs has the Thane come home."
+
+That's the turn, and it's a good one. Someone past needing breath is saying ISKA to the whole north, and the dead I've seen walking north are going to it. The cup at the end of the table, the swept place in the barrow, the ring kept for a Thane: they're all for the last Thane, who went north and is still up there holding the world still. My 12:52 theory was half right and the half I got wrong is better. I didn't see the scale coming; looking back, it was all laid out (the "walking north to the same place... no nearer", "Unless you are past needing breath", the Wall, "the wind seems to go around it").
+
+Fenn: "There's a word the dead can't stand. It's under the Giant's Table, it only shows itself at night, and it's in the south, which is the wrong way entirely. These things are always arranged like that. I was going to go for it. That was the spring I was going to go." The spring his wife went through the ice. He stayed and knelt by the tarn for forty years. Not said. Perfect.
+(Small wince at "These things are always arranged like that": a wink at the genre. Fenn would say it, though.)
+"Go on, then. You're in my light." Bookends our first meeting. Good.
+
+The sun's name: "cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone... There are two ways through the wall down there that I know of. Reavers keep one, and will have everything you carry. Wolves keep the other, and will have the rest." The gate: "It's two towers and a row of dead men. I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home." Ha.
+
+So there's a first wall to the south and a last wall to the north and I'm between them. That's the "vast" I wanted. Now I want to go.
+
+DOESN'T FIT (small): LOOK AT MOONSTONE, the hut's own noun: "You see nothing like that here." And Level 4 popped up as a menu again and ate a keypress.
