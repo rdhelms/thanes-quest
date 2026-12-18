@@ -497,3 +497,25 @@ Would she open it again tomorrow without anybody reminding her? **No.** The last
 and tomorrow evening the farm game is easier and doesn't bite. She'd go back only if her friend asked "did you get to the
 end?", because she does want to know whether the Thane comes home ("None of the songs has the Thane come home"). That pull is
 real, but it isn't enough on its own to beat four fights she didn't choose.
+
+# When I finished
+
+## From memory
+
+A village in a snowy valley, Hollowmere, where every fire lay down and went out on midwinter night, all but the inn's. Halla
+at the inn, who won't take her eyes off her fire and hasn't slept, and lies that she has. Sigga in the square with her board of
+raw dough, who made a little loaf for the sick girl. Odd the smith on the step, talking about iron when he means his daughter.
+The Elder, Marta, in a purple scarf: "Who would miss you?" "Good." She sends me for medicine because I'm the one she can spare.
+Runa the herb-wife, who grew up with Marta and asks "And she's breathing?" and I realise I never saw the girl breathe. A stone
+by a broken watchtower that gives me a word, ISKA, which makes fires lie down — and that's how I understood that Marta was doing
+it, holding Tova still so she wouldn't die. I persuaded her to stop, lit the fire, and Tova coughed and cried. I became Thane, got
+a ring and a coal in a horn box that will bring me home.
+Then Old Fenn at the tarn, cross and sad, who taught both girls their letters, and told me winter is getting colder every year,
+there's a gate north kept by dead men, and the word against the dead is under a Giant's Table in the south. I froze the tarn
+with ISKA and got his drowned wife's amulet back: "I'd forgotten it was so small." Toke's lost dog Ash came when I called her
+name; she was the one that bit him. He gave me his bow. A stone on the west ridge gave me VETH.
+Then south past a wall, and it turned into fighting: bandits, wolves, a bear, a dead man. The door standing on its own in the
+snow with the children's heights notched on it, which I loved.
+What I still wonder: who the cup on the table is for (me, I think), what Marta saw when she traced the rune as a girl, what's in
+the sack, what's at the gate, and whether the Thane comes home. And how Marta gets into the barrow to sweep it if the stone takes
+a crowd to move.
