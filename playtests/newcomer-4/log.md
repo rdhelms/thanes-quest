@@ -1,0 +1,94 @@
+# newcomer-4 log
+
+Persona: early twenties, watches streams, plays phone games on the bus or in bed. Never played a
+point-and-click or text adventure. Friend dropped the link in a group chat. Phone upright
+(390x844), taps only. Will type once or twice if curious. Short patience for walls of text and
+empty walking; likes a scare or a twist. Leaves the fight setting alone. Would pay $5 for a game he enjoyed.
+
+What I saw before playing: the session brief for this test mentioned, in passing, testing notes
+from the project's memory (an earlier tester stopped "at the first wolf pass", a later one at "a
+ranged fight early in the second story", and that side stories have talk routes). So I know there
+are wolves, a second story, and side stories. I'll try not to let it steer me.
+
+## 02:34 (0:00 on the clock)
+
+Opened the link. Title screen: a pixel-art snowy lake, a guy in green by a hut, a signpost.
+"THANE'S QUEST" and under it "A typing adventure in the north". Honest first reaction as him:
+"typing adventure"? on a phone? that sounds like homework. But there's a big pad and buttons
+(Menu, Bag, Hit, Guard, OK) at the bottom so ok, it's a game. The picture is only the top
+quarter of the screen; the middle is a big empty black space. Looks a bit like a web page
+rather than a game.
+
+Started. First box: "There is smoke from one roof." then a short paragraph. I read the first line
+and skimmed the rest; short enough. The words show twice: once in a tiny pixel box over the picture
+and again in a big readable panel below. The pixel one is unreadable on a phone and covers the
+picture. Fine, I read the big one.
+
+Tapped the signpost: "HOLLOWMERE, north. Below, in a different hand: 'Everywhere else: at your own
+risk.'" Got a little smile out of me.
+
+Tried to walk with the round pad (held up). Barely moved, then nothing for 5 seconds of holding.
+Felt broken. Tapped the snow up the path instead and he walked. From then on I tap where I want to go.
+DOESN'T FIT (controls, not story): holding up on the pad moved him one step then stopped while I
+held it on the bridge. Cost: ~20s of "is this broken?". Could be the bridge end blocking; nothing
+told me. (shots 00006/00007)
+
+Village. Nice-looking pixel art, honestly, like a cozy winter postcard. Tapped the woman on the
+right: Sigga. Opens with "I make it every morning," ... "In case." Make what? I had no idea what
+"it" was until the menu showed "The dough". Then a talk menu with 7 buttons: The fires, The dough,
+The Elder, Odd's girl, Eldmark, Work, Farewell. Seven options straight away is a lot. I tapped Work
+(I want to know what to do): "There's no work. There's keeping warm... Marta will find you
+something." Then Odd's girl: a sick seven-year-old, "took the lung-cold at midwinter, the same night
+the fires went." and "I baked her a little loaf of her own, the first morning. It's on the board
+with the rest." That last line got me a bit. Sick kid + the fires went out = there's a thing here.
+TOLD: the Kettle and Helm is the house with the smoke; everybody's in there. Marta will find me work.
+Tova (sick girl) is up at the hall with Marta.
+
+## 02:45 (0:05)
+
+Walked to the smoking house (tapping), tapped the door, I'm in "The Kettle and Helm". Busy room,
+lots of little people. Shot: shots/inn.png. Tapped the white lump in the middle: "Two children,
+asleep in one coat, on a bearskin... One of them has hold of the other's ear." Cute. Tapped the
+hearth: "A small fire, lying flat on its sticks as if a wind were on it." OK that's a bit creepy,
+I like that.
+
+Talked to Halla (there's a handy "Talk to Halla" button). "don't stand in its light... It doesn't
+like being watched." Then the setup: midwinter night every fire in the valley "lay down flat and
+went out, all at once. All but this one." That's a good hook, actually. A creepy-fire mystery I
+get in one line. Then "Nine days, Halla... and you've not slept once." / "I've slept," says Halla.
+Nobody answers that. -- nice, short.
+
+Then the Elder walks in. Purple muffler. Looks only at me. "Who would miss you?" ... I have no
+answer. "Good," she says. -- That's the best moment so far. "Good"?? She wants someone nobody will
+miss. Something bad is going to be asked of me. I'm in.
+
+It was four "tap for more" boxes in a row though. If the "Good" hadn't landed I'd have started
+tapping through without reading.
+TOLD: the hall is "the long one across the square". Finish my bowl first (I didn't, can't see how).
+New task: The Cold Hearth.
+
+## 02:50 (0:08)
+
+Hall is the left building (didn't look "long" from outside, but it was the only other door). Inside:
+big stone hearth, banners, a bed with a kid in it and a woman in white beside it. Words say "Frost
+has grown on the walls in long white feathers, all leaning toward the hearth". I don't really see
+frost feathers in the picture; the walls are plain wood with a few white specks. Only noticed it,
+didn't cost me anything.
+DOESN'T FIT (words vs picture, small): "Frost has grown on the walls in long white feathers" - the
+walls look like ordinary brown planks. Shot 00015. Cost: none, just noticed.
+
+I sat on the bench by the door and the woman says "Not there." and "She does not say why." Mm,
+creepy. Tapped her: she's ELDER Marta. Took me a second: Sigga said "Marta" and the inn guy said
+"Elder", I hadn't put them together until her name came up. Fine.
+
+The job: a herb-wife Runa "down the south road past the old watchtower" makes a black stuff; "It's
+there and back in a day, if the wolves are busy elsewhere." Why me: "There's nobody in Hollowmere I
+can spare. You, I can spare." -- ha, cold. That pays off "Who would miss you?" nicely.
+Then: "Her lips move once, without a sound you can catch. A cold goes through the hall... and the
+frost feathers on the walls grow by a hair." THEORY: Marta is doing something with the cold. Maybe
+she's the reason the fires died. That's the twist I'm hoping for.
+
+Payment: "I have nothing to pay you with that you'd want." The cup on the table: an old Elder custom,
+nobody knows who it's for. Mysterious-for-the-sake-of-it, I tapped through.
+TOLD: Runa is down the south road, past the old watchtower; there and back in a day; wolves.
+WANT/HAVE TO: going because I want to, mostly to see if Marta is evil.
