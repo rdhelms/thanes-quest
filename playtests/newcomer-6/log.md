@@ -434,7 +434,7 @@ HINT (snow, clue 2): "One of the words opens and pushes. Its stone is on the wes
 
 So "the west ridge" is back in the Hollowmere valley. Nobody in the valley ever said "west ridge" to me, and it's not on my map. Off I go.
 
-## 15:58 Finding VETH (clock 2 h 16)
+## ~15:41 Finding VETH (clock 2 h 16)
 
 DOESN'T FIT (controls): in the still country north of the gate, tapping a place twice on the map just closed the map. No walk, no message. Three tries. Two screens south it worked ("Walk to The Barrow? About four hours on foot."). Maybe you can't travel from inside the still country, which would make sense, but it should say so, as the coal did. Cost: about a minute and some swearing.
 
@@ -449,7 +449,7 @@ So the VETH stone was two screens west of the barrow, five minutes from home, al
 
 Puzzle fairness: the *idea* was fair (a pushing word for a wall that won't give, and the journal had said "opens and pushes"), and I had guessed it. Finding the stone was not; I needed the hint. Cost: about 15 minutes by my clock this evening, and the hint book.
 
-## 16:03 The woman in the snow (clock 2 h 21)
+## ~15:43 The woman in the snow (clock 2 h 21)
 
 VETH at the wall: "it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed." Then "a whole sky of snow, stopped in the middle of falling... A raven hangs above you with its wings half open, at the top of a beat." (shots/raven-stopped.png — it's drawn! a black raven frozen in the air.) The footprints: "After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something."
 
@@ -465,7 +465,7 @@ Did I see it coming? Partly: Fenn's sum and the ORUN footprints set it up, so I 
 
 Now three buttons: "Kneel beside her", "Give the coal to her", "Breathe on the coal". A real choice, and I don't know what each does. I want to be gentle with her. I'm going to kneel.
 
-## 16:08 Holding the word (clock 2 h 28)
+## ~15:44 Holding the word (clock 2 h 28)
 
 "Kneel beside her": "You know the word. You are near enough, now, to say it with her." I saved first (slot 2), because it felt like a big moment and I was scared of getting it wrong.
 
@@ -483,7 +483,7 @@ Hard editor: "The silence afterward is larger than any you have ever heard" is a
 
 Puzzle fairness: The coal was given to me 2 hours ago with "it'll bring you back... wherever you are" and "It takes one, and what one can carry". The ISKA-with-her came from Marta ("When I stop. Not before"). The coal being dull "because you are holding something still" told me the order. Everything I needed I already understood. Surprising yet inevitable: yes.
 
-## 16:14 Home, and the end (clock 2 h 35)
+## ~15:45 Home, and the end (clock 2 h 35)
 
 Tapping the map to go home from the hollow just closed the map again (no walking, no message). So I walked south, and on the second screen the game took over: "Fourteen days, on foot. The thaw goes south ahead of you... All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water." (So the map not working was on purpose: you're meant to walk home the long way. It should say so. And it explains the silent map refusal earlier, maybe.)
 
@@ -504,3 +504,21 @@ DOESN'T FIT (said vs happens, small): Marta says "We took them up to the barrow"
 ## Stopped (the end) — clock 2 h 35
 
 I reached the end of the game: the second story finished, the feast, "The end." Three evenings: about 1 h, 1 h, and 35 minutes.
+
+(Times again: I slipped back into estimating heading times in the third sitting; I've corrected them to approximate real times (marked ~). The third sitting ran 15:37 to 15:46 real time. The person's-clock figures are right.)
+
+# When I finished
+
+## From memory
+
+(Written before reading back over the log.)
+
+You're a stranger with no name and no past who walks into a frozen village, Hollowmere, where every fire went out on midwinter night except the inn's. Sigga bakes eleven loaves every morning that freeze on the board, and one little one for Tova. Halla at the inn won't stop feeding her fire or let anyone watch it. Odd the smith sits on a step talking about iron because he can't talk about his daughter. Up in the hall the Elder, Marta, sits with her hand on Tova, who hasn't moved or breathed in nine days. Marta asks you "Who would miss you?" and sends you for medicine because she can spare you.
+
+On the way you read a rune and get the word ISKA, which stops things, and you realise Marta has been saying it over Tova since midwinter, and that's what put the fires out. Runa the herb-wife (Marta's childhood friend; they sat at the same rune stone as girls) gives you the medicine: "if she can swallow it." You lay a fire, Marta stops, you strike it, Tova breathes, cries, and calls you Biscuit. You're made Thane and given a ring, and a coal that will always bring you home.
+
+Then old Fenn, the grumpy hermit who taught them both their letters, does "the sum": the winters have got colder for eighty years, so somebody much bigger has been doing what Marta did, much longer. You freeze the tarn to fetch his drowned wife's amulet for him. You go south for the sun's word, through wolves, and north through more wolves, past a line of dead people waiting at a cliff, and say the sun's name to the dead soldiers at the gate. Past it the snow hangs still. Fenn's lost stone is on the road. A word shows you a woman's and a child's footprints under hundreds of winters. A pushing word, from a stone near home I needed a hint to find, opens the snow. She's kneeling there saying ISKA over her boy, with the same brass ring as yours: the last Thane. You say it with her so she can stop, give her your coal, and she takes the boy home. You walk back fourteen days. The cup at the end of the table is yours; "It came back without you. Don't do that again."
+
+People: Marta (hard, frightened, kind underneath), Tova (funny), Fenn (grumpy and sad), Sigga, Halla, Odd, Runa. The reavers and wolves I don't remember as anyone.
+
+Still wondering: who the woman was exactly and when (the last Thane, I think, centuries ago); whether she died when she got home; what Fenn did when I told him about his stone (he never said); what was hanging on a cord in the pine wood; what was in the first strongbox; and Thorn Dell, which I never did.
