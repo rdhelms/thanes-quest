@@ -914,7 +914,7 @@ function nameGiven(sim: Sim, line: string): boolean {
   const m =
     l.match(/^(?:my name(?:'s|\s+is)|call me|i am called|i'm called|they call me|you can call me)\s+(.+)$/i) ??
     l.match(/^(?:write|scrawl|sign)\s+(?:down\s+)?(?:my name\s+(?:as\s+|is\s+)?|the name\s+)?(.+?)(?:\s+(?:in|into|on)\s+(?:the\s+)?(?:book|register|ledger|page))?$/i);
-  if (!m) return iAm(sim, l);
+  if (!m) return false;
   const words = m[1].replace(/[^A-Za-z' -]/g, ' ').trim().split(/\s+/).filter(Boolean);
   // "write in the book", "write my name", "sign here": not a name.
   if (!words.length || words.length > 3 || /^(?:in|on|into|the|a|an|my|it|here|there|name|down|book|register|me|nothing)$/i.test(words[0])) return false;
@@ -927,28 +927,6 @@ function nameGiven(sim: Sim, line: string): boolean {
   if (sim.state.flags['said.how'] !== 'said') return false;
   sim.say(`"${name}." You say it aloud, to see how it sounds. Nobody here asked.`);
   return true;
-}
-
-/**
- * "I am Hallvard", "I'm your son": a name, perhaps, but far more often "I am cold" or "I'm lost". It
- * is only taken as one where this place has something to say to it; otherwise it is left to be
- * read as anything else would be.
- */
-function iAm(sim: Sim, line: string): boolean {
-  const m = line.match(/^(?:i am|i'm|im)\s+([A-Za-z' -]+?)[.!]*$/i);
-  if (!m) return false;
-  const words = m[1].trim().split(/\s+/).filter(Boolean);
-  if (!words.length || words.length > 3) return false;
-  const name = words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-  const flags = sim.state.flags;
-  const was = [flags['said.name'], flags['said.how']];
-  flags['said.name'] = name;
-  flags['said.how'] = 'said';
-  if (fire(sim, sim.room.rules, 'named', [])) return true;
-  [flags['said.name'], flags['said.how']] = was;
-  if (was[0] === undefined) delete flags['said.name'];
-  if (was[1] === undefined) delete flags['said.how'];
-  return false;
 }
 
 function placeAsked(sim: Sim, line: string): boolean {

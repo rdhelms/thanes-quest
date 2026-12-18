@@ -15,9 +15,6 @@
 import type { Cond, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
 import { fennRules } from './inside';
 
-/** Orm, whom his widow brought in off the wild (see meets.ts). */
-const ORM: Cond = { flag: 'meet.hild.gone', is: 'valley' };
-const ORM_LOOK = 'At the foot of the right-hand one is another, newer, with a pair of big mittens laid on the top stone, one on the other, and the snow round it trodden every morning by one pair of boots.';
 const LIT: Cond = { flag: 'hearth.lit' };
 const COLD: Cond = { not: LIT };
 /** The thaw has reached Hollowmere. */
@@ -768,8 +765,6 @@ export const barrow: RoomDef = {
       { if: LAID, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
       // Ragna Toft, under the stone of her own people, outside the door.
       { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 76, y: 150, seed: 31 }] },
-      // Orm, brought in off the wild on his widow's sledge: by the other door-warden.
-      { if: [ORM], props: [{ t: 'cairn', x: 244, y: 150, v: 'long' }] },
     ],
   },
   things: [
@@ -784,11 +779,8 @@ export const barrow: RoomDef = {
       lookWhen: [{ if: CAME, look: 'A great many feet, large and small, all of Hollowmere\'s, going up together and coming back in ones and twos. And the ruts of a sledge.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     {
-      id: 'stones', nouns: ['menhir', 'cairn', 'ragna', 'key', 'orm'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.',
+      id: 'stones', nouns: ['menhir', 'cairn', 'ragna', 'key'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.',
       lookWhen: [
-        { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }, ORM], look: `Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door. An iron door-key hangs on a thong from the top stone. ${ORM_LOOK}` },
-        { if: [{ flag: 'bier.buried' }, ORM], look: `Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door. ${ORM_LOOK}` },
-        { if: [ORM], look: `Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. ${ORM_LOOK}` },
         { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door. An iron door-key hangs on a thong from the top stone.' },
         { if: [{ flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door.' },
       ],

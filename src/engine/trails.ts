@@ -18,8 +18,8 @@ export const WAY: Record<Side, string> = { n: 'north', s: 'south', e: 'east', w:
 export interface Trail {
   /** Which words it has: 'wolf', 'bear', 'band', or the id of the find it leads to. */
   kind: string;
-  /** The beasts' or the reavers' kind, for a creature's trail ('beasts' or 'folk'); 'fled' for people's; 'met' for the fresh prints of somebody to be met at the end. */
-  by: 'beasts' | 'folk' | 'fled' | 'met';
+  /** The beasts' or the reavers' kind, for a creature's trail ('beasts' or 'folk'); 'fled' for people's. */
+  by: 'beasts' | 'folk' | 'fled';
   cells: [number, number][];
 }
 
@@ -57,9 +57,6 @@ function open(c: Content, X: number, Y: number): boolean {
 function endAt(c: Content, X: number, Y: number): { kind: string; by: Trail['by'] } | null {
   const t = c.frontier?.trails;
   if (!t || depthOf(c, X, Y) < 1) return null;
-  // Somebody to be met, whose own prints come to where they are: always.
-  const met = sights(c).get(wildId(X, Y));
-  if (met?.trail && t.kinds[met.trail]) return { kind: met.trail, by: 'met' };
   const roll = stream(mix(X, Y, c.frontier!.seed, 9091))();
   if ((c.frontier?.haunts ?? []).some((h) => { const at = lair(c, h.kind); return !!at && at[0] === X && at[1] === Y; })) return null;
   const keeper = keeperAt(c, X, Y);

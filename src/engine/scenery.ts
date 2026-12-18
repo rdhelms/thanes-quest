@@ -137,7 +137,6 @@ function campfire(sc: Scene, p: P): void {
 /** A loaded sledge, left where it stopped: runners, a lashed load with a cradle on top, and snow on all of it. */
 function sledge(sc: Scene, p: P): void {
   const { x, y } = p;
-  if (p.v === 'sawn' || p.v === 'sawdust') return sawnSledge(sc, p);
   for (let dx = -13; dx <= 13; dx++) {
     sc.put(x + dx, y, R.wood, 0.3, y);
     sc.put(x + dx, y - 1, R.wood, dx > 11 ? 0.3 : 0.5, y);
@@ -157,22 +156,6 @@ function sledge(sc: Scene, p: P): void {
     sc.blockRect(x - 13, y - 3, x + 14, y + 1);
     return;
   }
-  // A household's load, lashed down, with a kettle and a stool on top and no cradle.
-  if (p.v === 'load') {
-    for (let dy = 2; dy <= 8; dy++)
-      for (let dx = -11; dx <= 10; dx++) {
-        const top = 8 - (dx < -8 ? 2 : dx > 7 ? 1 : 0);
-        if (dy > top) continue;
-        const rope = dx === -4 || dx === 5;
-        sc.put(x + dx, y - dy, rope ? R.thatch : dy > 5 ? R.blue : R.leather, rope ? 0.6 : 0.28 + 0.28 * hash2(dx >> 1, dy >> 1, 66), y);
-      }
-    for (let dy = 9; dy <= 11; dy++) for (let dx = -8; dx <= -4; dx++) sc.put(x + dx, y - dy, R.metal, dx < -6 ? 0.3 : 0.18, y);
-    for (const dx of [3, 7]) for (let dy = 9; dy <= 12; dy++) sc.put(x + dx, y - dy, R.wood, 0.45, y);
-    for (let dx = 2; dx <= 8; dx++) sc.put(x + dx, y - 13, R.wood, 0.55, y);
-    for (let dx = -11; dx <= 10; dx++) if (hash2(dx, 4, 67) > 0.4) sc.put(x + dx, y - 9, R.snow, 0.96, y);
-    sc.blockRect(x - 13, y - 3, x + 14, y + 1);
-    return;
-  }
   for (let dy = 2; dy <= 9; dy++)
     for (let dx = -11; dx <= 9; dx++) {
       const top = 9 - (Math.abs(dx + 1) > 7 ? 3 : 0);
@@ -185,79 +168,6 @@ function sledge(sc: Scene, p: P): void {
   for (let dx = -12; dx <= 10; dx++) if (hash2(dx, 3, 62) > 0.25) sc.put(x + dx, y - (dx < -6 ? 14 : dx > 3 ? 10 : 12) + (dx < -6 && dx > -9 ? -0 : 0), R.snow, 0.96, y);
   for (let dx = -9; dx <= -3; dx++) sc.put(x + dx, y - 14, R.snow, 0.98, y);
   sc.blockRect(x - 13, y - 3, x + 14, y + 1);
-}
-
-/**
- * A sledge sawn through the middle, load and all (`sawn`): two halves a stride apart, a bow-saw in
- * the snow between them. Or only the sawdust, after both halves have been dragged off (`sawdust`).
- */
-function sawnSledge(sc: Scene, p: P): void {
-  const { x, y } = p;
-  for (let py = y - 1; py <= y + 2; py++)
-    for (let px = x - 6; px <= x + 6; px++)
-      if (((px - x) / 6) ** 2 + ((py - y - 0.5) / 2) ** 2 < 1 && hash2(px, py, 71) > 0.25) sc.put(px, py, R.thatch, 0.62 + 0.2 * hash2(px, py, 72), y - 2);
-  if (p.v === 'sawdust') return;
-  for (const [x0, x1, curl] of [[x - 19, x - 5, false], [x + 5, x + 19, true]] as [number, number, boolean][]) {
-    for (let px = x0; px <= x1; px++) {
-      sc.put(px, y, R.wood, 0.3, y);
-      sc.put(px, y - 1, R.wood, 0.5, y);
-    }
-    if (curl) for (let k = 0; k < 4; k++) sc.put(x1 + Math.min(k, 2), y - 1 - k, R.wood, 0.4, y);
-    for (let dy = 2; dy <= 7; dy++)
-      for (let px = x0 + 2; px <= x1 - 2; px++) {
-        const cut = curl ? px === x0 + 2 : px === x1 - 2;
-        sc.put(px, y - dy, cut ? R.thatch : dy > 4 ? R.blue : R.leather, cut ? 0.7 : 0.28 + 0.28 * hash2(px >> 1, dy >> 1, 73), y);
-      }
-    for (let px = x0 + 2; px <= x1 - 2; px++) if (hash2(px, 4, 74) > 0.4) sc.put(px, y - 8, R.snow, 0.96, y);
-    sc.blockRect(x0, y - 3, x1 + 1, y + 1);
-  }
-  // The bow-saw, lying across the gap: a blade, and an ash bow over it.
-  line(sc, x - 4, y + 3, x + 5, y + 1, R.metal, 0.35, y + 3, 1);
-  line(sc, x - 4, y + 3, x - 3, y - 2, R.wood, 0.4, y + 3, 1);
-  line(sc, x + 5, y + 1, x + 5, y - 4, R.wood, 0.4, y + 3, 1);
-  line(sc, x - 3, y - 2, x + 5, y - 4, R.wood, 0.45, y + 3, 1);
-}
-
-/**
- * A young apple tree, waist-high to a man and twice that: a short trunk forking low, and a crown of
- * thin twigs. `wrapped`: bound in straw to the fork and the crown tied up in sacking against the
- * frost. `bloom`: in leaf and flower, after the thaw.
- */
-function appletree(sc: Scene, p: P): void {
-  const { x, y } = p;
-  const seed = p.seed ?? 1;
-  const h = p.h ?? 26;
-  const fork = y - Math.round(h * 0.35);
-  line(sc, x, y, x, fork, R.wood, 0.3, y, 2.2);
-  const tips: [number, number][] = [];
-  for (let k = 0; k < 5; k++) {
-    const a = -Math.PI / 2 + (k - 2) * 0.42 + (hash2(k, seed, 3) - 0.5) * 0.3;
-    const len = h * (0.5 + 0.2 * hash2(k, seed, 4));
-    const tx = x + Math.cos(a) * len * 0.8;
-    const ty = fork + Math.sin(a) * len;
-    line(sc, x, fork, tx, ty, R.wood, 0.36, y, 1.1);
-    tips.push([tx, ty]);
-  }
-  if (p.v === 'wrapped') {
-    for (let py = fork; py < y - 1; py++) for (let dx = -2; dx <= 2; dx++) sc.put(x + dx, py, R.thatch, 0.5 + 0.18 * ((py >> 1) & 1) - 0.06 * dx, y);
-    // The crown in sacking, roped at the waist, with the snow on top of it.
-    const cy = fork - h * 0.32;
-    for (let dy = -9; dy <= 7; dy++)
-      for (let dx = -8; dx <= 8; dx++) {
-        if ((dx / 8) ** 2 + (dy / (dy < 0 ? 9 : 7)) ** 2 > 1) continue;
-        const rope = dy === 2;
-        sc.put(x + dx, cy + dy, rope ? R.thatch : dy < -6 ? R.snow : R.cream, rope ? 0.62 : dy < -6 ? 0.96 : 0.42 - 0.03 * dx + 0.06 * hash2(dx, dy, seed), y);
-      }
-  } else if (p.v === 'bloom') {
-    for (const [tx, ty] of tips)
-      for (let k = 0; k < 14; k++) {
-        const bx = Math.round(tx + (hash2(k, tx, seed) - 0.5) * 9);
-        const by = Math.round(ty + (hash2(k, ty, seed + 1) - 0.5) * 7);
-        const pink = hash2(k, bx, seed + 2) > 0.7;
-        sc.put(bx, by, hash2(k, by, 5) > 0.45 ? (pink ? R.red : R.snow) : R.green, hash2(k, by, 5) > 0.45 ? (pink ? 0.85 : 0.98) : 0.5, y);
-      }
-  } else for (const [tx, ty] of tips) sc.put(Math.round(tx), Math.round(ty) - 1, R.snow, 0.96, y);
-  sc.blockEllipse(x, y - 1, 3, 1.5);
 }
 
 /** A hole cut in ice for fishing, skinned over, with the rod still standing in it. */
@@ -1190,53 +1100,9 @@ function crag(sc: Scene, p: P): void {
 }
 
 /** A cairn of flat stones. With v: 'pole', a waymark: a stick and a rag on top. */
-/**
- * A grave-cairn, out where nobody can dig: field stones heaped long and low over somebody, as long
- * as a man, with a pair of big mittens on the top stone. `broken`: thrown open at the head from
- * inside, the stones flung outward and the mittens gone. `down`: taken down again a stone at a
- * time and laid in a row, carefully, the way you unpack what you mean to pack again.
- */
-function longcairn(sc: Scene, p: P): void {
-  const { x, y } = p;
-  const seed = p.seed ?? 5;
-  const stone = (cx: number, cy: number, r: number, k: number): void => {
-    for (let py = Math.floor(cy - r); py <= cy + 1; py++)
-      for (let px = Math.floor(cx - r - 1); px <= cx + r + 1; px++) {
-        const nx = (px - cx) / (r + 1);
-        const ny = (py - cy) / r;
-        if (nx * nx + ny * ny > 1) continue;
-        const top = py <= cy - r + 0.6;
-        sc.put(px, py, top && hash2(px, k, seed) > 0.3 ? R.snow : R.rock, top ? 0.95 : 0.62 - 0.3 * nx - 0.2 * ny + (hash2(px, py, seed + k) - 0.5) * 0.12, y);
-      }
-  };
-  if (p.v === 'down') {
-    for (let k = 0; k < 9; k++) stone(x - 22 + k * 5.5, y - 1, 2 + hash2(k, 3, seed) * 1.2, k);
-    sc.blockEllipse(x, y - 1, 24, 2);
-    return;
-  }
-  // Courses of stones, longest at the foot; the head end (west) thrown open where it is broken.
-  for (let row = 0; row < 3; row++) {
-    const half = 18 - row * 4;
-    for (let dx = -half; dx <= half; dx += 5) {
-      if (p.v === 'broken' && dx < -half + 10 && row > 0) continue;
-      stone(x + dx + (row % 2) * 2.5, y - 2 - row * 3.2, 2.4 + hash2(dx, row, seed) * 0.9, dx * 7 + row);
-    }
-  }
-  if (p.v === 'broken') {
-    for (let k = 0; k < 5; k++) stone(x - 30 - hash2(k, 1, seed) * 10, y - 1 + (hash2(k, 2, seed) - 0.5) * 6, 2.2, 40 + k);
-  } else {
-    // The mittens, one on the other, on the top stone.
-    for (let dy = 0; dy < 3; dy++)
-      for (let dx = -3; dx <= 3; dx++) if (!(dy === 0 && Math.abs(dx) === 3)) sc.put(x + 2 + dx, y - 12 + dy, R.blue, 0.32 + dy * 0.08, y);
-    sc.put(x + 6, y - 11, R.blue, 0.4, y);
-  }
-  sc.blockEllipse(x, y - 2, 21, 3.5);
-}
-
 function cairn(sc: Scene, p: P): void {
   const { x, y } = p;
   const seed = p.seed ?? 1;
-  if (p.v === 'long' || p.v === 'broken' || p.v === 'down') return longcairn(sc, p);
   for (let k = 0; k < 5; k++) {
     const cy = y - 2 - k * 3;
     const rw = 9 - k * 1.5 + hash2(seed, k, 9);
@@ -1433,7 +1299,6 @@ Object.assign(PROPS, {
   dolmen: shaded(dolmen, 10, 40, 5),
   cairn: shaded(cairn, 5, 12, 2.5),
   sledge: shaded(sledge, 6, 18, 3),
-  appletree: shaded(appletree, 3, 6, 1.5),
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),
   icebox: shaded(icebox, 6, 14, 3),

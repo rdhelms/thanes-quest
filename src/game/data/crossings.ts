@@ -3,7 +3,6 @@
 // held as the marches' `holds` have it.
 
 import type { CharDef, Cond, CrossingDef, EnemyDef, TollDef } from '../../engine/types';
-import { geirAfter } from './meets';
 
 const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
 /** Anything a fire could be lit with. */
@@ -227,11 +226,7 @@ const eldmark: CrossingDef = {
     { on: ['watch', 'watch *'], do: [{ say: 'You have done your night\'s watch here.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The snow of the nick shows its tracks: bare feet and boots and rag-bound feet, going north up it in the dark, a few at a time, for a long time. Beside the fire, small prints walk round and round the sledge, and stop, and go north with the rest.' }] },
   ],
-  npcs: [
-    { char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK)] },
-    // A man met in the wild, sent here to sit up with Eldmark's last fire.
-    { char: 'geirnick', x: 206, y: 142, dir: 'right', pose: 'sit', if: [let_(ELDMARK), { flag: 'meet.geir.gone', is: 'nick' }] },
-  ],
+  npcs: [{ char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK)] }],
   toll: {
     keeper: 'asgerd',
     goods: ['firewood'],
@@ -505,8 +500,7 @@ export const crossingFolk: Record<string, CharDef> = {
     ],
     topics: {
       door: '"The moot-hall door. Every name in Eldmark is cut in it, and some that aren\'t in Eldmark any more." She does not look at it. "When the last beam\'s gone, we burn it."',
-      eldmark: [{ say: '"Three days east, it was. Then the cold came, and the wood went, and we burned the houses one at a time, the empty ones first." She puts a beam on. "Then we came here, with what was left."', do: [{ set: 'eldmark.burned' }] }],
-      geir: geirAfter.asgerdTopic,
+      eldmark: '"Three days east, it was. Then the cold came, and the wood went, and we burned the houses one at a time, the empty ones first." She puts a beam on. "Then we came here, with what was left."',
       key: '"Our door." She closes her hand round it. "It\'s on the sledge. I could open it. There\'s nothing on the other side."',
       wight: '"They come up the nick after dark, going north," she says. "My mother went up it, the first winter, while we were asleep. That\'s why somebody sits up now."',
       name: '"Asgerd."',

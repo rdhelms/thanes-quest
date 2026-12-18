@@ -10,7 +10,6 @@ import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from 
 import { drawn } from './data/drawn';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
-import { gormGraft, meetFolk, meetItems, meetPlaces, wireGossip } from './data/meets';
 import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
@@ -28,7 +27,6 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 
 const items: Record<string, ItemDef> = {
   ...coldItems,
-  ...meetItems,
   log: { id: 'log', weight: 0, keep: 'You chose it with some care, and you know whose hearth it is for.', name: 'dry log', nouns: ['log'], kind: 'misc', look: 'A split pine log, dry all through, and a fistful of kindling you split off it. It ought to burn well. Nothing does, here.' },
   flint: {
     id: 'flint', weight: 0, keep: 'It is Halla\'s. You mean to give it back, not leave it in the snow.', name: 'flint and steel', nouns: ['flint'], kind: 'misc',
@@ -646,7 +644,6 @@ const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Ef
 
 const rules: Rule[] = [
   ...dogRules,
-  gormGraft,
   // A name, told in the player's own words, to the one person who asked for one.
   { on: 'named', if: [{ near: 'tova', d: 70 }, { flag: 'said.how', is: 'said' }], do: [{ run: 'nameTova' }] },
   { cleared: true, do: [{ run: 'bountyCheck' }] },
@@ -848,10 +845,6 @@ for (const [id, topic] of Object.entries(warmthTopics)) {
 
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
-// Those met out in the wild, where they are afterward; and what the valley says of them.
-for (const r of roomList) if (meetPlaces[r.id]) r.npcs = [...(r.npcs ?? []), ...meetPlaces[r.id]];
-const folk = { ...chars, ...crossingFolk, ...meetFolk };
-wireGossip(folk);
 
 export const content: Content = {
   title: "Thane's Quest",
@@ -871,7 +864,7 @@ export const content: Content = {
   vocab,
   drawn,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars: folk,
+  chars: { ...chars, ...crossingFolk },
   items,
   enemies,
   quests,
