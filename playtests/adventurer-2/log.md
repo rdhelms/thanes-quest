@@ -393,3 +393,61 @@ Spring), I'll feel I paid $20 for one good hour. The parser is the thing most li
 type a lot, and it told me "The game does not know the word" about a dozen times in an hour, several
 of them for words that were on its own menus.
 
+## 00:24 — after the fire; Ash (clock 1:30)
+
+Coming back after the break. Marta's menu grew: The ring, The barrow, The old words, Work for a Thane.
+"The barrow": "I've swept one place in it for forty years, with nobody in it. The Elder before me
+swept it for fifty. She didn't know who for." Same shape as the cup. Theory: the cup, the bench by
+the door, the swept place in the barrow are all kept for a Thane who hasn't come. Which is me? Or
+the one who never comes. Good iceberg, I'm hooked on it.
+"The old words" (menu): "I was nine. I never said it again. Not till midwinter, with the child going
+out of the world in front of me and nothing else in my hand ... I could count, Thane. I knew what it
+was costing, by the second day. I could not stop." That's the human heart in conflict with itself,
+plainly. Good. But typed "ask marta about old words" gave the "past what I know ... Ask Fenn" line.
+Typing and the menu disagree about what she knows.
+"Work for a Thane": "Reavers have made a camp at a place the trappers call Thorn Dell ... See to it,
+and there's 25 silver for you." "Reavers" — that's the first generic-fantasy word in the game. Off
+the back of a scene that good, a bounty quest feels like the game changing genre.
+
+Night scene: Marta gives me a horn box with a coal: "A coal knows its own hearth ... Breathe on that and
+it'll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don't
+sneeze." — a fast-travel item, explained in-world, with a joke. "As far as you know, nothing has ever
+been made to bring you back anywhere." Lovely — the nameless hero. Marta repeats the ring/broom speech
+(I'd already heard it from her menu): "You can have the ring," says Marta. "I'll keep the broom."
+Then "There is smoke from every roof ... There is frost on the inside of the shutters, all the same."
+Good unease.
+
+Tova: "Have you got a name?" ... "Then you're Biscuit." "She accepts this at once, as a thing that can
+be mended." Great. "I was going to say something ... It's gone." — left open. I like that.
+
+Odd gave me 25 silver "for the sword, if you bought it. If you didn't, buy it." That's Odd exactly.
+Bought the iron sword. Sigga: "There's bread again, and you're having some. Don't argue." — I didn't
+get any bread. Trivial.
+Halla's coals went out in the horn: "There are fires enough in Hollowmere now. You tip them out."
+
+Pinewood. "two grey shapes are lying up together, watching you: a wolf, and something smaller, with a
+collar on." — got it at once: Ash ran with the wolf. Toke said "Two, that I saw" — true and not true.
+That TOLD held, cleverly.
+Ash: "her ears go back and forward as if she were listening for something that is not being said."
+"call ash": she comes "the last of the way on her belly, and puts her nose into your hand and leaves it
+there. The wolf stands a while longer under the pines, watching her. Then it turns and goes off up
+the hill toward the ridge, by itself." Lovely, and no fight. Then Toke: "She didn't know me ... I came
+at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I
+didn't draw." — so it was Ash who bit him. I'd half guessed it from his silence. "She pulls a little
+to the left. You'll get used to her." I got a bow. This little story is good.
+
+DOESN'T FIT (said vs happens) — the staging: Toke was standing in the pinewood when I arrived (drawn,
+"look at toke": "He is watching the trees"). His first line there: "Toke looks at your face, and then
+away, at the door. 'You've been in the wood,' he says." — there is no door; we're both in the wood.
+Then "ask toke about ash" — Ash in plain sight — "Ask somebody who sits indoors," says Toke. Then
+after I call her: "Toke sees her before he sees you." He'd been there all along. The lines were
+written for Toke in the inn. Cost: it broke the reunion for me a little; I had to re-picture it.
+And right after the reunion, "talk to toke" → "Thane, they tell me." He looks you over. — as if we'd
+just met. Cost: small, but it undercut his best scene.
+DOESN'T FIT (words vs picture): after she came to me, Ash isn't drawn anywhere; "look at ash" →
+"You see nothing like that here." Did she go to Toke? Is she following me?
+"tell toke to call her" → unknown word "call", though "call ash" is a button.
+
+Side story verdict so far: Wolf Winter — did it because Toke's silence about his dog was a hook, and
+it paid off. 10 minutes. Worth it.
+
