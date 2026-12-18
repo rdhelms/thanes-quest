@@ -567,3 +567,23 @@ Most costly first.
 - Marta: the reavers at Thorn Dell "every week they come a little nearer". Never went. Never checked.
 - Halla: the coals "will be dead before you're over the bridge". Never checked; later they had gone out in the horn, which fits.
 - Held: Marta's directions to Runa; Halla's "out past the valley a fire will still take"; Marta's coal "will bring you back... wherever you are" (until I gave it away); Fenn's gate with two towers and dead men; Runa's medicine mending Tova if she could swallow.
+
+## Puzzles
+
+In the order I met them.
+
+1. **Get the medicine from Runa.** Learned from Marta, with clear directions. Walked there (the map flag helped). Fair, easy, no puzzle really.
+2. **The strongbox frozen in ice by the ford.** Saw it straight away. Tried tapping and Hit; nothing. Never went back. Later I learned SOL melts ice, but I never connected it to that first box. Not unfair, just unfinished.
+3. **Getting the girl to swallow / lighting the hall fire.** Learned from the journal ("nothing would go down her in a hall that cold") and the "Light fire" answer ("Halla has a flint"). Each step was told just before I needed it: flint from Halla, wood from the pile, lay it, light it, it lies down, ask Marta, she stops, light it. Fair and gentle. The only hidden bit was "Use" on the bottle to put it on the table, which didn't matter. Very satisfying.
+4. **The amulet in the tarn.** Fenn told me the problem and as good as told me the answer ("there's a word for that, as this valley has cause to know"). ISKA froze it. Fair, easy, and the best kind for me: I knew which button because the game had shown me what it does.
+5. **Getting through the south wall.** Learned on arrival (the Hungry Flat: "To the south is the wall"). East: the reavers' toll I couldn't pay. West: wolves. Tried ISKA on the wolves (sensible, and the game didn't take it); died; switched to gentle and fought through. Fair in that the game told me where both gaps were; unfair in that my clever idea got no answer at all.
+6. **The sun's name at the Giant's Table, only at night.** Fenn and the journal told me. It was night when I got there, so I never had to wait. Fair. Tapping near the top of the picture walked me out of the scene, which isn't a puzzle problem but cost a minute.
+7. **Getting through the north wall.** Same as the south: reavers one way, wolves the other. Fought the wolves on gentle. Fair but repetitive.
+8. **The gate of dead soldiers.** Set up by Fenn an hour earlier. SOL sent them back into their towers. Fair, and a relief that it wasn't a fight.
+9. **The second strongbox (the Bare Shoulder).** Drawn, and standing next to it gave Open / Light a fire / Hack at the ice. Lit a fire, opened it. Fair and nicely open. (SOL there did something else instead, which was fine.)
+10. **The wall of stopped snow.** Learned on arrival. Tried SOL, ORUN, ISKA, Cast Light; each had its own good answer. The idea (a word that pushes) was fair, and I'd guessed it. Finding the VETH stone was not: "the west ridge" is only named in the journal, and I needed two hint clues ("Its stone is on the west ridge, back in the valley."). It's two screens west of the barrow.
+11. **Freeing the woman in the snow.** Three buttons. Kneel told me I could say the word with her; giving the coal first got "as dull as an old eye", which told me the order; ISKA with her, then give the coal. Everything I needed I'd already learned (Marta stopping, the coal). Fair, and surprising yet inevitable. The best puzzle in the game.
+
+Sensible things the game didn't take: ISKA on the wolves; searching the robbers' abandoned camp; paying the toll with what I carried; telling Marta about the woman's footprints (no topic); telling Fenn about his stone (topic, but no scene).
+
+Hints taken (standing in for texting my friend / googling): road clue 1, 2, 3 (all things I'd already done), snow clue 1 (what I'd guessed), snow clue 2 (where the stone is). Only the last one actually unstuck me.
