@@ -719,3 +719,11 @@ A small pixel-art adventure in the old Sierra style, with a typing box that actu
 ## Paying
 
 Yes, I'd pay $20, and I said so after the first hour; the ending confirmed it. It's on the short side for the price, and I'd grumble about the filler between the good places, but I'd still feel I'd got more than my money's worth from the watchtower, Ragna and the hollow alone. I'd tell a friend, specifically my D&D group and the one friend who still talks about Quest for Glory: "There's a little snowy adventure game where the whole thing is about a word that stops time and what it costs the people who use it. Type everything. Don't look anything up. The ending got me."
+
+## Anything else
+
+- As noted at the top of this log: before I started, the session showed me notes from the project's memory (that the owner thinks the story is the game's weakest part and wants systemic features, that earlier testers rated the writing best and the generated wild weakest, and that a "magic acting on the world" feature had been built). I didn't go looking for them, but I saw them, and they may have primed me to notice the magic and the wild. For what it's worth, my own verdict landed in the same place as those earlier testers: the writing is the best thing here, the systemic magic is the second best thing and it's at its best when the writing sets it up, and the generated wild is the weakest.
+- I wrote sections 5 to 8 of this finish and pushed them in one commit rather than four. Everything else was pushed as I went.
+- Tool slips that were mine, not the game's: queued commands walked me out of Hollowmere straight after "There is a noise coming from the hall" (I walked back), menus ate a few of my queued keys, and I bought a book and sold a frostcap by accident early on. I've tried not to blame the game for those.
+- Time of day: night and day flipped fast a couple of times (a short fight at the Robbers' Gate went from aurora to noon). It never mattered except that it made "wait until night" feel even better when it worked.
+- The thing I'd most like the makers to protect, whatever else changes: the restraint. The game trusted me to do the sum at the watchtower, at the tarn, with Ragna, and in the hollow, and every time it was right to.
