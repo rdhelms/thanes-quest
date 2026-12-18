@@ -470,7 +470,7 @@ export const crossingRules: Record<string, Rule[]> = {
   ],
   '6,0': [
     { on: ['dig', 'dig snow', 'dig *'], do: [{ say: `You scrape at the snow where the landing goes down. Under it is more snow, and under that, ice as grey as slate, and somewhere under that, a long way down, the river. The ferry folk watch you do it and say nothing. They have tried.` }] },
-    { on: ['enter ferry', 'enter path', 'enter landing'], do: [{ say: `You go down the steps to the landing, and stand where the boat would be, on snow. It is very quiet. Somewhere under you, a long way down, there is water, going about its business.` }] },
+    { on: ['enter ferry', 'enter path'], do: [{ say: `You go down the steps to the landing, and stand where the boat would be, on snow. It is very quiet. Somewhere under you, a long way down, there is water, going about its business.` }] },
   ],
 };
 
@@ -498,20 +498,20 @@ export const hallRules: Rule[] = [
   { on: ['look muffler', 'look tova muffler'], if: KNITTING, do: [{ say: `A lump of purple wool on two needles, with more edges than it ought to have and a hole in the middle that was not meant. Tova's tongue is out at the corner of her mouth. Under the lump the end of Marta's muffler is still a muffler, getting shorter.` }] },
   { on: ['take muffler', 'equip muffler', 'pull muffler'], if: KNITTING, do: [{ say: `Tova pulls the knitting in against her chest. "It isn't finished," she says. "And it isn't for you." It plainly is.` }] },
   { on: ['knit', 'knit *', 'aid tova', 'aid tova *'], if: KNITTING, do: [{ say: `Tova lets you hold one needle. Between you, you drop more stitches than she does on her own, and she takes it back. "You're worse than me," she says, very pleased.` }] },
-  { on: ['ask marta muffler', 'ask elder muffler'], if: KNITTING, do: [{ say: `"It was too long," says Marta, without looking up. "It has always been too long." She bites off a thread. "Don't watch her. She drops more when she's watched."` }] },
+  { on: ['ask elder muffler'], if: KNITTING, do: [{ say: `"It was too long," says Marta, without looking up. "It has always been too long." She bites off a thread. "Don't watch her. She drops more when she's watched."` }] },
   { on: ['wipe', 'wipe *'], if: [LIT, { not: FEAST }], do: [{ say: `You stamp the snow off on the step and wipe your boots, properly, both of them. Marta does not look up. "Thank you," she says.` }] },
   { on: [`clasp ${PALLET}`, `pet ${PALLET}`, `warm ${PALLET}`, `kiss ${PALLET}`, `comfort ${PALLET}`], if: [COLD, STOPPED], do: [{ say: `You find her hand under the furs and hold it. Marta has stopped, and the breath is going out of the girl, long and slow, and there is nothing warm in this hall to take its place. The fire is laid. It wants lighting.` }] },
   { on: [`clasp ${PALLET}`, `pet ${PALLET}`, `warm ${PALLET}`, `kiss ${PALLET}`, `comfort ${PALLET}`], if: [COLD], do: [{ say: `You find her hand under the furs. Marta's eyes come up, and stay on you, and she lets you. It is small, and as cold as a dropped spoon, and it does not close on yours.` }] },
-  { on: [`cover ${PALLET}`, `cover ${PALLET} *`, `give cloak ${PALLET}`, `give muffler ${PALLET}`], if: [COLD], do: [{ say: `You start to take off your cloak to put over her. Marta shakes her head without looking up. "Every fur in Hollowmere is on her already," she says. "It isn't that kind of cold."` }] },
+  { on: [`cover ${PALLET}`, `cover ${PALLET} *`, `give bearcloak ${PALLET}`, `give muffler ${PALLET}`], if: [COLD], do: [{ say: `You start to take off your cloak to put over her. Marta shakes her head without looking up. "Every fur in Hollowmere is on her already," she says. "It isn't that kind of cold."` }] },
   { on: [`wake ${PALLET}`, `talk ${PALLET}`, `shout ${PALLET}`], if: [COLD], do: [{ say: `"Don't," says Marta, very quietly. "She is not asleep."` }] },
   { on: [`listen ${PALLET}`, 'listen breath'], if: [COLD], do: [{ say: `You listen for her breathing, and cannot find it. Then you do: one breath, very long, going out and not coming back, slower than anybody could breathe. Marta's lips move in time with it.` }] },
-  { on: [`pull ${PALLET}`, `open ${PALLET}`, `lift ${PALLET}`], if: [COLD], do: [{ say: `"Leave her," says Marta. "Move her, and I lose her. I don't know how I know that. I know it."` }] },
+  { on: [`pull ${PALLET}`, `open ${PALLET}`], if: [COLD], do: [{ say: `"Leave her," says Marta. "Move her, and I lose her. I don't know how I know that. I know it."` }] },
   { on: [`pray ${PALLET}`, `sit ${PALLET}`], if: [COLD], do: [{ say: `You kneel by the pallet. Close to, she looks less asleep than you thought, and more like somebody listening very hard to something a long way off.` }] },
   { on: [`thank ${PALLET}`, `bow ${PALLET}`], if: [COLD], do: [{ say: `She does not hear you. Under all the furs in Hollowmere she is very still, and very small.` }] },
   // The bottle, held out to the girl or put to her lips.
   { on: [`give bottle ${PALLET}`, `give ${PALLET} bottle`, `feed ${PALLET}`, `feed ${PALLET} bottle`, `feed ${PALLET} *`, `use bottle ${PALLET}`, 'drink bottle'], if: [COLD, BOTTLE], do: [{ say: `"She can't swallow," says Marta. "Not in this. Nothing would go down her in a hall this cold." She does not take her hand off the furs. "Put it on the table."` }] },
   { on: [`give * ${PALLET}`, `give ${PALLET} *`, `feed ${PALLET}`, `feed ${PALLET} *`], if: [COLD], do: [{ say: `Her hands are under the furs, and stay there. Marta watches you put it away again.` }] },
-  { on: ['blow kindling', 'blow hearth', 'blow log', 'blow fire'], if: [COLD, STOPPED], do: [{ say: `You blow on the kindling. Nothing in it is alight to blow on. It wants a spark.` }] },
+  { on: ['blow heather', 'blow hearth', 'blow log'], if: [COLD, STOPPED], do: [{ say: `You blow on the kindling. Nothing in it is alight to blow on. It wants a spark.` }] },
 ];
 
 /** The boy under her hands, in the hollow: a thing in the snow, not one of the people. */
@@ -522,8 +522,8 @@ export const hollowRules: Rule[] = [
   { on: [`give ${BOY} ${MOTHER}`, `give ${MOTHER} ${BOY}`, `use ${BOY} ${MOTHER}`], if: [HELD, SEEN], do: [{ say: `He is hers already. She has had her hands on him, through the snow, for longer than you can guess. What she has not had is anybody to help her hold him.` }] },
   { on: [`give ${BOY} ${MOTHER}`, `give ${MOTHER} ${BOY}`, `use ${BOY} ${MOTHER}`], if: [HELD], do: [{ say: `There is nothing under her hands but snow, that you can see. Whatever she is holding, she is holding it there.` }] },
   { on: [`give ${BOY} ${MOTHER}`, `give ${MOTHER} ${BOY}`, `use ${BOY} ${MOTHER}`], if: [SOL, { not: { flag: 'boy.home' } }], do: [{ say: `She has gone into the white, with her hands over her face. There is nobody to give him to out here. There is somebody at the other end of the coal.` }] },
-  { on: [`cover ${BOY}`, `cover ${BOY} *`, `give cloak ${BOY}`, `give muffler ${BOY}`, `warm ${BOY}`], if: [HELD, SEEN], do: [{ say: `You start to take off your cloak, and stop. He is under the snow, under her hands, and the cold that has him is not the kind a cloak keeps off. You have seen it before, in a hall, under every fur in Hollowmere.` }] },
-  { on: [`cover ${BOY}`, `cover ${BOY} *`, `give cloak ${BOY}`, `give muffler ${BOY}`, `warm ${BOY}`], if: [SOL, { not: { flag: 'boy.home' } }], do: [{ say: `You lay your cloak over him, and the snow begins to cover that too. It is the most anybody has been able to do for him in a long time, and it is not enough. He wants a hearth, and there is one at the other end of the coal.` }] },
+  { on: [`cover ${BOY}`, `cover ${BOY} *`, `give bearcloak ${BOY}`, `give muffler ${BOY}`, `warm ${BOY}`], if: [HELD, SEEN], do: [{ say: `You start to take off your cloak, and stop. He is under the snow, under her hands, and the cold that has him is not the kind a cloak keeps off. You have seen it before, in a hall, under every fur in Hollowmere.` }] },
+  { on: [`cover ${BOY}`, `cover ${BOY} *`, `give bearcloak ${BOY}`, `give muffler ${BOY}`, `warm ${BOY}`], if: [SOL, { not: { flag: 'boy.home' } }], do: [{ say: `You lay your cloak over him, and the snow begins to cover that too. It is the most anybody has been able to do for him in a long time, and it is not enough. He wants a hearth, and there is one at the other end of the coal.` }] },
   { on: [`wake ${BOY}`, `talk ${BOY}`, `shout ${BOY}`, `comfort ${BOY}`], if: [HELD, SEEN], do: [{ say: `He cannot hear you, under the snow. His breath hangs in front of his mouth, halfway out of him, waiting to finish before it can come back in with an answer.` }] },
   { on: [`wake ${BOY}`, `talk ${BOY}`, `shout ${BOY}`, `comfort ${BOY}`], if: [SOL, { not: { flag: 'boy.home' } }], do: [{ say: `You tell him the way home. It seems like the thing to say, and there is nobody else to say it.` }] },
   { on: [`clasp ${BOY}`, `kiss ${BOY}`, `thank ${BOY}`, `pray ${BOY}`], if: [HELD, JOINED], do: [{ say: `You put your hand on the snow over him. It is like ice over a pool: you can see him, and cannot touch him. She is watching you, and the box at your belt, and waiting.` }] },
@@ -533,7 +533,6 @@ export const hollowRules: Rule[] = [
   // The box, the coal in it, and her hands.
   { on: ['open chest', 'open ember', 'look chest'], if: [HELD, JOINED, { has: 'ember' }], do: [{ say: `You open the horn box. The coal in it is as dull as an old eye. It is the way back to the Elder's hearth. It takes one, and what one can carry. You look at her hands.` }] },
   { on: ['look chest', 'take chest'], if: [HELD, { has: 'ember' }], do: [{ cmd: 'look ember' }] },
-  { on: ['look hands', 'look under hands', 'look under kneeler'], if: [HELD, { not: SEEN }], do: [{ say: `Her hands are spread flat on the drift, the way you would put your hands on somebody's back to feel them breathing. Whatever is under them, the snow keeps it.` }] },
   { on: ['dig', 'dig snow', 'dig *'], if: [HELD], do: [{ say: `You put your hands to the drift beside hers, and it is like digging in iron. The snow here is held, like everything else under this sky.` }] },
   // Done with nobody named: to the boy, once he can be seen, and to her before.
   { on: ['cover', 'warm'], if: [HELD, SEEN], do: [{ cmd: 'cover boy' }] },
@@ -542,7 +541,7 @@ export const hollowRules: Rule[] = [
   { on: ['wake'], if: [HELD], do: [{ cmd: 'wake woman' }] },
   // ("Lift" is a way of opening, to the parser.)
   { on: ['take', 'open'], if: [HELD, SEEN], do: [{ cmd: 'take boy' }] },
-  { on: ['take hands', 'clasp hands', 'clasp', 'take ring'], if: [HELD], do: [{ cmd: 'clasp woman' }] },
+  { on: ['clasp', 'take ring'], if: [HELD], do: [{ cmd: 'clasp woman' }] },
 ];
 
 /** In the hall, while it is cold, what is done there with nobody named. */
@@ -570,8 +569,8 @@ export const dogRules: Rule[] = [
 
 /** The Hanging Tree: what is in it, and the reavers under it. */
 export const hangtreeRules: Rule[] = [
-  { on: ['chop bodies', 'chop bones', 'chop rope', 'take bodies', 'take bones', 'take rope', 'pull rope', 'pull bodies', 'pull bones', 'chop tree', 'climb tree'], if: [{ quiet: false }], do: [{ say: `"Leave them," calls the big man in the fur cloak, and the others are getting up. "They're ours, up there. Go round."` }] },
-  { on: ['chop bodies', 'chop bones', 'chop rope', 'take bodies', 'take bones', 'take rope', 'pull rope', 'pull bodies', 'pull bones', 'chop tree'], do: [{ say: `You look up at the ropes for a long time. They were put up there by people who meant them to stay, and the ones under them meant it too. You leave them, and the tree keeps them.` }] },
+  { on: ['chop bones', 'chop rope', 'take bones', 'take rope', 'pull rope', 'pull bones', 'chop tree', 'climb tree'], if: [{ quiet: false }], do: [{ say: `"Leave them," calls the big man in the fur cloak, and the others are getting up. "They're ours, up there. Go round."` }] },
+  { on: ['chop bones', 'chop rope', 'take bones', 'take rope', 'pull rope', 'pull bones', 'chop tree'], do: [{ say: `You look up at the ropes for a long time. They were put up there by people who meant them to stay, and the ones under them meant it too. You leave them, and the tree keeps them.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], if: [{ quiet: false }], do: [{ say: `You bow your head to the tree. Under it the big man in the fur cloak watches you do it, and for once does not tell you to go round.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], do: [{ say: `You stand under the tree with your head bowed, for whoever they were. The ropes creak. Nobody else is here to do it.` }] },
   { on: ['avoid', 'avoid *'], do: [{ say: `You go round, as they ask, wide of the tree, and they watch you all the way.` }] },
@@ -595,13 +594,13 @@ export const towerRules: Rule[] = [
   { on: ['sit hearth', 'sit camp'], if: [{ quiet: false }], do: [{ say: `"Not at my fire," calls the man by the tower. The bow comes up. "There's heather enough by the stone, if you want one of your own."` }] },
 ];
 export const campRules: Rule[] = [
-  { on: ['give work grain', 'give work * grain', 'buy grain work', 'give work sack'], if: [{ quiet: false }], do: [{ cmd: 'buy grain' }] },
+  { on: ['give work grain', 'give work * grain', 'buy grain work'], if: [{ quiet: false }], do: [{ cmd: 'buy grain' }] },
 ];
 
 /** The inn, while it holds the last fire in the valley and everybody round it. */
 export const innRules: Rule[] = [
-  { on: ['feed hearth', 'feed hearth *', 'give heather hearth', 'give firewood hearth', 'give log hearth', 'use heather hearth', 'use firewood hearth', 'drop heather hearth', 'drop firewood hearth'], if: [COLD], do: [{ say: `You look about for something to put on it. Halla sees you looking, and moves her stool an inch, between you and it. "It has what it can stand," she says. "Any more and it lies down for good."` }] },
-  { on: ['cover girl', 'cover boy', 'cover girl *', 'cover boy *', 'give cloak girl', 'give cloak boy'], if: [COLD], do: [{ say: `You start to take off your cloak to put over the two of them. A woman on the bench stops your hand. "They're warm enough between them," she says. "You'll want that, out there."` }] },
+  { on: ['feed hearth', 'feed hearth *', 'give heather hearth', 'give woodpile hearth', 'give log hearth', 'use heather hearth', 'use woodpile hearth', 'drop heather hearth', 'drop woodpile hearth'], if: [COLD], do: [{ say: `You look about for something to put on it. Halla sees you looking, and moves her stool an inch, between you and it. "It has what it can stand," she says. "Any more and it lies down for good."` }] },
+  { on: ['cover girl', 'cover boy', 'cover girl *', 'cover boy *', 'give bearcloak girl', 'give bearcloak boy'], if: [COLD], do: [{ say: `You start to take off your cloak to put over the two of them. A woman on the bench stops your hand. "They're warm enough between them," she says. "You'll want that, out there."` }] },
   { on: ['sit', 'sit *'], if: [COLD], do: [{ say: `You find a space on the floor at the back, and sit with your knees up, like everybody else. The fire is a long way off. From here you can hear it, a small sound, like somebody breathing in their sleep.` }] },
   { on: ['pet crowd', 'clasp crowd', 'comfort crowd', 'comfort', 'kiss crowd'], if: [COLD], do: [{ say: `You put a hand on the nearest shoulder. Whoever it is puts a hand up over yours for a moment, without turning round, and then back into a sleeve.` }] },
 ];

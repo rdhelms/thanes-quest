@@ -845,10 +845,12 @@ export interface FrontierDef {
    * Places seen from afar. From generated country south of one of these rooms, within `reach`
    * screens and not too far off to one side, it is drawn on the horizon (as a 'far' prop of
    * variant `v`), smaller the further off it is, so that a player can see where they are heading.
-   * `if` draws it only while those hold; `look` is added to what LOOK says there.
+   * `if` draws it only while those hold; `look` is added to what LOOK says there: one of them,
+   * chosen by the place, with `{way}` for which way it lies. `near` is said instead from within
+   * two screens of it.
    */
   afar?: {
-    at: string; v: string; reach: number; if?: Cond[]; look?: string;
+    at: string; v: string; reach: number; if?: Cond[]; look?: string | string[]; near?: string;
     /** What it answers to, and what LOOK says of it (`{way}` is which way it lies), from where it is seen. */
     nouns?: string[]; seen?: string;
   }[];

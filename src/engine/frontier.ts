@@ -762,7 +762,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const d = at ? Y - at[1] : 0;
       if (!at || d < 1 || d > a.reach || Math.abs(at[0] - X) > d) continue;
       const x = Math.round(160 + ((at[0] - X) / d) * 120);
-      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look, nouns: a.nouns, seen: a.seen?.replace('{way}', at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east') });
+      const way = at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east';
+      // Not the same words on every screen: from near, what can be made out; from far, one of several ways of putting it.
+      const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
+      const look = d <= 2 && a.near ? a.near : looks.length ? looks[mix(X, Y, f.seed, 811) % looks.length] : undefined;
+      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.

@@ -492,7 +492,6 @@ for (const e of Object.values(enemies)) {
   const human = !e.spec?.body || e.spec.body === 'human';
   if (human && !e.undead && !e.nouns.some((n) => ['woman', 'girl', 'man', 'boy'].includes(n))) e.nouns = [...e.nouns, 'man'];
 }
-enemies.gateguard.nouns = [...enemies.gateguard.nouns, 'wight'];
 for (const [cell, a] of Object.entries(crossingAsides)) {
   const cross = frontier.marches?.crossings?.[cell];
   if (cross) cross.asides = a;
@@ -693,7 +692,7 @@ const rules: Rule[] = [
   ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 10 }, { sound: 'take' }]),
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }]),
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }, { has: 'herb', n: 3 }], do: [{ lose: 'herb', n: 3 }, { give: 'tonic' }, { sound: 'take' }, { score: 3, id: 'tonic' }, { say: 'Runa takes the three frostcaps, bruises them in a little mortar with something black from a jar, and pours it into a bottle the size of your thumb. "Drink it when you\'re sitting down."' }] },
-  { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two."' }] },
+  { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two." She points with her chin at the pines. "Where the wind can\'t get. Look at your feet."' }] },
   { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
   { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },

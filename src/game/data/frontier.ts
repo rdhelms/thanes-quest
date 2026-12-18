@@ -447,7 +447,13 @@ export const frontier: FrontierDef = {
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
   afar: [
     {
-      at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.',
+      at: 'hangtree', v: 'oak', reach: 5,
+      look: [
+        'Far off, {way}, a great dead tree stands up out of the country, dark against the snow.',
+        'On the skyline, {way}, there is a tree with no leaves on it, bigger than any tree has a right to be.',
+        'A long way off, {way}, one black tree stands up out of the snow with nothing else near it.',
+      ],
+      near: 'Not far off, {way}, a great dead oak stands over the country, black and bare. There is something in its branches.',
       nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
     },
     {

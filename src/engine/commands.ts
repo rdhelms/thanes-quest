@@ -6,7 +6,7 @@ import { coming, hostile, keeping, playerAttack, plural as foes } from './combat
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
-import { aliases } from './parser';
+import { aliases, matches } from './parser';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
@@ -1335,16 +1335,24 @@ const catchAll = (r: Rule): boolean => {
   return !!on?.length && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
 };
 
+/** Verbs whose game-wide answer, done to nothing in particular, is only a refusal. */
+const REFUSED = new Set(['kiss', 'pet', 'clasp', 'comfort', 'cover', 'wake', 'feed', 'aid', 'bow', 'toast', 'play', 'thank', 'give', 'open', 'chop', 'attack', 'relieve', 'pray', 'sit', 'dance', 'jump', 'wish', 'curse', 'bye', 'melt', 'freeze', 'light', 'read', 'listen', 'smell', 'shout', 'warm', 'blow']);
+
 /** The game's stock answers, which a place may put in its own words (see RoomDef.asides). */
 const stockCache = new WeakMap<Content, RegExp[]>();
 function stock(sim: Sim): RegExp[] {
   const c = sim.content;
   let res = stockCache.get(c);
   if (res) return res;
-  const keys = ['cantTake', 'takePerson', 'talkThing', 'scenery', 'shrug', 'cantUse', 'nothingSpecial', 'talkNoOne', 'wonderNot'];
+  // Not "the plates are only part of the scenery", which at least answers to what was named.
+  const keys = ['cantTake', 'takePerson', 'talkThing', 'shrug', 'cantUse', 'nothingSpecial', 'talkNoOne', 'wonderNot'];
   const texts = [...keys.map((k) => c.text[k]).filter(Boolean), ...c.fallbacks];
-  // Only what does nothing but say so: "Time passes" has passed the time.
-  for (const r of c.rules) if (catchAll(r) && !r.if && r.do.every((e) => 'say' in e)) for (const e of r.do) if ('say' in e && typeof e.say === 'string') texts.push(e.say);
+  // Only what does nothing but say so ("Time passes" has passed the time), and only a refusal:
+  // "Nobody here is buying" and "a red draught would do it" are worth hearing wherever they are said.
+  for (const r of c.rules) {
+    const on = typeof r.on === 'string' ? [r.on] : r.on ?? [];
+    if (catchAll(r) && !r.if && REFUSED.has(on[0]?.split(' ')[0] ?? '') && r.do.every((e) => 'say' in e)) for (const e of r.do) if ('say' in e && typeof e.say === 'string') texts.push(e.say);
+  }
   const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '.*?');
   res = [...new Set(texts)].map((t) => new RegExp(`^${esc(t.trim())}$`, 's'));
   stockCache.set(c, res);
@@ -1447,7 +1455,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const y = find(sim, b);
     return !!x && !!y && x.k === 'thing' && y.k === 'thing' && x.def === y.def;
   };
-  let nouns = r.nouns.filter((n, i) => i === 0 || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
+  // (Asking somebody about themselves names them twice, and means to.)
+  let nouns = r.nouns.filter((n, i) => i === 0 || r.verb === 'ask' || r.verb === 'tell' || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
   if (!nouns.length && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
   else if (nouns.length) sim.it = nouns.filter((n) => !DIRS[n]);
   let { verb } = r;
@@ -1515,10 +1524,15 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   if (builtin(sim, verb, nouns, walk ? line : null, qty)) return;
   // The game's own rules for this, then what the person it is done to makes of it, and only then
   // the game's last word on the verb ("Nobody here wants it.").
-  const specific = sim.content.rules.filter((x) => !catchAll(x));
+  // A rule is the last word on this line where every pattern of it that fits the line fits anything ("give * *").
+  const last = (r: Rule): boolean => {
+    const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
+    return on.length > 0 && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
+  };
+  const specific = sim.content.rules.filter((x) => !last(x));
   if (nearer(specific) || fire(sim, specific, verb, nouns)) return;
   if (personal(sim, verb, nouns)) return;
-  if (fire(sim, sim.content.rules.filter(catchAll), verb, nouns)) return;
+  if (fire(sim, sim.content.rules.filter(last), verb, nouns)) return;
   const fb = sim.content.fallbacks;
   sim.say(fb[Math.floor(sim.rand() * fb.length)] ?? '...');
 }
