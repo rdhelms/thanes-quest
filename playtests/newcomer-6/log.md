@@ -433,3 +433,34 @@ HINT (snow, clue 1): "It doesn't move aside for a shoulder. Something has to pus
 HINT (snow, clue 2): "One of the words opens and pushes. Its stone is on the west ridge, back in the valley."
 
 So "the west ridge" is back in the Hollowmere valley. Nobody in the valley ever said "west ridge" to me, and it's not on my map. Off I go.
+
+## 15:58 Finding VETH (clock 2 h 16)
+
+DOESN'T FIT (controls): in the still country north of the gate, tapping a place twice on the map just closed the map. No walk, no message. Three tries. Two screens south it worked ("Walk to The Barrow? About four hours on foot."). Maybe you can't travel from inside the still country, which would make sense, but it should say so, as the coal did. Cost: about a minute and some swearing.
+
+Also, the map: I can't drag it (my tool can't; a person could), so far places are only reachable through the "Show:" buttons scrolling it. Noting it as a tool limit, not the game's.
+
+West from the barrow: Shepherd's Bottom, "The path runs east to the barrow and west to the ridge." Then the ridge: a tall weathered stone with a rune, and a wolf on a kill among the boulders: "It is keeping what it has. Stay on the path, and it will let you." (Nice: a wolf I don't have to fight.) Read rune: "a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room."
+
+So the VETH stone was two screens west of the barrow, five minutes from home, all along. Thinking back:
+- Nobody in the valley ever told me where it was. Only the journal, in a bracket, said "the west ridge", and no sign or place says "west ridge" until you're one screen away.
+- The Barrow's own description only says "The village lies south." It doesn't mention a way west. I'd have had no reason to go.
+- I'd have found it by wandering, I suppose. But I'm not a wanderer on a phone at 10 pm.
+
+Puzzle fairness: the *idea* was fair (a pushing word for a wall that won't give, and the journal had said "opens and pushes"), and I had guessed it. Finding the stone was not; I needed the hint. Cost: about 15 minutes by my clock this evening, and the hint book.
+
+## 16:03 The woman in the snow (clock 2 h 21)
+
+VETH at the wall: "it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed." Then "a whole sky of snow, stopped in the middle of falling... A raven hangs above you with its wings half open, at the top of a beat." (shots/raven-stopped.png — it's drawn! a black raven frozen in the air.) The footprints: "After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something."
+
+As her: I had to put the phone down for a second at "as if she was carrying something." I knew what that meant. Nobody said it. That's the best line in the game.
+
+The VETH path ended in another wall ("When your tongue is ready, you will have to say it again"). Waited, said it again. "Then you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next."
+
+"She is kneeling in a hollow in the snow. She might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing, and her lips are moving. She is saying ISKA, ISKA, ISKA, without a breath between. On one of her hands is a brass ring. You look at your own hand."
+
+As her: oh. She's the last Thane, from the songs, the one who never came home. She's been holding her child still under the snow for hundreds of winters (the rings in the log), just as Marta held Tova for nine days, and it's frozen the whole north. And I'm wearing the same ring. The cup on the table and the swept place in the barrow were for her, or for whoever wears the ring: for me.
+
+Did I see it coming? Partly: Fenn's sum and the ORUN footprints set it up, so I knew it would be a mother and a child. I did NOT see the ring coming, and looking back it makes sense of everything: the ring "worn smooth by a good many hands", the cup nobody knew who for, the place swept "with nobody in it". Surprising and inevitable. This is the "wow" for me. It's quiet, and I was alone with it.
+
+Now three buttons: "Kneel beside her", "Give the coal to her", "Breathe on the coal". A real choice, and I don't know what each does. I want to be gentle with her. I'm going to kneel.
