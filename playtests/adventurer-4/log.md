@@ -176,3 +176,27 @@ You walk into a valley where eleven houses have one chimney smoking. On midwinte
 **Against the bar.** Nearest to wow: CALL ASH in the pinewood, and the wolf going off up the hill "by itself". Close second: "Halves. He'll be robbed." Furthest from it: being told I can't go southwest by a screen that just told me the camp was south-west; and LOOK AT ASH saying she isn't here. What would stay with me: Sigga's little loaf for Tova on the board with the others. That, and the frozen child's open mouth.
 
 **The first hour: would I pay $20?** Yes, without hesitation, on the strength of this hour alone. It's doing something I pay novelists for. I'd want my money back only if the rest turns into fighting wolves in randomly generated fields.
+
+## 19:10 Kit, then south
+
+Eyvind (the big man) in the inn: "He came out to us in his shirt, that night, with a fire-iron. I'd have done the same." / "Sigrun wanted to eat it, the fourth night, and I'd not let her. I said if we ate it, we'd be what they say we are. We were that already. We just hadn't eaten it." That's a line a hard editor keeps. He also repeats the door-key line word for word from the camp ("There's a door. That's about all there is, now."), adding "I went back once to see." Fine.
+Bought a torch (Halla: "There are vaults out there, they say, under the old towers"), sword and shield from Odd. Odd had said "Leave the silver on the anvil"; buying just happens in conversation. Fine.
+SKILLS: Blade, Block, Archery, Sorcery, Mending, Lore, perks. Skyrim-ish. Fine, didn't excite me.
+
+South three screens and it's suddenly night with an aurora: "You are off the edge of every map but your own." A waymark cairn: "a stick in the top of it with a rag tied on, gone grey". The rag is drawn bright red.
+DOESN'T FIT: second time a thing the words call "gone grey" is drawn red (the hall shield was the first). Only noticed, but twice is a pattern.
+"Something square is frozen into a hummock of ice." LOOK AT SQUARE THING: unknown word "thing". BREAK ICE: two hours' work with a blade. Buttons then offered "Light a fire" and "Hack at the ice". I typed MELT THE ICE and it worked: "It is most of an hour before the ice lets go, and you have to feed it the whole time." Inside: 17 silver and "a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." Followed the old prints: round and round the drift, "Then they go off, lighter, and quicker. They do not look back any more." Somebody buried a dead child's boots with their savings and walked away. "What happened here?" done right.
+DOESN'T FIT (tone): TAKE BOOTS: "The boots are only part of the scenery. Leave it be." A system message straight after that image. It's like a stagehand walking on. Cost: it broke the spell, and annoyed me; I wanted to carry them back for somebody.
+Also: the bag shows 2 draughts afterwards; the box text didn't mention one.
+HOW COLD AM I: "Your cloak has seen better winters, and keeps out very little."
+
+## 19:14 The Old Watchtower: ISKA
+
+A broken tower "like a snapped tooth", a runestone, a campfire burning properly, and a hooded man with a bow. LOOK says "The camper is on his feet with a bow, watching you along the road. The man by the fire keeps to it, with an arrow on the string, and watches you." Two sentences saying the same thing in a row: looks like two bits of text glued together.
+Camper: "Everything in this camp was somebody else's once, and none of it was ever yours. The road's yours, and the stone. Go on up it." ASK HIS NAME: '"No." That is the whole of the answer.' Ha. ASK ABOUT RUNA: "She keeps to her side of the ford and I keep to mine." But we're both south of the only ford I know, and Runa's further south. DOESN'T FIT (geography), small; maybe there's another ford.
+
+READ STONE: "You do not learn the word so much as find it already in your mouth. It is ISKA: stillness. Said, it holds whatever is near you, for as long as you hold still yourself."
+So that's it. Fenn taught two girls their letters off this stone. Marta sits without moving, her lips move, and the fires lie down.
+I said ISKA by the camper's fire, on purpose, to test it. "The falling snow stops... each flake stops where it is, and hangs in the air like seed in a jar... Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread. Then the snow begins to fall again, and the campfire picks itself up." Then my tongue's too thick to say it again for a while.
+That's the second "wow". I worked out the mystery from hints and then proved it with my own hands. Nobody told me. That's what I want from this kind of game, and it's rare. (Magic with a cost and a limit, too: I like that it won't come twice.)
+DOESN'T FIT (said vs happens): I just made the camper's fire lie down in front of him, and TALK TO CAMPER gives his same opening line word for word: "That's near enough to talk." Nothing about the fire. Cost: the world stopped noticing me for a second, right at the moment it mattered most.
