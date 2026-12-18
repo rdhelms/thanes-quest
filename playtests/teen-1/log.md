@@ -540,3 +540,34 @@ payoff.
 
 25 silver. Shopping time. Fenn's spell books: Frost 20. Want.
 
+## 05:13 (1:13)
+
+It's night now at the tarn, everything's blue. Pretty.
+
+Bought the book of Frost (20 silver): "It slows what it strikes, and it isn't kind about it."
+`read book`: "Your breath smokes as you read. When you close the book the cold stays in your hands,
+waiting." Nice.
+
+Gave the book back: Fenn "slides it into a gap on the shelf that you would have sworn was not there
+a moment ago."
+DOESN'T FIT (words vs picture): we're standing on the frozen lake outside, at night. There is no
+shelf. The cabin's over there. Maybe it's a magic joke ("you would have sworn was not there") but it
+read like a line written for indoors. Only noticed.
+
+Now: the sun's name at the Giant's Table, south, at night. It IS night. Going.
+
+## 05:16 (1:16)
+
+Map: The Giant's Table is "10 south, 1 west". TEN. Oh no. And the coal won't work ("wants time by a
+fire") even though I stood in the hall by the roaring hearth earlier... well, I didn't wait.
+
+Walked: tarn -> Alder Track -> Barrow -> Common Brow -> Hollowmere -> Alder Way -> River Ford ->
+Bare Lea. Mostly empty snow screens. At night it's pretty, but there's nothing on them.
+
+At the Bare Lea cairn, tapped it to see the reaver's door-key Marta told me about ("He hung his
+door-key on the cairn before he went"). Same old waymark text, no key. `take key` -> "You see nothing
+like that here."
+DOESN'T FIT (said vs happens): Marta said the key's on the cairn. The cairn on the road from the
+ford doesn't have it. (Maybe there's another cairn. This is the only one I've seen.) Cost: ~20 sec,
+and I'd half hoped for a little reward/moment.
+
