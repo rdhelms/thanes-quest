@@ -554,11 +554,15 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       }
       else if (target && target.k !== 'char' && verb === 'talk') sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
       // Asking something that will not answer what it is asked: it answers as it would be spoken to.
-      else if (!who && target?.k === 'enemy' && target.def.hail) sim.say(target.def.hail);
+      else if (!who && target?.k === 'enemy' && target.def.hail) enemyAnswers(sim, target.def, verb === 'ask' ? nouns.slice(1) : []);
+      // Asking about something with nobody but one that would answer near enough to hear.
+      else if (!who && verb === 'ask' && nouns.length && answerer(sim)) enemyAnswers(sim, answerer(sim)!, nouns);
       // Asking about something with nobody to ask: what the hero knows of it.
       else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
       else if (needNear(who.actor.x, who.actor.y, 48)) {
+        const busy = verb === 'ask' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
+        if (busy) { sim.say(busy.say, who.def.name); return true; }
         const topic = verb === 'ask' ? topicOf(sim, who.def, nouns.slice(target?.k === 'char' || anyone ? 1 : 0)) : undefined;
         const entry = topic ? who.def.topics?.[topic] : who.def.talk;
         const said = entry ? speak(sim, entry, who.def.name) : false;
@@ -887,6 +891,19 @@ function questionAsked(sim: Sim, line: string, afoot: boolean): boolean {
 }
 
 /** Whether somebody has something of their own to say about a thing, as things stand. */
+/** Something that is not one of the people, but will talk: what it says to what it is asked. */
+function enemyAnswers(sim: Sim, def: EnemyDef, nouns: string[]): void {
+  const asked = nouns.filter((n) => !def.nouns.includes(n));
+  const topic = asked.find((n) => { const t = def.topics?.[n]; return !!t && (typeof t === 'string' || t.some((b) => all(sim, b.if))); });
+  if (!(topic && speak(sim, def.topics![topic], def.name))) sim.say(def.hail!);
+}
+
+/** The nearest living thing near enough to hear that would answer questions, if there is one. */
+function answerer(sim: Sim): EnemyDef | undefined {
+  const it = sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.topics && sim.within(a.x, a.y, 200));
+  return it && sim.content.enemies[it.ref];
+}
+
 function answers(sim: Sim, def: CharDef, noun: string): boolean {
   const t = def.topics?.[noun];
   return !!t && (typeof t === 'string' || t.some((b) => all(sim, b.if)));
@@ -901,7 +918,8 @@ function topicOf(sim: Sim, def: CharDef, nouns: string[]): string | undefined {
   const asked = nouns.map((n) => (def.nouns.includes(n) && !answers(sim, def, n) ? 'name' : n));
   // Somebody asked about by another of their names ("Ash", for the dog): whatever they would say of them.
   const also = asked.flatMap((n) => Object.values(sim.content.chars).find((ch) => ch.id !== def.id && ch.nouns.includes(n))?.nouns ?? []);
-  return [...asked, ...also].find((n) => answers(sim, def, n)) ?? asked[0];
+  const near = asked.flatMap((n) => sim.content.related?.[n] ?? []);
+  return [...asked, ...also, ...near].find((n) => answers(sim, def, n)) ?? asked[0];
 }
 
 /** The words that matter in a row of a conversation menu, or in a line asking for one. */
@@ -950,6 +968,15 @@ function menuAsked(sim: Sim, line: string, afoot: boolean): boolean {
   }
   if (!who) return false;
   const bare = !m;
+  // A line that is a command in its own right ("say iska", "buy the sword") is that command,
+  // whatever menu row it happens to look like.
+  // A line that begins "the" or "his" names something, and one word on its own is a topic, unless
+  // it is one of the old words, which are only ever said.
+  if (bare && !/^(?:the|a|an|his|her|their|its|my|your|our)\s/.test(s)) {
+    const p = sim.parser.parse(s);
+    const one = !/\s/.test(s);
+    if (p.ok && p.verb !== 'ask' && p.verb !== 'talk' && (!one || sim.content.words[p.verb])) return false;
+  }
   const want = gist(m ? m[2] : s);
   if (!want.length) return false;
   const rows = (who.def.menu ?? []).filter((r) => all(sim, r.if) && (bare || /^ask /.test(r.say)));

@@ -14,6 +14,10 @@ const ask = (who: string, label: string, topic: string, when?: Cond[]): { label:
 const LIT: Cond = { flag: 'hearth.lit' };
 const COLD: Cond = { not: LIT };
 const THAW: Cond = { flag: 'thaw.home' };
+/** The night the hearth is lit, while all Hollowmere is crowded into the hall. */
+const FEAST: Cond = { flag: 'hall.feast' };
+/** Lit, and the night of it over. */
+const AFTER: Cond[] = [LIT, { not: FEAST }];
 /** The woman with the ring came home by the coal, and Hollowmere knows it. */
 const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
 /** Toke's dog is home. */
@@ -67,19 +71,23 @@ export const chars: Record<string, CharDef> = {
     ],
     topics: {
       elder: [
-        { if: [LIT], say: `"She slept a day and a night in her chair, after. Nobody said so. Don't you say so either."` },
+        { if: [FEAST], say: `"Look at her, still on that stool with her hand on the child, as if she's afraid it'll stop if she lifts it." Sigga wipes her eyes with the back of a floury wrist. "Don't you tell her I cried."` },
+        { if: AFTER, say: `"She slept a day and a night in her chair, after. Nobody said so. Don't you say so either."` },
         { say: `"Marta Coldhand. She's been Elder here forty winters. She's sat up in that hall nine days now with Odd's girl, and comes down once a day to count us. I wouldn't ask her how the child is. Nobody asks twice."` },
       ],
       tova: [
-        { if: [LIT], say: `"Up, and eating, and telling everybody what things are called. She's renamed my oven."` },
+        { if: [FEAST], say: `"Asleep. Properly asleep, with her mouth shut." Sigga keeps looking over at the bed. "I've looked four times. I'll look again in a minute."` },
+        { if: AFTER, say: `"Up, and eating, and telling everybody what things are called. She's renamed my oven."` },
         { say: `"That's Tova, Odd's girl. She was seven at harvest. She took the lung-cold at midwinter, the same night the fires went. Marta has her up at the hall." Sigga looks at her dough. "I baked her a little loaf of her own, the first morning. It's on the board with the rest."` },
       ],
       hall: [
-        { if: [LIT], say: `"Warmest place in Hollowmere, again. You've a bed in it, I hear. Nobody's had a bed in that hall but an Elder since before my grandmother."` },
+        { if: [FEAST], say: `"Warm," says Sigga, as if it were the name of somebody she had given up on. "Feel it. Warm."` },
+        { if: AFTER, say: `"Warmest place in Hollowmere, again. You've a bed in it, I hear. Nobody's had a bed in that hall but an Elder since before my grandmother."` },
         { say: `"That's the Elder's hall. Marta's been in there with the child since midwinter. They say it's colder inside than out. I've not been asked in to see."` },
       ],
       hearth: [
-        { if: [LIT], say: `"Every one of them lit, and staying lit. I've stopped getting up in the night to look." She does not sound as if she has stopped.` },
+        { if: [FEAST], say: `"It took. I saw it take." Sigga holds her hands out to it with everybody else. "I'll not believe it till it's still burning in the morning."` },
+        { if: AFTER, say: `"Every one of them lit, and staying lit. I've stopped getting up in the night to look." She does not sound as if she has stopped.` },
         { say: `"It was midwinter night. I'd banked mine, same as always, and I woke because the room had gone quiet. The fire had lain down. That's the only way I can say it: lain down, like a dog that's been told to. They all had."` },
       ],
       dough: [
@@ -88,7 +96,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's eleven loaves' worth, every morning: one for each roof. It's frozen on the board before I've done shaping it." She raps one with her knuckles, and it rings. "In case, I said. In case today is the day an oven stays lit. And it gives me somewhere to be that isn't that room."` },
       ],
       inn: [
-        { if: [LIT], say: `"Halla slept a day and a night. Then she got up and scrubbed the whole inn, to get the smell of all of us out of it."` },
+        { if: [FEAST], say: `"Empty, for once. Everybody's in here. Halla's asleep on her feet at the back, and nobody's to wake her."` },
+        { if: AFTER, say: `"Halla slept a day and a night. Then she got up and scrubbed the whole inn, to get the smell of all of us out of it."` },
         { say: `"Halla's is the only fire that didn't go out, because Halla didn't let it. A stick at a time, for nine days. Everybody's in there in blankets, breathing each other's breath."` },
       ],
       well: [
@@ -264,6 +273,7 @@ export const chars: Record<string, CharDef> = {
     id: 'tova',
     name: 'Tova',
     nouns: ['tova'],
+    busy: [{ if: [FEAST], say: 'Tova is asleep, and the furs go up and down. You let her be.' }],
     spec: { size: 0.7, skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'cream', legs: 'cream', boots: 'fur', dress: true, collar: 'fur' },
     look: 'A girl of about seven, sitting on the edge of the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
     lookWhen: [{ if: [{ knows: 'word:sol' }], look: 'A girl of about seven, by the hearth, with a lump of purple wool in her lap and two needles going at it like somebody killing a snake.' }],
@@ -388,7 +398,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"I did," says Marta. "Once. It was enough."` },
       ],
       tova: [
-        { if: [LIT], say: `"She's mending, and she's loud about it. She has named the bellows, the hearth and you, and none of you asked."` },
+        { if: [FEAST], say: `"Asleep." Marta does not take her hand off the furs. "Breathing in and out, like anybody. Let her."` },
+        { if: AFTER, say: `"She's mending, and she's loud about it. She has named the bellows, the hearth and you, and none of you asked."` },
         { say: `"She's seven years old. She took the lung-cold at midwinter, and she is no worse than she was." Marta's hand does not move on the furs. "There's nothing more to tell than that."` },
       ],
       barrow: [
@@ -399,7 +410,10 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's where we put our dead. I don't intend to have it opened this winter."` },
       ],
       hearth: [
-        { if: [LIT], say: `"It burns. I sit by it of an evening and do nothing at all, which I haven't done in forty years. I find I'm rather good at it."` },
+        { if: [FEAST], say: `"It took," says Marta. She is looking at it, not at you, and her hand has not left the furs.` },
+        { if: AFTER, say: `"It burns. I sit by it of an evening and do nothing at all, which I haven't done in forty years. I find I'm rather good at it."` },
+        { if: [{ flag: 'hall.tried' }, COLD], say: `"You saw what it does." She does not look at the hearth. Her lips go on moving.` },
+        { if: [{ flag: 'hall.laid' }, COLD], say: `"You've laid it well," says Marta. "It won't take." Her lips move.` },
         { say: `"It's dead. Light it, and it lies down like all the others." Her lips move.` },
       ],
       fenn: [
@@ -603,7 +617,8 @@ export const chars: Record<string, CharDef> = {
       sword: `"It's iron, sharp on both sides and pointed at one end. Twenty-five silver, and it'll outlast you."`,
       shield: `"Limewood and hide, for fifteen silver. Stand behind it and most things bounce."`,
       hearth: [
-        { if: [LIT], say: `"It took the first spark like dry moss. Nine days I couldn't get it to hold a coal." He feeds it without looking, the way you would scratch a dog.` },
+        { if: [FEAST], say: `"Cold yet. I'll light it in the morning." Odd does not take his eyes off the bed. "It can wait a night. It's waited nine."` },
+        { if: AFTER, say: `"It took the first spark like dry moss. Nine days I couldn't get it to hold a coal." He feeds it without looking, the way you would scratch a dog.` },
         { say: `"I've laid my fire every morning for nine days, and every morning it lies down." He opens one hand and closes it. "You can't hammer the cold out of a thing. You only break it."` },
       ],
       anvil: [
@@ -617,7 +632,8 @@ export const chars: Record<string, CharDef> = {
       hatchet: `"If you mean the one by the woodpile, I never saw it, and I don't want it back."`,
       work: `"I sell what I make. I don't hire."`,
       tova: [
-        { if: [LIT], say: `"She's named the bellows," says Odd. "I'm not to tell you what."` },
+        { if: [FEAST], say: `Odd only shakes his head. He has his daughter's foot in his hand, and he is not letting go of it to talk.` },
+        { if: AFTER, say: `"She's named the bellows," says Odd. "I'm not to tell you what."` },
         { say: `"She's seven." He says nothing more for a while. "She was going to say something. She had her mouth open for it."` },
       ],
       elder: [
@@ -724,6 +740,7 @@ export const chars: Record<string, CharDef> = {
     id: 'halla',
     name: 'Halla',
     nouns: ['halla'],
+    busy: [{ if: [FEAST], say: 'Halla is asleep on her feet at the back of the hall. You let her be.' }],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'green', boots: 'leather', dress: true, apron: 'cream' },
     look: 'A big woman on a stool at the side of the fire, feeding it one stick at a time, the way you would feed a lamb that has stopped wanting to eat. Her eyes are red to the rims.',
     lookWhen: [{ if: [LIT], look: 'The innkeeper: a big woman with her sleeves rolled, who has plainly slept, and washed, and is enjoying both.' }],
@@ -765,11 +782,11 @@ export const chars: Record<string, CharDef> = {
       ],
       barrow: [{ if: CAME, say: `"We all went up. Marta said not this winter, and then she said yes."` }, { say: `"Where we'll all end up, if Marta lets us. She says not this winter."` }],
       elder: [
-        { if: [LIT], say: `"She slept a day and a night in her chair, after. Nobody's said so to her, and nobody's going to."` },
+        { if: AFTER, say: `"She slept a day and a night in her chair, after. Nobody's said so to her, and nobody's going to."` },
         { say: `"She comes down once a day and counts us. She doesn't say anything. She looks at each one, and goes back up." Halla puts a stick on. "Don't ask her about the child."` },
       ],
       tova: [
-        { if: [LIT], say: `"She was down here this morning telling my fire what its name is."` },
+        { if: AFTER, say: `"She was down here this morning telling my fire what its name is."` },
         { say: `"Odd's Tova. Marta's had her up at the hall since midwinter, under every fur in the village. Mine too. Nobody's seen her. Marta says she's not worse." She puts a stick on. "Nine days is a long time not to be worse."` },
       ],
       work: [
@@ -816,11 +833,11 @@ export const chars: Record<string, CharDef> = {
       eldmark: `"Before my time, mostly. My grandmother said they came through a family a winter, going south, with everything they had on their backs, for longer than she could count. Then there weren't any more of them to come."`,
       wight: `"Not in here, they don't. Ask Runa. She lives out among them."`,
       odd: [
-        { if: [LIT], say: `"Hammering. You can hear it from here, all day. Nine days of quiet, and now that." She does not sound as if she minds.` },
+        { if: AFTER, say: `"Hammering. You can hear it from here, all day. Nine days of quiet, and now that." She does not sound as if she minds.` },
         { say: `"On the hall step, nine days, and he won't come in for soup. I take it out to him. He eats it, so he's not dead, whatever he looks like."` },
       ],
       sigga: [
-        { if: [LIT], say: `"Baking. The whole square smells of it. I've lost two customers to her already this morning."` },
+        { if: AFTER, say: `"Baking. The whole square smells of it. I've lost two customers to her already this morning."` },
         { say: `"Out at her board in the cold, making bread that won't rise. I've told her to come in. She says the dough needs company."` },
       ],
       gorm: [
@@ -1181,6 +1198,12 @@ export const chars: Record<string, CharDef> = {
         { if: [{ flag: 'thieves.farm' }], say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood did, and now they're Gorm's." He flexes the hand. "There's more than one way to empty a wood."` },
         { say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood came for Gorm's grain, when there was one chimney smoking." He flexes the hand. "I'd not try them. You might."` },
       ],
+      hearth: [
+        { if: [FEAST], say: `"It took." Toke holds his hands to it and works the fingers, one at a time. "Ask me again in the morning. Then I'll believe it."` },
+        { if: AFTER, say: `"Mine took first time. I sat and looked at it like a fool till it wanted more wood."` },
+        { say: `"Cold as the rest. I've stopped trying it. It lies down and looks at me."` },
+      ],
+      ring: [{ if: [LIT], say: `"That's the Elder's ring. I've not seen it off her hand in forty years." He looks at it on yours, and does not say what he thinks of it.` }],
       name: `"It's Toke," he says, and leaves it there.`,
       tova: [
         { if: [LIT, ASH], say: `"She calls Ash Grey Biscuit. Ash lets her." He considers this. "Ash never let me call her anything."` },
@@ -1411,6 +1434,7 @@ export const chars: Record<string, CharDef> = {
       // What Runa knows about Marta and the stone, for whoever asks before the hearth is lit.
       menhir: [
         { if: [LIT], say: `"That stone has done enough for one winter. Leave it be."` },
+        { if: [{ knows: 'word:iska' }], say: `"The one by the old watchtower? That's where he taught us. He sat us down in front of it with a slate, because it was nearer than walking to the tarn. I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." Runa turns a frostcap over in her black fingers. "You've had your hand on it. I can see that much. Then go and look at that hall again."` },
         { say: `"The one by the old watchtower? That's where he taught us. He sat us down in front of it with a slate, because it was nearer than walking to the tarn. I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." Runa turns a frostcap over in her black fingers. "If you haven't put your hand on it, do, on your way back. And then go and look at that hall again."` },
       ],
       elder: [
@@ -1586,6 +1610,12 @@ export const chars: Record<string, CharDef> = {
       work: [{ if: [{ quest: 'stores', is: 2 }], say: `"You've done it. It's in the barn, and I go in and look at it."` }, { say: `"Bring back my grain. That's all the work I have, and all I can pay for."` }],
       tarn: `"It's north-east of here. Old Fenn lives on the shore. Don't cross the ice: it looks sound and isn't."`,
       tower: `"The old watchtower? It's out past the ford, a morning down the south road. Nobody goes there now, but somebody has been lately: I've seen a light. A fire will light, out there."`,
+      hearth: [
+        { if: [FEAST], say: `"Look at it go," says Gorm. "I'll sleep in my own bed tonight, and the sheep can have theirs back."` },
+        { if: AFTER, say: `"Lit, and staying lit. The ewes have stopped lying on top of each other, and so have I."` },
+        { say: `"Nine days I've slept in with the sheep, for the warm. They don't mind. I've started to."` },
+      ],
+      ring: [{ if: [LIT], say: `"Marta's ring, that is." Gorm looks at it on your hand. "Well. I'd not have wanted it."` }],
       name: `"Gorm. If you see a sack with a G on it, that's mine."`,
       rhyme: `"I sing to the ewes at lambing. They don't care for it, but they hold still to listen, and that's all I ask of a song."`,
       tova: [

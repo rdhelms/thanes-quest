@@ -58,10 +58,22 @@ describe('conversation menus can be typed', () => {
       const sim = beside(char, lit)!;
       expect(first(sim, line), line).toBe(heard);
     }
-    // Already talking to them: the row's own words are enough.
+    // Already talking to them: the row's own words are enough, except an old word, which is said.
+    if (content.words[plain.toLowerCase()]) return;
     const sim = beside(char, lit)!;
     first(sim, `talk to ${name}`);
     expect(first(sim, plain), plain).toBe(heard);
+  });
+});
+
+describe('a command is not taken for a question', () => {
+  it('saying an old word to somebody you are talking to says it', () => {
+    const sim = beside('fenn', true)!;
+    first(sim, 'talk to fenn');
+    expect(first(sim, 'say iska')).toContain('ISKA');
+    const again = beside('fenn', true)!;
+    first(again, 'talk to fenn');
+    expect(first(again, 'iska')).toContain('ISKA');
   });
 });
 

@@ -123,7 +123,8 @@ describe('simulation', () => {
     expect(type(sim, 'talk to woman')[0]).toContain('I make it every morning');
     expect(type(sim, 'talk to woman')[0]).toContain('Still out here?');
     expect(type(sim, 'ask sigga about the barrow')[0]).toContain('the mound up north');
-    expect(type(sim, 'ask sigga about snow')[0]).toContain('Nobody\'s said a word about that');
+    expect(type(sim, 'ask sigga about snow')[0]).toContain('Every winter\'s colder');
+    expect(type(sim, 'ask sigga about stag')[0]).toContain('Nobody\'s said a word about that');
   });
 
   it('cannot cross the river except by the bridge', () => {
@@ -3854,7 +3855,8 @@ describe('found by playing on past the cold hearth', () => {
     expect(type(sim, 'ask elder about ivar')[0]).toContain("there's a chair by this hearth");
     sim.state.flags['hearth.lit'] = true;
     expect(type(sim, 'ask elder about sheep')[0]).toContain('I count them');
-    expect(type(sim, 'ask elder about snow')[0]).toContain('wish you had not asked');
+    expect(type(sim, 'ask elder about snow')[0]).toContain('colder every day');
+    expect(type(sim, 'ask elder about stag')[0]).toContain('wish you had not asked');
     // Ivar says she sang once. She says otherwise.
     expect(type(sim, 'ask elder about the rhyme')[0]).toContain("I don't sing");
   });

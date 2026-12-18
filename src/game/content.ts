@@ -185,11 +185,41 @@ const enemies: Record<string, EnemyDef> = {
   },
   // The one who keeps the watchtower: a robber with a fire, who wants the road left to him and his fire to himself.
   lookout: {
-    id: 'lookout', name: 'camper', nouns: ['bandit', 'camper'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
+    id: 'lookout', name: 'camper', nouns: ['bandit', 'camper', 'man'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin man in green, with a short bow and an arrow on the string. He has not sat down since you came in sight, and he has not taken his eyes off you.',
     warn: '"Far enough," calls the man by the fire. He has an arrow on the string. "The road\'s yours, and the stone. The fire\'s mine."',
     hail: '"That\'s near enough to talk." The bow does not come down. "Everything in this camp was somebody else\'s once, and none of it was ever yours. The road\'s yours, and the stone. Go on up it."',
+    topics: {
+      hearth: [
+        { if: [{ flag: 'tower.still' }], say: '"Whatever it was you did to my fire, don\'t do it again." He looks at it, and back at you. "It got up. I\'d like to know why it lay down."' },
+        { say: '"Mine. I carried every stick of it up from the trees, and I\'ll carry the next lot. There\'s heather enough by the stone, if you want one of your own."' },
+      ],
+      iska: [
+        { if: [{ flag: 'tower.still' }], say: '"So that was you." The arrow comes up an inch. "I\'ve sat in the lee of that stone since the leaves came down, and it never did a thing to me. You put your hand on it and said one word, and my fire lay down like a dog. Keep your mouth shut near my camp."' },
+        { say: '"Never heard it. There are marks on the stone, if that\'s what you\'re after. I can\'t read them, and I don\'t want to."' },
+      ],
+      word: [
+        { if: [{ flag: 'tower.still' }], say: '"Whatever it was you said, I\'d sooner you didn\'t say it twice."' },
+        { say: '"I\'ve no words for you. Go on up the road."' },
+      ],
+      menhir: '"It was here when I came, and it\'ll be here when I\'ve gone. If you want it, it\'s yours. Leave the fire."',
+      rune: '"Somebody cut them a long time ago, and nobody\'s needed them since. They don\'t keep the snow off."',
+      path: '"South, to the herb-wife\'s. North, back where you came from. Either way, it\'s away from me."',
+      runa: '"The herb-wife? She keeps to her side of the ford and I keep to mine." He moves his shoulders. "She left a pot of salve on the stone once, in the autumn. I don\'t know what she wanted for it."',
+      village: [
+        { if: [{ flag: 'hearth.lit' }], say: '"There\'s more smoke over that way than there was. Somebody found some wood." He does not sound as if he believes it.' },
+        { say: '"Hollowmere? I can see the smoke of it from the ridge. Less of it every day. I\'ve no business there."' },
+      ],
+      pack: '"Not mine, if that\'s what you\'re asking. They were people\'s who went on up the road without them." He does not say which way they went, or whether they got there.',
+      work: '"Nobody\'s paying me to sit here, if that\'s what you\'re asking. Nobody\'s paying you to stand there, either, I\'d guess."',
+      weather: '"Colder every night since midwinter. That\'s why I don\'t share the fire."',
+      snow: '"Colder every night since midwinter. That\'s why I don\'t share the fire."',
+      wolf: '"They come as far as the firelight and no further. The same goes for you."',
+      bow: '"It\'s strung, and it\'s pointed at you. That\'s all you need to know about it."',
+      name: '"No." That is the whole of the answer.',
+      tower: '"The stair fell in before my grandfather\'s time. It keeps the wind off one side, and that\'s all it\'s good for."',
+    },
     notice: 'The man by the fire has drawn on you.',
     strikes: 'An arrow from the man by the fire.',
     dead: 'The camper, dead by his own fire, with the short bow still in one hand.',
@@ -734,6 +764,7 @@ export const content: Content = {
   ],
   deeds,
   wonder,
+  related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'] },
   fallbacks,
   intro,
 };
