@@ -121,7 +121,7 @@ const TELL = `(() => {
   const s = g.shell.sim.state, p = s.player;
   const quests = Object.fromEntries(Object.entries(s.flags).filter(([k]) => k.startsWith('quest:')).map(([k, v]) => [k.slice(6), v]));
   return JSON.stringify({ tick: s.tick, room: s.room, x: Math.round(p.x), y: Math.round(p.y), hp: Math.round(p.hp), maxHp: p.maxHp,
-    level: p.level, silver: p.gold, score: s.score, dead: !!p.dead, weapon: p.weapon || null, quests, won: !!s.won });
+    level: p.level, silver: p.gold, score: s.score, scored: s.scored, dead: !!p.dead, weapon: p.weapon || null, quests, won: !!s.won });
 })()`;
 
 const PAUSE = `(() => { const g = window.game; if (!g) return 1; const m = g.shell.modal; if (!(m && m.k === 'msg' && m.any) && !g.shell.sim.state.player.dead) window.dispatchEvent(new Event('blur')); return 1; })()`;
@@ -152,6 +152,20 @@ const runWorld = async (cap, min = 250) => {
     if (Date.now() - t0 >= min && !s.busy && !s.walking && !s.close) return '';
   }
   return '';
+};
+
+// How long a person would have been playing: the time the world ran, a few seconds to see and do
+// each thing, and the time to read the words that came up (at 240 words a minute).
+const CLOCK = path.join(OUT, 'clock.json');
+const clock = (tell, cmds, said) => {
+  const c = fs.existsSync(CLOCK) ? JSON.parse(fs.readFileSync(CLOCK, 'utf8')) : { seconds: 0, tick: 0 };
+  const tick = tell ? tell.tick : c.tick;
+  c.seconds += (tick >= c.tick ? tick - c.tick : tick) / 20;
+  c.tick = tick;
+  for (const x of cmds) c.seconds += x.startsWith(':') ? 3 : 3 + x.length / 4;
+  c.seconds += said.join(' ').split(/\s+/).filter(Boolean).length / 4;
+  fs.writeFileSync(CLOCK, JSON.stringify(c));
+  return c.seconds;
 };
 
 let shotN = 0;
@@ -235,7 +249,9 @@ const main = async (cmds) => {
   console.log('\nSCREENSHOT ' + shot);
   if (buttons) console.log('BUTTONS ON THE PAGE: ' + buttons);
   const tell = await evalJs(TELL);
-  fs.appendFileSync(TELEMETRY, JSON.stringify({ at: new Date().toISOString(), cmds, ...(JSON.parse(tell) || {}), stopped: stopped || undefined, screen: said, shot: path.basename(shot) }) + '\n');
+  const played = clock(JSON.parse(tell), cmds, said);
+  console.log(`(about ${Math.floor(played / 3600)} h ${String(Math.floor(played / 60) % 60).padStart(2, '0')} min played so far, as a person plays)`);
+  fs.appendFileSync(TELEMETRY, JSON.stringify({ at: new Date().toISOString(), cmds, ...(JSON.parse(tell) || {}), played: Math.round(played), stopped: stopped || undefined, screen: said, shot: path.basename(shot) }) + '\n');
   await keepSaves();
   await evalJs(PAUSE);
   sync();
