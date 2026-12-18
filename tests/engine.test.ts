@@ -411,7 +411,9 @@ describe('magic', () => {
     sim.teach('word:veth');
     const x = foe.x;
     expect(type(sim, 'Veth!')).toEqual([]);
-    expect(foe.x).toBeGreaterThan(x + 20);
+    // Thrown, over a moment, and seen to go.
+    for (let i = 0; i < 12; i++) sim.step();
+    expect(foe.x).toBeGreaterThan(x + 30);
     expect(sim.p.cd['word:veth']).toBeGreaterThan(200);
     expect(type(sim, 'veth')).toEqual([content.text.wordTired]);
   });
@@ -2266,7 +2268,8 @@ describe('nobody stuck in the furniture', () => {
         }
       }
     }
-    expect(seen).toBeGreaterThan(400);
+    // (Nothing lives along the foot of the first wall, so fewer than there were.)
+    expect(seen).toBeGreaterThan(300);
   }, 60000);
 
   // GAME: the Elder's hall changes round whoever lights its hearth, and can shut them into the

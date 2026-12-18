@@ -57,6 +57,8 @@ export const text: Record<string, string> = {
   paused: 'Paused. Press any key, click or tap to go on.',
   lowHint: 'You are badly hurt. Tip: DRINK DRAUGHT, if you carry one.',
   foeSeen: '%s has seen you, and is coming.',
+  // A walk the player pointed out, held up while one of the dead goes by across it.
+  letPass: 'A %s is close by, going north, and has not seen you. You stand still and let it go by.',
   foesSeen: '%s have seen you, and are coming.',
   foeStrikes: '%s strikes you.',
   foeFell: '%s goes down.',
@@ -203,10 +205,10 @@ export const text: Record<string, string> = {
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
   helpTouch:
     'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
-    'Hold Guard when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
+    'When a foe shows a gold !, the Guard button lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
-    'Menu has the map, which marks where you have been sent with a gold flag; the journal, which lists your tasks; saving; and Settings, which can make fights gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
+    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it); the journal, which lists your tasks; saving; and Settings, which can make fights gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Typing, in the box above the pad, does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 

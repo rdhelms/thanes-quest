@@ -786,9 +786,10 @@ function whatIsAbout(sim: Sim): string[] {
     const def = sim.content.enemies[a.ref];
     if (!def || a.kind !== 'enemy' || a.act === 'dead' || coming(a) || a.ai.gone) continue;
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
-    const keeps = how === 'keeps' ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.keeps : undefined;
+    const sp = (sim.room.spawns ?? []).find((x) => x.id === a.id);
+    const keeps = how === 'keeps' ? sp?.keeps : how === 'about' ? sp?.about : undefined;
     // Those keeping ground together, in words of their own, are told of together, whatever their kinds.
-    const key = keeps ? `keeps:${keeps[0]}` : `${a.ref}:${how}`;
+    const key = keeps ? `${how}:${keeps[0]}` : `${a.ref}:${how}`;
     const g = groups.get(key) ?? groups.set(key, { def, n: 0, how, keeps, kinds: new Map() }).get(key)!;
     g.n++;
     g.kinds.set(def.name, (g.kinds.get(def.name) ?? 0) + 1);

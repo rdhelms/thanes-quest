@@ -144,6 +144,9 @@
       #acts { display: grid; grid-template-columns: repeat(3, 62px); grid-auto-rows: 54px; gap: 8px; }
       #acts .hit { grid-row: span 2; background: #4a1a1c; border-color: #b02c2a; font-weight: 600; }
       #acts .hit.down { background: #b02c2a; }
+      /* While a blow is coming that a guard would turn, the Guard button says so. */
+      #acts .guard.now { background: #e0b43a; border-color: #fff0b0; color: #1a1206; font-weight: 700; }
+      #acts .guard.now::after { content: '!'; }
       /* Upright, the pad and buttons sit at the foot of the screen, where thumbs are. */
       .upright.touch #pads {
         position: fixed; left: 50%; transform: translateX(-50%); width: min(calc(100vw - 20px), 500px); box-sizing: border-box;
@@ -310,7 +313,7 @@
           <button type="button" data-key="Escape">Menu</button>
           <button type="button" data-key="Tab">Bag</button>
           <button type="button" data-key="Control" class="hit">Hit</button>
-          <button type="button" data-key="Shift">Guard</button>
+          <button type="button" data-key="Shift" class="guard">Guard</button>
           <button type="button" data-key="Enter">OK</button>
         </div>
       </div>

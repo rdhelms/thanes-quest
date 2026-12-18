@@ -194,6 +194,7 @@ const enemies: Record<string, EnemyDef> = {
     id: 'lookout', name: 'camper', nouns: ['bandit', 'camper', 'man'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin man in green, with a short bow and an arrow on the string. He has not sat down since you came in sight, and he has not taken his eyes off you.',
+    keeps: ['The man by the fire keeps to it, with an arrow on the string, and watches you.', '%s keep to their fire, and watch you.'],
     warn: '"Far enough," calls the man by the fire. He has an arrow on the string. "The road\'s yours, and the stone. The fire\'s mine."',
     hail: '"That\'s near enough to talk." The bow does not come down. "Everything in this camp was somebody else\'s once, and none of it was ever yours. The road\'s yours, and the stone. Go on up it."',
     topics: {
@@ -267,7 +268,7 @@ const enemies: Record<string, EnemyDef> = {
     notice: 'A drift gets up. It is a bear, and it has seen you.',
     strikes: 'The bear\'s paw comes round like a door in a gale.',
     about: ['A heap of snow out in the open has a slow breath going in and out of it. It is a bear, asleep, the colour of the drifts.', '%s lie asleep in the open, the colour of the drifts.'],
-    keeps: ['A snow bear lies across the mouth of a den dug into the drift, with its head up, watching you. It has not got up. It would rather not have to.', '%s lie by a den dug into the drift, watching you.'],
+    keeps: ['A snow bear keeps to its own ground, with its head low, watching you. It has not come at you. It would rather not have to.', '%s keep to their own ground, heads low, watching you.'],
     fell: 'The bear goes down like a drift falling in.',
     kills: 'The bear does not hurry, because it does not have to. Afterwards it goes back to sleep.',
     death: [{ give: 'bearskin', took: 'You take the great white pelt.' }],

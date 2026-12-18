@@ -4,6 +4,7 @@
 import { parseWild } from './frontier';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
+import { routeTo } from './walk';
 import type { Sim } from './sim';
 import type { ActorState, Dir, EnemyDef, Shot } from './types';
 
@@ -390,6 +391,15 @@ const AI = {
   archer: { reach: 0, windup: 12, rest: 50 },
 };
 
+/** Ground the dead will not set foot on, if this room has any and it holds now. */
+export function warded(sim: Sim, a: ActorState): { x: number; y: number; r: number; edge?: string } | null {
+  const w = sim.room.ward;
+  return w && sim.content.enemies[a.ref]?.undead && all(sim, w.if) ? w : null;
+}
+
+/** Is a point on a ward's ground? */
+export const onWard = (w: { x: number; y: number; r: number }, x: number, y: number): boolean => Math.hypot(x - w.x, (y - w.y) * 2) < w.r;
+
 function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: number, beast: boolean): void {
   const sc = sim.scene();
   // Something holding its ground goes no further from its post than it will answer for.
@@ -398,6 +408,17 @@ function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: numb
     const far = Math.hypot(tx - a.ai.px, (ty - a.ai.py) * 2);
     if (far > post) [tx, ty] = [a.ai.px + ((tx - a.ai.px) * post) / far, a.ai.py + ((ty - a.ai.py) * post) / far];
   }
+  // The dead come to the edge of warded ground and stop there.
+  const w = warded(sim, a);
+  if (w && onWard(w, tx, ty)) {
+    const [ux, uy] = [tx - w.x, (ty - w.y) * 2];
+    const d = Math.hypot(ux, uy) || 1;
+    [tx, ty] = [w.x + (ux / d) * (w.r + 2), w.y + (uy / d) * (w.r + 2) / 2];
+    if (!onWard(w, a.x, a.y) && Math.hypot(a.x - tx, (a.y - ty) * 2) < 6 && w.edge && !sim.state.flags[`told.ward.${sim.state.room}`]) {
+      sim.state.flags[`told.ward.${sim.state.room}`] = true;
+      sim.note(w.edge);
+    }
+  }
   const dx = tx - a.x;
   const dy = ty - a.y;
   const sx = Math.max(-speed, Math.min(speed, dx));
@@ -405,6 +426,16 @@ function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: numb
   const free = (x: number, y: number): boolean =>
     x > 6 && x < PW - 7 && y > sc.walkTop && y < PH - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
   let moved = false;
+  // Caught fast in something (pressed into it while edging round): out the way it was going.
+  a.ai.fast = free(a.x, a.y) ? 0 : (a.ai.fast ?? 0) + 1;
+  if (a.ai.fast > 20) {
+    a.x += sx;
+    a.y += sy;
+    a.act = 'walk';
+    a.t++;
+    a.frame = Math.floor(a.t / (beast ? 2 : 4)) & 3;
+    return;
+  }
   // Blocked going up or down, with next to nothing to make up across: step round it, and keep on
   // round it until the way is clear, rather than straight back into it.
   if (Math.abs(dx) < 4 && Math.abs(sy) > 0.05 && !free(a.x + sx, a.y + sy)) {
@@ -467,6 +498,17 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // have seen what by.
   const calm = (ai.calm ?? 0) > 0;
   if (calm) ai.calm--;
+  // Thrown by a word: carried on across the snow, slowing, until it stops or something stops it.
+  if ((ai.shove ?? 0) > 0) {
+    ai.shove--;
+    const sc = sim.scene();
+    const [nx, ny] = [a.x + ai.shx, a.y + ai.shy];
+    if (nx > 8 && nx < PW - 9 && ny > sc.walkTop && ny < PH - 3 && !sc.blocked(nx, ny)) [a.x, a.y] = [nx, ny];
+    else ai.shove = 0;
+    ai.shx *= 0.82;
+    ai.shy *= 0.82;
+    a.act = 'idle';
+  }
   if (ai.flash > 0) ai.flash--;
   if (ai.poise > 0) ai.poise--;
   ai.wind = 0;
@@ -507,12 +549,26 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
-    if (!(ai.averted > 0) && ((dist < notice && !calm) || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
+    // The dead before warded ground have eyes for nothing else, until somebody lays a hand on them.
+    const rapt = !!def.drift && !!warded(sim, a);
+    // The dead on their road turn for somebody coming at them, or brushing past them: not for
+    // somebody standing still, or going the other way or round them, to let them by.
+    const toward = !def.drift || dist < 28 || (!!(p.mdx || p.mdy) && p.mdx * dx + 4 * p.mdy * dy < -0.7 * Math.hypot(p.mdx, p.mdy * 2) * dist);
+    if (!(ai.averted > 0) && ((dist < notice && !calm && !rapt && toward) || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
       for (const b of sim.rs.actors)
         if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;
       // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
       if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
+    } else if (rapt) {
+      // Up to the edge of it, and there they stand, with their faces to it.
+      const w = warded(sim, a)!;
+      if (Math.hypot(a.x - w.x, (a.y - w.y) * 2) > w.r + 5) moveToward(sim, a, w.x, w.y, Math.min(0.35, speed * 0.45), beast);
+      else {
+        a.act = 'idle';
+        a.dir = Math.abs(w.x - a.x) > Math.abs(w.y - a.y) * 2 ? (w.x > a.x ? 'right' : 'left') : w.y > a.y ? 'down' : 'up';
+      }
+      return;
     } else if (def.drift && !def.alone && !(ai.post > 0)) {
       // On its way north, at the pace of somebody who has been going there a long time. Out in
       // the wild it walks on out of the picture; where there is no way on north, or in a place
@@ -521,7 +577,29 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       // strung out and spread apart, not in a rank.
       const own = (sim.rs.actors.indexOf(a) * 3) % 5;
       const top = sim.scene().walkTop + 3 + own * 6;
-      if (a.y > top + 1) moveToward(sim, a, a.x + (own - 2) * 14, top, Math.min(0.35, speed * 0.45) * (0.6 + own * 0.1), beast);
+      // Somebody standing in the way ahead is gone round, not through.
+      const aside = Math.abs(p.x - a.x) < 44 && p.y < a.y + 14 && a.y - p.y < 60 ? (a.x >= p.x ? 40 : -40) : (own - 2) * 14;
+      const pace = Math.min(0.35, speed * 0.45) * (0.6 + own * 0.1);
+      // Caught on something (a tent, a trunk), it finds its way round, and then on north.
+      if (a.y < (ai.by ?? Infinity) - 0.01) [ai.by, ai.stall] = [a.y, 0];
+      else ai.stall = (ai.stall ?? 0) + 1;
+      if (ai.stall > 60 && a.y > top + 1) [ai.wt, ai.stall, ai.wx] = [240, 0, a.x + aside];
+      if (ai.wt > 0) {
+        // Step by step along a way found round it, at its own pace.
+        ai.wt--;
+        ai.wp = (ai.wp ?? 0) + pace;
+        if (ai.wp >= 1) {
+          ai.wp -= 1;
+          const step = routeTo(sim.scene(), a.x, a.y, ai.wx, top)[0];
+          if (step) {
+            [a.x, a.y] = [step.x, step.y];
+            a.dir = step.dx > 0 ? 'right' : step.dx < 0 ? 'left' : step.dy > 0 ? 'down' : 'up';
+          } else ai.wt = 0;
+        }
+        a.act = 'walk';
+        a.t++;
+        a.frame = Math.floor(a.t / (beast ? 2 : 4)) & 3;
+      } else if (a.y > top + 1) moveToward(sim, a, a.x + aside, top, pace, beast);
       else if (parseWild(sim.state.room) && sim.room.exits?.n) ai.gone = 1;
       else {
         a.act = 'idle';
@@ -598,6 +676,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     let pack = 0;
     for (const b of sim.rs.actors) if ((b.ref === a.ref || warn) && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
     sim.note(warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
+    sim.emit({ t: 'warned' });
   }
   if (ai.post > 0 && fromPost > ai.post) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
@@ -653,7 +732,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
     return;
   }
-  if (!calm && dist <= reach && Math.abs(dy) <= 6 && !(ai.cool > 0)) {
+  const sheltered = (w: ReturnType<typeof warded>): boolean => !!w && onWard(w, p.x, p.y);
+  if (!calm && dist <= reach && Math.abs(dy) <= 6 && !(ai.cool > 0) && !sheltered(warded(sim, a))) {
     face();
     ai.atk = 1;
     ai.t0 = sim.state.tick;

@@ -171,7 +171,7 @@ function sizeCanvas(): void {
 }
 if (touch) {
   // There is no Shift key on a phone: the button says Guard.
-  content.text.parryHint = 'A gold ! means a blow is coming. Hold Guard as it shows, to turn it aside.';
+  content.text.parryHint = 'A gold ! means a blow is coming, and the Guard button lights up gold with it. Hold Guard while it is lit, to turn the blow aside.';
   content.text.shieldHint = 'Shield on your arm. Hold Guard to raise it.';
   setupTouch(shell, renderer, canvas, fit);
 }
@@ -197,6 +197,7 @@ document.addEventListener('visibilitychange', () => document.hidden && (shell.ke
 window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
 
+const guardBtn = document.querySelector<HTMLButtonElement>('#acts .guard');
 let last = performance.now();
 function frame(now: number): void {
   shell.advance(now - last);
@@ -208,6 +209,8 @@ function frame(now: number): void {
   if (buzz && touch && shell.settings.sound && 'vibrate' in navigator) navigator.vibrate(buzz);
   music.setEnabled(shell.settings.music);
   music.cue(shell.musicCue());
+  // While a blow is coming that a guard would turn, the Guard button lights up.
+  if (touch) guardBtn?.classList.toggle('now', shell.guardNow());
   const fb = renderer.draw(shell);
   // Only the columns in view are put on the canvas; held upright, without the lines under the
   // picture either (the page shows what they would say).

@@ -875,19 +875,29 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // comes near, and lets by anybody who goes round; it comes only for somebody who comes on, or
   // strikes it. The dead are another matter: they have their own road. Drawn from the cell's own
   // numbers, apart from everything else, so that a place's look does not hang on it.
+  // Nothing living makes its home along the foot of a march's wall: the strip of ground under it is
+  // the way everybody goes to the passes, too narrow to go round anybody keeping it, and whoever
+  // holds the passes does not share it.
+  if (walls.length && !hold) for (let k = spawns.length - 1; k >= 0; k--) if (!c.enemies[spawns[k].kind]?.undead && c.enemies[spawns[k].kind]?.ai !== 'prey') spawns.splice(k, 1);
   const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
   if (dwellers.length && f.keep) {
     const kr = stream(mix(X, Y, f.seed, 517));
     const fire = props.find((p) => p.t === 'campfire');
     const [cx, cy] = fire && biome === 'camp' ? [fire.x, fire.y - 10] : [dwellers[0].x, dwellers[0].y];
     const beasts = dwellers.every((sp) => c.enemies[sp.kind]?.spec.body && c.enemies[sp.kind]!.spec.body !== 'human');
-    const ways = beasts ? (dwellers.some((sp) => sp.kind === 'bear') ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
+    const den = beasts && dwellers.some((sp) => sp.kind === 'bear');
+    const all = beasts ? (den ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
+    // A warning that speaks of a bow is given only where one of them has one.
+    const bow = dwellers.some((sp) => c.enemies[sp.kind]?.ai === 'archer');
+    const ways = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
     const warn = ways[Math.floor(kr() * ways.length)];
     dwellers.forEach((sp, k) => {
       sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));
       sp.y = Math.round(Math.max(walkTop + 10, Math.min(168, cy + (k === 0 ? 0 : (k % 2 ? 4 : -4)))));
       sp.post = beasts ? 36 : 52;
       sp.warn = warn;
+      // Wolves that keep company with a bear are keeping its ground, not a kill.
+      if (den && f.text.denKeeps) sp.keeps = f.text.denKeeps;
     });
     // A kill is left lying where it was made, to be looked at, whoever is keeping it.
     if (beasts && !dwellers.some((sp) => sp.kind === 'bear') && f.text.kill) things.push({ id: 'kill', nouns: ['carcass'], x: cx - 4, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', look: f.text.kill });

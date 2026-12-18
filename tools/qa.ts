@@ -714,7 +714,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
+const MODES = ['way', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -940,3 +940,103 @@ if (mode === 'knows') {
     console.log(`\n## ${ch.id}: ${rows.length} shrugs\n${rows.join('\n')}`);
   }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Way: a new Thane walks from the High Garth to the Giant's Table through each pass in the first
+// wall, by taps alone (a tap at the far edge of each screen, as a phone player walks), and never
+// fights. How many screens on the way have something set on them, by day and by night, fair and
+// gentle? The pass itself is counted apart: holding it is what it is for, and it has other ways by.
+
+import { Shell } from '../src/engine/shell';
+import { DAY_LENGTH } from '../src/engine/sim';
+import { cellOf, edgeOf, isPass, placeAt } from '../src/engine/frontier';
+import { hostile as isHostile } from '../src/engine/combat';
+
+function way(): void {
+  const from: [number, number] = [0, 5];
+  const to = content.frontier!.grid.dolmen;
+  const ring = content.frontier!.marches!.rings[0];
+  const passes: [number, number][] = [];
+  for (let x = -ring; x <= ring; x++) for (const y of [ring]) if (isPass(content, x, y)) passes.push([x, y]);
+  const STEP: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+  // The shortest walk between two screens that goes through the wall only by the given pass.
+  const path = (a: [number, number], b: [number, number], pass: [number, number]): [number, number][] => {
+    const key = (c: [number, number]): string => c.join(',');
+    const prev = new Map<string, string>([[key(a), '']]);
+    const queue: [number, number][] = [a];
+    while (queue.length) {
+      const c = queue.shift()!;
+      if (key(c) === key(b)) break;
+      for (const [side, [dx, dy]] of Object.entries(STEP)) {
+        const n: [number, number] = [c[0] + dx, c[1] + dy];
+        if (prev.has(key(n)) || Math.abs(n[0]) > ring + 2 || n[1] < 3 || n[1] > to[1] + 1) continue;
+        const e = edgeOf(content, c[0], c[1], side as 'n');
+        if (e === 'wall' || (e === 'pass' && key(c) !== key(pass) && key(n) !== key(pass))) continue;
+        prev.set(key(n), key(c));
+        queue.push(n);
+      }
+    }
+    const out: [number, number][] = [];
+    for (let k = key(b); k; k = prev.get(k) ?? '') out.unshift(k.split(',').map(Number) as [number, number]);
+    return out;
+  };
+  for (const pass of passes) {
+    const cells = path(from, to, pass);
+    if (process.env.TRACE) console.log(cells.map((c) => c.join(",")).join(" "));
+    console.log(`\nThrough ${roomOf(content, placeAt(content, ...pass))!.name} (${pass.join(',')}): ${cells.length - 1} screens`);
+    for (const when of ['day', 'night'])
+      for (const gentle of [false, true]) {
+        const mem = new Map<string, string>();
+        const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
+        shell.startHint = '';
+        const sim = shell.sim;
+        sim.state.tick = DAY_LENGTH * 3 + (when === 'night' ? 0.62 : 0.12) * DAY_LENGTH;
+        if (gentle) sim.state.flags.gentle = true;
+        sim.state.flags[`pass.${placeAt(content, ...pass)}`] = true;
+        sim.enterRoom(placeAt(content, ...from), 160, 150);
+        shell.modals = [];
+        const struck = new Map<string, Set<string>>();
+        let low = sim.p.hp;
+        for (let i = 1; i < cells.length && !sim.p.dead; i++) {
+          const [fx, fy] = cellOf(content, sim.state.room)!;
+          const [tx, ty] = cells[i];
+          const side = tx > fx ? 'e' : tx < fx ? 'w' : ty > fy ? 's' : 'n';
+          const here = sim.state.room;
+          if (process.env.TRACE) console.log(`    ${sim.room.name} -> ${side} (${Math.round(sim.p.x)},${Math.round(sim.p.y)})`);
+          for (let t = 0; t < 3000 && sim.state.room === here && !sim.p.dead; t++) {
+            if (!shell.modal && t % 10 === 0 && !(shell as unknown as { bound: unknown }).bound) {
+              const sc = sim.scene();
+              const mid = Math.round((sc.walkTop + 198) / 2);
+              shell.point(side === 'e' ? 317 : side === 'w' ? 2 : 160, side === 's' ? 197 : side === 'n' ? sc.walkTop - 4 : mid, true);
+            }
+            shell.tick();
+            for (let g = 0; g < 20 && shell.modal; g++) shell.keyDown(shell.modal.k === 'list' ? 'Escape' : 'Enter');
+            for (const a of sim.rs.actors)
+              if (a.kind === 'enemy' && isHostile(sim, a) && (a.ai.atk > 0 || a.ai.draw > 0)) (struck.get(sim.room.name) ?? struck.set(sim.room.name, new Set()).get(sim.room.name)!).add(a.ref);
+            low = Math.min(low, sim.p.hp);
+          }
+          if (sim.state.room === here) {
+            console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: stuck in ${sim.room.name}`);
+            break;
+          }
+        }
+        // At the Table: by day, sit and wait for dark, as the scratching there says; then read the rune.
+        if (sim.state.room === 'dolmen' && !sim.p.dead) {
+          for (const line of when === 'day' ? ['wait', 'read rune'] : ['read rune']) {
+            shell.submit(line, 'offered');
+            for (let t = 0; t < 600 && !sim.p.dead; t++) {
+              shell.tick();
+              for (let g = 0; g < 20 && shell.modal; g++) shell.keyDown(shell.modal.k === 'list' ? 'Escape' : 'Enter');
+              for (const a of sim.rs.actors)
+                if (a.kind === 'enemy' && isHostile(sim, a) && (a.ai.atk > 0 || a.ai.draw > 0)) (struck.get(sim.room.name) ?? struck.set(sim.room.name, new Set()).get(sim.room.name)!).add(a.ref);
+              low = Math.min(low, sim.p.hp);
+            }
+          }
+          if (!sim.p.words.includes('word:sol')) console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: the rune was not read`);
+        }
+        const list = [...struck].map(([room, kinds]) => `${room} (${[...kinds].join(', ')})`);
+        console.log(`  ${when.padEnd(5)} ${gentle ? 'gentle' : 'fair  '}: ${struck.size} fight${struck.size === 1 ? '' : 's'}${list.length ? ': ' + list.join('; ') : ''}; lowest health ${Math.round(low)}/${sim.p.maxHp}${sim.p.dead ? ', DIED' : sim.state.room === 'dolmen' ? '' : `, did not arrive (in ${sim.room.name})`}`);
+      }
+  }
+}
+if (mode === 'way') way();

@@ -113,7 +113,7 @@ On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu bu
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
 stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the
 picture is shown larger, as a window three quarters of its width or more that follows the hero
-(and any foe near), with nothing drawn over it; the map is always shown whole. The space between
+(and any foe near), with nothing drawn over it; the map is always shown whole, and dragged to look about it. The space between
 the picture and the controls shows the game's words in large type: the open message or page (tap
 it to go on), the open menu as rows to tap (in two columns, or tighter, when there are many), and
 with nothing open, the last few things said. In a talk, a reply offers Ask something else and
@@ -128,12 +128,13 @@ first two seconds after you walk into a screen (three on gentle). A blow is felt
 white, the picture stops for a moment and shakes, harder and edged in red when you are the one hit,
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left, and one struck down is said to fall. ISKA holds everything near you,
-whatever it was doing, even one still on its way in. A beast that has been burnt, or that comes
+whatever it was doing, even one still on its way in. VETH throws whatever is near back across the
+snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
-and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
-and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
+and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
+raise your guard while it shows and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
-outlined where a tree or a wall stands in front of you. In a fight, once you are hurt, the first
+outlined where a tree or a wall stands in front of you (nobody can walk where the near face of a wall is drawn). In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
@@ -151,19 +152,25 @@ open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lo
 their own creatures, people to trade with, and things to find. Near home most of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. What is killed
 stays dead for two days and nights. What lives out in the wild keeps to its own ground (a kill, a
-den, a camp, a roof): it warns you once in words when you come near, lets you by if you go round,
-and comes only if you come on or strike it. Anything else keeps to its own business until you come near it
+den, a camp, a roof): it warns you once in words when you come near (which stops a walk that would
+take you onto its ground), lets you by if you go round, comes only if you come on or strike it, and
+never follows you off its ground. Nobody is ever come upon inside it by walking into a screen, and
+nothing living keeps ground along the foot of a march's wall. A tap or a click walks round all of
+it, and wide of anything that has not seen you yet; where one of the dead is in the way, it stops and
+lets it go by. Anything else keeps to its own business until you come near it
 or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. (Out of doors with nothing hostile about, you walk half as fast again.) Only the slow dead can be outrun. The dead walk north, spread out,
-and turn only for somebody who comes close; they follow one screen, then go back to their road.
+and turn only for somebody coming at them or brushing past them, not for somebody standing still to
+let them by; they follow one screen, then go back to their road.
 Said at them, SOL turns them back to it for a while, until one of them is struck.
 Between the first and the last wall, north of the valley, the old road is theirs: their track runs
 north, they walk it day and night, and at the last wall they stand facing the rock. Whatever else is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
 steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
 sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
-living in them by day. Some screens have tracks across the snow, to be looked at, and some of the
+living in them by day. By night the dead come up to the Table, to the edge of the light of the rune
+under it, and stand there facing it; they turn for nobody, and come no nearer. Some screens have tracks across the snow, to be looked at, and some of the
 valley's roads have something of their own (stones, fences, a fold). Walking into a place with a
 name of its own for the first time, or one you were sent to, writes its name across the picture and
 stops you, so a held thumb does not carry you through it.
@@ -392,6 +399,7 @@ TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a p
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
+npm run qa -- way        # a tap-only walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met
 npm run qa -- run        # a new Thane who never fights runs for it each way: how far do they get?
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug

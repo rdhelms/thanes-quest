@@ -146,6 +146,12 @@ export const hangtree: RoomDef = {
   ],
 };
 
+// What LOOK says of the dead who come up to the Table by night.
+const rapt: [string, string] = [
+  'One of the dead stands at the edge of the rune\'s light with its face to it, and has not turned for you.',
+  '%s stand at the edge of the rune\'s light with their faces to it, and have not turned for you.',
+];
+
 export const dolmen: RoomDef = {
   id: 'dolmen',
   mark: 'stone',
@@ -170,9 +176,15 @@ export const dolmen: RoomDef = {
     ],
   },
   spawns: [
-    { id: 'tablewarden1', kind: 'rimewalker', x: 110, y: 140, level: 2, when: 'night', respawn: 4000 },
-    { id: 'tablewarden2', kind: 'wight', x: 214, y: 144, level: 2, when: 'night', respawn: 4000 },
+    { id: 'tablewarden1', kind: 'rimewalker', x: 100, y: 160, level: 2, when: 'night', respawn: 4000, about: rapt },
+    { id: 'tablewarden2', kind: 'wight', x: 222, y: 162, level: 2, when: 'night', respawn: 4000, about: rapt },
   ],
+  // While the sun's name burns under the capstone, the dead come up the rise to the edge of its
+  // light, and no nearer.
+  ward: {
+    x: 160, y: 130, r: 64, if: [{ any: [{ night: true }, { knows: 'word:sol' }] }],
+    edge: 'The dead have come up the rise as far as the edge of the rune\'s light, and there they stop, with their faces to it, the way people stop at a door they have not been asked in at. Not one of them turns round.',
+  },
   things: [
     { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.' },
     {
