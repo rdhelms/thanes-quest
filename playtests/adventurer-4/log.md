@@ -268,3 +268,6 @@ Bought Frost (20). CAST FROST ON THE ICE: "You pour cold into cold. The ice groa
 That's a decent small story, and the line about it being small is the right one. But the puzzle was a key in a lock: he said there's a word for it and sold me the word. No thought needed. Fine as a side errand; nothing like the hall.
 READ LIGHT: "The page seems brighter than the room." I'm outdoors on a frozen lake. Tiny thing.
 The warm stone is a hook I'll probably never see paid off; I don't mind.
+Fenn's hut: books, a fire, "and by the window, on a nail, where the light gets at it, hangs a moonstone on a silver chain." He's hung the amulet where the light gets at it. That's a quiet, good ending, shown not said.
+TAKE BOOK: "You pick up the singed book." READ SINGED BOOK: "The game does not know the word 'singed'." The bag lists it as "singed tome"; READ SINGED TOME: same refusal. READ TOME worked (Flame: "how fire is spoken to. It is mostly a matter of tone").
+DOESN'T FIT (parser): the game's own word for its own item isn't a word it knows. Cost: a minute and real irritation. That's the kind of thing that makes a typist stop trusting typing.
