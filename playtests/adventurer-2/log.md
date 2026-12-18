@@ -479,3 +479,36 @@ Cost: about four minutes, and real annoyance. This is where a typist feels the w
 
 So: take the sack or leave it and carry their message. I'll carry the message to Gorm.
 
+## 00:28 — Gorm's grain (clock 1:49)
+
+Breathed on the hearth-ember: "the snow, the cold and the long way back all fold up like a letter" —
+back on the Elder's hearthstone. Good, useful, in-world.
+Gorm wasn't in the inn any more (fine — fires are lit, he's gone home), but:
+DOESN'T FIT (who knows what): "ask halla about gorm" → "That's past what I know," says Halla. "I know
+ale, and who drinks too much of it." Halla told me Gorm's whole story an hour ago. Cost: one more
+"the fallback doesn't know the world" moment.
+"ask halla about what people are saying" → unknown word "sayin". (Its own menu row.)
+"where is gorm" → told me where *I* am. "where is gorm's farm" → "two ridges east." OK.
+Halla's rumours (menu): "Brekka the trapper. Old Ivar One-Glove, if the bears haven't finished what
+they started. And Runa, who you've met." Noted.
+
+Gorm, told what the robbers said: "They never opened it." ... "I went out to them in my shirt, and
+they laughed at me." ... "What does a man who's got no field want with seed grain? ... He wants a field."
+He offers them the east field at halves and a roof — the very thing I'd wanted to offer and couldn't
+type. Better that it came from him. "And tell the one with the bow I'd just got out of bed. A man
+doesn't look his best." Ha.
+Back at the hollow: the big man "lays the sword down in the snow and gets up, slowly, the way a man
+gets up who has sat in the cold for a week." / "Halves," he says. "He'll be robbed." — great line.
+"You carry it in. He'll want to see it come back over his own doorstep. Not in our hands." The youngest
+gives me a sock of silver: "I was keeping it. Don't tell the others." Gorm: "There's three more to feed
+now, so you'll not get the cheese." And the three are drawn at the farm afterwards. Lovely.
+Small DOESN'T FIT: the empty camp then says whoever camped here "has gone, and taken nothing with them
+but themselves" — a line before, they went "with everything they own on their backs". Only noticed.
+
+Side story verdict: A Stolen Spring — did it because the robbers turned out to be people (the
+key round his neck) and I wanted to know if I could do right by both. I could, mostly. Worth it, ~15
+minutes. The walking back and forth (about six screens each way, twice) was the cost; I'd have liked
+the ember to recharge or a shorter way.
+
+Silver: 37. Score 102.
+
