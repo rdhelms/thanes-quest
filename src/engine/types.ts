@@ -98,6 +98,8 @@ export type Cond =
   | { afield: boolean }
   /** True once the game's clock has reached the tick this flag holds (or it was never set). */
   | { due: string }
+  /** True while the player is short of health (or, with false, whole). */
+  | { hurt: boolean }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -731,6 +733,8 @@ export interface Content {
   tagline: string;
   /** Raise this when a change would make older saved games unsafe to load. */
   saveVersion: number;
+  /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
+  offers?: { label: string; say: string; if?: Cond[] }[];
   /** World flags as they stand before anything has happened. */
   flags?: Record<string, Value>;
   start: { room: string; x: number; y: number; dir: Dir };

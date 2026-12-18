@@ -182,7 +182,8 @@ Fenn was a boy it stopped a week past the gate; now it can be seen from the gate
 songs say, went up that road, and none of the songs has the Thane come home. The dead cannot
 stand the sun's name, which is under the Giant's Table, in the south, the wrong way entirely.
 Asked about it, he knows two ways through the wall down there: one kept by reavers, who will have
-everything the Thane carries, and one by wolves, who will have the rest.
+everything the Thane carries, and one by wolves, who will have the rest. Asked about ISKA, he says
+it stops a thing where it stands, a wolf or a man, long enough to walk past.
 
 The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
 where Marta says "Wipe your feet," and Tova is learning to knit, badly, on Marta's own purple

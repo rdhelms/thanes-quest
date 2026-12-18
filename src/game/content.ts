@@ -742,6 +742,8 @@ export const content: Content = {
   title: "Thane's Quest",
   tagline: 'A typing adventure in the north',
   saveVersion: 2,
+  // Hurt out in the wild with nothing about, a Thane can sit down out of the wind for an hour.
+  offers: [{ label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { quiet: true }, { afield: true }] }],
   flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,

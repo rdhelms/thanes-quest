@@ -1014,7 +1014,7 @@ export const chars: Record<string, CharDef> = {
       north: `"A road, a gate, and past it a place where the wind stops. I have that from six books and one liar, and they agree, which the books never do."`,
       veth: `"Open. Away. Make room. It's cut into the stone on the west ridge, above the pinewood. It will knock a wolf off its feet, and open what is frozen shut, and make a way through what will not move aside."`,
       iska: [
-        { if: [LIT], say: `"You've seen what it does, when somebody won't stop saying it."` },
+        { if: [LIT], say: `"You've seen what it does, when somebody won't stop saying it." He turns a page. "Said once, it stops a thing where it stands: a wolf, a man, a river for a breath or two. Long enough to walk past. Not long enough to be clever."` },
         { say: `"Stillness. It stops a thing where it is: a wolf, a river for a breath or two, snow in the air. And the going has to be taken out of the thing and put somewhere." He looks at Halla's flat little fire. "Hold a hand out the next time you hear it said, and feel which way the warmth goes."` },
       ],
       sol: [

@@ -114,7 +114,7 @@ export interface Offer {
 
 /** What stands at a point in the picture, and what pointing at it does. */
 type Pointed =
-  | { k: 'talk' | 'take' | 'look'; label: string; line: string; x: number; y: number; d: number }
+  | { k: 'talk' | 'take' | 'look'; label: string; line: string; x: number; y: number; d: number; eyed?: string }
   | { k: 'fight'; label: string; foe: ActorState };
 
 export class Shell {
@@ -443,11 +443,12 @@ export class Shell {
       const def = c.enemies[who.ref];
       return { k: 'talk', label: `Talk to the ${def.name}`, line: `talk to ${def.nouns[def.nouns.length - 1]}`, x: who.x, y: who.y, d: 400 };
     }
-    // One keeping its ground that has not come at anybody yet is looked at, from where the player
-    // stands: there is time to think before closing with it, and to go up to it is to go for it.
-    if (who && this.keeping(who)) {
+    // One keeping its ground that has not yet had anybody come near it is looked at, from where
+    // the player stands: there is time to think before closing with it. Pointed at again, or
+    // once it has been come near, it is gone for.
+    if (who && this.keeping(who) && !who.ai.warned && this.eyed !== who.id) {
       const def = c.enemies[who.ref];
-      return { k: 'look', label: `Look at the ${def.name.replace(/^the /, '')}`, line: `look at ${def.nouns[0]}`, x: who.x, y: who.y, d: 400 };
+      return { k: 'look', label: `Look at the ${def.name.replace(/^the /, '')}`, line: `look at ${def.nouns[0]}`, x: who.x, y: who.y, d: 400, eyed: who.id };
     }
     // Some are named with their article ("the Greyback"), and most are not ("wolf").
     if (who) return { k: 'fight', label: `Fight the ${c.enemies[who.ref].name.replace(/^the /, '')}`, foe: who };
@@ -472,6 +473,9 @@ export class Shell {
     const at = { x: t.x, y: t.y, d: t.reach ?? 30 };
     return t.take ? { k: 'take', label: `Take the ${noun}`, line: `take ${noun}`, ...at } : { k: 'look', label: `Look at the ${noun}`, line: `look at ${noun}`, ...at };
   }
+
+  /** The one keeping its ground that a tap last looked at: a second tap on it goes for it. */
+  private eyed: string | null = null;
 
   /** Something hostile that holds a post, has words, and has not been come at: it can be talked to from where the player stands. */
   private parley(a: ActorState): boolean {
@@ -527,6 +531,7 @@ export class Shell {
       // Walking at it turns the player to face it, and the next click strikes.
       else this.walkTo(Math.round(at.foe.x), Math.round(at.foe.y));
     } else if (at.k === 'look') {
+      this.eyed = at.eyed ?? null;
       // Looking is done from where one stands, so nothing would walk the player over for it.
       // That is done here, and the look is taken on arriving, with the thing in reach to be tried.
       this.bound = this.errand = null;
@@ -1033,6 +1038,7 @@ export class Shell {
       const it = c.items[id];
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
+    for (const o of c.offers ?? []) if (all(sim, o.if)) here.push({ label: o.label, line: o.say });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));

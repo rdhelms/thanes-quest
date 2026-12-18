@@ -40,7 +40,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   above the way on, it walks off into the next one; indoors, it goes out by the door. On somebody,
   it walks over and talks to them; on a thing, it takes it, or looks at it; on something hostile,
   it strikes if it is within the blow and closes with it if not (with a bow in hand, it shoots; one keeping to its own ground
-  and not yet come near is looked at instead, or, with something to say, spoken to). A mouse shows a hand over whatever a click would do more
+  and not yet come near is looked at first and gone for at a second tap, or, with something to say, spoken to). A mouse shows a hand over whatever a click would do more
   than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
   and a tap on a row that costs or fetches silver only marks it: a second tap trades.
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
@@ -186,7 +186,7 @@ the game:
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would; the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
