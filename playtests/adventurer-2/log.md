@@ -609,3 +609,46 @@ Thane. Good bones (Ragna Toft, the burned belongings, Sigga's bakehouse was her 
 same shape as the robbers' story right after it, and its best moment happened off-screen. ~25 minutes
 incl. walking. Half worth it.
 
+## 00:37 — Fenn at the tarn (clock 2:24)
+
+"ask sigga about ragna" (Sigga bakes in Ragna's old house; the village just buried her) → "I wouldn't
+know about that," says Sigga. "I know bread..." DOESN'T FIT (who knows what). Cost: small, but I went
+to her specifically to hear it and got the template.
+
+The tarn at night: a hut, an old man kneeling on the shore looking at something glinting in the ice.
+Fenn: "So you're the Thane ... when it gets one at last, it has less history than a snowflake. I taught
+Marta Coldhand her letters. I should have taught her sums." Grumpy, a new voice. Good.
+"One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life
+has been colder than the one before it ... Do the sum." / "You do it. He watches you do it." / and then
+he says the answer anyway: "Something bigger than a child. Further off than a room. Held longer than
+anybody could who has to stop for breath." — the game invites me to do the sum and then does it
+for me. A hard editor cuts his answer and lets "He watches you do it" stand.
+But the hook is very good: "North, there's a gate across the old road ... the men on the gate have
+been dead longer than anybody remembers, and nobody has told them. Past it, the wind stops. When I was
+a boy it stopped a week past the gate. Now you can stand on the gate and see where." — that's an
+image I'll keep. And: "The last Thane went up that road, the songs say. None of the songs has the Thane
+come home." — and THAT clicked hard: the cup at the end of the table nearest the door, filled for
+generations, "who for? She didn't know"; the bench by the door, "Not there"; the swept place in the
+barrow with nobody in it. They're all for the last Thane, who never came back. I put that together
+myself. That's the best "what happened here?" payoff so far, and nobody said it. Excellent.
+"It's under the Giant's Table, it only shows itself at night, and it's in the south, which is the
+wrong way entirely. These things are always arranged like that." — a wink at the genre. I smiled, but
+it's the game nudging me in the ribs; a bit cute.
+"You're in my light." — it's night. Tiny.
+
+What the Ice Kept: Fenn's wife went through the ice forty years ago; her amulet froze into the thin
+middle; "Nothing heavier than a hare can cross there. Unless the ice were made to freeze harder; and
+there's a word for that, as this valley has cause to know." — fair, set up by my own use of ISKA. He
+hints hard, but it's a nice use of the one piece of magic I understand. "say iska": "the ice groans,
+whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse
+now." Took it ("The stone in it is warm, which makes no sense at all." — nice unexplained thing).
+Fenn: "Forty years I've looked at this from the shore, every morning ... I'd forgotten it was so
+small." Then "briskly, as if you had caught him at something" — good. Got the book of Light.
+(A "Take the amulet" button stayed on screen after I'd taken it. "read book" outdoors: "The page seems
+brighter than the room." — there's no room.)
+Fenn: "Nine days I have not, sitting in that inn." — so he was one of the many people in the inn, and
+I couldn't talk to him then. Hm.
+
+Side story verdict: What the Ice Kept — did it because it was small, sad, and right there; it used
+the rune I'd learned. Five minutes. Worth it.
+
