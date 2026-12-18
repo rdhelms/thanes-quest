@@ -142,3 +142,92 @@ TOLD: Deer by day in pinewoods and meres; a white one far out.
 TOLD: Marta: come up to the hall (the long one across the square).
 Tasks given: The Cold Hearth; Wolf Winter.
 
+## 00:14 — the hall (clock 0:27)
+
+Gorm: "A farm can lose a winter. It can't lose a spring." Good. Watchtower: "I've seen a light. A fire
+will light, out there." — a clue, noted. Sheep: "one that simply gave up" — good.
+DOESN'T FIT (tone): "talk to woman in red" (one of the many people drawn in the inn) → "The red is
+only part of the scenery. Leave it be." The game telling me a person is scenery, in that voice, is
+the one line so far that broke the spell. Cost: a wince.
+
+The hall. Frost feathers on the walls "all lean one way, the way grass leans in a stream: toward the
+hearth". I sit on the bench by the door. "Not there," says the woman. "You get up. She does not say
+why." Then the cup: "A plain horn cup at the end of the long table nearest the door, with its ale
+frozen solid in it." Marta: "It was the last Elder's to see filled, and the one's before her. I asked
+her once who for. She didn't know. She saw it filled all the same." "So do I." — This is the
+Tolkien-glimpse thing exactly. I love it. Nobody explains it. Keep.
+
+Tova: "lying on her back with her mouth a little open, as if she had been about to say something and
+had been interrupted. There is frost on her eyelashes. Nothing about her moves at all." Pays off
+Odd's "She had her mouth open for it." Shiver.
+"touch tova" → Marta's eyes come up, you take your hand back, "no warmth coming off the child at
+all, and none going in." Typing rewarded. Good.
+
+Marta: "There's nobody in Hollowmere I can spare. You, I can spare." Pays off "Who would miss you?"
+Then "Her lips move once, without a sound you can catch. A cold goes through the hall like a door
+left open, and the frost feathers on the walls grow by a hair." 
+
+THEORY: Marta is doing it. She's holding the child in frost so she can't die ("I have a child to
+keep"; "I don't mean to lose anybody this winter"; she "counts us"). The fires lie down because she's
+taking the warmth, or stopping time. The "black stuff" from Runa is either a real cure or Marta's
+excuse to get a stranger out of the way.
+
+DOESN'T FIT (typing): "Payment" is a row in Marta's menu; "ask marta about payment" → "The game does
+not know the word 'payment'." Third time a menu topic failed when typed. "listen to marta" (her lips
+are moving!) → "Wind, and under it the creak of snow settling." Generic. "ask marta about the frost"
+→ her refusal line, fair enough in character.
+
+"light fire" → "You have nothing to strike a light with. Halla has a flint. She has had it round her
+neck for nine days." Nice — a fact about Halla folded into a refusal.
+
+TOLD: Runa the herb-wife is down the south road past the old watchtower; "there and back in a day, if the wolves are busy elsewhere." Bring a bottle of the black stuff.
+
+## 00:15 — out the south road (clock 0:32)
+
+Closing a talk menu: Escape didn't close it; I had to arrow down to Farewell, and the menu wraps and
+remembers the last row, so I picked the wrong row twice. Two minutes of fiddling. Mildly annoying.
+
+Picked up the hatchet from the woodpile: "Nobody is watching. It is yours now, in the way things
+become yours." Ha. That's a voice. Bag was empty before; 0 silver. So I'm going out with a hatchet.
+
+Map: a flag south of Hollowmere. Clear enough.
+
+South of the bridge: "You are off the edge of every map but your own. MAP shows it." A cairn with a
+rag on a stick; "Under it someone has cut a small kettle, or possibly a helmet." (Kettle and Helm —
+cute.) A red stag. "The moment it does, it will be somewhere else." Good.
+"sneak toward deer" → unknown "toward". "sneak" → "There is nowhere to hide that a wolf's nose would
+not find." — I was sneaking up on a deer, not hiding from a wolf. Generic refusal.
+DOESN'T FIT (typing): "throw hatchet at stag" → "You put down the hatchet." It turned my creative
+action into a drop, silently. Cost: I had to pick it back up; trust in typing dented again.
+"attack stag" → I readied the hatchet; nothing else happened. The stag stays put.
+
+## 00:16 — the old watchtower (clock 0:36)
+
+"(something has come)" flashed as I arrived. Didn't know what it meant; nothing came.
+
+A snapped tower, a rune-stone, and a camp with a real fire burning and a thin man in green with a
+bow. "It is the first fire you have seen in this country that was not being begged to live." Strong.
+Stone: "leaning as if listening ... Frost has gathered in the cut and nowhere else. Somebody has worn
+a hollow in the turf in front of it, a long time ago, about the size of two children sitting." —
+That's the best single sentence of description so far. Iceberg. I don't know what it means and I
+want to.
+
+The camper: "That's near enough to talk." The bow does not come down. "Everything in this camp was
+somebody else's once, and none of it was ever yours. The road's yours, and the stone. Go on up it."
+Good voice. But that's ALL he says. Every "ask camper about ..." (fire, name, runa, grain, packs)
+returns that exact speech. And four of my asks typed while his box was up vanished with no answer.
+A heap of "other people's packs, slit open and emptied" — is he one of Gorm's robbers? Toke said they
+were in the hollow below the pinewood, south-west; this is the south road. Can't ask.
+
+DOESN'T FIT / missed: Gorm told me "A fire will light, out there." Here is a living fire, the thing the
+whole valley needs. The adventure-game player in me immediately tries to carry it home:
+"take a burning stick from the fire" → "The burning is only part of the scenery. Leave it be."
+"take fire" → "It is not yours, not loose, or not worth the trouble."
+"light torch from fire" → "Nothing happens, though you were quite sure about it." (I have no torch; Halla
+sells them for 3 silver, which I don't have.)
+"warm hands at fire" → "the first time since you came over the pass that you have been warm on one
+side." Lovely.
+Maybe carrying fire home is a later puzzle and won't work (the fires lie down in the valley). If so,
+the game should say *why* it won't, not give me the scenery line. Cost: two minutes, and a little
+deflation — the most obvious clever idea in the story got the parser's shrug.
+
