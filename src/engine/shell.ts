@@ -2,10 +2,11 @@
 // keys into intent messages. It owns no world state; in a networked game this is the client.
 // Still no DOM here, so tests can drive it.
 
-import { hostile } from './combat';
+import { hostile, keeping, threat } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
-import { chart, roomOf } from './frontier';
+import { cellOf, chart, placeAt, roomOf } from './frontier';
+import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
 import { all, questKey } from './rules';
 import { PH, PW } from './scene';
@@ -125,6 +126,17 @@ export class Shell {
   modals: Modal[] = [];
   /** Sounds to play, drained by the browser layer. */
   sounds: string[] = [];
+  /** Buzzes for a phone to give, in milliseconds, drained by the browser layer. */
+  buzz: number[] = [];
+  /**
+   * A blow, felt: how hard the picture shakes (pixels) and until when (in the shell's own ticks),
+   * whether it is the player who was hurt (the picture's edge goes red), and how long real time
+   * is held still on the blow, in milliseconds.
+   */
+  jolt = { power: 0, until: 0, hurt: false };
+  /** The name of a place just come to, shown large across the picture until the shell's tick `until`. */
+  banner: { text: string; until: number } | null = null;
+  private stillFor = 0;
   /**
    * Moments in play worth counting (a game begun, a room reached, a score, a death), drained by the
    * browser layer, which sends them on if the player allows it. `d` is what it was about: an id.
@@ -217,6 +229,8 @@ export class Shell {
     this.input = '';
     this.talkingTo = null;
     this.after = [];
+    this.banner = null;
+    this.stillFor = 0;
     this.sim = sim;
     this.scoredSeen = sim.state.scored.length;
     this.keptAt = sim.state.tick;
@@ -302,6 +316,12 @@ export class Shell {
 
   /** Advance by real milliseconds; runs as many fixed ticks as fit. */
   advance(ms: number): void {
+    // A blow that lands holds the world still for a heartbeat, so that it is felt.
+    if (this.stillFor > 0) {
+      const used = Math.min(this.stillFor, ms);
+      this.stillFor -= used;
+      ms -= used;
+    }
     this.acc += Math.min(250, ms);
     while (this.acc >= TICK_MS) {
       this.acc -= TICK_MS;
@@ -484,9 +504,7 @@ export class Shell {
 
   /** Something hostile holding its post, unhurt, with nobody yet come near enough to it to be gone for. */
   private keeping(a: ActorState): boolean {
-    const def = this.content.enemies[a.ref];
-    const p = this.sim.p;
-    return !!def && a.act !== 'dead' && a.ai.post > 0 && !(a.ai.atk > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
+    return keeping(this.sim, a);
   }
 
   /** What pointing at this spot in the picture would do, in a few words; null where it would only walk there. */
@@ -644,6 +662,18 @@ export class Shell {
     return keys;
   }
 
+  /**
+   * A blow, felt as well as seen: the picture shakes (hardest when it is the player who is hurt),
+   * the world holds still for a moment on it, and a phone buzzes. A blow taken is felt more than
+   * one given, and the last blow of a fight most of all.
+   */
+  private feel(k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void {
+    const [power, ticks, still, buzz] = ({ hit: [1, 3, 45, 12], kill: [2, 5, 110, 35], hurt: [3, 7, 80, 45], block: [1, 3, 40, 15], parry: [2, 4, 90, 25] } as const)[k];
+    if (power >= this.jolt.power || this.uiTick >= this.jolt.until) this.jolt = { power, until: this.uiTick + ticks, hurt: k === 'hurt' };
+    this.stillFor = Math.max(this.stillFor, still);
+    this.buzz.push(buzz);
+  }
+
   /** Turn simulation events into boxes and sounds. */
   private absorb(): void {
     let ended = false;
@@ -672,6 +702,7 @@ export class Shell {
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
       else if (e.t === 'sound') this.settings.sound && this.sounds.push(e.id);
+      else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'room') {
         this.beats.push({ e: 'room', d: e.id });
         this.talkingTo = null;
@@ -681,12 +712,20 @@ export class Shell {
           this.save('auto', true);
           // And a second, kept from the last place nothing was hunting you: a way back out of a
           // fight that was lost before it began.
-          if (!this.sim.rs.actors.some((a) => hostile(this.sim, a))) this.save('safe', true);
+          if (!this.sim.rs.actors.some((a) => threat(this.sim, a))) this.save('safe', true);
         }
         this.noteText = this.sim.room.name;
         this.noteUntil = this.uiTick + 60;
+        // A place with a name of its own is named across the picture.
+        this.banner = e.place ? { text: e.place, until: this.uiTick + 70 } : null;
+        // Come somewhere for the first time, or to somewhere sent for: the walk stops there, and
+        // a held key or thumb must be lifted and pressed again to go on.
+        if (e.halt) {
+          this.held.clear();
+          this.tapDir = [0, 0];
+        }
         // Going through a door halts the walk: the key must be pressed again to move on.
-        if (!this.sim.p.mdx && !this.sim.p.mdy) {
+        else if (!this.sim.p.mdx && !this.sim.p.mdy) {
           this.held.clear();
           this.tapDir = [0, 0];
           this.sent = [0, 0];
@@ -837,6 +876,8 @@ export class Shell {
           this.modals.shift();
           m.onCancel?.();
         }
+      } else if (m.k === 'map' && key === 'Enter' && this.mapTarget()) {
+        this.askJourney(this.mapTarget()!);
       } else if (m.k === 'map' && key.startsWith('Arrow')) {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
         const [x0, y0, x1, y1] = this.mapBounds();
@@ -908,6 +949,9 @@ export class Shell {
   press(): void {
     const m = this.modal;
     if (!m || m.k === 'feedback' || this.holding(m)) return;
+    // A place on the map that can be walked to by the way already known: asked, not closed.
+    const to = this.mapTarget();
+    if (to) return this.askJourney(to);
     this.modals.shift();
     if (m.k === 'list') m.pick(m.sel);
     this.closed = this.uiTick;
@@ -1071,7 +1115,7 @@ export class Shell {
   private pressed(): boolean {
     const sim = this.sim;
     const p = sim.p;
-    return !p.dead && sim.rs.actors.some((a) => hostile(sim, a) && (a.ai.atk > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 120));
+    return !p.dead && sim.rs.actors.some((a) => threat(sim, a) && (a.ai.atk > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 120));
   }
 
   /** Which tune suits this moment: the title, a fight, or wherever the player is standing. */
@@ -1249,6 +1293,28 @@ export class Shell {
     });
   }
 
+  /** The place under the open map's cursor, if the player can walk there by the way they know (see journey.ts). */
+  mapTarget(): string | null {
+    const m = this.modal;
+    if (m?.k !== 'map' || !(m.dx || m.dy)) return null;
+    const at = cellOf(this.content, this.sim.state.room);
+    if (!at) return null;
+    const id = placeAt(this.content, at[0] + m.dx, at[1] + m.dy);
+    return journeyBar(this.sim, id) ? null : id;
+  }
+
+  /** Asked from the map: walk to the place under its cursor? Staying goes back to the map. */
+  private askJourney(id: string): void {
+    const m = this.modals.shift();
+    const sim = this.sim;
+    const ask = sim.text('journeyAsk', roomOf(this.content, id)?.name ?? id).replace('%h', journeyTime(sim, id));
+    this.list(ask, [sim.text('journeyGo'), sim.text('journeyStay')], (i) => {
+      // Gone from here: whatever menu the map was opened from is not to be gone back to.
+      if (i === 0) (this.after = []), this.queue.push({ t: 'journey', to: id });
+      else if (m) this.modals.unshift(m);
+    });
+  }
+
   /** How far the map's cursor may go, as offsets from where the player stands: the country known so far, and a step beyond. */
   private mapBounds(): [number, number, number, number] {
     const cells = chart(this.content, this.sim.state.flags, this.sim.state.room);
@@ -1309,7 +1375,7 @@ export class Shell {
    */
   keep(): void {
     const sim = this.sim;
-    if (!sim.state.score || sim.p.dead || sim.rs.actors.some((a) => hostile(sim, a))) return;
+    if (!sim.state.score || sim.p.dead || sim.rs.actors.some((a) => threat(sim, a))) return;
     this.keptAt = sim.state.tick;
     this.keptScore = sim.state.score;
     this.save('auto', true);

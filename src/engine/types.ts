@@ -92,6 +92,8 @@ export type Cond =
   | { night: boolean }
   /** True when nothing hostile is left alive in the room (or, with false, when something is). */
   | { quiet: boolean }
+  /** True when nothing is out to hurt the player: anything hostile here is only keeping its own ground (or, with false, when something is after them). */
+  | { calm: boolean }
   /** True while the player is in one of these rooms. */
   | { at: string[] }
   /** True out beyond the valley (or, with false, inside it, indoors included). */
@@ -235,6 +237,10 @@ export interface SpawnDef {
    * it, or once it has been struck, and goes no further from it than this until then.
    */
   post?: number;
+  /** Said under the picture when the player comes near it at its post: in place of its kind's own warning. */
+  warn?: string;
+  /** What LOOK says of it while it keeps to its post, in place of its kind's own words: of one, and of several (`%s`). */
+  keeps?: [string, string];
 }
 
 export interface RoomDef {
@@ -358,6 +364,12 @@ export interface EnemyDef {
   warn?: string;
   /** Said now and then when one of its blows lands, so that whoever is hurt knows what by. */
   strikes?: string;
+  /** Said under the picture when it goes down, as a blow is felt: "The wolf goes down." if absent. */
+  fell?: string;
+  /** What LOOK says of one going about its own business, not yet having seen anybody; and of several, with %s for how many ("Two wolves"). */
+  about?: [string, string];
+  /** What LOOK says of one keeping its post, and of several (a spawn's own `keeps` comes first). */
+  keeps?: [string, string];
   /** How it looks once it is dead and still lying there. */
   dead?: string;
   spec: CharSpec;
@@ -528,6 +540,11 @@ export interface FindDef {
 
 export interface FrontierDef {
   seed: number;
+  /**
+   * The warnings given by what keeps its own ground out in the wild, one drawn for each place: by
+   * beasts over a kill, by a bear at its den, by reavers at a camp, in an empty steading, and in a ruin.
+   */
+  keep?: { kill: string[]; den: string[]; camp: string[]; roof: string[]; ruin: string[] };
   /** Where each hand-made room sits on the map: x counts east, y counts south. */
   grid: Record<string, [number, number]>;
   /** Sides of hand-made rooms that open onto generated country, as letters from n, s, e, w. */
@@ -561,7 +578,7 @@ export interface FrontierDef {
      * Each road written by hand, by its cell ("x,y"): how it opens its description, and anything
      * else on it worth looking at. A road not listed here opens with one of the valley's looks.
      */
-    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[] }>;
+    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[]; props?: PropDef[]; layers?: LayerDef[] }>;
   };
   /** What is met in each kind of country: lists to draw from, the later ones further from home. */
   life: Record<string, string[][]>;
@@ -746,6 +763,12 @@ export interface FrontierDef {
     herb: string;
     herbTake: string;
     bones: string;
+    /** A kill that something out in the wild is keeping. */
+    kill?: string;
+    /** Prints crossing the snow, by who made them: 'paws', 'hare', 'boots' (see the `prints` layer). */
+    prints?: Record<string, string[]>;
+    /** What LOOK says of whatever holds a pass across a gap, while it keeps to it: of one (`%s` its kind), and of several. */
+    hold?: [string, string];
     bonesSearch: string;
     bonesEmpty: string;
     wall: string;
@@ -988,6 +1011,8 @@ export type Intent =
   | { t: 'level'; pool: 'hp' | 'mp' | 'sp' }
   /** Go on through the door (by its place in the room's list) the player stands at. */
   | { t: 'through'; door: number }
+  /** Walk to a place already been to, by the way already known (see journey.ts). */
+  | { t: 'journey'; to: string }
   /** How hard the world hits: gentle takes two fifths off every blow the player takes. */
   | { t: 'ease'; gentle: boolean };
 
@@ -999,7 +1024,10 @@ export type SimEvent =
   /** A passing remark that does not stop play. */
   | { t: 'note'; text: string }
   | { t: 'sound'; id: string }
-  | { t: 'room'; id: string }
+  /** A blow landed or taken, to be felt as well as heard: `hit` a foe struck, `kill` one struck down, `hurt` the player struck, `block` a blow taken on the guard, `parry` one turned aside. */
+  | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
+  /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */
+  | { t: 'room'; id: string; place?: string; halt?: boolean }
   | { t: 'died'; text: string }
   | { t: 'won'; text: string; end: boolean }
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */

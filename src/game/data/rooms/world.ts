@@ -697,7 +697,14 @@ export const ridge: RoomDef = {
       { if: [{ knows: 'word:veth' }], props: [{ t: 'stone', x: 152, y: 126, h: 58, v: 'a', seed: 2, lit: 1 }] },
     ],
   },
-  spawns: [{ id: 'wolf3', kind: 'wolf', x: 260, y: 150, respawn: 2400 }],
+  // A wolf keeps a kill up here, off the path, and warns anybody who comes too near it.
+  spawns: [
+    {
+      id: 'wolf3', kind: 'wolf', x: 236, y: 116, respawn: 19200, post: 32,
+      warn: 'Up among the boulders a wolf lifts its head from a kill, and lowers it again at you, lips back. It is keeping what it has. Stay on the path, and it will let you.',
+      keeps: ['Up among the boulders, off the path, a wolf stands over a kill and watches you.', 'Up among the boulders, off the path, %s stand over a kill and watch you.'],
+    },
+  ],
   things: [
     { id: 'stone', nouns: ['menhir', 'rune'], x: 152, y: 128, reach: 36, try: ['read rune'], look: 'Twice your height, and so weathered that its edges have gone round. One rune is cut into the face. The wind seems to go around it.' },
     { id: 'rocks', nouns: ['boulder'], x: 60, y: 122, reach: 60, look: 'Scoured grey rock, swept bare on the windward side.' },

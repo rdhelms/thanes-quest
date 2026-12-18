@@ -50,6 +50,22 @@ export const coming = (a: ActorState): boolean => (a.ai.lag ?? 0) > 0;
 /** Alive, and meaning harm: game that only grazes and runs does not count. */
 export const hostile = (sim: Sim, a: ActorState): boolean => alive(a) && sim.content.enemies[a.ref]?.ai !== 'prey';
 
+/**
+ * Keeping its own ground: holding a post, unhurt, with nothing wound up or drawn, and nobody yet
+ * come inside the ground it answers for. It will let anybody by who goes round.
+ */
+export function keeping(sim: Sim, a: ActorState): boolean {
+  const def = sim.content.enemies[a.ref];
+  const p = sim.p;
+  return !!def && alive(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
+}
+
+/** Hostile, and out to hurt the player now: not merely keeping its own ground. */
+export const threat = (sim: Sim, a: ActorState): boolean => hostile(sim, a) && !keeping(sim, a);
+
+/** Somebody nearby who can feel a blow land, as well as see it and hear it. */
+const felt = (sim: Sim, k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void => sim.impact(k);
+
 /** What the trinket being worn adds, by kind. */
 export const worn = (sim: Sim, key: 'dmg' | 'armor' | 'regen' | 'mana' | 'stamina'): number => (sim.p.trinket ? sim.content.items[sim.p.trinket]?.mods?.[key] ?? 0 : 0);
 
@@ -82,7 +98,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (!def || !alive(a)) return;
   if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
   a.hp -= dmg;
-  a.ai.flash = 4;
+  a.ai.flash = 6;
   a.ai.averted = 0;
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
   // stands, keeps his.
@@ -101,6 +117,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     } else knock(sim, a, kx * 0.3, ky * 0.3);
   }
   sim.sound('hit');
+  felt(sim, a.hp > 0 ? 'hit' : 'kill');
   // What a blow teaches depends on what it was struck at, not on how hard it landed: there is
   // more to learn from something dangerous.
   gainSkill(sim, skill, 3 + Math.min(4, dmg * 0.3) + (a.ai.lv ?? 0) * 0.5);
@@ -112,6 +129,11 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     sim.rs.dead.push(a.id);
     (sim.rs.deadAt ??= {})[a.id] = sim.state.tick;
   }
+  // Said, as it is seen: a fight is not over until somebody says so. Game has words of its own,
+  // and the last of a fight that the place itself has words for is left to those.
+  const others = sim.rs.actors.some((k) => k !== a && hostile(sim, k));
+  const fell = def.fell ?? sim.text('foeFell', plural(def.name, 1).replace(/^An? /, 'The '));
+  if (fell && def.ai !== 'prey' && (others || !(sim.room.rules ?? []).concat(sim.content.rules).some((r) => r.cleared && all(sim, r.if)))) sim.note(fell);
   // Whatever it was carrying. If nothing else remarks on it, the silver at least is counted aloud.
   const [silver, said] = [sim.p.gold, sim.notes];
   // What will not fit in the pack stays where it fell.
@@ -282,7 +304,7 @@ const PARRY_WINDOW = 8;
 
 const NUMBERS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** A foe, or a pack of them, as a sentence would begin with them: "A wolf", "Three wolves", "The Greyback". */
-function plural(name: string, n: number): string {
+export function plural(name: string, n: number): string {
   const bare = name.replace(/^the /, '');
   const many = n > 1 ? `${NUMBERS[n] ?? n} ${bare.endsWith('f') ? bare.slice(0, -1) + 'ves' : bare + 's'}` : name.startsWith('the ') ? `the ${bare}` : `${/^[aeiou]/.test(bare) ? 'an' : 'a'} ${bare}`;
   return many[0].toUpperCase() + many.slice(1);
@@ -311,6 +333,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
       p.cd.riposte = 40;
       gainSkill(sim, 'block', 9);
       sim.sound('parry');
+      felt(sim, 'parry');
       sim.note('Parried!');
       return;
     }
@@ -320,7 +343,8 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
     p.sp = Math.max(0, p.sp - (bulwark ? 2 : 5));
     gainSkill(sim, 'block', 4);
     sim.sound('block');
-  } else sim.sound('hurt');
+    felt(sim, 'block');
+  } else (sim.sound('hurt'), felt(sim, 'hurt'));
   // Whoever is hurt is told what by, now and then: often enough to know, not so often as to drown the rest.
   const foe = by ? sim.content.enemies[by.ref] : from ? sim.content.enemies[from] : undefined;
   if (foe && sim.state.tick - Number(sim.state.flags['told.hurt'] ?? -999) > 60) {
@@ -344,6 +368,16 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
 
 // ---------------------------------------------------------------------------------------------
 // Enemies
+
+/** How long anything just come into sight waits before it can strike or loose, in ticks. */
+export const ARRIVE_CALM = 10;
+/** How long everything in a picture waits when the player has just walked into it, in ticks (two seconds, and more when fights are gentle). */
+export const ENTER_CALM = 40;
+
+/** Within the light of a fire that is burning (not one a word has pressed flat). */
+function byFire(sim: Sim, x: number, y: number): boolean {
+  return sim.scene().flames.some((f) => (f.flat ?? 0) < 0.5 && Math.hypot(x - f.x, (y - f.y) * 2) < 34 + f.size * 2);
+}
 
 const AI = {
   // Wind-ups are long enough for a person to see and answer: a wolf's lunge is under half a
@@ -421,9 +455,18 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const reach = def.reach ?? k.reach;
   if (coming(a)) {
     ai.lag--;
+    // A word said while it was still on its way holds it as it comes.
+    if ((ai.frozen ?? 0) > 0) ai.frozen--;
+    // In sight at last: a moment before it can do anything about it.
+    if (!(ai.lag > 0)) ai.calm = Math.max(ai.calm ?? 0, ARRIVE_CALM);
     a.act = 'idle';
     return;
   }
+  // Just come upon (the player new in the picture, or it new in the player's): a moment's grace
+  // before it notices anybody, or strikes, or looses anything. Nobody should be bitten before they
+  // have seen what by.
+  const calm = (ai.calm ?? 0) > 0;
+  if (calm) ai.calm--;
   if (ai.flash > 0) ai.flash--;
   if (ai.poise > 0) ai.poise--;
   ai.wind = 0;
@@ -464,7 +507,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
-    if (!(ai.averted > 0) && (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
+    if (!(ai.averted > 0) && ((dist < notice && !calm) || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
       for (const b of sim.rs.actors)
         if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;
@@ -539,7 +582,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
   // Things that can throw do so at anyone who stands off from them.
-  if (def.throws && def.ai !== 'archer' && dist > 64 && Math.abs(dy) <= 4 && !(ai.cool > 0) && !(ai.atk > 0)) {
+  if (def.throws && !calm && def.ai !== 'archer' && dist > 64 && Math.abs(dy) <= 4 && !(ai.cool > 0) && !(ai.atk > 0)) {
     a.dir = dx >= 0 ? 'right' : 'left';
     ai.draw = 14;
     return;
@@ -548,12 +591,13 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Holding its ground: it stays at its post, facing whoever is about, until they come near it.
   // Somebody coming close is told so first, in so many words.
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
-  if (ai.post > 0 && !ai.warned && (def.warn ? fromPost < ai.post + 90 : fromPost <= ai.post)) {
+  const warn = ai.post > 0 ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.warn ?? def.warn : undefined;
+  if (ai.post > 0 && !ai.warned && (warn ? fromPost < ai.post + 90 : fromPost <= ai.post)) {
     // One word for the pack: those keeping the same ground with it have had their say too. A
     // warning in so many words speaks for everybody keeping that ground, of whatever kind.
     let pack = 0;
-    for (const b of sim.rs.actors) if ((b.ref === a.ref || def.warn) && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
-    sim.note(def.warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
+    for (const b of sim.rs.actors) if ((b.ref === a.ref || warn) && b.act !== 'dead' && b.ai.post > 0 && Math.hypot(b.ai.px - ai.px, b.ai.py - ai.py) < 80) (b.ai.warned = 1), pack++;
+    sim.note(warn ?? (pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1))));
   }
   if (ai.post > 0 && fromPost > ai.post) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
@@ -566,7 +610,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
 
   if (def.ai === 'archer') {
     const stand = p.x + (a.x >= p.x ? 1 : -1) * 96;
-    if (Math.abs(dy) <= 3 && dist > 44 && !(ai.cool > 0)) {
+    if (!calm && Math.abs(dy) <= 3 && dist > 44 && !(ai.cool > 0)) {
       a.dir = dx >= 0 ? 'right' : 'left';
       ai.draw = k.windup;
     } else if (ai.cool > k.rest - 6) a.act = 'swing';
@@ -581,6 +625,16 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
 
+  // A beast will not come into the firelight after anybody, whatever it wants: it keeps off, at
+  // the edge of the light, and waits. Struck by a bolt of fire, it bolts.
+  if (beast && ((ai.scared ?? 0) > 0 || byFire(sim, p.x, p.y))) {
+    if ((ai.scared ?? 0) > 0) ai.scared--;
+    else if (!(ai.toldFire > 0)) (ai.toldFire = 1), sim.note(sim.text('fireKept', def.name.replace(/^the /, '')));
+    ai.atk = 0;
+    const away = Math.sign(-dx || 1);
+    moveToward(sim, a, a.x + away * 40, a.y + (ai.slide || 1) * 4, (ai.scared ?? 0) > 0 && def.run ? def.run : speed, beast);
+    return;
+  }
   // Mid-attack: wind up (plainly, so it can be answered), strike, recover. Somebody who has
   // turned their back and run is followed through the wind-up: stepping back from a blow, facing
   // it, still takes a body out of reach; running from it does not.
@@ -599,7 +653,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
     return;
   }
-  if (dist <= reach && Math.abs(dy) <= 6 && !(ai.cool > 0)) {
+  if (!calm && dist <= reach && Math.abs(dy) <= 6 && !(ai.cool > 0)) {
     face();
     ai.atk = 1;
     ai.t0 = sim.state.tick;
@@ -661,7 +715,19 @@ function updateShots(sim: Sim): void {
       // With the right learning a bolt bursts, catching everything near where it lands.
       const caught = spell && hasPerk(sim, 'wildfire') ? rs.actors.filter((a) => alive(a) && !coming(a) && Math.hypot(a.x - hit.x, (a.y - hit.y) * 2) < 30) : [hit];
       for (const a of caught) {
-        if (s.kind === 'frost') a.ai.slow = 100;
+        const def = sim.content.enemies[a.ref];
+        const what = (def?.name ?? 'foe').replace(/^the /, '');
+        // What a spell did is said, the first time each foe feels it: a bolt that does nothing visible might as well not have been cast.
+        if (s.kind === 'frost') {
+          if (!(a.ai.slow > 0) && a === hit) sim.note(sim.text('frosted', what));
+          a.ai.slow = 100;
+        }
+        // Fire, a beast will not stand: it bolts, and comes back when it has thought better of it.
+        if (s.kind === 'flame' && def?.spec.body && def.spec.body !== 'human' && def.ai !== 'prey' && a.hp - s.dmg > 0) {
+          if (!(a.ai.scared > 0) && a === hit) sim.note(sim.text('scorched', what));
+          a.ai.scared = 50;
+          a.ai.atk = 0;
+        }
         const push = !spell && hasPerk(sim, 'heavyshot') ? 14 : 4;
         hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6), spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
       }

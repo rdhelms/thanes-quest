@@ -173,7 +173,7 @@ export class Renderer {
    * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
    * be followed behind a tree or a wall.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -196,7 +196,7 @@ export class Renderer {
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
         const tone = ((c - 1) & 3) - (ramp === R.glow ? 0 : dark);
-        this.fb[(y + PIC_Y) * SW + x] = spriteColour(ramp, tone < 0 ? 0 : tone);
+        this.fb[(y + PIC_Y) * SW + x] = solid >= 0 ? solid : spriteColour(ramp, tone < 0 ? 0 : tone);
       }
     }
   }
@@ -598,7 +598,7 @@ export class Renderer {
     const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
     const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;
     drawText(fb, SW, o.x, top + H + 4, said.slice(0, 36), UI.black);
-    const how = shell.roomy ? `Tap a place to name it. ${this.leave(shell)}` : `Arrows look about. ${this.leave(shell)}`;
+    const how = shell.mapTarget() ? (shell.roomy ? `Tap again to walk there. ${this.leave(shell)}` : `Enter walks there. ${this.leave(shell)}`) : shell.roomy ? `Tap a place to name it. ${this.leave(shell)}` : `Arrows look about. ${this.leave(shell)}`;
     this.hint(o.x + 36 * 8, top + H + 13, how);
   }
 
@@ -675,9 +675,11 @@ export class Renderer {
     const sc = sim.scene();
     const dark = sim.isDark();
 
+    // The picture jolts for a moment when a blow lands: hardest when it is the hero who is struck.
+    const jolt = shell.uiTick < shell.jolt.until ? shell.jolt.power : 0;
+    const [jx, jy] = jolt ? [(shell.uiTick & 1 ? 1 : -1) * jolt, shell.uiTick & 2 ? Math.min(1, jolt - 1) : 0] : [0, 0];
     if (dark) fb.fill(UI.black, PIC_Y * SW, (PIC_Y + PH) * SW);
-    // The picture jolts for a moment when the hero is struck.
-    else fb.set(this.pic(sim.sceneKey(), sc), PIC_Y * SW + (p.hurtT > 6 ? (p.hurtT & 1 ? 2 : -2) : 0));
+    else fb.set(this.pic(sim.sceneKey(), sc).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
 
     const outdoors = sim.room.scene.kind === 'outdoor';
     this.night = outdoors ? 1 - sim.daylight() : 0;
@@ -690,7 +692,7 @@ export class Renderer {
       const l = sc.light[Math.max(0, Math.min(PH - 1, Math.round(y))) * PW + Math.max(0, Math.min(PW - 1, Math.round(x)))];
       return l < 0.3 ? 2 : l < 0.7 ? 1 : 0;
     };
-    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean, ghost = -1): void => {
+    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean, ghost = -1, white = false): void => {
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
         y: key === 'hero' ? a.y + 0.5 : a.y,
@@ -698,7 +700,8 @@ export class Renderer {
           if (!dark) this.groundShadow(sc, a.x, a.y, Math.round((beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost);
+          // The very moment a blow lands, the one struck shows white all over.
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost, white && !dark ? UI.white : -1);
         },
       });
     };
@@ -707,7 +710,7 @@ export class Renderer {
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
       // Whatever is out to hurt the player can be followed behind things, in red.
-      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1);
+      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1, a.ai.flash >= 4);
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.
@@ -733,7 +736,7 @@ export class Renderer {
       if (!dark && a.kind === 'enemy' && a.ai.flash > 0) {
         const hx = Math.round(a.x);
         const hy = Math.round(a.y) - Math.round((beast(spec) ? 9 : 18) * (spec.size ?? 1)) + PIC_Y;
-        const r = 5 - a.ai.flash;
+        const r = 7 - a.ai.flash;
         items.push({
           y: 997,
           draw: () => {
@@ -776,6 +779,23 @@ export class Renderer {
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+    // Come to a place with a name of its own: the name, large, across the top of the picture.
+    const ban = shell.banner;
+    if (ban && shell.uiTick < ban.until && !shell.modal) {
+      const scale = ban.text.length * 16 <= PW - 16 ? 2 : 1;
+      const bx = (PW - ban.text.length * 8 * scale) >> 1;
+      const by = PIC_Y + 8;
+      for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
+      drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
+    }
+    // Struck, the edges of the picture go red for a moment: on a small screen, a blow taken must not be missed.
+    if (jolt && shell.jolt.hurt) {
+      const w = jolt > 2 ? 3 : 2;
+      this.fill(0, PIC_Y, PW, w, UI.health);
+      this.fill(0, PIC_Y + PH - w, PW, w, UI.health);
+      this.fill(0, PIC_Y, w, PH, UI.health);
+      this.fill(PW - w, PIC_Y, w, PH, UI.health);
+    }
 
     // Snow on the air, out of doors: near flakes fall faster and brighter than far ones. Far from
     // the valley it comes thicker, and sideways.

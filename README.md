@@ -119,8 +119,13 @@ computer. Added to a phone's home
 screen, the game opens full screen.
 
 Every fight starts with words: what has seen you is said under the picture, and so, now and then,
-is what is hurting you. A foe that has been hit shows a burst where the blow landed and a bar of
-what fight it has left. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
+is what is hurting you. LOOK names whatever is about and what it is doing. Nothing strikes in the
+first two seconds after you walk into a screen (three on gentle). A blow is felt: the foe flashes
+white, the picture stops for a moment and shakes, harder and edged in red when you are the one hit,
+and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
+what fight it has left, and one struck down is said to fall. ISKA holds everything near you,
+whatever it was doing, even one still on its way in. A beast that has been burnt, or that comes
+near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
 and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
@@ -140,7 +145,9 @@ screens of each other share a name. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
 their own creatures, people to trade with, and things to find. Near home most of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. What is killed
-stays dead for two days and nights. A creature keeps to its own business until you come near it
+stays dead for two days and nights. What lives out in the wild keeps to its own ground (a kill, a
+den, a camp, a roof): it warns you once in words when you come near, lets you by if you go round,
+and comes only if you come on or strike it. Anything else keeps to its own business until you come near it
 or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. (Out of doors with nothing hostile about, you walk half as fast again.) Only the slow dead can be outrun. The dead walk north, spread out,
@@ -151,7 +158,10 @@ north, they walk it day and night, and at the last wall they stand facing the ro
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
 steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
 sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
-living in them by day.
+living in them by day. Some screens have tracks across the snow, to be looked at, and some of the
+valley's roads have something of their own (stones, fences, a fold). Walking into a place with a
+name of its own for the first time, or one you were sent to, writes its name across the picture and
+stops you, so a held thumb does not carry you through it.
 
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
@@ -165,7 +175,10 @@ no passes, only a gate. `map` shows everywhere you have been, as one sheet of co
 names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
 with a gold pennant, and the walls of the marches with the gaps where passes go through; the
 arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
-of view, and a click or tap on it looks there; a red one points back to where you stand. There is a day and a night, it snows, and there is music (Esc opens the menu to
+of view, and a click or tap on it looks there; a red one points back to where you stand. A place
+with a name of its own that you have stood in can be walked to from the map (tap it twice, or Enter,
+or `go to <place>`): the hours pass and you are there. Not with anything hostile about, not from the
+road beyond the gate, and not through a wall by a pass you have not opened. There is a day and a night, it snows, and there is music (Esc opens the menu to
 switch music or sound effects off).
 
 The first story, The Cold Hearth, ends with a fire lit and a ring given. That does not finish

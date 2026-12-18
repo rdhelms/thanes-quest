@@ -464,23 +464,46 @@ export const frontier: FrontierDef = {
     roads: {
       '0,1': {
         look: 'The last of the road up from the ford, where the valley opens and the roofs come into sight. Wolf tracks cross the path now and then. They do not follow it.',
+        layers: [{ t: 'prints', v: 'paws', seed: 31, pts: [[-4, 112], [120, 138], [326, 166]] }, { t: 'prints', v: 'paws', seed: 32, pts: [[326, 104], [210, 132], [-4, 150]] }],
         things: [{ nouns: ['tracks'], look: 'Big, splayed prints, coming down off the fell on one side and going back up on the other. Where they cross the path they cross it straight, without stopping, the way you would cross a yard that is not yours.' }],
       },
-      '0,-1': { look: 'The path climbs gently from the village toward the barrow. It is kept wide, wider than a path needs to be.' },
-      '-1,0': { look: 'Open grazing west of the village, under the snow. The boulders beside the path are rubbed smooth at the height of a sheep.' },
-      '1,0': { look: "Flat ground east of the village: Gorm's lower field, under the snow. The path between the farm and the square has been walked so often that it has sunk below the drifts on either side." },
-      '-1,-2': { look: 'A sheltered hollow under the ridge, out of the wind. The snow lies soft and deep here, and the path goes through it in a trench.' },
+      '0,-1': {
+        look: 'The path climbs gently from the village toward the barrow. It is kept wide, wider than a path needs to be, and two old stones stand one each side of it, the way people stand either side of a door.',
+        things: [{ nouns: ['menhir'], look: 'Two grey stones, shoulder high, leaning a little toward each other across the path. Nothing is cut on either. Everybody who carries anybody up to the barrow goes between them.' }],
+        props: [{ t: 'stone', x: 124, y: 114, h: 26, v: 'b', seed: 41 }, { t: 'stone', x: 196, y: 114, h: 24, v: 'c', seed: 42 }],
+      },
+      '-1,0': {
+        look: 'Open grazing west of the village, under the snow. The boulders beside the path are rubbed smooth at the height of a sheep, and a hurdle fence runs along below it, to keep the flock off the road in some summer when there was a flock.',
+        props: [{ t: 'fence', x: 20, y: 168, x1: 130, y1: 170 }, { t: 'fence', x: 196, y: 170, x1: 300, y1: 168 }],
+      },
+      '1,0': {
+        look: "Flat ground east of the village: Gorm's lower field, under the snow, with last summer's hay standing in it under a cap of ice. The path between the farm and the square has been walked so often that it has sunk below the drifts on either side.",
+        things: [{ nouns: ['haystack'], look: 'A haystack, built round a pole and thatched against the weather, with a cap of ice on top. Somebody has been pulling hay from the bottom of it a forkful at a time, from the far side, where the village cannot see.' }],
+        props: [{ t: 'haystack', x: 238, y: 118, seed: 43 }, { t: 'fence', x: 40, y: 116, x1: 120, y1: 114 }],
+      },
+      '-1,-2': {
+        look: 'A sheltered hollow under the ridge, out of the wind, with the tumbled walls of an old sheepfold in it. The snow lies soft and deep here, and the path goes through it in a trench.',
+        things: [{ nouns: ['inscription'], look: 'A fold for sheep, of dry stone, round, with a gap for a gate. The wall has come down on the windward side. On the lee side somebody has scratched a tally into a flat stone, in fives, and given up at forty-one.' }],
+        props: [{ t: 'wall', x: 70, y: 118, w: 52, h: 14, seed: 44 }],
+      },
       '1,-2': { look: 'The path from the barrow to the tarn goes round a frozen pond. There are old slide-marks on the ice, under this year\'s snow.' },
       '-2,-1': { look: 'The west side of the valley, where the pines come down off the ridge to meet the path. The snow under them is speckled with fallen needles.' },
       '2,-1': { look: "The way down from the tarn to Gorm's farm, steep in places. Somebody has cut steps in the worst of it with a spade, and the snow has filled them in again." },
-      '-2,1': { look: "The path south from the pinewood. Something heavy has been dragged along it, and the snow has not quite covered the marks." },
+      '-2,1': {
+        look: "The path south from the pinewood. Something heavy has been dragged along it on runners, and the snow has not quite covered the marks.",
+        things: [{ nouns: ['tracks'], look: "Two long grooves, a sledge's width apart, along the path and off it into the trees. Whoever dragged it went slowly, and rested often: there are places where the grooves stop, and the snow beside them is trodden flat by somebody standing still." }],
+        layers: [{ t: 'prints', v: 'runners', seed: 45, pts: [[150, 204], [158, 160], [140, 130], [60, 112], [-4, 108]] }],
+      },
       '2,1': { look: "A pond below Gorm's farm. The path comes down to it from the farm, and stops." },
       '-1,2': { look: 'A rise of rough ground west of the ford, cut into square steps where somebody digs peat.' },
       '1,2': { look: 'The path from the ford gives out here among the pines.' },
       '-1,-1': { look: 'A frozen pond in the middle of the valley, its edges trodden into ruts by cattle in some softer season.' },
       '1,-1': { look: 'Close pines between the barrow and the tarn. The paths are cut back through them every summer, and every summer the trees come in again.' },
       '-1,1': { look: 'The pines grow thick here, and the paths go between them as best they can.' },
-      '1,1': { look: 'Open ground east of the ford, with a boulder in it. Footholds are worn into one side of it, at the height of a child.' },
+      '1,1': {
+        look: 'Open ground east of the ford, with a boulder in it, bigger than a hut. Footholds are worn into one side of it, at the height of a child.',
+        props: [{ t: 'boulder', x: 236, y: 120, r: 22, seed: 46 }],
+      },
     },
   },
   music: 'wild',
@@ -515,6 +538,29 @@ export const frontier: FrontierDef = {
   northWall: 10,
   haunts: [{ kind: 'greyback', near: 'brekka', biome: 'crags', if: [{ quest: 'greyback', is: 1 }] }],
   herb: 'herb',
+  // What lives out here keeps to its own ground, and says so before it comes to blows: go round,
+  // and it lets you by.
+  keep: {
+    kill: [
+      'A wolf looks up from a kill and lowers its head at you, with its lips back off its teeth. It is not hunting: it is keeping what it has. Go round, and it will let you go.',
+      'Wolves at a kill, out on the snow. Every head has come up and every eye is on you, and nothing has moved yet. Keep your distance, and they will keep theirs.',
+      'A wolf stands up off a kill and growls, a long way down in its chest. It means: this is mine. It does not mean: come here.',
+    ],
+    den: [
+      'A drift ahead has a breath going in and out of it, and then an eye open in it: a snow bear, lying across the mouth of its den. It watches you, and does not get up. It would rather not have to. Go round it.',
+      'Something white and the size of a cart lifts its head out of the snow and looks at you. A bear, at the mouth of its den. It puts its head down again, but it keeps its eyes open, and on you. Give it room.',
+    ],
+    camp: [
+      'A reaver by the tents gets up with his hand on his sword. "Go round," he calls. "Or come on, and we\'ll see what you\'ve got."',
+      '"That\'s our fire," calls somebody from the tents, "and that\'s near enough to it." Nobody comes out. Nobody needs to: there is an arrow pointing at you from the dark of the doorway. Go round.',
+    ],
+    roof: [
+      '"This roof\'s ours," calls somebody from the hut, "and we\'re not sharing it." Keep away from the door, and they will keep away from you.',
+    ],
+    ruin: [
+      '"Far enough," calls somebody from behind the broken wall. "There\'s nothing here for you but what we\'d put in you." Go round, and they will let you.',
+    ],
+  },
   game: { pines: 'deer', open: 'deer', mere: 'deer' },
   rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
@@ -813,6 +859,27 @@ export const frontier: FrontierDef = {
     bones: 'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
     bonesSearch: 'You ease the pack free, with an apology. Inside: %s silver, a flint, and a letter the damp has made unreadable. You leave the flint and the letter.',
     bonesEmpty: 'You have taken what there was. Let them rest.',
+    hold: [
+      '%s stands in the throat of the gap, and does not come out of it to meet you. It does not need to.',
+      '%s stand across the throat of the gap, and do not come out of it to meet you. They do not need to.',
+    ],
+    prints: {
+      paws: [
+        'Wolf prints, big and splayed, crossing the snow at a trot without stopping. Whatever it was after was not here.',
+        'Prints of a pack going single file, each in the last one\'s steps, so that you could take them for one wolf if you did not know better.',
+        'A wolf went this way, and stopped once, here, and sat, and went on. The snow remembers all three.',
+      ],
+      hare: [
+        'A hare\'s prints, in fours, a long bound apart: something going somewhere in a hurry, and in no doubt about where.',
+        'Hare tracks, looping back on themselves twice, the way a hare does when it thinks it is being followed. Perhaps it was.',
+      ],
+      boots: [
+        'Boot prints, one pair, going the same way you are. A day old, or two. Whoever made them was not carrying much, and did not stop.',
+        'Somebody walked across here in boots too big for them, stuffed with straw by the shape of the heel. They kept looking back: every few steps, the prints turn.',
+        'Prints of boots, two pairs, one big and one small, the small ones having to take two steps for every one of the others. Then, halfway across, only the big ones, sinking deeper.',
+      ],
+    },
+    kill: 'What is left of a red deer, opened up and frozen stiff, with the snow round it trodden pink. Whatever killed it has been at it a day or two, and means to be at it a day or two more.',
     wall: 'A length of wall, mortared once, now held up mostly by habit. The courses are dressed and close. Whoever laid them did not mean it to be a ruin.',
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',
     stairBelow: 'The stair is behind you, under the arch. That is the only way out, and it goes up.',

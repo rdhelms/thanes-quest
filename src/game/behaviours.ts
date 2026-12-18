@@ -1,7 +1,7 @@
 // Named behaviours: the few things rooms and items need that the rule language cannot express.
 // Data refers to them by name with { run: 'name' }.
 
-import { gainSkill, hostile, mend } from '../engine/combat';
+import { gainSkill, hostile, mend, threat } from '../engine/combat';
 import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
@@ -162,12 +162,8 @@ export const behaviours: Record<string, Behaviour> = {
     const phase = ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
     const until = arg === 'dusk' ? 0.66 : arg === 'dawn' ? 0.01 : null;
     const ticks = until !== null ? Math.round((((until - phase + 1) % 1) || 1) * DAY_LENGTH) : Number(arg ?? 0);
-    sim.state.tick += ticks;
-    const p = sim.p;
-    for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
     // Wounds mend and breath comes back, as they would have standing still that long.
-    mend(sim, ticks);
-    p.sp = p.maxSp;
+    sim.passTime(ticks);
   },
 
   /** A shrine in the wild: once a day it mends whoever asks, and stands over them for a while. */
@@ -249,7 +245,7 @@ export const behaviours: Record<string, Behaviour> = {
   /** The hearth-ember: breathed on, it brings its carrier home. Once in a while, and not from a fight. */
   emberHome: (sim) => {
     const f = sim.state.flags;
-    if (sim.rs.actors.some((a) => hostile(sim, a))) {
+    if (sim.rs.actors.some((a) => threat(sim, a))) {
       sim.say('You fumble the horn box open. The coal dims, as if to say: not while something is trying to kill you.');
       return;
     }

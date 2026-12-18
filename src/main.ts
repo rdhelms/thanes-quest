@@ -159,6 +159,10 @@ function frame(now: number): void {
   shell.advance(now - last);
   last = now;
   for (const id of shell.sounds.splice(0)) playSound(id);
+  // A blow is felt in the hand, on a phone that allows it (and only while sound effects are on: the
+  // same switch turns both off). Several in one frame are felt as the hardest of them.
+  const buzz = Math.max(0, ...shell.buzz.splice(0));
+  if (buzz && touch && shell.settings.sound && 'vibrate' in navigator) navigator.vibrate(buzz);
   music.setEnabled(shell.settings.music);
   music.cue(shell.musicCue());
   const fb = renderer.draw(shell);
