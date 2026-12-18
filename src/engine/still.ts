@@ -5,7 +5,7 @@
 import { LAYERS } from './layers';
 import { R } from './palette';
 import { PROPS } from './props';
-import { PH, PW, Scene } from './scene';
+import { PH, PW, Scene, line } from './scene';
 import { clamp, hash2, vnoise } from './noise';
 import type { PropDef } from './types';
 
@@ -270,7 +270,64 @@ function hands(sc: Scene, p: P): void {
   sc.put(p.x - 4, p.y, R.gold, 0.95, p.y + 2);
 }
 
+/**
+ * A place seen a long way off, on the horizon at (x, y): smaller and paler the more screens off it
+ * is (`r`). v: 'oak' a great dead tree; 'gate' two square towers in a long wall; 'dolmen' a stone
+ * table on its legs; 'smoke' one thread of smoke going straight up, 'smokes' eleven.
+ */
+function far(sc: Scene, p: P): void {
+  const d = Math.max(1, p.r ?? 2);
+  const { x, y } = p;
+  // Blue-grey with the air between, the paler the further.
+  const tone = clamp(0.5 + 0.08 * d, 0, 0.95);
+  const put = (px: number, py: number, shade = tone): void => (shade >= 0.85 ? sc.put(px, py, R.snow, shade, 1) : sc.put(px, py, R.stone, shade, 1));
+  if (p.v === 'oak') {
+    // A trunk and a crown of bare limbs, each forking twice.
+    const h = Math.round(36 / d + 6);
+    const t = Math.max(1, Math.round(4 / d));
+    for (let py = y - Math.round(h * 0.5); py < y; py++) for (let dx = 0; dx < t; dx++) put(x + dx, py);
+    const limb = (x0: number, y0: number, ang: number, len: number, k: number): void => {
+      const [x1, y1] = [x0 + Math.cos(ang) * len, y0 - Math.sin(ang) * len];
+      line(sc, x0, y0, x1, y1, R.stone, tone, 1, Math.max(1, (k + 1) * 0.6 * (2 / d)));
+      if (k > 0) for (const turn of [-0.45, 0.4]) limb(x1, y1, ang + turn + (hash2(x0, y0, k) - 0.5) * 0.3, len * 0.66, k - 1);
+    };
+    for (const a of [Math.PI * 0.32, Math.PI * 0.55, Math.PI * 0.76]) limb(x + t / 2, y - h * 0.5, a, h * 0.32, 2);
+  } else if (p.v === 'gate') {
+    // The wall, running across as far as can be seen, and the two towers standing up out of it.
+    const wall = Math.round(8 / d + 2);
+    for (let px = 0; px < PW; px++) {
+      const top = y - wall - Math.round(2 * vnoise(px * 0.08, 1, 5) / d);
+      for (let py = top; py < y; py++) put(px, py, py === top ? 0.9 : tone + 0.06);
+    }
+    const th = Math.round(28 / d + 5);
+    const tw = Math.max(2, Math.round(9 / d));
+    for (const side of [-1, 1]) {
+      const cx = x + side * Math.round(12 / d + 2);
+      for (let py = y - wall - th; py < y - wall + 1; py++) for (let dx = 0; dx < tw; dx++) put(cx - (tw >> 1) + dx, py, tone - (dx === 0 ? 0.04 : 0));
+      // Snow on the tops, and a crenel or two.
+      for (let dx = 0; dx < tw; dx++) put(cx - (tw >> 1) + dx, y - wall - th - 1, dx % 2 ? 0.9 : tone);
+    }
+  } else if (p.v === 'dolmen') {
+    const h = Math.round(14 / d + 3);
+    const w = Math.round(20 / d + 4);
+    for (const side of [-1, 1]) for (let py = y - h; py < y; py++) for (let dx = 0; dx < Math.max(1, Math.round(3 / d)); dx++) put(x + side * Math.round(w * 0.3) + dx, py);
+    for (let py = y - h - Math.max(1, Math.round(4 / d)); py < y - h; py++) for (let dx = -w / 2; dx < w / 2; dx++) put(Math.round(x + dx), py, py === y - h - 1 ? tone : 0.9);
+  } else if (p.v === 'smoke' || p.v === 'smokes') {
+    // Thin threads, straight up, in still air.
+    const n = p.v === 'smokes' ? 11 : 1;
+    const h = Math.round(30 / d + 12);
+    for (let k = 0; k < n; k++) {
+      const x0 = x + Math.round((k - (n - 1) / 2) * (6 / d + 1));
+      for (let py = y - 2; py > y - h - (k % 3) * 3; py--) {
+        if ((py + k) % 2 && py < y - h * 0.6) continue;
+        sc.put(Math.round(x0 + Math.sin((py + k * 7) * 0.15) * 1.2), py, R.grey, 0.55 + 0.4 * ((y - py) / h), 1);
+      }
+    }
+  }
+}
+
 Object.assign(PROPS, {
+  far: { draw: far },
   // Footprints in the snow from (x, y) to (x1, y1), as the prints layer makes them; v is whose.
   // `lit` is how deep they are: 2 is sharp-edged and fresh.
   prints: {

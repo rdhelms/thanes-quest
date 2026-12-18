@@ -547,6 +547,13 @@ export interface FrontierDef {
   keep?: { kill: string[]; den: string[]; camp: string[]; roof: string[]; ruin: string[] };
   /** Where each hand-made room sits on the map: x counts east, y counts south. */
   grid: Record<string, [number, number]>;
+  /**
+   * Places seen from afar. From generated country south of one of these rooms, within `reach`
+   * screens and not too far off to one side, it is drawn on the horizon (as a 'far' prop of
+   * variant `v`), smaller the further off it is, so that a player can see where they are heading.
+   * `if` draws it only while those hold; `look` is added to what LOOK says there.
+   */
+  afar?: { at: string; v: string; reach: number; if?: Cond[]; look?: string }[];
   /** Sides of hand-made rooms that open onto generated country, as letters from n, s, e, w. */
   gates: Record<string, string>;
   music: string;

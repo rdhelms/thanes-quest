@@ -440,6 +440,15 @@ export const frontier: FrontierDef = {
     // The gate in the north wall, and the road beyond it. Nothing else lies north of the wall.
     northgate: [0, -10], oldroad: [0, -11], windend: [0, -12], hanging: [0, -13], hollow: [0, -14],
   },
+  // Seen from afar, on the horizon to the north: the Hanging Tree, the gate in the last wall, the
+  // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
+  afar: [
+    { at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.' },
+    { at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.' },
+    { at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.' },
+    { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }] },
+    { at: 'village', v: 'smokes', reach: 4, if: [{ flag: 'hearth.lit' }] },
+  ],
   // The barrow's mound closes off its north side; every other edge opens onto the valley's roads
   // or the country beyond.
   gates: {
