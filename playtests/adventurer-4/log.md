@@ -51,3 +51,43 @@ Theory: something put the fires out on midwinter night; the child is dying of co
 Voice check so far: Odd (short, circling, trade metaphors) and Sigga (chatty, nosy, practical) do sound different. Good.
 
 Menu nit: after each answer the cursor stays where it was, which is fine; I fumbled it, not the game.
+
+## 18:22 Hatchet, then the Kettle and Helm
+
+TAKE HATCHET: "Nobody is watching. It is yours now, in the way things become yours." Ha. Good. TAKE WOOD splits kindling on the block (I didn't even have to say "with hatchet"). MAKE A FIRE: nothing to light it with. Fair.
+
+The inn is a lovely dense picture: crowd turned to the hearth, red-curtained bed, kettle-hats on hooks, coats on pegs, barrels. Fire drawn small and squashed flat, as the words say. Clicked the white bundle on the floor: "Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other's ear." That's the best line in the game so far: you can't invent that, you have to have watched children.
+
+Halla: "Shut the door behind you, and don't stand in its light... It doesn't like being watched." / "It's mostly hot." / "'Nine days, Halla, and you've not slept once.' 'I've slept,' says Halla. Nobody answers that." I like her. "She puts a stick on" closes nearly every line she says; by the fifth it's a tic, but it's also the whole character, so I'll allow it.
+
+Then the Elder, Marta, comes in: "Who would miss you?" ... "Good." That's a great hook. She wants someone she can spare. Halla later: "Marta's been looking for somebody she can spare... She found you, then." So I'm expendable and I know it. I want to know what she's spending me on. New task: The Cold Hearth.
+
+Writing tic I'm now noticing: "the way you would cross a yard that is not yours", "the way you would feed a lamb that has stopped wanting to eat". Same construction twice in fifteen minutes. A hard editor would keep one.
+"Lie down" for the fires is now said by Odd, Sigga and Halla. Three people, one image. Earlier I thought it was one writer; with three it reads as the village's word for it, which I actually like better.
+
+**Toke** (hand in a rag, watches the door): two wolves lying up in the pinewood west of the square; clear it and he gives me his yew bow, "I'd sooner she went out with somebody than hung on a peg where I can see her." Halla had told me his dog Ash went out the night the fires went and he went into the pinewood after HER, not the wolves. He tells me only about wolves. I typed ASK TOKE ABOUT ASH (a name only Halla had said): "'I had a dog,' says Toke. He is looking at the door." Exactly the reward I want for typing. Two plus two. I now care about a dog I've never seen. New task: Wolf Winter.
+His "Reading tracks" answer is long, practical and good (edges sharp = fresh; wolves single file, count at the drifts). I read all of it because it's craft I can use. A skimmer would miss "Follow them the way they're going and you'll find where they lie up."
+TOLD: two wolves in the pinewood, west of the square. "Two, that I saw."
+TOLD: three robbers in the hollow below the pinewood, who can't get a fire to take "out there, any more than in here."
+TOLD: a stone on the bare ridge, west and north; his dog wouldn't go near it.
+TOLD: a white deer a long way out.
+TOLD: Brekka says "one of your words" makes old snow show every print. (I have no words yet. Who's Brekka?)
+Possible conflict: help says MAKE A FIRE out in the wild where there's wood; Toke says fires won't take out there. I'll find out.
+Halla's "Keeping warm out there" just tells me how to feed her own fire, not how to keep warm out there. In character (she can think of nothing else), but useless as an answer to the question I picked.
+
+## 18:30 Gorm and Fenn
+
+Gorm (head in his hands): robbers took his seed grain two nights after the fires went. "From up on the pass it must look as if there's nobody left down here to mind." / "A farm can lose a winter. It can't lose a spring." / "I went out to them in my shirt, and they laughed at me. That's what I remember. They laughed." Good, specific, his own voice. 25 silver for the grain. New task: A Stolen Spring.
+TOLD: robbers camped south-west, below the pinewood (matches Toke). Three, one with a bow.
+TOLD: the old watchtower, past the ford, a morning down the south road; someone's been there, "A fire will light, out there." (So fire is possible somewhere. Toke said it won't take out by the robbers.)
+
+I tried clicking a red-dressed woman near the counter and got the counter instead. A person-sized figure drawn there that I can't get at. Minor.
+
+Old Fenn the hermit, in the corner: "You're in my light," ... "though what light there is comes from behind him." Sells books of Mend/Frost/Ward. Old words are cut in standing stones: "You read it off the stone or you go without." One by the watchtower, one on the west ridge. "I taught two little girls their letters off the one by the tower, one winter... I've had sixty years to wonder whether that was wise." Hook, set.
+His wife went through the tarn ice forty years ago; her amulet froze in at the thin middle. "Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to know." So: Frost, and the valley "has cause to know" it. Bring the amulet, he teaches Light. New task: What the Ice Kept. A singed book on his table at the tarn, free.
+Typing again rewarded: ASK FENN ABOUT THE TWO GIRLS: "The child is not dying. She is not doing anything at all. I've noticed that, if nobody else in this room has." ASK ABOUT MARTA: "Marta was always quick. Ask me nothing else about her this winter."
+
+THEORY (18:31): Marta was one of the two girls. She used a word to stop Tova dying (stop her doing anything at all: frozen in time, held), and the price was every fire in the valley. She's looking for somebody she can spare because whatever undoes it, or keeps it going, costs a life. I could be wrong but I'm hooked; that's the first time a game has made me want to go and confront an old woman in months.
+
+Voices: Toke, "I didn't loose. I've never been sure whether that was wisdom." Fenn, "I've had sixty years to wonder whether that was wise." Two different men end on the same beat inside five minutes. DOESN'T FIT (voice): only noticed, but it makes the writer visible.
+Also everybody keeps saying "Nine days" (Halla three times, Fenn, Sigga). It's a siege count, I get it; it's working on me, honestly.
