@@ -409,3 +409,27 @@ Would she open it tomorrow? Probably yes, but it's closer than last night. What 
 ## 15:38 Third evening
 
 Reloaded and continued from the title, as if opening the link again the next night.
+
+Map: nothing called "west ridge". The coal didn't work in the still country ("Nothing burns here, and nothing wakes." Fair, and a nice line); two screens south it did, and took me home.
+
+Marta: "You have the look of someone with idle hands." then "I said Thorn Dell... It won't see to itself." Nothing about the wall of snow, the town, or the woman's footprints. Her topics haven't changed since the first story. I'd have liked to tell her what I saw.
+
+Walked (by the map) to the tarn and went into Fenn's hut: a lovely warm room of books (much nicer than outside). His list now has "Where the stone was". I tapped it, eager: "You have it." He puts the book down. "Where? No. Sit. Tell me where." And then... nothing. Next tap he's back to "Well? I have four hundred books to get through".
+
+DOESN'T FIT (story thread left hanging): the payoff for sixty years of looking is three short sentences and then he forgets. I wanted to see him hear it, or go, or not go. Cost: a real let-down. This was the moment I came back for tonight.
+
+"The old words": "VETH opens, and pushes. ISKA stills. Each lives in a stone..." No hint where VETH's stone is.
+
+So I've tried: the map, Marta, Fenn, every word I have at the wall. About five minutes this evening, plus the end of last night. As her, this is where I'd text my friend "how do you get past the snow wall?", or google it. I'll open the hint book (standing in for that).
+
+HINT (road, clue 1): "Look at the side of the road." I'd already found and read that stone (ORUN).
+HINT (road, clue 2): "There is a stone there with a word on it. Read it, and say the word on the road." I did say ORUN at the wall and saw the footprints. Maybe the point is to then follow them, rather than push through? There's sometimes a "Follow the tracks" button. Going back to try.
+
+Map-walked to the Gate (five hours, one tap). On the Old Road I said ORUN *at the road* this time: "a fine grey line between each winter's snow and the next, like the rings in a cut log; more of them than you can count. Under them all there are footprints. A woman's, long-strided, and beside them, wandering from side to side, a child's." Rings in a cut log: so this happened a very long time ago. That's a lovely image and it changed my guess: this isn't recent, it's ancient, maybe the last Thane's time.
+
+Walked north: same wall, same "will not move aside".
+HINT (road, clue 3): "Read the rune, then say orun. Then keep going north." Done all that; no help with the wall.
+HINT (snow, clue 1): "It doesn't move aside for a shoulder. Something has to push it." I'd guessed that.
+HINT (snow, clue 2): "One of the words opens and pushes. Its stone is on the west ridge, back in the valley."
+
+So "the west ridge" is back in the Hollowmere valley. Nobody in the valley ever said "west ridge" to me, and it's not on my map. Off I go.
