@@ -526,3 +526,23 @@ A red rune drawn under the lintel. LOOK UNDER THE CAPSTONE (Fenn's exact words, 
 "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
 That last clause got me: the Thane has no past ("less history than a snowflake"), and it's said by the taste of a word. Level 5 on top of it, which ate my next keypress as usual.
 SAY SOL: "For a moment it is noon here, whatever the hour." Fine. Now I want to take it north to the dead men on the gate.
+
+### 15:15 (clock 3h19) North again, and a detour
+GO TO FENN'S HUT: "You consider it, and the moment passes." GO TO THE TARN worked: "six hours on foot, through country you have seen before, with nothing in it that you have not." I like that fast travel admits it's skipping nothing.
+The map now has a flag north of the barrow (the gate, I assume). The barrow blocks north; EXITS doesn't offer north. GO WEST took me to the West Ridge, GO NORTH from there landed me in...
+
+### 15:20 (clock 3h23) Thorn Dell: the Elder's "work for a Thane"
+I'd written this job off as generated filler ("reavers at Thorn Dell"). I was wrong, and I'm glad.
+LOOK: "Far off to the north a great dead tree stands up out of the country, dark against the snow. A long way north the last wall runs right across the world, and in it, very small, two square towers. Among the tents a sledge stands with one long thing roped down on it, under a hide." First time I've *seen* the towers. The sense of distance in that line is exactly the vast I want.
+The old reaver: "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours." / "We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far." / "Ask your Elder. Tell her the name was Ragna, and see what she says."
+That sledge: on the very first morning I found a sledge trail and FOLLOW TRACKS gave me a canned joke. If that trail was these men, it's the best payoff of a DOESN'T FIT I've had. If it wasn't, the game should make it so.
+The great dead tree is the oak where reavers hang their dead. Two plus two, finally, after it's been described on ten screens.
+
+Back to the hall. "Tova is sitting by the hearth with a lump of purple wool, which Marta is teaching her to knit, badly. It is Marta's own muffler, unravelled." Small, perfect.
+ASK THE ELDER ABOUT RAGNA. So Marta *is* the Elder. I had that wrong for three hours (I logged "Elder not drawn" earlier: that entry is my mistake, or the game never said it plainly; probably both).
+"Ragna Toft." She says it as if she had not said it in a long time. "Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch... It's Sigga's bakehouse now, the Toft house." / "Reavers who'd sit a fortnight in the snow sooner than walk in without asking. I didn't know there were any." / "The barrow stone won't move for her: it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly. But the Toft stone is by the barrow door, and there's room under it. Odd and I will carry the stones."
+And that line about the barrow stone answers my earlier DOESN'T FIT (the barrow door that took the whole village, versus Marta's lone boots). Withdrawn.
+Back at Thorn Dell: "He takes his hand off the sledge, for the first time since you came, and rubs his face with it. 'Toft,' he says. 'She never told us that.'" / "Something happens to his face that might be a smile. 'Outside the door. She'd have liked that better. She never would sit where she was told.'"
+That's the second-best moment in the game for me, after the watchtower. A whole life in a few lines, three sides to it (the girl who ran off, the father who burned her things, the son who sat a fortnight in the snow), and I never left the conversation. Nobody fought. "She never would sit where she was told" will stay with me.
+DOESN'T FIT (small): after it, "That is the Elder's work done. She will want to hear of it." She planned it; she knows. And the tents and fire stayed behind after they'd gone south.
+Contrast with the Robbers' Gate an hour ago: here the game let me carry words between two sides and it was wonderful. There it gave me only pay or fight. The difference is whether a writer sat down with that place.
