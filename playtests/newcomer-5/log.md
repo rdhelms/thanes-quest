@@ -340,3 +340,51 @@ long time. "Ash... Her name's Ash. She went out the night the fires went, and di
 DOESN'T FIT: "He looks at the door for a long time." We're standing in a wood. There's no door. Small, but it
 pulled me out for a second.
 But Ash. I want to bring the dog home. That's a side job I'd do.
+
+## 07:27 (clock 0:56): Ash, the bow, VETH
+
+Tapped the grey animal: a "Call Ash" button. "The grey dog stops as if she had walked into a wall... the last
+of the way on her belly, and puts her nose into your hand and leaves it there." Kept: shots/ash.png (my man
+with the dog at his heel). I'm a dog person; this got me.
+DOESN'T FIT: "The wolf stands a while longer under the pines, watching her. Then it turns and goes off up the
+hill toward the ridge, by itself." I had only ever seen ONE grey animal on that screen, the dog. What wolf? I
+looked again: no wolf drawn. (One was on the next screen up, later.) Cost: a moment of "huh?".
+
+She followed me to Toke. "Toke sees her before he sees you. He does not call her. He goes down on his heels and
+holds out the bitten hand, flat, and she... smells it, the rag and the bite under the rag, for a long time.
+Then she puts her head against his knee." Oh. SHE bit him. Nobody says it. "I had her clear, and I didn't draw."
+That is two-plus-two again and it's the second time this game has made my eyes sting. Then: "I've a dog and no
+hand. You've a hand and no bow." He gives me the bow. Wolf Winter done, and no wolves killed. I was so relieved.
+A tip: "READY BOW, then strike to shoot. The quiver never runs dry." I'll worry about that when I have to.
+
+North: The Low Holm, then The West Ridge: a tall stone and a wolf standing off to the right, just watching. Read
+rune: "VETH. Open. Away. Make room." Kept: shots/west-ridge.png.
+
+## Retelling (clock 0:57, a natural pause: I put the kettle on)
+
+"You know that link you sent? OK so. You're a nobody, walking north for ages, and you come down to this village
+in the snow where every fire went out on the same night and won't relight. Only the inn's fire is still going and
+the landlady won't take her eyes off it. There's a little girl who's been ill since that night, and the Elder, this
+scary woman in a purple scarf, asks you 'Who would miss you?' and when you've no answer she says 'Good' and sends
+you off for medicine, because you're the one she can spare. And then you find out it's her: she's been holding the
+child still with a magic word so she won't die, and that's what's been sucking the heat out of the whole valley.
+You have to talk her into letting go, and light the fire, and the kid coughs and cries. I nearly cried. Then
+there's this grumpy old man whose wife drowned in a lake forty years ago and you get her necklace back for him, and
+a hunter's lost dog who it turns out bit him. It's all little sad stories in the snow. It's pretty, it's on your
+phone, you tap things. There's a big red 'Hit' button I haven't used once."
+
+**Against the bar so far.** Nearest to "wow": the hall, when Tova "screws her whole face up and cries, thin and
+furious", and then the picture of the hall full of people round a roaring fire. Close second: the stone that gave me
+ISKA and the fire lying down, when I understood what had happened to the village because I did it myself.
+Furthest: the moments the words described something that wasn't there (a door in a wood, a wolf that wasn't drawn,
+a dead tree I never saw) and the two carved stones that did nothing.
+What would stay with me: "She was seven at harvest." and "I'd forgotten it was so small."
+
+**The first hour.** Would she pay $5 now? Yes. If it had cost $5 to get to here, I'd feel I'd had my money's
+worth: it's like a good episode of something. No asking for money back. What would make me not pay: if the next bit
+turns into fighting skeletons at a gate (which is what Fenn's "men on the gate have been dead" sounds like).
+
+**Typing.** I haven't typed once and haven't needed to. The "Type a command" box sits there and I ignore it.
+Nothing has made me want to try it. Tapping words like ISKA and VETH as buttons is lovely.
+
+**What I cannot judge.** No sound. A real phone in the hand at night; my thumb on that pad.
