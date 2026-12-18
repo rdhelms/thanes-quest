@@ -860,3 +860,83 @@ Typing is half wonderful and half frustrating: when it works ("tell marta to sto
 funny and generous, but much more often the people don't understand words from their own menus, and
 they all fall back on the same few lines. I'd still recommend it to anyone who liked the old Sierra
 games, with a warning about the fights.
+
+## 3. What didn't fit (most costly first)
+
+1. **The archer at Bone Hollow, and fights in general.** (log 00:41, 00:45) The fight that stands
+   between me and the main story is one I couldn't read. She keeps her distance and shoots; I can't
+   close on her; my arrows fly level over her head; ISKA ("Everything near you stops where it is")
+   didn't stop her arrow; and the strip says "An arrow. You did not see where from until it hit." while
+   she stands in plain view. One death, a long walk back to heal, a second failed attempt, and the end
+   of my play. Feeding it: "rest" in the wild says to pay for a bed at the inn, though a free bed waits in
+   my own hall (cost me 4 of 5 silver); "breathe on ember" refused "while something is trying to kill
+   you" when nothing was; and the buttons offer "Ready the hatchet" on every screen and never told me
+   the bow has an endless quiver, so I fought the first attempt with the wrong weapon. Cost: about 25
+   minutes, one death, and the evening. (Caveat: the test tool's slow walking makes chases worse.)
+
+2. **People don't know their own story, and fall back on shared template lines.** (log 0:32, 1:02,
+   1:49, 2:15) Marta, who held the word for nine days, on ISKA after it's over: "That's past what I know,
+   and I don't guess. Ask Fenn." Halla on Gorm, after telling me Gorm's whole story. Sigga on Ragna.
+   "I know bread, and who owes me for it" / "I know ale, and who drinks too much of it": same shape,
+   different nouns, and they come out at the most important moments. This was the single most
+   repeated crack, and each time it made me ask whether the game knew what had just happened.
+   Cost: a few minutes each, maybe 15 in all, and a steady loss of trust in typing.
+
+3. **Typing fails on the game's own words.** Menu rows typed as asks fail: "ask sigga about odd's
+   girl", "ask marta about payment" ("The game does not know the word 'payment'"), "ask runa about
+   walking dead", "tell them the fires burn again" (unknown word "burn"). "throw hatchet at stag" became
+   a silent drop. The game promises typing is the richer way; in practice, the menu was usually richer
+   and safer. When typing worked ("tell marta to stop", "look at bow", "warm hands at fire") it was the
+   best thing in the game, which makes the failures worse. Cost: maybe 15 minutes over the session, and
+   I typed less as the evening went on.
+
+4. **The kind, obvious, story-made action is refused with a contradiction.** At the robbers' camp,
+   with a laid fire they'd failed to light for nine days and Halla's flint in my pocket: "light fire" →
+   "there is nothing here you want burnt"; "talk to big man" → "nobody near enough to hear you" (he had
+   just spoken to me). At the watchtower camper's live fire, "take a burning stick" → "The burning is
+   only part of the scenery." The game told me a fire will light out there and then wouldn't let me use
+   the idea or say why not. Cost: about six minutes and real annoyance; this is where a typist feels
+   the walls.
+
+5. **Words vs picture, and stale lines.** Drawn people who can't be looked at or talked to (Runa,
+   "woman in red" → "The red is only part of the scenery. Leave it be", the inn crowd, the bandits),
+   Toke "at the door" when drawn in the wood, Odd "looking at nothing" while his forge roars, the
+   hatchet "by the woodpile" after I'd taken it, "Mind the fourth ewe" with three ewes, a fire "kept
+   high" that isn't drawn, the key on the wrong man, Ash not drawn after she came to me. Each small;
+   together, the room often felt like wallpaper. Cost: a few minutes and a lot of small doubt.
+
+6. **Finding Marta.** After the reavers, "talk to marta" → "There is nobody of that name here." I
+   searched the inn and barrow; "where is marta" gave Tova's line, "where is the elder" gave my exits.
+   Then "talk to elder" in the hall worked. Cost: about four minutes of irritation.
+
+7. **Payoffs reported instead of played, and menus at the wrong moment.** Ragna's burial happens
+   off-screen and is reported "at first light" the instant I return at night. A talk menu popped up in
+   the middle of the girl's dying breath at the climax of the first story. Cost: deflation at two of
+   the best moments.
+
+8. **Strip messages cut off.** Four times a two-line message was cut mid-sentence and never shown
+   whole ("...looking at your pack and not"). Cost: small each time; I wondered what I'd missed.
+
+9. **Repeating shapes and voices.** Four tent camps; three side stories with the same arc (frightening
+   band, sympathetic up close, carry a message home); reavers open with the robbers' exact line, "Say
+   it from there." Cost: the third and fourth camps felt like re-skins.
+
+10. **Walking.** Lots of back and forth, seven screens to heal, and the next goal is ten ridges south.
+    The ember teleport helps when it works. Cost: maybe 30 minutes over the session.
+
+### TOLDs that were false
+- "rest" in the wild: "Find a bed: the inn has one." A free bed was in my own hall.
+- ISKA: "Everything near you stops where it is." An arrow still came.
+- "An arrow. You did not see where from until it hit." I could see her.
+- Gorm: "A fire will light, out there." True, but nothing I could do with it.
+- Sigrun: "Mind the fourth ewe." Three are drawn (may be a hint; I never found out).
+
+### TOLDs I never got to check
+- Deer by day, "a white one far out".
+- Frostcaps for Runa (2 silver, three make a tonic). Never picked any.
+- A stray/fourth ewe.
+- Help's examples "CAST FLAME" and "WEAR TORC".
+- Halla's rumours: Brekka the trapper; old Ivar One-Glove.
+- The pack Toke went in after, and the watchtower camper's unfinished line about my pack.
+- The Gate in the north, where the wind stops, and the dead men nobody has told.
+- The sun's name under the Giant's Table, visible only at night.
