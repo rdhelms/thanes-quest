@@ -512,3 +512,50 @@ Nearest to wow: saying ISKA at the standing stone and the snow freezing in the a
 Tova's endless out-breath while you light the fire. Furthest: dying to the wolves the third time,
 with no idea what I was meant to do. What stays: "Who would miss you?" / "Good." and the kid who
 had her mouth open to say something.
+
+## What didn't fit (most costly first)
+
+1. **Den Notch, wolves vs ISKA** (said vs happens / puzzle). "ISKA! Everything near you stops where
+   it is." then "They will not let you by. Every time you make for the gap, something with teeth is
+   there first." and bites during the freeze. Shots 00056, 00061. Cost: the end of the game for him.
+   Three deaths, ~7 min, and the one inventive thing I tried was refused without a reason I could
+   see.
+2. **Action buttons off the right edge of the phone screen** (controls). "Take wood", "Read rune",
+   "ISKA" appear last in a row that's wider than the screen; only a sliver ("R") shows. Pressing
+   them by name did nothing; tapping the sliver worked. Shots 00021, 00023. Cost: ~2 min total and
+   twice I nearly decided the game was stuck. On a phone this is the most important row on screen.
+3. **After the bottle, no next step** (puzzle). Marta says "Put it on the table", ignores it; journal
+   still says only "If she can swallow it". Halla then "has heard what the Elder has you doing"
+   although the Elder hadn't asked anything new. I found "lay a fire" only by pressing Use on
+   flint and steel. Shot 00020. Cost: ~6 min of wandering and the first moment he'd drift.
+4. **Flint "Use" with the log already in the bag** (said vs happens). Still: "A fire wants laying
+   first: a log that is dry all through... There is a woodpile out in the square." The real step was
+   walking to the hearth to get a "Lay the log" button. Cost: ~1 min.
+5. **"Put it on the table"** (puzzle). Tapping the table only describes it; Bag > bottle > Use
+   was the way. Cost: ~1 min.
+6. **Runa: "The one by the old watchtower?"** (said vs happens). Answers a question I never asked
+   (about a stone). I guessed the standing stone. Cost: a re-read.
+7. **"Try again" restored health fully once, about two thirds the next time** (said vs happens,
+   unsure). Shot 00064. Cost: went into the last fight weaker than I thought.
+8. **Tap-to-look also walks you there** (controls). Tapping the wolves to read about them started
+   the fight. Cost: the first death came sooner and without thinking.
+9. **Round pad didn't walk** at the very start (held up on the bridge, moved one step). Settings
+   has "Walking: hold the key" - maybe related. Cost: ~20 s, then I only tapped the picture.
+10. **Wolves "sit down in the snow, and watch you go on"** at the ford, none drawn. Shot 00016.
+    Cost: a missed scare.
+11. **Frost "in long white feathers" on the hall walls**, walls look like plain planks. Shot 00015.
+    Cost: none.
+12. **Barrow door "would take a great many people... to move it"** but Marta sweeps inside it alone.
+    Cost: none, just a question.
+13. **Journal mentions VETH on the west ridge**, which no one told me. Fine as a tip, but I don't
+    know where the west ridge is. Never checked.
+
+TOLDs that were false or unchecked:
+- Marta: "there and back in a day, if the wolves are busy elsewhere" - held (wolves only followed).
+- Halla: coals dead before the bridge - held.
+- "Go up past Gorm's to the tarn" - never saw Gorm's; the map flag took me straight there. Unchecked.
+- Fenn: Giant's Table "beyond the first wall", only at night - never reached it.
+- Fenn: gate with dead men in the north - never reached.
+- VETH "opens and pushes", on the west ridge - never checked.
+- Gentle fights: "Menu, then Settings, can make fights gentle" - I switched; I still died just as
+  fast to the wolves, so in practice it didn't feel gentle.
