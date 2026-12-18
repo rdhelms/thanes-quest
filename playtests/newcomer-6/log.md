@@ -135,3 +135,23 @@ Phone niggle: small "Tap to go on" boxes only close if you tap inside the box. I
 Bag says "Nothing but the clothes you stand in" after I put the bottle down, yet I swung a sword earlier. Only noticed.
 
 Journal (Menu > Journal) tells me: nothing would go down her in a hall that cold; no fire on the hearth for nine days. So I need to light the hall's fire. Halla has the flint round her neck. That's my plan. The journal is clear and kind; good.
+
+## 15:40 The hearth (clock 0 h 32)
+
+Halla, when I came back: "Halla has heard where the Elder sent you." She hands me her flint and a horn with three coals, "They'll be dead before you're over the bridge; they always are... Out past the valley, though, they say a fire will still take."
+
+DOESN'T FIT (said vs happens): I had *already been* where the Elder sent me and come back with the bottle. Halla talks as if I'm just setting out ("before you're over the bridge"). The scene is written for a player who visits her before going south. Cost: a moment of "wait, have I missed something? Do I have to go out again?" Then I ignored it. The horn of coals never did anything for me (Bag > horn of coals has only "Back", no Use).
+
+Lighting the hearth: Light fire > "A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square." Clear. "Take wood" at the woodpile: I find a hatchet and split kindling. "Nobody is watching. You keep the hatchet." (Odd is sitting right next to the pile, but fine, he's staring at his hands.) Back in the hall, "Lay the log on the hearth" button, then "Light fire": the flame lies down. "It won't take," says Marta, "while I—" and does not finish.
+
+Then I tapped Marta and the game did the rest: I hold out the flint, "If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." "And if it doesn't catch?" I strike the steel once so she can see the spark. "When I stop. Not before." She stops. Tova's breath comes out "in a long thin thread of white, and goes on coming, longer than any breath you have seen."
+
+Light fire: it takes. "The girl's chest does not move. Marta's hand is on it. Then it moves." Tova swallows, coughs, cries "thin and furious. It is the best noise you have heard in this valley." Marta puts her brass ring on my finger: "Thane of Hollowmere." The whole village is crowded in the door. "It roars."
+
+As her: I'll be honest, I held my breath at "The girl's chest does not move." And I was glad when she cried. That's the moment nearest to "wow" so far. It works because of the little loaf, the mouth open, "you cannot remember having seen her breathe". Kept shots/hearth-lit.png: a big fire, a crowd, a lovely picture.
+
+Hard editor: "It is the best noise you have heard in this valley" tells me what to feel, but I was feeling it anyway, so I forgave it. "Thane of Hollowmere" came very fast. Who am I to be made thane after one errand? I have no name, no past. It felt more like a title in a game than a thing Marta would do. A small "huh".
+
+Puzzle fairness: I was told Halla has the flint (the Light fire answer), the journal told me the hall was too cold to swallow in, the Light fire answer told me about the woodpile. Each step was told just before I needed it. Fair and gentle. The one thing I'd never have found by myself is "Use" on the bottle to put it on the table, and it turned out not to matter.
+
+Did ISKA matter? It didn't do anything in the puzzle itself, but it told me what Marta was doing, which made the ending land. Good.
