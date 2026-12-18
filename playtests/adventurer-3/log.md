@@ -682,3 +682,40 @@ In the order I met them.
 13. **The north gate.** SOL, fetched from the south for exactly this. Fair and satisfying. SHOW THE RING TO THE GUARDS should have done something, even a line.
 14. **The hanging snow.** A wall of snow "fixed as a nail". VETH pushes a path; it ends; you wait for the word to come back and push again. I worked it out from what VETH had done elsewhere. Best systemic puzzle in the game: the magic doing to the world what it says.
 15. **The hollow.** The last Thane holding a boy still. SOL refused in the fiction (it would make her flee and leave him); the coal won't wake where ISKA holds; SAY ISKA WITH HER takes her burden for one word; GIVE THE COAL TO HER lets her go home by the hearth-coal with "what you can carry in your arms", as Marta told me on my first night. Surprising and inevitable; solved from three rules the game taught me. The best puzzle in the game, and the best ending puzzle I've played in years.
+
+## Against the bar
+
+**Where it reached it.**
+- *Stories that stay.* The hollow, Ragna, the watchtower, Fenn's amulet. Each of these is someone who wants something and pays for it, told by what I find and do, never explained. "On one of her hands is a brass ring. You look at your own hand." "She never would sit where she was told." "I'd forgotten it was so small." Marta sweeping a place in the barrow for forty years without knowing who for. This is the part of the vision the game has already reached, and reached properly: I will remember the boy's breath finishing going out of him.
+- *Magic defined by its limits.* ISKA stops, VETH pushes, SOL is the sun the dead can't bear, every word tires the tongue, nothing burns where ISKA holds. The last two puzzles (the hanging snow, the hollow) were solved purely from those rules, and the game refused my SOL by telling me what it would cost. Surprising and inevitable, as asked.
+- *Two plus two.* The game never once says "the last Thane is causing the winter". Fenn says "do the sum", and lets me.
+- *Typing as the richer way.* FOLLOW THE DEAD, WAIT UNTIL NIGHT, SAY ISKA WITH HER, TELL THE OLD REAVER ABOUT THE FORD, the grain: when typing works, it's the reason to play.
+- *Deep.* Yes, in the written places: every person has a history I only see the tip of (Ragna Toft, Fenn's wife, Odd's girl, the Toft house that's Sigga's bakehouse now).
+
+**Where it fell short.**
+- *Vast.* The map is big and the skyline is beautiful (two walls across the world, two tiny towers, a dead tree on the horizon), but in between, the generated country repeats its sentences, contradicts itself, and fills with interchangeable wolves and robbers. The vastness is a picture, not a place. And it's short: I finished in four and a half hours, two evenings, which is less than the weekend I'd planned to give it.
+- *Trust.* The hand-written world keeps every promise; the generated one breaks small ones constantly (nouns it won't look at, men who "have not stopped coming" while standing still, a word that stops "everything near you" except the man I needed stopped). For a player like me, who is quietly furious when trust breaks, those add up.
+- *Typing as optional and richer, both.* The best moments are typed, but so are most of the failures: SHOW THE RING to the dead waiting to be relieved should have been the Easter egg of the game, and it was "Nobody here wants it."
+- *Combat.* Serviceable, never memorable. The best things I did, I did without a sword, and the saga still counts my kills.
+
+**The one change.** Make the wild keep the written world's promises: anything the text or picture puts in front of me can be looked at, and anything the words are said to do, they do, to everyone, every time. That one rule would turn the vast-but-thin country into the place the village and the hollow already are. If I could add half a change: give every encounter with people a third way that isn't pay or fight.
+
+## Against the alternatives
+
+Best first, for a weekend evening.
+1. **A good tabletop D&D session.** Still the best: a person at the table answers anything I try, including showing a ring to dead men. Thane's Quest's best moments (the grain, Ragna) are exactly that feeling, and they're the moments it most resembles a good DM.
+2. **Thane's Quest.** Its last hour moved me more than any Sierra game ever did, and the magic-as-rules puzzles are better than Sierra's inventory puzzles. It sits below the table because the parser and the generated wild keep reminding me nobody's there.
+3. **The best Sierra adventure (Quest for Glory, for me).** More complete, funnier, denser with puzzles, and more forgiving of odd input in the places it covers. But its story never stayed with me the way the hollow will. Nostalgia carries part of its rank.
+4. **A recent narrative indie.** Comparable or better polish and prose consistency, less freedom. Thane's Quest lets me do the sum; most of those tell it to me beautifully.
+5. **A good novel.** Deeper as a story, every time, but it's a different evening: I don't get to be the one who kneels down.
+6. **Another four hours of a big open-world RPG.** Vaster and smoother, and I'd have more of everything except things I'll remember. Thane's Quest has the opposite problem, and I'd rather have its problem.
+
+## A public review
+
+**Recommended.** 4.4 hours played (finished).
+
+A small pixel-art adventure in the old Sierra style, with a typing box that actually rewards you for using it, set in a valley where every winter is colder than the last. The village is wonderful: every person wants something, nobody explains themselves, and the first hour ends with a reveal I won't spoil that made me sit back in my chair. The magic is a handful of words with real rules and real costs, and the last two puzzles are solved entirely from those rules: the ending is the best I've played in an adventure game in a very long time, and I didn't guess it until it was in front of me. Between the hand-made places the countryside is generated, and you can tell: repeated text, enemies that don't fit the words, and a parser that often won't look at things it just described. Combat is fine. It's short (two evenings). Play it for the people and the ending, type everything, and forgive the snow in between.
+
+## Paying
+
+Yes, I'd pay $20, and I said so after the first hour; the ending confirmed it. It's on the short side for the price, and I'd grumble about the filler between the good places, but I'd still feel I'd got more than my money's worth from the watchtower, Ragna and the hollow alone. I'd tell a friend, specifically my D&D group and the one friend who still talks about Quest for Glory: "There's a little snowy adventure game where the whole thing is about a word that stops time and what it costs the people who use it. Type everything. Don't look anything up. The ending got me."
