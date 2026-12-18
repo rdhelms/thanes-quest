@@ -1074,7 +1074,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     music: valley ? valley.music : peaceful ? f.calm : empty && q ? q.music : f.music,
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
-    ...(hold && out ? { holds: { [out]: hold.held } } : {}),
+    ...(hold && out ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
     look,
     ...(lookWhen.length ? { lookWhen } : {}),
     scene: { kind: 'outdoor', horizon: hz, walkTop, layers, props, ...(when.length ? { when } : {}) },

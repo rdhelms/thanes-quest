@@ -48,9 +48,10 @@ steading where somebody lives) or at the lip of the valley, which nothing follow
 
 A long day's walk out, past every place with a name, the land goes up in a wall of sheer rock that
 runs right round the country, and beyond it there is another. Each wall is crossed only at a few
-passes, and every pass is held, by reavers or by a pack denned in the gap. Reavers let anybody
-through who pays their toll, which is every coin a traveller has, and then go off along the wall to
-wait somewhere else. All along the wall the way to the nearest pass can be told by its keepers'
+passes, and every pass is held, by reavers or by a pack denned in the gap, where whatever goes
+through the wall has to go by them. Reavers let anybody through who pays their toll, which is every
+coin a traveller has, and then go off along the wall to wait somewhere else. Whoever stills the
+holders of a gap with ISKA can walk through between them while the word lasts; they go on holding it. All along the wall the way to the nearest pass can be told by its keepers'
 fire or their howling, and folk who tell of a place beyond the wall tell the way through it. Once
 beaten, a pass stays open. On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
@@ -135,13 +136,15 @@ breathing. The hero cannot remember having seen her breathe. Runa says that Mart
 than she was, and that the stuff will mend the girl if she can swallow it.
 
 Back in the hall, Marta will not take her hand off the furs to take the bottle; she says to put it
-on the table, and the hero sets it on the end nearest the pallet, where she can reach it. The hero
+on the table, and the hero sets it on the end nearest the pallet, where she can reach it. She does
+not touch it. The girl cannot swallow, and the hearth behind her has been cold for nine days. The hero
 hears the word on Marta's lips, and knows it. Marta has been holding the
 child still since midwinter, at the end of a breath, so that she should not finish dying; and the
 holding has drunk every fire in the valley. She cannot stop: if she stops, Tova breathes out, in a
 hall with no fire to breathe in by. And no fire will take while she holds.
 
-The hero chooses a dry log from the woodpile, splits kindling from it, and lays a fire on the cold
+The hero chooses a dry log from the woodpile, splits kindling from it with a hatchet left lying by
+the pile (which nobody claims, and which goes with the hero after), and lays a fire on the cold
 hearth. Marta says it won't take. The hero holds the flint out to her: it is her hearth. She does
 not take it. She asks what happens if it doesn't catch, and the hero has no answer, and strikes the
 steel once so that she can see the spark. She says "When I stop. Not before." Then she stops. The
@@ -178,6 +181,9 @@ road, kept by men who have been dead longer than anybody remembers, and past it 
 Fenn was a boy it stopped a week past the gate; now it can be seen from the gate. The last Thane, the
 songs say, went up that road, and none of the songs has the Thane come home. The dead cannot
 stand the sun's name, which is under the Giant's Table, in the south, the wrong way entirely.
+Asked about it, he knows two ways through the wall down there: one kept by reavers, who will have
+everything the Thane carries, and one by wolves, who will have the rest. Asked about ISKA, he says
+it stops a thing where it stands, a wolf or a man, long enough to walk past.
 
 The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
 where Marta says "Wipe your feet," and Tova is learning to knit, badly, on Marta's own purple

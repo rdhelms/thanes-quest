@@ -115,6 +115,10 @@
       #chips { display: flex; gap: 6px; overflow-x: auto; min-height: 36px; scrollbar-width: none; }
       #chips::-webkit-scrollbar { display: none; }
       #chips button { flex: none; padding: 8px 12px; white-space: nowrap; }
+      /* Upright, every offer is in sight at once, on as many rows as it takes: what can be done
+         where the player stands is never off the edge of the screen. The words above make room. */
+      .upright.touch #chips { flex-wrap: wrap; overflow: visible; }
+      .upright.touch #chips button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
       #say { display: flex; gap: 6px; margin: 0; }
       #cmd {
         flex: 1; min-width: 0; font: 16px/1.2 ui-monospace, Menlo, monospace; color: #fff; background: #10121c;

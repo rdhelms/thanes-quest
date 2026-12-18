@@ -152,10 +152,19 @@ export class Bot {
     const room = this.sim.state.room;
     while (this.p.act === 'swing') this.step();
     let last: [number, number] = [9, 9];
-    for (const [dx, dy] of path.slice(0, limit)) {
+    // Where each step of the way should leave the player: out in open country they step out, and
+    // can be a pace ahead of it, which is then not taken again.
+    const steps = path.slice(0, limit);
+    const at: [number, number][] = [];
+    let [x, y] = [this.p.x, this.p.y];
+    for (const [dx, dy] of steps) at.push([(x += dx * 2), (y += dy)]);
+    for (let i = 0; i < steps.length; i++) {
+      const [dx, dy] = steps[i];
       this.step(dx === last[0] && dy === last[1] ? [] : [{ t: 'move', dx, dy }]);
       last = [dx, dy];
       if (this.sim.state.room !== room) break;
+      const near = (k: number): boolean => !!at[k] && Math.abs(this.p.x - at[k][0]) < 0.5 && Math.abs(this.p.y - at[k][1]) < 0.5;
+      if (near(i + 1)) i++;
     }
     this.step([{ t: 'move', dx: 0, dy: 0 }]);
   }
@@ -184,14 +193,17 @@ export class Bot {
     const sc = this.sim.scene();
     const room = this.sim.state.room;
     const at = { w: (x: number) => x <= EDGE + 1, e: (x: number) => x >= PW - 2 - EDGE, n: (_: number, y: number) => y <= sc.walkTop + 1, s: (_: number, y: number) => y >= PH - 3 }[side];
-    const path = this.route(at);
-    if (!path) throw new Error(`No way to the ${side} edge of ${room}`);
-    this.follow(path);
+    let path: [number, number][] | null = [];
+    for (let tries = 0; tries < 10 && this.sim.state.room === room && !at(Math.round(this.p.x), Math.round(this.p.y)); tries++) {
+      path = this.route(at);
+      if (!path) throw new Error(`No way to the ${side} edge of ${room}`);
+      this.follow(path);
+    }
     const [dx, dy] = { w: [-1, 0], e: [1, 0], n: [0, -1], s: [0, 1] }[side];
     this.step([{ t: 'move', dx, dy }]);
     for (let i = 0; i < 6 && this.sim.state.room === room; i++) this.step();
     this.step([{ t: 'move', dx: 0, dy: 0 }]);
-    if (this.sim.state.room === room) throw new Error(`Could not leave ${room} by the ${side} edge`);
+    if (this.sim.state.room === room) throw new Error(`Could not leave ${room} by the ${side} edge from ${this.p.x},${this.p.y}`);
   }
 
   /**

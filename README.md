@@ -39,8 +39,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   building or a tree, to the foot of it. Near a side or the foot of the picture, or on the open sky
   above the way on, it walks off into the next one; indoors, it goes out by the door. On somebody,
   it walks over and talks to them; on a thing, it takes it, or looks at it; on something hostile,
-  it strikes if it is within the blow and closes with it if not (with a bow in hand, it shoots; one keeping to its own ground,
-  with something to say, is spoken to instead). A mouse shows a hand over whatever a click would do more
+  it strikes if it is within the blow and closes with it if not (with a bow in hand, it shoots; one keeping to its own ground
+  and not yet come near is looked at first and gone for at a second tap, or, with something to say, spoken to). A mouse shows a hand over whatever a click would do more
   than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
   and a tap on a row that costs or fetches silver only marks it: a second tap trades.
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
@@ -111,7 +111,7 @@ about <thing>` for subjects the menu does not list.
 
 On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu buttons, a command
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
-stand. Held upright, the space between the picture and the controls shows the game's words in
+stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the space between the picture and the controls shows the game's words in
 large type: the open message or page (tap it to go on), the open menu as rows to tap, and with
 nothing open, the last few things said. While typing, the keyboard stays up from one line to the
 next, with the picture and what was said back above it; a tap on the picture puts it away. Add `?touch` to the address to see that layout on a
@@ -120,7 +120,7 @@ screen, the game opens full screen.
 
 Every fight starts with words: what has seen you is said under the picture, and so, now and then,
 is what is hurting you. A foe that has been hit shows a burst where the blow landed and a bar of
-what fight it has left. Gentle fights (in Settings) take about two thirds off every blow you take
+what fight it has left. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a gold `!`; raise your guard while it shows
 and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. You, and anything hostile, are
@@ -143,7 +143,7 @@ living in it by day (the quieter music says so); further out, less and less does
 stays dead for two days and nights. A creature keeps to its own business until you come near it
 or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
-back from a blow still works. Only the slow dead can be outrun. The dead walk north, spread out,
+back from a blow still works. (Out of doors with nothing hostile about, you walk half as fast again.) Only the slow dead can be outrun. The dead walk north, spread out,
 and turn only for somebody who comes close; they follow one screen, then go back to their road.
 Said at them, SOL turns them back to it for a while, until one of them is struck.
 Between the first and the last wall, north of the valley, the old road is theirs: their track runs
@@ -158,7 +158,8 @@ that rings the whole country: a march. It is crossed only at two passes on each 
 reavers or a wolf pack, and nobody goes through while one of them stands. Reavers will let you by
 for every coin you carry (`pay the toll`, or the button). Anywhere under the wall,
 LOOK says which way the nearest pass lies. Once beaten, a
-pass stays open. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
+pass stays open. Said at a pass, ISKA stills whoever holds it, and while it lasts the gap can be walked
+through; they go on holding it. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has
 no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
 names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
@@ -185,7 +186,7 @@ the game:
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would; the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
@@ -202,7 +203,8 @@ end) opens a box for a few words to whoever makes the game. The world waits whil
 The game saves itself each time you enter a room, and every few seconds while nothing is hunting
 you, at once when you earn anything, and when the page is put away: "Continue" on the title screen
 takes up that game ("Latest" in the restore menu). It keeps a second save from the last place
-nothing was hunting you ("Last safe place"), which is the first thing offered when you die, and
+nothing was hunting you ("Last safe place"), which is the first thing offered when you die ("Try again"
+brings you back there whole), and
 has three manual slots. You can die. It is usually funny, and always your own fault.
 
 ### Debug commands (development server only)
