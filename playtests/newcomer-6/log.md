@@ -235,3 +235,41 @@ Would she open it tomorrow without anyone reminding her? Yes, I think so. "She'l
 ## 15:17 Next evening: back to the game
 
 Reloading the page, as if I'd closed my phone and opened the link again the next evening.
+
+The reload put me on the title with "Continue: The Frozen Tarn, score 78". One tap and I was back. Good.
+
+## 15:22 South, toward the Giant's Table (clock 1 h 20)
+
+Map > "Show: The Giant's Table" says "10 south, 1 west". That's a long way. Tapping near the High Garth on the map gave a "Walk to The High Garth" button: five hours on foot, one tap. Lovely on a phone.
+
+South of the High Garth: The Hungry Flat. "To the south is the wall, as it has been for miles. Something howls at the foot of it, to the west, and is answered." The bottom of the picture is a band of grey rock: that's "the wall". The pad down does nothing. So I need a way through. Howling west, so I went east (I'd rather not meet whatever howls).
+
+Bone Hollow: "A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took from other people is lying about for the snow to cover."
+
+DOESN'T FIT (words vs picture): one tent drawn, no fire, nothing lying about (shots/empty-camp-no-fire.png). And though it says stolen things are lying about, tapping the tent did nothing and there's no button to search or take anything. Cost: a little disappointment; I expected to pick something up. Maybe typing would. I didn't try.
+
+The White Mile: the wall again, "Somebody has a fire going at the foot of it, close by to the east." I went on.
+
+Robbers' Gate: three reavers by a fire in a gap in the wall (drawn, good). "Nobody goes through here for nothing. The toll is whatever you've got on you. Pay it, or go round." Both "Talk to the reaver" and "Pay the toll" gave: "Nothing?" They look you up and down. "Then you're no use to us, and you're not going through."
+
+DOESN'T FIT (said vs happens): I have a hatchet, a book of Light, a flint and steel, and a magic coal box on me, and the toll is "whatever you've got on you", but they say "Nothing?" as if I'd emptied my pockets. Also "Talk to" and "Pay" give the same line. Cost: confusion, and I walked three screens east for nothing.
+
+As her: I'm a bit fed up now. I walked east to avoid the howling, and now I have to go all the way back past where I started and toward the howling anyway. There's a "Hit" button, but three of them? No.
+
+## 15:27 Den Notch: wolves, and I die (clock 1 h 24)
+
+Walked back west (three screens) past the Hungry Flat to the Wind-Cut Reach. A yellow line: "The cold has got in at your collar and your cuffs... A fire would see it off; or a roof, or the valley." A "Make a fire" button appeared. Tapped it: "Out here the spark takes... Sit by it a while." "The cold lets go of you." Simple and clear; I liked having a fire to sit by. (Halla's "Out past the valley... a fire will still take" held true. TOLD, held.)
+
+Den Notch: a gap in the wall "no wider than a cart". "A shout in it would come back to you off the stone." Three wolves stand across the throat of it. Tapping one: "It is old, and scarred, and bigger again. Think before you close with it."
+
+As her: "Think before you close with it", so I thought. ISKA stops everything near me, so I'd freeze them and walk past. I said ISKA. What actually happened: MY fire went out (fair, it's next to me), and the wolves, a few steps away, didn't stop at all. I walked toward the gap and "Three wolves have seen you, and are coming."
+
+DOESN'T FIT (puzzle): I used the one magic I have, for exactly the kind of thing it was shown doing (stopping things), after the game told me to think. It did nothing to the wolves and put my own fire out. I don't know if they were too far, or if it doesn't work on animals. Nothing told me. Cost: it led me straight into a fight I was trying to avoid, and I died. I'd guess "A shout in it would come back to you off the stone" is a hint for some other word I don't have (VETH, "opens and pushes", from the journal?). If so, the game let me walk right up to the wolves without it, by the only road I'd been pointed down.
+
+The fight: a gold "!" over my head and the Guard button lights gold; hold it to parry. That was explained right when it happened, which helped. I got "Parried!" twice. But it's three wolves at once with a hatchet; my health bar emptied in about five taps. A line came up: "Hurt, and in no hurry to be hurt again? Menu, then Settings, can make fights gentle (and the cold with them). Running away is allowed too." Kind. I tried to run (pad right) and died while running: "The wolf was hungry, and you were slow." (shots/died-wolves.png)
+
+Hard to tell how much of that was the tool: I tap and the world pauses between my taps, so if anything I was faster than a person.
+
+As her: I died 25 minutes into my second evening, in the first fight I met, after trying to be clever. That stings. The "Try again from Den Notch" button is kind though; I don't lose anything.
+
+Want vs have to: I'm going this way only because I have to.
