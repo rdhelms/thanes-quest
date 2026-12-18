@@ -452,3 +452,48 @@ in the gap. The way through the wall is open."
 As her: two fights in seven minutes. The wolves made sense at least. I'm on "gentle" and my health never got scary this
 time. But this is not why I'm playing: I'm playing for the people. There's nobody out here. I'm going on because the
 Giant's Table is close and it's night, which is when the word shows.
+
+## 07:45 by her evening (clock 1:12): through the wall, and the dead
+
+(Note on times: the times at the head of each stretch are her evening's time, the 06:28 start plus the play clock.
+The real wall clock was only at 06:50 when I stopped, because the tool runs faster than a person.)
+
+Through the gap: The Lookout, then The Door: "A door stands by itself in the snow, shut, in a frame with no house round
+it." Notches on the post: "EYVIND, SIGRUN, and LITTLE ODA. Their notches climb the post a hand at a time, a year at a
+time, LITTLE ODA's fastest of all. The last three were cut deeper than the rest, and all on the same day." Knock: "Nobody
+answers, as you knew nobody would, but you notice you were listening all the same." Open: "You are standing in the snow,
+exactly as cold as you were a moment ago, on the other side of nothing. You wipe your boots anyway." I LOVED this. Three
+taps, a whole family gone, nobody explains it. That's the "what happened here?" I'd want more of. It's the best thing
+since the dog.
+
+Then east toward the Table: The Wolf Pines. I walked in and, the same moment: "A snow bear... Give it room." and "A wolf
+has its teeth in you." Two wolves by the bear, one already biting. I walked back out west, and that worked this time; they
+stayed by the bear. Kept: shots/wolf-pines.png. Then I crept along the bottom of the screen and got through to The Black
+Firs.
+DOESN'T FIT (only noticed): "Two wolves stand over something they have killed" — nothing drawn under them.
+
+The Black Firs: "Away to the north something like a great stone table stands against the sky." DOESN'T FIT: no table drawn
+on the skyline (just mountains), and the map had said the Table was EAST of the Door, not north. Cost: a moment's
+confusion about which way.
+"One of the dead is walking north, and has not turned for you." A blue-grey figure, not bothering me. Fine.
+"High on a bough of one of the pines, something hangs on a cord." It IS drawn (a little sack). I tapped it: "the sack turns
+a little in the wind, as if it were looking for whoever tied it." Buttons: "Shoot the bundle", "Chop down the tree". A
+little puzzle, I was interested.
+And then, because tapping the sack walked me over near the tree, where the dead man was: "One of the dead has stopped walking.
+It turns, slowly, toward you." He is right in front of me with the gold "!" over his head. Kept: shots/dead-turns.png.
+
+## Stopped
+
+Clock 1:12. In The Black Firs, south of the wall, at night, with one of the dead turned on me, on my way to the Giant's Table.
+
+Why: it's the fourth fight in about twelve minutes: a bandit who chased me when the game told me to "go round", three wolves
+in the gap, wolves at the bear's den biting as I walked in, and now a dead man who turned on me because I went to look at a sack
+in a tree. In the first hour there was not one fight, and the game was lovely: people, a sick child, a dog, a drowned wife's
+necklace. South of the wall there are no people, it's dark, and everything bites. I did the one thing that interested me (look
+at the sack) and it got me attacked. That's the moment the game stopped being pleasant, and it's late, so I'm putting the
+phone down.
+
+Would she open it again tomorrow without anybody reminding her? **No.** The last thing she remembers is fighting in the dark,
+and tomorrow evening the farm game is easier and doesn't bite. She'd go back only if her friend asked "did you get to the
+end?", because she does want to know whether the Thane comes home ("None of the songs has the Thane come home"). That pull is
+real, but it isn't enough on its own to beat four fights she didn't choose.
