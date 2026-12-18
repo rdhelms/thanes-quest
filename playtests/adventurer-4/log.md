@@ -598,3 +598,25 @@ Overall: very few puzzles where I was stuck for long, and all the big ones came 
 4. **A novel.** The main story is better at not saying what it's about than most novels I read this year, and it lets me do what a novel can't: make the choice at the kneeling woman myself. A great novel still beats it on sentence-level variety (no "the way you would" six times) and on keeping its whole cast in view (Fenn missing at the end).
 5. **Quest for Glory, the first one, as I remember it.** Closest relative: an adventure with a hero sheet, fights, a valley full of people. Its world was denser, its jokes broader, and every screen had something to poke. Thane's Quest's story is far better and far sadder; its world is thinner and its humour is rarer (the ford death, "Biscuit", Gorm's ewe). Replayed today, QfG's parser is worse than this one, nostalgia aside.
 6. **A big open-world RPG** (Skyrim). Vast, systemic, and I'd be bored of its writing in an hour. Thane's Quest borrows its skeleton (skills, levels, cold, radiant-looking jobs) and the borrowed parts are the weakest parts here. What it does better than Skyrim, it does with words.
+
+## Public review
+
+**Recommended.** 4 hours 15 minutes, to the end and one side story past it.
+
+A winter valley where every fire went out on midwinter night, and a girl lies in the Elder's hall not breathing and not dying. It plays like the Sierra games I grew up on, crossed with a quiet novel: you can click, but type and it answers more, and better. You'll work things out before anyone tells you. The first act's ending is good; the last act's is one of the best I've played in an adventure game, and I won't say a word about it.
+It isn't polished. The parser sometimes refuses the plain thing in front of you (once, at the worst possible moment), the fights are clumsy and mostly best avoided, and the wild between the story places is thin. Do the side stories, all of them, especially the one that sounds like "go drive off some bandits"; it isn't that.
+Bring a free evening and don't skim.
+
+## Paying
+
+Yes, $20, and I'd feel I'd got a good deal; the first hour alone was worth it, and the ending would have been worth it on its own. I'd have asked for my money back only if I'd quit in the fights south of the wall, and I nearly lost my temper there.
+Would I tell a friend? Yes, a particular kind of friend: the ones who read, who played Sierra games, or who'd like Pentiment. I'd say: "There's a little adventure game about a winter village that does the thing good novels do, where nobody says what it's about and you work it out, and the ending got me. The parser's a bit rough. Type everything anyway, and do the side quests." I wouldn't send it yet to friends who want a big open world; they'd find the wild empty.
+
+## Anything else
+
+- I read every word, where many people would skim. A lot of the game's power is in single lines ("not finished"; "Don't do that again"), so skimmers will lose much of it, and a skimmer who misses Toke's or Fenn's hints would be stuck far more than I was. I can't judge sound or music; at the woman in the snow and at the feast, sound could make or break it.
+- The fast-travel coal becoming the ending is the best piece of design in the game: a convenience I used a dozen times turns out to be the way home for someone else. More of that, please: systems that turn out to be story.
+- The game kept its cast in view right up to the end except Fenn and Runa, who mattered most to the mystery. One more scene with Fenn would be worth more than any number of new screens.
+- Act 1's "Not there" / "That one is for whoever it's for" and the feast's cup closed a loop I'd stopped thinking about after three hours. I noticed it only because I'd been warned off the seat on day one. A player who never sat there wouldn't feel it; it might be worth making sure everyone sees it once.
+- I saw project memory before I started (noted at the top). It mentioned tracks, cold, vaults and world-acting magic as systems. I didn't go looking for them because of that, but I did notice when I never found a vault.
+- What would make me tell everyone about it: the same ending, with a parser I could trust in every story scene, and a wild where walking off the road found a story as good as Ash or Ragna as often as it found a box of silver.
