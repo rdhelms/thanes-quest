@@ -797,3 +797,37 @@ the last Thane is the strongest pull in the game, and I want to know what happen
 would give it one more hour, not the rest of the weekend. If Bone Hollow beats me again in the first
 fifteen minutes I'd look the fight up online, and if the answer is "grind" or "cheese it", I'd stop
 for good.
+
+# When I finished
+
+## 1. From memory (without looking at the log)
+
+A village in the snow, Hollowmere, with a hall whose hearth has gone cold. The old Thane is gone and
+nobody has replaced him; the Elder's little girl, Tova, is sick, and the cold hearth is somehow both a
+fact and a sign. I was nobody, a young person sent round the village by Sigga.
+
+People I remember: Sigga, sharp and practical. Halla with the flint. Toke the hunter, who gave me his
+bow. Gorm, who cares about his grain more than his neighbours. Odd, who is grieving. Marta, who turned
+out to be the one keeping the hearth cold, and who stopped when I talked to her instead of fighting.
+Runa, whose bottle started something. Fenn, the keeper of books and songs, dry and sad. Tova, who
+calls me "Big Wolf".
+
+The stone in the wood where I said ISKA for the first time and the falling snow stopped in the air
+like seed in a jar. That is the image I'd tell a friend about.
+
+Lighting the hearth: a log, Halla's flint, Marta persuaded. Tova woke. They made me Thane, and the
+hall had a cup and a bench that I didn't understand until much later.
+
+Side stories: calling off the wolf (Ash) instead of killing it; turning the robbers in the hollow into
+Gorm's sharecroppers; bringing Ragna Toft home with the reavers carrying her; freezing the tarn with
+ISKA to get an amulet out of the ice, for which Fenn gave me a book of Light.
+
+Then Fenn: none of the songs has the Thane come home. The cup and the swept place at the barrow are
+for the last Thane, who went north to the Gate where the wind stops. To follow, I need the sun's name,
+which is under the Giant's Table in the south and can only be read at night.
+
+And the archer at Bone Hollow, who I never beat.
+
+What I've already lost: most of the side characters' exact names beyond those, the order of the
+middle errands, what the reavers wanted, and every number. What stuck is the stone, the cup, Tova,
+and the archer, in that order.
