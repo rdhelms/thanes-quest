@@ -568,3 +568,24 @@ Screenshots: I kept few of the failures (I kept the moments, which in hindsight 
 18. **The woman in the snow.** ORUN shows the boy. KNEEL hints "say it with her". SAY ISKA holds him with her so she can stop and look up. TAKE THE BOY: "He is not yours to carry... Her hands are empty, and yours have a box in them." GIVE THE COAL TO HER. Fair, beautiful, inevitable once seen. The coal (my fast travel all game) is the answer. Parser stumbles inside it: TAKE HER HAND, GIVE THE BOY TO HIS MOTHER.
 19. **The Elder's Work.** "Drive out the reavers." Actually: carry the name Ragna to Marta, carry her answer back. No fight. Fair and moving. The journal's framing hides it.
 Overall: very few puzzles where I was stuck for long, and all the big ones came out of the story. Ron Gilbert would approve. The ones I'd cut or rework are the key-in-a-lock ones (Frost on the tarn) and the gate (the word you were just handed).
+
+## Against the bar
+
+**Where it reached it.**
+- *Its stories should affect players deeply and stay with them.* Yes. The woman in the snow, with her son's unfinished breath, is the thing I'll remember from this year's games. The cup nobody drinks, set out from the first evening ("Not that one. That one is for whoever it's for"), closed at the feast. CALL ASH. "Halves. He'll be robbed." Ragna Toft. These are real.
+- *Give the audience two plus two.* Almost always. I worked out Marta before anyone said it, the Hanging Tree before anyone said it, the boy before I saw him. The game never says what it's about.
+- *Magic defined by its limits and costs.* ISKA is exactly that: hold still and everything near you stops, including the heat. The finale is the same rule at the size of a country. I understood the threat because I had done it myself.
+- *Obstacles come out of the story.* Nearly every one did: the hearth, the grain, the toll, the gate, the snow, the reavers.
+- *Voices recognisable without names.* Mostly: Odd (iron), Sigga (bread and gossip), Halla (the fire), Toke (the hunter's eye), Gorm (the ewe), Marta (Coldhand, "Shut the door"), Tova ("Then you're Biscuit"), Runa (prickly). The feast was a roll call of distinct voices.
+- *Typing is the richer way.* At its best: CALL ASH, MELT THE ICE, WAIT UNTIL NIGHT, RELIEVE THE GUARDS, TALK TO THE DEAD ("like trying to turn a post"), ASK FENN ABOUT THE TWO GIRLS.
+
+**Where it fell short.**
+- *Typing is the richer way* is betrayed at the worst moments: GIVE fails for the thing asked for, the plain verb is refused and the button works, visible people can't be named. A player who types is sometimes worse off than one who clicks, and the failures land in the tenderest scenes ("Nobody here wants it" about a dead child).
+- *Deep and vast.* Deep, yes; vast, no. The story places are deep. Between them the wild is mostly snow screens with a box, a wolf and the same pasted dead tree. The Cold Hut ("Whoever lived here took what they could carry") is filler. I never found a vault, a white deer, Brekka, the gap in the rock, or a reason to wander. Skyrim's vastness is that every direction has a story; here, every direction except the story's has snow.
+- *Combat* is the weakest system: runewords hitting boxes, swings at air, a wolf that just stands there. It's mostly fine because the game lets you avoid it, and the best scenes are the ones without a fight.
+- *Stale world.* People don't notice what I did (the camper's fire, Fenn and the fires, Fenn not at the feast to hear about his gate).
+- *Writing tics* that make one writer visible: "the way you would…", lines that tell me what I just felt.
+
+**Nearest to wow:** the woman in the snow: ORUN, the boy's breath "halfway out of him, not finished", and her breathing on the coal to go home. **Furthest:** GIVE THE BOY TO HIS MOTHER: "Nobody here wants it."
+
+**The one change that would do most, as a player sees it:** make every scene answer the plain, obvious typed verbs for what is in it, starting with GIVE, TAKE, TALK TO and the names of the people and things on screen. Go through each story scene as a typist would, list the ten things anyone would type, and make each one answer in the scene's voice. The stories are already at the bar; the parser is what knocks me out of them.
