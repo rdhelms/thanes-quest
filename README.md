@@ -143,7 +143,19 @@ button offered is a draught (its number does not change). The health bar flashes
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
-Light, Warmed), and how cold you are (Chilled, Cold, Numb).
+Light, Warmed, Hush, Keen, Still, Wind), and how cold you are (Chilled, Cold, Numb).
+
+Eight things grow wild, each in its own country (frostcaps, red moss, pine resin, wolf's-beard,
+crowberries, reed root, starwort only at night, glowcaps only under the ground); a tap or `take`
+picks one, LOOK says what grows about, and it grows back in two days. Each does three things: Taste
+(`eat`) shows the first, Smell the second, and Runa tells what she knows. With a little pot (Runa
+or Halla, 4 silver) and a fire (your own, a hearth, or Runa's), Brew something (`brew resin and
+lichen`, `mix X with Y`) makes a draught of whatever two or three of them have in common, and shows
+which brought what. Draughts mend, warm, give wind, steady a word (ISKA holds longer), hush your
+steps (what keeps its ground gives you more room), sharpen your nose (what is in the screens around
+is said as you come in) or let you see in the dark; bile and chill are the bad ones, never deadly.
+The journal keeps what is known; `what does the resin do`, `what goes with moss` and `what can i
+brew` are typed. Runa buys what you pick and Halla buys what you brew.
 
 Out past the valley the cold gets in. It falls faster in the open, in the wind, the further
 out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
@@ -304,6 +316,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
+  brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   tune.ts            the notation tunes are written in
   noise.ts           seeded noise and hashing, for pictures and for generated country
   validate.ts        checks content before it is played
@@ -318,6 +331,7 @@ src/game/            the game itself, as data
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
+  data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country

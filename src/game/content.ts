@@ -14,6 +14,8 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
+import { brewNouns, draughtItems } from '../engine/brew';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
 const hero: CharSpec = {
@@ -27,6 +29,9 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 
 const items: Record<string, ItemDef> = {
   ...coldItems,
+  ...brewItems,
+  // Every draught that can be brewed from what grows wild.
+  ...draughtItems(brew),
   log: { id: 'log', weight: 0, keep: 'You chose it with some care, and you know whose hearth it is for.', name: 'dry log', nouns: ['log'], kind: 'misc', look: 'A split pine log, dry all through, and a fistful of kindling you split off it. It ought to burn well. Nothing does, here.' },
   flint: {
     id: 'flint', weight: 0, keep: 'It is Halla\'s. You mean to give it back, not leave it in the snow.', name: 'flint and steel', nouns: ['flint'], kind: 'misc',
@@ -70,7 +75,7 @@ const items: Record<string, ItemDef> = {
   tonic: {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
-    use: [{ run: 'tonic' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
+    use: [{ run: 'tonic' }, { learn: 'herb:mend' }, { learn: 'herb:warm' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
   },
   bearskin: {
     id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, wear: { mantle: 'white', cloak: 'white' }, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
@@ -107,7 +112,7 @@ const items: Record<string, ItemDef> = {
     use: [{ heal: 16 }, { say: 'You carve off strips and eat them half frozen, the way hunters do. It is the best meal you have had since you came north.' }],
   },
   herb: {
-    id: 'herb', weight: 1, name: 'frostcap', nouns: ['herb'], kind: 'food', consumed: true,
+    id: 'herb', weight: 1, name: 'frostcap', nouns: ['herb'], kind: 'food', consumed: true, icon: 'frostcap',
     look: 'A small pale mushroom that grows under snow where the ground is sheltered. Bitter, and good for what ails you.',
     use: [{ heal: 8 }, { say: 'It tastes of cold earth and old pennies. Something in you eases all the same.' }],
   },
@@ -662,7 +667,10 @@ const rules: Rule[] = [
   { on: ['price', 'price *'], do: [{ say: 'Nobody here is selling anything.' }] },
   { on: ['heal', 'heal *'], if: [{ knows: 'mend' }], do: [{ say: 'You know a spell for that. It only wants casting.' }] },
   { on: ['heal', 'heal *'], do: [{ say: 'A red draught would do it, or a night in a bed, or the stones of a shrine, if you can find one.' }] },
-  { on: ['brew', 'brew *'], do: [{ say: 'You have no pot, and no idea which mushroom is the other kind. Runa would know.' }] },
+  // Plants and draughts: a pot from Runa or Halla, and what can be done with it.
+  ...brewRules,
+  { on: ['brew', 'brew *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
+  { on: ['brew', 'brew *'], do: [{ say: 'That is not something that goes in a pot.' }] },
   { on: ['hide', 'hide *'], do: [{ say: 'There is nowhere to hide that a wolf\'s nose would not find. You stand up again, with snow down your neck.' }] },
   { on: ['follow', 'follow *'], do: [{ say: 'You follow for a while. The trail crosses another, and that one a third, and all of them turn out to be yours.' }] },
   { on: ['skin', 'skin *'], do: [{ say: 'When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you.' }] },
@@ -835,6 +843,17 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
 ];
 
+// What Runa and Halla have to say about what grows and what is brewed from it, and what they trade in it.
+for (const [id, topics] of Object.entries(brewTopics)) {
+  const ch = chars[id];
+  if (!ch) continue;
+  ch.topics = { ...ch.topics, ...topics };
+  // Before the questions about the country, after the buying and selling.
+  const menu = ch.menu ?? [];
+  const at = menu.findIndex((m) => m.say.startsWith('ask '));
+  ch.menu = at < 0 ? [...menu, ...brewMenus[id]] : [...menu.slice(0, at), ...brewMenus[id], ...menu.slice(at)];
+}
+
 // Everybody has something to say about keeping warm, in their own way; those who live out in it say so unasked.
 for (const [id, topic] of Object.entries(warmthTopics)) {
   const ch = chars[id];
@@ -854,14 +873,17 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
+    // A pot, a fire, and two different things gathered: a draught can be brewed.
+    { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
   ],
   flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
-  vocab,
+  // The draughts brewed answer to what they do: "drink the draught of warmth".
+  vocab: { ...vocab, nouns: { ...vocab.nouns, ...brewNouns(brew) } },
   drawn,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars: { ...chars, ...crossingFolk },
@@ -881,6 +903,7 @@ export const content: Content = {
   calm: [{ flag: 'winter.broken' }],
   rest: [{ flag: 'winter.broken' }],
   cold,
+  brew,
   text,
   hints: [
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },

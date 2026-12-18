@@ -5,6 +5,7 @@ import { buildScene } from './build';
 import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
+import { brewEnter, brewLook } from './brew';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -173,7 +174,10 @@ export class Sim {
   lookOf(def: { look: string; lookWhen?: LookWhen[]; also?: { look: string }[]; lookParts?: { if?: Cond[]; look: string }[] }): string {
     const base = def.lookWhen?.find((v) => all(this, v.if))?.look ?? this.toldHere(def).look;
     const more = def.lookParts?.filter((v) => all(this, v.if)).map((v) => v.look) ?? [];
-    return [base, ...more].join(' ');
+    // Something that grows, carried: what has been found out about it.
+    const id = (def as { id?: string }).id;
+    if (id && this.content.items[id] === def) more.push(brewLook(this, id));
+    return [base, ...more].filter(Boolean).join(' ');
   }
 
   /** Of the ways something can be told (its own, and any `also`), the one this place has. */
@@ -465,6 +469,8 @@ export class Sim {
     } else {
       add(rs.gone);
       drop(rs.shown);
+      // Something that grows back is gone from now: it comes again a while after this.
+      if ((roomOf(this.content, roomId)?.things ?? []).find((t) => t.id === thing)?.regrow) (rs.goneAt ??= {})[thing] = this.state.tick;
     }
   }
 
@@ -485,7 +491,11 @@ export class Sim {
   /** Things currently present in the room. */
   things(): ThingDef[] {
     const rs = this.rs;
-    const here = (this.room.things ?? []).filter((t) => !rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
+    const tick = this.state.tick;
+    // What grows wild comes back a while after it was taken; a flower that opens only at night is not there by day.
+    const gone = (t: ThingDef): boolean => rs.gone.includes(t.id) && !(t.regrow && tick - (rs.goneAt?.[t.id] ?? tick) >= t.regrow);
+    const now = (t: ThingDef): boolean => !t.when || (t.when === 'night' ? this.daylight() <= 0.35 : this.daylight() > 0.35);
+    const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && (!t.hidden || rs.shown.includes(t.id)));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
@@ -683,6 +693,8 @@ export class Sim {
     if (this.isDark()) this.say(this.text('dark'));
     // The room's own rules for arriving, then the game's.
     for (const r of [...(def.rules ?? []), ...this.content.rules]) if (r.enter && this.state.room === id && all(this, r.if)) run(this, r.do);
+    // A nose made keen by something drunk says what is about, on every side.
+    if (this.state.room === id) brewEnter(this);
   }
 
   /** Is the player out beyond the valley? Indoors counts as wherever the door leads out. */

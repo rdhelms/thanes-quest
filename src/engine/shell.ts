@@ -2,7 +2,7 @@
 // keys into intent messages. It owns no world state; in a networked game this is the client.
 // Still no DOM here, so tests can drive it.
 
-import { hostile, keeping, threat, warded } from './combat';
+import { hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
@@ -11,7 +11,7 @@ import { ICONS } from './icons';
 import { all, questKey } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
-import type { ActorState, Content, DoorDef, GameState, Intent } from './types';
+import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { routeTo, type Pace } from './walk';
 
 export interface Store {
@@ -693,7 +693,7 @@ export class Shell {
       if (a.kind !== 'enemy' || !hostile(sim, a) || (a.ai.lag ?? 0) > 0) continue;
       const def = this.content.enemies[a.ref];
       if (!def || def.ai === 'boss') continue;
-      if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, a.ai.post + 10), moving: false, foe: a });
+      if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, postOf(sim, a) + 10), moving: false, foe: a });
       // The dead held at the edge of warded ground have eyes for nothing else: no berth needed.
       else if (!a.ai.seen && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
         // The dead on their road turn only for somebody close, or coming at them (and a walk
@@ -797,6 +797,7 @@ export class Shell {
       }
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
+      else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
       else if (e.t === 'sound') this.settings.sound && this.sounds.push(e.id);
       else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'room') {
@@ -1250,6 +1251,24 @@ export class Shell {
     // Out of doors after dark, the night has its own music.
     if (cues.night && sim.room.scene.kind === 'outdoor' && sim.daylight() < 0.3) return cues.night;
     return sim.room.music ?? cues.fallback;
+  }
+
+  /**
+   * A choice the world has put to the player (what to brew, say): a list whose rows each send a
+   * line, or open a list of their own in front of it.
+   */
+  private choice(title: string, rows: ChoiceRow[]): Modal {
+    return {
+      k: 'list', title, items: rows.map((r) => r.label), sel: 0, cancel: true,
+      pick: (i) => {
+        const r = rows[i];
+        if (r?.rows) this.modals.unshift(this.choice(r.title ?? r.label, r.rows));
+        else if (r?.line) {
+          this.tries = 0;
+          this.queue.push({ t: 'say', line: r.line, afoot: true });
+        }
+      },
+    };
   }
 
   /** The conversation menu: what this character can be asked, sold or given right now. */

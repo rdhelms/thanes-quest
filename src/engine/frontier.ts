@@ -8,6 +8,7 @@ import { mix, stream } from './noise';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
+import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
 
@@ -618,9 +619,37 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const things = (def.things ?? []).every((t) => canReach(seen, t.x, t.y, t.reach ?? 30));
     const folk = (def.npcs ?? []).every((n) => canReach(seen, n.x, n.y, 40));
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
-    if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) return def;
+    if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) return grow(c, X, Y, def, (x, y) => canReach(seen, x, y, 22));
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
+}
+
+/**
+ * What grows wild in a place made, to be gathered (Content.brew): from dice of its own, added once
+ * the place is made, and only where it can be reached, so that nothing else in the place moves for it.
+ */
+function grow(c: Content, X: number, Y: number, def: RoomDef, reachable: (x: number, y: number) => boolean): RoomDef {
+  const b = c.brew;
+  const biome = kindAt(c, X, Y);
+  if (!b || !biome || biome === 'valley' || biome === 'pass') return def;
+  const f = c.frontier!;
+  const gr = stream(mix(X, Y, f.seed, 4711));
+  const things = [...(def.things ?? [])];
+  const props = def.scene.props;
+  for (const g of b.grow) {
+    if (!g.in.includes(biome) || gr() >= g.chance) continue;
+    const plant = b.plants[g.item];
+    const item = c.items[g.item];
+    if (!plant || !item) continue;
+    for (let k = 0; k < 10; k++) {
+      const x = Math.round(gr() < 0.5 ? 36 + gr() * 96 : 190 + gr() * 94);
+      const y = Math.round(142 + gr() * 14);
+      if (!reachable(x, y) || props.some((p) => Math.abs(p.x - x) < 20 && Math.abs(p.y - y) < 10) || things.some((t) => t.reach !== 400 && Math.abs(t.x - x) < 24 && Math.abs(t.y - y) < 10) || (def.doors ?? []).some((d) => x > d.x0 - 14 && x < d.x1 + 14 && y < d.y1 + 18)) continue;
+      things.push({ id: `grow.${g.item}`, nouns: item.nouns, x, y, reach: 26, icon: plant.icon, take: g.item, takeSay: plant.took, look: plantLook(plant, mix(X, Y, f.seed, 4713), mix(X, Y, f.seed, 4719)), regrow: b.regrow, ...(g.when ? { when: g.when } : {}) });
+      break;
+    }
+  }
+  return { ...def, things };
 }
 
 /** What a valley road runs through, by its position alone: woodland, open ground or a small mere. */
@@ -1276,7 +1305,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     if ((ground === 'pines' || ground === 'deadwood' || ground === 'mere') && f.herb && roll() < 0.45) {
       const at = spot();
-      if (at) things.push({ id: 'herb', nouns: ['herb'], x: at[0], y: at[1], reach: 26, icon: 'herb', take: f.herb, takeSay: f.text.herbTake, look: byPlace(f.text.herb, mix(X, Y, f.seed, 4505)) });
+      if (at) things.push({ id: 'herb', nouns: ['herb'], x: at[0], y: at[1], reach: 26, icon: c.brew?.plants[f.herb]?.icon ?? 'herb', take: f.herb, takeSay: f.text.herbTake, look: byPlace(f.text.herb, mix(X, Y, f.seed, 4505)), ...(c.brew ? { regrow: c.brew.regrow } : {}) });
     }
     if ((biome === 'open' || biome === 'crags' || biome === 'ruin') && roll() < 0.35 && !remains) {
       const at = spot();

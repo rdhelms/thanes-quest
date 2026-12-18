@@ -2,6 +2,7 @@
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
 import { castCold, stage as coldStage } from './cold';
+import { brewAbout, brewable, brewCommand, brewJournal, brewLine, isPlant } from './brew';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
@@ -113,7 +114,7 @@ export function bagRows(sim: Sim): { id: string; label: string; weight: number }
       // A smith's work shows as a number after the name.
       const temper = p.weapon === id ? p.temper?.weapon : p.armor === id ? p.temper?.armor : 0;
       const weight = sim.weight(id) * (n - (sim.onPerson(id) ? 1 : 0));
-      return { id, label: `${it?.name ?? id}${temper ? ` +${temper}` : ''}${n > 1 ? ` x${n}` : ''}${worn}`, weight };
+      return { id, label: `${it?.short ?? it?.name ?? id}${temper ? ` +${temper}` : ''}${n > 1 ? ` x${n}` : ''}${worn}`, weight };
     });
 }
 
@@ -228,9 +229,12 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
   const out: { label: string; line: string }[] = [];
   const can = (verb: string): boolean => !!it.use && USE_VERBS[verb].includes(it.kind);
   if (it.kind === 'potion' && can('drink')) out.push({ label: 'Drink', line: `drink ${noun}` });
-  else if (it.kind === 'food' && can('eat')) out.push({ label: 'Eat', line: `eat ${noun}` });
+  else if (it.kind === 'food' && can('eat')) out.push({ label: isPlant(sim.content, id) ? 'Taste' : 'Eat', line: `eat ${noun}` });
   else if (it.kind === 'tome' && can('read')) out.push({ label: 'Read', line: `read ${noun}` });
   else if (can('use')) out.push({ label: 'Use', line: `use ${noun}` });
+  if (isPlant(sim.content, id)) out.push({ label: 'Smell', line: `smell ${noun}` });
+  // Something that grows, with a pot and a fire and something else to put in with it.
+  if (isPlant(sim.content, id) && brewable(sim)) out.push({ label: 'Brew with it', line: `brew ${noun}` });
   if (it.kind === 'weapon' || it.kind === 'bow' || it.kind === 'shield') {
     const held = p.weapon === id || p.shield === id;
     out.push(held ? { label: 'Put away', line: `unequip ${noun}` } : { label: 'Ready', line: `equip ${noun}` });
@@ -264,6 +268,9 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
     .sort((a, b) => Number(a.stage >= a.q.done) - Number(b.stage >= b.q.done));
   for (const { q, stage } of known) lines.push(`${q.name}${stage >= q.done ? ' (done)' : ''}`, `  ${sim.fill(q.stages[stage] ?? '')}`, '');
   if (!lines.length) lines.push(sim.text('noQuests'));
+  // What has been found out about what grows wild, and what came of brewing it.
+  const brewed = brewJournal(sim);
+  if (brewed.length) lines.push(...brewed);
   return { title: 'Journal', lines };
 }
 
@@ -465,7 +472,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([sim.lookOf(sim.room), ...whatIsAbout(sim)].join(' '));
+      else if (!nouns.length) sim.say([sim.lookOf(sim.room), brewAbout(sim), ...whatIsAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // After dark the sky is a different thing to look at.
@@ -1459,6 +1466,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const place = /^(?:the\s+)?valley$/i.test(said) ? 'hollowmere' : said;
     return who && !/^(?:them|him|her|it|everyone|everybody|all of them|you)$/i.test(who) ? `ask ${who} about ${place}` : `ask about ${place}`;
   });
+  // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.
+  line = brewLine(sim, line);
   if (placeAsked(sim, line)) return;
   if (menuAsked(sim, line, afoot)) return;
   if (questionAsked(sim, line, afoot)) return;
@@ -1566,6 +1575,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     if (cast(sim, spell) && !fire(sim, rules, 'cast', [spell])) castCold(sim, spell);
     return;
   }
+  // Tasting, smelling and brewing what grows wild (Content.brew): the same wherever it is done.
+  if (brewCommand(sim, verb, nouns, walk ? line : null)) return;
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;
   if (builtin(sim, verb, nouns, walk ? line : null, qty)) return;
   // The game's own rules for this, then what the person it is done to makes of it, and only then

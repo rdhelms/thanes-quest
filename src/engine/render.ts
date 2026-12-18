@@ -1032,7 +1032,8 @@ export class Renderer {
     const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
     // And whatever the cold has done: it is said here too, for as long as it lasts.
     const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
-    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', chill].filter(Boolean).join(' ');
+    // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind.
+    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', chill].filter(Boolean).join(' ');
     if (boons) drawText(fb, SW, SW - boons.length * 8, PIC_Y + PH + 16, boons, UI.gold);
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.

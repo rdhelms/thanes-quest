@@ -95,6 +95,7 @@ export interface CharSpec {
 
 export type Cond =
   | { flag: string; is?: Value; min?: number }
+  /** Carrying this many of a thing (or, with a trailing *, of anything whose id starts so: "brew:*"). */
   | { has: string; n?: number }
   | { gold: number }
   | { near: string; d?: number }
@@ -129,6 +130,10 @@ export type Cond =
   | { fire: boolean }
   /** True where there is wood to be had for a fire, here or carried (or, with false, none). */
   | { wood: boolean }
+  /** True where a draught could be brewed now: a pot, a fire, and two different things to brew (Content.brew). */
+  | { brewable: boolean }
+  /** Carrying a pot and two different things to brew (whether or not there is a fire). */
+  | { brewkit: boolean }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -164,7 +169,11 @@ export type Effect =
   /** Run the effects only some of the time (0..1), by the game's seeded dice. */
   | { chance: number; do: Effect[] }
   /** Warmth put back into the player (or, less than nothing, taken out), out of a hundred. Nothing, where the cold does not bite. */
-  | { warm: number };
+  | { warm: number }
+  /** A brewed draught drunk: these of Content.brew's effects, done and said together. */
+  | { brewed: string[] }
+  /** One of a plant's effects found out ("frostcap:warm"), for the journal (Content.brew). */
+  | { learn: string };
 
 export interface Rule {
   /** Typed-command pattern(s): "verb noun noun", with * for any noun and a|b for alternatives. */
@@ -234,6 +243,10 @@ export interface ThingDef {
   store?: boolean;
   /** Set on the things the engine makes of what lies on the ground: how many there are. */
   pile?: number;
+  /** Taken, it grows back after this many ticks: something that grows wild. */
+  regrow?: number;
+  /** Only there by night (or only by day): a flower that opens in the dark. */
+  when?: 'day' | 'night';
 }
 
 export interface LookWhen {
@@ -425,6 +438,8 @@ export interface ItemDef {
   carry?: number;
   /** The name of more than one, where adding an s will not do. */
   plural?: string;
+  /** A shorter name for a row of the bag, where the whole one will not fit. */
+  short?: string;
   /** Which small picture stands for it lying on the ground, if not the one its kind suggests. */
   icon?: string;
 }
@@ -1158,6 +1173,109 @@ export interface FrontierDef {
  * can be seen and mended (no striding out, weaker blows, breath slow to come back, then a slower
  * walk), and never a life. It does not bite at all when the fights are gentle.
  */
+/**
+ * Plants and other things that grow wild, and the draughts brewed from them (see brew.ts). Each
+ * plant has three effects: the first is found by tasting it, the second by smelling it or asking
+ * somebody who knows, and all of them by brewing it. Two or three different plants brewed together
+ * at a fire make a draught of whatever effects two of them share; nothing, if none.
+ */
+export interface BrewDef {
+  /** What brewing is done in: carried, it lets the player brew at any fire. */
+  pot: string;
+  /** The effects, by id, in the order they are listed. */
+  effects: Record<string, BrewEffect>;
+  /** The plants, by item id. */
+  plants: Record<string, BrewPlant>;
+  /** Where each plant grows out in the wild, by the kind of country: one roll per screen. */
+  grow: { item: string; in: string[]; chance: number; when?: 'day' | 'night' }[];
+  /** How long a plant takes to grow back once taken, in ticks. */
+  regrow: number;
+  /** Draughts that are an item of the game's own: the effects (sorted ids joined by '+') to the item. */
+  known?: Record<string, string>;
+  /** Under the ground, now and then, in a room of a vault: this plant (Content.vaults). */
+  under?: { item: string; chance: number };
+  words: BrewWords;
+}
+
+export interface BrewEffect {
+  /** As a draught is named after it: "draught of warmth and wind". */
+  name: string;
+  /** Said when it is found in a plant by tasting it, or felt in a draught. */
+  felt: string;
+  /** Said of it, smelt in a plant: a hint, in so many words. */
+  smelt: string;
+  /** Health put back, or (less than nothing) taken, never below one. */
+  heal?: number;
+  /** Warmth put back, or taken; with `hold`, held that many ticks besides. */
+  warm?: number;
+  hold?: number;
+  /** Breath filled (1) or emptied (0). */
+  breath?: number;
+  /** A flag set to the tick it wears off: a boon (`might`, `light`) the engine knows. */
+  boon?: string;
+  ticks?: number;
+  /** A bad one: brewing a draught with it is a risk. */
+  bad?: boolean;
+  /** For a taste, how much of the effect: a fraction of the whole. */
+  taste?: number;
+}
+
+export interface BrewPlant {
+  /** Its three effects: the first is known by its taste, the second by its smell. */
+  effects: [string, string, string];
+  /** What it smells of. */
+  smell: string;
+  /** What it tastes of. */
+  taste: string;
+  /** Where it grows, for the journal. */
+  where: string;
+  /** How it is drawn where it grows, and what it says: one of the first parts with one of the second, by place. */
+  icon: string;
+  nouns: string[];
+  look: [string[], string[]];
+  took: string;
+  /** Where it grows, seen: a phrase for LOOK ("beads of resin on a torn pine"). */
+  here: string;
+}
+
+export interface BrewWords {
+  noFire: string;
+  /** %s: a plant growing here, to be picked before it is tasted. */
+  tasteFirst: string;
+  fewer: string;
+  /** %s: the one plant named twice over. */
+  same: string;
+  notCarried: string;
+  /** %s: what went in, when they had nothing in common. */
+  nothing: string;
+  /** %s: what went in; %d: the draught made. */
+  made: string;
+  /** %s: what each was seen to do. */
+  found: string;
+  badMade: string;
+  /** %p a plant, %e an effect, found out. */
+  learned: string;
+  pickFirst: string;
+  pickNext: string;
+  pickThird: string;
+  brewTwo: string;
+  journal: string;
+  nothingOf: string;
+  recipes: string;
+  noRecipes: string;
+  /** Said once, the first time a draught is made. */
+  firstBrew: string;
+  /** %s: the effects of a plant known so far. */
+  knownLine: string;
+  noneKnown: string;
+  oneLeft: string;
+  /** %n: how many of its effects are still to be found. */
+  left: string;
+  keen: { kinds: Record<string, string>; none: string; lead: string; ways: Record<string, string> };
+  /** LOOK's sentence for what is growing about (%s: the plants' phrases). */
+  about: string;
+}
+
 export interface ColdDef {
   /** While these hold it does not bite at all: the winter has broken, say. */
   off?: Cond[];
@@ -1255,6 +1373,8 @@ export interface Content {
   calm?: Cond[];
   /** The cold, out in the country: something to live with (see cold.ts). None if absent. */
   cold?: ColdDef;
+  /** Things that grow wild, and draughts brewed from them, found out by trying (see brew.ts). None if absent. */
+  brew?: BrewDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1313,6 +1433,8 @@ export interface RoomState {
   ground?: Pile[];
   /** What is kept in the room's store (a ThingDef with `store`), by item. */
   stored?: Record<string, number>;
+  /** When each thing that grows back was taken. */
+  goneAt?: Record<string, number>;
 }
 
 export interface Pile {
@@ -1430,6 +1552,14 @@ export type Intent =
   /** How hard the world hits: gentle takes two fifths off every blow the player takes. */
   | { t: 'ease'; gentle: boolean };
 
+/** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
+export interface ChoiceRow {
+  label: string;
+  line?: string;
+  title?: string;
+  rows?: ChoiceRow[];
+}
+
 export type SimEvent =
   /** Something to be read. `idle` marks news that keeps: it need not stop a fight to be told. */
   | { t: 'say'; text: string; who?: string; idle?: boolean }
@@ -1450,6 +1580,8 @@ export type SimEvent =
   | { t: 'page'; title: string; lines: string[]; heads?: number[] }
   /** The player has asked to see the map. */
   | { t: 'map' }
+  /** A choice to be made from a list: each row sends a line, or opens a list of its own. */
+  | { t: 'choose'; title: string; rows: ChoiceRow[] }
   /** A typed line wants the player within `d` of a point first; the line is to be sent again there. */
   | { t: 'approach'; x: number; y: number; d: number; line: string }
   /**

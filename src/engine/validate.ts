@@ -23,7 +23,8 @@ export function validate(c: Content, only?: RoomDef): string[] {
   for (const r of Object.values(c.rooms)) if (r.vocab) parser.addNouns(r.vocab);
 
   const noun = (where: string, n: string): void => void (parser.hasNoun(n) || errs.push(`${where}: noun "${n}" is not in the vocabulary`));
-  const item = (where: string, id: string): void => void (c.items[id] || errs.push(`${where}: unknown item "${id}"`));
+  // "brew:*" is any item whose id begins so: there must be at least one.
+  const item = (where: string, id: string): void => void (c.items[id] || (id.endsWith('*') && Object.keys(c.items).some((k) => k.startsWith(id.slice(0, -1)))) || errs.push(`${where}: unknown item "${id}"`));
   const room = (where: string, id: string): void => void (roomOf(c, id) || errs.push(`${where}: unknown room "${id}"`));
 
   const conds = (where: string, list?: Cond[]): void => {
