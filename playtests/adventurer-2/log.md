@@ -451,3 +451,31 @@ DOESN'T FIT (words vs picture): after she came to me, Ash isn't drawn anywhere; 
 Side story verdict so far: Wolf Winter — did it because Toke's silence about his dog was a hook, and
 it paid off. 10 minutes. Worth it.
 
+## 00:25 — the robbers' hollow (clock 1:36)
+
+"(something has come)" again on arrival. I still don't know what it means.
+Bandit camp: two hide tents, a dead fire, three people. "three people sitting round the fire as if it
+were lit." DOESN'T FIT (words vs picture, minor): all three are drawn standing.
+The big man: "Say it from there ... He has not got up, and you are not sure he can." He's kept Gorm's
+sack, tied, uneaten: "It's seed. You don't eat seed." They mean to sow it south "where it's not so cold
+yet" and pay Gorm back. "And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when
+she's frightened." / "I wasn't frightened," says the woman with the bow. — That's three distinct
+voices in four lines. Good. "look at bandits": "He has the hands of somebody who has worked land.
+Round his neck, on a thong, is an iron door-key." — Eldmark refugees, I bet (Sigga: "It got too cold
+to keep forty"). Two plus two again. Good.
+
+But: they're freezing round a dead fire, I'm the Thane, I have flint and steel, and the valley's fires
+burn again because of me. The thing anyone would try:
+"light fire" / "light the campfire" → "You strike a spark, and out here it would take. But there is
+nothing here you want burnt." There's a laid fire they've been trying to light for nine days.
+"give flint to man" → "Nobody here wants it."
+"tell them the fires burn again in hollowmere" → unknown word "burn".
+"talk to big man" → "There is nobody near enough to hear you." (He just spoke to me.)
+"ask big man about key" → "there is nobody here to ask." "look at big man" / "look at woman" → "You
+see nothing like that here." Only "bandits" works, and every ask gives the same one line.
+DOESN'T FIT (puzzles and story): the kind, obvious, story-made action — warm them, or bring them in —
+gets refusals that contradict the scene ("nothing here you want burnt", "nobody near enough to hear").
+Cost: about four minutes, and real annoyance. This is where a typist feels the walls.
+
+So: take the sack or leave it and carry their message. I'll carry the message to Gorm.
+
