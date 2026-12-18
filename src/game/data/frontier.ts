@@ -4,6 +4,7 @@
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
 import { finds, wordSays } from './finds';
+import { meetSights, meetTrails } from './meets';
 import { trails } from './trails';
 import { vaults } from './vaults';
 
@@ -592,10 +593,11 @@ export const frontier: FrontierDef = {
   game: { pines: 'deer', open: 'deer', mere: 'deer' },
   rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
-  sights,
+  // Things written by hand that stand once each; and then, placed after them, the people met.
+  sights: [...sights, ...meetSights],
   vaults,
   finds,
-  trails,
+  trails: { ...trails, kinds: { ...trails.kinds, ...meetTrails } },
   wordSays,
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
   // little does. A reaver camp is never empty.

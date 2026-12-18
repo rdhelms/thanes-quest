@@ -183,8 +183,22 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
     }
 
   }
-  // Roof: thatch showing at the eaves, deep snow above
+  // Roof: thatch showing at the eaves, deep snow above; or, stripped, only the rafters left, and
+  // not all of those: somebody has been taking it down to burn.
   const ry = wt - roofH;
+  if (p.v === 'stripped') {
+    const rl = x + w * 0.16;
+    const rr = x + w * 0.84;
+    line(sc, rl, ry, rr, ry, R.wood, 0.3, y, 2);
+    for (let k = 0; k <= 6; k++) {
+      if (k === 2 || k === 3 || k === 5) continue;
+      const t = k / 6;
+      line(sc, lerp(rl, rr, t), ry, lerp(x - 6, x + w + 6, t), wt + 2, R.wood, 0.36 + 0.1 * (k & 1), y, 1.6);
+    }
+    for (let px = Math.floor(x - 4); px < x + w + 4; px++) sc.put(px, wt + 2, R.wood, 0.18, y);
+    sc.blockRect(x - 3, y - 7, x + w + 3, y + 1);
+    return;
+  }
   const ey = wt + 3;
   const rl0 = x + w * 0.16;
   const rr0 = x + w * 0.84;

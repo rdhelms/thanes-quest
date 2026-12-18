@@ -42,6 +42,20 @@ export function vaultAt(c: Content, X: number, Y: number): VaultDef | null {
   return here;
 }
 
+/**
+ * Whether the dice alone would put a way under the ground in a cell, before anything else is
+ * asked of the place: so that what is placed by hand can keep off it without asking the sights.
+ */
+export function vaultDice(c: Content, X: number, Y: number): boolean {
+  const f = c.frontier;
+  const kind = kindAt(c, X, Y);
+  const depth = depthOf(c, X, Y);
+  const fits = (f?.vaults ?? []).filter((v) => kind && v.biomes.includes(kind) && depth >= (v.minDepth ?? 1));
+  if (!f || !fits.length) return false;
+  let r = stream(mix(X, Y, f.seed, 7717))();
+  return !!fits.find((v) => (r -= v.odds) < 0);
+}
+
 /** Where the dice would put a vault, before vaults are kept apart. */
 function rolled(c: Content, X: number, Y: number): VaultDef | null {
   const f = c.frontier;

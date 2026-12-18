@@ -8,7 +8,7 @@ import { mix, stream } from './noise';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
-import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
+import { parseVaultRoom, planOf, vaultAt, vaultDice, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -555,7 +555,13 @@ export function sights(c: Content): Map<string, SightDef> {
     if (at) taken.add(wildId(at[0], at[1]));
   }
   const lies = (side: Side, x: number, y: number): boolean => (side === 'w' ? x < 0 && -x >= Math.abs(y) : side === 'e' ? x > 0 && x >= Math.abs(y) : side === 'n' ? y < 0 && -y >= Math.abs(x) : y > 0 && y >= Math.abs(x));
-  f.sights.forEach((s, n) => {
+  // People met in the wild are placed after everything else, so that nothing else moves for them;
+  // and only where somebody could stop and be stopped for: not on the dead's road, not under a
+  // wall, and not where a way under the ground would be.
+  const fit = (s: SightDef, x: number, y: number): boolean =>
+    !s.meet || (!onDeadRoad(c, x, y) && (['n', 's', 'e', 'w'] as Side[]).every((w) => edgeOf(c, x, y, w) === 'open') && !vaultDice(c, x, y));
+  const order = [...f.sights.entries()].sort(([a, s], [b, t]) => (s.meet ? 1 : 0) - (t.meet ? 1 : 0) || a - b);
+  for (const [n, s] of order) {
     for (let r = (s.minDepth ?? 1) + reachOf(c); r <= 24; r++) {
       const ring: [number, number][] = [];
       for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r) ring.push([dx, dy]);
@@ -563,13 +569,14 @@ export function sights(c: Content): Map<string, SightDef> {
       for (let k = 0; k < ring.length; k++) {
         const [x, y] = ring[(start + k) % ring.length];
         const id = wildId(x, y);
-        if (taken.has(id) || !s.biomes.includes(kindAt(c, x, y) ?? '') || (s.side && !lies(s.side, x, y))) continue;
+        if (taken.has(id) || !s.biomes.includes(kindAt(c, x, y) ?? '') || (s.side && !lies(s.side, x, y)) || !fit(s, x, y)) continue;
         taken.add(id);
         found!.set(id, s);
-        return;
+        r = Infinity;
+        break;
       }
     }
-  });
+  }
   return found;
 }
 
@@ -932,6 +939,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
   }
   if (own?.props) props.push(...own.props);
+  // Where people are met, nothing hunting comes, and nobody has left a chest lying about.
+  if (sight?.meet) {
+    peaceful = true;
+    chest = false;
+  }
   // Now and then, somebody's or something's prints across the snow: whoever passed this way, and
   // which way they were going. Drawn from the cell's own numbers, apart from everything else.
   const tr = stream(mix(X, Y, f.seed, 733));
@@ -1169,11 +1181,37 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     else if (f.gates[hand]?.includes(BACK[way])) exits[way] = hand;
   }
 
+  let sightAt: [number, number] | null = null;
   if (sight) {
     const at = spot() ?? [side < 0 ? 70 : 250, 158];
+    sightAt = at;
+    // Whatever is placed about it is kept inside the picture, and off the middle of it, where the ways across go.
+    const by = (dx: number, dy: number): [number, number] => {
+      let x = Math.max(18, Math.min(302, at[0] + dx));
+      const y = Math.max(walkTop + 8, Math.min(170, at[1] + dy));
+      if (y > 120 && y < 152 && Math.abs(x - 160) < 20) x = x < 160 ? 140 : 180;
+      return [x, y];
+    };
     if (sight.prop) props.push({ ...sight.prop, x: at[0], y: at[1] });
     for (const w of sight.when ?? []) when.push({ if: w.if, props: [{ ...w.prop, x: at[0], y: at[1] }] });
+    for (const m of sight.more ?? []) {
+      const placed = m.props.map((p) => {
+        const [x, y] = by(p.x, p.y);
+        return { ...p, x, y, ...(p.x1 !== undefined ? { x1: p.x1 - p.x + x } : {}), ...(p.y1 !== undefined ? { y1: p.y1 - p.y + y } : {}) };
+      });
+      if (m.if?.length) when.push({ if: m.if, props: placed });
+      else props.push(...placed);
+    }
     things.push({ reach: 34, ...sight.thing, id: sight.id, x: at[0], y: at[1] + 2 });
+    for (const t of sight.things ?? []) {
+      const [x, y] = by(t.x, t.y);
+      things.push({ reach: 34, ...t, x, y });
+    }
+    for (const n of sight.npcs ?? []) {
+      const [x, y] = by(n.x, n.y);
+      const wander = n.wander ? ([...by(n.wander[0], n.wander[1]), ...by(n.wander[2], n.wander[3])] as [number, number, number, number]) : undefined;
+      npcs.push({ ...n, x, y, ...(wander ? { wander } : {}) });
+    }
     for (const r of sight.rules ?? [])
       rules.push({ ...r, do: r.do.map((e) => ('spawn' in e ? { ...e, x: at[0] + e.x, y: at[1] + e.y, level: e.level ?? level + 1 } : e)) });
     if (sight.life) {
@@ -1291,7 +1329,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const tr = stream(mix(X, Y, f.seed, 9203));
     const last = leg.trail.cells.length - 1;
     const by = leg.trail.by;
-    const goal = by === 'fled' ? (found && found.def.id === leg.trail.kind ? found.at : null) : keptAt;
+    const goal = by === 'met' ? sightAt : by === 'fled' ? (found && found.def.id === leg.trail.kind ? found.at : null) : keptAt;
+    // People's prints: nothing keeps the ground they go to, so they are as fresh or as old as they are.
+    const people = by === 'fled' || by === 'met';
     // Where it can first be made out: well back from the side it goes out by.
     const away = (r: number): number => Math.round(r);
     const start: [number, number] =
@@ -1313,41 +1353,42 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           (side ? side === 'e' || side === 'w' : across) ? [x, y + off * 5] : [x + off * 8, y];
         return { t: 'prints', v, seed: mix(X, Y, k, 9209) % 900, fade, pts: [shift(a, leg.from), shift(m, null), shift(b, leg.to)] };
       });
-    if (by === 'fled') layers.push(...draw(1));
+    if (people) layers.push(...draw(by === 'met' ? 0 : 1));
     else when.unshift({ if: [{ kept: leg.goal }], layers: draw(0) }, { if: [{ not: { kept: leg.goal } }], layers: draw(1) });
     const reading = ends
       ? goal ? w.end : w.lost ?? w.end
       : [w.read[Math.min(w.read.length - 1, last > 1 ? Math.round((leg.index * (w.read.length - 1)) / (last - 1)) : 0)], leg.index === 0 ? w.start : '', company ? w.company : '', leg.index === last - 1 ? w.near : ''].filter(Boolean).join(' ');
     const fresh = by !== 'fled' && w.fresh ? w.fresh : w.old;
+    const kept = people ? [] : [{ kept: leg.goal }];
     const FOLLOW = ['follow tracks', 'follow', 'follow wolf', 'follow bear', 'follow bandit', 'follow person', 'follow sledge'];
     things.push({
       id: 'trail', nouns: ['tracks'], x: 160, y: 150, reach: 400, look: fill(ends ? reading : `${reading} ${fresh}`),
-      ...(by !== 'fled' && !ends ? { lookWhen: [{ if: [{ not: { kept: leg.goal } }], look: fill(`${reading} ${w.old}`) }] } : {}),
+      ...(!people && !ends ? { lookWhen: [{ if: [{ not: { kept: leg.goal } }], look: fill(`${reading} ${w.old}`) }] } : {}),
       // At a creature's ground, what made them is there to be seen: nothing more to follow.
-      try: ends && by !== 'fled' ? [] : ['follow the tracks'],
+      try: ends && !people ? [] : ['follow the tracks'],
     });
     const follow: Rule[] = [];
     // Whoever follows them is told, on each screen they come to, what the prints say there.
     const TRACKING = { set: 'tracking', to: leg.goal };
     const tracking = { flag: 'tracking', is: leg.goal };
     // (At the end of people's trail, only where they come to: following them that last way tells the rest.)
-    if (ends && by === 'fled' && goal) rules.push({ enter: true, if: [tracking], do: [{ note: fill(w.endSeen) }] });
-    else if (ends || by === 'fled') rules.push({ enter: true, if: [tracking], do: [{ say: fill(ends ? reading : `${reading} ${fresh}`) }] });
+    if (ends && people && goal) rules.push({ enter: true, if: [tracking], do: [{ note: fill(w.endSeen) }] });
+    else if (ends || people) rules.push({ enter: true, if: [tracking], do: [{ say: fill(ends ? reading : `${reading} ${fresh}`) }] });
     else rules.push(
       { enter: true, if: [tracking, { kept: leg.goal }], do: [{ say: fill(`${reading} ${fresh}`) }] },
       { enter: true, if: [tracking, { not: { kept: leg.goal } }], do: [{ say: fill(`${reading} ${w.old}`) }] },
     );
     if (leg.to) follow.push({ on: FOLLOW, do: [TRACKING, { cmd: `go ${WAY[leg.to]}` }, { note: fill(w.follow) }] });
-    else if (by === 'fled' && goal) follow.push({ on: FOLLOW, if: [{ near: found!.def.id, d: 40 }], do: [{ say: fill(w.end) }] }, { on: FOLLOW, do: [{ say: fill(w.end) }] });
-    else if (by === 'fled') follow.push({ on: FOLLOW, do: [{ say: fill(w.lost ?? w.end) }] });
+    else if (people && goal) follow.push({ on: FOLLOW, do: [{ say: fill(w.end) }] });
+    else if (people) follow.push({ on: FOLLOW, do: [{ say: fill(w.lost ?? w.end) }] });
     else follow.push({ on: FOLLOW, do: [{ say: fill(w.further ?? w.end) }] });
     const BACKTRACK = ['backtrack', 'backtrack tracks'];
     if (leg.from) follow.push({ on: BACKTRACK, do: [TRACKING, { cmd: `go ${WAY[leg.from]}` }, { note: fill(w.back) }] });
     else follow.push({ on: BACKTRACK, do: [{ say: fill(w.start ?? w.back) }] });
     if (!ends) {
       const AGE = ['age tracks', 'age'];
-      if (by === 'fled') follow.push({ on: AGE, do: [{ say: fill(w.old) }] });
-      else follow.push({ on: AGE, if: [{ kept: leg.goal }], do: [{ say: fill(fresh) }] }, { on: AGE, do: [{ say: fill(w.old) }] });
+      if (people) follow.push({ on: AGE, do: [{ say: fill(fresh) }] });
+      else follow.push({ on: AGE, if: kept, do: [{ say: fill(fresh) }] }, { on: AGE, do: [{ say: fill(w.old) }] });
       for (const more of w.more ?? []) follow.push({ on: more.on, do: [{ say: fill(more.say) }] });
       if (w.orun) rules.push({ on: 'orun', do: [{ say: fill(w.orun) }] });
     }
@@ -1467,6 +1508,16 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     for (const e of plain) lookWhen.push({ if: e.if, look: `${e.look} ${seen}` });
   }
+  // What has happened where people were met is part of how the place looks, as it now stands.
+  if (sight?.seenWhen?.length) {
+    const plain = lookWhen.splice(0);
+    const swap = (text: string, seen: string): string => text.replace(sight.seen, seen);
+    for (const st of sight.seenWhen) {
+      for (const e of plain) lookWhen.push({ if: [...st.if, ...e.if], look: swap(e.look, st.seen) });
+      lookWhen.push({ if: st.if, look: swap(look, st.seen) });
+    }
+    lookWhen.push(...plain);
+  }
   // Asked after where there is nothing to read.
   if (!things.some((t) => t.nouns.includes('tracks')) && f.text.noTracks) rules.push({ on: ['look tracks', 'follow tracks', 'age tracks', 'backtrack'], do: [{ say: f.text.noTracks }] });
   // Last, so that nothing placed earlier moves for them.
@@ -1489,6 +1540,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     spawns,
     rules,
     ...(hold?.cross?.asides ? { asides: hold.cross.asides } : {}),
+    ...(sight?.asides ? { asides: sight.asides } : {}),
   };
 }
 

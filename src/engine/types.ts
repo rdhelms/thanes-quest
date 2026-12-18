@@ -578,6 +578,25 @@ export interface SightDef {
   rules?: Rule[];
   /** Who is there, in place of whatever would live in such country: x and y counted from where the thing stands. */
   life?: SpawnDef[];
+  /**
+   * People met there, rather than a thing found: travellers, folk fleeing the cold, somebody who
+   * will not leave. Placed after every sight that is not, so that none of those moves for them;
+   * never on the dead's road, at the foot of a wall, or where the dice would put a way under the
+   * ground. Nothing hunting follows anybody into the place (it is a haven), and nothing lives there
+   * but whoever `life` names.
+   */
+  meet?: true;
+  /** Other sentences for the description, used instead of `seen` while their conditions hold: the first that fits. */
+  seenWhen?: { if: Cond[]; seen: string }[];
+  /** People there: x and y counted from where the thing stands. */
+  npcs?: NpcDef[];
+  /** More things, and more drawn (each while its conditions hold), x and y counted from where the thing stands. */
+  things?: ThingDef[];
+  more?: { if?: Cond[]; props: PropDef[] }[];
+  /** Said there in place of a stock answer (see Aside). */
+  asides?: Aside[];
+  /** A trail of fresh prints comes over a few screens to the place: the key of its words in the frontier's trails. */
+  trail?: string;
 }
 
 /** A line that may be told in more than one way: one is taken by place. */
