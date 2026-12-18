@@ -449,3 +449,23 @@ Other things at the feast that didn't fit:
 - ASK MARTA ABOUT THE REAVERS: "They took Gorm's seed grain" as if I hadn't settled it. ASK MARTA ABOUT THE WOMAN gets "Sigga bakes" (the parser mapped "woman" to Sigga) though TELL MARTA ABOUT THE WOMAN worked a minute earlier.
 - ASK MARTA ABOUT ELDMARK: "I was a girl when the last of them came through here going south." But Asgerd and the rest of Eldmark are alive at the Nick right now, burning their moot-hall door. A plot hole, or Marta is wrong (in which case nobody lets me tell her).
 The end at 3 h 56 by the clock.
+
+## 21:05 The Elder's Work, after all
+
+I'd written this one off as a radiant "drive out the bandits" job (the journal still words it that way). After the ending I went anyway, because at the feast Marta said of reavers: "Every one of them was somebody's, once, somewhere that got too cold to keep. That doesn't make them less trouble. It makes them more." That line sold it.
+On the way: a lean grey wolf on the West Ridge, ribs showing, that never came at me. I walked past. The coal's warm again (Marta gave the horn box back) but I walked out.
+The camp: "a sledge stands with one long thing roped down on it, under a hide." "An old reaver and two reavers keep to their own ground, and watch you." (The template line, fourth time.)
+The old reaver: "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours." "We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far... We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit." "Ask your Elder. Tell her the name was Ragna, and see what she says."
+TOLD: the Elder's job is to drive them out. False, in the best way; held only in the sense that they did leave Thorn Dell.
+Breathed on the coal (it fast-travels again; the ending made me feel every use of it now). TELL MARTA ABOUT RAGNA: "Ragna Toft." She says it as if she had not said it in a long time. "Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch... It's Sigga's bakehouse now, the Toft house." Then: "Reavers who'd sit a fortnight in the snow sooner than walk in without asking. I didn't know there were any... Tell him the ford, at first light, and the spears left on the far side... the Toft stone is by the barrow door, and there's room under it. Odd and I will carry the stones."
+Back to the camp on foot. The old man: "Toft. She never told us that." ... "Outside the door. She'd have liked that better. She never would sit where she was told." The sledge goes south with the old man's hand on the load.
+At the barrow I waited for morning hoping to see it. Nothing drawn or written there changed. Marta told me afterwards instead: "Half the village came out to watch, and stayed to carry stones. I never asked them to... He hung his door-key on the cairn before he went. I don't suppose he has a door to go with it." And: "She's under the Toft stone. I go past her on the way up to sweep. I didn't like her, you know. I was too small to like anybody that loud."
+This side story is as good as the main one, and it's the Stolen Spring idea (carry words between people who can't talk) done deeper. I nearly skipped it because the journal and Marta's first pitch made it sound like every other bandit quest. DOESN'T FIT (costly in a different way): the quest is disguised as the thing a reader like me skips. Cost: if I'd stopped at the credits, as I nearly did, I'd have missed one of the three best scenes.
+Also missed: I wanted to see Ragna's burial at the barrow (or the door-key on the cairn), and nothing there changed.
+DOESN'T FIT (UI): pressing Escape after a talk with Marta opens her topic menu ("The girl / The hearth / The ring...") instead of closing things. Happened twice. Cost: small confusion.
+"Marta counts 25 silver into your hand." I have 158 silver and nothing I want to buy.
+
+## Stopped (4 h 15 by the clock)
+
+I've finished the main story, the side stories I could find except Runa's tonic (I have one frostcap of three and no clue where the others are), and the Elder's Work. The persona stops here because the story is finished, not because the game lost them.
+Would they come back tomorrow? No, not to this save: there's nothing left that I care about, and the open world between the stories isn't the draw. They would come back for the next chapter the day it came out, and they'd play it again in a year with someone sitting beside them.
