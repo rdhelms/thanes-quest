@@ -522,3 +522,15 @@ Then old Fenn, the grumpy hermit who taught them both their letters, does "the s
 People: Marta (hard, frightened, kind underneath), Tova (funny), Fenn (grumpy and sad), Sigga, Halla, Odd, Runa. The reavers and wolves I don't remember as anyone.
 
 Still wondering: who the woman was exactly and when (the last Thane, I think, centuries ago); whether she died when she got home; what Fenn did when I told him about his stone (he never said); what was hanging on a cord in the pine wood; what was in the first strongbox; and Thorn Dell, which I never did.
+
+## A last retelling
+
+My friend sent me a link and said I'd like it, and she was right, mostly. It looks like an old picture-book game, you play it on your phone with taps, and it's a winter ghost story. You turn up in a frozen village where all the fires have gone out, and the old woman in charge is sitting over a little girl who hasn't breathed in nine days. You work out, mostly by yourself, what's going on, and the first part ends with the girl crying and a fire roaring, and I actually held my breath. That's the first hour, and it's lovely. The second part is bigger: it turns out someone has been doing the same thing to the whole north for hundreds of years, and you go and find her. The ending is sad and kind and it got me. In between there's a lot of walking across snowy screens and a few fights with wolves that I had to turn down to "gentle", and once I needed to look up where to go. About two and a half hours over three evenings. I'd tell you to play it, and to switch fights to gentle straight away.
+
+### Against the bar
+
+Nearest to "wow": the woman in the snow with the brass ring on her hand, and "You look at your own hand." Close behind: "It came back without you. Don't do that again." and Tova's breath.
+
+Furthest: walking back and forth along the south wall and then the north wall, the same toll-gate robbers saying the same words, the wolves twice.
+
+What stays with me: "the small ones stop, and the large ones go on deeper, as if she was carrying something." And Marta's purple muffler unravelled into Tova's knitting.
