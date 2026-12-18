@@ -405,3 +405,34 @@ Furthest: the robbers' camp, where the abandoned-chest text from the woods playe
 What would stay with me: the cup at the empty end of the table; Fenn walking up to his hut with the amulet in his fist.
 
 Would I come back tomorrow without a reminder? Yes. Ash is still out there with the wolves, Gorm's grain is with the robbers, the dead are walking north to somewhere, and I want to see the Wall. The valley earned another evening. Carrying on now, as if it's the next evening.
+
+## Sitting 2 (the next evening)
+
+### 14:00 (clock 2h23, after reload)
+Reloaded the page, Continue from the title menu: "Continue: The Low Undercroft, score 126". (The vault had a name I never saw on screen.) The clock jumped to 2h23 on reload; fine.
+
+Night at the Fingerpost: a dead walker in the open. "A dead walker is close by, going north, and has not seen you. You stand still..." and the game froze me in place. That's a nice idea (Runa said they only see what's warm; you stand still and let it pass). But in practice it stopped me three times in a row as the thing drifted toward me, and HOLD DOWN did nothing; I couldn't tell how to get past it. GO SOUTH typed finally worked. Cost: a minute or two of not knowing whether I was allowed to move. I'd like to be told "it passes" when it's gone.
+DOESN'T FIT (small): "going north", but on screen it walked toward me, south-west, then north-west. 
+
+The Fishing Hole: "Bubbles hang in the ice a hand down, like beads." Lovely. A rod in a hole: "The rod bends a little, now and then, by itself." FISH: "it is a boot. A good boot. There is a pike in it, which has plainly been living there, and which regards you with the outrage of a householder. You tip it back... In the toe of the boot, tied in a rag, are four silver. You feel you have been paid to go away."
+That's a proper typer's Easter egg, Sierra-style. Laughed out loud. FISH again: "The pike can have the rest of the winter." It remembers. More of this, please.
+
+### 14:12 (clock 2h32)
+Gorm's farm at night: "a pen of sheep that have seen better winters." LOOK AT SHEEP: "Three ewes, huddled together and chewing at nothing. They regard you without hope." ASK GORM ABOUT SHEEP: "I've three left, out of eleven. Wolves, cold, one that simply gave up, and one that went through the fence the night they came for the grain." Eleven again (roofs, loaves, sheep). The sheep thread finally lands: so the Drovers' Road flock is Gorm's flock, and the books about sheep in the hall make sense: it was a sheep village. Good, quiet payoff.
+DOESN'T FIT (small): Gorm says the robbers are "south-west, in the hollow below the pinewood. Mind yourself; one of them has a bow." Toke said there are three. Not a contradiction exactly (one of three has a bow), but noted to check.
+
+"Far off to the north a great dead tree stands up out of the country, dark against the snow." I've now read that exact sentence on about ten screens. It was atmosphere the first time; now it's wallpaper, and I've never been able to look at it or walk to it.
+
+The Pinewood, at night. Two wolves, one with a red outline (now I see it's a collar). And Toke, standing in the trees, no explanation of how he got here (he was in the inn with his bitten hand). Buttons: "Talk to Toke the hunter", "Call Ash".
+DOESN'T FIT: LOOK: "Under them two grey shapes are lying up together, watching you: a wolf, and something smaller, with a collar on... A wolf is nosing about in the snow, and has not seen you. A grey dog is about, and has not seen you." Watching me and not having seen me, in one box; "lying up" while drawn standing. Hand-written line and generated line contradicting each other. Cost: a reread.
+
+CALL ASH: "The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side... Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there. The wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself."
+That's lovely. The wolf alone is the line that'll stay. She had a mate out there.
+Toke: "Toke sees her before he sees you. He does not call her. He goes down on his heels and holds out the bitten hand, flat, and she goes to him with her ears down and smells it, the rag and the bite under the rag, for a long time. Then she puts her head against his knee."
+And I got it, right there: *she* bit him. The "wolf" that had his hand was his own dog. I saw it a beat before he said it, which is exactly right.
+Then he says it anyway: "She didn't know me. I came at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I didn't draw." A hard editor would cut "She didn't know me" and keep "I had her clear, and I didn't draw." The scene had already told me.
+"I've a dog and no hand. You've a hand and no bow." "She pulls a little to the left. You'll get used to her." The bow as "her" pays off. And his father's quiver: "I've never once got to the bottom of it, and I stopped looking a long time ago." A bottomless quiver, told as a family joke. Nice.
+
+Wolf Winter done, without killing the wolves. The task said "clear the wood"; the real answer was "call the dog by her name". That's rewarding the player for listening. If I'd gone in swinging, would I have killed Ash? I'd like to know, and I'm not going to reload to find out (I'm a player, not a tester... well).
+
+Honest feeling: this is the second story in this game that moved me (after Tova). Both are about someone holding on to something past sense. That's a theme, and nobody's said it out loud. Good.
