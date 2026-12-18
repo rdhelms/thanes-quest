@@ -876,3 +876,28 @@ Questions I still have: where are the old Thane and the boy? The coal came back,
 but the hall description didn't mention them and nobody said. Did the boy live? A hundred-year-old
 woman and a kid from a frozen town just turned up in Hollowmere and nobody talks about it?
 
+`ask marta about the boy`: "She came by the coal, onto my hearthstone, with the boy in her arms, in
+the middle of supper. Tova saw the ring before I did." ... "We took them up to the barrow the next
+morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."
+
+Oh. So they both died. The boy's breath "finishes going out of him" meant what it said. And the empty
+swept place in the barrow that Marta kept clean for forty years "didn't know who for" - it was for
+HER, the last Thane. And the barrow door needs "a village carrying one of them" - and they all
+carried her. Everything in the first hour was set up for this. I didn't see it coming and now it
+seems like it couldn't have been anything else. Sad but the good kind. I wish I'd been there for the
+burial though, instead of hearing about it after (same as Ragna's).
+
+Tova: "You came back the long way. The box came back the short way. I told them you would. Nobody
+listens to me." lol.
+
+## Stopped
+
+Clock 2:50, which is about 2:17 of real play (the clock counted ~33 minutes while the test browser
+was restarting). I reached "The end." and stayed at the feast long enough to ask what happened to the
+Thane and the boy. That's the end of the game, so the test ends here.
+
+Would I open it tomorrow without being reminded? Honestly, no. The story's finished and it ended
+properly. There's "Work for a Thane" on Marta's menu, so maybe more jobs, but after the ending a
+"kill the reavers for 25 silver" job doesn't pull me. I might open it again in a week to show a
+friend the Biscuit/Door/Big Wolf bit and the ending. I didn't use the hint book at all.
+
