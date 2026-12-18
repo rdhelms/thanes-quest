@@ -519,3 +519,18 @@ snow with the children's heights notched on it, which I loved.
 What I still wonder: who the cup on the table is for (me, I think), what Marta saw when she traced the rune as a girl, what's in
 the sack, what's at the gate, and whether the Thane comes home. And how Marta gets into the barrow to sweep it if the stone takes
 a crowd to move.
+
+## Retelling (last)
+
+"Remember the snow game you sent me? The first hour was honestly lovely, like a sad little Christmas film. A village where the
+fires won't stay lit, a sick little girl, and it turns out the old woman in charge is doing it to keep the child alive. You
+figure that out yourself, which is the clever bit, and then you talk her into letting go and light the fire, and the kid cries,
+and I had a lump in my throat. Then a couple of smaller ones, an old man's drowned wife's necklace in the ice, a hunter's lost dog.
+All on the phone, just tapping. Then it sends you off over a wall to get some magic word, and it's dark and it's all wolves and
+robbers and skeleton men, one after another, and I couldn't really see what I was doing, so I stopped. If you get past that bit,
+tell me if he comes home at the end."
+
+**Against the bar.** Nearest to "wow": Tova crying "thin and furious" and the hall filling up round the fire; and, for a different
+reason, understanding the fires because I'd said ISKA myself and watched the campfire lie down. Furthest: the bandit who chased and
+cut me down while the game was telling me to "go round", and the dead man turning on me when I went to look at a sack.
+What stays: "She was seven at harvest." "I'd forgotten it was so small." The notches on the door, "LITTLE ODA's fastest of all."
