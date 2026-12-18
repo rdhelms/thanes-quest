@@ -413,3 +413,31 @@ both. "A wolf has its teeth in you." again and again. Winded. Health to nothing 
 Tried to run (tapped away) and died on the way: "Your saga ends here. For now."
 Wolves' bars barely moved. This felt unwinnable at my level, not like I played badly.
 Good: "Try again from The Wind-Cut Reach" - one screen back, not a long walk. That's the right call.
+
+## 04:03 (clock says 1:35)
+
+CLOCK NOTE: pressing "Try again" jumped the clock from 1:15 to 1:34. I don't think a person spent
+19 minutes there; I'd call the real time about 1:17.
+Back at full health one screen east. Second go: walked up, ISKA as soon as they came, then ran for
+the gap while they were "stopped". "They will not let you by. Every time you make for the gap,
+something with teeth is there first." Got bitten while they were supposedly frozen.
+DOESN'T FIT (said vs happens): "ISKA! Everything near you stops where it is." but the wolves still
+block the gap and bite me during it. Cost: my one clever idea didn't work and I lost half my health
+learning that. Annoying, because the word is the coolest thing in the game and here it does nothing.
+Ran back east to the Reach with a third of my health.
+Honest state of mind: two goes at the wolves, one death, wolves barely scratched. No healing stuff, 3
+silver. If he were on a bus, he'd close it here. In bed with time to kill, the game already told him
+there's a gentle fight setting, so he'd try that once. That's what I'll do.
+
+## 04:06 (clock 1:38, real ~1:20) - died again
+
+Set Fights: fair -> gentle in Settings (the game had pointed me there). Also noticed "Walking: hold
+the key" in there - maybe why the pad felt dead at the start? Didn't touch it.
+Went back with a third of my health (didn't know how to heal; nothing in my bag, 3 silver). Waited
+for ISKA to come back, froze them, four hits, then "A wolf has its teeth in you." over and over.
+Wolves' bars still nearly full. "The wolf was hungry, and you were slow." Dead again.
+My fault for going in hurt, but the game never showed me a way to heal out here.
+DOESN'T FIT (fair puzzle?): I was sent "beyond the first wall"; the only gap in the wall I've found
+has three wolves I can't scratch, and ISKA doesn't get me past. No other way past shown, no hint that
+I'm supposed to come back stronger, or with something. Cost: two deaths, ~6 minutes, and my patience.
+I'll give it exactly one more go at full health with gentle fights on. If I lose, I'm done.
