@@ -1010,3 +1010,47 @@ says it is. (The archer fight cost more in one go, but it's one place; this is e
 6. **A big open-world RPG.** More vast, more systems, better fights, and far more generic writing. I'd
    enjoy it less per hour than Thane's Quest's good hours. Thane's Quest wants that genre's sense of
    scale; at the moment it has the walking without the abundance.
+
+## 7. Public review
+
+**Recommended: Yes, with a warning.** 3.4 hours played (two sittings), stopped in the second story.
+
+> The first hour of Thane's Quest is one of the best openings I've played in an adventure game: a
+> frozen village, a dying child, and a puzzle that is the story itself, solved by working out what a
+> frightened old woman is doing and talking her out of it. The side stories are kinder and stranger
+> than side stories usually are. The writing has a dry, specific voice that the old Sierra games never
+> had. But the parser promises more than it gives: villagers don't understand topics from their own
+> menus and all fall back on the same few lines, and the fights are a slog. An archer camp on the road
+> to the second story ended my weekend. Play it for the first story; you'll know within the hour.
+
+## 8. Paying
+
+- **Would I pay $20?** For what I played: yes, but only just, and mostly for the first hour and the
+  side stories' people. I wouldn't ask for a refund. I'd feel the price was fair if the second story
+  lives up to the cup-and-the-Gate setup; right now I don't know, because a fight stopped me.
+- **Would I tell a friend?** Yes, a particular friend: one who loved the old Sierra games and reads
+  novels. I'd tell them to play the first story that evening and not to bother fighting anyone they
+  can avoid. I wouldn't recommend it to a friend who mostly plays action or RPGs: the fights would put
+  them off before the writing won them over.
+
+## 9. Anything else
+
+- **The test tool may have made fights harder.** Walking is done by holding a key for a fixed time,
+  and the game pauses between commands, so chases and ranged fights felt worse here than they might
+  with a keyboard. I'd weigh the archer finding with that in mind, though the missing feedback (no
+  "missed" line, a freeze word that doesn't freeze, the "you did not see where from" line) isn't a
+  tool problem.
+- **Project memory leaked a few spoilers** before I played (a first wolf pass, a dog, a stray ewe, a
+  pack, a tonic, a second story with a middle stretch). The dog one may have helped me spot Ash
+  faster than a fresh player would.
+- **Sound:** I can't judge it; I played without it.
+- **Small interface things:** Escape doesn't close talk menus, and the menus wrap and remember their
+  last row, so I picked the wrong row several times. [more] boxes and "(something has come)" notices
+  silently eat typed commands. A level-up menu ate a "go west" and I don't know what I chose. A "Take
+  the amulet" button stayed after I'd taken it.
+- **Lines I'd cut because they do the sum for me:** "You look at the girl, who has not moved, or
+  breathed, since you first saw her." and "It is the best noise you have heard in this valley." The
+  scenes are stronger without them.
+- **Lines I'd keep forever:** "If," says Runa. / Odd: "He did not die in it. He died out of it." /
+  Tova: "Big Wolf," conceding the point. / The quiver "you have decided not to question". / The ember
+  folding the long way back "like a letter".
