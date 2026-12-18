@@ -207,6 +207,10 @@ the game:
   trades, tells what lies nearby, and has something they want and something worth having.
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
   are worn one at a time.
+- **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
+  barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
+  something in the way that the place explains and more than one way past it, and something at the
+  bottom.
 - **Things to find.** Eighteen small scenes written by hand stand once each somewhere in the
   generated country: a cold camp with a kettle, a signpost where no roads meet, a sledge, a sleeping
   bear, a ferry-horn by a frozen mere, a bread oven in a ruin, a door with no house round it.
@@ -381,6 +385,13 @@ for silver that grows with distance from home, and variants so that no two read 
 `FindDef` in `src/engine/types.ts`). `tests/finds.test.ts` plays each one every way it can be done.
 A spell is cast before a room's rules hear it (`cast flame`), as a runeword is spoken before they
 hear it (`veth`), so a rule for either costs what the spell or the word costs.
+
+The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see `VaultDef` and
+`VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
+wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
+dice pick which, so no two are alike. A piece's `on` holds the way on shut until it is got past.
+`tests/vaults.test.ts` checks every vault near home and plays some of each kind to the bottom with
+nothing but the buttons.
 
 ## QA tools
 

@@ -670,7 +670,14 @@ function tries(): void {
       const def = roomOf(content, `wild_${x}_${y}`);
       if (!def) continue;
       ids.push(def.id);
-      for (const d of def.doors ?? []) ids.push(d.to);
+      // And every room under it, however far down.
+      const below = (def.doors ?? []).map((d) => d.to);
+      while (below.length) {
+        const to = below.shift()!;
+        if (ids.includes(to)) continue;
+        ids.push(to);
+        for (const d of roomOf(content, to)?.doors ?? []) if (!d.to.startsWith('wild_')) below.push(d.to);
+      }
     }
   let tried = 0;
   const bad: string[] = [];

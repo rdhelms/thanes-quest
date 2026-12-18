@@ -404,7 +404,7 @@ function fence(sc: Scene, p: { x: number; y: number; x1: number; y1: number }): 
   }
 }
 
-function arch(sc: Scene, cx: number, fl: number, w: number, h: number): void {
+function arch(sc: Scene, cx: number, fl: number, w: number, h: number, plain = false): void {
   const hw = w / 2;
   const top = fl - h;
   const ring = 7;
@@ -437,7 +437,7 @@ function arch(sc: Scene, cx: number, fl: number, w: number, h: number): void {
     [[0, 0, 0, 5], [2, 0, 2, 5], [0, 1, 2, 4]],
     [[1, 0, 1, 5], [0, 2, 1, 0], [2, 2, 1, 0]],
   ];
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < (plain ? 0 : 5); k++) {
     const ang = Math.PI * (1.17 + 0.165 * k);
     const gx = Math.round(cx + Math.cos(ang) * (hw + 3.2) - 1);
     const gy = Math.round(top + hw + Math.sin(ang) * (hw + 3.2) - 2.5);
@@ -599,7 +599,8 @@ export const PROPS: Record<string, PropImpl> = {
   woodpile: { draw: (sc, p) => woodpile(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 24, p.y, 18, 3) },
   fence: { needs: ['x1', 'y1'], draw: (sc, p) => fence(sc, { x: p.x, y: p.y, x1: p.x1 ?? p.x + 40, y1: p.y1 ?? p.y }) },
   /** x is the centre, y the floor line. */
-  arch: { needs: ['w', 'h'], draw: (sc, p) => arch(sc, p.x, p.y, p.w ?? 46, p.h ?? 62) },
+  // `plain`: no runes cut in it (a house's cellar, not a tomb).
+  arch: { needs: ['w', 'h'], draw: (sc, p) => arch(sc, p.x, p.y, p.w ?? 46, p.h ?? 62, p.v === 'plain') },
   /** x, y is the top-left corner. */
   niche: { needs: ['w', 'h'], draw: (sc, p) => niche(sc, p.x, p.y, p.w ?? 26, p.h ?? 20) },
   pillar: {

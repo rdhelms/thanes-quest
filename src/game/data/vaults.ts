@@ -24,6 +24,9 @@ const has = (id: string): Cond => ({ has: id });
 const knows = (k: string): Cond => ({ knows: k });
 const QUIET: Cond = { quiet: true };
 const BUSY: Cond = { quiet: false };
+const ARMED: Cond = { armed: true };
+/** Said where something wants cutting and there is nothing to cut it with. */
+const EDGELESS = 'Not with your bare hands. Something with an edge would do it, given time.';
 const FLOOR = 98;
 
 // =============================================================================================
@@ -76,7 +79,7 @@ const barrowWay: VaultDef['way'] = {
       on: ['dig barrow', 'dig', 'dig snow', 'dig door', 'dig ground'], if: [not(found), near('barrow', 80)],
       do: [
         { run: 'pass', arg: 300 }, { set: '{here}.found' }, { set: 'hero.pose', to: 'kneel' },
-        { say: 'You dig along the foot of the mound with your hands and the flat of your blade, a stretch at a time. It is the best part of an hour, and nothing but snow and frozen turf, until at the high end your fingers find stone cut square: a lintel. Under it, a door, with a slab in it.' },
+        { say: 'You dig along the foot of the mound with your hands, a stretch at a time. It is the best part of an hour, and nothing but snow and frozen turf, until at the high end your fingers find stone cut square: a lintel. Under it, a door, with a slab in it.' },
       ],
     },
     { on: ['knock barrow', 'knock', 'listen barrow', 'listen'], if: [not(found), near('barrow', 80)], do: [{ say: 'Frozen turf, and under it something that is not turf. The high end, at the south, sounds different from the rest.' }] },
@@ -94,7 +97,7 @@ const barrowWay: VaultDef['way'] = {
       ],
     },
     { on: ['push door', 'pull door', 'open door', 'open barrow', 'push barrow'], if: [found, not(opened), near('barrow', 80)], do: [{ say: 'It does not move for pushing. A lever would shift it, in time: a stout pole, and something to cut one with. Or a word that pushes.' }] },
-    { on: ['attack door', 'chop door', 'attack barrow'], if: [found, not(opened)], do: [{ say: 'Stone. Your blade would lose.' }] },
+    { on: ['attack door', 'chop door', 'attack barrow'], if: [found, not(opened)], do: [{ say: 'Stone. Anything you hit it with would lose.' }] },
     { on: ['enter barrow', 'enter door', 'climb barrow'], if: [found, not(opened)], do: [{ say: 'The slab fills the door from side to side. It has to be shifted first.' }] },
     { on: ['enter barrow', 'enter door', 'climb barrow'], if: [not(opened)], do: [{ say: 'There is no way into it that you can see.' }] },
     { on: 'orun', if: [found, not(opened)], do: [{ say: 'ORUN. The slab goes clear as ice. Behind it a passage of stones set on end goes down into the ground, and nothing moves in it.' }] },
@@ -334,9 +337,10 @@ const mineWay: VaultDef['way'] = {
       do: [{ run: 'pass', arg: 300 }, { set: '{here}.open' }, { set: '{here}.burnt' }, { say: 'You pile dead twigs against the boards and coax a fire up them. The wood is old and dry and takes well, and in the best part of an hour the boards have burned through and fallen in, and the bar behind them. The smoke goes into the rock, and does not come out. Something in there draws.' }],
     },
     {
-      on: ['chop boards', 'chop adit', 'attack boards', 'attack adit', 'chop', 'use hatchet boards'], if: [not(unboarded), near('mine', 70)],
+      on: ['chop boards', 'chop adit', 'attack boards', 'attack adit', 'chop', 'use hatchet boards'], if: [not(unboarded), near('mine', 70), ARMED],
       do: [{ run: 'pass', arg: 400 }, { run: 'practise', arg: 'blade=4' }, { set: '{here}.open' }, { say: 'You set your edge to the boards. They are thick, and the nails are long, and there is a bar across them on the inside that takes as long as all the rest. It is most of an hour. Then they are in pieces in the snow, and the dark behind them breathes out at you: warm.' }],
     },
+    { on: ['chop boards', 'chop adit', 'attack boards', 'attack adit', 'chop'], if: [not(unboarded), near('mine', 70)], do: [{ say: EDGELESS }] },
     { on: ['open boards', 'open adit', 'pull boards', 'push boards', 'enter adit'], if: [not(unboarded), near('mine', 70)], do: [{ say: 'Boarded from the inside, and barred. Something sharp would get through, in time; or something that burns; or a word that pushes.' }] },
     { on: ['knock boards', 'knock adit', 'knock'], if: [not(unboarded), near('mine', 70)], do: [{ say: 'You knock. The boards are thick and the nails are long. Nobody knocks back.' }] },
     { on: ['listen', 'listen adit', 'listen boards'], if: [near('mine', 70)], do: [{ say: 'Water, dripping, a long way in. And the air that comes out to you is warm.' }] },
@@ -411,6 +415,7 @@ const waterRoom: VaultPiece = {
     { on: 'cast flame', if: [not(frozen)], do: [{ say: 'The flame hisses on the water and goes out.' }] },
     { on: ['fish', 'fish water'], do: [{ say: 'Nothing lives in it. Nothing ever has.' }] },
     { on: ['enter passage'], if: [not(frozen), LEFT], do: [{ say: 'The water is in the way, from wall to wall. There is no going round it: only through it, or over it, somehow.' }] },
+    { on: ['leave', 'enter arch'], if: [not(frozen), not(LEFT)], do: [{ say: 'The water is between you and the way back up. There is no going round it: only through it again, or over it, somehow.' }] },
   ],
 };
 
@@ -424,8 +429,8 @@ const livingRoom: VaultPiece = {
   lookWhen: [{ if: [lit], look: 'Here the working opens out, and people lived in it: beds built into the rock, a hearth with a fire in it now, and the smoke going up its hole; a table with stools, a cradle. Low on the wall, at the height of a child, pictures are scratched in the rock.' }],
   layers: MINE(47, [300]),
   props: [
-    { t: 'fireplace', x: 82, y: FLOOR, w: 44, v: 'hut' },
-    { t: 'scratches', x: 150, y: FLOOR },
+    { t: 'fireplace', x: 82, y: FLOOR, w: 44, v: 'hut', lit: -1 },
+    { t: 'scratches', x: 150, y: FLOOR + 22 },
     { t: 'boxbed', x: 226, y: FLOOR, w: 42, h: 46, ramp: 'brown' },
     { t: 'table', x: 150, y: 142, w: 46 },
     { t: 'stool', x: 120, y: 146 },
@@ -439,15 +444,15 @@ const livingRoom: VaultPiece = {
   things: [
     { id: 'beds', nouns: ['bed'], x: 226, y: 108, reach: 400, look: 'A bed built into the rock with doors to it, the way beds are built in a house that has to keep the cold out, and a good many places worn smooth along the wall where others were. Furs in it, gone to dust.' },
     {
-      id: 'hearth', nouns: ['hearth', 'smoke'], x: 82, y: 108, reach: 50,
+      id: 'hearth', nouns: ['hearth', 'smoke'], x: 82, y: 108, reach: 400,
       look: 'A hearth against the rock, and the soot of it going up a hole cut in the roof: they burned what they could get down here, and the smoke went up the hole and out somewhere on the hill. Wood is stacked by it, dry.',
       lookWhen: [{ if: [lit], look: 'A fire in their hearth, and the smoke going up the hole in the roof as it used to. It is warm here. It is warm enough to sleep.' }],
-      try: [], tryWhen: [{ if: [lit], try: ['sleep by the fire'] }, { if: [has('flint')], try: ['light the hearth'] }],
+      try: [], tryWhen: [{ if: [lit], try: ['sleep by the fire'] }, { if: [{ any: [has('flint'), has('torch')] }], try: ['light the hearth'] }],
     },
-    { id: 'drawing', nouns: ['drawing', 'inscription'], x: 160, y: 108, reach: 400, look: 'Pictures scratched into the rock, low down, at the height of a child. A sun, as anybody draws one. A house, and a tree, carefully. Another sun. Then the suns go strange: one with a face, one square, one with a door in it, one standing up on legs. Whoever drew those had never seen one. They had only been told.' },
+    { id: 'drawing', nouns: ['drawing', 'inscription'], x: 160, y: 108, reach: 400, try: ['look at the pictures'], look: 'Pictures scratched into the rock, low down, at the height of a child. A sun, as anybody draws one. A house, and a tree, carefully. Another sun. Then the suns go strange: one with a face, one square, one with a door in it, one standing up on legs. Whoever drew those had never seen one. They had only been told.' },
     { id: 'cradle', nouns: ['sledge'], x: 104, y: 160, reach: 40, look: 'A cradle on rockers, with suns cut into the ends of it.' },
     { id: 'table', nouns: ['table', 'stool'], x: 150, y: 144, reach: 400, look: 'A table, with bowls on it turned upside down, the way you leave them when you mean to come back to supper.' },
-    { id: 'cache', nouns: ['chest'], x: 254, y: 120, reach: 40, hidden: true, icon: 'chest', look: 'A hole behind a board the colour of the rock, low down by the bed, and a leather bag in it, heavy.', lookWhen: [{ if: [cacheTaken], look: 'The hole behind the board, empty now.' }], try: ['open the bag'], tryWhen: [{ if: [cacheTaken], try: [] }] },
+    { id: 'cache', nouns: ['chest', 'pack'], x: 254, y: 120, reach: 400, hidden: true, icon: 'chest', look: 'A hole behind a board the colour of the rock, low down by the bed, and a leather bag in it, heavy.', lookWhen: [{ if: [cacheTaken], look: 'The hole behind the board, empty now.' }], try: ['open the bag'], tryWhen: [{ if: [cacheTaken], try: [] }] },
   ],
   rules: [
     { on: ['light hearth', 'light', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth torch', 'cast flame', 'warm'], if: [lit], do: [{ say: 'It is lit. Warm yourself; sleep, if you like. Nothing comes down here.' }] },
@@ -458,8 +463,8 @@ const livingRoom: VaultPiece = {
     { on: ['knock inscription', 'knock', 'knock bed', 'knock drawing', 'pet inscription'], if: [not(cache)], do: [{ set: '{room}.cache' }, { show: 'cache' }, { say: 'You go along the rock, knocking. By the bed it rings hollow: a board, the colour of the rock, and behind it a hole, and a leather bag in the hole.' }] },
     { on: 'orun', if: [not(cache)], do: [{ set: '{room}.cache' }, { show: 'cache' }, { say: 'ORUN. The wall by the bed goes clear: behind a board the colour of the rock is a hole, and a leather bag in it, heavy.' }] },
     { on: 'orun', do: [{ say: 'ORUN. Under the dust of the floor, round the table, the prints of the people who sat at it, a great many times; and the little ones under it.' }] },
-    { on: ['open chest', 'take chest'], if: [cacheTaken], do: [{ say: 'Empty. You saw to that.' }] },
-    { on: ['open chest', 'take chest'], if: [cache, near('cache', 50)], do: [{ set: '{room}.taken' }, { gold: 0.25 }, { sound: 'take' }, { score: 2, id: '{room}.taken' }, { say: '{p25} silver, in a leather bag: worked out of the seam, and put by, for when they went up again.' }] },
+    { on: ['open chest', 'take chest', 'open pack', 'take pack'], if: [cacheTaken], do: [{ say: 'Empty. You saw to that.' }] },
+    { on: ['open chest', 'take chest', 'open pack', 'take pack'], if: [cache, near('cache', 50)], do: [{ set: '{room}.taken' }, { gold: 0.25 }, { sound: 'take' }, { score: 2, id: '{room}.taken' }, { say: '{p25} silver, in a leather bag: worked out of the seam, and put by, for when they went up again.' }] },
     { on: ['read drawing', 'read inscription', 'pet drawing'], do: [{ cmd: 'look drawing' }] },
     { on: ['count bed', 'count'], do: [{ say: 'One bed still in the rock, and the marks of a good many more along the wall where they were broken up for the fire, last of all.' }] },
     { on: ['sit', 'sit stool', 'sit table'], do: [{ say: 'You sit at their table a while, with the bowls turned over.' }] },
@@ -544,13 +549,13 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
     when: [{ if: [not(deepGoods)], props: [{ t: 'baskets', x: 112, y: 150, r: 3 }] }],
     things: [
       { id: 'seam', nouns: ['seam'], x: 116, y: 108, reach: 400, look: 'A seam of silver in the rock, followed back in a long scoop as far as arms could reach. It is not worked out. They stopped.', try: [], tryWhen: [{ if: [deepGoods, not(flag('{room}.worked'))], try: ['dig the seam'] }] },
-      { id: 'baskets', nouns: ['treasure'], x: 112, y: 152, reach: 400, look: 'Baskets of broken ore set down by the face, ready to go up. Silver glints in the broken rock. Somebody has been through them since and picked out the best, and put it in a bag on top, as if for whoever came.', lookWhen: [{ if: [deepGoods], look: 'Baskets, emptied of the best of what was in them. You have it.' }], try: ['take the treasure'], tryWhen: [{ if: [deepGoods], try: [] }] },
+      { id: 'baskets', nouns: ['treasure', 'pack'], x: 112, y: 152, reach: 400, look: 'Baskets of broken ore set down by the face, ready to go up. Silver glints in the broken rock. Somebody has been through them since and picked out the best, and put it in a bag on top, as if for whoever came.', lookWhen: [{ if: [deepGoods], look: 'Baskets, emptied of the best of what was in them. You have it.' }], try: ['take the treasure'], tryWhen: [{ if: [deepGoods], try: [] }] },
       { id: 'dead', nouns: ['wight'], x: standing[Math.floor(n / 2)], y: 108, reach: 400, look: `${COUNT[n]} of them, standing close together at the end of the gallery with their faces to the rock, as near to it as they can get. Their clothes are the clothes of people who lived in the warm. They do not turn. The end of the gallery is its north end.` },
     ],
     rules: [
-      { on: ['take treasure', 'open treasure', 'take work', 'take seam'], if: [deepGoods], do: [{ say: 'You have had the best of it. There is the seam, if you have two hours.' }] },
+      { on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take pack', 'open pack'], if: [deepGoods], do: [{ say: 'You have had the best of it. There is the seam, if you have two hours.' }] },
       {
-        on: ['take treasure', 'open treasure', 'take work', 'take seam'], if: [near('baskets', 50)],
+        on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take pack', 'open pack'], if: [near('baskets', 50)],
         do: [
           { set: '{here}.goods' }, { gold: 1 }, { sound: 'take' }, { score: 5, id: '{here}.goods' },
           { say: 'You take the bag from the top of the baskets: {purse} silver, picked out of the ore and beaten into rough bars. And at the bottom of the bag, {trinketName}.' },
@@ -638,6 +643,7 @@ const cellarWay: VaultDef['way'] = {
     { on: ['light', 'light hatch', 'use flint', 'use flint hatch', 'melt hatch', 'warm hatch', 'use torch hatch', 'melt'], if: [bared, not(hatchOpen), near('cellar', 60), BUSY], do: [{ say: 'Not with that about.' }] },
     { on: ['use torch hatch', 'light hatch torch', 'melt hatch torch', 'warm hatch torch'], if: [bared, not(hatchOpen), near('cellar', 60), has('torch')], do: [{ run: 'pass', arg: 200 }, { set: '{here}.open' }, { say: 'You light the torch and run it along the cracks. The ice hisses out of them a finger at a time, and in a while the ring will turn, and the hatch comes up. Steps go down into the dark.' }] },
     { on: ['light', 'light hatch', 'use flint', 'use flint hatch', 'melt hatch', 'warm hatch', 'melt'], if: [bared, not(hatchOpen), near('cellar', 60), has('flint')], do: [{ run: 'pass', arg: 400 }, { set: '{here}.open' }, { set: 'hero.pose', to: 'sit' }, { say: 'You build a small fire on the hatch, along the edge where the ice holds it, and feed it, and move it, and feed it. It is most of an hour, and the boards are scorched, but the ring turns, and the hatch comes up. Steps go down into the dark.' }] },
+    { on: ['chop hatch', 'attack hatch', 'dig hatch'], if: [bared, not(hatchOpen), near('cellar', 60), { armed: false }], do: [{ say: EDGELESS }] },
     { on: ['chop hatch', 'attack hatch', 'dig hatch'], if: [bared, not(hatchOpen), near('cellar', 60)], do: [{ run: 'pass', arg: 600 }, { set: '{here}.open' }, { say: 'You cut the ice out of the cracks with the edge of your blade, all the way round, a finger at a time. It takes the best part of an hour and a half, and the edge will want seeing to. Then the ring turns, and the hatch comes up. Steps go down into the dark.' }] },
     { on: ['iska'], if: [bared, not(hatchOpen), near('cellar', 120)], do: [{ say: 'ISKA. The ice in the cracks goes white, and the hatch creaks, and is a little more shut than it was.' }] },
     { on: ['listen', 'listen hatch'], if: [near('cellar', 60)], do: [{ say: 'You put your ear to the snow. Nothing; but the nothing is the nothing of a room, not of the ground.' }] },
@@ -653,7 +659,7 @@ const store: VaultPiece = {
   props: [{ t: 'caskrack', x: 116, y: FLOOR }, { t: 'barrel', x: 196, y: 134 }, { t: 'barrel', x: 212, y: 140 }, { t: 'barrel', x: 92, y: 150 }],
   things: [
     { id: 'stores', nouns: ['barrel', 'food', 'grain'], x: 150, y: 120, reach: 400, look: 'Casks on a rack, crocks along the wall, sacks: a winter\'s stores, put down here in good order. The salt fish has gone to leather. The seed corn is still good. Nobody came back for any of it.' },
-    { id: 'chalk', nouns: ['inscription'], x: 276, y: 110, reach: 400, look: 'Chalk on the beam over the way on, in one hand: {n1}, {n2}, {n3}, LITTLE {n4}; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. {n2}.' },
+    { id: 'chalk', nouns: ['inscription'], x: 276, y: 110, reach: 400, try: ['read the chalk'], look: 'Chalk on the beam over the way on, in one hand: {n1}, {n2}, {n3}, LITTLE {n4}; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. {n2}.' },
   ],
   rules: [
     { on: ['read inscription', 'look inscription'], do: [{ say: 'Chalk on the beam over the way on, in one hand: {n1}, {n2}, {n3}, LITTLE {n4}; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. {n2}.' }] },
@@ -704,6 +710,7 @@ const spillRoom: VaultPiece = {
     { on: ['use torch tarn', 'light tarn torch', 'melt tarn torch'], if: [not(thawed), has('torch')], do: [{ run: 'pass', arg: 300 }, { set: '{room}.thawed' }, { say: 'You hold the torch to the ice and walk it along, and the ice sweats and sags and gives way a finger at a time. The torch is burned to a stub before there is a way across; but there is.' }] },
     { on: ['light', 'light tarn', 'use flint', 'use flint tarn', 'melt tarn', 'melt', 'warm tarn'], if: [not(thawed), has('flint')], do: [{ run: 'pass', arg: 400 }, { set: '{room}.thawed' }, { set: 'hero.pose', to: 'sit' }, { say: 'You take staves from a broken cask and make a fire on the ice, and move it along as the ice gives under it. It is most of an hour, and the cellar fills with steam, but the ice goes to a puddle from wall to wall.' }] },
     { on: ['melt tarn', 'melt'], if: [not(thawed)], do: [{ say: 'You have nothing to melt it with. A fire would do it, given time.' }] },
+    { on: ['chop tarn', 'attack tarn', 'dig tarn'], if: [not(thawed), { armed: false }], do: [{ say: EDGELESS }] },
     { on: ['chop tarn', 'attack tarn', 'dig tarn'], if: [not(thawed)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.thawed' }, { say: 'You cut steps in it, one at a time, and then a path, ridge by ridge. It is two hours, and your arms ache, and the edge of your blade is not what it was; but there is a way across.' }] },
     { on: ['veth'], if: [not(thawed)], do: [{ say: 'VETH. The ice cracks from end to end with a noise like a shot, and stays exactly where it is, in more pieces.' }] },
     { on: ['iska', 'cast frost'], if: [not(thawed)], do: [{ say: 'The ice whitens, and creaks, and gets a finger thicker. That was the wrong way.' }] },
@@ -734,9 +741,10 @@ const doorRoom: VaultPiece = {
     { on: ['open door', 'open lock', 'push door', 'pull door', 'enter door'], if: [not(unlocked), near('door', 60)], do: [{ say: 'Locked. Whoever has the key took it with them. A blade would get round the lock, in time; or a word that opens things.' }] },
     { on: 'veth', if: [not(unlocked), near('door', 160)], do: [{ set: '{here}.unlocked' }, { sound: 'take' }, { say: 'VETH. The lock jumps in the door like something alive, and the bolt goes back with a bang, and the door swings in on the dark.' }] },
     { on: ['chop door', 'attack door', 'chop lock', 'attack lock', 'use hatchet door', 'use hatchet lock'], if: [not(unlocked), near('door', 60), BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: ['chop door', 'attack door', 'chop lock', 'attack lock'], if: [not(unlocked), near('door', 60), { armed: false }], do: [{ say: EDGELESS }] },
     { on: ['chop door', 'attack door', 'chop lock', 'attack lock', 'use hatchet door', 'use hatchet lock'], if: [not(unlocked), near('door', 60)], do: [{ run: 'pass', arg: 600 }, { set: '{here}.unlocked' }, { say: 'You cut into the oak round the lock, a chip at a time. Good oak, and old, and it does not want to. It is the best part of an hour and a half before the lock comes away in your hand with a lump of door round it, and the door swings in on the dark.' }] },
     { on: ['knock door', 'knock'], if: [not(unlocked)], do: [{ say: 'You knock. Nobody answers. You were not expecting anybody to, and you find you had been listening all the same.' }] },
-    { on: ['use key', 'use key door', 'use key lock', 'open door key'], if: [flag('reaver.key')], do: [{ say: 'You have no key. The one that fits this is on a thong round somebody\'s neck, a long way south of here, worn bright.' }] },
+    { on: ['use key', 'use key door', 'use key lock', 'open door key'], if: [flag('reaver.key')], do: [{ say: 'You have no key. The one that fits this is on a thong round somebody\'s neck, out along some wall, worn bright with handling.' }] },
     { on: ['use key', 'use key door', 'use key lock', 'open door key'], do: [{ say: 'You have no key. Whoever has it took it with them.' }] },
     { on: 'orun', if: [not(unlocked)], do: [{ say: 'ORUN. The door goes clear as ice. On its far side, by the jamb, is a nail where a key hung, and no key.' }] },
     { on: 'orun', do: [{ say: 'ORUN. By the jamb, on the inside, a nail where a key hung, and no key.' }] },
@@ -752,11 +760,11 @@ const keptRoom: VaultPiece = {
   look: 'The last room, the kept room: a hearth with a fire laid ready in it, a good chair beside it, a cradle, and the household\'s strongbox against the wall. Something is chalked on the hearthstone.',
   lookWhen: [{ if: [fire], look: 'The last room, the kept room: a fire burning in the hearth, a good chair beside it, a cradle, the household\'s strongbox against the wall. It is warm.' }],
   layers: CELLAR,
-  props: [{ t: 'fireplace', x: 150, y: FLOOR, w: 52 }, { t: 'throne', x: 112, y: 126 }, { t: 'cradle', x: 200, y: 140 }],
+  props: [{ t: 'fireplace', x: 150, y: FLOOR, w: 52, lit: -1 }, { t: 'throne', x: 112, y: 126 }, { t: 'cradle', x: 200, y: 140 }],
   when: [{ if: [fire], props: [{ t: 'fireplace', x: 150, y: FLOOR, w: 52, lit: 1 }], lights: [{ x: 150, y: 90, r: 130, i: 1, kind: 'warm' }] }],
   things: [
     {
-      id: 'hearth', nouns: ['hearth'], x: 150, y: 108, reach: 50,
+      id: 'hearth', nouns: ['hearth'], x: 150, y: 108, reach: 400,
       look: 'A hearth, swept, with a fire laid ready in it: kindling, and split logs on top, dry as the day they came down the steps. Chalked on the hearthstone: FOR WHOEVER IS FIRST BACK. LIGHT IT.',
       lookWhen: [{ if: [fire], look: 'Their fire, burning, as it was laid to. FOR WHOEVER IS FIRST BACK, says the hearthstone. It is warm enough to sleep.' }],
       try: [], tryWhen: [{ if: [fire], try: ['sleep by the fire'] }, { if: [{ any: [has('flint'), has('torch')] }], try: ['light the fire'] }],
@@ -779,8 +787,8 @@ const keptRoom: VaultPiece = {
     { on: ['light hearth', 'light', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth torch', 'cast flame', 'warm'], if: [fire], do: [{ say: 'It is lit. Somebody is back.' }] },
     { on: ['light hearth', 'light', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth torch', 'cast flame'], if: [near('hearth', 70), { any: [has('flint'), has('torch'), knows('flame')] }], do: [{ set: '{here}.fire' }, { set: '{here}.firstback' }, { score: 3, id: '{here}.firstback' }, { sound: 'take' }, { say: 'The kindling catches at the first spark, as if it had been waiting, and the fire stands up through the logs and takes. The room is warm, the way it was meant to be when somebody came back to it.' }] },
     { on: ['light hearth', 'light'], if: [near('hearth', 70)], do: [{ say: 'It is laid ready. You have nothing to light it with.' }] },
-    { on: ['read hearth', 'look inscription', 'read inscription'], do: [{ say: 'FOR WHOEVER IS FIRST BACK. LIGHT IT.' }] },
-    { on: ['sleep', 'sleep throne', 'sit throne', 'wait', 'sleep hearth'], if: [fire, near('hearth', 120)], do: [{ run: 'pass', arg: 'dawn' }, { run: 'rest' }, { set: '{here}.fire', to: false }, { say: 'You sleep in the good chair by their fire, warm, and nothing comes. In the morning the fire is ash. You sweep the hearth, and lay another fire, as you found it, for whoever is first back after you.' }] },
+    { on: ['read hearth', 'read hearthstone', 'look inscription', 'read inscription'], do: [{ say: 'FOR WHOEVER IS FIRST BACK. LIGHT IT.' }] },
+    { on: ['sleep', 'sleep throne', 'wait', 'sleep hearth'], if: [fire, near('hearth', 120)], do: [{ run: 'pass', arg: 'dawn' }, { run: 'rest' }, { set: '{here}.fire', to: false }, { say: 'You sleep in the good chair by their fire, warm, and nothing comes. In the morning the fire is ash. You sweep the hearth, and lay another fire, as you found it, for whoever is first back after you.' }] },
     { on: ['sit throne', 'sit'], do: [{ say: 'You sit in it. It is a good chair.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The ash under the laid fire gives up what it knows: it has been lit once since the house was left. Somebody sat in the chair by it, one night, and put it out carefully in the morning, and swept the hearth, and laid it again.' }] },
     { on: ['push sledge', 'pet sledge', 'use sledge'], do: [{ say: 'You rock the cradle with one finger. It goes on rocking a while after you stop.' }] },
@@ -799,7 +807,7 @@ const cellar: VaultDef = {
     { n1: 'RANNVEIG', n2: 'EINAR', n3: 'BRYNJA', n4: 'KOL' },
   ],
   way: cellarWay,
-  ends: { up: { t: 'arch', w: 30, h: 46 }, down: { t: 'arch', w: 30, h: 46 } },
+  ends: { up: { t: 'arch', w: 30, h: 46, v: 'plain' }, down: { t: 'arch', w: 30, h: 46, v: 'plain' } },
   steps: [
     { pieces: [store] },
     { chance: 0.5, pieces: [houseRoom] },

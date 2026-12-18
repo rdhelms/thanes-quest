@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kindAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
+import { vaultAt } from '../src/engine/vaults';
 import type { Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { game, offered, type } from './helpers';
@@ -230,7 +231,7 @@ describe('the words, said out in the country', () => {
       for (let r = 3; r < 8 && !room; r++)
         for (let x = -r; x <= r && !room; x++) {
           const def = roomOf(content, wildId(x, r));
-          if (kindAt(content, x, r) === kind && !(def?.things ?? []).some((t) => content.frontier!.finds!.some((f) => f.id === t.id))) room = def!.id;
+          if (kindAt(content, x, r) === kind && !vaultAt(content, x, r) && !(def?.things ?? []).some((t) => content.frontier!.finds!.some((f) => f.id === t.id))) room = def!.id;
         }
       const sim = knowing(game(room!), 'word:veth');
       sim.rs.actors = [];
@@ -246,7 +247,7 @@ describe('the words, said out in the country', () => {
 describe('the vaults under the ruined towers', () => {
   const vaults = Object.values(placed).length ? (() => {
     const out: string[] = [];
-    for (let y = -8; y <= 8; y++) for (let x = -8; x <= 8; x++) if (roomOf(content, `crypt_${x}_${y}`)) out.push(`crypt_${x}_${y}`);
+    for (let y = -12; y <= 12; y++) for (let x = -12; x <= 12; x++) if (roomOf(content, `crypt_${x}_${y}`)) out.push(`crypt_${x}_${y}`);
     return out;
   })() : [];
 

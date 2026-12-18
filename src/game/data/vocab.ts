@@ -27,7 +27,7 @@ export const vocab: VocabDef = {
     approach: ['go to', 'walk to', 'head to', 'head for', 'go over to', 'walk over to', 'go up to', 'walk up to', 'come to', 'step over to', 'stand by', 'stand next to'],
     leave: ['exit', 'go out', 'go outside', 'outside', 'get out', 'step out', 'walk out', 'head out'],
     climb: ['scale'],
-    push: ['shove', 'press', 'move'],
+    push: ['shove', 'press', 'move', 'rock'],
     pull: ['tug', 'drag', 'yank'],
     sit: ['sit down', 'sit on', 'sit in'],
     relieve: ['dismiss', 'release', 'salute', 'stand down', 'discharge'],

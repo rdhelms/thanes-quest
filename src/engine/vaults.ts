@@ -163,6 +163,8 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     ...fill(piece.things ?? []),
   ];
   const rules: Rule[] = [
+    // Nothing down here can be read or looked over without a light.
+    { on: ['read', 'read *', 'look *', 'count', 'count *'], if: [{ lit: false }], do: [{ say: 'You cannot see your hand in front of your face, let alone that.' }] },
     ...fill(piece.rules ?? []).map((r) => ({ ...r, do: levelled(r.do) })),
     // Asking for the way on while it is shut says why, wherever the player stands.
     ...(piece.on?.if && piece.on.locked ? [{ on: ['enter passage'], if: [{ any: fill(piece.on.if).map((c): Cond => ({ not: c })) }], do: [{ say: fill(piece.on.locked) }] } as Rule] : []),

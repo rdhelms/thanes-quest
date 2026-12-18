@@ -370,7 +370,7 @@ function fall(sc: Scene, p: P): void {
       for (let px = Math.floor(cx - r); px <= cx + r; px++) {
         const d = Math.hypot(px - cx, (py - cy) * 1.2) / r;
         if (d > 1) continue;
-        sc.put(px, py, R.rock, 0.62 - 0.3 * ((px - cx + py - cy) / (2 * r)) - 0.15 * d + 0.05 * hash2(px, py, 62), Math.max(1, Math.round(cy + r)));
+        sc.put(px, py, R.rock, 0.62 - 0.3 * ((px - cx + py - cy) / (2 * r)) - 0.15 * d + 0.05 * hash2(px, py, 62), cleared ? Math.max(1, Math.round(cy + r)) : y + 1);
       }
   if (!cleared) sc.blockRect(x - 26, y + 6, x + 26, y + 24);
   else sc.blockRect(x - 50, y + 12, x - 14, y + 24);
@@ -456,7 +456,7 @@ function scratches(sc: Scene, p: P): void {
     }
   };
   ring(x - 40, y - 52, 5, 8);
-  // A house, a tree, a cow: what was up there.
+  // A house and a tree: what was up there.
   mark(x - 28, y - 38, x - 20, y - 46);
   mark(x - 20, y - 46, x - 12, y - 38);
   mark(x - 27, y - 38, x - 27, y - 30);

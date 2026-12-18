@@ -36,6 +36,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
   if ('lit' in c) return !sim.isDark() === c.lit;
+  if ('armed' in c) return Object.entries(sim.p.inv).some(([id, n]) => n > 0 && sim.content.items[id]?.kind === 'weapon') === c.armed;
   if ('kept' in c) return sim.kept(c.kept);
   if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
   if ('not' in c) return !test(sim, c.not);

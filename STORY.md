@@ -509,6 +509,55 @@ kind of place it is said in: VETH brings the snow off the pines, ISKA fills a ru
 with frost so that for a moment they can be seen, SOL throws the shadows of walls that are no
 longer there.
 
+## Under the ground
+
+Now and then out in the country there is a way down: never two close together, and never handed
+over. The way in has to be found first (by digging, or knocking, or ORUN) and then opened (by a
+tool and an hour or two of work, or by a word). Below are three to six rooms, dark without a light,
+each with something in the way that the place itself explains, and something at the bottom. Which
+rooms, in what order, and whose names are on the walls differ from one to the next. GO OUT always
+leads back up.
+
+**A barrow.** A long mound too straight for a drift, its door a slab between three great stones.
+Inside, halls of the dead laid on shelves with a flat stone on each chest, feet toward the way on,
+and here and there a shelf bare, its stone on the floor. Lifting a stone gets the arm-ring under the
+folded hands; the hands unfold, and the dead one gets down and stands facing the north wall, and
+turns on whoever comes too close. In one hall the floor is worn hollow by feet everywhere but one
+pale flagstone, which feet went round: it was laid to be stepped on, by whoever did not know to go
+round it. At the bottom is a round room with grave-goods in a niche from before there were any
+stones, and a column of names cut beside the door, each in a different hand, the last only begun.
+The last keeper lies on the floor in the middle, holding their own stone on their chest, because
+there was nobody left to lay it; the risen dead stand against the back wall, as near the north as
+they can get. A broom stands in the corner, and the floor has been swept. The name can be finished
+with the chisel left under it. ORUN shows a ring worn in the floor by somebody walking it round and
+round, then two marks where somebody knelt.
+
+**An old mine.** In a face of rock, an adit boarded and barred from the inside, its nails bent over
+toward the outside, and warm air coming out between the boards. Inside, a tally of days cut in a
+post in rows of seven, the hand changing twice; a gallery dipped full of black water that has never
+frozen, with planks laid on trestles a hand under it (ORUN or SOL shows them; ISKA or Frost makes it
+ice; wading is cold enough to hurt); then a room where a village lived: beds cut in the rock, a
+hearth that will still draw and that warms whoever sleeps by it, a cradle, and children's pictures
+of the sun scratched low on the wall, which go strange further along, drawn by children who had only
+been told about it. Further down, still air at the bottom of the working kills the light and the
+head, until the hide door that turns the air is tied up (or VETH shoves it through); a roof-fall,
+cleared with the pick left beside it, or by VETH at a price. At the end, the dead of the village
+stand close together with their faces to the north rock, the smallest no taller than a belt, by
+baskets of ore made ready to go up, and a seam of silver not worked out. ORUN shows their prints:
+one at a time, over years, each coming straight there and stopping.
+
+**A cellar.** In the footings of a fallen house, a hatch of boards frozen into its frame under the
+snow; fire, a torch, a blade or VETH frees it, and ISKA only freezes it harder. Below, a household's
+winter stores in good order, and chalked on the beam four names, BACK AT THAW, and under that in
+another hand CAME BACK. STILL COLD, and the second name. Further on, their beds carried down where
+it was warmer; a sheet of ice where a thaw ran down the steps (fire melts it, a blade cuts a way
+through it); and an oak door locked with an iron lock whose key is the kind reavers wear on a thong
+round the neck. Beyond it is the kept room: a good chair, a cradle made up, the household's
+strongbox with their silver and the child's first shoes, and a fire laid ready, chalked FOR WHOEVER
+IS FIRST BACK. LIGHT IT. Lit, it warms the room and whoever sleeps there, and in the morning the
+sleeper lays it again. ORUN shows it was lit once before: somebody sat in the chair one night, put
+it out carefully in the morning, swept the hearth, and laid it again.
+
 ## Tracks in the snow
 
 Some screens out in the country have a line of prints across them, and each line goes on over the

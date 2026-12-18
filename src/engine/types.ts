@@ -111,6 +111,8 @@ export type Cond =
   | { lit: boolean }
   /** True while something still keeps its own ground in this room (out in the wild), whether or not the player is there. */
   | { kept: string }
+  /** True while the player carries something with an edge: a weapon (or, with false, nothing of the kind). */
+  | { armed: boolean }
   | { not: Cond }
   | { any: Cond[] };
 
