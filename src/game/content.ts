@@ -73,6 +73,17 @@ const items: Record<string, ItemDef> = {
     look: 'A horse the length of your hand, carved from pine by somebody patient. One ear has been chewed, by somebody small.',
     don: [{ say: 'It is a horse. It is not a hat.' }],
   },
+  // Toke's dog, at your heel. She is not so much carried as following.
+  dog: {
+    id: 'dog', weight: 0, keep: 'She will not be left. She has been left once this winter.', name: 'grey dog', nouns: ['dog'], kind: 'misc',
+    look: 'A grey bitch, thin as a rake, keeping close to your heel. There is a collar of plaited leather half grown into the fur of her neck. Every so often she stops and lifts her nose toward the village.',
+    don: [{ say: 'She is a dog. She declines to be worn.' }],
+  },
+  collar: {
+    id: 'collar', weight: 0, keep: 'Somebody plaited it. You are not leaving it in the snow.', name: 'plaited collar', nouns: ['collar'], kind: 'misc',
+    look: 'A dog\'s collar, plaited from three strips of leather by somebody who knew how. It is worn smooth on the inside, and there is grey fur caught in the plait.',
+    don: [{ say: 'It is a dog\'s collar, and it was made for one dog in particular.' }],
+  },
   ewe: {
     id: 'ewe', weight: 0, keep: 'She leans on your leg with her whole weight and declines to be left. Somebody is expecting her.', name: 'stray ewe', nouns: ['sheep'], kind: 'misc',
     look: "She is not so much carried as accompanying. She has Gorm's mark on her fleece, and opinions about your pace.",
@@ -138,6 +149,17 @@ const enemies: Record<string, EnemyDef> = {
     dead: 'A dead wolf, stiffening already. Its ribs show worse now than they did.',
     kills: 'The wolf was hungry, and you were slow.',
     death: [{ add: 'wolves.killed', n: 1 }, { chance: 0.6, do: [{ give: 'pelt', took: 'You take the pelt.' }] }],
+  },
+  // Toke's dog, gone wild with the pack in the pinewood. She answers to her name, from anybody who knows it.
+  ash: {
+    id: 'ash', name: 'grey dog', nouns: ['dog', 'wolf', 'ash'], ai: 'wolf', alone: true, hp: 11, dmg: 3, speed: 2.1, run: 2.7,
+    spec: { body: 'wolf', size: 0.85, skin: 'grey', hair: 'grey', hairStyle: 'short', tunic: 'grey', legs: 'grey', boots: 'grey', collar: 'leather' },
+    look: 'Not a wolf. A grey bitch, as thin as the wolf she runs with, with a collar of plaited leather half grown into the fur of her neck. Somebody made that collar. She keeps her eyes on you, and her ears go back and forward as if she were listening for something that is not being said.',
+    notice: 'Two grey shapes get up from under the pines and come at you, low and quick: a wolf, and something smaller, with a collar on.',
+    strikes: 'The grey dog has your arm, and lets go again at once, as if she had not meant to.',
+    dead: 'A grey bitch, dead under the pines, as thin as any wolf. There is a pale ring in the fur of her neck where a collar was.',
+    kills: 'The last thing you see is the grey dog, standing over you, with her head on one side.',
+    death: [{ set: 'ash.dead' }, { set: 'wolves.news', to: ' The grey dog is dead, and you have her collar.' }, { give: 'collar' }, { note: 'She had a collar on, of plaited leather, half grown into her ruff. You take it.' }],
   },
   bandit: {
     id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
@@ -212,7 +234,7 @@ const enemies: Record<string, EnemyDef> = {
   greyback: {
     id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
     spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
-    look: 'A grey bear the size of a hay-cart, with a white scar across his face from brow to jaw. He is in no hurry at all.',
+    look: 'A grey bear the size of a hay-cart, old, with his ribs showing through the fur. A white scar runs across his face from brow to jaw, and the eye under it is white as well. He is in no hurry at all.',
     notice: 'The Greyback has seen you. He does not hurry.',
     strikes: 'The Greyback hits you.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
@@ -247,6 +269,90 @@ const enemies: Record<string, EnemyDef> = {
     kills: 'The guard does what he was posted to do. Afterwards he goes back to his place in the row, and you are found a place at the end of it.',
     death: [{ run: 'guardRises' }],
   },
+};
+
+// The three in the hollow below the pinewood, who took Gorm's seed grain. They keep to their cold
+// fire and warn anybody off; the big one has something to say to whoever stops to hear it.
+const thieves: Effect[] = [{ add: 'bandits.killed', n: 1 }, { set: 'thieves.fought' }];
+enemies.eyvind = {
+  ...enemies.bandit,
+  id: 'eyvind',
+  name: 'robber',
+  nouns: ['bandit'],
+  hp: 26,
+  spec: { ...enemies.bandit.spec!, hair: 'blond', size: 1.12 },
+  look: 'A big man, thinner than a man that size ought to be, sitting on a pack by a fire that is not lit, with a sword across his knees. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
+  warn: '"That\'s near enough," says a big man by the cold fire. He does not get up. "We\'ve nothing you\'d want, and nothing to spare. Stand there, if you\'ve something to say."',
+  hail: '"Say it from there," says the big man.',
+  notice: 'The big man by the fire is on his feet, with the sword.',
+  strikes: 'The big man\'s sword.',
+  dead: 'A big man, dead by a fire that never caught, thinner than a man that size ought to be. Round his neck, on a thong, is an iron door-key, worn bright.',
+  kills: 'The big man looks at you for a while after, as if he had expected something else of the day.',
+  death: thieves,
+};
+enemies.sigrun = {
+  ...enemies.archer,
+  id: 'sigrun',
+  name: 'robber with a bow',
+  nouns: ['bandit'],
+  spec: { ...enemies.archer.spec!, hair: 'blond', hairStyle: 'long' },
+  look: 'A woman with a short bow, an arrow on the string, and the same wide face as the big man. She is shaking, and the arrow is not.',
+  hail: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.',
+  notice: 'The woman with the bow has drawn on you.',
+  strikes: 'An arrow, from the woman by the tents.',
+  dead: 'A woman with a short bow, dead in the trodden snow, with the same wide face as the big man.',
+  kills: 'The woman with the bow lowers it, at last.',
+  death: thieves,
+};
+enemies.oda = {
+  ...enemies.bandit,
+  id: 'oda',
+  name: 'young robber',
+  nouns: ['bandit'],
+  hp: 16,
+  dmg: 4,
+  spec: { ...enemies.bandit.spec!, hair: 'blond', beard: false, size: 0.9 },
+  look: 'The youngest of them, all elbows, in a coat made for somebody bigger, with a knife held the way you would hold a knife for bread.',
+  hail: 'The youngest of them looks at the big man before saying anything, and then says nothing.',
+  notice: 'The youngest of them has a knife out, and is coming, because the others are.',
+  strikes: 'The young one\'s knife.',
+  dead: 'The youngest of them, dead, in a coat made for somebody bigger.',
+  kills: 'The youngest of them stands over you with the knife, and does not seem to know what to do next.',
+  death: thieves,
+};
+
+// Reavers camped too near Hollowmere, the first time the Elder sends a Thane to see to some: they
+// have brought their dead a long way, roped to a sledge, and keep to their fire beside it.
+enemies.mourner = {
+  ...enemies.bandit,
+  id: 'mourner',
+  name: 'old reaver',
+  nouns: ['reaver', 'bandit'],
+  hp: 30,
+  dmg: 7,
+  spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05 },
+  look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He stands at the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
+  warn: '"That\'s far enough," calls an old reaver from the end of a sledge. He does not come any nearer, or take his hand off it. "We\'re not here for anything of yours."',
+  hail: '"Say it from there," says the old reaver.',
+  notice: 'The old reaver has taken his hand off the sledge, and the others are coming with him.',
+  strikes: 'The old reaver\'s blade. He is slower than he was, and not by much.',
+  dead: 'The old reaver, dead beside the sledge, with one hand still out toward it. On a thong round his neck is an iron door-key.',
+  kills: 'The old reaver goes back to the end of the sledge, and puts his hand back where it was.',
+  death: [{ add: 'bandits.killed', n: 1 }, { gold: 8 }, { set: 'reaver.key' }, { set: 'bier.fought' }],
+};
+enemies.bearer = {
+  ...enemies.bandit,
+  id: 'bearer',
+  name: 'reaver',
+  nouns: ['reaver', 'bandit'],
+  spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur' },
+  look: 'A reaver in a fur cloak, with a spear, standing between you and the sledge. He has the look of somebody who has pulled a heavy load a long way.',
+  hail: 'The reaver looks at the old man on the sledge, and leaves it to him.',
+  notice: 'The reavers by the sledge have their spears up.',
+  strikes: 'A reaver\'s spear.',
+  dead: 'A reaver, dead in the snow by the sledge. Round his neck, on a thong, is an iron door-key.',
+  kills: 'The reavers go back to the sledge, and sit down by it, and do not look at you again.',
+  death: [...reaver, { set: 'bier.fought' }],
 };
 
 // The reavers who hold a gap in the wall will let anybody through who pays, and one of them says so.
@@ -321,11 +427,11 @@ const quests: Record<string, QuestDef> = {
   },
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
-    stages: { 1: "Bandits took Gorm's seed grain. They are camped south-west of the village, below the pinewood.", 2: 'Gorm has his grain back, and there will be a spring.' },
+    stages: { 1: "Robbers took Gorm's seed grain. They are camped south-west of the village, in the hollow below the pinewood.{stores.news}", 2: 'Gorm has his grain back, and there will be a spring.' },
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
-    stages: { 1: 'Toke the hunter wants three wolves killed: two in the pinewood, at least one on the ridge.', 2: 'The wood is quiet, and Toke\'s bow is yours.' },
+    stages: { 1: 'Toke the hunter wants the pinewood cleared of the wolves lying up in it, west of the square. He went in after them himself, and came back with his hand bitten.{wolves.news}', 2: 'The pinewood is quiet, and Toke\'s bow is yours.' },
   },
   north: {
     id: 'north', name: 'Where the Wind Stops', done: 8, main: true,
@@ -344,7 +450,7 @@ const quests: Record<string, QuestDef> = {
     id: 'message', name: 'Not Dead Yet', done: 3,
     stages: {
       1: 'Ivar One-Glove wants Elder Marta told that he is not dead.',
-      2: 'Marta has sent Ivar a glove. He lives at {ivar.home}, {ivar.way} of Hollowmere.',
+      2: 'Marta has sent Ivar a glove, and does not want him told that she kept it. He lives at {ivar.home}, {ivar.way} of Hollowmere.',
       3: 'Ivar has his glove, and you have his spear.',
     },
   },
@@ -353,12 +459,12 @@ const quests: Record<string, QuestDef> = {
     stages: {
       1: "A great grey bear has been robbing Brekka's traps. He dens at {greyback.name}, {greyback.way} of her steading.",
       2: 'The Greyback is dead. Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
-      3: "Brekka has made you a cloak of the Greyback's hide.",
+      3: "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.",
     },
   },
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
-    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.' },
+    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.' },
   },
   errand: {
     id: 'errand', name: 'What the Ice Kept', done: 2,
@@ -445,6 +551,9 @@ const rules: Rule[] = [
   // What somebody out here asked to be brought them, handed over in any words.
   { on: ['give herb runa', 'give runa herb', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
   { on: ['give pelt brekka', 'give brekka pelt', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
+  // Toke's dog, or her collar, brought back to him: wherever he is, it is the same as talking to him.
+  { on: ['give dog', 'give dog toke', 'give toke dog', 'call dog', 'call ash'], if: [{ near: 'toke', d: 400 }, { has: 'dog' }], do: [{ cmd: 'talk to toke' }] },
+  { on: ['give collar', 'give collar toke', 'give toke collar'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
   { on: ['give glove', 'give glove ivar', 'give ivar glove', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
   ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 4 }, { sound: 'take' }]),
   ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 10 }, { sound: 'take' }]),
@@ -548,14 +657,19 @@ const wonder: Content['wonder'] = {
 const deeds: Content['deeds'] = [
   { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
   { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
-  { if: [{ quest: 'wolves', is: 2 }], text: 'Killed three wolves for Toke, and was given his bow for it.' },
-  { if: [{ quest: 'stores', is: 2 }], text: "Took back Gorm's seed grain from the robbers below the pinewood." },
+  { if: [{ flag: 'ash.home' }], text: 'Called a grey dog by her name in the pinewood, and brought her home to Toke.' },
+  { if: [{ quest: 'wolves', is: 2 }, { not: { flag: 'ash.home' } }], text: 'Cleared the pinewood for Toke, and brought him back a collar.' },
+  { if: [{ quest: 'stores', is: 2 }, { flag: 'thieves.farm' }], text: "Carried Gorm's seed grain home for the three who took it, and brought them back a field." },
+  { if: [{ quest: 'stores', is: 2 }, { not: { flag: 'thieves.farm' } }], text: "Took back Gorm's seed grain from the robbers below the pinewood, who had never opened the sack." },
   { if: [{ quest: 'errand', is: 2 }], text: 'Froze the tarn with a word, and gave Fenn back what the ice kept.' },
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },
   { if: [{ flag: 'boy.horse' }], text: 'Carried a carved horse in from a sledge in the snow, and found it somebody to belong to.' },
   { if: [{ flag: 'bounty.n', min: 1 }], text: "Did the Elder's work in the wild. Jobs done so far: {bounty.n}." },
-  { if: [{ quest: 'message', is: 3 }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove.' },
+  { if: [{ flag: 'bier.buried' }, { flag: 'bier.gone' }], text: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." },
+  { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
+  { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
+  { if: [{ quest: 'message', is: 3 }, { flag: 'ivar.told' }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and told him the one thing she asked you not to.' },
   { if: [{ quest: 'greyback', min: 2 }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
   { if: [{ flag: 'tonic' }], text: "Drank Runa's tonic, and kept it down." },
   { if: [{ has: 'trappack' }], text: 'Carried the hides of six wolves to Brekka, and carried them away again as a pack.' },

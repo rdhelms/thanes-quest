@@ -2,7 +2,7 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { gainSkill, hostile, mend } from '../engine/combat';
-import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, wayTo, wildId } from '../engine/frontier';
+import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
 
 export { wayTo };
@@ -381,6 +381,65 @@ export const behaviours: Record<string, Behaviour> = {
     sim.note(`${item.name} +${temper[what]}`);
   },
 
+  /**
+   * Toke's dog, called by her name in the pinewood: she comes, and the wolf she ran with goes
+   * off up the hill without her. Nothing runs in that wood after.
+   */
+  ashComes: (sim) => {
+    const f = sim.state.flags;
+    const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead');
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && (a.ref === 'ash' || a.ref === 'wolf') && a.act !== 'dead'));
+    f['ash.called'] = true;
+    f['ash.named'] = true;
+    f['pinewood.clear'] = true;
+    f['wolves.news'] = ' Ash is at your heel. Toke will want to see her.';
+    sim.give('dog');
+    sim.sound('quest');
+    sim.say(
+      `You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you. Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there.${wolf ? '\n\nThe wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself.' : ''}`,
+    );
+  },
+
+  /**
+   * The three below the pinewood are told what Gorm said: they give back the sack for the Thane to
+   * carry, and go up to the farm, or while there is only one fire in the valley, to the inn.
+   */
+  thievesGo: (sim) => {
+    const f = sim.state.flags;
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)));
+    sim.setThing('sack', false);
+    f['thieves.farm'] = true;
+    f['stores.news'] = ' They have given the sack back, for you to carry to Gorm, and gone to him with everything they own.';
+    sim.give('grain');
+    // The youngest of them had been keeping something back from the other two.
+    if (!f['orun.camp']) sim.p.gold += 12;
+    f['orun.camp'] = true;
+    sim.sound('quest');
+    sim.say(
+      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire that is not burning, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week.\n\n"Halves," he says. "He'll be robbed."\n\nThe woman with the bow takes the arrow off the string. She picks the sack up off the chest herself and puts it into your arms. "You carry it in," she says. "He'll want to see it come back over his own doorstep. Not in our hands."\n\nThey go up out of the hollow with everything they own on their backs, which is not much. The youngest comes back at a run and pushes a sock into your hand, heavy with silver. "I was keeping it," she says. "Don't tell the others." Then she runs after them.`,
+    );
+  },
+
+  /**
+   * The old reaver is told what Marta said: the ford at first light, the spears on the far side,
+   * and the Toft stone. They take the sledge, and go.
+   */
+  bierGo: (sim) => {
+    const f = sim.state.flags;
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['mourner', 'bearer'].includes(a.ref)));
+    f['bier.gone'] = true;
+    f['bounty.news'] = ' They have taken her to the ford, to be at Hollowmere at first light.';
+    sim.sound('quest');
+    sim.say(
+      `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."\n\nThe two younger reavers put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
+    );
+    if (f['bounty.room'] === sim.state.room && !f['bounty.done']) {
+      f['bounty.done'] = true;
+      sim.setQuest('bounty', 2);
+      sim.note("That is the Elder's work done. She will want to hear of it.");
+    }
+  },
+
   /** The Elder names a place in the wild that wants dealing with. `arg` is who is speaking. */
   bountyOffer: (sim, arg) => {
     const f = sim.state.flags;
@@ -399,7 +458,10 @@ export const behaviours: Record<string, Behaviour> = {
     // far country that still wants it.
     const edge = sim.content.frontier?.valley?.reach ?? 1;
     const ring = n < 10 ? edge + 1 + n : edge + 5 + ((n * 5) % 9);
-    const found = findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
+    // The first time, it is the reavers with the sledge, who have been sitting there a fortnight.
+    const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
+    const at = bier && parseWild(bier);
+    const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'camp' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
     const def = found && roomOf(sim.content, wildId(found.x, found.y));
     if (!found || !def || !(def.spawns ?? []).length) {
       sim.say(sim.text('bounty.none'), who);
@@ -431,7 +493,10 @@ export const behaviours: Record<string, Behaviour> = {
   bountyPay: (sim, arg) => {
     const f = sim.state.flags;
     const n = Number(f['bounty.n'] ?? 0);
-    sim.say(sim.fill(sim.text('bounty.pay')), String(arg ?? ''));
+    // The reavers' mother is buried, one way or the other, once the Elder has heard of it.
+    const bier = f['bier.buried'] ? '' : f['bier.gone'] ? 'bier.pay' : f['bier.named'] ? 'bier.payFought' : '';
+    if (bier) f['bier.buried'] = true;
+    sim.say(sim.fill(sim.text(bier || 'bounty.pay')), String(arg ?? ''));
     sim.p.gold += Number(f['bounty.pay'] ?? 0);
     sim.award(`bounty.${n}`, 5);
     sim.sound('quest');

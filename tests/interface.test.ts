@@ -1019,6 +1019,6 @@ describe('a newcomer who only taps', () => {
       said += ' ' + shell.noteText;
     }
     expect(said).toMatch(/have seen you, and are coming|lifted its head/);
-    expect(said).toContain('teeth in you');
+    expect(said).toMatch(/teeth in you|has your arm/);
   });
 });

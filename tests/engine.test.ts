@@ -339,7 +339,7 @@ describe('combat', () => {
     expect(foe.act).toBe('dead');
     expect(sim.state.flags['wolves.killed']).toBe(1);
     sim.enterRoom('pinewood', 200, 132);
-    expect(sim.rs.actors.filter((a) => a.kind === 'enemy').map((a) => a.id)).toEqual(['wolf2']);
+    expect(sim.rs.actors.filter((a) => a.kind === 'enemy').map((a) => a.id)).not.toContain('wolf1');
   });
 
   it('is deadly to stand around in', () => {
@@ -349,7 +349,8 @@ describe('combat', () => {
       sim.step();
       for (const e of sim.drain()) if (e.t === 'died') died = e.text;
     }
-    expect(died).toContain('wolf');
+    // A wolf, or Toke's dog, who runs with it and does not know anybody now.
+    expect(died).toMatch(/wolf|grey dog/);
   });
 
   it('blocks blows from the front', () => {
@@ -983,6 +984,8 @@ describe('answering a blow', () => {
   const duel = (): { sim: Sim; foe: ActorState } => {
     const sim = game('camp', 200, 150);
     const foe = sim.rs.actors.find((a) => a.id === 'bandit1')!;
+    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight.
+    foe.ai.post = 0;
     sim.rs.actors = [foe];
     foe.x = sim.p.x + 16;
     foe.y = sim.p.y;
@@ -1196,7 +1199,7 @@ describe('what the wild holds', () => {
     sim.state.flags['bandits.killed'] = 9;
     expect(type(sim, 'open chest')[0]).toContain('still very much here');
     sim.rs.actors = [];
-    expect(type(sim, 'open chest')[0]).toContain('seed grain');
+    expect(type(sim, 'open chest')[0]).toContain("Gorm's sack");
   });
 });
 
@@ -2403,6 +2406,8 @@ describe('fighting from the keyboard', () => {
     const sim = shell.sim;
     sim.enterRoom('camp', 200, 150);
     const foe = sim.rs.actors.find((a) => a.id === 'bandit1')!;
+    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight.
+    foe.ai.post = 0;
     sim.rs.actors = [foe];
     foe.x = sim.p.x + 16;
     foe.y = sim.p.y;
@@ -4368,7 +4373,7 @@ describe('the hollow', () => {
     sim.spawn('wolf', 140, 150);
     expect(sim.rs.actors.filter((a) => a.kind === 'enemy').map((a) => a.ref)).toEqual(['wolf']);
     sim.enterRoom('pinewood', 200, 132);
-    expect(sim.rs.actors.filter((a) => a.ref === 'wolf').length).toBe(2);
+    expect(sim.rs.actors.filter((a) => a.kind === 'enemy').length).toBe(2);
     // Where they walked, they have sat down, facing the way they were going.
     sim.enterRoom(wood, 160, 150);
     expect(type(sim, 'look')[0]).toContain(content.frontier!.text.deadRestSeen!);

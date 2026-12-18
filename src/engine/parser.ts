@@ -8,7 +8,7 @@ export type Parsed =
   | { ok: false; why: 'unknown'; word: string }
   | { ok: false; why: 'noverb'; nouns: string[] };
 
-const MAX_PHRASE = 3;
+const MAX_PHRASE = 6;
 
 export class Parser {
   private verbs = new Map<string, string>();

@@ -469,6 +469,8 @@ export interface SightDef {
   thing: Omit<ThingDef, 'id' | 'x' | 'y'>;
   /** Rules for this one place. A spawn's x and y are counted from where the thing stands. */
   rules?: Rule[];
+  /** Who is there, in place of whatever would live in such country: x and y counted from where the thing stands. */
+  life?: SpawnDef[];
 }
 
 export interface FrontierDef {
@@ -517,6 +519,8 @@ export interface FrontierDef {
    * that lies further from home than it does. By character, the place's id.
    */
   folkPast?: Record<string, string>;
+  /** When one of the folk is not at home, but somewhere else: by character, the conditions under which they are away. */
+  folkAway?: Record<string, Cond[]>;
   /**
    * A march whose north side runs on east and west without end, and has no passes: nothing north
    * of that ring is reached except through a hand-made place that leads there.

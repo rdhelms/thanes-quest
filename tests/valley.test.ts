@@ -142,6 +142,13 @@ describe('the valley', () => {
       for (let x = -3; x <= 3; x++) {
         if (ring(x, y) !== reach + 1 || !kindAt(content, x, y)) continue;
         const def = roomOf(content, wildId(x, y))!;
+        // A hand-written scene with its own people in it (the reavers with the sledge) is let be,
+        // so long as they keep to their own ground and are no tougher than a bandit.
+        const scene = sights(content).get(def.id)?.life;
+        if (scene) {
+          for (const s of def.spawns ?? []) expect(s.post && (content.enemies[s.kind].hp ?? 0) <= 30, `${def.id} ${s.kind}`).toBeTruthy();
+          continue;
+        }
         const kind = kindAt(content, x, y)!;
         const near = new Set([...(f.life[kind]?.[0] ?? []), ...(f.life.night?.[0] ?? [])]);
         for (const s of def.spawns ?? []) if (hostile(s.kind) && !haunt.has(s.kind)) expect(near.has(s.kind), `${def.id} ${s.kind}`).toBe(true);

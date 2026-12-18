@@ -264,16 +264,39 @@ able to leave a thing where it lies.
 ## Side stories
 
 **A Stolen Spring.** A farm can lose a winter, but it cannot lose a spring. When the robbers came
-for Gorm's seed grain he went out to them in his shirt, and they laughed at him. The hero takes the
-grain back from their camp below the pinewood. Gorm pays twenty-five silver, every coin in the
-house, and adds a cheese, as if that might make it more.
+for Gorm's seed grain he went out to them in his shirt, with a fire-iron, and they laughed at him.
+They are camped below the pinewood: a big man, Eyvind, who sits by a fire that has never caught;
+Sigrun, with a bow and the same wide face; and the youngest, Oda. Spoken to instead of fought, Eyvind shows
+the sack on the chest, still tied with Gorm's own knot. It is seed, and you don't eat seed: they
+mean to sow it on land south of the wall that they have heard is going begging, and pay Gorm back
+out of the first harvest. Oda says to tell Gorm they are sorry Sigrun laughed; she laughs when she is
+frightened. Told this, Gorm works it out for himself: a man with no field who wants seed grain wants
+a field. The east field is more than one man can sow, so they can have it at halves, and a roof.
+Eyvind lays his sword down and says Gorm will be robbed. Sigrun gives the hero the sack to carry
+in, so that Gorm sees it come back over his own doorstep. Oda presses a sock of silver she had been
+keeping from the others into the hero's hand. Gorm pays twenty-five silver, every coin in the house;
+there is no cheese this time, with three more to feed. While the fires are out the three sit by
+Halla's door; after, they live at the farm, and Gorm is pleased about it. A hero who fights them
+instead finds the sack never opened, and Gorm pays with a cheese as well, and does not want to talk
+about them. Long before Hollowmere, Eyvind stood in a gap in the wall one winter and took what came
+through it. He does not say any more about it.
 
-**Wolf Winter.** Toke cannot draw his bow since a wolf bit his hand. He asks the hero to kill three
-of the pack, and gives his yew bow for it: he would sooner it went out with somebody than hung on a
-peg where he can see it. A red draught is six silver, which he has not got, and he will not ask
-anybody for it. If the hero gives him one all the same, the bite closes, and he teaches the hero to
-draw with the back and not the arm. After the thaw he talks of taking the bow back, and then tells
-the hero to keep it.
+**Wolf Winter.** Toke cannot draw his bow since something in the pinewood bit his hand. He says it
+was the wolves lying up there, and asks the hero to clear the wood: he would sooner his yew bow went
+out with somebody than hung on a peg where he can see it. Two shapes lie up in the pines: a wolf,
+and something smaller, with a plaited collar on. Halla tells whoever asks for news that Toke had a
+dog, Ash, who went out the night the fires went and did not come back; and Toke, asked about a grey
+dog, says her name and nothing else. A hero who calls her by it in the wood sees her stop as if she
+had walked into a wall, and come, on her belly the last of the way. The wolf watches, then goes up
+the hill alone. Toke goes down on his heels and holds out the bitten hand, and Ash smells the bite
+under the rag for a long time before she puts her head against his knee. "She didn't know me. I came
+at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and
+I didn't draw." He has a dog and no hand; the hero has a hand and no bow. A hero who never learns
+her name kills her with the wolf, and brings Toke the collar. "I made this," he says, and that is
+all he says. A red draught is six silver, which he has not got, and he will not ask anybody for it.
+If the hero gives him one all the same, the bite closes, and he teaches the hero to draw with the
+back and not the arm. After the thaw Ash puts up a thrush in the pinewood, and Toke talks of taking
+the bow back, and then tells the hero to keep it.
 
 **What the Ice Kept.** Asa's amulet came up the winter after she drowned and froze into the thin
 middle of the tarn. Fenn has looked at it every morning for forty years and cannot reach it. The
@@ -287,16 +310,26 @@ ice at the shore.
 **Ivar and Marta.** Ivar once asked Marta to marry him. She said she would sooner marry the weather.
 A bear took his right hand, and he supposes she thinks it took all of him. He asks the hero to tell
 her he is not dead. Marta says nothing for three breaths. Then she fetches one grey glove, the left:
-she knitted him a pair forty years ago and never sent them. "Don't tell him I kept it." Ivar laughs
-until he has to wipe his eyes, puts the glove on, and gives the hero his boar-spear. Told that he
-laughed, Marta looks at the fire for some time, and says that if his knees ever mend there is a
-chair by her hearth. She does not say whose. Ivar says she sang once, at a midsummer fire, before
-she was Elder; Marta says she does not sing. Ivar once walked north until it got so quiet that he
-could hear his own eyelids, and saw snow that was not falling, and turned round.
+she knitted him a pair forty years ago and never sent them. "Don't tell him I kept it." The glove
+fits Ivar the way a thing fits that was made to measure a long time ago, and he gives the hero his
+boar-spear. Then he looks at the cuff, where the wool has gone yellow the way wool does that has
+been put away, and asks whether she made it new or had it by her. The hero chooses. Keeping her
+secret, they tell him they couldn't say: "No. You couldn't. Tell her it fits." Marta says that if his
+knees ever mend there is a chair by her hearth, and does not say whose; after the thaw Ivar says the
+snow is off the road and his knees still say it is too far. Telling him, the hero hears him say she
+went home and knitted, and that his knees will have to be told. Marta says, "I asked you one thing,"
+and asks what he said. After the thaw Ivar has come down to Hollowmere and sits in the chair by her
+hearth: she says it is because it is nearest the door. Ivar says she sang once, at a midsummer fire,
+before she was Elder; Marta says she does not sing. Ivar once walked north until it got so quiet
+that he could hear his own eyelids, and saw snow that was not falling, and turned round.
 
 **The Greyback.** An old grey bear with a scarred face has robbed Brekka's trap-lines for six
-winters, and last month it ate her dog. The hero kills it in the crags near her steading. Brekka
-makes a cloak of its hide: "He kept me cold for six winters. He can keep you warm."
+winters, and last month it ate her dog, Stone, who kept it off the catch for six winters and was
+slower the seventh. The bear is old, with its ribs showing, and the eye under the scar is white. The
+hero kills it in the crags near her steading. Brekka makes a cloak of its hide: "He kept me cold for
+six winters. He can keep you warm." Skinning it, she found a dog's tooth broken off in the scar.
+Blind on that side, the bear could not hunt, so it followed her lines and ate what she caught. She
+threads the tooth onto Stone's collar on the peg by her door. "Stone did that. Good dog."
 
 **Brekka's pack.** Brekka thinks little of the hero's bag: they carry like somebody who means to
 come back for things, and out in the wild nobody comes back for things. For six sound wolf pelts she
@@ -312,9 +345,29 @@ shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 hero's own use. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
 them.
 
-**The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for it slowly: reavers camped
-too near, the dead walking, a beast denned too near Gorm's last ewes, and something living in old
-stones. Brekka, Ivar and Runa each tell of the country round their steadings, in their own way.
+**The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for
+it slowly: reavers camped too near, the dead walking, a beast denned too near Gorm's last ewes, and
+something living in old stones. Brekka, Ivar and Runa each tell of the country round their
+steadings, in their own way.
+
+The first time, it is reavers at Thorn Dell, north-west of the valley. They are three: two younger
+men and an old one who sits on the end of a sledge with his hand on the long thing roped to it under
+a hide. Asked rather than fought, he says it is his mother. She was born in Hollowmere, and she is
+going home to be put with her own people, not hung up on the oak with theirs. They have sat a
+fortnight at the fire working out how a reaver asks a village for anything: go in with spears and
+they will be taken for what reavers are, go in without and they will not come out. Her name was
+Ragna. Marta knows it: Ragna Toft, two roofs from the well, who went over the pass with a reaver
+when Marta was small, and whose father burned everything she left behind in the square. The Toft
+house is Sigga's bakehouse now. Marta did not know there were reavers who would sit in the snow
+sooner than walk in without asking. They may come to the ford at first light with their spears left
+on the far side; the barrow stone will not move for her, because there is not enough of the village
+that remembers her kindly, but there is room under the Toft stone by the barrow door. The old reaver
+had never heard the name Toft. Outside the door, he says, she would have liked better: she never
+would sit where she was told. Half the village came out to watch, and stayed to carry stones, and he
+hung his door-key on the cairn before he went, though Marta supposes he has no door to go with it. A hero who fights them instead
+finds an old woman under the hide, with her hair combed and a door-key round her neck, and RAGNA,
+HOLLOWMERE cut into the crossbar. Told of it, Marta says her name, and that they were bringing her
+home, and sends Odd with a sled: she goes under the Toft stone all the same.
 
 **The stray.** One of Gorm's lost ewes, Bryn, went through the fence the night the grain was taken.
 She is still alive, out in the wild, and has been trying to walk home in circles. A hero who finds
