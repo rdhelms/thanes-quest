@@ -397,3 +397,19 @@ make fights gentle." Didn't change it.
 Feel: OK for a phone fight. Not great - mashing Hit with no feedback but a tiny bar. The ISKA moment
 was the fun bit.
 Also: I just killed a guy for his 3 silver and nobody remarks on it. Fine, he attacked me.
+
+## 03:59 (1:15) - died
+
+The Wishing Stones (tapped: a bead, a bent coin, a twist of wool - generic). Then The Wind-Cut
+Reach: a rock wall to the south. Look around: "Something howls at the foot of it, close by to the
+west, and is answered." Went west: Den Notch, a gap in the wall with three wolves lying in it.
+"something has made its den in the throat of it. The snow is trodden flat and spotted with old
+blood, and there are bones." Tapped the wolves (to look at them) and I walked right up to them:
+"Three wolves have seen you, and are coming." 
+DOESN'T FIT (controls): tapping a thing to LOOK at it also WALKS me to it. With the wolves that
+started the fight. Cost: the fight itself, and I'd have liked to think first.
+Fight: ISKA straight away, three free hits. Then two wolves on me with "!" over both, I can't guard
+both. "A wolf has its teeth in you." again and again. Winded. Health to nothing in about a minute.
+Tried to run (tapped away) and died on the way: "Your saga ends here. For now."
+Wolves' bars barely moved. This felt unwinnable at my level, not like I played badly.
+Good: "Try again from The Wind-Cut Reach" - one screen back, not a long walk. That's the right call.
