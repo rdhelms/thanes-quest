@@ -179,3 +179,53 @@ TOLD: Fenn is up at the tarn, past Gorm's, at the top of the valley. He'll blame
 Clock note: the night scene jumped my clock from 0 h 33 to 0 h 46 in one step. That must be reading time for the long scene; I did read all of it, because it was good.
 
 DOESN'T FIT (small, words vs screen): on "Look around" after the fire, Marta says "Let them shout... They've been quiet long enough" but nothing showed anyone shouting; fine, it's in the picture's crowd. Only noticed. And after I took the wood, the woodpile in the square still looks exactly as full and unbroken. Only noticed.
+
+## 15:58 Up to the tarn, Fenn, and the amulet (clock 0 h 59)
+
+"Go out" of the hall, then pushing the pad up walked me straight back into the hall: the hall door is at the top of where I was standing. A bit silly-feeling. I tapped the path between the trees instead and that worked. Tapping where I want to go is easier than the pad for me anyway.
+
+On the way: "You unstop the horn to look. Halla's three coals have gone out in it... There are fires enough in Hollowmere now. You tip them out into the snow." Oh, that tidied up the horn I never used. Nice that the game noticed.
+
+DOESN'T FIT (words vs picture, small): The Common Brow: "Far off to the north a great dead tree stands up out of the country, dark against the snow." No dead tree in the picture, just a few pines and two standing stones. Only noticed.
+
+TOLD (Marta) "Go up past Gorm's to the tarn": I never passed anything called Gorm's; I went Common Brow > Hayward's Lane > Alder Track > the Frozen Tarn. The tarn's Look says "the farm south", which is presumably Gorm's, so I went round it. Didn't matter; the map flag got me there.
+
+Fenn: grumpy old man; I liked him. "it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums." Then the sum: one child, one word, one room, every fire in a valley; every winter colder for eighty years. "Something bigger than a child. Further off than a room. Held longer than anybody could who has to stop for breath." Then a long run: a gate to the north, kept by dead men nobody has told they're dead; the wind stops past it; the last Thane went up that road and no song has the Thane come home; there's a word the dead can't stand, under the Giant's Table, in the south, only at night...
+
+As her: this was four boxes and I skimmed the last two. I came away with "something up north is doing what Marta did, but bigger; dead men on a gate; I need a word from somewhere in the south first". The journal sorted it out for me. The sum idea is clever and I got it: someone is holding a whole country still, like Marta held Tova. That's a good hook.
+
+But: "dead men on a gate" means fighting, and I don't like fights. And "far to the south, beyond the first wall" sounds like a long walk. My heart sank a little.
+
+DOESN'T FIT (who knows what): The journal says "The dead cannot stand the sun's name" and "(The word VETH, which opens and pushes, is cut in the stone on the west ridge.)" Fenn said "a word the dead can't stand", not "the sun's name", and nobody has said VETH or a west ridge to me. (There is a "The sun's name" topic in his list I didn't open, so maybe it's from there.) The journal knowing extra is helpful for a skimmer like me, but it felt like the journal had read ahead. Only noticed.
+
+Side story, "The tarn": "Forty years ago my wife went through that ice. Her amulet came up the next winter and froze in where you can see it, right in the thin middle, and I've looked at it every day since. Nine days I have not, sitting in that inn." "Nothing heavier than a hare can cross there. Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to know."
+
+I knew straight away: ISKA. Tapped the ISKA button on the shore: "Out on the tarn the ice groans, whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse now." Walked out, chipped it free, "The stone in it is warm, which makes no sense at all." Gave it to him: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." He gives me a book of Light "briskly, as if you had caught him at something", and goes up to his hut "and does not look back at the ice".
+
+As her: that was the best kind of puzzle for me. One button, and I knew which button because the game had shown me what it does. It felt clever and kind. "I'd forgotten it was so small" is a lovely line. A hard editor might trim "which makes no sense at all" (a bit winky), but I'd keep the rest. Want: I did this because I wanted to, for him.
+
+Phone niggles again: small boxes ("New task: What the Ice Kept.") only close on a tap inside them; tapping on the black below does nothing. Happened three more times. And each "New task" box pops in the middle of a conversation and takes an extra tap.
+
+Saved to slot 1 (it overwrote my earlier save without asking; fine for me).
+
+## Retelling
+
+You're a stranger with no name who walks into a frozen village where every fire went out on midwinter night, all except the one at the inn, which the innkeeper won't stop feeding. Up in the long hall the Elder sits with her hand on a sick little girl who hasn't moved in nine days. She sends you to fetch medicine from a herb-woman, because she can "spare" you. On the way you put your hand on an old rune stone and a word comes into your mouth, and when you say it the snow stops in the air and a fire lies down. And you realise what the Elder has been doing. It's a ghost story, sort of, but a warm one. You light the fire, the little girl breathes out, and cries, and the whole village is crowded at the door. She names you Biscuit. Then the old hermit tells you the whole valley's winters are being held the same way by something up north, and that's the next part. It's all taps, you don't have to type, and the pictures are like an old picture book.
+
+### Against the bar
+
+Nearest to "wow": "The girl's chest does not move. Marta's hand is on it. Then it moves." and the crying. Close second: working out on my own that the hollow by the rune stone was Marta and Runa as little girls. And the ice thickening when I said the word, because I guessed it.
+
+Furthest: the empty campfire where a man is supposedly aiming an arrow at me; and Fenn's long speech about gates, dead men and the south, which I skimmed.
+
+What would stay with me: Sigga's little loaf on the board with the eleven frozen ones. Tova calling me Biscuit.
+
+### The first hour
+
+Would she pay $5 now? Yes. Honestly, the first story alone was worth $5 to me, the way a good episode of something is. It was short, it was kind, it made me hold my breath once, and nothing was hard. I wouldn't ask for my money back.
+
+## Stopped (for tonight) — clock 0 h 59
+
+Where: at the Frozen Tarn, just after giving Fenn the amulet; saved. Why: it's been an hour, it's late, and this is a natural place: the first story is finished, a little side story is finished, and the next thing is clearly "a new chapter". Also the next part sounds like fighting dead men and a long walk south, and I'd rather start that fresh.
+
+Would she open it tomorrow without anyone reminding her? Yes, I think so. "She'll be eight" is the hook, and I want to see Tova again. And I'd want to tell my friend she was right. I'd come back after the kids are in bed tomorrow.
