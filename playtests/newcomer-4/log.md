@@ -377,3 +377,23 @@ south: The Peat Path, Drovers' Road, The Long Bottom, The Peat Brow. Five screen
 nothing on them but trees and snow - no people, no animals, nothing to tap. Each is pretty, but
 this is exactly the "walking with nothing happening" that makes him put the phone down. If this
 were a bus ride, this is where he'd switch to scrolling.
+
+## 03:55 (1:11)
+
+The Wide Shoulder: a deer, a cairn, and a "Breathe on the coal" button shows up now (I'm out of the
+valley I guess). Next screen: tents, a campfire, "A man with a sword has seen you, and is coming,
+looking at your pack and not your face." FINALLY something happens. "A gold ! means a blow is
+coming. Hold Guard as it shows, to turn it aside." Clear enough.
+Fight: hold Guard when the ! shows ("Parried!"), tap Hit in between. It works, kind of. My hits make
+no sound or words I can see, just his little bar going down slowly. After a minute "You are winded:
+your blows are weak until you catch your breath." Then "The bandit's sword finds you" twice while I
+was holding Guard (I think I held too long? no idea). Half my health gone.
+Then I remembered the ISKA button and pressed it mid-fight: "ISKA! Everything near you stops where
+it is." He froze, I got about four free hits in, and that felt GREAT - using the story's magic as
+a fight move. It only lasted a second or two though.
+Won after ~3.5 min on the clock. "You take 3 silver from the body." Two level-ups in a row (picked
+Stamina then Health). Then a tip: "Hurt, and in no hurry to be hurt again? Menu, then Settings, can
+make fights gentle." Didn't change it.
+Feel: OK for a phone fight. Not great - mashing Hit with no feedback but a tiny bar. The ISKA moment
+was the fun bit.
+Also: I just killed a guy for his 3 silver and nobody remarks on it. Fine, he attacked me.
