@@ -751,3 +751,49 @@ me partly, but the buttons steered me wrong: they kept suggesting the hatchet, w
 
 Going back south with the bow.
 
+
+## 00:45 (clock 3:25) Bone Hollow, second try
+
+The swordsman I killed last time is still dead, which I appreciate. Only the archer in green is left.
+
+"ready bow" worked. I shot twice. The arrows flew level from my hero's chest, out across the snow,
+and over her: she stands lower on the screen than I do, and the arrow does not seem to care. Nothing
+told me I'd missed or why. Then I got stuck on the rocks at the left edge for a few seconds while she
+shot me.
+
+Switched back: "ready sword". Walked right at her. "Somebody with a bow has seen you, and is
+drawing." Then, over and over: "An arrow. You did not see where from until it hit."
+
+DOESN'T FIT (words vs picture): I can see exactly where from. She is standing in plain sight by the
+right-hand tent, in green, holding a bow, about two hero-widths away. The line was written for an
+ambush from cover, and it plays while I'm looking straight at her. It reads like the game isn't
+watching the same screen I am. Screenshot: shots/archer-out-of-reach.png. Cost: trust, more than time.
+
+I swung the sword four times. Each swing: "(you were hurt)". Not one landed, because she keeps the
+distance and I can't close it (the hold-to-walk is slow in this tool, which may make the chase worse
+than it would be with a real keyboard; I can't judge that part fairly). My health bar is a red sliver.
+I didn't try ISKA again: last time it didn't stop her, and I'm out of patience for finding out why.
+
+Tester's caveat: movement through this tool is slow and stop-start, so any chase or ranged fight is
+harder here than for someone holding an arrow key. I think the fight design is the bigger problem
+(an archer who kites, a bow whose arrows pass over her, no feedback on a miss), but I can't separate
+the two completely.
+
+## Stopped
+
+Clock: about 3 h 25 min, over two sittings. Real time 00:45.
+
+What I was doing: the second attempt on the archer at Bone Hollow, on the way to the Giant's Table
+to find the sun's name, with my health almost gone and one silver to my name.
+
+Why: the game stopped earning my time. The story had me (the empty cup, the Thane who never came
+home, the sun's name you can only read at night), and then it put a fight between me and it that I
+can't read. Two attempts, one death, a long walk back, four of my last five silver spent on a bed I
+didn't need to pay for, and a line telling me I can't see an archer who is standing in front of me.
+I'm not angry at losing. I'm quietly annoyed that the game doesn't seem to know what it's showing me.
+
+Would I open it again tomorrow? Yes, once, and with less goodwill. The question of the sun's name and
+the last Thane is the strongest pull in the game, and I want to know what happens at the Gate. But I
+would give it one more hour, not the rest of the weekend. If Bone Hollow beats me again in the first
+fifteen minutes I'd look the fight up online, and if the answer is "grind" or "cheese it", I'd stop
+for good.
