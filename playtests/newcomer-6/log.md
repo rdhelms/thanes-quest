@@ -97,3 +97,41 @@ As her: oh! That's what happened to the village fires. Someone said this word. T
 THEORY (stronger): Marta said ISKA (her lips moved with no sound, the cold went through the hall). She's holding Tova still, stopped like the snowflakes, so the lung-cold can't get worse, and every fire in the valley lay down because of it.
 
 Also wondering: the camper's fire burns fine out here, so whatever it is only covers the valley? And my word stopped his fire too, so it's the same thing.
+
+## 15:24 Runa at the High Garth (clock 0 h 18)
+
+One more step south and I was there: "The High Garth. This is the place you were sent to." Good, clear. (So High Garth = Runa's. The flag was right.) The ISKA button now shows a countdown number (25, 21...). I guessed it's a wait. Nobody told me; the earlier text said "You will have to wait", so I got it.
+
+Runa: "Marta Coldhand wants something from me." Coldhand! That's my theory confirmed, almost. She gives me the bottle. "And she's breathing?" / "You think about it. You cannot remember having seen her breathe." That gave me a real shiver, the best line yet. "If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa.
+
+Then "The winter Fenn taught her letters": as children she and Marta sat in front of the rune stone; Marta traced it, went white, "that night the milk froze in her mother's pail". And the hollow in the turf "the size of two children sitting" was THEM. I saw that click on my own. That's the 2+2 the game wants and it worked on me. Nearest to "wow" so far, and it's a quiet one.
+
+"Whatever's in that hall, she's frightened of it." "Then go and look at that hall again."
+
+As her: I'm hooked. I want to get back and see. The talk is all taps, short boxes. I haven't typed anything and haven't wanted to.
+
+Hard editor: "Is Halla still telling people the red draughts are Fenn's?" / "They're mine, whatever she tells you." is a bit of shop-business I didn't care about; meant nothing to me (who's Fenn? only later explained). "She laughs once, without much pleasure in it" is stock.
+
+TOLD: the black stuff "puts back what the cold takes out, and it stays put back". "If the girl can swallow it, it'll mend her."
+
+Got: stone bottle.
+
+## 15:30 Back at the hall (clock 0 h 23)
+
+The map let me tap Hollowmere and "Walk there? About three hours on foot." One tap and I was home. On a phone that is a huge relief. (First time my taps landed on the wrong spot because the map scrolled under my finger; second time it worked.)
+
+Back in the hall: "this time you hear what they say. You know that word. Your fingers remember it." Then the frost feathers "all leaning toward the pallet", then "You look at the girl, who has not moved, or breathed, since you first saw her."
+
+As her: I'd already worked it out from the rune and from Runa. So the last line was the game telling me what I knew. A hard editor would cut "or breathed, since you first saw her"; Runa's "And she's breathing?" did that job better. Not a big deal, but it took a little of the shiver away.
+
+Marta won't take the bottle: "Put it on the table." There's no button for that; tapping the table just describes it ("The table remembers; you can tell by the stains." meh). I found it by opening Bag > black bottle > Use, which put it on the table. That's a bit hidden for me, but "Use" is the only thing to try so I got there.
+
+Her topics didn't change. I wanted to ask her about the word, or say "she isn't breathing", and there's no button for it. "The girl" gives the exact same answer as before, which felt like she was ignoring what I now know. Maybe typing would let me; I didn't try. (As her, I wouldn't think to.)
+
+"Runa": "And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what." Good.
+
+Phone niggle: small "Tap to go on" boxes only close if you tap inside the box. I tapped below it on the empty black part (where a phone thumb goes) and nothing happened. Twice.
+
+Bag says "Nothing but the clothes you stand in" after I put the bottle down, yet I swung a sword earlier. Only noticed.
+
+Journal (Menu > Journal) tells me: nothing would go down her in a hall that cold; no fire on the hearth for nine days. So I need to light the hall's fire. Halla has the flint round her neck. That's my plan. The journal is clear and kind; good.
