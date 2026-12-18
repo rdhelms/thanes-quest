@@ -92,3 +92,40 @@ Payment: "I have nothing to pay you with that you'd want." The cup on the table:
 nobody knows who it's for. Mysterious-for-the-sake-of-it, I tapped through.
 TOLD: Runa is down the south road, past the old watchtower; there and back in a day; wolves.
 WANT/HAVE TO: going because I want to, mostly to see if Marta is evil.
+
+## 02:56 (0:10)
+
+Map has a little yellow flag south of the village. Nice, I know where to go. Walking: tap the path
+at the bottom, he walks, new screen. Ford again, then a wide snowy field ("The Bare Lea") with a
+deer that ran off when I tapped it, and a cairn: "An arrow scratched on the top stone points
+north. Under it someone has cut a small kettle, or possibly a helmet." Heh, Kettle and Helm. Liked
+that one.
+"You are off the edge of every map but your own. MAP shows it." - fine.
+
+Old Watchtower: ruined tower, a man in green with a bow by a campfire. "Talk to the camper":
+"That's near enough to talk." The bow does not come down. "Everything in this camp was somebody
+else's once... The road's yours, and the stone. Go on up it." He's a robber. Tapped his fire: "a
+heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It
+is the first fire you have seen in this country that was not being begged to live." Good, the game
+noticed what I noticed. THEORY: his fire works because he's outside the valley? or he's linked to
+why the fires died.
+"Go on up it" confused me a bit - up where? North is back where I came from. He has no talk menu,
+just the one line.
+
+## 03:00 (0:13)
+
+One screen past the tower: "The High Garth. This is the place you were sent to." Runa, the
+herb-wife. No wolves on the way at all. TOLD (Marta) "if the wolves are busy elsewhere" - so far
+they were.
+Runa calls her "Marta Coldhand". THEORY firmer: Marta's the cold.
+Then the best line in the game so far:
+  "And she's breathing?"
+  You think about it. You cannot remember having seen her breathe.
+That gave me an actual little chill. Is Tova dead? Is Marta keeping a dead kid in a bed? That's
+the scare I like.
+Then: "If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa. Bit
+writer-y but ok.
+Talk menu: I tapped "The walking dead" obviously: "I think they only see what's warm, and I've been
+cold a long time." Zombies that see warmth, cool. And "Marta": "Whatever's in that hall, she's
+frightened of it." Skipped "The winter Fenn taught her letters" - sounds like homework.
+Got the bottle. Going back. WANT: yes, I want to see the kid.
