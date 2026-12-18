@@ -901,3 +901,49 @@ properly. There's "Work for a Thane" on Marta's menu, so maybe more jobs, but af
 "kill the reavers for 25 silver" job doesn't pull me. I might open it again in a week to show a
 friend the Biscuit/Door/Big Wolf bit and the ending. I didn't use the hint book at all.
 
+
+## From memory
+
+You come over a pass into a frozen valley with no name and nothing. One house has smoke. A lady
+selling dough (Sigga) sends you to the inn, where Halla is feeding the only fire left, and she won't
+let it out of her sight. The Elder, Marta, walks in and asks "Who would miss you?" and when you say
+nothing she says "Good." She sends you south for medicine for a sick girl, Tova, because you're the
+one person she can spare.
+
+Runa the herb woman asks if the girl's breathing and you realise you never saw her breathe. Runa
+says to touch the stone by the watchtower. The stone gives you ISKA, the stopping word: snow hangs
+in the air and the campfire lies down flat, the same way every fire in the valley "lay down". So
+Marta said ISKA over the dying girl and it's been holding her, and stealing all the warmth. You get a
+flint, lay a fire in the hall, and Marta lets go; Tova breathes out a really long breath, the fire
+catches, the medicine goes in, and she screams. You get the ring: Thane of Hollowmere. Marta gives
+you a coal in a horn box that brings you home: "One, and what you can carry in your arms. Don't
+sneeze."
+
+Tova names you Biscuit. Then Door. Then Big Wolf.
+
+Fenn the old teacher at the frozen lake does the sum: something much bigger has been held with ISKA
+up north for a lifetime, which is why every winter is colder. The last Thane went north and never
+came back. You need the sun's name (SOL) from the Giant's Table in the south at night, to get past
+dead men at a gate in the north. Along the way: VETH (push) from a stone on a ridge, killing wolves
+(lots of wolves), a bear disguised as a snowdrift that killed me, reavers who shot me, a door
+standing alone with three kids' height marks on it. And a side story: reavers camping with their dead
+mother on a sledge, Ragna, who was born in Hollowmere and left with a reaver; you get Marta to let
+them bury her by the barrow.
+
+Past the gate, ORUN (shows hidden things) on Fenn's stone that he looked sixty years for. The wind
+stops, the snow hangs like a wall, VETH pushes a path. A woman kneeling in the snow saying ISKA ISKA
+ISKA over a little boy, wearing the same brass ring as you. You say ISKA with her so she can stop,
+and give her your coal, and she takes him home in her arms and you have to walk. At home Marta puts
+the box down by the cup and says "It came back without you. Don't do that again." You drink from the
+cup nobody drinks. The old Thane and the boy are buried in the swept place in the barrow.
+
+People: Marta (cold, scared, secretly kind, unravels her purple muffler for Tova). Tova (funny,
+renaming me). Odd the smith, her dad ("That's the trade."). Halla and her fire. Sigga and the
+little loaf. Runa (bitter, black fingers). Fenn (grumpy genius, never went). Ivar One-Glove and his
+bear. The old reaver with his hand on the sledge.
+
+Still wondering: Did the boy die before she got home or after? Who was the boy, her son? What was
+the frozen town at the end, and why was she there? Why didn't anybody in the hall talk about it
+when I came in? What was Tova going to say? What's the deal with the Door and Little Oda? Who am I,
+where did I come from (the game keeps saying I have no memory and never answers)?
+
