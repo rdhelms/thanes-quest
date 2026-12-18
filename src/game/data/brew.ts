@@ -66,7 +66,7 @@ export const brew: BrewDef = {
       taste: 'It tastes of cold earth and old pennies.',
       smell: 'It smells of cold earth.',
       where: 'Frostcaps come up under the snow in the lee of trees and beside still water.',
-      look: [[], []], took: '', here: 'frostcaps up under the snow',
+      look: [[], []], took: '', here: ["frostcaps up under the snow", "a few frostcaps under a tree, out of the wind", "pale frostcaps pushing up through the snow"],
     },
     moss: {
       effects: ['wind', 'mend', 'sick'], icon: 'moss', nouns: ['moss'],
@@ -90,7 +90,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You peel a handful of red moss off the stone. The stone under it is pale, like skin under a bandage.',
-      here: "red moss on the stones",
+      here: ["red moss on the stones", "red moss on the north side of a stone", "rust-red moss on an old stone"],
     },
     resin: {
       effects: ['warm', 'hush', 'sick'], icon: 'resin', nouns: ['resin'],
@@ -114,7 +114,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You prise a few beads of resin off the bark with your nail. They are sticky again by the time they are in your hand.',
-      here: "beads of resin on a torn pine",
+      here: ["beads of resin on a torn pine", "resin weeping from a pine", "amber resin on a pine where it is torn"],
     },
     lichen: {
       effects: ['keen', 'chill', 'hush'], icon: 'lichen', nouns: ['lichen'],
@@ -138,7 +138,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You pull down a beard of lichen. It is dry and light, and weighs nothing at all.',
-      here: "wolf's-beard hanging from dead wood",
+      here: ["wolf's-beard hanging from dead wood", "grey wolf's-beard on a dead tree", "wolf's-beard stirring on dead wood"],
     },
     crowberry: {
       effects: ['sick', 'keen', 'wind'], icon: 'berries', nouns: ['crowberry'],
@@ -162,7 +162,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You strip a handful of black berries off the stems. They are frozen hard, like shot.',
-      here: "crowberries on a low black bush",
+      here: ["crowberries, low on the snow", "black crowberries where the snow is thin", "crowberries showing through the snow"],
     },
     reed: {
       effects: ['still', 'chill', 'wind'], icon: 'reeds', nouns: ['reed'],
@@ -186,7 +186,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You break off a few reeds at the ice, and the white roots come up with them.',
-      here: "reeds standing in the ice",
+      here: ["reeds standing in the ice", "reeds frozen into the ice", "dry reeds rattling in the ice"],
     },
     glowcap: {
       effects: ['light', 'still', 'sick'], icon: 'glowcap', nouns: ['glowcap'],
@@ -206,7 +206,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You pick the glowcaps. They go on glowing in your hand, fainter now.',
-      here: "glowcaps on the floor, faintly lit",
+      here: ["glowcaps, faintly lit, in the dark", "glowcaps glimmering low down", "glowcaps giving off a little light"],
     },
     starwort: {
       effects: ['hush', 'light', 'keen'], icon: 'starwort', nouns: ['starwort'],
@@ -230,7 +230,7 @@ export const brew: BrewDef = {
         ],
       ],
       took: 'You pick the white flowers. By the time they are in your hand they have closed, like fists.',
-      here: "starwort open in the snow",
+      here: ["starwort open in the snow", "white starwort open on the snow", "starwort flowers, open to the night"],
     },
   },
   grow: [
@@ -270,7 +270,7 @@ export const brew: BrewDef = {
     noneKnown: 'You do not know yet what it does. There are three things in it to find: a taste would tell you one, and a smell another.',
     oneLeft: 'There is one thing more to it, that brewing will show.',
     left: 'There are %n things more to it to find out.',
-    about: 'You notice %s.',
+    about: ['You notice %s.', 'Growing here: %s.', 'Close by: %s.'],
     keen: {
       lead: 'On the wind:',
       none: 'Your nose is keen, and there is nothing on the wind but snow.',

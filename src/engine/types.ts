@@ -1234,8 +1234,8 @@ export interface BrewPlant {
   nouns: string[];
   look: [string[], string[]];
   took: string;
-  /** Where it grows, seen: a phrase for LOOK ("beads of resin on a torn pine"). */
-  here: string;
+  /** Where it grows, seen: phrases for LOOK ("beads of resin on a torn pine"), one to a place. */
+  here: string[];
 }
 
 export interface BrewWords {
@@ -1272,8 +1272,8 @@ export interface BrewWords {
   /** %n: how many of its effects are still to be found. */
   left: string;
   keen: { kinds: Record<string, string>; none: string; lead: string; ways: Record<string, string> };
-  /** LOOK's sentence for what is growing about (%s: the plants' phrases). */
-  about: string;
+  /** LOOK's sentences for what is growing about (%s: the plants' phrases), one to a place. */
+  about: string[];
 }
 
 export interface ColdDef {

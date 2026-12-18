@@ -204,12 +204,21 @@ export function brewable(sim: Sim): boolean {
   return !!b && (sim.p.inv[b.pot] ?? 0) > 0 && canBrewHere(sim) && carried(sim).length >= 2;
 }
 
+/** A string's own number, for choosing among ways of saying a thing. */
+const hashOf = (text: string): number => {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+};
+
 /** LOOK's mention of what grows about, here and now (an empty string where nothing does). */
 export function brewAbout(sim: Sim): string {
   const b = def(sim);
   if (!b) return '';
-  const seen = [...new Set(sim.things().filter((t) => t.take && b.plants[t.take]).map((t) => b.plants[t.take!].here))].filter(Boolean);
-  return seen.length ? b.words.about.replace('%s', listed(seen)) : '';
+  // Said a little differently from one place to the next.
+  const pick = <T>(xs: T[], salt: string): T => xs[hashOf(`${sim.state.room}:${salt}`) % xs.length];
+  const seen = [...new Set(sim.things().filter((t) => t.take && b.plants[t.take]).map((t) => t.take!))].map((id) => pick(b.plants[id].here, id));
+  return seen.length ? pick(b.words.about, 'about').replace('%s', listed(seen)) : '';
 }
 
 /** A pot and two different things to put in it: all that is wanting is a fire. */

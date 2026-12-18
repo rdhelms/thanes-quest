@@ -264,7 +264,7 @@ describe('what a player finds while playing it', () => {
     const sim = game(PINES, 160, 150);
     const grows = sim.things().filter((t) => t.take && b.plants[t.take]);
     expect(grows.length).toBeGreaterThan(0);
-    expect(type(sim, 'look').join(' ')).toMatch(/You notice .*resin/);
+    expect(type(sim, 'look').join(' ')).toMatch(/(You notice|Growing here|Close by).*resin/);
     // Everything grows clear of the picture's foot, where a tap would walk off the edge instead.
     for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) for (const t of roomOf(content, wildId(x, y))?.things ?? []) if (t.id.startsWith('grow.')) expect(t.y).toBeLessThanOrEqual(156);
     const resin = grows.find((t) => t.take === 'resin')!;
