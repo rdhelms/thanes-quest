@@ -271,3 +271,15 @@ The warm stone is a hook I'll probably never see paid off; I don't mind.
 Fenn's hut: books, a fire, "and by the window, on a nail, where the light gets at it, hangs a moonstone on a silver chain." He's hung the amulet where the light gets at it. That's a quiet, good ending, shown not said.
 TAKE BOOK: "You pick up the singed book." READ SINGED BOOK: "The game does not know the word 'singed'." The bag lists it as "singed tome"; READ SINGED TOME: same refusal. READ TOME worked (Flame: "how fire is spoken to. It is mostly a matter of tone").
 DOESN'T FIT (parser): the game's own word for its own item isn't a word it knows. Cost: a minute and real irritation. That's the kind of thing that makes a typist stop trusting typing.
+
+## 19:40 West: barrow and ridge
+
+A level-up menu popped up while I was typing GO OUT and my keystrokes picked Health for me. I'd have picked Health anyway. Still: typed commands shouldn't land in a menu I haven't seen.
+The pond between tarn and barrow: clicked a green tuft on the ice, "You pick the frostcaps and fold them into a rag. They smell of cold earth." Runa's ingredient. Nice that the world hands me things she mentioned.
+DOESN'T FIT: "Far off to the north a great dead tree stands up out of the country, dark against the snow." I've now read this exact sentence on four screens (grazing west of the village, Gorm's field east, the pond north-east, the sheepfold north-west) and it is "to the north" from all of them, and it's never drawn. It's a stock line pasted onto screens. Cost: early on it sent me scanning each picture for the tree; now it's wallpaper, which is worse, because it's a great hook.
+
+The barrow: "too regular to be a hill... The snow in front of it has been trodden by one pair of boots, going up and coming back." (Marta, sweeping. Two plus two again.) The door has a glowing teal rune on it, and two smaller rune-stones by the path, all drawn, none mentioned in LOOK. Clicking them: "They are not words you could learn. They have the look of names." READ RUNE on the door: "not a word of power, or not one meant for the living. Whoever cut it was speaking to whoever lies behind the door." Good.
+OPEN DOOR: "It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands." Lovely refusal. But Marta goes in alone and sweeps. One pair of boots. How? I'm not sure that's a contradiction yet; I'll ask her.
+
+The West Ridge: a lean grey wolf "lifts its head from a kill, and lowers it again". No kill is drawn. I wondered whether it's Ash's wolf (it went "up the hill toward the ridge, by itself"). The game doesn't say. LOOK AT WOLF: "Lean and grey, with its ribs showing, and its eyes on you." It leaves me be. I like not knowing.
+READ STONE: "VETH. Open. Away. Make room." The barrow door, obviously. Off I go.
