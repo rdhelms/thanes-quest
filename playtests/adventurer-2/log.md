@@ -231,3 +231,71 @@ Maybe carrying fire home is a later puzzle and won't work (the fires lie down in
 the game should say *why* it won't, not give me the scenery line. Cost: two minutes, and a little
 deflation — the most obvious clever idea in the story got the parser's shrug.
 
+## 00:16 — Runa at the High Garth (clock 0:40)
+
+No wolves on the road. Marta said "there and back in a day, if the wolves are busy elsewhere"; it was
+two screens. Fine; I'm glad.
+
+"The High Garth. This is the place you were sent to." Her chimney smokes — out here fires work.
+DOESN'T FIT (words vs picture): Runa is drawn large in front of her door. "look at woman" → "You see
+nothing like that here." "look" → "A steading, small and stubborn, where the path gives out." (no
+mention of her). Cost: a blink, but it's the third time a drawn person didn't exist to "look".
+
+Runa's scene is the best writing yet:
+"Marta Coldhand wants something from me. Is Halla still telling people the red draughts are Fenn's?"
+— a whole village feud in one line, never explained. Then "And she's breathing?" / "You cannot
+remember having seen her breathe." / "If the girl can swallow it, it'll mend her." / "If," you say. /
+"If," says Runa. — That's the scene. Two plus two: the child can't swallow; medicine won't do it.
+Then: Fenn taught Marta and Runa their letters in front of the stone by the watchtower ("the hollow
+about the size of two children sitting" — I'd seen it! I got that click myself. Great). "Marta traced
+it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." "If you
+haven't put your hand on it, do, on your way back. And then go and look at that hall again."
+Marta: "Quicker than me at everything, and never once enjoyed it." "Whatever's in that hall, she's
+frightened of it."
+Country: "It's not empty. It's full of things that aren't people, which is a different thing, and in
+my view a better one." — Runa's voice is distinct from Sigga's and Halla's. Dry, misanthropic.
+The dead: "They don't see me. I think they only see what's warm, and I've been cold a long time."
+Hmm — that one's a little too neat.
+
+One wobble: I picked "The winter Fenn taught her letters" and she answered "The one by the old
+watchtower?" as though I'd asked about the stone. A seam, nothing more.
+DOESN'T FIT (typing): "ask runa about walking dead" (menu row "The walking dead") → unknown word
+"walking". Fourth menu topic that fails typed. "ask runa about dead" worked.
+
+THEORY firmed up: Marta has a cold-rune gift from childhood. She is holding Tova (and the whole
+valley's warmth) still so the child won't die. The bottle can't work until the hold is let go. The
+real choice will be whether to make Marta let go — and the child might die when she does. That's a
+good story if it's that.
+
+TOLD: Touch the stone on the way back, then look at the hall again.
+TOLD: Frostcaps grow in the lee of trees and beside still water, never in the open; Runa buys them at 2 silver; three make a tonic.
+Got: a stone bottle of the black stuff.
+
+## 00:17 — the stone (clock 0:46)
+
+Coming back to the tower: '"Far enough," calls the man by the fire. He has an arrow on the string. "The'
+— and the line is cut off there, mid-sentence, in the two-line strip under the picture, and stays cut
+off. (shots/truncated-camper-line.png) DOESN'T FIT (display): I never got the end of that sentence.
+"talk to camper" gives his usual speech, not this one. Cost: small, but I wondered what he'd said.
+
+Read the help (F1 / "help"): clear and complete. Nice that it says "Nothing has to be typed" and also
+"Typing does all of that and more". Its examples ("ASK ELDER ABOUT BARROW", "CAST FLAME", "WEAR TORC")
+quietly promise a barrow, a flame spell, a torc. Noted as promises.
+Saved in slot 1.
+
+"touch stone": "You do not learn the word so much as find it already in your mouth. It is ISKA."
+Then "say iska": "The falling snow stops. It does not land: each flake stops where it is, and hangs in
+the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as
+fixed as nails." The campfire lies down flat, "the warmth goes out of your fingers as if somebody had
+drawn it out on a thread." Then it all starts again, and the word won't come back for a while.
+
+This is the moment nearest "wow" so far. I worked it out myself: Marta's lips moving, the frost
+feathers leaning toward the child, "Coldhand", the milk freezing in the pail. She is saying ISKA,
+over and over, holding Tova still so she can't die, and it's holding every fire in the valley down
+with her. The magic was shown to me, by my own hand, before I need it. Sanderson would approve. I
+want to go and look at that hall again exactly as Runa said.
+
+DOESN'T FIT (said vs happens): I stopped the camper's fire with a word, right in front of him. "ask
+camper about iska" → the same speech as always: "That's near enough to talk..." No reaction at all.
+Cost: the magic moment wobbles; the world didn't notice.
+
