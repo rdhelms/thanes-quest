@@ -545,3 +545,26 @@ Screenshots: I kept few of the failures (I kept the moments, which in hindsight 
 - Marta's job, "drive the reavers out of Thorn Dell": false, gloriously.
 - Halla "hands you" a horn of three coals for the road that never appeared in my bag. Maybe that was the point (she said they'd die before the bridge). Unclear.
 - Everything else I wrote down as TOLD held: Toke's two wolves (cruelly), the robbers (three, one with a bow, no fire), the stones on the ridge and by the watchtower, Runa past the watchtower, SOL at the Giant's Table after dark, the toll-house reavers, the gate "five ridges north".
+
+## Puzzles (in order)
+
+1. **Swimming the ford.** Learned by trying it. Died, with a joke. Fair; the game warns you in its own way.
+2. **A fire with nothing to light it.** TAKE HATCHET, TAKE WOOD splits kindling; MAKE A FIRE fails for want of a flint. Fair, a set-up.
+3. **The flint.** Marta says Halla will see I have one. ASK HALLA ABOUT FLINT gave a hand-over line and nothing; plain TALK TO HALLA did it. Fair in design, unfair in parser (see What didn't fit 4).
+4. **Wolf Winter (Ash).** Learned from Toke ("two wolves, that I saw") and Halla (his dog went missing the night the fires went). I asked Toke about Ash, then in the pinewood typed CALL ASH. Fair and wonderful: it rewards listening. A button was there too; I'm glad I typed it.
+5. **A Stolen Spring.** Gorm's grain; the robbers are a starving family who never opened the sack. No instructions: I chose to carry words between them. Fair, humane, the best kind of adventure puzzle. Sensible thing it took: refusing to fight.
+6. **The frozen box with children's boots.** Typed MELT THE ICE (with a fire) instead of hacking; it worked. Fair. Should have let me TAKE BOOTS.
+7. **ISKA and the watchtower.** Read the stone. I tested ISKA on the camper's fire and proved my theory about Marta. Not a gate, a discovery. Best moment of the first act.
+8. **Runa's black tonic.** She makes it from three frostcaps. I found one on the pond. Never found the others; nothing told me where. Unfinished.
+9. **The Cold Hearth.** Pieces: the stone's "for as long as you hold still yourself", Runa's "If", Marta's "If I stop, she breathes out. And there is nothing in this hall to breathe in by", the log I split on screen one, Halla's flint. Plan: lay the fire, get Marta to stop, strike the spark the instant she does. Fair, and I solved it, but LAY A FIRE IN THE HEARTH got "You think better of it" and I needed the button's wording.
+10. **What the Ice Kept.** Fenn: "there's a word for" freezing the ice harder; he sells Frost. CAST FROST ON THE ICE, TAKE AMULET. Fair, but a key in a lock; no thought needed.
+11. **The barrow door.** VETH from the west ridge ("Open. Away. Make room."). Said at the door: the stone rocks and settles: "set there by a whole village leaning on it". It isn't meant to open for one person. A lovely refusal, and it was paid off twice later (the boy; Ragna). Not really a puzzle; a lesson.
+12. **The southern wall.** Two ways (toll-house reavers, or the drovers' notch with wolves). I used Fenn's line that ISKA stops a man "long enough to walk past" and walked past the reavers. Fair and very satisfying. Wrinkle: the rule says "as long as you hold still yourself" and I walked; Fenn's version allowed it, the stone's didn't.
+13. **The dead.** "Think before you close with it." Let them go by, or SOL. Fair once I knew. Unfair the first time because the word went to a box.
+14. **SOL at the Giant's Table.** Runa had said the table "was light in the night"; Fenn said the sun's name shows only after dark. I slept through the night by a fire (my choice) and had to wait. WAIT UNTIL NIGHT worked as typed. Fair. GO UNDER THE CAPSTONE ("Nothing comes of it but cold hands") should have been taken.
+15. **Eldmark Nick (the toll).** Asgerd wants wood or silver. Fair in story (the firewood from my own fire, lovely); broken in the parser (GIVE WOOD failed twice; only the hidden "Pay the toll" under More worked).
+16. **The Gate.** Dead guards "waiting to be relieved". RELIEVE THE GUARDS was understood and refused in character (the ring). SAY SOL opened it. Fair, but thin: it was the word I'd just been sent for.
+17. **The hanging snow.** VETH pushes a path through; wait for the word to come back to push again. Fair: I worked it out from the word's meaning. The wait is a real minute of nothing.
+18. **The woman in the snow.** ORUN shows the boy. KNEEL hints "say it with her". SAY ISKA holds him with her so she can stop and look up. TAKE THE BOY: "He is not yours to carry... Her hands are empty, and yours have a box in them." GIVE THE COAL TO HER. Fair, beautiful, inevitable once seen. The coal (my fast travel all game) is the answer. Parser stumbles inside it: TAKE HER HAND, GIVE THE BOY TO HIS MOTHER.
+19. **The Elder's Work.** "Drive out the reavers." Actually: carry the name Ragna to Marta, carry her answer back. No fight. Fair and moving. The journal's framing hides it.
+Overall: very few puzzles where I was stuck for long, and all the big ones came out of the story. Ron Gilbert would approve. The ones I'd cut or rework are the key-in-a-lock ones (Frost on the tarn) and the gate (the word you were just handed).
