@@ -375,3 +375,33 @@ The warm stone in the amulet is never explained. Fine: iceberg.
 READ WHITE BOOK -> 'The game does not know the word "white".' Fenn had just called it "a slim white book". READ LIGHT works: "The page seems brighter than the room." I'm outdoors on a frozen lake. Small, but two parser slips in a row right after a lovely scene.
 
 Now: Light, and a dark stair under the Broken Vigil. That's two screens away. Going down.
+
+### 13:50 (clock 2h01)
+On the way back to the Broken Vigil, the robbers' prints had aged: "The heel-marks are full of snow and glazed over, though. Nobody has come back along them for a day or two." Time passed (I slept a day and a night), and the tracks know it. That's a real system and I noticed it with pleasure.
+
+Getting into the tower door again took me five tries with the arrow keys: the figure stops against the wall to the left of the doorway, and you have to come at it from the right. Clicking the doorway does nothing. Cost: two minutes of fiddling, both times. A Sierra veteran forgives that; a newcomer might not find the vault at all.
+
+The vault. Night has fallen outside (a moon, blue light: nice). Inside: dark stone, two pale dead men walking, a glowing green rune on the wall, runes round the arch, a stone coffin, a heap of grave-goods. "A vault under the old tower, and older than the tower. Niches line the wall... Two dead walkers are walking north, and have not turned for you." LOOK AT DEAD: "It has the walk of somebody who has been going to the same place for a long time and is no nearer." That's good. Where are they going? North, the Wall? The barrow's swept place? I want to know.
+DOESN'T FIT (small): LOOK AT WALKERS ("Two dead walkers", the game's own words) -> "You see nothing like that here." LOOK AT DEAD works.
+
+I went for the rune and one of them turned: "One of the dead has stopped walking. It turns, slowly, toward you." VETH: "What is near you is thrown back." Then a guard-and-swing fight with both. Lost half my health. "It goes down and lies still. For now." Mend healed me. Take treasure: 25 silver "very cold to the touch", and a wolf-tooth token: "Whoever wore it struck harder for it, or believed they did, which in a fight comes to the same thing." (Good line.) The wall rune: "not a word of power, only a glimpse of how such words are made." Lore went up and I got a perk, Echo.
+LOOK AT NICHES: "Stone coffins and burial niches. You have learned not to lift lids." I haven't learned anything of the kind in this game. That's a line borrowed from every other dungeon crawl.
+
+Was it worth going down? Half. The going-down was good: a dark stair I couldn't enter, a reason I couldn't, and a light I earned somewhere else that let me back in. That's a proper Sierra loop. But the vault itself is one room, a fight, loot and a perk. No story, no "what happened here". Skyrim's barrows have a journal on a dead adventurer, a claw, a puzzle door. This has a heap. The "walking north to the same place for a long time" line is the only bit of story, and it's the best thing down there.
+
+## Retelling (second break, clock 2h01)
+
+Okay, update on the snowy Sierra game. After you fix the village (the Elder lets go of the word, you light the fire, the kid gulps the medicine and screams, everyone floods in: it's a good scene), she makes you Thane, gives you a ring and a coal in a box that "knows its own hearth" so you can get home. Then the game opens up.
+
+There's a second rune-word on a ridge, VETH, "open, away, make room", and I immediately walked to the village barrow, whose door "would take a great many people leaning on it together to move", and said it. The stone rocks and settles back: "it wants the same again before it will move. That is rather the point of it." That's how a game should tell you no.
+
+North-east there's a frozen lake with a hermit on his knees on the shore staring at his drowned wife's amulet in the thin ice, forty years. You say the freezing word, the ice thickens, you bring it to him, he says "I'd forgotten it was so small" and walks off without looking back. He gives you a Light spell, which is what you needed for a stair under a ruined tower you couldn't go down an hour before. So the pieces of the world fit together on purpose, which I love.
+
+The not-so-good: the wilderness between the hand-made places is generated, and you can tell. Same stag, same "small chest, half drifted over, somebody meant to come back for it" text in a live bandit camp. Footprints that lead to "whatever was in the sack" with no sack. A dungeon that's one room and a fight. The parser says "you see nothing like that here" about things in the description it just gave you. And walking off a screen takes one keypress or two depending on where you stand, so I keep overshooting.
+
+### Against the bar
+Nearest to wow still ISKA at the watchtower. New contenders: VETH at the barrow door (the refusal), and Fenn: "I'd forgotten it was so small."
+Furthest: the robbers' camp, where the abandoned-chest text from the woods played in a live camp while two robbers watched me break it open, then a fight nobody in the world will ever mention.
+What would stay with me: the cup at the empty end of the table; Fenn walking up to his hut with the amulet in his fist.
+
+Would I come back tomorrow without a reminder? Yes. Ash is still out there with the wolves, Gorm's grain is with the robbers, the dead are walking north to somewhere, and I want to see the Wall. The valley earned another evening. Carrying on now, as if it's the next evening.
