@@ -309,3 +309,17 @@ Hard editor: "tastes like summer, which you do not remember ever having had" —
 SOL button: "The dead flinch from it as from a blow, and turn their faces away, and go on their way as if you were not there." Good: a word that makes the dead go away rather than a fight. That is exactly my kind of magic. "Tip: SOL is on the buttons now. It can be typed, too." First time the game has suggested typing to me. I still don't feel any need to.
 
 "The gate in the north is marked on your map." So now it's all the way back north, past Hollowmere. That's a long walk. I'm about 35 minutes into this evening.
+
+## 15:47 Home by the coal (clock 1 h 39)
+
+Read the "slim white tome" in my bag: "The page seems brighter than the room. When you look up, a little of it comes with you." A "Cast Light" button appeared. I never used it.
+
+DOESN'T FIT (said vs happens): After SOL the game said the dead "turn their faces away, and go on their way as if you were not there." They didn't go anywhere. Both just stood where they were, now with little health bars over their heads (shots/sol-dead-stay.png). And when I tried to use Marta's coal to go home, it said "The coal dims, as if to say: not while something is trying to kill you." So they were still counted as dangerous, though nothing was attacking me. Same one step north at the Grey Ward, where the dead man is "walking north... and has not looked round at you" (it was standing still). Cost: I tried the coal three times, and walked away twice, before it worked. Confusing: is that thing dangerous or not?
+
+At the Grey Ward I said SOL again (to the dead) and got a surprise: "For a moment it is noon, and noon in high summer: the hummock goes clear, then grey, then runs off the box in a hundred little streams." So SOL melts ice: the frozen strongbox (there's one like it near the ford, too). Look around now says "A box stands in a puddle of ice at the foot of a drift, thawed out." I liked that a lot: the magic does more than one thing, and I found it by accident.
+
+DOESN'T FIT (words vs picture): I cannot see a box anywhere in the picture, before or after. I tapped round where it might be. No "Open" button. Cost: I gave up on it. (Maybe I'd have to type "open box"? Nothing suggested typing would help.) A real loss: the one bit of treasure I found, I couldn't open.
+
+"Echo. Speaking a runeword gives a little strength back to your spells." I don't know what that means.
+
+One screen west, the coal worked: "the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder's hearthstone, with smoke and broth in your nose." Lovely. That saved me a long walk I'd been dreading, and it felt like coming home. Marta's line ("it'll bring you back to this one, wherever you are") held true. TOLD, held.
