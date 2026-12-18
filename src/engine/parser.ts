@@ -25,6 +25,18 @@ export class Parser {
     for (const [id, words] of Object.entries(groups)) for (const w of [id, ...words]) this.nouns.set(w, id);
   }
 
+  /**
+   * A name the game gives something ("singed tome", "Old Fenn", "reaver chief") read as that thing,
+   * if it is not already read as something: without "the", and with whatever little words it has.
+   */
+  addName(name: string, id: string): void {
+    const words = name.toLowerCase().replace(/[^a-z0-9' -]+/g, ' ').replace(/-/g, ' ').split(/\s+/).map((w) => w.replace(/'s$/, '')).filter((w) => w && w !== 'the');
+    const phrase = words.join(' ');
+    if (words.length < 2 || words.length > MAX_PHRASE || this.nouns.has(phrase) || this.verbs.has(phrase)) return;
+    if (!this.nouns.has(id) && !this.nouns.has(words[words.length - 1])) return;
+    this.nouns.set(phrase, this.nouns.get(id) ?? id);
+  }
+
   /** Is this one of the little words passed over in a line ("the", "at", "great")? */
   ignored(word: string): boolean {
     return this.ignore.has(word);
@@ -126,12 +138,19 @@ export class Parser {
 }
 
 /**
+ * Who a word for somebody stands for, in the line being carried out: "the woman", "her", "the
+ * mother" are whoever is nearest that answers to it, and rules written for that one by name
+ * ("give ember kneeler") answer them. Each such word, with every word that person answers to.
+ */
+export const aliases = new Map<string, string[]>();
+
+/**
  * Does a parsed command match a pattern such as "open door", "ask elder *" or "take torch|brand"?
  * The pattern must account for every noun typed; * stands for any one noun.
  */
 export function matches(pattern: string, verb: string, nouns: string[]): boolean {
   const parts = pattern.split(' ').filter(Boolean);
   if (parts.length !== nouns.length + 1) return false;
-  const fits = (part: string, word: string): boolean => part === '*' || part.split('|').includes(word);
+  const fits = (part: string, word: string): boolean => part === '*' || part.split('|').includes(word) || !!aliases.get(word)?.some((a) => part.split('|').includes(a));
   return fits(parts[0], verb) && nouns.every((n, i) => fits(parts[i + 1], n));
 }

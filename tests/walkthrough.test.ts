@@ -372,6 +372,7 @@ describe('a Thane', () => {
     bot.truce.add('mourner');
     bot.truce.add('bearer');
     bier();
+    keep('g1-dell', bot);
     expect(bot.say('talk to reaver')).toContain('my mother');
     journalReads();
     elder();
@@ -443,6 +444,7 @@ describe('a Thane', () => {
     bot.door('village');
     bot.travel(cell(at.ivar));
     bot.meet('ivar');
+    keep('g2-glove', bot);
     expect(bot.say('give the glove to ivar')).toContain('boar-spear');
     expect(sim.p.weapon).toBe('spear');
     // He asks whether she made it new, and is told.

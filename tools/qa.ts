@@ -1266,3 +1266,9 @@ function saysCheck(): void {
   console.log(`${ids.length} places, by day and by night: ${total} things said that the place gives the lie to.`);
 }
 if (mode === 'says') saysCheck();
+
+// ---------------------------------------------------------------------------------------------
+// Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
+
+import { scenes, scenesCheck } from './scenes';
+if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');

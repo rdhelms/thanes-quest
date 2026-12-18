@@ -177,6 +177,29 @@ export interface Rule {
   cleared?: boolean;
   if?: Cond[];
   do: Effect[];
+  /**
+   * Belongs to something lying about in the wild (a box in the ice, a bundle in a pine), not to
+   * the place's story: a runeword or spell said with something coming at the player is meant for
+   * that, and goes past it.
+   */
+  find?: boolean;
+}
+
+/**
+ * What a person does when a verb is done to them that nothing else here answers: given something
+ * they do not want (`give`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
+ * taken), and so on, by verb. Said in their own voice, at whatever point of the story it is.
+ */
+export type Does = Partial<Record<string, Topic>>;
+
+/**
+ * What a place says, in its own voice, to anything tried there that would otherwise get one of the
+ * game's stock answers ("You think better of it.", "Nobody here wants it."): one of `say`, while
+ * `if` holds. The first that holds is used.
+ */
+export interface Aside {
+  if?: Cond[];
+  say: string[];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -292,6 +315,8 @@ export interface RoomDef {
   npcs?: NpcDef[];
   spawns?: SpawnDef[];
   rules?: Rule[];
+  /** Said in place of a stock answer while its conditions hold (see Aside). */
+  asides?: Aside[];
   /** Pitch black unless the player carries light. */
   dark?: boolean;
   /** Lit after all while these hold, dark or not: a fire burning in the room, say. */
@@ -354,6 +379,8 @@ export interface CharDef {
   menu?: { label: string; say: string; if?: Cond[]; prefill?: true }[];
   /** Said by a seller when what is being bought would not fit in the pack. %s is the thing ("the iron sword"). */
   full?: string;
+  /** What they do when a verb is done to them that nothing else answers (see Does). */
+  does?: Does;
 }
 
 export interface ItemDef {
@@ -406,6 +433,8 @@ export interface EnemyDef {
   hail?: string;
   /** What it says when asked about one thing or another, keyed by noun, as people's topics are. Anything else gets the hail. */
   topics?: Record<string, Topic>;
+  /** For one worth speaking to: what they do when a verb is done to them that nothing else answers (see Does). */
+  does?: Does;
   /**
    * Said under the picture when it first takes notice of the player, so that no fight starts
    * without words. Without it, a plain line says that it has seen them.
@@ -620,6 +649,8 @@ export interface CrossingDef {
   things?: ThingDef[];
   /** Its own rules, before any the pass would have. */
   rules?: Rule[];
+  /** Said there in place of a stock answer (see Aside). */
+  asides?: Aside[];
   /** People there; most only once they have let the player by. */
   npcs?: NpcDef[];
 }
