@@ -307,3 +307,22 @@ The stone: "Twice your height, and so weathered that its edges have gone round. 
 A second word. This time the game tells me what it means (Open. Away. Make room.) where ISKA I had to find out by saying it. I preferred finding out. But now I have a very obvious idea: a barrow door "for a village carrying one of them", and a word that means Open. Make room. Marta said she doesn't want it opened this winter. I'm going to go and stand in front of it anyway.
 
 TOLD (Toke): "my dog wouldn't go near" the stone on the ridge. A wolf was standing right by it. Not a contradiction, wolves aren't dogs; just noting.
+
+### 13:13 (clock 1h33)
+VETH at the barrow door: "The great stone rocks a finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it."
+That's how to say no to a player. It moved (so my idea was right in kind), it told me why not, in-world, and the why is the theme of the place (a village carrying its dead together). Rewarded my intent without giving it to me. Ron Gilbert would be pleased. I'm pleased.
+
+Walking: I typed E, E from Shepherd's Bottom and overshot the barrow to the Alder Track ("a frozen pond. There are old slide-marks on the ice, under this year's snow." Children used to slide here. Nice.) The one-or-two-presses-per-screen thing keeps tripping me.
+
+The barrow's "The Barrow" title card showed this time and not the first time. Odd but harmless.
+
+### 13:18 (clock 1h38)
+Level 2 popped up as a menu while I was typing E, and my keypress picked Health for me. I'd have picked Health anyway. Minor.
+
+Overshot the tarn (again) and ended up at the Fingerpost. READ SIGNPOST: "One arm says HOLLOWMERE, and points more or less the right way. One says THE FERRY, and points toward the sunrise. The third says ELDMARK, THREE DAYS. Under that somebody has cut, later and smaller: NOT ANY MORE." That agrees with Sigga ("Three days off, when it was anywhere... It got too cold to keep forty"). Two sources, one fact, told differently. That's the Elder Scrolls trick and it works. A signpost "at a place where, to judge by the snow, no roads meet." Ha.
+
+North: The Broken Vigil. A broken round tower, a stretch of wall, two pairs of boot prints. "A long way north the last wall runs right across the world, and in it, very small, two square towers." That gives me scale: there's a Wall up there. LOOK AT WALL gives me the near ruin wall, not the far one; fine.
+LOOK AT TRACKS: "Here they stopped to argue, by the look of the trampling, and went on. Wherever they keep what they take is close: over the next rise, west. You could go round. The snow in the heel-marks is still loose. They came this way today." That's Toke's tracking lesson made real (sharp edges = recent). So there IS a tracking system. Which makes the canned "all of them turn out to be yours" on the Sledge Track an outright lie in hindsight. 
+LOOK AT TOWER: "Whoever it guarded against has long since stopped coming, or arrived. In the doorway a stair goes down under it, into the dark." Lovely line. ENTER RUIN: "Walk in at the doorway, if you are going, and take a light."
+
+I have no light. Halla sells torches for 3; I have 9. A Sierra player knows what "take a light" means: you'll die in the dark. But I want to see what the game does if I don't. I'll put a toe in.
