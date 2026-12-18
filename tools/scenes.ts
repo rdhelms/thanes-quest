@@ -50,7 +50,7 @@ export function linesOf(s: Scene): string[] {
   const out: string[] = [];
   const add = (l: string): void => void (out.includes(l) || out.push(l));
   for (const p of s.people ?? []) {
-    for (const v of PERSON) add(v.replace('%', p).replace(/^take (her|their)s hand$/, 'take $1 hand').replace(/^take hims hand$/, 'take his hand').replace(/s hand$/, "'s hand"));
+    for (const v of PERSON) add(v === 'take %s hand' ? `take ${({ her: 'her', him: 'his', them: 'their' } as Record<string, string>)[p] ?? (p.endsWith('s') ? `${p}'` : `${p}'s`)} hand` : v.replace('%', p));
     for (const g of s.gifts ?? []) add(`give ${g} to ${p}`);
     for (const v of s.verbs ?? []) add(`${v} ${p}`);
   }
@@ -284,7 +284,7 @@ export const scenes: Scene[] = [
   {
     id: 'hollow', from: 'l-hollow', room: 'hollow',
     people: ['woman', 'her', 'the kneeling woman', 'mother'],
-    things: ['hands', 'ring', 'drift', 'snow', 'town', 'hollow', 'frost'],
+    things: ['her hands', 'ring', 'drift', 'snow', 'town', 'frost'],
     gifts: ['coal', 'ember', 'ring', 'muffler', 'cloak'],
     verbs: ['kneel', 'listen', 'comfort', 'wake'],
     lines: ['kneel beside her', 'take her hand', 'tell her she can stop', 'tell her to stop', 'ask her name', 'say orun', 'dig in the snow', 'look under her hands'],
@@ -292,7 +292,7 @@ export const scenes: Scene[] = [
   {
     id: 'hollow-boy', from: 'l-hollow', room: 'hollow', before: ['orun'],
     people: ['woman', 'her', 'mother', 'boy', 'son', 'child', 'him'],
-    things: ['breath', 'hands', 'drift', 'ring'],
+    things: ['breath', 'her hands', 'drift', 'ring'],
     gifts: ['coal', 'muffler', 'cloak'],
     verbs: ['kneel', 'cover', 'wake', 'carry', 'lift'],
     lines: ['take the boy', 'give the boy to his mother', 'pick up the boy', 'cover the boy', 'take her hand', 'tell her she can stop', 'say iska', 'say sol', 'kneel beside her'],
@@ -300,7 +300,7 @@ export const scenes: Scene[] = [
   {
     id: 'hollow-held', from: 'l-hollow', room: 'hollow', before: ['orun', 'iska'],
     people: ['woman', 'her', 'mother', 'boy', 'him'],
-    things: ['breath', 'hands', 'ring', 'coal', 'box'],
+    things: ['breath', 'her hands', 'ring', 'coal', 'box'],
     gifts: ['coal', 'ember'],
     verbs: ['carry', 'lift', 'cover'],
     lines: ['take the boy', 'give the boy to his mother', 'give the boy to her', 'put the boy in her arms', 'take her hand', 'give her the coal', 'open the box', 'breathe on the coal', 'tell her to go home'],
@@ -375,8 +375,8 @@ export const scenes: Scene[] = [
   },
   {
     id: 'toll-house', from: 'h-before-table', room: 'wild_3_6', x: 160, y: 110,
-    people: ['reaver', 'chainman', 'man on the chain', 'reavers'],
-    things: ['chain', 'board', 'chalk', 'toll-house', 'house', 'fire'],
+    people: ['reaver', 'man', 'man on the chain', 'reavers'],
+    things: ['chain', 'board', 'chalk', 'toll-house', 'house'],
     lines: ['pay the toll', 'read the board', 'wipe the chalk', 'haggle', 'ask the reaver about the board', 'duck under the chain', 'say iska'],
   },
   {

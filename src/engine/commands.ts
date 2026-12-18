@@ -573,6 +573,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         const named = Object.values(sim.content.chars).filter((ch) => ch.nouns.includes(nouns[0]));
         sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
       }
+      // Something at heel (a dog) has its say in the game's own rules.
+      else if (target?.k === 'item' && target.def.follows) return false;
       else if (target && target.k !== 'char' && verb === 'talk') {
         if (!(target.k === 'enemy' && !target.def.hail && personal(sim, 'talk', nouns))) sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
       }
@@ -1228,6 +1230,8 @@ const DOUBLE = /^(?:give|hand|offer|show|bring|tell|ask|pass|feed|teach|promise|
 function people(sim: Sim, line: string): string {
   let s = line.toLowerCase().replace(/[.!]+\s*$/, '').trim();
   const owner = (who: string): string => (who === 'his' ? 'him' : who === 'their' ? 'them' : who.replace(/'s$/, ''));
+  // "Put the boy in her arms", "lay him in his mother's arms": giving him to her.
+  s = s.replace(new RegExp(String.raw`^(?:put|lay|place|set|give|hand|pass)\s+(.+?)\s+(?:in|into|in to|to)\s+${OWNER}\s+(?:waiting\s+|open\s+)?arms?$`), (_, what: string, who: string) => `give ${what} to ${owner(who)}`);
   // "The woman on the stool", "the man by the fire", "the woman with the bow": the woman, the man.
   s = s.replace(new RegExp(String.raw`\b(${WHO_WORDS})\s+(?:on|in|by|at|with|under|beside|near|behind|in front of|from)\s+(?:(?:the|a|her|his|their)\s+)?[a-z-]+(?:\s+[a-z-]+)?(?='s\b|$|\s+(?:to|for|about|with)\b)`), '$1');
   // "The child", "the old man": whichever child is here, or whatever man, if the one the words
@@ -1240,12 +1244,22 @@ function people(sim: Sim, line: string): string {
     const t = sim.parser.nounsIn(who).map((n) => find(sim, n))[0];
     return t && t.k !== 'item' && (t.k !== 'thing' || t.def.nouns.some((n) => [...SHE, ...HE, 'tova'].includes(n))) ? `hug ${who}` : all_;
   });
-  // "Put the boy in her arms", "lay him in his mother's arms": giving him to her.
-  s = s.replace(new RegExp(String.raw`^(?:put|lay|place|set|give|hand|pass)\s+(.+?)\s+(?:in|into|in to|to)\s+${OWNER}\s+(?:waiting\s+|open\s+)?arms?$`), (_, what: string, who: string) => `give ${what} to ${owner(who)}`);
   // "Take her hand", "hold Tova's hand", "put a hand on his shoulder", "warm her hands in mine".
   s = s.replace(new RegExp(String.raw`^(\w+)\s+${OWNER}\s+${BODY}\b(.*)$`), (all_, verb: string, who: string, rest: string) => (HELD[verb] ? `${HELD[verb]} ${owner(who)}${/^\s*(?:in|with|between)\s+(?:mine|my own|my hands?)\s*$/.test(rest) ? '' : rest}` : all_));
   s = s.replace(new RegExp(String.raw`^(?:put|lay|rest|place)\s+(?:a|my)\s+hands?\s+on\s+${OWNER}\s*(?:${BODY})?$`), (_, who: string) => `pet ${owner(who)}`);
+  // "Hold out my hand (to the dog)": offering it to be smelt, or taken.
+  s = s.replace(/^(?:hold|reach|put|stretch)\s+out\s+(?:my|a|your|one)\s+hand(?:\s+(?:to|toward|towards|for)\s+(.+))?$/, (_, who?: string) => (who ? `pet ${who}` : 'pet'));
+  // "Put the glove on his hand", "slip the ring on her finger": giving it to them.
+  s = s.replace(new RegExp(String.raw`^(?:put|slip|pull|fit|place)\s+(.+?)\s+(?:on|onto|over)\s+${OWNER}\s+(?:${BODY}|finger)$`), (_, what: string, who: string) => `give ${what} to ${owner(who)}`);
   s = s.replace(/^(?:hold|take|clasp|grasp|squeeze)\s+hands\s+with\s+(.+)$/, 'clasp $1');
+  // "The stranger", "somebody": whoever is nearest, where nobody here answers to it by name.
+  s = s.replace(/\b(?:the\s+)?(?:stranger|person|someone|somebody|fellow)\b/, (all_) => {
+    if (sim.parser.nounsIn(all_).some((n) => !!find(sim, n))) return all_;
+    const who = present(sim)[0];
+    if (!who) return all_;
+    pins.set(who.def.nouns[0], who.actor);
+    return who.def.nouns[0];
+  });
   // "Her" and "him", where somebody here can be meant by them.
   const words = s.split(/\s+/);
   for (let i = 0; i < words.length; i++) {
@@ -1262,7 +1276,7 @@ function people(sim: Sim, line: string): string {
       continue;
     }
     // Somebody who is not one of the people here, but lies in the picture: a child under the furs, a boy under the snow.
-    const thing = sim.things().find((t) => !t.hidden && t.nouns.some((n) => (w === 'her' ? SHE : HE).includes(n)));
+    const thing = sim.things().find((t) => t.nouns.some((n) => (w === 'her' ? SHE : HE).includes(n)));
     if (thing) words[i] = thing.nouns.find((n) => (w === 'her' ? SHE : HE).includes(n))!;
   }
   const out = words.join(' ');
@@ -1283,6 +1297,17 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
   const people = nouns.map((n) => find(sim, n)).filter((t): t is Who => t?.k === 'char' || t?.k === 'enemy');
   // To give is to give to the last named ("give the boy to his mother"); anything else is done to the first.
   let who: Who | undefined = verb === 'give' ? people[people.length - 1] : people[0];
+  // "The man", where there are several: the one who speaks for the rest, if he is about.
+  if (who?.k === 'enemy' && !who.def.warn) {
+    const noun = nouns.find((n) => who!.def.nouns?.includes(n)) ?? '';
+    const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+    const other = [...sim.rs.actors]
+      .filter((a) => a.kind !== 'npc' && a !== who!.actor && a.act !== 'dead' && sim.within(a.x, a.y, 200))
+      .map((a) => ({ a, def: sim.content.enemies[a.ref] }))
+      .filter((o) => o.def?.warn && o.def.does && o.def.nouns?.includes(noun))
+      .sort((x, y) => near(x.a) - near(y.a))[0];
+    if (other) who = { k: 'enemy', def: other.def, actor: other.a };
+  }
   if (!who && (TO_NEAREST.includes(verb) || (verb === 'pet' && !nouns.length))) {
     // Whoever is nearest, of the people here or anything else with something to say to it (a dog).
     const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);

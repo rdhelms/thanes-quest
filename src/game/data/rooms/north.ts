@@ -110,8 +110,8 @@ export const northgate: RoomDef = {
       ],
     },
     // What the gate makes a person want to try. Only somebody who posted them could stand them down.
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [BROKEN], do: [{ say: 'They are sitting down, with their spears across their knees. Nobody needs to tell them anything now.' }] },
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [BROKEN], do: [{ say: 'They are sitting down, with their spears across their knees. Nobody needs to tell them anything now.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
     // The ring is what they are waiting for, and it is not enough by itself: whoever posted them
     // stood them down with a word as well.
     {
@@ -119,9 +119,9 @@ export const northgate: RoomDef = {
       do: [{ set: 'gate.shown' }, { say: 'You hold up your hand with the ring on it.\n\nEvery head in the row turns to it. The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits. When nothing comes he steps back into his place and lifts his spear.' }],
     },
     { on: ['give * guard', 'give * wight'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'He does not look at it. He is looking at your hand.' }] },
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ has: 'ring' }, { flag: 'gate.shown' }], do: [{ say: 'You hold up the ring and tell them they are relieved. The nearest looks at it a long while. His jaw works, and a sound comes out of him like ice settling: the start of a word, as if he were waiting for you to say the rest of it. Then he lifts his spear again.' }] },
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same.' }] },
-    { on: ['relieve', 'relieve guard', 'shout', 'shout guard'], do: [{ say: 'You tell them they are relieved. They come on all the same.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }, { flag: 'gate.shown' }], do: [{ say: 'You hold up the ring and tell them they are relieved. The nearest looks at it a long while. His jaw works, and a sound comes out of him like ice settling: the start of a word, as if he were waiting for you to say the rest of it. Then he lifts his spear again.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], do: [{ say: 'You tell them they are relieved. They come on all the same.' }] },
     { on: 'sol', if: [BROKEN], do: [{ say: 'SOL. In the towers nobody stirs. They sit with their heads against the stone.' }] },
     { on: 'sol', do: [{ say: 'SOL. In the dark of the towers there is a sound like a row of men turning their faces to the wall.' }] },
     { on: 'iska', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'ISKA. They stop where they stand; but they were not going anywhere. When the word lets go of them they are exactly as they were.' }] },

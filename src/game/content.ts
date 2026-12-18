@@ -14,7 +14,7 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
-import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, oldroadRules, towerRules } from './data/answers';
+import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
 const hero: CharSpec = {
   skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
@@ -83,7 +83,7 @@ const items: Record<string, ItemDef> = {
   },
   // Toke's dog, at your heel. She is not so much carried as following.
   dog: {
-    id: 'dog', weight: 0, keep: 'She will not be left. She has been left once this winter.', name: 'grey dog', nouns: ['dog'], kind: 'misc',
+    id: 'dog', weight: 0, keep: 'She will not be left. She has been left once this winter.', name: 'grey dog', nouns: ['dog', 'ash'], kind: 'misc',
     look: 'A grey bitch, thin as a rake, keeping close to your heel. There is a collar of plaited leather half grown into the fur of her neck. Every so often she stops and lifts her nose toward the village.',
     don: [{ say: 'She is a dog. She declines to be worn.' }],
   },
@@ -475,6 +475,8 @@ for (const [id, does] of Object.entries(charDoes)) {
 }
 hall.rules = [...(hall.rules ?? []), ...hallRules, ...hallBare];
 hollow.rules = [...(hollow.rules ?? []), ...hollowRules];
+inn.rules = [...(inn.rules ?? []), ...innRules];
+village.rules = [...(village.rules ?? []), ...villageRules];
 hangtree.rules = [...(hangtree.rules ?? []), ...hangtreeRules];
 northgate.rules = [...(northgate.rules ?? []), ...gateRules];
 oldroad.rules = [...(oldroad.rules ?? []), ...oldroadRules];
@@ -747,6 +749,9 @@ const rules: Rule[] = [
   { on: ['run', 'run *'], do: [{ say: 'You are already going as fast as the snow allows.' }] },
   { on: ['say', 'say *'], do: [{ say: 'You say it. The cold air swallows the words. (To speak to someone, TALK TO them.)' }] },
   { on: ['kiss *', 'pet *', 'clasp *', 'comfort *', 'cover *', 'wake *', 'feed *', 'aid *', 'bow *', 'toast *', 'play *'], do: [{ say: 'You think better of it.' }] },
+  { on: ['bow'], do: [{ say: 'You bow, to nobody in particular, and straighten up again.' }] },
+  { on: ['toast'], do: [{ say: 'You raise an empty hand to nobody. It is not much of a toast.' }] },
+  { on: ['kiss', 'clasp', 'comfort', 'aid', 'feed', 'play'], do: [{ say: 'There is nobody near enough for that.' }] },
   { on: ['pet wolf', 'kiss wolf'], do: [{ say: 'It has opinions about that, and teeth to express them with.' }] },
   { on: ['attack sigga', 'attack elder', 'attack odd', 'attack halla', 'attack fenn', 'attack toke', 'attack gorm', 'attack girl', 'attack boy'], do: [{ say: 'These are the only people for a week in any direction who have let you in. Hit something that deserves it.' }] },
   { on: ['attack', 'attack *'], do: [{ say: 'There is nothing here that needs hitting. Give it time.' }] },
