@@ -192,3 +192,68 @@ then it's gone, and you've had what you're going to get. That's the trade." He l
 "That's the trade." -- I get it, it's about his kid. A bit on-the-nose. Then "His girl": "She's
 seven." ... "She was going to say something. She had her mouth open for it." That one hit, because
 I'd seen her lying there with her mouth open. Best two lines together in the game.
+
+## 03:20 (0:30)
+
+Back at the hearth. Flint > Use still said "A fire wants laying first: a log that is dry all
+through..." although the dry log was in my bag. Dry log has no Use. Walked up and tapped the hearth
+("The frost on the walls leans toward it from every side; or toward what is lying in front of it."
+- creepy, good), and then buttons appeared: "Lay the log on the hearth", "Light fire".
+DOESN'T FIT (said vs happened): with the log in my bag, Use flint still told me to go get a log.
+Cost: ~1 min, I thought the wood hadn't counted.
+Laid it. Lit it: "the little flame lies down flat, as if a wind were pressing on it, and goes out"
+and Marta: "It won't take, while I—" and does not finish. The hall is very quiet.
+CALLED IT. It's her. That felt good, I'd guessed it twenty minutes ago and the game paid it off
+without saying it outright. Saw it coming; makes sense.
+Tapped Marta: "If you knew what they were saying, you think, you would know what you were asking of
+her." OK so now I need to learn the word she's saying. No idea who'd know. Her talk menu has
+nothing new except "Hold out the flint to her".
+
+## 03:22 (0:33)
+
+Asking around for the word. Sigga on the Elder: "Marta Coldhand... comes down once a day to count
+us. I wouldn't ask her how the child is. Nobody asks twice." Nothing about a word.
+Halla "What people are saying" (had to scroll the list to reach it): Gorm's seed grain was taken;
+Toke's dog Ash went missing the night the fires went, he went into the pinewood after her and came
+back with his hand hurt. Side-story bait, noted, not now. "She found you, then." Nothing on the word.
+The only person who knew Marta as a kid is Runa ("Born two roofs from me", and the Fenn-letters
+thing I skipped). So I'll walk back to Runa. That's three screens of nothing each way. Meh.
+
+## 03:25 (0:36)
+
+On the bridge the coals were dead, "as she said they would be". TOLD held.
+"Night is falling. Out past the valley, the dead walk further in the dark." -- ok, a little
+tension. Then "(something has come)" at the watchtower but I saw nothing new on screen.
+Runa: "You again, and with all your fingers still on. Well done." Ha.
+No topic about Marta's word. Tapped "The winter Fenn taught her letters" because letters ~ words.
+Runa: "The one by the old watchtower? That's where he taught us. He sat us down in front of it with
+a slate..." "Marta traced it and went white... that night the milk froze in her mother's pail."
+"If you haven't put your hand on it, do, on your way back."
+DOESN'T FIT (said vs happens): "The one by the old watchtower?" - the one WHAT? I hadn't asked about
+anything by the watchtower. She answers a question I never asked. I worked out it must be the grey
+standing stone drawn next to the tower, which I'd walked past twice without tapping. Cost: a
+"huh?" and a re-read; I figured it out in a few seconds. Lucky I'd noticed the stone.
+Also: Marta being the cause is basically confirmed by "milk froze in her mother's pail". Fine.
+TOLD: put your hand on the stone by the watchtower, then go look at the hall again.
+
+## 03:28 (0:38)
+
+It's night now at the watchtower. Tapped the stone: "leaning as if listening, with one rune cut deep
+in its face... Somebody has worn a hollow in the turf in front of it, a long time ago, about the
+size of two children sitting." Liked that - it's Marta and Runa as kids.
+New buttons: "Read rune" but it's cut off at the right edge of the button row; only an "R" shows.
+Pressing the button by name did nothing (same as "Take wood"). Tapping the visible sliver worked.
+DOESN'T FIT (controls, costly): the action buttons that matter most ("Take wood", "Read rune",
+"ISKA") appear at the END of the row, off the right edge of a phone screen. The ones always there
+(Look around, Map, Talk to...) take the visible space. Twice now I nearly decided the game was
+stuck. Shot 00023.
+"You do not learn the word so much as find it already in your mouth. It is ISKA." Cool line.
+An "ISKA" button appeared (offscreen again), so I typed it - second time I've typed. Worth it:
+"The falling snow stops... each flake stops where it is, and hangs in the air like seed in a jar.
+...they are as fixed as nails." The robber's campfire lies down flat, the warmth drains out of my
+fingers, then everything starts again. "You try to say the word again, and it will not come. Your
+tongue is slow and thick with it. You will have to wait." A little "ISKA 30" counter shows.
+That's the coolest moment so far (shot iska.png). Now I get it: the word STOPS things. Marta is
+stopping Tova from dying, and that's what's eating all the fire. THEORY: to light the hearth I'll
+have to make Marta stop, which means letting the girl die? Or I say ISKA on something.
+That's a real dilemma and I want to see it. WANT: yes.
