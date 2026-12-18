@@ -547,7 +547,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const addressed = verb === 'talk' || nouns.length > 1;
       const away = addressed && !target && Object.values(sim.content.chars).some((ch) => ch.nouns.includes(nouns[0]));
       const who = target?.k === 'char' ? target : anyone || !target || verb === 'ask' ? nearestChar(sim) : null;
-      if (away) sim.say(sim.text('personAway'));
+      if (away) {
+        // Somebody the line can only mean is said to be elsewhere, by name.
+        const named = Object.values(sim.content.chars).filter((ch) => ch.nouns.includes(nouns[0]));
+        sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
+      }
       else if (target && target.k !== 'char' && verb === 'talk') sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
       // Asking something that will not answer what it is asked: it answers as it would be spoken to.
       else if (!who && target?.k === 'enemy' && target.def.hail) sim.say(target.def.hail);
@@ -555,7 +559,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
       else if (needNear(who.actor.x, who.actor.y, 48)) {
-        const topic = verb === 'ask' ? nouns[target?.k === 'char' || anyone ? 1 : 0] : undefined;
+        const topic = verb === 'ask' ? topicOf(sim, who.def, nouns.slice(target?.k === 'char' || anyone ? 1 : 0)) : undefined;
         const entry = topic ? who.def.topics?.[topic] : who.def.talk;
         const said = entry ? speak(sim, entry, who.def.name) : false;
         if (!said && !(who.def.shrug && speak(sim, who.def.shrug, who.def.name))) sim.say(sim.text('shrug'), who.def.name);
@@ -882,6 +886,106 @@ function questionAsked(sim: Sim, line: string, afoot: boolean): boolean {
   return true;
 }
 
+/** Whether somebody has something of their own to say about a thing, as things stand. */
+function answers(sim: Sim, def: CharDef, noun: string): boolean {
+  const t = def.topics?.[noun];
+  return !!t && (typeof t === 'string' || t.some((b) => all(sim, b.if)));
+}
+
+/**
+ * Which of the things a question names somebody is being asked about: the first they have
+ * something to say about ("Odd's girl" is the girl, to somebody who knows her and not the
+ * smith). Asked about themselves, it is their name.
+ */
+function topicOf(sim: Sim, def: CharDef, nouns: string[]): string | undefined {
+  const asked = nouns.map((n) => (def.nouns.includes(n) && !answers(sim, def, n) ? 'name' : n));
+  // Somebody asked about by another of their names ("Ash", for the dog): whatever they would say of them.
+  const also = asked.flatMap((n) => Object.values(sim.content.chars).find((ch) => ch.id !== def.id && ch.nouns.includes(n))?.nouns ?? []);
+  return [...asked, ...also].find((n) => answers(sim, def, n)) ?? asked[0];
+}
+
+/** The words that matter in a row of a conversation menu, or in a line asking for one. */
+const FILLER = new Set(['the', 'a', 'an', 'his', 'her', 'their', 'its', 'my', 'your', 'our', 'about', 'of', 'on', 'to', 'for', 'me', 'him', 'them', 'some', 'what', 'is', 'are', 'was', 'were', 'and', 'please', 'again', 'more', 'tell', 'say']);
+function gist(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^a-z0-9' ]+/g, ' ')
+    .split(' ')
+    .map((w) => w.replace(/'s$/, '').replace(/'/g, ''))
+    .filter((w) => w && !FILLER.has(w))
+    .map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
+}
+
+const ASKING = /^(?:please\s+)?(?:ask|question|tell|talk to|talk with|speak to|speak with|chat with|chat to)\s+(?:(.+?)\s+)?(?:about|of|regarding)\s+(.+)$/;
+
+/**
+ * Whatever a conversation menu offers can be typed in its own words: "ask Marta about payment",
+ * "tell Sigga about Odd's girl", or, to whoever is being talked to, just "the walking dead". A
+ * line asking about part of a row's words ("ask Runa about the dead") does what the row does
+ * only where they would otherwise have nothing of their own to say.
+ */
+let rowing = false;
+function menuAsked(sim: Sim, line: string, afoot: boolean): boolean {
+  // What a row stands for is carried out as it is, not matched against the rows again.
+  if (rowing) return false;
+  const s = line.toLowerCase().trim().replace(/[?.!]+$/, '');
+  const m = ASKING.exec(s);
+  let who: { def: CharDef; actor: ActorState } | null = null;
+  if (m?.[1]) {
+    for (const n of sim.parser.nounsIn(m[1])) {
+      const t = find(sim, n);
+      if (t?.k === 'char') {
+        who = t;
+        break;
+      }
+    }
+  } else if (m) {
+    const near = nearestChar(sim);
+    who = near && sim.within(near.actor.x, near.actor.y, 60) ? near : null;
+  } else if (sim.talking && sim.isNear(sim.talking, 60)) {
+    const actor = sim.rs.actors.find((a) => a.kind === 'npc' && a.ref === sim.talking);
+    const def = sim.content.chars[sim.talking];
+    who = actor && def ? { def, actor } : null;
+  }
+  if (!who) return false;
+  const bare = !m;
+  const want = gist(m ? m[2] : s);
+  if (!want.length) return false;
+  const rows = (who.def.menu ?? []).filter((r) => all(sim, r.if) && (bare || /^ask /.test(r.say)));
+  const same = (a: string[], b: string[]): boolean => a.length === b.length && a.every((w) => b.includes(w));
+  const exact = rows.find((r) => same(gist(sim.fill(r.label)), want));
+  if (exact) return row(sim, exact.say, afoot);
+  if (bare) return false;
+  const r = sim.parser.parse(`ask ${m![2]}`);
+  if (r.ok && r.nouns.some((n) => answers(sim, who!.def, n))) return false;
+  const part = rows.find((row) => want.every((w) => gist(row.label).includes(w)));
+  return !!part && row(sim, part.say, afoot);
+}
+function row(sim: Sim, say: string, afoot: boolean): true {
+  rowing = true;
+  try {
+    command(sim, say, afoot);
+  } finally {
+    rowing = false;
+  }
+  return true;
+}
+
+/**
+ * "Tell Marta I can open the barrow", "ask Toke if Ash is all right": a line to somebody that
+ * the parser cannot take word by word is a question about whatever it names.
+ */
+function toldAbout(sim: Sim, line: string, afoot: boolean): boolean {
+  if (!/^\s*(?:please\s+)?(?:ask|tell|question)\b/i.test(line)) return false;
+  const r = sim.parser.parse(line);
+  if (r.ok) return false;
+  const nouns = sim.parser.nounsIn(line.replace(/^\s*(?:please\s+)?(?:ask|tell|question)\b/i, ' '));
+  if (!nouns.length) return false;
+  command(sim, `ask ${nouns.join(' ')}`, afoot);
+  return true;
+}
+
 /** What the hero makes of something, with nobody to ask. */
 export function wonder(sim: Sim, topic: string): void {
   const known = sim.content.wonder?.[topic];
@@ -896,7 +1000,9 @@ export function wonder(sim: Sim, topic: string): void {
 export function command(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
   if (placeAsked(sim, line)) return;
+  if (menuAsked(sim, line, afoot)) return;
   if (questionAsked(sim, line, afoot)) return;
+  if (toldAbout(sim, line, afoot)) return;
   // "put the pelts down" is "put down the pelts" said the other way about.
   line = line.replace(/^\s*(put|set|lay)\s+(.+?)\s+down\s*$/i, '$1 down $2');
   let r = sim.parser.parse(line);
@@ -914,7 +1020,13 @@ export function command(sim: Sim, line: string, afoot = false): void {
   } else if (r.ok && COUNTED.includes(r.verb) && typed.some((w) => ALL.includes(w) || sim.parser.plural(w))) qty = 'all';
   if (!r.ok) {
     if (r.why === 'unknown') sim.say(mentioned(sim, r.word) ? sim.text(looking(sim, line) ? 'nothingSpecial' : 'scenery', r.word) : sim.text('unknownWord', r.word));
-    else if (r.why === 'noverb') DIRS[r.nouns[0]] ? goWay(sim, r.nouns[0]) : sim.say(sim.text('noVerb'));
+    else if (r.why === 'noverb') {
+      // To somebody being talked to, naming a thing is asking about it.
+      const with_ = sim.talking && sim.isNear(sim.talking, 60) ? sim.content.chars[sim.talking] : undefined;
+      if (DIRS[r.nouns[0]]) goWay(sim, r.nouns[0]);
+      else if (with_) command(sim, `ask ${with_.nouns[0]} about ${r.nouns.join(' ')}`, afoot);
+      else sim.say(sim.text('noVerb'));
+    }
     return;
   }
   const { nouns } = r;

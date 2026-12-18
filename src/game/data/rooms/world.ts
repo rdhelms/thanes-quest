@@ -559,8 +559,9 @@ export const camp: RoomDef = {
   id: 'camp',
   mark: 'camp',
   name: 'The Bandit Camp',
-  look: 'Two hide tents and a dead fire in a hollow among the pines, and three people sitting round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
+  look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
   lookWhen: [
+    { if: [{ flag: 'camp.fire' }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a fire in a hollow among the pines, burning, with three people as close round it as they can get without being in it. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and taken nothing with them but themselves. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ quiet: true }], look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
   ],
@@ -583,13 +584,17 @@ export const camp: RoomDef = {
       { t: 'pine', x: 296, y: 100, h: 68, seed: 98 },
       { t: 'tent', x: 70, y: 124, w: 50 },
       { t: 'tent', x: 126, y: 116, w: 40 },
-      // Inside the valley, where nothing burns while the hearths are out; and nobody has lit it since.
-      { t: 'campfire', x: 104, y: 144, v: 'cold' },
       { t: 'barrel', x: 40, y: 146 },
       { t: 'barrel', x: 30, y: 152 },
       { t: 'fence', x: 180, y: 160, x1: 250, y1: 162 },
       { t: 'pine', x: 8, y: 186, h: 100, seed: 99 },
       { t: 'pine', x: 310, y: 186, h: 94, seed: 100 },
+    ],
+    when: [
+      // Inside the valley, where nothing burns while the hearths are out; and nobody has lit it
+      // since, unless the Thane does, for the three by it.
+      { if: [{ not: { flag: 'camp.fire' } }], props: [{ t: 'campfire', x: 104, y: 144, v: 'cold' }] },
+      { if: [{ flag: 'camp.fire' }], props: [{ t: 'campfire', x: 104, y: 144, v: 'kettle' }] },
     ],
   },
   // Three of them, keeping to their cold fire, until they go up to Gorm's.
@@ -601,7 +606,10 @@ export const camp: RoomDef = {
   things: [
     { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
     { id: 'tents', nouns: ['tent'], x: 80, y: 126, reach: 60, look: 'Hide tents, stinking of smoke and wet dog. Nobody has aired them since autumn.' },
-    { id: 'fire', nouns: ['hearth', 'ash'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.' },
+    {
+      id: 'fire', nouns: ['hearth', 'ash'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.',
+      lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'Their fire, burning, with the kettle over it beginning to tick. The sticks were laid and relaid so often they were half charcoal before you came.' }],
+    },
     { id: 'barrels', nouns: ['barrel'], x: 36, y: 152, reach: 40, look: 'Barrels and sacks with other people\'s marks burned into them, every one of them empty. There is nothing left in this camp to eat. Somebody has been boiling bark: there are strips of it in the snow, chewed and spat out.' },
     {
       id: 'sack', nouns: ['grain'], x: 58, y: 150, reach: 40, icon: 'sack',
@@ -613,17 +621,35 @@ export const camp: RoomDef = {
   ],
   rules: [
     firstVisit('camp'),
-    // Somebody who stops to talk is told what the sack is for; and, once Gorm has an answer, given it to carry.
-    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'give bandit', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }, { flag: 'stores.offer' }], do: [{ run: 'thievesGo' }, { score: 5, id: 'stores.peace' }] },
+    // A fire for the three by the cold one: it will not take in the valley until the hearths are lit.
+    { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ flag: 'thieves.farm' }, { has: 'flint' }], do: [{ say: 'You could light it. There is nobody left here to sit by it.' }] },
+    { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ flag: 'camp.fire' }], do: [{ say: 'It is burning. The three of them are not about to let it go out.' }] },
     {
-      on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }, { not: { flag: 'thieves.heard' } }],
+      on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { flag: 'hearth.lit' }, { quiet: false }],
+      do: [
+        { set: 'camp.fire' },
+        { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and strike Halla\'s steel. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
+      ],
+    },
+    { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },
+    // What the three will say from where they sit, once they have said why they are here.
+    { on: ['ask bandit key', 'ask reaver key', 'ask man key', 'ask person key', 'ask key'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"It\'s to our door, at home." The big man closes his hand over it. "There\'s a door. That\'s about all there is, now."' }] },
+    { on: ['ask bandit eldmark', 'ask reaver eldmark', 'ask person eldmark', 'ask eldmark', 'ask bandit village', 'ask reaver village', 'ask person village'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Past Eldmark, and smaller," says the big man. "You\'ll not have heard of it. Nobody will, now."' }] },
+    { on: ['ask bandit gorm', 'ask reaver gorm', 'ask person gorm', 'ask gorm'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"The farmer came out to us in his shirt, with a fire-iron," says the big man. "I\'d have done the same in his place." The woman with the bow looks at the snow.' }] },
+    { on: ['ask bandit name', 'ask reaver name', 'ask person name', 'ask name'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Eyvind," says the big man, after a while, as if the name were something he had to fetch from a long way off. "That\'s Sigrun, with the bow. The young one\'s Oda."' }] },
+    { on: ['ask bandit hearth', 'ask reaver hearth', 'ask person hearth', 'ask hearth', 'ask person hearth village', 'ask bandit hearth village', 'ask hearth village'], if: [{ quiet: false }, { flag: 'hearth.lit' }, { not: { flag: 'camp.fire' } }], do: [{ say: 'You tell them the fires in Hollowmere burn again.\n\n"We heard a hammer," says the big man, "two nights back. We thought we\'d dreamed it." He looks at the dead sticks in front of him, and then at your belt, where the flint is.' }] },
+    { on: ['ask bandit hearth', 'ask reaver hearth', 'ask person hearth', 'ask hearth', 'ask person hearth village', 'ask bandit hearth village', 'ask hearth village'], if: [{ quiet: false }, { not: { flag: 'hearth.lit' } }], do: [{ say: '"It won\'t take," says the big man. "We\'ve tried it every night. It lies down, like a dog that\'s been told to."' }] },
+    // Somebody who stops to talk is told what the sack is for; and, once Gorm has an answer, given it to carry.
+    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'give bandit', 'ask bandit grain', 'talk camper', 'talk reaver', 'ask reaver', 'ask reaver *', 'talk sigga', 'talk girl', 'ask person', 'ask person *'], if: [{ quiet: false }, { flag: 'stores.offer' }], do: [{ run: 'thievesGo' }, { score: 5, id: 'stores.peace' }] },
+    {
+      on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper', 'talk reaver', 'ask reaver', 'ask reaver *', 'talk sigga', 'talk girl', 'ask person', 'ask person *'], if: [{ quiet: false }, { not: { flag: 'thieves.heard' } }],
       do: [
         { set: 'thieves.heard' },
         { set: 'stores.news', to: ' They have not opened the sack. It is seed, the big man says, and you do not eat seed: they mean to sow it south of the wall, and pay Gorm out of the first harvest, if there is one.' },
         { say: '"Say it from there," says the big man. He has not got up, and you are not sure he can.\n\nYou say you have come about Gorm\'s grain.\n\n"The farmer\'s sack." He nods at it, on the lid of the chest. "Tied the way he tied it. We\'ve not had a grain of it." Behind him the woman with the bow has not lowered it, and the youngest has not let go of the knife. "It\'s seed. You don\'t eat seed. You put it in the ground, and if you\'re lucky you get a year out of it."\n\nHe looks at the fire, which is not burning, and has not been. "There\'s land going begging south of the wall, they say, where it\'s not so cold yet. We\'ll sow it there, when the snow lets us, and pay him back out of the first harvest, if there is one, and if he\'s anywhere we can find him. Tell him that."\n\n"And tell him we\'re sorry Sigrun laughed," says the youngest. "She laughs when she\'s frightened."\n\n"I wasn\'t frightened," says the woman with the bow.' },
       ],
     },
-    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper'], if: [{ quiet: false }], do: [{ say: '"You\'ve had our answer," says the big man. "Take it to him, or don\'t. It comes to the same for him, this spring."' }] },
+    { on: ['talk bandit', 'talk', 'ask bandit', 'ask bandit *', 'talk man', 'ask bandit grain', 'talk camper', 'talk reaver', 'ask reaver', 'ask reaver *', 'talk sigga', 'talk girl', 'ask person', 'ask person *'], if: [{ quiet: false }], do: [{ say: '"You\'ve had our answer," says the big man. "Take it to him, or don\'t. It comes to the same for him, this spring."' }] },
     { on: ['open chest', 'take chest', 'take grain', 'look chest'], if: [{ flag: 'camp.looted' }], do: [{ say: 'The chest is empty. You were thorough.' }] },
     // What the three leave behind them is other people's, and nobody is left to argue.
     { on: ['open chest', 'take chest'], if: [{ quiet: true }, { near: 'chest' }, { flag: 'thieves.farm' }], do: [{ set: 'camp.looted' }, { gold: 20 }, { give: 'potion' }, { sound: 'take' }, { score: 6, id: 'camp.chest' }, { say: 'You lift the lid. Twenty silver, and a red draught somebody was saving. None of it was theirs, and they have left all of it.' }] },

@@ -697,7 +697,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run'];
+const MODES = ['words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -890,4 +890,36 @@ if (mode === 'talk' || mode === 'looks') {
           return !rs || (!rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
         });
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Knows: who would only shrug, asked about what has happened. For each person and each thing the
+// story has shown or done by then, at each of the points `STATES=<dir> npm test` keeps, whether
+// they have something of their own to say ('+') or fall back on their shrug ('-').
+//   npm run qa -- knows <dir> [person...]
+
+const STORY_NOUNS = [
+  'elder', 'tova', 'odd', 'halla', 'sigga', 'toke', 'gorm', 'fenn', 'runa', 'brekka', 'ivar', 'ragna', 'eyvind',
+  'hearth', 'weather', 'iska', 'veth', 'sol', 'orun', 'word', 'menhir', 'bottle', 'flint', 'ring', 'thane', 'cup', 'bench', 'barrow', 'ember',
+  'dog', 'wolf', 'bow', 'bandit', 'grain', 'reaver', 'sledge', 'tarn', 'amulet', 'gap', 'north', 'dolmen', 'wight', 'kneeler', 'boy',
+  'village', 'hall', 'inn', 'food', 'dough', 'ale', 'anvil', 'sheep', 'eldmark', 'wild', 'work', 'name', 'tower', 'camper', 'muffler', 'glove', 'greyback',
+];
+if (mode === 'knows') {
+  const { sims, key } = story(process.argv[3] ?? '.');
+  const only = process.argv.slice(4);
+  console.log(`points: ${key}`);
+  for (const ch of Object.values(content.chars)) {
+    if (only.length && !only.includes(ch.id)) continue;
+    const rows: string[] = [];
+    for (const noun of STORY_NOUNS) {
+      const t = ch.topics?.[noun];
+      const marks = sims.map((s) => {
+        if (!t) return '-';
+        if (typeof t === 'string') return '+';
+        return t.some((b) => allOf(s, b.if)) ? '+' : '-';
+      });
+      if (marks.includes('-')) rows.push(`  ${noun.padEnd(10)} ${marks.join('')}`);
+    }
+    console.log(`\n## ${ch.id}: ${rows.length} shrugs\n${rows.join('\n')}`);
+  }
 }
