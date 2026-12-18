@@ -464,3 +464,21 @@ As her: oh. She's the last Thane, from the songs, the one who never came home. S
 Did I see it coming? Partly: Fenn's sum and the ORUN footprints set it up, so I knew it would be a mother and a child. I did NOT see the ring coming, and looking back it makes sense of everything: the ring "worn smooth by a good many hands", the cup nobody knew who for, the place swept "with nobody in it". Surprising and inevitable. This is the "wow" for me. It's quiet, and I was alone with it.
 
 Now three buttons: "Kneel beside her", "Give the coal to her", "Breathe on the coal". A real choice, and I don't know what each does. I want to be gentle with her. I'm going to kneel.
+
+## 16:08 Holding the word (clock 2 h 28)
+
+"Kneel beside her": "You know the word. You are near enough, now, to say it with her." I saved first (slot 2), because it felt like a big moment and I was scared of getting it wrong.
+
+"Give the coal to her" first: "She does not look at it... the coal in the box is as dull as an old eye." Fair: nothing burns while something is held still. That told me the order.
+
+ISKA, with her: "You put your own ISKA into the cold beside hers... and feel it go out of you, and the warmth go after it... For the space of one word there are two people holding it. Her lips stop. The silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word." She turns her head "with a sound like ice cracking on a pond in spring" and looks at the ring. My word is going, "not in time".
+
+"Talk to the woman": "She does not speak. She is looking at you, and at the ring on your hand."
+
+Give the coal to her: "The word ends. All the snow in the sky comes down at once... the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy's breath finishes going out of him. In her hands the coal wakes... the smell of a hall with a fire at one end and a door at the other. Something moves in her face. And she gathers him up." She breathes on the box. "Then there is a hollow in the snow in front of you, and the print of two knees, and you." "You did not say the sun's name. It comes up anyway. The box is gone. You have the ring on your finger, and it is a very long way back on foot. You start walking." (shots/alone-after.png)
+
+As her: I cried a bit, honestly. "The boy's breath finishes going out of him" is the hardest line in the game, and it's the right one; she'd been holding off one breath for hundreds of years, and the only kind thing left was to let it go and send them both somewhere warm. And I gave away the only thing ever made to bring *me* back anywhere. Nobody tells you that's what it costs. You just notice the box is gone. The raven "complaining" is a perfect little bit of life after all that.
+
+Hard editor: "The silence afterward is larger than any you have ever heard" is a bit of a stock line. "It comes up anyway" is great. I'd keep almost all of it.
+
+Puzzle fairness: The coal was given to me 2 hours ago with "it'll bring you back... wherever you are" and "It takes one, and what one can carry". The ISKA-with-her came from Marta ("When I stop. Not before"). The coal being dull "because you are holding something still" told me the order. Everything I needed I already understood. Surprising yet inevitable: yes.
