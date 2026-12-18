@@ -686,3 +686,25 @@ shots/died-bear.png. "Try again from The Door" at least, that's close.
 Second death. Both times: something jumps me in the first second of arriving on a screen. I'm a
 bit over it.
 
+## clock 2:17 (~1:44 real)
+
+Went around the bear the long way: north through The Lookout -> The Quiet Ring ("somebody still
+comes: there is a sprig of pine laid on top, fresh") -> The Leaning Marker -> The Grey Ward. "Search
+bones": "You ease the pack free, with an apology. Inside: 15 silver..." (I like "with an apology".)
+Map said Giant's Table 1 south. Held the pad down and walked straight THROUGH it to the High Shelf,
+had to come back. The screens are so samey that I don't notice I've arrived unless I read the
+yellow name.
+
+The Giant's Table. A big stone table. `look under capstone` -> it described the capstone's weight
+(didn't really get "under"). `wait until night` WORKED: "You sit out of the wind, on rock worn
+smooth by everybody who has waited here before you. The sun goes down." and a red rune lights up
+under it. `touch rune`: "it is warm. It is the first warm stone you have touched since you came
+north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
+
+OK that last bit got me. "which you do not remember ever having had." I have no memory, no name, and
+the game keeps quietly reminding me. That's a good thread. shots/table-night.png
+SOL: "For a moment it is noon here, whatever the hour." Cool.
+
+Fair puzzle: Fenn told me where, and "only after dark", and the game let me just type "wait until
+night". 
+
