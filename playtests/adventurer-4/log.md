@@ -108,3 +108,12 @@ Runa: "born under one of these roofs and found it too loud. She'll know who sent
 Typed: ASK MARTA ABOUT THE WORD: "Words are the hermit's trade, not mine. Ask him." (a lie, and a good one). ASK ABOUT FENN: "Clever, rude, and older than he has any right to be." WHAT ARE YOU SAYING: she ignores it and sends me off. All in character. I'm enjoying being stonewalled because I know she's lying.
 TOLD: Halla will see I have a flint for the way.
 TOLD: Runa, south road, past the old watchtower; there and back in a day.
+
+## 18:45 The flint
+
+TOLD (Marta): Halla will see I have a flint. I went to the inn and typed ASK HALLA ABOUT FLINT: "It's a flint, and it makes a spark well enough. The spark was never the trouble." Good line, but she didn't give it me, and my bag had no flint. ASK HALLA FOR A FLINT: same line. TAKE FLINT: "You see nothing like that here." Then THINK said "Halla at the inn has a flint", and plain TALK TO HALLA finally got the scene: she takes the flint and steel from round her neck and holds them out behind her without turning, and a cow's horn with three coals from her fire. "They'll be dead before you're over the bridge; they always are... Out past the valley, though, they say a fire will still take."
+DOESN'T FIT (said vs happens): asking about the flint by name got a line that sounds like she's handing it over, and nothing was handed over. Cost: about two minutes and a flicker of "is this broken?". A typist gets punished here for being specific. The scene itself is lovely: holding them out behind her because she won't look away from the fire.
+Resolved: Toke's "fires won't take out there" vs help's MAKE A FIRE. It's the valley that's dead; further out works. Fine.
+
+Map: tiny, "The country so far": the village, a blue river, a gold flag far south for Runa. Plain but readable.
+Now: I'm going to the pinewood first, west. Because I want to (the dog), not because I have to. I have a hatchet and no armour, and I know I may regret this.
