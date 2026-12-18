@@ -191,3 +191,91 @@ Bit annoyed I can't say it again ("You will have to wait"), I wanted to spam it 
 Want: I actually want to get back to the hall now. First time I'm doing something because I want
 to and not because I was told.
 
+## 04:22 (0:22)
+
+Wolves: "Wolves found you on the way back. They came out of the trees in a loose grey line and
+followed you..." and sat at the lip of the valley. I never SAW any wolves, it's just words that
+popped up when I changed screen. Kinda wish they'd been drawn. Still, wolves that won't come into
+the valley = something wrong in the valley. ok.
+
+Back in the hall: "You stand inside the door and watch her lips move, and this time you hear what
+they say. You know that word. Your fingers remember it." + "You look at the girl, who has not
+moved, or breathed, since you first saw her." CALLED IT. Felt smart. It didn't spell it out
+either, which I liked.
+
+Typed `ask marta about iska`: "I don't know what you mean," says Marta, and her lips are still for
+exactly as long as it takes her to say it. <- best typed answer so far. Typing paid off.
+"The girl": "she is no worse than she was." lol technically true. Marta's a liar who never lies.
+
+`give bottle to tova`: "Nothing goes in, and nothing comes out." "She can't swallow," says Marta.
+`put bottle on table`: worked.
+
+Every time I tap Marta I get the same "Marta sees the bottle. She does not reach for it..." again,
+even after I've put the bottle down? (didn't check after). Repeats.
+
+Journal says the hall is cold, no fire on the hearth for nine days. So I need to light the hearth.
+Halla has the flint round her neck and won't let her fire out of her sight. Going to Halla. No
+money (0 silver) so can't buy the torch.
+
+## 04:26 (0:26)
+
+Odd the smith (Tova's dad), on the hall step: "People think you can hold a heat. You can't. You work
+it while it's in the metal, and then it's gone, and you've had what you're going to get. That's the
+trade." He looks at his hands. "That's the trade."
+And "His girl": "She's seven." ... "She was going to say something. She had her mouth open for it."
+Ok that one hurt. The "mouth open" matches what I saw when I tried the bottle. That's the sad
+dad, and he gets it and Marta doesn't. The "That's the trade" twice is a bit much though, like
+it's underlining it for me.
+
+Halla gave me her flint and steel and a horn with three coals, without me asking: "Halla has heard
+where the Elder sent you." ... "They'll be dead before you're over the bridge; they always are."
+"Out past the valley, though, they say a fire will still take."
+DOESN'T FIT (said vs happens, small): she talks like I'm just setting out on the errand ("before
+you're over the bridge"), but I've already been to Runa and come back. Cost: a few seconds
+confused, "wait, am I supposed to go back out?"
+
+Annoying on phone: every talk ends with the person's whole topic menu popping up and I have to
+find Farewell. With Halla that's a menu of TEN rows. Every time.
+
+Typed `light fire` in the hall: "A fire wants laying first: a log that is dry all through, and
+kindling split from it. There is a woodpile out in the square." Ugh, a fetch-wood task. Doing it
+because I have to. Still want to see what happens.
+
+## 04:31 (0:31)
+
+Hatchet bit: `take log` -> "Nobody is watching. You keep the hatchet. It is yours now, in the way
+things become yours." lol, I like the game being a bit cheeky about me being a thief.
+
+Hall: `light fire` -> "The log and the kindling want laying on it first." Then `lay fire` worked,
+then `light fire`: the flame "lies down flat... and goes out". "It won't take," says Marta, "while
+I—" and does not finish. Ok so she HAS to stop.
+
+Tried the horn of coals: `put coals on fire` -> "You turn it over twice and learn nothing."
+`light fire with coals` -> "You consider it, and the moment passes." Those two answers are just
+filler. The bag says the coals "are still red" even though Halla said they'd die before the bridge.
+DOESN'T FIT (said vs happens): Halla: "They'll be dead before you're over the bridge; they always
+are." Bag, after I'd walked across the square: "They are still red." And then there's nothing to
+do with them. Cost: ~1 min trying to use them, and I thought they were the answer.
+
+Then I just tapped Marta and the whole ending played: I hold out the flint, "If I stop, she breathes
+out. She has been breathing out since midwinter." ... "When I stop," she says. "Not before." She
+stops. "Tova's breath comes out of her in a long thin thread of white, and goes on coming, longer
+than any breath you have seen." Then I light it and "It does not lie down. It eats the kindling."
+"The girl's chest does not move. Marta's hand is on it. / Then it moves." and Tova "cries, thin and
+furious. It is the best noise you have heard in this valley."
+
+OK. That was really good. Like actually. The "Then it moves." on its own line after a [more] tap
+made me hold my breath for a sec. And then everybody crowded in the door. And Marta gives me her
+ring: "Thane of Hollowmere." Oh THAT's the title, I'm the Thane. Cool.
+
+Tova afterwards: "properly asleep, with her mouth shut and her fists up by her face. Every so often
+somebody comes and looks at her breathing, and goes away again." Mouth shut. Dad said she had her
+mouth open to say something. Nice.
+
+Small gripe: I never really DECIDED anything. I tapped Marta and she made the choice. I just had to
+show up with a flint. The cool part (her letting go) was her choice, not mine. It's her story, I'm
+the delivery guy. But the ISKA reveal was mine because I touched the stone.
+
+shots/tova.png. Picture shows the fire roaring and the hall full. 31 minutes, first story done.
+That's like a short story-game chapter. Worth it so far.
+
