@@ -283,3 +283,20 @@ OPEN DOOR: "It is a door for the dead, and for a village carrying one of them. I
 
 The West Ridge: a lean grey wolf "lifts its head from a kill, and lowers it again". No kill is drawn. I wondered whether it's Ash's wolf (it went "up the hill toward the ridge, by itself"). The game doesn't say. LOOK AT WOLF: "Lean and grey, with its ribs showing, and its eyes on you." It leaves me be. I like not knowing.
 READ STONE: "VETH. Open. Away. Make room." The barrow door, obviously. Off I go.
+
+## 19:47 The barrow door, and the next thing
+
+Clicking the trodden path at the barrow read the tracks: "Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step." Heels together: someone standing to attention for the dead. Good tracking writing. But it says she swept the STEP. Marta says she sweeps "one place in it", inside. One of them is wrong, or she never goes in and is lying, which would be interesting, but I suspect it's just two writers.
+SAY VETH from the edge of the screen: "The word goes out across the snow and is lost." Fair, I wasn't near. At the door: "The great stone rocks a finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." Good: the game answered exactly what I meant and told me no, with a reason that sounds like a reason. I'm fine with that.
+ASK MARTA HOW SHE GETS IN: instead of an answer, that question triggered the next story beat: "It's still the coldest winter anyone can remember. It's colder every day. I can count, Thane. One hearth doesn't mend that." Tova pretending to be asleep. "Next winter will be colder than this one. She'll be eight." "Ask Fenn why. He'll tell you it's my fault. He'll be half right." New task: Where the Wind Stops. "She'll be eight" is the reason to go on, in four words. Good.
+(My question about how she gets in was never answered. Fine.)
+
+Fenn, who I'd just given his amulet to an hour ago as Thane: "So you're the Thane... when it gets one at last, it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums."
+DOESN'T FIT (said vs happens): he greets me as a new Thane as if we hadn't just met, and he'd said nothing at all about it then. Cost: small; the order I did things in left his lines out of step.
+Then the sum: "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it... Do the sum." / "Something bigger than a child. Further off than a room. Held longer than anybody could who has to stop for breath." North, a gate "kept by the dead... and nobody has told them." Past it the wind stops, nearer every year. "The last Thane went up that road, the songs say. None of the songs has the Thane come home."
+That's the best kind of escalation: the same rule I learned (ISKA, held, costs heat) scaled up to the whole world. I understand the threat because I've done it myself. That's Sanderson's rule working.
+The sun's name, under the Giant's Table, only at night (Runa's "woke in the night because it was light": she'd already told me, without knowing). "I was going to go for it. That was the spring I was going to go." The spring his wife went through the ice. He doesn't say it. I got it.
+Two ways through the southern wall: a toll-house with reavers in it, or the drovers' notch "between two fires", where wolves are.
+TOLD: the sun's name shows only after dark, under the capstone of the Giant's Table, south beyond the first wall.
+TOLD: toll-house = reavers; drovers' notch = wolves.
+Gave the books back: "A book in a pack is only a weight. A book on a shelf is a book... You will not need to. That is rather the point." "That is rather the point" is the barrow door's phrase from five minutes ago. Same writer's hand showing.
