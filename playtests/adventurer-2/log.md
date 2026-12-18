@@ -730,3 +730,24 @@ I have Toke's bow and no arrows.)
 work again yet. So it's a six-screen walk back for a 4-silver bed, then six screens back. This is
 the first time the game has felt like a chore. I'm doing this because I have to.
 
+## 00:42 — back home to heal (clock 3:21)
+
+Six screens home. At the tower the rune on the stone glows at night now. Nice touch.
+Runa: "She swallowed it? ... And Marta stopped. I'd not have bet on that." She thinks. "No. For a child,
+I would." Good. "ask runa about bone hollow" → unknown word "bone" (a place name on my screen).
+Paid Halla 4 silver for the bed: "under a fur that has opinions of its own. In the morning you are
+whole again, and only slightly bitten." Ha.
+DOESN'T FIT (said vs happens): "rest" in the wild said "Find a bed: the inn has one." Then I found
+"sleep" in the Elder's hall works, free, in the bed made up for me. The game sent me to pay for a bed
+in my own village. Cost: 4 of my last 5 silver.
+Tova: "Not Door." ... "Wolf." / You point out that you are not a wolf. / "Big Wolf," says Tova,
+conceding the point. — this running gag is lovely.
+
+"look at bow": "Toke's yew bow. It comes with a quiver that never seems to run dry, which you have
+decided not to question." — Ha, and: oh. I've had a bow for two hours and thought I had no arrows.
+The game never offered it as a button (it offers "Ready the hatchet" on every screen). If I'd known,
+the archer fight would have gone differently. Cost: one death, one retreat, ~15 minutes. That's on
+me partly, but the buttons steered me wrong: they kept suggesting the hatchet, which I'd never use.
+
+Going back south with the bow.
+
