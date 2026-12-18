@@ -1723,7 +1723,8 @@ export const chars: Record<string, CharDef> = {
     name: 'The woman',
     // "Woman" is one of the baker's words; out here it can only mean this one.
     nouns: ['kneeler', 'sigga'],
-    spec: { skin: 'ice', hair: 'white', hairStyle: 'long', tunic: 'snow', legs: 'snow', boots: 'snow', dress: true, cloak: 'snow', eyes: 'ice', hunch: true, outline: 'ice', ragged: true },
+    // A Thane's dark cloak and an old blue dress, under a fur of frost; white hair, white eyes.
+    spec: { skin: 'cream', hair: 'grey', hairStyle: 'long', tunic: 'blue', legs: 'blue', boots: 'leather', dress: true, cloak: 'fur', collar: 'snow', eyes: 'white', hunch: true, ragged: true, bias: -0.1 },
     look: 'She might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody\'s back to feel them breathing, and her lips are moving. On one of her hands is a brass ring.',
     lookWhen: [{ if: [{ flag: 'hollow.joined' }], look: 'Her lips have stopped. She is looking at you, and at your hand, and at the ring on it.' }],
     talk: [

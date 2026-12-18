@@ -7,7 +7,7 @@ import { chart, depthOf, edgeOf, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
-import { hostile } from './combat';
+import { hostile, threat } from './combat';
 import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
@@ -83,6 +83,21 @@ export class Renderer {
   overlay: { x: number; y: number; w: number; h: number } | null = null;
   /** The first of nine rows at the foot of the picture borrowed for words, or -1: not dimmed by night either. */
   band = -1;
+  /**
+   * How many columns of the picture to show, at most. A phone held upright is narrow: there the
+   * picture is shown larger, a part of it at a time, and the part shown follows the hero (and
+   * whatever is coming for him). The map is always shown whole.
+   */
+  zoomW = SW;
+  /** The columns of the framebuffer being shown just now: the line across the top is drawn inside them. */
+  view = { x: 0, w: SW };
+  /** Where the view is, unrounded, and the room it was in: it glides, except into a new room. */
+  private cam = { x: 0, room: '' };
+  /** The game's words are shown beside the picture (a phone held upright): no box is drawn over it. */
+  panel = false;
+  /** The falling snow's own clock: it stands still while ISKA holds it. */
+  private snowT = 0;
+  private snowAt = 0;
   /** Where whatever follows at the hero's heel stands: it is only drawn, and the simulation knows nothing of it. */
   private trail: { room: string; tick: number; x: number; y: number; dir: Dir; act: Act; frame: number; t: number } | null = null;
 
@@ -278,46 +293,84 @@ export class Renderer {
       }
   }
 
-  private bar(x: number, label: string, v: number, max: number, colour: number): void {
+  private bar(x: number, label: string, v: number, max: number, colour: number, w = 24): void {
     drawText(this.fb, SW, x, 0, label, UI.black);
-    this.fill(x + 9, 1, 26, 6, UI.black);
-    this.fill(x + 10, 2, 24, 4, UI.grey);
-    this.fill(x + 10, 2, Math.round((24 * Math.max(0, Math.min(max, v))) / max), 4, colour);
+    this.fill(x + 9, 1, w + 2, 6, UI.black);
+    this.fill(x + 10, 2, w, 4, UI.grey);
+    this.fill(x + 10, 2, Math.round((w * Math.max(0, Math.min(max, v))) / max), 4, colour);
   }
 
   /**
    * The line across the top. From the left: a sun or a moon for the hour, the score, the silver
    * in the purse (a silver coin, the amount and the word), then health, mana and stamina. Each has
-   * a place of its own, wide enough for four figures, so nothing runs into anything else.
+   * a place of its own, wide enough for four figures, so nothing runs into anything else. Over a
+   * narrower view (a phone held upright) the bars are shorter and the silver goes without its word.
    */
   private statusLine(shell: Shell): void {
     const { fb } = this;
     const sim = shell.sim;
     const p = sim.p;
-    this.fill(0, 0, SW, 8, UI.white);
+    const { x: vx, w: vw } = this.view;
+    const narrow = vw < 300;
+    this.fill(vx, 0, vw, 8, UI.white);
     // A small sun or moon, so the hour can be told at a glance: night matters out in the wild.
     const moon = sim.daylight() < 0.5;
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10 || (moon && (dx + 2) * (dx + 2) + (dy + 1) * (dy + 1) < 8)) continue;
-        fb[(4 + dy) * SW + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
+        fb[(4 + dy) * SW + vx + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
       }
     // No ceiling is shown: the world is meant to keep growing, and the score with it.
-    drawText(fb, SW, 14, 0, `Score: ${sim.state.score}`, UI.black);
+    drawText(fb, SW, vx + 14, 0, `Score: ${sim.state.score}`, UI.black);
     // Silver in the purse: a silver coin with a dark rim, then how many.
-    const cx = 109;
+    const cx = vx + (narrow ? 108 : 109);
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10) continue;
         fb[(4 + dy) * SW + cx + dx] = d > 5 ? spriteColour(R.metal, 1) : (dx + dy < -1 ? spriteColour(R.metal, 3) : spriteColour(R.metal, 2));
       }
-    drawText(fb, SW, cx + 6, 0, `${p.gold} silver`, UI.black);
+    drawText(fb, SW, cx + 6, 0, narrow ? `${p.gold}` : `${p.gold} silver`, UI.black);
     // Badly hurt, the health bar flashes: it is easy to miss in the middle of a fight.
-    this.bar(206, 'H', p.hp, p.maxHp, p.hp < p.maxHp * 0.3 && !p.dead && (shell.uiTick >> 2) & 1 ? UI.white : UI.health);
-    this.bar(244, 'M', p.mp, p.maxMp, UI.mana);
-    this.bar(282, 'S', p.sp, p.maxSp, UI.stamina);
+    const bw = narrow ? 16 : 24;
+    const step = bw + 14;
+    const bx = vx + vw - 3 * step;
+    this.bar(bx, 'H', p.hp, p.maxHp, p.hp < p.maxHp * 0.3 && !p.dead && (shell.uiTick >> 2) & 1 ? UI.white : UI.health, bw);
+    this.bar(bx + step, 'M', p.mp, p.maxMp, UI.mana, bw);
+    this.bar(bx + 2 * step, 'S', p.sp, p.maxSp, UI.stamina, bw);
+  }
+
+  /**
+   * Choose the columns to show: all of them, or, over a narrower view, the part round the hero,
+   * drawn toward whatever is coming for him so that both are in sight. It glides after him, and
+   * only once he is a little way off the middle, so that a step or two does not swing the picture.
+   */
+  private aim(shell: Shell): void {
+    const w = shell.modal?.k === 'map' ? SW : Math.max(160, Math.min(SW, Math.round(this.zoomW)));
+    if (w >= SW) {
+      this.view = { x: 0, w: SW };
+      this.cam.room = '';
+      return;
+    }
+    const sim = shell.sim;
+    const p = sim.p;
+    let focus = p.x;
+    const foes = sim.rs.actors.filter((a) => threat(sim, a) && Math.abs(a.x - p.x) < w);
+    if (foes.length) {
+      const near = foes.reduce((a, b) => (Math.abs(b.x - p.x) < Math.abs(a.x - p.x) ? b : a));
+      focus = (p.x + near.x) / 2;
+    }
+    const lo = 0;
+    const hi = SW - w;
+    const fresh = this.cam.room !== sim.state.room;
+    const centre = this.cam.x + w / 2;
+    const slack = foes.length ? 0 : w * 0.14;
+    const want = focus > centre + slack ? focus - slack : focus < centre - slack ? focus + slack : centre;
+    const target = Math.max(lo, Math.min(hi, want - w / 2));
+    if (fresh) this.cam = { x: Math.max(lo, Math.min(hi, focus - w / 2)), room: sim.state.room };
+    else this.cam.x += (target - this.cam.x) * 0.12;
+    this.view = { x: Math.max(lo, Math.min(hi, Math.round(this.cam.x))), w };
   }
 
   private box(cols: number, rows: number): { x: number; y: number } {
@@ -347,6 +400,15 @@ export class Renderer {
     // The feedback box is the browser's own, over the picture.
     if (!m || m.k === 'feedback') return;
     const { fb } = this;
+    // With the words beside the picture, nothing is drawn over it but the game's name on the title page.
+    if (this.panel && m.k !== 'map') {
+      if (m.k === 'list' && m.banner) {
+        const bx = this.view.x + ((this.view.w - m.banner.length * 16) >> 1);
+        drawText(fb, SW, bx + 2, 26, m.banner, UI.black, -1, 2);
+        drawText(fb, SW, bx, 24, m.banner, UI.gold, -1, 2);
+      }
+      return;
+    }
     if (m.k === 'msg') {
       // Speech carries the speaker's name above it.
       const head = m.who ? [m.who, ''] : [];
@@ -674,6 +736,11 @@ export class Renderer {
     const p = st.player;
     const sc = sim.scene();
     const dark = sim.isDark();
+    this.aim(shell);
+    // Said ISKA: for as long as the word holds, the snow stops in the air and the fires lie down.
+    const stilled = Number(st.flags.stilled ?? 0) > st.tick;
+    if (!stilled) this.snowT += shell.uiTick - this.snowAt;
+    this.snowAt = shell.uiTick;
 
     // The picture jolts for a moment when a blow lands: hardest when it is the hero who is struck.
     const jolt = shell.uiTick < shell.jolt.until ? shell.jolt.power : 0;
@@ -775,15 +842,17 @@ export class Renderer {
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
       else this.trail = null;
-      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, f, shell.uiTick, k) }));
+      // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
+      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
     // Come to a place with a name of its own: the name, large, across the top of the picture.
     const ban = shell.banner;
     if (ban && shell.uiTick < ban.until && !shell.modal) {
-      const scale = ban.text.length * 16 <= PW - 16 ? 2 : 1;
-      const bx = (PW - ban.text.length * 8 * scale) >> 1;
+      const { x: vx, w: vw } = this.view;
+      const scale = ban.text.length * 16 <= vw - 16 ? 2 : 1;
+      const bx = vx + ((vw - ban.text.length * 8 * scale) >> 1);
       const by = PIC_Y + 8;
       for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
       drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
@@ -791,16 +860,17 @@ export class Renderer {
     // Struck, the edges of the picture go red for a moment: on a small screen, a blow taken must not be missed.
     if (jolt && shell.jolt.hurt) {
       const w = jolt > 2 ? 3 : 2;
-      this.fill(0, PIC_Y, PW, w, UI.health);
-      this.fill(0, PIC_Y + PH - w, PW, w, UI.health);
-      this.fill(0, PIC_Y, w, PH, UI.health);
-      this.fill(PW - w, PIC_Y, w, PH, UI.health);
+      const { x: vx, w: vw } = this.view;
+      this.fill(vx, PIC_Y, vw, w, UI.health);
+      this.fill(vx, PIC_Y + PH - w, vw, w, UI.health);
+      this.fill(vx, PIC_Y, w, PH, UI.health);
+      this.fill(vx + vw - w, PIC_Y, w, PH, UI.health);
     }
 
     // Snow on the air, out of doors: near flakes fall faster and brighter than far ones. Far from
     // the valley it comes thicker, and sideways.
     if (outdoors) {
-      const t = shell.uiTick;
+      const t = this.snowT;
       const at = parseWild(st.room);
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;
       // Once the weather has broken, the wind is gone, and at home there is hardly a flake.
@@ -827,8 +897,17 @@ export class Renderer {
         const speed = hung ? 0 : (near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5;
         const x = hung ? Math.floor(hash2(i, 1, 7) * PW) : Math.floor(hash2(i, 1, 7) * PW + Math.sin((t + i * 37) * 0.04) * 5 + t * ((hash2(i, 4, 7) - 0.5) * 0.4 - wind * (near ? 1 : 0.6)));
         const y = Math.floor(hash2(i, 2, 7) * PH + t * speed);
-        // Hanging flakes are a little blue, so that they show against the snow behind them.
-        fb[(PIC_Y + (((y % PH) + PH) % PH)) * SW + (((x % PW) + PW) % PW)] = spriteColour(hung && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        // Hanging flakes are a little blue, so that they show against the snow behind them; the
+        // nearest are small crystals, standing in the air at the height of your face. Snow held
+        // by ISKA looks the same.
+        const held = hung || stilled;
+        const [fx, fy] = [((x % PW) + PW) % PW, ((y % PH) + PH) % PH];
+        fb[(PIC_Y + fy) * SW + fx] = spriteColour(held && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        if (held && near && i % 2 === 0)
+          for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+            const [cx, cy] = [fx + dx, fy + dy];
+            if (cx >= 0 && cx < PW && cy >= 0 && cy < PH) fb[(PIC_Y + cy) * SW + cx] = spriteColour(R.ice, 1);
+          }
       }
     }
 
@@ -840,7 +919,8 @@ export class Renderer {
     drawText(fb, SW, 0, PIC_Y + PH + 8, '>' + shell.input + cursor, UI.grey);
     this.band = -1;
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
-    if (shell.uiTick < shell.noteUntil) {
+    // (Held upright, the page shows the note beside the picture instead, whole.)
+    if (shell.uiTick < shell.noteUntil && !this.panel) {
       // A long hint takes a second line, borrowed from the foot of the picture; a longer one
       // still is shown two lines at a time, each for its share of the time the whole is shown.
       const lines = wrap(shell.noteText, 40);
@@ -877,14 +957,14 @@ export class Renderer {
     const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai === 'boss');
     if (boss) {
       const name = sim.content.enemies[boss.ref].name;
-      const w = 160;
-      const x0 = (SW - w) >> 1;
+      const w = Math.min(160, this.view.w - 16);
+      const x0 = this.view.x + ((this.view.w - w) >> 1);
       const full = boss.ai.max ?? sim.content.enemies[boss.ref].hp;
       this.fill(x0 - 1, PIC_Y + 3, w + 2, 7, UI.black);
       this.fill(x0, PIC_Y + 4, w, 5, UI.dim);
       this.fill(x0, PIC_Y + 4, Math.max(1, Math.round((w * Math.max(0, boss.hp)) / full)), 5, UI.health);
       const label = name[0].toUpperCase() + name.slice(1);
-      const lx = (SW - label.length * 8) >> 1;
+      const lx = this.view.x + ((this.view.w - label.length * 8) >> 1);
       this.fill(lx - 2, PIC_Y + 11, label.length * 8 + 4, 9, UI.black);
       drawText(fb, SW, lx, PIC_Y + 12, label, UI.white);
     }

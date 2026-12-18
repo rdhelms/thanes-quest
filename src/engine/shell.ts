@@ -945,6 +945,18 @@ export class Shell {
     return !!this.modal && this.holding(this.modal);
   }
 
+  /** Who the hero is talking with, if anybody: their menu comes back after each reply. */
+  get talking(): string | null {
+    return this.talkingTo;
+  }
+
+  /** Done talking: the reply in front is put away, and the menu does not come back after it. */
+  endTalk(): void {
+    this.talkingTo = null;
+    if (this.modal?.k === 'msg') this.press();
+    else if (this.modal?.k === 'list' && this.modal.cancel) this.keyDown('Escape');
+  }
+
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {
     const m = this.modal;

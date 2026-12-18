@@ -147,6 +147,7 @@ export const oldroad: RoomDef = {
     when: [
       { if: [{ not: { knows: 'word:orun' } }], props: [{ t: 'stone', x: 214, y: 134, h: 42, v: 'a', seed: 9 }] },
       { if: [{ knows: 'word:orun' }], props: [{ t: 'stone', x: 214, y: 134, h: 42, v: 'a', seed: 9, lit: 1 }] },
+      { if: [{ flag: 'road.prints' }, HELD], props: [{ t: 'prints', x: 138, y: 173, x1: 150, y1: 94, v: 'boots', seed: 7, lit: 3 }, { t: 'prints', x: 182, y: 173, x1: 170, y1: 94, v: 'small', seed: 8, lit: 2 }] },
     ],
   },
   exits: { s: 'northgate', n: 'windend' },
@@ -154,7 +155,7 @@ export const oldroad: RoomDef = {
   things: [
     { id: 'stone', nouns: ['menhir', 'rune'], x: 214, y: 136, reach: 34, try: ['read rune'], look: 'A standing stone at the side of the old road, with a rune on it worn nearly smooth by weather. There is no mark in the snow at its foot.' },
     {
-      id: 'prints', nouns: ['tracks'], x: 160, y: 130, reach: 60, hidden: true,
+      id: 'prints', nouns: ['tracks'], x: 160, y: 166, reach: 60, hidden: true,
       look: 'Footprints, under the snow of the road, many winters down. A woman\'s, long in the stride. And beside them, wandering from one side of the road to the other, as a child goes who has been walking a long time: a child\'s. They come up the road from the gate behind you, and go on north.',
       lookWhen: [{ if: [BROKEN], look: 'The thaw has let the old snow down, layer after layer, and the footprints are going with it. In a day they will be water.' }],
     },
@@ -206,9 +207,13 @@ export const windend: RoomDef = {
       { t: 'boulder', x: 70, y: 140, r: 8, seed: 625 },
       { t: 'deadtree', x: 262, y: 128, h: 46, seed: 626 },
     ],
+    // Her footprints and the small ones beside them, going north; the town at the very edge of
+    // seeing; and the snow, stopped, thickening north into a wall.
     when: [
-      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 78, seed: 3 }] },
-      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 78, w: 22, seed: 3 }] },
+      { if: [HELD], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4 }, { t: 'prints', x: 150, y: 172, x1: 158, y1: 99, v: 'boots', seed: 3, lit: 2 }, { t: 'prints', x: 168, y: 172, x1: 163, y1: 99, v: 'small', seed: 4, lit: 2 }] },
+      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 3 }] },
+      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 60, seed: 3 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4, v: 'thaw' }] },
     ],
   },
   exits: { s: 'oldroad', n: 'hanging' },
@@ -269,9 +274,13 @@ export const hanging: RoomDef = {
     kind: 'outdoor', horizon: 54, walkTop: 86,
     layers: [...waste(54, 631)],
     props: [{ t: 'boulder', x: 250, y: 150, r: 7, seed: 635 }],
+    // The raven at the top of its wingbeat; the town, nearer, through the snow; her prints going
+    // on, deeper, and the small ones stopping.
     when: [
-      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, seed: 6 }] },
-      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, w: 22, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, seed: 6 }] },
+      { if: [HELD], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4 }, { t: 'raven', x: 204, y: 40 }, { t: 'prints', x: 151, y: 173, x1: 158, y1: 99, v: 'boots', seed: 5, lit: 3 }, { t: 'prints', x: 168, y: 173, x1: 165, y1: 141, v: 'small', seed: 6, lit: 2 }] },
+      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 56, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4, v: 'thaw' }] },
     ],
   },
   exits: { s: 'windend', n: 'hollow' },
@@ -346,31 +355,39 @@ export const hollow: RoomDef = {
   ],
   scene: {
     kind: 'outdoor', horizon: 54, walkTop: 96,
-    layers: [...waste(54, 641), { t: 'ice', x: 160, y: 132, rx: 46, ry: 10 }],
+    layers: [...waste(54, 641)],
     props: [{ t: 'boulder', x: 60, y: 150, r: 6, seed: 645 }],
+    // The town she was taking him to, still a long way off. The hollow: the drift under her hands,
+    // then (once the word has wiped it) the boy under it; after, what is left.
     when: [
-      { if: [{ any: [{ flag: 'hollow.seen' }, { flag: 'sol.said' }] }, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], props: [{ t: 'hump', x: 160, y: 130, w: 22, h: 6 }] },
-      { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, seed: 7 }] },
+      { if: [HELD], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4 }, { t: 'hands', x: 136, y: 129 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4, v: 'thaw' }] },
+      { if: [HELD, { not: { flag: 'hollow.seen' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'drift' }] },
+      { if: [HELD, { flag: 'hollow.seen' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'window' }] },
+      { if: [BROKEN, { flag: 'coal.given' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'empty' }] },
+      { if: [BROKEN, { flag: 'boy.home' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'both' }] },
+      { if: [BROKEN, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }] },
+      { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
     ],
   },
   exits: { s: 'hanging' },
   haven: true,
   zones: [{ id: 'away', x0: 0, y0: 160, x1: 320, y1: 172 }],
-  npcs: [{ char: 'kneeler', x: 160, y: 126, dir: 'down', pose: 'kneel', if: [HELD] }],
+  npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [HELD] }],
   things: [
     {
-      id: 'drift', nouns: ['snow', 'ground'], x: 160, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
+      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
       lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
-    { id: 'fall', nouns: ['snow', 'ground'], x: 160, y: 136, reach: 400, hidden: true, look: 'Snow, falling into a hollow, and filling it.' },
+    { id: 'fall', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, hidden: true, look: 'Snow, falling into a hollow, and filling it.' },
     {
-      id: 'boy', nouns: ['boy', 'breath'], x: 160, y: 132, reach: 40, hidden: true, try: ['take the boy'],
+      id: 'boy', nouns: ['boy', 'breath'], x: 136, y: 132, reach: 40, hidden: true, try: ['take the boy'],
       look: 'A small boy, curled on his side under her hands, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished.',
       lookWhen: [{ if: [BROKEN], look: 'A small boy, curled on his side in a hollow the snow is filling. He has finished his breath. He weighs nothing; you can see that from here.' }],
     },
     {
-      id: 'ring', nouns: ['ring'], x: 160, y: 128, reach: 400, look: 'On one of her hands is a brass ring, old, and worn smooth.\n\nYou look at your own hand.',
+      id: 'ring', nouns: ['ring'], x: 136, y: 128, reach: 400, look: 'On one of her hands is a brass ring, old, and worn smooth.\n\nYou look at your own hand.',
       lookWhen: [{ if: [BROKEN], look: 'You turn the ring on your finger. It is old, and worn smooth by a good many hands.' }],
     },
     { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 56, reach: 400, look: 'The town is still a long way off: towers, and roofs under snow, and no smoke. Wherever she was taking him, it was there. She got this far.' },
@@ -416,14 +433,14 @@ export const hollow: RoomDef = {
     {
       on: 'iska', if: [HELD, { not: { flag: 'hollow.joined' } }, { flag: 'hollow.seen' }],
       do: [
-        { set: 'hollow.joined' }, { score: 10, id: 'hollow.joined' }, { goto: 'hollow', x: 184, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' },
+        { set: 'hollow.joined' }, { score: 10, id: 'hollow.joined' }, { goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' },
         { say: 'You kneel down beside her in the snow.\n\nThen you say her word with her. You put your own ISKA into the cold beside hers, over the boy, and feel it go out of you, and the warmth go after it: out of your hands, out of your feet, out of the middle of you, as if somebody were drawing it off on a thread. For the space of one word there are two people holding him.\n\nHer lips stop.\n\nThe silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word. Slowly, with a sound like ice cracking on a pond in spring, she turns her head and looks at you, and at your hand, and at the ring on it.\n\nYou take out the horn box and open it, and the coal in it is as grey and dull as before, because you are holding something still. Your word is going. You feel it thin in your mouth like the last heat going out of a stone, and you know you cannot say it again, not for a long while, not in time.' },
       ],
     },
     {
       on: 'iska', if: [HELD, { not: { flag: 'hollow.joined' } }],
       do: [
-        { set: 'hollow.joined' }, { score: 10, id: 'hollow.joined' }, { goto: 'hollow', x: 184, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' },
+        { set: 'hollow.joined' }, { score: 10, id: 'hollow.joined' }, { goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' },
         { say: 'You kneel down beside her in the snow.\n\nThen you say her word with her. You put your own ISKA into the cold beside hers, over whatever it is she has under her hands, and feel it go out of you, and the warmth go after it: out of your hands, out of your feet, out of the middle of you, as if somebody were drawing it off on a thread. For the space of one word there are two people holding it.\n\nHer lips stop.\n\nThe silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word. Slowly, with a sound like ice cracking on a pond in spring, she turns her head and looks at you, and at your hand, and at the ring on it.\n\nYou take out the horn box and open it, and the coal in it is as grey and dull as before, because you are holding something still. Your word is going. You feel it thin in your mouth like the last heat going out of a stone, and you know you cannot say it again, not for a long while, not in time.' },
       ],
     },
@@ -471,7 +488,7 @@ export const hollow: RoomDef = {
     // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
     { enter: true, if: [BROKEN], do: [{ set: 'hollow.left' }, { hide: 'drift' }, { show: 'fall' }] },
     // Nobody walks away from a sky they are holding up.
-    { zone: 'away', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 184, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
+    { zone: 'away', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
     ...noFire(['hollow'])!.slice(0, 2),
   ],
 };

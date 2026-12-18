@@ -5,7 +5,7 @@
 
 import { buildScene } from './build';
 import { mix, stream } from './noise';
-import type { Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef } from './types';
+import type { Cond, Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef } from './types';
 import { blockedEdges, canReach, reachable } from './walk';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
@@ -641,6 +641,16 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // Obstacles stay clear of a cross through the middle, so every edge can reach every other.
   const props: PropDef[] = [];
+  // Places seen from afar, on the horizon to the north, unless a wall stands in the way.
+  const sighted: { prop: PropDef; if?: Cond[]; look?: string }[] = [];
+  if (!walls.includes('n'))
+    for (const a of f.afar ?? []) {
+      const at = f.grid[a.at];
+      const d = at ? Y - at[1] : 0;
+      if (!at || d < 1 || d > a.reach || Math.abs(at[0] - X) > d) continue;
+      const x = Math.round(160 + ((at[0] - X) / d) * 120);
+      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look });
+    }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   const crowded = (x: number, y: number, r: number): boolean => props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10);
   const place = (t: string, y0: number, y1: number, r: number, more: Partial<PropDef> = {}): PropDef | null => {
@@ -1099,8 +1109,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
   const trail = deadRoad && f.text.deadRoad?.length ? ' ' + f.text.deadRoad[mix(X, Y, f.seed, 307) % f.text.deadRoad.length] : '';
   const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';
+  // What can be seen a long way off, to the north.
+  const afar = sighted.filter((a) => a.look && !a.if).map((a) => ' ' + a.look).join('');
   const describe = (way: string, beaten = false, still = standing): string =>
-    `${opening}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${deadRoad ? '' : far}${atWall ? '' : trail}${road ? ' ' + road.says : ''}${scarp}${way}${still}`;
+    `${opening}${afar}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${deadRoad ? '' : far}${atWall ? '' : trail}${road ? ' ' + road.says : ''}${scarp}${way}${still}`;
   const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
   // Whatever else is drawn large enough to be looked at answers when it is. Added last, so that
   // nothing placed earlier moves for it.
@@ -1143,6 +1155,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     for (const e of plain) lookWhen.push({ if: e.if, look: `${e.look} ${seen}` });
   }
+  // Last, so that nothing placed earlier moves for them.
+  for (const a of sighted) a.if ? when.push({ if: a.if, props: [a.prop] }) : props.push(a.prop);
   return {
     id,
     name: sight ? sight.name : nameAt(c, X, Y),

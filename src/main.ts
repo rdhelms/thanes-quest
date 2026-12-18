@@ -15,8 +15,8 @@ const canvas = document.getElementById('screen') as HTMLCanvasElement;
 canvas.width = SW;
 canvas.height = SH;
 const ctx = canvas.getContext('2d')!;
-const image = ctx.createImageData(SW, SH);
-const rgba = new Uint32Array(image.data.buffer);
+let image = ctx.createImageData(SW, SH);
+let rgba = new Uint32Array(image.data.buffer);
 const pal32 = new Uint32Array(256);
 PALETTE.forEach((c, i) => (pal32[i] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]));
 // The same palette at eight depths of night: darker and bluer, except for things that glow.
@@ -73,7 +73,11 @@ const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
  * Largest whole-pixel scale that fits the window, leaving room for the touch controls if shown,
  * or else for the buttons that offer what can be done.
  */
-const steady = { w: 0, h: 0 };
+const steady = { w: 0, h: 0, view: 0 };
+/** The fewest columns of the picture ever shown at once: three quarters of it. */
+const MIN_VIEW = 240;
+const box = { w: SW, h: SH };
+const frameEl = document.getElementById('view')!;
 function fit(): void {
   const dpr = window.devicePixelRatio || 1;
   const vw = window.innerWidth;
@@ -84,27 +88,53 @@ function fit(): void {
   const vh = vv?.height ?? window.innerHeight;
   let w = vw;
   let h = vh;
+  let upright = false;
   if (touch) {
     document.body.style.height = `${vh}px`;
     document.body.style.top = `${vv?.offsetTop ?? 0}px`;
     // Which way up the phone is, and whether it is a short one, are judged from the screen without
     // the keyboard: a short phone with its keyboard up is still upright.
     const root = document.documentElement;
-    if (!root.classList.contains('typing') || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
+    const typing = root.classList.contains('typing');
+    if (!typing || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
     const landscape = steady.w > steady.h;
     root.classList.toggle('upright', !landscape);
     root.classList.toggle('sideways', landscape);
     root.classList.toggle('low', steady.h <= 700);
-    // Sideways, the pad and buttons sit either side of the picture; upright, they sit below it.
-    if (landscape) w -= 2 * 156;
-    h -= (document.getElementById('ui')?.offsetHeight ?? 0) + 24;
-    // Upright, the pad is pinned to the foot of the screen and takes no room in the column above it.
-    const pads = document.getElementById('pads');
-    if (!landscape && pads && getComputedStyle(pads).position === 'fixed') h -= pads.offsetHeight + 30;
-    // And it leaves the panel that shows the words between picture and controls room to be read:
-    // with the keyboard up too, so that what was said back to a typed line can be read over it.
-    if (!landscape) h -= root.classList.contains('typing') ? 100 : 120;
+    if (landscape) {
+      // Sideways, the pad and buttons sit either side of the picture, and the offers under it.
+      w -= 2 * 156;
+      h -= (document.getElementById('ui')?.offsetHeight ?? 0) + 24;
+    } else {
+      // Upright, the picture sits at the top, the pad and buttons at the foot of the screen, and
+      // between them the game's words and the offers. The picture is given all the height that
+      // leaves, but for room for a few lines of words and two rows of offers (more rows push the
+      // words up, never the picture down, so that it does not jump about as they come and go).
+      upright = true;
+      const pads = document.getElementById('pads');
+      const say = document.getElementById('say');
+      const low = steady.h <= 700;
+      const words = typing ? 100 : low ? 150 : 190;
+      const controls = typing ? 0 : (pads?.offsetHeight ?? 136) + (low ? 14 : 18) + 30 + 2 * 36 + 6;
+      const room = h - 6 - controls - (say?.offsetHeight || 40) - 24 - words;
+      const rows = PIC_BOTTOM;
+      // Narrow as a phone is, the whole picture across it would be a strip. Where there is the
+      // height, it is shown larger and a part at a time (never less than three quarters of it),
+      // following the hero; the map is always shown whole.
+      const across = vw / SW;
+      if (!typing) steady.view = room > across * rows ? Math.max(MIN_VIEW, Math.min(SW, vw / (room / rows))) : SW;
+      const vwCols = steady.view || SW;
+      const scale = Math.max(0.5, Math.min(vw / vwCols, room / rows));
+      renderer.zoomW = vwCols;
+      renderer.panel = true;
+      box.w = vwCols * scale;
+      box.h = rows * scale;
+      sizeCanvas();
+      return;
+    }
   }
+  renderer.zoomW = SW;
+  renderer.panel = false;
   // With a keyboard, snap to whole device pixels for even lettering. On a phone, size matters more:
   // fill the width.
   const snap = (exact: number): number => Math.max(1, Math.floor(exact * dpr)) / dpr;
@@ -123,8 +153,21 @@ function fit(): void {
     bar.style.width = `${side ? BAR.side : SW * scale}px`;
     bar.style.height = `${side ? SH * scale : h - SH * scale - BAR.clear >= two ? two : BAR.row}px`;
   }
-  canvas.style.width = `${SW * scale}px`;
-  canvas.style.height = `${SH * scale}px`;
+  box.w = SW * scale;
+  box.h = SH * scale;
+  sizeCanvas();
+}
+
+/**
+ * The picture's frame, as fit() sized it, and the picture in it: the canvas holds just what is
+ * shown (the map, held upright, is shown whole within the same frame, smaller).
+ */
+function sizeCanvas(): void {
+  const s = Math.min(box.w / canvas.width, box.h / canvas.height);
+  frameEl.style.width = `${box.w}px`;
+  frameEl.style.height = `${box.h}px`;
+  canvas.style.width = `${canvas.width * s}px`;
+  canvas.style.height = `${canvas.height * s}px`;
 }
 if (touch) {
   // There is no Shift key on a phone: the button says Guard.
@@ -166,14 +209,25 @@ function frame(now: number): void {
   music.setEnabled(shell.settings.music);
   music.cue(shell.musicCue());
   const fb = renderer.draw(shell);
+  // Only the columns in view are put on the canvas; held upright, without the lines under the
+  // picture either (the page shows what they would say).
+  const { x: vx, w: vw } = renderer.view;
+  const rows = renderer.panel && shell.modal?.k !== 'map' ? PIC_BOTTOM : SH;
+  if (canvas.width !== vw || canvas.height !== rows) {
+    canvas.width = vw;
+    canvas.height = rows;
+    image = ctx.createImageData(vw, rows);
+    rgba = new Uint32Array(image.data.buffer);
+    sizeCanvas();
+  }
   // The picture takes on the hour; the status line, typing line and any message box do not.
   const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
-  const box = renderer.overlay;
-  for (let y = 0, i = 0; y < SH; y++) {
+  const over = renderer.overlay;
+  for (let y = 0, i = 0; y < rows; y++) {
     const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
-    for (let x = 0; x < SW; x++, i++) {
-      const plain = !inPic || (box && x >= box.x && x < box.x + box.w && y >= box.y && y < box.y + box.h);
-      rgba[i] = (plain ? pal32 : dusk)[fb[i]];
+    for (let x = vx, j = y * SW + vx; x < vx + vw; x++, i++, j++) {
+      const plain = !inPic || (over && x >= over.x && x < over.x + over.w && y >= over.y && y < over.y + over.h);
+      rgba[i] = (plain ? pal32 : dusk)[fb[j]];
     }
   }
   ctx.putImageData(image, 0, 0);

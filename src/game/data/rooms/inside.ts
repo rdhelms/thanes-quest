@@ -98,6 +98,16 @@ export const hall: RoomDef = {
       // The night the fire took, the rest of Hollowmere stands about in its blankets to look at it.
       { if: [{ flag: 'hall.feast' }], props: [{ t: 'folk', x: 182, y: 140, v: 'idle-up', seed: 0 }, { t: 'folk', x: 214, y: 162, v: 'idle-up', seed: 3 }, { t: 'folk', x: 124, y: 170, v: 'idle-up', seed: 4 }, { t: 'folk', x: 156, y: 176, v: 'idle-up', seed: 6 }, { t: 'folk', x: 94, y: 172, v: 'idle-up', seed: 2 }, { t: 'folk', x: 190, y: 178, v: 'idle-up', seed: 7 }, { t: 'folk', x: 300, y: 170, v: 'idle-left', seed: 5 }] },
       { if: [{ flag: 'hall.thaw' }], props: [{ t: 'stool', x: 158, y: 145 }] },
+      // The feast for the thaw: everybody else in Hollowmere along the far side of the table, and
+      // a couple more on their feet by the fire with a horn each, talking.
+      {
+        if: [{ flag: 'hall.thaw' }],
+        props: [
+          { t: 'folk', x: 127, y: 133, v: 'sit-down', seed: 1, lit: 0.97 }, { t: 'folk', x: 141, y: 133, v: 'sit-down', seed: 3, lit: 0.97 },
+          { t: 'folk', x: 184, y: 134, v: 'idle-left', seed: 6, lit: 0.97 },
+          { t: 'folk', x: 244, y: 128, v: 'idle-left', seed: 4, lit: 0.97 }, { t: 'folk', x: 230, y: 131, v: 'idle-right', seed: 7, lit: 0.97 },
+        ],
+      },
       { if: [{ flag: 'hall.rug' }], props: [{ t: 'bearskin', x: 254, y: 124 }] },
     ],
   },
