@@ -5,6 +5,7 @@ import type { Cond, Effect, Rule, Topic } from './types';
 import { hasPerk, hostile, threat } from './combat';
 import { command } from './commands';
 import { matches } from './parser';
+import { nearestGround } from './walk';
 
 export const questKey = (id: string): string => `quest:${id}`;
 
@@ -34,6 +35,8 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('at' in c) return c.at.includes(s.room);
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
+  if ('lit' in c) return !sim.isDark() === c.lit;
+  if ('armed' in c) return Object.entries(sim.p.inv).some(([id, n]) => n > 0 && sim.content.items[id]?.kind === 'weapon') === c.armed;
   if ('kept' in c) return sim.kept(c.kept);
   if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
   if ('not' in c) return !test(sim, c.not);
@@ -70,7 +73,13 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('gold' in e) p.gold = Math.max(0, p.gold + e.gold);
     else if ('score' in e) sim.award(e.id, e.score);
     else if ('quest' in e) sim.setQuest(e.quest, e.stage);
-    else if ('goto' in e) sim.enterRoom(e.goto, e.x, e.y, e.dir);
+    else if ('goto' in e) {
+      if (e.stay && e.goto === sim.state.room) {
+        [p.x, p.y] = nearestGround(sim.scene(), e.x, e.y, 12);
+        if (e.dir) p.dir = e.dir;
+        p.mdx = p.mdy = 0;
+      } else sim.enterRoom(e.goto, e.x, e.y, e.dir);
+    }
     else if ('die' in e) sim.die(e.die);
     else if ('teach' in e) sim.teach(e.teach);
     else if ('heal' in e) p.hp = Math.min(p.maxHp, p.hp + e.heal * (hasPerk(sim, 'hale') ? 1.5 : 1));

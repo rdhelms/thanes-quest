@@ -34,6 +34,8 @@ export class Scene {
   /** Light level per pixel, when the scene is lit. Used to darken sprites. */
   light: Float32Array | null = null;
   walkTop = 0;
+  /** Points on ground that counts as the room's own, as well as the middle (see SceneDef). */
+  grounds: [number, number][] = [];
   /** Animated fires: foot point and size. Drawn every frame by the renderer. `flat` (0..1) presses one down, as if a wind were on it. */
   flames: Flame[] = [];
 

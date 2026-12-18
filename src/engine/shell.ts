@@ -1180,7 +1180,8 @@ export class Shell {
       const r = sim.parser.parse(line);
       return r.ok && r.nouns.some((n) => !sim.things().some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
-    for (const t of close) {
+    // In the dark there is nothing to be seen to try, only the light to make.
+    for (const t of sim.isDark() ? [] : close) {
       if (t.take) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
       for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }
