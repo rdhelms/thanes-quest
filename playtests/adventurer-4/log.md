@@ -382,3 +382,9 @@ So these "reavers" are what's left of Eldmark (Sigga: "Forty roofs, they had. It
 I tried TELL ASGERD ABOUT HOLLOWMERE / ASK ABOUT HOLLOWMERE, because Hollowmere has ten empty roofs and the game taught me, with Gorm, that carrying words can house people. "Ask the door. It knows more names than I do." The game doesn't take it.
 Sensible thing the game should have taken: offering Eldmark's last people the empty roofs of Hollowmere. After the grain story, it's the obvious, humane move, and its absence made the world feel smaller for a moment.
 Also wondering: are these Marta's "reavers... every week they come a little nearer"? If so, Marta's job is to drive off refugees, which would be a strong, dark beat. The game hasn't said.
+
+## 20:33 The Black Brake, the dragged trail, the Eagle Shelf
+
+North of the Nick, The Black Brake. Dead walkers nearby. I said SOL, meaning it for them, and it went to a frozen hummock box instead: "the hummock goes clear... runs off the box". DOESN'T FIT (second time, same bug as the ISKA fight): the runeword picks the nearest *thing* rather than what I'm facing or what's dangerous. Cost: a spent word, a held breath. One walker "has not seen you. You stand still... and let it go by." So I stood still. That part I liked: the ISKA lesson (hold still) became how you pass the dead.
+Next screen: "The snow is scuffed into a trail by feet that dragged. It runs north. Nothing on it is going the other way." Lovely, and it's the Hanging Tree chief's "walk off north" made physical. Two plus two.
+The Eagle Shelf, at night. Two dead on either side of the path, and on the left horizon two square towers: the last wall. First time I can SEE where I'm going. Big feeling.
