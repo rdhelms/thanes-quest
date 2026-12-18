@@ -108,3 +108,78 @@ left open, and the frost feathers on the walls grow by a hair."
 THEORY (06:34): Marta is the one making the cold. Maybe she's holding the girl still, keeping her
 from dying, and that's what is pulling the heat out of every fire. The cup by the door is for
 someone she already lost.
+
+## 06:39 (clock 0:11): south to the watchtower, a word
+
+Asked Marta about "The cup on the table": "It was the last Elder's to see filled, and the one's
+before her. I asked her once who for. She didn't know. She saw it filled all the same." I liked that
+nobody knows. It feels old.
+
+The map: a little picture with Hollowmere at the top and a yellow flag further down. "Tap a place on
+the map to see its name; tap a place you have been to a second time to walk there." Clear enough.
+Tapping the flag said "The High Garth (5 south)", and there's a button "Show: The High Garth".
+Then in the text: "Runa's steading is marked on your map."
+DOESN'T FIT (small): Marta told me "Runa... down the south road past the old watchtower". The map
+calls the flag "The High Garth". I guessed it's Runa's farm but for a second I wondered if I had
+two errands. Cost: a moment's doubt, no wrong turn.
+
+Walking: tapping the far edge of the picture walks a bit; holding the pad's down arrow is easier and
+takes me screen to screen. Fine on a phone.
+
+South of the ford (so the bridge is how you cross), "The Bare Lea": a stag scraping the snow. "You are
+off the edge of every map but your own. MAP shows it." Nice line.
+
+The Old Watchtower: a broken tower, a standing stone with a rune, and a man in a green hood by a
+campfire that burns properly. Kept: shots/watchtower.png. He says "That's near enough to talk." The
+bow does not come down. "Everything in this camp was somebody else's once..." A robber, then. He
+tells me to go on up the road. I'm happy to.
+
+DOESN'T FIT (only noticed): Look around says "The camper is on his feet with a bow, watching you
+come up the road. A camper is keeping its own ground here, and watching you." The second sentence
+says the same as the first, worse, and calls him "its". Sounds like a machine wrote it. Also I came
+DOWN the road from the north.
+
+The stone: "Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of
+two children sitting." Lovely, sad, doesn't explain. "Read rune": "You do not learn the word so much
+as find it already in your mouth. It is ISKA." Then "Lore is now 6. Tip: ISKA is on the buttons now.
+It can be typed, too." I don't know what Lore is. Nobody told me. I ignored it.
+
+I tapped ISKA because a new button is there to be tapped. The snow stops in the air "like seed in a
+jar", the camper's fire lies down flat, and the warmth goes out of my fingers. Then it all starts
+again. So THAT is what happened to the village's fires: someone said this word. That clicked, and it
+clicked because I did it, not because I was told. Nearest to "wow" so far. The button now says
+"ISKA 29", counting down, so it needs to rest. Kept: shots/iska-glow.png (the rune glows blue).
+
+THEORY (06:39): Marta whispered it in the hall (the cold went through the room). She's freezing
+everything to keep Tova from dying, and it's taking the whole valley's fire.
+
+## 06:45 (clock 0:17): Runa, back to the hall
+
+The High Garth: "The High Garth. This is the place you were sent to." That cleared up my doubt
+about the name. Good. And the map's "5 south" was right.
+
+Runa: green robe, black fingers. "Marta Coldhand wants something from me." Then the best bit so far:
+"And she's breathing?" / You think about it. You cannot remember having seen her breathe. That gave
+me goosebumps, honestly. Then: "If the girl can swallow it, it'll mend her." "If," you say. "If,"
+says Runa. Short boxes, three or four taps each; I read them all because they were short.
+
+Runa's menu had a topic "The winter Fenn taught her letters" and she nudged me twice toward it, so I
+tapped it: Fenn sat the two girls in front of the stone by the watchtower. "Marta traced it and went
+white... that night the milk froze in her mother's pail." So the hollow in the turf "about the size of
+two children sitting" was Marta and Runa. I worked that out myself and it felt great. That is the
+"two plus two" thing working.
+
+Map journey: the map jumped about when I tapped (my second tap on Hollowmere landed on "Not yet
+walked (6 north)" because the map had re-centred). Then a "Walk to Hollowmere" button and "About
+three hours on foot." Easy. Fine.
+
+Back in the hall: "this time you hear what they say. You know that word. Your fingers remember it."
+And "the girl, who has not moved, or breathed, since you first saw her." My theory was right. I'm
+pleased, though I'd have liked the game to trust me and stop one sentence earlier.
+
+Marta won't take the bottle: "Put it on the table." I did. Then "Light fire" appeared as a button and
+I tapped it: "You have nothing to strike a light with. Halla has a flint. She has had it round her neck
+for nine days." Clear next step. I want to do this: I want to see what happens to the girl.
+
+THEORY: if the fire's lit, Marta's word breaks, the girl wakes for a moment and can swallow — or she
+dies. Marta's afraid of exactly that.
