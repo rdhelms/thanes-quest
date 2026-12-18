@@ -482,3 +482,25 @@ As her: I cried a bit, honestly. "The boy's breath finishes going out of him" is
 Hard editor: "The silence afterward is larger than any you have ever heard" is a bit of a stock line. "It comes up anyway" is great. I'd keep almost all of it.
 
 Puzzle fairness: The coal was given to me 2 hours ago with "it'll bring you back... wherever you are" and "It takes one, and what one can carry". The ISKA-with-her came from Marta ("When I stop. Not before"). The coal being dull "because you are holding something still" told me the order. Everything I needed I already understood. Surprising yet inevitable: yes.
+
+## 16:14 Home, and the end (clock 2 h 35)
+
+Tapping the map to go home from the hollow just closed the map again (no walking, no message). So I walked south, and on the second screen the game took over: "Fourteen days, on foot. The thaw goes south ahead of you... All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water." (So the map not working was on purpose: you're meant to walk home the long way. It should say so. And it explains the silent map refusal earlier, maybe.)
+
+Hollowmere in thaw (shots/village-thaw.png): smoke from the roofs, mud, and somebody has built a snowman by the inn. I smiled.
+
+The hall: "Shut the door," says Marta, without looking up. A feast. "At the end of the table nearest the door there is a space on the bench, and a cup." "Sit down": "the end of the bench nearest the door, where somebody coming in out of the cold would sit down first." Halla reaches to move the cup; "Leave it," says Marta, and walks the length of the hall with everyone watching, and puts down a purse ("as if a good many people had each put something different into it") and the little horn box. "It came back without you," says Marta Coldhand. "Don't do that again."
+
+As her: "Who would miss you?" at the start, and now this. That's the whole story in two lines, and no one says it. I had a lump in my throat. And the bench she said "Not there" to on the first day.
+
+"Drink from the cup": "You pick up the cup that nobody drinks, and you drink it, all of it. Then Halla fills it again." Task complete. Then a little saga of what I did ("Held a whole sky on one word, for the space of a breath; and gave away the way home. Drank the cup that nobody drinks.") and "The end." (shots/the-end.png)
+
+"Stay at the feast": Sigga: "Well, I know where you're from now. Sit down before you fall down." Tova: "You came back the long way. The box came back the short way. I told them you would. Nobody listens to me." Marta: "She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did. We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."
+
+So the swept place in the barrow, forty years of sweeping, was for her and her boy. Everything closed. I'm stopping here; it's the end.
+
+DOESN'T FIT (said vs happens, small): Marta says "We took them up to the barrow", but I only learn whether the woman lived or died from that; at the hollow she seemed alive (she turned her head, she breathed on the coal). I'm assuming she died when she got home. I'd have liked one line on it. Only noticed, and maybe it's meant to be left to me.
+
+## Stopped (the end) — clock 2 h 35
+
+I reached the end of the game: the second story finished, the feast, "The end." Three evenings: about 1 h, 1 h, and 35 minutes.
