@@ -60,3 +60,59 @@ Walking is a bit muddled for me: often the first direction I type walks me acros
 Drovers' Road: "The boulders beside the path are rubbed smooth at the height of a sheep, and a hurdle fence runs along below it, to keep the flock off the road in some summer when there was a flock." That's the best line yet. Two plus two: there used to be sheep, there aren't now, and nobody says why. This is what I play for.
 
 DOESN'T FIT: same box: "Far off to the north a great dead tree stands up out of the country, dark against the snow." It is not in the picture: snowy fell, path, fence, one live pine. LOOK AT DEAD TREE -> "You see nothing like that here." LOOK AT TREE -> the generic pine line. A landmark the words put on the horizon, that neither the picture nor the parser has. I wanted to go and see it; now I don't know if it's real. Cost: I'll go north later to check, but my trust in the words took a knock. Screenshot shots/drovers-no-tree.png.
+
+### 11:50 (clock 0h17)
+Overshot the village once (E, E took me through it to Rowan Holm: "Gorm's lower field... last summer's hay standing in it under a cap of ice"). Rowan Holm also mentions the great dead tree to the north, also not drawn. Came back west.
+
+Hollowmere. The picture is the best yet: two log houses, smoke from the right one with a lit window and a sign, a bald man on the step of the left one, a woman in blue by a table, a well, an anvil, a woodpile with a hatchet. Big gold "Hollowmere" title. This is a Sierra screen and I'm happy. LOOK says "Eleven roofs round a square" (two are drawn, fine) and "Nothing here smells of anything." That last line is good: no bread, no smoke, no cooking. The place is cold in a way that is wrong.
+
+TAKE HATCHET: "Nobody is watching. It is yours now, in the way things become yours." Good, a little wry.
+
+Smith: "He is not looking at anything." Woman: "a board of dough: eleven loaves' worth, gone hard and white as river stones."
+
+Talked to Sigga. "I make it every morning," she says, before you have asked. "In case." That's a real person. Her topics come up as a menu (The fires, The dough, The Elder, Odd's girl, Eldmark, Work) and typing ASK SIGGA ABOUT X also works.
+- Fires: "The fire had lain down. That's the only way I can say it: lain down, like a dog that's been told to. They all had." Good. Something put them out on midwinter night. That's my mystery.
+- Odd's girl: Tova, seven, took the lung-cold the same night. "I baked her a little loaf of her own, the first morning. It's on the board with the rest." That got me. Slightly on the nose, but it got me.
+- Eldmark: "Forty roofs, they had. It got too cold to keep forty." The iceberg. Good.
+- Elder: Marta Coldhand, forty winters, "comes down once a day to count us." Count us. Brr.
+- ASK ABOUT DEAD TREE answered about the dead (people): "Marta says the dead out there don't lie still. Ours do. That's what the barrow stone is for." Misparsed, but it gave me a barrow, so I'll take it. Not the tree though.
+
+TOLD (Sigga): everybody's in the Kettle and Helm, the house with the smoke. "Don't stand between Halla and her fire." Odd "will talk to you about iron. Let him."
+
+Theory: the fires went out by some magic on midwinter night; the child's illness is tied to it; the barrow / the dead are involved.
+
+Wanting, not having to: I want to talk to Odd.
+
+### 11:58 (clock 0h23)
+Odd: "People think you can hold a heat. You can't. You work it while it's in the metal, and then it's gone, and you've had what you're going to get. That's the trade." He looks at his hands. "That's the trade." It's about his daughter and he doesn't say so. Good. The repeat of "That's the trade" is a touch much. His girl: "She was going to say something. She had her mouth open for it." That's the line of the day: it's strange enough that I don't know if she's ill or something else. He sells an iron sword (25), round shield (15), mail (45). I have 6. ASK ODD ABOUT BARROW: "I make things to keep people out of the ground. I don't go looking in it." Good.
+
+DOESN'T FIT: the help says you can type GO TO THE INN. I typed GO TO INN: "Nothing happens, though you were quite sure about it." GO TO THE INN: "Not here, at any rate." GO TO KETTLE: "You try. The snow goes on being snow." And yet when the box cleared I was standing inside the inn. So one of those moved me, and all three told me it hadn't, and the last told me about snow while I stood indoors. Cost: a minute of confusion, and I no longer trust the "nothing happens" replies. Screenshot of me indoors under "The snow goes on being snow": I didn't keep it.
+
+The Kettle and Helm: a full Sierra interior. Fire small and drawn low, matching "it lies flat on its sticks as if a wind were pressing on it". Good match. LOOK AT TABLE: "The regulars carved their names in it. Several of the names have been crossed out." Ouch. Good. Clicking the white thing on the table: "Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other's ear." Lovely line, though the drawing reads as a body laid out on the table, not children on a bearskin by the hearth. Words vs picture, mild; I genuinely thought it was a corpse first. Cost: a jolt, then a nice surprise.
+
+Halla: "Shut the door behind you, and don't stand in its light... It doesn't like being watched." Then the room LOOK said "every one of them turned toward the hearth" and Halla "does not take her eyes off it". DOESN'T FIT? Either it's a deliberate irony (everybody watching the thing that doesn't like being watched) or nobody noticed. I read it twice and I think it's a slip. Cost: noticed only.
+
+"Nine days, Halla, and you've not slept once." "I've slept," says Halla. Nobody answers that. Good.
+
+Then the Elder walks in: purple muffler, "the only colour about her". "Who would miss you?" she says. That's a great line. It's a threat and a job offer at once. I have no answer, "Good," she says. Chills, a bit. Task: The Cold Hearth. Go up to the hall.
+
+DOESN'T FIT (small): I never saw the Elder in the picture; no purple anywhere. She talked to me from nowhere.
+
+TOLD (Marta): "come up to the hall. It's the long one across the square."
+
+### 12:05 (clock 0h29)
+Halla's menu: ale, stew, red draught (6), pitch torch (3), bed (4), plus talk. I bought stew; small oddity that she'd already put a bowl in my hands for nothing in the scene before.
+
+(Tool note: when I type several ASK lines in a row and a box says [more], my next typed line is eaten as "continue", so some answers came back shifted. That's the tool, not the game; a person sees the box.)
+
+Toke the hunter, hand in a rag. "Clear that wood for me, and you can have her. I'd sooner she went out with somebody than hung on a peg where I can see her." "Her" is his bow, and it's also his lost dog, and he never says so. Good. Halla tells me about the dog Ash, Toke doesn't.
+DOESN'T FIT: ASK TOKE ABOUT ASH: '"Grey," says Toke. "With a collar on." It is not a question.' It reads as if I had just told him I'd seen a grey dog with a collar. I haven't (well, I saw two wolves in the Pinewood, and one had a red outline that might be a collar... I don't know). Either the game thinks I know something I don't, or it's a beautiful hint. Looked again: I can't tell. Cost: I'm now half-sure Ash is running with the wolves, which may be the point. If it's a hint it's a good one; if it's a slip it's the who-knows-what kind.
+
+Toke on reading tracks: "Wolves go single file, each in the last one's steps. Count the pads where they bunch up at a drift... or you'll count one and meet four." Real craft knowledge, I love that. "Follow them the way they're going and you'll find where they lie up." And "Brekka says one of your words will make old snow give up every print that was ever in it." So: tracks are a thing, there's a Brekka, and I will have "words". 
+DOESN'T FIT (looking back): earlier on the Sledge Track, FOLLOW TRACKS gave "all of them turn out to be yours". Toke says tracks are followable. So either there's a real tracking system I used wrong, or that canned line lies about the world. Cost: I'll test it again later.
+
+Gorm the farmer: seed grain taken by three robbers camped south-west below the pinewood. "There's one chimney smoking in the whole valley. From up on the pass it must look as if there's nobody left down here to mind." That ties straight to my first screen, where I saw exactly that from the pass. I like that a lot. "A farm can lose a winter. It can't lose a spring." Good. 25 silver reward = the smith's sword price. Neat.
+
+TOLD: Toke: pack lies up in the pinewood west of the square (I've seen it: true). Robbers: three, in the hollow below the pinewood, can't get a fire to take. Gorm: 25 silver for the grain.
+
+Tasks: The Cold Hearth, Wolf Winter, and (presumably) the grain. Want vs have to: I want the hall, I want to see Tova.
