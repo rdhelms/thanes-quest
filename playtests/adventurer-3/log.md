@@ -140,3 +140,18 @@ TOLD (Marta): Runa is down the south road past the old watchtower; there and bac
 TOLD (Marta): she doesn't intend to have the barrow opened this winter.
 
 Want vs have to: I *want* to get that bottle, mostly to see whether I'm right about Marta. But I have a hatchet and 5 silver, and wolves and bandits on the map. The south road it is.
+
+### 12:18 (clock 0h40)
+GO TO INN from the square did nothing again (silently this time). Clicking the inn door works. Halla: "Halla has heard where the Elder sent you." Flint and steel from round her neck, and a cow's horn with three coals in it. "They'll be dead before you're over the bridge; they always are... Out past the valley, though, they say a fire will still take. You can light your own."
+TOLD (Marta): Halla will give me a flint. TRUE.
+TOLD (Halla): the coals will be dead before I'm over the bridge. To check.
+TOLD (Halla): past the valley, a fire will take.
+
+Then the thing I came for. Back in the hall I typed PUT COALS ON HEARTH: "You turn it over twice and learn nothing." But LIGHT FIRE: "There is nothing on the hearth but ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square." The game told me how, in-world. I went out: LOOK AT WOODPILE "The snow lies on it unbroken. Nobody has taken a log from it in days." TAKE LOG: I find a dry one and split kindling with the hatchet. Back in: LAY FIRE. Marta watches: "It won't take." LIGHT FIRE: "the little flame lies down flat, as if a wind were pressing on it, and goes out without smoking. 'It won't take,' says Marta, 'while I—' and does not finish. The hall is very quiet."
+
+That was good. It rewarded me for trying the obvious thing in the wrong place, with a real system (lay, then light), and then gave me a half-confession. Is "while I—" too much? Close. It's the two-plus-two given as two-plus-one-point-nine. But I'd already worked it out, and this felt like being told I was right, which is a pleasure. Keep it.
+
+ASK MARTA ABOUT MAGIC: "I have a child to keep." Keep. Yes. ASK MARTA ABOUT TOVA: "she is no worse than she was."
+
+DOESN'T FIT: the horn of coals does nothing anywhere: OPEN HORN "Nothing comes of it but cold hands", PUT COALS IN FIRE "You turn it over twice and learn nothing." Halla gave it to me with a speech; it's an item; I can't use it. Maybe it's for later past the valley. Cost: a couple of minutes trying.
+DOESN'T FIT (small): ASK MARTA ABOUT HER LIPS -> "Halla will see you have a flint for the way. Go on, now." Halla already has. Stale line.
