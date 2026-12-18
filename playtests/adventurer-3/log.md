@@ -155,3 +155,58 @@ ASK MARTA ABOUT MAGIC: "I have a child to keep." Keep. Yes. ASK MARTA ABOUT TOVA
 
 DOESN'T FIT: the horn of coals does nothing anywhere: OPEN HORN "Nothing comes of it but cold hands", PUT COALS IN FIRE "You turn it over twice and learn nothing." Halla gave it to me with a speech; it's an item; I can't use it. Maybe it's for later past the valley. Cost: a couple of minutes trying.
 DOESN'T FIT (small): ASK MARTA ABOUT HER LIPS -> "Halla will see you have a flint for the way. Go on, now." Halla already has. Stale line.
+
+### 12:25 (clock 0h47)
+Before I left, Marta's menu had grown a new line: "Hold out the flint to her". I did. "'It won't take,' she says, and her lips go on moving. If you knew what they were saying, you think, you would know what you were asking of her." The last sentence tells me what to think and what my next goal is. A hard editor would cut "you think" at least. But now I want to know what she's saying.
+
+Leaving the square south: "You unstop the horn to look. The three coals from Halla's fire are black and cold, all three, as she said they would be. You tip them out into the snow." TOLD (Halla): coals dead before the bridge. TRUE, and it happened by itself, which was nice: the game remembered and paid it off. So the horn was a demonstration, not a tool. Fine, though I spent two minutes trying to use it.
+
+The Bare Lea, south of the ford. A strongbox frozen into a hummock of ice; a cairn with a red rag; old boot prints; a red stag (again: same stag text word for word as the Raven Brake). 
+- Cairn: "An arrow scratched on the top stone points north. Under it someone has cut a small kettle, or possibly a helmet." Ha: the Kettle and Helm. That's a lovely touch; the inn has put up its own signs.
+- Prints: "go round and round the drift, the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They do not look back any more." Ooh.
+- BREAK ICE WITH HATCHET: "To cut the box out of it with a blade would be a good two hours' work, and hard on the edge." CHOP ICE: "It takes the best part of two hours... the box comes out of the hummock in one piece." It took what I offered and charged me time for it. That's rewarding intent. 
+- OPEN BOX: "17 silver in a cloth bag, and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots."
+That landed. Someone buried their savings and a child's boots and went away lighter and didn't look back. Did the child die? Did they go south like the Eldmark people? I'll never know. It's a three-line story told with objects. This is what I wanted from the wild.
+- TAKE BOOTS -> "The boots is only part of the scenery." Grammar again, and it breaks the spell a little: the game decided for me that I leave them, then calls them scenery.
+
+DOESN'T FIT (small): LIGHT FIRE here: "You strike a spark, and out here it would take. But there is nothing here you want burnt." A box frozen in ice is exactly something I'd want a fire next to. I'd already chopped it out, so no cost, but if I'd tried fire first I'd have been told no for a sensible idea. Also this is only one screen south of the ford, so "out here" a fire takes already: Halla said "out past the valley". Is the river the edge of the valley? Seems so.
+
+Same stag, same words, in two places: that's the generated wild showing its seams.
+
+Now 22 silver. The sword is 25. On to the watchtower.
+
+### 12:31 (clock 0h51)
+The Old Watchtower. Big gold title. Broken tower, a standing stone with a rune, a camper with a bow by a fire that is burning *well* (first fire I've seen that does). The LOOK says the same thing twice: "The camper is on his feet with a bow, watching you along the road. The man by the fire keeps to it, with an arrow on the string, and watches you." Two generated sentences about one man, stacked. Noticed.
+
+Camper: "Everything in this camp was somebody else's once, and none of it was ever yours. The road's yours, and the stone. Go on up it." A robber with manners. Fine.
+
+LOOK AT STONE: "leaning as if listening... Frost has gathered in the cut and nowhere else. Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting." I like it. READ RUNE: "You do not learn the word so much as find it already in your mouth. It is ISKA." A button "1 ISKA" appears, and SKILLS lists Runewords: ISKA.
+
+I said it. Of course I said it.
+"ISKA. The falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread. Then the snow begins to fall again, and the campfire picks itself up. You try to say the word again, and it will not come. Your tongue is slow and thick with it."
+
+That's the nearest thing to "wow" so far, and it's a real one. In one word I understood the whole valley: ISKA holds things still; it lays fires flat; Marta's lips are moving because she's been saying it for nine days to hold Tova between one breath and the next, and that's why every hearth in Hollowmere is dead. Nobody told me. I put two and two together with my own mouth. And it has a cost and a limit (you can't say it twice; your tongue goes thick), which tells me what it must be costing Marta to say it without stopping. Sanderson would approve. I saw it coming (my theory at 12:12) and it still hit, because I *did* it instead of being told.
+
+Then the camper: "So that was you. ... my fire lay down like a dog. Keep your mouth shut near my camp." The world noticed my magic. Big trust gain.
+Small editor's note: "lay down like a dog" is also Sigga's phrase ("lain down, like a dog that's been told to"). Two people, same simile. Could be on purpose (it's how this valley talks about it), but it made them sound alike.
+
+Camper on Runa: "She keeps to her side of the ford and I keep to mine." "She left a pot of salve on the stone once, in the autumn. I don't know what she wanted for it." Nice.
+
+### 12:37 (clock 0h56)
+TOLD (Marta): Runa is down the south road past the old watchtower. TRUE: one screen past it, the High Garth, "This is the place you were sent to." (A bit hand-holdy, but fine.) TOLD "there and back in a day": the walk is four screens. Fine.
+
+DOESN'T FIT (small): TALK TO WOMAN at Runa's door -> "There is nobody of that name here." There's exactly one woman, drawn large. TALK TO RUNA works. (TALK TO WOMAN worked for Sigga.) Cost: ten seconds.
+
+Runa. "She does not ask who you are. She asks who sent you, and when you tell her, she laughs once, without much pleasure in it." Her voice is nothing like Marta's or Halla's: dry, a bit sour, funny. "Is Halla still telling people the red draughts are Fenn's? ... They're mine, whatever she tells you."
+"And she's breathing?" / "You think about it. You cannot remember having seen her breathe." / Runa stops pouring for a moment, and then goes on.
+That's the best-written exchange in the game so far. The pause in the pouring does all the work.
+"If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa.
+So that's the knot: Tova can't swallow while Marta holds her still, and if Marta lets go, Tova starts dying again. The medicine is real and useless at once. Good. Surprising yet inevitable, maybe, depending on what comes.
+
+The winter Fenn taught letters: "He sat us down in front of it with a slate... I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." And the hollow in front of the stone "about the size of two children sitting" was them. I noticed that hollow an hour of game ago and now it's paid off. That's environmental storytelling done right. I'm grinning.
+
+Runa on Marta: "Born two roofs from me. Quicker than me at everything, and never once enjoyed it." Good line. On the country: "It's not empty. It's full of things that aren't people, which is a different thing, and in my view a better one." On the walking dead: "They only see what's warm, and I've been cold a long time." There are walking dead in "the dead wood". (The great dead tree to the north? The barrow?)
+
+DOESN'T FIT (small): Halla sells the red draught for 6 silver, Runa (who makes it) for 7. The maker charging more than the reseller is odd, and Runa's grumble about Halla makes me notice the price. Probably nobody else would.
+
+Sold a frostcap for 2 (menu wrapped round on me: my fault). 24 silver. Bottle in hand. Back north.
