@@ -768,3 +768,34 @@ their heads all together to look at you, and lift what is left of their spears."
 Fenn said nobody's told them they're dead. "Waiting to be relieved." I'm the THANE. Theory: I have to
 relieve them, like an officer, not fight them. Or SOL. Health is about a quarter, SOL is on cooldown.
 
+## clock 2:31 (~1:58 real)
+
+At the gate I typed `you are relieved` -> The game does not know the word "relieved".
+DOESN'T FIT (puzzle): the game itself just said "like men waiting to be relieved" and Fenn said
+"nobody has told them" they're dead. That's practically telling me to relieve them / tell them. And
+the game doesn't know its own word. `talk to guards` -> "It looks at you the way a door looks at
+you." `show ring to guards` -> "Nobody here wants it." Cost: about a minute and the feeling that my
+clever idea was the wrong kind of clever. Then SOL (after waiting out the cooldown): "They cannot
+bear it. They turn their faces from it and go back into the dark of their towers, and the road
+between is open." So it was just SOL. Fair, Fenn did tell me, but the "relieved" line set me up for
+something smarter and the game didn't take it.
+
+Health about a quarter. Not going back (the coal + 8 screens + "nobody comes back through to pay
+twice"). Pushing on.
+
+## clock 2:34 (~2:01 real)
+
+Through the gate: The Old Road. A worn rune stone. `touch stone`: "stand in the road for a while
+with your hand on the stone, thinking about Fenn, and sixty years, and this on the far side of a gate
+he turned back from. The word is ORUN. It shows what is hidden." Aw, Fenn's stone. He looked 60
+years and it was right past the gate he was scared of. Level 5.
+
+Then: "You know when you have come into it, because the wind stops. It does not die down. It stops,
+the way the snow stopped at the watchtower... a few flakes here and there, fixed in the air at the
+height of your face, so that you have to go round them. Between them, a long way ahead... towers,
+and the roofs of a town under the snow, and no smoke over any of it."
+Good writing, and it calls back ISKA at the watchtower. BUT -
+DOESN'T FIT (words vs picture): the picture is just a flat white screen with one dead tree. No
+hanging snowflakes, no towers or town in the distance. This is the moment that should look amazing
+and it's the emptiest picture in the game. Cost: didn't mislead me, but it took the air out of it.
+
