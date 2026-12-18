@@ -652,3 +652,41 @@ I couldn't talk to him then. Hm.
 Side story verdict: What the Ice Kept — did it because it was small, sad, and right there; it used
 the rune I'd learned. Five minutes. Worth it.
 
+## Break (clock 2:24) — end of the first evening
+
+Natural stopping point: a main thread just opened, it's late. Would I open it again tomorrow without
+anyone reminding me? Yes. The gate in the north with the dead men nobody has told, the wind stopping
+nearer every year, and the cup for the Thane who never came home — I want to know. Also: the writing
+has earned some patience. The parser and the stale lines have cost some.
+
+## Retelling
+
+So it's a pixel-art adventure in a frozen northern valley, half Sierra, half Quest for Glory, and it's
+written better than either. You walk into a village where every fire went out on midwinter night and
+won't relight, and the first hour is one complete, beautiful little story: the Elder has been holding
+a dying child still with a magic word for nine days, and it's frozen the whole valley; you work that out
+yourself, and you end it not with a sword but by lighting a fire and getting her to let go. She makes
+you Thane. Then there are side stories that are better than side stories usually are: a hunter whose
+lost dog turned out to be running with the wolves (and bit him); robbers who never opened the seed sack
+they stole because "you don't eat seed"; reavers sitting a fortnight in the snow because they don't
+know how to ask a village to bury their mother. And there's a mystery under all of it — a cup of ale
+left at the end of the hall table for generations, a place swept in the barrow for nobody — that turns
+out to be for the last Thane, who went north up a road where the wind stops and never came back. Now
+I've been told to go up that road.
+
+Downsides: the parser. It says typing is the rich way to play, and sometimes it is ("tell marta to stop"
+got a perfect answer), but far more often it doesn't know words on its own menus, and people's
+fallback lines ("I know bread, and who owes me for it") come out at the worst moments. Half the people
+drawn in rooms can't be looked at. The side stories started repeating a shape (scary band in a camp,
+sympathetic up close, carry a message home), and one of their best scenes happened off-screen. Lots of
+walking back and forth.
+
+Against the bar (so far):
+- Nearest "wow": Fenn's "None of the songs has the Thane come home", landing on the cup and the swept
+  place I'd been wondering about for two hours. Close: the snow hanging in the air "like seed in a jar".
+- Furthest: hunting the whole village for Marta, who "talk to marta" said wasn't there, and finding
+  her by typing "elder". Also the reavers opening with the robbers' exact line.
+- What would stay with me: Sigga's loaf for Tova on the board with the rest. Odd holding his
+  daughter's foot "the way you would hold a tool you had thought was lost". "Halves," he says. "He'll be
+  robbed."
+
