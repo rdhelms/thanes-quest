@@ -852,3 +852,27 @@ to know.
 
 Now I have to walk ALL the way home. That's a long way.
 
+## clock 2:49 (~2:16 real) - THE END
+
+The walk home was skipped: "Fourteen days, on foot. The thaw goes south ahead of you... the dead are
+sitting at the side of the way, facing north, and not one of them gets up." THANK YOU for not making
+me walk it. Village picture is thawing, there's a SNOWMAN by the well. Cute.
+
+Hall: "Shut the door," says Marta, without looking up. (Same as Halla's first line to me.)
+Sat at the first place by the door. In front of me, the cup, "filled to the brim". Halla goes to move
+it. "'Leave it,' says Marta." She walks the whole hall with everyone watching and puts down a purse
+(from everybody) and THE HORN BOX, warm. "It came back without you," says Marta Coldhand. "Don't do
+that again."
+
+!!!! "Who would miss you?" was the first thing she ever said to me. And now she did. I didn't see
+that coming and it's obviously right. I actually went "oh" out loud. That's the wow.
+
+"Drink from the cup": "You pick up the cup that nobody drinks, and you drink it, all of it. Then
+Halla fills it again." Task complete. A "Thane of Hollowmere" deeds list, ending "Held a whole sky on
+one word, for the space of a breath; and gave away the way home." / "Drank the cup that nobody
+drinks." Then "The end." shots/home.png
+
+Questions I still have: where are the old Thane and the boy? The coal came back, so she got here...
+but the hall description didn't mention them and nobody said. Did the boy live? A hundred-year-old
+woman and a kid from a frozen town just turned up in Hollowmere and nobody talks about it?
+
