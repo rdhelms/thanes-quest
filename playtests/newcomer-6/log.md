@@ -71,3 +71,29 @@ THEORY: Marta is doing this. Her lips move and the cold grows. She has frozen To
 TOLD: Runa, south road, past the old watchtower; there and back in a day; wolves maybe. "Toke can't draw his bow", "Gorm would be no use to me dead".
 
 Want vs have to: I *want* to go. For the girl, not for Marta.
+
+## 15:20 South to the watchtower (clock 0 h 16)
+
+"Light fire" button in the hall: "You have nothing to strike a light with. Halla has a flint. She has had it round her neck for nine days." A nice answer, not a "you can't".
+
+Map: small, in the top third of the phone, mostly black. A flag marks "The High Garth (5 south)". Nobody has said "High Garth" to me; Marta said Runa is "down the south road past the old watchtower". I guessed the flag is Runa's. Small leap, but the flag made it easy.
+
+South of the ford: "You are off the edge of every map but your own. MAP shows it." Nice line. A stag, a strongbox frozen in ice ("nobody has opened it"). I tapped it and tried Hit (swung the sword at air beside it). Nothing. I left it; no idea how, and it's not my errand.
+
+The Old Watchtower: "a broken tower on a hill over the south road, like a snapped tooth". Marta's directions held (TOLD held).
+
+DOESN'T FIT (words vs picture): "Somebody has made camp in the lee of the tower wall... The camper is on his feet with a bow, watching you along the road." Then a line: "Far enough," calls the man by the fire. He has an arrow on the string. The fire is drawn, but there is NO man drawn by it, no bow, nobody (shots/watchtower-no-camper.png). I was told a man is aiming an arrow at me and I'm looking at an empty campfire. Cost: it broke the picture for me; for a second I thought he was hiding and I'd be shot.
+
+DOESN'T FIT (words): the Look text says the same thing twice in a row: "The camper is on his feet with a bow, watching you along the road. The man by the fire keeps to it, with an arrow on the string, and watches you." Reads like a glitch. Only noticed, but it looked sloppy.
+
+Camper: "Everything in this camp was somebody else's once, and none of it was ever yours. The road's yours, and the stone. Go on up it." A bandit. Fine, I go.
+
+The stone: "Somebody has worn a hollow in the turf in front of it, a long time ago, about the size of two children sitting." Lovely little ghost of a detail.
+
+"Read rune" button: "You do not learn the word so much as find it already in your mouth. It is ISKA." A new ISKA button appeared. Tapped it: the snow stops in the air "like seed in a jar", the camper's fire "lies down flat on its sticks" and then picks itself up. My tongue is "slow and thick with it. You will have to wait."
+
+As her: oh! That's what happened to the village fires. Someone said this word. That clicked, and it felt like *I* worked it out. Nearest to "wow" so far: a small one.
+
+THEORY (stronger): Marta said ISKA (her lips moved with no sound, the cold went through the hall). She's holding Tova still, stopped like the snowflakes, so the lung-cold can't get worse, and every fire in the valley lay down because of it.
+
+Also wondering: the camper's fire burns fine out here, so whatever it is only covers the valley? And my word stopped his fire too, so it's the same thing.
