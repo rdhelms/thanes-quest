@@ -1248,8 +1248,10 @@ function saysCheck(): void {
   const marches = content.frontier?.marches;
   const fars = [...(marches?.holds ?? []).flatMap((h) => [h.far].flat()), ...Object.values(marches?.crossings ?? {}).flatMap((x) => (x.far ? [x.far] : []))].map((t) => t.split('%s')[0]);
   const meant = /Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
+  // What is said of a landmark seen far off, whichever way it lies.
+  const afar = new Set((content.frontier?.afar ?? []).flatMap((a) => [...[a.look ?? []].flat(), ...(a.near ? [a.near] : [])]).flatMap((t) => ['due north', 'north and west', 'north and east'].flatMap((w) => sentences(t.replace('{way}', w)))));
   for (const [s, cells] of seenAt) {
-    if (meant.test(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
+    if (meant.test(s) || afar.has(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
     // How many times a player crossing the wild would meet it again within two screens of meeting it.
     const near = cells.reduce((n, [x, y], i) => n + cells.filter(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2).length, 0);
     for (let k = 0; k < near; k++) problems.again.push(`${near}x  "${s.slice(0, 80)}"${k ? `#${k}` : ''}`);

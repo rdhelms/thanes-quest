@@ -454,6 +454,13 @@ export const asides: Record<string, Aside[]> = {
 /** Rules for the crossings, by the cell of each, after their own. */
 export const crossingRules: Record<string, Rule[]> = {
   // The tally gap's book, once the way is open.
+  '-2,6': [
+    { on: ['talk wolf', 'thank wolf', 'pet wolf'], if: [{ not: { flag: 'pass.wild_-2_6' } }], do: [{ say: `The wolves in the notch have heard people talk before. It did the people no good. Beside the way, the drovers' old fire-rings are cold.` }] },
+  ],
+  '6,-5': [
+    { on: ['avoid', 'avoid wolf', 'avoid herring', 'avoid cart'], do: [{ say: `That is the way of it: wide of the cart, not hurrying, and not looking at them. Walk on through, and they will let you, as long as you are going past.` }] },
+    { on: ['talk wolf', 'thank wolf', 'pet wolf', 'give herring wolf', 'drop herring wolf'], do: [{ say: `A wolf lifts its head from the fish and looks at you, and puts it down again. Whatever you have to say, it has a cart of herring, and you have nothing it wants.` }] },
+  ],
   '-6,-5': [
     { on: ['buy', 'buy toll', 'buy *', 'give work', 'give work *'], if: [{ flag: 'pass.wild_-6_-5' }], do: [{ say: `"Nobody's asking," says the old man, without looking up. "You're written down already. Nobody goes in Eldmark's book twice."` }] },
   ],

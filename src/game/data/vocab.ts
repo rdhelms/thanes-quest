@@ -113,7 +113,7 @@ export const vocab: VocabDef = {
     xyzzy: ['plugh'],
     // Runewords: typed on their own.
     sweep: ['brush'],
-    avoid: ['step round', 'step around', 'walk round', 'walk around', 'go round', 'go around', 'skirt', 'step over', 'step carefully', 'tread carefully'],
+    avoid: ['step round', 'step around', 'walk round', 'walk around', 'go round', 'go around', 'walk past', 'go past', 'get past', 'sneak past', 'slip past', 'creep past', 'edge past', 'skirt', 'step over', 'step carefully', 'tread carefully'],
     count: ['number'],
     // Said by the engine, never typed: a name has been given in the player's own words.
     named: [],
