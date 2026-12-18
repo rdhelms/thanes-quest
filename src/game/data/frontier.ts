@@ -445,11 +445,20 @@ export const frontier: FrontierDef = {
   // Seen from afar, on the horizon to the north: the Hanging Tree, the gate in the last wall, the
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
   afar: [
-    { at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.' },
-    { at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.' },
-    { at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.' },
-    { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }] },
-    { at: 'village', v: 'smokes', reach: 4, if: [{ flag: 'hearth.lit' }] },
+    {
+      at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.',
+      nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
+    },
+    {
+      at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.',
+      nouns: ['lastwall'], seen: 'The wall is a grey line drawn across the north from one side of the world to the other, and the towers are two notches in it, {way}. Nothing moves along it that you can see. Nothing would be big enough, at this distance.',
+    },
+    {
+      at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.',
+      nouns: ['dolmen'], seen: 'Two stones standing and a third laid across them, {way}, as level as a board. It would be a very large table, or a very small house. Either way, somebody meant it to be seen from here.',
+    },
+    { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }], nouns: ['smoke'], seen: 'One grey thread of smoke, {way}, going straight up into the still air from where Hollowmere must be. One roof, out of eleven.' },
+    { at: 'village', v: 'smokes', reach: 4, if: [{ flag: 'hearth.lit' }], nouns: ['smoke'], seen: 'Smoke from Hollowmere, {way}: a thread from every roof, leaning all together the way the wind leans them.' },
   ],
   // The barrow's mound closes off its north side; every other edge opens onto the valley's roads
   // or the country beyond.
@@ -865,8 +874,26 @@ export const frontier: FrontierDef = {
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
     waymark: 'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
-    chest: 'A small chest, half drifted over. Somebody meant to come back for it.',
-    chestOpen: 'You break the frozen hasp. Inside, %s silver in a rotted purse.',
+    chest: [
+      'A small chest, half drifted over. Somebody meant to come back for it.',
+      'A small iron-bound chest, sunk to its lid in the snow. Whoever left it here left it in a hurry, or meant it to look that way.',
+      'A chest with its hasp frozen shut, under a skin of old snow. It has been here a winter at least.',
+      'A small chest, wedged in under a lip of snow, out of the wind. Somebody took that much trouble over it, and then no more.',
+    ],
+    chestOpen: [
+      'You break the frozen hasp. Inside, %s silver in a rotted purse.',
+      'The hasp gives at the second blow. Inside, wrapped in a scrap of oilcloth: %s silver.',
+      'You lever the lid up. Inside there is %s silver, loose, and a smell of old leather.',
+      'It takes a while to get open. Somebody packed it carefully: %s silver, in a stocking with the toe knotted.',
+    ],
+    chestKept: [
+      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening. They keep it where they can see it.',
+      'A small chest, with the snow kicked off it. Whatever they take off travellers that is worth keeping goes in there.',
+    ],
+    chestKeptOpen: [
+      'You break the hasp. Inside, %s silver in a purse that somebody else made, and somebody else again filled.',
+      'Inside, folded into somebody\'s good cloak: %s silver. Nobody here came by any of it honestly.',
+    ],
     chestEmpty: 'Empty. You saw to that.',
     herb: 'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
     herbTake: 'You pick the frostcaps and fold them into a rag. They smell of cold earth.',

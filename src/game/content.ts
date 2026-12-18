@@ -7,6 +7,7 @@ import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
 import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north';
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
+import { drawn } from './data/drawn';
 import { frontier } from './data/frontier';
 import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
@@ -167,7 +168,7 @@ const enemies: Record<string, EnemyDef> = {
     id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
     look: 'A hard-faced man in a cloak cut for somebody shorter, with a sword in his hand. He has not taken his eyes off your pack.',
-    hail: '"Everything you\'re carrying," he says, "and then we\'ll see." He has not stopped coming.',
+    hail: '"Everything you\'re carrying," he says, "and then we\'ll see."',
     notice: 'A man with a sword has seen you, and is coming, looking at your pack and not your face.',
     strikes: 'The bandit\'s sword finds you.',
     about: ['A man with a sword is standing about, and has not seen you.', '%s are standing about, and have not seen you.'],
@@ -284,7 +285,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { say: 'The Greyback goes down like a wall falling. For a moment the crags are very quiet. Then, somewhere, a crow starts telling everyone.' }],
   },
   rimewalker: {
-    id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker'], ai: 'wight', undead: true, drift: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
+    id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker', 'wight'], ai: 'wight', undead: true, drift: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
     spec: { skin: 'ice', hair: 'white', hairStyle: 'long', tunic: 'ice', legs: 'ice', boots: 'snow', cloak: 'snow', eyes: 'glow', armed: true, outline: 'ice', size: 1.2, ragged: true },
     look: 'Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it.',
     notice: 'Something in a coat of ice has turned toward you.',
@@ -309,6 +310,8 @@ const enemies: Record<string, EnemyDef> = {
   gateguard: {
     id: 'gateguard', name: 'gate guard', nouns: ['guard'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
     hail: 'It does not answer. It looks at you the way a door looks at you.',
+    // Not wandering, and not unaware: at their posts, and watching the road, which is where you are.
+    about: ['%s stands at his post in the gap, with his face to the road, and does not move.', '%s stand at their posts in the gap, in a row, with their faces to the road, and do not move.'],
     spec: { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', eyes: 'glow', armed: true, outline: 'ice', size: 1.15, ragged: true },
     look: 'A dead man in old mail of a make you do not know, frost to the bone, still at his post with what is left of a spear. He has the look of a man waiting to be relieved.',
     // He says for himself what happens when he goes down.
@@ -765,6 +768,7 @@ export const content: Content = {
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
   vocab,
+  drawn,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars,
   items,

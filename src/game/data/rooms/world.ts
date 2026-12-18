@@ -304,6 +304,9 @@ export const village: RoomDef = {
 
 // ---------------------------------------------------------------------------------------------
 
+/** The wolf and Toke's dog, told of together while they go about the pinewood. */
+const PAIR: [string, string] = ['%s is nosing about under the pines, and has not seen you.', '%s are nosing about under the pines together, and have not seen you.'];
+
 export const pinewood: RoomDef = {
   id: 'pinewood',
   mark: 'wood',
@@ -311,7 +314,7 @@ export const pinewood: RoomDef = {
   name: 'The Pinewood',
   look: 'Old pines crowd the path, boughs bent low with snow. It is very quiet here, in the way a held breath is quiet. The path forks: north uphill, south into shadow. Hollowmere lies east.',
   lookWhen: [
-    { if: [{ not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], look: 'Old pines crowd the path, boughs bent low with snow. Under them two grey shapes are lying up together, watching you: a wolf, and something smaller, with a collar on. The path forks: north uphill, south into shadow. Hollowmere lies east.' },
+    { if: [{ not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], look: 'Old pines crowd the path, boughs bent low with snow. Under them two grey shapes keep close together, the way a pair does: a wolf, and something smaller, with a collar on. The path forks: north uphill, south into shadow. Hollowmere lies east.' },
   ],
   scene: {
     kind: 'outdoor', horizon: 62, walkTop: 96,
@@ -349,8 +352,8 @@ export const pinewood: RoomDef = {
   ],
   // A wolf, and Toke's dog running with it, until the wood is cleared or she is called home.
   spawns: [
-    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }] },
-    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }] },
+    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }], about: PAIR },
+    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }], about: PAIR },
   ],
   things: [
     { id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: 'Pines as far as you can see, which is not far. Something has scraped the bark off one, high up. Higher than you would like.' },
@@ -564,6 +567,7 @@ export const camp: RoomDef = {
   look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
   lookWhen: [
     { if: [{ flag: 'camp.fire' }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a fire in a hollow among the pines, burning, with three people as close round it as they can get without being in it. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
+    { if: [{ flag: 'hearth.lit' }, { not: { flag: 'camp.fire' } }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. The sticks in it have been laid and relaid until they are half charcoal; whatever they struck sparks with is gone, and they have stopped trying. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and taken nothing with them but themselves. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ quiet: true }], look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
   ],

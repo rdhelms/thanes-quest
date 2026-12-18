@@ -707,14 +707,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Obstacles stay clear of a cross through the middle, so every edge can reach every other.
   const props: PropDef[] = [];
   // Places seen from afar, on the horizon to the north, unless a wall stands in the way.
-  const sighted: { prop: PropDef; if?: Cond[]; look?: string }[] = [];
+  const sighted: { prop: PropDef; if?: Cond[]; look?: string; nouns?: string[]; seen?: string }[] = [];
   if (!walls.includes('n'))
     for (const a of f.afar ?? []) {
       const at = f.grid[a.at];
       const d = at ? Y - at[1] : 0;
       if (!at || d < 1 || d > a.reach || Math.abs(at[0] - X) > d) continue;
       const x = Math.round(160 + ((at[0] - X) / d) * 120);
-      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look });
+      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look, nouns: a.nouns, seen: a.seen?.replace('{way}', at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east') });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1151,12 +1151,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         const silver = 6 + level * 4 + Math.floor(roll() * 6);
-        if (!boxed) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: f.text.chest });
+        // Where somebody keeps their own ground it is their chest; anywhere else, one left behind.
+        // Of the ways each can be told, the place's own.
+        const theirs = spawns.some((s) => s.post) && f.text.chestKept?.length && f.text.chestKeptOpen?.length;
+        const one = (v: string | string[]): string => (Array.isArray(v) ? v[mix(X, Y, f.seed, 4501) % v.length] : v);
+        const [chestLook, chestOpen] = theirs ? [one(f.text.chestKept!), one(f.text.chestKeptOpen!)] : [one(f.text.chest), one(f.text.chestOpen)];
+        if (!boxed) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
         if (!boxed) rules.push(
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
             on: ['open chest', 'take chest'], if: [{ near: 'cache' }],
-            do: [{ set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: f.text.chestOpen.replace('%s', String(silver)) }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
+            do: [{ set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: chestOpen.replace('%s', String(silver)) }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
           },
           { on: ['open chest', 'take chest'], do: [{ say: 'You are not close enough.' }] },
         );
@@ -1314,6 +1319,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // nothing placed earlier moves for it.
   const at = (t: string): PropDef | undefined => props.find((p) => p.t === t);
   const has = (noun: string): boolean => things.some((t) => t.nouns.includes(noun));
+  // What is seen far off answers to its name, from here: the dead tree on the skyline, the smoke.
+  for (const [k, a] of sighted.entries())
+    if (a.nouns && a.seen && !a.nouns.some(has)) {
+      const twin = sighted.find((b, j) => j !== k && b.nouns?.join() === a.nouns!.join() && b.seen);
+      things.push({ id: `far.${a.nouns[0]}`, nouns: a.nouns, x: a.prop.x, y: hz + 4, reach: 400, look: a.if ? twin?.seen ?? a.seen : a.seen, ...(a.if && twin ? { lookWhen: [{ if: a.if, look: a.seen }] } : {}) });
+    }
   const boulder = at('boulder');
   if (boulder && !has('boulder') && f.text.boulders) things.push({ id: 'boulders', nouns: ['boulder'], x: boulder.x, y: boulder.y, reach: 400, look: f.text.boulders });
   if (trodden && !has('path') && f.text.trodden) things.push({ id: 'path', nouns: ['path'], x: 160, y: 138, reach: 400, look: f.text.trodden });

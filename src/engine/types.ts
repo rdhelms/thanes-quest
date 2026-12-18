@@ -705,7 +705,11 @@ export interface FrontierDef {
    * variant `v`), smaller the further off it is, so that a player can see where they are heading.
    * `if` draws it only while those hold; `look` is added to what LOOK says there.
    */
-  afar?: { at: string; v: string; reach: number; if?: Cond[]; look?: string }[];
+  afar?: {
+    at: string; v: string; reach: number; if?: Cond[]; look?: string;
+    /** What it answers to, and what LOOK says of it (`{way}` is which way it lies), from where it is seen. */
+    nouns?: string[]; seen?: string;
+  }[];
   /** Sides of hand-made rooms that open onto generated country, as letters from n, s, e, w. */
   gates: Record<string, string>;
   music: string;
@@ -922,8 +926,12 @@ export interface FrontierDef {
     hutDoorLived: string;
     hutDoorEmpty: string;
     waymark: string;
-    chest: string;
-    chestOpen: string;
+    /** A chest left out in the wild, and what is in it (`%s` the silver): one of these, by place. */
+    chest: string | string[];
+    chestOpen: string | string[];
+    /** The same, where somebody keeps their own ground: their chest, not one left for anybody. */
+    chestKept?: string[];
+    chestKeptOpen?: string[];
     chestEmpty: string;
     herb: string;
     herbTake: string;
@@ -979,7 +987,15 @@ export interface FrontierDef {
   };
 }
 
+/** What a kind of thing drawn answers to, and what LOOK says of it, where the place says nothing of its own. */
+export interface DrawnDef {
+  nouns: string[];
+  look: string;
+}
+
 export interface Content {
+  /** Props drawn, by type: what they answer to and look like, where nothing in the room does. */
+  drawn?: Record<string, DrawnDef>;
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;

@@ -461,6 +461,8 @@ export class Sim {
   things(): ThingDef[] {
     const rs = this.rs;
     const here = (this.room.things ?? []).filter((t) => !rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
+    // Whatever is drawn and is nothing of the room's own answers to its name all the same.
+    here.push(...drawnThings(this.content, this.room));
     // Whatever has been put down here is a thing like any other, to be looked at and taken up again.
     for (const g of rs.ground ?? []) {
       const it = this.content.items[g.item];
@@ -1055,3 +1057,23 @@ export class Sim {
   }
 }
 
+
+const drawnCache = new WeakMap<RoomDef, ThingDef[]>();
+
+/**
+ * Things for whatever a room draws that none of its own things answers to: the boulder in the
+ * corner, the fence along the back, the raven. Looked at from anywhere, and never in the way.
+ */
+export function drawnThings(c: Content, room: RoomDef): ThingDef[] {
+  const kept = drawnCache.get(room);
+  if (kept) return kept;
+  const out: ThingDef[] = [];
+  const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
+  for (const p of room.scene.props ?? []) {
+    const d = c.drawn?.[p.t];
+    if (!d || d.nouns.some(answers)) continue;
+    out.push({ id: `drawn.${p.t}`, nouns: d.nouns, x: p.x, y: p.y, reach: 400, look: d.look });
+  }
+  drawnCache.set(room, out);
+  return out;
+}

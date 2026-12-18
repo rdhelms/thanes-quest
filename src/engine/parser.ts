@@ -25,6 +25,11 @@ export class Parser {
     for (const [id, words] of Object.entries(groups)) for (const w of [id, ...words]) this.nouns.set(w, id);
   }
 
+  /** Is this one of the little words passed over in a line ("the", "at", "great")? */
+  ignored(word: string): boolean {
+    return this.ignore.has(word);
+  }
+
   hasVerb(id: string): boolean {
     return [...this.verbs.values()].includes(id);
   }
@@ -68,6 +73,15 @@ export class Parser {
     return nouns;
   }
 
+  /** How many words, from `i`, the longest known phrase there takes up (0 if none). */
+  private reach(words: string[], i: number): number {
+    for (let n = Math.min(MAX_PHRASE, words.length - i); n >= 1; n--) {
+      const phrase = words.slice(i, i + n).join(' ');
+      if (this.nouns.has(phrase) || this.verbs.has(phrase)) return n;
+    }
+    return 0;
+  }
+
   parse(line: string): Parsed {
     const words = line
       .toLowerCase()
@@ -82,6 +96,12 @@ export class Parser {
     const nouns: string[] = [];
     let i = 0;
     while (i < words.length) {
+      // A little word that begins a phrase ("the dead") gives way to a longer phrase just after it
+      // ("the dead tree" is a dead tree, not the dead and a tree).
+      if (this.ignore.has(words[i]) && this.reach(words, i + 1) > this.reach(words, i) - 1) {
+        i++;
+        continue;
+      }
       let hit = false;
       // Longest phrase first, so "pick up" beats "pick".
       for (let n = Math.min(MAX_PHRASE, words.length - i); n >= 1 && !hit; n--) {
