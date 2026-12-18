@@ -571,3 +571,37 @@ DOESN'T FIT (said vs happens): Marta said the key's on the cairn. The cairn on t
 ford doesn't have it. (Maybe there's another cairn. This is the only one I've seen.) Cost: ~20 sec,
 and I'd half hoped for a little reward/moment.
 
+## 05:17 (1:17)
+
+The Hungry Flat: "To the south is the wall, as it has been for miles. Something howls at the foot
+of it, to the west, and is answered." So wolves west, reavers east I guess. I died to one wolf, so
+I went east.
+
+Bone Hollow: "Somebody with a bow has seen you, and is drawing. A man with a sword has seen you, and
+is coming, looking at your pack and not your face." First arrow took a third+ of my health before I
+could do anything. Cast Frost on the swordsman (no words came up saying what it did; his health bar
+went down a bit maybe), and got shot AGAIN. Health nearly gone in about 3 seconds. Ran west and made
+it off the screen.
+
+Two fights now where I got hit before I could even react. On a phone, tapping tiny buttons, that's
+rough. The reavers don't talk either (I just made friends with reavers one hour ago, so I kinda
+expected these ones would at least say something).
+
+Now "Breathe on the coal" and "Sit and rest an hour" buttons showed up. Resting.
+
+## 05:28 (1:28)
+
+Resting: "You sit down out of the wind for an hour, and get up stiff and a little mended." x3 and
+my health bar barely moved. Same sentence every time. The game basically says "go home to bed".
+Coal worked this time (from the Hungry Flat) -> hall. `sleep` -> full health, and the clock jumped
+~9 minutes (not sure why, it was one tap).
+
+Tova: "Biscuit was wrong," says Tova. "I thought about it. You're Door. Because you came in by it."
+LOL. I love her. Every time I come back she's got a new name for me. That's the kind of thing that
+makes me want to come back.
+
+But now I have to walk ~7 empty screens south again to the wall. Second time down that road. This
+is the "so slow" part. The game is great when people talk and slow when I walk.
+
+Plan: try the wolves' way (west) this time, the reavers shot me to bits.
+
