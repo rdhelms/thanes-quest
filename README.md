@@ -234,6 +234,13 @@ the game:
   barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
   something in the way that the place explains and more than one way past it, and something at the
   bottom.
+- **A home.** An empty hut out in the wild that nothing keeps can be claimed (Claim the hut).
+  It goes on the map, `call it <name>` names it, and `go home` finds the way back from anywhere.
+  Inside are a chest that keeps things, a hearth that burns two days on an armful of wood, a bed
+  that gives a night's sleep while the fire is lit, and a stack for wood. The place shows what is
+  done to it: the drift swept out, the roof patched, the stool mended, and pelts, a bearskin, a
+  shield, weapons, meat and herbs put up about it. The data is `src/game/data/home.ts`, and the
+  rooms are made in `src/engine/home.ts`.
 - **Things to find.** Eighteen small scenes written by hand stand once each somewhere in the
   generated country: a cold camp with a kettle, a signpost where no roads meet, a sledge, a sleeping
   bear, a ferry-horn by a frozen mere, a bread oven in a ruin, a door with no house round it.

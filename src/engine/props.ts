@@ -356,8 +356,10 @@ function well(sc: Scene, p: { x: number; y: number }): void {
   sc.blockEllipse(x, y - 2, 14, 4.5);
 }
 
-function woodpile(sc: Scene, p: { x: number; y: number }): void {
+/** Split logs stacked in three rows, snow on top unless `v` is 'dry' (indoors). */
+function woodpile(sc: Scene, p: { x: number; y: number; v?: string }): void {
   const { x, y } = p;
+  const dry = p.v === 'dry';
   const rows = [5, 4, 3];
   rows.forEach((n, r) => {
     for (let k = 0; k < n; k++) {
@@ -367,13 +369,13 @@ function woodpile(sc: Scene, p: { x: number; y: number }): void {
         for (let dx = -3; dx <= 2; dx++) {
           const d = Math.hypot(dx + 0.5, dy + 0.5);
           if (d > 3.1) continue;
-          if (r === 2 && dy < -1) sc.put(cx + dx, cy + dy, R.snow, 0.95, y);
+          if (r === 2 && dy < -1 && !dry) sc.put(cx + dx, cy + dy, R.snow, 0.95, y);
           else if (d > 2.1) sc.put(cx + dx, cy + dy, R.wood, 0.26, y);
           else sc.put(cx + dx, cy + dy, R.wood, d < 0.9 ? 0.6 : 0.82 - 0.06 * (dx + dy), y);
         }
     }
   });
-  for (let px = x + 4; px < x + 26; px++) if (hash2(px, 3, 60) > 0.25) sc.put(px, y - 16, R.snow, 0.97, y);
+  if (!dry) for (let px = x + 4; px < x + 26; px++) if (hash2(px, 3, 60) > 0.25) sc.put(px, y - 16, R.snow, 0.97, y);
   sc.blockRect(x - 1, y - 5, x + 33, y + 1);
 }
 

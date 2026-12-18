@@ -238,6 +238,8 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
     const worn = p.armor === id || p.trinket === id || p.wrap === id;
     out.push(worn ? { label: 'Take off', line: `unequip ${noun}` } : { label: 'Wear', line: `equip ${noun}` });
   }
+  // What this place in particular has a use for.
+  for (const a of sim.room.itemActs ?? []) if (a.item === id && all(sim, a.if ?? [])) out.push({ label: a.label, line: a.line });
   // Anything but what a story needs can be put down, or put away somewhere safe.
   if (!it.keep) {
     const many = p.inv[id] > 1;
@@ -929,7 +931,32 @@ function nameGiven(sim: Sim, line: string): boolean {
   return true;
 }
 
+ /**
+ * "Call it Wolfhold", "name the hut Kettlebottom": a name for a place, given where the place has
+ * something to say to it (the player's own hut, say). Otherwise left to be read as anything else.
+ */
+function placeNamed(sim: Sim, line: string): boolean {
+  const m = /^\s*(?:call|name)\s+(?:it|this|this place|the place|the hut|this hut|my hut|my home|home|the house|this house|my house)\s+(?:as\s+)?["']?([A-Za-z' -]+?)["']?\s*[.!]*$/i.exec(line);
+  if (!m) return false;
+  const words = m[1].trim().split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 4) return false;
+  const name = words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  if (name.length > 24) return false;
+  const flags = sim.state.flags;
+  const was = [flags['said.name'], flags['said.how']] as const;
+  flags['said.name'] = name;
+  flags['said.how'] = 'called';
+  if (fire(sim, sim.room.rules, 'named', [])) return true;
+  if (was[0] === undefined) delete flags['said.name'];
+  else flags['said.name'] = was[0];
+  if (was[1] === undefined) delete flags['said.how'];
+  else flags['said.how'] = was[1];
+  return false;
+}
+
 function placeAsked(sim: Sim, line: string): boolean {
+  // "Go home": to the player's own hut, once they have one.
+  if (typeof sim.state.flags['home.at'] === 'string' && /^\s*(?:go|walk|head|return|travel)\s+(?:back\s+)?home\s*[.!]*\s*$/i.test(line)) line = 'go to my hut';
   const m = /^\s*(?:where(?:'s|s| is| are| does| lies| lie)?|which way(?: is| to)?|what way(?: is| to)?|the way to|way to|go to|walk to|head to|head for|travel to|find|how do i get to|how to get to|take me to|lead me to|show me)\s+(.+?)\s*[?.!]*\s*$/i.exec(line);
   const f = sim.content.frontier;
   if (!m || !f) return false;
@@ -951,6 +978,9 @@ function placeAsked(sim: Sim, line: string): boolean {
     const words = plain(def.name).split(' ');
     places.push([id, [plain(def.name), id, ...(called ? [plain(called)] : []), ...(f.grid[id] && !['snow', 'stops'].includes(words[words.length - 1]) ? [words[words.length - 1]] : [])]]);
   }
+  // The player's own hut, by whatever it is called.
+  const home = sim.state.flags['home.at'];
+  if (typeof home === 'string') places.push([home, ['home', 'my home', 'my hut', 'hut', 'the hut', 'your hut', plain(c.frontier?.home?.name ?? ''), plain(String(sim.state.flags['home.name'] ?? ''))].filter(Boolean)]);
   // And anywhere the game has named in telling the way somewhere else.
   const told = Object.keys(flags).flatMap((k) => (k.startsWith('told.') && flags[k] ? [k.slice(5)] : []));
   for (const id of new Set([...Object.keys(sim.state.rooms), ...goals, ...told])) if (parseWild(id)) places.push([id, [plain(roomOf(c, id)?.name ?? '')]]);
@@ -964,7 +994,8 @@ function placeAsked(sim: Sim, line: string): boolean {
   const from = cellOf(c, sim.state.room);
   const to = cellOf(c, id);
   if (!from || !to || id === sim.state.room) return false;
-  const def = roomOf(c, id)!;
+  // The player's own hut goes by the name they gave it.
+  const def = id === home ? { ...roomOf(c, id)!, name: String(flags['home.name'] ?? f.home?.name ?? roomOf(c, id)!.name) } : roomOf(c, id)!;
   const outer = f.grid[id] || parseWild(id) ? null : (Object.entries(f.grid).find(([, at]) => at[0] === to[0] && at[1] === to[1])?.[0] ?? wildId(to[0], to[1]));
   if (from[0] === to[0] && from[1] === to[1]) {
     // Close by: going there is the rest of the game's to do (out of a door, and over to another);
@@ -1421,7 +1452,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     sim.say(sim.text('diagonal').replace(/%a/g, a).replace(/%b/g, b));
     return;
   }
-  if (nameGiven(sim, line)) return;
+  if (nameGiven(sim, line) || placeNamed(sim, line)) return;
   // "I'm from Hollowmere", "tell him we come from the valley": where the traveller is from is said
   // as it would be asked about, to whoever was named or whoever is about.
   line = line.replace(/^\s*(?:(?:tell|say to|answer)\s+(.+?)\s+)?(?:that\s+)?(?:i'm|im|i am|i come|i came|i've come|we're|we are|we come|we came)\s+(?:here\s+)?(?:from|out of)\s+(.+?)[.!]*\s*$/i, (_, who: string | undefined, said: string) => {

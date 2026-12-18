@@ -1026,6 +1026,15 @@ function caskrack(sc: Scene, p: P): void {
 /** A three-legged stool. */
 function stool(sc: Scene, p: P): void {
   const { x, y } = p;
+  // 'broken': knocked over, with a leg off it lying beside.
+  if (p.v === 'broken') {
+    for (let py = y - 4; py <= y; py++)
+      for (let px = x - 4; px <= x + 4; px++) if (((px - x) / 4.5) ** 2 + ((py - y + 2) / 2.6) ** 2 < 1) sc.put(px, py, R.wood, 0.3 + 0.08 * (px - x) / 4, y);
+    line(sc, x + 2, y - 3, x + 9, y - 6, R.wood, 0.36, y, 1.3);
+    line(sc, x - 2, y - 2, x - 8, y - 5, R.wood, 0.24, y, 1.3);
+    line(sc, x - 14, y + 1, x - 8, y + 2, R.wood, 0.4, y + 2, 1.3);
+    return;
+  }
   line(sc, x - 3, y - 7, x - 5, y, R.wood, 0.36, y, 1.4);
   line(sc, x + 3, y - 7, x + 5, y, R.wood, 0.2, y, 1.4);
   line(sc, x, y - 7, x, y - 1, R.wood, 0.14, y, 1.4);
@@ -1036,6 +1045,88 @@ function stool(sc: Scene, p: P): void {
       sc.put(px, py, R.wood, py < y - 8 ? 0.8 - 0.02 * (px - x) : 0.4, y);
     }
   sc.blockEllipse(x, y - 1, 5, 2);
+}
+
+/** Snow drifted in across a floor from under a door, deepest at the door end (`w` long, toward -x when v is 'left'). */
+function drift(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const w = p.w ?? 44;
+  const dir = p.v === 'left' ? -1 : 1;
+  for (let k = 0; k <= w; k++) {
+    const px = x + dir * k;
+    const u = k / w;
+    // Ragged at the edges, tongues of it reaching further in here and there.
+    const half = Math.round((6 * (1 - u) ** 0.8 + 2) * (0.75 + 0.5 * vnoise(px * 0.25, 3, 73)));
+    const h = Math.max(0, Math.round(4 * (1 - u) ** 0.9 + (vnoise(px * 0.3, 2, 71) - 0.5) * 2));
+    for (let py = y - half; py <= y + half; py++) {
+      const v = Math.abs(py - y) / (half + 1);
+      if (v > 0.7 && hash2(px, py, 74) < (v - 0.7) * 2.5) continue;
+      const lift = Math.round(h * (1 - v));
+      // The side toward the room is in shadow, the top catches the window light.
+      for (let dy = 0; dy <= lift; dy++) {
+        const top = dy === lift;
+        const shade = (top ? 0.78 : 0.55) - 0.25 * u + (py < y ? 0.06 : -0.08) + 0.08 * hash2(px, py - dy, 72);
+        sc.put(px, py - dy, R.snow, shade, py);
+      }
+    }
+  }
+}
+
+/** A hole in a thatched roof: the sky through it, ragged straw round the edge, and a streak of snow come down under it. */
+function roofhole(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const w = p.w ?? 22;
+  for (let py = y - 6; py <= y + 6; py++)
+    for (let px = x - w / 2 - 3; px <= x + w / 2 + 3; px++) {
+      const d = ((px - x) / (w / 2)) ** 2 + ((py - y) / 5) ** 2 + (hash2(px, py, 73) - 0.5) * 0.5;
+      if (d < 1) sc.put(px, py, R.sky, 0.7 + 0.1 * hash2(px, py, 74), 2);
+      else if (d < 1.5) sc.put(px, py, R.thatch, 0.25 + 0.3 * hash2(px, py, 75), 2);
+    }
+  // Flakes coming down through it.
+  for (let k = 0; k < 14; k++) {
+    const px = Math.round(x + (hash2(k, 1, 76) - 0.5) * w);
+    const py = Math.round(y + 8 + hash2(k, 2, 77) * 60);
+    sc.put(px, py, R.snow, 0.98, 1);
+  }
+}
+
+/** Furs laid in a heap: two or three pelts, each a soft oval with a darker back. */
+function pelts(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const n = Math.max(1, Math.min(3, p.h ?? 2));
+  for (let k = 0; k < n; k++) {
+    const cx = x + (k - (n - 1) / 2) * 7;
+    const cy = y - k * 2;
+    const ramp = k % 2 ? R.leather : R.fur;
+    for (let py = cy - 3; py <= cy + 2; py++)
+      for (let px = cx - 9; px <= cx + 9; px++) {
+        const d = ((px - cx) / 9) ** 2 + ((py - cy) / 3.2) ** 2;
+        if (d < 1) sc.put(px, py, ramp, 0.42 + 0.4 * (1 - d) + 0.1 * hash2(px, py, 78), y);
+      }
+  }
+  sc.blockEllipse(x, y - 1, 10, 3);
+}
+
+/** Arms hung up on a wall, by `v`: sword, longsword, spear, bow or hatchet. x, y is where it hangs from. */
+function arms(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const v = p.v ?? 'sword';
+  const b = 96;
+  if (v === 'spear') {
+    line(sc, x - 16, y + 4, x + 16, y - 2, R.wood, 0.45, b, 1.2);
+    line(sc, x + 16, y - 2, x + 23, y - 4, R.metal, 0.75, b, 1.6);
+  } else if (v === 'bow') {
+    for (let k = -12; k <= 12; k++) sc.put(x + Math.round(5 * Math.cos((k / 12) * (Math.PI / 2))), y + 12 + k, R.wood, 0.5, b);
+    line(sc, x, y, x, y + 24, R.cream, 0.6, b, 1);
+  } else if (v === 'hatchet') {
+    line(sc, x, y, x, y + 14, R.wood, 0.45, b, 1.3);
+    for (let py = y; py < y + 5; py++) for (let px = x - 5; px < x; px++) sc.put(px, py, R.metal, 0.5 + 0.08 * (px - x), b);
+  } else {
+    const long = v === 'longsword' ? 26 : 20;
+    line(sc, x, y, x, y + long, R.metal, 0.82, b, 1.5);
+    line(sc, x - 4, y + 4, x + 4, y + 4, R.metal, 0.4, b, 1.2);
+    line(sc, x, y - 4, x, y + 3, R.leather, 0.4, b, 1.4);
+  }
 }
 
 /** A braided rag rug in rings, flat on the floor. */
@@ -1260,6 +1351,10 @@ Object.assign(PROPS, {
   caskrack: draw(caskrack),
   stool: draw(stool),
   rug: draw(rug),
+  drift: draw(drift),
+  roofhole: draw(roofhole),
+  pelts: draw(pelts),
+  arms: draw(arms),
   bookstack: draw(bookstack),
   hutwindow: draw(hutwindow),
   amulet: draw(amulet),

@@ -1,6 +1,7 @@
 // The country beyond the map. These are the settings and the wording the engine's generator
 // draws on; the screens themselves are made as the player walks into them.
 
+import { home } from './home';
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
 import { finds, wordSays } from './finds';
@@ -593,6 +594,7 @@ export const frontier: FrontierDef = {
   rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
   sights,
+  home,
   vaults,
   finds,
   trails,
@@ -933,7 +935,11 @@ export const frontier: FrontierDef = {
     shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it over the years: a bead, a bent coin, a twist of wool.',
     shrineFar: 'You say a few words. From here the stones do not seem to hear them.',
     hutLived: 'A hut, low and tight, with smoke at the roof-hole.',
-    hutEmpty: 'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',
+    hutEmpty: [
+      'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',
+      'A hut half under the snow, its roof sagging at one end. No smoke, and no tracks to the door but the wind\'s.',
+      'An empty hut, shut up against the cold. The woodpile by its wall has not been touched since the first snow.',
+    ],
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
     waymark: [

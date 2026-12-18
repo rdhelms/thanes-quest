@@ -19,7 +19,7 @@ export function named(sim: Sim, id: string): boolean {
   if (!f || !roomOf(c, id) || roomOf(c, id)!.scene.kind !== 'outdoor') return false;
   if (f.grid[id]) return f.gates[id] !== '';
   const at = parseWild(id);
-  return sights(c).has(id) || (!!at && !!crossingAt(c, at[0], at[1])) || Object.values(homes(c)).some((h) => wildId(h[0], h[1]) === id);
+  return sights(c).has(id) || (!!at && !!crossingAt(c, at[0], at[1])) || Object.values(homes(c)).some((h) => wildId(h[0], h[1]) === id) || sim.state.flags['home.at'] === id;
 }
 
 /** Has the player stood in this place? */
