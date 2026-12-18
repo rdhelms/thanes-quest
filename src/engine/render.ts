@@ -95,6 +95,9 @@ export class Renderer {
   private cam = { x: 0, room: '' };
   /** The game's words are shown beside the picture (a phone held upright): no box is drawn over it. */
   panel = false;
+  /** The falling snow's own clock: it stands still while ISKA holds it. */
+  private snowT = 0;
+  private snowAt = 0;
   /** Where whatever follows at the hero's heel stands: it is only drawn, and the simulation knows nothing of it. */
   private trail: { room: string; tick: number; x: number; y: number; dir: Dir; act: Act; frame: number; t: number } | null = null;
 
@@ -734,6 +737,10 @@ export class Renderer {
     const sc = sim.scene();
     const dark = sim.isDark();
     this.aim(shell);
+    // Said ISKA: for as long as the word holds, the snow stops in the air and the fires lie down.
+    const stilled = Number(st.flags.stilled ?? 0) > st.tick;
+    if (!stilled) this.snowT += shell.uiTick - this.snowAt;
+    this.snowAt = shell.uiTick;
 
     // The picture jolts for a moment when a blow lands: hardest when it is the hero who is struck.
     const jolt = shell.uiTick < shell.jolt.until ? shell.jolt.power : 0;
@@ -835,7 +842,8 @@ export class Renderer {
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
       else this.trail = null;
-      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, f, shell.uiTick, k) }));
+      // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
+      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
@@ -862,7 +870,7 @@ export class Renderer {
     // Snow on the air, out of doors: near flakes fall faster and brighter than far ones. Far from
     // the valley it comes thicker, and sideways.
     if (outdoors) {
-      const t = shell.uiTick;
+      const t = this.snowT;
       const at = parseWild(st.room);
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;
       // Once the weather has broken, the wind is gone, and at home there is hardly a flake.
@@ -889,8 +897,17 @@ export class Renderer {
         const speed = hung ? 0 : (near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5;
         const x = hung ? Math.floor(hash2(i, 1, 7) * PW) : Math.floor(hash2(i, 1, 7) * PW + Math.sin((t + i * 37) * 0.04) * 5 + t * ((hash2(i, 4, 7) - 0.5) * 0.4 - wind * (near ? 1 : 0.6)));
         const y = Math.floor(hash2(i, 2, 7) * PH + t * speed);
-        // Hanging flakes are a little blue, so that they show against the snow behind them.
-        fb[(PIC_Y + (((y % PH) + PH) % PH)) * SW + (((x % PW) + PW) % PW)] = spriteColour(hung && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        // Hanging flakes are a little blue, so that they show against the snow behind them; the
+        // nearest are small crystals, standing in the air at the height of your face. Snow held
+        // by ISKA looks the same.
+        const held = hung || stilled;
+        const [fx, fy] = [((x % PW) + PW) % PW, ((y % PH) + PH) % PH];
+        fb[(PIC_Y + fy) * SW + fx] = spriteColour(held && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        if (held && near && i % 2 === 0)
+          for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+            const [cx, cy] = [fx + dx, fy + dy];
+            if (cx >= 0 && cx < PW && cy >= 0 && cy < PH) fb[(PIC_Y + cy) * SW + cx] = spriteColour(R.ice, 1);
+          }
       }
     }
 

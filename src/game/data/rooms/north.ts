@@ -206,9 +206,13 @@ export const windend: RoomDef = {
       { t: 'boulder', x: 70, y: 140, r: 8, seed: 625 },
       { t: 'deadtree', x: 262, y: 128, h: 46, seed: 626 },
     ],
+    // Her footprints and the small ones beside them, going north; the town at the very edge of
+    // seeing; and the snow, stopped, thickening north into a wall.
     when: [
-      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 78, seed: 3 }] },
-      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 78, w: 22, seed: 3 }] },
+      { if: [HELD], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4 }, { t: 'prints', x: 150, y: 172, x1: 158, y1: 99, v: 'boots', seed: 3, lit: 2 }, { t: 'prints', x: 168, y: 172, x1: 163, y1: 99, v: 'small', seed: 4, lit: 2 }] },
+      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 3 }] },
+      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 60, seed: 3 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4, v: 'thaw' }] },
     ],
   },
   exits: { s: 'oldroad', n: 'hanging' },
@@ -269,9 +273,13 @@ export const hanging: RoomDef = {
     kind: 'outdoor', horizon: 54, walkTop: 86,
     layers: [...waste(54, 631)],
     props: [{ t: 'boulder', x: 250, y: 150, r: 7, seed: 635 }],
+    // The raven at the top of its wingbeat; the town, nearer, through the snow; her prints going
+    // on, deeper, and the small ones stopping.
     when: [
-      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, seed: 6 }] },
-      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, w: 22, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, seed: 6 }] },
+      { if: [HELD], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4 }, { t: 'raven', x: 204, y: 40 }, { t: 'prints', x: 151, y: 173, x1: 158, y1: 99, v: 'boots', seed: 5, lit: 3 }, { t: 'prints', x: 168, y: 173, x1: 165, y1: 141, v: 'small', seed: 6, lit: 2 }] },
+      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 56, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4, v: 'thaw' }] },
     ],
   },
   exits: { s: 'windend', n: 'hollow' },
@@ -346,11 +354,19 @@ export const hollow: RoomDef = {
   ],
   scene: {
     kind: 'outdoor', horizon: 54, walkTop: 96,
-    layers: [...waste(54, 641), { t: 'ice', x: 160, y: 132, rx: 46, ry: 10 }],
+    layers: [...waste(54, 641)],
     props: [{ t: 'boulder', x: 60, y: 150, r: 6, seed: 645 }],
+    // The town she was taking him to, still a long way off. The hollow: the drift under her hands,
+    // then (once the word has wiped it) the boy under it; after, what is left.
     when: [
-      { if: [{ any: [{ flag: 'hollow.seen' }, { flag: 'sol.said' }] }, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], props: [{ t: 'hump', x: 160, y: 130, w: 22, h: 6 }] },
-      { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 90, seed: 7 }] },
+      { if: [HELD], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4 }, { t: 'hands', x: 160, y: 129 }] },
+      { if: [BROKEN], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4, v: 'thaw' }] },
+      { if: [HELD, { not: { flag: 'hollow.seen' } }], props: [{ t: 'hollow', x: 160, y: 128, w: 104, v: 'drift' }] },
+      { if: [HELD, { flag: 'hollow.seen' }], props: [{ t: 'hollow', x: 160, y: 128, w: 104, v: 'window' }] },
+      { if: [BROKEN, { flag: 'coal.given' }], props: [{ t: 'hollow', x: 160, y: 128, w: 104, v: 'empty' }] },
+      { if: [BROKEN, { flag: 'boy.home' }], props: [{ t: 'hollow', x: 160, y: 128, w: 104, v: 'both' }] },
+      { if: [BROKEN, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], props: [{ t: 'hollow', x: 160, y: 128, w: 104, v: 'boy' }] },
+      { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
     ],
   },
   exits: { s: 'hanging' },

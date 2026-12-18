@@ -80,6 +80,8 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     // Whatever is in the air stops in the air, as the snow does, and hangs there until the word
     // ends; then it falls.
     for (const s of sim.rs.shots) if (s.drop === undefined) s.held = hold;
+    // And the weather: the falling snow stops in the air, and any fire near lies down flat, until the word lets go.
+    sim.state.flags.stilled = sim.state.tick + hold;
   } else if (word.kind === 'smite') {
     // A moment of daylight: the dead are struck and staggered by it, and the dark gives way.
     // The dead on their way north turn their faces from it and go on their way, as though nobody
