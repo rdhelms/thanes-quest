@@ -14,8 +14,26 @@ const ask = (who: string, label: string, topic: string, when?: Cond[]): { label:
 const LIT: Cond = { flag: 'hearth.lit' };
 const COLD: Cond = { not: LIT };
 const THAW: Cond = { flag: 'thaw.home' };
+/** The night the hearth is lit, while all Hollowmere is crowded into the hall. */
+const FEAST: Cond = { flag: 'hall.feast' };
+/** Lit, and the night of it over. */
+const AFTER: Cond[] = [LIT, { not: FEAST }];
 /** The woman with the ring came home by the coal, and Hollowmere knows it. */
 const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
+/** Toke's dog is home. */
+const ASH: Cond = { flag: 'ash.home' };
+/** The three who took Gorm's grain work his east field. */
+const FARM: Cond = { flag: 'thieves.farm' };
+/** The reavers' mother came home to the ford, and was buried under the Toft stone. */
+const RAGNA_HOME: Cond[] = [{ flag: 'bier.gone' }, { flag: 'bier.buried' }];
+/** Marta has said the reavers may bring Ragna in. */
+const RAGNA_KNOWN: Cond = { any: [{ flag: 'bier.yes' }, { flag: 'bier.named' }, { flag: 'bier.buried' }] };
+/** Fenn has his wife's amulet back. */
+const AMULET: Cond = { quest: 'errand', is: 2 };
+/** Fenn has told the Thane the sum, and where the road goes. */
+const TOLD: Cond = { quest: 'north', min: 2 };
+/** The winter is broken, up north. */
+const BROKEN: Cond = { flag: 'winter.broken' };
 /** What Marta tells of the woman who came home by the coal. */
 const SHE_CAME = `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."`;
 
@@ -53,19 +71,23 @@ export const chars: Record<string, CharDef> = {
     ],
     topics: {
       elder: [
-        { if: [LIT], say: `"She slept a day and a night in her chair, after. Nobody said so. Don't you say so either."` },
+        { if: [FEAST], say: `"Look at her, still on that stool with her hand on the child, as if she's afraid it'll stop if she lifts it." Sigga wipes her eyes with the back of a floury wrist. "Don't you tell her I cried."` },
+        { if: AFTER, say: `"She slept a day and a night in her chair, after. Nobody said so. Don't you say so either."` },
         { say: `"Marta Coldhand. She's been Elder here forty winters. She's sat up in that hall nine days now with Odd's girl, and comes down once a day to count us. I wouldn't ask her how the child is. Nobody asks twice."` },
       ],
       tova: [
-        { if: [LIT], say: `"Up, and eating, and telling everybody what things are called. She's renamed my oven."` },
+        { if: [FEAST], say: `"Asleep. Properly asleep, with her mouth shut." Sigga keeps looking over at the bed. "I've looked four times. I'll look again in a minute."` },
+        { if: AFTER, say: `"Up, and eating, and telling everybody what things are called. She's renamed my oven."` },
         { say: `"That's Tova, Odd's girl. She was seven at harvest. She took the lung-cold at midwinter, the same night the fires went. Marta has her up at the hall." Sigga looks at her dough. "I baked her a little loaf of her own, the first morning. It's on the board with the rest."` },
       ],
       hall: [
-        { if: [LIT], say: `"Warmest place in Hollowmere, again. You've a bed in it, I hear. Nobody's had a bed in that hall but an Elder since before my grandmother."` },
+        { if: [FEAST], say: `"Warm," says Sigga, as if it were the name of somebody she had given up on. "Feel it. Warm."` },
+        { if: AFTER, say: `"Warmest place in Hollowmere, again. You've a bed in it, I hear. Nobody's had a bed in that hall but an Elder since before my grandmother."` },
         { say: `"That's the Elder's hall. Marta's been in there with the child since midwinter. They say it's colder inside than out. I've not been asked in to see."` },
       ],
       hearth: [
-        { if: [LIT], say: `"Every one of them lit, and staying lit. I've stopped getting up in the night to look." She does not sound as if she has stopped.` },
+        { if: [FEAST], say: `"It took. I saw it take." Sigga holds her hands out to it with everybody else. "I'll not believe it till it's still burning in the morning."` },
+        { if: AFTER, say: `"Every one of them lit, and staying lit. I've stopped getting up in the night to look." She does not sound as if she has stopped.` },
         { say: `"It was midwinter night. I'd banked mine, same as always, and I woke because the room had gone quiet. The fire had lain down. That's the only way I can say it: lain down, like a dog that's been told to. They all had."` },
       ],
       dough: [
@@ -74,7 +96,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's eleven loaves' worth, every morning: one for each roof. It's frozen on the board before I've done shaping it." She raps one with her knuckles, and it rings. "In case, I said. In case today is the day an oven stays lit. And it gives me somewhere to be that isn't that room."` },
       ],
       inn: [
-        { if: [LIT], say: `"Halla slept a day and a night. Then she got up and scrubbed the whole inn, to get the smell of all of us out of it."` },
+        { if: [FEAST], say: `"Empty, for once. Everybody's in here. Halla's asleep on her feet at the back, and nobody's to wake her."` },
+        { if: AFTER, say: `"Halla slept a day and a night. Then she got up and scrubbed the whole inn, to get the smell of all of us out of it."` },
         { say: `"Halla's is the only fire that didn't go out, because Halla didn't let it. A stick at a time, for nine days. Everybody's in there in blankets, breathing each other's breath."` },
       ],
       well: [
@@ -113,8 +136,90 @@ export const chars: Record<string, CharDef> = {
         { if: [LIT], say: `"I shall get used to it. Give me a week. I got used to my husband, and he was a harder word."` },
         { say: `"A what? That's a word out of the oldest stories. Hollowmere had Thanes when it had walls, my grandmother said. I don't think it ever had walls."` },
       ],
+      food: [
+        { if: [LIT], say: `"Bread," says Sigga, and puts some in your hand. "There. Now you've asked."` },
+        { say: `"Bread?" She raps a loaf on the board, and it rings like a pot. "That's bread. You'd break a tooth on it. Halla has stew, and it's mostly hot."` },
+      ],
+      halla: [
+        { if: [LIT], say: `"She's back to watering the ale. That's how you know a thing's mended, in Hollowmere."` },
+        { say: `"Halla hasn't slept since midwinter, whatever she tells you. Ask her, and she'll say she has. Nobody argues with Halla."` },
+      ],
+      toke: [
+        { if: [ASH], say: `"He's got that dog back, and she's thinner than he is. He came past my door with her this morning and said good morning to me. Toke! I had to sit down on the step."` },
+        { say: `"Toke's been on Halla's floor nine nights, watching the door. His dog went out the night the fires went. He doesn't say so, and nobody says so to him."` },
+      ],
+      gorm: [
+        { if: [FARM], say: `"Gorm's got three robbers living in his barn, and he's never looked happier. I took them a loaf. The big one said thank you as if it hurt him."` },
+        { if: [{ flag: 'thieves.fought' }], say: `"He's got his grain back. He doesn't say how, and nobody asks him."` },
+        { if: [{ quest: 'stores', is: 2 }], say: `"He's got his grain back, and goes into the barn to look at it. I've seen him. He takes his hat off."` },
+        { say: `"Poor Gorm. They took his seed grain and laughed at him while they did it. He went out to them in his shirt." She lowers her voice. "In his shirt."` },
+      ],
+      runa: [
+        { if: [LIT], say: `"Runa's bottle did it, they're saying, or Marta did, or you did. I say it was all three, and nobody gets to be pleased with themselves."` },
+        { say: `"Runa was the quiet one, when we were girls, and she went off to live with the mushrooms. She makes the black stuff." Sigga points her chin down the south road. "Don't eat anything she gives you till you've asked what it is."` },
+      ],
+      ragna: [
+        { if: RAGNA_HOME, say: `"We carried stones for her, half the village. I took a loaf up and left it on the Toft stone." She looks at her floury hands. "Well. She'd been away a long time, and it was her oven."` },
+        { if: [{ flag: 'bier.buried' }], say: `"Odd brought her in on a sled, Ragna Toft that was, and put her under the Toft stone. Nobody went up but him and Marta. I took a loaf up after, all the same. It was her oven."` },
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft. Marta told me at the well." Sigga stops shaping. "My bakehouse was her father's house. He burned everything she left, in the square, so Marta says. I've baked on that hearth twenty years, and never known whose it was."` },
+        { say: `"There's no Ragna in Hollowmere." She thinks about it. "There was a Toft girl, my mother said, a long time ago, that nobody named. My bakehouse was the Toft house. I don't know any more than that, and I've never liked to ask."` },
+      ],
+      reaver: [
+        { if: RAGNA_HOME, say: `"I gave the old one a loaf for the road, the morning they came. He held it as if it was the first bread he'd seen, and then he put it inside his coat, and went."` },
+        { say: `"They come into Halla's sometimes, and pay, and say Hollowmere as if it were a long word. I give them yesterday's bread. Not because I'm frightened of them. Because it's yesterday's."` },
+      ],
+      iska: [
+        { if: [LIT], say: `"Is that what she was saying, all those nine days? Odd says her lips never stopped." Sigga rubs her arms. "I don't want to know a word like that. I'd say it by accident, over the dough."` },
+        { say: `"Is that a word? It sounds like something you'd say to a goat."` },
+      ],
+      word: [{ say: '', do: [{ cmd: 'ask sigga about iska' }] }],
+      ring: [
+        { if: [LIT], say: `"Marta's ring. It was always too big for her. I hope it fits you better. Keep it out of my dough."` },
+        { say: `"The Elder's ring? Brass, and loose on her. She turns it with her thumb when she's counting us."` },
+      ],
+      bottle: [
+        { if: [LIT], say: `"Tova had every drop, Marta says, and made a face like a cat in the rain. That's how you know it's medicine."` },
+        { say: `"Runa's black stuff? Keep it in your coat. Don't let Halla see it; she'll want to sell it."` },
+      ],
+      flint: [
+        { if: [LIT], say: `"Halla gave you her flint? She'd not have given her own mother that flint."` },
+        { say: `"Halla's flint? She's worn it round her neck since midwinter like a wedding ring."` },
+      ],
+      tarn: [
+        { if: [AMULET], say: `"Fenn came in for flour, and said thank you. I didn't know he had it in him. Somebody says you fetched him something off the ice."` },
+        { say: `"Fenn's tarn. Don't go out on it. His wife went through it, when I was small. He's never once said her name to me."` },
+      ],
+      north: [
+        { if: [THAW], say: `"You came back down it. I'd have put money on you not coming, and I'd have lost it gladly."` },
+        { if: [TOLD], say: `"North? Past the gate? Nobody goes up there, and nobody comes down." She looks at you, and starts wrapping a loaf. "You'll take bread."` },
+        { say: `"There's nothing north but the barrow and the tarn, and past them nothing anybody goes to."` },
+      ],
+      wight: [
+        { if: [BROKEN], say: `"They've sat down, Toke says, all along the roads. I said a prayer for them. I don't know any prayers, so it was mostly about bread."` },
+        { say: `"Marta says the dead out there don't lie still. Ours do. That's what the barrow stone is for, and that's all I want to know about it."` },
+      ],
+      kneeler: [
+        { if: CAME, say: `"She came out of Marta's hearth in the middle of supper, with the little one in her arms, and Tova saw the ring before any of us. I'd made eleven loaves that morning, out of habit." Sigga is quiet a moment. "One was for him, it turns out."` },
+      ],
+      ember: `"A coal from Marta's hearth, in a box? My grandmother had a story about a coal that knew its way home. I thought it was only a story."`,
+      sheep: [
+        { if: [{ flag: 'farm.stray' }], say: `"Four! Gorm told me. He told everybody. I think he told the well."` },
+        { say: `"Gorm's ewes? Three left, and he counts them when he thinks nobody's looking."` },
+      ],
+      amulet: [{ say: '', do: [{ cmd: 'ask sigga about tarn' }] }],
+      gap: [{ say: '', do: [{ cmd: 'ask sigga about north' }] }],
+      sledge: [{ say: '', do: [{ cmd: 'ask sigga about ragna' }] }],
+      grain: [{ say: '', do: [{ cmd: 'ask sigga about gorm' }] }],
+      bandit: [{ say: '', do: [{ cmd: 'ask sigga about gorm' }] }],
+      dog: [{ say: '', do: [{ cmd: 'ask sigga about toke' }] }],
+      boy: [{ if: CAME, say: '', do: [{ cmd: 'ask sigga about kneeler' }] }],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask sigga about tova' }] }],
     },
-    shrug: `"I wouldn't know about that," says Sigga. "I know bread, and I know who owes me for it."`,
+    shrug: [
+      { if: [LIT], say: `"Now there's a thing I've never been asked," says Sigga, and plainly means to go and ask somebody else.` },
+      { say: `Sigga thinks about it, shaping dough that will not rise. "No," she says. "Nobody's said a word about that, and they've said a word about everything else."` },
+    ],
     menu: [
       ask('sigga', 'The fires', 'hearth'),
       ask('sigga', 'The dough', 'dough', [COLD]),
@@ -168,6 +273,7 @@ export const chars: Record<string, CharDef> = {
     id: 'tova',
     name: 'Tova',
     nouns: ['tova'],
+    busy: [{ if: [FEAST], say: 'Tova is asleep, and the furs go up and down. You let her be.' }],
     spec: { size: 0.7, skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'cream', legs: 'cream', boots: 'fur', dress: true, collar: 'fur' },
     look: 'A girl of about seven, sitting on the edge of the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
     lookWhen: [{ if: [{ knows: 'word:sol' }], look: 'A girl of about seven, by the hearth, with a lump of purple wool in her lap and two needles going at it like somebody killing a snake.' }],
@@ -193,6 +299,9 @@ export const chars: Record<string, CharDef> = {
       hearth: `"That's your side and this is mine," says Tova. "The fire's in the middle. It's fair."`,
       bed: `"That's your side and this is mine," says Tova. "The fire's in the middle. It's fair."`,
       cup: `"Nobody drinks it. I asked why and everybody said a different thing, so nobody knows."`,
+      iska: `"Marta said one word over and over, Da says, all the time I was asleep. I asked her what it was. She said never you mind." Tova considers. "So I don't."`,
+      word: [{ say: '', do: [{ cmd: 'ask tova about iska' }] }],
+      dog: [{ if: [ASH], say: `"Toke's dog is called Grey Biscuit," says Tova. "Toke says she's called Ash. Toke's wrong."` }],
     },
     shrug: `"I don't know," says Tova. "I've been asleep."`,
     menu: [ask('tova', 'The long breath', 'elder'), ask('tova', 'Her knitting', 'muffler', [{ knows: 'word:sol' }]), ask('tova', 'What she was going to say', 'weather')],
@@ -289,7 +398,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"I did," says Marta. "Once. It was enough."` },
       ],
       tova: [
-        { if: [LIT], say: `"She's mending, and she's loud about it. She has named the bellows, the hearth and you, and none of you asked."` },
+        { if: [FEAST], say: `"Asleep." Marta does not take her hand off the furs. "Breathing in and out, like anybody. Let her."` },
+        { if: AFTER, say: `"She's mending, and she's loud about it. She has named the bellows, the hearth and you, and none of you asked."` },
         { say: `"She's seven years old. She took the lung-cold at midwinter, and she is no worse than she was." Marta's hand does not move on the furs. "There's nothing more to tell than that."` },
       ],
       barrow: [
@@ -300,7 +410,10 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's where we put our dead. I don't intend to have it opened this winter."` },
       ],
       hearth: [
-        { if: [LIT], say: `"It burns. I sit by it of an evening and do nothing at all, which I haven't done in forty years. I find I'm rather good at it."` },
+        { if: [FEAST], say: `"It took," says Marta. She is looking at it, not at you, and her hand has not left the furs.` },
+        { if: AFTER, say: `"It burns. I sit by it of an evening and do nothing at all, which I haven't done in forty years. I find I'm rather good at it."` },
+        { if: [{ flag: 'hall.tried' }, COLD], say: `"You saw what it does." She does not look at the hearth. Her lips go on moving.` },
+        { if: [{ flag: 'hall.laid' }, COLD], say: `"You've laid it well," says Marta. "It won't take." Her lips move.` },
         { say: `"It's dead. Light it, and it lies down like all the others." Her lips move.` },
       ],
       fenn: [
@@ -370,7 +483,6 @@ export const chars: Record<string, CharDef> = {
         { if: [{ flag: 'winter.broken' }], say: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who have stopped. Somebody will have to dig."` },
         { say: `"Past the ridge and the river it's nobody's country. Trappers, reavers, and the dead, who don't stay where they're put any more. Nobody out there buries anybody. The ground's too hard for a spade."` },
       ],
-      reaver: `"They took Gorm's seed grain, and they'd have the roofs off us if roofs would carry." Marta bites off a thread. "Every one of them was somebody's, once, somewhere that got too cold to keep. That doesn't make them less trouble. It makes them more."`,
       bandit: [
         { if: [{ flag: 'thieves.farm' }], say: `"Gorm's three? Gorm's three now, it seems. He'll be robbed blind at halves, and he knows it, and he whistles going past my door."` },
         { say: `"They took Gorm's seed grain, two nights after the fires went. A valley with one chimney smoking looks like a valley with nobody left to mind it."` },
@@ -383,9 +495,76 @@ export const chars: Record<string, CharDef> = {
       sol: [{ if: [{ knows: 'word:sol' }], say: `"The sun's name." Marta looks at the fire, which is standing up very straight. "Don't say it in here. Don't say anything of that kind in here, ever."` }],
       gap: [{ if: [{ quest: 'north', min: 4 }], say: `"You've been up it." She does not ask what is there.` }, { say: `"Fenn's gate. Ask Fenn. He's wanted to go up that road since before I was born, and he'll be glad of somebody to be angry with about it."` }],
       tree: [{ if: [{ flag: 'seen.hangtree' }], say: `"Reavers' country. I've heard what hangs in that tree." Marta's needle stops. "I don't want it told me in my own hall."` }, { say: `"Trees I can't help you with. Toke knows the woods."` }],
+      iska: [
+        { if: [BROKEN], say: `"She said it for three hundred winters, Fenn says." Marta's needle stops. "I managed nine days. I've stopped being proud of the nine days."` },
+        { if: [LIT], say: `"I said it for nine days. I'll not say it again, and I'll thank you not to say it in this hall." She looks at the hearth, which burns. "It does what it says. That's the worst thing about it."` },
+        { say: '', do: [{ cmd: 'ask elder about word' }] },
+      ],
+      veth: [{ if: [{ knows: 'word:veth' }], say: `"The one on the ridge." Marta does not look up. "I never put my hand on that stone. One was enough."` }],
+      orun: [{ if: [{ knows: 'word:orun' }, { not: { flag: 'fenn.told' } }], say: `"Fenn will want to know where you found it. Tell him before you tell me. He's waited longer."` }],
+      odd: [
+        { if: [LIT], say: `"At his forge, telling the iron about it. He'll tell her when he's finished telling the iron. He was always that way round."` },
+        { say: `"He sits on my step because I won't have him in. He'd take her hand, and she'd feel how cold his is." She looks at the furs. "And so would he."` },
+      ],
+      halla: [
+        { if: [THAW], say: `"She waters the ale. I've known for thirty years. I let her."` },
+        { if: [LIT], say: `"Asleep, I hope. She'll not thank me for saying it, but nobody in this valley did more than Halla this winter. Not me. Not you."` },
+        { say: `"Halla has kept one fire alive nine days, a stick at a time. When this is over I'll owe her more than this village has."` },
+      ],
+      toke: [
+        { if: [ASH], say: `"His dog's home, I'm told. Good. A hunter without a dog talks to himself, and Toke has nothing to say."` },
+        { say: `"He went into the pinewood after wolves, he says." She bites off a thread. "Toke never went after a wolf in his life without his dog."` },
+      ],
+      dog: [{ say: '', do: [{ cmd: 'ask elder about toke' }] }],
+      gorm: [
+        { if: [FARM], say: '', do: [{ cmd: 'ask elder about bandit' }] },
+        { if: [{ quest: 'stores', is: 2 }], say: `"He has his grain. He'll sow it, and something will eat it, and he'll sow it again. That's Gorm."` },
+        { say: `"I told him he'd be no use to me dead. He took it as a kindness." She looks at the girl. "It wasn't, quite."` },
+      ],
+      grain: [{ say: '', do: [{ cmd: 'ask elder about bandit' }] }],
+      sheep: [
+        { if: [{ flag: 'farm.stray' }], say: `"Gorm's four. He came up to the hall to tell me. I said I could count to four. He said he'd not been sure he could."` },
+        { if: [LIT], say: `"Gorm's three. I count them too, when I go past. I count everything."` },
+      ],
+      brekka: `"Brekka comes in at midsummer, sells her skins to Odd, insults Halla's ale, and goes. I like her very much. Don't tell her."`,
+      reaver: [
+        { if: RAGNA_HOME, say: `"Three of them stood at my ford at first light with no spears, and the oldest one cried, and didn't wipe it." Marta bites off a thread. "I've thought worse of reavers all my life. I shall have to think again, and I'm too old for it."` },
+        { say: `"They took Gorm's seed grain, and they'd have the roofs off us if roofs would carry." Marta bites off a thread. "Every one of them was somebody's, once, somewhere that got too cold to keep. That doesn't make them less trouble. It makes them more."` },
+      ],
+      sledge: [{ say: '', do: [{ cmd: 'ask elder about ragna' }] }],
+      bottle: [
+        { if: [LIT], say: `"She had all of it. She made a face." Marta almost smiles. "Runa will want to hear about the face."` },
+        { if: [{ quest: 'hearth', min: 3 }], say: `"Put it on the table." She does not look at it. Her lips go on moving.` },
+      ],
+      flint: [
+        { if: [{ flag: 'hall.laid' }, COLD, { not: { flag: 'marta.stopped' } }], say: '', do: [{ cmd: 'give flint elder' }] },
+        { if: [COLD], say: `"Halla's flint." Her lips go on moving between the words. "It won't take. Nothing takes."` },
+        { say: `"Keep it. You've a better use for it than I have."` },
+      ],
+      tarn: [
+        { if: [AMULET], say: `"Fenn came to the hall door and stood in it, and didn't come in, and said you'd fetched Asa's necklace off the ice. Then he went home." She sews. "It was the longest visit he's paid me in forty years."` },
+        { say: `"Fenn's tarn. Don't walk on it. Asa did."` },
+      ],
+      dolmen: [
+        { if: [{ knows: 'word:sol' }], say: '', do: [{ cmd: 'ask elder about sol' }] },
+        { if: [TOLD], say: `"The Giant's Table is south, past the first wall: further than anybody from Hollowmere has walked in my lifetime." She looks at you. "Until presently."` },
+      ],
+      glove: [{ say: '', do: [{ cmd: 'ask elder about ivar' }] }],
+      amulet: [{ say: '', do: [{ cmd: 'ask elder about tarn' }] }],
+      menhir: [
+        { if: [LIT], say: '', do: [{ cmd: 'ask elder about word' }] },
+        { say: `"It's a stone. There are a great many of them." Her lips move.` },
+      ],
+      tower: [
+        { if: [LIT], say: '', do: [{ cmd: 'ask elder about word' }] },
+        { say: `"It's on the way to Runa's. Go past it."` },
+      ],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask elder about tova' }] }],
     },
     shrug: [
-      { if: [LIT], say: `"That's past what I know," says Marta, "and I don't guess. Ask Fenn. He does."` },
+      { if: [THAW], say: `"Ask me at supper," says Marta. "I'll have forgotten I didn't mean to answer."` },
+      { if: [LIT], say: `Marta looks at you over her mending until you begin to wish you had not asked.` },
       { if: [{ quest: 'hearth', min: 3 }], say: `"Not now," says Marta. Her lips go on moving.` },
       { say: `"I have a child to keep," says Marta. "Bring me that bottle, and then ask me what you like."` },
     ],
@@ -438,7 +617,8 @@ export const chars: Record<string, CharDef> = {
       sword: `"It's iron, sharp on both sides and pointed at one end. Twenty-five silver, and it'll outlast you."`,
       shield: `"Limewood and hide, for fifteen silver. Stand behind it and most things bounce."`,
       hearth: [
-        { if: [LIT], say: `"It took the first spark like dry moss. Nine days I couldn't get it to hold a coal." He feeds it without looking, the way you would scratch a dog.` },
+        { if: [FEAST], say: `"Cold yet. I'll light it in the morning." Odd does not take his eyes off the bed. "It can wait a night. It's waited nine."` },
+        { if: AFTER, say: `"It took the first spark like dry moss. Nine days I couldn't get it to hold a coal." He feeds it without looking, the way you would scratch a dog.` },
         { say: `"I've laid my fire every morning for nine days, and every morning it lies down." He opens one hand and closes it. "You can't hammer the cold out of a thing. You only break it."` },
       ],
       anvil: [
@@ -452,7 +632,8 @@ export const chars: Record<string, CharDef> = {
       hatchet: `"If you mean the one by the woodpile, I never saw it, and I don't want it back."`,
       work: `"I sell what I make. I don't hire."`,
       tova: [
-        { if: [LIT], say: `"She's named the bellows," says Odd. "I'm not to tell you what."` },
+        { if: [FEAST], say: `Odd only shakes his head. He has his daughter's foot in his hand, and he is not letting go of it to talk.` },
+        { if: AFTER, say: `"She's named the bellows," says Odd. "I'm not to tell you what."` },
         { say: `"She's seven." He says nothing more for a while. "She was going to say something. She had her mouth open for it."` },
       ],
       elder: [
@@ -468,8 +649,73 @@ export const chars: Record<string, CharDef> = {
         { if: [THAW], say: `"Thaw's hard on a roof and easy on a smith. I'll be making hinges till midsummer."` },
         { say: `"Things keep, in the cold," says Odd. "That's what's wrong with it."` },
       ],
+      halla: [
+        { if: [LIT], say: `"She brought me soup on that step, nine days, and never once asked how I was." He turns the iron. "Best woman in the valley."` },
+        { say: `"She keeps a fire. Nine days." He looks at his hands. "I couldn't keep mine one morning."` },
+      ],
+      sigga: [
+        { if: [LIT], say: `"She brings bread. I eat it now. She stands and watches me eat it, the way you'd watch a quench."` },
+        { say: `"Sigga brings bread. I don't eat it. She brings it anyway."` },
+      ],
+      toke: [
+        { if: [ASH], say: `"He brought his dog past the forge. She sat and watched the sparks as if she'd never seen fire. Maybe she hadn't, for a while."` },
+        { say: `"Toke's hand's bad. A bite goes bad in this cold. Iron's the same: a crack goes in further every day you leave it."` },
+      ],
+      gorm: [
+        { if: [FARM], say: `"I'm making Gorm three spades. He wants them yesterday. That's three more pair of hands than he had."` },
+        { say: `"Gorm's a good man and a bad farmer. He'd tell you so himself." Odd turns his hand over. "I'd have gone out with him, after his grain, if he'd asked. He didn't ask."` },
+      ],
+      fenn: `"Fenn taught me my letters. I made him a pen-knife. We're square."`,
+      runa: [
+        { if: [LIT], say: `"I said I'd shoe Runa's goat for nothing as long as I live. I'll do it. She'll make me."` },
+        { say: `"Runa's stuff smells like a wet forge." He looks at nothing for a while. "If it works, I'll shoe her goat for nothing as long as I live."` },
+      ],
+      ragna: [
+        { if: RAGNA_HOME, say: `"I carried the stones. The old one lifted more than I did, at his age. He knew how." Odd turns the iron over. "He'd done it before, somewhere."` },
+        { if: [{ flag: 'bier.buried' }], say: `"I fetched her on a sled. Light as kindling. I put her under the Toft stone, and Marta stood by, and nobody else came."` },
+        { if: [RAGNA_KNOWN], say: `"Marta says I'm to carry stones for a woman I never met. I'll carry them."` },
+      ],
+      reaver: `"They buy nails off me when they've silver. They pay for what they take from a forge, I'll say that. You don't rob a man who can make you a worse knife."`,
+      iska: [
+        { if: [LIT], say: `"That's the word, is it." Odd turns the iron over and looks at it for a long time. "Don't say it near my forge. Iron remembers."` },
+        { say: `"Words aren't my trade. You can't hammer a word."` },
+      ],
+      word: [{ say: '', do: [{ cmd: 'ask odd about iska' }] }],
+      bottle: [
+        { if: [LIT], say: `"She spat half of it down my shirt." Odd very nearly smiles. "Best shirt I own."` },
+        { say: `"Runa's black stuff." He looks at it, and then away. "Give it to Marta. I can't be in there."` },
+      ],
+      flint: `"I made the steel for that flint, the year Halla married. It's good steel. Strike it like you mean it."`,
+      wolf: [{ if: [{ flag: 'pinewood.clear' }], say: `"Quiet in the pinewood, Toke says. I don't go in the pinewood."` }, { say: `"I made Toke's arrowheads. They didn't help him."` }],
+      dog: [{ say: '', do: [{ cmd: 'ask odd about toke' }] }],
+      bow: `"Toke's yew. I put the nocks on her. She pulls to the left; he'll have told you. He tells everybody."`,
+      thane: [{ if: [LIT], say: `"A Thane wants better iron than you've got. Bring silver."` }, { say: `"Never met one. Nobody has."` }],
+      tarn: [
+        { if: [AMULET], say: `"Fenn came to the forge and asked me to make him a nail. One nail. He stood and watched me make it." Odd shrugs. "Paid for it, too."` },
+        { say: `"Fenn's water. It doesn't freeze right in the middle. I don't trust anything that doesn't freeze right."` },
+      ],
+      north: [
+        { if: [THAW], say: `"You came back." He looks at you the way he would look at a blade out of the quench, for cracks. He does not find any. "Good."` },
+        { if: [TOLD], say: `"North." He puts the hammer down. "Wear the mail. Not for show."` },
+      ],
+      wight: [
+        { if: [BROKEN], say: `"Sat down, Toke says. Good. Iron rests too, if you let it cool slow."` },
+        { say: `"Dead men in iron I never made." He thinks about it. "I'd like to see the iron. I'd not like to see them."` },
+      ],
+      kneeler: [{ if: CAME, say: `"Tova gave the boy her blanket. I made a pin for it, so it would stay." He says nothing else about it.` }],
+      amulet: [{ say: '', do: [{ cmd: 'ask odd about tarn' }] }],
+      gap: [{ say: '', do: [{ cmd: 'ask odd about north' }] }],
+      sledge: [{ say: '', do: [{ cmd: 'ask odd about ragna' }] }],
+      grain: [{ say: '', do: [{ cmd: 'ask odd about gorm' }] }],
+      bandit: [{ say: '', do: [{ cmd: 'ask odd about gorm' }] }],
+      boy: [{ if: CAME, say: '', do: [{ cmd: 'ask odd about kneeler' }] }],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask odd about tova' }] }],
     },
-    shrug: `"I talk about iron," says Odd, "and I've just about finished doing that."`,
+    shrug: [
+      { if: [LIT], say: `Odd thinks about it while he works, and by the time the iron has gone dull he has plainly forgotten the question.` },
+      { say: `"I talk about iron," says Odd, "and I've just about finished doing that."` },
+    ],
     full: `"And carry it where?" Odd looks from %s to your pack and back. "Lighten that first. I sell iron. I don't sell mules."`,
     menu: [
       // His girl first: while she lies in the hall, he is a father before he is a shop.
@@ -494,6 +740,7 @@ export const chars: Record<string, CharDef> = {
     id: 'halla',
     name: 'Halla',
     nouns: ['halla'],
+    busy: [{ if: [FEAST], say: 'Halla is asleep on her feet at the back of the hall. You let her be.' }],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'green', boots: 'leather', dress: true, apron: 'cream' },
     look: 'A big woman on a stool at the side of the fire, feeding it one stick at a time, the way you would feed a lamb that has stopped wanting to eat. Her eyes are red to the rims.',
     lookWhen: [{ if: [LIT], look: 'The innkeeper: a big woman with her sleeves rolled, who has plainly slept, and washed, and is enjoying both.' }],
@@ -535,11 +782,11 @@ export const chars: Record<string, CharDef> = {
       ],
       barrow: [{ if: CAME, say: `"We all went up. Marta said not this winter, and then she said yes."` }, { say: `"Where we'll all end up, if Marta lets us. She says not this winter."` }],
       elder: [
-        { if: [LIT], say: `"She slept a day and a night in her chair, after. Nobody's said so to her, and nobody's going to."` },
+        { if: AFTER, say: `"She slept a day and a night in her chair, after. Nobody's said so to her, and nobody's going to."` },
         { say: `"She comes down once a day and counts us. She doesn't say anything. She looks at each one, and goes back up." Halla puts a stick on. "Don't ask her about the child."` },
       ],
       tova: [
-        { if: [LIT], say: `"She was down here this morning telling my fire what its name is."` },
+        { if: AFTER, say: `"She was down here this morning telling my fire what its name is."` },
         { say: `"Odd's Tova. Marta's had her up at the hall since midwinter, under every fur in the village. Mine too. Nobody's seen her. Marta says she's not worse." She puts a stick on. "Nine days is a long time not to be worse."` },
       ],
       work: [
@@ -553,6 +800,7 @@ export const chars: Record<string, CharDef> = {
           say: `"Now there's a fire worth sitting by, people sit, and talk. There are three out in the wild who know that country better than anyone under a roof. Brekka the trapper. Old Ivar One-Glove, if the bears haven't finished what they started. And Runa, who you've met." She fills a horn. "If you mean to walk far out there, find one of them first."`,
           do: [{ run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }, { note: 'Two more steadings are marked on your map.' }],
         },
+        { if: [{ flag: 'ash.named' }], say: `"Gorm there had his seed grain taken. Toke you've heard about." She puts a stick on. "And Marta's been looking for somebody she can spare." She glances at you, for the first time. "She found you, then."` },
         { say: `"Gorm there had his seed grain taken. Toke lost his dog the night the fires went: Ash, a grey bitch with the best nose in the valley. He went into the pinewood after her two nights later, and came back with his hand like that, and he's not said a word about her since." She puts a stick on. "And Marta's been looking for somebody she can spare." She glances at you, for the first time. "She found you, then."`, do: [{ set: 'ash.named' }, { set: 'wolves.news', to: ' Halla says his dog went out the night the fires went, and never came back: a grey bitch called Ash.' }] },
       ],
       name: `"Halla. Everybody here will tell you I water the ale. I do. It needs it."`,
@@ -584,8 +832,81 @@ export const chars: Record<string, CharDef> = {
       ],
       eldmark: `"Before my time, mostly. My grandmother said they came through a family a winter, going south, with everything they had on their backs, for longer than she could count. Then there weren't any more of them to come."`,
       wight: `"Not in here, they don't. Ask Runa. She lives out among them."`,
+      odd: [
+        { if: AFTER, say: `"Hammering. You can hear it from here, all day. Nine days of quiet, and now that." She does not sound as if she minds.` },
+        { say: `"On the hall step, nine days, and he won't come in for soup. I take it out to him. He eats it, so he's not dead, whatever he looks like."` },
+      ],
+      sigga: [
+        { if: AFTER, say: `"Baking. The whole square smells of it. I've lost two customers to her already this morning."` },
+        { say: `"Out at her board in the cold, making bread that won't rise. I've told her to come in. She says the dough needs company."` },
+      ],
+      gorm: [
+        { if: [FARM], say: '', do: [{ cmd: 'ask halla about bandit' }] },
+        { if: [{ quest: 'stores', is: 2 }], say: `"He has his grain back. He drank a horn to it, and went home to look at it."` },
+        { say: `"In the corner with his head in his hands. Robbed of his seed grain, and laughed at while it was done, and that's the part he minds." She puts a stick on.` },
+      ],
+      grain: [{ say: '', do: [{ cmd: 'ask halla about gorm' }] }],
+      ragna: [
+        { if: RAGNA_HOME, say: `"I sent a jug down to the ford, for after. They drank it standing, the three of them, and gave me the jug back washed." Halla shakes her head. "Reavers! I've had regulars thirty years who never washed a jug."` },
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft. My mother remembered the fire in the square: everything the girl owned, on a heap, and her father with the torch, and nobody said a word." Halla wipes the counter. "Nobody's said a word for fifty years, by the sound of it."` },
+        { say: `"Ragna? Not a name I've poured for."` },
+      ],
+      iska: [
+        { if: [THAW], say: `"I don't know what you did up there, and I've decided I don't want to," says Halla. "I'm sticking to that."` },
+        { if: [LIT], say: `"Don't." Halla holds up a hand. "Whatever it is, I don't want it said in here. I fed that fire nine days on the strength of not knowing."` },
+        { say: `Halla puts a stick on. "Don't go saying words like that near my fire."` },
+      ],
+      word: [{ say: '', do: [{ cmd: 'ask halla about iska' }] }],
+      thane: [
+        { if: [LIT], say: `"Thane." Halla tries the word. "In here it means a horn on the house the first night, and paid for after."` },
+        { say: `"That's a word out of my grandmother's stories. They always came to a bad end, and the ale was always free."` },
+      ],
+      ring: [{ if: [LIT], say: '', do: [{ cmd: 'ask halla about thane' }] }, { say: `"The Elder's brass ring? She's had it forty years and never once taken it off to wash a pot."` }],
+      bottle: [
+        { if: [LIT], say: `"Runa's stuff worked, then. I'll never hear the end of it, and she lives a day off."` },
+        { say: `"Runa's? She'll have told you the red draughts are hers." Halla sniffs. "Fenn brews them. Ask him."` },
+      ],
+      wolf: [
+        { if: [{ flag: 'pinewood.clear' }], say: `"Quiet, Toke says, in the pinewood. He sounds disappointed."` },
+        { say: `"Toke says two, in the pinewood. Toke says a good deal about that wood, and nothing about his dog."` },
+      ],
+      dog: [{ say: '', do: [{ cmd: 'ask halla about toke' }] }],
+      tarn: [
+        { if: [AMULET], say: `"Fenn came in and paid for a horn, and drank it, and said nothing at all for an hour. That's the happiest I've ever seen him."` },
+        { say: `"Fenn's tarn. He walks up and down the shore of it every morning like a man waiting for a boat."` },
+      ],
+      north: [
+        { if: [THAW], say: `"You came back. I filled a horn for you every night you were gone, and poured it back in the cask in the morning." She looks along the counter. "Don't tell Marta that either."` },
+        { if: [TOLD], say: `Halla fills a horn and pushes it at you. "That's on the house. Come back and pay for the next one."` },
+        { say: `"North's the barrow, and the tarn, and then nobody goes."` },
+      ],
+      kneeler: [
+        { if: CAME, say: `"Out of Marta's hearth, Tova says, at supper, with the boy in her arms. I dropped a jug. The woman never said a word to any of us." Halla wipes a clean cup. "I carried the lantern up to the barrow, in the morning. He weighed nothing. Odd carried him."` },
+      ],
+      brekka: `"Brekka comes in at midsummer and tells me my ale's thin. I tell her her skins stink. We've been friends thirty years."`,
+      ivar: [
+        { if: [THAW, { flag: 'ivar.told' }], say: `"Sitting by Marta's hearth like a man who's been asked, and drinking her ale, not mine. I'm not offended. I'm a little offended."` },
+        { say: `"Ivar One-Glove? He drank in here forty years ago, when he had two gloves to take off. Marta never once came in while he was here. Draw your own conclusions; I did."` },
+      ],
+      weather: [
+        { if: [THAW], say: `"A drip off my eaves. I keep going out to look at it."` },
+        { if: [LIT], say: `"Colder every night, fires or no fires. I've started charging for the seat nearest the hearth."` },
+        { say: `"Cold. It's always cold here. This is a different kind." She puts a stick on.` },
+      ],
+      ember: `"A coal in a box? Marta gave you that?" Halla looks at you differently. "Breathe on it gently. Coals are like customers: they come back if you're civil."`,
+      village: `"Eleven roofs, and every one of them drinks here, and three of them pay."`,
+      anvil: [{ say: '', do: [{ cmd: 'ask halla about odd' }] }],
+      amulet: [{ say: '', do: [{ cmd: 'ask halla about tarn' }] }],
+      gap: [{ say: '', do: [{ cmd: 'ask halla about north' }] }],
+      sledge: [{ say: '', do: [{ cmd: 'ask halla about ragna' }] }],
+      boy: [{ if: CAME, say: '', do: [{ cmd: 'ask halla about kneeler' }] }],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask halla about tova' }] }],
     },
-    shrug: `"That's past what I know," says Halla. "I know ale, and who drinks too much of it."`,
+    shrug: [
+      { if: [LIT], say: `"Ask somebody who goes out," says Halla. "Everything I hear comes in through that door, and that hasn't."` },
+      { say: `Halla puts a stick on, and does not answer. You are not sure she heard you.` },
+    ],
     full: `"You'll rattle," says Halla, looking at your pack. "Put something down first. There's a chest by the bed for lodgers, and the floor is free."`,
     menu: [
       { label: 'A horn of ale (1 silver)', say: 'buy ale' },
@@ -640,7 +961,12 @@ export const chars: Record<string, CharDef> = {
       { say: `"Well? I have four hundred books to get through and one lifetime, most of it used."` },
     ],
     topics: {
-      weather: [{ if: [{ quest: 'north', is: 1 }], say: '', do: [{ cmd: 'talk to fenn' }] }],
+      weather: [
+        { if: [{ quest: 'north', is: 1 }], say: '', do: [{ cmd: 'talk to fenn' }] },
+        { if: [BROKEN], say: `"There's wind. From the north, with snow in it that lands. I stood in my doorway this morning and let it into the house. I've not done that in sixty years."` },
+        { if: [TOLD], say: `"Do the sum again, if you've forgotten it. I'm not doing it twice."` },
+        { say: `"Colder than last winter, which was colder than the one before. I keep a book of it. It is the dullest book I own, and the only one that frightens me."` },
+      ],
       barrow: `"A grave. A big one, and well kept. Marta sweeps it. Ask her what for and she'll tell you: the floor."`,
       menhir: [
         { if: [{ knows: 'word:orun' }], say: `"West ridge. The old watchtower. The Giant's Table. And one on the wrong side of a gate, as I now know."` },
@@ -720,6 +1046,37 @@ export const chars: Record<string, CharDef> = {
       bandit: `"Reavers." Fenn turns a page. "When a town thins, the ones with somewhere to go go there. The ones with nowhere go as far as the first wall, and stand in the gaps in it, and charge everybody else for leaving. I could name you their grandfathers. Eldmark kept a good register."`,
       eldmark: `"It was a town. I bought books there, when it was one. It didn't fall; it thinned. A roof a winter, going south."`,
       name: `"Fenn. It has done me for eighty years, and it will do."`,
+      tova: [
+        { if: [LIT], say: `"Loud, I'm told, and naming things. Good. Things should have names. Most of them have the wrong ones."` },
+        { say: `"The child is not dying. She is not doing anything at all. I've noticed that, if nobody else in this room has."` },
+      ],
+      odd: `"Odd learned his letters in a week and has not read anything since. I respect that more than I can say."`,
+      halla: `"Halla sells red draughts she says I brew, and Runa says she brews them. I have never seen the inside of either pot. I've stopped contradicting anybody; it's the only thing they agree on."`,
+      sigga: `"Sigga can't read, and knows everything. I can read, and nobody tells me anything."`,
+      toke: [
+        { if: [ASH], say: `"His dog's home. I'm told this as if it were news. Dogs come home; it's the whole of their philosophy."` },
+        { say: `"A hunter who won't say what bit him." Fenn turns a page. "Ask about his dog. No. Don't."` },
+      ],
+      dog: [{ say: '', do: [{ cmd: 'ask fenn about toke' }] }],
+      gorm: `"Gorm counts his sheep on his fingers and gets a different answer every time. He's a happier man than I am."`,
+      runa: `"The slower of my two girls, and the one who put her hand on the stone and felt nothing, and took it off again. The slower one is generally the wiser."`,
+      ragna: [
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft." He actually puts the book down. "She stole a book from me when she was twelve. A geography. I always supposed she meant to use it."` },
+      ],
+      bottle: `"Runa's black stuff. Bitter, black, and it works. Like Runa."`,
+      flint: `"Flint, steel, tinder, and a reason. People forget the fourth."`,
+      wolf: `"Wolves follow the deer, and the deer follow the grass, and the grass is under three feet of a winter that ought to be over. Everything in this valley is following something."`,
+      ember: `"A coal that knows its own hearth. Old magic, and the kind I approve of: it only does one thing."`,
+      kneeler: [
+        { if: CAME, say: `"Three hundred winters, if I have the snow right." He does not open his book. "I'd have liked to ask her what it was like, at the start. Nobody will, now. That's as it should be, I expect."` },
+        { if: [{ flag: 'sol.said' }], say: `"Into the snow, you say, with her face covered." He shakes his head slowly. "She'll sit down somewhere. They all have."` },
+      ],
+      village: `"Eleven roofs, nine of them wanting a thatcher, all of them wanting an education."`,
+      sledge: [{ say: '', do: [{ cmd: 'ask fenn about ragna' }] }],
+      grain: [{ say: '', do: [{ cmd: 'ask fenn about gorm' }] }],
+      boy: [{ if: CAME, say: '', do: [{ cmd: 'ask fenn about kneeler' }] }],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask fenn about tova' }] }],
     },
     shrug: `"That is either beneath my notice or above yours," says Fenn, and turns a page.`,
     full: `"Your pack is fuller than my shelves, and my shelves are full," says Fenn. "Put something down. Not in here."`,
@@ -782,12 +1139,13 @@ export const chars: Record<string, CharDef> = {
         say: `"Keep your voice down. She's counting sticks." He nods at the woman by the fire, and then at his own hand. "I'm Toke. I hunt, when I've two hands to do it with. A pack came down off the ridge when the cold got bad, and they're lying up in the pinewood, west of the square. I went in after them, and one of them had this before I could draw." He flexes the rags, and stops. "I can't pull a bow like this. Clear that wood for me, and you can have her. I'd sooner she went out with somebody than hung on a peg where I can see her."`,
         do: [{ quest: 'wolves', stage: 1 }, { score: 2, id: 'wolves.start' }],
       },
+      { if: [{ quest: 'wolves', is: 1 }, { flag: 'ash.seen' }, LIT], say: `Toke looks at your face, and then away, up the hill where the pines are thickest. "You've seen something," he says. He does not ask what.` },
       { if: [{ quest: 'wolves', is: 1 }, { flag: 'ash.seen' }], say: `Toke looks at your face, and then away, at the door. "You've been in the wood," he says. He does not ask what you saw there.` },
       { if: [{ quest: 'wolves', is: 1 }], say: `"The wood's not clear yet. I can hear them from here, at night." He is watching the door.` },
       { if: [THAW, { flag: 'ash.home' }], say: `"I heard a thrush this morning, in the pinewood, in this month. Ash put it up out of the bracken, and then looked round at me as if I ought to have known it was there." Toke opens and shuts the bitten hand. "Another week and I'll want that bow back." He very nearly smiles. "No. Keep her. You've fed her better than I ever did."` },
       { if: [THAW, { flag: 'toke.mended' }], say: `"I heard a thrush this morning. In the pinewood, in this month." Toke shakes his head slowly. "And my hand's whole. I could take that bow back." He very nearly smiles. "No. Keep her. You've fed her better than I ever did."` },
       { if: [THAW], say: `"I heard a thrush this morning. In the pinewood, in this month." Toke shakes his head slowly. "My hand's mending, too. Another week and I'll want that bow back." He very nearly smiles. "No. Keep her. You've fed her better than I ever did."` },
-      { if: [LIT, { quest: 'wolves', is: 2 }, { not: { flag: 'toke.thane' } }], do: [{ set: 'toke.thane' }], say: `"Thane, they tell me." He looks you over. "There are deer again, out past the valley. Halla pays for venison, if you can get near enough to loose."` },
+      { if: [LIT, { quest: 'wolves', is: 2 }, { not: ASH }, { not: { flag: 'toke.thane' } }], do: [{ set: 'toke.thane' }], say: `"Thane, they tell me." He looks you over. "There are deer again, out past the valley. Halla pays for venison, if you can get near enough to loose."` },
       { if: [COLD, { flag: 'ash.home' }], say: `"Nine days on this floor," says Toke, with his hand on the dog. "I'd have had ten, if you'd been slower."` },
       { if: [COLD], say: `"Nine days I've been in this one room with the whole village," says Toke, with his eyes on the door. "I'd sooner take my chances with the wolves."` },
       { if: [{ flag: 'ash.home' }], say: `"It's a quiet wood. She doesn't like it. She keeps looking for the other one."` },
@@ -840,7 +1198,30 @@ export const chars: Record<string, CharDef> = {
         { if: [{ flag: 'thieves.farm' }], say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood did, and now they're Gorm's." He flexes the hand. "There's more than one way to empty a wood."` },
         { say: `"Past the first wall, in the gaps. They don't come into the valley, as a rule. Those three below the pinewood came for Gorm's grain, when there was one chimney smoking." He flexes the hand. "I'd not try them. You might."` },
       ],
+      hearth: [
+        { if: [FEAST], say: `"It took." Toke holds his hands to it and works the fingers, one at a time. "Ask me again in the morning. Then I'll believe it."` },
+        { if: AFTER, say: `"Mine took first time. I sat and looked at it like a fool till it wanted more wood."` },
+        { say: `"Cold as the rest. I've stopped trying it. It lies down and looks at me."` },
+      ],
+      ring: [{ if: [LIT], say: `"That's the Elder's ring. I've not seen it off her hand in forty years." He looks at it on yours, and does not say what he thinks of it.` }],
       name: `"It's Toke," he says, and leaves it there.`,
+      tova: [
+        { if: [LIT, ASH], say: `"She calls Ash Grey Biscuit. Ash lets her." He considers this. "Ash never let me call her anything."` },
+        { if: [LIT], say: `"Odd's girl's up and shouting, I hear. Good. A quiet child's a wrong thing."` },
+        { say: `"I don't go up to the hall. Marta looks at my hand."` },
+      ],
+      halla: `"Nine nights on her floor, and she never charged me. When I can draw again, she gets the first deer."`,
+      gorm: [
+        { if: [FARM], say: `"Gorm's got three of them working his field, the ones I'd have had to decide about." He flexes the hand. "Better him than me."` },
+        { say: `"Gorm went out after them in his shirt. I'd not have. I'd have gone with my bow, and then I'd have had to decide."` },
+      ],
+      grain: [{ say: '', do: [{ cmd: 'ask toke about gorm' }] }],
+      iska: [{ if: [LIT], say: `"I don't hold with words." He looks at the trees. "A word never brought down a deer. It might have stopped one, I suppose."` }],
+      ragna: [
+        { if: RAGNA_HOME, say: `"I watched from the trees. Three reavers at the ford with no spears, and Marta waiting for them out in the middle of the water as if she owned it." He flexes the hand. "Maybe she does."` },
+      ],
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask toke about tova' }] }],
     },
     shrug: `"Ask somebody who sits indoors," says Toke.`,
     menu: [
@@ -923,7 +1304,7 @@ export const chars: Record<string, CharDef> = {
       reaver: `"They take pelts off my lines when the wolves leave any, and I take arrows out of my door. We understand each other." Brekka spits. "They hang their dead in a tree, up north. I don't hold with it. I don't say I've a better idea."`,
       bandit: `"They take pelts off my lines when the wolves leave any, and I take arrows out of my door. We understand each other."`,
     },
-    shrug: `"I know traps and I know weather," says Brekka. "Ask me one of those."`,
+    shrug: `Brekka looks at you the way she would look at a snare with nothing in it.`,
     full: `"You're carrying more than my sledge does," says Brekka. "Empty something out first. And don't leave it here; I don't keep things for people. They never come back for them."`,
     menu: [
       { label: 'Buy a red draught (7 silver)', say: 'buy potion' },
@@ -1053,6 +1434,7 @@ export const chars: Record<string, CharDef> = {
       // What Runa knows about Marta and the stone, for whoever asks before the hearth is lit.
       menhir: [
         { if: [LIT], say: `"That stone has done enough for one winter. Leave it be."` },
+        { if: [{ knows: 'word:iska' }], say: `"The one by the old watchtower? That's where he taught us. He sat us down in front of it with a slate, because it was nearer than walking to the tarn. I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." Runa turns a frostcap over in her black fingers. "You've had your hand on it. I can see that much. Then go and look at that hall again."` },
         { say: `"The one by the old watchtower? That's where he taught us. He sat us down in front of it with a slate, because it was nearer than walking to the tarn. I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." Runa turns a frostcap over in her black fingers. "If you haven't put your hand on it, do, on your way back. And then go and look at that hall again."` },
       ],
       elder: [
@@ -1075,6 +1457,65 @@ export const chars: Record<string, CharDef> = {
         { say: `"Seven, you said. And not breathing that you saw, and not dead." She says nothing else for a while. "Take her the bottle, then."` },
       ],
       reaver: `"They come to my door when they're bleeding, and I mend them, and they leave me be." Runa sniffs. "One of them asked me once if I had anything for having nowhere to go. I gave him the black stuff. It's good for most things."`,
+      odd: [
+        { if: [LIT], say: `"He'll be at his forge. You can hear it from the old tower when the wind's right. I'd forgotten that sound."` },
+        { say: `"The smith. He made me a knife once that's still sharper than I am." She stops. "Seven, you said, his girl?"` },
+      ],
+      halla: `"Halla. We don't speak. Ask her why; she'll give you a different reason every time, and they're all true."`,
+      sigga: `"Sigga. She talked so much when we were girls that I went and lived with the mushrooms. Give her my love; it'll annoy her."`,
+      toke: [
+        { if: [ASH], say: `"His dog's home? Then he'll come in the autumn with a hare, the way he used to. Good. I was getting short of hare."` },
+        { say: `"Toke brought me a hare every autumn for twenty years, for the stuff for his chest. This autumn he didn't come." She looks down the road. "Nor his dog."` },
+      ],
+      dog: [{ say: '', do: [{ cmd: 'ask runa about toke' }] }],
+      gorm: [
+        { if: [FARM], say: `"Gorm's taken in robbers, the trappers say. Well. He always did take in strays."` },
+        { say: `"Gorm. He sends his ewes' feet to me every spring, and never the rest of the ewe." She sniffs. "Robbed, is he? Of what? He never had anything."` },
+      ],
+      bandit: [
+        { if: [FARM], say: `"Gorm's three. I heard. Tell the young one she still owes me a pot."` },
+        { say: `"Three of them came by here in the autumn. I gave them a pot of soup, and they ran off with the pot." She considers. "I've had worse guests."` },
+      ],
+      hearth: [
+        { if: [LIT], say: `"Lit, are they? You can smell it, if you've a nose. I'd forgotten Hollowmere smelt of anything."` },
+        { say: `"Mine burns. Out here they all burn. It's only your valley that's sulking."` },
+      ],
+      iska: [
+        { if: [LIT], say: `"Nine days." Runa turns a frostcap over in her black fingers. "Fenn always said she'd be the one to do something with it. He never said it like a compliment."` },
+        { if: [{ knows: 'word:iska' }], say: `"That's the one I traced. It tasted of nothing, to me." She looks at you. "To her it tasted of something. And now, by your face, to you."` },
+        { say: '', do: [{ cmd: 'ask runa about menhir' }] },
+      ],
+      word: [{ say: '', do: [{ cmd: 'ask runa about iska' }] }],
+      bottle: [
+        { if: [LIT], say: `"Did she make a face? They always make a face. The face is how it gets in."` },
+        { say: `"Get it into her, if she'll swallow. Don't stand here holding it."` },
+      ],
+      ring: [{ if: [LIT], say: `"Marta gave you the ring?" Runa looks at your hand for a long moment. "She never gave anybody anything in her life. Look after it."` }],
+      thane: [{ if: [LIT], say: '', do: [{ cmd: 'ask runa about ring' }] }],
+      cup: `"The cup at the end of the table. When I was small I thought it was for whoever came in from the cold last. Then one night I came in from the cold last, and it wasn't."`,
+      barrow: `"I'm not going in there. I'll be put in there, eventually, and I'll complain the whole way."`,
+      wolf: `"Wolves leave me be. I smell of things they don't eat."`,
+      ragna: [
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft. She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof." Runa almost smiles. "I'd not thought of her in fifty years."` },
+      ],
+      tarn: [
+        { if: [AMULET], say: `"He's got it back, has he? Then he'll stop going down to that shore every morning, and come out here to argue with me instead. Wonderful."` },
+        { say: `"Fenn's tarn. I won't go near it. It took Asa, and Asa was the only one of us who could swim."` },
+      ],
+      north: [{ if: [TOLD], say: `"North? Past the gate?" Runa looks at you for a long time. "Then you'll want a tonic, and you'll pay for it, because I'd like you to come back and complain about the price."` }],
+      dolmen: `"The Giant's Table? I've gathered red moss off its north side for thirty years. I never looked under the top. Why would anybody look under the top?"`,
+      kneeler: [
+        { if: CAME, say: `"Came home by the coal, the trappers say, with a child, after three hundred years." Runa turns a frostcap over. "I'd have stopped after a week. That's the difference between us, and always was."` },
+      ],
+      amulet: [{ say: '', do: [{ cmd: 'ask runa about tarn' }] }],
+      gap: [{ say: '', do: [{ cmd: 'ask runa about north' }] }],
+      sledge: [{ say: '', do: [{ cmd: 'ask runa about ragna' }] }],
+      grain: [{ say: '', do: [{ cmd: 'ask runa about gorm' }] }],
+      boy: [{ if: CAME, say: '', do: [{ cmd: 'ask runa about kneeler' }] }],
+      tower: [{ say: '', do: [{ cmd: 'ask runa about menhir' }] }],
+      camper: `"The one up at the old tower, with the good fire? He came in the autumn with a bow and somebody else's boots. He doesn't come this far, and I don't go up to his fire. We get on."`,
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask runa about tova' }] }],
     },
     shrug: `"If it doesn't grow, I've no opinion about it," says Runa.`,
     full: `"And where would it go? You're carrying half the country already." Runa waits, not unkindly, for you to put something down.`,
@@ -1169,6 +1610,12 @@ export const chars: Record<string, CharDef> = {
       work: [{ if: [{ quest: 'stores', is: 2 }], say: `"You've done it. It's in the barn, and I go in and look at it."` }, { say: `"Bring back my grain. That's all the work I have, and all I can pay for."` }],
       tarn: `"It's north-east of here. Old Fenn lives on the shore. Don't cross the ice: it looks sound and isn't."`,
       tower: `"The old watchtower? It's out past the ford, a morning down the south road. Nobody goes there now, but somebody has been lately: I've seen a light. A fire will light, out there."`,
+      hearth: [
+        { if: [FEAST], say: `"Look at it go," says Gorm. "I'll sleep in my own bed tonight, and the sheep can have theirs back."` },
+        { if: AFTER, say: `"Lit, and staying lit. The ewes have stopped lying on top of each other, and so have I."` },
+        { say: `"Nine days I've slept in with the sheep, for the warm. They don't mind. I've started to."` },
+      ],
+      ring: [{ if: [LIT], say: `"Marta's ring, that is." Gorm looks at it on your hand. "Well. I'd not have wanted it."` }],
       name: `"Gorm. If you see a sack with a G on it, that's mine."`,
       rhyme: `"I sing to the ewes at lambing. They don't care for it, but they hold still to listen, and that's all I ask of a song."`,
       tova: [
@@ -1179,8 +1626,16 @@ export const chars: Record<string, CharDef> = {
         { if: [{ quest: 'stores', is: 2 }], say: `"Never had a feast at my place to set one at. If I did, I'd have set one for my seed grain." He considers this. "And it came home."` },
         { say: `"Never had a feast at my place to set one at. If I did, I'd set one for my seed grain, and see if it came home."` },
       ],
+      elder: `"Marta told me I'd be no use to her dead." Gorm considers it. "It's the nicest thing she's ever said to me."`,
+      eyvind: [{ if: [FARM], say: '', do: [{ cmd: 'ask gorm about bandit' }] }],
+      halla: `"Halla let me sit nine days in her corner with my head in my hands, and charged me for none of it but the ale."`,
+      // "The girl", to anybody in Hollowmere, is Odd's.
+      girl: [{ say: '', do: [{ cmd: 'ask gorm about tova' }] }],
     },
-    shrug: `"You'd want somebody cleverer than me for that," says Gorm. "Now, sheep, I could tell you about."`,
+    shrug: [
+      { if: [FARM], say: `Gorm thinks about it, and looks over at Eyvind to see if he knows, and Eyvind is not looking.` },
+      { say: `"You'd want somebody cleverer than me for that," says Gorm. "Now, sheep, I could tell you about."` },
+    ],
     menu: [
       ask('gorm', 'The stolen grain', 'grain'),
       ask('gorm', 'The robbers', 'bandit'),
@@ -1216,7 +1671,7 @@ export const chars: Record<string, CharDef> = {
       bandit: `"We stood in a gap in the wall, one winter, and took what came through it." He does not say anything else about it.`,
       name: `"Eyvind," he says again, in case you missed it the first time.`,
     },
-    shrug: `"I know ground, and weather," says Eyvind. "Not much else."`,
+    shrug: `Eyvind thinks it over for a long time, and then shakes his head, slowly, as if he were sorry about it.`,
     menu: [ask('eyvind', 'The seed', 'grain'), ask('eyvind', 'The key round his neck', 'key'), ask('eyvind', 'Where they came from', 'eldmark')],
   },
 
@@ -1258,7 +1713,7 @@ export const chars: Record<string, CharDef> = {
       sheep: `"The fourth one bites. Sigrun likes her best. I like all of them best."`,
       name: `"Oda. They used to call me Little Oda, at home. I'm not, now."`,
     },
-    shrug: `"I don't know," says Oda. "I'm the youngest. Ask Eyvind."`,
+    shrug: `Oda looks at Sigrun, to see whether she ought to know, and Sigrun is not looking.`,
     menu: [ask('oda', 'Home', 'door')],
   },
 

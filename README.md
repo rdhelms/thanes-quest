@@ -76,7 +76,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   sight) tells the way to anywhere in the valley, anywhere you have been, and anywhere you have
   been sent, and the way through any wall between. A question (`who are the reavers?`, `what do
   the dead want?`) is put to whoever is beside you; with nobody there, you get what the hero knows,
-  or are told who might.
+  or are told who might. Any row of a conversation can be typed instead of picked: `ask sigga about
+  odd's girl`, `tell marta about payment`, or just `his girl` while talking to Odd.
 - **F1** is help, **F2** turns sound on and off, **F3** brings back your last line to edit, **F4**
   is the map.
 - **The mouse** also answers a message (click it), picks a row from a menu, and looks about the

@@ -232,7 +232,8 @@ const play = async (cmds) => {
     console.log(`\n> ${c}`);
     if (!c.startsWith(':')) {
       const m = await modal();
-      if (m) { console.log('(a box or menu is up; not typing) ' + JSON.stringify(m).slice(0, 200)); continue; }
+      // A player can type over a conversation (a menu that can be put away), and Enter sends the line.
+      if (m && !(m.k === 'list' && m.cancel)) { console.log('(a box or menu is up; not typing) ' + JSON.stringify(m).slice(0, 200)); continue; }
       await post([{ type: c }]);
       await settle();
       continue;

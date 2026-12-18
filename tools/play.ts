@@ -253,7 +253,10 @@ class Play {
     const shell = this.shell;
     const sim = this.sim;
     if (!cmd.startsWith(':')) {
-      if (this.blockedByMenu()) return true;
+      // A line typed over a menu that can be closed closes it and is taken, as in the game.
+      const m = shell.modal;
+      if (m?.k === 'list' && m.cancel) shell.keyDown('Escape');
+      else if (this.blockedByMenu()) return true;
       shell.submit(cmd);
       shell.tick();
       this.settle();

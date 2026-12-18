@@ -122,9 +122,13 @@ heard, a fire will still take; and it does.
 
 A robber with a bow has made camp in the lee of the old watchtower, among other people's emptied
 packs, and keeps a good fire. He calls out to anybody who comes up the road that the road is theirs,
-and the stone, and the fire is his; he shoots only at whoever comes up to his camp, or goes for him. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
+and the stone, and the fire is his; he shoots only at whoever comes up to his camp, or goes for him.
+He answers questions from behind his bow, and gives no name. The packs belonged to people who went
+on up the road without them. Runa once left a pot of salve on the stone for him, and he does not
+know what she wanted for it. By the old watchtower the hero reads ISKA from the stone. Spoken there, it stops the falling snow in
 the air, each flake as fixed as a nail; a fire beside the speaker lies down and goes out, and the
-heat is drawn from the speaker's fingers. Runa fills a stone bottle and asks whether the girl is
+heat is drawn from the speaker's fingers. The camper's fire gets up again, and he wants to know what
+was done to it, and asks the hero to keep their mouth shut near his camp. Runa fills a stone bottle and asks whether the girl is
 breathing. The hero cannot remember having seen her breathe. Runa says that Marta was always quicker
 than she was, and that the stuff will mend the girl if she can swallow it.
 
@@ -275,7 +279,11 @@ a field. The east field is more than one man can sow, so they can have it at hal
 Eyvind lays his sword down and says Gorm will be robbed. Sigrun gives the hero the sack to carry
 in, so that Gorm sees it come back over his own doorstep. Oda presses a sock of silver she had been
 keeping from the others into the hero's hand. Gorm pays twenty-five silver, every coin in the house;
-there is no cheese this time, with three more to feed. While the fires are out the three sit by
+there is no cheese this time, with three more to feed. Their own fire will not take while the
+valley's hearths are out; once they are lit, a hero with Halla's flint can light it for them, with
+Sigrun's arrow on them the whole time. Eyvind says they heard a hammer two nights back and thought
+they had dreamed it, and that it does not change what they owe the farmer, but he will sit by it.
+While the fires are out the three sit by
 Halla's door; after, they live at the farm, and Gorm is pleased about it. A hero who fights them
 instead finds the sack never opened, and Gorm pays with a cheese as well, and does not want to talk
 about them. Long before Hollowmere, Eyvind stood in a gap in the wall one winter and took what came
@@ -302,7 +310,7 @@ the bow back, and then tells the hero to keep it.
 middle of the tarn. Fenn has looked at it every morning for forty years and cannot reach it. The
 hero hardens the ice with ISKA, or with the Frost spell, and brings it to him. Fenn says "please",
 perhaps for the first time, and says he had forgotten it was so small. He gives the hero the Light
-spell, which he does not sell. Afterward the amulet hangs on a nail by his window, and he no longer
+spell, which he does not sell, and goes up the bank to his hut without looking back at the ice. Afterward the amulet hangs on a nail by his window, and he no longer
 goes down to the shore in the mornings: he stays in and reads. Spoken at the tarn, ORUN shows a
 shape far down in the water that might be a woman's shawl, and the print of two knees worn into the
 ice at the shore.

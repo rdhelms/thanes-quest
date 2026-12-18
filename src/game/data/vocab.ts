@@ -228,7 +228,7 @@ export const vocab: VocabDef = {
     brekka: ['trapper'],
     ivar: ['old hunter', 'one glove'],
     runa: ['herb wife', 'herbwife'],
-    wight: ['wights', 'dead', 'corpse', 'sleeper', 'sleepers'],
+    wight: ['wights', 'dead', 'corpse', 'sleeper', 'sleepers', 'walking dead', 'dead men', 'the dead'],
     bandit: ['bandits', 'robber', 'robbers', 'thief', 'archer', 'lookout'],
     camper: ['campers'],
     log: ['split log', 'dry log'],
@@ -268,7 +268,7 @@ export const vocab: VocabDef = {
     pack: ['bag', 'rucksack', 'knapsack', 'backpack', 'load', 'burden', 'wolf pack', 'wolfskin pack'],
     frame: ['pack frame', 'packframe', 'carrying frame', 'crossbar', 'straps'],
     // Ideas
-    work: ['job', 'coin', 'money', 'silver', 'trouble', 'quest', 'reward', 'task', 'pay', 'rumors', 'rumours', 'news', 'gossip', 'bounty', 'bounties', 'errand', 'errands'],
+    work: ['job', 'coin', 'money', 'silver', 'trouble', 'quest', 'reward', 'task', 'pay', 'payment', 'wages', 'wage', 'paid', 'rumors', 'rumours', 'news', 'gossip', 'bounty', 'bounties', 'errand', 'errands'],
     thane: ['title', 'thaneship'],
     wild: ['frontier', 'wilds', 'wilderness', 'country', 'beyond'],
     trap: ['traps', 'snare', 'snares', 'trapping', 'hunting'],

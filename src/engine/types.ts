@@ -286,6 +286,8 @@ export interface CharDef {
   talk: Topic;
   /** Answers to "ask <character> about <noun>", by canonical noun. */
   topics?: Record<string, Topic>;
+  /** While the first of these holds (asleep, say), whatever they are asked gets that line instead. */
+  busy?: { if: Cond[]; say: string }[];
   /** Said when asked about anything else. */
   shrug?: Topic;
   /** What the conversation menu offers: a label and the command it stands for. */
@@ -336,6 +338,8 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: string;
+  /** What it says when asked about one thing or another, keyed by noun, as people's topics are. Anything else gets the hail. */
+  topics?: Record<string, Topic>;
   /**
    * Said under the picture when it first takes notice of the player, so that no fight starts
    * without words. Without it, a plain line says that it has seen them.
@@ -762,6 +766,8 @@ export interface Content {
    * ("who are the reavers?") or to ASK with nobody near. Only what the hero has seen or been told.
    */
   wonder?: Record<string, Topic>;
+  /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
+  related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   /** Replies when nothing else understood the command. */

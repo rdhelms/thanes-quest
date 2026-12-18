@@ -186,8 +186,11 @@ export class Sim {
   /** What a rule's effects would say when idle, kept until the rule has told its own story. */
   idleNews: string[] = [];
   talked(char: string): void {
+    this.talking = char;
     this.out.push({ t: 'talk', char });
   }
+  /** Whoever was last spoken with in this room: a bare "the walking dead" is said to them. Not saved. */
+  talking: string | null = null;
   /** How many passing remarks have been made: lets a caller tell whether something already spoke up. */
   notes = 0;
   note(text: string): void {
@@ -538,6 +541,7 @@ export class Sim {
     const p = this.p;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
+    if (this.state.room !== id) this.talking = null;
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];

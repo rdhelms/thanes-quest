@@ -15,6 +15,7 @@ export const text: Record<string, string> = {
   talkNoOne: 'There is nobody near enough to hear you.',
   wonderNot: 'You have no answer to that yourself, and there is nobody here to ask. Somebody who has lived here longer than you might know.',
   personAway: 'There is nobody of that name here.',
+  personGone: '%s is not here.',
   handsEmpty: 'Your hands are already empty.',
   unequipped: 'You put it away.',
   noHint: 'Nothing presses. Talk to people: in this valley somebody always wants something.',

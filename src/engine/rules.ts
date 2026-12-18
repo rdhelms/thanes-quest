@@ -162,7 +162,8 @@ export function speak(sim: Sim, topic: Topic, who?: string): boolean | 'brief' {
   }
   for (const branch of topic) {
     if (!all(sim, branch.if)) continue;
-    sim.say(branch.say, who);
+    // A branch that only hands the question on to another says nothing of its own.
+    if (branch.say) sim.say(branch.say, who);
     if (branch.do) run(sim, branch.do);
     return branch.brief ? 'brief' : true;
   }
