@@ -64,6 +64,9 @@ function namesFor(c: Content, X: number, Y: number): string[] {
  * of any place made by hand or any sight. Which of its kind's names it tries first, and in what
  * order it goes on, come from its position alone.
  */
+
+/** Of the ways a thing can be told, the one this place has. */
+const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ? v[k % v.length] : v);
 export function nameAt(c: Content, X: number, Y: number): string {
   const f = c.frontier!;
   let n = nameCache.get(c);
@@ -1141,7 +1144,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         props.push({ t: 'cairn', x: at[0], y: at[1], v: 'pole', seed: Math.floor(roll() * 900) });
-        const says = f.text.waymark.replace('%s', COMPASS(-X, -Y));
+        const says = byPlace(f.text.waymark, mix(X, Y, f.seed, 4503)).replace('%s', COMPASS(-X, -Y));
         things.push({ id: 'waymark', nouns: ['cairn'], x: at[0], y: at[1] + 3, reach: 34, try: ['look cairn'], look: says });
         rules.push(
           { on: ['look bow', 'look inn', 'read cairn', 'follow cairn', 'follow bow', 'follow'], do: [{ say: says }] },
@@ -1171,13 +1174,13 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     if ((ground === 'pines' || ground === 'deadwood' || ground === 'mere') && f.herb && roll() < 0.45) {
       const at = spot();
-      if (at) things.push({ id: 'herb', nouns: ['herb'], x: at[0], y: at[1], reach: 26, icon: 'herb', take: f.herb, takeSay: f.text.herbTake, look: f.text.herb });
+      if (at) things.push({ id: 'herb', nouns: ['herb'], x: at[0], y: at[1], reach: 26, icon: 'herb', take: f.herb, takeSay: f.text.herbTake, look: byPlace(f.text.herb, mix(X, Y, f.seed, 4505)) });
     }
     if ((biome === 'open' || biome === 'crags' || biome === 'ruin') && roll() < 0.35 && !remains) {
       const at = spot();
       if (at) {
         const silver = 3 + level * 3 + Math.floor(roll() * 5);
-        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], look: f.text.bones });
+        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], look: byPlace(f.text.bones, mix(X, Y, f.seed, 4507)) });
         rules.push(
           { on: ['look bones', 'take bones', 'open bones', 'pet bones'], if: [{ flag: `bones.${id}` }], do: [{ say: f.text.bonesEmpty }] },
           {
@@ -1204,7 +1207,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   let trailSeen = '';
   const trailTold = leg ? trailOf(c, leg, ends ? dwellers.map((d) => d.kind) : null) : null;
   if (leg && trailTold) {
-    const { w, fill, count, company } = trailTold;
+    const { fill, count, company } = trailTold;
+    // Of the ways the same thing can be told, this place's own.
+    const told = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[mix(X, Y, f.seed, 9213) % v.length] : v);
+    const w = { ...trailTold.w, old: told(trailTold.w.old)!, start: told(trailTold.w.start) };
     const tr = stream(mix(X, Y, f.seed, 9203));
     const last = leg.trail.cells.length - 1;
     const by = leg.trail.by;

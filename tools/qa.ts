@@ -1179,7 +1179,8 @@ if (mode === 'nouns') nounsCheck();
 //   - somebody keeping to their own ground, said when spoken to to be coming on;
 //   - a beast's words ("it", "its kind") used of a person;
 //   - something left for somebody to come back for, where somebody still keeps their ground;
-//   - a sentence of description met again within two screens (the wild repeating itself).
+//   - a sentence of description met again within two screens (the wild repeating itself), counted
+//     once for each two screens that near each other that say it.
 //   npm run qa -- says        (RING=8; VERBOSE=1 lists every one)
 
 function saysCheck(): void {
@@ -1234,20 +1235,21 @@ function saysCheck(): void {
       }
     }
   // The far landmarks and the walls are the same things seen from different places: those may repeat.
-  const meant = /Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
+  const meant = /Somebody has a fire going at the foot of it|Something howls at the foot of it|Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
   for (const [s, cells] of seenAt) {
     if (meant.test(s) || cells.length < 2) continue;
-    const near = cells.some(([x, y], i) => cells.some(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2));
-    if (near) problems.again.push(`${cells.length}x  "${s.slice(0, 80)}"`);
+    // How many times a player crossing the wild would meet it again within two screens of meeting it.
+    const near = cells.reduce((n, [x, y], i) => n + cells.filter(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2).length, 0);
+    for (let k = 0; k < near; k++) problems.again.push(`${near}x  "${s.slice(0, 80)}"${k ? `#${k}` : ''}`);
   }
   problems.again.sort((a, b) => parseInt(b) - parseInt(a));
   let total = 0;
-  const label: Record<string, string> = { twice: 'the same sentence twice in one LOOK', watching: 'watching, and not seen', coming: 'keeping its ground, said to be coming', beast: "a beast's words for a person", left: 'left to come back for, where somebody keeps their ground', again: 'a sentence met again within two screens' };
+  const label: Record<string, string> = { twice: 'the same sentence twice in one LOOK', watching: 'watching, and not seen', coming: 'keeping its ground, said to be coming', beast: "a beast's words for a person", left: 'left to come back for, where somebody keeps their ground', again: 'a sentence met again within two screens of where it was met' };
   for (const [k, rows] of Object.entries(problems)) {
     const uniq = [...new Set(rows)];
     total += uniq.length;
     console.log(`${label[k]}: ${uniq.length}`);
-    for (const r of uniq.slice(0, process.env.VERBOSE ? 1000 : 8)) console.log(`  ${r}`);
+    for (const r of uniq.filter((r) => !/#\d+$/.test(r)).slice(0, process.env.VERBOSE ? 1000 : 8)) console.log(`  ${r}`);
   }
   console.log(`${ids.length} places, by day and by night: ${total} things said that the place gives the lie to.`);
 }

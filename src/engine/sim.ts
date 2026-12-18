@@ -156,8 +156,16 @@ export class Sim {
   }
 
   /** How something looks just now: its usual description, unless events have changed it. */
-  lookOf(def: { look: string; lookWhen?: LookWhen[] }): string {
-    return def.lookWhen?.find((v) => all(this, v.if))?.look ?? def.look;
+  lookOf(def: { look: string; lookWhen?: LookWhen[]; also?: { look: string }[] }): string {
+    return def.lookWhen?.find((v) => all(this, v.if))?.look ?? this.toldHere(def).look;
+  }
+
+  /** Of the ways something can be told (its own, and any `also`), the one this place has. */
+  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+    if (!def.also?.length) return def;
+    const k = [...this.state.room].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const one = [def, ...def.also][k % (def.also.length + 1)];
+    return { look: one.look, about: one.about ?? def.about };
   }
 
   /** What is worth offering to try on a thing, as things stand. */

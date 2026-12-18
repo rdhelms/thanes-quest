@@ -842,7 +842,7 @@ function whatIsAbout(sim: Sim): string[] {
     // Those keeping ground together, in words of their own, are told of together, whatever their
     // kinds; and so are any two of whom the same words would be said (a reaver and the bigger
     // reaver who speaks for him), so that nothing is said twice over.
-    const own = keeps ?? (how === 'keeps' ? def.keeps : how === 'about' ? def.about : undefined);
+    const own = keeps ?? (how === 'keeps' ? def.keeps : how === 'about' ? sim.toldHere(def).about : undefined);
     const key = own ? `${how}:${own[0]}` : `${def.name}:${how}`;
     const g = groups.get(key) ?? groups.set(key, { def, n: 0, how, keeps, kinds: new Map() }).get(key)!;
     g.n++;
@@ -851,7 +851,7 @@ function whatIsAbout(sim: Sim): string[] {
   return [...groups.values()].map(({ def, n, how, keeps, kinds }) => {
     const names = [...kinds].map(([name, k]) => foes(name, k));
     const many = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)!.replace(/^./, (c) => c.toLowerCase())}`.replace(/, ./g, (c) => c.toLowerCase()) : names[0];
-    const own = keeps ?? (how === 'keeps' ? def.keeps : how === 'about' ? def.about : undefined);
+    const own = keeps ?? (how === 'keeps' ? def.keeps : how === 'about' ? sim.toldHere(def).about : undefined);
     if (own) return n > 1 ? own[1].replace('%s', many) : own[0].replace('%s', many);
     const key = how === 'keeps' ? (n > 1 ? 'foesKeep' : 'foeKeeps') : how === 'coming' ? (n > 1 ? 'foesComing' : 'foeComing') : n > 1 ? 'foesAbout' : 'foeAbout';
     return sim.text(key, many);

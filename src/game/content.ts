@@ -239,6 +239,16 @@ const enemies: Record<string, EnemyDef> = {
     hail: 'It does not answer. It has turned off its way to come at you.',
     notice: 'One of the dead has stopped walking. It turns, slowly, toward you.',
     about: ['One of the dead is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    also: [
+      {
+        look: 'One of the dead, in the clothes it died in, with its hands hanging open at its sides. It walks as if the ground were sloping up in front of it and had been for years.',
+        about: ['One of the dead is going by, north, at the pace of somebody with a long way still to go. It has not turned for you.', '%s are going by, north, at the pace of people with a long way still to go. They have not turned for you.'],
+      },
+      {
+        look: 'One of the dead, with snow on its shoulders that it has not shaken off. Its eyes are on the north, and on nothing nearer.',
+        about: ['One of the dead is walking north with snow on its shoulders, and has not looked round at you.', '%s are walking north with snow on their shoulders, and have not looked round at you.'],
+      },
+    ],
     strikes: 'The dead thing\'s blow lands, and the cold of it goes in further than the blade.',
     spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'fur', eyes: 'glow', hunch: true, armed: true, bias: -1, outline: 'ice', ragged: true },
     dead: 'One of the dead, lying still in the snow, with its face to the north. For now.',
@@ -251,6 +261,16 @@ const enemies: Record<string, EnemyDef> = {
     spec: { body: 'deer', size: 1.15, skin: 'leather', hair: 'leather', hairStyle: 'short', tunic: 'leather', legs: 'leather', boots: 'leather' },
     look: 'A red stag, scraping at the snow for what is under it. It has not seen you yet. The moment it does, it will be somewhere else.',
     about: ['A red stag is scraping at the snow for what is under it. It has not seen you yet.', 'Red deer are scraping at the snow for what is under it. They have not seen you yet.'],
+    also: [
+      {
+        look: 'A red stag with a head of antlers like a thorn bush, nosing under the snow. Its ears go round, one and then the other. It has not seen you yet. When it does, it will not stay to make sure.',
+        about: ['A red stag is nosing under the snow, with its ears going round. It has not seen you yet.', 'Red deer are nosing under the snow, with their ears going round. They have not seen you yet.'],
+      },
+      {
+        look: 'A red stag, standing quite still with its head up and its breath going straight up in the cold, listening to something a long way off. It has not seen you yet. The moment it does, it will be somewhere else.',
+        about: ['A red stag is standing with its head up, listening to something a long way off. It has not seen you yet.', 'Red deer are standing with their heads up, listening to something a long way off. They have not seen you yet.'],
+      },
+    ],
     kills: '',
     death: [{ set: 'deer.killed' }, { give: 'venison', took: 'Venison. Tonight you eat like a jarl.' }],
   },

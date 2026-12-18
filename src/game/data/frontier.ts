@@ -886,7 +886,11 @@ export const frontier: FrontierDef = {
     hutEmpty: 'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
-    waymark: 'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
+    waymark: [
+      'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
+      'A waymark: a cairn of flat stones as high as your chest, and a stick in the top of it with a rag tied on, gone grey. On the top stone an arrow is scratched, pointing %s, and beside it what might be a kettle, or a helmet.',
+      'Somebody has piled flat stones into a waymark here, chest-high, and stuck a stick in it with a strip of rag the wind has nearly had. The top stone has an arrow cut in it, pointing %s, and under the arrow a little helmet. Or a kettle. Whoever cut it was cold.',
+    ],
     chest: [
       'A small chest, half drifted over. Somebody meant to come back for it.',
       'A small iron-bound chest, sunk to its lid in the snow. Whoever left it here left it in a hurry, or meant it to look that way.',
@@ -908,9 +912,17 @@ export const frontier: FrontierDef = {
       'Inside, folded into somebody\'s good cloak: %s silver. Nobody here came by any of it honestly.',
     ],
     chestEmpty: 'Empty. You saw to that.',
-    herb: 'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
+    herb: [
+      'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
+      'A cluster of frostcaps, pale as the snow they are pushing up through, in the lee where the wind cannot get at them. Halla will want them for the stew.',
+      'Frostcaps, three or four of them, small and pale, keeping close to the ground where it is sheltered. They would not look like much in a bowl, but Halla swears by them.',
+    ],
     herbTake: 'You pick the frostcaps and fold them into a rag. They smell of cold earth.',
-    bones: 'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
+    bones: [
+      'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
+      'Bones, in what is left of a coat, with their back to a drift as if it were a wall. Whoever it was stopped for a breath and is still taking it. Their pack is beside them, strap and all.',
+      'Somebody lay down here on their side, knees up, the way you lie down by a fire. There was no fire. Their pack is still under their head.',
+    ],
     bonesSearch: 'You ease the pack free, with an apology. Inside: %s silver, a flint, and a letter the damp has made unreadable. You leave the flint and the letter.',
     bonesEmpty: 'You have taken what there was. Let them rest.',
     hold: [

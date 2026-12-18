@@ -392,6 +392,8 @@ export interface EnemyDef {
   fell?: string;
   /** What LOOK says of one going about its own business, not yet having seen anybody; and of several, with %s for how many ("Two wolves"). */
   about?: [string, string];
+  /** Other ways of telling the same creature (`look`, and `about` if given): one of them, or the first, by place. */
+  also?: { look: string; about?: [string, string] }[];
   /** What LOOK says of one keeping its post, and of several (a spawn's own `keeps` comes first). */
   keeps?: [string, string];
   /** How it looks once it is dead and still lying there. */
@@ -667,13 +669,14 @@ export interface TrailWords {
   read: string[];
   /** How old they are, while whatever made them is still about, and once nothing is. Absent: `old` always. */
   fresh?: string;
-  old: string;
+  /** One of these, by place. */
+  old: string | string[];
   /** Added on the screen next to the end. */
   near?: string;
   /** Added where beasts of another kind have gone along with whatever made them (wolves with a bear). */
   company?: string;
-  /** Where they begin. */
-  start?: string;
+  /** Where they begin: one of these, by place. */
+  start?: string | string[];
   /** At the end: a sentence for the place's description, and what is made of them there. */
   endSeen: string;
   end: string;
@@ -929,7 +932,8 @@ export interface FrontierDef {
     hutEmpty: string;
     hutDoorLived: string;
     hutDoorEmpty: string;
-    waymark: string;
+    /** A waymark: one of these, by place (`%s` the way its arrow points). */
+    waymark: string | string[];
     /** A chest left out in the wild, and what is in it (`%s` the silver): one of these, by place. */
     chest: string | string[];
     chestOpen: string | string[];
@@ -937,9 +941,11 @@ export interface FrontierDef {
     chestKept?: string[];
     chestKeptOpen?: string[];
     chestEmpty: string;
-    herb: string;
+    /** Frostcaps: one of these, by place. */
+    herb: string | string[];
     herbTake: string;
-    bones: string;
+    /** A traveller who sat down and never got up: one of these, by place. */
+    bones: string | string[];
     /** A kill that something out in the wild is keeping. */
     kill?: string;
     /** Taking what is left of the kill, once nothing is after you: what is said, and afterwards; and while something is. */
