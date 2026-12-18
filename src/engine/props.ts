@@ -504,7 +504,8 @@ function brazier(sc: Scene, p: { x: number; y: number }): void {
   sc.flames.push({ x, y, up: 16, size: 1 });
 }
 
-function sarcophagus(sc: Scene, p: { x: number; y: number; w: number }): void {
+/** A stone coffin. `open`: its lid thrown off, the inside dark, and the pieces of the lid on the floor. */
+function sarcophagus(sc: Scene, p: { x: number; y: number; w: number; open?: boolean }): void {
   const { x, y, w } = p;
   const fh = 13;
   const lid = 8;
@@ -519,7 +520,9 @@ function sarcophagus(sc: Scene, p: { x: number; y: number; w: number }): void {
       const fig = ((lx - 0.52) / 0.36) ** 2 + ((k - 0.5) / 0.32) ** 2;
       if (fig < 1) s += 0.12 - 0.2 * fig;
       if (py === y - fh - lid || lx < 0.012) s = 0.95;
-      sc.put(px, py, R.stone, s, y);
+      const rim = py === y - fh - lid || py === y - fh - 1 || lx < 0.03 || lx > 0.97;
+      if (p.open && !rim) sc.put(px, py, R.ink, 0, y);
+      else sc.put(px, py, R.stone, s, y);
     }
   }
   // front face with carved panels
@@ -544,6 +547,13 @@ function sarcophagus(sc: Scene, p: { x: number; y: number; w: number }): void {
     for (let py = Math.floor(y - fh - lid * k); py < y - lid * k; py++) sc.put(px, py, R.stone, 0.32 - 0.1 * k, y);
   }
   sc.blockRect(x - 2, y - 6, x + w + skew + 2, y + 1);
+  // The lid, broken on the floor in front of it.
+  if (p.open)
+    for (const [dx, dy, len] of [[-6, 4, 12], [10, 6, 9], [24, 4, 14]])
+      for (let k = 0; k < len; k++) {
+        sc.put(x + dx + k, y + dy, R.stone, 0.8, y + dy + 1);
+        sc.put(x + dx + k, y + dy + 1, R.stone, 0.45, y + dy + 1);
+      }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -605,6 +615,6 @@ export const PROPS: Record<string, PropImpl> = {
     },
   },
   brazier: { draw: (sc, p) => brazier(sc, p) },
-  sarcophagus: { needs: ['w'], draw: (sc, p) => sarcophagus(sc, { x: p.x, y: p.y, w: p.w ?? 60 }) },
+  sarcophagus: { needs: ['w'], draw: (sc, p) => sarcophagus(sc, { x: p.x, y: p.y, w: p.w ?? 60, open: p.v === 'open' }) },
 };
 

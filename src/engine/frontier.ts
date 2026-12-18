@@ -1216,6 +1216,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
     ...(two ? [{ t: 'sarcophagus', x: Math.round(184 + roll() * 14), y: 140, w: 56 }] : []),
     { t: 'treasure', x: hoardX, y: 152, r: Math.round(15 + roll() * 7) },
   ];
+  // The nearer coffin: the one whose lid VETH throws off.
+  const coffin = props.find((p) => p.t === 'sarcophagus')!;
   const tiers = f.life.crypt ?? [[]];
   const kinds = tiers[Math.min(tiers.length - 1, Math.ceil(level / 2))];
   const count = kinds.length ? Math.min(3, 1 + (roll() < 0.6 ? 1 : 0) + Math.floor(level / 4)) : 0;
@@ -1240,6 +1242,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       kind: 'indoor', walkTop: 106, ambient: 0.3,
       layers: [{ t: 'stonewall', floor: FL }, { t: 'flagstones', floor: FL }],
       props,
+      when: [{ if: [{ flag: `lid.${id}` }], props: [{ ...coffin, v: 'open' }] }],
       lights: [{ x: runeX, y: 56, r: 34, i: 0.7, kind: 'glow' }, { x: 160, y: 126, r: 90, i: 0.5, kind: 'warm' }],
     },
     doors: [{ x0: 36, y0: 107, x1: 52, y1: 109, to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down' }],
@@ -1280,7 +1283,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
             { on: 'veth', if: [{ flag: `lid.${id}` }, { quiet: true }], do: [{ say: f.text.cryptLidDone ?? '' }] },
             {
               on: 'veth', if: [{ not: { flag: `lid.${id}` } }, { quiet: true }],
-              do: [{ set: `lid.${id}` }, { gold: lid }, { sound: 'take' }, { say: f.text.cryptLid.replace('%s', String(lid)) }, { spawn: kinds[0], x: 124, y: 162, level }],
+              do: [{ set: `lid.${id}` }, { gold: lid }, { sound: 'take' }, { say: f.text.cryptLid.replace('%s', String(lid)) }, { spawn: kinds[0], x: coffin.x + 22, y: 164, level }],
             },
           ] as Rule[]
         : []),
