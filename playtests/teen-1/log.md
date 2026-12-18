@@ -947,3 +947,224 @@ the frozen town at the end, and why was she there? Why didn't anybody in the hal
 when I came in? What was Tova going to say? What's the deal with the Door and Little Oda? Who am I,
 where did I come from (the game keeps saying I have no memory and never answers)?
 
+## Retelling (last)
+
+"Ok so I finished this pixel game on my phone, it's like two hours. You're a nobody with no name and
+the village leader literally asks 'who would miss you?' and you say nothing and she goes 'good'. And
+there's this magic word that stops time, and you figure out she used it on a dying kid and it froze
+the whole valley. You fix that, and the kid wakes up and names you Biscuit (then Door, then Big Wolf,
+she keeps changing it, it's hilarious). Then it turns out someone way up north has been doing the
+SAME thing for like a hundred years and it's why it's always winter. You go find her and she's just
+kneeling in the snow saying the word over a little boy. And the ending: you give her your one way
+home and walk back for two weeks, and when you get back the leader lady says 'it came back without
+you, don't do that again.' Like, she missed you. Bro. The fights are bad though, it's all wolves
+and you just hold Guard and tap Hit, and there's a lot of walking across empty snow. But the story
+actually got me."
+
+Against the bar:
+- Nearest to wow: "It came back without you. Don't do that again." Close second: "She is saying
+  ISKA, ISKA, ISKA... On one of her hands is a brass ring. You look at your own hand." Third: ISKA
+  at the watchtower, the campfire lying down.
+- Furthest: dying to a wolf/bear in the first second of arriving on a screen; walking ten empty
+  screens to the Giant's Table and overshooting it twice; `you are relieved` -> "The game does not
+  know the word 'relieved'".
+- What stays with me: "Who would miss you?" -> "Don't do that again." The coal: "One, and what you
+  can carry in your arms." Tova's names.
+
+## What didn't fit (most costly first)
+
+1. **ISKA "stops everything" but the wolf keeps biting** (said vs happens). Shepherd's Bottom and
+   Den Notch. "ISKA! Everything near you stops where it is." then "A wolf has its teeth in you."
+   Twice, both times as my panic button when about to die; first time I died. Cost: a death, and I
+   stopped trusting my best word in fights. shots/died-wolf.png, shots/iska-bite.png. (The test tool
+   pauses just before each blow, so the first bite may have already been landing; the second time
+   there was a clear bite after ISKA.)
+2. **The Wolf Pines: Look around says only "Old firs, hung with long grey lichen."** while two wolves
+   and a big white animal are drawn right there (words vs picture). I tapped the white thing to see
+   what it was, which walked me into it: "A drift gets up. It is a bear". Died. shots/died-bear.png.
+   (The disguised bear is a cool idea; the problem is the look that should have warned me said
+   nothing.) Cost: a death and ~3 minutes going around.
+3. **"Like men waiting to be relieved" / Fenn: "nobody has told them" -> `you are relieved`: "The
+   game does not know the word 'relieved'."** (puzzle). The game's own words set up a cleverer answer
+   and then didn't know the word. Also `talk to guards`, `show ring to guards` got filler. Cost: ~1
+   min and a deflating "oh, it's just SOL".
+4. **Halla's free bowl** (said vs happens, and a word the game used not being known). "She puts a bowl
+   in your hands. 'Get that down you.'" / Marta: "Finish your bowl". `eat bowl` -> "The game does
+   not know the word 'bowl'". `eat stew` -> "One silver for the stew". Cost: ~1 min, and it was the
+   first thing I typed, so it made typing feel pointless right at the start. shots/bowl.png.
+5. **Halla's coals** (said vs happens). "They'll be dead before you're over the bridge; they always
+   are." Bag afterwards: "They are still red." Then nothing takes them (`put coals on fire` -> "You
+   turn it over twice and learn nothing.", `light fire with coals` -> "You consider it, and the
+   moment passes."). Cost: ~1 min thinking they were the answer.
+6. **The coal won't work at the reaver camp: "not while something is trying to kill you."** Nobody
+   was; the reavers had just said "We're not here for anything of yours." shots/coal-refuses.png.
+   Cost: had to walk, and a moment of "are they about to jump me?"
+7. **The wind-stops place is described as amazing and drawn as a blank white screen** (words vs
+   picture): flakes "fixed in the air at the height of your face, so that you have to go round
+   them", "towers, and the roofs of a town", "A raven hangs above you", "so thick that you cannot see
+   your own feet" -> picture: white, one dead tree, my guy with visible feet. The last Thane is a tiny
+   ice figure on a blue puddle. shots/thane.png. Cost: no confusion, but the biggest moment had the
+   weakest picture.
+8. **Halla gives the flint and coals as if I'm just setting off** ("before you're over the bridge")
+   when I'd already been to Runa and back (said vs happens, timing). A few seconds of "do I have to
+   go back out?"
+9. **Ragna's burial and the old Thane's burial both happen offscreen** and I'm told afterwards. Marta:
+   "They were at the ford at first light" even though I'd walked back in two minutes. Not a mistake
+   exactly, but the payoffs I most wanted to see I only got told about.
+10. **Hall frost** (words vs picture): "Frost has grown on the walls in long white feathers, all
+    leaning toward the hearth" - walls drawn as plain wood. Only noticed.
+11. **"There is smoke from every roof."** - picture after the fire still shows smoke only from the
+    inn. Only noticed.
+12. **Fenn puts the book "into a gap on the shelf"** while we're standing on the frozen lake outside.
+    Only noticed.
+13. **Runa's "The walking dead" topic** is offered before anyone mentioned walking dead (who knows
+    what). Didn't cost anything, felt like the menu reading ahead.
+14. **Runa answers the "winter Fenn taught her letters" topic with "The one by the old watchtower?"**
+    as if I'd asked about the stone. A moment of confusion.
+15. **Marta: reavers "every week they come a little nearer"** vs the reaver: "We've sat a fortnight
+    at this fire." Maybe she's just wrong; fine.
+16. **"The footprints go on"** in the hanging snow: first mention of footprints. Only noticed.
+17. **The coal "wants time by a fire"** - standing next to the reavers' campfire, `put coal in fire`
+    gave the same line again.
+18. Withdrawn: I thought the reaver's door-key "on the cairn" was missing from the waymark cairn. It
+    was on Ragna's new grave cairn by the barrow. My misreading.
+
+TOLD that turned out false or I never checked:
+- Halla: coals "dead before you're over the bridge" - false (still red).
+- Marta: "there and back in a day, if the wolves are busy elsewhere" - took 2 minutes, wolves were
+  only on the way back as text. Fine.
+- Camper: "There's heather enough by the stone, if you want one of your own" - never checked.
+- Runa: walking dead "only see what's warm" - never really tested.
+- Marta: "Odd and I will carry the stones" - happened offscreen, I saw the cairn after.
+- Fenn: "There are two ways through the wall... Reavers keep one... Wolves keep the other" - true.
+
+## Puzzles
+
+1. **The bridge at the very start.** Holding the pad up on the bridge didn't move me (8 seconds);
+   tapping the far end of the bridge did. Happened again on the way back. Not a puzzle, a control
+   snag.
+2. **Who is Tova / what's wrong.** Learned from Sigga, Marta. Fair. Runa's "And she's breathing?"
+   is the perfect nudge.
+3. **The stone by the watchtower.** Runa told me to put my hand on it. Typed `touch stone`. Fair,
+   clearly told. Getting ISKA and watching the campfire lie down was the best puzzle moment: the game
+   showed me the answer to the mystery instead of telling me.
+4. **Light the hall's hearth.** Journal said no fire on the hearth. `light fire` -> need a log and
+   kindling, "There is a woodpile out in the square." `take log` (got a hatchet too). `light fire`
+   -> "want laying first"; `lay fire`; `light fire` -> lies down. Then talking to Marta plays the
+   whole let-go scene. Fair but fiddly (`light fire` could just lay it). Sensible thing not taken:
+   using Halla's coals.
+5. **Getting Marta to stop.** I just tapped her and she decided. I'd have liked to do or say
+   something myself.
+6. **Thorn Dell reavers.** Expected a fight, got a talk. Carry the name Ragna to Marta, carry the
+   answer back. Fair, really good, but lots of walking back and forth.
+7. **VETH on the barrow door.** Tried it, got a great "That is rather the point of it." Fair answer.
+8. **The Giant's Table.** Map arrow and Fenn's "only after dark". `wait until night` worked first
+   time. `look under capstone` didn't parse "under". Fair. The walk there (10 screens, overshot twice,
+   one death to the bear) was the cost, not the puzzle.
+9. **Getting through the southern wall.** Two ways, as told. Reavers' way: shot to bits in 3
+   seconds, ran. Wolves' way: `shout` (because "A shout in it would come back to you off the stone")
+   did nothing useful; VETH woke them; long fight, won barely.
+10. **North toll.** Pay or go round. `tell reaver about ragna` got the same toll line; I'd hoped my
+    reaver friends would count. Paid.
+11. **The gate.** SOL, as told. `you are relieved` not understood (see above).
+12. **The hanging snow wall.** VETH, twice. Fair and satisfying: I already knew VETH opens/pushes.
+13. **The last Thane.** ORUN showed the boy. "Kneel" said I could say it with her. Said ISKA; tried
+    "Take the boy" ("He is not yours to carry"); gave her the coal. The buttons made it easy, maybe
+    too easy (the answer was a button the whole time), but the payoff was earned by the coal line from
+    hours before.
+
+## Against the bar
+
+Where it reached it: the STORY. Both main stories are one idea (holding on with ISKA vs letting go),
+shown twice at two sizes, and the second one is the first one's mirror. The game never says what
+it's about. Tova's names, Marta's muffler, the cup, the swept place, the door that needs a village,
+"Don't do that again" - these are things I'll remember. A lot of lines are short and good and
+nobody explains them: "I've slept," says Halla. Nobody answers that. / "If," says Runa. / "You look
+at your own hand." People do sound different: Fenn is grumpy and funny, Tova is a kid, Marta is
+clipped, Odd says "That's the trade." That's genuinely better than most fantasy books I've read.
+
+Lines a hard editor would cut or that felt generic: "Nobody applauds, but nobody stops you either"
+(dance), "You think better of it", "You consider it, and the moment passes", "You turn it over twice
+and learn nothing", "Your voice rolls off toward the mountains. Something up there may have heard
+it." - these are filler and they came up a lot when I typed. Odd's "That's the trade." twice is a
+little underlined. "Something moves in her face." is vague. Marta's "The old words" speech explains
+what I'd already worked out.
+
+Where it fell short:
+- **Playing it on a phone.** The picture is a small strip at the top, the text box covers it, and
+  half the screen is a pad and buttons. Talk menus up to 10 rows don't fit (couldn't reach "His
+  fire"). Every conversation ends with the person's whole menu popping up and needing "Farewell".
+- **Fights.** Every fight is Guard-when-you-see-! and tap Hit. Enemies hit you in the first second on
+  a new screen. No damage numbers, no feedback I could feel, no choices (my spells did nothing I
+  could see except SOL). Died twice. Most fights were wolves.
+- **Walking.** Lots of empty snow screens that look alike, slow pad walking, getting stuck on trees
+  at screen edges, overshooting the place you want because the screens look the same.
+- **Typing.** Sometimes great (`ask marta about iska`, `knock on door`, `wait until night`), but the
+  first three things I typed failed, and the game didn't know two words it had used itself (bowl,
+  relieved). The fallback lines are bland.
+- **The biggest moments are told, not shown**: the burials, the frozen town, the hanging raven.
+
+The one change: make the fights fewer and better, or skippable for people who come for the story.
+Every bad moment I had was a fight or a walk to a fight. The story is good enough that the fights
+just get in its way. (Second: draw the big moments - the hanging snow, the town, the burial.)
+
+## Against the alternatives (best first)
+
+1. **A fantasy book I liked** - honestly this game's story is about as good, and it has things a book
+   can't do (I worked out ISKA myself, I made the coal choice). But a book doesn't make me fight 6
+   wolves between chapters. Close call; the book wins on not wasting my time.
+2. **This game** - the story beats every phone game I've played and most big games' side quests.
+   It loses to the book because of the fights and walking, and beats the rest because it made me
+   feel something.
+3. **A big open-world game** - looks and plays way better, fighting is fun, more to do. But I don't
+   remember any of their side characters the way I'll remember Marta and Tova. If I'm in the mood to
+   PLAY, the open-world game wins; if I want a story, this does.
+4. **A popular free phone game** - better controls, made for a phone, instant fun, but nothing stays
+   with me.
+5. **Watching short videos** - easier, but I'd not remember any of it tomorrow.
+
+(I'd honestly put this game 2nd or 3rd depending on my mood.)
+
+## Public review
+
+**Recommended.** 2.3 hours (finished it).
+
+"Came for a cozy pixel game, got a story that actually hit me. You show up with no name in a frozen
+village, the leader asks who would miss you, and by the end... I'm not spoiling it. A kid names you
+Biscuit. The magic is just words that do one thing each and it all ties together. Typing stuff is
+the fun secret mode (knock on the door in the middle of nowhere). BUT: fights are basically 'hold
+block, tap attack' and wolves jump you the second you walk onto a screen, and there's a lot of slow
+walking through empty snow. On a phone the buttons take half the screen. Play it for the story,
+turn on gentle fights in settings if you die. 4/5."
+
+## Paying
+
+Would I ask a parent to buy it for $5? **Yes.** After the first half hour I already would have, and
+the ending made it a definite yes. I'd say "it's like a short fantasy book you play, and it's really
+good" - that's an easy sell to a parent. I would NOT have asked if I'd stopped at the reaver arrows
+or the bear, which I nearly did.
+
+Would I show friends? **Yes, but certain friends.** My friend who reads would love it. I'd screenshot
+"Then you're Biscuit" and "Big Wolf" and send them. I'd tell them: "It's slow and the fights are bad,
+but stick with it till the end, the ending is crazy good." My friends who only play shooters wouldn't
+get past the first wolf.
+
+## Anything else
+
+- I never touched the Settings (gentle fights). The tip appeared after I got hurt, but a 14-year-old
+  isn't going to admit they need easy mode. Maybe make the default gentler.
+- The Lore / Blade / Block numbers popping up ("Blade is now 7") mean nothing to me; I never opened
+  Character.
+- I didn't use the hint book at all. The journal and map flags were enough.
+- What I can't judge: sound and music (none heard), what holding a real phone feels like (the pad
+  might work better under a real thumb than it did for me at the bridge), and how much of the long
+  boxes a real 14-year-old would read. I read every word; I'd honestly guess a real teen skims Fenn's
+  long speeches and Marta's "old words" speech, and would miss the sum.
+- The play clock jumped ~33 minutes during a browser restart and ~12 minutes in one go when I left
+  the hall after the first story, so the clock says 2:50 but I'd put real play at about 2:15.
+- Things I saw that a player wouldn't: listed at the top of this log (project memory mentioned wolves
+  at a pass, a ranged fight, "stray ewe", "a dog the hero leads", "pack", "tonic", gentle mode). The
+  "ranged fight" note may have made me run from the reaver archers faster. I never found a dog, a
+  ewe or a tonic side story (I thought the bear was a sheep because of "stray ewe" - so that leak
+  actually cost me a death, kind of).
+
