@@ -315,3 +315,21 @@ DOESN'T FIT: the look text calls it "a roofless house ... with smoke going up fr
 Three reavers at a chain across the gap. "All of it. That's 11 silver, a haunch of venison and 2 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down." So the toll is everything I carry that's worth anything (the board is "chalked over"). That's actually funny in a dark way. "There's a man at the Ferry who buys skins" is a non-sequitur; I don't know what Ferry.
 I didn't want to fight three people or give up everything, and Fenn had said ISKA stops a man "long enough to walk past". SAY ISKA. "ISKA! Everything near you stops where it is, and stays stopped for as long as you [hold still]..." Then S: "You duck under the chain beside a man who cannot turn his head to see you do it. By the time the word lets go of them you are well down the far side, and the chain is swinging."
 That's the game rewarding a plan I made from something a character told me. Very satisfying. One wrinkle: the stone, and the line that just came up, say it holds things "for as long as you hold still yourself", and I walked. Fenn's version is the one the game used. The magic's own rule bent for me. I'll take it, but a careful player notices.
+
+## 20:05 South of the wall: the dead
+
+Following "old boot prints, one pair, going west" (FOLLOW THE TRACKS: "now it is the right foot that goes in deeper. The stride has got short, and slow. They are not going much further"). Somebody hurt, walking west to die. I wanted to find them. That's the tracking system doing story, and it worked on me.
+"One of the dead is walking north, and has not turned for you." LOOK AT DEAD: "It has the walk of somebody who has been going to the same place for a long time and is no nearer. It is old, and scarred, and bigger again. Think before you close with it." The first sentence is lovely. "Bigger again. Think before you close with it." is a difficulty label wearing a cloak.
+Hint on screen: "...and let it go by." I let it go by.
+The arrow-key walk west put me straight into a clearing of the dead (two of them, and two stone figures), with a gold "!" over one, and I'd already lost a third of my health before I'd seen the screen. The frost was creeping in at the edges, status "Cold".
+I guarded (Parried!), swung twice and hit air because I was facing the wrong way ("A blow lands only on what is within arm's reach, in [front]..."), turned, swung, hit once: "Blade is now 6." Its bar barely moved. My health was down to a sliver, status "Numb".
+SAY ISKA to hold them and run: "ISKA. The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way." The word went to a box frozen in the snow instead of the two dead things trying to kill me.
+DOESN'T FIT (parser/puzzle): in a fight, the one tool I had picked the wrong target, and told me it was "the wrong way" as if I'd meant the box. Cost: I nearly died, and it felt like the game's fault, not mine. That's the "quietly furious" kind.
+Ran east with the arrow key and got away. Back in the Winter Holt with a sliver of health.
+Part of that fight was the tool (I couldn't react in real time to which way I faced); but the box-grabbing ISKA was the game.
+
+MAKE A FIRE: "Out here the spark takes: a flame stands up out of the sticks, and it stays up." Good, after a whole act of fires that wouldn't. EAT VENISON: "the way hunters do" (another "the way"). "It is the best meal you have had since you came north." Fine.
+SLEEP (typed): "You sit down out of the wind for an hour... Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder's hearth." I was sitting next to the fire I'd just built.
+DOESN'T FIT (said vs happens): typed SLEEP ignored the fire; the button "Sleep by the fire" did the right thing. A typist is again worse off than a clicker.
+The button sleep: "Something comes to the edge of the light once, and looks, and goes away again. In the grey of the morning it is down to embers, and you are whole... It is the first night you have slept out in this country and woken up." Good writing.
+But: I slept through the night, and the sun's name only shows at night. Nothing warned me. I'll have to wait a whole day now. I chose to sleep, so that one's on me, sort of.
