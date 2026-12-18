@@ -8,6 +8,7 @@ import { mix, stream } from './noise';
 import type { Cond, Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
+import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -200,8 +201,10 @@ export function roomOf(c: Content, id: string): RoomDef | undefined {
   } else if (!def && f) {
     const at = parseWild(id);
     const under = parseCrypt(id);
+    const deep = parseVaultRoom(id);
     if (at && !handAt(c, at[0], at[1])) def = generate(c, at[0], at[1]);
     else if (under) def = crypt(c, under[0], under[1]);
+    else if (deep) def = vaultRoom(c, deep[0], deep[1], deep[2]);
   }
   mine.set(id, def);
   return def;
@@ -670,6 +673,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // Something written by hand, if this is where one of them stands.
   const sight = bare ? undefined : sights(c).get(id);
+  // A way down under the ground, if one is here: it is here whichever attempt this is.
+  const vault = valley || hold ? null : planOf(c, X, Y);
   // Tracks that lead somewhere, if a trail crosses this place or ends in it (see trails.ts).
   const leg = f.trails ? legAt(c, X, Y) : null;
   const ends = !!leg && !leg.to;
@@ -712,7 +717,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
-  const crowded = (x: number, y: number, r: number): boolean => props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10);
+  // The way down into a vault is placed first, so that nothing else is put where it must stand.
+  const wayAt = vault ? spotForWay(c, vault, X, Y, walkTop) : null;
+  const onWay = (x: number, y: number, r: number): boolean => !!wayAt && Math.abs(wayAt[0] - x) < r + vault!.def.way.r + 6 && Math.abs(wayAt[1] - y) < 18;
+  const crowded = (x: number, y: number, r: number): boolean => onWay(x, y, r) || props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10);
   const place = (t: string, y0: number, y1: number, r: number, more: Partial<PropDef> = {}): PropDef | null => {
     for (let k = 0; k < 8; k++) {
       const x = Math.round(20 + roll() * 280);
@@ -735,7 +743,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     for (let k = 0; k < 6; k++) {
       const x = Math.round(roll() < 0.5 ? 40 + roll() * 90 : 190 + roll() * 90);
       const y = Math.round(152 + roll() * 10);
-      if (!props.some((p) => Math.abs(p.x - x) < 20 && Math.abs(p.y - y) < 10) && !things.some((t) => Math.abs(t.x - x) < 24 && Math.abs(t.y - y) < 10)) return [x, y];
+      if (!onWay(x, y, 10) && !props.some((p) => Math.abs(p.x - x) < 20 && Math.abs(p.y - y) < 10) && !things.some((t) => Math.abs(t.x - x) < 24 && Math.abs(t.y - y) < 10)) return [x, y];
     }
     return null;
   };
@@ -791,7 +799,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       boulders(1 + Math.floor(roll() * 2));
       things.push({ id: 'mere', nouns: ['tarn', 'water'], x: 160, y: 156, reach: 400, look: f.text.pond });
     } else if (biome === 'ruin') {
-      const tower = roll() < 0.5 ? place('tower', 118, 122, 28, { w: 46, h: 84 + Math.floor(roll() * 26) }) : null;
+      // Where there is a way down of another kind, there is no tower over a vault as well.
+      const tower = roll() < 0.5 && !vault ? place('tower', 118, 122, 28, { w: 46, h: 84 + Math.floor(roll() * 26) }) : null;
       mark = tower ? 'tower' : 'stone';
       if (tower) {
         // Under every such tower is the vault it was built to guard.
@@ -1120,7 +1129,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Where people's trail ends, it is always the same one, whichever attempt this is, even the bare one.
   const fledEnd = ends && leg!.trail.by === 'fled';
   // Where a creature's trail ends, its ground is what is found there.
-  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
+  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold || vault ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
   const boxed = !!finding?.def.thing.nouns.includes('chest');
 
   // Small things to find.
@@ -1174,7 +1183,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   }
 
   // It goes where nothing else stands, placed after everything else so that nothing moves for it.
-  const found = finding ? placeFind(c, finding, level, layers, props, things, clear) : null;
+  const found = finding ? placeFind(c, finding, level, layers, props, things, clear) : vault && wayAt ? placeWay(c, vault, X, Y, wayAt, doors) : null;
+  if (vault?.def.mark) mark = vault.def.mark;
   if (found) {
     const { def, at, fill } = found;
     if (def.prop) props.push({ ...def.prop, x: at[0], y: at[1] });
@@ -1372,6 +1382,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
  */
 export function chooseFind(c: Content, X: number, Y: number, biome: string, depth: number, attempt: number): { def: FindDef; roll: () => number; id: string } | null {
   const f = c.frontier!;
+  // Where there is a way down, that is what is found there.
+  if (vaultAt(c, X, Y)) return null;
   const roll = stream(mix(X, Y, f.seed, 6151 + attempt));
   const fits = (f.finds ?? []).filter((d) => d.biomes.includes(biome) && depth >= (d.minDepth ?? 1));
   if (!fits.length) return null;
@@ -1433,6 +1445,31 @@ function placeFind(
     return v;
   };
   return { def, at, fill };
+}
+
+/**
+ * The way down into a vault, placed as a find is (and told as one: see VaultDef), with the door
+ * down at it that opens once it is found and opened. Drawn from the vault's own dice, so that it
+ * stands in the same place whichever attempt at the cell this is.
+ */
+function spotForWay(c: Content, plan: VaultPlan, X: number, Y: number, walkTop: number): [number, number] {
+  const { r, at } = plan.def.way;
+  const roll = stream(mix(X, Y, c.frontier!.seed, 7741));
+  // Clear of the edges and of the cross through the middle that keeps every edge in reach.
+  const span = Math.max(0, 160 - 16 - r - (14 + r));
+  const off = Math.round(roll() * span);
+  const x = roll() < 0.5 ? 15 + r + off : 305 - r - off;
+  const y = at === 'back' ? Math.round(walkTop + 16 + roll() * Math.max(1, 122 - walkTop - 16)) : Math.round(152 + roll() * 10);
+  return [x, y];
+}
+
+function placeWay(c: Content, plan: VaultPlan, X: number, Y: number, at: [number, number], doors: DoorDef[]): { def: FindDef; at: [number, number]; fill: <T>(v: T) => T } {
+  const way = plan.def.way;
+  const [x, y] = at;
+  const def = { ...way, id: plan.def.id, biomes: [], odds: 0 } as unknown as FindDef;
+  const [x0, y0, x1, y1] = way.door;
+  doors.push({ x0: x + x0, y0: y + y0, x1: x + x1, y1: y + y1, to: vaultRoomId(X, Y, 0), x: 62, y: 128, dir: 'right', if: plan.fill(way.open) });
+  return { def, at, fill: plan.fill };
 }
 
 /** The vault under a ruined tower: dark, guarded, and worth the trouble. */

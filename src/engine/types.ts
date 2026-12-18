@@ -45,6 +45,11 @@ export interface SceneDef {
   horizon?: number;
   /** Highest (smallest y) line the ground can be walked on. */
   walkTop: number;
+  /**
+   * Ground that counts as the room's own though something cuts it off from the middle (water
+   * across a gallery, say): points on it, such as where doors set the player down.
+   */
+  grounds?: [number, number][];
   layers: LayerDef[];
   props: PropDef[];
   lights?: LightDef[];
@@ -102,6 +107,8 @@ export type Cond =
   | { due: string }
   /** True while the player is short of health (or, with false, whole). */
   | { hurt: boolean }
+  /** True where the player can see: out of doors, or in a dark place with a light (or, with false, in the dark without one). */
+  | { lit: boolean }
   /** True while something still keeps its own ground in this room (out in the wild), whether or not the player is there. */
   | { kept: string }
   | { not: Cond }
@@ -119,7 +126,8 @@ export type Effect =
   | { gold: number }
   | { score: number; id: string }
   | { quest: string; stage: number }
-  | { goto: string; x: number; y: number; dir?: Dir }
+  /** To a room and a spot in it; with `stay`, a spot in the room the player is in, without entering it again. */
+  | { goto: string; x: number; y: number; dir?: Dir; stay?: true }
   | { die: string }
   | { teach: string }
   | { heal: number }
@@ -208,6 +216,8 @@ export interface DoorDef {
   if?: Cond[];
   /** Said when the conditions fail. */
   locked?: string;
+  /** The way out, back toward the sky: what "go out" takes, where a room has more than one door. */
+  out?: boolean;
 }
 
 export interface NpcDef {
@@ -262,6 +272,8 @@ export interface RoomDef {
   rules?: Rule[];
   /** Pitch black unless the player carries light. */
   dark?: boolean;
+  /** Lit after all while these hold, dark or not: a fire burning in the room, say. */
+  bright?: Cond[];
   /** Which tune plays here. */
   music?: string;
   /** What to draw for this place on the map: wood, open, mere, water, village, farm, camp, tower, stone, barrow. */
@@ -549,6 +561,84 @@ export interface FindDef {
 }
 
 /**
+ * A way down under the ground, met now and then out in the country: a barrow, a mine, a cellar.
+ * Its way in stands in one cell, placed as a find is and written as one (the `way`), and is found
+ * and opened by the player; below it is a short run of rooms, one after another, each chosen from
+ * the `steps` in order (a step with `chance` is sometimes left out). Words are filled in throughout
+ * as a find's are, the same everywhere in one vault:
+ *
+ * - `{here}` is the vault's id (`vault_X_Y`), so that it keeps its own flags (`{here}.open`), and
+ *   `{room}` the id of the room a piece stands in, `{next}` the one under it and `{prev}` the one
+ *   over it; `{rooms}` how many rooms there are, as a word;
+ * - `{purse}` is the silver at the bottom, which grows with distance from home, and `{half}` half
+ *   of it; in what rules do, `{ gold: 1 }` gives the whole purse and `{ gold: 0.25 }` a quarter, which
+ *   `{p25}` names in words (any number of parts in a hundred);
+ * - `{trinket}` and `{trinketName}`, as for a find; `{level}` how much tougher than usual what
+ *   lives here is;
+ * - any other `{key}` from one of `variants`, the same one throughout.
+ *
+ * Every room is drawn in the same frame: the floor line at 98, the way back up in the back wall on
+ * the left, at 44, and the way on down in the back wall on the right, at 276; whoever comes down
+ * stands by the first, and whoever comes back up by the second.
+ */
+export interface VaultDef {
+  id: string;
+  /** Kinds of country its way in may stand in. */
+  biomes: string[];
+  /** At least this far beyond the valley. */
+  minDepth?: number;
+  /** The chance of one in a cell of a kind that suits it. */
+  odds: number;
+  /** What the map draws for the place its way in stands in. */
+  mark?: string;
+  /** Its name: one of `first` and one of `second`, as a place's is. */
+  first: string[];
+  second: string[];
+  music?: string;
+  purse: number;
+  variants?: Record<string, string>[];
+  /**
+   * The way in, out in the wild: where it stands (at the back of the picture, or on a free spot in
+   * the foreground), and the door down, open while `open` holds, as a box about where it stands.
+   */
+  way: Omit<FindDef, 'id' | 'biomes' | 'minDepth' | 'odds' | 'at' | 'purse' | 'variants'> & {
+    at: 'back' | 'spot';
+    /** How far it reaches to either side of where it stands, so that nothing else is put on it. */
+    r: number;
+    open: Cond[];
+    door: [number, number, number, number];
+  };
+  /** What is drawn at either end of every room: the way back up, and the way on down. */
+  ends: { up: PropKind; down: PropKind };
+  /** The rooms, from the top down. */
+  steps: { chance?: number; pieces: VaultPiece[] }[];
+  /** Rules tried in every room of it, after the room's own. */
+  rules?: Rule[];
+}
+
+/** One room under the ground. Its picture is drawn in the vault's frame (see VaultDef). */
+export interface VaultPiece {
+  id: string;
+  look: string;
+  lookWhen?: LookWhen[];
+  layers: LayerDef[];
+  props: PropDef[];
+  when?: { if: Cond[]; props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[];
+  lights?: LightDef[];
+  /** Lit while these hold, without the player's light (see RoomDef). */
+  bright?: Cond[];
+  things?: ThingDef[];
+  zones?: ZoneDef[];
+  spawns?: SpawnDef[];
+  rules?: Rule[];
+  /** The way on down is shut until these hold; `locked` is said to anybody who tries it before. */
+  on?: { if: Cond[]; locked: string };
+  /** Drawn in place of the vault's own way back up, and way on down. */
+  up?: PropKind;
+  down?: PropKind;
+}
+
+/**
  * Trails: prints across the snow that run over several screens to an end worth finding. Each
  * comes to the ground some creature keeps (a kill, a den, a camp), or to one of the finds, left
  * by whoever made them. See src/engine/trails.ts.
@@ -737,6 +827,8 @@ export interface FrontierDef {
   sights?: SightDef[];
   /** Things that may be met again and again out in the country, each a small problem the world's rules can solve. */
   finds?: FindDef[];
+  /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
+  vaults?: VaultDef[];
   /**
    * What a runeword does to the country where nothing else answers it and nothing hostile is about:
    * by kind of country as it is drawn, by the word's verb, one of these to each place.

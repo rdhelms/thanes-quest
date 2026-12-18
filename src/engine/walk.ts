@@ -42,7 +42,14 @@ const mains = new WeakMap<Scene, Uint8Array>();
  */
 export function mainGround(sc: Scene): Uint8Array {
   let seen = mains.get(sc);
-  if (!seen) mains.set(sc, (seen = reachable(sc, PW / 2, Math.round((sc.walkTop + PH) / 2))));
+  if (!seen) {
+    seen = reachable(sc, PW / 2, Math.round((sc.walkTop + PH) / 2));
+    for (const [x, y] of sc.grounds) {
+      const more = reachable(sc, x, y);
+      for (let i = 0; i < seen.length; i++) seen[i] |= more[i];
+    }
+    mains.set(sc, seen);
+  }
   return seen;
 }
 

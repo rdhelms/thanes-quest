@@ -136,6 +136,8 @@ export const behaviours: Record<string, Behaviour> = {
       return;
     }
     sim.state.flags.light = sim.state.tick + 2400;
+    // A flame, as a spell's light is not: some places care which.
+    sim.state.flags.torch = sim.state.tick + 2400;
     sim.say('The pitch catches and the torch flares. The dark backs off a few paces and waits.');
   },
 

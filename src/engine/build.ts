@@ -5,6 +5,7 @@ import { PROPS } from './props';
 import './scenery';
 import './still';
 import './indoors';
+import './under';
 import { Scene, lightPass } from './scene';
 import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 
@@ -12,6 +13,7 @@ import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 export function buildScene(def: SceneDef, extra: { props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[] = []): Scene {
   const sc = new Scene();
   sc.walkTop = def.walkTop;
+  sc.grounds = def.grounds ?? [];
   for (const l of [...def.layers, ...extra.flatMap((e) => e.layers ?? [])]) LAYERS[l.t]?.(sc, l, def);
   // Back to front, so nearer props overlap farther ones.
   const props = [...def.props, ...extra.flatMap((e) => e.props ?? [])].sort((a, b) => a.y - b.y);

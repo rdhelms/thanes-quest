@@ -4,6 +4,7 @@
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { finds, wordSays } from './finds';
 import { trails } from './trails';
+import { vaults } from './vaults';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
 // something to read, something to try, and something that only ORUN shows. All but the last are
@@ -576,6 +577,7 @@ export const frontier: FrontierDef = {
   rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
   sights,
+  vaults,
   finds,
   trails,
   wordSays,

@@ -379,8 +379,9 @@ function goOut(sim: Sim): boolean {
   }
   const doors = doorsHere(sim);
   const all = sim.room.doors!;
-  // The way out is the door to somewhere under the sky, or failing that the nearest.
-  const out = doors.filter((i) => roomOf(sim.content, all[i].to)?.scene.kind !== 'indoor');
+  // The way out is the door marked as the way back toward the sky, or the door to somewhere under it, or failing that the nearest.
+  const marked = doors.filter((i) => all[i].out);
+  const out = marked.length ? marked : doors.filter((i) => roomOf(sim.content, all[i].to)?.scene.kind !== 'indoor');
   const pick = out.length ? out : doors;
   if (!pick.length) {
     sim.say(exitsText(sim));

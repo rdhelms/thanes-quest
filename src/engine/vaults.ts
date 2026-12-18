@@ -1,0 +1,197 @@
+// Vaults: ways down under the ground, met now and then out in the country. Each is a short run of
+// rooms, one under another, put together from pieces written by hand (see VaultDef): the same
+// vault every time, and no two quite alike. Where one stands, and everything about it, comes from
+// its cell's position alone, so nothing of it is stored but what the player has done there.
+
+import { depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
+import { mix, stream } from './noise';
+import type { Cond, Content, DoorDef, Effect, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
+
+export const vaultId = (x: number, y: number): string => `vault_${x}_${y}`;
+export const vaultRoomId = (x: number, y: number, k: number): string => `vault_${x}_${y}_${k}`;
+
+export function parseVaultRoom(id: string): [number, number, number] | null {
+  const m = /^vault_(-?\d+)_(-?\d+)_(\d+)$/.exec(id);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+
+/** The frame every room under the ground is drawn in (see VaultDef). */
+export const FLOOR = 98;
+export const UP_X = 44;
+export const DOWN_X = 276;
+const UP: [number, number, number, number] = [UP_X - 8, 107, UP_X + 8, 109];
+const DOWN: [number, number, number, number] = [DOWN_X - 8, 107, DOWN_X + 8, 109];
+/** Where somebody stands who has just come down into a room, and who has just come back up into it. */
+export const ARRIVE: [number, number] = [62, 128];
+export const RETURN: [number, number] = [258, 128];
+
+const vaultCache = new WeakMap<Content, Map<string, VaultDef | null>>();
+
+/**
+ * The vault whose way in stands in a cell, if one does: never in the valley or a pass, where a
+ * sight stands or somebody lives, where something keeps its ground, on the dead's road, or along
+ * the foot of a march's wall. One roll of the cell's own dice decides whether there is one, and
+ * which of those that suit the place.
+ */
+export function vaultAt(c: Content, X: number, Y: number): VaultDef | null {
+  const here = rolled(c, X, Y);
+  if (!here) return null;
+  // Never two near together: the one further on (by row, then column) gives way.
+  for (let y = Y - 1; y <= Y; y++)
+    for (let x = X - 1; x <= X + 1; x++) if ((y < Y || x < X) && rolled(c, x, y)) return null;
+  return here;
+}
+
+/** Where the dice would put a vault, before vaults are kept apart. */
+function rolled(c: Content, X: number, Y: number): VaultDef | null {
+  const f = c.frontier;
+  if (!f?.vaults?.length) return null;
+  let mine = vaultCache.get(c);
+  if (!mine) vaultCache.set(c, (mine = new Map()));
+  const k = `${X},${Y}`;
+  if (mine.has(k)) return mine.get(k)!;
+  const found = ((): VaultDef | null => {
+    const kind = kindAt(c, X, Y);
+    const depth = depthOf(c, X, Y);
+    const fits = f.vaults!.filter((v) => kind && v.biomes.includes(kind) && depth >= (v.minDepth ?? 1));
+    if (!fits.length) return null;
+    const roll = stream(mix(X, Y, f.seed, 7717))();
+    let r = roll;
+    const def = fits.find((v) => (r -= v.odds) < 0);
+    if (!def) return null;
+    const id = wildId(X, Y);
+    if (sights(c).has(id) || onDeadRoad(c, X, Y) || keeperAt(c, X, Y)) return null;
+    if (Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return null;
+    if ((f.haunts ?? []).some((h) => { const at = lair(c, h.kind); return !!at && at[0] === X && at[1] === Y; })) return null;
+    if ((['n', 's', 'e', 'w'] as const).some((w) => edgeOf(c, X, Y, w) !== 'open')) return null;
+    return def;
+  })();
+  mine.set(k, found);
+  return found;
+}
+
+/** A vault as it is laid out: which pieces, in what order, and the words filled in throughout. */
+export interface VaultPlan {
+  def: VaultDef;
+  id: string;
+  name: string;
+  rooms: VaultPiece[];
+  level: number;
+  /** Fills in a vault's words: out in the wild, or in a room (with `room`, `next` and `prev`). */
+  fill: <T>(v: T, more?: Record<string, string>) => T;
+}
+
+const planCache = new WeakMap<Content, Map<string, VaultPlan | null>>();
+
+export function planOf(c: Content, X: number, Y: number): VaultPlan | null {
+  let mine = planCache.get(c);
+  if (!mine) planCache.set(c, (mine = new Map()));
+  const key = `${X},${Y}`;
+  if (mine.has(key)) return mine.get(key)!;
+  const def = vaultAt(c, X, Y);
+  let plan: VaultPlan | null = null;
+  if (def) {
+    const f = c.frontier!;
+    const roll = stream(mix(X, Y, f.seed, 7723));
+    const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
+    const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
+    const rooms: VaultPiece[] = [];
+    for (const step of def.steps) {
+      const take = step.chance === undefined || roll() < step.chance;
+      const piece = pick(step.pieces);
+      if (take) rooms.push(piece);
+    }
+    const first = pick(def.first);
+    const second = pick(def.second);
+    const purse = Math.round(def.purse * (1 + level / 3) + roll() * 6);
+    const variant = def.variants?.length ? pick(def.variants) : {};
+    const trinket = f.trinkets?.length ? pick(f.trinkets) : '';
+    const id = vaultId(X, Y);
+    const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+    const words: Record<string, string> = {
+      ...variant, here: id, rooms: COUNT[rooms.length] ?? String(rooms.length), purse: String(purse), half: String(Math.floor(purse / 2)), level: String(level),
+      ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
+    };
+    const fill = <T>(v: T, more: Record<string, string> = {}): T => {
+      // {p15} is fifteen parts in a hundred of the purse, the silver a rule's `gold: 0.15` gives.
+      const part = (k: string): string | undefined => (/^p\d+$/.test(k) ? String(Math.round((purse * Number(k.slice(1))) / 100)) : undefined);
+      const once = (s: string): string => s.replace(/\{(\w+)\}/g, (all, k: string) => more[k] ?? words[k] ?? part(k) ?? all);
+      const text = (s: string): string => once(once(s));
+      // Silver is counted in purses only where it is given: in what a rule does, not what it asks.
+      const go = <U>(x: U, given: boolean): U => {
+        if (typeof x === 'string') return text(x) as U;
+        if (Array.isArray(x)) return x.map((y) => go(y, given)) as U;
+        if (x && typeof x === 'object') {
+          const out: Record<string, unknown> = {};
+          for (const [k, y] of Object.entries(x)) out[k] = given && k === 'gold' && typeof y === 'number' ? Math.round(purse * y) : go(y, k === 'do' || (given && k !== 'if'));
+          return out as U;
+        }
+        return x;
+      };
+      return go(v, false);
+    };
+    plan = { def, id, name: `The ${first} ${second}`, rooms, level, fill };
+  }
+  mine.set(key, plan);
+  return plan;
+}
+
+/** A room under the ground, by its place in its vault's run, counted from the top. */
+export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef | undefined {
+  const plan = planOf(c, X, Y);
+  const piece = plan?.rooms[k];
+  if (!plan || !piece) return undefined;
+  const above = roomOf(c, wildId(X, Y));
+  const way = above?.doors?.find((d) => d.to === vaultRoomId(X, Y, 0));
+  if (!above || !way) return undefined;
+  const id = vaultRoomId(X, Y, k);
+  const fill = <T>(v: T): T => plan.fill(v, { room: id, next: vaultRoomId(X, Y, k + 1), prev: k ? vaultRoomId(X, Y, k - 1) : above.id });
+  // Whatever rises here is as tough as what lives in the country over it.
+  const levelled = (list: Effect[]): Effect[] => list.map((e) => ('spawn' in e ? { level: plan.level, ...e } : 'chance' in e ? { ...e, do: levelled(e.do) } : e));
+  const { def } = plan;
+  const f = c.frontier!;
+  const last = k === plan.rooms.length - 1;
+  const up = k === 0
+    ? { to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down' as const }
+    : { to: vaultRoomId(X, Y, k - 1), x: RETURN[0], y: RETURN[1], dir: 'left' as const };
+  const doors: DoorDef[] = [{ x0: UP[0], y0: UP[1], x1: UP[2], y1: UP[3], ...up, out: true }];
+  if (!last) doors.push({ x0: DOWN[0], y0: DOWN[1], x1: DOWN[2], y1: DOWN[3], to: vaultRoomId(X, Y, k + 1), x: ARRIVE[0], y: ARRIVE[1], dir: 'right', ...(piece.on ? fill(piece.on) : {}) });
+  const things: ThingDef[] = [
+    { id: 'up', nouns: ['arch'], x: UP_X, y: 108, reach: 400, look: k === 0 ? 'The way back up, to the snow and the sky.' : 'The way back up.' },
+    // The way on down, offered as a button; where it is shut, trying it says why.
+    ...(last ? [] : [{ id: 'down', nouns: ['passage'], x: DOWN_X, y: 108, reach: 400, look: 'The way on, deeper.', try: ['go deeper'] } as ThingDef]),
+    ...fill(piece.things ?? []),
+  ];
+  const rules: Rule[] = [
+    ...fill(piece.rules ?? []).map((r) => ({ ...r, do: levelled(r.do) })),
+    // Asking for the way on while it is shut says why, wherever the player stands.
+    ...(piece.on?.if && piece.on.locked ? [{ on: ['enter passage'], if: [{ any: fill(piece.on.if).map((c): Cond => ({ not: c })) }], do: [{ say: fill(piece.on.locked) }] } as Rule] : []),
+    // The first time anybody stands here, and the first time anybody can see it, it is worth something, and worth telling.
+    { enter: true, if: [{ not: { flag: `seen.${id}` } }], do: [{ set: `seen.${id}` }, { score: k === 0 ? 2 : 1, id: `seen.${id}` }] },
+    ...(last ? [{ enter: true, if: [{ not: { flag: `${plan.id}.bottom` } }], do: [{ set: `${plan.id}.bottom` }, { add: 'vaults.bottomed', n: 1 }, { score: 4, id: `${plan.id}.bottom` }] } as Rule] : []),
+    { enter: true, if: [{ lit: true }, { not: { flag: `told.${id}` } }], do: [{ set: `told.${id}` }, { cmd: 'look' }] },
+    ...fill(def.rules ?? []),
+    { on: ['climb', 'climb arch'], do: [{ say: last ? 'This is as far down as it goes. The way back up is behind you.' : 'The way back up is behind you; the way on down is ahead.' }] },
+  ];
+  return {
+    id,
+    name: plan.name,
+    music: def.music ?? f.under,
+    dark: true,
+    ...(piece.bright ? { bright: fill(piece.bright) } : {}),
+    look: fill(piece.look),
+    ...(piece.lookWhen ? { lookWhen: fill(piece.lookWhen) } : {}),
+    scene: {
+      kind: 'indoor', walkTop: FLOOR + 8, ambient: 0.3, grounds: [ARRIVE, RETURN],
+      layers: fill(piece.layers),
+      props: [{ ...(piece.up ?? def.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? def.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)],
+      ...(piece.when ? { when: fill(piece.when) } : {}),
+      lights: [{ x: 160, y: 126, r: 90, i: 0.5, kind: 'warm' }, ...fill(piece.lights ?? [])],
+    },
+    doors,
+    things,
+    zones: fill(piece.zones ?? []),
+    spawns: fill(piece.spawns ?? []).map((s) => ({ ...s, id: `${id}:${s.id}`, level: s.level ?? plan.level })),
+    rules,
+  };
+}

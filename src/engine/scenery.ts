@@ -45,6 +45,8 @@ function mound(sc: Scene, p: P): void {
   const w = p.w ?? 220;
   const h = p.h ?? 72;
   const open = p.v === 'open';
+  // 'drift': only a long mound, its door under the snow. 'shut': the door, with its slab in it and nothing cut on it.
+  const drift = p.v === 'drift';
   for (let px = Math.floor(x - w / 2); px <= x + w / 2; px++) {
     const nx = (px - x) / (w / 2);
     const top = y - h * Math.sqrt(Math.max(0, 1 - nx * nx)) * (0.88 + 0.12 * vnoise(px * 0.04, 3, 81));
@@ -55,16 +57,17 @@ function mound(sc: Scene, p: P): void {
       else sc.put(px, py, R.snow, (d < 2 ? 1 : 0.86) - 0.26 * clamp(nx * 0.7 + 0.3) + 0.1 * (fbm(px * 0.03, py * 0.06, 84, 2) - 0.5), y);
     }
   }
-  // Doorway: two uprights and a lintel
-  for (let py = y - 48; py < y; py++)
+  // Doorway: two uprights and a lintel, as tall as the mound allows.
+  const dh = Math.min(48, Math.round(h * 0.7));
+  for (let py = y - dh; py < y && !drift; py++)
     for (let px = x - 22; px <= x + 22; px++) {
       const ax = Math.abs(px - x);
-      const lintel = py < y - 39;
+      const lintel = py < y - dh + 9;
       if (!lintel && ax > 18) continue;
       if (lintel || ax > 11) {
         const s = 0.7 - 0.012 * (px - x) + (fbm(px * 0.3, py * 0.3, 85, 2) - 0.5) * 0.25;
-        sc.put(px, py, R.rock, py === y - 48 || ax === 12 ? s + 0.15 : py === y - 40 ? 0.25 : s, y);
-        if (py === y - 48) sc.put(px, py - 1, R.snow, 0.98, y);
+        sc.put(px, py, R.rock, py === y - dh || ax === 12 ? s + 0.15 : py === y - dh + 8 ? 0.25 : s, y);
+        if (py === y - dh) sc.put(px, py - 1, R.snow, 0.98, y);
       } else if (open) {
         const step = y - py;
         sc.put(px, py, step < 10 && step % 3 === 0 ? R.stone : R.ink, 0.3, y);
@@ -72,7 +75,7 @@ function mound(sc: Scene, p: P): void {
         sc.put(px, py, R.rock, 0.3 + (fbm(px * 0.25, py * 0.25, 86, 2) - 0.5) * 0.14 - (ax < 1 ? 0.1 : 0), y);
       }
     }
-  if (!open) glyph(sc, x, y - 22, 'a', 2, R.glow, 0.5, y);
+  if (!open && !drift && p.v !== 'shut') glyph(sc, x, y - 22, 'a', 2, R.glow, 0.5, y);
   sc.blockRect(x - w / 2 + 8, y - 12, x + w / 2 - 8, y + 1);
 }
 

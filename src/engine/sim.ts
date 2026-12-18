@@ -545,7 +545,7 @@ export class Sim {
 
   /** True in a dark room when the player has no light. */
   isDark(): boolean {
-    return !!this.room.dark && Number(this.state.flags.light ?? 0) <= this.state.tick;
+    return !!this.room.dark && Number(this.state.flags.light ?? 0) <= this.state.tick && !(this.room.bright && all(this, this.room.bright));
   }
 
   // -------------------------------------------------------------------------------------------
