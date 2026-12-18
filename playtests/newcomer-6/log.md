@@ -1,0 +1,51 @@
+# Playtest log: newcomer-6
+
+Persona: a woman in her forties who rarely plays video games. Word puzzles and the odd farming game on her phone in the evening after the kids are in bed. A friend sent her the link. Phone held upright (390x844), taps only, types only if typing feels easy and worth it. Skims, gets lost easily, dislikes pointless fights, stops when it stops being pleasant. Would pay $5.
+
+Note on what I saw: before starting, the session tooling showed me two short project-memory notes I did not ask for (titled "Game improvement sessions" and "Game direction"). They said, roughly, that the owner thinks the storyline is the weakest part, that earlier testers liked the writing and disliked the generated wilderness, and that recent work added magic that acts on the world, tracks you can follow, a cold/survival system (off on "gentle") and multi-room vaults. I did not go looking for more and I have not read anything else outside this brief and my folder. I'll try not to let it colour what I notice, but I now know those systems exist.
+
+## 15:01 Title
+
+Clock: 0 h 00. Title screen on the phone. Nice snowy pixel picture, a little man on a wooden jetty, frozen lake, signpost. Big gold "THANE'S QUEST". Under it: "A TYPING ADVENTURE IN THE NORTH" and one button, "Begin a new saga".
+
+As her: "A *typing* adventure." First thought is a little sink: on the phone, typing? My friend said I'd like it though. The picture is pretty. The bottom half of my screen is empty black, which looks a bit unfinished. Top bar says Score 0, and H M S bars, which I don't understand yet.
+
+## 15:05 Arrival, Hollowmere (clock 0 h 04)
+
+The opening box: "There is smoke from one roof." Then a paragraph about the valley. Short, I read it. The picture under it is still the title picture (a jetty on blue water), so for a second I thought I was on a pier, and the place name said "The River Ford". Then "Look around" explained: a black river, a plank bridge. Fine once explained.
+
+DOESN'T FIT (small, words vs picture): the opening says "From the top of the pass you can see the whole valley: snow, a tarn frozen white, eleven roofs, and one grey thread of smoke" while the picture shows a plank bridge over a river, no roofs. It's narration of the walk down, I get it, but the picture is called "The River Ford" and the words describe a different place. Cost: a moment's "where am I?". Same again on Alder Way: "where the valley opens and the roofs come into sight", but the picture shows a white plain and a post, no roofs. Only noticed.
+
+Controls: the "Tap a button below, or type" line is helpful. Tapping the signpost read it (my first tap missed and nothing happened, no feedback). The pad worked to walk. One annoyance: "Look around" puts its text in a box that covers the pad and buttons until I tap "Tap to go on", even though the same words are already in the scrolling text. So every look costs an extra tap before I can walk.
+
+Hollowmere: a lovely picture (kept shots/village-arrive.png). Log houses with snow, a well, woodpile, an old man on a step, a woman by a table. This is the first moment I thought "oh, that's pretty". Look around matched the picture well. "Nothing here smells of anything." Good odd line, made me want to know why.
+
+Sigga (woman in shawls): tapped her and she talked. Talk is a menu of topics, all taps, easy. She bakes eleven loaves every morning, frozen before she's done shaping them, "In case. In case today is the day an oven stays lit." The fires "lain down, like a dog that's been told to". And Tova, seven, sick with the lung-cold, and Sigga baked her a little loaf of her own "It's on the board with the rest."
+
+As her: the little loaf got me. That is the kind of detail a mother notices. I want to know about Tova. This is the hook, not the "typing adventure".
+
+TOLD: "Go on to the Kettle and Helm, the house with the smoke. Everybody's in there." and "don't stand between Halla and her fire". Tova is "up at the hall" with Marta.
+
+Words, hard editor: "She looks you up and down with great interest" is filler. "You have no answer, and she does not seem to mind" is fine. The dough and dog lines would survive any editor.
+
+## 15:08 The Kettle and Helm (clock 0 h 07)
+
+Tapping the inn told me what it was but didn't take me in; tapping the door did. Inside: a packed room (kept shots/inn-inside.png), a small flat fire. Halla talks without turning round, "It doesn't like being watched", puts a bowl in my hands. "Nine days, Halla, and you've not slept once." / "I've slept," says Halla. Nobody answers that.
+
+As her: that last line is good. I'd read all of that; the boxes are short and come one at a time.
+
+Then the Elder walked in, purple muffler, and asked "Who would miss you?" A real chill. Then "Good." That's the best line so far, and a little scary. Now I'm told to come up to the hall.
+
+DOESN'T FIT (words vs picture, small): the Elder "comes in", tall, purple muffler, the only colour about her, but nobody purple appears in the picture. Also the words say "every one of them turned toward the hearth" and "a woman on a stool beside it feeds it one stick at a time", but in the picture the people face every which way and I can't pick out a woman on a stool by the hearth. Only noticed.
+
+"New task: The Cold Hearth." popped up between topics, a bit abrupt but fine.
+
+Halla's topic list is long (11 rows, half of them things to buy). On a phone that's a scroll. I picked Odd's girl: "Nobody's seen her. Marta says she's not worse. Nine days is a long time not to be worse."
+
+THEORY: Tova is dead (or something worse) and Marta is hiding her up at the hall. Or Tova is somehow the cause of the fires going out, the same night.
+
+"Keeping warm out there" got an answer about feeding her own fire, not about going out. In character (she can only think of the fire), but I wanted advice and didn't get any. Only noticed.
+
+TOLD: The hall is "the long one across the square". Tova is at the hall with Marta.
+
+I have 0 silver, so the shop rows mean nothing to me yet.
