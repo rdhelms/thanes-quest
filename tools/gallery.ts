@@ -1,4 +1,4 @@
-// Scratch: a gallery of the new places, as contact sheets.
+// QA tool: contact sheets in /tmp/gal of every vault room (vaults), of rooms (rooms), and of fires and frost (cold).
 import { writeFileSync } from 'node:fs';
 import { Renderer, SH, SW } from '../src/engine/render';
 import { planOf, vaultRoomId } from '../src/engine/vaults';

@@ -252,7 +252,7 @@ export class Renderer {
   private firelight(sc: Scene, tick: number): void {
     const strength = Math.min(1, (this.night - 0.3) / 0.4);
     for (const [k, f] of sc.flames.entries()) {
-      const r = (34 + 24 * f.size) * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
+      const r = 60 * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
       const ry = r * 0.5;
       const cy = f.y - f.up * 0.5;
       for (let y = Math.max(0, Math.floor(cy - ry - f.up)); y < Math.min(PH, Math.ceil(cy + ry)); y++)
@@ -260,7 +260,8 @@ export class Renderer {
           // Above the foot of the fire the pool reaches up the walls and trunks behind it, less far.
           const dy = y < cy ? (cy - y) / (ry + f.up) : (y - cy) / ry;
           const d = Math.hypot((x - f.x) / r, dy);
-          if (d >= 1 || sc.ramp[y * PW + x] === R.sky) continue;
+          // Not the sky, and not the face of anything standing between the fire and the eye.
+          if (d >= 1 || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
           const lit = (1 - d) ** 1.8 * 2 * strength;
           if (lit <= bayer4(x, y)) continue;
           const i = (y + PIC_Y) * SW + x;
