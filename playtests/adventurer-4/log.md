@@ -300,3 +300,18 @@ Two ways through the southern wall: a toll-house with reavers in it, or the drov
 TOLD: the sun's name shows only after dark, under the capstone of the Giant's Table, south beyond the first wall.
 TOLD: toll-house = reavers; drovers' notch = wolves.
 Gave the books back: "A book in a pack is only a weight. A book on a shelf is a book... You will not need to. That is rather the point." "That is rather the point" is the barrow door's phrase from five minutes ago. Same writer's hand showing.
+
+## 19:55 South again, to the wall
+
+Walking back past the watchtower camper (the south road goes right by his fire): "'Far enough,' calls the man by the fire. He has an arrow on the string." Then a gold "!" and he's about to strike me, while I'm just walking the only road south. I held guard and kept walking and got through unhurt. DOESN'T FIT (said vs happens): he told me on day one "The road's yours, and the stone. Go on up it." Then he shoots at me for using the road. Cost: a jolt, and I'll dread passing him every time.
+Runa: "She swallowed it? All of it? Then she'll do. She'll be loud for a month... And Marta stopped. I'd not have bet on that." She thinks. "No. For a child, I would." She knows what happened, good. I only have one frostcap (the pond said "You pick the frostcaps", plural); she wants three. GIVE FROSTCAPS TO RUNA: "Nobody here wants it." with Runa standing there. She does have a "Sell frostcaps (2 silver)" line. Eh.
+
+South of the High Garth: "To the south is the wall, as it has been for miles." A red stag "has not seen you yet." READY BOW, SHOOT STAG: one arrow, dead. "Venison. Tonight you eat like a jarl." Toke had told me deer bolt if you come one step too near; it didn't move, and it took one arrow from a level-1 bow. Too easy, and "eat like a jarl" is the most generic line I've read so far. I didn't need the meat; I did it because I could. That's not a good sign for the wild.
+WHERE IS THE GIANT'S TABLE: "two ridges south. There is a wall between: the way through it is two ridges east, at The Toll-House." That command is genuinely useful.
+DOESN'T FIT: the look text calls it "a roofless house ... with smoke going up from inside the walls". The toll-house is drawn with a snowy roof and a fire out in front.
+
+## 19:58 The Toll-House
+
+Three reavers at a chain across the gap. "All of it. That's 11 silver, a haunch of venison and 2 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down." So the toll is everything I carry that's worth anything (the board is "chalked over"). That's actually funny in a dark way. "There's a man at the Ferry who buys skins" is a non-sequitur; I don't know what Ferry.
+I didn't want to fight three people or give up everything, and Fenn had said ISKA stops a man "long enough to walk past". SAY ISKA. "ISKA! Everything near you stops where it is, and stays stopped for as long as you [hold still]..." Then S: "You duck under the chain beside a man who cannot turn his head to see you do it. By the time the word lets go of them you are well down the far side, and the chain is swinging."
+That's the game rewarding a plan I made from something a character told me. Very satisfying. One wrinkle: the stone, and the line that just came up, say it holds things "for as long as you hold still yourself", and I walked. Fenn's version is the one the game used. The magic's own rule bent for me. I'll take it, but a careful player notices.
