@@ -441,3 +441,27 @@ DOESN'T FIT (fair puzzle?): I was sent "beyond the first wall"; the only gap in 
 has three wolves I can't scratch, and ISKA doesn't get me past. No other way past shown, no hint that
 I'm supposed to come back stronger, or with something. Cost: two deaths, ~6 minutes, and my patience.
 I'll give it exactly one more go at full health with gentle fights on. If I lose, I'm done.
+
+## 04:09 - third death
+
+"Try again" put me back with about two thirds health this time, not full (first retry was full).
+Gentle fights on. Waited for ISKA, walked up, froze them, three hits, guard, hit... "The wolf was
+hungry, and you were slow." Dead in under a minute. Wolf bars barely touched.
+(Clock jumped again on "Try again": 1:38 -> 1:57.)
+
+## Stopped
+
+Clock: the tool says 1:58. Two "Try again" presses each added ~19 minutes I don't believe a person
+spent, so I put his real time at about 1 h 22 min.
+Where: Den Notch, the wolf-den gap in the rock wall south of the Wind-Cut Reach, early in the second
+story ("Where the Wind Stops"), on the way to the Giant's Table for the sun's name.
+Why: three deaths in about seven minutes to three wolves whose health bars barely moved, on fair and
+then gentle. My one clever idea (freeze them with ISKA and run through) was flatly refused ("They
+will not let you by"). Nothing in the game hinted at another way round, a way to get stronger first,
+or how to heal out here. He has no idea what to do differently, and a phone game that kills you
+three times in a row at the same spot with no idea why gets closed. Would he look it up? No - it's a
+game from a group-chat link; there's nothing to search for, and he isn't that invested in a game.
+Would he open it again tomorrow without a reminder? No. He'd remember the Biscuit kid and the frozen
+breath, and if someone in the group chat said "you get past the wolves by doing X" he might. On his
+own, no: the last thing he remembers is dying to wolves three times, and that's what the
+next-day "should I open it?" thought hits.
