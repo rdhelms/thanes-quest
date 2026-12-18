@@ -91,3 +91,20 @@ THEORY (18:31): Marta was one of the two girls. She used a word to stop Tova dyi
 
 Voices: Toke, "I didn't loose. I've never been sure whether that was wisdom." Fenn, "I've had sixty years to wonder whether that was wise." Two different men end on the same beat inside five minutes. DOESN'T FIT (voice): only noticed, but it makes the writer visible.
 Also everybody keeps saying "Nine days" (Halla three times, Fenn, Sigga). It's a siege count, I get it; it's working on me, honestly.
+
+## 18:37 The Elder's hall
+
+Walked in and sat on the end of the bench by the door. "Not there," says the woman at the far end. "You get up. She does not say why." Then: one horn cup at that end of the table with the ale frozen in it, "Nobody sits on the bench in front of it," and the wood worn everywhere else. Marta: it was the last Elder's to see filled, "I asked her once who for. She didn't know. She saw it filled all the same. So do I." That's Tolkien-style iceberg done right: I'll probably never learn who, and I don't need to.
+
+The hall picture: frost on the walls, banners, dead hearth, the girl on a pallet, Marta on a stool. The words say the frost feathers all lean toward the hearth "or toward what is lying in front of it". The picture shows frost along the walls but I can't see it leaning. Fine at this size.
+
+LOOK AT CHILD: "lying on her back with her mouth a little open, as if she had been about to say something and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all." That pays off Odd's "She had her mouth open for it" exactly. I felt that one. TOUCH CHILD (I tried it on instinct): "Marta's eyes come up, and you take it back. But you were near enough to know that there was no warmth coming off the child at all, and none going in." The game answered the creepy, obvious thing to try. Very Sierra in the best way.
+
+Marta: bring a bottle of "black stuff" from Runa the herb-wife, south road past the watchtower, there and back in a day. "There's nobody in Hollowmere I can spare. You, I can spare." Then: "Her lips move once, without a sound you can catch. A cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair." 
+THEORY CONFIRMED-ish: she is saying a word, now, and it costs heat. She's holding the child. I saw it coming from Fenn's hint and it still felt good to see.
+But: Marta also says it out loud, "You, I can spare." Halla had already given me that, and "Who would miss you?... Good." was better unsaid. A hard editor would cut "You, I can spare."
+Third "the way you would": "She says it flatly, the way you would read out a list of stores." It's a house tic now.
+Runa: "born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes." I bet Runa is the other little girl.
+Typed: ASK MARTA ABOUT THE WORD: "Words are the hermit's trade, not mine. Ask him." (a lie, and a good one). ASK ABOUT FENN: "Clever, rude, and older than he has any right to be." WHAT ARE YOU SAYING: she ignores it and sends me off. All in character. I'm enjoying being stonewalled because I know she's lying.
+TOLD: Halla will see I have a flint for the way.
+TOLD: Runa, south road, past the old watchtower; there and back in a day.
