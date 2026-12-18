@@ -252,3 +252,91 @@ than this one. She'll be eight." That's how to give a mother a reason. "Go up pa
 the top of the valley, and ask Fenn why. He'll tell you it's my fault. He'll be half right."
 TOLD: go north, past Gorm's, to the tarn at the top of the valley; Fenn is there; he'll blame Marta.
 I want to go — I want to know what Marta did as a girl.
+
+## 07:12 (clock 0:45): up the valley to Fenn
+
+The forge is lit now (a brazier burning in front of Odd's), smoke from the hall. The picture keeps up
+with the words. Nice.
+
+Pressing "up" on the pad from the hall door walked me straight back into the hall. Then I had to find
+the path north by tapping. Small nuisance.
+
+The Common Brow: two carved stones either side of the path "the way people stand either side of a door".
+DOESN'T FIT: they're drawn with runes cut in them, like the watchtower stone that gave me ISKA. I tapped
+both: my man walked to each and nothing at all was said. No "Read rune". I expected something since the
+last stone gave me a word. Cost: a minute and a small letdown.
+DOESN'T FIT (only noticed): "Far off to the north a great dead tree stands up out of the country, dark
+against the snow." Said at the Brow, at Hayward's Lane and at Alder Track. I never saw a dead tree in
+any of the pictures, just mountains.
+
+The Barrow: a mound with a slab door and a rune glowing. "The snow in front of it has been trodden by one
+pair of boots, going up and coming back." Marta's, sweeping. Then the door: "It would take a great many
+people leaning on it together to move it." DOESN'T FIT? If it takes many people to move, how does Marta
+get in to sweep it alone every year? Maybe there's something I don't know. I noted it and moved on.
+Walking east from the barrow just bumped the mound; it's a dead end (Look says "The village lies south").
+
+Hayward's Lane: "The barrow lies north-west, the tarn north-east, Gorm's farm south-east and Hollowmere
+south-west." On a screen whose paths go up/down/left/right. I don't do "north-east". I guessed "up" and it
+was right (Alder Track, then east to the tarn), but I'd have liked "the tarn: up the path".
+DOESN'T FIT (small): Alder Track says "The path runs east to the tarn and west to the barrow", but I came
+in from the south, and the barrow itself had no way east.
+
+The Frozen Tarn: "The Frozen Tarn. This is the place you were sent to." Old Fenn, cranky: "it has less
+history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums." Then a long
+speech, five boxes. I skimmed the middle. What I kept: one child, one word, one room put out every fire in
+the valley; something bigger is making every winter colder; there's a gate north on the old road "because
+the men on the gate have been dead longer than anybody remembers, and nobody has told them" (liked that
+line; also, uh oh, does that mean fighting?); "None of the songs has the Thane come home" (there it is
+again: I'm going to die, aren't I); a word the dead can't stand is "under the Giant's Table... only at night,
+and it's in the south". "These things are always arranged like that." Ha.
+TOLD: a gate north with dead guards; a word under the Giant's Table, south, only at night.
+
+His menu has ten rows, three of them books to buy for silver I don't have (0 silver). I tapped "The tarn"
+because something glinted on the ice: "Forty years ago my wife went through that ice. Her amulet came up
+the next winter and froze in where you can see it... I can't reach it. Nothing heavier than a hare can cross
+there. Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to
+know." I KNOW THAT WORD. I want to do this one, for him. That's a puzzle I understand before I try it,
+which is the kind I like.
+
+## 07:22 (clock 0:53): the amulet, a book, west
+
+Said ISKA at the tarn: "the ice groans, whitens, and thickens from shore to shore with a sound like a slow
+door closing. It would bear a horse now." Tapped the glint; my man walked out and chipped it free: "The
+stone in it is warm, which makes no sense at all." Back to Fenn: "You have it. You actually have it." He
+holds out a hand. But there was no way to give it to him on the screen: I had to tap "Ask something else"
+and find "Give him the amulet" at the top of the list. Small friction: I'd tapped Done first and stood there
+wondering.
+Then: "Forty years I've looked at this from the shore, every morning... I'd forgotten it was so small." And he
+"goes up the bank to his hut with the amulet shut in his fist, and does not look back at the ice." That is
+the best side bit so far. Small and sad and nobody explains it. I did it because I wanted to.
+DOESN'T FIT (only noticed): "He gets up off his knees, which takes some time", but he'd already got up
+"slowly and with a great deal of complaint" when we first spoke and he was standing in the picture.
+
+He gave me "Light", a white book. Reading it: "The page seems brighter than the room. When you look up, a
+little of it comes with you." Then "level 2. What will you raise? Health / Mana / Stamina." I don't know what
+any of those do for me. Picked Health, as you would.
+DOESN'T FIT (small): Halla's horn of three coals isn't in my bag. Marta's "hearth-ember" is. Maybe the coals
+"died before the bridge" as Halla said, but nothing told me they'd gone.
+
+Journal is good, clear, and I needed it: "North, past a gate kept by the dead, the wind stops... The dead
+cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and
+it shows only at night. The place is marked on the map. (The word VETH, which opens and pushes, is cut in the
+stone on the west ridge.)" I don't remember anybody telling me about VETH or the west ridge. Maybe it was in
+one of Fenn's topics I skipped. Either way the journal told me, and I'm glad it did.
+The map says the Giant's Table is "10 south, 1 west". That's a long way.
+
+Map journey to Hollowmere: "About two hours on foot" (the tarn is three screens away; the High Garth, five
+screens, was "three hours"). Fine.
+
+West: Drovers' Road ("rubbed smooth at the height of a sheep... in some summer when there was a flock").
+Then my man stopped walking halfway across for no reason I could see, and I had to tap again.
+The Pinewood: a grey wolf-looking animal on the left, Toke the hunter in green on the right, hand in rags. He
+wants the wood "cleared" of wolves, and I can have his bow: "I'd sooner she went out with somebody than hung on
+a peg where I can see her." New task: Wolf Winter. (I don't want to kill wolves. Not why I'm here.)
+"The stone on the ridge": "up on the bare ridge, west and north. I don't go near it. My dog wouldn't either."
+TOLD: the ridge stone is west and north of the Pinewood.
+"The grey dog in the pinewood": "Grey... With a collar on." It is not a question. He looks at the door for a
+long time. "Ash... Her name's Ash. She went out the night the fires went, and didn't come back."
+DOESN'T FIT: "He looks at the door for a long time." We're standing in a wood. There's no door. Small, but it
+pulled me out for a second.
+But Ash. I want to bring the dog home. That's a side job I'd do.
