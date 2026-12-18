@@ -398,6 +398,8 @@ enemies.tollman = {
   look: 'The biggest of them, in a fur cloak that was made for somebody else. The others look at him before they look at you.',
   warn: '"Far enough," says the biggest of the reavers, and gets up from the fire. "Nobody goes through here for nothing. The toll is whatever you\'ve got on you. Pay it, or go round."',
   hail: '"You heard me," says the big reaver. "Everything you\'ve got, and the gap\'s yours. Or go round."',
+  strikes: 'The big reaver\'s sword finds you.',
+  kills: 'The big reaver takes the toll after all: all of it, off you, where you lie.',
 };
 
 // The reavers under the Hanging Tree keep to it. Whoever goes round is let go round; whoever comes

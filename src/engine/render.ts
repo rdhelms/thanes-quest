@@ -81,6 +81,8 @@ export class Renderer {
   night = 0;
   /** The message box on screen, if any: it is not dimmed by night. */
   overlay: { x: number; y: number; w: number; h: number } | null = null;
+  /** The first of nine rows at the foot of the picture borrowed for words, or -1: not dimmed by night either. */
+  band = -1;
   /** Where whatever follows at the hero's heel stands: it is only drawn, and the simulation knows nothing of it. */
   private trail: { room: string; tick: number; x: number; y: number; dir: Dir; act: Act; frame: number; t: number } | null = null;
 
@@ -816,6 +818,7 @@ export class Renderer {
     this.fill(0, PIC_Y + PH, SW, SH - PIC_Y - PH, UI.black);
     const cursor = !shell.modal && (shell.uiTick >> 3) & 1 ? '_' : ' ';
     drawText(fb, SW, 0, PIC_Y + PH + 8, '>' + shell.input + cursor, UI.grey);
+    this.band = -1;
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
     if (shell.uiTick < shell.noteUntil) {
       // A long hint takes a second line, borrowed from the foot of the picture; a longer one
@@ -827,7 +830,7 @@ export class Renderer {
       const total = lines.join('').length;
       let at = share * total;
       const note = pages.find((pg) => (at -= pg.join('').length) < 0) ?? pages[pages.length - 1] ?? [];
-      if (note.length > 1) this.fill(0, PIC_Y + PH - 9, SW, 9, UI.black);
+      if (note.length > 1) this.fill(0, PIC_Y + PH - 9, SW, 9, UI.black), (this.band = PIC_Y + PH - 9);
       note.forEach((l, i) => drawText(fb, SW, 0, PIC_Y + PH - (note.length - 1 - i) * 8, l, UI.gold));
     }
     // Runewords the player knows, and how long until each can be spoken again.
