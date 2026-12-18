@@ -148,14 +148,18 @@ describe('the cold', () => {
   });
 
   it('answers the words and spells as they are said to work', () => {
-    // ISKA: the warmth goes out of whoever said it, and a fire beside them lies down and goes out.
+    // ISKA: the warmth goes out of whoever said it, and a fire beside them lies down flat, and gives
+    // nothing while the word holds; then it gets up again.
     const sim = out(PINES, DAY, 80);
     sim.teach('word:iska');
     type(sim, 'make a fire');
     expect(fireNear(sim)).toBe(true);
     type(sim, 'iska');
     expect(warmth(sim)).toBeLessThan(80);
-    expect(camp(sim)).toBeNull();
+    expect(fireNear(sim)).toBe(false);
+    expect(camp(sim)).not.toBeNull();
+    stand(sim, 220);
+    expect(fireNear(sim)).toBe(true);
     // SOL: for a moment it is noon, and noon is warm.
     const sol = out(OPEN, NIGHT, 30);
     sol.teach('word:sol');

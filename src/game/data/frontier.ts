@@ -2,6 +2,7 @@
 // draws on; the screens themselves are made as the player walks into them.
 
 import type { FrontierDef, SightDef } from '../../engine/types';
+import { crossings } from './crossings';
 import { finds, wordSays } from './finds';
 import { trails } from './trails';
 import { vaults } from './vaults';
@@ -616,18 +617,41 @@ export const frontier: FrontierDef = {
     // frost comes out only at the Giant's Table by night); beyond the second, anything.
     within: [1, 1],
     crowd: [2, 3],
+    crossings,
     holds: [
       {
         id: 'reavers',
         life: [['bandit', 'archer', 'bandit'], ['chief', 'archer', 'bandit'], ['chief', 'archer', 'bandit', 'archer'], ['chief', 'chief', 'archer', 'archer']],
         first: ['Toll', 'Reaver', 'Ransom', "Robbers'", "Thieves'"],
-        look: 'A way goes %s through the wall here, and reavers hold it, with a fire at their backs.',
-        beaten: 'A way goes %s through the wall here. Reavers held it, and their fire is burning down with nobody to feed it.',
+        // Each line is one of several, so that no two passes in sight of each other say the same.
+        look: [
+          'A way goes %s through the wall here, and reavers hold it, with a fire at their backs.',
+          'Reavers have made a camp in the mouth of the gap, and the way %s goes through the middle of it.',
+          'A gap goes %s through the wall, and a band of reavers sits across it on their packs, waiting for somebody to come along with something.',
+          'The way %s through the wall is held. Reavers have built a fire in the throat of it and hung a kettle over it, and they look like people who mean to be here a while.',
+        ],
+        beaten: [
+          'A way goes %s through the wall here. Reavers held it, and their fire is burning down with nobody to feed it.',
+          'The way %s through the wall is open. The reavers\' camp is trampled snow and a cold kettle.',
+          'A gap goes %s through the wall. Nobody sits across it now.',
+        ],
         mark: 'fire',
-        held: 'The reavers are between you and the gap, and they are not moving aside: not for anything less than everything you carry.',
-        slip: 'You walk in among them, near enough to count their teeth, and not one of them so much as blinks. By the time the word lets go of them you are out of the far end of the gap, and what they shout after you does not follow you either.',
-        open: 'The last of the reavers goes down, and the gap is open.',
-        far: 'Somebody has a fire going at the foot of it, %s.',
+        held: [
+          'The reavers are between you and the gap, and they are not moving aside: not for anything less than all your silver.',
+          'Two of them step into your way, not hurrying. Nobody goes through without paying.',
+          'They close up across the gap as you come, and the big one shakes his head. "Pay, or go round."',
+        ],
+        slip: [
+          'You walk in among them, near enough to count their teeth, and not one of them so much as blinks. By the time the word lets go of them you are out of the far end of the gap, and what they shout after you does not follow you either.',
+          'You go by them while the word holds them, close enough to take the kettle off their fire if you wanted to. Behind you, when it lets go, there is a great deal of shouting, and none of it comes after you.',
+        ],
+        open: ['The last of the reavers goes down, and the gap is open.', 'The last of them is down. Nobody holds the gap now.', 'The reavers are beaten, and the way through is yours.'],
+        far: [
+          'Somebody has a fire going at the foot of it, %s.',
+          'Smoke goes up from the foot of it, %s, where somebody has made a camp.',
+          'There are people in a gap in it, %s, sitting round a fire with their weapons by them.',
+          'A kettle is steaming over a fire at the foot of it, %s, and there are men round it.',
+        ],
         // What they hold it for is what anybody going through is carrying, and they will take it as a toll.
         toll: {
           on: ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy work', 'give work', 'give work reaver', 'give work bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy work reaver', 'buy work bandit', 'buy gap', 'buy'],
@@ -635,7 +659,8 @@ export const frontier: FrontierDef = {
           keeper: 'tollman',
           ask: 'A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
           paid: 'You put your purse in the hand. It is weighed without being opened, and a head jerks at the gap. "Go on, then. Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
-          broke: '"Nothing?" They look you up and down. "Then you\'re no use to us, and you\'re not going through."',
+          broke: 'They make you turn out your pack, and there is nothing in it at all. "Nothing," says the big one. "Then you\'re no use to us, and you\'re not going through." He thinks. "Go round."',
+          brokeHas: 'They make you turn out your pack: %g. The big one stirs it with his boot. "We can\'t eat any of that, and nobody out here buys it. Silver, or go round."',
           // Talked to rather than paid. Only one thing gets anybody through for nothing: having
           // carried one of their own home.
           answers: [
@@ -656,13 +681,31 @@ export const frontier: FrontierDef = {
         id: 'pack',
         life: [['wolf', 'wolf', 'wolf'], ['bear', 'wolf', 'wolf'], ['bear', 'bear', 'wolf', 'wolf'], ['bear', 'bear', 'bear', 'wolf']],
         first: ['Wolf', 'Grey', 'Fang', 'Howling', 'Den'],
-        look: 'A narrow gap goes %s through the wall here, and something has made its den in the throat of it. The snow is trodden flat and spotted with old blood, and there are bones. Whatever goes through the wall this way has to go by that den, and whatever lives in it has learned so.',
-        beaten: 'A narrow gap goes %s through the wall here. Something denned in the throat of it, and nothing does now. There are bones.',
+        look: [
+          'A narrow gap goes %s through the wall here, and something has made its den in the throat of it. The snow is trodden flat and spotted with old blood, and there are bones. Whatever goes through the wall this way has to go by that den, and whatever lives in it has learned so.',
+          'The way %s through the wall is a crack in the rock, no wider than a cart, and a pack lies up in it. They have learned that whatever crosses the wall here comes this way, and they wait for it.',
+          'A gap goes %s through the wall, and it stinks of wolf. The snow in the mouth of it is churned, and there are bones in the drifts, gnawed white.',
+        ],
+        beaten: [
+          'A narrow gap goes %s through the wall here. Something denned in the throat of it, and nothing does now. There are bones.',
+          'The crack goes %s through the wall, and nothing waits in it now but bones.',
+          'The gap goes %s through the wall. It still smells of wolf, and that is all.',
+        ],
         mark: 'bones',
-        held: 'They will not let you by. Every time you make for the gap, something with teeth is there first. Nothing on two legs is quicker than a wolf, while the wolf can move.',
-        slip: 'You walk through between them. The nearest of them follows you with its eyes, and nothing else of it can. As you come out of the far end of the gap the word lets go of them, and behind you something howls, and is answered. Nothing comes after you. They keep the gap; they do not keep you.',
-        open: 'Nothing is left alive in the gap. The way through the wall is open.',
-        far: 'Something howls at the foot of it, %s, and is answered.',
+        held: [
+          'They will not let you by. Every time you make for the gap, something with teeth is there first. Nothing on two legs is quicker than a wolf, while the wolf can move.',
+          'The pack closes up across the gap as you come, heads low. There is no way past them that does not go through them.',
+        ],
+        slip: [
+          'You walk through between them. The nearest of them follows you with its eyes, and nothing else of it can. As you come out of the far end of the gap the word lets go of them, and behind you something howls, and is answered. Nothing comes after you. They keep the gap; they do not keep you.',
+          'You go up the gap through the middle of the pack while the word holds them, so close that you could put a hand on a grey back. When it lets go you are through, and they are left snapping at the place where you were.',
+        ],
+        open: ['Nothing is left alive in the gap. The way through the wall is open.', 'The last of the pack is down, and the gap is open.'],
+        far: [
+          'Something howls at the foot of it, %s, and is answered.',
+          'There are wolves in a gap in it, %s: you can see them moving.',
+          'Ravens are going up and down over a gap in it, %s, the way they do over a den.',
+        ],
       },
     ],
   },

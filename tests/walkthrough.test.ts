@@ -411,6 +411,16 @@ describe('a Thane', () => {
     expect(bot.say('look in the chest')).toContain('a hatchet, a hunting bow');
     bot.meet('halla');
     expect(bot.say('ask halla about the news')).toContain('Brekka');
+    // Out to Robbers' Gap in the west wall, where Ulf has a word for Halla, and back with it.
+    bot.door('village');
+    for (const k of ['ulf', 'bandit', 'archer']) bot.truce.add(k);
+    bot.travel('wild_-6_3');
+    expect(bot.say('ask the reaver about hollowmere')).toContain('sorry about the bench');
+    bot.truce.clear();
+    bot.travel('village');
+    bot.door('inn');
+    bot.meet('halla');
+    expect(bot.say('ask halla about ulf')).toContain('drinks all of it');
     bot.door('village');
     bot.travel('tarn');
     bot.door('hut');

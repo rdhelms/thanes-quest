@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPass, roomOf, wildId } from '../src/engine/frontier';
+import { holdAt, isPass, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { content } from '../src/game/content';
 import { game, offered, says, type } from './helpers';
 
@@ -50,24 +50,48 @@ describe('a pass', () => {
 
   it('looks held while it is, and beaten once it is', () => {
     expect(passes.length).toBeGreaterThan(4);
+    const way = (t: string): string => t.split('%s')[0];
     for (const id of passes) {
+      const [x, y] = parseWild(id)!;
+      const hold = holdAt(content, x, y)!;
       const sim = thane(id);
+      // Where they only keep their own ground beside the way, it was never held.
+      if (hold.cross?.kept) continue;
       const held = type(sim, 'look')[0];
-      expect(held, id).toMatch(/hold it|made its den/);
+      expect(held, id).toContain(way(hold.look));
       sim.state.flags[`pass.${id}`] = true;
       const beaten = type(sim, 'look')[0];
-      expect(beaten, id).not.toMatch(/hold it|made its den/);
-      expect(type(sim, 'look at the gap')[0], id).not.toMatch(/hold it|made its den/);
+      expect(beaten, id).not.toContain(way(hold.look));
+      expect(beaten, id).toContain(way(hold.beaten));
+      expect(type(sim, 'look at the gap')[0], id).not.toContain(way(hold.look));
     }
   });
 
   it('draws what it says: a fire for reavers, bones for a den', () => {
     for (const id of passes) {
+      const [x, y] = parseWild(id)!;
+      // The first wall's ways through are each drawn as their own place.
+      if (holdAt(content, x, y)?.cross) continue;
       const room = roomOf(content, id)!;
-      const reavers = /reavers hold it/.test(room.look);
+      const reavers = /reavers|Reavers/.test(room.look);
       if (reavers) expect(room.scene.props?.some((p) => p.t === 'campfire'), id).toBe(true);
       else expect(room.things?.some((t) => t.icon === 'bones'), id).toBe(true);
     }
+  });
+
+  it('says nothing the same at any two ways through the first wall', () => {
+    const lines = new Map<string, string>();
+    for (const id of passes) {
+      const [x, y] = parseWild(id)!;
+      const hold = holdAt(content, x, y)!;
+      if (!hold.cross) continue;
+      for (const t of [hold.look, hold.beaten, hold.held, hold.slip, hold.open, hold.far, hold.cross.opening, hold.toll?.ask, hold.toll?.paid, hold.toll?.broke]) {
+        if (!t) continue;
+        expect(lines.get(t), `${id}: ${t}`).toBeUndefined();
+        lines.set(t, id);
+      }
+    }
+    expect(new Set(lines.values()).size).toBe(8);
   });
 });
 

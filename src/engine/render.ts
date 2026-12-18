@@ -966,7 +966,9 @@ export class Renderer {
     // Typing line
     this.fill(0, PIC_Y + PH, SW, SH - PIC_Y - PH, UI.black);
     const cursor = !shell.modal && (shell.uiTick >> 3) & 1 ? '_' : ' ';
-    drawText(fb, SW, 0, PIC_Y + PH + 8, '>' + shell.input + cursor, UI.grey);
+    // A line longer than the screen is wide shows its end, where the typing is, behind a '<'.
+    const shown = shell.input.length > 37 ? '<' + shell.input.slice(-36) : '>' + shell.input;
+    drawText(fb, SW, 0, PIC_Y + PH + 8, shown + cursor, UI.grey);
     this.band = -1;
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
     // (Held upright, the page shows the note beside the picture instead, whole.)

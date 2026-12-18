@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { edgeOf, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { crossingAt, edgeOf, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
 import { wayTo } from '../src/game/behaviours';
 import type { Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
@@ -177,6 +177,11 @@ describe('the marches', () => {
       for (const [x, y] of passes) {
         expect(kindAt(content, x, y)).toBe('pass');
         const def = roomOf(content, wildId(x, y))!;
+        // Where whoever is there only keeps its own ground beside the way, the way is open round them, and they come back.
+        if (crossingAt(content, x, y)?.kept) {
+          expect(def.holds).toBeUndefined();
+          continue;
+        }
         expect(Object.keys(def.holds ?? {}).length).toBe(1);
         expect(def.spawns!.length).toBeGreaterThanOrEqual(2);
         for (const s of def.spawns!) expect(s.respawn).toBeUndefined();
@@ -202,7 +207,7 @@ describe('the marches', () => {
   });
 
   it('can only be got through by beating whoever holds the pass', () => {
-    const [x, y] = cells(rings[0]).find(([cx, cy]) => isPass(content, cx, cy) && cx === rings[0])!;
+    const [x, y] = cells(rings[0]).find(([cx, cy]) => isPass(content, cx, cy) && cx === rings[0] && !crossingAt(content, cx, cy)?.kept)!;
     const id = wildId(x, y);
     const sim = game(id, 300, 134);
     walk(sim, 1, 0, 30);
