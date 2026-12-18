@@ -512,3 +512,28 @@ the ember to recharge or a shorter way.
 
 Silver: 37. Score 102.
 
+## 00:30 — north: the barrow and the ridge (clock 1:57)
+
+Sigrun at the farm: "Mind the fourth ewe," says Sigrun. "She bites. I like her."
+DOESN'T FIT (said vs picture): "look at sheep" → "Three ewes". Three are drawn; Gorm had three left.
+Is there a fourth I'm meant to find (the one that "went through the fence")? Or a slip? Noted as
+a TOLD to watch: maybe a stray ewe is out there.
+Bought the round shield from Odd: "Keep it between you and whatever wants you dead," says Odd, "and
+goes back to looking at nothing." DOESN'T FIT (stale line): Odd's forge is roaring and his girl is
+mended; "looking at nothing" is his grief from before.
+
+The barrow: "The snow in front of it has been trodden by one pair of boots, going up and coming
+back." (Marta and her broom.) The two flanking stones have runes "They have the look of names." "open
+door" → "It is a door for the dead, and for a village carrying one of them. It is not for one person
+with cold hands." Good refusal: it tells me what would open it.
+
+West to the bare ridge: Toke's stone. Another line cut off in the two-line strip: "A wolf has lifted
+its head. It looks at you a long moment, and then it is" — and that's all I got
+(shots/truncated-wolf-line.png). Second truncated line.
+A short fight: the gold "!" taught me to guard with Shift; "Parried!"; three swings and it was down.
+Fine, quick, not much to it. "A dead wolf, stiffening already. Its ribs show worse now than they did."
+Grim and good. I did wonder if it was the wolf Ash ran with, the one that went "off up the hill toward
+the ridge, by itself". If it was, the game didn't say, and I'd rather it had let me leave it.
+Touched the stone: "VETH. Open. Away. Make room." Theory: VETH opens the barrow door. And the place
+swept for forty years with nobody in it...
+
