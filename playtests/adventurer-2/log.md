@@ -695,3 +695,38 @@ Against the bar (so far):
 Reloaded the page and chose "Continue: The Frozen Tarn, score 156" from the title menu, as I would
 the next morning. Came back where I left off.
 
+## 00:41 — south toward the Giant's Table; Bone Hollow (clock 3:16)
+
+Fenn's menu has "The sun's name": "It's cut under the Giant's Table, in the south, beyond the first
+wall, and it only shows after dark." (The sun's name only visible at night — nice.) "where is the
+giant's table" → "ten ridges south and one ridge west. There is a wall between: the way through it is
+eight ridges south and one ridge east, at Robbers' Gate." And the Gate in the north is "eight ridges
+north". The country is big. Good — it finally feels vast — and also: that's a lot of walking.
+
+Spent Odd's 45 silver on a mail shirt ("He did not die in it," says Odd. "He died out of it. Let that
+be a lesson." — Odd's best line). The watchtower camper still says his one speech.
+
+The Hungry Flat: "Something howls at the foot of it, to the west, and is answered." Fine.
+Bone Hollow: two tents, a man with a sword and a woman in green. Another camp — the fourth tent
+camp I've walked into. A third truncated line in the strip: "A man with a sword has seen you, and is
+coming, looking at your pack and not" — and it never finishes.
+DOESN'T FIT (words vs picture): "Tents pitched ... with the fire between them kept high." No fire is
+drawn. "look at people"/"talk to man" → nothing there.
+The fight: I parried the swordsman and killed him (Blade 6). Meanwhile "An arrow. You did not see
+where from until it hit." The archer stands off at the edge, half hidden behind the rocks (drawn as
+a red outline), and every time I walked toward her she backed off and kept shooting. I cast ISKA:
+"ISKA! Everything near you stops where it is." — and was shot dead mid-spell: "An arrow finds the one
+gap in your attention. It was not a small gap." (shots/died-bone-hollow.png) Good death line. But:
+DOESN'T FIT (said vs happens): the spell says everything stops; an arrow still came. I suppose she
+wasn't "near". I didn't know that.
+"Try again from The Hungry Flat" — generous retry, kept my purchases. Second go: killed the swordsman
+again, then the archer shot me down to a sliver while I chased her, and I fled west.
+(Possibly the play tool's slow holds made the chase worse than it would be with real keys; walking
+700ms covered very little ground. I'll say so. But even allowing that, an archer who kites you from
+behind cover with no way to close the gap is not fun, and there was no hint how to deal with her —
+I have Toke's bow and no arrows.)
+
+"rest" out here: "Lie down here and you may not get up. Find a bed: the inn has one." The ember won't
+work again yet. So it's a six-screen walk back for a 4-silver bed, then six screens back. This is
+the first time the game has felt like a chore. I'm doing this because I have to.
+
