@@ -762,7 +762,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const d = at ? Y - at[1] : 0;
       if (!at || d < 1 || d > a.reach || Math.abs(at[0] - X) > d) continue;
       const x = Math.round(160 + ((at[0] - X) / d) * 120);
-      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: a.look, nouns: a.nouns, seen: a.seen?.replace('{way}', at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east') });
+      const way = at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east';
+      // Not the same words on every screen: from near, what can be made out; from far, one of several ways of putting it.
+      const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
+      const look = d <= 2 && a.near ? a.near : looks.length ? looks[mix(X, Y, f.seed, 811) % looks.length] : undefined;
+      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1109,6 +1113,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // Whoever holds a pass for what can be taken off travellers will take it as a toll, and let them by.
     if (toll) {
       rules.push({ on: toll.on, if: [shut, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
+      // What they take instead of silver, handed over in any words: "give the wood to her", "put the wood on the fire".
+      for (const g of toll.goods ?? []) {
+        const ns = (c.items[g]?.nouns ?? [g]).join('|');
+        rules.push({ on: [`give ${ns}`, `give ${ns} *`, `give * ${ns}`, `drop ${ns}`, `drop ${ns} hearth`, `use ${ns} hearth`, `use ${ns} *`, `light hearth ${ns}`], if: [shut, { quiet: false }, { has: g }], do: [{ run: 'payToll', arg: id }] });
+      }
       // What they will say to anything else put to them, and the one thing that gets anybody through for nothing.
       for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [shut, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.do ?? []), ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
       // Whoever speaks to them is told the price.
@@ -1268,7 +1277,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     if (def.prop) props.push({ ...def.prop, x: at[0], y: at[1] });
     for (const w of def.when ?? []) when.push({ if: fill(w.if), props: [{ ...w.prop, x: at[0], y: at[1] }] });
     things.push({ reach: 34, ...fill(def.thing), id: def.id, x: at[0], y: at[1] + 2 });
-    rules.push(...fill(def.rules));
+    rules.push(...fill(def.rules).map((r) => ({ ...r, find: true })));
   }
 
   // A trail across this place, or the end of one: drawn, read, and followed.
@@ -1479,6 +1488,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     npcs,
     spawns,
     rules,
+    ...(hold?.cross?.asides ? { asides: hold.cross.asides } : {}),
   };
 }
 

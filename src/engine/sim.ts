@@ -64,6 +64,14 @@ export class Sim {
   state: GameState;
   /** Events since the last drain(). */
   private out: SimEvent[] = [];
+  /** How many events have been sent since the last drain(): to look back at what a command said (see since). */
+  mark(): number {
+    return this.out.length;
+  }
+  /** The events sent since a mark, as they stand, to be read or reworded before anybody sees them. */
+  since(n: number): SimEvent[] {
+    return this.out.slice(n);
+  }
   readonly parser: Parser;
   /** Named behaviours that data can call with { run: name }. */
   behaviours: Record<string, Behaviour> = {};
@@ -77,6 +85,9 @@ export class Sim {
     if (opts.behaviours) this.behaviours = opts.behaviours;
     this.parser = new Parser(content.vocab);
     for (const room of Object.values(content.rooms)) if (room.vocab) this.parser.addNouns(room.vocab);
+    // Whatever the game itself calls something, a player can call it too: "the singed tome", "the
+    // reaver chief", "Old Fenn". Only names made of words the game does not already read otherwise.
+    for (const d of [...Object.values(content.items), ...Object.values(content.chars), ...Object.values(content.enemies)]) this.parser.addName(d.name, d.nouns[0]);
     if (opts.saved) {
       this.state = opts.saved;
       this.adopt(opts.saved);

@@ -395,7 +395,7 @@ const sights: SightDef[] = [
       { id: 'bearer2', kind: 'bearer', x: 4, y: -24, post: 40, if: [{ not: { flag: 'bier.gone' } }] },
     ],
     thing: {
-      nouns: ['sledge', 'bones', 'ragna'], reach: 48, try: ['look at the sledge'],
+      nouns: ['sledge', 'bones', 'ragna', 'mother', 'woman'], reach: 48, try: ['look at the sledge'],
       look: 'A sledge, and on it one long shape under a hide, roped down at the head, the middle and the feet. It is the length of a person. The old reaver keeps a hand on it.',
       lookWhen: [
         { if: [{ flag: 'bier.gone' }], look: 'Where the sledge stood, the snow is pressed flat, and its runners go away south toward Hollowmere, with three pairs of boots beside them.' },
@@ -447,7 +447,13 @@ export const frontier: FrontierDef = {
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
   afar: [
     {
-      at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.',
+      at: 'hangtree', v: 'oak', reach: 5,
+      look: [
+        'Far off, {way}, a great dead tree stands up out of the country, dark against the snow.',
+        'On the skyline, {way}, there is a tree with no leaves on it, bigger than any tree has a right to be.',
+        'A long way off, {way}, one black tree stands up out of the snow with nothing else near it.',
+      ],
+      near: 'Not far off, {way}, a great dead oak stands over the country, black and bare. There is something in its branches.',
       nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
     },
     {

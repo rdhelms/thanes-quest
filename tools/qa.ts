@@ -722,7 +722,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'nouns', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
+const MODES = ['way', 'nouns', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1248,8 +1248,10 @@ function saysCheck(): void {
   const marches = content.frontier?.marches;
   const fars = [...(marches?.holds ?? []).flatMap((h) => [h.far].flat()), ...Object.values(marches?.crossings ?? {}).flatMap((x) => (x.far ? [x.far] : []))].map((t) => t.split('%s')[0]);
   const meant = /Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
+  // What is said of a landmark seen far off, whichever way it lies.
+  const afar = new Set((content.frontier?.afar ?? []).flatMap((a) => [...[a.look ?? []].flat(), ...(a.near ? [a.near] : [])]).flatMap((t) => ['due north', 'north and west', 'north and east'].flatMap((w) => sentences(t.replace('{way}', w)))));
   for (const [s, cells] of seenAt) {
-    if (meant.test(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
+    if (meant.test(s) || afar.has(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
     // How many times a player crossing the wild would meet it again within two screens of meeting it.
     const near = cells.reduce((n, [x, y], i) => n + cells.filter(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2).length, 0);
     for (let k = 0; k < near; k++) problems.again.push(`${near}x  "${s.slice(0, 80)}"${k ? `#${k}` : ''}`);
@@ -1266,3 +1268,9 @@ function saysCheck(): void {
   console.log(`${ids.length} places, by day and by night: ${total} things said that the place gives the lie to.`);
 }
 if (mode === 'says') saysCheck();
+
+// ---------------------------------------------------------------------------------------------
+// Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
+
+import { scenes, scenesCheck } from './scenes';
+if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');

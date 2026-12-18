@@ -6,10 +6,11 @@ import { coming, hostile, keeping, playerAttack, plural as foes } from './combat
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
+import { aliases, matches } from './parser';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
-import type { ActorState, CharDef, EnemyDef, ItemDef, ThingDef } from './types';
+import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { reachable } from './walk';
 
 type Target =
@@ -28,12 +29,24 @@ function find(sim: Sim, noun: string, mine = false): Target | null {
     const own = carriedItem(sim, noun);
     if (own) return own;
   }
+  // Somebody a pronoun was taken to mean ("her", "him") is that one, whoever else the word fits.
+  const pinned = pins.get(noun);
+  if (pinned && sim.rs.actors.includes(pinned)) {
+    const def = pinned.kind === 'npc' ? c.chars[pinned.ref] : undefined;
+    if (def) return { k: 'char', def, actor: pinned };
+    const foe = c.enemies[pinned.ref];
+    if (foe) return { k: 'enemy', def: foe, actor: pinned };
+  }
+  // A dog at heel is looked at before the collar on her neck or the snow under her.
+  const own = carriedItem(sim, noun);
+  if (own?.k === 'item' && own.def.follows) return own;
   const thing = sim.things().find((t) => t.nouns.includes(noun));
   if (thing) return { k: 'thing', def: thing };
   // Of several people a word fits ("the man"), the nearest.
   const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
   const npcs = sim.rs.actors.filter((a) => a.kind === 'npc').sort((a, b) => near(a) - near(b));
-  for (const actor of [...npcs, ...sim.rs.actors.filter((a) => a.kind !== 'npc')]) {
+  const rest = sim.rs.actors.filter((a) => a.kind !== 'npc').sort((a, b) => near(a) - near(b));
+  for (const actor of [...npcs, ...rest]) {
     if (actor.kind === 'npc') {
       const def = c.chars[actor.ref];
       if (def?.nouns.includes(noun)) return { k: 'char', def, actor };
@@ -479,7 +492,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       } else if (!nouns.length) sim.say(sim.text('takeWhat'));
       else if (!target) sim.say(sim.text('notHere'));
       else if (target.k === 'item') sim.say(sim.text('haveIt'));
-      else if (target.k !== 'thing') sim.say(sim.text('takePerson'));
+      else if (target.k !== 'thing') {
+        if (!personal(sim, 'take', nouns)) sim.say(sim.text('takePerson'));
+      }
       else if (!target.def.take) sim.say(sim.text('cantTake'));
       else if (needNear(target.def.x, target.def.y, target.def.reach ?? 30)) {
         const item = target.def.take;
@@ -558,7 +573,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         const named = Object.values(sim.content.chars).filter((ch) => ch.nouns.includes(nouns[0]));
         sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
       }
-      else if (target && target.k !== 'char' && verb === 'talk') sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
+      // Something at heel (a dog) has its say in the game's own rules.
+      else if (target?.k === 'item' && target.def.follows) return false;
+      else if (target && target.k !== 'char' && verb === 'talk') {
+        if (!(target.k === 'enemy' && !target.def.hail && personal(sim, 'talk', nouns))) sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
+      }
       // Asking something that will not answer what it is asked: it answers as it would be spoken to.
       else if (!who && target?.k === 'enemy' && target.def.hail) enemyAnswers(sim, target.def, verb === 'ask' ? nouns.slice(1) : []);
       // Asking about something with nobody but one that would answer near enough to hear.
@@ -1149,15 +1168,259 @@ export function wonder(sim: Sim, topic: string): void {
   if (!(known && speak(sim, known))) sim.say(sim.text('wonderNot'));
 }
 
+// ---------------------------------------------------------------------------------------------
+// People, as a typist names them: "her", "him", "the woman", "his mother", "take her hand".
+
+/** Is a fight on: something here hostile and alive, or held by a word? */
+function fighting(sim: Sim): boolean {
+  return sim.rs.actors.some((a) => hostile(sim, a) && !keeping(sim, a) && sim.within(a.x, a.y, 260));
+}
+
+/** Somebody a line can be done to: one of the people, or one of the folk met on the road. */
+type Who = { k: 'char'; def: CharDef; actor: ActorState } | { k: 'enemy'; def: EnemyDef; actor: ActorState };
+
+/** Whom "her" and "him" were taken to mean in the line being carried out, by the noun put in their place. */
+const pins = new Map<string, ActorState>();
+
+/** Everybody here who could be meant by a word for a person, nearest first. */
+function present(sim: Sim): Who[] {
+  const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+  const out: Who[] = [];
+  for (const actor of [...sim.rs.actors].sort((a, b) => near(a) - near(b))) {
+    if (actor.kind === 'npc') {
+      const def = sim.content.chars[actor.ref];
+      if (def && (!def.spec.body || def.spec.body === 'human')) out.push({ k: 'char', def, actor });
+    } else {
+      const def = sim.content.enemies[actor.ref];
+      if (def && actor.act !== 'dead' && !((actor.ai.lag ?? 0) > 0) && !def.undead && (!def.spec.body || def.spec.body === 'human')) out.push({ k: 'enemy', def, actor });
+    }
+  }
+  return out;
+}
+
+/** Words for somebody, which a description may follow ("the man on the step"). */
+const WHO_WORDS = 'woman|man|girl|boy|child|lad|lass|lady|fellow|reaver|robber|stranger|mother|guard|guards|hunter|smith|old man|old woman|camper|chief';
+const SHE = ['woman', 'girl'];
+const HE = ['man', 'boy'];
+
+/** Whom "her" or "him" means here: whoever is being talked to, if they fit, and otherwise the nearest who does. */
+function pronounFor(sim: Sim, she: boolean): Who | undefined {
+  const fits = present(sim).filter((w) => w.def.nouns.some((n) => (she ? SHE : HE).includes(n)));
+  return fits.find((w) => w.k === 'char' && w.def.id === sim.talking) ?? fits[0];
+}
+
+const BODY = String.raw`(?:(?:cold|frozen|little|small|thin|bare|raw|two|both|white|old)\s+)?(?:hands?|shoulders?|arms?|face|head|hair|cheeks?|brow|forehead|fingers|wrists?|paws?)`;
+const OWNER = String.raw`((?:(?:the|his|her|their)\s+)?[a-z]+'s|her|his|their)`;
+/** What doing something to somebody's hand or shoulder is, done to them. */
+const HELD: Record<string, string> = {
+  take: 'clasp', hold: 'clasp', grip: 'clasp', grasp: 'clasp', clasp: 'clasp', squeeze: 'clasp', press: 'clasp', shake: 'clasp',
+  touch: 'pet', feel: 'pet', stroke: 'pet', pat: 'pet', smooth: 'pet', brush: 'pet',
+  rub: 'warm', warm: 'warm', chafe: 'warm', blow: 'warm', breathe: 'warm',
+  kiss: 'kiss', hug: 'kiss', cup: 'clasp', look: 'look', examine: 'look',
+};
+/** The word that comes after an object "her", never after a possessive one. */
+const AFTER_HER = new Set(['to', 'with', 'the', 'a', 'an', 'my', 'some', 'that', 'she', 'about', 'for', 'again', 'up', 'down', 'in', 'on', 'by', 'beside', 'please', 'and', 'now', 'softly', 'gently', 'what', 'if', 'how', 'why', 'who', 'where', 'goodbye', 'farewell', 'this', 'your', 'go', 'stop', 'rest', 'sleep', 'home', 'off', 'from', 'at', 'close', 'tight', 'tightly', 'warm', 'awake', 'it', 'one', 'everything', 'something', 'all', 'is', 'can']);
+const DOUBLE = /^(?:give|hand|offer|show|bring|tell|ask|pass|feed|teach|promise|lend|pour|read|sing|buy|get|make|throw|toss)\b/;
+
+/**
+ * A line as it names people, put into words the rules know: "take her hand" is holding her,
+ * "put the boy in his mother's arms" is giving him to her, and "her" and "him" are whoever is
+ * here that they can mean.
+ */
+function people(sim: Sim, line: string): string {
+  let s = line.toLowerCase().replace(/[.!]+\s*$/, '').trim();
+  const owner = (who: string): string => (who === 'his' ? 'him' : who === 'their' ? 'them' : who.replace(/'s$/, ''));
+  // "Put the boy in her arms", "lay him in his mother's arms": giving him to her.
+  s = s.replace(new RegExp(String.raw`^(?:put|lay|place|set|give|hand|pass)\s+(.+?)\s+(?:in|into|in to|to)\s+${OWNER}\s+(?:waiting\s+|open\s+)?arms?$`), (_, what: string, who: string) => `give ${what} to ${owner(who)}`);
+  // "The woman on the stool", "the man by the fire", "the woman with the bow": the woman, the man.
+  s = s.replace(new RegExp(String.raw`\b(${WHO_WORDS})\s+(?:on|in|by|at|with|under|beside|near|behind|in front of|from)\s+(?:(?:the|a|her|his|their)\s+)?[a-z-]+(?:\s+[a-z-]+)?(?='s\b|$|\s+(?:to|for|about|with)\b)`), '$1');
+  // "The child", "the old man": whichever child is here, or whatever man, if the one the words
+  // usually mean is not.
+  const here = (phrase: string): boolean => sim.parser.nounsIn(phrase).some((n) => !!find(sim, n));
+  if (/\b(?:child|kid)\b/.test(s) && !here('child')) s = s.replace(/\b(?:child|kid)\b/g, here('boy') ? 'boy' : 'child');
+  s = s.replace(/\bold (man|woman)\b/g, (all_, who: string) => (here(all_) ? all_ : who));
+  // "Hold Tova", "hold the boy": holding somebody, not taking something in hand.
+  s = s.replace(/^hold\s+((?:the\s+)?[a-z]+)$/, (all_, who: string) => {
+    const t = sim.parser.nounsIn(who).map((n) => find(sim, n))[0];
+    return t && t.k !== 'item' && (t.k !== 'thing' || t.def.nouns.some((n) => [...SHE, ...HE, 'tova'].includes(n))) ? `hug ${who}` : all_;
+  });
+  // "Take her hand", "hold Tova's hand", "put a hand on his shoulder", "warm her hands in mine".
+  s = s.replace(new RegExp(String.raw`^(\w+)\s+${OWNER}\s+${BODY}\b(.*)$`), (all_, verb: string, who: string, rest: string) => (HELD[verb] ? `${HELD[verb]} ${owner(who)}${/^\s*(?:in|with|between)\s+(?:mine|my own|my hands?)\s*$/.test(rest) ? '' : rest}` : all_));
+  s = s.replace(new RegExp(String.raw`^(?:put|lay|rest|place)\s+(?:a|my)\s+hands?\s+on\s+${OWNER}\s*(?:${BODY})?$`), (_, who: string) => `pet ${owner(who)}`);
+  // "Hold out my hand (to the dog)": offering it to be smelt, or taken.
+  s = s.replace(/^(?:hold|reach|put|stretch)\s+out\s+(?:my|a|your|one)\s+hand(?:\s+(?:to|toward|towards|for)\s+(.+))?$/, (_, who?: string) => (who ? `pet ${who}` : 'pet'));
+  // "Put the glove on his hand", "slip the ring on her finger": giving it to them.
+  s = s.replace(new RegExp(String.raw`^(?:put|slip|pull|fit|place)\s+(.+?)\s+(?:on|onto|over)\s+${OWNER}\s+(?:${BODY}|finger)$`), (_, what: string, who: string) => `give ${what} to ${owner(who)}`);
+  s = s.replace(/^(?:hold|take|clasp|grasp|squeeze)\s+hands\s+with\s+(.+)$/, 'clasp $1');
+  // "The stranger", "somebody": whoever is nearest, where nobody here answers to it by name.
+  s = s.replace(/\b(?:the\s+)?(?:stranger|person|someone|somebody|fellow)\b/, (all_) => {
+    if (sim.parser.nounsIn(all_).some((n) => !!find(sim, n))) return all_;
+    const who = present(sim)[0];
+    if (!who) return all_;
+    pins.set(who.def.nouns[0], who.actor);
+    return who.def.nouns[0];
+  });
+  // "Her" and "him", where somebody here can be meant by them.
+  const words = s.split(/\s+/);
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w !== 'her' && w !== 'him') continue;
+    const next = words[i + 1];
+    const object = w === 'him' || next === undefined || AFTER_HER.has(next) || (DOUBLE.test(s) && i === 1);
+    if (!object) continue;
+    const who = pronounFor(sim, w === 'her');
+    if (who) {
+      const noun = who.def.nouns[0];
+      pins.set(noun, who.actor);
+      words[i] = noun;
+      continue;
+    }
+    // Somebody who is not one of the people here, but lies in the picture: a child under the furs, a boy under the snow.
+    const thing = sim.things().find((t) => t.nouns.some((n) => (w === 'her' ? SHE : HE).includes(n)));
+    if (thing) words[i] = thing.nouns.find((n) => (w === 'her' ? SHE : HE).includes(n))!;
+  }
+  const out = words.join(' ');
+  // A line nothing here changed is left as it was typed: a name told keeps its capital.
+  return out === line.toLowerCase().replace(/[.!]+\s*$/, '').trim() ? line : out;
+}
+
+/** What a verb done to somebody falls back on, when they have nothing of their own for it. */
+const KIN: Record<string, string> = { clasp: 'pet', kiss: 'pet', warm: 'pet', comfort: 'pet', cover: 'pet', wake: 'pet', bow: 'thank', toast: 'thank', aid: 'pet', feed: 'give' };
+/** Verbs that, with nobody named, are done to whoever is nearest. */
+const TO_NEAREST = ['give', 'thank', 'kiss', 'clasp', 'comfort', 'aid', 'bow', 'toast', 'wave'];
+
+/**
+ * Something done to somebody that nothing else answered: what they make of it, in their own
+ * voice, if they have something to say to it as things stand.
+ */
+function personal(sim: Sim, verb: string, nouns: string[]): boolean {
+  const people = nouns.map((n) => find(sim, n)).filter((t): t is Who => t?.k === 'char' || t?.k === 'enemy');
+  // To give is to give to the last named ("give the boy to his mother"); anything else is done to the first.
+  let who: Who | undefined = verb === 'give' ? people[people.length - 1] : people[0];
+  // "The man", where there are several: the one who speaks for the rest, if he is about.
+  if (who?.k === 'enemy' && !who.def.warn) {
+    const noun = nouns.find((n) => who!.def.nouns?.includes(n)) ?? '';
+    const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+    const other = [...sim.rs.actors]
+      .filter((a) => a.kind !== 'npc' && a !== who!.actor && a.act !== 'dead' && sim.within(a.x, a.y, 200))
+      .map((a) => ({ a, def: sim.content.enemies[a.ref] }))
+      .filter((o) => o.def?.warn && o.def.does && o.def.nouns?.includes(noun))
+      .sort((x, y) => near(x.a) - near(y.a))[0];
+    if (other) who = { k: 'enemy', def: other.def, actor: other.a };
+  }
+  // Somebody named who is not here ("give the dog to Toke", at Runa's) is not whoever is nearest.
+  const absent = !who && nouns.find((n) => !find(sim, n) && Object.values(sim.content.chars).some((ch) => ch.nouns[0] === n));
+  if (absent) {
+    const named = Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === absent);
+    sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
+    return true;
+  }
+  if (!who && (TO_NEAREST.includes(verb) || (verb === 'pet' && !nouns.length))) {
+    // Whoever is nearest, of the people here or anything else with something to say to it (a dog).
+    const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+    const by = [...sim.rs.actors].filter((a) => sim.within(a.x, a.y, 70)).sort((a, b) => near(a) - near(b));
+    for (const actor of by) {
+      const ch = actor.kind === 'npc' ? sim.content.chars[actor.ref] : undefined;
+      const foe = actor.kind !== 'npc' && actor.act !== 'dead' ? sim.content.enemies[actor.ref] : undefined;
+      if (ch && (ch.does || verb !== 'pet')) { who = { k: 'char', def: ch, actor }; break; }
+      if (foe?.does) { who = { k: 'enemy', def: foe, actor }; break; }
+    }
+  }
+  const d = who?.def.does;
+  if (!who || !d) return false;
+  // Somebody busy (asleep, say) is let be, whatever is done.
+  const busy = who.k === 'char' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
+  if (busy) return void sim.say(busy.say, who.def.name), true;
+  // Their own answer to the verb, or to its kin, or to anything, whichever has something to say as things stand.
+  for (const entry of [d[verb], KIN[verb] ? d[KIN[verb]] : undefined, d.else]) if (entry && speak(sim, entry, who.def.name)) return true;
+  return false;
+}
+
+/** A game-wide rule that answers a verb whatever it is done to ("give * *", "sit *"): the last word on it. */
+const catchAll = (r: Rule): boolean => {
+  const on = typeof r.on === 'string' ? [r.on] : r.on;
+  return !!on?.length && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
+};
+
+/** Verbs whose game-wide answer, done to nothing in particular, is only a refusal. */
+const REFUSED = new Set(['kiss', 'pet', 'clasp', 'comfort', 'cover', 'wake', 'feed', 'aid', 'bow', 'toast', 'play', 'thank', 'give', 'open', 'chop', 'attack', 'relieve', 'pray', 'sit', 'dance', 'jump', 'wish', 'curse', 'bye', 'melt', 'freeze', 'light', 'read', 'listen', 'smell', 'shout', 'warm', 'blow']);
+
+/** The game's stock answers, which a place may put in its own words (see RoomDef.asides). */
+const stockCache = new WeakMap<Content, RegExp[]>();
+function stock(sim: Sim): RegExp[] {
+  const c = sim.content;
+  let res = stockCache.get(c);
+  if (res) return res;
+  // Not "the plates are only part of the scenery", which at least answers to what was named.
+  const keys = ['cantTake', 'takePerson', 'talkThing', 'shrug', 'cantUse', 'nothingSpecial', 'talkNoOne', 'wonderNot'];
+  const texts = [...keys.map((k) => c.text[k]).filter(Boolean), ...c.fallbacks];
+  // Only what does nothing but say so ("Time passes" has passed the time), and only a refusal:
+  // "Nobody here is buying" and "a red draught would do it" are worth hearing wherever they are said.
+  for (const r of c.rules) {
+    const on = typeof r.on === 'string' ? [r.on] : r.on ?? [];
+    if (catchAll(r) && !r.if && REFUSED.has(on[0]?.split(' ')[0] ?? '') && r.do.every((e) => 'say' in e)) for (const e of r.do) if ('say' in e && typeof e.say === 'string') texts.push(e.say);
+  }
+  const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '.*?');
+  res = [...new Set(texts)].map((t) => new RegExp(`^${esc(t.trim())}$`, 's'));
+  stockCache.set(c, res);
+  return res;
+}
+
+/** What the place says instead of a stock answer to a line tried in it, if it has words of its own. */
+function aside(sim: Sim, line: string): string | undefined {
+  const a = sim.room.asides?.find((x) => all(sim, x.if));
+  if (!a?.say.length) return undefined;
+  let h = 0;
+  for (const ch of line) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return a.say[h % a.say.length];
+}
+
+let depth = 0;
+
 /**
  * Carry out a typed line. With `afoot`, a line that would only be told its object is too far
  * away asks to be walked there instead (see Sim.approach). Looking is always done from where
  * one stands.
  */
 export function command(sim: Sim, line: string, afoot = false): void {
+  const savedAliases = new Map(aliases);
+  const savedPins = new Map(pins);
+  const mark = depth === 0 ? sim.mark() : -1;
+  depth++;
+  try {
+    carryOut(sim, line, afoot);
+  } finally {
+    depth--;
+    aliases.clear();
+    for (const [k, v] of savedAliases) aliases.set(k, v);
+    pins.clear();
+    for (const [k, v] of savedPins) pins.set(k, v);
+  }
+  // A stock answer, where the place has words of its own for what was tried, is put in them.
+  if (mark >= 0 && sim.room.asides?.length) {
+    const said = sim.since(mark).filter((e): e is Extract<typeof e, { t: 'say' }> => e.t === 'say');
+    const re = stock(sim);
+    const own = said.length === 1 && re.some((r) => r.test(said[0].text.trim())) ? aside(sim, line) : undefined;
+    if (own) {
+      said[0].text = own;
+      delete said[0].who;
+    }
+  }
+}
+
+function carryOut(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
+  line = people(sim, line);
   // "tell the guards they are relieved", "tell them to stand down": standing somebody down.
   line = line.replace(/^\s*(?:tell|order|command|say to|shout to|call to)\s+(.+?)\s+(?:(?:that\s+)?(?:they|you|he|she)\s*(?:are|is|'re)\s+|to\s+)(?:relieved|dismissed|free to go|stood down|stand down|go home|rest|be at ease|at ease)\b.*$/i, (_, who: string) => (/^(?:them|him|her|it|everyone|everybody|all of them)$/i.test(who) ? 'relieve' : `relieve ${who}`));
+  // "Go south-west": there are four ways off a screen, and the line says which two to take.
+  const diag = /^\s*(?:(?:go|walk|head|travel|run)\s+)?(?:to\s+the\s+)?(?:(north|south)[\s-]?(east|west)|(n|s)(e|w))(?:wards?)?[.!]*\s*$/i.exec(line);
+  if (diag) {
+    const full: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
+    const [a, b] = diag[1] ? [diag[1].toLowerCase(), diag[2].toLowerCase()] : [full[diag[3].toLowerCase()], full[diag[4].toLowerCase()]];
+    sim.say(sim.text('diagonal').replace(/%a/g, a).replace(/%b/g, b));
+    return;
+  }
   if (nameGiven(sim, line)) return;
   // "I'm from Hollowmere", "tell him we come from the valley": where the traveller is from is said
   // as it would be asked about, to whoever was named or whoever is about.
@@ -1200,10 +1463,27 @@ export function command(sim: Sim, line: string, afoot = false): void {
     return;
   }
   // "It" is whatever was last named, in this room: "look at the box", then "open it".
-  let { nouns } = r;
+  // A thing named twice over ("lay a fire in the hearth") is named once.
+  // So is one thing named by two of its names ("the tally stone").
+  const same = (a: string, b: string): boolean => {
+    const x = find(sim, a);
+    const y = find(sim, b);
+    return !!x && !!y && x.k === 'thing' && y.k === 'thing' && x.def === y.def;
+  };
+  // (Asking somebody about themselves names them twice, and means to.)
+  let nouns = r.nouns.filter((n, i) => i === 0 || r.verb === 'ask' || r.verb === 'tell' || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
   if (!nouns.length && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
   else if (nouns.length) sim.it = nouns.filter((n) => !DIRS[n]);
   let { verb } = r;
+  // "Help Halla" is lending her a hand; "help" alone is how to play.
+  if (verb === 'help' && nouns.length) verb = 'aid';
+  // Somebody named by another of their names ("the woman", "his mother") answers rules written
+  // for them by their own ("give ember kneeler").
+  aliases.clear();
+  for (const n of nouns) {
+    const t = find(sim, n);
+    if (t?.k === 'char' || t?.k === 'enemy') aliases.set(n, t.def.nouns);
+  }
   // "Take the bottle to Marta" is giving it to her; "leave the silver on the anvil" is putting it there.
   if (verb === 'take' && nouns.length === 2 && carriedItem(sim, nouns[0]) && find(sim, nouns[1])?.k === 'char') verb = 'give';
   if (verb === 'leave' && nouns.length === 2) verb = 'use';
@@ -1220,12 +1500,14 @@ export function command(sim: Sim, line: string, afoot = false): void {
   if (word) {
     // What saying it here would mean can be weighed before it is said: a room may answer the
     // thought of it ("say sol"), and then the word stays unspoken and costs nothing.
-    if (sim.p.words.includes(word.id) && fire(sim, sim.room.rules, 'say', [word.verb])) return;
+    // In a fight a word is for the foe: whatever is lying about (a box in the ice) is passed over.
+    const rules = fighting(sim) ? (sim.room.rules ?? []).filter((x) => !x.find) : sim.room.rules;
+    if (sim.p.words.includes(word.id) && fire(sim, rules, 'say', [word.verb])) return;
     // Where the room has nothing to say to it, what the word did is said: in a box when nothing
     // is about to be held or struck by it, and in passing when something is.
     const spoken = invoke(sim, word);
     // Whatever the place says to it, what the word did to whatever is about is seen, and said.
-    const said = spoken && fire(sim, sim.room.rules, word.verb, []);
+    const said = spoken && fire(sim, rules, word.verb, []);
     if (said && touched && word.struck) sim.note(word.struck);
     if (spoken && !said) {
       const calm = !sim.rs.actors.some((a) => hostile(sim, a)) && !sim.rs.shots.some((s) => s.held);
@@ -1249,12 +1531,23 @@ export function command(sim: Sim, line: string, afoot = false): void {
   if (verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && !spell) return void sim.say(sim.text('noSpell'));
   if (spell) {
     if (nearer(sim.room.rules)) return;
-    if (cast(sim, spell) && !fire(sim, sim.room.rules, 'cast', [spell])) castCold(sim, spell);
+    const rules = fighting(sim) ? (sim.room.rules ?? []).filter((x) => !x.find) : sim.room.rules;
+    if (cast(sim, spell) && !fire(sim, rules, 'cast', [spell])) castCold(sim, spell);
     return;
   }
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;
   if (builtin(sim, verb, nouns, walk ? line : null, qty)) return;
-  if (nearer(sim.content.rules) || fire(sim, sim.content.rules, verb, nouns)) return;
+  // The game's own rules for this, then what the person it is done to makes of it, and only then
+  // the game's last word on the verb ("Nobody here wants it.").
+  // A rule is the last word on this line where every pattern of it that fits the line fits anything ("give * *").
+  const last = (r: Rule): boolean => {
+    const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
+    return on.length > 0 && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
+  };
+  const specific = sim.content.rules.filter((x) => !last(x));
+  if (nearer(specific) || fire(sim, specific, verb, nouns)) return;
+  if (personal(sim, verb, nouns)) return;
+  if (fire(sim, sim.content.rules.filter(last), verb, nouns)) return;
   const fb = sim.content.fallbacks;
   sim.say(fb[Math.floor(sim.rand() * fb.length)] ?? '...');
 }

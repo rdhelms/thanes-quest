@@ -41,7 +41,7 @@ export const chars: Record<string, CharDef> = {
   sigga: {
     id: 'sigga',
     name: 'Sigga',
-    nouns: ['sigga'],
+    nouns: ['sigga', 'woman'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'blue', legs: 'blue', boots: 'leather', dress: true, apron: 'cream', collar: 'cream' },
     look: 'A woman in three shawls, stamping her feet beside a board of dough: eleven loaves\' worth, gone hard and white as river stones.',
     lookWhen: [
@@ -272,7 +272,7 @@ export const chars: Record<string, CharDef> = {
   tova: {
     id: 'tova',
     name: 'Tova',
-    nouns: ['tova'],
+    nouns: ['tova', 'girl'],
     busy: [{ if: [FEAST], say: 'Tova is asleep, and the furs go up and down. You let her be.' }],
     spec: { size: 0.7, skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'cream', legs: 'cream', boots: 'fur', dress: true, collar: 'fur' },
     look: 'A girl of about seven, sitting on the edge of the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
@@ -326,7 +326,7 @@ export const chars: Record<string, CharDef> = {
   marta: {
     id: 'marta',
     name: 'Elder Marta',
-    nouns: ['elder'],
+    nouns: ['elder', 'woman'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'long', tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, collar: 'purple' },
     look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour about her. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
     lookWhen: [
@@ -756,7 +756,7 @@ export const chars: Record<string, CharDef> = {
   halla: {
     id: 'halla',
     name: 'Halla',
-    nouns: ['halla'],
+    nouns: ['halla', 'woman'],
     busy: [{ if: [FEAST], say: 'Halla is asleep on her feet at the back of the hall. You let her be.' }],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'green', boots: 'leather', dress: true, apron: 'cream' },
     look: 'A big woman on a stool at the side of the fire, feeding it one stick at a time, the way you would feed a lamb that has stopped wanting to eat. Her eyes are red to the rims.',
@@ -828,6 +828,8 @@ export const chars: Record<string, CharDef> = {
       chest: `"That's for lodgers. Put in it what you like and take it out when you like. Nobody in this village steals, and anybody who started would have to carry it out past me."`,
       flint: [
         { if: [LIT], say: `"Keep it. I never want to strike that thing again as long as I live."` },
+        // Asked for by name, before it has been handed over: it is handed over.
+        { if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }], say: '', do: [{ cmd: 'talk to halla' }] },
         { say: `"It's a flint, and it makes a spark well enough. The spark was never the trouble."` },
       ],
       fenn: [
@@ -1220,7 +1222,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's a door," says Toke.` },
       ],
       menhir: `"It's up on the bare ridge, west and north. I don't go near it. My dog wouldn't either."`,
-      tracks: `"Look at the edges first. Sharp, and they were made since the last snow. Rounded, and full, and whatever made them is a day off, or dead." He holds up the bitten hand. "Wolves go single file, each in the last one's steps. Count the pads where they bunch up at a drift, not along the line, or you'll count one and meet four." He goes back to watching the door. "Deep and lazy, they've eaten, and they're going home. Follow them the way they're going and you'll find where they lie up. That's worth knowing, whether you mean to go in or go round."\n\nAfter a while he adds: "Brekka says one of your words will make old snow give up every print that was ever in it." He makes a face. "I'd sooner use my eyes. They don't run out."`,
+      tracks: [{ say: `"Look at the edges first. Sharp, and they were made since the last snow. Rounded, and full, and whatever made them is a day off, or dead." He holds up the bitten hand. "Wolves go single file, each in the last one's steps. Count the pads where they bunch up at a drift, not along the line, or you'll count one and meet four." He goes back to watching the door. "Deep and lazy, they've eaten, and they're going home. Follow them the way they're going and you'll find where they lie up. That's worth knowing, whether you mean to go in or go round."\n\nAfter a while he adds: "Brekka says one of your words will make old snow give up every print that was ever in it." He makes a face. "I'd sooner use my eyes. They don't run out. She traps out past the edge of the valley, if you want to ask her." He tells you the way, as trappers tell it: by which side of which trees.`, do: [{ run: 'mark', arg: 'brekka' }, { note: 'Brekka\'s steading is marked on your map.' }] }],
       tree: [{ if: [THAW], say: `"I've hunted that wood thirty years. It's never been this loud."` }, { say: `"I've hunted that wood thirty years. It's never been this quiet, or this cold."` }],
       work: [{ if: [{ quest: 'wolves', is: 2 }], say: `"I've none to give. Ask Marta; she has work for everybody."` }, { say: `"Clear that wood, and the bow's yours. That's all the work I have."` }],
       elder: [
@@ -1292,7 +1294,7 @@ export const chars: Record<string, CharDef> = {
   brekka: {
     id: 'brekka',
     name: 'Brekka the trapper',
-    nouns: ['brekka'],
+    nouns: ['brekka', 'woman'],
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', tunic: 'leather', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A weathered woman in a coat made of several animals, none of them recently alive. She has a skinning knife in one hand and seems to have forgotten it is there.',
     talk: [
@@ -1454,7 +1456,7 @@ export const chars: Record<string, CharDef> = {
   runa: {
     id: 'runa',
     name: 'Runa',
-    nouns: ['runa'],
+    nouns: ['runa', 'woman'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'green', legs: 'green', boots: 'leather', dress: true, apron: 'cream', collar: 'fur' },
     look: 'A small brisk woman with bunches of grey things hanging from her belt, and her hands stained black to the wrist. She smells of smoke and of something sharper.',
     talk: [
@@ -1475,7 +1477,7 @@ export const chars: Record<string, CharDef> = {
       moss: `"It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back."`,
       wild: `"People call it empty. It's not empty. It's full of things that aren't people, which is a different thing, and in my view a better one."`,
       mend: `"For a cut, a draught. For the cold that gets into the bone and stays, my tonic. For anything worse, the old stones, if they're in a giving mood."`,
-      tonic: `"It's black and bitter, and it puts back what the cold takes out of you. For good, mind, not for an afternoon. It takes three frostcaps to make one, and I never have three to spare. Bring me your own."`,
+      tonic: `"It's black and bitter, and it puts back what the cold takes out of you. For good, mind, not for an afternoon. It takes three frostcaps to make one, and I never have three to spare. Bring me your own." She looks at your boots. "Under the pines, in the dead wood, round the still water: wherever something keeps the wind off. Not out in the open. You're looking at the view. Look at your feet."`,
       fenn: `"He taught me my letters, when I was small, and I taught him which mushrooms not to eat. He still owes me for that."`,
       // What Runa knows about Marta and the stone, for whoever asks before the hearth is lit.
       menhir: [
@@ -1694,7 +1696,7 @@ export const chars: Record<string, CharDef> = {
   eyvind: {
     id: 'eyvind',
     name: 'Eyvind',
-    nouns: ['eyvind'],
+    nouns: ['eyvind', 'man'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', size: 1.12 },
     look: 'A big man, thinner than a man that size ought to be, with the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
     lookWhen: [{ if: [COLD], look: 'A big man sitting just inside the inn door with a bowl of Halla\'s stew, eating it slowly, the way you eat when you have learned not to hurry. Round his neck, on a thong, is an iron door-key.' }],
@@ -1724,7 +1726,7 @@ export const chars: Record<string, CharDef> = {
   sigrun: {
     id: 'sigrun',
     name: 'Sigrun',
-    nouns: ['sigrun'],
+    nouns: ['sigrun', 'woman'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A woman with a short bow across her back and her sleeves rolled to the elbow. She has the same wide face as Eyvind, and looks at you as if she has not made up her mind about you yet.',
     talk: [
@@ -1744,7 +1746,7 @@ export const chars: Record<string, CharDef> = {
   oda: {
     id: 'oda',
     name: 'Oda',
-    nouns: ['oda'],
+    nouns: ['oda', 'girl'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'leather', legs: 'grey', boots: 'fur', size: 0.9 },
     look: 'The youngest of the three, all elbows, in a coat made for somebody bigger, with straw in her hair.',
     talk: [
@@ -1768,7 +1770,7 @@ export const chars: Record<string, CharDef> = {
     id: 'kneeler',
     name: 'The woman',
     // "Woman" is one of the baker's words; out here it can only mean this one.
-    nouns: ['kneeler', 'sigga'],
+    nouns: ['kneeler', 'woman', 'mother'],
     // A Thane's dark cloak and an old blue dress, under a fur of frost; white hair, white eyes.
     spec: { skin: 'cream', hair: 'grey', hairStyle: 'long', tunic: 'blue', legs: 'blue', boots: 'leather', dress: true, cloak: 'fur', collar: 'snow', eyes: 'white', hunch: true, ragged: true, bias: -0.1 },
     look: 'She might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody\'s back to feel them breathing, and her lips are moving. On one of her hands is a brass ring.',

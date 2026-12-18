@@ -1112,7 +1112,7 @@ export class Shell {
     if (verb === 'save') this.saveMenu();
     else if (verb === 'restore') this.restoreMenu(false);
     else if (verb === 'restart') this.confirmRestart();
-    else if (verb === 'help') this.pageOut('How to play', this.sim.text(this.helpText).split('\n'));
+    else if (verb === 'help' && !(r.ok && r.nouns.length)) this.pageOut('How to play', this.sim.text(this.helpText).split('\n'));
     else if (verb === 'quit') this.menu();
     else if (verb === 'inventory' && r.ok && !r.nouns.length) this.bag();
     else this.send(line);

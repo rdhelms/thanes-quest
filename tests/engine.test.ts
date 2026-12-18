@@ -75,7 +75,7 @@ describe('parser', () => {
   it('reduces synonyms and drops filler words', () => {
     expect(p.parse('Examine the WELL, please')).toEqual({ ok: true, verb: 'look', nouns: ['well'] });
     expect(p.parse('pick up the firewood')).toEqual({ ok: true, verb: 'take', nouns: ['woodpile'] });
-    expect(p.parse('ask the woman about the elder')).toEqual({ ok: true, verb: 'ask', nouns: ['sigga', 'elder'] });
+    expect(p.parse('ask the woman about the elder')).toEqual({ ok: true, verb: 'ask', nouns: ['woman', 'elder'] });
     expect(p.parse('read the standing stone')).toEqual({ ok: true, verb: 'read', nouns: ['menhir'] });
   });
 
@@ -1808,7 +1808,7 @@ describe('where the wind stops', () => {
 
   it('keeps a stone beyond the gate that nobody living has read, and shows who went up the road', () => {
     const sim = north('oldroad', 214, 140, 4);
-    expect(type(sim, 'look at the tracks')).toEqual([content.text.notHere]);
+    expect(type(sim, 'look at the tracks')[0]).toContain('There are no prints on the road but yours');
     expect(type(sim, 'read the rune')[0]).toContain('The word is ORUN');
     expect(sim.p.words).toContain('word:orun');
     expect(type(sim, 'orun')[0]).toContain("A woman's, long-strided, and beside them, wandering from side to side, a child's");
@@ -4227,7 +4227,7 @@ describe('the hollow', () => {
     expect(arriving).toContain('You look at your own hand');
     expect(sim.state.flags['quest:north']).toBe(6);
     expect(sim.rs.actors.map((a) => a.ref)).toEqual(['kneeler']);
-    expect(type(sim, 'look at the boy')).toEqual([content.text.notHere]);
+    expect(type(sim, 'look at the boy')[0]).toContain('There is nothing under her hands that you can see');
     // Nothing wakes or burns while that word is being said.
     expect(type(sim, 'give the coal to the woman')[0]).toContain('She does not look at it');
     expect(type(sim, 'breathe on the coal')[0]).toContain('dull as an old eye');

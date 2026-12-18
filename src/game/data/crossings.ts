@@ -34,7 +34,7 @@ export const crossingFoes: Record<string, Partial<EnemyDef> & { from: string }> 
   },
   // Eldmark Nick.
   asgerd: {
-    from: 'tollman', name: 'reaver', nouns: ['reaver', 'bandit', 'asgerd'],
+    from: 'tollman', name: 'reaver', nouns: ['asgerd', 'reaver', 'bandit', 'woman'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.02 },
     look: 'A tall woman with frost in her eyebrows and the look of somebody who has not slept lying down for a long time. An iron door-key hangs at her neck on a thong.',
     warn: '"Stop there," says the woman by the fire, and gets up. "Nobody goes up the nick who doesn\'t pay for it."',
@@ -216,7 +216,7 @@ const eldmark: CrossingDef = {
     },
   ],
   rules: [
-    { on: ['look door', 'read door', 'read inscription', 'look sledge'], if: [near('timbers')], do: [{ say: 'Names, cut into the oak with knives: hundreds of them, small and close, up to the height a child could reach and over the top of the lintel-rail. Some are cut deep and some are only scratched. At the bottom, newest, smallest: ASGERD, and under it, ASGERD\'S MOTHER, as if the one who cut it had not known her name.' }] },
+    { on: ['look door', 'read door', 'read inscription', 'look sledge', 'read name', 'look name', 'read name door', 'look name door'], if: [near('timbers')], do: [{ say: 'Names, cut into the oak with knives: hundreds of them, small and close, up to the height a child could reach and over the top of the lintel-rail. Some are cut deep and some are only scratched. At the bottom, newest, smallest: ASGERD, and under it, ASGERD\'S MOTHER, as if the one who cut it had not known her name.' }] },
     { on: ['take door', 'push door', 'pull door', 'take sledge', 'push sledge'], do: [{ say: 'It is the last thing of Eldmark that is not ash, and they are sitting round it.' }] },
     { on: ['watch', 'watch *'], if: [shut(ELDMARK), { flag: 'eldmark.watch' }], do: [
       { run: 'pass', arg: 'dawn' }, { run: 'letBy', arg: wild(ELDMARK) }, { warm: 60 }, { set: 'eldmark.watched' },
@@ -242,6 +242,7 @@ const eldmark: CrossingDef = {
       ...ragna('"Ragna of Thorn Dell," says the woman, slowly. "We heard. Half the village carried stones." She sits down again. "Go on up. Keep your silver."')!,
       { on: ['ask reaver door', 'ask bandit door', 'ask reaver eldmark', 'ask bandit eldmark', 'ask reaver key', 'ask bandit key', 'ask asgerd door', 'ask asgerd eldmark'], say: '"That\'s Eldmark," she says. "The door of the moot-hall. Every name in the town is on it." She puts a beam on the fire. "When the last beam\'s gone, we burn the door. Then there\'s no Eldmark." The hand comes out again. "Wood or silver."' },
       { on: ['ask reaver wight', 'ask bandit wight', 'ask asgerd wight'], say: '"They come up the nick after dark, going north," she says. "They don\'t stop. You don\'t stop them." She looks at the snow above the fire. "Wood or silver."' },
+      { on: ['ask reaver village', 'ask bandit village', 'ask asgerd village'], say: '"Hollowmere." She looks at the door on the sledge, and not at you. "We had a village too." She holds out her hand. "Wood or silver."' },
       { on: ['give * reaver', 'give * bandit'], say: '"Wood," she says. "Or silver."' },
     ],
   },
@@ -490,7 +491,7 @@ export const crossingFolk: Record<string, CharDef> = {
   asgerd: {
     id: 'asgerd',
     name: 'Asgerd',
-    nouns: ['asgerd'],
+    nouns: ['asgerd', 'woman'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A tall woman sitting by a fire of house-beams, with frost in her eyebrows and an iron key on a thong at her neck. The others have gone to lie down out of the wind.',
     talk: [
@@ -503,6 +504,7 @@ export const crossingFolk: Record<string, CharDef> = {
       key: '"Our door." She closes her hand round it. "It\'s on the sledge. I could open it. There\'s nothing on the other side."',
       wight: '"They come up the nick after dark, going north," she says. "My mother went up it, the first winter, while we were asleep. That\'s why somebody sits up now."',
       name: '"Asgerd."',
+      village: '"Hollowmere." She looks at the door on the sledge, and not at you. "We were a village too. Villages don\'t take in villages. They take in people, one at a time, and the people stop being what they were." She puts a beam on. "When the last beam\'s gone, we\'ll see."',
     },
     shrug: '"Ask the door," says Asgerd. "It knows more names than I do."',
     menu: [

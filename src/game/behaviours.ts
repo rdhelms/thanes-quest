@@ -664,7 +664,7 @@ export const behaviours: Record<string, Behaviour> = {
     // The first time, it is the reavers with the sledge, who have been sitting there a fortnight.
     const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
     const at = bier && parseWild(bier);
-    const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'camp' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
+    const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'bier' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
     const def = found && roomOf(sim.content, wildId(found.x, found.y));
     if (!found || !def || !(def.spawns ?? []).length) {
       sim.say(sim.text('bounty.none'), who);
