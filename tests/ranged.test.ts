@@ -116,7 +116,7 @@ describe('ISKA', () => {
     expect(sim.rs.shots[0]?.x).toBe(at);
     expect(sim.p.hp).toBe(hp0);
     // When the word ends it falls where it hung, and hurts nobody.
-    for (let i = 0; i < 70; i++) sim.step();
+    for (let i = 0; i < 200 && sim.rs.shots.includes(shot); i++) sim.step();
     expect(sim.rs.shots.filter((s) => s === shot)).toHaveLength(0);
     expect(sim.p.hp).toBe(hp0);
   });

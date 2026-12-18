@@ -817,7 +817,11 @@ export interface FrontierDef {
        * what can be done; `ask` what is said the first time, `paid` once it is paid, and `broke`
        * to somebody with nothing to pay with.
        */
-      toll?: { on: string[]; offer: string; ask: string; paid: string; broke: string; keeper?: string };
+      toll?: {
+        on: string[]; offer: string; ask: string; paid: string; broke: string; keeper?: string;
+        /** What they say to anything else put to them, in order, before they ask for the toll again; `free` lets the asker through for nothing. */
+        answers?: { on: string[]; if?: Cond[]; say: string; free?: true }[];
+      };
     }[];
   };
   /**

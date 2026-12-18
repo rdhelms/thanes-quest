@@ -636,6 +636,19 @@ export const frontier: FrontierDef = {
           ask: 'A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
           paid: 'You put your purse in the hand. It is weighed without being opened, and a head jerks at the gap. "Go on, then. Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
           broke: '"Nothing?" They look you up and down. "Then you\'re no use to us, and you\'re not going through."',
+          // Talked to rather than paid. Only one thing gets anybody through for nothing: having
+          // carried one of their own home.
+          answers: [
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.fought' }], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
+            { on: ['ask reaver ragna', 'ask bandit ragna'], say: '"Never heard of her." The hand stays where it is.' },
+            { on: ['ask reaver key', 'ask bandit key', 'ask reaver eldmark', 'ask bandit eldmark', 'ask reaver door', 'ask bandit door'], say: 'His hand goes to the iron key on the thong at his neck, the way a tongue goes to a sore tooth. "Eldmark," he says. "It still turns. There\'s nothing on the other side of it worth the walk." The hand comes out again, palm up. "All of it."' },
+            { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain'], if: [{ flag: 'thieves.farm' }], say: '"The farmer took them in? For halves?" He looks at the others, and something goes across his face and is put away again. "Then he\'s a fool, and they\'re lucky. We had a field. The cold came and sat down in it." The hand comes out again. "All of it."' },
+            { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain', 'ask reaver village', 'ask bandit village', 'ask reaver thane', 'ask bandit thane'], say: '"Hollowmere." He says it as if it were a long word. "There\'s a farmer there with three ewes and one fire. We\'ve all got a story like his." The hand comes out again. "All of it."' },
+            { on: ['give ring reaver', 'give ring bandit', 'give ring'], say: 'He looks at the ring a long while, and does not touch it. "Thane," he says, the way you say the name of somebody who has died. "We had one of those, once, at home. Brass is no good to me." The hand comes out again. "The silver."' },
+            { on: ['haggle', 'haggle reaver', 'haggle bandit', 'haggle toll', 'haggle work', 'haggle reaver toll', 'haggle bandit toll'], say: '"Half?" He looks round at the others, and they laugh, not unkindly. "Half gets you halfway through the gap. We tried haggling with the cold, once. All of it."' },
+            { on: ['give * reaver', 'give * bandit'], say: 'He does not look at it. "Silver," he says.' },
+          ],
         },
       },
       {

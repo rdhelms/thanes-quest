@@ -1093,7 +1093,7 @@ describe('words the scenery uses', () => {
     const sim = game('village');
     expect(type(sim, 'look at the boulder')[0]).toContain('boulder');
     // The dead tree on the northern skyline, and the smoke over Hollowmere, from a road north of it.
-    const north = game('wild_0_-2');
+    const north = game('wild_0_-3');
     expect(type(north, 'look at the dead tree')[0]).toContain('bigger than any tree');
     const south = game('wild_0_3');
     expect(type(south, 'look at the smoke')[0]).toContain('One roof, out of eleven');

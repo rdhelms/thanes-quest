@@ -1038,6 +1038,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // Whoever holds a pass for what can be taken off travellers will take it as a toll, and let them by.
     if (toll) {
       rules.push({ on: toll.on, if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
+      // What they will say to anything else put to them, and the one thing that gets anybody through for nothing.
+      for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [{ not: { flag: `pass.${id}` } }, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
       // Whoever speaks to them is told the price.
       rules.push({ on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *'], if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: `${id}:ask` }] });
     }
