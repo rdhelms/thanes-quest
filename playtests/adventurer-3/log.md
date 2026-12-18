@@ -247,3 +247,38 @@ What would stay with me: the frozen cup of ale at the empty end of the Elder's t
 
 ### The first hour: would I pay $20?
 Yes, right now, I'd keep my $20 in it. The first hour has one real idea (a word that holds things still, and a woman who can't stop saying it) and it lets me discover it rather than reading it. That's more than most games give me in an hour. But I'm paying for the writing and the one mechanic. If the next hour is fetch-quests in a generated wild with "you see nothing like that here", I'll want it back. The "Thane" ending to the first act worries me: it feels like the game thinks the story is about me.
+
+### 12:52 (clock 1h07)
+After. Odd "is sitting on the edge of the bed with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. ... For once he has nothing to say about iron." Good: his voice paid off by its absence. Tova "properly asleep, with her mouth shut and her fists up by her face." Good.
+
+Marta now: "It does what it says. That's the worst thing about it." On the old words: "I was nine. I never said it again. Not till midwinter, with the child going out of the world in front of me and nothing else in my hand... I could count, Thane. I knew what it was costing, by the second day. I could not stop." That's the heart in conflict with itself. And "count" ties back to Sigga's "comes down once a day to count us" from an hour ago. Lovely.
+On Thane: "It means the village feeds you, and you bleed for the village. It's not a good bargain. It's the only one I have, and you took it." That takes some of the sting out of my "medal" complaint. Better.
+On the ring: "There hasn't been one in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is... The Elder before me gave me that ring and a broom. You can have the ring."
+On the barrow: "I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty. She didn't know who for."
+
+THEORY (12:52): the cup at the empty end of the table, the swept empty place in the barrow, and the ring kept by for a thane who never came are all the same absence: Hollowmere has been keeping a place for its last Thane, or for whoever the next one is, for generations without remembering why. And Marta's "Who would miss you?" was her checking whether I could fill it. I like that a lot, if it's right. If it's never answered, I'll still like it.
+
+Work for a Thane: "Reavers have made a camp at a place the trappers call Thorn Dell, three ridges north and two ridges west... See to it, and there's 25 silver." That's a radiant quest, straight out of Skyrim's jarl board. After the Tova story it's a gear change down. Fine as a way to earn a sword, but I noticed.
+
+24 silver; sword is 25. I sold a frostcap for 2 by accident. Ha.
+
+Want: the barrow, north. Marta said she doesn't intend to have it opened; but she sweeps a place in it, so it can be entered. Anything that goes down, I go down.
+
+## Sitting 1, after the break
+
+### 13:00 (clock 1h25)
+Late that night Marta gives me a coal in a horn box: "A coal knows its own hearth. Breathe on that and it'll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don't sneeze." "As far as you know, nothing has ever been made to bring you back anywhere." That's a fast-travel item, made a story object, and it rhymes with Halla's dead coals and with "Who would miss you?" Very good. Then she repeats the ring-and-broom speech I'd just asked her about, nearly word for word. Small repeat; I skimmed.
+
+I sleep a day and a night. "There is smoke from every roof... Tova is awake, and watching you, and has plainly been waiting for you to wake up too. There is frost on the inside of the shutters, all the same." That last line is a good, quiet hook.
+
+Tova: "Have you got a name?" I haven't. "Then you're Biscuit." Then Door, "because you came in by it", then Wolf, "Big Wolf", conceding the point. Then "My da's Odd. So you can be Even. Don't tell her." Ha. A seven-year-old who sounds like a seven-year-old: distinct from every adult. 
+What she was going to say: "I was going to say something. At midwinter. I had my mouth open for it." She frowns. "It's gone." That's perfect. The game set up her open mouth as a mystery for an hour and paid it off with nothing, which is exactly what would happen. Surprising, inevitable. 
+
+Square: "smoke standing straight up from every roof... people look up as you pass and nod. Somebody has swept the snow from the well." The square is changed; nice.
+
+Odd counts 25 silver into my hand: "That's for the sword, if you bought it. If you didn't, buy it." Ha, good. Bought the iron sword ("It's not pretty. It's not meant to be.") and round shield. 
+DOESN'T FIT (small): after the shield Odd "goes back to looking at nothing". That's how he was when his girl was frozen; now his forge is lit and he's just been almost cheerful. A stale line from the earlier state. Cost: noticed.
+
+Saved to slot 1. Readied sword, shield. 9 silver, hatchet, ring, hearth-ember.
+
+Now: north to the barrow (and the dead tree). Wants, not have-tos.
