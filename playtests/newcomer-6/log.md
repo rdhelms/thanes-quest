@@ -341,3 +341,17 @@ West: The Crowding Thicket ("High on a bough of one of the pines, something hang
 As her: this is the moment the game started to feel like a computer game rather than a story. The south and the north are built the same way: a wall, a toll gate with the same three men and the same words, and a wolf den in the other direction. The first time it was a place; the second time it's a pattern. And I'm walking back and forth along walls on a phone. I'm 45 minutes into this evening and most of it has been walking and two fights.
 
 Want vs have to: have to.
+
+## 16:10 Through the north wall; the waiting dead (clock 1 h 55)
+
+Fought the second wolf den on gentle. Two wolves at once this time; about five minutes by my clock of Guard-Hit-Guard-Hit. One bit of help: "Your blow finds only air. A blow lands only on what is within arm's reach, in front of you: go to it first (a tap or a click on it does)." Then two little boxes I had to tap through: "Bulwark. Your guard stops more..." and "Riposte. The blow you strike just after turning an attack aside lands twice as hard." I don't care about these; they're for a different kind of player. "Nothing is left alive in the gap."
+
+On the other side: two dead came at me at once; SOL sent them off. Then The Bare Shoulder (shots/line-of-dead.png): a long line of dead people standing shoulder to shoulder at the foot of the wall "with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round."
+
+As her: that one image got me again. It's sad more than scary. They're all waiting to go somewhere. I think they're waiting to be let through the gate, or into the barrow. This is the second-best moment in the game for me. And it's a picture, not a speech.
+
+SOL there: "the dead lean into the rock as if the light were a wind at their backs. When the word has gone, they are standing as they stood." Good.
+
+A box frozen in ice, and this time it's drawn and standing next to it gives buttons: Open the box / Light a fire / Hack at the ice. I lit a fire ("most of an hour before the ice lets go"), opened it: "48 silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now." First money I've had. The earlier box at the Grey Ward never gave me these buttons; I think I just wasn't standing close enough, and couldn't see it to walk to it.
+
+So now I know: SOL didn't open *this* box (it did something to the dead instead), but it did open the other. A bit inconsistent, but each answer made sense where it was.
