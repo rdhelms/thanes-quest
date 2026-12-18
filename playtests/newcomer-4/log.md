@@ -559,3 +559,99 @@ TOLDs that were false or unchecked:
 - VETH "opens and pushes", on the west ridge - never checked.
 - Gentle fights: "Menu, then Settings, can make fights gentle" - I switched; I still died just as
   fast to the wolves, so in practice it didn't feel gentle.
+
+## Puzzles
+
+1. **Get the bottle from Runa.** Learned from Marta, map flag pointed the way. Walked there, got it.
+   Fair, easy.
+2. **Give it to Marta.** "Put it on the table." Tapping the table didn't do it; Bag > Use did. Fair
+   but the obvious tap should have worked.
+3. **Light the hall hearth.** Never actually told this was the goal. Learned by pressing Use on
+   flint and steel ("A fire wants laying first... a woodpile out in the square"). Woodpile: the "Take
+   wood" button did nothing, typing "take wood" worked. Laid it (button appears only next to the
+   hearth), lit it, it died: "It won't take, while I—". Fair in story terms - the failure is the clue
+   and it's a good one - but the way in was found by accident.
+4. **Learn Marta's word.** "If you knew what they were saying... you would know what you were asking
+   of her." Nobody points at it directly; Runa's menu row "The winter Fenn taught her letters" (which
+   I'd skipped as boring) was the way, and it sends you to the stone by the watchtower. I'd walked
+   past the stone twice. Fair, just about, because Runa had said "I've been thinking about the
+   winter Fenn taught us our letters" earlier, but a skimmer misses it. Reading the rune needed the
+   half-hidden button.
+5. **Get Marta to let go.** Come back knowing the word, offer the flint, she chooses. Best puzzle in
+   the game: it's her choice, not a lock, and it makes complete sense afterwards.
+6. **Get past the wolves at Den Notch** (to reach the Giant's Table). Didn't. Tried: fighting (fair
+   and gentle), ISKA then hitting, ISKA then running through. All failed. Nothing told me there's
+   another way, or what I'm missing. Not fair as far as I could tell. Sensible thing the game should
+   have taken: freezing them with ISKA and slipping past - the story's own magic, already
+   established as "everything near you stops".
+
+## Against the bar
+
+Where it reached it: the first story. It has a real hook in the first minute (every fire died but
+one), a character who wants something and pays for it (Marta holding the girl and killing every fire
+in the valley to do it), a twist I guessed but which still landed because the climax was her
+choice, magic with a cost ("You will have to wait"), and small lines that stuck ("She had her mouth
+open for it."; "Then you're Biscuit."). The ISKA moment at the stone is the closest thing to
+"wow" - the snow hanging "like seed in a jar". The pixel art is genuinely pretty; the full hall with
+the fire roaring is a screenshot he'd send to the group chat. Fenn's "Do the sum" and "None of the
+songs has the Thane come home" set up a bigger mystery well.
+
+Where it fell short: for this player, the second story starts with ten screens of empty snow and
+then a wall he can't climb. The word-boxes are long - four or five "tap for more" in a row at every
+big moment - and some lines tell me what to feel ("It is the best noise you have heard in this
+valley.") or are generic ("a bead, a bent coin, a twist of wool"). Odd's "That's the trade." /
+"That's the trade." is on the nose. The phone layout hides the buttons that matter, shows every
+line twice (tiny pixel box + big panel), and gives talk menus of seven to ten rows. Fights have
+almost no feedback - no hit words, a tiny bar - and the wolves felt like a wall, not a fight.
+
+The one change: make the first wall after the first story passable by what the player already
+knows. If ISKA had let me slip past the frozen wolves (or anything the game had shown me), I'd have
+reached the Giant's Table at night and probably kept going for the Thane twist. Second to that: put
+the action button for the thing you're standing next to first in the row, big, on screen.
+
+## Against the alternatives (best first)
+
+1. **An episode of a TV show** - same length as the first story, zero friction, and a good one is
+   better written and better paced. The first story is honestly close to a decent episode, though.
+2. **This game (the first 45 minutes)** - above a short indie game a streamer played because he got
+   to do it himself and guess the twist, and that felt good. If I count the whole session including
+   the empty walk and the wolves, it drops below the indie game.
+3. **A short indie game a streamer played** - shorter, tighter, no dead stretch, and you get the
+   streamer's reactions; but he didn't do anything himself.
+4. **A popular free phone game** - better controls and constant small rewards, but nothing in it
+   stays with him. He'd play it longer tonight and remember less.
+5. **Scrolling short videos** - what he'd do instead after the third wolf death. Easiest, emptiest.
+
+## Public review
+
+**Not recommended (yet)** - about 1.4 hours played (1:58 by the game's count).
+The first 45 minutes are great: creepy frozen village, a mystery you can actually figure out, a
+magic word that freezes the snow mid-air, and the ending got me a bit. Little kid names you Biscuit.
+Then it turns into walking across empty snow and dying to the same three wolves three times with no
+idea what you're meant to do. On a phone the buttons you need hide off the edge of the screen.
+Lots of reading. If they fix the wolves I'd go back for the story.
+
+## Paying
+
+$5? For the first story alone, yes - he said so at the hour mark and he'd still say it. For the game
+as it stood when he quit, he'd hesitate, because the thing he remembers last is the wolves.
+Tell a friend? He'd post the hall screenshot in the group chat and say: "the first bit of that game
+is actually really good, there's this creepy frozen kid thing and a magic word, but I'm stuck on some
+wolves, anyone get past them?" That's a mild recommendation plus a cry for help.
+
+## Anything else
+
+- Typing: tried twice. "take wood" (because the button failed) and "iska" (curiosity). Both
+  worked first time and the ISKA one was the best moment of the game. So typing was worth it both
+  times, but only one was by choice.
+- The two ~19-minute jumps in the clock both happened on "Try again" after a death; I think that's
+  the tool, not the game, but someone should check.
+- I could not hear the music or feel the phone. The fights might feel better with sound (hit
+  sounds would fix a lot of the "did that do anything?").
+- What I saw that I shouldn't: the session brief quoted project notes saying earlier testers
+  stopped "at the first wolf pass" and "at a ranged fight early in the second story". I knew wolves
+  were coming. It didn't change what I did, but it may have made me quicker to think "this is THE
+  wall".
+- Things I didn't do: no side stories (heard about Toke's lost dog and Gorm's stolen seed grain from
+  Halla, but I came for the main mystery and didn't have patience for errands), didn't buy anything
+  (never had money), never saved by hand, never opened Character or Deeds.
