@@ -1,0 +1,53 @@
+# Playtest log: adventurer-4
+
+Persona: late thirties, grew up on Sierra adventures, still plays the best story and puzzle games, reads a lot of novels. Laptop, 1280x800, types freely, uses buttons when quicker. Would pay $20. One weekend.
+
+**Seen that I shouldn't have:** before I started, the session showed me two project-memory notes I did not ask for. One said blind testers had rated the writing the best part and "the generated wild" the weakest, and that a set of features had been built: "magic acting on the world for systemic puzzles", "tracks you can follow", "the cold as a light survival system (off on gentle)", "multi-room generated vaults". The other said where dev notes are kept. I did not open anything else. So I go in knowing there may be tracks, cold, vaults and some world-acting magic. I'll try not to go looking for them because of that.
+
+## 18:08 Title
+
+Snowy river ford, a hero in green with his back to us, a wooden jetty/bridge, signpost. Title "THANE'S QUEST", "A typing adventure in the north". Score, silver, H/M/S bars already up behind the title. Looks like the old EGA-era Sierra palette done with more pixels. Warm feeling right away, I'll admit. Only one menu option, "Begin a new saga".
+
+## 18:10 The River Ford
+
+Opening box: "There is smoke from one roof. ... eleven roofs, and one grey thread of smoke going straight up into the still air. You have walked north for a long time with nothing." That's good. Eleven roofs and one smoke is two plus two: the rest are empty or dead. I want to know why. Short, too, which I appreciate.
+
+LOOK: "A black river runs between banks of ice, too fast to freeze and too cold to cross." Sign: "HOLLOWMERE, north. Below, in a different hand: 'Everywhere else: at your own risk.'" I smiled at the second hand. The bridge: "Whoever built it did not trust it either: there are handrails." Dry, nice.
+
+Tried "look at stump" (there's a grey stump/post-thing at the far end of the bridge): "The game does not know the word 'stump'." Small thing, but it's drawn right there in the middle of the screen. Unclear what it actually is.
+
+Drank from the river (teeth ring, fine). Then SWIM, because of course I did: "You wade in. The river takes the breath out of you, then the feet from under you, then the rest. You are found in the spring, a long way downstream, looking surprised." That is a proper Sierra death and it made me laugh. "Try again from The River Ford", no punishment. Good. This is the first thing that told me the game wants me to type stupid things.
+
+Help is four pages and actually useful: WHERE IS, THINK, JOURNAL, DEEDS, guard with Shift on a gold "!". Settings can make "fights and the cold gentler". Noted.
+
+(Help ran to six pages before the game let me move: cold, fires, touch controls, F-keys. I paged through, but a normal person would have hit Escape at page two. Nothing in it was wrong.)
+
+## 18:13 Alder Way
+
+Thin smoke drawn far off on the skyline, dead centre. Lovely touch, it matches the opening. LOOK: "where the valley opens and the roofs come into sight." I can't see any roofs in the picture (shots/alder-way.png). Just mountains, snow, the path and the smoke.
+DOESN'T FIT: "the roofs come into sight" but no roofs are drawn. Words vs picture. Cost: none, I only noticed.
+
+Wolf tracks drawn as dotted lines across the snow. LOOK AT TRACKS: "Where they cross the path they cross it straight, without stopping, the way you would cross a yard that is not yours." That's a writer's line and I liked it, though a hard editor might trim "the way you would". FOLLOW TRACKS gives a joke (the trails all turn out to be yours). Fine, but it's a refusal dressed up. I'd rather actually follow them somewhere.
+
+## 18:16 Hollowmere square
+
+First proper scene and it's handsome: two log houses with snow thatch, a long hall with a quartered shield, a well, an anvil, a woodpile with a hatchet in it, smoke from the right-hand chimney only. Odd the smith sitting on the hall step, a woman in blue at a board of dough. Looks like a lovingly done 90s VGA adventure.
+
+LOOK: "Eleven roofs round a square, and smoke from only one... Nothing here smells of anything." That last sentence did more for me than the rest put together. Two houses drawn for "eleven roofs" is fine, it's a picture.
+
+DOESN'T FIT (small): LOOK AT SHIELD: "red and white in quarters. The paint is old, and gone grey." It's drawn bright red and white. Only noticed.
+Also: LOOK AT OLD MAN just repeats the hall sentence ("a long hall squats under a hat of snow... a man sitting on its step") instead of describing him.
+
+**Odd the smith** talks before I say anything: "My forge is cold... You work it while it's in the metal, and then it's gone, and you've had what you're going to get. That's the trade." He looks at his hands. "That's the trade." I knew this was grief before I knew who for. Then the topic "His girl": "She's seven." ... "She was going to say something. She had her mouth open for it." That one landed. Genuinely. I don't know yet what happened to her, and the line doesn't tell me, which is the point.
+Quibble: the menu offered "His girl" before he'd mentioned one. The menu knows more than I do.
+Typed ASK ODD ABOUT SMOKE / ABOUT THE INN: "I talk about iron, and I've just about finished doing that." In character, so I don't mind the refusal. ASK ODD ABOUT NINE DAYS gave the sword-price line, which is a mismatch, but it has a good last sentence: "Things keep, in the cold. That's the trouble with it."
+
+**Sigga** with the dough: eleven loaves a morning, one per roof, frozen before shaped, "In case today is the day an oven stays lit." And: "I baked her a little loaf of her own, the first morning. It's on the board with the rest." OK, this village is getting to me. The fires "lain down, like a dog that's been told to. They all had." Odd also said his fire "lies down". Sigga says "That's the only way I can say it" so it's meant to be her phrase. Either it's a village idiom (fine) or two people sharing one writer's image. I lean to the latter, mildly.
+Tova, seven, "took the lung-cold at midwinter, the same night the fires went." Marta Coldhand, Elder forty winters, sits with her in the hall "nine days now" and "comes down once a day to count us. ... Nobody asks twice." Eldmark: "Forty roofs, they had. It got too cold to keep forty." Good iceberg.
+TOLD: everyone is in the Kettle and Helm, the house with the smoke. Don't stand between Halla and her fire.
+TOLD: Marta will find you work.
+Theory: something put the fires out on midwinter night; the child is dying of cold in an unheated hall; one fire (Halla's) somehow still burns. I'm going to be asked to relight the fires. That's a good, concrete want.
+
+Voice check so far: Odd (short, circling, trade metaphors) and Sigga (chatty, nosy, practical) do sound different. Good.
+
+Menu nit: after each answer the cursor stays where it was, which is fine; I fumbled it, not the game.
