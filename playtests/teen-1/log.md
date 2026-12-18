@@ -397,3 +397,36 @@ in a plain field, right after a cosy story bit? That was a big jump. shots/died-
 
 "Try again from Shepherd's Bottom" at least. That's fair.
 
+Came back at Shepherd's Bottom with full health. The text panel gave me a reminder of the main
+task, which is nice after dying, and says: "(The word VETH, which opens and pushes, is cut in the
+stone on the west ridge.)" ANOTHER WORD. Ok I'm going for that. The wolf was standing right next
+to a big stone, I bet that's it.
+
+## Retelling (about 1 hour in)
+
+"So it's this pixel game, like old-school, you're some random guy with no name who walks into a
+frozen village where all the fires went out. And the village leader lady is super cold to you,
+she literally asks 'who would miss you?' and you say nothing and she goes 'good' and sends you on
+an errand because you're expendable. And then you find this magic word on a stone, ISKA, and when
+you say it, time stops and the campfire goes flat. And you realise the leader lady said it over a
+dying little girl to stop her dying, and it stopped every fire in the valley, and the girl hasn't
+breathed for nine days. And you have to get her to let go. And it's actually kind of sad. Then the
+kid wakes up and names you Biscuit. Now there's a bigger thing up north that's been frozen for like
+a hundred years and making every winter colder. You can type stuff and people answer, like you can
+ask anyone about anything. The fights are kinda bad on phone though, a wolf one-shot me basically."
+
+Against the bar:
+- Nearest to wow: saying ISKA at the stone and watching the campfire lie down, and getting it. Then
+  Tova's "long thin thread of white" breath and "Then it moves."
+- Furthest: dying to a random wolf in an empty field with no idea if my hits did anything. Also
+  `eat bowl` -> "The game does not know the word 'bowl'" right at the start.
+- What would stay with me: "Who would miss you?" / "Good." and being called Biscuit.
+
+## The first hour: would I ask a parent for $5?
+
+Right now: yes, probably. The first story was a proper story with a twist I worked out myself, and
+it made me feel something about a kid I've known for 30 minutes. That's more than most $5 phone
+games. I wouldn't ask for money back. But I'd be asking because of the story, not because it's fun
+to PLAY. The playing part (walking slowly across empty snow, tapping menus, a wolf that wrecks me)
+is the weak bit. If the next hour is mostly walking and fighting wolves I'd stop.
+
