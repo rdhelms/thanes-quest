@@ -200,3 +200,18 @@ So that's it. Fenn taught two girls their letters off this stone. Marta sits wit
 I said ISKA by the camper's fire, on purpose, to test it. "The falling snow stops... each flake stops where it is, and hangs in the air like seed in a jar... Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread. Then the snow begins to fall again, and the campfire picks itself up." Then my tongue's too thick to say it again for a while.
 That's the second "wow". I worked out the mystery from hints and then proved it with my own hands. Nobody told me. That's what I want from this kind of game, and it's rare. (Magic with a cost and a limit, too: I like that it won't come twice.)
 DOESN'T FIT (said vs happens): I just made the camper's fire lie down in front of him, and TALK TO CAMPER gives his same opening line word for word: "That's near enough to talk." Nothing about the fire. Cost: the world stopped noticing me for a second, right at the moment it mattered most.
+
+## 19:18 Runa at the High Garth
+
+WHERE IS RUNA at the watchtower just printed the exits. WHERE IS RUNA'S STEADING: "there is nobody here to ask", with the camper standing there. The map showed her flag one square south, so I walked.
+The High Garth: hut, woodpile, smoke, aurora. Gorgeous at night. TALK TO WOMAN: "There is nobody of that name here." DOESN'T FIT (parser): the only person on screen is a woman. TALK TO RUNA worked. Cost: a few seconds, mild annoyance; third time a visible person wasn't reachable by a plain noun (Sigrun, the youngest, now Runa).
+
+Runa: she asks who sent me, "laughs once, without much pleasure in it." "Is Halla still telling people the red draughts are Fenn's? ... They're mine, whatever she tells you." A small village feud in one line; a different voice again (dry, quick, prickly). She fills a stone bottle. "And she's breathing?" / "You cannot remember having seen her breathe." / "Fenn taught the two of us our letters, Marta and me, the one winter. She was quicker than I was. She was always quicker." / "If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa.
+I called it at 18:31 (Runa is the other girl) and it's still satisfying. The "If" exchange is very good.
+Her story of the stone: "I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." / "You've had your hand on it. I can see that much. Then go and look at that hall again." Fenn said he taught them off the tower stone "because it was nearer than my hut", Runa says "nearer than walking to the tarn". Consistent (his hut's at the tarn). Nice.
+Runa: the walking dead "only see what's warm, and I've been cold a long time." A great stone table three ridges south and one east that was light in the night; a wall of rock with a gap two west and one south: "Something always lives in a gap."
+TOLD: stone table 3S 1E of the High Garth; a gap in the rock wall 2W 1S.
+TOLD: the black tonic needs three frostcaps; bring my own and she'll make me one.
+"There and back in a day": it's night already and it took about twenty minutes of play. Honest enough.
+
+The puzzle is now clear to me and I like it: the medicine only works if Tova can swallow, and she can't, because Marta is holding her still with ISKA, and that's what's holding every fire down too. If Marta lets go, does the child die before the medicine works? I'm going back to find out. Want, very much.
