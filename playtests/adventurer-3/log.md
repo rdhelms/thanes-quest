@@ -662,3 +662,23 @@ Withdrawn: the barrow door that "takes the whole village" versus Marta's lone bo
 - Gorm's field and halves for the three robbers "in spring". Unchecked; the ending's spring doesn't mention them.
 - Sigga's "Eldmark" topic and the Fingerpost's "NOT ANY MORE". Never found out what happened to Eldmark.
 - Marta: she won't have the barrow opened this winter. Superseded by the thaw; fine.
+
+## Puzzles
+
+In the order I met them.
+
+1. **The dead hearth (The Cold Hearth).** Learned of it on arrival: every fire went out on midwinter night; lit fires "lie down". PUT COALS ON HEARTH failed; LIGHT FIRE told me in-world that a fire wants laying first (a dry log, kindling, the woodpile in the square). I laid it, and the real answer came later: read ISKA at the watchtower, see the snow stop and a campfire lie flat, and work out that Marta is saying that word over Tova. Come back with the draught and the flint, Marta stops, I light the fire I'd laid an hour before. Fair, and the best kind: I did the sum myself. Sensible thing that failed: GIVE FLINT TO MARTA before the scene was ready (the scene later played it for me when I only typed TALK).
+2. **The strongbox frozen in the ice at Bare Lea.** Saw it; chopped it out with the hatchet (two hours of game time). Fair. LIGHT FIRE next to it was refused ("nothing here you want burnt"), which is a sensible idea the game should have taken.
+3. **The draught from Runa.** Pure errand; Marta said where, it was there. Fine.
+4. **Wolf Winter (Ash).** Toke's "Grey. With a collar on." I guessed the grey wolf was his dog; CALL ASH in the pinewood worked. Fair but undersignalled: the journal told me she was the dog before I'd seen a collar.
+5. **The Broken Vigil doorway and the dark stair.** The doorway wouldn't take a click; only walking into it with arrow keys from the right. Unfair as controls, not as a puzzle. Below, needing Light, was a one-room vault with two dead men, silver and a perk. Half worth it.
+6. **The barrow door.** VETH at the door gets a refusal with a good line. Not a puzzle to solve, a rule to learn. Fair.
+7. **Fenn's amulet in the thin ice.** Fenn half-told me ("a word for that, as this valley has cause to know"); ISKA thickened the tarn; I walked out. Fair and clever-ish. It did break the "breath or two" rule.
+8. **A Stolen Spring (the grain).** Gorm wants his grain back or the robbers dead; the robbers want to eat. I carried Gorm's offer of a field and halves to them and they came in. No fight. The best quest in the first sitting. GIVE SILVER TO THE ROBBERS (my own idea, buy them seed) got "Nobody here wants it": a sensible thing that should at least have had an answer.
+9. **The Robbers' Gate.** Fenn warned me. Talking got only the toll; TELL THE REAVER ABOUT GORM got the toll again; ISKA didn't hold them; VETH started a fight I won. Pass. Fair as a fight, poor as a puzzle: after the grain, I expected a third way.
+10. **The sun's name at the Giant's Table.** Fenn: south, under the capstone, only at night. WAIT UNTIL NIGHT worked first time (lovely). LOOK UNDER THE CAPSTONE didn't; READ THE RUNE did. Fair in design, let down by the parser at the key moment.
+11. **Ragna (the Elder's work).** The old reaver asks me to take a name to the Elder; she gives an answer; I carry it back. Not hard, but the best-written errand I've ever run. Fair.
+12. **Howling Notch.** Three wolves in the throat of the gap. ISKA didn't let me slip past (bitten while they were "stopped"), VETH and a fight did. CALL ASH did nothing. Fair as a fight.
+13. **The north gate.** SOL, fetched from the south for exactly this. Fair and satisfying. SHOW THE RING TO THE GUARDS should have done something, even a line.
+14. **The hanging snow.** A wall of snow "fixed as a nail". VETH pushes a path; it ends; you wait for the word to come back and push again. I worked it out from what VETH had done elsewhere. Best systemic puzzle in the game: the magic doing to the world what it says.
+15. **The hollow.** The last Thane holding a boy still. SOL refused in the fiction (it would make her flee and leave him); the coal won't wake where ISKA holds; SAY ISKA WITH HER takes her burden for one word; GIVE THE COAL TO HER lets her go home by the hearth-coal with "what you can carry in your arms", as Marta told me on my first night. Surprising and inevitable; solved from three rules the game taught me. The best puzzle in the game, and the best ending puzzle I've played in years.
