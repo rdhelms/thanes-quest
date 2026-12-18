@@ -27,7 +27,7 @@ const sights: SightDef[] = [
       { on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'It is burning. Let it burn down by itself. Somebody may yet see the smoke.' }] },
       {
         on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [near('kettle')],
-        do: [{ set: 'sight.kettle' }, { heal: 20 }, { sound: 'take' }, { say: 'The sticks catch at the first spark. You sit on your heels and wait, and after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it.' }],
+        do: [{ set: 'sight.kettle' }, { heal: 20 }, { warm: 40 }, { sound: 'take' }, { say: 'The sticks catch at the first spark. You sit on your heels and wait, and after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it.' }],
       },
       { on: ['drink inn', 'open inn', 'drink'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'Empty. You saw to that.' }] },
       { on: ['drink inn', 'open inn', 'drink'], do: [{ say: 'The lid is frozen on, and what is under it is a brown block of ice. It wants a fire.' }] },

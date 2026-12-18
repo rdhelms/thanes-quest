@@ -109,6 +109,15 @@ function campfire(sc: Scene, p: P): void {
     const cy = Math.round(y - 1 + Math.sin(a) * 3);
     for (let dy = -2; dy <= 0; dy++) for (let dx = -1; dx <= 1; dx++) sc.put(cx + dx, cy + dy, R.rock, dy === -2 ? 0.75 : dx < 1 ? 0.5 : 0.3, cy + 1);
   }
+  // 'ash' is a fire made and left: grey ash in the ring, a burnt stub or two, snow coming back over it.
+  if (p.v === 'ash') {
+    for (let py = y - 3; py <= y + 1; py++)
+      for (let px = x - 7; px <= x + 7; px++)
+        if (((px - x) / 7) ** 2 + ((py - y + 1) / 2.4) ** 2 < 1) sc.put(px, py, hash2(px, py, 87) < 0.3 ? R.snow : R.rock, hash2(px, py, 87) < 0.3 ? 0.85 : 0.12 + 0.22 * hash2(px, py, 86), y);
+    line(sc, x - 4, y - 1, x + 2, y - 2, R.ink, 0.15, y, 1.4);
+    sc.blockEllipse(x, y - 1, 11, 3.5);
+    return;
+  }
   line(sc, x - 6, y - 1, x + 6, y - 4, R.wood, 0.25, y, 2);
   line(sc, x + 6, y - 1, x - 6, y - 4, R.wood, 0.35, y, 2);
   sc.blockEllipse(x, y - 1, 11, 3.5);

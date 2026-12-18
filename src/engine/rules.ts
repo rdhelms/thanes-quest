@@ -4,6 +4,7 @@ import type { Sim, Spot } from './sim';
 import type { Cond, Effect, Rule, Topic } from './types';
 import { hasPerk, hostile, threat } from './combat';
 import { command } from './commands';
+import { fireNear, stage, warm, woodHere } from './cold';
 import { matches } from './parser';
 import { nearestGround } from './walk';
 
@@ -38,6 +39,10 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('lit' in c) return !sim.isDark() === c.lit;
   if ('armed' in c) return Object.entries(sim.p.inv).some(([id, n]) => n > 0 && sim.content.items[id]?.kind === 'weapon') === c.armed;
   if ('kept' in c) return sim.kept(c.kept);
+  if ('open' in c) return (sim.room.scene.kind === 'outdoor') === c.open;
+  if ('cold' in c) return stage(sim) >= c.cold;
+  if ('fire' in c) return fireNear(sim) === c.fire;
+  if ('wood' in c) return woodHere(sim) === c.wood;
   if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
   if ('not' in c) return !test(sim, c.not);
   return c.any.some((x) => test(sim, x));
@@ -93,6 +98,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('cmd' in e) command(sim, e.cmd);
     else if ('win' in e) sim.win(e.win, e.end);
     else if ('chance' in e) sim.rand() < e.chance && run(sim, e.do);
+    else if ('warm' in e) warm(sim, e.warm);
   }
 }
 

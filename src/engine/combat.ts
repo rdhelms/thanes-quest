@@ -1,6 +1,7 @@
 // Real-time fighting: swings, blocking and parrying, arrows and bolts, enemy behaviour, and the
 // learn-by-doing skills (and their perks) that all of it feeds.
 
+import { coldBlow, coldBreath } from './cold';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -72,7 +73,7 @@ export const worn = (sim: Sim, key: 'dmg' | 'armor' | 'regen' | 'mana' | 'stamin
 
 /** What a smith's tempering (and anything worn) adds to a weapon: an eighth again for each step. */
 export const edge = (sim: Sim): number =>
-  (1 + 0.125 * (sim.p.temper?.weapon ?? 0)) * (1 + worn(sim, 'dmg') / 100) * (Number(sim.state.flags.might ?? 0) > sim.state.tick ? 1.25 : 1);
+  (1 + 0.125 * (sim.p.temper?.weapon ?? 0)) * (1 + worn(sim, 'dmg') / 100) * (Number(sim.state.flags.might ?? 0) > sim.state.tick ? 1.25 : 1) * coldBlow(sim);
 
 /** Percent of a blow the player's armour turns: the armour's own worth, plus four for each tempering, to seventy at most. */
 export function armourOf(sim: Sim): number {
@@ -842,7 +843,7 @@ export function updateCombat(sim: Sim): void {
   for (const key of Object.keys(p.cd)) if (p.cd[key] > 0) p.cd[key]--;
 
   const fighting = rs.actors.some((a) => hostile(sim, a));
-  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100));
+  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim));
   mend(sim, 1, fighting);
 
   for (const a of rs.actors) {

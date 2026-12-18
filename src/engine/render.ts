@@ -1,6 +1,7 @@
 // Draws one frame into a 320x200 indexed framebuffer from the simulation and interface state.
 // Pure with respect to the game: it reads state and keeps only caches.
 
+import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
 import { chart, depthOf, edgeOf, parseWild } from './frontier';
@@ -303,6 +304,44 @@ export class Renderer {
     this.fill(x + 9, 1, w + 2, 6, UI.black);
     this.fill(x + 10, 2, w, 4, UI.grey);
     this.fill(x + 10, 2, Math.round((w * Math.max(0, Math.min(max, v))) / max), 4, colour);
+  }
+
+  /**
+   * Rime at the edges of the picture, as thick as the cold has got in: nothing while warm, a little
+   * in the corners when chilled, feathers along every edge when cold, a deep frame when numb.
+   */
+  private frost(w: number): void {
+    const f = Math.max(0, Math.min(1, (64 - w) / 60));
+    if (f <= 0) return;
+    const { fb } = this;
+    const { x: vx, w: vw } = this.view;
+    // How far in it reaches, at most; chilled, it is only in the corners.
+    const reach = Math.round(4 + 18 * f);
+    const corners = f < 0.4;
+    for (let y = 0; y < PH; y++) {
+      const dy = Math.min(y, PH - 1 - y);
+      for (let x = 0; x < vw; x++) {
+        const dx = Math.min(x, vw - 1 - x);
+        if (dx >= reach && dy >= reach) {
+          // Nothing more on this row until the far band.
+          if (x < vw - reach) x = vw - reach - 1;
+          continue;
+        }
+        const inCorner = dx < reach && dy < reach;
+        if (corners && !inCorner) continue;
+        // Deeper into the corners than along the edges.
+        const boost = inCorner ? Math.max(0, reach - Math.hypot(reach - dx, reach - dy)) * 0.7 : 0;
+        const d = Math.min(dx, dy) - boost;
+        // Feathered: long fronds reaching in, from coarse noise along the edge, and a fine grain.
+        const along = dx < dy ? y : x;
+        const frond = 0.35 + 0.65 * hash2((vx + along) >> 2, dx < dy ? 1 : 2, 61) * (0.6 + 0.4 * hash2(vx + x, y, 63));
+        const t = reach * frond * (corners ? 0.8 : 1);
+        if (d >= t) continue;
+        const k = d < t * 0.4 ? 3 : d < t * 0.75 ? 2 : 1;
+        if (k === 1 && hash2(vx + x, y, 62) < 0.45) continue;
+        fb[(PIC_Y + y) * SW + vx + x] = spriteColour(R.ice, k);
+      }
+    }
   }
 
   /**
@@ -843,7 +882,10 @@ export class Renderer {
       // Just after a blow the hero flickers, which is also when he cannot be hit again.
       // And so can the hero, in white.
       // (Never out of sight: somebody watching a small screen must not lose themselves in the middle of a fight.)
-      person('hero', sim.content.hero, p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
+      // Cold through, the hero shakes where he stands: now and then when cold, and all the time when numb.
+      const st8 = coldStage(sim);
+      const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
+      person('hero', sim.content.hero, shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
@@ -863,6 +905,8 @@ export class Renderer {
       for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
       drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
     }
+    // The cold creeps in from the edges of the picture as it gets into the hero, and goes as it goes.
+    if (!dark) this.frost(warmth(sim));
     // Struck, the edges of the picture go red for a moment: on a small screen, a blow taken must not be missed.
     if (jolt && shell.jolt.hurt) {
       const w = jolt > 2 ? 3 : 2;
@@ -948,7 +992,9 @@ export class Renderer {
     const hands = held.length ? `[${held.join(' + ')}]` : '';
     // Whatever is lending its help just now, at the right-hand end: a ward, borrowed strength, a carried light.
     const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
-    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : ''].filter(Boolean).join(' ');
+    // And whatever the cold has done: it is said here too, for as long as it lasts.
+    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
+    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', chill].filter(Boolean).join(' ');
     if (boons) drawText(fb, SW, SW - boons.length * 8, PIC_Y + PH + 16, boons, UI.gold);
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.
