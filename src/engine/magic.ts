@@ -64,7 +64,15 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       if (d > 90 * long) continue;
       a.ai.stun = Math.round(34 * long);
       a.ai.poise = 0;
-      hitEnemy(sim, a, 3, 'lore', (dx / d) * 44, ((dy * 2) / d) * 14);
+      hitEnemy(sim, a, 3, 'lore');
+      // Thrown, and seen to be: carried back across the snow over a moment, until something stops it.
+      const def = sim.content.enemies[a.ref];
+      const heft = def?.ai === 'boss' ? 0.25 : def?.undead ? 0.7 : (def?.spec.size ?? 1) > 1.3 ? 0.8 : 1;
+      a.ai.shove = 10;
+      a.ai.shx = (dx / d) * 9 * heft * long;
+      a.ai.shy = ((dy * 2) / d) * 2.8 * heft * long;
+      a.ai.atk = 0;
+      a.ai.draw = 0;
     }
   } else if (word.kind === 'freeze') {
     const hold = Math.round(110 * long);

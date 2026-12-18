@@ -361,7 +361,7 @@ function setupPanel(shell: Shell): void {
       });
     } else {
       [c, body] = card('map', 'The map');
-      body.append(el('p', 'words', 'Tap a place on the map to see its name; tap a place you have been to a second time to walk there. The pad moves about it.'));
+      body.append(el('p', 'words', 'Tap a place on the map to see its name; tap a place you have been to a second time to walk there. Drag the map to look about it.'));
       // Each place you have been sent, to find on the map with one tap, however far off it is.
       const cells = chart(shell.sim.content, shell.sim.state.flags, shell.sim.state.room);
       const here = cells.find((g) => g.here);
@@ -487,7 +487,12 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
   /** Where in the picture a pointer is, or null if it is on the lines above or below it. */
   const spot = (e: PointerEvent): [number, number] | null => {
     const [fx, fy] = at(e);
-    const [x, y] = [fx, fy - 8];
+    let [x, y] = [fx, fy - 8];
+    // Over a narrower view (a phone held upright), a tap at its very edge means on that way, out
+    // of the picture: the edge of what is shown is not yet the edge of the place.
+    const { x: vx, w: vw } = renderer.view;
+    if (vw < 320 && x <= vx + 5) x = 0;
+    else if (vw < 320 && x >= vx + vw - 6) x = 319;
     return y >= 0 && y < 168 ? [Math.round(x), Math.round(y)] : null;
   };
   // A mouse shows a hand over anybody or anything that a click would do more than walk to.
@@ -495,6 +500,33 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     const at = e.pointerType === 'mouse' ? spot(e) : null;
     canvas.style.cursor = at && shell.aim(...at) ? 'pointer' : '';
   });
+  // The map, dragged: the view, and the cursor with it, follow the finger a place at a time.
+  let drag: { id: number; x: number; y: number; vx: number; vy: number; dx: number; dy: number; moved: boolean } | null = null;
+  canvas.addEventListener('pointermove', (e) => {
+    const m = shell.modal;
+    if (!drag || e.pointerId !== drag.id || m?.k !== 'map') return;
+    const [x, y] = at(e);
+    const cell = renderer.mapCell;
+    if (!drag.moved && Math.hypot(x - drag.x, y - drag.y) > 6) drag.moved = true;
+    if (!drag.moved || !cell) return;
+    const [sx, sy] = [Math.round((x - drag.x) / cell.cw), Math.round((y - drag.y) / cell.ch)];
+    [m.vx, m.vy, m.dx, m.dy] = [drag.vx - sx, drag.vy - sy, drag.dx - sx, drag.dy - sy];
+  });
+  for (const type of ['pointerup', 'pointercancel'] as const)
+    canvas.addEventListener(type, (e) => {
+      const m = shell.modal;
+      const d = drag;
+      if (!d || e.pointerId !== d.id) return;
+      drag = null;
+      if (d.moved || type === 'pointercancel' || m?.k !== 'map') return;
+      // A tap on the map looks at that place; a tap off it closes the map.
+      const cell = renderer.hitMap(d.x, d.y);
+      if (cell && (cell[0] !== m.dx || cell[1] !== m.dy)) {
+        [m.dx, m.dy] = cell;
+        return;
+      }
+      shell.press();
+    });
   canvas.addEventListener('pointerdown', (e) => {
     const m = shell.modal;
     if (!m) {
@@ -506,12 +538,11 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     }
     e.preventDefault();
     if (m.k === 'map') {
-      // A tap on the map looks at that place; a tap off it closes the map.
-      const cell = renderer.hitMap(...at(e));
-      if (cell && (cell[0] !== m.dx || cell[1] !== m.dy)) {
-        [m.dx, m.dy] = cell;
-        return;
-      }
+      // A finger (or a mouse) on the map may drag it about, or may only tap: which, is known when it lifts.
+      const [x, y] = at(e);
+      drag = { id: e.pointerId, x, y, vx: m.vx ?? 0, vy: m.vy ?? 0, dx: m.dx, dy: m.dy, moved: false };
+      canvas.setPointerCapture(e.pointerId);
+      return;
     }
     if (m.k === 'list') {
       const [x, y] = at(e);

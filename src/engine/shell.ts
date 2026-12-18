@@ -2,7 +2,7 @@
 // keys into intent messages. It owns no world state; in a networked game this is the client.
 // Still no DOM here, so tests can drive it.
 
-import { hostile, keeping, threat } from './combat';
+import { hostile, keeping, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
@@ -373,6 +373,10 @@ export class Shell {
    */
   private bound: {
     x: number; y: number; paces: Pace[]; i: number; on: [number, number] | null; ticks: number; stuck: number; lastX: number; lastY: number; careful?: boolean;
+    /** Planned round something that moves (one of the dead walking north): planned again now and then. */
+    wary?: boolean;
+    /** Waiting, as near as it is wise to go, for something in the way to go by; and whether that has been said. */
+    hold?: boolean; told?: boolean;
     /** The door the walk is for, by its place in the room's list, and whether it began on that door's threshold. */
     door?: number; from?: boolean;
     /** Asked for by a typed line, which is not answered until the walk is over. */
@@ -622,8 +626,80 @@ export class Shell {
     const shut = b.careful
       ? [...(room.doors ?? []), ...(room.zones ?? []).filter((z) => live(z.id))].filter((z) => !holds(z, p.x, p.y))
       : [...(room.doors ?? []), ...(room.zones ?? [])].filter((z) => !holds(z, b.x, b.y) && !holds(z, p.x, p.y));
-    b.paces = routeTo(this.sim.scene(), p.x, p.y, b.x, b.y, shut.length ? (x, y) => shut.some((z) => holds(z, x, y)) : undefined);
+    const blocked = shut.length ? (x: number, y: number): boolean => shut.some((z) => holds(z, x, y)) : undefined;
+    // A walk goes round whatever is keeping its own ground, and wide of anything that has not yet
+    // seen the player: going round is what they are told to do, and a tap should do it. Only
+    // when there is no way round, or the walk is to somewhere inside that ground, does it go
+    // straight, as it was pointed.
+    const wary = this.wary();
+    const sc = this.sim.scene();
+    b.hold = false;
+    const plain = routeTo(sc, p.x, p.y, b.x, b.y, blocked);
+    b.paces = plain;
+    // What a walk to somewhere in the open would have to cross, or what stands about where it ends.
+    const inside = wary.filter((z) => z.has(b.x, b.y));
+    if (wary.length && !inside.some((z) => !z.moving)) {
+      // Going round keeps off the very top and foot of the picture too, unless that is the way it
+      // is going: a step too far there is a step into the next screen.
+      const [goN, goS] = [b.on?.[1] === -1, b.on?.[1] === 1];
+      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > PH - 8) || (!goN && y < sc.walkTop + 4) || wary.some((z) => z.has(x, y)));
+      const end = round[round.length - 1] ?? { x: p.x, y: p.y };
+      const last = plain[plain.length - 1] ?? { x: p.x, y: p.y };
+      // Round it is a way there, or as near as the plain way gets (off an edge, that is the edge).
+      if (!inside.length && Math.hypot(end.x - last.x, (end.y - last.y) * 2) <= 4) b.paces = round;
+      // In the way of one of the dead on its way north, or standing by what the walk is for: go
+      // as near as can be gone without being noticed, and stand, and let it go by.
+      else if (inside.length || wary.some((z) => z.moving)) {
+        b.paces = round;
+        b.hold = true;
+        if (!b.told) {
+          b.told = true;
+          const def = this.content.enemies[(inside[0] ?? wary.find((z) => z.moving)!).foe.ref];
+          this.showNote(this.content.text.letPass.replace('%s', def?.name ?? 'stranger'));
+        }
+      }
+    }
+    b.wary = wary.some((z) => z.moving);
     b.i = 0;
+  }
+
+  /** A blow (or an arrow) is being wound up at the player right now: the moment a guard would turn it. */
+  guardNow(): boolean {
+    const sim = this.sim;
+    if (this.modal || sim.isDark()) return false;
+    const p = sim.p;
+    return sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && a.ai.wind > 0 && Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 140);
+  }
+
+  /**
+   * Ground a walk keeps off: whatever something out here is keeping (a den, a kill, a camp), and
+   * a berth round anything that means harm and has not yet seen the player (the dead on their
+   * way north, chiefly), wider than it would notice them at.
+   */
+  wary(): { has: (x: number, y: number) => boolean; moving: boolean; foe: ActorState }[] {
+    const sim = this.sim;
+    const p = sim.p;
+    const out: { has: (x: number, y: number) => boolean; moving: boolean; foe: ActorState }[] = [];
+    // A berth round a point. Already within it, the walk may go round or away, never nearer.
+    const berth = (cx: number, cy: number, r: number): ((x: number, y: number) => boolean) => {
+      const now = Math.hypot(p.x - cx, (p.y - cy) * 2);
+      const keep = now < r ? now - 1 : r;
+      return (x, y) => Math.hypot(x - cx, (y - cy) * 2) < keep;
+    };
+    for (const a of sim.rs.actors) {
+      if (a.kind !== 'enemy' || !hostile(sim, a) || (a.ai.lag ?? 0) > 0) continue;
+      const def = this.content.enemies[a.ref];
+      if (!def || def.ai === 'boss') continue;
+      if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, a.ai.post + 10), moving: false, foe: a });
+      // The dead held at the edge of warded ground have eyes for nothing else: no berth needed.
+      else if (!a.ai.seen && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
+        // The dead on their road turn only for somebody close, or coming at them (and a walk
+        // never steps at them): a short berth does. Anything else has to be kept well clear of.
+        const r = def.drift ? 40 : (def.ai === 'archer' ? 170 : 120) + 12;
+        out.push({ has: berth(a.x, a.y, r), moving: !!def.drift && a.act !== 'idle', foe: a });
+      }
+    }
+    return out;
   }
 
   private direction(): [number, number] {
@@ -635,7 +711,7 @@ export class Shell {
       b.stuck = p.x === b.lastX && p.y === b.lastY ? b.stuck + 1 : 0;
       [b.lastX, b.lastY] = [p.x, p.y];
       // A key takes over at once; and a walk that has gone on far too long is given up.
-      if (keys[0] || keys[1] || this.tapDir[0] || this.tapDir[1] || ++b.ticks > 600) this.bound = this.errand = null;
+      if (keys[0] || keys[1] || this.tapDir[0] || this.tapDir[1] || ++b.ticks > (b.hold ? 900 : 600)) this.bound = this.errand = null;
       // Near enough for what was typed, with something to spare (whoever it is may shift): no need to tread on its toes.
       else if (this.errand && this.sim.within(this.errand.x, this.errand.y, Math.min(this.errand.d - 4, this.errand.d * 0.8))) this.arrive();
       else {
@@ -643,9 +719,23 @@ export class Shell {
         while (b.i < b.paces.length && Math.abs(p.x - b.paces[b.i].x) <= 0.5 && Math.abs(p.y - b.paces[b.i].y) <= 0.5) b.i++;
         // Knocked off the way (a blow, a swing, a raised guard): find it again from here.
         const at = b.i ? b.paces[b.i - 1] : null;
-        if (at && (Math.abs(p.x - at.x) > 0.5 || Math.abs(p.y - at.y) > 0.5)) this.plan();
-        const pace = b.paces[b.i++];
+        if ((at && (Math.abs(p.x - at.x) > 0.5 || Math.abs(p.y - at.y) > 0.5)) || (b.wary && b.ticks % 15 === 0)) this.plan();
+        const pace = b.paces[b.i];
+        // Never a step at one of the dead on its road that has not seen the player: stand, and
+        // let it go by, and look for the way again in a moment.
+        const by = pace && b.wary ? this.wary().find((z) => z.moving && Math.hypot(p.x - z.foe.x, (p.y - z.foe.y) * 2) < 84 && pace.dx * (p.x - z.foe.x) + 4 * pace.dy * (p.y - z.foe.y) < -0.6 * Math.hypot(pace.dx, pace.dy * 2) * Math.hypot(p.x - z.foe.x, (p.y - z.foe.y) * 2)) : undefined;
+        if (by) {
+          b.hold = true;
+          if (!b.told) {
+            b.told = true;
+            this.showNote(this.content.text.letPass.replace('%s', this.content.enemies[by.foe.ref]?.name ?? 'stranger'));
+          }
+          return [0, 0];
+        }
+        b.i++;
         if (pace) return [pace.dx, pace.dy];
+        // Standing aside for something to go by: wait, and look again in a moment.
+        if (b.hold && b.ticks < 900) return [0, 0];
         // Arrived. At the edge of the picture, keep on until it gives way or will not.
         if (b.on && b.stuck <= 6) return b.on;
         if (this.errand) this.arrive();
@@ -729,6 +819,17 @@ export class Shell {
           this.held.clear();
           this.tapDir = [0, 0];
           this.sent = [0, 0];
+        }
+      }
+      else if (e.t === 'warned') {
+        // Warned off somebody's ground: a walk that goes round it goes on; one that would go onto
+        // it, or a held key or thumb, stops, and must be pressed again to go on.
+        const b = this.bound;
+        const kept = this.wary().filter((z) => !z.moving);
+        if (b && b.paces.slice(b.i).some((pc) => kept.some((z) => z.has(pc.x, pc.y)))) this.bound = this.errand = null;
+        if (!this.bound) {
+          this.held.clear();
+          this.tapDir = [0, 0];
         }
       }
       else if (e.t === 'died') {

@@ -139,6 +139,11 @@ export class Renderer {
   private mapArrows: { x: number; y: number; dx: number; dy: number }[] = [];
 
   /** Which cell of the open map a framebuffer point is in, as an offset from the middle; or null. */
+  /** The size of one place on the open map, in framebuffer pixels: for dragging it about. */
+  get mapCell(): { cw: number; ch: number } | null {
+    return this.mapAt ? { cw: this.mapAt.cw, ch: this.mapAt.ch } : null;
+  }
+
   hitMap(x: number, y: number): [number, number] | null {
     // An arrow at the edge, pointing to somewhere you have been sent that is out of view, goes there.
     for (const a of this.mapArrows) if (Math.abs(x - a.x) <= 9 && Math.abs(y - a.y) <= 9) return [a.dx, a.dy];
@@ -660,7 +665,7 @@ export class Renderer {
     const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
     const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;
     drawText(fb, SW, o.x, top + H + 4, said.slice(0, 36), UI.black);
-    const how = shell.mapTarget() ? (shell.roomy ? `Tap again to walk there. ${this.leave(shell)}` : `Enter walks there. ${this.leave(shell)}`) : shell.roomy ? `Tap a place to name it. ${this.leave(shell)}` : `Arrows look about. ${this.leave(shell)}`;
+    const how = shell.mapTarget() ? (shell.roomy ? `Tap again to walk there. ${this.leave(shell)}` : `Enter walks there. ${this.leave(shell)}`) : shell.roomy ? 'Drag it. Tap a place to name it.' : `Arrows look about. ${this.leave(shell)}`;
     this.hint(o.x + 36 * 8, top + H + 13, how);
   }
 
@@ -781,10 +786,11 @@ export class Renderer {
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.
+      // Large and boxed, so that it reads on a phone: it shows exactly while a guard would parry.
       if (!dark && a.ai.wind > 0 && a.act !== 'dead') {
-        const wx = Math.round(a.x) - 3;
-        const wy = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 10 + PIC_Y;
-        items.push({ y: 998, draw: () => (this.fill(wx - 1, wy - 1, 9, 10, UI.black), drawText(fb, SW, wx, wy, '!', UI.gold)) });
+        const wx = Math.round(a.x) - 6;
+        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 18 + PIC_Y);
+        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, 15, 18, UI.gold), this.fill(wx - 1, wy - 1, 13, 16, UI.black), drawText(fb, SW, wx, wy, '!', UI.gold, -1, 2)) });
       }
       if (!dark && a.act !== 'dead' && a.hp < full) {
         const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2;

@@ -196,6 +196,11 @@ export class Sim {
   it: string[] = [];
   /** How many passing remarks have been made: lets a caller tell whether something already spoke up. */
   notes = 0;
+  /** Pass an event straight out to whoever is showing the game. */
+  emit(e: SimEvent): void {
+    this.out.push(e);
+  }
+
   note(text: string): void {
     this.notes++;
     this.out.push({ t: 'note', text });
@@ -603,6 +608,22 @@ export class Sim {
     this.sceneWas = this.sceneKey(id);
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
+    // Whatever keeps ground out here is never come upon inside it: walking in over an edge, the
+    // player arrives outside it, with room to go round. (Whoever holds a pass holds the gap, and
+    // is left there.)
+    for (const a of rs.actors) {
+      const sp = def.spawns?.find((x) => x.id === a.id);
+      if (!(a.ai.post > 0) || !sp?.warn) continue;
+      const room = a.ai.post + 30;
+      const [ux, uy] = [a.ai.px - p.x, (a.ai.py - p.y) * 2];
+      const d = Math.hypot(ux, uy);
+      if (d >= room) continue;
+      const [dx, dy] = d > 0.5 ? [ux / d, uy / d] : [p.x < PW / 2 ? 1 : -1, 0];
+      const [nx, ny] = nearestGround(sc, Math.max(24, Math.min(PW - 25, p.x + dx * room)), Math.max(sc.walkTop + 4, Math.min(PH - 6, p.y + (dy * room) / 2)), 12);
+      [a.x, a.y] = [a.x + nx - a.ai.px, a.y + ny - a.ai.py];
+      [a.ai.px, a.ai.py] = [nx, ny];
+      [a.x, a.y] = nearestGround(sc, a.x, a.y, 12);
+    }
 
     // Arriving somewhere with a name of its own, or somewhere one was sent, is made plain: its name
     // across the picture, and, the first time or when it was sent for, a halt, so that nobody
@@ -857,7 +878,8 @@ export class Sim {
     let turned = false;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];
-      if (!def || !hostile(this, a) || keeping(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
+      // One keeping its own ground stays on it, whatever it was doing when the player left it.
+      if (!def || !hostile(this, a) || keeping(this, a) || (a.ai.post ?? 0) > 0 || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
       // A thing with a home of its own, that does not come back once beaten, stays where it was put.
       if (!a.id.startsWith('dyn:') && !(this.room.spawns ?? []).find((sp) => sp.id === a.id)?.respawn) return false;
       const after = (a.ai.lag ?? 0) > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) <= CHASE_RANGE;

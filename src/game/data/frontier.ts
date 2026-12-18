@@ -556,18 +556,19 @@ export const frontier: FrontierDef = {
       'A wolf stands up off a kill and growls, a long way down in its chest. It means: this is mine. It does not mean: come here.',
     ],
     den: [
-      'A drift ahead has a breath going in and out of it, and then an eye open in it: a snow bear, lying across the mouth of its den. It watches you, and does not get up. It would rather not have to. Go round it.',
-      'Something white and the size of a cart lifts its head out of the snow and looks at you. A bear, at the mouth of its den. It puts its head down again, but it keeps its eyes open, and on you. Give it room.',
+      'A snow bear is standing in the snow ahead, the colour of the drifts, with its head low and its eyes on you. It does not come. This is its ground, and it would rather not have to. Go round it.',
+      'Something white and the size of a cart lifts its head and looks at you: a snow bear, on ground it has made its own. It does not come, but it keeps its eyes on you. Give it room, and go round.',
     ],
     camp: [
-      'A reaver by the tents gets up with his hand on his sword. "Go round," he calls. "Or come on, and we\'ll see what you\'ve got."',
-      '"That\'s our fire," calls somebody from the tents, "and that\'s near enough to it." Nobody comes out. Nobody needs to: there is an arrow pointing at you from the dark of the doorway. Go round.',
+      'A reaver by the tents puts his hand on his sword. "Go round," he calls. "Or come on, and we\'ll see what you\'ve got."',
+      // A line that speaks of a bow is said only where one of them has one.
+      '"That\'s our fire," calls one of them by it, "and that\'s near enough to it." Nobody stirs. Nobody needs to: the one with the bow has an arrow on the string, and it is pointing at you. Go round.',
     ],
     roof: [
-      '"This roof\'s ours," calls somebody from the hut, "and we\'re not sharing it." Keep away from the door, and they will keep away from you.',
+      '"This roof\'s ours," one of them calls across the snow, "and we\'re not sharing it." Keep your distance, and they will keep theirs.',
     ],
     ruin: [
-      '"Far enough," calls somebody from behind the broken wall. "There\'s nothing here for you but what we\'d put in you." Go round, and they will let you.',
+      '"Far enough," calls one of them among the stones. "There\'s nothing here for you but what we\'d put in you." Go round, and they will let you.',
     ],
   },
   game: { pines: 'deer', open: 'deer', mere: 'deer' },
@@ -888,6 +889,7 @@ export const frontier: FrontierDef = {
         'Prints of boots, two pairs, one big and one small, the small ones having to take two steps for every one of the others. Then, halfway across, only the big ones, sinking deeper.',
       ],
     },
+    denKeeps: ['%s keeps to its own ground, and watches you.', '%s keep to their own ground together, and watch you. Nothing has come at you yet.'],
     kill: 'What is left of a red deer, opened up and frozen stiff, with the snow round it trodden pink. Whatever killed it has been at it a day or two, and means to be at it a day or two more.',
     wall: 'A length of wall, mortared once, now held up mostly by habit. The courses are dressed and close. Whoever laid them did not mean it to be a ruin.',
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',

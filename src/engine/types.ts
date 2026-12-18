@@ -241,6 +241,8 @@ export interface SpawnDef {
   warn?: string;
   /** What LOOK says of it while it keeps to its post, in place of its kind's own words: of one, and of several (`%s`). */
   keeps?: [string, string];
+  /** What LOOK says of it while it goes about its business and has not seen the player, in place of its kind's own words. */
+  about?: [string, string];
 }
 
 export interface RoomDef {
@@ -264,6 +266,12 @@ export interface RoomDef {
   mark?: string;
   /** Nothing hunting the player follows them in here. */
   haven?: boolean;
+  /**
+   * Ground the dead will not come onto, while its conditions hold: they come to the edge of it and
+   * no further, and strike at nobody standing in it. Measured as the fight measures, depth counting
+   * double. `edge` is said the first time one of them is stopped there.
+   */
+  ward?: { x: number; y: number; r: number; if?: Cond[]; edge?: string };
   /** Snow hangs in the air here instead of falling, this many flakes of it, until the weather breaks (Content.calm). */
   hung?: number;
   /**
@@ -713,6 +721,8 @@ export interface FrontierDef {
     shaken?: string;
     /** Said when the dead give up following, and go back to their way north. */
     deadTurn?: string;
+    /** What LOOK says of whatever keeps a bear's ground with it: of one, and of several (`%s`). */
+    denKeeps?: [string, string];
     /** What the snow says on the dead's road, one of these to each place. */
     deadRoad?: string[];
     /** On the dead's road: their trail looked at, and followed. */
@@ -1035,6 +1045,8 @@ export type SimEvent =
   | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
   /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */
   | { t: 'room'; id: string; place?: string; halt?: boolean }
+  /** Something has warned the player off its ground: a walk that would take them onto it stops. */
+  | { t: 'warned' }
   | { t: 'died'; text: string }
   | { t: 'won'; text: string; end: boolean }
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */

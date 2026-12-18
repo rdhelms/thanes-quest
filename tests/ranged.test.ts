@@ -8,11 +8,12 @@ import { hitEnemy } from '../src/engine/combat';
 import { content } from '../src/game/content';
 import { game, offered, type } from './helpers';
 
-/** Bone Hollow, on the road south to the Giant's Table: one archer, and nothing else about. */
+/** Bone Hollow, under the wall on the road south to the Giant's Table: one archer, and nothing else about. */
 function archer(px = 60, py = 140, ax = 200, ay = 140): { sim: Sim; foe: ActorState } {
   const sim = game('wild_1_6', px, py);
-  const foe = sim.rs.actors.find((a) => a.ref === 'archer')!;
-  sim.rs.actors = [foe];
+  sim.rs.actors = [];
+  sim.spawn('archer', ax, ay);
+  const foe = sim.rs.actors[0];
   [foe.x, foe.y] = [ax, ay];
   foe.ai.seen = 1;
   sim.drain();

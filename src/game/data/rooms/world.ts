@@ -484,7 +484,7 @@ export const tower: RoomDef = {
   id: 'tower',
   mark: 'tower',
   name: 'The Old Watchtower',
-  look: "A broken tower on a hill over the south road, like a snapped tooth. Beside it stands a stone as tall as a man, with a rune cut deep in its face. Somebody has made camp in the lee of the tower wall, and their fire is burning well. The camper is on his feet with a bow, watching you come up the road.",
+  look: "A broken tower on a hill over the south road, like a snapped tooth. Beside it stands a stone as tall as a man, with a rune cut deep in its face. Somebody has made camp in the lee of the tower wall, and their fire is burning well. The camper is on his feet with a bow, watching you along the road.",
   lookWhen: [{ if: [{ quiet: true }], look: "A broken tower on a hill over the south road, like a snapped tooth. Beside it stands a stone as tall as a man, with a rune cut deep in its face. Somebody has made camp in the lee of the tower wall, and their fire is burning well." }],
   scene: {
     kind: 'outdoor', horizon: 64, walkTop: 90,

@@ -185,7 +185,9 @@ Asked about it, he knows two ways through the wall down there: one kept by reave
 everything the Thane carries, and one by wolves, who will have the rest. Asked about ISKA, he says
 it stops a thing where it stands, a wolf or a man, long enough to walk past.
 
-The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
+By night the dead come up the rise to the Table, as far as the edge of the rune's light, and stand
+there with their faces to it, like people at a door they have not been asked in at; they turn for
+nobody, and come no nearer. The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
 where Marta says "Wipe your feet," and Tova is learning to knit, badly, on Marta's own purple
 muffler, unravelled.
 
@@ -520,7 +522,8 @@ together.
 between its roots.
 
 **The Giant's Table**, far to the south, beyond the first wall. Two stones the height of a house
-stand on a bare rise, with a third laid across them. Nothing living keeps the country round it. A scratched line says "It shows itself when the
+stand on a bare rise, with a third laid across them. Nothing living keeps the country round it. By night the dead
+stand round the edge of the rune's light under it, facing in. A scratched line says "It shows itself when the
 sun is gone." Whoever sits under the capstone to wait for that is not the first: the rock is worn
 where they sat.
 

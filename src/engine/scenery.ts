@@ -1157,10 +1157,14 @@ function scarp(sc: Scene, p: P): void {
       let tall = 22 + vnoise(px * 0.06, 3, seed) * 10 + 42 * e ** 2.2 + jag;
       if (gap) tall = Math.max(tall, 66 - off * 0.9 + jag);
       const foot = PH + 4;
+      // Never so high that it leaves no strip of ground to walk along under it.
+      if (!gap || off > 30) tall = Math.min(tall, foot - (wt + 34));
       const top = foot - tall;
       const lit = 0.4 + 0.12 * (vnoise(px * 0.06, 8, seed + 8) - 0.5);
       for (let py = Math.floor(top); py < foot; py++) rock(px, py, top, lit, 255);
-      sc.blockRect(px, Math.max(top + 3, 148), px + 1, PH);
+      // Nobody stands where the rock is drawn: the near face is in front of everything, so what
+      // can be walked on stops where it begins.
+      sc.blockRect(px, Math.floor(top) + 2, px + 1, PH);
     }
     return;
   }
