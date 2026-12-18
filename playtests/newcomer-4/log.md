@@ -257,3 +257,80 @@ That's the coolest moment so far (shot iska.png). Now I get it: the word STOPS t
 stopping Tova from dying, and that's what's eating all the fire. THEORY: to light the hearth I'll
 have to make Marta stop, which means letting the girl die? Or I say ISKA on something.
 That's a real dilemma and I want to see it. WANT: yes.
+
+## 03:32 (0:43) - first story ends
+
+Into the hall. "this time you hear what they say. You know that word. Your fingers remember it."
+"You look at the girl, who has not moved, or breathed, since you first saw her." Chills.
+Tapped Marta, she gets it: "If I stop, she breathes out. She has been breathing out since midwinter.
+And there is no fire in here to breathe in by." ... "And if it doesn't catch?" I strike the steel
+once so she can see the spark. "When I stop," she says. "Not before." She stops.
+Tova's breath "comes out of her in a long thin thread of white, and goes on coming, longer than any
+breath you have seen." I actually felt a jolt of panic: GO LIGHT IT. Tapped the hearth (I was by the
+door), then Light fire. It catches. "The girl's chest does not move. Marta's hand is on it. / Then
+it moves." Marta pours the black stuff in, Tova coughs and cries "thin and furious. It is the best
+noise you have heard in this valley." Marta puts her ring on my hand: "Thane of Hollowmere." The hall
+fills up behind me. Shot: hall-fire.png (whole village in the hall, the fire roaring - genuinely
+nice picture).
+Tova asleep "with her mouth shut and her fists up by her face" - callback to the open mouth. Good.
+
+Honest reaction as him: that was a proper little episode. Sick kid, creepy elder, I guessed the
+twist halfway and it still landed because the last bit was a choice under pressure (hers). The
+"Who would miss you?" / "You, I can spare." / "Thane of Hollowmere" arc is neat: nobody, to the
+boss of the village, in 40 minutes. I'd screenshot the hall and send it to the group chat.
+
+Weak spots: the bit between the bottle and the flint (6 min of not knowing what to do), the
+action buttons hiding off the right edge, and "It is the best noise you have heard" telling me
+what to feel when I already felt it. "Thane of Hollowmere" - why would she make a stranger the
+thane? It's a nice beat but I don't fully buy it; I guess I'm the one she spared.
+Was the twist surprising and inevitable? Not surprising to me (I guessed it at 0:08) but it
+made sense all the way back - the frost feathers, Coldhand, "she does not say why".
+Task complete: The Cold Hearth. Score 53.
+
+## 03:36 (0:57)
+
+(Clock note: one tap at 0:43 jumped the clock to 0:53 - that was a "Late that night..." scene; I
+think the game ran its night while the tool waited. A person wouldn't have sat ten minutes there.
+So the real clock is probably ~0:47 here.)
+
+Epilogue scenes. Marta gives me a horn box with a coal: "A coal knows its own hearth... Breathe on
+that and it'll bring you back to this one, wherever you are. One, and what you can carry in your
+arms. Don't sneeze." Then: "As far as you know, nothing has ever been made to bring you back
+anywhere." -- that one got me. The nobody guy finally has a home.
+Thane: "There hasn't been one in Hollowmere since before this hall was built. The Elder keeps a ring
+by for when there is." A place swept clean in the barrow "with nobody in it", forty years. "You can
+have the ring. I'll keep the broom." 
+THEORY: the empty place in the barrow and the cup nobody knows who for are for the old Thane, and
+I'm him come back (I have no name and no answer to "where are you from"). That would be a sick
+twist. Writing it down now.
+"There is smoke from every roof." -- callback to the first line of the game. Nice.
+"There is frost on the inside of the shutters, all the same." -- hook, not over.
+Tova: "Have you got a name?" ... "Then you're Biscuit," she says. Laughed. Best character.
+"What she was going to say": "It's gone." Aw. Is that coming back later?
+Marta: "It's colder every day. I can count, Thane. One hearth doesn't mend that." ... "Next winter
+will be colder than this one. She'll be eight." "Go up past Gorm's to the tarn... and ask Fenn why.
+He'll tell you it's my fault. He'll be half right." Good line. New task: Where the Wind Stops.
+TOLD: Fenn is at the tarn, top of the valley, past Gorm's. He'll say it's Marta's fault.
+
+## Retelling
+
+Dude, there's this little pixel game, you're a nobody walking into a frozen village where every fire
+died on the same night except one, and the old lady in charge asks you "who would miss you?" and
+when you say nobody she goes "Good." So she sends you to get medicine for a sick kid. Turns out the
+kid's not sick, she's basically frozen mid-breath, and the old lady has been holding her like that
+with a magic word, and that's what's killing every fire in the valley. You learn the word off a
+standing stone, and it literally stops the snow in the air. Then you have to get her to let go so
+you can light the fire, and for a few seconds the kid is just breathing out and out and you're
+like LIGHT IT LIGHT IT. Then the kid wakes up and names you Biscuit. It's like 45 minutes. Lots of
+reading though, and the buttons are kind of janky on a phone.
+
+### Against the bar
+Nearest to wow: ISKA stopping the snow in the air (and the camper's fire lying down), and then the
+long breath. Furthest: standing in the hall after the bottle, with nothing telling me what's next,
+pressing Use on everything in my bag; and the "Take wood" button doing nothing.
+What would stay: "Who would miss you?" / "Good." And the girl's open mouth.
+
+### The first hour
+Would he pay $5 now? Yes, honestly, for that first story he'd pay $5 - it's a full episode with a
+twist and an ending, prettier than most phone games, and no ads. Not more. He would NOT have paid up
+front from the store page ("A typing adventure" would have put him off), but after this, yes.
