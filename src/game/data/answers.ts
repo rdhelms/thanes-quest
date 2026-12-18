@@ -461,7 +461,6 @@ export const crossingRules: Record<string, Rule[]> = {
     { on: ['wipe inscription', 'wipe rota', 'wipe sign', 'wipe'], if: [{ not: { flag: 'tollhouse.wiped' } }, { quiet: false }], do: [{ say: `You reach for the chalk with your sleeve. The man on the chain puts the point of his sword on the board between you and it, quite gently. "Mine," he says.` }] },
   ],
   '1,-6': [
-    { on: ['read name', 'look name', 'read name door', 'look name door'], do: [{ cmd: 'read door' }] },
     { on: ['sit hearth', 'sit', 'warm', 'warm hearth'], if: [{ not: { flag: 'pass.wild_1_-6' } }, { quiet: false }], do: [{ say: `"Not at this fire," says the woman, "not till you've paid for it. Wood or silver." Behind her the two others sway where they stand, grey in the face.` }] },
     { on: ['sit hearth', 'sit', 'warm', 'warm hearth'], if: [{ flag: 'let.wild_1_-6' }], do: [{ say: `You sit by the fire with Asgerd. She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door.` }] },
   ],
@@ -590,6 +589,8 @@ export const hangingRules: Rule[] = [
   { on: ['pet', 'push', 'take'], if: [HELD], do: [{ cmd: 'push snow' }] },
 ];
 export const towerRules: Rule[] = [
+  // After his fire has been made to lie down, he has something to say about it before anything else.
+  { on: ['talk camper', 'talk bandit', 'talk man'], if: [{ flag: 'tower.still' }, { quiet: false }], do: [{ cmd: 'ask camper about hearth' }] },
   { on: ['sit hearth', 'sit camp', 'sit'], if: [{ flag: 'tower.fire' }], do: [{ say: `You sit by your own fire, in the lee of the stone, and hold your hands over it. Up by the tower the man by his fire watches you do it, and after a while sits down himself.` }] },
   { on: ['sit hearth', 'sit camp'], if: [{ quiet: false }], do: [{ say: `"Not at my fire," calls the man by the tower. The bow comes up. "There's heather enough by the stone, if you want one of your own."` }] },
 ];

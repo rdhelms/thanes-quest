@@ -311,6 +311,8 @@ src/game/            the game itself, as data
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
+  data/answers.ts    what people and places say to the plain verbs a typist tries in a story
+                     scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
                      (the valley's roads among it), and the hand-written sights that stand in it
   behaviours.ts      the few named behaviours data cannot express
@@ -389,6 +391,10 @@ A rule that pays silver for an item is refused when it will not fit, in the sell
    country round it in `gates`, both in `src/game/data/frontier.ts`.
 3. Add any new nouns to `src/game/data/vocab.ts`.
 4. Run `npm test`. The validator will say what is unreachable, misspelled or missing.
+5. If a story happens there, write what it says to the plain verbs (give, take, hold, sit, cover,
+   wake, thank) in its rules, and what each person there makes of them in their `does`
+   (`answers.ts`). A room's `asides` say, in its own voice, what is left over: the game's stock
+   refusal is never the answer in a story scene. `npm run qa -- scenes dir` counts what is left.
 
 ### Adding something to find in the wild
 
@@ -452,9 +458,10 @@ npm run qa -- nouns      # things a room names or draws that LOOK cannot find (R
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
-STATES=dir npm test      # ...keeps the game at fifteen points of the story, in dir, for these two:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these three:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
+npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1)
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass

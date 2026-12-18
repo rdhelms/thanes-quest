@@ -828,6 +828,8 @@ export const chars: Record<string, CharDef> = {
       chest: `"That's for lodgers. Put in it what you like and take it out when you like. Nobody in this village steals, and anybody who started would have to carry it out past me."`,
       flint: [
         { if: [LIT], say: `"Keep it. I never want to strike that thing again as long as I live."` },
+        // Asked for by name, before it has been handed over: it is handed over.
+        { if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }], say: '', do: [{ cmd: 'talk to halla' }] },
         { say: `"It's a flint, and it makes a spark well enough. The spark was never the trouble."` },
       ],
       fenn: [

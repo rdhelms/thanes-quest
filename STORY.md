@@ -404,14 +404,18 @@ shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 
 **Runa's tonic.** For three frostcaps Runa brews a thumb-sized bottle of the black stuff for the
 hero's own use, which warms whoever drinks it all through and keeps the cold out half a day. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
-them.
+them. Asked about it, or asked for it short, she says where frostcaps grow: under the pines, in the dead
+wood, round still water, wherever something keeps the wind off. "Look at your feet."
 
 **The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for
 it slowly: reavers camped too near, the dead walking, a beast denned too near Gorm's last ewes, and
 something living in old stones. Brekka, Ivar and Runa each tell of the country round their
 steadings, in their own way.
 
-The first time, it is reavers at Thorn Dell, north-west of the valley. They are three: two younger
+The first time, it is reavers at Thorn Dell, north-west of the valley, and Marta does not ask for
+them driven out. They have sat there a fortnight with a sledge, not raiding and not moving on, and a
+trapper says they take turns sitting by the sledge as if somebody on it were ill; she wants to know
+what they want. They are three: two younger
 men and an old one who sits on the end of a sledge with his hand on the long thing roped to it under
 a hide. Asked rather than fought, he says it is his mother. She was born in Hollowmere, and she is
 going home to be put with her own people, not hung up on the oak with theirs. They have sat a
@@ -665,7 +669,8 @@ they say a little more on every screen. Toke, asked about tracks, says to look a
 and to follow them the way they are going; Brekka says what boots in a crowd mean and what old
 prints mean, and that ice gives things back to fire, or to a word, but not the one that throws
 things. Toke has heard from Brekka that a word will make old snow give up its prints, and would
-sooner use his eyes.
+sooner use his eyes; he tells the way to her steading, as trappers tell it, if the hero wants to ask
+her.
 
 **Going home.** Wolves going single file, deep and lazy, back to their kill; a bear dragging
 something, with wolves sometimes keeping it company, back to its den; reavers in hobnailed boots,

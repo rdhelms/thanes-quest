@@ -1219,7 +1219,7 @@ const HELD: Record<string, string> = {
   kiss: 'kiss', hug: 'kiss', cup: 'clasp', look: 'look', examine: 'look',
 };
 /** The word that comes after an object "her", never after a possessive one. */
-const AFTER_HER = new Set(['to', 'with', 'the', 'a', 'an', 'my', 'some', 'that', 'she', 'about', 'for', 'name', 'again', 'up', 'down', 'in', 'on', 'by', 'beside', 'please', 'and', 'now', 'softly', 'gently', 'what', 'if', 'how', 'why', 'who', 'where', 'goodbye', 'farewell', 'this', 'your', 'go', 'stop', 'rest', 'sleep', 'home', 'off', 'from', 'at', 'close', 'tight', 'tightly', 'warm', 'awake', 'it', 'one', 'everything', 'something', 'all', 'is', 'can']);
+const AFTER_HER = new Set(['to', 'with', 'the', 'a', 'an', 'my', 'some', 'that', 'she', 'about', 'for', 'again', 'up', 'down', 'in', 'on', 'by', 'beside', 'please', 'and', 'now', 'softly', 'gently', 'what', 'if', 'how', 'why', 'who', 'where', 'goodbye', 'farewell', 'this', 'your', 'go', 'stop', 'rest', 'sleep', 'home', 'off', 'from', 'at', 'close', 'tight', 'tightly', 'warm', 'awake', 'it', 'one', 'everything', 'something', 'all', 'is', 'can']);
 const DOUBLE = /^(?:give|hand|offer|show|bring|tell|ask|pass|feed|teach|promise|lend|pour|read|sing|buy|get|make|throw|toss)\b/;
 
 /**
@@ -1307,6 +1307,13 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
       .filter((o) => o.def?.warn && o.def.does && o.def.nouns?.includes(noun))
       .sort((x, y) => near(x.a) - near(y.a))[0];
     if (other) who = { k: 'enemy', def: other.def, actor: other.a };
+  }
+  // Somebody named who is not here ("give the dog to Toke", at Runa's) is not whoever is nearest.
+  const absent = !who && nouns.find((n) => !find(sim, n) && Object.values(sim.content.chars).some((ch) => ch.nouns[0] === n));
+  if (absent) {
+    const named = Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === absent);
+    sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
+    return true;
   }
   if (!who && (TO_NEAREST.includes(verb) || (verb === 'pet' && !nouns.length))) {
     // Whoever is nearest, of the people here or anything else with something to say to it (a dog).
@@ -1406,6 +1413,14 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = people(sim, line);
   // "tell the guards they are relieved", "tell them to stand down": standing somebody down.
   line = line.replace(/^\s*(?:tell|order|command|say to|shout to|call to)\s+(.+?)\s+(?:(?:that\s+)?(?:they|you|he|she)\s*(?:are|is|'re)\s+|to\s+)(?:relieved|dismissed|free to go|stood down|stand down|go home|rest|be at ease|at ease)\b.*$/i, (_, who: string) => (/^(?:them|him|her|it|everyone|everybody|all of them)$/i.test(who) ? 'relieve' : `relieve ${who}`));
+  // "Go south-west": there are four ways off a screen, and the line says which two to take.
+  const diag = /^\s*(?:(?:go|walk|head|travel|run)\s+)?(?:to\s+the\s+)?(?:(north|south)[\s-]?(east|west)|(n|s)(e|w))(?:wards?)?[.!]*\s*$/i.exec(line);
+  if (diag) {
+    const full: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
+    const [a, b] = diag[1] ? [diag[1].toLowerCase(), diag[2].toLowerCase()] : [full[diag[3].toLowerCase()], full[diag[4].toLowerCase()]];
+    sim.say(sim.text('diagonal').replace(/%a/g, a).replace(/%b/g, b));
+    return;
+  }
   if (nameGiven(sim, line)) return;
   // "I'm from Hollowmere", "tell him we come from the valley": where the traveller is from is said
   // as it would be asked about, to whoever was named or whoever is about.
