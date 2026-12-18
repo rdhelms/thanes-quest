@@ -326,3 +326,10 @@ LOOK AT TRACKS: "Here they stopped to argue, by the look of the trampling, and w
 LOOK AT TOWER: "Whoever it guarded against has long since stopped coming, or arrived. In the doorway a stair goes down under it, into the dark." Lovely line. ENTER RUIN: "Walk in at the doorway, if you are going, and take a light."
 
 I have no light. Halla sells torches for 3; I have 9. A Sierra player knows what "take a light" means: you'll die in the dark. But I want to see what the game does if I don't. I'll put a toe in.
+
+DOESN'T FIT (small, controls): clicking the dark doorway of the tower did nothing, twice. Typing GO DOWN repeated "Walk in at the doorway". Only walking with the arrow keys into the doorway took me in. Cost: about a minute. A non-typer might give up on that door.
+
+Inside: "It is pitch dark. Something nearby is breathing, and you hope it is you." Ha. Good line. LIGHT FIRE / USE FLINT: "You strike a spark, and out here it would take. But there is nothing here you want burnt." MAKE TORCH: "You have no torch. Halla sells them at the inn." Fair: it told me outside to bring a light, and now it tells me where to get one. A Sierra game would have killed me; this one sends me shopping. I'm a little sorry, honestly; the "breathing" line set up a death I'd have respected.
+I'd have liked to make a torch out of a pine bough and my wolf pelt, or to burn the hatchet handle. Not offered.
+
+I won't spend Marta's one-use coal on a shopping trip. I'll follow the robbers' prints west first, since they're on the way home.
