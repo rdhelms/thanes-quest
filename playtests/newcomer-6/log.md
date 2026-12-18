@@ -155,3 +155,27 @@ Hard editor: "It is the best noise you have heard in this valley" tells me what 
 Puzzle fairness: I was told Halla has the flint (the Light fire answer), the journal told me the hall was too cold to swallow in, the Light fire answer told me about the woodpile. Each step was told just before I needed it. Fair and gentle. The one thing I'd never have found by myself is "Use" on the bottle to put it on the table, and it turned out not to matter.
 
 Did ISKA matter? It didn't do anything in the puzzle itself, but it told me what Marta was doing, which made the ending land. Good.
+
+## 15:48 Afterwards (clock 0 h 49)
+
+Tova asleep "properly asleep, with her mouth shut and her fists up by her face." Odd "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. For once he has nothing to say about iron." Both lovely, both short. As her: this is the bit I'd tell my friend about.
+
+Going out of the hall triggered the night scene: Marta gives me a coal in a horn box: "A coal knows its own hearth... Breathe on that and it'll bring you back to this one, wherever you are." "As far as you know, nothing has ever been made to bring you back anywhere." That pays off "Who would miss you?" beautifully. Then the ring: "There hasn't been [a thane] in Hollowmere since before this hall was built. The Elder keeps a ring by for when there is." A place in the barrow swept clean "with nobody in it... She didn't know who for. I've swept it forty years." "You can have the ring. I'll keep the broom."
+
+So the cup at the end of the table and the swept place are for a thane, i.e., me. Saw it coming once she said "Thane", and looking back it makes sense of the cup. It also softens my earlier "huh" about being made thane so fast: it's a role they've been waiting to fill for generations, not a reward. Still a bit quick, but I'll take it.
+
+Also a slight worry: "a place in the barrow swept clean with nobody in it". A grave kept for the thane? That's ominous and I like it.
+
+Next morning: smoke from every roof, Odd's forge roaring, "There is frost on the inside of the shutters, all the same." Tova: "Have you got a name?" I haven't. "She accepts this at once, as a thing that can be mended. 'Then you're Biscuit,' she says." I laughed. Best character line in the game so far; a hard editor keeps it.
+
+Tova's "What she was going to say": "It's gone." Sad, simple, good.
+
+Marta: "It's still the coldest winter anyone can remember. It's colder every day. I can count, Thane. One hearth doesn't mend that." "Next winter will be colder than this one. She'll be eight." "Go up past Gorm's to the tarn, at the top of the valley, and ask Fenn why. He'll tell you it's my fault. He'll be half right."
+
+As her: "She'll be eight" is the hook for part two. I want to go. It's getting on for bedtime though.
+
+TOLD: Fenn is up at the tarn, past Gorm's, at the top of the valley. He'll blame Marta. (Earlier: Fenn taught Marta and Runa letters at the rune stone; Halla passes off Runa's draughts as Fenn's.)
+
+Clock note: the night scene jumped my clock from 0 h 33 to 0 h 46 in one step. That must be reading time for the long scene; I did read all of it, because it was good.
+
+DOESN'T FIT (small, words vs screen): on "Look around" after the fire, Marta says "Let them shout... They've been quiet long enough" but nothing showed anyone shouting; fine, it's in the picture's crowd. Only noticed. And after I took the wood, the woodpile in the square still looks exactly as full and unbroken. Only noticed.
