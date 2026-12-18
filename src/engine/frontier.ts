@@ -5,7 +5,7 @@
 
 import { buildScene } from './build';
 import { mix, stream } from './noise';
-import type { Cond, Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TrailWords } from './types';
+import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
@@ -74,6 +74,7 @@ export function nameAt(c: Content, X: number, Y: number): string {
     const at = new Map<string, string>();
     for (const [id, [x, y]] of Object.entries(f.grid)) if (c.rooms[id]) at.set(`${x},${y}`, c.rooms[id].name);
     for (const [id, s] of sights(c)) at.set(parseWild(id)!.join(','), s.name);
+    for (const [cell, x] of Object.entries(f.marches?.crossings ?? {})) at.set(cell, x.name);
     nameCache.set(c, (n = { at, used: new Map(), reserved: new Set(at.values()), ring: -1 }));
   }
   const want = ringOf(X, Y);
@@ -258,7 +259,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     const def = roomOf(c, id)!;
     const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
     cells.set(key(x, y), { x, y, mark: def.mark ?? 'open', name: def.name, here: false });
-    if (c.frontier?.grid[id] || sights(c).has(id)) cells.get(key(x, y))!.named = true;
+    if (c.frontier?.grid[id] || sights(c).has(id) || crossingAt(c, x, y)) cells.get(key(x, y))!.named = true;
   }
   for (const id of outdoors) {
     const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
@@ -353,21 +354,65 @@ export function edgeOf(c: Content, X: number, Y: number, side: Side): 'open' | '
 
 type Hold = NonNullable<NonNullable<Content['frontier']>['marches']>['holds'][number];
 
+/**
+ * Whoever holds a pass, as that one pass tells it: the band standing in it, and every line in the
+ * words of this place, a crossing made by hand saying what it says in its own.
+ */
+export interface PassHold {
+  id: string;
+  first: string[];
+  band: string[];
+  look: string;
+  beaten: string;
+  held: string;
+  slip: string;
+  open: string;
+  far: string;
+  mark: 'fire' | 'bones' | 'none';
+  toll?: TollDef;
+  cross?: CrossingDef;
+}
+
+/** The crossing made by hand at a pass, if there is one. */
+export function crossingAt(c: Content, X: number, Y: number): CrossingDef | undefined {
+  return c.frontier?.marches?.crossings?.[`${X},${Y}`];
+}
+
 /** Whoever holds the pass in this cell, if it is one. From the cell's position alone. */
-function holdAt(c: Content, X: number, Y: number): Hold | null {
-  const holds = c.frontier?.marches?.holds ?? [];
-  return isPass(c, X, Y) && holds.length ? holds[mix(X, Y, c.frontier!.seed, 23) % holds.length] : null;
+export function holdAt(c: Content, X: number, Y: number): PassHold | null {
+  const f = c.frontier;
+  const holds = f?.marches?.holds ?? [];
+  if (!isPass(c, X, Y) || !holds.length) return null;
+  const cross = crossingAt(c, X, Y);
+  const base = holds.find((h) => h.id === cross?.hold) ?? holds[mix(X, Y, f!.seed, 23) % holds.length];
+  const m = marchOf(c, ringOf(X, Y));
+  const k = mix(X, Y, f!.seed, 29);
+  const toll: TollDef | undefined = cross?.toll === false || !base.toll ? undefined : { ...base.toll, ...(cross?.toll ?? {}) };
+  return {
+    id: base.id,
+    first: base.first,
+    band: cross?.life ?? base.life[Math.min(base.life.length - 1, m)],
+    look: cross?.look ?? byPlace(base.look, k),
+    beaten: cross?.beaten ?? byPlace(base.beaten, k),
+    held: cross?.held ?? byPlace(base.held, k),
+    slip: cross?.slip ?? byPlace(base.slip, k),
+    open: cross?.open ?? byPlace(base.open, k),
+    far: cross?.far ?? byPlace(base.far, k),
+    mark: cross?.mark ?? base.mark,
+    ...(toll ? { toll } : {}),
+    ...(cross ? { cross } : {}),
+  };
 }
 
 /**
  * From a place under the wall of a march, the nearest way through that same stretch of wall:
  * a pass, or a gate made by hand. Which way along the wall it lies, how far, and where.
  */
-function wayThrough(c: Content, X: number, Y: number, wall: Side): { way: Side; far: number; at: [number, number]; gate: boolean } | null {
+function wayThrough(c: Content, X: number, Y: number, wall: Side, only?: Side): { way: Side; far: number; at: [number, number]; gate: boolean } | null {
   const r = ringOf(X, Y);
   // From outside a wall, looking back toward home, the passes are the cells on the far side of it.
   const outside = ringOf(X + STEP[wall][0], Y + STEP[wall][1]) < r;
-  const along: Side[] = wall === 'n' || wall === 's' ? ['w', 'e'] : ['n', 's'];
+  const along: Side[] = only ? [only] : wall === 'n' || wall === 's' ? ['w', 'e'] : ['n', 's'];
   for (let k = 1; k <= 2 * r; k++)
     for (const way of along) {
       const [x, y] = [X + STEP[way][0] * k, Y + STEP[way][1] * k];
@@ -861,7 +906,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       mark = 'crag';
       chest = false;
       boulders(2 + Math.floor(roll() * 2));
-      pines(Math.floor(roll() * 2));
+      const trees = Math.floor(roll() * 2);
+      pines(crossingAt(c, X, Y)?.bare ? 0 : trees);
     } else if (biome === 'steading') {
       // A lone hut. Either somebody lives here and trades, or nobody does and something has moved in.
       const w = 62 + Math.floor(roll() * 14);
@@ -1017,41 +1063,63 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // A pass is held instead by whatever holds it, and once they are beaten they stay beaten.
   if (hold) {
-    const m = marchOf(c, ringOf(X, Y));
-    const band = hold.life[Math.min(hold.life.length - 1, m)];
-    // They stand across the gap, between the player and the way out.
+    const cross = hold.cross;
+    const band = hold.band;
+    const way = WAY[out!];
+    const open = { flag: `pass.${id}` };
+    const shut: Cond = { not: open };
+    // They stand across the gap, between the player and the way out (or where the place has them).
     const [gx, gy] = out === 'e' ? [250, 134] : out === 'w' ? [70, 134] : out === 'n' ? [160, walkTop + 24] : [160, 140];
     // The one who asks for the toll speaks for the rest.
     const asks = hold.toll?.keeper ? band.indexOf('bandit') : -1;
     band.forEach((kind, k) => {
       if (k === asks) kind = hold.toll!.keeper!;
       const off = (k - (band.length - 1) / 2) * 16;
-      const [x, y] = out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)];
+      const [x, y]: [number, number] = cross?.at?.[k] ?? (out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)]);
+      // Where they only keep their own ground beside the way, they are gone round, as anywhere in the wild.
+      if (cross?.kept) {
+        spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, respawn: f.respawn ?? 3000, post: cross.kept.post ?? 30, warn: cross.kept.warn, keeps: cross.kept.keeps });
+        return;
+      }
       // Across a gap to the north or south, they keep to it: whoever walks in from the far side of
       // the picture is not rushed from both hands at once, and can choose which of them to go at.
-      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [{ not: { flag: `pass.${id}` } }], ...(out === 'n' || out === 's' ? { post: 36, ...(f.text.hold ? { keeps: f.text.hold } : {}) } : {}) });
+      // At a way through the first wall they keep to it whichever way it goes, so that anybody can
+      // come up to what is there (a book, a fire, a cask) and talk, without being set on.
+      const keeps = cross?.keeps ?? f.text.hold;
+      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [shut], ...(out === 'n' || out === 's' || cross ? { post: 36, ...(keeps ? { keeps } : {}) } : {}), ...(cross?.warn ? { warn: cross.warn } : {}) });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
-    const way = WAY[out!];
     const toll = hold.toll;
+    const let_ = { flag: `let.${id}` };
     things.push({
-      id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way), lookWhen: [{ if: [{ flag: `pass.${id}` }], look: hold.beaten.replace('%s', way) }],
-      ...(toll ? { try: [toll.offer], tryWhen: [{ if: [{ flag: `pass.${id}` }], try: [] }] } : {}),
+      id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way),
+      lookWhen: [...(cross?.let ? [{ if: [let_], look: cross.let.replace('%s', way) }] : []), { if: [open], look: hold.beaten.replace('%s', way) }],
+      ...(toll ? { try: [toll.offer], tryWhen: [{ if: [open], try: [] }] } : {}),
     });
+    // A crossing made by hand: what is to be seen there, who is there, and its own rules, first.
+    if (cross) {
+      props.push(...(cross.props ?? []));
+      when.push(...(cross.when ?? []));
+      things.push(...(cross.things ?? []));
+      npcs.push(...(cross.npcs ?? []));
+      rules.unshift(...(cross.rules ?? []));
+      // Whoever only keeps ground beside the way does not hold it: it is open to whoever has come by it.
+      if (cross.kept) rules.push({ enter: true, if: [shut], do: [{ set: `pass.${id}` }, { set: `let.${id}` }] });
+    }
     // Whoever holds a pass for what can be taken off travellers will take it as a toll, and let them by.
     if (toll) {
-      rules.push({ on: toll.on, if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
+      rules.push({ on: toll.on, if: [shut, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
       // What they will say to anything else put to them, and the one thing that gets anybody through for nothing.
-      for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [{ not: { flag: `pass.${id}` } }, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
+      for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [shut, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.do ?? []), ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
       // Whoever speaks to them is told the price.
-      rules.push({ on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *'], if: [{ not: { flag: `pass.${id}` } }, { quiet: false }], do: [{ run: 'payToll', arg: `${id}:ask` }] });
+      rules.push({ on: ['talk bandit', 'talk reaver', 'ask bandit', 'ask reaver', 'ask bandit *', 'ask reaver *'], if: [shut, { quiet: false }], do: [{ run: 'payToll', arg: `${id}:ask` }] });
     }
     // What they leave in the picture, between them and the gap, off to one side of the way through.
     const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [148, 160];
     if (hold.mark === 'fire') props.push({ t: 'campfire', x: mx, y: my });
-    else things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
-    rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${WAY[out!]}: walk on through it, if they let you.` }] });
-    rules.push({ cleared: true, if: [{ not: { flag: `pass.${id}` } }], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });
+    else if (hold.mark === 'bones') things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
+    rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${way}: walk on through it, if they let you.` }] });
+    rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });
   }
 
   // By day there may be game, for anyone with a bow and the patience to use it.
@@ -1300,29 +1368,48 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const scarp =
     (told.length && scarpSays ? ' ' + scarpSays.replace('%s', listed(told.map((w) => WAY[w]))) : '') +
     (gaps.length && f.text.scarpGap ? ' ' + f.text.scarpGap.replace('%s', listed(gaps.map((w) => WAY[w]))) : '');
-  // Where there is no way through here, which way the nearest one lies along the wall: told by
-  // what can be seen or heard of whoever holds it, and once they are beaten, plainly.
-  const through = gaps.length
-    ? null
-    : told.map((w) => wayThrough(c, X, Y, w)).reduce<ReturnType<typeof wayThrough>>((a, b) => (!a || (b && b.far < a.far) ? b : a), null);
-  const along = through ? `${through.far === 1 ? 'close by ' : through.far >= 4 ? 'a long way ' : ''}to the ${WAY[through.way]}` : '';
-  const keeper = through && !through.gate ? holdAt(c, through.at[0], through.at[1]) : null;
-  const toward = !through ? '' : through.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
-  const opened = keeper && f.text.scarpWay ? { flag: `pass.${wildId(through!.at[0], through!.at[1])}`, says: ' ' + f.text.scarpWay.replace('%s', along) } : null;
+  // Where there is no way through here, which way the nearest one lies along the wall, and the
+  // nearest the other way along it too, if that is not much further: each told by what can be seen
+  // or heard of whoever holds it, and once they are beaten, plainly. Somebody choosing between
+  // them knows what each way has in it.
+  const throughs = (() => {
+    if (gaps.length) return [];
+    const found = told
+      .flatMap((w) => (w === 'n' || w === 's' ? (['w', 'e'] as Side[]) : (['n', 's'] as Side[])).map((d) => wayThrough(c, X, Y, w, d)))
+      .filter((t): t is NonNullable<ReturnType<typeof wayThrough>> => !!t)
+      .sort((a, b) => a.far - b.far);
+    const other = found.find((t) => found[0] && t.way !== found[0].way && t.far <= found[0].far + 3 && !t.gate && !found[0].gate);
+    return found.length ? (other ? [found[0], other] : [found[0]]) : [];
+  })();
+  const tells = throughs.map((t) => {
+    const along = `${t.far === 1 ? 'close by ' : t.far >= 4 ? 'a long way ' : ''}to the ${WAY[t.way]}`;
+    const keeper = t.gate ? null : holdAt(c, t.at[0], t.at[1]);
+    const toward = t.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
+    return {
+      toward: toward ? ' ' + toward.replace('%s', along) : '',
+      flag: keeper ? `pass.${wildId(t.at[0], t.at[1])}` : '',
+      opened: keeper && f.text.scarpWay ? ' ' + f.text.scarpWay.replace('%s', along) : '',
+    };
+  });
+  // The ways told, as things stand: those in `open` have been opened.
+  const wayText = (open: string[] = []): string => tells.map((t) => (t.flag && open.includes(t.flag) ? t.opened || t.toward : t.toward)).join('');
+  // Every combination of the ways told having been opened, the most first.
+  const flags = tells.map((t) => t.flag).filter(Boolean);
+  const openings = flags.length === 2 ? [flags, [flags[0]], [flags[1]]] : flags.length ? [flags] : [];
   // A name is drawn here as it always was, so that the same numbers follow; the place's name is
   // given out by nameAt, so that no two places near each other share one.
   placeName(pick(text.first), text.second, pick);
   const drawn = pick(text.look);
   const byHand = valley?.roads?.[`${X},${Y}`];
-  const opening = byHand?.look ?? (valley ? drawn : openingAt(c, X, Y));
+  const opening = byHand?.look ?? hold?.cross?.opening ?? (valley ? drawn : openingAt(c, X, Y));
   // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
   const trail = deadRoad && f.text.deadRoad?.length ? ' ' + f.text.deadRoad[mix(X, Y, f.seed, 307) % f.text.deadRoad.length] : '';
   const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';
   // What can be seen a long way off, to the north.
   const afar = sighted.filter((a) => a.look && !a.if).map((a) => ' ' + a.look).join('');
-  const describe = (way: string, beaten = false, still = standing): string =>
-    `${opening}${afar}${hold ? ' ' + (beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${deadRoad ? '' : far}${atWall ? '' : trail}${road ? ' ' + road.says : ''}${scarp}${way}${still}`;
-  const look = describe(toward ? ' ' + toward.replace('%s', along) : '');
+  const describe = (way: string, beaten: boolean | string = false, still = standing): string =>
+    `${opening}${afar}${hold ? ' ' + (typeof beaten === 'string' ? beaten : beaten ? hold.beaten : hold.look).replace('%s', WAY[out!]) : ''}${sight ? ' ' + sight.seen : ''}${deadRoad ? '' : far}${atWall ? '' : trail}${road ? ' ' + road.says : ''}${scarp}${way}${still}`;
+  const look = describe(wayText());
   // Whatever else is drawn large enough to be looked at answers when it is. Added last, so that
   // nothing placed earlier moves for it.
   const at = (t: string): PropDef | undefined => props.find((p) => p.t === t);
@@ -1344,13 +1431,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (pile && f.text.woodpile) things.push({ id: 'woodpile', nouns: ['woodpile'], x: pile.x + 16, y: pile.y, reach: 400, look: npcs.length ? f.text.woodpile : f.text.woodpileLeft ?? f.text.woodpile });
   const barrel = biome === 'steading' && at('barrel');
   if (barrel && f.text.barrel) things.push({ id: 'barrel', nouns: ['barrel'], x: barrel.x, y: barrel.y, reach: 400, look: f.text.barrel });
-  const lookOpen = opened ? describe(opened.says) : look;
+  const isSet = (fl: string[]): Cond[] => fl.map((flag) => ({ flag }));
   const lookWhen: LookWhen[] = [
-    ...(atWall && f.text.wallDead && c.rest?.length ? [{ if: c.rest, look: describe(toward ? ' ' + toward.replace('%s', along) : '', false, ' ' + f.text.wallDead.restedSeen) }] : []),
-    ...(rested && f.text.deadRestSeen && opened ? [{ if: [...c.rest!, { flag: opened.flag }], look: `${lookOpen} ${f.text.deadRestSeen}` }] : []),
+    ...(atWall && f.text.wallDead && c.rest?.length ? [{ if: c.rest, look: describe(wayText(), false, ' ' + f.text.wallDead.restedSeen) }] : []),
+    ...(rested && f.text.deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${f.text.deadRestSeen}` })) : []),
     ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
-    ...(opened ? [{ if: [{ flag: opened.flag }], look: lookOpen }] : []),
+    ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
+    ...(hold?.cross?.let ? [{ if: [{ flag: `let.${id}` }], look: describe('', hold.cross.let) }] : []),
     ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),
   ];
   // A runeword said where nothing else answers it, and nothing hostile is about, does to the
@@ -1380,7 +1468,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     music: valley ? valley.music : peaceful ? f.calm : empty && q ? q.music : f.music,
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
-    ...(hold && out ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
+    ...(hold && out && !hold.cross?.kept ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
     // The prints, last: at the end of a trail they come to whatever was found there.
     look: `${found ? `${look} ${found.fill(found.def.seen)}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
     ...(lookWhen.length ? { lookWhen: trailSeen ? lookWhen.map((e) => ({ ...e, look: `${e.look} ${trailSeen}` })) : lookWhen } : {}),

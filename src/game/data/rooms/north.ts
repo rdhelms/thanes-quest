@@ -253,6 +253,8 @@ export const windend: RoomDef = {
       enter: true, if: [BROKEN, { not: { flag: 'still.rain' } }],
       do: [{ set: 'still.rain' }, { say: 'You walk out of the hanging country into wind, and out of the wind into a thin rain. It is going south faster than you can walk.' }],
     },
+    // Somebody who has not got the word that pushes is told where it is, and the map shows the way.
+    { zone: 'curtain', if: [HELD, { not: { flag: 'still.path1' } }, { not: { knows: 'word:veth' } }], do: [{ goto: 'windend', x: 160, y: 112, dir: 'up' }, { say: 'Here the snow hangs as thick as a wall: a whole sky of it, stopped in the middle of falling. You put your shoulder to it. It does not give. Each flake is as fixed as a nail, and will not be gone round, and will not move aside.' }, { set: 'goal.veth', to: 'ridge' }, { note: 'VETH would push it aside. Its stone is on the West Ridge, marked on your map.' }] },
     { zone: 'curtain', if: [HELD, { not: { flag: 'still.path1' } }], do: [{ goto: 'windend', x: 160, y: 112, dir: 'up' }, { say: 'Here the snow hangs as thick as a wall: a whole sky of it, stopped in the middle of falling. You put your shoulder to it. It does not give. Each flake is as fixed as a nail, and will not be gone round, and will not move aside.' }, { note: 'It wants pushing aside by something stronger than a shoulder.' }] },
     {
       on: 'veth', if: [HELD, { not: { flag: 'still.path1' } }],

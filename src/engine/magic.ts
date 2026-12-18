@@ -1,7 +1,7 @@
 // Spells (learned from tomes, cast with mana) and runewords (found in the world, spoken by
 // typing the word itself, limited by a cooldown).
 
-import { camp, douse, warm } from './cold';
+import { warm } from './cold';
 import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
@@ -100,11 +100,12 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     for (const s of sim.rs.shots) if (s.drop === undefined) s.held = hold;
     // And the weather: the falling snow stops in the air, and any fire near lies down flat, until the word lets go.
     sim.state.flags.stilled = sim.state.tick + hold;
-    // The going taken out of things has to be put somewhere: the warmth goes out of whoever said it,
-    // and a fire beside them lies down and does not get up again.
+    // The going taken out of things has to be put somewhere: the warmth goes out of whoever said it.
+    // A fire lies down flat with everything else (see `stilled`), and gets up again when the word lets go.
     warm(sim, -10);
-    const fire = camp(sim);
-    if (fire && fire.room === sim.state.room && sim.within(fire.x, fire.y, 70)) douse(sim);
+    // Said and kept: for as long as whoever said it stands where they said it, the word goes on
+    // being said, and what it holds stays held (see keepStill). Not for ever.
+    if (held.length) sim.state.flags['iska.keep'] = `${sim.state.room}|${Math.round(p.x)}|${Math.round(p.y)}|${sim.state.tick + Math.round(KEEP_MOST * long)}`;
   } else if (word.kind === 'smite') {
     // A moment of daylight: the dead are struck and staggered by it, and the dark gives way.
     // The dead on their way north turn their faces from it and go on their way, as though nobody
@@ -138,6 +139,30 @@ export function invoke(sim: Sim, word: WordDef): boolean {
 export const HOLD = 110;
 /** And the most, however far off what it holds: ten seconds. Not long enough to be clever. */
 export const HOLD_MOST = 200;
+
+/** The longest that ISKA can be kept, by standing still where it was said: thirty seconds. */
+export const KEEP_MOST = 600;
+
+/**
+ * Every tick: while whoever said ISKA stands where they said it, strikes nothing, and has not kept
+ * it past KEEP_MOST, whatever it holds stays held, and so does everything in the air, and the fires.
+ * A step, a blow, or leaving the place, and the word runs down as it would have.
+ */
+export function keepStill(sim: Sim): void {
+  const k = sim.state.flags['iska.keep'];
+  if (typeof k !== 'string') return;
+  const [room, x, y, until] = k.split('|');
+  const p = sim.p;
+  const held = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && (a.ai.frozen ?? 0) > 0);
+  if (room !== sim.state.room || Math.hypot(p.x - Number(x), p.y - Number(y)) > 4 || sim.state.tick >= Number(until) || p.act === 'swing' || p.dead || !held.length) {
+    delete sim.state.flags['iska.keep'];
+    return;
+  }
+  // Put back the tick each will lose this turn: they stand as they stood.
+  for (const a of held) a.ai.frozen! += 1;
+  for (const s of sim.rs.shots) if ((s.held ?? 0) > 0) s.held! += 1;
+  sim.state.flags.stilled = Math.max(Number(sim.state.flags.stilled ?? 0), sim.state.tick + Math.max(...held.map((a) => a.ai.frozen ?? 0)));
+}
 
 /**
  * How long ISKA holds what it holds: long enough to walk past it. However far across the picture

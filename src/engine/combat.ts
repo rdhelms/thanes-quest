@@ -2,6 +2,7 @@
 // learn-by-doing skills (and their perks) that all of it feeds.
 
 import { coldBlow, coldBreath } from './cold';
+import { keepStill } from './magic';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -842,6 +843,7 @@ export function updateCombat(sim: Sim): void {
   if (p.hurtT > 0) p.hurtT--;
   for (const key of Object.keys(p.cd)) if (p.cd[key] > 0) p.cd[key]--;
 
+  keepStill(sim);
   const fighting = rs.actors.some((a) => hostile(sim, a));
   if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim));
   mend(sim, 1, fighting);

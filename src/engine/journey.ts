@@ -5,20 +5,21 @@
 // way that has not stayed open.
 
 import { threat } from './combat';
-import { cellOf, homes, placeAt, roomOf, sights, wildId } from './frontier';
+import { cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
 import { PH } from './scene';
 import type { Sim } from './sim';
 
 /** Ticks of the clock for each screen of country between here and there: about what walking it takes. */
 export const JOURNEY_PACE = 200;
 
-/** A place with a name of its own, that a journey can be made to: made by hand, a sight, or where one of the folk lives. */
+/** A place with a name of its own, that a journey can be made to: made by hand, a sight, a way through the first wall, or where one of the folk lives. */
 export function named(sim: Sim, id: string): boolean {
   const c = sim.content;
   const f = c.frontier;
   if (!f || !roomOf(c, id) || roomOf(c, id)!.scene.kind !== 'outdoor') return false;
   if (f.grid[id]) return f.gates[id] !== '';
-  return sights(c).has(id) || Object.values(homes(c)).some((at) => wildId(at[0], at[1]) === id);
+  const at = parseWild(id);
+  return sights(c).has(id) || (!!at && !!crossingAt(c, at[0], at[1])) || Object.values(homes(c)).some((h) => wildId(h[0], h[1]) === id);
 }
 
 /** Has the player stood in this place? */

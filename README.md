@@ -107,7 +107,9 @@ block to raise Block, cast to raise Sorcery, heal yourself to raise Mending, rea
 Health, Mana or Stamina. Runewords are learned from standing stones and spoken by typing the word.
 
 Talking to someone opens a menu of things to say, buy or give; you can also type `ask <name>
-about <thing>` for subjects the menu does not list.
+about <thing>` for subjects the menu does not list. A row ending in `...` (telling Tova a name, writing in the
+register at Tally Gap) puts its start on the typing line for you to finish in your own words: `my
+name is ...`, `write ...`.
 
 On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu buttons, a command
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
@@ -129,7 +131,8 @@ white, the picture stops for a moment and shakes, harder and edged in red when y
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left, and one struck down is said to fall. ISKA holds every creature in the
 screen, whatever it was doing, even one still on its way in, and for longer the further off the
-furthest is: long enough to walk to it and past it. VETH throws whatever is near back across the
+furthest is: long enough to walk to it and past it. Standing still where you said it (no step, no
+blow) keeps it holding, up to thirty seconds. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
@@ -151,7 +154,7 @@ making a fire among trees breaks off for you) and Halla's flint, a torch or the 
 Make a fire button or `make camp` lights one beside you; beasts keep off it, Sit by the fire passes
 an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloak, a muffler, a
 pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
-it and puts out a fire, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
+it and lays a fire flat while it holds, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
 is off on gentle, in a fight it bites half as hard, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
@@ -202,7 +205,10 @@ for every coin you carry (`pay the toll`, or the button); they answer other thin
 whoever carried one of their own home is let through for nothing. Anywhere under the wall,
 LOOK says which way the nearest pass lies. Once beaten, a
 pass stays open. Said at a pass, ISKA stills whoever holds it, and while it lasts the gap can be walked
-through; they go on holding it. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
+through; they go on holding it. The first march's eight passes are each a place of their own
+(`marches.crossings` in `src/game/data/crossings.ts`), each with a way past for somebody who will
+neither fight nor pay: lighting the drovers' fires, breaking the ice off a stag, sitting up with a
+fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has
 no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
 names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
@@ -266,7 +272,7 @@ has three manual slots. You can die. It is usually funny, and always your own fa
 ### Debug commands (development server only)
 
 `/tp <room>` jumps to a room, `/give <item>` adds an item, `/teach <word:iska or spell>` teaches it, `/set <flag> [value]` sets a world flag,
-`/pos` reports where you are.
+`/pos` reports where you are, `/gold <n>` sets your silver.
 
 ## How it is built
 
@@ -304,6 +310,7 @@ src/game/            the game itself, as data
   data/vocab.ts      every word the parser knows
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
+  data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
                      (the valley's roads among it), and the hand-written sights that stand in it
   behaviours.ts      the few named behaviours data cannot express

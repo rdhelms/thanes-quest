@@ -247,6 +247,74 @@ function icebox(sc: Scene, p: P): void {
 }
 
 /**
+ * A spring frozen as it ran: a long grey tongue of ice, with a red stag in it to the shoulders,
+ * head up and antlers clear of it. `free`: the ice broken open, the stag gone, slush and shards left.
+ */
+function icestag(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const free = p.v === 'free';
+  // The ice, wider than it is high, scored with claws.
+  for (let dy = -9; dy <= 3; dy++)
+    for (let dx = -22; dx <= 22; dx++) {
+      const top = -8 * Math.sqrt(Math.max(0, 1 - (dx / 22) ** 2)) + (hash2(x + dx, 7, 41) - 0.5) * 1.6;
+      if (dy < (free ? Math.max(top, -2) : top)) continue;
+      const d = Math.hypot(dx / 22, dy / 4);
+      if (free && d < 0.55) sc.put(x + dx, y + dy, R.water, 0.25 + 0.2 * hash2(dx, dy, 42), y + 2);
+      else sc.put(x + dx, y + dy, R.ice, dy - top < 1.3 ? 0.95 : 0.5 + 0.25 * (dx < 0 ? 1 : 0.5) + 0.1 * hash2(x + dx, y + dy, 43), y + 2);
+    }
+  if (free) {
+    for (const [dx, dy] of [[-18, -2], [16, -1], [-9, 2], [10, -3], [4, 2]]) for (let k = 0; k < 3; k++) sc.put(x + dx + k, y + dy - (k >> 1), R.ice, 0.9, y + 3);
+    return;
+  }
+  // Claw marks across the face of it.
+  for (const cx of [-17, -14, 12, 15]) for (let k = 0; k < 4; k++) sc.put(x + cx + (k >> 1), y - 3 + k, R.ice, 0.25, y + 3);
+  // The stag: its back a dark line under the ice, and its neck and head up out of it.
+  for (let dx = -8; dx <= 6; dx++) if (hash2(x + dx, y, 44) < 0.7) sc.put(x + dx, y - 5, R.wood, 0.45, y + 3);
+  for (let k = 0; k < 9; k++) for (let w = 0; w < 3; w++) sc.put(x + 5 + (k >> 2) + w, y - 7 - k, R.wood, w === 0 ? 0.55 : 0.38, y + 3);
+  // The head, turned toward the gap, and an eye.
+  for (let dx = 0; dx < 6; dx++) for (let dy = 0; dy < 3; dy++) sc.put(x + 7 + dx, y - 17 + dy, R.wood, dy === 0 ? 0.6 : 0.42, y + 3);
+  sc.put(x + 9, y - 17, R.ink, 0, y + 4);
+  // Antlers.
+  line(sc, x + 8, y - 17, x + 4, y - 27, R.cream, 0.4, y + 3, 1);
+  line(sc, x + 6, y - 22, x + 1, y - 24, R.cream, 0.4, y + 3, 1);
+  line(sc, x + 10, y - 17, x + 13, y - 27, R.cream, 0.5, y + 3, 1);
+  line(sc, x + 12, y - 23, x + 17, y - 25, R.cream, 0.5, y + 3, 1);
+  // Frost on the shoulders.
+  sc.put(x + 5, y - 8, R.snow, 1, y + 3);
+  sc.put(x + 6, y - 9, R.snow, 1, y + 3);
+  sc.blockEllipse(x, y - 1, 20, 3.5);
+}
+
+/**
+ * A cart gone over on its side, one wheel in the air, its load spilled: stove-in barrels and
+ * silver fish frozen in heaps across the snow.
+ */
+function cart(sc: Scene, p: P): void {
+  const { x, y } = p;
+  // The fish, a long spill of silver.
+  for (let k = 0; k < 70; k++) {
+    const fx = x - 30 + Math.floor(hash2(k, 3, 51) * 46);
+    const fy = y - 1 + Math.floor(hash2(k, 4, 52) * 6);
+    sc.put(fx, fy, R.metal, 0.6 + 0.35 * hash2(k, 5, 53), fy);
+    sc.put(fx + 1, fy, R.metal, 0.45, fy);
+  }
+  // The bed of the cart, on its side: planks seen from below.
+  for (let dy = 0; dy < 16; dy++)
+    for (let dx = 0; dx < 30; dx++) sc.put(x + dx, y - 16 + dy, R.wood, (dx % 6 === 0 ? 0.18 : 0.38) + 0.06 * hash2(dx, dy, 54) + (dy === 0 ? 0.2 : 0), y);
+  for (let dx = 0; dx < 30; dx++) sc.put(x + dx, y - 17, R.snow, 0.95, y);
+  // The wheel that is up, and the axle.
+  for (let a = 0; a < 32; a++) {
+    const t = (a / 32) * Math.PI * 2;
+    sc.put(Math.round(x + 15 + Math.cos(t) * 7), Math.round(y - 23 + Math.sin(t) * 5), R.wood, 0.5, y);
+  }
+  line(sc, x + 8, y - 23, x + 22, y - 23, R.wood, 0.4, y, 1);
+  line(sc, x + 15, y - 28, x + 15, y - 18, R.wood, 0.4, y, 1);
+  // Letters along the side, once red.
+  for (let dx = 4; dx < 26; dx += 2) sc.put(x + dx, y - 8, R.red, 0.3, y);
+  sc.blockRect(x, y - 6, x + 30, y + 1);
+}
+
+/**
  * A pine with a bundle of hide hung high on one bough, on a cord, out of the reach of wolves.
  * `down`: the bundle gone and the cord hanging; `felled`: the tree cut down, and only a stump
  * left, with the trunk along the snow beside it.
@@ -1234,6 +1302,8 @@ Object.assign(PROPS, {
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),
   icebox: shaded(icebox, 6, 14, 3),
+  icestag: shaded(icestag, 6, 20, 3.5),
+  cart: shaded(cart, 14, 20, 3),
   hungpine: { draw: hungpine, shadow: (sc: Scene, p: P): void => void (p.v !== 'felled' && sc.shadowEllipse(p.x + (p.h ?? 78) * 0.2, p.y + 1, (p.h ?? 78) * 0.28, Math.max(2, (p.h ?? 78) * 0.05))) },
   sunken: draw(sunken),
   post: draw(post),

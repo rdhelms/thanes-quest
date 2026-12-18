@@ -99,7 +99,7 @@ export function validate(c: Content, only?: RoomDef): string[] {
       conds(`${w} menu`, m.if);
       // A menu row is as wide as the screen allows; anything filled in later is allowed four characters.
       if (m.label.replace(/\{[\w.]+\}/g, '0000').length > 35) errs.push(`${w} menu: "${m.label}" is too long to fit on a row`);
-      if (!parser.parse(m.say).ok) errs.push(`${w} menu: "${m.say}" is not a command the parser understands`);
+      if (!m.prefill && !parser.parse(m.say).ok) errs.push(`${w} menu: "${m.say}" is not a command the parser understands`);
     }
     for (const [k, t] of Object.entries(ch.topics ?? {})) {
       noun(`${w} topic`, k);

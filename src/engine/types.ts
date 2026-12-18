@@ -339,8 +339,11 @@ export interface CharDef {
   busy?: { if: Cond[]; say: string }[];
   /** Said when asked about anything else. */
   shrug?: Topic;
-  /** What the conversation menu offers: a label and the command it stands for. */
-  menu?: { label: string; say: string; if?: Cond[] }[];
+  /**
+   * What the conversation menu offers: a label and the command it stands for. With `prefill`, the
+   * row does not send it: it puts it on the typing line, for the player to finish in their own words.
+   */
+  menu?: { label: string; say: string; if?: Cond[]; prefill?: true }[];
   /** Said by a seller when what is being bought would not fit in the pack. %s is the thing ("the iron sword"). */
   full?: string;
 }
@@ -536,6 +539,79 @@ export interface SightDef {
   rules?: Rule[];
   /** Who is there, in place of whatever would live in such country: x and y counted from where the thing stands. */
   life?: SpawnDef[];
+}
+
+/** A line that may be told in more than one way: one is taken by place. */
+export type Told = string | string[];
+
+/**
+ * What those who hold a pass for a toll take to let anybody by. `on` is what pays it (asked once,
+ * paid the second time); `offer` the way it is offered among what can be done; `keeper` the kind
+ * of whoever asks for it. In what is said, %n is the silver the player has, %t what would be taken
+ * ("12 silver and 2 wolf pelts"), and %g what else the player carries that they do not want.
+ */
+export interface TollDef {
+  on: string[]; offer: string; keeper?: string;
+  /** The silver asked: all of it, if not given. Somebody with less has nothing to pay with. */
+  price?: number;
+  /** What else they take out of a pack, every one carried, as well as the silver: or, with `instead`, in place of it. */
+  goods?: string[];
+  instead?: true;
+  /** Said the first time, and once paid; with `goods` taken, `askGoods` and `paidGoods` instead. */
+  ask: string; paid: string; askGoods?: string; paidGoods?: string;
+  /** Said to somebody with nothing they would take: `brokeHas` where the pack has something in it (%g). */
+  broke: string; brokeHas?: string;
+  /** Done then, after it is said: whatever else they will settle for. */
+  brokeDo?: Effect[];
+  /** What they say to anything else put to them, in order, before they ask for the toll again; `free` lets the asker through for nothing. */
+  answers?: { on: string[]; if?: Cond[]; say: string; free?: true; do?: Effect[] }[];
+}
+
+/**
+ * A pass through the wall of a march, made by hand: a place of its own, whoever holds it and
+ * why, what can be seen there, and a way past that comes out of all that. Whatever it leaves out
+ * is as its hold has it. `%s` in a line is the way through (south, north...).
+ */
+export interface CrossingDef {
+  /** Its name, on the map and under the picture, in place of a made one. */
+  name: string;
+  /** Which of the holds stands in it (its id), in place of the one its position gives. */
+  hold?: string;
+  /** What stands in it, in place of the hold's band for this march; and where, if not across the gap. */
+  life?: string[];
+  at?: [number, number][];
+  /** How its description opens, in place of a pass's usual words. */
+  opening: string;
+  look?: string;
+  /** Once whoever held it is beaten. */
+  beaten?: string;
+  /** Once they have let the player by (see the `letBy` behaviour), and so are gone, or keep to one side. */
+  let?: string;
+  held?: string;
+  slip?: string;
+  open?: string;
+  far?: string;
+  mark?: 'fire' | 'bones' | 'none';
+  /** Nothing growing in it: no trees are drawn. */
+  bare?: true;
+  /**
+   * Whoever is there keeps its own ground beside the way rather than standing across it: the way
+   * is open, round them, as anywhere else in the wild. `warn` is said once, when they are come near.
+   */
+  kept?: { warn: string; keeps: [string, string]; post?: number };
+  /** For a hold that takes a toll: what is different about it here. `false`: no toll is asked. */
+  toll?: false | Partial<TollDef>;
+  /** Said under the picture when whoever holds it sees the player coming; and what LOOK says of them, one and several (`%s`). */
+  warn?: string;
+  keeps?: [string, string];
+  /** Drawn there; and drawn only while their conditions hold. */
+  props?: PropDef[];
+  when?: { if: Cond[]; props: PropDef[] }[];
+  things?: ThingDef[];
+  /** Its own rules, before any the pass would have. */
+  rules?: Rule[];
+  /** People there; most only once they have let the player by. */
+  npcs?: NpcDef[];
 }
 
 /**
@@ -827,19 +903,24 @@ export interface FrontierDef {
      * they leave in the picture: a fire they keep, or the bones of what they ate.
      */
     holds: {
-      id: string; life: string[][]; look: string; beaten: string; held: string; slip: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones';
+      /**
+       * Every line may be given as a list, one taken by each pass from its position, so that two
+       * passes held by the same kind of thing are not told in the same words.
+       */
+      id: string; life: string[][]; look: Told; beaten: Told; held: Told; slip: Told; open: Told; first: string[]; far: Told; mark: 'fire' | 'bones';
       /**
        * Those who hold a pass for a toll let anybody by who pays it: all the silver they carry.
        * `on` is what pays it (asked once, paid the second time); `offer` the way it is offered among
        * what can be done; `ask` what is said the first time, `paid` once it is paid, and `broke`
        * to somebody with nothing to pay with.
        */
-      toll?: {
-        on: string[]; offer: string; ask: string; paid: string; broke: string; keeper?: string;
-        /** What they say to anything else put to them, in order, before they ask for the toll again; `free` lets the asker through for nothing. */
-        answers?: { on: string[]; if?: Cond[]; say: string; free?: true }[];
-      };
+      toll?: TollDef;
     }[];
+    /**
+     * Passes made by hand: each its own place, with its own people, sights and reason to be held,
+     * and its own way past. Keyed by the pass's cell, "x,y".
+     */
+    crossings?: Record<string, CrossingDef>;
   };
   /**
    * The road the dead walk: on one side of home, the country between two walls (rings `from`,

@@ -2,8 +2,9 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { gainSkill, hostile, mend, threat } from '../engine/combat';
-import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
-import { DAY_LENGTH, type Behaviour } from '../engine/sim';
+import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
+import { run } from '../engine/rules';
+import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { nearestGround } from '../engine/walk';
 
@@ -18,6 +19,28 @@ const RUMOUR_KINDS = ['camp', 'shrine', 'ruin', 'steading', 'crags'];
 
 /** The country past the north gate, where nothing burns and the coal will not wake until the word ends. */
 const STILL = ['oldroad', 'windend', 'hanging', 'hollow'];
+
+/** How many of a thing are carried and could be handed over: not the one worn or held. */
+const spare = (sim: Sim, item: string): number => Math.max(0, (sim.p.inv[item] ?? 0) - (sim.onPerson(item) ? 1 : 0));
+
+const listed = (parts: string[]): string => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+
+/** What the pack holds that could be handed over, as somebody turning it out would say it: the first few, and then the rest. */
+function carried(sim: Sim): string {
+  const all = Object.keys(sim.p.inv).filter((id) => spare(sim, id) > 0 && !sim.content.items[id]?.keep).map((id) => sim.named(id, spare(sim, id)));
+  return all.length > 4 ? `${all.slice(0, 3).join(', ')}, and more besides` : listed(all);
+}
+
+/** Whoever holds a pass lets the player by: they go from it, and it is open. */
+function letBy(sim: Sim, id: string): void {
+  sim.rs.actors = sim.rs.actors.filter((a) => !a.id.startsWith(`${id}:hold`));
+  sim.state.flags[`pass.${id}`] = true;
+  sim.state.flags[`let.${id}`] = true;
+  // Whoever stays on, once they have let the player by, is to be seen at once.
+  if (sim.state.room === id) sim.muster();
+  sim.award(`pass.${id}`, 5);
+  sim.sound('quest');
+}
 
 export const behaviours: Record<string, Behaviour> = {
   /**
@@ -35,28 +58,76 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /**
-   * The toll at a pass held by reavers: all the silver a traveller carries. Asked for the first
-   * time, it is named; the second time, it is paid, and they let the traveller by and go off along
-   * the wall to wait for somebody else. With nothing to pay, there is nothing to be done but fight.
+   * The toll at a pass held for one: what they take is named the first time it is asked about, and
+   * taken the second time, and they let the traveller by. What is said of what the traveller has is
+   * what the traveller has. Somebody with nothing they would take is told so, and whatever else they
+   * will settle for is done.
    */
   payToll: (sim, arg) => {
     const [id, only] = String(arg ?? '').split(':');
     const at = parseWild(id);
-    const hold = sim.content.frontier?.marches?.holds.find((h) => h.toll && sim.rs.actors.some((a) => a.id.startsWith(`${id}:hold`) && hostile(sim, a)));
-    if (!at || !hold?.toll) return;
+    const toll = at ? holdAt(sim.content, at[0], at[1])?.toll : undefined;
+    if (!toll || !sim.rs.actors.some((a) => a.id.startsWith(`${id}:hold`) && hostile(sim, a))) return;
     const f = sim.state.flags;
-    const free = only === 'free';
-    if (sim.p.gold <= 0 && !free) return void sim.say(hold.toll.broke);
-    if (!free && (!f[`toll.${id}`] || only === 'ask')) {
-      f[`toll.${id}`] = true;
-      return void sim.say(hold.toll.ask.replace('%n', String(sim.p.gold)));
+    const p = sim.p;
+    if (only === 'free') return void letBy(sim, id);
+    // What they would take: the goods they deal in, every one carried, and the silver, unless the goods are taken instead of it.
+    const goods = (toll.goods ?? []).map((g) => [g, spare(sim, g)] as const).filter(([, n]) => n > 0);
+    const coin = toll.instead && goods.length ? 0 : toll.price ? (p.gold >= toll.price ? toll.price : 0) : p.gold;
+    const fill = (text: string): string =>
+      text.replace('%n', String(p.gold)).replace('%t', listed([...(coin ? [`${coin} silver`] : []), ...goods.map(([g, n]) => sim.named(g, n))])).replace('%g', carried(sim));
+    if (!coin && !goods.length) {
+      sim.say(fill(toll.brokeHas && carried(sim) ? toll.brokeHas : toll.broke));
+      if (toll.brokeDo) run(sim, toll.brokeDo);
+      return;
     }
-    if (!free) sim.p.gold = 0;
-    sim.rs.actors = sim.rs.actors.filter((a) => !a.id.startsWith(`${id}:hold`));
-    f[`pass.${id}`] = true;
-    sim.award(`pass.${id}`, 5);
-    sim.sound('quest');
-    if (!free) sim.say(hold.toll.paid);
+    if (!f[`toll.${id}`] || only === 'ask') {
+      f[`toll.${id}`] = true;
+      return void sim.say(fill(goods.length && toll.askGoods ? toll.askGoods : toll.ask));
+    }
+    const said = fill(goods.length && toll.paidGoods ? toll.paidGoods : toll.paid);
+    p.gold -= coin;
+    for (const [g, n] of goods) sim.lose(g, n);
+    letBy(sim, id);
+    sim.say(said);
+  },
+
+  /** Those holding a pass let the traveller by: they are gone from it, or stand aside, and it is open. */
+  letBy: (sim, arg) => letBy(sim, String(arg ?? sim.state.room)),
+
+  /**
+   * Eldmark's register, at Tally Gap: read, or a name written in it. A name typed now is written as
+   * typed; tapped, the book gets the name told to Tova, or the one she gave, or a mark.
+   */
+  register: (sim, arg) => {
+    const f = sim.state.flags;
+    if (arg === 'read') return void sim.say(`The register of Eldmark: births, marriages and deaths, in a hand that gets older down the pages, and then everybody who has come through this gap, where from, and what they paid. Near the bottom of the last page you find yourself, in your own hand: ${f['register.name']}.`);
+    if (f['register.name']) return void sim.say('"You\'re in," says the old man, without looking up. "Once is enough. It\'s a register, not a copybook."');
+    const typed = arg === 'named' ? String(f['said.name'] ?? '') : '';
+    const told = String(f['tova.told'] ?? '');
+    const given = ['', 'Biscuit', 'Door', 'Big Wolf', 'Even'][Number(f['tova.n'] ?? 0)] ?? '';
+    const name = typed || told || given;
+    const from = ' He reads it upside down. "From?" You find you do not know. He writes beside it, in his own hand: FROM THE VALLEY. "That will do," he says. "Most of them are from somewhere they\'ve left."';
+    f['register.name'] = name || 'a stroke and a cross';
+    sim.award('register.name', 2);
+    sim.sound('take');
+    if (typed) return void sim.say(`The old man turns the book round and holds out the pen. You write ${name}, as well as cold fingers let you.${from}`);
+    if (told) return void sim.say(`The old man turns the book round and holds out the pen. You write ${name}, the name you told Tova, as well as cold fingers let you.${from}`);
+    if (given) return void sim.say(`The old man turns the book round and holds out the pen. You have no name of your own to write, so you write the one Tova gave you: ${name}. The old man reads it upside down, and looks at you over the top of the book. "A child named you," he says. "Those are the ones that stick."`);
+    sim.say('The old man turns the book round and holds out the pen. You have no name to write. You make a mark instead, a stroke and a cross. He looks at it a while. "That will do," he says. "Half the book is marks."');
+  },
+
+  /** A name told to Tova, in the player's own words. She keeps it; she does not use it. */
+  nameTova: (sim) => {
+    const f = sim.state.flags;
+    const name = String(f['said.name'] ?? '');
+    if (f['tova.told']) return void sim.say(`"I know," says Tova. "${f['tova.told']}. I'm keeping it for you."`);
+    f['tova.told'] = name;
+    const n = Math.max(1, Number(f['tova.n'] ?? 0));
+    f['tova.n'] = n;
+    const now = ['', 'Biscuit', 'Door', 'Big Wolf', 'Even'][n];
+    sim.award('tova.told', 2);
+    sim.say(`"${name}." Tova says it twice, to see how it goes. "That's your old one," she says. "From before you came in by the door. I'll keep it for you, in case you want it back." She looks at you hard. "But here you're ${now}."`);
   },
 
   /** A guard of the north gate, knocked down, gets up again; and is the harder for it. */

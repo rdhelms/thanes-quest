@@ -422,6 +422,7 @@ export const inn: RoomDef = {
       look: "A plank chest at the foot of the bed, with a hasp and no lock, for lodgers' things.",
     },
     { id: 'table', nouns: ['table'], x: 74, y: 148, reach: 44, look: 'One table. The regulars carved their names in it. Several of the names have been crossed out.' },
+    { id: 'bench', nouns: ['bench'], x: 130, y: 140, reach: 400, look: 'A long bench along the fire, worn pale where people sit. One of its four legs is newer than the other three, and a different wood.' },
     { id: 'shelf', nouns: ['shelf'], x: 252, y: 106, reach: 400, look: 'Bottles, crocks, and a row of red draughts with wax stoppers.' },
     { id: 'door', nouns: ['door'], x: 160, y: 106, reach: 400, look: 'The way out, back to the square.' },
   ],

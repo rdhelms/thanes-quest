@@ -53,11 +53,14 @@ through the wall has to go by them. Reavers let anybody through who pays their t
 coin a traveller has, and then go off along the wall to wait somewhere else. They will not haggle,
 and brass is no good to them; the keys at their necks are to doors in Eldmark. Only one thing gets
 anybody through for nothing: word goes along the wall, and a Thane who walked Ragna home to
-Hollowmere is let by, and told to say they paid. Whoever stills the
+Hollowmere is let by, and told to say they paid. Reavers who turn out a traveller's pack and find
+nothing they can sell send the traveller off to find another way. Whoever stills the
 holders of a gap with ISKA can walk through between them while the word lasts, which is long enough
 to walk past them; they go on holding it. All along the wall the way to the nearest pass can be told by its keepers'
 fire or their howling, and folk who tell of a place beyond the wall tell the way through it. Once
-beaten, a pass stays open. On its north side the second wall is the
+beaten, a pass stays open. The first wall's eight ways through are each their own place, with their
+own keepers and their own way past them for somebody who will not fight (see **The ways through the
+first wall**). On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
 
 Out past the valley the cold gets into a traveller. It comes on faster in the open, in the wind,
@@ -68,8 +71,8 @@ the breath out of a fight, and leaves the rest to whatever is out there. Out pas
 still takes: dead wood lies under any trees, and Halla's flint, a torch or the Flame spell will
 light it. Nothing hunting comes at a traveller out of a fire, and a night can be slept out beside
 one. What is worn keeps the cold off: a bearskin cloak best, a muffler, a pelt, a bearskin. Wading
-water soaks a traveller through. ISKA takes the warmth out of whoever says it first, and puts out
-a fire near them; SOL warms whoever says it, for a moment; mending warms too, a little, and
+water soaks a traveller through. ISKA takes the warmth out of whoever says it first, and lays
+every fire flat while it holds; SOL warms whoever says it, for a moment; mending warms too, a little, and
 Runa's black stuff warms a traveller all through and keeps the cold out for half a day.
 Everybody who lives out in it has their own way of keeping warm, and says so when asked: Brekka
 says do not sweat and make the fire before you need it, Ivar paid two toes for walking through a
@@ -83,10 +86,15 @@ reading the rune on the stone that holds it, and after speaking it must wait bef
 again. There are four:
 
 - **ISKA** stills. A thing it holds stops where it is, as fixed as a nail, and the going that is
-  taken out of it has to be put somewhere: the warmth goes out of whatever is near, and a fire lies
-  down flat and goes out. Its stone stands by the old watchtower, a morning beyond the valley's
+  taken out of it has to be put somewhere: the warmth goes out of whoever says it, and a fire lies
+  down flat until the word lets go. Said once, it holds a few breaths, long enough to walk past what
+  it holds; it goes on holding for as long as whoever said it stands where they said it and keeps
+  the word, up to half a minute, and a step or a blow lets it go. Its stone stands by the old watchtower, a morning beyond the valley's
   mouth.
-- **VETH** opens and pushes. Its stone stands on the west ridge.
+- **VETH** opens and pushes. Its stone stands on the west ridge, which is the bare ridge that can be
+  seen climbing to the west of the barrow, with the stone on the top of it. Whoever comes up against the
+  stopped snow at the wind's end without the word is told where its stone is, and it is marked on
+  their map.
 - **SOL** is the sun's own name, which the dead cannot stand. Its rune is under the Giant's Table,
   far to the south beyond the first wall, and shows only at night. It is the only warm stone in the
   country.
@@ -107,7 +115,10 @@ past. Asked who would miss them, the hero has no answer.
   has been called Coldhand ever since, and nobody but her remembers why.
 - **Sigga**, the baker. While the fires are out she shapes eleven loaves' worth of dough every
   morning, in case, and it freezes on the board.
-- **Odd**, the smith, who talks about iron and nothing else. **Tova**, his daughter, is seven.
+- **Odd**, the smith, who talks about iron and nothing else. **Tova**, his daughter, is seven. The hero has no name, and
+  she keeps giving them one: Biscuit, then Door, then Big Wolf, then Even, because her da is Odd.
+  Told one in the hero's own words, she keeps it for them in case they want it back; but here they
+  are what she called them.
 - **Halla**, who keeps the inn, the Kettle and Helm.
 - **Fenn**, the hermit by the tarn: very old, rude, and learned. He has looked sixty years for the
   stone that holds ORUN. His wife Asa fell through the tarn's ice forty years ago, the spring he was
@@ -297,10 +308,13 @@ Then Marta tells it. The woman came by the coal onto the Elder's hearthstone in 
 with the boy in her arms, and Tova saw the ring before anybody. The whole village took them up to
 the barrow the next morning. The place was swept.
 
-Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. From the
-lines of old snow over the footprints he reckons it at three hundred winters, give or take. Of the
-woman he says only that Marta managed nine days of it, and that he knows a little about not being
-able to leave a thing where it lies.
+Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
+before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up
+the road under lines of old snow, one line a winter, the way the ice in his tarn keeps its years;
+and he sends the Thane to see where they stop, and come back and tell him, because he wants to know
+and is too old to go. Told the end of it (or all of it at once, after), he reckons it at three
+hundred winters, give or take. Of the woman he says only that Marta managed nine days of it, and
+that he knows a little about not being able to leave a thing where it lies.
 
 ## Side stories
 
@@ -427,6 +441,62 @@ traces cut. Under the quilt is a horse carved from pine, with one ear chewed. OR
 family who left it came out of the east, from somewhere that is no longer there, and walked on
 toward the valley: two large pairs of feet, and one small pair between them. After the thaw, the
 horse can be given to the boy in the square, who names it Ear.
+
+## The ways through the first wall
+
+Each of the eight ways through the first wall is held, and each is somewhere. Anybody can fight
+through, or still the holders with ISKA and walk by them; and each has a way past for somebody who
+will do neither, out of what the place is.
+
+**Drovers' Notch**, south. An old drove road goes into a notch between two rings of fire-stones,
+where the drovers kept a fire on each side and brought the beasts through between them. A tally stone
+by the road has a row of strokes for every drove, each row shorter than the one above, the last nine.
+There has been no drove in fifty years, and wolves lie across the notch the way dogs wait at a gate.
+The wood split for the fires is still under its stone, dry; lit, the wolves get up and go off up a
+cleft, the way they were taught when there were droves to wait for. Fenn knows of it, and of the
+toll-house.
+
+**The Toll-House**, south. A roofless toll-house with a chain across the road and a board: A CART,
+TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING, and chalked over it, ALL OF IT. The man on the
+chain is the grandson of the keeper, who used to let people off; he doesn't. He takes all the
+silver, and every skin, draught and trinket worth selling at the Ferry. Somebody with nothing he can
+sell he looks at for a long time, then wipes off the chalk and reads the paint out like a law: a
+soul on foot, nothing.
+
+**Eldmark Nick**, north, on the way to the gate. Asgerd and the last of Eldmark sit round a fire of
+their own houses, burned a beam at a time, and on a sledge beside it is the moot-hall door, cut all
+over with every name in the town; when the beams are gone they will burn it. Her mother went up
+the nick after the dead the first winter, while they slept, so somebody sits up now. She would
+rather have wood than silver. Somebody with neither is asked to sit up with the fire so the others
+can lie down, and the dead come up the nick twice in the night and go north past it, and at first
+light the way is open, and Asgerd says nobody has done that for them since they left.
+
+**Stag Spring**, north. A spring froze as it ran, with a red stag in it to the shoulders, and the
+ice round it is clawed all over. Wolves, all bones, lie up in the gap above it waiting for a thaw.
+Somebody who spends an hour breaking the ice has the gap to themselves: the wolves drag the stag off
+into the rocks and do not look at them at all.
+
+**Carter's Hause**, east. A fish-cart from the Ferry went over on the ice, and its driver, Arne,
+cut the pony free and went home. The wolves among the herring are fat, and let anybody by who goes
+past them and not at them.
+
+**Ferrymen's Gap**, east. The ferry froze at its post on the mere, so the ferry folk have pitched
+the ferry's awning in the gap and dug a landing in the snow with steps down to it, and charge the
+old fare: a penny. Nobody crosses free; somebody without a penny works their passage, banking snow
+round the tent. Bram the ferryman is on his landing after that, waiting for the next passenger.
+
+**Tally Gap**, west. An old man who kept Eldmark's register for forty years sits in a tent with it,
+and has written down where all hundred and six of them went, nearly, and now writes down everybody
+who comes through. He writes STRANGER. WEST. and what they paid, or OWES: Eldmark always gave credit.
+Somebody who writes their own name in the book finds it there afterwards; somebody with none writes
+the one they told Tova, or the one she gave them, or a mark, and the old man says a name a child
+gives is the kind that sticks.
+
+**Robbers' Gap**, west. Ulf and two more have rolled a cask of the Kettle and Helm's second brewing
+up from the valley to sit round. Halla put him out for breaking her father's bench, and he has been
+sorry ever since. He lets anybody from Hollowmere by who will carry that back to her (**Halla's
+Bench**: Halla says he can come and say it himself, with the price of a leg in his hand, and hopes
+he drinks all of it).
 
 ## Found in the wild
 

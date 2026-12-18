@@ -84,6 +84,12 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
     document.documentElement.classList.remove('typing');
     refit();
   });
+  // Words put on the line for the player to finish: in the field, with the keyboard up for them.
+  shell.prefill = (text) => {
+    field.value = shell.input = text;
+    field.focus();
+    field.setSelectionRange(text.length, text.length);
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const line = field.value;

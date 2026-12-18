@@ -761,6 +761,10 @@ function devCommand(sim: Sim, line: string): boolean {
     sim.say(`[dev] ${a}`);
     return true;
   }
+  if (cmd === '/gold') {
+    sim.p.gold = Number(a) || 0;
+    return true;
+  }
   if (cmd === '/set' && a) {
     sim.state.flags[a] = b === undefined ? true : isNaN(Number(b)) ? b : Number(b);
     sim.say(`[dev] ${a} = ${sim.state.flags[a]}`);
@@ -881,6 +885,31 @@ const plain = (s: string): string =>
  * than where they stand, is answered with the way to it, and the way through any wall between.
  * Anything named here (a door, a thing, a person) is left to the rest of the game.
  */
+/**
+ * A name given in the player's own words: "my name is Ada", "call me Ada", "write Ada in the book".
+ * It is kept (flag `said.name`) and told to whatever here answers to "named"; if nothing does, the
+ * line goes on to be read as any other.
+ */
+function nameGiven(sim: Sim, line: string): boolean {
+  const l = line.trim();
+  const m =
+    l.match(/^(?:my name(?:'s|\s+is)|call me|i am called|i'm called|they call me|you can call me)\s+(.+)$/i) ??
+    l.match(/^(?:write|scrawl|sign)\s+(?:down\s+)?(?:my name\s+(?:as\s+|is\s+)?|the name\s+)?(.+?)(?:\s+(?:in|into|on)\s+(?:the\s+)?(?:book|register|ledger|page))?$/i);
+  if (!m) return false;
+  const words = m[1].replace(/[^A-Za-z' -]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  // "write in the book", "write my name", "sign here": not a name.
+  if (!words.length || words.length > 3 || /^(?:in|on|into|the|a|an|my|it|here|there|name|down|book|register|me|nothing)$/i.test(words[0])) return false;
+  const name = words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  if (name.length > 24) return false;
+  sim.state.flags['said.name'] = name;
+  sim.state.flags['said.how'] = /^(?:write|scrawl|sign)\b/i.test(l) ? 'written' : 'said';
+  if (fire(sim, sim.room.rules, 'named', []) || fire(sim, sim.content.rules, 'named', [])) return true;
+  // Said where nobody is asking for it: it is still said.
+  if (sim.state.flags['said.how'] !== 'said') return false;
+  sim.say(`"${name}." You say it aloud, to see how it sounds. Nobody here asked.`);
+  return true;
+}
+
 function placeAsked(sim: Sim, line: string): boolean {
   const m = /^\s*(?:where(?:'s|s| is| are| does| lies| lie)?|which way(?: is| to)?|what way(?: is| to)?|the way to|way to|go to|walk to|head to|head for|travel to|find|how do i get to|how to get to|take me to|lead me to|show me)\s+(.+?)\s*[?.!]*\s*$/i.exec(line);
   const f = sim.content.frontier;
@@ -1129,6 +1158,13 @@ export function command(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
   // "tell the guards they are relieved", "tell them to stand down": standing somebody down.
   line = line.replace(/^\s*(?:tell|order|command|say to|shout to|call to)\s+(.+?)\s+(?:(?:that\s+)?(?:they|you|he|she)\s*(?:are|is|'re)\s+|to\s+)(?:relieved|dismissed|free to go|stood down|stand down|go home|rest|be at ease|at ease)\b.*$/i, (_, who: string) => (/^(?:them|him|her|it|everyone|everybody|all of them)$/i.test(who) ? 'relieve' : `relieve ${who}`));
+  if (nameGiven(sim, line)) return;
+  // "I'm from Hollowmere", "tell him we come from the valley": where the traveller is from is said
+  // as it would be asked about, to whoever was named or whoever is about.
+  line = line.replace(/^\s*(?:(?:tell|say to|answer)\s+(.+?)\s+)?(?:that\s+)?(?:i'm|im|i am|i come|i came|i've come|we're|we are|we come|we came)\s+(?:here\s+)?(?:from|out of)\s+(.+?)[.!]*\s*$/i, (_, who: string | undefined, said: string) => {
+    const place = /^(?:the\s+)?valley$/i.test(said) ? 'hollowmere' : said;
+    return who && !/^(?:them|him|her|it|everyone|everybody|all of them|you)$/i.test(who) ? `ask ${who} about ${place}` : `ask about ${place}`;
+  });
   if (placeAsked(sim, line)) return;
   if (menuAsked(sim, line, afoot)) return;
   if (questionAsked(sim, line, afoot)) return;

@@ -67,7 +67,8 @@ interface SaveFile {
 
 const SLOTS = ['Slot 1', 'Slot 2', 'Slot 3'];
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
-const MAX_INPUT = 37;
+/** The longest line that can be typed: a whole sentence. The typing line shows the end of it. */
+const MAX_INPUT = 96;
 /** Lines of text a box can hold before it must continue on another. */
 const BOX_LINES = 13;
 
@@ -188,6 +189,8 @@ export class Shell {
   private talkLast: string | null = null;
   /** Shown once as play begins. The browser layer swaps in wording for touch screens. */
   startHint = 'Arrows walk. Click, press 1-9, or type.';
+  /** Put words on the typing line for the player to finish; a touch screen puts them in its own field. */
+  prefill: (text: string) => void = (text) => void (this.input = text);
   /** Space list rows further apart, for fingers. */
   roomy = false;
   /** The text the help page is read from. The browser layer swaps in one written for touch screens. */
@@ -1270,7 +1273,10 @@ export class Shell {
         else {
           // Standing near enough to talk is not always near enough to trade: the row walks the last step itself.
           this.tries = 0;
-          this.queue.push({ t: 'say', line: options[i].say, afoot: true });
+          if (options[i].prefill) {
+            leave();
+            this.prefill(options[i].say);
+          } else this.queue.push({ t: 'say', line: options[i].say, afoot: true });
         }
       },
     });

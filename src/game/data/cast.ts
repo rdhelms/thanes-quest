@@ -314,7 +314,13 @@ export const chars: Record<string, CharDef> = {
       dog: [{ if: [ASH], say: `"Toke's dog is called Grey Biscuit," says Tova. "Toke says she's called Ash. Toke's wrong."` }],
     },
     shrug: `"I don't know," says Tova. "I've been asleep."`,
-    menu: [ask('tova', 'The long breath', 'elder'), ask('tova', 'Her knitting', 'muffler', [{ knows: 'word:sol' }]), ask('tova', 'What she was going to say', 'weather')],
+    menu: [
+      ask('tova', 'The long breath', 'elder'),
+      ask('tova', 'Her knitting', 'muffler', [{ knows: 'word:sol' }]),
+      ask('tova', 'What she was going to say', 'weather'),
+      // The one thing here that can only be said in the player's own words.
+      { label: 'Tell her a name...', say: 'my name is ', prefill: true, if: [{ flag: 'tova.n' }, { not: { flag: 'tova.told' } }] },
+    ],
   },
 
   marta: {
@@ -857,6 +863,16 @@ export const chars: Record<string, CharDef> = {
         { say: `"In the corner with his head in his hands. Robbed of his seed grain, and laughed at while it was done, and that's the part he minds." She puts a stick on.` },
       ],
       grain: [{ say: '', do: [{ cmd: 'ask halla about gorm' }] }],
+      ulf: [
+        {
+          if: [{ quest: 'bench', is: 1 }],
+          say: `You tell Halla that Ulf is sorry about the bench.\n\nShe stops wiping the cup in her hand. "Sorry," she says. "Is he." She looks at the long bench by the fire, which has one leg paler than the other three. "That was my father's bench. He can come and say it himself, with the price of a leg in his hand." She goes back to the cup. Then, without turning round: "Has he still got the cask?"\n\nYou say that he has.\n\n"Good," says Halla. "I hope he drinks all of it."`,
+          do: [{ quest: 'bench', stage: 2 }, { score: 3, id: 'bench.done' }],
+        },
+        { if: [{ quest: 'bench', is: 2 }], say: `"Don't," says Halla. "I'm still deciding whether to forgive him, and you'll only make me decide."` },
+        { say: `"Ulf." Halla puts a stick on, harder than it needs. "I don't serve him. Ask me why, and I'll show you a bench."` },
+      ],
+      bench: [{ if: [{ quest: 'bench', min: 1 }], say: '', do: [{ cmd: 'ask halla about ulf' }] }],
       ragna: [
         { if: RAGNA_HOME, say: `"I sent a jug down to the ford, for after. They drank it standing, the three of them, and gave me the jug back washed." Halla shakes her head. "Reavers! I've had regulars thirty years who never washed a jug."` },
         { if: [RAGNA_KNOWN], say: `"Ragna Toft. My mother remembered the fire in the square: everything the girl owned, on a heap, and her father with the torch, and nobody said a word." Halla wipes the counter. "Nobody's said a word for fifty years, by the sound of it."` },
@@ -929,6 +945,7 @@ export const chars: Record<string, CharDef> = {
       ask('halla', "Odd's girl", 'tova', [COLD]),
       ask('halla', 'Toke', 'toke', [{ quest: 'wolves', max: 1 }, { not: { has: 'dog' } }]),
       ask('halla', 'What people are saying', 'work'),
+      ask('halla', 'Ulf is sorry about the bench', 'ulf', [{ quest: 'bench', is: 1 }]),
     ],
   },
 
@@ -959,6 +976,17 @@ export const chars: Record<string, CharDef> = {
         if: [{ quest: 'north', is: 1 }],
         say: `"So you're the Thane," he says, not getting up. "Hollowmere goes without one longer than anybody can remember, and when it gets one at last, it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums."\n\nHe jabs a finger at you. "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. Do the sum."\n\nYou do it. He watches you do it.\n\n"Something bigger than a child," says Fenn. "Further off than a room. Held longer than anybody could who has to stop for breath. North, there's a gate across the old road. I've looked sixty years for one stone, everywhere but up that road, because the men on the gate have been dead longer than anybody remembers, and nobody has told them. Past it, the wind stops. When I was a boy it stopped a week past the gate. Now you can stand on the gate and see where." He lets that sit. "The last Thane went up that road, the songs say. None of the songs has the Thane come home."\n\nHe looks at the amulet on its nail by the window. "There's a word the dead can't stand. It's under the Giant's Table, it only shows itself at night, and it's in the south, which is the wrong way entirely. These things are always arranged like that. I was going to go for it. That was the spring I was going to go." He picks up his book. "Go on, then. You're in my light."`,
         do: [{ quest: 'north', stage: 2 }, { set: 'fenn.met' }, { set: 'goal.fenn', to: false }, { set: 'goal.dolmen', to: 'dolmen' }, { score: 3, id: 'north.fenn' }, { run: 'study', arg: 20 }, { note: "The Giant's Table is marked on your map." }],
+      },
+      {
+        // Told where ORUN's stone is before the word has been ended: what the stone showed, and what he makes of it.
+        if: [{ knows: 'word:orun' }, { not: { flag: 'winter.broken' } }, { not: { flag: 'fenn.stone' } }, { not: { flag: 'fenn.told' } }],
+        say: `You tell him where the stone was.\n\n"On the far side of the gate." Fenn sits down. You have not seen him do that before. "Of course it was. Sixty years, and everywhere a man can walk, and the one road I never went up, for the sake of a row of dead men with spears." He is silent for some time. "I said I should be annoyed. I find I am mostly old."\n\nThen he has the rest out of you: what the word showed you there, the footprints going on up the road under the snow, and the fine grey lines of old snow laid over them, more than you could count. He does not write any of it down.\n\n"A line of snow a winter," he says at last. "That is how the ice in my tarn keeps its years. Somebody walked up that road a very long time ago, and did not walk back." He looks at the window, north. "Go and see where they stop. Then come and tell me that too. I find I want to know, and I find I'm too old to go."`,
+        do: [{ set: 'fenn.stone' }, { run: 'study', arg: 30 }],
+      },
+      {
+        if: [{ flag: 'winter.broken' }, { flag: 'fenn.stone' }, { not: { flag: 'fenn.told' } }],
+        say: `You tell him where the footprints stopped: the hollow at the end of the road, and the hands flat on the snow.\n\nHe does not write any of it down.\n\n"Three hundred winters, by that snow," he says at last. "Give or take. Without a breath between. Marta managed nine days of it, and it very nearly killed her." He looks at the window. "I know a little about not being able to leave a thing where it lies. I should not care to do it for three hundred."`,
+        do: [{ set: 'fenn.told' }, { score: 5, id: 'north.told' }, { run: 'study', arg: 60 }],
       },
       {
         if: [{ flag: 'winter.broken' }, { knows: 'word:orun' }, { not: { flag: 'fenn.told' } }],
@@ -1023,24 +1051,26 @@ export const chars: Record<string, CharDef> = {
         { say: `"It's two towers and a row of dead men. I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home."` },
       ],
       north: `"A road, a gate, and past it a place where the wind stops. I have that from six books and one liar, and they agree, which the books never do."`,
-      veth: `"Open. Away. Make room. It's cut into the stone on the west ridge, above the pinewood. It will knock a wolf off its feet, and open what is frozen shut, and make a way through what will not move aside."`,
+      veth: `"Open. Away. Make room. It's cut into the stone on the west ridge, west of the barrow, above the pinewood. It will knock a wolf off its feet, and open what is frozen shut, and make a way through what will not move aside."`,
       iska: [
         { if: [LIT], say: `"You've seen what it does, when somebody won't stop saying it." He turns a page. "Said once, it stops a thing where it stands: a wolf, a man, a river for a breath or two. Long enough to walk past. Not long enough to be clever."` },
         { say: `"Stillness. It stops a thing where it is: a wolf, a river for a breath or two, snow in the air. And the going has to be taken out of the thing and put somewhere." He looks at Halla's flat little fire. "Hold a hand out the next time you hear it said, and feel which way the warmth goes."` },
       ],
       sol: [
         { if: [{ knows: 'word:sol' }], say: `"SOL." Fenn says it under his breath, and the fire stands up straight for a moment. "Day. I had it from a book, as a rumour of a rumour, and you've had it from the stone. I shan't ask you to say it in here."` },
-        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. Reavers keep one, and will have everything you carry. Wolves keep the other, and will have the rest."` },
+        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. One has an old toll-house in it, and reavers in the toll-house now. The other is the drovers' notch, where they used to bring the beasts through between two fires. There's been no drove in fifty years, and I hear the wolves have the notch."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
       // The Giant's Table is where SOL is; asked about, he says where, as he would of the word.
       dolmen: [
         { if: [{ knows: 'word:sol' }], say: `"SOL." Fenn says it under his breath, and the fire stands up straight for a moment. "Day. I had it from a book, as a rumour of a rumour, and you've had it from the stone. I shan't ask you to say it in here."` },
-        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. Reavers keep one, and will have everything you carry. Wolves keep the other, and will have the rest."` },
+        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. One has an old toll-house in it, and reavers in the toll-house now. The other is the drovers' notch, where they used to bring the beasts through between two fires. There's been no drove in fifty years, and I hear the wolves have the notch."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
       orun: [
         { if: [{ flag: 'fenn.told' }], say: `"Past the gate. Sixty years." He shakes his head, and goes back to his book, and does not turn the page.` },
+        { if: [{ flag: 'fenn.stone' }, { not: { flag: 'winter.broken' } }], say: `"Go and see where they stop," says Fenn, without looking up. "Then come back and tell me. I shall still be here. I am always still here."` },
+        { if: [{ flag: 'fenn.stone' }], say: `"You've been to the end of it." He puts the book down. "Sit. Tell me."`, do: [{ cmd: 'talk fenn' }] },
         { if: [{ knows: 'word:orun' }], say: `"You have it." He puts the book down. "Where? No. Sit. Tell me where."`, do: [{ cmd: 'talk fenn' }] },
         { say: `"See. Uncover. I have never found its stone, and I've looked for sixty years. If you find it, come and tell me where. I shall be very annoyed."` },
       ],
@@ -1098,7 +1128,8 @@ export const chars: Record<string, CharDef> = {
       ask('fenn', 'ISKA', 'iska', [{ any: [{ knows: 'word:iska' }, LIT] }]),
       ask('fenn', "The sun's name", 'sol', [{ quest: 'north', min: 2 }]),
       ask('fenn', 'The gate in the north', 'gap', [{ quest: 'north', min: 2 }]),
-      { label: 'Where the stone was', say: 'ask fenn about orun', if: [{ knows: 'word:orun' }, { not: { flag: 'fenn.told' } }] },
+      { label: 'Where the stone was', say: 'ask fenn about orun', if: [{ knows: 'word:orun' }, { not: { flag: 'fenn.stone' } }, { not: { flag: 'fenn.told' } }] },
+      { label: 'Where the footprints stopped', say: 'ask fenn about orun', if: [{ flag: 'fenn.stone' }, { flag: 'winter.broken' }, { not: { flag: 'fenn.told' } }] },
       ask('fenn', 'The tarn', 'tarn'),
       { label: 'Buy the book of Mend (15 silver)', say: 'buy mend', if: [{ not: { has: 'tomeMend' } }] },
       { label: 'Buy the book of Frost (20 silver)', say: 'buy frost', if: [{ not: { has: 'tomeFrost' } }] },

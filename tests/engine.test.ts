@@ -4467,9 +4467,11 @@ describe('the road north, between the Table and the Gate', () => {
 
   it('lets a pass held by reavers be paid through, with everything the player carries', () => {
     let cell = '';
-    for (let y = -10; y <= 10 && !cell; y++)
-      for (let x = -10; x <= 10 && !cell; x++)
-        if (roomOf(content, wildId(x, y))?.rules?.some((r) => r.do.some((e) => 'run' in e && e.run === 'payToll'))) cell = wildId(x, y);
+    // One of the passes further out, held as the marches have it: the first wall's are each their own.
+    const own = content.frontier!.marches!.crossings ?? {};
+    for (let y = -12; y <= 12 && !cell; y++)
+      for (let x = -12; x <= 12 && !cell; x++)
+        if (!own[`${x},${y}`] && roomOf(content, wildId(x, y))?.rules?.some((r) => r.do.some((e) => 'run' in e && e.run === 'payToll'))) cell = wildId(x, y);
     expect(cell).not.toBe('');
     const sim = thane(cell, 160, 190);
     sim.p.gold = 40;

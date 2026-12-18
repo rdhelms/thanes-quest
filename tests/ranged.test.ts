@@ -115,8 +115,13 @@ describe('ISKA', () => {
     for (let i = 0; i < 60; i++) sim.step();
     expect(sim.rs.shots[0]?.x).toBe(at);
     expect(sim.p.hp).toBe(hp0);
+    // It stays held for as long as whoever said the word stands still; a step, and the word runs down.
+    for (let i = 0; i < 200; i++) sim.step();
+    expect(sim.rs.shots[0]?.x).toBe(at);
+    for (let i = 0; i < 10; i++) sim.step([{ t: 'move', dx: 0, dy: -1 }]);
+    sim.step([{ t: 'move', dx: 0, dy: 0 }]);
     // When the word ends it falls where it hung, and hurts nobody.
-    for (let i = 0; i < 200 && sim.rs.shots.includes(shot); i++) sim.step();
+    for (let i = 0; i < 400 && sim.rs.shots.includes(shot); i++) sim.step();
     expect(sim.rs.shots.filter((s) => s === shot)).toHaveLength(0);
     expect(sim.p.hp).toBe(hp0);
   });

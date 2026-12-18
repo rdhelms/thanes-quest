@@ -9,6 +9,7 @@ import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
 import { frontier } from './data/frontier';
+import { crossingFoes, crossingFolk } from './data/crossings';
 import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
@@ -450,6 +451,9 @@ enemies.tollman = {
   kills: 'The big reaver takes the toll after all: all of it, off you, where you lie.',
 };
 
+// Whoever speaks for those holding each way through the first wall: a reaver like the others, in their own words.
+for (const [id, { from, ...own }] of Object.entries(crossingFoes)) enemies[id] = { ...enemies[from], ...own, id, spec: own.spec ?? enemies[from].spec };
+
 // The reavers under the Hanging Tree keep to it. Whoever goes round is let go round; whoever comes
 // up to the tree has to get past them.
 enemies.treechief = {
@@ -472,9 +476,9 @@ const spells: Record<string, SpellDef> = {
 
 const words: Record<string, WordDef> = {
   veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.', struck: 'VETH! What is near you is thrown back.' },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and keep the word.' },
   orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
-  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow, and turn their faces away, and go on their way as if you were not there.' },
+  sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow, and turn their faces away.' },
 };
 
 // Perks: what practice earns. Each is named here; what it does is written where it applies in
@@ -514,6 +518,13 @@ const quests: Record<string, QuestDef> = {
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
     stages: { 1: "Robbers took Gorm's seed grain. They are camped south-west of the village, in the hollow below the pinewood.{stores.news}", 2: 'Gorm has his grain back, and there will be a spring.' },
+  },
+  bench: {
+    id: 'bench', name: "Halla's Bench", done: 2,
+    stages: {
+      1: "Ulf, who holds Robbers' Gap in the west wall with a cask of the Kettle and Helm's worst ale, wants Halla told that he is sorry about her bench.",
+      2: 'Halla has been told. She hopes he drinks all of it.',
+    },
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
@@ -601,6 +612,8 @@ const folkSay = (line: keyof Trade, also: Cond[], first: Effect[] = []): Rule[] 
 const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Effect[] = []): Rule[] => folkSay(line, also, first).map((r) => ({ on, ...r }) as Rule);
 
 const rules: Rule[] = [
+  // A name, told in the player's own words, to the one person who asked for one.
+  { on: 'named', if: [{ near: 'tova', d: 70 }, { flag: 'said.how', is: 'said' }], do: [{ run: 'nameTova' }] },
   { cleared: true, do: [{ run: 'bountyCheck' }] },
   // The cold out in the country: fires made, sat by and slept by; and what can be done without one.
   ...coldRules,
@@ -815,7 +828,7 @@ export const content: Content = {
   vocab,
   drawn,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars,
+  chars: { ...chars, ...crossingFolk },
   items,
   enemies,
   quests,
