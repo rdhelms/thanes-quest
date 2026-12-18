@@ -276,14 +276,23 @@ export const chars: Record<string, CharDef> = {
     busy: [{ if: [FEAST], say: 'Tova is asleep, and the furs go up and down. You let her be.' }],
     spec: { size: 0.7, skin: 'skin', hair: 'brown', hairStyle: 'long', tunic: 'cream', legs: 'cream', boots: 'fur', dress: true, collar: 'fur' },
     look: 'A girl of about seven, sitting on the edge of the bed on the far side of the hearth with a fur round her shoulders, looking at everything as if she had been away.',
-    lookWhen: [{ if: [{ knows: 'word:sol' }], look: 'A girl of about seven, by the hearth, with a lump of purple wool in her lap and two needles going at it like somebody killing a snake.' }],
+    lookWhen: [
+      { if: [{ flag: 'tova.gave' }, { not: { flag: 'winter.broken' } }], look: 'A girl of about seven, by the hearth, with two needles and nothing on them, looking round the hall for something else to knit.' },
+      { if: [{ knows: 'word:sol' }], look: 'A girl of about seven, by the hearth, with a lump of purple wool in her lap and two needles going at it like somebody killing a snake.' },
+    ],
     talk: [
       { if: [{ flag: 'hall.feast' }], brief: true, say: 'Tova is asleep: properly asleep, with her mouth shut and her fists up by her face. Every so often somebody comes and looks at her breathing, and goes away again.' },
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"You came back the long way," says Tova, with her mouth full. "The box came back the short way. I told them you would. Nobody listens to me."` },
+      {
+        if: [{ knows: 'word:sol' }, { flag: 'hall.wiped' }, { not: { flag: 'tova.gave' } }, { not: { flag: 'winter.broken' } }],
+        say: `Tova holds up a length of purple knitting with more than the usual number of edges. "It was Marta's muffler," she says. "Now it's yours. It's got a hole for your head. That was a mistake, but it works."\n\nShe makes you bend down, and puts it over your head herself, and winds the rest round twice, and tucks the end in, hard.\n\n"Marta says it's a long way north," she says. "I don't know how far a long way is."`,
+        do: [{ set: 'tova.gave' }, { give: 'muffler' }, { run: 'wrapIn', arg: 'muffler' }, { score: 2, id: 'tova.muffler' }],
+      },
       { if: [{ not: { flag: 'tova.n' } }], say: `"Have you got a name?" says Tova.\n\nYou tell her you have not. She accepts this at once, as a thing that can be mended.\n\n"Then you're Biscuit," she says.`, do: [{ set: 'tova.n', to: 1 }] },
       { if: [{ flag: 'tova.n', is: 1 }], say: `"Biscuit was wrong," says Tova. "I thought about it. You're Door. Because you came in by it."`, do: [{ set: 'tova.n', to: 2 }] },
       { if: [{ flag: 'tova.n', is: 2 }], say: `"Not Door." She studies you. "Wolf."\n\nYou point out that you are not a wolf.\n\n"Big Wolf," says Tova, conceding the point.`, do: [{ set: 'tova.n', to: 3 }] },
       { if: [{ flag: 'tova.n', is: 3 }], say: `"Marta says I'm to stop. I said you hadn't got one, and everybody has to have one, and she said it wasn't mine to give." Tova lowers her voice. "My da's Odd. So you can be Even. Don't tell her."`, do: [{ set: 'tova.n', to: 4 }] },
+      { if: [{ flag: 'home.cup' }, { flag: 'tova.gave' }], say: `"Hello, Even," says Tova. "You kept it on. Marta says it's the worst knitting that ever went north of the gate and came back." She considers. "She said it like it was good."` },
       { if: [{ flag: 'home.cup' }], say: `"Hello, Even," says Tova. "I finished the muffler while you were gone. It's got a hole for your head. That was a mistake, but it works."` },
       { say: `"Hello, Even," says Tova, when Marta is not listening. When Marta is listening she says "Thane", with great dignity, and then spoils it.` },
     ],
@@ -293,6 +302,7 @@ export const chars: Record<string, CharDef> = {
       odd: `"He talks to the forge. I asked him what about. He said iron."`,
       weather: `"I was going to say something," says Tova. "At midwinter. I had my mouth open for it." She frowns. "It's gone."`,
       muffler: [
+        { if: [{ flag: 'tova.gave' }, { has: 'muffler' }], say: `Tova looks at the muffler on you, critically, the way Odd looks at a blade. "It's better on," she says.` },
         { if: [{ knows: 'word:sol' }], say: `Tova holds up a length of purple knitting, which has more than the usual number of edges. "It's a muffler. It was Marta's muffler. Now it's going to be a muffler again, but worse."` },
         { say: `"Marta's got a purple one. She said I could learn on it. I don't think she knew what I'd need it for."` },
       ],
@@ -470,6 +480,7 @@ export const chars: Record<string, CharDef> = {
       ],
       rhyme: `"I don't sing."`,
       muffler: [
+        { if: [{ flag: 'tova.gave' }, { has: 'muffler' }], say: `Tova looks at the muffler on you, critically, the way Odd looks at a blade. "It's better on," she says.` },
         { if: [{ knows: 'word:sol' }], say: `"It was coming unravelled anyway," says Marta. You have never seen anything about her that was coming unravelled.` },
         { say: `"My mother dyed the wool. It's the last of it." She does not say anything else about it.` },
       ],

@@ -60,6 +60,24 @@ fire or their howling, and folk who tell of a place beyond the wall tell the way
 beaten, a pass stays open. On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
 
+Out past the valley the cold gets into a traveller. It comes on faster in the open, in the wind,
+the further out, and at night; more slowly among trees, among rocks, or sitting hunched out of the
+wind; and it gives way under a roof, in the valley, under the Giant's Table, and by a fire. It does
+not kill anybody by itself. It takes the stride out of the legs and the weight out of a blow and
+the breath out of a fight, and leaves the rest to whatever is out there. Out past the valley a fire
+still takes: dead wood lies under any trees, and Halla's flint, a torch or the Flame spell will
+light it. Nothing hunting comes at a traveller out of a fire, and a night can be slept out beside
+one. What is worn keeps the cold off: a bearskin cloak best, a muffler, a pelt, a bearskin. Wading
+water soaks a traveller through. ISKA takes the warmth out of whoever says it first, and puts out
+a fire near them; SOL warms whoever says it, for a moment; mending warms too, a little, and
+Runa's black stuff warms a traveller all through and keeps the cold out for half a day.
+Everybody who lives out in it has their own way of keeping warm, and says so when asked: Brekka
+says do not sweat and make the fire before you need it, Ivar paid two toes for walking through a
+night, Toke puts his back to a fire and his face to a rock, Odd says iron drinks the heat, and Fenn
+says neither word is a coat. Past the north gate, on the road to the Hanging Tree and the Hollow,
+the cold is not felt in this way at all. Once the winter breaks it is gone, and on gentle it never
+comes.
+
 Old words of power are cut into standing stones. A word cannot be taught. A person learns it by
 reading the rune on the stone that holds it, and after speaking it must wait before it will come
 again. There are four:
@@ -193,7 +211,10 @@ By night the dead come up the rise to the Table, as far as the edge of the rune'
 there with their faces to it, like people at a door they have not been asked in at; they turn for
 nobody, and come no nearer. The Thane reads SOL at the Giant's Table after dark, breathes on the coal, and is home in the hall,
 where Marta says "Wipe your feet," and Tova is learning to knit, badly, on Marta's own purple
-muffler, unravelled.
+muffler, unravelled. Spoken to after that, Tova holds up what she has made of it, with more edges than it
+should have and a hole for the head ("That was a mistake, but it works"), makes the Thane bend
+down, puts it on them herself, and tucks the end in, hard. "Marta says it's a long way north," she
+says. "I don't know how far a long way is." It keeps out a good part of the cold.
 
 Northward, under the Hanging Tree, reavers camp beneath a dead oak hung with ropes, with a name cut
 into the bark over each: ASLAUG, ORM, HILD, KETIL'S BOY, MOTHER. They are the reavers' own dead,
@@ -368,7 +389,7 @@ into the Thane's hand. Fenn takes back the books the hero has read and finds eac
 shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 
 **Runa's tonic.** For three frostcaps Runa brews a thumb-sized bottle of the black stuff for the
-hero's own use. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
+hero's own use, which warms whoever drinks it all through and keeps the cold out half a day. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
 them.
 
 **The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for

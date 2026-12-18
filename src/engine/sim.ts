@@ -4,6 +4,7 @@
 import { buildScene } from './build';
 import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
+import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -44,7 +45,7 @@ export const PILE = 'ground:';
 /** The small picture for a thing lying on the ground: its own, or one that suits its kind. */
 export function iconOf(it: ItemDef): string {
   const byKind: Record<ItemDef['kind'], string> = {
-    misc: 'sack', weapon: 'sword', shield: 'shield', bow: 'bow', armor: 'sack', trinket: 'amulet', potion: 'potion', tome: 'tome', key: 'key', food: 'sack',
+    misc: 'sack', weapon: 'sword', shield: 'shield', bow: 'bow', armor: 'sack', trinket: 'amulet', wrap: 'pelt', potion: 'potion', tome: 'tome', key: 'key', food: 'sack',
   };
   return it.icon ?? byKind[it.kind];
 }
@@ -126,7 +127,9 @@ export class Sim {
     let sc = this.scenes.get(key);
     if (!sc) {
       const def = roomOf(this.content, id)!.scene;
-      this.scenes.set(key, (sc = buildScene(def, (def.when ?? []).filter((w) => all(this, w.if)))));
+      // The player's own fire, or its ashes, is part of the picture where it was made.
+      const fire = campProps(this, id);
+      this.scenes.set(key, (sc = buildScene(def, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : [])])));
     }
     return sc;
   }
@@ -134,7 +137,7 @@ export class Sim {
   /** Identifies the room's picture as it stands now, including which conditional parts are showing. */
   sceneKey(id = this.state.room): string {
     const when = roomOf(this.content, id)!.scene.when;
-    return when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id;
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id);
   }
 
   /** Seeded random number in [0, 1). */
@@ -293,7 +296,7 @@ export class Sim {
   /** Is this carried thing in hand or worn? Then it is on the player, not in the pack. */
   onPerson(item: string): boolean {
     const p = this.p;
-    return p.weapon === item || p.shield === item || p.armor === item || p.trinket === item;
+    return p.weapon === item || p.shield === item || p.armor === item || p.trinket === item || p.wrap === item;
   }
 
   /** How much is in the pack: everything carried but what is in hand or worn. */
@@ -377,6 +380,7 @@ export class Sim {
       if (this.p.shield === item) this.p.shield = null;
       if (this.p.armor === item) this.p.armor = null;
       if (this.p.trinket === item) this.p.trinket = null;
+      if (this.p.wrap === item) this.p.wrap = null;
     }
   }
 
@@ -471,6 +475,8 @@ export class Sim {
     const here = (this.room.things ?? []).filter((t) => !rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room));
+    // A fire the player made here, or its ashes; and dead wood to be had for the next one.
+    here.push(...coldThings(this));
     // Whatever has been put down here is a thing like any other, to be looked at and taken up again.
     for (const g of rs.ground ?? []) {
       const it = this.content.items[g.item];
@@ -487,6 +493,7 @@ export class Sim {
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
     mend(this, ticks);
     p.sp = p.maxSp;
+    passCold(this, ticks);
   }
 
   within(x: number, y: number, d: number): boolean {
@@ -751,6 +758,7 @@ export class Sim {
         this.state.flags['hint.night'] = true;
       } else if (was < 0.94 && now >= 0.94) this.note(this.text('dawn'));
     }
+    updateCold(this);
     this.updatePlayer();
     if (p.dead) return;
     this.updateActors();
@@ -793,6 +801,11 @@ export class Sim {
     }
     if (pose) this.state.flags['hero.pose'] = false;
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
+    // Numb with cold, a step now and then does not come.
+    if (numbStep(this)) {
+      p.act = 'walk';
+      return;
+    }
     const room = this.state.room;
     const mx = mdx ? this.tryStep(mdx * 2, 0) : false;
     let my = mdy && this.state.room === room ? this.tryStep(0, mdy) : false;
@@ -843,7 +856,7 @@ export class Sim {
   /** Is this the open country beyond the valley, with nothing in it that means harm? */
   private striding(): boolean {
     const at = parseWild(this.state.room);
-    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && !this.rs.actors.some((a) => threat(this, a));
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && !this.rs.actors.some((a) => threat(this, a));
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */

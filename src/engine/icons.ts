@@ -183,6 +183,24 @@ const ART: Record<string, string[]> = {
     'kHkkkkkHk',
     'kk.....kk',
   ],
+  firewood: [
+    '..kkkkkk.',
+    '.kWwwwWwk',
+    'kkkkkkkk.',
+    'kWwwwWwk.',
+    '.kkkkkkkk',
+    '.kWwWwwWk',
+    '.kkkkkkk.',
+  ],
+  muffler: [
+    '.kkkkkkk.',
+    'kPpPpPpPk',
+    'kkkkkkPpk',
+    '.....kPpk',
+    '.....kpPk',
+    '.....kPpk',
+    '.....kkkk',
+  ],
 };
 
 export interface Icon {

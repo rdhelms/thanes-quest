@@ -1,6 +1,7 @@
 // What happens to a typed line. Order: the room's own rules, then the standard behaviour of
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
+import { castCold, stage as coldStage } from './cold';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
@@ -95,7 +96,7 @@ export function bagRows(sim: Sim): { id: string; label: string; weight: number }
     .filter(([, n]) => n > 0)
     .map(([id, n]) => {
       const it = c.items[id];
-      const worn = p.weapon === id || p.shield === id ? ' (in hand)' : p.armor === id || p.trinket === id ? ' (worn)' : '';
+      const worn = p.weapon === id || p.shield === id ? ' (in hand)' : p.armor === id || p.trinket === id || p.wrap === id ? ' (worn)' : '';
       // A smith's work shows as a number after the name.
       const temper = p.weapon === id ? p.temper?.weapon : p.armor === id ? p.temper?.armor : 0;
       const weight = sim.weight(id) * (n - (sim.onPerson(id) ? 1 : 0));
@@ -220,8 +221,8 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
   if (it.kind === 'weapon' || it.kind === 'bow' || it.kind === 'shield') {
     const held = p.weapon === id || p.shield === id;
     out.push(held ? { label: 'Put away', line: `unequip ${noun}` } : { label: 'Ready', line: `equip ${noun}` });
-  } else if (it.kind === 'armor' || it.kind === 'trinket') {
-    const worn = p.armor === id || p.trinket === id;
+  } else if (it.kind === 'armor' || it.kind === 'trinket' || it.kind === 'wrap') {
+    const worn = p.armor === id || p.trinket === id || p.wrap === id;
     out.push(worn ? { label: 'Take off', line: `unequip ${noun}` } : { label: 'Wear', line: `equip ${noun}` });
   }
   // Anything but what a story needs can be put down, or put away somewhere safe.
@@ -516,6 +517,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
           if (p.shield === what.id) p.shield = null;
           if (p.armor === what.id) p.armor = null;
           if (p.trinket === what.id) p.trinket = null;
+          if (p.wrap === what.id) p.wrap = null;
         }
         sim.lose(what.id, n);
         if (into) {
@@ -600,7 +602,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (target.k !== 'item') return false;
       else if (!target.def.use || !USE_VERBS[verb].includes(target.def.kind)) sim.say(sim.text('cantUse'));
       // A draught that only mends is not poured into somebody with nothing to mend: kept, it is a life later.
-      else if (target.def.kind === 'potion' && target.def.consumed && p.hp >= p.maxHp && target.def.use.some((e) => 'heal' in e) && target.def.use.every((e) => 'heal' in e || 'say' in e)) sim.say(sim.text('notHurt'));
+      // (Warming as well as mending, it is drunk all the same by somebody the cold has got into.)
+      else if (target.def.kind === 'potion' && target.def.consumed && p.hp >= p.maxHp && target.def.use.some((e) => 'heal' in e) && target.def.use.every((e) => 'heal' in e || 'say' in e || ('warm' in e && !coldStage(sim)))) sim.say(sim.text('notHurt'));
       else {
         const id = target.def.id;
         run(sim, target.def.use);
@@ -627,15 +630,20 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       } else if (target.def.kind === 'trinket') {
         p.trinket = target.def.id;
         sim.say(sim.text('wearing', target.def.name));
+      } else if (target.def.kind === 'wrap') {
+        p.wrap = target.def.id;
+        if (target.def.don) run(sim, target.def.don);
+        else sim.say(sim.text('wrapped', target.def.name));
       } else if (target.def.don) run(sim, target.def.don);
       else sim.say(sim.text('cantEquip'));
       return true;
     }
     case 'unequip':
       // Naming something worn takes off that one thing; otherwise the hands are emptied.
-      if (target?.k === 'item' && (p.armor === target.def.id || p.trinket === target.def.id)) {
+      if (target?.k === 'item' && (p.armor === target.def.id || p.trinket === target.def.id || p.wrap === target.def.id)) {
         if (p.armor === target.def.id) p.armor = null;
-        else p.trinket = null;
+        else if (p.trinket === target.def.id) p.trinket = null;
+        else p.wrap = null;
         sim.say(sim.text('tookOff', target.def.name));
       } else if (!p.weapon && !p.shield) sim.say(sim.text('handsEmpty'));
       else {
@@ -1205,7 +1213,7 @@ export function command(sim: Sim, line: string, afoot = false): void {
   if (verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && !spell) return void sim.say(sim.text('noSpell'));
   if (spell) {
     if (nearer(sim.room.rules)) return;
-    if (cast(sim, spell)) fire(sim, sim.room.rules, 'cast', [spell]);
+    if (cast(sim, spell) && !fire(sim, sim.room.rules, 'cast', [spell])) castCold(sim, spell);
     return;
   }
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;

@@ -1,6 +1,7 @@
 // Spells (learned from tomes, cast with mana) and runewords (found in the world, spoken by
 // typing the word itself, limited by a cooldown).
 
+import { camp, douse, warm } from './cold';
 import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
@@ -24,6 +25,8 @@ export function cast(sim: Sim, noun: string | undefined): boolean {
     p.hp = Math.min(p.maxHp, p.hp + spell.power * mending * (hasPerk(sim, 'hale') ? 1.5 : 1));
     if (hasPerk(sim, 'secondwind')) p.sp = p.maxSp;
     gainSkill(sim, 'mending', 6);
+    // As it says: it is warmth, and some of it stays.
+    warm(sim, 15);
     sim.note('Warmth knits you back together.');
   } else if (spell.kind === 'light') {
     sim.state.flags.light = sim.state.tick + spell.power;
@@ -97,6 +100,11 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     for (const s of sim.rs.shots) if (s.drop === undefined) s.held = hold;
     // And the weather: the falling snow stops in the air, and any fire near lies down flat, until the word lets go.
     sim.state.flags.stilled = sim.state.tick + hold;
+    // The going taken out of things has to be put somewhere: the warmth goes out of whoever said it,
+    // and a fire beside them lies down and does not get up again.
+    warm(sim, -10);
+    const fire = camp(sim);
+    if (fire && fire.room === sim.state.room && sim.within(fire.x, fire.y, 70)) douse(sim);
   } else if (word.kind === 'smite') {
     // A moment of daylight: the dead are struck and staggered by it, and the dark gives way.
     // The dead on their way north turn their faces from it and go on their way, as though nobody
@@ -118,6 +126,8 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       }
     }
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 500);
+    // For a moment it is noon, whatever the hour: and noon is warm, for a moment.
+    warm(sim, 25);
   } else {
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 240);
   }

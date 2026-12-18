@@ -1856,8 +1856,9 @@ describe('where the wind stops', () => {
     sim.enterRoom('windend', 160, 150);
     expect(notes(sim)).toContain('out of the wind into a thin rain');
     expect(type(sim, 'look')[0]).toContain('big and wet and slow');
-    expect(type(sim, 'light a fire')[0]).not.toContain('little red seeds');
-    expect(type(sim, 'light')[0]).toContain('out here it would take');
+    // A fire made up here takes, and keeps burning: lit again, it is fed.
+    expect(type(sim, 'light a fire')[0]).toContain('the spark takes');
+    expect(type(sim, 'light')[0]).toContain('It will burn a good while yet');
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
     expect(type(sim, 'look at the raven')[0]).toContain('Gone');
@@ -2673,10 +2674,10 @@ describe('gentle fights', () => {
     shell.keyDown('Enter');
     const settings = shell.modal;
     if (settings?.k !== 'list') throw new Error('expected the settings');
-    settings.sel = settings.items.indexOf('Fights: fair');
+    settings.sel = settings.items.indexOf('Fights and cold: fair');
     expect(settings.sel).toBeGreaterThan(0);
     shell.keyDown('Enter');
-    expect(shell.modal?.k === 'list' && shell.modal.items).toContain('Fights: gentle');
+    expect(shell.modal?.k === 'list' && shell.modal.items).toContain('Fights and cold: gentle');
     shell.modals = [];
     shell.tick();
     shell.sim.p.hp = 40;

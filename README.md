@@ -62,7 +62,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, journal, character, deeds, save, restore, settings, how to
   play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
-  are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
+  and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
@@ -140,7 +140,22 @@ button offered is a draught (its number does not change). The health bar flashes
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
-Light).
+Light, Warmed), and how cold you are (Chilled, Cold, Numb).
+
+Out past the valley the cold gets in. It falls faster in the open, in the wind, the further
+out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
+in the valley, under the Giant's Table and by a fire. It never kills: Chilled frosts the edges of
+the picture; Cold takes away the faster walk out of doors and weakens blows and breath; Numb
+weakens them more and slows every step. With wood about (any trees; or an armful carried, which
+making a fire among trees breaks off for you) and Halla's flint, a torch or the Flame spell, the
+Make a fire button or `make camp` lights one beside you; beasts keep off it, Sit by the fire passes
+an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloak, a muffler, a
+pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
+it and puts out a fire, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
+`how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
+is off on gentle, in a fight it bites half as hard, and the road past the north gate does not have it.
+`npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
+at the valley's mouth).
 
 Eight hand-made outdoor screens are the valley, with a screen of road between each and the
 next, so the valley is five screens by five. (The ninth, the old watchtower, stands two screens

@@ -12,6 +12,7 @@ import { frontier } from './data/frontier';
 import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
+import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
 
 const hero: CharSpec = {
   skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
@@ -23,6 +24,7 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 });
 
 const items: Record<string, ItemDef> = {
+  ...coldItems,
   log: { id: 'log', weight: 0, keep: 'You chose it with some care, and you know whose hearth it is for.', name: 'dry log', nouns: ['log'], kind: 'misc', look: 'A split pine log, dry all through, and a fistful of kindling you split off it. It ought to burn well. Nothing does, here.' },
   flint: {
     id: 'flint', weight: 0, keep: 'It is Halla\'s. You mean to give it back, not leave it in the snow.', name: 'flint and steel', nouns: ['flint'], kind: 'misc',
@@ -62,13 +64,16 @@ const items: Record<string, ItemDef> = {
   },
   glove: { id: 'glove', weight: 0, keep: 'It was made for somebody, and you are only carrying it to him.', name: 'grey glove', nouns: ['glove'], kind: 'misc', look: "A man's glove of good grey wool, the left. Somebody knitted it with care a long time ago, and it has never been worn.", don: [{ say: 'It was knitted for one hand in particular, forty years ago, and yours is not the hand. You fold it away again.' }] },
   spear: { id: 'spear', weight: 10, name: 'boar-spear', nouns: ['spear'], kind: 'weapon', power: 12, look: "Ivar's boar-spear: an ash shaft as thick as your wrist, and a blade like a willow leaf. It has stopped things a good deal bigger than you." },
-  bearcloak: { id: 'bearcloak', weight: 10, name: 'greyback cloak', nouns: ['bearcloak'], kind: 'armor', power: 35, look: "A cloak of the Greyback's hide, grey fur outward, stitched by Brekka with sinew. It turns a blade nearly as well as mail and weighs half as much. It still smells faintly of bear." },
+  bearcloak: { id: 'bearcloak', weight: 10, name: 'greyback cloak', nouns: ['bearcloak'], kind: 'armor', power: 35, warm: 45, look: "A cloak of the Greyback's hide, grey fur outward, stitched by Brekka with sinew. It turns a blade nearly as well as mail and weighs half as much, and it is the warmest thing you have ever had on your back. It still smells faintly of bear." },
   tonic: {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
-    use: [{ run: 'tonic' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did.' }],
+    use: [{ run: 'tonic' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
   },
-  bearskin: { id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'misc', look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold.' },
+  bearskin: {
+    id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
+    don: [{ say: 'You get the bearskin round your shoulders, which takes some doing, and pull it close. It is like wearing a door; and like a door, it keeps the wind out.' }],
+  },
   toyhorse: {
     id: 'toyhorse', weight: 0, keep: 'It seemed wrong to leave it out in the snow by itself. It still does.', name: 'carved horse', nouns: ['horse'], kind: 'misc',
     look: 'A horse the length of your hand, carved from pine by somebody patient. One ear has been chewed, by somebody small.',
@@ -104,7 +109,10 @@ const items: Record<string, ItemDef> = {
     look: 'A small pale mushroom that grows under snow where the ground is sheltered. Bitter, and good for what ails you.',
     use: [{ heal: 8 }, { say: 'It tastes of cold earth and old pennies. Something in you eases all the same.' }],
   },
-  pelt: { id: 'pelt', weight: 3, icon: 'pelt', name: 'wolf pelt', nouns: ['pelt'], kind: 'misc', look: 'A grey wolf pelt, thick with winter fur. Somebody in the village will give silver for it.' },
+  pelt: {
+    id: 'pelt', weight: 3, icon: 'pelt', name: 'wolf pelt', nouns: ['pelt'], kind: 'wrap', warm: 20, look: 'A grey wolf pelt, thick with winter fur. Somebody in the village will give silver for it. Worn round the shoulders, fur in, it would keep some of the wind out.',
+    don: [{ say: 'You pull the pelt round your shoulders, fur in. It smells of wolf, and it keeps some of the wind out.' }],
+  },
   shield: { id: 'shield', weight: 6, name: 'round shield', nouns: ['shield'], kind: 'shield', look: 'Limewood and hide, with an iron boss. It has no paint on it yet. Earn some.' },
   torch: {
     id: 'torch', weight: 1, icon: 'torch', name: 'pitch torch', nouns: ['torch'], kind: 'misc',
@@ -114,7 +122,7 @@ const items: Record<string, ItemDef> = {
   potion: {
     id: 'potion', weight: 1, name: 'red draught', nouns: ['potion'], kind: 'potion', consumed: true,
     look: 'Something red in a stoppered flask. It smells of iron and summer.',
-    use: [{ heal: 25 }, { say: 'It tastes the way a hearth feels. Your wounds ease.' }],
+    use: [{ heal: 25 }, { warm: 10 }, { say: 'It tastes the way a hearth feels. Your wounds ease.' }],
   },
   grain: { id: 'grain', weight: 0, keep: 'Gorm\'s whole spring is in that sack. You are not putting it down anywhere but on his floor.', name: 'sack of seed grain', nouns: ['grain'], kind: 'misc', look: "A heavy sack with a G in a ring burned into it. Gorm's whole spring is in here." },
   amulet: { id: 'amulet', weight: 0, keep: 'It went into the ice once. It is not going to be put down again until it is in his hand.', name: 'silver amulet', nouns: ['amulet'], kind: 'misc', look: 'A moonstone on a silver chain. Forty years in the ice have not dimmed it. It is faintly warm.',
@@ -594,6 +602,8 @@ const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Ef
 
 const rules: Rule[] = [
   { cleared: true, do: [{ run: 'bountyCheck' }] },
+  // The cold out in the country: fires made, sat by and slept by; and what can be done without one.
+  ...coldRules,
   // Toke will not ask for a draught, but he will take one, wherever he is.
   {
     on: ['give potion toke', 'give toke potion', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
@@ -645,7 +655,6 @@ const rules: Rule[] = [
   ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 4 }, { sound: 'take' }]),
   { on: ['sell venison'], do: [{ say: 'Nobody here is buying. Halla at the inn would pay for fresh meat.' }] },
   { on: ['pet stag', 'take stag', 'talk stag', 'kiss stag'], do: [{ say: 'You take one step toward it. It takes thirty away from you.' }] },
-  { on: 'look self', do: [{ say: 'A wanderer with more road behind than coin ahead. Your cloak has seen better winters.' }] },
   { on: ['light torch', 'use torch'], if: [{ has: 'torch' }], do: [{ run: 'lightTorch' }] },
   { on: ['light torch', 'use torch'], do: [{ say: 'You have no torch. Halla sells them at the inn.' }] },
   // Fire, anywhere nothing in particular is waiting to be lit.
@@ -661,9 +670,9 @@ const rules: Rule[] = [
   // A night's sleep wants a bed, and once the hearth is lit there is one in the Elder's hall that
   // costs nothing. Out where it is quiet, an hour sitting down mends a little.
   { on: ['sleep', 'sleep *'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
-  { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }], do: [{ say: 'Not out here in the snow. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
-  { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here and you would not get up. For a bed, the inn has one.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. For a bed, the inn has one.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
   // "Wait for night", "wait till morning": waiting is waiting.
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
@@ -769,12 +778,22 @@ const deeds: Content['deeds'] = [
   { if: [{ knows: 'word:orun' }], text: 'Read ORUN from the stone an old man looked sixty years for, on the far side of a gate he turned back from.' },
   { if: [{ flag: 'hart.killed' }], text: 'Brought down the white hart, which most hunters never so much as see.' },
   { if: [{ flag: 'deer.killed' }], text: 'Hunted your own supper, and brought it down.' },
+  { if: [{ flag: 'slept.out' }], text: 'Slept out in the wild country by a fire of your own making, and woke up.' },
+  { if: [{ flag: 'fire.made' }, { not: { flag: 'slept.out' } }], text: 'Made a fire out in the wild country, where a fire still takes.' },
   { if: [{ flag: 'kills', min: 1 }], text: 'Felled {kills} foes, and walked away from each.' },
   { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
   { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended the longest winter there ever was." },
   { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
   { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
 ];
+
+// Everybody has something to say about keeping warm, in their own way; those who live out in it say so unasked.
+for (const [id, topic] of Object.entries(warmthTopics)) {
+  const ch = chars[id];
+  if (!ch) continue;
+  ch.topics = { ...ch.topics, warmth: topic };
+  if (warmthAsked.includes(id)) ch.menu = [...(ch.menu ?? []), { label: 'Keeping warm out there', say: `ask ${id} about warmth` }];
+}
 
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 
@@ -783,7 +802,13 @@ export const content: Content = {
   tagline: 'A typing adventure in the north',
   saveVersion: 2,
   // Hurt out in the wild with nothing about, a Thane can sit down out of the wind for an hour.
-  offers: [{ label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }] }],
+  offers: [
+    { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
+    // Out in the country, cold or benighted, with wood about and a way to light it.
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
+    { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
+  ],
   flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
@@ -806,6 +831,7 @@ export const content: Content = {
   // Where the wind stops, the snow does not fall at all; and once the winter has broken it is only weather.
   calm: [{ flag: 'winter.broken' }],
   rest: [{ flag: 'winter.broken' }],
+  cold,
   text,
   hints: [
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },

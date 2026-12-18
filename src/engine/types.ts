@@ -113,6 +113,14 @@ export type Cond =
   | { kept: string }
   /** True while the player carries something with an edge: a weapon (or, with false, nothing of the kind). */
   | { armed: boolean }
+  /** True out of doors (or, with false, under a roof or under the ground). */
+  | { open: boolean }
+  /** True while the cold has got into the player at least this far: 1 chilled, 2 cold, 3 numb (see Content.cold). */
+  | { cold: number }
+  /** True while there is a fire burning within reach of the player (or, with false, none). */
+  | { fire: boolean }
+  /** True where there is wood to be had for a fire, here or carried (or, with false, none). */
+  | { wood: boolean }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -146,7 +154,9 @@ export type Effect =
   /** A story won. `end`: the last of the story, after which comes the end card. */
   | { win: string; end?: boolean }
   /** Run the effects only some of the time (0..1), by the game's seeded dice. */
-  | { chance: number; do: Effect[] };
+  | { chance: number; do: Effect[] }
+  /** Warmth put back into the player (or, less than nothing, taken out), out of a hundred. Nothing, where the cold does not bite. */
+  | { warm: number };
 
 export interface Rule {
   /** Typed-command pattern(s): "verb noun noun", with * for any noun and a|b for alternatives. */
@@ -176,6 +186,8 @@ export interface ThingDef {
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
   take?: string;
+  /** Not offered as a button to take: taken only when asked for (wood to be had everywhere there are trees, say). */
+  unoffered?: boolean;
   takeSay?: string;
   /** Not present until a rule shows it. */
   hidden?: boolean;
@@ -338,7 +350,9 @@ export interface ItemDef {
   name: string;
   nouns: string[];
   look: string;
-  kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'potion' | 'tome' | 'key' | 'food';
+  kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'wrap' | 'potion' | 'tome' | 'key' | 'food';
+  /** Worn, how much of the cold's bite it keeps off, in percent (see Content.cold). A wrap is worn over whatever else is. */
+  warm?: number;
   /**
    * What a trinket does for its wearer, in percent: harder blows (dmg), blows turned (armor),
    * faster mana (mana) or breath (stamina); or health returned per hundred seconds (regen).
@@ -998,6 +1012,60 @@ export interface FrontierDef {
 }
 
 /** What a kind of thing drawn answers to, and what LOOK says of it, where the place says nothing of its own. */
+/**
+ * The cold, as a light thing to live with. Out of doors beyond home a player's warmth falls: faster
+ * at night, in the wind (which blows harder the further out), and where nothing breaks it; slower
+ * for whatever is worn. Under a roof, at home, or by a fire it comes back. Going cold costs what
+ * can be seen and mended (no striding out, weaker blows, breath slow to come back, then a slower
+ * walk), and never a life. It does not bite at all when the fights are gentle.
+ */
+export interface ColdDef {
+  /** While these hold it does not bite at all: the winter has broken, say. */
+  off?: Cond[];
+  /** While these hold, warmth neither falls nor comes back: places where a story is being told. */
+  spare?: Cond[];
+  /** Warmth lost each tick in the open beyond home, in still air by day, with nothing worn against it. */
+  rate: number;
+  /** How much of the cold each kind of country lets through (1 if not given): trees and rocks break the wind. */
+  shelter?: Record<string, number>;
+  /** Rooms out of doors that keep warmth as a roof does: a warm stone, say. */
+  warmAt?: string[];
+  /** Warmth come back each tick: at home out of doors, under any roof, and beside a fire. */
+  home: number;
+  roof: number;
+  fire: number;
+  /** Below each of these the player is chilled, cold and numb. */
+  stages: [number, number, number];
+  /** Kinds of prop that are wood to burn; and the item that is wood carried, where there is none. */
+  wood: string[];
+  fuel: string;
+  /** What the player's fire, burning or gone to ash, answers to. */
+  fireNouns: string[];
+  /** How long a fire made out in the country burns, in ticks. */
+  burns: number;
+  /** Run when a flame is cast with nothing hostile about, out of doors beyond home: a fire made with it, say. */
+  flame?: Effect[];
+  /**
+   * Said in passing: going into each stage (the first time, `first`'s line for it, which can say what
+   * to do), coming back up out of the cold (`up`) and into the warm (`warmed`); what the player's own
+   * fire and its ashes, and dead wood to be had, look like.
+   */
+  words: {
+    first: [string, string, string];
+    chilled: string[];
+    cold: string[];
+    numb: string[];
+    up: string[];
+    warmed: string[];
+    camp: string;
+    ashes: string;
+    /** What dead wood lying about is, and what is to be said for it: one of each, chosen by the screen, makes a sentence. */
+    deadfall: [string[], string[]];
+    /** Said on gathering an armful of the dead wood. */
+    gather: string;
+  };
+}
+
 export interface DrawnDef {
   nouns: string[];
   look: string;
@@ -1046,6 +1114,8 @@ export interface Content {
   cues: { title: string; battle: string; fallback: string; night?: string; boss?: string };
   /** When these hold the air is still: snow no longer drives sideways out in the wild, and little falls in the hand-made rooms. */
   calm?: Cond[];
+  /** The cold, out in the country: something to live with (see cold.ts). None if absent. */
+  cold?: ColdDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1166,6 +1236,10 @@ export interface PlayerState {
   armor?: string | null;
   /** The one trinket worn. */
   trinket?: string | null;
+  /** What is wrapped round the player against the cold, over whatever else is worn. */
+  wrap?: string | null;
+  /** How warm the player is, out of a hundred (absent: through and through). See Content.cold. */
+  warm?: number;
   /** The tick at which the guard was last raised: a blow soon after is parried. */
   guardT?: number;
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */

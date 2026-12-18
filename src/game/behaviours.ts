@@ -4,6 +4,8 @@
 import { gainSkill, hostile, mend, threat } from '../engine/combat';
 import { cellOf, depthOf, findNear, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { DAY_LENGTH, type Behaviour } from '../engine/sim';
+import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
+import { nearestGround } from '../engine/walk';
 
 export { wayTo };
 
@@ -342,11 +344,136 @@ export const behaviours: Record<string, Behaviour> = {
     sim.p.sp = sim.p.maxSp;
   },
 
-  /** Runa's tonic: a little more health, for good. */
+  /** Runa's tonic: a little more health, for good; and what the cold took out put back, and kept back for half a day. */
   tonic: (sim) => {
     sim.state.flags.tonic = true;
     sim.p.maxHp += 5;
     sim.p.hp = Math.min(sim.p.maxHp, sim.p.hp + 5);
+    warm(sim, 100);
+    sim.state.flags['warm.until'] = sim.state.tick + DAY_LENGTH / 2;
+  },
+
+  // -------------------------------------------------------------------------------------------
+  // The cold, and fires made out in the country
+
+  /**
+   * Make a fire where the player stands, out in the country: with wood from the trees here or wood
+   * carried, lit with Halla's flint, a torch, or the Flame spell (`arg` 'flame': it has just been
+   * cast, and says nothing if there is nothing it could light).
+   */
+  kindle: (sim, arg) => {
+    const p = sim.p;
+    const c = sim.content.cold!;
+    const cast = arg === 'flame';
+    const no = (text: string): void => void (cast || sim.say(text));
+    if (sim.rs.actors.some((a) => threat(sim, a))) return no('Not with that about.');
+    if (fireNear(sim)) {
+      const mine = camp(sim);
+      if (!cast && mine?.room === sim.state.room && (p.inv[c.fuel] ?? 0) > 0) {
+        sim.lose(c.fuel);
+        feed(sim, sim.state.tick + c.burns);
+        return sim.say('You put the wood on a stick at a time, the way Halla does, so as not to smother it. It will burn a good while yet.');
+      }
+      return no('There is a fire burning here already. Sit by it.');
+    }
+    const trees = treesHere(sim);
+    const carried = (p.inv[c.fuel] ?? 0) > 0;
+    if (!trees && !carried) return no('There is nothing here that would burn: not a stick between the snow and the sky. Out in country like this, wood has to be carried. Where there are trees, there is wood to carry.');
+    let how = cast ? 'flame' : p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
+    if (how === 'spell') {
+      const cost = sim.content.spells.flame?.cost ?? 6;
+      if (p.mp < cost) return no('You know the spell for it, but you have not the strength for a spell just now. Halla\'s flint would do it, or a torch.');
+      p.mp -= cost;
+      how = 'flame';
+    }
+    if (!how) return no('You have nothing to strike a light with. Halla\'s flint would do it, or a torch, or the Flame spell.');
+    if (how === 'torch') sim.lose('torch');
+    // Beside the hero, on the side he faces (or toward the middle), so that both can be seen; and he turns to it.
+    const sc = sim.scene();
+    const side = p.dir === 'left' ? -1 : p.dir === 'right' ? 1 : p.x > 160 ? -1 : 1;
+    const [x, y] = nearestGround(sc, Math.max(20, Math.min(300, p.x + side * 24)), Math.max(sc.walkTop + 8, Math.min(160, p.y - 1)), 14);
+    kindle(sim, x, y);
+    p.dir = x < p.x ? 'left' : 'right';
+    if (!trees) sim.lose(c.fuel);
+    const first = !sim.state.flags['fire.made'];
+    sim.state.flags['fire.made'] = true;
+    if (first) sim.award('fire.made', 2);
+    sim.sound('take');
+    sim.state.flags['hero.pose'] = 'sit';
+    const wood = trees ? 'lay dead wood on it, knocked free of snow' : 'lay on it the wood you carried here';
+    const lit =
+      how === 'flame' ? `You kick the snow off a patch of ground, ring it with stones and ${wood}. Then you say the spell into the sticks, and they go up all at once, with a sound like a sheet shaken out.`
+      : how === 'torch' ? `You kick the snow off a patch of ground, ring it with stones and ${wood}, and push the torch in under it. The pitch does the rest.`
+      : `You kick the snow off a patch of ground, ring it with stones and ${wood}. Then you strike the steel. Out here the spark takes: a flame stands up out of the sticks, and it stays up.`;
+    // Where there are trees, a traveller who knows the country takes an armful on for later.
+    const more = trees && !carried && sim.fits(c.fuel) ? (sim.give(c.fuel), ' You break an armful more to carry, for somewhere there are no trees.') : '';
+    const tip = first ? ' Sit by it a while, or sleep by it, if it is night.' : '';
+    sim.say(lit + more + tip);
+  },
+
+  /** Kick snow over the player's own fire. */
+  douseFire: (sim) => {
+    douse(sim);
+    sim.say('You kick snow over the fire until it stops hissing. A ring of stones and wet black ash.');
+  },
+
+  /** An hour sat by a fire, out in the country, feeding it now and then. */
+  sitOut: (sim) => {
+    feed(sim, sim.state.tick + 400 + 400);
+    behaviours.pass(sim, 400);
+    sim.state.flags['hero.pose'] = 'sit';
+    sim.say('You sit by the fire for an hour and feed it now and then. Your hands come back to you, and then the rest of you.');
+  },
+
+  /** A night slept by a fire out in the country: built up, and fed in snatches till morning. */
+  sleepOut: (sim) => {
+    feed(sim, sim.state.tick + DAY_LENGTH);
+    behaviours.pass(sim, 'dawn');
+    behaviours.rest(sim);
+    warm(sim, 100);
+    // By morning it is down to embers.
+    sim.state.flags['camp.out'] = sim.state.tick + 300;
+    sim.state.flags['hero.pose'] = 'sit';
+    const first = !sim.state.flags['slept.out'];
+    sim.state.flags['slept.out'] = true;
+    sim.say(`You build the fire up, lie down with your back to it, and sleep in snatches, waking to feed it. Something comes to the edge of the light once, and looks, and goes away again.\n\nIn the grey of the morning it is down to embers, and you are whole, and warm through.${first ? ' It is the first night you have slept out in this country and woken up.' : ''}`);
+  },
+
+  /** Rubbing hands, stamping feet, hunkering down: it helps a little, for a while. */
+  chafe: (sim, arg) => {
+    const p = sim.p;
+    if ((p.cd.chafe ?? 0) > 0) return sim.say(arg === 'huddle' ? 'You stay hunkered down with your back to the wind. It gets in more slowly while you do; a fire would do better.' : 'It helped the first time. It helps less each time after that. A fire would help more.');
+    p.cd.chafe = 400;
+    warm(sim, 5);
+    sim.say(
+      arg === 'stamp' ? 'You stamp your feet and swing your arms like somebody in a story about somebody cold. It helps, for a while.'
+      : arg === 'huddle' ? 'You hunker down in the lee of whatever is nearest, with your back to the wind and your hands in your armpits. It gets in more slowly, as long as you stay put.'
+      : 'You rub your hands together hard, and blow into them, and work your fingers until they sting. It helps, for a while.',
+    );
+  },
+
+  /** "How cold am I?" Said straight, with what is worn and what would mend it. */
+  feelCold: (sim) => {
+    const s = stage(sim);
+    const worn = wornWarmth(sim);
+    const out = sim.room.scene.kind === 'outdoor' && sim.afield();
+    if (!coldOn(sim)) return sim.say(sim.state.flags['winter.broken'] ? 'A wanderer with more road behind than coin ahead, and not cold. Not any more.' : 'A wanderer with more road behind than coin ahead. You are as warm as anybody is, this winter.');
+    const by = fireNear(sim) || drift(sim) > 0;
+    const how = by && s > 0 ? ['', 'Chilled still, but it is going out of you.', 'Cold through still: shaking, and stiff in the legs, and weak in the arm. But it is going out of you.', 'Numb still, hands and feet. But it is going out of you, slowly.'] : [
+      out && drift(sim) < 0 ? 'Warm enough, for now. Out here it will not last.' : 'Warm enough.',
+      'Chilled. Your hands know it, and it is getting further in. A fire would see it off, or a roof, or the valley.',
+      'Cold through: shaking, stiff in the legs so that you cannot step out, and weak in the arm. Make a fire, if there is wood about; or get under a roof.',
+      'Numb. You cannot feel your hands or your feet, and every step comes slower. The cold will not kill you by itself; it will leave you nothing to fight with. A fire.',
+    ];
+    const wear = worn >= 60 ? ' What you have on keeps most of the wind out.' : worn >= 30 ? ' What you have on keeps some of the wind out.' : worn > 0 ? ' What you have on keeps a little of the wind out.' : out ? ' Your cloak has seen better winters, and keeps out very little.' : '';
+    const fire = fireNear(sim) && s > 0 ? ' The fire is getting into you.' : '';
+    sim.say(`${how[s]}${wear}${fire}`);
+  },
+
+  /** Wrapped in something given, without a word about it: whoever gave it saw to that. */
+  wrapIn: (sim, arg) => {
+    const id = String(arg);
+    if (sim.p.inv[id]) sim.p.wrap = id;
   },
 
   /** Odd improves what the player carries. `arg` is "weapon" or "armor". Each step costs more than the last. */

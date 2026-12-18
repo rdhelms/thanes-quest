@@ -959,9 +959,11 @@ import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
 import { cellOf, edgeOf, isPass, placeAt } from '../src/engine/frontier';
 import { hostile as isHostile } from '../src/engine/combat';
+import { stage as coldStage, warmth } from '../src/engine/cold';
 
 function way(): void {
-  const from: [number, number] = [0, 5];
+  // From the High Garth, past the valley's last steading; FROM=ford walks it from the valley's mouth.
+  const from: [number, number] = process.env.FROM === 'ford' ? [0, 2] : [0, 5];
   const to = content.frontier!.grid.dolmen;
   const ring = content.frontier!.marches!.rings[0];
   const passes: [number, number][] = [];
@@ -1005,6 +1007,11 @@ function way(): void {
         shell.modals = [];
         const struck = new Map<string, Set<string>>();
         let low = sim.p.hp;
+        // The cold on the way: how low warmth went, and how far it got in (0 warm .. 3 numb).
+        let lowWarm = warmth(sim);
+        let worst = 0;
+        const t0 = sim.state.tick;
+        const chill = (): void => void ((lowWarm = Math.min(lowWarm, warmth(sim))), (worst = Math.max(worst, coldStage(sim))));
         for (let i = 1; i < cells.length && !sim.p.dead; i++) {
           const [fx, fy] = cellOf(content, sim.state.room)!;
           const [tx, ty] = cells[i];
@@ -1022,6 +1029,7 @@ function way(): void {
             for (const a of sim.rs.actors)
               if (a.kind === 'enemy' && isHostile(sim, a) && (a.ai.atk > 0 || a.ai.draw > 0)) (struck.get(sim.room.name) ?? struck.set(sim.room.name, new Set()).get(sim.room.name)!).add(a.ref);
             low = Math.min(low, sim.p.hp);
+            chill();
           }
           if (sim.state.room === here) {
             console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: stuck in ${sim.room.name}`);
@@ -1043,7 +1051,8 @@ function way(): void {
           if (!sim.p.words.includes('word:sol')) console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: the rune was not read`);
         }
         const list = [...struck].map(([room, kinds]) => `${room} (${[...kinds].join(', ')})`);
-        console.log(`  ${when.padEnd(5)} ${gentle ? 'gentle' : 'fair  '}: ${struck.size} fight${struck.size === 1 ? '' : 's'}${list.length ? ': ' + list.join('; ') : ''}; lowest health ${Math.round(low)}/${sim.p.maxHp}${sim.p.dead ? ', DIED' : sim.state.room === 'dolmen' ? '' : `, did not arrive (in ${sim.room.name})`}`);
+        const cold = `; warmth fell to ${Math.round(lowWarm)} (${['warm', 'chilled', 'cold', 'numb'][worst]}) in ${Math.round((sim.state.tick - t0) / 20)}s`;
+        console.log(`  ${when.padEnd(5)} ${gentle ? 'gentle' : 'fair  '}: ${struck.size} fight${struck.size === 1 ? '' : 's'}${list.length ? ': ' + list.join('; ') : ''}; lowest health ${Math.round(low)}/${sim.p.maxHp}${cold}${sim.p.dead ? ', DIED' : sim.state.room === 'dolmen' ? '' : `, did not arrive (in ${sim.room.name})`}`);
       }
   }
 }

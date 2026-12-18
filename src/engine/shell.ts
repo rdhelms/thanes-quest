@@ -1182,7 +1182,7 @@ export class Shell {
     };
     // In the dark there is nothing to be seen to try, only the light to make.
     for (const t of sim.isDark() ? [] : close) {
-      if (t.take) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      if (t.take && !t.unoffered) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
       for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
@@ -1455,7 +1455,8 @@ export class Shell {
       [`Sound effects: ${s.sound ? 'on' : 'off'}`, flip('sound')],
       [`Walking: ${s.tapToWalk ? 'tap to start and stop' : 'hold the key'}`, flip('tapToWalk')],
       [
-        `Fights: ${this.sim.state.flags.gentle ? 'gentle' : 'fair'}`,
+        // Gentle is gentle with the cold as well, where there is any: it does not bite at all.
+        `${this.content.cold ? 'Fights and cold' : 'Fights'}: ${this.sim.state.flags.gentle ? 'gentle' : 'fair'}`,
         (i) => {
           // This one belongs to the game in progress, and is saved with it.
           const gentle = !this.sim.state.flags.gentle;
