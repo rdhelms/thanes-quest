@@ -743,3 +743,11 @@ wolf ("You take the pelt"). Health about half.
 Third wolf fight tonight. Wolves are the most common thing in this game and every one is the same
 fight. I'm tired of wolves.
 
+## clock 2:27 (~1:54 real)
+
+North wall: three reavers at a fire. "Nobody goes through here for nothing. The toll is whatever
+you've got on you. Pay it, or go round." `talk to reaver` and `tell reaver about ragna` both got
+the exact same line ("A hand comes out, palm up..."). I hoped being friends with the Ragna reavers
+would count for something with these ones. Nope, same answer. Paid my 20 silver ("pay toll"):
+"Go on, then. Nobody comes back through to pay twice." Ooh, ominous.
+
