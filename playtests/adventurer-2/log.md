@@ -537,3 +537,44 @@ the ridge, by itself". If it was, the game didn't say, and I'd rather it had let
 Touched the stone: "VETH. Open. Away. Make room." Theory: VETH opens the barrow door. And the place
 swept for forty years with nobody in it...
 
+## 00:33 — Thorn Dell and Ragna (clock 2:08)
+
+Thorn Dell, the "reavers". Arriving: '"That's far enough," calls an old reaver from the end of a
+sledge. He does not' — cut off again in the two-line strip (third time). And this is the third camp
+in a row that opens the same way: the watchtower camper ("That's near enough to talk" / "Far
+enough"), the bandits, now these. Then: "Say it from there," says the old reaver.
+DOESN'T FIT (voices): "Say it from there," is word for word what the big man at the bandit camp
+said. Two different men, the same line. Cost: the reavers instantly felt like a re-skin of the robbers.
+And the shape is the same, too: a band who look like enemies, sympathetic up close, with a message
+for me to carry back to someone in the village. It worked beautifully once. Twice in twenty minutes
+is a formula. My enthusiasm dropped a notch here, honestly.
+
+That said, the content is good: "This is my mother. She was born in Hollowmere, and she's going home to
+be put with her own people, and not hung up on the oak with ours." / "We've sat a fortnight at this
+fire, working out how a reaver asks a village for anything. We'd not got far." / "Tell her the name
+was Ragna, and see what she says." A body on a sledge, roped "at the head, the middle and the feet".
+(DOESN'T FIT, small: the sledge is drawn as a little wooden sledge with nothing much on it.)
+
+"breathe on ember" there → "The coal dims, as if to say: not while something is trying to kill you."
+Nobody was. Cost: I walked back, about seven screens.
+
+Back in the hall: DOESN'T FIT: "talk to marta" → "There is nobody of that name here." I searched the
+inn, the barrow, asked "where is marta" (got Tova's line about Marta) and "where is the elder" (got
+the exits of where I was standing). Four minutes, and real irritation. Then back in the hall "talk to
+elder" worked and she was there all along — or arrived on my second visit; I couldn't tell which.
+
+Marta: "It's still the coldest winter anyone can remember ... It's colder every day. I can count,
+Thane. One hearth doesn't mend that." ... "Next winter will be colder than this one. She'll be eight."
+... "Go up past Gorm's to the tarn ... and ask Fenn why. He'll tell you it's my fault. He'll be half
+right." — Good. Main story hook #2. New task: Where the Wind Stops.
+Ragna: "Ragna Toft ... She went over the pass with a reaver when I was small, and her father burned
+everything she'd left behind, in the square, so the whole valley could watch ... It's Sigga's bakehouse
+now, the Toft house." "Reavers who'd sit a fortnight in the snow sooner than walk in without asking.
+I didn't know there were any." She'll let them in at the ford, spears left behind, and bury her under
+the Toft stone by the barrow door, because "it takes the whole village leaning on it, and there's not
+enough of the village that remembers her kindly." — That's a fine, sad, unsentimental resolution.
+I'd hoped VETH ("Open. Away. Make room.") would open the barrow for Ragna, and the swept place with
+nobody in it would turn out to be hers. Typed: "ask marta about veth" → the "past what I know ... Ask
+Fenn" line again. "tell marta i can open the barrow" → unknown word "open" (though "open door" works).
+The parser doesn't know its own verbs inside "tell".
+
