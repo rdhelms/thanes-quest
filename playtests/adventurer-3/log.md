@@ -116,3 +116,27 @@ Gorm the farmer: seed grain taken by three robbers camped south-west below the p
 TOLD: Toke: pack lies up in the pinewood west of the square (I've seen it: true). Robbers: three, in the hollow below the pinewood, can't get a fire to take. Gorm: 25 silver for the grain.
 
 Tasks: The Cold Hearth, Wolf Winter, and (presumably) the grain. Want vs have to: I want the hall, I want to see Tova.
+
+### 12:12 (clock 0h35)
+Gorm also has topics "The sheep" and "The old watchtower" I didn't get to (closed the menu by accident). Back later.
+
+The Elder's hall. Clicked the door. "Inside, the hall is colder than the square. Frost has grown on the walls in long white feathers, all leaning toward the hearth." I'm so tired I sit at the end of the bench by the door. "Not there," says the woman. She does not say why. Then LOOK AT CUP: "A plain horn cup at the end of the long table nearest the door, with its ale frozen solid in it. Nobody sits on the bench in front of it." Marta on the cup: "It was the last Elder's to see filled, and the one's before her. I asked her once who for. She didn't know. She saw it filled all the same. So do I." That is exactly Tolkien's glimpse of a history never told. Best moment so far for me. I want to know who that cup is for and I suspect I never will, and that's fine.
+
+The picture: dark stone hearth, no fire, a little girl in a bed, a grey woman on a stool, two banners, a bookshelf, blue frost along the walls. Matches the words.
+
+LOOK AT CHILD: "lying on her back with her mouth a little open, as if she had been about to say something and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all." So Odd's "She had her mouth open for it" was literal. She isn't sick; she's stopped. TOUCH CHILD: "Marta's eyes come up, and you take it back. But you were near enough to know that there was no warmth coming off the child at all, and none going in." Good.
+
+Marta: Tova "took the lung-cold" (she says it "the way you would read out a list of stores"). She wants a black remedy from Runa the herb-wife, down the south road past the old watchtower, "there and back in a day". Then: "There's nobody in Hollowmere I can spare. You, I can spare." Then: "Her lips move once, without a sound you can catch. A cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair." And again when I ask about the hearth: "Her lips move."
+
+THEORY (12:12): Marta is doing it. Coldhand. She is keeping Tova frozen, stopped between breaths, so she can't die of the lung-cold, and the cold she's holding is what's laying every fire in the valley down. Sending me for medicine she knows won't help, or to get me out of the way, or because she hopes it will. The frost leans toward her hearth. I'm fairly sure. If I'm right, it's a good premise, a person doing a terrible thing for love, the human heart in conflict with itself, and the game shows it rather than says it.
+
+Against that, a hard editor: "You, I can spare" lands after Halla already said "Marta's been looking for somebody she can spare" and after "Who would miss you?" Three times. "Who would miss you?" alone was perfect; the other two explain it. Cut them.
+
+DOESN'T FIT (small): the hall shelf: LOOK AT BOOKS "The village's whole library: nine books, three of them about sheep." READ BOOK: "It is about sheep. So is the next." It's a joke, and I smiled, but I'm the person who reads every book in Skyrim and this was the village's whole library in the Elder's own hall. I wanted one page of a history or a ledger. Cost: a small disappointment, not a contradiction.
+
+DOESN'T FIT (small): LISTEN TO MARTA in her hall: "Wind, and under it the creak of snow settling." A canned outdoor line, indoors. ASK MARTA ABOUT COLD: "It's winter. We've had winters before." Good evasive line, in character.
+
+TOLD (Marta): Runa is down the south road past the old watchtower; there and back in a day; "Halla will see you have a flint for the way." I'll check that Halla gives me a flint.
+TOLD (Marta): she doesn't intend to have the barrow opened this winter.
+
+Want vs have to: I *want* to get that bottle, mostly to see whether I'm right about Marta. But I have a hatchet and 5 silver, and wolves and bandits on the map. The south road it is.
