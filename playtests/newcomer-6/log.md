@@ -49,3 +49,25 @@ THEORY: Tova is dead (or something worse) and Marta is hiding her up at the hall
 TOLD: The hall is "the long one across the square". Tova is at the hall with Marta.
 
 I have 0 silver, so the shop rows mean nothing to me yet.
+
+## 15:12 Odd, and the hall (clock 0 h 11)
+
+Walking left in the square gave me "Talk to Odd the smith" and "Take wood" buttons. Nice: I didn't have to find the man, the button found me. The man on the step is Tova's father. "My forge is cold... You work it while it's in the metal, and then it's gone, and you've had what you're going to get. That's the trade." He looks at his hands. "That's the trade."
+
+As her: I understood that he's talking about his daughter without saying it. A hard editor might cut the second "That's the trade", but I liked it; it's what a man in that state would do. Then "His girl": "She's seven." ... "She was going to say something. She had her mouth open for it." That one stopped me.
+
+The hall: cold inside, frost feathers leaning toward the hearth. I sit on the bench by the door and a woman says "Not there." "You get up. She does not say why." Then one cup on the bare table, at the end nearest the door. The woman is Elder Marta. I had not realised the purple-muffler Elder at the inn and "Marta" (who Sigga and Halla said had Tova) were the same person until her name came up. Fine, now I know. She had got to the hall ahead of me; reasonable.
+
+She wants me to fetch "a black stuff" from Runa, a herb-wife "down the south road past the old watchtower... there and back in a day, if the wolves are busy elsewhere." Why me: "There's nobody in Hollowmere I can spare. You, I can spare." Which pays off "Who would miss you?". That made me sit up. Then her lips move without a sound and the cold goes through the hall and the frost feathers grow.
+
+The cup: "It was the last Elder's to see filled, and the one's before her. I asked her once who for. She didn't know. She saw it filled all the same." Lovely and strange, though as a skimmer I'm not sure what to do with it.
+
+Tapped the pallet: Tova, mouth a little open "as if she had been about to say something and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all." Kept shots/hall-first.png.
+
+As her: this is a ghost story about a sick child, and I'm in. I'm worried about her. That's real.
+
+THEORY: Marta is doing this. Her lips move and the cold grows. She has frozen Tova to stop the lung-cold killing her, and that is what pulled the fires down all over the valley. "No worse than she was" is literally true. The bench by the door and the cup may be for someone lost before.
+
+TOLD: Runa, south road, past the old watchtower; there and back in a day; wolves maybe. "Toke can't draw his bow", "Gorm would be no use to me dead".
+
+Want vs have to: I *want* to go. For the girl, not for Marta.
