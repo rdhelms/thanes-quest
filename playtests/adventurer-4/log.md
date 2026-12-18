@@ -157,3 +157,22 @@ LIGHT THEIR FIRE (I had to): it catches, lies down, goes out. "Every night," say
 DOESN'T FIT: ASK SIGRUN ABOUT THE BOW: "Sigrun is not here." She's standing there and was named a minute ago. TALK TO WOMAN gets the big man's line. TALK TO YOUNGEST: unknown word; LOOK AT BOY: nothing like that here. So two of the three people are props. Cost: dented the scene a bit; I wanted to talk to Sigrun.
 
 Now a real choice: Gorm's spring or theirs. Nobody's told me what to do. I'm going to leave the sack and take their message to Gorm, and see what he says. (Saved in slot 2 here first, I admit, in case I want to try taking it.)
+
+## 19:04 A Stolen Spring, done properly
+
+Took the message back (four screens' walk, about two minutes by the clock; I didn't mind, I wanted to see his face). Gorm: "They never opened it." / "What does a man who's got no field want with seed grain? He wants a field." The east field, halves, a roof. "And tell the one with the bow I'd just got out of bed. A man doesn't look his best." He'd heard the laugh as contempt; I never even told him she laughs when frightened, and he got there himself. That's character revealed by a choice.
+Back to the camp (another two minutes). The big man lays the sword down in the snow. "Halves," he says. "He'll be robbed." I laughed out loud. Sigrun puts the sack in my arms: "He'll want to see it come back over his own doorstep. Not in our hands." The youngest (a girl; I'd assumed a boy) runs back with a sock of silver: "I was keeping it. Don't tell the others."
+Gorm counts out 25, "every coin in the house", then: "There's three more to feed now, so you'll not get the cheese." And there they are in the inn afterwards, by the bar, with Ash and Toke. The world changed because of what I did.
+This is the best side quest I've played in a long while: no fight, a misunderstanding cleared by carrying words back and forth, and everybody comes out a bit more human. Want, not have to, all the way.
+
+DOESN'T FIT: after they leave, the camp LOOK says "Whoever camped here has gone, and taken nothing with them but themselves." A box earlier: "They go up out of the hollow with everything they own on their backs." And LOOK IN CHEST still calls them "the bandits". Cost: none, only noticed, but it's the kind of thing that tells me the text wasn't re-read after the scene was written.
+DOESN'T FIT (stale): THINK still says "Halla at the inn has a flint" after she gave it me. Cost: a second's doubt.
+The chest: "Twenty silver, and a red draught somebody was saving. None of it was theirs, and they have left all of it." Took it automatically. Fine. 57 silver now.
+
+## Retelling (1 h 11 min by the clock)
+
+You walk into a valley where eleven houses have one chimney smoking. On midwinter night every fire "lay down" and won't stay lit, and a seven-year-old is lying in the Elder's hall not dying and not doing anything, with frost on her eyelashes and her mouth open as if she were about to speak. The Elder, a frightening old woman, looks at you and asks "Who would miss you?", and when you can't answer, says "Good." She's sending you for medicine, but you can see her lips moving over the child, and the frost growing, and you're pretty sure she's the reason the fires are out. Meanwhile I found a hunter's lost dog by calling her name in a wood full of wolves, and talked three starving refugees and a robbed farmer into sharing a field instead of fighting. Nobody's swung a sword yet and I've had the best hour of an adventure game in years. It looks like a 1990 Sierra game drawn by someone with more time.
+
+**Against the bar.** Nearest to wow: CALL ASH in the pinewood, and the wolf going off up the hill "by itself". Close second: "Halves. He'll be robbed." Furthest from it: being told I can't go southwest by a screen that just told me the camp was south-west; and LOOK AT ASH saying she isn't here. What would stay with me: Sigga's little loaf for Tova on the board with the others. That, and the frozen child's open mouth.
+
+**The first hour: would I pay $20?** Yes, without hesitation, on the strength of this hour alone. It's doing something I pay novelists for. I'd want my money back only if the rest turns into fighting wolves in randomly generated fields.
