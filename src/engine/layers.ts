@@ -1,6 +1,6 @@
 // Backdrop layers. Each takes loosely-typed parameters from a LayerDef.
 
-import { R } from './palette';
+import { R, rampSize } from './palette';
 import { PH, PW, Scene, distSeg } from './scene';
 import { clamp, fbm, hash2, vnoise } from './noise';
 import type { LayerDef, SceneDef } from './types';
@@ -120,18 +120,34 @@ function tufts(sc: Scene, hz: number, count: number, seed: number): void {
 }
 
 /**
- * Prints across the snow, from one point to another: a beast's (pairs of small dents, staggered),
- * a hare's (fours, in bounds), a person's (single file), or a sledge's runners (two long grooves).
+ * Prints across the snow, from one point to another: a wolf's (pairs of small dents, staggered),
+ * a bear's (broad pads, wide apart), a hare's (fours, in bounds), a person's (single file), a
+ * child's, or a sledge's runners (two long grooves). 'wings' is the brush of an owl's two wings
+ * either side of the first point. `fade` 1 is prints a day or two old, rounded and half filled.
  */
-function prints(sc: Scene, pts: [number, number][], kind: string, seed: number): void {
+function prints(sc: Scene, pts: [number, number][], kind: string, seed: number, fade = 0): void {
+  // Fresh prints are sharp and dark at the bottom; old ones shallow, and some are gone altogether.
+  const [deep, lip] = fade ? [0.72, 0.88] : [0.62, 0.82];
+  const steps = rampSize(R.snow);
   const dent = (x: number, y: number, w: number): void => {
     for (let i = 0; i < w; i++) {
       const [px, py] = [Math.round(x) + i, Math.round(y)];
       if (px < 0 || px >= PW || py < 0 || py >= PH || sc.ramp[py * PW + px] !== R.snow || sc.pri[py * PW + px] !== 0) continue;
-      sc.shadow(px, py, 0.72);
-      sc.shadow(px, py - 1, 0.9);
+      sc.shadow(px, py, deep);
+      // The bottom of a print is a whole shade darker, never dithered away into the snow round it.
+      const at = py * PW + px;
+      sc.shade[at] = (Math.floor(sc.shade[at] * (steps - 1)) + 0.05) / (steps - 1);
+      sc.shadow(px, py - 1, lip);
+      if (py + 1 < PH && sc.ramp[(py + 1) * PW + px] === R.snow) sc.shadow(px, py + 1, (deep + 1) / 2);
     }
   };
+  if (kind === 'wings') {
+    const [x, y] = pts[0];
+    for (const side of [-1, 1])
+      for (let f = 0; f < 5; f++)
+        for (let t = 2; t < 9 + f; t++) dent(x + side * t, y - 1 + Math.round((f - 2) * (t / 7)), 1);
+    return;
+  }
   for (let s = 0; s + 1 < pts.length; s++) {
     const [[x0, y0], [x1, y1]] = [pts[s], pts[s + 1]];
     const len = Math.hypot(x1 - x0, (y1 - y0) * 2);
@@ -139,20 +155,26 @@ function prints(sc: Scene, pts: [number, number][], kind: string, seed: number):
     // Across the line of travel, for the two feet or the two runners.
     const [nx, ny] = [-uy * 2, ux * 0.5];
     if (kind === 'runners') {
-      for (let t = 0; t < len; t += 1) for (const side of [-1, 1]) dent(x0 + ux * t + nx * side * 2, y0 + uy * t + ny * side * 2, 1);
+      for (let t = 0; t < len; t += 1) if (!fade || hash2(t, s, seed) > 0.25) for (const side of [-1, 1]) dent(x0 + ux * t + nx * side * 2, y0 + uy * t + ny * side * 2, 1);
       continue;
     }
-    const pace = kind === 'hare' ? 11 : kind === 'boots' ? 6 : kind === 'small' ? 4 : 7;
+    const pace = kind === 'hare' ? 11 : kind === 'boots' ? 6 : kind === 'small' ? 4 : kind === 'bear' ? 10 : 7;
     for (let t = hash2(s, 1, seed) * pace, k = 0; t < len; t += pace, k++) {
+      if (fade && hash2(k, s + 7, seed) < 0.2) continue;
       const [x, y] = [x0 + ux * t, y0 + uy * t];
       if (kind === 'hare') {
         dent(x, y, 1);
         dent(x + 2, y, 1);
         dent(x + 4 + nx, y + ny + 1, 2);
-      } else if (kind === 'boots') dent(x + (k & 1 ? nx : -nx), y + (k & 1 ? ny : -ny), 2);
+      } else if (kind === 'boots') dent(x + (k & 1 ? nx : -nx) - 1, y + (k & 1 ? ny : -ny), 3);
       // A child's: short steps, small feet, and wandering a little either side of the way.
       else if (kind === 'small') dent(x + (k & 1 ? nx : -nx) * 0.7 + (vnoise(t * 0.08, s, seed) - 0.5) * 4, y + (k & 1 ? ny : -ny) * 0.7, 1);
-      else {
+      // A bear's: broad pads, two rows a long way apart, the hind foot set down in the fore.
+      else if (kind === 'bear') {
+        const side = k & 1 ? 1 : -1;
+        dent(x + nx * side * 1.6 - 1, y + ny * side * 1.6, 4);
+        dent(x + nx * side * 1.6, y + ny * side * 1.6 + 1, 3);
+      } else {
         dent(x + (k & 1 ? nx : -nx), y + (k & 1 ? ny : -ny), 2);
         dent(x + 3 + (k & 1 ? -nx : nx), y + (k & 1 ? -ny : ny), 1);
       }
@@ -291,7 +313,7 @@ export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => v
   snow: (sc, l, def) => snowfield(sc, num(l, 'from', hz(def) + 4)),
   path: (sc, l, def) => path(sc, hz(def), (l.pts ?? []) as [number, number][], num(l, 'w', 12)),
   tufts: (sc, l, def) => tufts(sc, hz(def), num(l, 'count', 40), num(l, 'seed', 90)),
-  prints: (sc, l) => prints(sc, (l.pts ?? []) as [number, number][], typeof l.v === 'string' ? l.v : 'paws', num(l, 'seed', 7)),
+  prints: (sc, l) => prints(sc, (l.pts ?? []) as [number, number][], typeof l.v === 'string' ? l.v : 'paws', num(l, 'seed', 7), num(l, 'fade', 0)),
   stonewall: (sc, l) => dungeonWall(sc, num(l, 'floor', 98)),
   flagstones: (sc, l) => dungeonFloor(sc, num(l, 'floor', 98)),
   ice: (sc, l) => ice(sc, num(l, 'x', 160), num(l, 'y', 130), num(l, 'rx', 80), num(l, 'ry', 22)),

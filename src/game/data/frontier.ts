@@ -3,6 +3,7 @@
 
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { finds, wordSays } from './finds';
+import { trails } from './trails';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
 // something to read, something to try, and something that only ORUN shows. All but the last are
@@ -576,6 +577,7 @@ export const frontier: FrontierDef = {
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
   sights,
   finds,
+  trails,
   wordSays,
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
   // little does. A reaver camp is never empty.
@@ -873,24 +875,25 @@ export const frontier: FrontierDef = {
       '%s stands in the throat of the gap, and does not come out of it to meet you. It does not need to.',
       '%s stand across the throat of the gap, and do not come out of it to meet you. They do not need to.',
     ],
+    noTracks: 'No prints here worth the reading: only your own, and the wind\'s.',
+    // Small things' prints, which go nowhere in particular. Whatever else crosses the snow is on a trail (see trails.ts).
     prints: {
-      paws: [
-        'Wolf prints, big and splayed, crossing the snow at a trot without stopping. Whatever it was after was not here.',
-        'Prints of a pack going single file, each in the last one\'s steps, so that you could take them for one wolf if you did not know better.',
-        'A wolf went this way, and stopped once, here, and sat, and went on. The snow remembers all three.',
-      ],
       hare: [
         'A hare\'s prints, in fours, a long bound apart: something going somewhere in a hurry, and in no doubt about where.',
         'Hare tracks, looping back on themselves twice, the way a hare does when it thinks it is being followed. Perhaps it was.',
       ],
-      boots: [
-        'Boot prints, one pair, going the same way you are. A day old, or two. Whoever made them was not carrying much, and did not stop.',
-        'Somebody walked across here in boots too big for them, stuffed with straw by the shape of the heel. They kept looking back: every few steps, the prints turn.',
-        'Prints of boots, two pairs, one big and one small, the small ones having to take two steps for every one of the others. Then, halfway across, only the big ones, sinking deeper.',
+      owl: [
+        'A hare\'s prints, in fours, a long bound apart, going hard across the open snow. In the middle of it they stop. Either side of the last print the snow is brushed in two long fans, like the strokes of a broom. Nothing goes on from there.',
       ],
     },
     denKeeps: ['%s keeps to its own ground, and watches you.', '%s keep to their own ground together, and watch you. Nothing has come at you yet.'],
     kill: 'What is left of a red deer, opened up and frozen stiff, with the snow round it trodden pink. Whatever killed it has been at it a day or two, and means to be at it a day or two more.',
+    killTake: 'You go down on one knee by the carcass and work fast, with one ear on the trees, and come away with a haunch: frozen hard, and whole, and nobody else\'s now.',
+    killTaken: 'There is nothing left on it worth taking. You saw to that.',
+    killBusy: 'Not with them at your back.',
+    den: 'Bones, dragged in under the overhang and cracked: deer, mostly. Among them a traveller\'s pack, with the strap still buckled, and a boot.',
+    denSearch: 'You work the pack free of the bones, quickly. Inside, under a loaf frozen to stone: {purse} silver in a stocking. The boot you leave where it is.',
+    denEmpty: 'Bones, and an empty pack, and a boot. Leave them.',
     wall: 'A length of wall, mortared once, now held up mostly by habit. The courses are dressed and close. Whoever laid them did not mean it to be a ruin.',
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',
     stairBelow: 'The stair is behind you, under the arch. That is the only way out, and it goes up.',

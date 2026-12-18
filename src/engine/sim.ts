@@ -484,6 +484,21 @@ export class Sim {
   }
 
   /** Is the player near a thing or actor, named by id (or a character/enemy id)? */
+  /**
+   * Whether anything still keeps its own ground in a room: one of its spawns with a post that is
+   * not down, or has been down long enough to be back. Asked of rooms the player is not in.
+   */
+  kept(id: string): boolean {
+    const def = roomOf(this.content, id);
+    const rs = this.state.rooms[id];
+    return (def?.spawns ?? []).some((s) => {
+      if (!s.post || this.content.enemies[s.kind]?.undead || !all(this, s.if)) return false;
+      if (!rs?.dead.includes(s.id)) return true;
+      const fell = rs.deadAt?.[s.id];
+      return !!s.respawn && fell !== undefined && this.state.tick - fell >= s.respawn;
+    });
+  }
+
   isNear(id: string, d?: number): boolean {
     const thing = this.things().find((t) => t.id === id);
     const actor = thing ? undefined : this.rs.actors.find((a) => a.id === id || a.ref === id);

@@ -170,7 +170,11 @@ you from one screen into the next until you are back in the valley or at a haven
 steading where somebody lives), or, when fights are gentle, not at all. What holds a place you were
 sent to stays there, to be dealt with there. The four screens round the Giant's Table have nothing
 living in them by day. By night the dead come up to the Table, to the edge of the light of the rune
-under it, and stand there facing it; they turn for nobody, and come no nearer. Some screens have tracks across the snow, to be looked at, and some of the
+under it, and stand there facing it; they turn for nobody, and come no nearer. Some screens have prints across the snow. A line of them goes on over the edge into the next
+screen, for a few screens: wolves, a bear or reavers going home to the ground they keep (fresh while
+it is kept), or the old prints of somebody who fled the cold, going to what they left behind. LOOK
+reads them, `follow` (or the Follow the tracks button) goes the way they go and reads each new
+screen, `backtrack` goes back, `how old` dates them, and Toke and Brekka teach reading them. Some of the
 valley's roads have something of their own (stones, fences, a fold). Walking into a place with a
 name of its own for the first time, or one you were sent to, writes its name across the picture and
 stops you, so a held thumb does not carry you through it.

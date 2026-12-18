@@ -34,6 +34,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('at' in c) return c.at.includes(s.room);
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
+  if ('kept' in c) return sim.kept(c.kept);
   if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
   if ('not' in c) return !test(sim, c.not);
   return c.any.some((x) => test(sim, x));

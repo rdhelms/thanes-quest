@@ -768,6 +768,8 @@ export class Shell {
   private absorb(): void {
     let ended = false;
     const events = this.sim.drain();
+    // Two remarks made at the same moment are both shown, one after the other, not the second over the first.
+    let noted = false;
     for (const [i, e] of events.entries()) {
       if (e.t === 'say') {
         // News that keeps is not told in the middle of a fight: a word of it under the picture, the rest after.
@@ -787,7 +789,8 @@ export class Shell {
         // A note that goes with something said is shown once that has been read, not in the
         // middle of it: whether it came just after the words or just before them.
         if (this.modal?.k === 'msg' || events.slice(i + 1).some((x) => x.t === 'say')) this.noteHeld = this.noteHeld ? `${this.noteHeld} ${e.text}` : e.text;
-        else this.showNote(e.text);
+        else this.showNote(noted && this.noteText !== e.text ? `${this.noteText} ${e.text}` : e.text);
+        noted = true;
       }
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });

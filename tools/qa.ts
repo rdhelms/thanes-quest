@@ -688,7 +688,8 @@ function tries(): void {
         sim.p.y = t.y + 2;
         sim.drain();
         sim.step([{ t: 'say', line }]);
-        const first = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : e.t === 'died' ? ['(died)'] : []))[0] ?? '(nothing)';
+        // A walk, with a word under the picture, is an answer too (following tracks).
+        const first = sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'died' ? ['(died)'] : e.t === 'walk' ? ['(walks)'] : []))[0] ?? '(nothing)';
         tried++;
         if (stock.has(first) || first === '(nothing)' || first.startsWith('The saga has no use')) bad.push(`${id} / ${t.id}: "${line}" -> ${first.slice(0, 60)}`);
       }
