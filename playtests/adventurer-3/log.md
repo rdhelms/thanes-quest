@@ -495,3 +495,19 @@ The sun's name: "cut under the Giant's Table, in the south, beyond the first wal
 So there's a first wall to the south and a last wall to the north and I'm between them. That's the "vast" I wanted. Now I want to go.
 
 DOESN'T FIT (small): LOOK AT MOONSTONE, the hut's own noun: "You see nothing like that here." And Level 4 popped up as a menu again and ate a keypress.
+
+### 14:40 (clock 2h55)
+Bought the mail shirt at the smith's. "He did not die in it. He died out of it." Fine line; somebody's story I'll never get. Sold the wolf pelt ("Bellows leather"). Saved to slot 2 in Hollowmere.
+
+### 14:45 (clock 2h58) The road south
+Went south on foot rather than GO TO, because I want to see it. Hungry Flat: "Something howls at the foot of it, to the west." (The wolves' way, as Fenn said.) CLIMB WALL: "think kindly of passes." Fair. VETH at the wall: a ring of snow thrown off it, nothing else. Bone Hollow: "A camp with nobody in it." SEARCH CAMP: "You see nothing like that here." DOESN'T FIT: the game's own noun, in the place's own one-line description. White Mile: "Somebody has a fire going at the foot of it, close by to the east." That is good directional writing: the world telling me where people are by what I'd see from here.
+
+### 14:50 (clock 3h00) Robbers' Gate
+Night, aurora, three reavers round a fire in a gap in the rock wall. Nice picture.
+TALK: "All of it. Every coin you have. Then you walk through, and we never saw you." I have 46.
+TELL THE REAVER ABOUT GORM (I've just talked three robbers into farming, so I wanted to try it): the same palm-up line again. Fair enough that it doesn't work, but it ignored me rather than refused me. After the grain quest I expected these men to at least have an opinion about honest work.
+SAY ISKA: "Everything near you stops where it is." The fire went flat. I walked toward the gap... and "Far enough," says the biggest of the reavers, and gets up from the fire. DOESN'T FIT: the word just stopped everything near me and he stands up and talks. The fire was burning again too. ISKA held a child for forty years; it can't hold a reaver for four seconds? Either tell me living men shrug it off or don't let him move. Cost: real. I had a plan and the game didn't keep its own rule.
+LOOK AT THE REAVERS: "The biggest of them, in a fur cloak that was made for somebody else. The others look at him before they look at you. It is old, and scarred, and bigger again. Think before you close with it." DOESN'T FIT: first two sentences are lovely, then it calls the man "it", "old, scarred, bigger again": that's a beast description bolted on. 
+SAY VETH: "What is near you is thrown back." One reaver vanished off the screen and the fight started. Then the dance: I couldn't reach them from the ledge ("Your blow finds only air. A blow lands only on what is within arm's reach"), walked round, guard on the gold "!", swing. Two down. "The last of the reavers goes down, and the gap is open." "You take 3 silver from the body." DOESN'T FIT: no bodies on the ground, and the one VETH threw back never came back or showed up dead. And between the start and end of a short fight, night went to full day.
+Perk picker came up (Bulwark / Riposte); the arrow key I was holding to walk scrolled it. Ate my input again.
+Honest feeling: the talking-the-robbers-round quest made me want a talk option here. There isn't one. You pay, or you fight. For a game that just taught me words can stop people and kindness can turn robbers, that's a step back.
