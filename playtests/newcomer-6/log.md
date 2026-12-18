@@ -355,3 +355,51 @@ SOL there: "the dead lean into the rock as if the light were a wind at their bac
 A box frozen in ice, and this time it's drawn and standing next to it gives buttons: Open the box / Light a fire / Hack at the ice. I lit a fire ("most of an hour before the ice lets go"), opened it: "48 silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now." First money I've had. The earlier box at the Grey Ward never gave me these buttons; I think I just wasn't standing close enough, and couldn't see it to walk to it.
 
 So now I know: SOL didn't open *this* box (it did something to the dead instead), but it did open the other. A bit inconsistent, but each answer made sense where it was.
+
+## 16:16 The gate, and where the wind stops (clock 1 h 59)
+
+The Gate (shots/the-gate.png): "two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved." They turn their heads all together and lift what is left of their spears. Fenn's description held exactly. TOLD, held.
+
+I said SOL. "They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open." No fight! I was braced for one. Relief, and it made the trip to the Giant's Table feel worth it: I'd fetched the right word, and the word did the job.
+
+The Old Road: a worn rune stone. "Read rune": "You... stand in the road for a while with your hand on the stone, thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from. The word is ORUN. It shows what is hidden." That's Fenn's stone, the one he looked for sixty years "everywhere but up that road". I saw it coming the moment I saw a rune stone past the gate, and it still landed. Poor Fenn. I'd like to tell him. (Will the game let me?)
+
+Then: "You know when you have come into it, because the wind stops. It does not die down. It stops, the way the snow stopped at the watchtower." Snowflakes fixed in the air at face height "so that you have to go round them". Far ahead, "towers, and the roofs of a town under the snow, and no smoke over any of it."
+
+As her: that's Eldmark, the place Sigga said "nobody is [from], any more". So someone has done to a whole town what Marta did to Tova. I got goosebumps at the flakes you have to walk round. This is the third good moment, and it's because the game set it up with ISKA an hour and a half ago.
+
+Two hours by my clock in total, one this evening.
+
+## 16:20 The wall of snow (clock 2 h 02)
+
+North again: "Here the snow hangs as thick as a wall: a whole sky of it, stopped in the middle of falling. You put your shoulder to it. It does not give."
+
+I tried everything I have, and every one got its own answer, which I appreciated:
+- SOL: "For the length of the word there are shadows: yours, and ten thousand small ones, one under every hanging flake. Then they are gone, and nothing has moved." (Beautiful line.)
+- ORUN: "The footprints show, a hand's depth under the snow here and no more: hers, and the small ones, which have begun to drag." A woman and a small child walked in here. The small steps dragging. As a mother, oof. THEORY: a mother did this, like Marta, to hold a child that was dying, and the whole country froze round them. That's what Fenn's "sum" meant.
+- ISKA: "nothing changes. It is like pouring a cup of water into a lake."
+- Cast Light: nothing visible.
+
+The journal now only says "The road north is open, and there is no track on it" (wrong, now that ORUN has shown me tracks, and no help with the wall). It no longer mentions VETH.
+
+What I half-remember: back when I died at the wolves, the journal text said "(The word VETH, which opens and pushes, is cut in the stone on the west ridge.)" A word that pushes, for a wall that won't give. That must be it. But I have no idea where "the west ridge" is. Nothing on my map is called that.
+
+## Retelling
+
+Second evening. The quest is to find out why every winter is colder. An old grumpy hermit sends you to fetch "the sun's name" from a stone table far in the south, because there's a gate up north guarded by dead soldiers who can't bear it. So you walk south (a long way, on a phone, mostly the same snowy screens), find there's a cliff wall in the way, try one way and there are robbers who want a toll you can't pay, go the other way and there are wolves, die, turn the fights to "gentle", get through, get the word at night under a glowing rune, and then a magic coal takes you home in one tap, which is lovely. Then all the way north: another wall, the same robbers (same words!), another wolf den, and then the strangest, saddest sight: a long line of dead people standing with their faces to a cliff, waiting. You say the sun's word at the gate and the dead soldiers go back inside. Past it, snowflakes hang in the air and you have to walk round them, and far off there's a town with no smoke. And then a wall of stopped snow you can't get through, and under it the footprints of a woman and a dragging child.
+
+### Against the bar
+
+Nearest to "wow": the line of dead waiting at the rock "the way people wait at a door that has not been opened yet", and the snowflakes you have to walk round. Also the footprints. All three are things I saw, not things I was told.
+
+Furthest: the second toll gate with the same three men saying exactly the same lines, and saying "Nothing?" when I'm carrying a bag of pelts. And the wolves, twice. Most of this evening was walking and fighting to get past things that weren't the story.
+
+What would stay with me: the dead waiting at the wall. Marta's muffler unravelled for Tova.
+
+## Stopped (second evening) — clock 2 h 02
+
+Where: in front of the wall of stopped snow, north of the gate. Saved.
+
+Why: it's been an hour; I'm stuck (I need a word I don't have, from a place I can't find), and I don't want to start another long walk tonight.
+
+Would she open it tomorrow? Probably yes, but it's closer than last night. What pulls me back: the footprints and the town, and I want to know if I can tell Fenn about his stone. What pushes me away: I'm stuck, and I suspect "the west ridge" means another long walk and maybe another fight. If I can't find it in ten minutes tomorrow, I'll text my friend or look it up.
