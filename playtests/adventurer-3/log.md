@@ -333,3 +333,16 @@ Inside: "It is pitch dark. Something nearby is breathing, and you hope it is you
 I'd have liked to make a torch out of a pine bough and my wolf pelt, or to burn the hatchet handle. Not offered.
 
 I won't spend Marta's one-use coal on a shopping trip. I'll follow the robbers' prints west first, since they're on the way home.
+
+### 13:28 (clock 1h46)
+Followed the robbers' prints west (the Follow the tracks button worked this time: "The boot prints come in from the east, trodden into a path, to where they keep what they take. Whatever was in the sack is here somewhere."). A camp: two hide tents, a fire burning fine, two robbers (sword, bow), a chest.
+LOOK: "A man with a sword keeps to his own ground, and watches you. Somebody with a bow keeps to their own ground, an arrow on the string, watching you." Generated, but fine.
+TALK TO MAN -> "There is nobody of that name here." Clicking him works: "Everything you're carrying," he says, "and then we'll see." He has not stopped coming.
+DOESN'T FIT: "He has not stopped coming." He was standing still by the fire, and stayed still for a good while after (I let the world run). Then I walked up to the chest by me, LOOK AT CHEST: "A small chest, half drifted over. Somebody meant to come back for it." OPEN CHEST: "You break the frozen hasp. Inside, 10 silver in a rotted purse." Word for word the same as the abandoned chest in the Raven Brake, and here it's sitting in a live robbers' camp while two robbers watch me break it open and do nothing. "Somebody meant to come back for it" in their own camp. "Rotted purse." That's the generator's seam showing, and it made the camp feel like props.
+And: "Whatever was in the sack is here somewhere." LOOK AT SACK, SEARCH HEAP (the tent text says "a heap of other people's things"), TAKE THINGS -> "The things is only part of the scenery." So the trail promised a sack's contents, and there's no sack. Cost: two or three minutes looking, and a real dent: the tracking was the bit of the wild I liked best, and its promise wasn't kept.
+
+The fight: I had to walk up to start it. The swordsman: guard on the gold "!", swing, "Block is now 7. Parried!" He went down in a few swings and dropped a draught. The archer backs off and shoots, and my swings found "only air. A blow lands only on what is within arm's reach" several times until I ran her down. Lost half my health. Tool-wise, my slow hands made the archer harder than it would be for a person. As a fight it's okay: readable, a little bit of skill with the guard. It's not Quest for Glory's or Skyrim's. It's a mechanic, not an event. Nobody said anything when they died; "You take 3 silver from the body." 25 silver.
+
+Journal: this wasn't Thorn Dell (the Elder's reavers). Just a camp the generator put here. So I fought two people for 13 silver and a draught, and nothing in the world will know. That's the Skyrim bandit camp, without Skyrim's notes in the dead man's pocket.
+
+Feeling at 1h46: I'm still in. The hand-written valley is very good; the generated country around it is pretty but repeats itself and makes promises it doesn't keep. I want the torch and the stair under the tower, and I want to see Ash.
