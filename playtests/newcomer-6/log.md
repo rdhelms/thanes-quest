@@ -323,3 +323,21 @@ DOESN'T FIT (words vs picture): I cannot see a box anywhere in the picture, befo
 "Echo. Speaking a runeword gives a little strength back to your spells." I don't know what that means.
 
 One screen west, the coal worked: "the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder's hearthstone, with smoke and broth in your nose." Lovely. That saved me a long walk I'd been dreading, and it felt like coming home. Marta's line ("it'll bring you back to this one, wherever you are") held true. TOLD, held.
+
+## 15:58 North: the same wall again (clock 1 h 44)
+
+Back home Marta says "Wipe your feet," and Tova is learning to knit "with a lump of purple wool... It is Marta's own muffler, unravelled." Oh, that's lovely. The only colour about her, and she's given it to the child. No one says anything about it. That's the game at its best. (Picture: Tova is still drawn in her bed, not "sitting by the hearth". Only noticed.)
+
+Saved, went north: The Barrow (a stone across its door, "one pair of boots, going up and coming back": Marta and her broom; I got that). Alder Track, Grey Crags (a big dead tree finally drawn), the Dead Wood: "A long way north the last wall runs right across the world, and in it, very small, two square towers." (Not drawn. Only noticed.)
+
+A dead walker stopped, turned and hit me: "the cold of it goes in further than the blade." I said SOL and they went. That felt good: my word, not my hatchet.
+
+Then: Thieves' Nick. Three reavers by a fire in a gap. Word for word the same as the south: "Far enough... Nobody goes through here for nothing. The toll is whatever you've got on you. Pay it, or go round." I now carry three wolf pelts, firewood, a ring and a book. "Pay the toll": "Nothing?" They look you up and down. "Then you're no use to us..."
+
+DOESN'T FIT (said vs happens), again and worse: I'm carrying things, and the toll is "whatever you've got on you". They still say "Nothing?". Cost: I can't pay, so I have to go round, again. And again I don't know which way.
+
+West: The Crowding Thicket ("High on a bough of one of the pines, something hangs on a cord." Can't see it, no button, moved on), The Wide Waste, then Howling Notch: three wolves in a gap. Same as the south.
+
+As her: this is the moment the game started to feel like a computer game rather than a story. The south and the north are built the same way: a wall, a toll gate with the same three men and the same words, and a wolf den in the other direction. The first time it was a place; the second time it's a pattern. And I'm walking back and forth along walls on a phone. I'm 45 minutes into this evening and most of it has been walking and two fights.
+
+Want vs have to: have to.
