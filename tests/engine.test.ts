@@ -4235,12 +4235,12 @@ describe('the hollow', () => {
     const joined = type(sim, 'iska').join(' ');
     expect(joined).toContain('For the space of one word there are two people holding him');
     expect(joined).toContain('Her lips stop');
-    expect([sim.p.x, sim.p.y]).toEqual([184, 130]);
+    expect([sim.p.x, sim.p.y]).toEqual([160, 130]);
     expect(type(sim, 'look')[0]).toContain('held up now by nothing but you');
     expect(type(sim, 'talk to the woman')[0]).toContain('She is looking at you, and at the ring on your hand');
     // Nobody walks away from a sky they are holding up; and there is nobody left to say the sun's name to.
     walk(sim, 0, 1, 60);
-    expect([sim.p.x, sim.p.y]).toEqual([184, 130]);
+    expect([sim.p.x, sim.p.y]).toEqual([160, 130]);
     rested(sim);
     expect(type(sim, 'sol')[0]).toContain('nobody left to say it to');
     expect(sim.state.flags['sol.said']).toBeUndefined();

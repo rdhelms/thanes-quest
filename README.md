@@ -111,9 +111,13 @@ about <thing>` for subjects the menu does not list.
 
 On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu buttons, a command
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
-stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the space between the picture and the controls shows the game's words in
-large type: the open message or page (tap it to go on), the open menu as rows to tap, and with
-nothing open, the last few things said. While typing, the keyboard stays up from one line to the
+stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the
+picture is shown larger, as a window three quarters of its width or more that follows the hero
+(and any foe near), with nothing drawn over it; the map is always shown whole. The space between
+the picture and the controls shows the game's words in large type: the open message or page (tap
+it to go on), the open menu as rows to tap (in two columns, or tighter, when there are many), and
+with nothing open, the last few things said. In a talk, a reply offers Ask something else and
+Done, and the topics have Done in place of a Farewell row. While typing, the keyboard stays up from one line to the
 next, with the picture and what was said back above it; a tap on the picture puts it away. Add `?touch` to the address to see that layout on a
 computer. Added to a phone's home
 screen, the game opens full screen.
@@ -141,7 +145,8 @@ next, so the valley is five screens by five. (The ninth, the old watchtower, sta
 beyond its mouth, on the south road.) The roads are generated, each with a description written by
 hand, and nothing hunts on them: a path through, and its description says where it leads. Walk off the valley's edge and new country is generated a screen at a time: the same
 place every time you return, and tougher the further you go. No two places within fourteen
-screens of each other share a name. It comes in nine kinds (pinewoods,
+screens of each other share a name. A few great places can be seen on the northern skyline from
+some screens off, standing over the forest, and looking around names them. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
 their own creatures, people to trade with, and things to find. Near home most of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. What is killed
@@ -251,7 +256,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   parser.ts rules.ts the parser, and the condition/effect language rooms are written in
   shell.ts           the player's side: typing line, message boxes, menus, saving
   render.ts          draws a frame from simulation + shell state
-  build.ts layers.ts props.ts scenery.ts indoors.ts scene.ts   pictures composed from data
+  build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   tune.ts            the notation tunes are written in

@@ -5,7 +5,7 @@
 import { LAYERS } from './layers';
 import { R } from './palette';
 import { PROPS } from './props';
-import { PH, PW, Scene, line } from './scene';
+import { PH, PW, Scene } from './scene';
 import { clamp, hash2, vnoise } from './noise';
 import type { PropDef } from './types';
 
@@ -280,7 +280,23 @@ function far(sc: Scene, p: P): void {
   const { x, y } = p;
   // Blue-grey with the air between, the paler the further.
   const tone = clamp(0.5 + 0.08 * d, 0, 0.95);
-  const put = (px: number, py: number, shade = tone): void => (shade >= 0.85 ? sc.put(px, py, R.snow, shade, 1) : sc.put(px, py, R.stone, shade, 1));
+  // Behind the nearer country: the forest on the horizon, and the snow on its tops, stand in front.
+  const behind = (px: number, py: number): boolean => {
+    px = Math.floor(px);
+    py = Math.floor(py);
+    if (px < 0 || px >= PW || py < 0 || py >= PH) return true;
+    for (let k = 0; k < 4 && py + k < PH; k++) {
+      const i = (py + k) * PW + px;
+      if (sc.ramp[i] === R.pine && sc.pri[i] === 0) return true;
+      if (k === 0 && sc.ramp[i] !== R.snow) break;
+    }
+    return false;
+  };
+  const put = (px: number, py: number, shade = tone): void => {
+    if (behind(px, py)) return;
+    if (shade >= 0.85) sc.put(px, py, R.snow, shade, 1);
+    else sc.put(px, py, R.stone, shade, 1);
+  };
   if (p.v === 'oak') {
     // A trunk and a crown of bare limbs, each forking twice.
     const h = Math.round(36 / d + 6);
@@ -288,7 +304,9 @@ function far(sc: Scene, p: P): void {
     for (let py = y - Math.round(h * 0.5); py < y; py++) for (let dx = 0; dx < t; dx++) put(x + dx, py);
     const limb = (x0: number, y0: number, ang: number, len: number, k: number): void => {
       const [x1, y1] = [x0 + Math.cos(ang) * len, y0 - Math.sin(ang) * len];
-      line(sc, x0, y0, x1, y1, R.stone, tone, 1, Math.max(1, (k + 1) * 0.6 * (2 / d)));
+      const w = Math.max(1, Math.round((k + 1) * 0.6 * (2 / d)));
+      const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)) + 1;
+      for (let j = 0; j <= n; j++) for (let dx = 0; dx < w; dx++) put(x0 + ((x1 - x0) * j) / n + dx - (w >> 1), y0 + ((y1 - y0) * j) / n);
       if (k > 0) for (const turn of [-0.45, 0.4]) limb(x1, y1, ang + turn + (hash2(x0, y0, k) - 0.5) * 0.3, len * 0.66, k - 1);
     };
     for (const a of [Math.PI * 0.32, Math.PI * 0.55, Math.PI * 0.76]) limb(x + t / 2, y - h * 0.5, a, h * 0.32, 2);
@@ -308,10 +326,18 @@ function far(sc: Scene, p: P): void {
       for (let dx = 0; dx < tw; dx++) put(cx - (tw >> 1) + dx, y - wall - th - 1, dx % 2 ? 0.9 : tone);
     }
   } else if (p.v === 'dolmen') {
+    // On a bare rise, over the forest between.
     const h = Math.round(14 / d + 3);
     const w = Math.round(20 / d + 4);
-    for (const side of [-1, 1]) for (let py = y - h; py < y; py++) for (let dx = 0; dx < Math.max(1, Math.round(3 / d)); dx++) put(x + side * Math.round(w * 0.3) + dx, py);
-    for (let py = y - h - Math.max(1, Math.round(4 / d)); py < y - h; py++) for (let dx = -w / 2; dx < w / 2; dx++) put(Math.round(x + dx), py, py === y - h - 1 ? tone : 0.9);
+    const lift = 8;
+    const half = Math.round(w * 1.6);
+    for (let dx = -half; dx <= half; dx++) {
+      const top = y - Math.round(lift * Math.cos(((dx / half) * Math.PI) / 2) ** 0.6);
+      for (let py = top; py < y + 2; py++) put(x + dx, py, py === top ? 0.92 : clamp(tone + 0.18 - 0.02 * (y - py), 0, 0.84));
+    }
+    const yb = y - lift + 1;
+    for (const side of [-1, 1]) for (let py = yb - h; py < yb; py++) for (let dx = 0; dx < Math.max(1, Math.round(3 / d)); dx++) put(x + side * Math.round(w * 0.3) + dx, py);
+    for (let py = yb - h - Math.max(1, Math.round(4 / d)); py < yb - h; py++) for (let dx = -w / 2; dx < w / 2; dx++) put(Math.round(x + dx), py, py === yb - h - 1 ? tone : 0.9);
   } else if (p.v === 'smoke' || p.v === 'smokes') {
     // Thin threads, straight up, in still air.
     const n = p.v === 'smokes' ? 11 : 1;
