@@ -282,3 +282,28 @@ DOESN'T FIT (small): after the shield Odd "goes back to looking at nothing". Tha
 Saved to slot 1. Readied sword, shield. 9 silver, hatchet, ring, hearth-ember.
 
 Now: north to the barrow (and the dead tree). Wants, not have-tos.
+
+### 13:05 (clock 1h28)
+The Common Brow: "It is kept wide, wider than a path needs to be, and two old stones stand one each side of it, the way people stand either side of a door." LOOK AT STONES: "Nothing is cut on either. Everybody who carries anybody up to the barrow goes between them." Good line. 
+DOESN'T FIT (words vs picture): the two stones on the Common Brow are drawn with dark rune-like marks cut in each, and the words say "Nothing is cut on either." Cost: I looked twice, then decided the picture was wrong. Small.
+This time the great dead tree IS drawn, a dark spiky shape on the horizon dead centre. Still LOOK AT DEAD TREE -> "You see nothing like that here." So the tree is in the words and now in the picture but never in the parser.
+
+The Barrow: "A great mound fills the north, too regular to be a hill... The snow in front of it has been trodden by one pair of boots, going up and coming back." Marta, sweeping. The picture: big mound, stone door with a glowing teal rune, two flanking stones with runes. Nice screen.
+READ RUNE (door): "it is not a word of power, or not one meant for the living. Whoever cut it was speaking to whoever lies behind the door." Good. Flanking stones: "They have the look of names." Good (and it's the brow stones that should have been blank).
+PUSH DOOR: "It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands." Good refusal: it tells me why, in-world, and it's beautiful.
+LOOK AT BOOT PRINTS -> "You see nothing special about the boot." Misparse.
+
+DOESN'T FIT (puzzle/story, said vs happens): Marta has swept "one place in it for forty years", and one pair of boots goes up to the door and back. But the door "would take a great many people leaning on it together to move". So how does one old woman get in to sweep? Maybe there's another way in, which would be a great find, or maybe nobody thought about it. I spent a minute looking for a side way (WALK AROUND BARROW -> "Nothing happens, though you were quite sure about it."). I'll keep an eye out.
+
+Exits: east to the tarn, west to Shepherd's Bottom and the ridge. No way north to the dead tree. Toke said there's a stone up on the bare ridge "west and north" that his dog wouldn't go near. A second rune? Going.
+
+### 13:10 (clock 1h31)
+Shepherd's Bottom: "the tumbled walls of an old sheepfold". LOOK AT SHEEPFOLD -> "You see nothing special about the sheepfold." SEARCH SHEEPFOLD: nothing. The sheep thread keeps turning up (sheep-height boulders, the hurdle fence, three books about sheep, Gorm's "The sheep" topic) and keeps going nowhere so far. I like that it's there; I'd like one payoff.
+
+The West Ridge. Big gold title, a tall standing stone, a lean wolf. First fight. I tried ISKA on it first ("ISKA! Everything near you stops where it is."), then clicked to walk over, and by the time I got there it was moving and a gold "!" was up. So I don't know if ISKA held the wolf or not: it didn't seem to buy me anything. Guard (Shift) as the ! shows: "Block is now 6. Parried!" Two swings, dead wolf, "You take the pelt." Fast, readable, unremarkable. That's fine for one wolf.
+(Tool note: the tool's slow hands mean I may have wasted the ISKA freeze walking.)
+
+The stone: "Twice your height, and so weathered that its edges have gone round. One rune is cut into the face. The wind seems to go around it." READ RUNE: "The stone hums, the wind drops, and a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room."
+A second word. This time the game tells me what it means (Open. Away. Make room.) where ISKA I had to find out by saying it. I preferred finding out. But now I have a very obvious idea: a barrow door "for a village carrying one of them", and a word that means Open. Make room. Marta said she doesn't want it opened this winter. I'm going to go and stand in front of it anyway.
+
+TOLD (Toke): "my dog wouldn't go near" the stone on the ridge. A wolf was standing right by it. Not a contradiction, wolves aren't dogs; just noting.
