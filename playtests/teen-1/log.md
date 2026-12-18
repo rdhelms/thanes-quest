@@ -365,3 +365,35 @@ He sells spell books: Mend 15, Frost 20, Ward 25 silver. I have 0. WANT. The rea
 Theory: Up north there's the old Thane, frozen mid-something with ISKA, like Tova was. Holding back
 something (the dead?). If you stop it, something bad comes out. Marta's story but huge.
 
+## 04:57 (0:57)
+
+`ask fenn about his fire`: "Mine burns. Yours burn. Don't expect me to be astonished; I had worked
+it out by the third day, and nobody asked me." lol he's great.
+
+Fenn's topic menu is too long for the phone: "His fire" was below the bottom and I couldn't get to
+it by tapping (had to type it). On a phone with the pad and buttons taking the bottom third, a
+10-row menu doesn't fit.
+
+Map: Thorn Dell is "1 north, 4 west" of the tarn. Walked west. Shepherd's Bottom is just an empty
+snowfield; walking across it with the pad took ~10 seconds of holding. So slow.
+
+WOLF. Out of nowhere, "A wolf has lifted its head... and then it is coming, low and quick." Then
+"A gold ! means a blow is coming. Hold Guard as it shows, to turn it aside." and it bit me before I
+could do anything. My health bar went from full to almost nothing in ONE bite. Got one "Parried!",
+tapped Hit (no idea if it did anything, no number, no flash I could see), bitten again. Panicked and
+hit ISKA: "ISKA! Everything near you stops where it is." and then: "The wolf was hungry, and you
+were slow." DEAD.
+
+DOESN'T FIT (said vs happens): ISKA says "Everything near you stops where it is" and then the wolf
+kills me anyway. I thought the stopping word was my panic button. Cost: I died, and I don't trust
+ISKA now. (The play tool pauses just before each bite, so maybe the bite was already landing. I
+can't tell. But on the screen it reads as: I stopped everything, and then died.)
+
+Also: when I hit Hit I couldn't see anything happen to the wolf. A phone game shows damage numbers
+or the enemy flashing. Here it's all tiny.
+
+Fights: the "!" and the Guard button is a fine idea. But a wolf that nearly kills me in one bite,
+in a plain field, right after a cosy story bit? That was a big jump. shots/died-wolf.png
+
+"Try again from Shepherd's Bottom" at least. That's fair.
+
