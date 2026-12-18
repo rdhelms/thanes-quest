@@ -654,3 +654,35 @@ a joke there I didn't get the payoff.)
 
 (The play clock jumped from 1:36 to 2:09 across that restart. That 33 minutes is the machine, not me playing. From here I'll give both: clock, and my estimate ~clock minus 0:33.)
 
+## clock 2:11 (~1:38 real)
+
+South of the Door: The Widow Wood ("Every tree here is dead... There are no birds." Runa said the
+walking dead are in the dead wood. Nothing came.) then The Snow-Bent Boughs. Checked the map: I'd
+OVERSHOT, the Table is "2 north, 3 east". The map arrow from Fenn's said "10 south, 1 west" and I
+went straight down. Fine, my fault-ish, but on these empty screens it's easy to walk past things.
+
+Back at the Door, a new button: "Read the notches". "Three names, cut with a knife: EYVIND, SIGRUN,
+and LITTLE ODA. Their notches climb the post a hand at a time, a year at a time, LITTLE ODA's
+fastest of all. The last three were cut deeper than the rest, and all on the same day, by the look
+of them."
+Oh. Height marks on a doorframe. The house is gone and only the door's left. The last ones cut
+deeper on the same day = someone marked them all one last time before... leaving? dying? That's sad
+and I got it on my own. Good. (Didn't see that button the first time I was here, because I was
+standing further from the door.)
+
+## clock 2:12 (~1:39 real)
+
+East of the Door: The Wolf Pines. Picture: two wolves and what I thought was a SHEEP (white fluffy
+thing). "Look around": "Old firs, hung with long grey lichen." Nothing about the animals.
+DOESN'T FIT (words vs picture): two wolves and a big white animal are right there in the picture,
+and Look around only mentions lichen. Cost: I tapped the "sheep" to see what it was, which walked me
+right up to it, and: "A drift gets up. It is a bear, and it has seen you." + "Two wolves have seen
+you, and are coming." OK the bear-pretending-to-be-a-snowdrift is actually a cool trick, but
+because Look around said nothing, tapping it was the obvious thing to do, and it killed me.
+
+Guarded once, ran west, got bitten, "The wolf was hungry, and you were slow." DEAD again.
+shots/died-bear.png. "Try again from The Door" at least, that's close.
+
+Second death. Both times: something jumps me in the first second of arriving on a screen. I'm a
+bit over it.
+
