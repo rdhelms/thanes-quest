@@ -448,5 +448,4 @@ Other things at the feast that didn't fit:
 - Marta "does not look up from her mending" and "bites off a thread" at a feast. Stale lines.
 - ASK MARTA ABOUT THE REAVERS: "They took Gorm's seed grain" as if I hadn't settled it. ASK MARTA ABOUT THE WOMAN gets "Sigga bakes" (the parser mapped "woman" to Sigga) though TELL MARTA ABOUT THE WOMAN worked a minute earlier.
 - ASK MARTA ABOUT ELDMARK: "I was a girl when the last of them came through here going south." But Asgerd and the rest of Eldmark are alive at the Nick right now, burning their moot-hall door. A plot hole, or Marta is wrong (in which case nobody lets me tell her).
-- TALK TO KIT: "The game does not know the word 'kit'."
 The end at 3 h 56 by the clock.
