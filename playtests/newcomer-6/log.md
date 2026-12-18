@@ -587,3 +587,48 @@ In the order I met them.
 Sensible things the game didn't take: ISKA on the wolves; searching the robbers' abandoned camp; paying the toll with what I carried; telling Marta about the woman's footprints (no topic); telling Fenn about his stone (topic, but no scene).
 
 Hints taken (standing in for texting my friend / googling): road clue 1, 2, 3 (all things I'd already done), snow clue 1 (what I'd guessed), snow clue 2 (where the stone is). Only the last one actually unstuck me.
+
+## Against the bar
+
+**Where it reached it.** The two stories. The first hour is as good as anything I've watched on a weeknight: a sick child, a hard old woman, a word that stops things, and I worked out what was happening a few minutes before the game said it, which made me feel clever rather than told. The game does "two plus two" over and over: the little loaf on the board; "She had her mouth open for it"; the hollow by the rune stone "the size of two children sitting" that turns out to be Marta and Runa; the cup and the swept place that turn out to be for the Thane; the purple muffler unravelled; the footprints where "the small ones stop"; the ring on the woman's hand. The ending is surprising and inevitable: everything it needs was given to me hours before. "Who would miss you?" at the start and "It came back without you. Don't do that again." at the end is the whole thing in two lines, and nobody explains it. Tova naming me Biscuit is the kind of joke that makes characters real. The pictures, when they match the words, are lovely (the village, the hall with the fire, the line of dead at the wall, the frozen raven).
+
+**Where it fell short.**
+- *The middle is walking and fighting, and it's the same twice.* South wall, north wall: each has the same three reavers with the same words, and a wolf den the other way. That's most of my second evening, and it's the part where "a world that feels deep and vast" turned into "a pattern". The good bits of the middle (the dead at the Grey Ward walking north, the line at the cliff, SOL melting a box) are small and few.
+- *Fights on "fair" killed me in the first one*, with nothing I'd been taught that helped. I only kept playing because the game told me about "gentle".
+- *My cleverest idea got no answer* (ISKA on the wolves), while the game's dialogue is otherwise so good at answering everything.
+- *People don't notice what I've done.* Marta's topics never change after the first story; Fenn's stone gets three sentences; Halla gives me tools for a trip I've finished.
+- *Words and pictures disagree* often enough that I stopped trusting the picture for small things (the camper with the arrow, the camp, the box).
+- *I needed a hint* for the one place the game never named.
+- Some lines are stock ("She laughs once, without much pleasure in it", "The silence afterward is larger than any you have ever heard", "looks you up and down with great interest"), but very few. Every main character sounds like themselves: Fenn is grumpy-clever, Marta is clipped, Tova is a seven-year-old. Sigga and Halla sometimes blur.
+
+**The one change that would do most, as a player sees it:** make the long middle about people and places instead of walls and gates. In particular, replace the repeated wall-with-a-toll-or-wolves with something that belongs to the story (the dead walking north, the town, a person on the road), and make sure the game says where the pushing word is, in the mouth of someone in the valley. If the middle were half as long and had one more scene like the line of dead at the cliff, I'd have finished the second evening as moved as the first.
+
+## Against the alternatives
+
+Best first, for her evening after the kids are in bed:
+
+1. **This game** — narrowly, because of the first and third evenings. The first story and the ending moved me more than most TV does, and I got to be the one who worked it out. It loses points for the second evening, which was worse than any of the others.
+2. **An episode of a TV drama** — reliably good for 45 minutes, no effort, no getting stuck, no wolves. But it doesn't let me be the one who strikes the spark, and I wouldn't remember most episodes the way I'll remember the woman in the snow.
+3. **A word puzzle app** — my usual. Satisfying in small bites, never frustrating for long, perfect when I'm tired. Nothing in it makes me feel anything.
+4. **A cosy farming game** — pleasant and calming, but I drift off from those after a week. This game's walking felt a bit like farming chores, without the reward of a growing farm.
+5. **Scrolling my phone** — what I'd have done otherwise, and it's always worse.
+
+## A public review
+
+**Recommended.** 2.5 hours (over three evenings)
+
+A little winter ghost story you play by tapping. You arrive in a frozen village where every fire has gone out, and an old woman is keeping a sick girl alive in a way you'll work out before anyone tells you. The first hour is wonderful and the ending made me cry. In between there's a lot of trudging through snow and a few wolf fights; turn "Fights and cold" to gentle in Settings straight away, and don't be shy about looking up where the "west ridge" is. Typing is optional; I never needed it. Worth it for the girl who calls you Biscuit.
+
+## Paying
+
+Would she pay $5? Yes. The first story alone was worth it; the ending was a bonus. I'd have grumbled during the second evening but I wouldn't have asked for my money back.
+
+Would she tell a friend? Yes, the friend who'd like a sad story: "It's a little snowy ghost story on your phone. The first hour is gorgeous. Put the fights on gentle. Stick with the walking in the middle, the ending's worth it."
+
+## Anything else
+
+- **Typing.** I never typed a thing. The game said "SOL... can be typed, too" once, but every word I learned became a button, every person had a topic list, and nothing ever made typing feel easy or worth it on a phone. If typing gets you more, the game never let me suspect it. As this persona, I'd say that's fine; but if the owner wants typing to be the richer way, a phone player needs a reason to try it (for example, when a sensible idea has no button: paying the toll with a pelt, searching the robbers' camp, telling Marta what I saw).
+- **Phone layout.** Mostly good: big buttons, a pad, talk menus. Niggles: small "Tap to go on" boxes only close if you tap inside them (I tapped the empty black below a lot); "Look around" opens a box that covers the pad and repeats text already in the scroll; long topic lists (Halla 11 rows, Fenn 12) are a scroll; tapping something near the top of the picture can walk you out of the scene; "New task" boxes interrupt conversations.
+- **Map.** One-tap travel to places you've been is the single best thing for a phone player; it saved this game for me. The map is small and the "tap twice" sometimes lands on a different spot because the map scrolls under the first tap. My tool couldn't drag the map; a person could, so I haven't counted that.
+- **What I can't judge:** sound and music; how the fights feel with real thumbs and real reaction time (the tool pauses the world between my taps, which probably made me better at guarding than a person); and a real person would skim more than I did. I read the long Fenn speech; she'd have caught less of it and leaned on the journal.
+- **What I saw that I shouldn't have:** two short project-memory notes at the start (described at the top of this log). They told me systems existed (magic on the world, tracks, cold, vaults) but nothing about the story, places, puzzles or answers.
