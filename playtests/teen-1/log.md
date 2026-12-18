@@ -106,3 +106,88 @@ Marta is the one who put the fires out?? Or she's a cold witch keeping Tova froz
 Honestly 10 minutes in and it's been all talking. The talking is good but "this is so slow" is
 starting. I want to go DO the errand.
 
+## 04:13 (0:13)
+
+Map: a tiny box, hard to read on the phone, a flag at the bottom. Fine, I go south.
+
+The hero looked green from the back at the start and red from the front now. Different sprite
+each way? Confused me for a sec ("who is that?").
+
+South of the river: a deer! Tapped it, it ran off, no words. Look around: "Bare ground, drifted
+smooth, with mountains a long way off." The waymark: "Under it someone has cut a small kettle, or
+possibly a helmet." lol, Kettle and Helm. Cute.
+
+Walking: tapping the edge of the picture sometimes just walks me to whatever's there (the cairn)
+instead of off the screen. Holding the pad down worked this time. (The pad didn't work at the
+bridge at the very start, still don't know why.)
+
+Old Watchtower. Guy with a bow at a campfire: "Far enough." He won't talk much but typing
+"ask camper about fire/hollowmere/wolves" all got real answers, nice:
+"They come as far as the firelight and no further. The same goes for you." ha.
+
+Wait though: his fire is burning normally, outside. In the village every fire "lies down and
+dies". Is that a clue? Theory: the curse is only in the valley. Nobody's mentioned that. I'm
+noting it as a question not a mistake.
+
+TOLD: "There's heather enough by the stone, if you want one of your own." (a fire)
+
+## 04:16 (0:16)
+
+Got to Runa in like two minutes of walking. Marta said "there and back in a day, if the wolves
+are busy elsewhere" and I saw zero wolves. Ok whatever, I'm not complaining, I'd rather that than
+walk for ages.
+
+Runa scene was GOOD:
+"And she's breathing?" / You think about it. You cannot remember having seen her breathe.
+That gave me actual chills. And then: "If the girl can swallow it, it'll mend her." / "If," you
+say. / "If," says Runa. Great.
+
+Got: a stone bottle of the black stuff.
+
+Her talk menu has a topic "The walking dead". Nobody has told me about any walking dead. I tapped
+it obviously (who wouldn't). "I've seen them, in the dead wood. They don't see me. I think they only
+see what's warm." Cool but -
+DOESN'T FIT (who knows what): the menu offers me "The walking dead" as if I'd heard of them. I
+hadn't. It's also a spoiler sitting in a button. Cost: nothing, it made me curious, but it's a bit
+like the game reading ahead for me.
+
+"Marta Coldhand". Runa: "Whatever's in that hall, she's frightened of it."
+
+Asked about the winter Fenn taught letters. Runa starts "The one by the old watchtower? That's where
+he taught us." The one WHAT? I hadn't asked about anything by the watchtower, I'd tapped the
+letters thing. Took me a sec to get she means a stone (the camper said "The road's yours, and the
+stone"). Small, but the answer starts like it's answering a different question.
+
+TOLD: put my hand on the stone by the watchtower on the way back, "and then go and look at that
+hall again."
+
+Theory now: Tova is dead and Marta (cold magic, from the stone) is keeping her body frozen /
+keeping her "alive". The fires lying down = Marta pulling all the warmth? That's why Marta's
+frightened.
+
+## 04:17 (0:17)
+
+The stone: "Somebody has worn a hollow in the turf in front of it, a long time ago, about the size
+of two children sitting." (Runa and Marta! nice, I got that without being told)
+
+Typed `touch stone`: "You do not learn the word so much as find it already in your mouth. It is
+ISKA." And a new button popped up: ISKA. Tapped it straight away obviously.
+
+"The falling snow stops... each flake stops where it is, and hangs in the air like seed in a jar.
+... Over by the tower wall the campfire lies down flat on its sticks."
+
+OHHH. OK THAT'S THE MOMENT. The fire LIES DOWN. Exactly like Sigga said ("lain down, like a dog
+that's been told to"). So the word stops things, and somebody said it in the valley. Marta. She
+traced the rune as a kid and went white and the milk froze. She said ISKA over Tova when she was
+dying so she wouldn't die, and it stopped every fire too. And she can't take it back. That's why
+she's scared. That's why Tova isn't breathing. I'm like 90% sure. That's actually really cool and
+I worked it out myself. Nearest to "wow" so far. shots/iska.png
+
+(I could see "Lore is now 6. Tip: ISKA is on the buttons now. It can be typed, too." in tiny
+yellow text above the box. Fine.)
+
+Bit annoyed I can't say it again ("You will have to wait"), I wanted to spam it on the camper lol.
+
+Want: I actually want to get back to the hall now. First time I'm doing something because I want
+to and not because I was told.
+
