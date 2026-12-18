@@ -403,3 +403,9 @@ Where: in front of the wall of stopped snow, north of the gate. Saved.
 Why: it's been an hour; I'm stuck (I need a word I don't have, from a place I can't find), and I don't want to start another long walk tonight.
 
 Would she open it tomorrow? Probably yes, but it's closer than last night. What pulls me back: the footprints and the town, and I want to know if I can tell Fenn about his stone. What pushes me away: I'm stuck, and I suspect "the west ridge" means another long walk and maybe another fight. If I can't find it in ten minutes tomorrow, I'll text my friend or look it up.
+
+(Note, again on times: the wall-clock times in the headings of this second sitting were also my estimates, not `date`, and they run too fast. The real span of the second sitting was 15:17 to 15:37. The "clock" (person's playing time) figures are correct. From now on I take the heading time from `date`.)
+
+## 15:38 Third evening
+
+Reloaded and continued from the title, as if opening the link again the next night.
