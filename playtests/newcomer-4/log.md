@@ -465,3 +465,50 @@ Would he open it again tomorrow without a reminder? No. He'd remember the Biscui
 breath, and if someone in the group chat said "you get past the wolves by doing X" he might. On his
 own, no: the last thing he remembers is dying to wolves three times, and that's what the
 next-day "should I open it?" thought hits.
+
+# When you finish
+
+## From memory
+
+You come down from a pass into a snowed-in village, Hollowmere, where every fire died on the same
+night except the one in the inn, which Halla feeds a stick at a time and won't take her eyes off.
+The Elder, Marta, tall, purple scarf, asks "Who would miss you?" and when you've no answer says
+"Good," and sends you down the south road past an old watchtower (where a robber with a bow keeps
+the only healthy fire) to Runa the herb-wife for a black bottle for a sick girl, Tova, Odd the
+smith's daughter. Runa asks if the girl's breathing and you realise you never saw her breathe.
+Back home Marta won't take the bottle. Halla gives you flint and coals that die by the bridge. You
+lay a fire, it lies down flat; Marta says "It won't take, while I—". Runa tells you about the
+winter Fenn taught her and Marta their letters at the standing stone by the watchtower; you put
+your hand on it and the word ISKA is in your mouth. Saying it stops the snow in the air. Back in
+the hall you hear Marta saying it over and over with her hand on the girl: she's been holding the
+child mid-breath for nine days, and that's what's been eating every fire. She lets go, the girl
+breathes out forever, you light the fire, it catches, Marta gets the medicine in, the kid cries.
+Marta makes you Thane with her ring, gives you a coal in a box that brings you home, says she's
+swept an empty place in the barrow for forty years for nobody knows who. Tova names you Biscuit.
+Then: it's still getting colder. Old Fenn at the tarn, grumpy, does the sum: something is holding
+the whole north still, like Marta held Tova, past a gate guarded by dead men. The last Thane went
+up that road and never came home. You need the sun's name from under the Giant's Table, far south,
+at night. I walked a lot of empty screens, killed a bandit, and died three times to wolves in a gap
+in a cliff.
+Still wondering: am I the last Thane? Who's the empty place in the barrow and the cup for? What was
+Tova going to say? What does VETH open? Who is holding the north?
+People I remember: Marta, Tova, Halla, Runa, Fenn, Odd. Sigga only as "the dough lady". Not Gorm,
+not Toke (I only heard about his lost dog).
+
+## Last retelling
+
+It's a little pixel adventure on your phone, mostly reading and tapping. First 45 minutes are
+genuinely good: frozen village, every fire died on one night, creepy old lady, a "sick" kid who
+isn't breathing, and you work out the old lady is holding the kid frozen with a magic word and
+that's why the fires die. You learn the word yourself and it stops the snow in mid-air, which is
+sick. Ending's sweet, the kid names you Biscuit. Then it opens up into a bigger quest about the
+whole north freezing, with dead guards on a gate and the last king who never came back, and I'm
+pretty sure the twist is you're him. But then it's ten screens of empty snow and a wolf fight I
+couldn't win three times, so I stopped. Play the first bit, it's like a short episode of something.
+The controls are a bit janky on a phone, buttons hide off the edge.
+
+### Against the bar
+Nearest to wow: saying ISKA at the standing stone and the snow freezing in the air, followed by
+Tova's endless out-breath while you light the fire. Furthest: dying to the wolves the third time,
+with no idea what I was meant to do. What stays: "Who would miss you?" / "Good." and the kid who
+had her mouth open to say something.
