@@ -454,3 +454,18 @@ I tried the D&D thing first:
 - TAKE SACK: "Its owners are still very much here, and they have noticed you looking." Fair.
 
 So: fight three hungry people for a sack of seed, or walk away and tell Gorm. I'm a Thane now; "the village feeds you, and you bleed for the village." I'm going to tell Gorm what they said and let him decide. That's what I'd do at a table.
+
+### 14:25 (clock 2h43)
+GO TO GORM'S FARM: "You know the way to Gorm's Farm now, and you walk it without stopping and without hurrying: three hours on foot, through country you have seen before, with nothing in it that you have not." Fast travel, by typing, told in-world, with time passing. That's exactly right, and I wish I'd known an hour ago (earlier GO TO HOLLOWMERE only gave me directions, presumably because I hadn't been). The help mentions GO TO THE INN, but not that GO TO <far place> walks you there once you know it. Worth saying.
+
+Gorm, told what they said: "They never opened it." ... "I went out to them in my shirt, and they laughed at me." ... "What does a man who's got no field want with seed grain? He wants a field. The east field's more than one man can sow, with three ewes and a back like mine. Tell them that. Tell them the seed goes into my ground, and the harvest is halves, and there's a roof for them." He looks up. "And tell the one with the bow I'd just got out of bed. A man doesn't look his best."
+Eleven roofs, one smoking, ten empty. There's a roof for them. Nobody says it.
+
+Back at the camp: the big man "lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week." "Halves," he says. "He'll be robbed." Ha! The woman with the bow puts the sack in my arms: "You carry it in. He'll want to see it come back over his own doorstep. Not in our hands." Then the youngest runs back with a sock of silver: "I was keeping it. Don't tell the others."
+Gorm: looks at the G burned into the sack, and the knot, his own. "They carried it all that way, and gave it you to bring in." Twenty-five silver "very carefully. That's every coin in the house." Then: "There's three more to feed now, so you'll not get the cheese."
+
+That's the best quest in the game. No fight. I didn't pick "spare them" from a menu; I carried words between two proud people, and they did the rest. It's the D&D session where the party talks the bandits down and the table cheers. It's about the cold emptying the north and the people who are left making room for each other (VETH: "Open. Away. Make room." is on my button bar right now, which I only just noticed. Is that the point?). Surprising and inevitable.
+
+My only regret: my own idea (buy them seed with my silver) got "Nobody here wants it". The game's answer was better than mine, but it should have let me be wrong in a more interesting way.
+
+Score: I've now done every hand-written thread in reach: Tova, Fenn, Ash, the grain. Left: the Elder's "Work for a Thane" (reavers at Thorn Dell, sounds like a generated job), the dead walking north, the great dead tree, the Wall, the warm stone in Fenn's amulet, the swept place in the barrow, the frost on the shutters.
