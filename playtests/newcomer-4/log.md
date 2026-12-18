@@ -334,3 +334,46 @@ What would stay: "Who would miss you?" / "Good." And the girl's open mouth.
 Would he pay $5 now? Yes, honestly, for that first story he'd pay $5 - it's a full episode with a
 twist and an ending, prettier than most phone games, and no ads. Not more. He would NOT have paid up
 front from the store page ("A typing adventure" would have put him off), but after this, yes.
+
+## 03:42 (1:02)
+
+Walked north: "The Common Brow", then "The Barrow" - a big snowy mound with a stone door and a
+rune. Wanted in (theory!). "It would take a great many people leaning on it together to move it."
+DOESN'T FIT (said vs shown, small): Marta says she's swept a place inside it for forty years, alone,
+but the door needs "a great many people" to move. How does she get in? Maybe there's another way;
+nobody said. Cost: none, a raised eyebrow.
+East: Alder Track (empty, a frozen puddle; walking with nothing happening), then The Frozen Tarn.
+I never went "past Gorm's" - didn't see Gorm's place; the map flag led me straight there.
+
+Old Fenn, fishing on the ice. Grumpy and funny: "it has less history than a snowflake. I taught
+Marta Coldhand her letters. I should have taught her sums." The sum: one child, one word, one room
+put out every fire in the valley; every winter colder for eighty years -> "Something bigger than a
+child... Held longer than anybody could who has to stop for breath." North: a gate "the men on the
+gate have been dead longer than anybody remembers, and nobody has told them." Past it, the wind
+stops. "The last Thane went up that road, the songs say. None of the songs has the Thane come home."
+THEORY UPGRADE: I'm that last Thane, come home with no memory. Or the last Thane is up there holding
+the whole north still with ISKA like Marta held Tova. Either way I want to know. This is what's
+keeping me playing.
+Then the to-do: a word the dead can't stand, "under the Giant's Table... in the south, which is the
+wrong way entirely." "beyond the first wall, and it only shows after dark."
+These boxes were long; I skimmed the middle of the gate one. The jokes kept me reading
+("These things are always arranged like that." / "You're in my light."). Fenn sounds different from
+everybody else - good.
+"The gate in the north": "I got within a bowshot, at thirty. They turned their heads, all together.
+I found I had business at home." Ha. And creepy. Good line.
+His menu has TEN buttons. Too many for a phone.
+TOLD: Sun's name is under the Giant's Table, south, beyond the first wall, only after dark, look
+under the capstone. The gate in the north has dead men on it.
+WANT/HAVE TO: want the twist; have to walk all the way south for it, which I'm less keen on.
+
+## 03:48 (1:06)
+
+Journal for the new task ends with "(The word VETH, which opens and pushes, is cut in the stone on
+the west ridge.)" -- nobody told me that; I guess it's a journal tip. "Opens and pushes" = the barrow
+door? Want that for my theory.
+Map: the Giant's Table is "(10 south, 1 west)". Ten screens. Ugh.
+Peeked one screen west of the barrow for the "west ridge": Shepherd's Bottom, empty snow. Then
+south: The Peat Path, Drovers' Road, The Long Bottom, The Peat Brow. Five screens in a row with
+nothing on them but trees and snow - no people, no animals, nothing to tap. Each is pretty, but
+this is exactly the "walking with nothing happening" that makes him put the phone down. If this
+were a bus ride, this is where he'd switch to scrolling.
