@@ -7,12 +7,12 @@ import { drawText, wrap } from './font';
 import { chart, depthOf, edgeOf, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
-import { R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
+import { EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, threat } from './combat';
 import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
-import { DAY_LENGTH } from './sim';
+import { DAY_LENGTH, type Sim } from './sim';
 import type { Act, CharSpec, Dir, Shot } from './types';
 
 export const SW = 320;
@@ -176,6 +176,15 @@ export class Renderer {
     return sceneColour(sc.ramp[i], sc.shade[i] * dim, x, y);
   }
 
+  /** The hero as he is dressed just now: whatever armour he has on, and a wrap over it. */
+  private heroLook(sim: Sim): [string, CharSpec] {
+    const { armor, wrap, inv } = sim.p;
+    const worn = [armor, wrap].filter((id): id is string => !!id && !!inv[id] && !!sim.content.items[id]?.wear);
+    if (!worn.length) return ['hero', sim.content.hero];
+    const key = `hero:${worn.join('+')}`;
+    return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear))];
+  }
+
   private sprite(key: string, spec: CharSpec, dir: Dir, act: Act, frame: number): Sprite {
     const facing = facingOf(dir);
     const f = act === 'walk' || act === 'swing' ? frame : act === 'block' ? 1 : 0;
@@ -234,6 +243,31 @@ export class Renderer {
         const i = y * PW + x;
         if (sc.pri[i] === 0) this.fb[(y + PIC_Y) * SW + x] = this.ground(sc, i, x, y, 0.66);
       }
+  }
+
+  /**
+   * Out of doors at night, a fire lights the snow round it: a pool of warm light, brightest at its
+   * foot and breaking up at the edge, that breathes a little as the flames do.
+   */
+  private firelight(sc: Scene, tick: number): void {
+    const strength = Math.min(1, (this.night - 0.3) / 0.4);
+    for (const [k, f] of sc.flames.entries()) {
+      const r = 60 * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
+      const ry = r * 0.5;
+      const cy = f.y - f.up * 0.5;
+      for (let y = Math.max(0, Math.floor(cy - ry - f.up)); y < Math.min(PH, Math.ceil(cy + ry)); y++)
+        for (let x = Math.max(0, Math.floor(f.x - r)); x < Math.min(PW, Math.ceil(f.x + r)); x++) {
+          // Above the foot of the fire the pool reaches up the walls and trunks behind it, less far.
+          const dy = y < cy ? (cy - y) / (ry + f.up) : (y - cy) / ry;
+          const d = Math.hypot((x - f.x) / r, dy);
+          // Not the sky, and not the face of anything standing between the fire and the eye.
+          if (d >= 1 || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
+          const lit = (1 - d) ** 1.8 * 2 * strength;
+          if (lit <= bayer4(x, y)) continue;
+          const i = (y + PIC_Y) * SW + x;
+          this.fb[i] = EMBER_OF[d < 0.45 && lit - 0.8 > bayer4(x + 2, y + 1) * 0.6 ? 1 : 0][this.fb[i]] ?? this.fb[i];
+        }
+    }
   }
 
   private drawFlame(sc: Scene, f: Flame, tick: number, seed: number): void {
@@ -795,6 +829,7 @@ export class Renderer {
     const outdoors = sim.room.scene.kind === 'outdoor';
     this.night = outdoors ? 1 - sim.daylight() : 0;
     if (outdoors && !dark) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH));
+    if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick);
 
     // Everything standing on the ground, back to front.
     const items: { y: number; draw: () => void }[] = [];
@@ -806,7 +841,7 @@ export class Renderer {
     const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean, ghost = -1, white = false): void => {
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
-        y: key === 'hero' ? a.y + 0.5 : a.y,
+        y: key.startsWith('hero') ? a.y + 0.5 : a.y,
         draw: () => {
           if (!dark) this.groundShadow(sc, a.x, a.y, Math.round((beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
@@ -861,7 +896,7 @@ export class Renderer {
       }
     }
     // In the dark you can still just make out yourself.
-    if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite('hero', sim.content.hero, p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
+    if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite(...this.heroLook(sim), p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
     if (!dark) {
       for (const t of sim.things()) {
         const icon = t.icon && ICONS[t.icon];
@@ -885,7 +920,7 @@ export class Renderer {
       // Cold through, the hero shakes where he stands: now and then when cold, and all the time when numb.
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
-      person('hero', sim.content.hero, shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
+      person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);

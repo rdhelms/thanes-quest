@@ -414,6 +414,8 @@ The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see 
 `VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
 wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
 dice pick which, so no two are alike. A piece's `on` holds the way on shut until it is got past.
+Each room also varies its walls and floor, and the kind's `dress` scatters a few things (roots,
+pots, a lamp niche) where they leave the way, the finds and the doors clear.
 `tests/vaults.test.ts` checks every vault near home and plays some of each kind to the bottom with
 nothing but the buttons.
 
@@ -426,7 +428,8 @@ are not dependencies of the game.)
 ```
 npm run shot -- out.png sheet village inn wild_2_1 --night   # screens as a PNG, no browser
 npm run shot -- out.png room camp 200 150 --spawn bear --cmd "look" --keep
-npm run poses -- out.png odd marta hero                             # characters standing, sitting and kneeling, enlarged
+npm run poses -- out.png odd marta hero hero+muffler                # characters standing, sitting and kneeling, enlarged (the hero wearing what is named)
+npx esbuild tools/gallery.ts --bundle --platform=node --format=esm --outfile=/tmp/gal.mjs && node /tmp/gal.mjs vaults   # contact sheets in /tmp/gal: every vault room, rooms, fires and frost
 
 npm run play -- :new look ":go north" "talk to sigga" ":pick 2"   # play in text; tools/play.ts lists the commands
 npm run play -- :new ":state save.json" look                    # ...from a saved game's state

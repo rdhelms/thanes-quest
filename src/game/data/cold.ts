@@ -69,7 +69,7 @@ export const coldItems: Record<string, ItemDef> = {
     use: [{ cmd: 'light hearth' }],
   },
   muffler: {
-    id: 'muffler', weight: 0, keep: 'Tova would know. Somehow, from the other end of the valley, she would know.', name: 'purple muffler', nouns: ['muffler'], kind: 'wrap', warm: 30, icon: 'muffler',
+    id: 'muffler', weight: 0, keep: 'Tova would know. Somehow, from the other end of the valley, she would know.', name: 'purple muffler', nouns: ['muffler'], kind: 'wrap', warm: 30, wear: { scarf: 'purple' }, icon: 'muffler',
     look: "A muffler of purple wool, knitted by somebody of seven with more spirit than method. It has more edges than it should, and a hole in the middle that goes over your head, and Marta's muffler in every stitch. It is warmer than it looks.",
     don: [{ say: 'You put your head through the hole and wind the rest round your neck, twice, and tuck the end in.' }],
   },

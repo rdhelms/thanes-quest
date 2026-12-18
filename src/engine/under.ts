@@ -21,11 +21,27 @@ const num = (l: LayerDef, k: string, d: number): number => (typeof l[k] === 'num
  * A barrow's wall: great slabs set on end along the foot of it, coursed drystone above, and the
  * underside of the capstones over all, low and dark.
  */
-function barrowWall(sc: Scene, fl: number, seed: number): void {
+function barrowWall(sc: Scene, fl: number, seed: number, round = false): void {
   // The capstones: the ceiling, seen from below and far off.
   const cap = 22;
   for (let y = 0; y < fl; y++)
     for (let x = 0; x < PW; x++) {
+      // A round room's roof is corbelled: course over course, each stepped in, closing over the
+      // middle, lower toward the sides as the wall curves away.
+      const u = (x - 160) / 160;
+      const dome = 30 + 26 * u * u;
+      if (round && y < dome) {
+        const k = Math.floor((dome - y) / 5);
+        const ly = (dome - y) % 5;
+        const off = hash2(k, 11, seed) * 20;
+        const bw = 12 + Math.floor(hash2(k, 12, seed) * 8) - k;
+        const bx = Math.floor((x + off) / Math.max(5, bw));
+        let s = 0.42 - 0.045 * k + (hash2(bx, k, seed + 13) - 0.5) * 0.14 + (fbm(x * 0.2, y * 0.3, seed + 14, 2) - 0.5) * 0.1;
+        if (ly < 1 || Math.floor((x + off) % Math.max(5, bw)) === 0) s *= 0.45;
+        else if (ly > 3.5) s += 0.08;
+        sc.put(x, y, R.stone, Math.max(0.04, s));
+        continue;
+      }
       if (y < cap) {
         const slab = Math.floor((x + 17 * hash2(Math.floor(x / 70), 0, seed)) / 70);
         let s = 0.18 + 0.12 * (y / cap) + 0.08 * (hash2(slab, 1, seed) - 0.5) + (fbm(x * 0.08, y * 0.2, seed + 1, 2) - 0.5) * 0.12;
@@ -323,18 +339,33 @@ function pool(sc: Scene, p: P): void {
   const ice = p.v === 'ice';
   for (let py = y; py < PH; py++) {
     const t = (py - y) / (PH - y);
-    const spread = 6 * t;
-    for (let px = Math.floor(x - spread); px < x + w + spread; px++) {
-      const edge = Math.min(px - (x - spread), x + w + spread - px);
-      if (edge < 0) continue;
+    // Its shores wander, wider toward the front; the blocked span is always under water.
+    const l = x - 6 - 4 * t - 4 * vnoise(py * 0.12, 1, 95);
+    const r = x + w + 6 + 4 * t + 4 * vnoise(py * 0.12, 2, 95);
+    for (let px = Math.floor(l - 3); px < r + 3; px++) {
+      const edge = Math.min(px - l, r - px);
+      if (edge < -2) continue;
+      if (edge < 0) {
+        // Wet stones at the edge of it.
+        sc.put(px, py, R.rock, 0.18 + 0.1 * hash2(px, py, 96), 1);
+        continue;
+      }
       if (ice) {
-        let s = 0.55 + 0.25 * fbm(px * 0.04, py * 0.12, 91, 3);
-        if (Math.abs(vnoise(px * 0.06, py * 0.1, 92) - 0.5) < 0.012) s = 0.95;
-        if (edge < 2) s = 0.9;
+        let s = 0.5 + 0.22 * fbm(px * 0.04, py * 0.12, 91, 3) + 0.12 * t;
+        if (Math.abs(vnoise(px * 0.06, py * 0.1, 92) - 0.5) < 0.012) s = 0.96;
+        if (hash2(px, py, 97) > 0.985) s = 0.9;
+        if (edge < 2) s = 0.88;
+        // The timbers and the wall, dim in the ice near the back.
+        if (py - y < 10 && (px % 40 < 4)) s -= 0.2 * (1 - (py - y) / 10);
         sc.put(px, py, R.ice, s, 1);
       } else {
-        let s = 0.16 + 0.12 * t + 0.08 * Math.sin(px * 0.35 + py * 1.3) * (hash2(px >> 3, py, 93) > 0.5 ? 1 : 0);
-        if (edge < 1.5) s = 0.5;
+        // Black still water: near the back, the dark of the wall in it; nearer, the torch on it,
+        // and long slow ripples, each a broken line of light.
+        let s = 0.12 + 0.1 * t + 0.06 * fbm(px * 0.03, py * 0.2, 98, 2);
+        const rip = Math.sin(py * 1.1 + Math.sin(px * 0.05) * 2) > 0.93 && hash2(px >> 2, py, 93) > 0.35;
+        if (rip) s += 0.32 * (0.4 + t);
+        if (py - y < 6) s = 0.06 + 0.02 * (py - y);
+        if (edge < 1.5) s = 0.45;
         sc.put(px, py, R.water, s, 1);
       }
     }
@@ -502,20 +533,26 @@ function spill(sc: Scene, p: P): void {
   const { x, y } = p;
   const w = p.w ?? 90;
   const thawed = p.v === 'thawed';
-  for (let py = y; py < PH; py++)
-    for (let px = x; px < x + w; px++) {
-      const u = (px - x) / w;
-      const wob = 8 * (vnoise(px * 0.05, py * 0.1, 81) - 0.5);
-      if (u * w < wob * -1 || (1 - u) * w < Math.abs(wob)) continue;
+  for (let py = y; py < PH; py++) {
+    const t = (py - y) / (PH - y);
+    // It ran down from the back and spread as it came, in tongues, and set where it stopped.
+    const l = x + 2 - 6 * t + 7 * (vnoise(py * 0.09, 1, 85) - 0.5);
+    const r = x + w - 2 + 6 * t + 9 * (vnoise(py * 0.07, 2, 85) - 0.5);
+    for (let px = Math.floor(l); px < r; px++) {
+      const edge = Math.min(px - l, r - px);
       if (thawed) {
         if (hash2(px >> 2, py >> 1, 82) > 0.55) sc.put(px, py, R.water, 0.3 + 0.1 * hash2(px, py, 83), 1);
         continue;
       }
-      // Ice in ridges, as water sets that ran and stopped running.
-      let s = 0.5 + 0.3 * vnoise(px * 0.15, py * 0.4, 84) + 0.12 * Math.sin(py * 0.9 + px * 0.05);
-      if (py < y + 2) s = 0.92;
+      // Ridges where it set in waves, curving round as it spread; bubbles held in it; a bright rim.
+      const ridge = Math.sin(py * 0.75 - Math.abs(px - (x + w / 2)) * 0.06 + vnoise(px * 0.05, py * 0.1, 84) * 3);
+      let s = 0.45 + 0.18 * ridge + 0.1 * vnoise(px * 0.15, py * 0.4, 84);
+      if (ridge > 0.92) s = 0.95;
+      if (hash2(px, py, 86) > 0.99) s = 0.98;
+      if (edge < 1.5 || py < y + 2) s = 0.92;
       sc.put(px, py, R.ice, s, 1);
     }
+  }
   if (!thawed) sc.blockRect(x + 4, y, x + w - 4, PH);
 }
 
@@ -681,7 +718,7 @@ function cage(sc: Scene, p: P): void {
 const draw = (fn: (sc: Scene, p: P) => void) => ({ draw: fn });
 
 Object.assign(LAYERS, {
-  barrowwall: (sc: Scene, l: LayerDef) => barrowWall(sc, num(l, 'floor', 98), num(l, 'seed', 1)),
+  barrowwall: (sc: Scene, l: LayerDef) => barrowWall(sc, num(l, 'floor', 98), num(l, 'seed', 1), l.round === 1),
   minewall: (sc: Scene, l: LayerDef) => mineWall(sc, num(l, 'floor', 98), num(l, 'seed', 1), (l.pts?.[0] as number[] | undefined) ?? [100, 220]),
   rubblefloor: (sc: Scene, l: LayerDef) => rubbleFloor(sc, num(l, 'floor', 98), l.ramp === 'rock' ? R.rock : R.earth, num(l, 'seed', 1)),
 });

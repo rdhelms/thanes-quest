@@ -50,7 +50,7 @@ const items: Record<string, ItemDef> = {
   sword: { id: 'sword', weight: 6, name: 'iron sword', nouns: ['sword'], kind: 'weapon', power: 7, look: 'Plain iron, well kept. Odd made it before his forge died, and it shows: every line of it is impatient.' },
   bow: { id: 'bow', weight: 4, name: 'hunting bow', nouns: ['bow'], kind: 'bow', power: 5, look: "Toke's yew bow. It comes with a quiver that never seems to run dry, which you have decided not to question." },
   longsword: { id: 'longsword', weight: 8, name: 'steel longsword', nouns: ['sword', 'longsword'], kind: 'weapon', power: 10, look: 'Steel, not iron: brighter, longer, and balanced so that it seems to want to move. Odd is quietly proud of it.' },
-  mail: { id: 'mail', weight: 20, name: 'mail shirt', nouns: ['mail'], kind: 'armor', power: 25, look: 'A shirt of riveted rings. It weighs as much as a small sheep and turns a quarter of what hits you.' },
+  mail: { id: 'mail', weight: 20, name: 'mail shirt', nouns: ['mail'], kind: 'armor', power: 25, wear: { mail: true }, look: 'A shirt of riveted rings. It weighs as much as a small sheep and turns a quarter of what hits you.' },
   token: { id: 'token', weight: 1, name: 'wolf-tooth token', nouns: ['token', 'trinket'], kind: 'trinket', mods: { dmg: 12 }, look: "A wolf's eye-tooth on a thong, drilled and carved with a single line. Whoever wore it struck harder for it, or believed they did, which in a fight comes to the same thing." },
   torc: { id: 'torc', weight: 2, name: 'iron torc', nouns: ['torc', 'trinket'], kind: 'trinket', mods: { armor: 8 }, look: 'A neck-ring of twisted iron, heavy and cold. It was made to turn the one blow that mail does not cover.' },
   hearthstone: { id: 'hearthstone', weight: 1, name: 'hearthstone', nouns: ['hearthstone', 'trinket'], kind: 'trinket', mods: { regen: 14 }, look: 'A river pebble that somebody kept in a fire for a year and a day. It is still warm. Held against a wound, it seems to remind the flesh what it was like to be whole.' },
@@ -65,14 +65,14 @@ const items: Record<string, ItemDef> = {
   },
   glove: { id: 'glove', weight: 0, keep: 'It was made for somebody, and you are only carrying it to him.', name: 'grey glove', nouns: ['glove'], kind: 'misc', look: "A man's glove of good grey wool, the left. Somebody knitted it with care a long time ago, and it has never been worn.", don: [{ say: 'It was knitted for one hand in particular, forty years ago, and yours is not the hand. You fold it away again.' }] },
   spear: { id: 'spear', weight: 10, name: 'boar-spear', nouns: ['spear'], kind: 'weapon', power: 12, look: "Ivar's boar-spear: an ash shaft as thick as your wrist, and a blade like a willow leaf. It has stopped things a good deal bigger than you." },
-  bearcloak: { id: 'bearcloak', weight: 10, name: 'greyback cloak', nouns: ['bearcloak'], kind: 'armor', power: 35, warm: 45, look: "A cloak of the Greyback's hide, grey fur outward, stitched by Brekka with sinew. It turns a blade nearly as well as mail and weighs half as much, and it is the warmest thing you have ever had on your back. It still smells faintly of bear." },
+  bearcloak: { id: 'bearcloak', weight: 10, name: 'greyback cloak', nouns: ['bearcloak'], kind: 'armor', power: 35, warm: 45, wear: { cloak: 'fur', collar: 'fur' }, look: "A cloak of the Greyback's hide, grey fur outward, stitched by Brekka with sinew. It turns a blade nearly as well as mail and weighs half as much, and it is the warmest thing you have ever had on your back. It still smells faintly of bear." },
   tonic: {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
     use: [{ run: 'tonic' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
   },
   bearskin: {
-    id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
+    id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, wear: { mantle: 'white', cloak: 'white' }, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
     don: [{ say: 'You get the bearskin round your shoulders, which takes some doing, and pull it close. It is like wearing a door; and like a door, it keeps the wind out.' }],
   },
   toyhorse: {
@@ -111,7 +111,7 @@ const items: Record<string, ItemDef> = {
     use: [{ heal: 8 }, { say: 'It tastes of cold earth and old pennies. Something in you eases all the same.' }],
   },
   pelt: {
-    id: 'pelt', weight: 3, icon: 'pelt', name: 'wolf pelt', nouns: ['pelt'], kind: 'wrap', warm: 20, look: 'A grey wolf pelt, thick with winter fur. Somebody in the village will give silver for it. Worn round the shoulders, fur in, it would keep some of the wind out.',
+    id: 'pelt', weight: 3, icon: 'pelt', name: 'wolf pelt', nouns: ['pelt'], kind: 'wrap', warm: 20, wear: { mantle: 'fur' }, look: 'A grey wolf pelt, thick with winter fur. Somebody in the village will give silver for it. Worn round the shoulders, fur in, it would keep some of the wind out.',
     don: [{ say: 'You pull the pelt round your shoulders, fur in. It smells of wolf, and it keeps some of the wind out.' }],
   },
   shield: { id: 'shield', weight: 6, name: 'round shield', nouns: ['shield'], kind: 'shield', look: 'Limewood and hide, with an iron boss. It has no paint on it yet. Earn some.' },
