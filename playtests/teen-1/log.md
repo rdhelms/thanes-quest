@@ -823,3 +823,32 @@ which is a shame).
 Buttons: "Kneel beside her", "Give the coal to her". The coal brings you back to the hearth... "there
 is no fire in here to breathe in by" (Marta). Oh no. I think I know what to do.
 
+## clock 2:44 (~2:11 real)
+
+ORUN on the drift: "Under her hands a small boy lies curled on his side, facing her, with his mouth a
+little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway
+out of him, not finished." Mouth a little open. Like Tova. Oof.
+
+Tried "Give the coal to her" first: "the coal in the box is as dull as an old eye." Then "Kneel" had
+said "You are near enough, now, to say it with her." So I said ISKA with her: "For the space of one
+word there are two people holding him. Her lips stop. ... The snow still hangs, held up now by
+nothing but you." She looks at the ring on my hand. I tried "Take the boy": "He is not yours to
+carry. She is looking at you. Her hands are empty, and yours have a box in them." -> gave her the
+coal. "The word ends." The snow comes down "with a sound like a long sigh", the raven "flaps away
+north, complaining". "The boy's breath finishes going out of him. In her hands the coal wakes...
+the smell of a hall with a fire at one end and a door at the other." "And she gathers him up." She
+breathes on it. "Then there is a hollow in the snow in front of you, and the print of two knees, and
+you." "You did not say the sun's name. It comes up anyway. The box is gone. You have the ring on your
+finger, and it is a very long way back on foot."
+
+OK. Wow. I gave her MY way home. "One, and what you can carry in your arms." Marta told me that
+2 hours ago as a joke ("Don't sneeze") and it was the whole answer. That's the best thing in the game.
+Surprising and it HAD to be that. I put it together (well, the buttons helped a lot: "Give the coal
+to her" was a button the whole time, so it's not like I invented it).
+
+"The boy's breath finishes going out of him" - wait, did he die? Or breathe out and then breathe in
+by the fire, like Tova? It says she "gathers him up" and goes. I think he's alive. Not sure. I want
+to know.
+
+Now I have to walk ALL the way home. That's a long way.
+
