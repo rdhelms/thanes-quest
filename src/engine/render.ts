@@ -12,7 +12,7 @@ import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH } from './sim';
-import type { Act, CharSpec, Dir } from './types';
+import type { Act, CharSpec, Dir, Shot } from './types';
 
 export const SW = 320;
 export const SH = 200;
@@ -81,6 +81,38 @@ export class Renderer {
   night = 0;
   /** The message box on screen, if any: it is not dimmed by night. */
   overlay: { x: number; y: number; w: number; h: number } | null = null;
+  /** Where whatever follows at the hero's heel stands: it is only drawn, and the simulation knows nothing of it. */
+  private trail: { room: string; tick: number; x: number; y: number; dir: Dir; act: Act; frame: number; t: number } | null = null;
+
+  /** Move what follows at the hero's heel on toward a stride behind him, once for each tick gone by. */
+  private heel(room: string, tick: number, p: { x: number; y: number; dir: Dir }): { x: number; y: number; dir: Dir; act: Act; frame: number } {
+    const back = p.dir === 'left' ? 16 : p.dir === 'right' ? -16 : p.x > 160 ? -14 : 14;
+    const [tx, ty] = [Math.max(8, Math.min(PW - 9, p.x + back)), p.y + (p.dir === 'up' ? 6 : p.dir === 'down' ? -6 : 1)];
+    let f = this.trail;
+    if (!f || f.room !== room || tick < f.tick || tick - f.tick > 40) f = this.trail = { room, tick, x: tx, y: ty, dir: p.dir === 'left' ? 'left' : 'right', act: 'idle', frame: 0, t: 0 };
+    for (; f.tick < tick; f.tick++) {
+      const [dx, dy] = [tx - f.x, ty - f.y];
+      const far = Math.hypot(dx, dy * 2);
+      if (far < 3) {
+        f.act = 'idle';
+        f.dir = p.x >= f.x ? 'right' : 'left';
+        continue;
+      }
+      const v = Math.min(far, far > 30 ? 2.6 : 1.8) / far;
+      f.x += dx * v;
+      f.y += dy * v;
+      f.act = 'walk';
+      if (Math.abs(dx) > 0.5) f.dir = dx > 0 ? 'right' : 'left';
+      f.t++;
+      f.frame = Math.floor(f.t / 2) & 3;
+    }
+    return f;
+  }
+
+  /** The note under the picture last drawn, and when it was first drawn: a long one is shown a page at a time. */
+  private noteSeen = '';
+  private noteFrom = 0;
+  private noteTill = 0;
   /** Where the rows of the list on screen are, so a tap can pick one. */
   private listRows: { x: number; y: number; w: number; n: number; pitch: number; first: number } | null = null;
 
@@ -211,18 +243,26 @@ export class Renderer {
   }
 
   /** Arrows are a dark streak; bolts are a flickering knot of fire or frost. */
-  private drawShot(sc: Scene, s: { x: number; y: number; dx: number; dy: number; kind: string }, tick: number): void {
+  private drawShot(sc: Scene, s: Shot, tick: number): void {
     const cx = Math.round(s.x);
-    const cy = Math.round(s.y) - 15;
+    // Let go after being held, it drops, faster as it goes, to lie in the snow.
+    const fall = s.drop === undefined ? 0 : Math.min(15, Math.round(s.drop * s.drop * 0.25));
+    const cy = Math.round(s.y) - 15 + fall;
     const put = (x: number, y: number, c: number): void => {
       if (x >= 0 && x < PW && y >= 0 && y < PH && sc.pri[y * PW + x] <= s.y) this.fb[(y + PIC_Y) * SW + x] = c;
     };
+    // Held by a word, it is rimed over, and glints now and then, so that it reads as stopped.
+    const held = (s.held ?? 0) > 0;
     if (s.kind === 'arrow') {
-      const sx = Math.sign(s.dx);
-      const sy = Math.sign(s.dy);
+      // Aimed, it flies at a slant: drawn as the nearest of the eight ways.
+      const ang = Math.atan2(s.dy * 2, s.dx);
+      const oct = Math.round(ang / (Math.PI / 4));
+      const sx = Math.round(Math.cos(oct * (Math.PI / 4)));
+      const sy = Math.round(Math.sin(oct * (Math.PI / 4)));
+      const glint = held && ((tick >> 3) & 3) === 0;
       // Thick enough to see coming on a phone: a dark shaft with a pale fletch, and a bright head.
       for (let k = 0; k < 9; k++) {
-        const c = k < 2 ? spriteColour(R.metal, 3) : k > 6 ? spriteColour(R.white, 2) : spriteColour(R.wood, 1);
+        const c = held ? spriteColour(R.ice, glint && k < 2 ? 4 : k < 2 ? 2 : 0) : k < 2 ? spriteColour(R.metal, 3) : k > 6 ? spriteColour(R.white, 2) : spriteColour(R.wood, 1);
         put(cx - sx * k, cy - sy * k, c);
         put(cx - sx * k + (sy ? 1 : 0), cy - sy * k + (sx ? 1 : 0), k > 6 ? spriteColour(R.white, 1) : UI.black);
       }
@@ -726,6 +766,10 @@ export class Renderer {
       // And so can the hero, in white.
       // (Never out of sight: somebody watching a small screen must not lose themselves in the middle of a fight.)
       person('hero', sim.content.hero, p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
+      // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
+      const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
+      if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
+      else this.trail = null;
       sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, f, shell.uiTick, k) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
@@ -772,9 +816,17 @@ export class Renderer {
     this.fill(0, PIC_Y + PH, SW, SH - PIC_Y - PH, UI.black);
     const cursor = !shell.modal && (shell.uiTick >> 3) & 1 ? '_' : ' ';
     drawText(fb, SW, 0, PIC_Y + PH + 8, '>' + shell.input + cursor, UI.grey);
+    if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
     if (shell.uiTick < shell.noteUntil) {
-      // A long hint takes a second line, borrowed from the foot of the picture.
-      const note = wrap(shell.noteText, 40).slice(0, 2);
+      // A long hint takes a second line, borrowed from the foot of the picture; a longer one
+      // still is shown two lines at a time, each for its share of the time the whole is shown.
+      const lines = wrap(shell.noteText, 40);
+      const pages: string[][] = [];
+      for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
+      const share = (shell.uiTick - this.noteFrom) / Math.max(1, shell.noteUntil - this.noteFrom);
+      const total = lines.join('').length;
+      let at = share * total;
+      const note = pages.find((pg) => (at -= pg.join('').length) < 0) ?? pages[pages.length - 1] ?? [];
       if (note.length > 1) this.fill(0, PIC_Y + PH - 9, SW, 9, UI.black);
       note.forEach((l, i) => drawText(fb, SW, 0, PIC_Y + PH - (note.length - 1 - i) * 8, l, UI.gold));
     }

@@ -502,10 +502,11 @@ export class Shell {
       return this.walkTo(x, y);
     }
     if (at.k === 'fight') {
-      // The arc of a swing, as the fight reckons it. With a bow, anything ahead and level is in range.
+      // The arc of a swing, as the fight reckons it. With a bow, whatever is pointed at is shot at.
       const p = this.sim.p;
       const [dx, dy] = [at.foe.x - p.x, at.foe.y - p.y];
-      const far = p.weapon && this.content.items[p.weapon]?.kind === 'bow' ? PW : 28;
+      const far = 28;
+      if (p.weapon && this.content.items[p.weapon]?.kind === 'bow') return void this.queue.push({ t: 'attack', at: at.foe.id });
       const inArc =
         p.dir === 'right' ? dx > -4 && dx < far && Math.abs(dy) <= 8
         : p.dir === 'left' ? dx < 4 && dx > -far && Math.abs(dy) <= 8
@@ -1006,9 +1007,14 @@ export class Shell {
       for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
-    // The weapon put away, if there is still one of it in the pack and it is not the one in hand.
-    const spare = p.other && p.other !== p.weapon && p.inv[p.other] ? c.items[p.other] : null;
-    if (spare) here.push({ label: `Ready the ${spare.name}`, line: 'swap' });
+    // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a
+    // blade does not; with the bow in hand, the best blade carried. Otherwise, the weapon put away.
+    const carried = Object.keys(p.inv).filter((id) => p.inv[id] > 0 && id !== p.weapon).map((id) => c.items[id]).filter(Boolean);
+    const inHand = p.weapon ? c.items[p.weapon] : null;
+    const bow = inHand?.kind === 'bow' ? null : carried.find((it) => it.kind === 'bow');
+    const blade = inHand?.kind === 'bow' ? carried.filter((it) => it.kind === 'weapon').sort((a, b) => (b.power ?? 0) - (a.power ?? 0))[0] : null;
+    const spare = bow ?? blade ?? (p.other && p.other !== p.weapon && p.inv[p.other] ? c.items[p.other] : null);
+    if (spare) here.push({ label: `Ready the ${spare.name.split(' ').pop()}`, line: `ready ${spare.nouns[0]}` });
     for (const [id, n] of Object.entries(p.inv)) {
       // Things carried that are worth using where the player now stands, as the game's data marks them.
       const it = c.items[id];

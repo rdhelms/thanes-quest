@@ -609,7 +609,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (target.def.kind === 'weapon' || target.def.kind === 'bow') {
         if (p.weapon && p.weapon !== target.def.id) p.other = p.weapon;
         p.weapon = target.def.id;
-        sim.say(sim.text('equipped', target.def.name));
+        // In a fight it is said in passing, not in a box that stops everything.
+        const said = `${sim.text('equipped', target.def.name)}${target.def.kind === 'bow' && !sim.state.flags['told.quiver'] ? `\n\n${sim.text('quiver')}` : ''}`;
+        if (target.def.kind === 'bow') sim.state.flags['told.quiver'] = true;
+        if (sim.rs.actors.some((a) => hostile(sim, a))) sim.note(said.replace('\n\n', ' '));
+        else sim.say(said);
       } else if (target.def.kind === 'shield') {
         p.shield = target.def.id;
         sim.say(sim.text('equipped', target.def.name));
@@ -643,7 +647,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else {
         p.other = p.weapon;
         p.weapon = next;
-        sim.note(sim.text('equipped', sim.content.items[next].name));
+        const bow = sim.content.items[next].kind === 'bow' && !sim.state.flags['told.quiver'];
+        if (bow) sim.state.flags['told.quiver'] = true;
+        sim.note(`${sim.text('equipped', sim.content.items[next].name)}${bow ? ` ${sim.text('quiver')}` : ''}`);
       }
       return true;
     }
@@ -1077,9 +1083,11 @@ export function command(sim: Sim, line: string, afoot = false): void {
     // Where the room has nothing to say to it, what the word did is said: in a box when nothing
     // is about to be held or struck by it, and in passing when something is.
     if (invoke(sim, word) && !fire(sim, sim.room.rules, word.verb, [])) {
-      const calm = !sim.rs.actors.some((a) => hostile(sim, a));
+      const calm = !sim.rs.actors.some((a) => hostile(sim, a)) && !sim.rs.shots.some((s) => s.held);
+      // An arrow on its way, stopped in the air, is said to have been.
+      const arrow = sim.rs.shots.some((s) => s.held && s.from === 'enemy' && s.kind === 'arrow');
       if (calm && word.bare) sim.say(word.bare);
-      else sim.note(word.struck ?? `${word.verb.toUpperCase()}!`);
+      else sim.note(`${word.struck ?? `${word.verb.toUpperCase()}!`}${arrow ? ` ${sim.text('arrowHeld')}` : ''}`);
     }
     return;
   }

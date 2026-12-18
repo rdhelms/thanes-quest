@@ -65,7 +65,11 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       hitEnemy(sim, a, 3, 'lore', (dx / d) * 44, ((dy * 2) / d) * 14);
     }
   } else if (word.kind === 'freeze') {
+    const hold = Math.round(110 * long);
     for (const a of foes) a.ai.frozen = Math.round((sim.content.enemies[a.ref]?.ai === 'boss' ? 50 : 110) * long);
+    // Whatever is in the air stops in the air, as the snow does, and hangs there until the word
+    // ends; then it falls.
+    for (const s of sim.rs.shots) if (s.drop === undefined) s.held = hold;
   } else if (word.kind === 'smite') {
     // A moment of daylight: the dead are struck and staggered by it, and the dark gives way.
     for (const a of foes) {

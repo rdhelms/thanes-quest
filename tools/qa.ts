@@ -62,6 +62,9 @@ function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: numb
   let sawWind = -1;
   let parries = 0;
   const start = sim.state.tick;
+  // HALT=n: walks n ticks at a time, then stands n ticks looking, as somebody does who walks by
+  // tapping, or plays with a slow hand.
+  const halt = Number(process.env.HALT ?? 0);
   const send = (it: Intent[]): void => {
     if (p.pendingLevels > 0) it = [...it, { t: 'level', pool: 'hp' }];
     sim.step(it);
@@ -106,13 +109,23 @@ function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: numb
       continue;
     }
     const facing = (dx > 0 && p.dir === 'right') || (dx < 0 && p.dir === 'left');
+    // With a bow in hand: stand and loose at whatever is nearest, which the arrow is aimed at.
+    if (p.weapon && content.items[p.weapon]?.kind === 'bow') {
+      if (!(p.cd.bow > 0)) {
+        it.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
+        wait = who.react;
+      }
+      send(it);
+      continue;
+    }
     if (Math.abs(dx) < 24 && Math.abs(dy) <= 6) {
       if (!facing) it.push({ t: 'move', dx: Math.sign(dx) || 1, dy: 0 });
       else if (p.act !== 'swing') {
         it.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
         wait = 8 + who.react;
       }
-    } else it.push({ t: 'move', dx: Math.abs(dx) >= 20 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
+    } else if (halt && t % (halt * 2) >= halt) it.push({ t: 'move', dx: 0, dy: 0 });
+    else it.push({ t: 'move', dx: Math.abs(dx) >= 20 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
     send(it);
   }
   return { hp: p.dead ? 0 : Math.round(p.hp), ticks: sim.state.tick - start, parries };
@@ -135,6 +148,7 @@ const NEWCOMER: Kit[] = [
   { name: 'sword, lvl 3', items: ['sword'], hp: 60, blade: 8 },
 ];
 const SAGA: Kit[] = [
+  { name: 'saga bow', items: ['sword', 'bow'], hp: 60, blade: 14 },
   { name: 'saga sword', items: ['sword'], hp: 60, blade: 14 },
   { name: 'sword+shield', items: ['sword', 'shield'], hp: 60, blade: 14 },
   { name: '+mail', items: ['sword', 'shield', 'mail'], hp: 70, blade: 16 },
@@ -175,6 +189,9 @@ function fights(): void {
           else if (side === 'e') sim.enterRoom(room, 300, 150, 'left');
           else if (side === 'w') sim.enterRoom(room, 20, 150, 'right');
           else sim.enterRoom(room, 300, 140, 'left');
+          // ONLY=archer: the room with nobody else in it, as it is come back to after the rest are dead.
+          if (process.env.ONLY) sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy' || a.ref === process.env.ONLY);
+          if (kit.items.includes('bow')) sim.p.weapon = 'bow';
           sim.drain();
           const r = brawl(sim, who);
           if (r.hp > 0) wins++;

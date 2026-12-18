@@ -178,9 +178,9 @@ const enemies: Record<string, EnemyDef> = {
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
     notice: 'Somebody with a bow has seen you, and is drawing.',
-    strikes: 'An arrow. You did not see where from until it hit.',
+    strikes: 'An arrow, from the one with the bow.',
     dead: 'A thin robber, dead, with the short bow still in one hand and the arrows spilled out of the quiver. There is a door-key on a thong round the neck.',
-    kills: 'You never do find out where the last arrow came from.',
+    kills: 'The one with the bow comes over at last, and stands looking down at you, nocking another arrow in case.',
     death: [...reaver],
   },
   // The one who keeps the watchtower: a robber with a fire, who wants the road left to him and his fire to himself.
@@ -409,6 +409,9 @@ enemies.treechief = {
   hail: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."',
 };
 
+// Ash, once she has come to her name, keeps at the hero's heel.
+items.dog.follows = enemies.ash.spec;
+
 const spells: Record<string, SpellDef> = {
   flame: { id: 'flame', name: 'Flame', cost: 6, kind: 'bolt', power: 8, shot: 'flame' },
   frost: { id: 'frost', name: 'Frost', cost: 7, kind: 'bolt', power: 4, shot: 'frost' },
@@ -613,6 +616,12 @@ const rules: Rule[] = [
   { on: ['sing', 'sing *'], do: [{ say: 'You sing the one verse you know. The echo improves it slightly.' }] },
   { on: ['pray', 'pray *'], do: [{ say: 'You offer a few words to whoever is listening. The cold does not let up, but you feel a little better.' }] },
   { on: ['jump', 'jump *'], do: [{ say: 'You jump, and come down again in the same place.' }] },
+  // A night's sleep wants a bed, and once the hearth is lit there is one in the Elder's hall that
+  // costs nothing. Out where it is quiet, an hour sitting down mends a little.
+  { on: ['sleep', 'sleep *'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }], do: [{ say: 'Not out here in the snow. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here and you would not get up. For a bed, the inn has one.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
   // "Wait for night", "wait till morning": waiting is waiting.
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
