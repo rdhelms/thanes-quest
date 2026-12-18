@@ -403,8 +403,15 @@ function setupPanel(shell: Shell): void {
     panel.replaceChildren(...(out ? [c, out] : [c]));
   };
 
+  let game = shell.sim;
   const frame = (): void => {
     const m = shell.modal;
+    // Another game taken up (begun, restored, tried again): what was said in the last one goes.
+    if (shell.sim !== game) {
+      game = shell.sim;
+      said.length = 0;
+      seen = null;
+    }
     document.documentElement.classList.toggle('boxed', !!m);
     document.documentElement.classList.toggle('talking', !!m && !!shell.talking);
     document.documentElement.classList.toggle('front', m?.k === 'list' && !!m.front);

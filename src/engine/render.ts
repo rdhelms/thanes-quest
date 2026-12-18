@@ -919,7 +919,8 @@ export class Renderer {
     drawText(fb, SW, 0, PIC_Y + PH + 8, '>' + shell.input + cursor, UI.grey);
     this.band = -1;
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
-    if (shell.uiTick < shell.noteUntil) {
+    // (Held upright, the page shows the note beside the picture instead, whole.)
+    if (shell.uiTick < shell.noteUntil && !this.panel) {
       // A long hint takes a second line, borrowed from the foot of the picture; a longer one
       // still is shown two lines at a time, each for its share of the time the whole is shown.
       const lines = wrap(shell.noteText, 40);

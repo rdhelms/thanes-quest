@@ -133,6 +133,14 @@ const status = async () => {
 };
 // Answer message boxes (printing them) until a menu is waiting or nothing is.
 let boxes = 0;
+// TAPONLY=1 (in the environment): a box is answered as a thumb would, by tapping the words under
+// the picture (the phone layout held upright), never with a key.
+const answer = async () => {
+  if (!process.env.TAPONLY) return void (await post([{ press: 'Enter' }]));
+  const [r] = await post([{ eval: `(() => { const b = document.querySelector('#panel .card .body') || document.querySelector('canvas'); const r = b.getBoundingClientRect(); return JSON.stringify([r.left + r.width / 2, r.top + Math.min(r.height / 2, 30)]); })()` }]);
+  const [x, y] = JSON.parse(r);
+  await post([{ tap: [x, y] }, { wait: 120 }]);
+};
 const settle = async () => {
   let quiet = 0;
   for (let i = 0; i < 60 && quiet < 3; i++) {
@@ -144,9 +152,9 @@ const settle = async () => {
       console.log((m.who ? `[${m.who}] ` : '') + m.text + (m.more ? ' (more)' : ''));
       // BOXES=<name> keeps a picture of every box before it is answered, as <name>-1, <name>-2...
       if (process.env.BOXES) { await post([{ wait: 300 }]); console.log((await post([{ shot: `${process.env.BOXES}-${++boxes}` }]))[0]); }
-      await post([{ press: 'Enter' }]);
+      await answer();
     }
-    else if (m.k === 'page') { console.log(`== ${m.title} ==\n` + m.lines.join('\n')); await post([{ press: 'Enter' }]); }
+    else if (m.k === 'page') { console.log(`== ${m.title} ==\n` + m.lines.join('\n')); await answer(); }
     else if (m.k === 'list') { console.log(`MENU ${m.title}: ` + m.items.map((t, n) => (n === m.sel ? '>' : '') + t).join(' / ')); return; }
     else { console.log('MODAL ' + JSON.stringify(m)); return; }
   }

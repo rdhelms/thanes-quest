@@ -4094,11 +4094,12 @@ describe('things written by hand, out in the generated country', () => {
     expect(sim.p.hp).toBeCloseTo(30, 0);
     expect(type(sim, 'light the fire')[0]).toContain('Let it burn down');
     const sc = roomOf(content, room)!.scene;
-    expect((sc.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []).map((p) => p.v)).toEqual(['kettle']);
+    expect((sc.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []).filter((p) => p.t !== 'far').map((p) => p.v)).toEqual(['kettle']);
   });
 
   it('warms whoever lights the old oven, and hangs a light out for somebody else', () => {
-    const lit = (room: string, sim: Sim): string[] => (roomOf(content, room)!.scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []).map((p) => p.v!);
+    // Not counting what is seen far off on the horizon (Hollowmere's smoke, say).
+    const lit = (room: string, sim: Sim): string[] => (roomOf(content, room)!.scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []).filter((p) => p.t !== 'far').map((p) => p.v!);
     const oven = beside('oven');
     oven.sim.p.hp = 10;
     expect(type(oven.sim, 'eat the loaf')[0]).toContain('different teeth');
