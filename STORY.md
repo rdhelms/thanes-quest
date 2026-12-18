@@ -37,6 +37,8 @@ moves in. Nothing hunts on the valley's own roads. Out there the ground is froze
 not stay where they are put. They walk, with frost in their beards, at the pace of people who have
 been going somewhere a long time and are no nearer. They all go one way: north. They turn off it
 only for something warm that comes close, follow it a little way, and then go back to their road.
+The sun's name sends them back to it sooner: they turn their faces from it and walk on as if
+nobody were there, until somebody lays a hand on one of them.
 Between the first wall and the last, their road is trodden broad by a great many feet, all going
 north and none coming back, and at the foot of the last wall they stand close together with their
 faces to the rock, as near to it as they can get, on either side of the gate. Nobody living knows

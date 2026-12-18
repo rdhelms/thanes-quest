@@ -83,6 +83,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
   a.hp -= dmg;
   a.ai.flash = 4;
+  a.ai.averted = 0;
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
@@ -455,10 +456,15 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // A creature has not seen anybody until somebody comes near it, or hurts it, and then it does
   // not stop: others of its kind with it come too. Until then it keeps to its own business, and can be
   // gone round. Whatever follows the player in from another screen has seen them already.
+  // The dead that have had the sun's name said at them pay nobody any mind for a while.
+  if (ai.averted > 0) {
+    ai.averted--;
+    ai.seen = 0;
+  }
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
-    if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
+    if (!(ai.averted > 0) && (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
       for (const b of sim.rs.actors)
         if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;

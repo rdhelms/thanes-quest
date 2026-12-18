@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState } from '../src/engine/types';
+import { hitEnemy } from '../src/engine/combat';
 import { content } from '../src/game/content';
 import { game, offered, type } from './helpers';
 
@@ -144,5 +145,48 @@ describe('resting out in the wild', () => {
   it('is not done with something hostile about', () => {
     const { sim } = archer();
     expect(type(sim, 'sleep').join(' ')).toContain('Not with that about');
+  });
+});
+
+describe('the Hanging Tree', () => {
+  it('lets somebody walk in up the road from the south and stand there, warned, without being set on', () => {
+    const sim = game('hangtree', 160, 164);
+    const hp = sim.p.hp;
+    for (let i = 0; i < 100; i++) sim.step();
+    expect(sim.p.hp).toBe(hp);
+    expect(sim.rs.actors.filter((a) => a.ai.atk > 0)).toHaveLength(0);
+  });
+});
+
+describe('SOL on the dead road', () => {
+  /** The Black Brake, past the reavers' notch on the road north: two of the dead, close and coming. */
+  function brake(): Sim {
+    const sim = game('wild_1_-7', 160, 150);
+    sim.p.words.push('word:sol');
+    sim.state.flags.light = 1e9;
+    for (const a of sim.rs.actors.filter((b) => b.ref === 'wight')) {
+      [a.x, a.y] = [sim.p.x + 30, 150];
+      a.ai.seen = 1;
+    }
+    sim.drain();
+    return sim;
+  }
+
+  it('turns the dead from somebody who says it, and they go on their way', () => {
+    const sim = brake();
+    const hp = sim.p.hp;
+    type(sim, 'sol');
+    for (let i = 0; i < 300; i++) sim.step();
+    expect(sim.p.hp).toBe(hp);
+    expect(sim.rs.actors.filter((a) => a.ref === 'wight' && a.act !== 'dead' && a.ai.seen)).toHaveLength(0);
+  });
+
+  it('holds only until somebody lays a hand on one of them', () => {
+    const sim = brake();
+    type(sim, 'sol');
+    const one = sim.rs.actors.find((a) => a.ref === 'wight' && a.act !== 'dead')!;
+    hitEnemy(sim, one, 2, 'blade');
+    for (let i = 0; i < 40; i++) sim.step();
+    expect(one.ai.seen).toBe(1);
   });
 });

@@ -100,7 +100,8 @@ export const hangtree: RoomDef = {
   // They keep to the tree: whoever goes round it is let go round, and whoever comes up to it has
   // them to get past.
   spawns: [
-    { id: 'treechief', kind: 'treechief', x: 148, y: 138, level: 2, post: 56 },
+    // Somebody walking in up the road from the south stands outside the ground they keep.
+    { id: 'treechief', kind: 'treechief', x: 148, y: 130, level: 2, post: 50 },
     { id: 'treebandit', kind: 'bandit', x: 204, y: 140, level: 2, post: 56 },
     { id: 'treearcher', kind: 'archer', x: 112, y: 134, level: 2, post: 56 },
   ],

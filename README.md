@@ -145,6 +145,7 @@ or hurt it, and can be gone round; once it has seen you, it and its pack come, a
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. Only the slow dead can be outrun. The dead walk north, spread out,
 and turn only for somebody who comes close; they follow one screen, then go back to their road.
+Said at them, SOL turns them back to it for a while, until one of them is struck.
 Between the first and the last wall, north of the valley, the old road is theirs: their track runs
 north, they walk it day and night, and at the last wall they stand facing the rock. Whatever else is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
