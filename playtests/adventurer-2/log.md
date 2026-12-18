@@ -940,3 +940,23 @@ games, with a warning about the fights.
 - The pack Toke went in after, and the watchtower camper's unfinished line about my pack.
 - The Gate in the north, where the wind stops, and the dead men nobody has told.
 - The sun's name under the Giant's Table, visible only at night.
+
+## 4. Puzzles (every obstacle I met)
+
+I never opened the hint book. I used the game's own THINK once.
+
+| Obstacle | How I got past | Fair? Story-made? | Time |
+|---|---|---|---|
+| The two wolves in the pinewood (first errand) | Guarded with Shift on the gold "!", struck back | Fine as a teaching fight; the cue is clear | a few minutes |
+| Runa's bottle | Walked the south road, asked her | A fetch, but Runa's scene ("If," says Runa) turned it into a clue | ~15 min with walking |
+| The stone by the watchtower | Touched it on Runa's say-so; learned ISKA | Fair and lovely: I'd seen the hollow "the size of two children sitting" myself | 2 min |
+| The cold hearth (first story's climax) | Worked out Marta was holding Tova; laid split pine, got Halla's flint, struck the spark, and talked Marta into stopping | The best puzzle in the game: the obstacle IS the story, and the solution is a choice, not an item. One snag: I needed THINK to know the hall wood was damp. Halla only handed over the flint on "talk to halla", not "ask halla for the flint" | ~20 min |
+| Wolf Winter (Toke's two wolves) | Saw the second "wolf" had a collar; typed "call ash" | Fair and clever; Toke's "Two, that I saw" was true and not true. Rewarded paying attention | 5 min |
+| A Stolen Spring (robbers and Gorm's grain) | Talked; carried their words to Gorm; Gorm offered them a field | Good outcome, but the obvious story-made actions (light their fire with my flint, tell them the fires burn again) were refused with contradictions. The answer came from Gorm, not from me | ~20 min with walking |
+| The Elder's Work (reavers and Ragna) | Carried the name to Marta and her answer back | Same shape as the robbers'; the payoff (the burial) was reported, not shown. Finding Marta in the hall cost four minutes | ~20 min |
+| VETH on the barrow stone | Didn't work, with a reason ("it wants a whole village leaning on it") | Excellent refusal: it rewarded the idea and told me why | 1 min |
+| What the Ice Kept (Fenn's amulet) | Said ISKA on the tarn, walked out | Fair, set up by the first story; Fenn hints hard, but I'd have got it | 5 min |
+| The archer at Bone Hollow | Not solved: one death, one retreat | Not fair as far as I could tell: no readable way to close on her or hit her, the freeze word didn't hold her, and nothing told me what I was doing wrong. Not story-made either: a camp of nameless bandits on the road to the real story | 25 min and the end of play |
+
+Overall: when an obstacle came out of the story (the hearth, Ash, the tarn), it was the best part of
+the game. When it was a fight or a walk, it was the worst.
