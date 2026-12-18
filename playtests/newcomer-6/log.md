@@ -273,3 +273,15 @@ Hard to tell how much of that was the tool: I tap and the world pauses between m
 As her: I died 25 minutes into my second evening, in the first fight I met, after trying to be clever. That stings. The "Try again from Den Notch" button is kind though; I don't lose anything.
 
 Want vs have to: I'm going this way only because I have to.
+
+## 15:33 Gentle, and through the wolves (clock 1 h 28)
+
+"Try again from Den Notch" put me right back, and the journal text came up again on its own (handy). It also reminded me: "(The word VETH, which opens and pushes, is cut in the stone on the west ridge.)" I have no idea where "the west ridge" is; nothing on my map is called that.
+
+Menu > Settings > "Fights and cold: fair" > tapped to "gentle". Easy to find because the game had told me exactly where. (Settings also says "Walking: hold the key". On a phone there's no key. Only noticed.)
+
+On gentle: one wolf at a time came at me; Guard when the "!" is gold, Hit otherwise. Little lines "Blade is now 7", "Block is now 8" that I didn't care about. Levelled up: "What will you raise? Health / Mana / Stamina." I picked Health without knowing what the others do. Then "You are winded: your blows are weak until you catch your breath." The screen went red at the edges (low health) but I won. About three minutes by my clock. "Nothing is left alive in the gap. The way through the wall is open."
+
+As her: on gentle it was OK. Not fun exactly, more like a chore with a rhythm: wait for gold, tap Guard, tap Hit. I could do it on the sofa. On "fair" it killed me at the first try. I'm glad the game told me about gentle; I'd have closed it otherwise, I think, after the second death.
+
+Did I care about killing the wolves? Not really. Old, scarred, ribs showing; I felt a bit sorry for them. The game didn't make anything of it.
