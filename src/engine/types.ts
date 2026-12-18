@@ -50,7 +50,7 @@ export interface SceneDef {
   lights?: LightDef[];
   ambient?: number;
   /** Extra props and lights present only while conditions hold (an opened door, a lit hearth). */
-  when?: { if: Cond[]; props?: PropDef[]; lights?: LightDef[] }[];
+  when?: { if: Cond[]; props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[];
 }
 
 export interface CharSpec {
@@ -102,6 +102,8 @@ export type Cond =
   | { due: string }
   /** True while the player is short of health (or, with false, whole). */
   | { hurt: boolean }
+  /** True while something still keeps its own ground in this room (out in the wild), whether or not the player is there. */
+  | { kept: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -546,6 +548,56 @@ export interface FindDef {
   variants?: Record<string, string>[];
 }
 
+/**
+ * Trails: prints across the snow that run over several screens to an end worth finding. Each
+ * comes to the ground some creature keeps (a kill, a den, a camp), or to one of the finds, left
+ * by whoever made them. See src/engine/trails.ts.
+ */
+export interface TrailsDef {
+  /** Out of 1, how often a place beasts keep, a place people keep, and a find, has a trail coming to it. */
+  odds: { beasts: number; folk: number; fled: number };
+  /** The most screens a trail crosses, counting the one it ends in. */
+  most: number;
+  /** The words for each: 'wolf', 'bear' and 'band' for creatures, and a find's id for the people who fled. */
+  kinds: Record<string, TrailWords>;
+}
+
+/**
+ * The words for one kind of trail. Filled in where it is: {way} is the way the prints go, {from}
+ * the way they come from, {count} and {Count} how many made them (as a word), {here} the place's id.
+ */
+export interface TrailWords {
+  /** How they are drawn: one `prints` layer for each kind named, side by side. */
+  prints: string[];
+  /** A sentence for the place's description, where the prints cross it. */
+  seen: string;
+  /** What LOOK makes of them: one for each screen along the way, the first where they begin. */
+  read: string[];
+  /** How old they are, while whatever made them is still about, and once nothing is. Absent: `old` always. */
+  fresh?: string;
+  old: string;
+  /** Added on the screen next to the end. */
+  near?: string;
+  /** Added where beasts of another kind have gone along with whatever made them (wolves with a bear). */
+  company?: string;
+  /** Where they begin. */
+  start?: string;
+  /** At the end: a sentence for the place's description, and what is made of them there. */
+  endSeen: string;
+  end: string;
+  /** At the end, where what they lead to could not be put down: they give out. */
+  lost?: string;
+  /** Said as they are followed, and followed back. */
+  follow: string;
+  back: string;
+  /** Said at the end, for somebody who tries to follow them further. */
+  further?: string;
+  /** What ORUN shows of them, along the way. */
+  orun?: string;
+  /** Other things to type about them, along the way, and what is said. */
+  more?: { on: string[]; say: string }[];
+}
+
 export interface FrontierDef {
   seed: number;
   /**
@@ -616,6 +668,8 @@ export interface FrontierDef {
    * where one of the folk lives, while its conditions hold.
    */
   haunts?: { kind: string; near: string; biome: string; if?: Cond[] }[];
+  /** Tracks across the snow that lead somewhere: to a creature's ground, or to what somebody left behind. */
+  trails?: TrailsDef;
   /** The item gathered from the plants that grow out here, if any. */
   herb?: string;
   /** Game to be hunted, by kind of country: found there by day, some of the time. */
@@ -782,8 +836,18 @@ export interface FrontierDef {
     bones: string;
     /** A kill that something out in the wild is keeping. */
     kill?: string;
+    /** Taking what is left of the kill, once nothing is after you: what is said, and afterwards; and while something is. */
+    killTake?: string;
+    killTaken?: string;
+    killBusy?: string;
+    /** What a bear has dragged into its den: the bones of somebody, and their pack; searched, and afterwards ({purse} the silver). */
+    den?: string;
+    denSearch?: string;
+    denEmpty?: string;
     /** Prints crossing the snow, by who made them: 'paws', 'hare', 'boots' (see the `prints` layer). */
     prints?: Record<string, string[]>;
+    /** Said of the snow, looked at for prints where there are none. */
+    noTracks?: string;
     /** What LOOK says of whatever holds a pass across a gap, while it keeps to it: of one (`%s` its kind), and of several. */
     hold?: [string, string];
     bonesSearch: string;

@@ -5,7 +5,8 @@
 
 import { buildScene } from './build';
 import { mix, stream } from './noise';
-import type { Cond, Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef } from './types';
+import type { Cond, Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TrailWords } from './types';
+import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
@@ -425,6 +426,37 @@ export function kindAt(c: Content, X: number, Y: number): string | null {
   return Object.keys(f.odds)[0];
 }
 
+/**
+ * What keeps ground of its own in a cell (the first of whatever lives there, which says what kind
+ * of thing they are), or null where nothing does: worked out as compose works it out, without
+ * building the place. Trails are laid by it, and must come only to ground that is really kept.
+ */
+export function keeperAt(c: Content, X: number, Y: number): string | null {
+  const f = c.frontier;
+  if (!f?.keep) return null;
+  const biome = kindAt(c, X, Y);
+  if (!biome || biome === 'valley' || biome === 'pass' || biome === 'shrine') return null;
+  if (sights(c).has(wildId(X, Y)) || onDeadRoad(c, X, Y)) return null;
+  // Where somebody lives, nothing else keeps ground; nor anything along the foot of a march's wall.
+  if (biome === 'steading' && Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return null;
+  if ((['n', 's', 'e', 'w'] as Side[]).some((w) => edgeOf(c, X, Y, w) !== 'open')) return null;
+  const depth = depthOf(c, X, Y);
+  const level = Math.max(0, Math.min(40, depth - 1));
+  const march = f.marches?.rings.findIndex((r) => ringOf(X, Y) <= r) ?? -1;
+  const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
+  const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
+  const tiers = f.life[biome] ?? [[]];
+  const kinds = tiers[Math.min(tiers.length - 1, Math.ceil(level / 2), cap)];
+  if (!kinds.length || crowd < 1) return null;
+  const q = f.quiet;
+  const still = stream(mix(X, Y, f.seed, 211));
+  const odds = !q ? 0 : (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
+  const round = (q?.round ?? []).some((at) => { const g = f.grid[at]; return !!g && Math.abs(g[0] - X) + Math.abs(g[1] - Y) === 1; });
+  if (q && (still() < odds || round)) return null;
+  const e = c.enemies[kinds[0]];
+  return e && !e.undead && e.ai !== 'prey' ? kinds[0] : null;
+}
+
 const homeCache = new WeakMap<Content, Record<string, [number, number]>>();
 
 /** Where each of the frontier's folk lives: the steadings nearest home, one each, in the order they are listed. */
@@ -513,10 +545,11 @@ export function findNear(c: Content, X: number, Y: number, kinds: string[], reac
 function generate(c: Content, X: number, Y: number): RoomDef {
   const f = c.frontier!;
   const id = wildId(X, Y);
-  // Try a few variations of the same cell until one can be walked across; the last has no
-  // obstacles at all, so the world can never generate a dead end.
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const def = compose(c, X, Y, attempt, attempt === 5);
+  // Try a few variations of the same cell until one can be walked across; the last two have no
+  // obstacles at all (and the very last not even a find where a trail ends), so the world can
+  // never generate a dead end.
+  for (let attempt = 0; attempt < 7; attempt++) {
+    const def = compose(c, X, Y, attempt, attempt >= 5);
     const sc = buildScene(def.scene);
     const seen = reachable(sc, 160, 137);
     const sides = Object.keys(def.exits ?? {}).join('');
@@ -587,6 +620,30 @@ export function beyond(c: Content, road: string, way: Side): string | undefined 
 
 const COMPASS = (dx: number, dy: number): string => [dy < 0 ? 'north' : dy > 0 ? 'south' : '', dx < 0 ? 'west' : dx > 0 ? 'east' : ''].filter(Boolean).join('-');
 
+/**
+ * The words a trail is told in where one leg of it crosses: which words (wolves, or a bear), how
+ * many made it, and whether others went along. Creatures' trails are counted at their end, by
+ * whatever keeps that ground: `kinds` there, or the place itself, built, from anywhere else.
+ */
+function trailOf(c: Content, leg: Leg, kinds: string[] | null): { w: TrailWords; fill: (s: string) => string; count: number; company: boolean } | null {
+  const t = c.frontier?.trails;
+  if (!t) return null;
+  let key = leg.trail.kind;
+  let count = 1;
+  let company = false;
+  if (leg.trail.by !== 'fled') {
+    const ks = kinds ?? (roomOf(c, leg.goal)?.spawns ?? []).filter((s) => s.post && !c.enemies[s.kind]?.undead).map((s) => s.kind);
+    count = Math.max(1, ks.length);
+    if (leg.trail.by === 'beasts' && ks.includes('bear')) {
+      key = 'bear';
+      company = ks.some((k) => k !== 'bear');
+      count = ks.filter((k) => k === 'bear').length;
+    }
+  }
+  const w = t.kinds[key];
+  return w ? { w, fill: fillTrail(w, leg, count), count, company: company && !!w.company } : null;
+}
+
 function compose(c: Content, X: number, Y: number, attempt: number, bare: boolean): RoomDef {
   const f = c.frontier!;
   const id = wildId(X, Y);
@@ -613,6 +670,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // Something written by hand, if this is where one of them stands.
   const sight = bare ? undefined : sights(c).get(id);
+  // Tracks that lead somewhere, if a trail crosses this place or ends in it (see trails.ts).
+  const leg = f.trails ? legAt(c, X, Y) : null;
+  const ends = !!leg && !leg.to;
 
   // Whether a path is drawn across it, away from the valley's roads. On the dead's road it is
   // their trail, and it runs north.
@@ -702,6 +762,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   let peaceful = false;
   // Nobody leaves a chest of silver beside a road everybody walks.
   let chest = !bare && roll() < 0.4 && !valley;
+  // Reavers who have been carrying things home have somewhere to keep them.
+  if (ends && leg!.trail.by === 'folk' && !bare) chest = true;
   const side = roll() < 0.5 ? -1 : 1;
 
   if (!bare) {
@@ -811,12 +873,19 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Now and then, somebody's or something's prints across the snow: whoever passed this way, and
   // which way they were going. Drawn from the cell's own numbers, apart from everything else.
   const tr = stream(mix(X, Y, f.seed, 733));
-  if (!bare && !valley && !hold && !sight && !theirs && f.text.prints && tr() < 0.35 && biome !== 'shrine') {
-    const kinds = Object.keys(f.text.prints).filter((k) => k !== 'paws' || biome !== 'camp');
+  // Only small things leave prints that go nowhere in particular: whatever else crosses the snow is on a trail.
+  if (!bare && !valley && !hold && !sight && !theirs && !leg && f.text.prints && tr() < 0.18 && biome !== 'shrine') {
+    const kinds = Object.keys(f.text.prints);
     const kind = kinds[Math.floor(tr() * kinds.length)];
     const [ya, yb] = [walkTop + 14 + Math.floor(tr() * 20), 150 + Math.floor(tr() * 24)];
     const flip = tr() < 0.5;
-    layers.push({ t: 'prints', v: kind, seed: Math.floor(tr() * 900), pts: flip ? [[-4, ya], [150, Math.round((ya + yb) / 2) + 6], [326, yb]] : [[-4, yb], [170, Math.round((ya + yb) / 2) - 4], [326, ya]] });
+    const mid: [number, number] = flip ? [150, Math.round((ya + yb) / 2) + 6] : [170, Math.round((ya + yb) / 2) - 4];
+    const seed = Math.floor(tr() * 900);
+    // An owl's: a hare's prints that stop in the middle of open snow, between the marks of two wings.
+    if (kind === 'owl') {
+      layers.push({ t: 'prints', v: 'hare', seed, pts: [flip ? [-4, ya] : [326, yb], mid] });
+      layers.push({ t: 'prints', v: 'wings', seed, pts: [mid, flip ? [-4, ya] : [326, yb]] });
+    } else layers.push({ t: 'prints', v: kind, seed, pts: flip ? [[-4, ya], mid, [326, yb]] : [[-4, yb], mid, [326, ya]] });
     const says = f.text.prints[kind];
     things.push({ id: 'prints', nouns: ['tracks'], x: 160, y: 150, reach: 400, look: says[Math.floor(tr() * says.length)] });
   }
@@ -880,10 +949,15 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // holds the passes does not share it.
   if (walls.length && !hold) for (let k = spawns.length - 1; k >= 0; k--) if (!c.enemies[spawns[k].kind]?.undead && c.enemies[spawns[k].kind]?.ai !== 'prey') spawns.splice(k, 1);
   const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
+  // Where the ground keeper's den holds bones of its own, the country's other bones keep away from it.
+  let remains = false;
+  // Where whatever keeps this ground has it, for a trail that ends here.
+  let keptAt: [number, number] | null = null;
   if (dwellers.length && f.keep) {
     const kr = stream(mix(X, Y, f.seed, 517));
     const fire = props.find((p) => p.t === 'campfire');
     const [cx, cy] = fire && biome === 'camp' ? [fire.x, fire.y - 10] : [dwellers[0].x, dwellers[0].y];
+    keptAt = [cx, cy];
     const beasts = dwellers.every((sp) => c.enemies[sp.kind]?.spec.body && c.enemies[sp.kind]!.spec.body !== 'human');
     const den = beasts && dwellers.some((sp) => sp.kind === 'bear');
     const all = beasts ? (den ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
@@ -899,8 +973,34 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // Wolves that keep company with a bear are keeping its ground, not a kill.
       if (den && f.text.denKeeps) sp.keeps = f.text.denKeeps;
     });
-    // A kill is left lying where it was made, to be looked at, whoever is keeping it.
-    if (beasts && !dwellers.some((sp) => sp.kind === 'bear') && f.text.kill) things.push({ id: 'kill', nouns: ['carcass'], x: cx - 4, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', look: f.text.kill });
+    // A kill is left lying where it was made, to be looked at, whoever is keeping it; and what is
+    // left on it can be had, by somebody who has seen off whatever was keeping it.
+    if (beasts && !den && f.text.kill) {
+      things.push({ id: 'kill', nouns: ['carcass'], x: cx - 4, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', look: f.text.kill });
+      if (f.text.killTake) {
+        const TAKE = ['take carcass', 'take venison', 'skin carcass', 'chop carcass', 'eat carcass', 'take venison carcass', 'skin', 'chop'];
+        rules.push(
+          { on: TAKE, if: [{ flag: `meat.${id}` }], do: [{ say: f.text.killTaken ?? f.text.killTake }] },
+          { on: TAKE, if: [{ near: 'kill', d: 40 }, { calm: false }], do: [{ say: f.text.killBusy ?? f.text.killTake }] },
+          { on: TAKE, if: [{ near: 'kill', d: 40 }], do: [{ set: `meat.${id}` }, { give: 'venison' }, { sound: 'take' }, { say: f.text.killTake }] },
+        );
+      }
+    }
+    // A bear drags home more than deer.
+    if (den && f.text.den) {
+      remains = true;
+      const silver = 10 + level * 4 + Math.floor(kr() * 8);
+      things.push({ id: 'remains', nouns: ['bones'], x: cx + 6, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', try: ['search the bones'], look: f.text.den, lookWhen: [{ if: [{ flag: `den.${id}` }], look: f.text.denEmpty ?? f.text.den }], tryWhen: [{ if: [{ flag: `den.${id}` }], try: [] }] });
+      const SEARCH = ['look bones', 'take bones', 'open bones', 'pet bones'];
+      rules.push(
+        { on: SEARCH, if: [{ flag: `den.${id}` }], do: [{ say: f.text.denEmpty ?? f.text.den }] },
+        { on: SEARCH, if: [{ near: 'remains', d: 40 }, { calm: false }], do: [{ say: f.text.killBusy ?? f.text.den }] },
+        {
+          on: SEARCH, if: [{ near: 'remains', d: 40 }],
+          do: [{ set: `den.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `den.${id}` }, { say: (f.text.denSearch ?? '').replace('{purse}', String(silver)) }, { chance: 0.5, do: [{ give: 'potion', took: 'And a red draught, in a pocket the bear did not find.' }] }],
+        },
+      );
+    }
   }
 
   // A pass is held instead by whatever holds it, and once they are beaten they stay beaten.
@@ -1017,7 +1117,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Now and then, a small problem made of the world's own rules (see placeFind). Which one is
   // known before the small things are laid out, so that a chest of silver does not stand beside
   // another box that answers to the same name.
-  const finding = bare || valley || sight || hold ? null : chooseFind(c, X, Y, biome, depth, attempt);
+  // Where people's trail ends, it is always the same one, whichever attempt this is, even the bare one.
+  const fledEnd = ends && leg!.trail.by === 'fled';
+  // Where a creature's trail ends, its ground is what is found there.
+  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
   const boxed = !!finding?.def.thing.nouns.includes('chest');
 
   // Small things to find.
@@ -1054,7 +1157,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) things.push({ id: 'herb', nouns: ['herb'], x: at[0], y: at[1], reach: 26, icon: 'herb', take: f.herb, takeSay: f.text.herbTake, look: f.text.herb });
     }
-    if ((biome === 'open' || biome === 'crags' || biome === 'ruin') && roll() < 0.35) {
+    if ((biome === 'open' || biome === 'crags' || biome === 'ruin') && roll() < 0.35 && !remains) {
       const at = spot();
       if (at) {
         const silver = 3 + level * 3 + Math.floor(roll() * 5);
@@ -1078,6 +1181,79 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     for (const w of def.when ?? []) when.push({ if: fill(w.if), props: [{ ...w.prop, x: at[0], y: at[1] }] });
     things.push({ reach: 34, ...fill(def.thing), id: def.id, x: at[0], y: at[1] + 2 });
     rules.push(...fill(def.rules));
+  }
+
+  // A trail across this place, or the end of one: drawn, read, and followed.
+  let trailSeen = '';
+  const trailTold = leg ? trailOf(c, leg, ends ? dwellers.map((d) => d.kind) : null) : null;
+  if (leg && trailTold) {
+    const { w, fill, count, company } = trailTold;
+    const tr = stream(mix(X, Y, f.seed, 9203));
+    const last = leg.trail.cells.length - 1;
+    const by = leg.trail.by;
+    const goal = by === 'fled' ? (found && found.def.id === leg.trail.kind ? found.at : null) : keptAt;
+    // Where it can first be made out: well back from the side it goes out by.
+    const away = (r: number): number => Math.round(r);
+    const start: [number, number] =
+      leg.to === 'e' ? [away(40 + tr() * 80), away(126 + tr() * 34)] :
+      leg.to === 'w' ? [away(200 + tr() * 80), away(126 + tr() * 34)] :
+      leg.to === 'n' ? [away(60 + tr() * 200), away(150 + tr() * 16)] :
+      [away(60 + tr() * 200), away(walkTop + 8 + tr() * 20)];
+    const a = leg.from ? crossing(c, X, Y, leg.from, walkTop) : start;
+    const b = leg.to ? crossing(c, X, Y, leg.to, walkTop) : goal ? [goal[0] + (a[0] < goal[0] ? -6 : 6), goal[1]] as [number, number] : [Math.round(100 + tr() * 120), Math.round(132 + tr() * 20)] as [number, number];
+    const m: [number, number] = [Math.round((a[0] + b[0]) / 2 + (tr() - 0.5) * 50), Math.round(Math.max(walkTop + 10, Math.min(166, (Math.max(walkTop, Math.min(170, a[1])) + Math.max(walkTop, Math.min(170, b[1]))) / 2 + (tr() - 0.5) * 16)))];
+    const across = Math.abs(b[0] - a[0]) > 2 * Math.abs(b[1] - a[1]);
+    const kinds = [...w.prints.slice(0, by === 'folk' ? Math.max(1, Math.min(count, w.prints.length)) : w.prints.length), ...(company ? ['paws'] : [])];
+    // Side by side: along a side of the picture, apart along that side, so that they meet the next
+    // screen's where they cross; in the middle, apart across the way they go.
+    const draw = (fade: number): LayerDef[] =>
+      kinds.map((v, k) => {
+        const off = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+        const shift = ([x, y]: [number, number], side: Side | null): number[] =>
+          (side ? side === 'e' || side === 'w' : across) ? [x, y + off * 5] : [x + off * 8, y];
+        return { t: 'prints', v, seed: mix(X, Y, k, 9209) % 900, fade, pts: [shift(a, leg.from), shift(m, null), shift(b, leg.to)] };
+      });
+    if (by === 'fled') layers.push(...draw(1));
+    else when.unshift({ if: [{ kept: leg.goal }], layers: draw(0) }, { if: [{ not: { kept: leg.goal } }], layers: draw(1) });
+    const reading = ends
+      ? goal ? w.end : w.lost ?? w.end
+      : [w.read[Math.min(w.read.length - 1, last > 1 ? Math.round((leg.index * (w.read.length - 1)) / (last - 1)) : 0)], leg.index === 0 ? w.start : '', company ? w.company : '', leg.index === last - 1 ? w.near : ''].filter(Boolean).join(' ');
+    const fresh = by !== 'fled' && w.fresh ? w.fresh : w.old;
+    const FOLLOW = ['follow tracks', 'follow', 'follow wolf', 'follow bear', 'follow bandit', 'follow person', 'follow sledge'];
+    things.push({
+      id: 'trail', nouns: ['tracks'], x: 160, y: 150, reach: 400, look: fill(ends ? reading : `${reading} ${fresh}`),
+      ...(by !== 'fled' && !ends ? { lookWhen: [{ if: [{ not: { kept: leg.goal } }], look: fill(`${reading} ${w.old}`) }] } : {}),
+      // At a creature's ground, what made them is there to be seen: nothing more to follow.
+      try: ends && by !== 'fled' ? [] : ['follow the tracks'],
+    });
+    const follow: Rule[] = [];
+    // Whoever follows them is told, on each screen they come to, what the prints say there.
+    const TRACKING = { set: 'tracking', to: leg.goal };
+    const tracking = { flag: 'tracking', is: leg.goal };
+    // (At the end of people's trail, only where they come to: following them that last way tells the rest.)
+    if (ends && by === 'fled' && goal) rules.push({ enter: true, if: [tracking], do: [{ note: fill(w.endSeen) }] });
+    else if (ends || by === 'fled') rules.push({ enter: true, if: [tracking], do: [{ say: fill(ends ? reading : `${reading} ${fresh}`) }] });
+    else rules.push(
+      { enter: true, if: [tracking, { kept: leg.goal }], do: [{ say: fill(`${reading} ${fresh}`) }] },
+      { enter: true, if: [tracking, { not: { kept: leg.goal } }], do: [{ say: fill(`${reading} ${w.old}`) }] },
+    );
+    if (leg.to) follow.push({ on: FOLLOW, do: [TRACKING, { cmd: `go ${WAY[leg.to]}` }, { note: fill(w.follow) }] });
+    else if (by === 'fled' && goal) follow.push({ on: FOLLOW, if: [{ near: found!.def.id, d: 40 }], do: [{ say: fill(w.end) }] }, { on: FOLLOW, do: [{ say: fill(w.end) }] });
+    else if (by === 'fled') follow.push({ on: FOLLOW, do: [{ say: fill(w.lost ?? w.end) }] });
+    else follow.push({ on: FOLLOW, do: [{ say: fill(w.further ?? w.end) }] });
+    const BACKTRACK = ['backtrack', 'backtrack tracks'];
+    if (leg.from) follow.push({ on: BACKTRACK, do: [TRACKING, { cmd: `go ${WAY[leg.from]}` }, { note: fill(w.back) }] });
+    else follow.push({ on: BACKTRACK, do: [{ say: fill(w.start ?? w.back) }] });
+    if (!ends) {
+      const AGE = ['age tracks', 'age'];
+      if (by === 'fled') follow.push({ on: AGE, do: [{ say: fill(w.old) }] });
+      else follow.push({ on: AGE, if: [{ kept: leg.goal }], do: [{ say: fill(fresh) }] }, { on: AGE, do: [{ say: fill(w.old) }] });
+      for (const more of w.more ?? []) follow.push({ on: more.on, do: [{ say: fill(more.say) }] });
+      if (w.orun) rules.push({ on: 'orun', do: [{ say: fill(w.orun) }] });
+    }
+    // Before anything else that answers to "follow": a waymark has its own way of saying it.
+    rules.unshift(...follow);
+    trailSeen = fill(ends ? (goal ? w.endSeen : '') : w.seen);
   }
 
   // Where the dead walked by day, they are still to be seen once they walk no longer.
@@ -1165,6 +1341,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     for (const e of plain) lookWhen.push({ if: e.if, look: `${e.look} ${seen}` });
   }
+  // Asked after where there is nothing to read.
+  if (!things.some((t) => t.nouns.includes('tracks')) && f.text.noTracks) rules.push({ on: ['look tracks', 'follow tracks', 'age tracks', 'backtrack'], do: [{ say: f.text.noTracks }] });
   // Last, so that nothing placed earlier moves for them.
   for (const a of sighted) a.if ? when.push({ if: a.if, props: [a.prop] }) : props.push(a.prop);
   return {
@@ -1174,8 +1352,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
     ...(hold && out ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
-    look: found ? `${look} ${found.fill(found.def.seen)}` : look,
-    ...(lookWhen.length ? { lookWhen } : {}),
+    // The prints, last: at the end of a trail they come to whatever was found there.
+    look: `${found ? `${look} ${found.fill(found.def.seen)}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
+    ...(lookWhen.length ? { lookWhen: trailSeen ? lookWhen.map((e) => ({ ...e, look: `${e.look} ${trailSeen}` })) : lookWhen } : {}),
     scene: { kind: 'outdoor', horizon: hz, walkTop, layers, props, ...(when.length ? { when } : {}) },
     exits,
     doors,
@@ -1191,7 +1370,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
  * (see FindDef). Drawn from the cell's own dice for finds, never from the ones the rest of the cell
  * is made from.
  */
-function chooseFind(c: Content, X: number, Y: number, biome: string, depth: number, attempt: number): { def: FindDef; roll: () => number; id: string } | null {
+export function chooseFind(c: Content, X: number, Y: number, biome: string, depth: number, attempt: number): { def: FindDef; roll: () => number; id: string } | null {
   const f = c.frontier!;
   const roll = stream(mix(X, Y, f.seed, 6151 + attempt));
   const fits = (f.finds ?? []).filter((d) => d.biomes.includes(biome) && depth >= (d.minDepth ?? 1));

@@ -42,7 +42,7 @@ class Play {
 
   constructor() {
     const mem = (this.mem = new Map<string, string>());
-    this.shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
+    this.shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, process.env.DEV === '1', behaviours);
     this.shell.startHint = '';
     this.shell.showTitle();
     this.shell.keyDown('Enter');

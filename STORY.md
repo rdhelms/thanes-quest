@@ -509,6 +509,36 @@ kind of place it is said in: VETH brings the snow off the pines, ISKA fills a ru
 with frost so that for a moment they can be seen, SOL throws the shadows of walls that are no
 longer there.
 
+## Tracks in the snow
+
+Some screens out in the country have a line of prints across them, and each line goes on over the
+edge of the picture into the next screen, and the next, for a few screens, to wherever it goes.
+Read, the prints say who made them, how many, how long ago, and which way they are going; followed,
+they say a little more on every screen. Toke, asked about tracks, says to look at the edges first
+and to follow them the way they are going; Brekka says what boots in a crowd mean and what old
+prints mean, and that ice gives things back to fire, or to a word, but not the one that throws
+things. Toke has heard from Brekka that a word will make old snow give up its prints, and would
+sooner use his eyes.
+
+**Going home.** Wolves going single file, deep and lazy, back to their kill; a bear dragging
+something, with wolves sometimes keeping it company, back to its den; reavers in hobnailed boots,
+dragging a sack, back to where they keep what they take. The prints are fresh while whatever made
+them still keeps that ground, and go old once it is dead. A wolves' kill still has meat on it to
+take; a bear's den has the bones of whoever was dragged home before, and what they carried; a
+reavers' ground has their chest. ORUN fills the prints for a moment with what made them.
+
+**The ones who ran.** Old prints, a week under the drift, of people who fled the cold, each line
+ending at one of the things they left behind (above). A girl in a man's boots stuffed with straw,
+looking back every few steps and carrying something heavy on one side, then the other, goes round
+and round a drift and goes on lighter: the box in the ice is hers. A big pair of boots and a small
+pair, the small ones wandering and then carried, come to the foot of a pine and tread a ring round
+it, and the small ones walk again from there: the bundle in the tree is what they could not carry.
+ORUN shows a doll dragged along by one leg beside the small prints. A woman alone, leaning into the
+harness of a sledge loaded with a whole household, stands a long while deciding, then goes straight
+out onto new ice: the sledge is still under it. One pair of prints comes back, running, then walking,
+then sitting down at the edge for a long time. Where the drifts have taken a line before its end,
+the prints only say so.
+
 ## Far places
 
 **The Sunken Bell**, far to the east. A great bronze bell stands frozen into a mere. Cast into its
