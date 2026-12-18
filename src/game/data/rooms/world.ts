@@ -304,6 +304,9 @@ export const village: RoomDef = {
 
 // ---------------------------------------------------------------------------------------------
 
+/** The wolf and Toke's dog, told of together while they go about the pinewood. */
+const PAIR: [string, string] = ['%s is nosing about under the pines, and has not seen you.', '%s are nosing about under the pines together, and have not seen you.'];
+
 export const pinewood: RoomDef = {
   id: 'pinewood',
   mark: 'wood',
@@ -311,7 +314,7 @@ export const pinewood: RoomDef = {
   name: 'The Pinewood',
   look: 'Old pines crowd the path, boughs bent low with snow. It is very quiet here, in the way a held breath is quiet. The path forks: north uphill, south into shadow. Hollowmere lies east.',
   lookWhen: [
-    { if: [{ not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], look: 'Old pines crowd the path, boughs bent low with snow. Under them two grey shapes are lying up together, watching you: a wolf, and something smaller, with a collar on. The path forks: north uphill, south into shadow. Hollowmere lies east.' },
+    { if: [{ not: { flag: 'pinewood.clear' } }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }], look: 'Old pines crowd the path, boughs bent low with snow. Under them two grey shapes keep close together, the way a pair does: a wolf, and something smaller, with a collar on. The path forks: north uphill, south into shadow. Hollowmere lies east.' },
   ],
   scene: {
     kind: 'outdoor', horizon: 62, walkTop: 96,
@@ -349,8 +352,8 @@ export const pinewood: RoomDef = {
   ],
   // A wolf, and Toke's dog running with it, until the wood is cleared or she is called home.
   spawns: [
-    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }] },
-    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }] },
+    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }], about: PAIR },
+    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }], about: PAIR },
   ],
   things: [
     { id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: 'Pines as far as you can see, which is not far. Something has scraped the bark off one, high up. Higher than you would like.' },
@@ -564,6 +567,7 @@ export const camp: RoomDef = {
   look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.',
   lookWhen: [
     { if: [{ flag: 'camp.fire' }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a fire in a hollow among the pines, burning, with three people as close round it as they can get without being in it. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
+    { if: [{ flag: 'hearth.lit' }, { not: { flag: 'camp.fire' } }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. The sticks in it have been laid and relaid until they are half charcoal; whatever they struck sparks with is gone, and they have stopped trying. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and taken nothing with them but themselves. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ quiet: true }], look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
   ],
@@ -636,7 +640,10 @@ export const camp: RoomDef = {
     { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },
     // What the three will say from where they sit, once they have said why they are here.
     { on: ['ask bandit key', 'ask reaver key', 'ask man key', 'ask person key', 'ask key'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"It\'s to our door, at home." The big man closes his hand over it. "There\'s a door. That\'s about all there is, now."' }] },
-    { on: ['ask bandit eldmark', 'ask reaver eldmark', 'ask person eldmark', 'ask eldmark', 'ask bandit village', 'ask reaver village', 'ask person village'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Past Eldmark, and smaller," says the big man. "You\'ll not have heard of it. Nobody will, now."' }] },
+    { on: ['ask bandit eldmark', 'ask reaver eldmark', 'ask person eldmark', 'ask eldmark'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Past Eldmark, and smaller," says the big man. "You\'ll not have heard of it. Nobody will, now."' }] },
+    { on: ['ask bandit village', 'ask reaver village', 'ask person village', 'ask village'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"We watched it from up on the pass a week before we came down," says the big man. "One chimney smoking, out of eleven. We thought there was nobody left down there to mind." He does not look at you when he says it.' }] },
+    // Silver is the obvious offer, and it is the wrong one: what they want is not for sale.
+    { on: ['give work bandit', 'give work reaver', 'give work person', 'give work man', 'give work', 'buy grain', 'buy grain bandit', 'buy bandit'], if: [{ quiet: false }, { not: { flag: 'stores.offer' } }], do: [{ say: 'The big man looks at the silver, and does not take it.\n\n"And buy what with it? There\'s nobody selling seed this side of spring, and nobody selling ground at all." He looks at the sack by the chest. "It\'s ground we want. Silver won\'t grow."' }] },
     { on: ['ask bandit gorm', 'ask reaver gorm', 'ask person gorm', 'ask gorm'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"The farmer came out to us in his shirt, with a fire-iron," says the big man. "I\'d have done the same in his place." The woman with the bow looks at the snow.' }] },
     { on: ['ask bandit name', 'ask reaver name', 'ask person name', 'ask name'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Eyvind," says the big man, after a while, as if the name were something he had to fetch from a long way off. "That\'s Sigrun, with the bow. The young one\'s Oda."' }] },
     { on: ['ask bandit hearth', 'ask reaver hearth', 'ask person hearth', 'ask hearth', 'ask person hearth village', 'ask bandit hearth village', 'ask hearth village'], if: [{ quiet: false }, { flag: 'hearth.lit' }, { not: { flag: 'camp.fire' } }], do: [{ say: 'You tell them the fires in Hollowmere burn again.\n\n"We heard a hammer," says the big man, "two nights back. We thought we\'d dreamed it." He looks at the dead sticks in front of him, and then at your belt, where the flint is.' }] },

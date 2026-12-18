@@ -156,8 +156,16 @@ export class Sim {
   }
 
   /** How something looks just now: its usual description, unless events have changed it. */
-  lookOf(def: { look: string; lookWhen?: LookWhen[] }): string {
-    return def.lookWhen?.find((v) => all(this, v.if))?.look ?? def.look;
+  lookOf(def: { look: string; lookWhen?: LookWhen[]; also?: { look: string }[] }): string {
+    return def.lookWhen?.find((v) => all(this, v.if))?.look ?? this.toldHere(def).look;
+  }
+
+  /** Of the ways something can be told (its own, and any `also`), the one this place has. */
+  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+    if (!def.also?.length) return def;
+    const k = [...this.state.room].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const one = [def, ...def.also][k % (def.also.length + 1)];
+    return { look: one.look, about: one.about ?? def.about };
   }
 
   /** What is worth offering to try on a thing, as things stand. */
@@ -461,6 +469,8 @@ export class Sim {
   things(): ThingDef[] {
     const rs = this.rs;
     const here = (this.room.things ?? []).filter((t) => !rs.gone.includes(t.id) && (!t.hidden || rs.shown.includes(t.id)));
+    // Whatever is drawn and is nothing of the room's own answers to its name all the same.
+    here.push(...drawnThings(this.content, this.room));
     // Whatever has been put down here is a thing like any other, to be looked at and taken up again.
     for (const g of rs.ground ?? []) {
       const it = this.content.items[g.item];
@@ -1055,3 +1065,28 @@ export class Sim {
   }
 }
 
+
+const drawnCache = new WeakMap<RoomDef, ThingDef[]>();
+
+/**
+ * Things for whatever a room draws that none of its own things answers to: the boulder in the
+ * corner, the fence along the back, the raven. Looked at from anywhere, and never in the way.
+ */
+export function drawnThings(c: Content, room: RoomDef): ThingDef[] {
+  const kept = drawnCache.get(room);
+  if (kept) return kept;
+  const out: ThingDef[] = [];
+  const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
+  for (const p of room.scene.props ?? []) {
+    const d = c.drawn?.[p.t];
+    if (!d) continue;
+    // Whatever of it the place already answers for is left to the place; the rest (the rag on a
+    // waymark the place tells of) is told as the place tells the whole.
+    const left = d.nouns.filter((n) => !answers(n));
+    if (!left.length) continue;
+    const whole = (room.things ?? []).find((t) => t.nouns.includes(d.nouns[0]));
+    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
+  }
+  drawnCache.set(room, out);
+  return out;
+}

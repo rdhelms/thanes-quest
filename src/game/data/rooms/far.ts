@@ -186,9 +186,9 @@ export const dolmen: RoomDef = {
     edge: 'The dead have come up the rise as far as the edge of the rune\'s light, and there they stop, with their faces to it, the way people stop at a door they have not been asked in at. Not one of them turns round.',
   },
   things: [
-    { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.' },
+    { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.', lookWhen: [{ if: [{ night: true }], look: 'The capstone alone must weigh as much as the Elder\'s hall. Under it, on the smooth face, a rune has lit: dull red, like a coal seen through a hand. Up close it might be read.' }] },
     {
-      id: 'rune', nouns: ['rune', 'inscription'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
+      id: 'rune', nouns: ['rune', 'inscription', 'light'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },

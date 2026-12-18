@@ -37,8 +37,12 @@ export function cast(sim: Sim, noun: string | undefined): boolean {
   return true;
 }
 
+/** How many creatures the last word spoken held, threw or struck. */
+export let touched = 0;
+
 /** Speak a runeword. Returns false (having explained why) if nothing happened. */
 export function invoke(sim: Sim, word: WordDef): boolean {
+  touched = 0;
   const p = sim.p;
   if (!p.words.includes(word.id)) {
     sim.say(sim.text('wordUnknown'));
@@ -62,6 +66,7 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       const dy = a.y - p.y;
       const d = Math.hypot(dx, dy * 2) || 1;
       if (d > 90 * long) continue;
+      touched++;
       a.ai.stun = Math.round(34 * long);
       a.ai.poise = 0;
       hitEnemy(sim, a, 3, 'lore');
@@ -75,12 +80,14 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       a.ai.draw = 0;
     }
   } else if (word.kind === 'freeze') {
-    const hold = Math.round(110 * long);
     // Everything: what is in the picture, and whatever is still on its way into it after the
-    // player. A blow being wound up, or a bow being drawn, stops with the rest, and is begun again
-    // from nothing once the word lets go.
-    for (const a of sim.rs.actors.filter((x) => x.kind === 'enemy' && x.act !== 'dead')) {
-      a.ai.frozen = Math.round((sim.content.enemies[a.ref]?.ai === 'boss' ? 50 : 110) * long);
+    // player, of whatever kind, for as long as the word lasts. A blow being wound up, or a bow
+    // being drawn, stops with the rest, and is begun again from nothing once the word lets go.
+    const held = sim.rs.actors.filter((x) => x.kind === 'enemy' && x.act !== 'dead');
+    const hold = holdFor(sim, held, long);
+    touched = held.length;
+    for (const a of held) {
+      a.ai.frozen = hold;
       a.ai.atk = 0;
       a.ai.draw = 0;
       a.ai.wind = 0;
@@ -97,6 +104,7 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     for (const a of foes) {
       const def = sim.content.enemies[a.ref];
       if (!def?.undead || Math.hypot(a.x - p.x, (a.y - p.y) * 2) > 120 * long) continue;
+      touched++;
       a.ai.stun = Math.round(24 * long);
       a.ai.poise = 0;
       hitEnemy(sim, a, 16 + p.skills.lore.lv * 0.6, 'lore');
@@ -114,4 +122,21 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 240);
   }
   return true;
+}
+
+/** The least the freezing word holds anything for: five and a half seconds. */
+export const HOLD = 110;
+/** And the most, however far off what it holds: ten seconds. Not long enough to be clever. */
+export const HOLD_MOST = 200;
+
+/**
+ * How long ISKA holds what it holds: long enough to walk past it. However far across the picture
+ * the furthest of them stands, the word lasts while the one who said it walks there at an
+ * ordinary pace (two paces a tick, depth counting double) and a good stride beyond, and a breath
+ * more to set off in. Never less than HOLD; the Long Voice draws it out by half again.
+ */
+export function holdFor(sim: Sim, held: { x: number; y: number }[], long = 1): number {
+  const p = sim.p;
+  const far = held.reduce((m, a) => Math.max(m, Math.hypot(a.x - p.x, (a.y - p.y) * 2)), 0);
+  return Math.round(Math.min(HOLD_MOST, Math.max(HOLD, (far + 48) / 2 + 30)) * long);
 }

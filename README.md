@@ -127,8 +127,9 @@ is what is hurting you. LOOK names whatever is about and what it is doing. Nothi
 first two seconds after you walk into a screen (three on gentle). A blow is felt: the foe flashes
 white, the picture stops for a moment and shakes, harder and edged in red when you are the one hit,
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
-what fight it has left, and one struck down is said to fall. ISKA holds everything near you,
-whatever it was doing, even one still on its way in. VETH throws whatever is near back across the
+what fight it has left, and one struck down is said to fall. ISKA holds every creature in the
+screen, whatever it was doing, even one still on its way in, and for longer the further off the
+furthest is: long enough to walk to it and past it. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
@@ -182,7 +183,8 @@ stops you, so a held thumb does not carry you through it.
 Six screens out from the middle, past every place with a name, the land rises in a wall of rock
 that rings the whole country: a march. It is crossed only at two passes on each side, each held by
 reavers or a wolf pack, and nobody goes through while one of them stands. Reavers will let you by
-for every coin you carry (`pay the toll`, or the button). Anywhere under the wall,
+for every coin you carry (`pay the toll`, or the button); they answer other things put to them, and
+whoever carried one of their own home is let through for nothing. Anywhere under the wall,
 LOOK says which way the nearest pass lies. Once beaten, a
 pass stays open. Said at a pass, ISKA stills whoever holds it, and while it lasts the gap can be walked
 through; they go on holding it. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
@@ -421,6 +423,8 @@ npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- words      # words used in descriptions that the parser does not know
+npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1)
+npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
 STATES=dir npm test      # ...keeps the game at fifteen points of the story, in dir, for these two:

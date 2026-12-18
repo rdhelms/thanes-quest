@@ -7,9 +7,17 @@
 
 import type { TrailsDef } from '../../engine/types';
 
-const OLD = 'A week old, or more. Whoever made them is a long way off by now, one way or another.';
+const OLD = [
+  'A week old, or more. Whoever made them is a long way off by now, one way or another.',
+  'They are old: a week at least, softened by the wind and glazed over. Whatever made them is not coming back this way.',
+  'Old prints, a week or more, with a crust of ice in every one. Whoever made them has long since got wherever they were going, or not.',
+];
 const LOST = 'The old prints come in from the {from}, and here the drifts have them. Whatever they were coming to, the snow has it now.';
-const BEHIND = 'Back the other way the wind has had them: this is as far back as they can be made out.';
+const BEHIND = [
+  'Back the other way the wind has had them: this is as far back as they can be made out.',
+  'Behind, the drifts have filled them in. This is as far back as they go.',
+  'The other way, the snow has smoothed them over. Here is where they can first be made out.',
+];
 
 export const trails: TrailsDef = {
   odds: { beasts: 0.6, folk: 0.45, fled: 0.35 },

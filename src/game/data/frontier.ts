@@ -445,11 +445,20 @@ export const frontier: FrontierDef = {
   // Seen from afar, on the horizon to the north: the Hanging Tree, the gate in the last wall, the
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
   afar: [
-    { at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.' },
-    { at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.' },
-    { at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.' },
-    { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }] },
-    { at: 'village', v: 'smokes', reach: 4, if: [{ flag: 'hearth.lit' }] },
+    {
+      at: 'hangtree', v: 'oak', reach: 5, look: 'Far off to the north a great dead tree stands up out of the country, dark against the snow.',
+      nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
+    },
+    {
+      at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.',
+      nouns: ['lastwall'], seen: 'The wall is a grey line drawn across the north from one side of the world to the other, and the towers are two notches in it, {way}. Nothing moves along it that you can see. Nothing would be big enough, at this distance.',
+    },
+    {
+      at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.',
+      nouns: ['dolmen'], seen: 'Two stones standing and a third laid across them, {way}, as level as a board. It would be a very large table, or a very small house. Either way, somebody meant it to be seen from here.',
+    },
+    { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }], nouns: ['smoke'], seen: 'One grey thread of smoke, {way}, going straight up into the still air from where Hollowmere must be. One roof, out of eleven.' },
+    { at: 'village', v: 'smokes', reach: 4, if: [{ flag: 'hearth.lit' }], nouns: ['smoke'], seen: 'Smoke from Hollowmere, {way}: a thread from every roof, leaning all together the way the wind leans them.' },
   ],
   // The barrow's mound closes off its north side; every other edge opens onto the valley's roads
   // or the country beyond.
@@ -627,6 +636,20 @@ export const frontier: FrontierDef = {
           ask: 'A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
           paid: 'You put your purse in the hand. It is weighed without being opened, and a head jerks at the gap. "Go on, then. Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
           broke: '"Nothing?" They look you up and down. "Then you\'re no use to us, and you\'re not going through."',
+          // Talked to rather than paid. Only one thing gets anybody through for nothing: having
+          // carried one of their own home.
+          answers: [
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.fought' }], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
+            { on: ['ask reaver ragna', 'ask bandit ragna'], say: '"Never heard of her." The hand stays where it is.' },
+            { on: ['ask reaver key', 'ask bandit key', 'ask reaver eldmark', 'ask bandit eldmark', 'ask reaver door', 'ask bandit door'], say: 'His hand goes to the iron key on the thong at his neck, the way a tongue goes to a sore tooth. "Eldmark," he says. "It still turns. There\'s nothing on the other side of it worth the walk." The hand comes out again, palm up. "All of it."' },
+            { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain'], if: [{ flag: 'thieves.farm' }], say: '"The farmer took them in? For halves?" He looks at the others, and something goes across his face and is put away again. "Then he\'s a fool, and they\'re lucky. We had a field. The cold came and sat down in it." The hand comes out again. "All of it."' },
+            { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain', 'ask reaver village', 'ask bandit village', 'ask reaver thane', 'ask bandit thane'], say: '"Hollowmere." He says it as if it were a long word. "There\'s a farmer there with three ewes and one fire. We\'ve all got a story like his." The hand comes out again. "All of it."' },
+            { on: ['give ring reaver', 'give ring bandit', 'give ring'], if: [{ has: 'ring' }], say: 'He looks at the ring a long while, and does not touch it. "Thane," he says, the way you say the name of somebody who has died. "We had one of those, once, at home. Brass is no good to me." The hand comes out again. "The silver."' },
+            { on: ['give ring reaver', 'give ring bandit', 'give ring'], say: 'He looks at your bare hand, and then at your purse. "Silver," he says.' },
+            { on: ['haggle', 'haggle reaver', 'haggle bandit', 'haggle toll', 'haggle work', 'haggle reaver toll', 'haggle bandit toll'], say: '"Half?" He looks round at the others, and they laugh, not unkindly. "Half gets you halfway through the gap. We tried haggling with the cold, once. All of it."' },
+            { on: ['give * reaver', 'give * bandit'], say: 'He does not look at it. "Silver," he says.' },
+          ],
         },
       },
       {
@@ -864,13 +887,43 @@ export const frontier: FrontierDef = {
     hutEmpty: 'A hut with snow drifted against the door. Nobody has lit a fire here this winter. Somebody has been in since, though.',
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
-    waymark: 'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
-    chest: 'A small chest, half drifted over. Somebody meant to come back for it.',
-    chestOpen: 'You break the frozen hasp. Inside, %s silver in a rotted purse.',
+    waymark: [
+      'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
+      'A waymark: a cairn of flat stones as high as your chest, and a stick in the top of it with a rag tied on, gone grey. On the top stone an arrow is scratched, pointing %s, and beside it what might be a kettle, or a helmet.',
+      'Somebody has piled flat stones into a waymark here, chest-high, and stuck a stick in it with a strip of rag the wind has nearly had. The top stone has an arrow cut in it, pointing %s, and under the arrow a little helmet. Or a kettle. Whoever cut it was cold.',
+    ],
+    chest: [
+      'A small chest, half drifted over. Somebody meant to come back for it.',
+      'A small iron-bound chest, sunk to its lid in the snow. Whoever left it here left it in a hurry, or meant it to look that way.',
+      'A chest with its hasp frozen shut, under a skin of old snow. It has been here a winter at least.',
+      'A small chest, wedged in under a lip of snow, out of the wind. Somebody took that much trouble over it, and then no more.',
+    ],
+    chestOpen: [
+      'You break the frozen hasp. Inside, %s silver in a rotted purse.',
+      'The hasp gives at the second blow. Inside, wrapped in a scrap of oilcloth: %s silver.',
+      'You lever the lid up. Inside there is %s silver, loose, and a smell of old leather.',
+      'It takes a while to get open. Somebody packed it carefully: %s silver, in a stocking with the toe knotted.',
+    ],
+    chestKept: [
+      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening. They keep it where they can see it.',
+      'A small chest, with the snow kicked off it. Whatever they take off travellers that is worth keeping goes in there.',
+    ],
+    chestKeptOpen: [
+      'You break the hasp. Inside, %s silver in a purse that somebody else made, and somebody else again filled.',
+      'Inside, folded into somebody\'s good cloak: %s silver. Nobody here came by any of it honestly.',
+    ],
     chestEmpty: 'Empty. You saw to that.',
-    herb: 'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
+    herb: [
+      'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
+      'A cluster of frostcaps, pale as the snow they are pushing up through, in the lee where the wind cannot get at them. Halla will want them for the stew.',
+      'Frostcaps, three or four of them, small and pale, keeping close to the ground where it is sheltered. They would not look like much in a bowl, but Halla swears by them.',
+    ],
     herbTake: 'You pick the frostcaps and fold them into a rag. They smell of cold earth.',
-    bones: 'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
+    bones: [
+      'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
+      'Bones, in what is left of a coat, with their back to a drift as if it were a wall. Whoever it was stopped for a breath and is still taking it. Their pack is beside them, strap and all.',
+      'Somebody lay down here on their side, knees up, the way you lie down by a fire. There was no fire. Their pack is still under their head.',
+    ],
     bonesSearch: 'You ease the pack free, with an apology. Inside: %s silver, a flint, and a letter the damp has made unreadable. You leave the flint and the letter.',
     bonesEmpty: 'You have taken what there was. Let them rest.',
     hold: [

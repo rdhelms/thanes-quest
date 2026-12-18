@@ -722,7 +722,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
+const MODES = ['way', 'nouns', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1048,3 +1048,209 @@ function way(): void {
   }
 }
 if (mode === 'way') way();
+
+// ---------------------------------------------------------------------------------------------
+// Nouns: whatever a place's words name, and whatever its picture draws, must answer LOOK. For every
+// hand-made room, and every generated screen (and every room under one) within RING screens of
+// home, by day: each thing named in what LOOK says there and in what its things look like, and
+// each prop drawn that a player would point at, is looked at, as a player would type it. What gets
+// "You see nothing like that here", "nothing special", or "does not know the word" is listed.
+//   npm run qa -- nouns            (RING=8; VERBOSE=1 lists every one; ALL=1 also lists the answers)
+
+/** Determiners after which a thing is named. */
+const DET = new Set('the a an two three four five six seven eight nine ten eleven twelve some its his her their your every each one this that these those another no several old'.split(' '));
+/** Nouns that are never a thing to look at: ways of speaking, times, measures, parts of the picture's frame. */
+const ABSTRACT = new Set(('inside outside way ways time times moment moments while end ends side sides rest top bottom foot half kind sort thing things something nothing anything everything place places part parts world country edge edges middle front back length height width size distance ' +
+  'day days night nights morning evening summer winter spring autumn year years week weeks hour hours minute minutes second breath breaths look sound sounds noise smell taste ' +
+  'north south east west left right sun moon idea point same other others first last next lot lots deal matter fact case reason sense word words name names story stories ' +
+  'one ones two three dark light air cold warmth heat quiet silence wind weather shape shapes colour color line lines mark number trouble use step steps pace paces yard yards mile miles inch foot feet hand hands head heads eye eyes mouth face back knees heart life death').split(' '));
+const SIMILE = /\b(like|as if|as though|the way|as)\s+$/;
+
+/** The things a passage of description names: "the dead tree", "a hide tent", "two pines". */
+function namedIn(text: string): string[] {
+  const out: string[] = [];
+  // Nobody needs to be able to look at what is only spoken of.
+  const plain = text.replace(/"[^"]*"/g, ' . ').replace(/[“][^”]*[”]/g, ' . ');
+  for (const sentence of plain.split(/[.;:!?()]+/)) {
+    const words = sentence.toLowerCase().replace(/[^a-z' ,-]+/g, ' ').replace(/,/g, ' , ').split(/[\s]+/).filter(Boolean);
+    for (let i = 0; i < words.length; i++) {
+      if (!DET.has(words[i])) continue;
+      if (SIMILE.test(words.slice(Math.max(0, i - 3), i).join(' ') + ' ')) continue;
+      const chunk: string[] = [];
+      for (let j = i + 1; j < words.length && chunk.length < 4; j++) {
+        const w = words[j].replace(/^'+|'+$/g, '').replace(/'s$/, '');
+        if (w === ',' || STOP.has(w) || DET.has(w)) break;
+        chunk.push(w);
+      }
+      while (chunk.length && /(ly|ing|ed)$/.test(chunk[chunk.length - 1]) && chunk.length > 1) chunk.pop();
+      if (!chunk.length) continue;
+      const head = chunk[chunk.length - 1].split('-').pop()!;
+      if (head.length < 3 || ABSTRACT.has(head) || /(ly|ing)$/.test(head)) continue;
+      out.push(chunk.slice(-2).join(' ').replace(/-/g, ' '));
+    }
+  }
+  return out;
+}
+
+/** What a player would type to look at each kind of thing drawn. Props not here are furniture of something else. */
+const DRAWN: Record<string, string> = {
+  pine: 'tree', boulder: 'boulder', well: 'well', woodpile: 'woodpile', fence: 'fence', brazier: 'brazier', sarcophagus: 'coffin',
+  stone: 'stone', mound: 'mound', tent: 'tent', campfire: 'fire', tower: 'tower', haystack: 'hay', sheep: 'sheep', barrel: 'barrel', anvil: 'anvil',
+  signpost: 'signpost', bridge: 'bridge', banner: 'banner', treasure: 'treasure', rune: 'rune', deadtree: 'tree', greatoak: 'tree', bell: 'bell',
+  dolmen: 'dolmen', cairn: 'cairn', sledge: 'sledge', icehole: 'hole', icebox: 'box', oven: 'oven', crag: 'crag', wall: 'wall', scarp: 'wall',
+  bookcase: 'books', bookstack: 'books', boxbed: 'bed', bed: 'bed', longtable: 'table', table: 'table', bench: 'bench', stool: 'stool', shield: 'shield',
+  amulet: 'moonstone', raven: 'raven', town: 'town', hangsnow: 'snow', prints: 'tracks', smoke: 'smoke',
+};
+const FAR: Record<string, string> = { oak: 'dead tree', gate: 'towers', dolmen: 'stone table', smoke: 'smoke', smokes: 'smoke' };
+
+function nounsCheck(): void {
+  const ring = Number(process.env.RING ?? 8);
+  const ids: string[] = Object.keys(content.rooms);
+  for (let y = -ring; y <= ring; y++)
+    for (let x = -ring; x <= ring; x++) {
+      const def = roomOf(content, `wild_${x}_${y}`);
+      if (!def || ids.includes(def.id)) continue;
+      ids.push(def.id);
+      const below = (def.doors ?? []).map((d) => d.to);
+      while (below.length) {
+        const to = below.shift()!;
+        if (ids.includes(to) || !roomOf(content, to)) continue;
+        ids.push(to);
+        for (const d of roomOf(content, to)?.doors ?? []) if (!d.to.startsWith('wild_')) below.push(d.to);
+      }
+    }
+  const t = content.text;
+  const failed = (said: string): boolean =>
+    said === t.notHere || said.startsWith(t.unknownWord.split('"')[0]) || said.startsWith(t.nothingSpecial.split('%s')[0]) || said === '(nothing)';
+  let looked = 0;
+  const bad = new Map<string, string[]>();
+  const quoted = new Map<string, string[]>();
+  const answers: string[] = [];
+  for (const id of ids) {
+    const def = roomOf(content, id)!;
+    const sim = new Sim(content, { behaviours });
+    sim.state.flags.light = 1e9;
+    sim.enterRoom(id, 160, 140);
+    sim.drain();
+    // By day, and with nothing hostile coming: what is said of a place on a quiet look.
+    for (const a of sim.rs.actors) a.ai.calm = 1e6;
+    sim.step([{ t: 'say', line: 'look' }]);
+    const lookText = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
+    const texts = [lookText, ...sim.things().map((th) => sim.lookOf(th))];
+    const phrases = new Set(texts.flatMap(namedIn));
+    // What is drawn, by the name a player would give it: the first word that maps to what it answers.
+    const typedFor = (t: string): string | undefined => DRAWN[t] ?? (content.drawn?.[t] ? content.drawn[t].nouns[0] : undefined);
+    for (const p of def.scene.props ?? []) {
+      if (p.t === 'far' && p.v && FAR[p.v]) phrases.add(FAR[p.v]);
+      else if (typedFor(p.t)) phrases.add(typedFor(p.t)!);
+    }
+    for (const l of def.scene.layers ?? []) if (DRAWN[l.t]) phrases.add(DRAWN[l.t]);
+    for (const phrase of phrases) {
+      const s = new Sim(content, { saved: JSON.parse(JSON.stringify(sim.state)), behaviours });
+      s.enterRoom(id, sim.p.x, sim.p.y);
+      for (const a of s.rs.actors) a.ai.calm = 1e6;
+      s.drain();
+      s.step([{ t: 'say', line: `look at the ${phrase}` }]);
+      const said = s.drain().flatMap((e) => (e.t === 'say' ? [e.text] : []))[0] ?? '(nothing)';
+      looked++;
+      if (failed(said)) (bad.get(phrase) ?? bad.set(phrase, []).get(phrase)!).push(id);
+      else {
+        // Answered only by the sentence of the place's own words that names it.
+        if (lookText.includes(said) && said !== lookText) (quoted.get(phrase) ?? quoted.set(phrase, []).get(phrase)!).push(id);
+        if (process.env.ALL) answers.push(`${id}: ${phrase} -> ${said.slice(0, 90)}`);
+      }
+    }
+  }
+  const rows = [...bad].sort((a, b) => b[1].length - a[1].length);
+  const count = rows.reduce((n, [, where]) => n + where.length, 0);
+  const q = [...quoted.values()].reduce((n, w) => n + w.length, 0);
+  console.log(`${looked} things looked at in ${ids.length} rooms (generated ones within ${ring} screens); ${count} unanswered, ${rows.length} different words. ${q} more answered only by the sentence that names them.`);
+  if (process.env.QUOTED) for (const [phrase, where] of [...quoted].sort((a, b) => b[1].length - a[1].length).slice(0, 40)) console.log(`  (quoted) ${phrase.padEnd(22)} ${where.length}  ${[...new Set(where)].slice(0, 4).join(', ')}`);
+  for (const [phrase, where] of rows.slice(0, process.env.VERBOSE ? 1000 : 60)) console.log(`  ${phrase.padEnd(22)} ${where.length}  ${[...new Set(where)].slice(0, 4).join(', ')}`);
+  if (process.env.ALL) console.log(answers.join('\n'));
+}
+if (mode === 'nouns') nounsCheck();
+
+// ---------------------------------------------------------------------------------------------
+// Says: what a place says of itself that the same place, or the next one, gives the lie to. For
+// every hand-made room and every generated screen within RING of home, by day and by night:
+//   - the same sentence twice in one LOOK;
+//   - something said to be watching the player, and in the same breath not to have seen them;
+//   - somebody keeping to their own ground, said when spoken to to be coming on;
+//   - a beast's words ("it", "its kind") used of a person;
+//   - something left for somebody to come back for, where somebody still keeps their ground;
+//   - a sentence of description met again within two screens (the wild repeating itself), counted
+//     once for each two screens that near each other that say it.
+//   npm run qa -- says        (RING=8; VERBOSE=1 lists every one)
+
+function saysCheck(): void {
+  const ring = Number(process.env.RING ?? 8);
+  const problems: Record<string, string[]> = { twice: [], watching: [], coming: [], beast: [], left: [], again: [] };
+  const seenAt = new Map<string, [number, number][]>();
+  const ids: string[] = Object.keys(content.rooms).filter((id) => content.rooms[id].scene.kind === 'outdoor');
+  for (let y = -ring; y <= ring; y++) for (let x = -ring; x <= ring; x++) if (roomOf(content, `wild_${x}_${y}`)?.id === `wild_${x}_${y}`) ids.push(`wild_${x}_${y}`);
+  const sentences = (t: string): string[] => t.split(/(?<=[.!?]["”]?)\s+/).map((s) => s.trim()).filter((s) => s.length > 24);
+  for (const id of ids)
+    for (const night of [false, true]) {
+      const sim = new Sim(content, { behaviours });
+      if (night) sim.state.tick = Math.round(DAY_LENGTH * 0.5);
+      // Standing where somebody coming in would, outside anybody's own ground.
+      const spots: [number, number][] = [[160, 162], [24, 150], [296, 150], [160, 140]];
+      const inside = (x: number, y: number): boolean => sim.rs.actors.some((a) => (a.ai.post ?? 0) > 0 && Math.hypot(x - a.ai.px, (y - a.ai.py) * 2) <= a.ai.post);
+      sim.enterRoom(id, 160, 162);
+      const [sx, sy] = spots.find(([x, y]) => !inside(x, y)) ?? spots[0];
+      [sim.p.x, sim.p.y] = [sx, sy];
+      for (const a of sim.rs.actors) a.ai.calm = 1e6;
+      sim.drain();
+      sim.step([{ t: 'say', line: 'look' }]);
+      const look = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
+      const where = `${id}${night ? ' (night)' : ''}`;
+      const list = sentences(look);
+      const dup = list.find((s, i) => list.indexOf(s) !== i);
+      if (dup) problems.twice.push(`${where}: "${dup.slice(0, 70)}"`);
+      // (Game that has not seen anybody "yet" is only waiting to bolt, whoever else is watching.)
+      if (/(watching|watches|watch) you|turn their heads|look at you/i.test(look) && /not seen you(?! yet)/i.test(look)) problems.watching.push(`${where}: ${look.match(/[^.]*(watching|watches|watch) you|turn their heads|look at you[^.]*/i)![0].trim().slice(0, 60)} / ${look.match(/[^.]*not seen you[^.]*\./i)![0].trim().slice(0, 60)}`);
+      const keepers = sim.rs.actors.filter((a) => a.kind === 'enemy' && (a.ai.post ?? 0) > 0 && content.enemies[a.ref]?.hail);
+      for (const a of keepers) if (/stopped coming|coming on|keeps coming/i.test(content.enemies[a.ref].hail!)) problems.coming.push(`${where}: ${a.ref}: "${content.enemies[a.ref].hail!.slice(-40)}"`);
+      for (const a of sim.rs.actors) {
+        const def = content.enemies[a.ref];
+        if (a.kind !== 'enemy' || !def || def.undead || (def.spec.body && def.spec.body !== 'human')) continue;
+        const s = new Sim(content, { saved: JSON.parse(JSON.stringify(sim.state)), behaviours });
+        s.enterRoom(id, a.x + 10, a.y);
+        s.drain();
+        s.step([{ t: 'say', line: `look at ${def.nouns[0]}` }]);
+        const said = s.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
+        if (/\bIt is (old|bigger)|of its kind|seen one like it/.test(said)) problems.beast.push(`${where}: ${a.ref}`);
+      }
+      const kept = sim.rs.actors.some((a) => a.kind === 'enemy' && (a.ai.post ?? 0) > 0);
+      if (kept) {
+        const things = sim.things().map((t) => sim.lookOf(t)).join(' ');
+        if (/meant to come back for it|nobody has been back/i.test(things)) problems.left.push(`${where}`);
+      }
+      if (!night) {
+        const at = /^wild_(-?\d+)_(-?\d+)$/.exec(id);
+        // What the place says of itself, and of whatever in it is to be taken or tried: what a player reads.
+        const tried = sim.things().filter((t) => t.take || t.try?.length || t.icon);
+        if (at) for (const s of new Set([...list, ...tried.flatMap((t) => sentences(sim.lookOf(t)))])) (seenAt.get(s) ?? seenAt.set(s, []).get(s)!).push([Number(at[1]), Number(at[2])]);
+      }
+    }
+  // The far landmarks and the walls are the same things seen from different places: those may repeat.
+  const meant = /Somebody has a fire going at the foot of it|Something howls at the foot of it|Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
+  for (const [s, cells] of seenAt) {
+    if (meant.test(s) || cells.length < 2) continue;
+    // How many times a player crossing the wild would meet it again within two screens of meeting it.
+    const near = cells.reduce((n, [x, y], i) => n + cells.filter(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2).length, 0);
+    for (let k = 0; k < near; k++) problems.again.push(`${near}x  "${s.slice(0, 80)}"${k ? `#${k}` : ''}`);
+  }
+  problems.again.sort((a, b) => parseInt(b) - parseInt(a));
+  let total = 0;
+  const label: Record<string, string> = { twice: 'the same sentence twice in one LOOK', watching: 'watching, and not seen', coming: 'keeping its ground, said to be coming', beast: "a beast's words for a person", left: 'left to come back for, where somebody keeps their ground', again: 'a sentence met again within two screens of where it was met' };
+  for (const [k, rows] of Object.entries(problems)) {
+    const uniq = [...new Set(rows)];
+    total += uniq.length;
+    console.log(`${label[k]}: ${uniq.length}`);
+    for (const r of uniq.filter((r) => !/#\d+$/.test(r)).slice(0, process.env.VERBOSE ? 1000 : 8)) console.log(`  ${r}`);
+  }
+  console.log(`${ids.length} places, by day and by night: ${total} things said that the place gives the lie to.`);
+}
+if (mode === 'says') saysCheck();
