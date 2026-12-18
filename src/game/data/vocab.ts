@@ -293,7 +293,7 @@ export const vocab: VocabDef = {
   ignore: [
     'the', 'a', 'an', 'at', 'to', 'of', 'with', 'on', 'in', 'into', 'about', 'from', 'my', 'some', 'for', 'please', 'and',
     'his', 'her', 'its', 'that', 'this', 'those', 'these', 'your', 'up', 'down', 'out', 'over', 'under', 'through', 'is', 'are',
-    'onto', 'off', 'by', 'near', 'around', 'against', 'then', 'now', 'again', 'one', 'big', 'great',
+    'onto', 'off', 'by', 'near', 'around', 'against', 'then', 'now', 'again', 'one', 'big', 'great', 'grey', 'small', 'smaller',
     'am', 'i', 'game', 'gods', 'god', 'carving', 'carvings', 'figure', 'figures',
     'have', 'want', 'would', 'like', 'can', 'could', 'you', 'will', 'let', 'us', 'just',
     'what', 'which', 'how', 'much', 'many', 'do', 'does', 'should', 'it', 'there', 'here', 'away', 'old', 'any', 'all',

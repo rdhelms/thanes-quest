@@ -431,7 +431,7 @@ export const behaviours: Record<string, Behaviour> = {
     f['bounty.news'] = ' They have taken her to the ford, to be at Hollowmere at first light.';
     sim.sound('quest');
     sim.say(
-      `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."\n\nThe two younger reavers get up and put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
+      `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."\n\nThe two younger reavers put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
     );
     if (f['bounty.room'] === sim.state.room && !f['bounty.done']) {
       f['bounty.done'] = true;

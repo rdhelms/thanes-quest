@@ -75,7 +75,7 @@ const items: Record<string, ItemDef> = {
   },
   // Toke's dog, at your heel. She is not so much carried as following.
   dog: {
-    id: 'dog', weight: 0, keep: 'She will not be left. She has been left once this winter.', name: 'grey dog', nouns: ['dog', 'ash'], kind: 'misc',
+    id: 'dog', weight: 0, keep: 'She will not be left. She has been left once this winter.', name: 'grey dog', nouns: ['dog'], kind: 'misc',
     look: 'A grey bitch, thin as a rake, keeping close to your heel. There is a collar of plaited leather half grown into the fur of her neck. Every so often she stops and lifts her nose toward the village.',
     don: [{ say: 'She is a dog. She declines to be worn.' }],
   },
@@ -331,13 +331,13 @@ enemies.mourner = {
   hp: 30,
   dmg: 7,
   spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05 },
-  look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He sits on the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
-  warn: '"That\'s far enough," calls an old reaver from the end of a sledge by the fire. He does not get up, or take his hand off the sledge. "We\'re not here for anything of yours."',
+  look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He stands at the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
+  warn: '"That\'s far enough," calls an old reaver from the end of a sledge. He does not come any nearer, or take his hand off it. "We\'re not here for anything of yours."',
   hail: '"Say it from there," says the old reaver.',
-  notice: 'The old reaver is up off the sledge, and the others with him.',
+  notice: 'The old reaver has taken his hand off the sledge, and the others are coming with him.',
   strikes: 'The old reaver\'s blade. He is slower than he was, and not by much.',
   dead: 'The old reaver, dead beside the sledge, with one hand still out toward it. On a thong round his neck is an iron door-key.',
-  kills: 'The old reaver sits down again on the end of the sledge, and puts his hand back where it was.',
+  kills: 'The old reaver goes back to the end of the sledge, and puts his hand back where it was.',
   death: [{ add: 'bandits.killed', n: 1 }, { gold: 8 }, { set: 'reaver.key' }, { set: 'bier.fought' }],
 };
 enemies.bearer = {
@@ -551,6 +551,9 @@ const rules: Rule[] = [
   // What somebody out here asked to be brought them, handed over in any words.
   { on: ['give herb runa', 'give runa herb', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
   { on: ['give pelt brekka', 'give brekka pelt', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
+  // Toke's dog, or her collar, brought back to him: wherever he is, it is the same as talking to him.
+  { on: ['give dog', 'give dog toke', 'give toke dog', 'call dog', 'call ash'], if: [{ near: 'toke', d: 400 }, { has: 'dog' }], do: [{ cmd: 'talk to toke' }] },
+  { on: ['give collar', 'give collar toke', 'give toke collar'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
   { on: ['give glove', 'give glove ivar', 'give ivar glove', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
   ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 4 }, { sound: 'take' }]),
   ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 10 }, { sound: 'take' }]),

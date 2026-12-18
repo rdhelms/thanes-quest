@@ -383,7 +383,7 @@ const sights: SightDef[] = [
   // their dead home, and have sat a fortnight at the fire working out how to ask.
   {
     id: 'bier', name: 'Thorn Dell', biomes: ['camp'], minDepth: 1,
-    seen: 'Beside the fire a sledge stands with one long thing roped down on it, under a hide.',
+    seen: 'Among the tents a sledge stands with one long thing roped down on it, under a hide.',
     when: [{ if: [{ not: { flag: 'bier.gone' } }], prop: { t: 'sledge', v: 'bier' } }],
     life: [
       { id: 'mourner', kind: 'mourner', x: 22, y: -6, post: 40, if: [{ not: { flag: 'bier.gone' } }] },

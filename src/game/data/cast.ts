@@ -1010,12 +1010,13 @@ export const chars: Record<string, CharDef> = {
     shrug: `"That's a young man's question," says Ivar, "and I've forgotten the answer."`,
     full: `"Lighten that pack first," says Ivar. "I went through the ice on the mere once, for the sake of one more thing on my back. That's where my other glove is."`,
     menu: [
+      // His question about the glove, answered first.
+      ask('ivar', 'Tell him she kept it forty years', 'truth', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
+      ask('ivar', "Keep Marta's secret", 'promise', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
       { label: 'Buy a red draught (7 silver)', say: 'buy potion' },
       { label: 'Sell a wolf pelt (4 silver)', say: 'sell pelt', if: [{ has: 'pelt' }] },
       { label: 'Sell a bearskin (10 silver)', say: 'sell bearskin', if: [{ has: 'bearskin' }] },
       { label: 'Sell frostcaps (2 silver)', say: 'sell herb', if: [{ has: 'herb' }] },
-      ask('ivar', 'Tell him she kept it forty years', 'truth', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
-      ask('ivar', "Keep Marta's secret", 'promise', [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }]),
       ask('ivar', 'The country round about', 'work'),
       ask('ivar', 'The bear', 'bear'),
       ask('ivar', 'The Elder', 'elder'),
