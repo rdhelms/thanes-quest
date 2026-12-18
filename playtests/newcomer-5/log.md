@@ -427,3 +427,28 @@ put the phone down. I'm only still here because the stories before were so good 
 again. If the next screen is another one of these, I'm done.
 (Tool note: some of the badness may be the tool pausing between my taps. But a real person also can't tell when the
 "!" means "now".)
+
+## 07:40 (clock 1:08): the gap in the wall, three wolves
+
+West along the wall: The Wind-Cut Reach. A cairn: "An arrow scratched on the top stone points north-east. Under it
+someone has cut a small kettle, or possibly a helmet." That made me smile (the inn).
+I read How to play from the menu (I was stuck for a way through the wall). "Nothing has to be typed." Good to know.
+"Typing... does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers."
+Not tempted. Nothing in it about walls. Saved in slot 1 because that bandit scared me.
+
+Den Notch: "Night is falling. Out past the valley, the dead walk further in the dark." The only gap in the wall is
+here, and three wolves stand in it. "Whatever goes through the wall this way has to go by that den, and whatever lives
+in it has learned so." So: the way is through the wolves. At least I see why. It's a reason, not a random fight.
+"A shout in it would come back to you off the stone." I took that as a hint and said VETH at them: "What is near you is
+thrown back." Then a wolf was right beside me with a "!" and its teeth in me. Again the words said "thrown back" and the
+picture didn't show it.
+Then ISKA, and lots of Hit. Two wolves were gone (no line saying they fell; "You take the pelt"). "Echo. Speaking a
+runeword gives a little strength back to your spells." (I have no idea what that means for me.) "Lore is now 12",
+"Blade is now 8". Numbers I don't understand and that nobody asked me about.
+The third, "old, and scarred, and bigger again. Think before you close with it." I thought: I've got a bow, I'll shoot
+it from here. I tapped "Ready the bow" and it was already on top of me. Shot it at close range. "Nothing is left alive
+in the gap. The way through the wall is open."
+
+As her: two fights in seven minutes. The wolves made sense at least. I'm on "gentle" and my health never got scary this
+time. But this is not why I'm playing: I'm playing for the people. There's nobody out here. I'm going on because the
+Giant's Table is close and it's night, which is when the word shows.
