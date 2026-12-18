@@ -89,7 +89,12 @@ const drovers: CrossingDef = {
   mark: 'none',
   warn: 'A wolf lifts its head off its paws and looks at you, and does not get up. Not yet.',
   keeps: ['A wolf lies across the throat of the notch, chin on its paws, and watches you.', '%s lie across the throat of the notch, chins on their paws, and watch you.'],
-  props: [{ t: 'stone', x: 100, y: 104, h: 20 }],
+  props: [
+    { t: 'tallystone', x: 100, y: 104, h: 30 },
+    // The drove road's walls, coming down either side of it to the throat of the notch.
+    { t: 'dyke', x: 78, y: 100, x1: 136, y1: 111, h: 13, seed: 3, z: 170 },
+    { t: 'dyke', x: 242, y: 100, x1: 184, y1: 111, h: 13, seed: 8, z: 170 },
+  ],
   when: [
     { if: [{ not: let_(DROVERS) }], props: [{ t: 'campfire', x: 52, y: 112, v: 'ash' }, { t: 'campfire', x: 268, y: 112, v: 'ash' }] },
     { if: [let_(DROVERS)], props: [{ t: 'campfire', x: 52, y: 112 }, { t: 'campfire', x: 268, y: 112, v: 'ash' }] },
@@ -139,11 +144,15 @@ const tollhouse: CrossingDef = {
   far: 'There is a roofless house at the foot of it, %s, with smoke going up from inside the walls.',
   mark: 'none',
   keeps: ['A reaver keeps the chain across the road, and watches you.', '%s keep the chain across the road, and watch you.'],
-  props: [{ t: 'wall', x: 252, y: 108, w: 56, h: 26, seed: 4 }, { t: 'post', x: 132, y: 124 }, { t: 'post', x: 188, y: 124 }],
-  when: [{ if: [shut(TOLLHOUSE)], props: [{ t: 'campfire', x: 246, y: 116 }] }, { if: [open(TOLLHOUSE)], props: [{ t: 'campfire', x: 246, y: 116, v: 'ash' }] }],
+  props: [{ t: 'post', x: 132, y: 124 }, { t: 'post', x: 188, y: 124 }],
+  // Their fire is inside the walls, seen through the door, and its smoke goes up out of them.
+  when: [
+    { if: [shut(TOLLHOUSE)], props: [{ t: 'tollhouse', x: 250, y: 110, w: 56, seed: 4 }, { t: 'chain', x: 132, y: 124, x1: 188 }] },
+    { if: [open(TOLLHOUSE)], props: [{ t: 'tollhouse', x: 250, y: 110, w: 56, seed: 4, v: 'cold' }, { t: 'chain', x: 132, y: 124, x1: 188, v: 'down' }] },
+  ],
   things: [
     {
-      id: 'board', nouns: ['rota', 'sign'], x: 228, y: 110, reach: 36, try: ['read the board'],
+      id: 'board', nouns: ['rota', 'sign'], x: 261, y: 112, reach: 36, try: ['read the board'],
       look: 'A board nailed up beside the toll-house door, painted long ago, and chalked over since.',
     },
     { id: 'chain', nouns: ['chain', 'fence'], x: 160, y: 124, reach: 400, look: 'A chain as thick as your wrist, slung between two posts across the road, and sagging in the middle where people sit on it.', lookWhen: [{ if: [open(TOLLHOUSE)], look: 'The chain lies in the snow between its two posts.' }] },
@@ -194,7 +203,7 @@ const eldmark: CrossingDef = {
   far: 'Black smoke goes up from the foot of it, %s, the way painted wood burns.',
   mark: 'none',
   keeps: ['A reaver stands between you and the nick, by the fire.', '%s stand between you and the nick, by the fire, and watch you.'],
-  props: [{ t: 'sledge', x: 70, y: 146 }],
+  props: [{ t: 'timbers', x: 70, y: 146 }],
   when: [{ if: [{ any: [shut(ELDMARK), let_(ELDMARK)] }], props: [{ t: 'campfire', x: 214, y: 134 }] }, { if: [open(ELDMARK), { not: let_(ELDMARK) }], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }],
   things: [
     {
@@ -256,6 +265,8 @@ const stag: CrossingDef = {
   mark: 'none',
   warn: 'A wolf gets up in the gap and looks at you. It is all bones. It looks at you the way it looks at the stag.',
   keeps: ['A wolf lies in the gap, all bones, watching the spring and you.', '%s lie in the gap, all bones, watching the spring and you.'],
+  // The spring's ice comes down from a cleft at the foot of the rock, by the gap, to where the stag is.
+  props: [{ t: 'icetongue', x: 122, y: 104, x1: 82, y1: 146, z: 170 }],
   when: [{ if: [{ not: let_(STAG) }], props: [{ t: 'icestag', x: 76, y: 150 }] }, { if: [let_(STAG)], props: [{ t: 'icestag', x: 76, y: 150, v: 'free' }] }],
   things: [
     {
@@ -301,7 +312,7 @@ const carter: CrossingDef = {
   open: 'The last of the wolves is dead among the fish.',
   far: 'There is a smell of fish on the wind, %s, which makes no sense at all out here.',
   mark: 'none',
-  props: [{ t: 'cart', x: 216, y: 160 }, { t: 'barrel', x: 266, y: 156 }, { t: 'barrel', x: 196, y: 152 }],
+  props: [{ t: 'cart', x: 216, y: 160 }, { t: 'stove', x: 266, y: 156 }, { t: 'stove', x: 196, y: 152 }],
   things: [
     { id: 'cart', nouns: ['cart', 'barrel'], x: 230, y: 156, reach: 400, look: 'A fish-cart, on its side, with one wheel in the air. THE FERRY is painted along the bed of it in letters that were red once. The shafts are empty, and the traces have been cut.' },
     { id: 'fish', nouns: ['herring'], x: 220, y: 164, reach: 400, look: 'Herring, salted and barrelled, and frozen now in heaps where the barrels burst. There is enough of it to feed a village through a winter, or a few wolves for ever.' },
@@ -331,7 +342,8 @@ const ferry: CrossingDef = {
   far: 'Smoke comes up out of the snow at the foot of it, %s, as if somebody lived in a drift.',
   mark: 'none',
   keeps: ['One of the ferry folk stands on the landing, between you and the gap.', '%s stand about the landing, between you and the gap, and watch you.'],
-  props: [{ t: 'tent', x: 204, y: 112 }],
+  props: [{ t: 'landing', x: 232, y: 140, w: 64, h: 22 }, { t: 'post', x: 266, y: 131, v: 'horn' }],
+  when: [{ if: [shut(FERRY)], props: [{ t: 'bigtent', x: 204, y: 112, v: 'tar' }] }, { if: [open(FERRY)], props: [{ t: 'bigtent', x: 204, y: 112, v: 'tarcold' }] }],
   things: [
     { id: 'landing', nouns: ['ferry', 'path'], x: 230, y: 140, reach: 400, look: 'A landing, dug square and flat in the snow, with steps cut down to it and a post at the corner to tie up to. There is no water within a day of here.' },
     { id: 'snowhouse', nouns: ['tent', 'hut'], x: 204, y: 108, reach: 400, tryWhen: [{ if: [{ flag: 'ferry.work' }, shut(FERRY)], try: ['dig the snow'] }], look: 'A tent of black tarred canvas, the ferry\'s own awning by the brass rings on it, pegged out over oars for poles, with a stovepipe through the top. The wind gets in under the edge of it where the snow is not banked up.' },
@@ -379,9 +391,9 @@ const tally: CrossingDef = {
   far: 'There is a tent at the foot of it, %s, and somebody bent over something in the door of it.',
   mark: 'none',
   keeps: ['A reaver stands at the mouth of the gap, and watches you.', '%s stand at the mouth of the gap, and watch you.'],
-  props: [{ t: 'tent', x: 150, y: 118 }],
+  props: [{ t: 'bigtent', x: 150, y: 118, v: 'open' }, { t: 'ledger', x: 150, y: 135 }],
   things: [
-    { id: 'book', nouns: ['tome'], x: 152, y: 124, reach: 44, try: ['read the book', 'write in the book'], look: 'A book as big as a door-step, bound in boards, lying open on a sledge in the tent.' },
+    { id: 'book', nouns: ['tome'], x: 150, y: 134, reach: 44, try: ['read the book', 'write in the book'], look: 'A book as big as a door-step, bound in boards, lying open on a sledge in the tent.' },
   ],
   rules: [
     { on: ['read tome', 'look tome'], if: [near('book'), { flag: 'register.name' }], do: [{ run: 'register', arg: 'read' }] },
@@ -425,7 +437,12 @@ const robbers: CrossingDef = {
   far: 'Somebody is singing at the foot of it, %s, badly, and stops.',
   mark: 'none',
   keeps: ['A reaver stands by the cask in the mouth of the gap, cup in hand, and watches you.', '%s stand about the cask in the mouth of the gap, cups in hand, and watch you.'],
-  props: [{ t: 'barrel', x: 92, y: 136 }],
+  props: [
+    { t: 'barrel', x: 92, y: 136 },
+    // Seats cut out of the snow round it, and the track it left coming up from the valley.
+    { t: 'snowseat', x: 72, y: 132, w: 14 }, { t: 'snowseat', x: 112, y: 134, w: 14 }, { t: 'snowseat', x: 94, y: 148, w: 16 },
+    { t: 'rolled', x: 104, y: 140, x1: 324, y1: 150 },
+  ],
   things: [
     { id: 'cask', nouns: ['barrel', 'ale'], x: 92, y: 136, reach: 400, tryWhen: [{ if: [{ flag: `toll.${wild(ROBBERS)}` }, shut(ROBBERS)], try: ['ask about Hollowmere'] }], look: 'A cask with KETTLE AND HELM branded on the end of it. It sounds about a third full. It is the worst ale you have ever smelled, which means it is the second brewing, the one Halla sells to people she does not like.' },
   ],

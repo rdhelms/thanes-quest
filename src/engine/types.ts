@@ -30,6 +30,8 @@ export interface PropDef {
   ramp?: RampName;
   /** Variant name, where a prop has several looks. */
   v?: string;
+  /** Drawn in this order among the props instead of by its foot: for something on top of a nearer prop's ground. */
+  z?: number;
 }
 
 export interface LightDef {
@@ -706,6 +708,14 @@ export interface VaultDef {
   ends: { up: PropKind; down: PropKind };
   /** The rooms, from the top down. */
   steps: { chance?: number; pieces: VaultPiece[] }[];
+  /**
+   * What a room of it may be dressed with, a few to a room, by the room's own dice, so that no two
+   * rooms look alike: `at` 'wall' (stood against the back wall), 'roof' (hung from it) or 'floor';
+   * `w` how far it reaches either side. Each is placed clear of everything the room has.
+   */
+  dress?: { prop: Omit<PropDef, 'x' | 'y'>; at: 'wall' | 'roof' | 'floor'; w: number }[];
+  /** Layers laid over every room's own (veins in a mine's rock). Every layer down there takes the vault's seed. */
+  over?: LayerDef[];
   /** Rules tried in every room of it, after the room's own. */
   rules?: Rule[];
 }

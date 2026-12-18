@@ -5,7 +5,7 @@
 
 import { depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
-import type { Cond, Content, DoorDef, Effect, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
+import type { Cond, Content, DoorDef, Effect, LayerDef, PropDef, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
 
 export const vaultId = (x: number, y: number): string => `vault_${x}_${y}`;
 export const vaultRoomId = (x: number, y: number, k: number): string => `vault_${x}_${y}_${k}`;
@@ -175,6 +175,17 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     ...fill(def.rules ?? []),
     { on: ['climb', 'climb arch'], do: [{ say: last ? 'This is as far down as it goes. The way back up is behind you.' : 'The way back up is behind you; the way on down is ahead.' }] },
   ];
+  // The vault's own dice, and this room's: walls and floors of its own, and a few things about.
+  const vs = Math.floor(stream(mix(X, Y, f.seed, 7741))() * 9973);
+  const dice = stream(mix(X, Y, f.seed, 7759 + k * 31));
+  const layers = [...fill(piece.layers), ...(def.over ?? [])].map((l): LayerDef => {
+    const seed = (typeof l.seed === 'number' ? l.seed : 0) + vs * 8 + k;
+    // A mine's timbers are set where each gang set them.
+    const pts = l.t === 'minewall' && Array.isArray(l.pts) ? [(l.pts[0] as number[]).map((x) => x + Math.round((dice() - 0.5) * 18))] : l.pts;
+    return { ...l, seed, ...(pts ? { pts } : {}) };
+  });
+  const props: PropDef[] = [{ ...(piece.up ?? def.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? def.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)];
+  props.push(...dress(def, dice, props, [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y0 }))], [...fill(piece.zones ?? []), ...(piece.when ?? []).flatMap((w) => fill(w.props ?? []).map((p) => ({ x0: p.x - (p.w ?? 30) / 2, x1: p.x + (p.w ?? 30) / 2, y0: p.y - 4, y1: p.y + 4 })))], fill(piece.spawns ?? [])));
   return {
     id,
     name: plan.name,
@@ -185,8 +196,8 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     ...(piece.lookWhen ? { lookWhen: fill(piece.lookWhen) } : {}),
     scene: {
       kind: 'indoor', walkTop: FLOOR + 8, ambient: 0.3, grounds: [ARRIVE, RETURN],
-      layers: fill(piece.layers),
-      props: [{ ...(piece.up ?? def.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? def.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)],
+      layers,
+      props,
       ...(piece.when ? { when: fill(piece.when) } : {}),
       lights: [{ x: 160, y: 126, r: 90, i: 0.5, kind: 'warm' }, ...fill(piece.lights ?? [])],
     },
@@ -196,4 +207,39 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     spawns: fill(piece.spawns ?? []).map((s) => ({ ...s, id: `${id}:${s.id}`, level: s.level ?? plan.level })),
     rules,
   };
+}
+
+/**
+ * A few things to dress a room with, from its kind's list, by the room's dice: each put where it
+ * clears everything else the room has (its props, its things, its ways through, its zones, where
+ * anything stands up, and where the player comes in), or left out.
+ */
+function dress(def: VaultDef, dice: () => number, props: PropDef[], spots: { x: number; y: number }[], zones: { x0: number; x1: number; y0: number; y1: number }[], spawns: { x: number; y: number }[]): PropDef[] {
+  const list = def.dress ?? [];
+  if (!list.length) return [];
+  const out: PropDef[] = [];
+  const want = 2 + Math.floor(dice() * 2);
+  const used = new Set<number>();
+  // Whatever stands against the back wall, as a span of it; and the things to keep clear of on the floor.
+  const wallBusy = (x: number, w: number): boolean =>
+    [...props, ...out].some((p) => p.y <= FLOOR + 6 && Math.abs(p.x - x) < w + (p.w ?? 24) / 2 + 6) || spots.some((t) => t.y <= 112 && Math.abs(t.x - x) < w + 10) || Math.abs(x - UP_X) < w + 26 || Math.abs(x - DOWN_X) < w + 26;
+  const floorBusy = (x: number, y: number, w: number): boolean =>
+    [...props, ...out].some((p) => p.y > FLOOR + 6 && Math.abs(p.x - x) < w + (p.w ?? 20) / 2 + 4 && Math.abs(p.y - y) < 14) ||
+    [...spots, ...spawns, { x: ARRIVE[0], y: ARRIVE[1] }, { x: RETURN[0], y: RETURN[1] }].some((t) => Math.abs(t.x - x) < w + 16 && Math.abs(t.y - y) < 14) ||
+    zones.some((z) => x + w > z.x0 - 6 && x - w < z.x1 + 6 && y > z.y0 - 8 && y < z.y1 + 8);
+  for (let n = 0; n < want * 3 && out.length < want; n++) {
+    const pick = Math.floor(dice() * list.length);
+    if (used.has(pick)) continue;
+    const d = list[pick];
+    for (let tries = 0; tries < 14; tries++) {
+      const x = Math.round(70 + dice() * 180);
+      const y = d.at === 'floor' ? Math.round(118 + dice() * 40) : FLOOR;
+      const roofBusy = d.at === 'roof' && out.some((p) => p.t === d.prop.t && Math.abs(p.x - x) < 50);
+      if (d.at === 'floor' ? floorBusy(x, y, d.w) : d.at === 'wall' ? wallBusy(x, d.w) : roofBusy) continue;
+      out.push({ ...d.prop, x, y, seed: (d.prop.seed ?? 0) + Math.floor(dice() * 97) } as PropDef);
+      used.add(pick);
+      break;
+    }
+  }
+  return out;
 }

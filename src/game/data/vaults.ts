@@ -223,14 +223,15 @@ function keeperRoom(id: string, standing: number[]): VaultPiece {
     id,
     look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. In the back wall is a niche of grave-goods, and a column of names is cut beside the way up. ${they}, as close to it as ${n === 1 ? 'it' : 'they'} can get.`,
     lookWhen: [{ if: [goods], look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. A column of names is cut beside the way up. ${they}, as close to it as ${n === 1 ? 'it' : 'they'} can get.` }],
-    layers: BARROW(37),
+    // A round room: the wall curving away, and the roof corbelled in over it.
+    layers: [{ t: 'barrowwall', floor: FLOOR, seed: 37, round: 1 }, { t: 'rubblefloor', floor: FLOOR, seed: 40 }],
     props: [
       { t: 'names', x: 96, y: FLOOR },
       { t: 'tools', x: 86, y: 116 },
       { t: 'broom', x: 300, y: 118 },
       { t: 'niche', x: 226, y: 56, w: 30, h: 22 },
-      { t: 'keeper', x: 160, y: 146, seed: 2 },
-      ...standing.map((x, k) => ({ t: 'folk', x, y: 104, seed: 9, v: 'idle-up', lit: 0.9 - 0.1 * k })),
+      { t: 'floorkeeper', x: 160, y: 146 },
+      ...standing.map((x, k) => ({ t: 'facewall', x, y: FLOOR, seed: k + 1, lit: 0.95 - 0.08 * k })),
     ],
     when: [{ if: [not(goods)], props: [{ t: 'treasure', x: 241, y: 82, r: 9 }] }],
     things: [
@@ -285,6 +286,12 @@ const barrow: VaultDef = {
   ],
   way: barrowWay,
   ends: { up: { t: 'portal' }, down: { t: 'portal' } },
+  dress: [
+    { at: 'roof', w: 14, prop: { t: 'roots', h: 22 } },
+    { at: 'roof', w: 10, prop: { t: 'chink', h: 22, y1: 140 } },
+    { at: 'wall', w: 16, prop: { t: 'pots' } },
+    { at: 'wall', w: 16, prop: { t: 'rubble' } },
+  ],
   steps: [
     { pieces: [passage] },
     { pieces: [hall('laid', 13, ['laid', 'laid', 'empty'], false), hall('laid', 17, ['laid', 'empty', 'laid', 'laid'], false)] },
@@ -544,7 +551,7 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
     layers: MINE(61, [60]),
     props: [
       { t: 'seam', x: 116, y: FLOOR, w: 96 },
-      ...standing.map((x, k) => ({ t: 'folk', x, y: 103 + (k % 2), seed: 9, v: 'idle-up', lit: 0.92 - 0.06 * k })),
+      ...standing.map((x, k) => ({ t: 'facewall', x, y: FLOOR, seed: k + 3, lit: 0.95 - 0.05 * k })),
     ],
     when: [{ if: [not(deepGoods)], props: [{ t: 'baskets', x: 112, y: 150, r: 3 }] }],
     things: [
@@ -584,6 +591,13 @@ const mine: VaultDef = {
   purse: 46,
   way: mineWay,
   ends: { up: { t: 'aditframe' }, down: { t: 'aditframe' } },
+  over: [{ t: 'veins', floor: FLOOR }],
+  dress: [
+    { at: 'wall', w: 8, prop: { t: 'lampniche' } },
+    { at: 'wall', w: 18, prop: { t: 'gear' } },
+    { at: 'wall', w: 10, prop: { t: 'spareprop' } },
+    { at: 'floor', w: 14, prop: { t: 'drip' } },
+  ],
   steps: [
     { pieces: [aditRoom] },
     { chance: 0.55, pieces: [waterRoom] },
@@ -650,7 +664,8 @@ const cellarWay: VaultDef['way'] = {
   ],
 };
 
-const CELLAR = [{ t: 'stonewall', floor: FLOOR }, { t: 'flagstones', floor: FLOOR }, { t: 'joists', y: 14 }];
+// Built as each household built it: the vault's own dice pick the stone, the floor and the rime.
+const CELLAR = [{ t: 'cellarwall', floor: FLOOR }, { t: 'cellarfloor', floor: FLOOR }, { t: 'joists', y: 14 }];
 
 const store: VaultPiece = {
   id: 'store',
@@ -808,6 +823,11 @@ const cellar: VaultDef = {
   ],
   way: cellarWay,
   ends: { up: { t: 'arch', w: 30, h: 46, v: 'plain' }, down: { t: 'arch', w: 30, h: 46, v: 'plain' } },
+  dress: [
+    { at: 'roof', w: 18, prop: { t: 'herbs', h: 20 } },
+    { at: 'wall', w: 24, prop: { t: 'crocks' } },
+    { at: 'wall', w: 20, prop: { t: 'sacks' } },
+  ],
   steps: [
     { pieces: [store] },
     { chance: 0.5, pieces: [houseRoom] },
