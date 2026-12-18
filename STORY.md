@@ -50,8 +50,12 @@ A long day's walk out, past every place with a name, the land goes up in a wall 
 runs right round the country, and beyond it there is another. Each wall is crossed only at a few
 passes, and every pass is held, by reavers or by a pack denned in the gap, where whatever goes
 through the wall has to go by them. Reavers let anybody through who pays their toll, which is every
-coin a traveller has, and then go off along the wall to wait somewhere else. Whoever stills the
-holders of a gap with ISKA can walk through between them while the word lasts; they go on holding it. All along the wall the way to the nearest pass can be told by its keepers'
+coin a traveller has, and then go off along the wall to wait somewhere else. They will not haggle,
+and brass is no good to them; the keys at their necks are to doors in Eldmark. Only one thing gets
+anybody through for nothing: word goes along the wall, and a Thane who walked Ragna home to
+Hollowmere is let by, and told to say they paid. Whoever stills the
+holders of a gap with ISKA can walk through between them while the word lasts, which is long enough
+to walk past them; they go on holding it. All along the wall the way to the nearest pass can be told by its keepers'
 fire or their howling, and folk who tell of a place beyond the wall tell the way through it. Once
 beaten, a pass stays open. On its north side the second wall is the
 last: it runs on east and west without end, and has one gap, with a gate in it.
@@ -204,7 +208,9 @@ in old mail of a make the Thane has never seen, frost to the bone, like men wait
 be beaten: one that is knocked down gets up again. The Thane says the sun's name, and they turn
 their faces from it and go back into the dark of their towers. (From a stranger the word only turns
 them: they turn back, and stand where they stood, and the nearest looks at the speaker's bare hand.
-They stand aside for the brass ring.)
+They stand aside for the brass ring. Shown the ring without the word, the nearest comes out of the
+row to look at it close, and then at the Thane's mouth, and waits; told then that they are relieved,
+he makes the start of a word, as if waiting to be given the rest.)
 
 Beyond the gate, at the side of the old road, is the stone Fenn looked sixty years for. The Thane
 reads ORUN and says it at the road. The snow goes clear, with a fine grey line between each winter's
@@ -284,7 +290,8 @@ Sigrun, with a bow and the same wide face; and the youngest, Oda. Spoken to inst
 the sack on the chest, still tied with Gorm's own knot. It is seed, and you don't eat seed: they
 mean to sow it on land south of the wall that they have heard is going begging, and pay Gorm back
 out of the first harvest. Oda says to tell Gorm they are sorry Sigrun laughed; she laughs when she is
-frightened. Told this, Gorm works it out for himself: a man with no field who wants seed grain wants
+frightened. Offered silver, Eyvind will not take it: nobody sells seed this side of spring, or
+ground at all, and it is ground they want. Told this, Gorm works it out for himself: a man with no field who wants seed grain wants
 a field. The east field is more than one man can sow, so they can have it at halves, and a roof.
 Eyvind lays his sword down and says Gorm will be robbed. Sigrun gives the hero the sack to carry
 in, so that Gorm sees it come back over his own doorstep. Oda presses a sock of silver she had been

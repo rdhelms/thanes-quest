@@ -1079,8 +1079,13 @@ export function drawnThings(c: Content, room: RoomDef): ThingDef[] {
   const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
   for (const p of room.scene.props ?? []) {
     const d = c.drawn?.[p.t];
-    if (!d || d.nouns.some(answers)) continue;
-    out.push({ id: `drawn.${p.t}`, nouns: d.nouns, x: p.x, y: p.y, reach: 400, look: d.look });
+    if (!d) continue;
+    // Whatever of it the place already answers for is left to the place; the rest (the rag on a
+    // waymark the place tells of) is told as the place tells the whole.
+    const left = d.nouns.filter((n) => !answers(n));
+    if (!left.length) continue;
+    const whole = (room.things ?? []).find((t) => t.nouns.includes(d.nouns[0]));
+    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
   }
   drawnCache.set(room, out);
   return out;
