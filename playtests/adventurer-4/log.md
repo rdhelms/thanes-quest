@@ -215,3 +215,28 @@ TOLD: the black tonic needs three frostcaps; bring my own and she'll make me one
 "There and back in a day": it's night already and it took about twenty minutes of play. Honest enough.
 
 The puzzle is now clear to me and I like it: the medicine only works if Tova can swallow, and she can't, because Marta is holding her still with ISKA, and that's what's holding every fire down too. If Marta lets go, does the child die before the medicine works? I'm going back to find out. Want, very much.
+
+## 19:22 Back north, and the hall
+
+At the lip of the valley: "Wolves found you on the way back. They came out of the trees in a loose grey line and followed you... they stop all together and sit down in the snow, and watch you go on without them." I never saw a wolf. It's nice prose, but it's the game telling me about an adventure I didn't have. I'd rather have had the wolves on screen and nothing in words.
+
+GO TO HALL: "this time you hear what they say. You know that word. Your fingers remember it." / "You look at the girl, who has not moved, or breathed, since you first saw her." Good: the game recognises what I've learned.
+ASK MARTA ABOUT ISKA: '"I don't know what you mean," says Marta, and her lips are still for exactly as long as it takes her to say it.' Lovely.
+GIVE BOTTLE: she won't take her hand off the furs. "On the table."
+TELL MARTA TO LET GO: "If I stop, she breathes out. And there is nothing in this hall to breathe in by."
+So: I need a fire ready to go the instant she stops. I knew what I wanted to do.
+LAY A FIRE IN THE HEARTH: "You think better of it."
+MAKE A FIRE: "There is nothing on the hearth yet but ash nine days cold. The log and the kindling want laying on it first."
+DOESN'T FIT (puzzle/parser): my exact intention, in plain English, got "You think better of it", and the very next command told me to do that very thing. Cost: a jolt of "am I wrong?" for about a minute; then the button "Lay the log on the hearth" told me the words it wanted. The game punished the typist and rescued the clicker.
+LAY THE LOG ON THE HEARTH worked: "the way it should be laid". Marta: "It won't take." LIGHT FIRE: it lies down. "'It won't take,' says Marta, 'while I—' and does not finish."
+TELL MARTA TO STOP: I hold out the flint ("It is her hearth"); "And if it doesn't catch?" / "You came here with nothing. You strike the steel once, so that she can see the spark." / "When I stop. Not before." / "She stops." The cold goes out "the way water goes out of a pool when a sluice is lifted", Tova's breath comes out "longer than any breath you have seen."
+Then a plain menu came up (her topics), and for a second I panicked that I'd lose the moment in a menu. Escape, LIGHT FIRE: "a flame stands up out of it. It does not lie down. It eats the kindling. It finds the log and climbs it. The girl's chest does not move. Marta's hand is on it. Then it moves." Tova swallows, coughs, "screws her whole face up and cries, thin and furious. It is the best noise you have heard in this valley."
+That is a real climax and I felt it. The puzzle was fair: every piece was given me (the stone's "as long as you hold still yourself", Runa's "If", Marta's "nothing to breathe in by", Halla's flint, the log I split on the first screen). I solved it, I wasn't walked through it. Best puzzle of its kind I've played in years.
+Small cuts a hard editor would make: "It is the best noise you have heard in this valley" tells me what I already feel. And the topic menu popping up between "She stops" and my lighting the fire was a pacing stumble.
+Marta puts her brass ring on my finger: "Thane of Hollowmere." The whole village has crowded in at the door; "It roars." Score 109. Task complete: The Cold Hearth. (shots/hall-fire.png: the hearth roaring, the frost gone off the walls, everyone in. A proper end-of-act picture.)
+I'm a bit thrown by being made Thane on day one by a woman who said "You, I can spare" that morning. It's the game's title, so I expected it, but it came too fast. The cup with nobody's name, the bench seat nobody uses ("Not there"), the ring the Elder "keeps by", the place in the barrow she sweeps "with nobody in it... She didn't know who for": oh. They were all keeping a place for a Thane. I didn't see that until now, and looking back it makes sense. I like it a lot, I just wish the title had come later, after something that cost me.
+
+After: Odd on the bed "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost." (Fifth "the way you would". The foot in his hand is perfect; the simile is one too many.) "For once he has nothing to say about iron." (Tells.) Tova "properly asleep, with her mouth shut". The mouth shut. Yes.
+Marta about ISKA now: "I said it for nine days. I'll not say it again... It does what it says. That's the worst thing about it." And: "I could count, Thane. I knew what it was costing, by the second day. I could not stop." That's the human heart in conflict with itself, and I believe her.
+But her account of the stone repeats Runa's nearly word for word ("Runa traced it and said it tasted of nothing... that night the milk froze in the pail"). Two old women telling a fifty-year-old story identically: DOESN'T FIT (voice), and it explains what I'd already worked out for myself.
+Then "Work for a Thane": "Reavers have made a camp at a place the trappers call Thorn Dell, three ridges north and two ridges west of here... See to it, and there's 25 silver for you." The Elder's Work. This is the first line in the game that could be from any fantasy RPG. It reads like a job board. After what just happened, it's a drop.
