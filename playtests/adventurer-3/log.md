@@ -346,3 +346,32 @@ The fight: I had to walk up to start it. The swordsman: guard on the gold "!", s
 Journal: this wasn't Thorn Dell (the Elder's reavers). Just a camp the generator put here. So I fought two people for 13 silver and a draught, and nothing in the world will know. That's the Skyrim bandit camp, without Skyrim's notes in the dead man's pocket.
 
 Feeling at 1h46: I'm still in. The hand-written valley is very good; the generated country around it is pretty but repeats itself and makes promises it doesn't keep. I want the torch and the stair under the tower, and I want to see Ash.
+
+### 13:35 (clock 1h52)
+Typed SIT AND REST AN HOUR, the exact words of the button: "The rest is only part of the scenery. Leave it be." DOESN'T FIT: typing a button's own label fails. REST works: "Lie down out here and you would not get up. There is a bed made up for you by the Elder's hearth, and it costs nothing." Nice touch of being Thane.
+
+The Frozen Tarn. Hand-made screen (you can tell: it has a composition). Grey-green ice with a glint in the middle, a hermit's hut with smoke, an old man on his knees on the shore. Old Fenn: "You're in my light. Fenn. Yes, the hermit. No, I'm not lonely." Ha. Clever, rude, and older than he has any right to be, as Marta said. That matches. Three sources on Fenn (Runa: owes her for mushrooms; Marta: clever, rude, old; Halla: passes off Runa's draughts as his) and he sounds like all three. 
+
+Old words: "VETH opens, and pushes. ISKA stills. Each lives in a stone, and each tires the tongue... Unless you are past needing breath." Brr, the walking dead. ISKA: "Said once, it stops a thing where it stands: a wolf, a man, a river for a breath or two. Long enough to walk past. Not long enough to be clever." A river! The black river at the ford is "too fast to freeze and too cold to cross". I have an idea already. That's how to teach a magic system: by its limits.
+
+DOESN'T FIT (small, words vs picture): "He looks at you over the book." "He turns a page." He's drawn on his knees on the shore with no book, staring at the ice, as the room description says.
+
+The tarn: "Forty years ago my wife went through that ice. Her amulet came up the next winter and froze in where you can see it, right in the thin middle, and I've looked at it every day since. Nine days I have not, sitting in that inn." "Bring me the amulet, and I'll give you Light. You'll want it, in the dark places." Task: What the Ice Kept. And there's the dark stair under the Broken Vigil. Everything dovetails. This is the D&D feeling: the world's pieces fit together because someone built them to.
+"Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to know." So ISKA. Logic check: ISKA *stills*; does stilling ice make it thicker? It made the valley colder, so... I'll buy it.
+His fire: "Mine burns. Yours burn. Don't expect me to be astonished; I had worked it out by the third day, and nobody asked me." Lovely. That's the man.
+
+I fumbled the menu and bought the book of Mend for 15 by accident (the cursor started on the second line). I'd have bought it anyway. 10 silver.
+
+### 13:40 (clock 1h55)
+READ BOOK (Mend): "It is less a spell than a kindness with rules. You find you know them now." Nice. Level 3 menu popped up while I hit Escape; Health went up anyway.
+
+TAKE AMULET: "It is out in the middle, where the ice is clear as glass and nearly as thin. You can see the water moving under it." Fair warning. ISKA: "The word leaves your mouth as frost. Out on the tarn the ice groans, whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse now." TAKE AMULET: "You kneel on the hardened ice and chip the amulet free with numb fingers. The stone in it is warm, which makes no sense at all."
+That's the puzzle I like: the tool was shown (ISKA), its use was hinted in-world by the man who needs it, and the answer made sense afterwards. Fair, and it made me feel clever-ish (Fenn half-told me, so: clever-ish).
+DOESN'T FIT (magic consistency, mild): Fenn said ISKA stops a thing "for a breath or two... Not long enough to be clever." At the watchtower it held the snow for a moment and then let go. Here it thickened the whole tarn into ice that "would bear a horse now", and it seems to have stayed that way. Stilling water and *making ice* are different effects. I can rationalise it (stilled water freezes), but it's the one time the word did more and for longer than its rules said, and it happened to be when the plot needed it. Cost: a raised eyebrow. A Sanderson reader would notice.
+
+Gave Fenn the amulet: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." That line is good. Then "briskly, as if you had caught him at something, he puts a slim white book in yours." And "goes up the bank to his hut with the amulet shut in his fist, and does not look back at the ice." Rhymes with the boot prints at the Bare Lea that "do not look back any more". Whether that's on purpose or the writer's tic, it worked on me.
+The warm stone in the amulet is never explained. Fine: iceberg.
+
+READ WHITE BOOK -> 'The game does not know the word "white".' Fenn had just called it "a slim white book". READ LIGHT works: "The page seems brighter than the room." I'm outdoors on a frozen lake. Small, but two parser slips in a row right after a lovely scene.
+
+Now: Light, and a dark stair under the Broken Vigil. That's two screens away. Going down.
