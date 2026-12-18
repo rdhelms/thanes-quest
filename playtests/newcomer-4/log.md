@@ -129,3 +129,66 @@ Talk menu: I tapped "The walking dead" obviously: "I think they only see what's 
 cold a long time." Zombies that see warmth, cool. And "Marta": "Whatever's in that hall, she's
 frightened of it." Skipped "The winter Fenn taught her letters" - sounds like homework.
 Got the bottle. Going back. WANT: yes, I want to see the kid.
+
+## 03:05 (0:18)
+
+Walking back: "Wolves found you on the way back. They came out of the trees in a loose grey line
+and followed you... at the lip of the valley, they stop all together and sit down in the snow, and
+watch you go on without them." Then the next screen. No wolves drawn anywhere, nothing to do. A scare
+I was told about instead of getting. Felt like a missed chance - I'd rather have seen them sitting
+there at the edge of the screen.
+DOESN'T FIT (words vs picture, small): wolves "sit down in the snow, and watch you go on" but the
+screen (River Ford, shot 00016) shows no wolves. Cost: a small letdown, no confusion.
+
+Back in the hall. Marta: "Put it on the table." Tapped the table: it just describes the table
+("The table remembers; you can tell by the stains."). The talk menu has no "give bottle". Found it
+by Bag > black bottle > Use, which put it on the table. About a minute of poking.
+DOESN'T FIT (puzzle, small): told "Put it on the table", tapping the table only looks at it. The
+way that worked was Bag > Use. Cost: ~1 min, mild annoyance.
+
+Then... nothing happens. She doesn't touch it. "The girl": "she is no worse than she was." Tapped
+the bed: "lying on her back with her mouth a little open, as if she had been about to say something
+and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all."
+OK that one's good. Creepy. THEORY now: Marta has frozen the girl on purpose to stop her dying,
+with her hand and that word she keeps saying, and that's what killed the fires (she took all the
+heat?). I'm guessing; nobody has said it.
+But: I don't know what to do now. The errand is done and the game just sits there.
+
+## 03:12 (0:24)
+
+Stuck for about six minutes after leaving the bottle. Journal still only says the bottle is for the
+girl and "If she can swallow it". Tapped the bottle, Look around, talked to Marta again, nothing.
+Went to the inn: Halla "has heard what the Elder has you doing" and hands me flint and steel and a
+horn with three coals: "They'll be dead before you're over the bridge... Out past the valley,
+though, they say a fire will still take. You can light your own."
+DOESN'T FIT (said vs happened): "Halla has heard what the Elder has you doing" - the Elder hadn't
+asked me to do anything new. I'd just put a bottle down and she ignored it. Made me think I'd missed
+a conversation. Cost: a minute of going back to check Marta and the journal.
+Halla's talk list is long enough that "What people are saying" is below the fold of the panel on my
+phone; I didn't scroll for it.
+Back in the hall I just tried things in the bag. Flint and steel > Use: "There is nothing on the
+hearth but ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling
+split from it. There is a woodpile out in the square." Finally a thing to do. But honestly this is
+where a phone player starts to drift: nothing told me "light the hearth" was the goal, I found it
+by pressing Use on random stuff. The game never told me what to do after the bottle.
+WANT/HAVE TO: have to. I want to know about the girl; lighting a fire everyone says will die feels
+like a chore.
+TOLD: woodpile in the square. Fires lit in the valley lie down and die (Halla, Marta). Out past the
+valley a fire will still take.
+
+## 03:15 (0:27)
+
+Woodpile: "Split pine, stacked with care... Nobody has taken a log from it in days." A "Take wood"
+button appeared, half off the right edge of the button row. Pressed it twice: nothing happened,
+no words, nothing in my bag. 
+DOESN'T FIT (controls): "Take wood" button did nothing, twice (shot 00021, the button is cut off at
+the right edge of the row). Cost: ~1 min, and it's the moment I almost thought the game was broken.
+So I tried typing for the first time: "take wood" -> "You go through the pile until you find a log
+that is dry all through, and you split kindling off it with the hatchet". Worked first try. Typing
+was worth it here, but only because the button failed.
+
+Odd the smith (Tova's dad) on a step: "My forge is cold... You work it while it's in the metal, and
+then it's gone, and you've had what you're going to get. That's the trade." He looks at his hands.
+"That's the trade." -- I get it, it's about his kid. A bit on-the-nose. Then "His girl": "She's
+seven." ... "She was going to say something. She had her mouth open for it." That one hit, because
+I'd seen her lying there with her mouth open. Best two lines together in the game.
