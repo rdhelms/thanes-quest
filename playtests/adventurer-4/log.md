@@ -136,3 +136,24 @@ So the bite was hers. Nobody says it. That's exactly two plus two. Then the bow:
 Task complete: Wolf Winter. This side story was worth every minute: under ten minutes, no fight, and it made me feel something. If the whole game is like this I'll pay twice.
 Quibble: "the way you come at a wolf" is the fourth "the way you" construction in under an hour.
 TOLD (Toke, "Two, that I saw"): true, in the cruellest way. Held.
+
+## 18:55 Toward the robbers
+
+Readied the bow: "Toke's quiver rides at your hip. However many you take out of it, it is never empty." (They spelled out the joke Toke left unsaid. A hard editor would cut it; Toke's line was enough.)
+The flint is in my bag; Halla's horn of three coals isn't. She said they'd die before the bridge, so maybe that's the point, but she "hands you" it and then it doesn't exist. Only noticed.
+
+DOESN'T FIT: the grazing LOOK says "Far off to the north a great dead tree stands up out of the country, dark against the snow." Not drawn: the picture's skyline is bare mountains. LOOK AT TREE gives a generic pine line; LOOK AT DEAD TREE: "a long way off, north and east, and bigger than any tree has a right to be: black, and bare, and spread like a hand... From here you cannot tell what, if anything, hangs in it." Great hook, and I want to go, but north vs "north and east" and nothing drawn. Cost: I looked for it in the picture for a while.
+
+DOESN'T FIT: the Long Bottom LOOK says "The pinewood lies north-west, Hollowmere north-east, the ford south-east and the bandit camp south-west." GO SOUTHWEST: "The game does not know the word 'southwest'." SW: same. EXITS are only N/S/E/W. The game gives me diagonals and then won't take them. Cost: a minute and some irritation. WHERE IS THE BANDIT CAMP ("one ridge west and one ridge south") sorted it.
+
+The Sledge Track: "Something heavy has been dragged along it on runners... Whoever dragged it went slowly, and rested often: there are places where the grooves stop, and the snow beside them is trodden flat by somebody standing still." Good tracking text: tired people, not raiders.
+
+## 18:58 The Bandit Camp
+
+Three of them by a dead fire, two hide tents. I didn't draw. TALK TO ROBBERS: "Say it from there," says the big man. He has not got up, and you are not sure he can. Gorm's sack sits on the chest lid, "Tied the way he tied it. We've not had a grain of it." "It's seed. You don't eat seed." They mean to sow it south of the wall and pay him back out of the first harvest, "if there is one, and if he's anywhere we can find him." Then the youngest: "And tell him we're sorry Sigrun laughed. She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow.
+That turned Gorm's "They laughed. That's what I remember" inside out. Very good: three lines and the robbers are a family. LOOK AT WOMAN: "the same wide face as the big man. She is shaking, and the arrow is not." LOOK AT MAN: farmer's hands, and an iron door-key on a thong. ASK MAN ABOUT THE KEY: "It's to our door, at home. There's a door. That's about all there is, now." Typing rewarded again.
+LIGHT THEIR FIRE (I had to): it catches, lies down, goes out. "Every night," says the big man, not unkindly. "Every night the same." Good that it answered.
+
+DOESN'T FIT: ASK SIGRUN ABOUT THE BOW: "Sigrun is not here." She's standing there and was named a minute ago. TALK TO WOMAN gets the big man's line. TALK TO YOUNGEST: unknown word; LOOK AT BOY: nothing like that here. So two of the three people are props. Cost: dented the scene a bit; I wanted to talk to Sigrun.
+
+Now a real choice: Gorm's spring or theirs. Nobody's told me what to do. I'm going to leave the sack and take their message to Gorm, and see what he says. (Saved in slot 2 here first, I admit, in case I want to try taking it.)
