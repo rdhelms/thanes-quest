@@ -831,3 +831,32 @@ And the archer at Bone Hollow, who I never beat.
 What I've already lost: most of the side characters' exact names beyond those, the order of the
 middle errands, what the reavers wanted, and every number. What stuck is the stone, the cup, Tova,
 and the archer, in that order.
+
+## 2. Last retelling (how I'd tell a friend, after stopping)
+
+It's a pixel-art adventure set in a snowbound valley, and the first hour is the best first hour of an
+adventure game I've played in years. Every fire in the village went out on midwinter night and won't
+relight. You walk round, talk to people, and slowly work out that the Elder has been holding her dying
+granddaughter still with a word of power for nine days, and the cold is the price the whole valley is
+paying for it. You don't fight anyone. You light a fire and you talk her into letting go, and the girl
+lives anyway. They make you Thane, and there's a cup of ale at the end of the hall table that nobody
+drinks.
+
+The side stories are better than they need to be: a hunter's lost dog running with the wolves, robbers
+who wouldn't eat a sack of seed corn because you don't eat seed, reavers who have sat in the snow for
+a fortnight because they don't know how to ask a village to bury their mother. After a while they
+repeat a shape (scary camp, sympathetic up close, carry the message home), but the people in them are
+specific.
+
+Then the keeper of the songs tells you none of the songs has the Thane come home, and you realise the
+cup is for him, the last Thane, who went north to where the wind stops. And you're next. That's the
+hook, and it's a real one.
+
+And then it sends you a long walk south into a fight with an archer you can't reach, can't shoot, and
+can't freeze, while the game tells you that you can't see where the arrows come from as she stands in
+front of you. That's where I stopped, about three and a half hours in.
+
+Typing is half wonderful and half frustrating: when it works ("tell marta to stop", "look at bow") it's
+funny and generous, but much more often the people don't understand words from their own menus, and
+they all fall back on the same few lines. I'd still recommend it to anyone who liked the old Sierra
+games, with a warning about the fights.
