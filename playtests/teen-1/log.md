@@ -751,3 +751,20 @@ the exact same line ("A hand comes out, palm up..."). I hoped being friends with
 would count for something with these ones. Nope, same answer. Paid my 20 silver ("pay toll"):
 "Go on, then. Nobody comes back through to pay twice." Ooh, ominous.
 
+## clock 2:29 (~1:56 real)
+
+North of the toll: dead walkers, one at a time. SOL makes them turn away. Then The Broken Crags:
+"At the foot of the wall the dead are standing, close together, with their faces to the rock, the
+way people wait at a door that has not been opened yet. None of them turns round." And the picture
+really does show a whole row of grey dead with their backs to me against the cliff. Creepy. That's a
+great image, the best picture in the game. shots/dead-crowd.png
+Here SOL said: "the dead lean into the rock as if the light were a wind at their backs. When the
+word has gone, they are standing as they stood."
+
+THE GATE. "two square towers... between them, in a row, dead men in old mail. They are frost to the
+bone, and still at their posts, like men waiting to be relieved. When you come up the road they turn
+their heads all together to look at you, and lift what is left of their spears."
+
+Fenn said nobody's told them they're dead. "Waiting to be relieved." I'm the THANE. Theory: I have to
+relieve them, like an officer, not fight them. Or SOL. Health is about a quarter, SOL is on cooldown.
+
