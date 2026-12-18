@@ -430,3 +430,59 @@ games. I wouldn't ask for money back. But I'd be asking because of the story, no
 to PLAY. The playing part (walking slowly across empty snow, tapping menus, a wolf that wrecks me)
 is the weak bit. If the next hour is mostly walking and fighting wolves I'd stop.
 
+## 04:59 (0:59) — (the session I'm playing in restarted; the browser and game were still up, carried on)
+
+Second go at the wolf. It bit me again the moment I walked onto the screen, before I'd seen it. But
+this time I did Guard when the gold ! showed, got "Parried!" a few times, and THIS time I could see
+the wolf had a little health bar and flashed white when I hit it. Took about 6 hits. It just fell
+over. No words, no "the wolf is dead". OK, fight done, felt alright the second time, but the first
+bite before I can even see the wolf is cheap.
+
+The stone: `touch stone` -> "a word is standing in your mind as if it had always been there: VETH.
+Open. Away. Make room." Level 2! Picked Health (because wolves).
+VETH: "The snow in front of you jumps away from the word in a ring, and settles." cool.
+
+OPEN. The barrow door! "It is not for one person with cold hands" -> but maybe for one person with a
+word. Going back to try it. Want to, not have to.
+
+## 05:00 (1:00)
+
+Barrow, tapped the path: "Up to the door, and back. Whoever it was stood a while in front of the
+stone, with the heels together. And then, by the scuffing, swept the step." OH so Marta sweeps the
+STEP. That half fixes my "how does she get in" thing. (She did say "a place in it" though.)
+`veth door`: "The great stone rocks a finger's breadth in its bed, and settles back. It was set
+there by a whole village leaning on it together, and it wants the same again before it will move.
+That is rather the point of it." Ha, fair. I tried, the game answered properly. Good.
+
+Off to Thorn Dell for money.
+
+## 05:02 (1:02)
+
+Shepherd's Bottom: when I came in from the east my guy was hidden behind the tree at the right
+edge, so I couldn't see him, and tapping the left edge did nothing for 8 seconds (stuck behind the
+tree?). Holding the pad got him out. Cost: ~1 min of "where am I??"
+
+Thorn Dell (The West Ridge). Expected a big reaver fight. Instead: "An old reaver at the end of a
+sledge lifts one hand off it, palm out... 'We're not here for anything of yours.'"
+"This is my mother. She was born in Hollowmere, and she's going home to be put with her own
+people, and not hung up on the oak with ours." "We've sat a fortnight at this fire, working out how
+a reaver asks a village for anything. We'd not got far." "Tell her the name was Ragna."
+
+OH. The barrow door needs "a village carrying one of them". It's for HER. That's clever, everything
+connects. OK I actually care about this side thing now. I wanted a fight and got something better.
+
+DOESN'T FIT (small, said vs happens): Marta: "every week they come a little nearer." The reaver:
+"We've sat a fortnight at this fire." Maybe she just doesn't know. Didn't cost me anything; if
+anything it's Marta being wrong about them, which kind of fits.
+
+TOLD: tell Marta the name Ragna.
+
+Going to try the coal box Marta gave me to get home fast.
+
+`breathe on coal` at the reaver camp: "The coal dims, as if to say: not while something is trying to
+kill you."
+DOESN'T FIT (said vs happens): nobody is trying to kill me. The reavers just told me "We're not
+here for anything of yours" and are sitting looking at their fire. The game still counts them as
+enemies for the coal. Cost: made me think for a second they were about to jump me, and I have to
+walk instead. shots/coal-refuses.png
+
