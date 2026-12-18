@@ -65,14 +65,29 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       hitEnemy(sim, a, 3, 'lore', (dx / d) * 44, ((dy * 2) / d) * 14);
     }
   } else if (word.kind === 'freeze') {
+    const hold = Math.round(110 * long);
     for (const a of foes) a.ai.frozen = Math.round((sim.content.enemies[a.ref]?.ai === 'boss' ? 50 : 110) * long);
+    // Whatever is in the air stops in the air, as the snow does, and hangs there until the word
+    // ends; then it falls.
+    for (const s of sim.rs.shots) if (s.drop === undefined) s.held = hold;
   } else if (word.kind === 'smite') {
     // A moment of daylight: the dead are struck and staggered by it, and the dark gives way.
+    // The dead on their way north turn their faces from it and go on their way, as though nobody
+    // were there, until somebody lays a hand on one of them.
     for (const a of foes) {
-      if (!sim.content.enemies[a.ref]?.undead || Math.hypot(a.x - p.x, (a.y - p.y) * 2) > 120 * long) continue;
+      const def = sim.content.enemies[a.ref];
+      if (!def?.undead || Math.hypot(a.x - p.x, (a.y - p.y) * 2) > 120 * long) continue;
       a.ai.stun = Math.round(24 * long);
       a.ai.poise = 0;
       hitEnemy(sim, a, 16 + p.skills.lore.lv * 0.6, 'lore');
+      if (def.drift && a.hp > 0) {
+        a.ai.averted = Math.round(600 * long);
+        a.ai.seen = 0;
+        a.ai.chase = 0;
+        a.ai.flash = 0;
+        a.ai.post = 0;
+        a.ai.atk = 0;
+      }
     }
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 500);
   } else {

@@ -39,7 +39,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   building or a tree, to the foot of it. Near a side or the foot of the picture, or on the open sky
   above the way on, it walks off into the next one; indoors, it goes out by the door. On somebody,
   it walks over and talks to them; on a thing, it takes it, or looks at it; on something hostile,
-  it strikes if it is within the blow and closes with it if not (one keeping to its own ground,
+  it strikes if it is within the blow and closes with it if not (with a bow in hand, it shoots; one keeping to its own ground,
   with something to say, is spoken to instead). A mouse shows a hand over whatever a click would do more
   than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
   and a tap on a row that costs or fetches silver only marks it: a second tap trades.
@@ -51,8 +51,9 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   ready yet stays in its place, dimmed, with the seconds left on it. What belongs to the spot comes
   first in the row, numbered after them: Look around and Map (or Go out) always first and in the
   same place, then the rest. Bag and Menu buttons sit at the end of the row.
-- **Ctrl** swings your weapon, or looses an arrow if a bow is in hand. **Space** does the same
-  when the typing line is empty.
+- **Ctrl** swings your weapon, or looses an arrow if a bow is in hand: an arrow goes at whatever
+  you are fighting (or, clicked or tapped, at what was pointed at), and the quiver never runs out.
+  **Space** does the same when the typing line is empty.
 - **Shift** (held) raises a guard: you cannot walk, but you can turn, and blows from the front
   mostly bounce.
 - **Tab** opens your bag (so does typing `inventory`): a row for each thing carried with its
@@ -144,6 +145,7 @@ or hurt it, and can be gone round; once it has seen you, it and its pack come, a
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
 back from a blow still works. Only the slow dead can be outrun. The dead walk north, spread out,
 and turn only for somebody who comes close; they follow one screen, then go back to their road.
+Said at them, SOL turns them back to it for a while, until one of them is struck.
 Between the first and the last wall, north of the valley, the old road is theirs: their track runs
 north, they walk it day and night, and at the last wall they stand facing the rock. Whatever else is hunting you follows
 you from one screen into the next until you are back in the valley or at a haven (a shrine, or a
@@ -183,7 +185,7 @@ the game:
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` lets one go by, and mends what an hour would; the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would; the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that

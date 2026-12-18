@@ -314,6 +314,8 @@ export interface ItemDef {
   /** Used up by using it. */
   consumed?: boolean;
   /** What happens when somebody tries to put it on, for a thing that is not for wearing. */
+  /** Not carried but following: drawn at the hero's heel, as this. */
+  follows?: CharSpec;
   don?: Effect[];
   /** A ready-made command to offer (on touch screens) while this is carried and the conditions hold. */
   offer?: { label: string; say: string; if?: Cond[] };
@@ -835,6 +837,12 @@ export interface Shot {
   life: number;
   /** The kind of foe that loosed it, if a foe did. */
   by?: string;
+  /** Loosed by the player at this foe (its actor id): if it flies on past, the player is told. */
+  aim?: string;
+  /** Held where it is by a word, for this many ticks more: it neither flies nor strikes. */
+  held?: number;
+  /** Let go after being held, it falls: ticks it has been falling. It strikes nothing. */
+  drop?: number;
 }
 
 export interface Skill {
@@ -906,7 +914,8 @@ export interface GameState {
 
 export type Intent =
   | { t: 'move'; dx: number; dy: number }
-  | { t: 'attack' }
+  /** `at`: the actor pointed at, for a bow to be aimed at it rather than at whatever is nearest. */
+  | { t: 'attack'; at?: string }
   | { t: 'block'; on: boolean }
   /**
    * A typed line. `afoot` says the sender will walk the player over if the answer would otherwise

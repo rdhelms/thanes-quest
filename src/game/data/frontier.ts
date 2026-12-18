@@ -560,9 +560,9 @@ export const frontier: FrontierDef = {
           on: ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy work', 'give work', 'give work reaver', 'give work bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy work reaver', 'buy work bandit', 'buy gap', 'buy'],
           offer: 'pay the toll',
           keeper: 'tollman',
-          ask: 'The biggest of them holds out a hand. "All of it," he says. "Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
-          paid: 'You put your purse in his hand. He weighs it without opening it, and jerks his head at the gap. "Go on, then," he says. "Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
-          broke: '"Nothing?" The biggest of them looks you up and down. "Then you\'re no use to us, and you\'re not going through."',
+          ask: 'A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
+          paid: 'You put your purse in the hand. It is weighed without being opened, and a head jerks at the gap. "Go on, then. Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
+          broke: '"Nothing?" They look you up and down. "Then you\'re no use to us, and you\'re not going through."',
         },
       },
       {

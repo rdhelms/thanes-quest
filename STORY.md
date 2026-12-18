@@ -37,6 +37,8 @@ moves in. Nothing hunts on the valley's own roads. Out there the ground is froze
 not stay where they are put. They walk, with frost in their beards, at the pace of people who have
 been going somewhere a long time and are no nearer. They all go one way: north. They turn off it
 only for something warm that comes close, follow it a little way, and then go back to their road.
+The sun's name sends them back to it sooner: they turn their faces from it and walk on as if
+nobody were there, until somebody lays a hand on one of them.
 Between the first wall and the last, their road is trodden broad by a great many feet, all going
 north and none coming back, and at the foot of the last wall they stand close together with their
 faces to the rock, as near to it as they can get, on either side of the gate. Nobody living knows
@@ -301,7 +303,8 @@ under the rag for a long time before she puts her head against his knee. "She di
 at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and
 I didn't draw." He has a dog and no hand; the hero has a hand and no bow. A hero who never learns
 her name kills her with the wolf, and brings Toke the collar. "I made this," he says, and that is
-all he says. A red draught is six silver, which he has not got, and he will not ask anybody for it.
+all he says. Either way the bow goes to the hero, and his father's quiver with it, which Toke has never
+once got to the bottom of. A red draught is six silver, which he has not got, and he will not ask anybody for it.
 If the hero gives him one all the same, the bite closes, and he teaches the hero to draw with the
 back and not the arm. After the thaw Ash puts up a thrush in the pinewood, and Toke talks of taking
 the bow back, and then tells the hero to keep it.

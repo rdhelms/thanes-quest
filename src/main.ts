@@ -166,7 +166,7 @@ function frame(now: number): void {
   const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
   const box = renderer.overlay;
   for (let y = 0, i = 0; y < SH; y++) {
-    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0;
+    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
     for (let x = 0; x < SW; x++, i++) {
       const plain = !inPic || (box && x >= box.x && x < box.x + box.w && y >= box.y && y < box.y + box.h);
       rgba[i] = (plain ? pal32 : dusk)[fb[i]];

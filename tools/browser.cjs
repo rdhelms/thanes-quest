@@ -19,6 +19,7 @@
 //   :shot <name>        a screenshot, saved under node_modules/.cache/thanes-quest/browser/
 //   :wait <ms>          :settle (read whatever boxes are up)          :status
 //   :tap <words>        tap the on-screen button or text with these words (touch layout)
+//   :tapat <x> <y> [ms] tap the picture at a point of it (320x200), then wait
 //   :view <W>x<H>       resize the window (e.g. turn a phone sideways: 844x390)
 //   BOXES=<name>        (in the environment) a picture of every box before it is answered: <name>-1, <name>-2...
 //   :new                start a new game                             :load <file>   continue a saved game from a file
@@ -87,7 +88,12 @@ const serve = async () => {
         await cdp.detach();
       }
       else if (a.shotTo) { await page.screenshot({ path: a.shotTo }); out.push(a.shotTo); }
-      else if (a.tapText) { const el = page.getByText(a.tapText, { exact: !!a.exact }).first(); await el.tap(); }
+      else if (a.tapText) {
+        // A button of that name first: words in the story pane can hold the same letters.
+        const button = page.getByRole('button', { name: a.tapText, exact: true }).filter({ visible: true }).first();
+        const el = (await button.count()) ? button : page.getByText(a.tapText, { exact: !!a.exact }).filter({ visible: true }).first();
+        await el.tap();
+      }
       else if (a.shot) { const f = path.join(CACHE, a.shot + '.png'); await page.screenshot({ path: f }); out.push(f); }
       else if (a.eval) { out.push(await page.evaluate(a.eval)); }
       else if (a.viewport) { await page.setViewportSize(a.viewport); }
@@ -257,6 +263,13 @@ const play = async (cmds) => {
     else if (op === 'hold') { await post([{ hold: a[0], ms: Number(a[1] ?? 500) }]); }
     else if (op === 'wait') { await post([{ wait: Number(a[0]) }]); await settle(); }
     else if (op === 'tap') { await post([{ tapText: a.join(' ') }, { wait: 300 }]); await settle(); }
+    else if (op === 'tapat') {
+      // A finger on the picture, at a point of it (320x200, as :go takes).
+      const [r] = await post([{ eval: `(() => { const c = document.querySelector('canvas'); const b = c.getBoundingClientRect(); return JSON.stringify([b.left, b.top, b.width / c.width, b.height / c.height]); })()` }]);
+      const [l, t, sx, sy] = JSON.parse(r);
+      await post([{ tap: [l + (Number(a[0]) + 0.5) * sx, t + (Number(a[1]) + 8.5) * sy] }, { wait: Number(a[2] ?? 300) }]);
+      await settle();
+    }
     else if (op === 'view') { const [w, h] = a[0].split('x').map(Number); await post([{ viewport: { width: w, height: h } }, { wait: 400 }]); }
     else if (op === 'shot') { console.log((await post([{ shot: a[0] }]))[0]); }
     else if (op === 'settle') { await settle(); }

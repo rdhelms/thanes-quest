@@ -83,6 +83,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
   a.hp -= dmg;
   a.ai.flash = 4;
+  a.ai.averted = 0;
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
@@ -154,7 +155,7 @@ const nearest = <T extends { x: number; y: number }>(sim: Sim, list: T[]): T | u
  * with nothing about, the player stays as they are; otherwise they turn to it first, so that a
  * blow is never wasted on empty air with a foe at the player's back.
  */
-function turnToFoe(sim: Sim, how: 'swing' | 'shoot' | 'guard'): void {
+function turnToFoe(sim: Sim, how: 'swing' | 'guard'): void {
   const p = sim.p;
   const foes = sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a));
   if (!foes.length) return;
@@ -163,15 +164,6 @@ function turnToFoe(sim: Sim, how: 'swing' | 'shoot' | 'guard'): void {
     if (foes.some((a) => inArc(p.dir, a.x - p.x, a.y - p.y, reach))) return;
     const near = nearest(sim, foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => inArc(d, a.x - p.x, a.y - p.y, reach))));
     if (near) p.dir = towards(near.x - p.x, near.y - p.y);
-    return;
-  }
-  if (how === 'shoot') {
-    // An arrow flies straight: at whatever stands nearest across the same stretch of ground.
-    const level = foes.filter((a) => Math.abs(a.y - p.y) <= 6);
-    const ahead = (a: ActorState): boolean => (p.dir === 'right' ? a.x > p.x : p.dir === 'left' ? a.x < p.x : false);
-    if (level.some(ahead)) return;
-    const near = nearest(sim, level);
-    if (near) p.dir = near.x >= p.x ? 'right' : 'left';
     return;
   }
   // A guard goes up against whatever is about to land: a blow being wound up, then anything
@@ -224,16 +216,21 @@ export function swingHit(sim: Sim): void {
 }
 
 /** The attack key: a swing, or a loosed arrow if a bow is in hand. */
-export function playerAttack(sim: Sim): void {
+export function playerAttack(sim: Sim, at?: string): void {
   const p = sim.p;
   if (p.act === 'swing' || p.dead) return;
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   if (w?.kind === 'bow') {
     if ((p.cd.bow ?? 0) > 0) return;
-    turnToFoe(sim, 'shoot');
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
-    shoot(sim, 'arrow', (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'hawkeye') ? 1.25 : 1));
+    const dmg = (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'hawkeye') ? 1.25 : 1);
+    // An arrow is loosed at whatever is there to be fought, wherever it stands, the player
+    // turning to it, as a spell is. With nothing hostile about, it goes at game standing ahead,
+    // or straight on the way the player faces.
+    const target = sim.rs.actors.find((a) => a.id === at && alive(a) && !coming(a)) ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a))) ?? nearest(sim, sim.rs.actors.filter((a) => alive(a) && !coming(a) && ahead(p.dir, a.x - p.x, a.y - p.y)));
+    if (target) aimAt(sim, target, 'arrow', dmg);
+    else shoot(sim, 'arrow', dmg);
     sim.sound('swing');
     return;
   }
@@ -249,15 +246,24 @@ export function playerAttack(sim: Sim): void {
  * player turning to it. With nothing about it goes the way they face, as an arrow does.
  */
 export function castAt(sim: Sim, kind: Shot['kind'], dmg: number): void {
-  const p = sim.p;
   const near = nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
   if (!near) return shoot(sim, kind, dmg);
-  const dx = near.x - p.x;
-  const dy = near.y - p.y;
+  aimAt(sim, near, kind, dmg);
+}
+
+/** Whether something this far off stands ahead of somebody facing `dir`: within a wide wedge that way. */
+const ahead = (dir: Dir, dx: number, dy: number): boolean =>
+  dir === 'right' ? dx > 0 && Math.abs(dy) * 2 <= dx : dir === 'left' ? dx < 0 && Math.abs(dy) * 2 <= -dx : dir === 'down' ? dy > 0 && Math.abs(dx) <= dy * 2 : dy < 0 && Math.abs(dx) <= -dy * 2;
+
+/** Loose something from the player at one actor, turning to it. */
+function aimAt(sim: Sim, a: ActorState, kind: Shot['kind'], dmg: number): void {
+  const p = sim.p;
+  const dx = a.x - p.x;
+  const dy = a.y - p.y;
   p.dir = towards(dx, dy);
   // The same pace as any other bolt: six across a tick, or three up or down the picture.
   const v = 6 / (Math.hypot(dx, dy * 2) || 1);
-  sim.rs.shots.push({ x: p.x + dx * v * 2, y: p.y + dy * v, dx: dx * v, dy: dy * v, from: 'player', kind, dmg, life: 60 });
+  sim.rs.shots.push({ x: p.x + dx * v * 2, y: p.y + dy * v, dx: dx * v, dy: dy * v, from: 'player', kind, dmg, life: 60, aim: a.id });
 }
 
 /** Send a missile from the player in the direction they face. */
@@ -450,10 +456,15 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // A creature has not seen anybody until somebody comes near it, or hurts it, and then it does
   // not stop: others of its kind with it come too. Until then it keeps to its own business, and can be
   // gone round. Whatever follows the player in from another screen has seen them already.
+  // The dead that have had the sun's name said at them pay nobody any mind for a while.
+  if (ai.averted > 0) {
+    ai.averted--;
+    ai.seen = 0;
+  }
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     const notice = def.ai === 'archer' ? 170 : def.drift ? 72 : 120;
-    if (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0) {
+    if (!(ai.averted > 0) && (dist < notice || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
       for (const b of sim.rs.actors)
         if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;
@@ -559,7 +570,14 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       a.dir = dx >= 0 ? 'right' : 'left';
       ai.draw = k.windup;
     } else if (ai.cool > k.rest - 6) a.act = 'swing';
-    else moveToward(sim, a, Math.max(12, Math.min(PW - 13, stand)), p.y, speed, false);
+    else {
+      // A bowman keeps their distance, but gives ground walking backwards, watching, slower than
+      // anybody coming on; and once closed with, has no room left to draw, and only gives ground
+      // a step at a time.
+      const back = Math.abs(stand - a.x) > 2 && Math.sign(stand - a.x) !== Math.sign(dx || 1);
+      moveToward(sim, a, Math.max(12, Math.min(PW - 13, stand)), p.y, back ? speed * (dist < 48 ? 0.3 : 0.6) : speed, false);
+      a.dir = dx >= 0 ? 'right' : 'left';
+    }
     return;
   }
 
@@ -608,13 +626,34 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
 }
 
+/**
+ * A shot of the player's that has flown on past whatever it was loosed at: said, now and then, so
+ * that a miss is not a mystery. It went where the foe was when it was loosed.
+ */
+function missed(sim: Sim, s: Shot): void {
+  const foe = s.from === 'player' && s.aim ? sim.rs.actors.find((a) => a.id === s.aim) : undefined;
+  if (!foe || !alive(foe) || sim.state.tick - Number(sim.state.flags['told.miss'] ?? -999) <= 200) return;
+  sim.state.flags['told.miss'] = sim.state.tick;
+  const name = sim.content.enemies[foe.ref]?.name ?? 'foe';
+  sim.note(sim.text(s.kind === 'arrow' ? 'shotMissed' : 'boltMissed', name.replace(/^the /, '')));
+}
+
 function updateShots(sim: Sim): void {
   const rs = sim.rs;
   const p = sim.p;
   rs.shots = rs.shots.filter((s) => {
+    // Held by a word, it hangs where it is; let go, it falls into the snow, spent.
+    if ((s.held ?? 0) > 0) {
+      if (--s.held! === 0) s.drop = 0;
+      return true;
+    }
+    if (s.drop !== undefined) return ++s.drop < 8;
     s.x += s.dx;
     s.y += s.dy;
-    if (--s.life <= 0 || s.x < 0 || s.x >= PW || s.y < sim.scene().walkTop - 6 || s.y >= PH) return false;
+    if (--s.life <= 0 || s.x < 0 || s.x >= PW || s.y < sim.scene().walkTop - 6 || s.y >= PH) {
+      missed(sim, s);
+      return false;
+    }
     if (s.from === 'player') {
       const hit = rs.actors.find((a) => alive(a) && !coming(a) && Math.abs(a.x - s.x) < 9 && Math.abs(a.y - s.y) < 6);
       if (!hit) return true;

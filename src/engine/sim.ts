@@ -637,7 +637,7 @@ export class Sim {
       if (it.t === 'move') {
         p.mdx = Math.sign(it.dx);
         p.mdy = Math.sign(it.dy);
-      } else if (it.t === 'attack') playerAttack(this);
+      } else if (it.t === 'attack') playerAttack(this, it.at);
       else if (it.t === 'block') {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
         if (it.on && !p.blocking) {
