@@ -210,3 +210,40 @@ Runa on Marta: "Born two roofs from me. Quicker than me at everything, and never
 DOESN'T FIT (small): Halla sells the red draught for 6 silver, Runa (who makes it) for 7. The maker charging more than the reseller is odd, and Runa's grumble about Halla makes me notice the price. Probably nobody else would.
 
 Sold a frostcap for 2 (menu wrapped round on me: my fault). 24 silver. Bottle in hand. Back north.
+
+### 12:45 (clock 1h02)
+Walking back: at the Bare Lea the strongbox is now drawn *out* of the ice, where I left it. The world remembered. Small, but that's how trust is built.
+
+A "Follow the tracks" button appeared at the Bare Lea. Pressed it: it just re-reads the prints description. It's offered as an action and it isn't one. DOESN'T FIT (small): a button that promises to follow and doesn't go anywhere. Cost: a few seconds and a little "huh".
+
+Going north: "Wolves found you on the way back. They came out of the trees in a loose grey line and followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and sit down in the snow, and watch you go on without them." That's lovely, and it tells me the wolves won't come into the cold. Atmosphere and a rule at once.
+
+The hall. "this time you hear what they say. You know that word. Your fingers remember it." The game confirmed my ISKA theory in one line without saying the word. Good restraint.
+I hold out the bottle; Marta won't lift her hand from the furs: "On the table." Then (automatically, when I talked to her) I hold out the flint: "If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." "And if it doesn't catch?" "When I stop. Not before." She stops. "Tova's breath comes out of her in a long thin thread of white, and goes on coming, longer than any breath you have seen." That's a held-breath moment for me too, and it's a good one.
+LIGHT FIRE (I typed it, and the fire I'd laid an hour ago was still there, waiting): "a flame stands up out of it. It does not lie down. It eats the kindling. It finds the log and climbs it. The girl's chest does not move. Marta's hand is on it. Then it moves." Then Tova swallows and "cries, thin and furious. It is the best noise you have heard in this valley."
+
+Honest reaction: it worked on me. My heart went up. The last sentence tells me what to feel and a hard editor would cut it, because "thin and furious" had already done it. But the beat underneath is earned and the structure is right: I set up that fire myself, on a whim, an hour before; it mattered.
+
+Then Marta puts her brass ring on my finger: "Thane of Hollowmere." The hall has filled up behind me; the fire roars; the picture is a feast, the whole village round the hearth. Nice picture.
+
+But: Thane? After one errand, an hour after she asked "who would miss you?" It's the title of the game so I expected it, but it came too fast and too easily. The story was about Marta and Tova and the cost of holding on; making me lord of the place turns it back toward me. It felt like the game handing me a medal. Part of me liked it (who doesn't), part of me rolled my eyes.
+
+DOESN'T FIT (who knows what): the journal's Wolf Winter now says "One of them is not a wolf. She is Toke's dog, and her name is Ash." Nobody told me that as a fact; I guessed it from Toke's "Grey. With a collar on." Maybe the game decided I'd seen her in the pinewood (one wolf had a red outline). If so it's undersignalled; I'd have liked to see a collar.
+
+Also the flint scene played my moves for me ("You hold out Halla's flint to her. It is her hearth.") when I only typed TALK TO MARTA. It worked, but I'd have liked to type GIVE FLINT TO MARTA myself; the menu had offered it earlier.
+
+## Retelling (first break, clock 1h02)
+
+So there's this little pixel-art adventure, looks like an old Sierra game, you come over a pass in the snow and there's a valley with eleven roofs and smoke from only one. Every fire in the village went out on midwinter night and won't relight: you light one and it "lies down" and dies. The Elder's had a sick seven-year-old under the furs for nine days, frost on her eyelashes, mouth open like she was about to say something. The Elder asks you "Who would miss you?" and sends you off for medicine.
+
+On the way you find a standing stone with a rune on it, you read it, and the word just sort of arrives in your mouth: ISKA. You say it, and the snow stops in the air, and the nearest campfire lies down flat. And you go "oh." The Elder's been saying that word non-stop for nine days to hold the kid still between breaths so she can't die, and it's killing every fire in the valley. Nobody tells you. You work it out by saying it. Then the herb-wife gives you the medicine and says "if she can swallow it," and you realise the Elder has to let go for the girl to take it. You go back and light the fire while she stops. It's really well done.
+
+The world's got that Sierra thing where you type LOOK AT anything and it usually has a line: a rock worn smooth by people taking their boots off, boulders "rubbed smooth at the height of a sheep... in some summer when there was a flock." A strongbox in ice that you can chop out in "two hours" and find a child's boots in. The parser's shaky though, it says "you see nothing like that here" about things it just described, and some canned jokes land in the wrong places.
+
+### Against the bar
+Nearest to wow: saying ISKA at the standing stone and watching the snow hang in the air and the camper's fire lie down. It explained the whole valley through my own hands. Close second: Runa: "And she's breathing?" / "You cannot remember having seen her breathe." / Runa stops pouring for a moment.
+Furthest: being told "You see nothing like that here" about the great dead tree the same box had just put on the horizon; and FOLLOW TRACKS laughing at me with a canned joke on a sledge trail the game had just pointed me down.
+What would stay with me: the frozen cup of ale at the empty end of the Elder's table that nobody remembers who it's for. And the children's boots in the box.
+
+### The first hour: would I pay $20?
+Yes, right now, I'd keep my $20 in it. The first hour has one real idea (a word that holds things still, and a woman who can't stop saying it) and it lets me discover it rather than reading it. That's more than most games give me in an hour. But I'm paying for the writing and the one mechanic. If the next hour is fetch-quests in a generated wild with "you see nothing like that here", I'll want it back. The "Thane" ending to the first act worries me: it feels like the game thinks the story is about me.
