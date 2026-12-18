@@ -486,3 +486,20 @@ here for anything of yours" and are sitting looking at their fire. The game stil
 enemies for the coal. Cost: made me think for a second they were about to jump me, and I have to
 walk instead. shots/coal-refuses.png
 
+## 05:04 (1:04)
+
+Coal box worked one screen away: "the snow, the cold and the long way back all fold up like a
+letter". Nice line, and fast travel, yes please.
+
+`tell marta about ragna`: worked first time. "Ragna Toft... She went over the pass with a reaver
+when I was small, and her father burned everything she'd left behind, in the square, so the whole
+valley could watch." "It's Sigga's bakehouse now, the Toft house." Oof. Then Marta: "Reavers who'd
+sit a fortnight in the snow sooner than walk in without asking... I didn't know there were any."
+TOLD: tell him the ford, at first light, spears left on the far side. Barrow stone won't move for
+her ("there's not enough of the village that remembers her kindly") but there's room under the
+Toft stone by the barrow door; Odd and Marta will carry the stones.
+
+Good story. But now I have to walk ALL the way back to Thorn Dell to say one sentence, and the coal
+is "grey" so no fast travel. This is the bit where I'd go "ugh this is so slow". Doing it because I
+have to.
+
