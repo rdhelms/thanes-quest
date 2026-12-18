@@ -183,3 +183,72 @@ for nine days." Clear next step. I want to do this: I want to see what happens t
 
 THEORY: if the fire's lit, Marta's word breaks, the girl wakes for a moment and can swallow — or she
 dies. Marta's afraid of exactly that.
+
+## 06:50 (clock 0:22): the fire takes
+
+The woodpile: "Take wood" button. "There is a hatchet lying by the pile... Nobody is watching. You
+keep the hatchet. It is yours now, in the way things become yours." Ha, cheeky.
+DOESN'T FIT (only noticed): "Nobody is watching", but Odd is sitting on the step a few feet away and
+Sigga is in the square. Small. Made me smile anyway.
+
+Halla handed over her flint without turning round, plus three coals in a horn: "They'll be dead before
+you're over the bridge; they always are... Out past the valley, though, they say a fire will still
+take." (I never needed the coals. Didn't mind.) Small doubt: she's guarded that flint for nine days and
+hands it to a stranger without a word. Her not turning round sort of sells it.
+
+Hall: tapped the hearth, got "Lay the log on the hearth" and "Light fire". Laid it. Marta: "It won't
+take." Struck: flame lies down. "It won't take," says Marta, "while I—" and does not finish. Good.
+
+Tapped Marta. I didn't choose words; the game did it for me: I hold out the flint, she explains: "If I
+stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to
+breathe in by." "And if it doesn't catch?" I strike the steel once so she can see the spark. "When I
+stop. Not before." She stops. The cold drains out "the way water goes out of a pool when a sluice is
+lifted". I lit it: it climbs the log. The girl's chest does not move. Then it moves. Tova swallows,
+coughs, "screws her whole face up and cries, thin and furious. It is the best noise you have heard in
+this valley."
+
+As her: that got me. I had a lump in my throat at "thin and furious" — that's exactly what a sick
+child's cry sounds like when they're getting better. (A hard editor might cut "It is the best noise you
+have heard in this valley": it tells me how to feel when I already did. I didn't mind it.)
+
+Then Marta gives me her brass ring: "Thane of Hollowmere." The whole village crowded in behind, Odd
+first. "It roars." Picture: a big fire, the hall full of people. Kept: shots/hall-fire.png. Lovely.
+
+But: the decisive moment (persuading Marta) happened when I tapped her. I didn't choose to say anything.
+I'd have liked to pick "Trust me" or something. It still worked because I'd brought every piece.
+
+Twenty-two minutes. If the game ended here I'd feel I'd had a good short story. That's a compliment.
+
+## 06:58 (clock 0:39): after the fire
+
+Tova: "properly asleep, with her mouth shut and her fists up by her face. Every so often somebody comes
+and looks at her breathing, and goes away again." Lovely and true; that is what you do.
+
+Odd "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost... For
+once he has nothing to say about iron." Again, sad-happy in a good way.
+
+Marta, once: "Let them shout... They've been quiet long enough." Her eyes on the open door and the cold
+coming in. (No menu with her this time, just that line.)
+
+Journal (Menu > Journal): only "The Cold Hearth (done)". Nothing about what to do next. I had a "now
+what?" moment. I tapped Go out and the story carried on by itself instead (Marta gives me a horn box
+with a coal: "Breathe on that and it'll bring you back to this one, wherever you are. One, and what you
+can carry in your arms. Don't sneeze."). "As far as you know, nothing has ever been made to bring you back
+anywhere." — That one landed, because of "Who would miss you?" earlier. Then she tells me there's
+been no Thane since before the hall was built, and the old Elder showed her "a place in [the barrow] that
+was swept clean with nobody in it. She told me to keep it swept. She didn't know who for. I've swept it
+forty years." / "You can have the ring. I'll keep the broom." I laughed.
+
+THEORY (06:58): the cup on the table, the swept place in the barrow, the ring: all waiting for a Thane. For
+me. Which means at the end I'm going to die, or be buried there, or something. Uh oh. That makes me want
+to keep going and also makes me a bit sad.
+
+Tool note: the play clock jumped from 0:23 to 0:37 at a single "Resume / Go out". I didn't spend 14
+minutes there. I'll go by the clock, but that stretch is overcounted.
+
+Then: "There is smoke from every roof... There is frost on the inside of the shutters, all the same." Marta:
+"It's colder every day. I can count, Thane. One hearth doesn't mend that... Next winter will be colder
+than this one. She'll be eight." That's how to give a mother a reason. "Go up past Gorm's to the tarn, at
+the top of the valley, and ask Fenn why. He'll tell you it's my fault. He'll be half right."
+TOLD: go north, past Gorm's, to the tarn at the top of the valley; Fenn is there; he'll blame Marta.
+I want to go — I want to know what Marta did as a girl.
