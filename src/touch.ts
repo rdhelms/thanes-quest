@@ -4,7 +4,7 @@
 // device: pointing at the picture, and the same suggestions as numbered buttons for a desktop.
 
 import { chart, roomOf } from './engine/frontier';
-import { SH, SW, type Renderer } from './engine/render';
+import type { Renderer } from './engine/render';
 import type { Modal, Shell } from './engine/shell';
 
 const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
@@ -236,15 +236,15 @@ function setupPanel(shell: Shell): void {
     return e;
   };
   /** A card: a heading, a body that scrolls if it must, and room for a line at its foot. */
-  const card = (kind: string, head?: string, close?: () => void): [HTMLDivElement, HTMLDivElement] => {
+  const card = (kind: string, head?: string, close?: () => void, closeLabel?: string): [HTMLDivElement, HTMLDivElement] => {
     const c = el('div', `card ${kind}`);
     if (head || close) {
       const h = el('div', 'head');
       h.append(el('span', '', head ?? ''));
       if (close) {
-        const x = el('button', 'close', '\u2715');
+        const x = el('button', closeLabel ? 'close done' : 'close', closeLabel ?? '\u2715');
         x.type = 'button';
-        x.setAttribute('aria-label', 'Close');
+        x.setAttribute('aria-label', closeLabel ?? 'Close');
         x.addEventListener('click', () => close());
         h.append(x);
       }
@@ -305,7 +305,24 @@ function setupPanel(shell: Shell): void {
     if (m.k === 'msg') {
       [c, body] = card('msg', m.who);
       body.append(el('p', 'words', unwrap(m.text, 32)));
-      answerable(c, body, !!m.more);
+      // In a conversation, the last of a reply says how to go on: ask something else, or be done.
+      if (shell.talking && !m.more) {
+        const ways = el('div', 'ways');
+        const way = (label: string, cls: string, act: () => void): void => {
+          const b = el('button', `row ${cls}`, label);
+          b.type = 'button';
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (shell.modal === m) act();
+          });
+          ways.append(b);
+        };
+        way('Ask something else', 'more', () => shell.press());
+        way('Done', 'done', () => shell.endTalk());
+        c.append(ways);
+        // A tap anywhere else on it goes on with the conversation, as OK does.
+        c.addEventListener('click', () => shell.modal === m && shell.press());
+      } else answerable(c, body, !!m.more);
     } else if (m.k === 'page') {
       [c, body] = card('page', m.title);
       // A page laid out in columns keeps its columns; any other reads as running text.
@@ -313,8 +330,10 @@ function setupPanel(shell: Shell): void {
       body.append(el('p', cols ? 'words cols' : 'words', cols ? m.lines.join('\n') : unwrap(m.lines.join('\n'), 34)));
       answerable(c, body, !!m.more);
     } else if (m.k === 'list') {
-      [c, body] = card('list', m.title, m.cancel ? () => shell.modal === m && shell.keyDown('Escape') : undefined);
-      rows = m.items.map((item, i) => {
+      // A conversation's last row is Farewell: here it is the Done at the top, always in reach.
+      const talk = !!shell.talking && m.items[m.items.length - 1] === 'Farewell';
+      [c, body] = card('list', m.title, m.cancel ? () => shell.modal === m && (talk ? shell.endTalk() : shell.keyDown('Escape')) : undefined, talk ? 'Done' : undefined);
+      rows = (talk ? m.items.slice(0, -1) : m.items).map((item, i) => {
         // A row laid out in two columns (a thing and its weight) keeps the second at the right.
         const cols = /^(.*\S) {2,}(\S+)$/.exec(item);
         const b = el('button', m.quiet?.includes(i) ? 'row quiet' : 'row', cols ? cols[1] : item);
@@ -330,6 +349,16 @@ function setupPanel(shell: Shell): void {
       body.append(...rows);
       // A long menu of short rows goes in two columns, so more of it is in reach at once.
       if (m.items.length > 5 && m.items.every((t) => t.length <= 16)) body.classList.add('two');
+      // Rows that would run past the foot of the card close up, then go in two columns, then close
+      // up further, until every one of them is in sight: none should have to be scrolled to.
+      const shown = rows.map((r) => r.textContent ?? '');
+      requestAnimationFrame(() => {
+        const over = (): boolean => body.scrollHeight > body.clientHeight + 2;
+        if (over()) body.classList.add('tight');
+        if (over() && shown.length > 5 && shown.every((t) => t.length <= 26)) body.classList.add('two');
+        if (over()) body.classList.add('tighter');
+        body.dispatchEvent(new Event('scroll'));
+      });
     } else {
       [c, body] = card('map', 'The map');
       body.append(el('p', 'words', 'Tap a place on the map to see its name; tap a place you have been to a second time to walk there. The pad moves about it.'));
@@ -377,6 +406,7 @@ function setupPanel(shell: Shell): void {
   const frame = (): void => {
     const m = shell.modal;
     document.documentElement.classList.toggle('boxed', !!m);
+    document.documentElement.classList.toggle('talking', !!m && !!shell.talking);
     document.documentElement.classList.toggle('front', m?.k === 'list' && !!m.front);
     if (m !== seen) {
       // Remember what is said as it is shown; a message that runs over several boxes is kept whole.
@@ -442,10 +472,15 @@ function unwrap(text: string, cols: number): string {
  * For fingers and for mice alike.
  */
 export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): void {
+  /** Where in the framebuffer a pointer is: the canvas may hold only a part of it, larger. */
+  const at = (e: PointerEvent): [number, number] => {
+    const r = canvas.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * canvas.width + renderer.view.x, ((e.clientY - r.top) / r.height) * canvas.height];
+  };
   /** Where in the picture a pointer is, or null if it is on the lines above or below it. */
   const spot = (e: PointerEvent): [number, number] | null => {
-    const r = canvas.getBoundingClientRect();
-    const [x, y] = [((e.clientX - r.left) / r.width) * SW, ((e.clientY - r.top) / r.height) * SH - 8];
+    const [fx, fy] = at(e);
+    const [x, y] = [fx, fy - 8];
     return y >= 0 && y < 168 ? [Math.round(x), Math.round(y)] : null;
   };
   // A mouse shows a hand over anybody or anything that a click would do more than walk to.
@@ -465,16 +500,14 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     e.preventDefault();
     if (m.k === 'map') {
       // A tap on the map looks at that place; a tap off it closes the map.
-      const r = canvas.getBoundingClientRect();
-      const cell = renderer.hitMap(((e.clientX - r.left) / r.width) * SW, ((e.clientY - r.top) / r.height) * SH);
+      const cell = renderer.hitMap(...at(e));
       if (cell && (cell[0] !== m.dx || cell[1] !== m.dy)) {
         [m.dx, m.dy] = cell;
         return;
       }
     }
     if (m.k === 'list') {
-      const r = canvas.getBoundingClientRect();
-      const [x, y] = [((e.clientX - r.left) / r.width) * SW, ((e.clientY - r.top) / r.height) * SH];
+      const [x, y] = at(e);
       const row = renderer.hitList(x, y);
       if (row < 0) {
         // A tap off a list that can be put away puts it away.

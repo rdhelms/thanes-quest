@@ -35,6 +35,10 @@
       html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
       body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
       canvas { image-rendering: pixelated; display: block; touch-action: none; }
+      /* The picture's frame: on a phone, a fixed size, with the canvas in the middle of it (held
+         upright the canvas shows a part of the picture, larger, and the map whole, smaller). */
+      #view { display: contents; }
+      .touch #view { display: flex; flex: none; align-items: center; justify-content: center; overflow: hidden; }
 
       /* With a keyboard and a mouse: what can be done here, as numbered buttons under the picture
          (or beside it, in a window too short for both), with the bag and the menu at the end. The
@@ -149,7 +153,11 @@
          in type large enough to read: the open message, page or menu, or else what was said lately. */
       #panel { display: none; }
       .upright.touch body { padding-bottom: calc(146px + max(18px, env(safe-area-inset-bottom))); overscroll-behavior: none; }
-      .upright.touch canvas { flex: none; }
+      .upright.touch #view { flex: none; }
+      /* While a box or a menu is open the world waits, and the pad and buttons make way for the
+         words: every row of a long menu has room. (A conversation keeps the typing line.) */
+      .upright.touch.boxed #pads { display: none; }
+      .upright.touch.boxed body, .upright.low.touch.boxed body { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
       .upright.touch #panel {
         display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
         font: 17px/1.45 system-ui, sans-serif; color: #ecebe6; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -176,6 +184,16 @@
       #panel .go { flex: none; margin-top: 6px; text-align: right; font-size: 14px; color: #8fa6dc; }
       #panel .row { flex: none; min-height: 42px; padding: 7px 12px; text-align: left; font-size: 17px; line-height: 1.25; }
       #panel .row.sel { border-color: #8fa6dc; background: #2a3044; }
+      /* Rows that would not all fit close up; and further, if they still would not. */
+      #panel .list .body.tight { gap: 4px; }
+      #panel .list .body.tight .row { min-height: 36px; padding: 5px 10px; font-size: 16px; }
+      #panel .list .body.tighter { gap: 3px; }
+      #panel .list .body.tighter .row { min-height: 32px; padding: 4px 9px; font-size: 15px; line-height: 1.2; }
+      /* A conversation is left by Done, at the top of its menu and at the foot of each reply. */
+      #panel .close.done { width: auto; padding: 0 12px; font-size: 15px; font-weight: 600; color: #e8e8e8; }
+      #panel .ways { flex: none; display: flex; gap: 8px; margin-top: 10px; }
+      #panel .ways .row { flex: 1 1 0; text-align: center; font-size: 16px; }
+      #panel .ways .done { flex: 0 0 34%; }
       #panel .row .num { float: right; margin-left: 12px; color: #8d919c; font-variant-numeric: tabular-nums; }
       #panel .map > .row { flex: none; margin-top: 10px; }
       #panel .map .row { display: block; width: 100%; }
@@ -187,7 +205,7 @@
       #panel .past b { font-weight: 600; color: #a8934f; }
       /* While a box is open the panel answers it, so the empty suggestion row and the command field
          make way for it (a field already in use stays). */
-      .upright.touch #chips:empty, .touch.upright.boxed:not(.typing) #say { display: none; }
+      .upright.touch #chips:empty, .touch.upright.boxed:not(.typing):not(.talking) #say { display: none; }
       /* On a short phone the pad and buttons give up a little room to the words. */
       .upright.low.touch body { padding-bottom: calc(130px + max(14px, env(safe-area-inset-bottom))); gap: 8px; }
       .upright.low.touch #pads { bottom: max(14px, env(safe-area-inset-bottom)); }
@@ -268,7 +286,7 @@
     </style>
   </head>
   <body>
-    <canvas id="screen"></canvas>
+    <div id="view"><canvas id="screen"></canvas></div>
     <div id="bar">
       <div id="offers" aria-label="What can be done here"></div>
       <div id="keys">
