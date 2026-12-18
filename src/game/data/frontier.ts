@@ -395,7 +395,7 @@ const sights: SightDef[] = [
       { id: 'bearer2', kind: 'bearer', x: 4, y: -24, post: 40, if: [{ not: { flag: 'bier.gone' } }] },
     ],
     thing: {
-      nouns: ['sledge', 'bones', 'ragna'], reach: 48, try: ['look at the sledge'],
+      nouns: ['sledge', 'bones', 'ragna', 'mother', 'woman'], reach: 48, try: ['look at the sledge'],
       look: 'A sledge, and on it one long shape under a hide, roped down at the head, the middle and the feet. It is the length of a person. The old reaver keeps a hand on it.',
       lookWhen: [
         { if: [{ flag: 'bier.gone' }], look: 'Where the sledge stood, the snow is pressed flat, and its runners go away south toward Hollowmere, with three pairs of boots beside them.' },

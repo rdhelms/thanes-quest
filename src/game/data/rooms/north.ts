@@ -343,8 +343,8 @@ export const hanging: RoomDef = {
   ],
 };
 
-/** "The woman" is the baker's word everywhere else, so the parser hears it as hers: here it can only mean one person. */
-const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.includes('kneeler') ? [p, p.replace('kneeler', 'sigga')] : [p]));
+/** "The woman" here can only mean one person, and rules for her answer to it as well as to her own name. */
+const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.includes('kneeler') ? [p, p.replace('kneeler', 'woman')] : [p]));
 
 const GIVE = her(['give ember', 'give ember kneeler', 'give kneeler ember', 'use ember kneeler', 'drop ember', 'give ember boy']);
 const TAKE = ['take boy', 'pull boy', 'open boy', 'pet boy', 'take boy ember', 'use ember boy'];

@@ -137,6 +137,9 @@ const icebox: FindDef = {
     { on: 'veth', if: [not(freed), QUIET], do: [{ say: 'VETH. The snow jumps away from you in a ring. Over by the drift, the ice round the box hums like a struck bowl, and is still. The word was spent before it got there.' }] },
     { on: 'iska', if: [not(freed), near('icebox', 140)], do: [{ say: 'ISKA. The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
     { on: 'cast frost', if: [not(freed), near('icebox', 140)], do: [{ say: 'The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
+    // What is left in it, once it is open.
+    { on: ['take {left}', 'look {left}', 'use {left}', 'equip {left}', 'open {left}', 'read {left}', 'drop {left}', 'leave {left}'], if: [opened], do: [{ say: '{leftSay}' }] },
+    { on: ['take {left}', 'look {left}', 'open {left}', 'read {left}'], if: [not(opened), not(burst)], do: [{ say: 'Whatever is in the box, the ice has it, and the lid is shut on it.' }] },
     { on: 'orun', if: [not(opened), not(burst)], do: [{ say: 'ORUN. The ice goes clear as water, and the box with it. Inside: {orun}' }] },
     { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more. The box has told you all it had.' }] },
   ],
@@ -145,16 +148,22 @@ const icebox: FindDef = {
       look: 'A strongbox bound with iron, frozen into a hummock of grey ice. Meltwater ran over it in some thaw and set again, and now you can see the lid through a hand\'s depth of ice, and the lock, and that nobody has opened it.',
       inside: 'Packed in straw gone black: {purse} silver in a cloth bag, and under it a pair of children\'s boots, good ones, hardly worn. You take the silver. You leave the boots.',
       orun: 'a cloth bag, heavy at the bottom, and a pair of small boots.',
+      left: 'boots',
+      leftSay: 'You lift one of the boots out of the straw and turn it over. Somebody\'s child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for. They would fit nobody you know. You put it back beside the other one, and close the lid on them.',
     },
     {
       look: 'A box the size of a lamb, roped round and frozen solid into a lump of old ice. Somebody set it down here in a thaw, meaning to come back for it before the frost. The frost came first.',
       inside: 'Inside: {purse} silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now.',
       orun: 'silver, a whetstone, and a folded letter. ORUN cannot read it for you.',
+      left: 'letter',
+      leftSay: 'You unfold the letter as far as it will go, which is not far. The ink has run into the paper and frozen there, and whatever it said, it says it to nobody now. You fold it again and put it back in the box.',
     },
     {
       look: 'A travelling chest of the kind that rides on a sledge, sunk to its hasp in a hummock of ice. There is a name burned into the lid. Through the ice it cannot be read.',
       inside: 'Inside, rolled in a good wool shirt with somebody\'s mother\'s stitching on it: {purse} silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that.',
       orun: 'a shirt, rolled tight round something heavy. The name on the lid is RAFN.',
+      left: 'shirt',
+      leftSay: 'You hold the shirt up. Somebody\'s mother made it for somebody called Rafn, and stitched it well, and it was meant to be worn. You fold it back into the box along the creases it already has.',
     },
   ],
 };

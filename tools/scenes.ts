@@ -50,7 +50,7 @@ export function linesOf(s: Scene): string[] {
   const out: string[] = [];
   const add = (l: string): void => void (out.includes(l) || out.push(l));
   for (const p of s.people ?? []) {
-    for (const v of PERSON) add(v.replace('%', p).replace(/^take (her|him|his|their)s hand$/, 'take $1 hand').replace(/s hand$/, "'s hand"));
+    for (const v of PERSON) add(v.replace('%', p).replace(/^take (her|their)s hand$/, 'take $1 hand').replace(/^take hims hand$/, 'take his hand').replace(/s hand$/, "'s hand"));
     for (const g of s.gifts ?? []) add(`give ${g} to ${p}`);
     for (const v of s.verbs ?? []) add(`${v} ${p}`);
   }
@@ -69,7 +69,7 @@ function stockTexts(): RegExp[] {
     const on = typeof r.on === 'string' ? [r.on] : r.on;
     return !!on?.length && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
   };
-  for (const r of content.rules) if (catchAll(r)) for (const e of r.do) if ('say' in e && typeof e.say === 'string') texts.push(e.say);
+  for (const r of content.rules) if (catchAll(r) && !r.if && r.do.every((e) => 'say' in e)) for (const e of r.do) if ('say' in e && typeof e.say === 'string') texts.push(e.say);
   const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '.*?');
   return [...new Set(texts)].map((t) => new RegExp(`^${esc(t.trim())}$`, 's'));
 }
@@ -122,6 +122,10 @@ function prepare(s: Scene, dir: string): GameState {
 export function scenesCheck(scenes: Scene[], dir: string): void {
   const stock = stockTexts();
   const isStock = (t: string): boolean => stock.some((re) => re.test(t.trim()));
+  // What a place says to anything tried there that it has no other answer for: in its own voice,
+  // but not an answer to the line itself. Counted apart, so that the count does not flatter.
+  const asides = new Set([...Object.values(content.rooms), ...Object.values(content.frontier?.marches?.crossings ?? {})].flatMap((r) => (r.asides ?? []).flatMap((a) => a.say)));
+  let aside = 0;
   const only = process.env.ONLY?.split(',');
   let tried = 0;
   let refused = 0;
@@ -137,6 +141,10 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
       const { said, notes } = typeLine(sim, line);
       const all = said.join(' / ');
       if (!said.length && !notes.length) quiet++;
+      if (said.length && said.every((t) => asides.has(t))) {
+        aside++;
+        if (process.env.ASIDES) console.log(`    aside ${line.padEnd(28)} ${said.join(' / ').slice(0, 110)}`);
+      }
       if (said.some(isStock) || (!said.length && notes.some(isStock))) bad.push(`    ${line.padEnd(34)} ${(all || notes.join(' / ')).replace(/\n+/g, ' ').slice(0, 150)}`);
       else if (process.env.ALL) console.log(`    ok ${line.padEnd(31)} ${(all || notes.join(' / ') || '(nothing said)').replace(/\n+/g, ' ').slice(0, 150)}`);
     }
@@ -147,6 +155,7 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
     if (process.env.VERBOSE) for (const b of bad) console.log(b);
   }
   console.log(`\n${refused} of ${tried} lines got a stock refusal${silent ? `; ${silent} got no answer at all` : ''}.`);
+  console.log(`${aside} more were answered only by the place's own aside (in its voice, but not to the line itself).`);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -226,7 +235,7 @@ export const scenes: Scene[] = [
   // --- Where the Wind Stops.
   {
     id: 'tarn-sum', from: 'f-morning', room: 'tarn',
-    before: ['/set errand.q 1'],
+    set: { 'quest:errand': 1 },
     people: ['fenn', 'hermit', 'old man'],
     things: ['ice', 'tarn', 'amulet', 'hut', 'knees'],
     verbs: ['kneel'],
@@ -274,7 +283,7 @@ export const scenes: Scene[] = [
   },
   {
     id: 'hollow', from: 'l-hollow', room: 'hollow',
-    people: ['woman', 'her', 'the kneeling woman', 'mother', 'thane'],
+    people: ['woman', 'her', 'the kneeling woman', 'mother'],
     things: ['hands', 'ring', 'drift', 'snow', 'town', 'hollow', 'frost'],
     gifts: ['coal', 'ember', 'ring', 'muffler', 'cloak'],
     verbs: ['kneel', 'listen', 'comfort', 'wake'],

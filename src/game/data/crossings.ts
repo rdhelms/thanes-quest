@@ -34,7 +34,7 @@ export const crossingFoes: Record<string, Partial<EnemyDef> & { from: string }> 
   },
   // Eldmark Nick.
   asgerd: {
-    from: 'tollman', name: 'reaver', nouns: ['reaver', 'bandit', 'asgerd'],
+    from: 'tollman', name: 'reaver', nouns: ['asgerd', 'reaver', 'bandit', 'woman'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.02 },
     look: 'A tall woman with frost in her eyebrows and the look of somebody who has not slept lying down for a long time. An iron door-key hangs at her neck on a thong.',
     warn: '"Stop there," says the woman by the fire, and gets up. "Nobody goes up the nick who doesn\'t pay for it."',
@@ -490,7 +490,7 @@ export const crossingFolk: Record<string, CharDef> = {
   asgerd: {
     id: 'asgerd',
     name: 'Asgerd',
-    nouns: ['asgerd'],
+    nouns: ['asgerd', 'woman'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A tall woman sitting by a fire of house-beams, with frost in her eyebrows and an iron key on a thong at her neck. The others have gone to lie down out of the wind.',
     talk: [

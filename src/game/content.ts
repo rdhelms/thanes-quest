@@ -14,6 +14,7 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, oldroadRules, towerRules } from './data/answers';
 
 const hero: CharSpec = {
   skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
@@ -358,7 +359,7 @@ enemies.eyvind = {
   id: 'eyvind',
   name: 'robber',
   // "The big man".
-  nouns: ['bandit', 'reaver', 'man'],
+  nouns: ['eyvind', 'bandit', 'reaver', 'man'],
   hp: 26,
   spec: { ...enemies.bandit.spec!, hair: 'blond', size: 1.12 },
   look: 'A big man, thinner than a man that size ought to be, sitting on a pack by a fire that is not lit, with a sword across his knees. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
@@ -375,7 +376,7 @@ enemies.sigrun = {
   id: 'sigrun',
   name: 'robber with a bow',
   // "The woman".
-  nouns: ['bandit', 'sigga'],
+  nouns: ['sigrun', 'bandit', 'woman'],
   spec: { ...enemies.archer.spec!, hair: 'blond', hairStyle: 'long' },
   look: 'A woman with a short bow, an arrow on the string, and the same wide face as the big man. She is shaking, and the arrow is not.',
   hail: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.',
@@ -390,7 +391,7 @@ enemies.oda = {
   id: 'oda',
   name: 'young robber',
   // "The girl".
-  nouns: ['bandit', 'girl'],
+  nouns: ['oda', 'bandit', 'girl'],
   hp: 16,
   dmg: 4,
   spec: { ...enemies.bandit.spec!, hair: 'blond', beard: false, size: 0.9 },
@@ -409,7 +410,7 @@ enemies.mourner = {
   ...enemies.bandit,
   id: 'mourner',
   name: 'old reaver',
-  nouns: ['reaver', 'bandit'],
+  nouns: ['mourner', 'reaver', 'bandit', 'man'],
   hp: 30,
   dmg: 7,
   spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05 },
@@ -465,6 +466,35 @@ enemies.treechief = {
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
+
+// What people, the folk on the road and places say to whatever a typist tries (see answers.ts).
+for (const [id, does] of Object.entries(foeDoes)) if (enemies[id]) enemies[id].does = does;
+for (const [id, does] of Object.entries(charDoes)) {
+  const def = chars[id] ?? crossingFolk[id];
+  if (def) def.does = does;
+}
+hall.rules = [...(hall.rules ?? []), ...hallRules, ...hallBare];
+hollow.rules = [...(hollow.rules ?? []), ...hollowRules];
+hangtree.rules = [...(hangtree.rules ?? []), ...hangtreeRules];
+northgate.rules = [...(northgate.rules ?? []), ...gateRules];
+oldroad.rules = [...(oldroad.rules ?? []), ...oldroadRules];
+hanging.rules = [...(hanging.rules ?? []), ...hangingRules];
+tower.rules = [...towerRules, ...(tower.rules ?? [])];
+camp.rules = [...(camp.rules ?? []), ...campRules];
+for (const [cell, r] of Object.entries(crossingRules)) {
+  const cross = frontier.marches?.crossings?.[cell];
+  if (cross) cross.rules = [...(cross.rules ?? []), ...r];
+}
+// Men among the folk on the road answer to "the man", and to "him".
+for (const e of Object.values(enemies)) {
+  const human = !e.spec?.body || e.spec.body === 'human';
+  if (human && !e.undead && !e.nouns.some((n) => ['woman', 'girl', 'man', 'boy'].includes(n))) e.nouns = [...e.nouns, 'man'];
+}
+enemies.gateguard.nouns = [...enemies.gateguard.nouns, 'wight'];
+for (const [cell, a] of Object.entries(crossingAsides)) {
+  const cross = frontier.marches?.crossings?.[cell];
+  if (cross) cross.asides = a;
+}
 
 const spells: Record<string, SpellDef> = {
   flame: { id: 'flame', name: 'Flame', cost: 6, kind: 'bolt', power: 8, shot: 'flame' },
@@ -612,6 +642,7 @@ const folkSay = (line: keyof Trade, also: Cond[], first: Effect[] = []): Rule[] 
 const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Effect[] = []): Rule[] => folkSay(line, also, first).map((r) => ({ on, ...r }) as Rule);
 
 const rules: Rule[] = [
+  ...dogRules,
   // A name, told in the player's own words, to the one person who asked for one.
   { on: 'named', if: [{ near: 'tova', d: 70 }, { flag: 'said.how', is: 'said' }], do: [{ run: 'nameTova' }] },
   { cleared: true, do: [{ run: 'bountyCheck' }] },
@@ -715,7 +746,7 @@ const rules: Rule[] = [
   { on: ['block', 'block *'], do: [{ say: 'Hold Shift to raise your guard. It only stops what comes from the front, so turn to face the blow. Raise it as a foe winds up, when the gold ! shows, and the blow is turned aside altogether.' }] },
   { on: ['run', 'run *'], do: [{ say: 'You are already going as fast as the snow allows.' }] },
   { on: ['say', 'say *'], do: [{ say: 'You say it. The cold air swallows the words. (To speak to someone, TALK TO them.)' }] },
-  { on: ['kiss *', 'pet sigga', 'pet elder', 'pet halla'], do: [{ say: 'You think better of it.' }] },
+  { on: ['kiss *', 'pet *', 'clasp *', 'comfort *', 'cover *', 'wake *', 'feed *', 'aid *', 'bow *', 'toast *', 'play *'], do: [{ say: 'You think better of it.' }] },
   { on: ['pet wolf', 'kiss wolf'], do: [{ say: 'It has opinions about that, and teeth to express them with.' }] },
   { on: ['attack sigga', 'attack elder', 'attack odd', 'attack halla', 'attack fenn', 'attack toke', 'attack gorm', 'attack girl', 'attack boy'], do: [{ say: 'These are the only people for a week in any direction who have let you in. Hit something that deserves it.' }] },
   { on: ['attack', 'attack *'], do: [{ say: 'There is nothing here that needs hitting. Give it time.' }] },
@@ -809,6 +840,7 @@ for (const [id, topic] of Object.entries(warmthTopics)) {
 }
 
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
+for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
 export const content: Content = {
   title: "Thane's Quest",
