@@ -578,3 +578,34 @@ nobody in it would turn out to be hers. Typed: "ask marta about veth" → the "p
 Fenn" line again. "tell marta i can open the barrow" → unknown word "open" (though "open door" works).
 The parser doesn't know its own verbs inside "tell".
 
+## 00:35 — Ragna home (clock 2:15)
+
+At the barrow I tried VETH on the great stone (after a cooldown wait): "The great stone rocks a
+finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it
+together, and it wants the same again before it will move. That is rather the point of it." — Fair,
+and it rewarded my intent with a reason. I liked that a lot.
+
+A level-up menu ("You have grown stronger: level 2. What will you raise?") popped up while I was
+walking and ate my next typed "go west" as a choice; I don't know what I raised (Health went to 50, so
+that). Then I ended up in the wrong pinewood at night. Two minutes lost.
+
+The reaver: "Toft," he says. "She never told us that." ... "Outside the door. She'd have liked that
+better. She never would sit where she was told." — good line; it rhymes with Marta's "Not there"
+on the bench, which made me wonder. The sledge goes south with "the old man walking beside it with his
+hand on the load." Good.
+Breathed home on the coal. Marta: "They were at the ford at first light ... Half the village came out
+to watch, and stayed to carry stones. I never asked them to." "He hung his door-key on the cairn
+before he went. I don't suppose he has a door to go with it." 25 silver.
+DOESN'T FIT (who's who): the iron door-key on a thong was the *bandit* big man's (at the robber camp:
+"Round his neck, on a thong, is an iron door-key"). I never saw one on the old reaver. Either both
+carry keys, or the game crossed its wires. Cost: a moment of "wait, which one?"
+DOESN'T FIT (time): I gave the reaver Marta's answer at night, breathed straight back to the hall, and
+Marta already reports the burial done "at first light". Also: the burial — the best scene of this
+story, the village carrying stones for a woman they burned out — happened off-stage, in two lines. I'd
+have walked to the ford at dawn to see it. Cost: deflation; the payoff was reported, not played.
+
+Side story verdict: The Elder's Work (Thorn Dell) — did it because it was Marta's errand and I'm her
+Thane. Good bones (Ragna Toft, the burned belongings, Sigga's bakehouse was her house), but it was the
+same shape as the robbers' story right after it, and its best moment happened off-screen. ~25 minutes
+incl. walking. Half worth it.
+
