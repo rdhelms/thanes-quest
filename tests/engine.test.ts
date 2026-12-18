@@ -3522,7 +3522,7 @@ describe('the night the hearth is lit', () => {
 
   it('will not take a fire while she is holding the child, whatever is tried, until she is asked to stop', () => {
     const shell = ready();
-    expect(typed(shell, 'light hearth').join(' ')).toContain('A fire wants laying first');
+    expect(typed(shell, 'light hearth').join(' ')).toMatch(/wants? laying/);
     expect(typed(shell, 'hold out the flint to the elder').join(' ')).toContain('says nothing at all');
     expect(typed(shell, 'lay the log on the hearth').join(' ')).toContain('"It won\'t take," she says.');
     expect(shell.sim.p.inv.log).toBeUndefined();

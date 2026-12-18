@@ -443,6 +443,12 @@ export class Shell {
       const def = c.enemies[who.ref];
       return { k: 'talk', label: `Talk to the ${def.name}`, line: `talk to ${def.nouns[def.nouns.length - 1]}`, x: who.x, y: who.y, d: 400 };
     }
+    // One keeping its ground that has not come at anybody yet is looked at, from where the player
+    // stands: there is time to think before closing with it, and to go up to it is to go for it.
+    if (who && this.keeping(who)) {
+      const def = c.enemies[who.ref];
+      return { k: 'look', label: `Look at the ${def.name.replace(/^the /, '')}`, line: `look at ${def.nouns[0]}`, x: who.x, y: who.y, d: 400 };
+    }
     // Some are named with their article ("the Greyback"), and most are not ("wolf").
     if (who) return { k: 'fight', label: `Fight the ${c.enemies[who.ref].name.replace(/^the /, '')}`, foe: who };
     if (this.doorAt(x, y)) return null;
@@ -469,9 +475,14 @@ export class Shell {
 
   /** Something hostile that holds a post, has words, and has not been come at: it can be talked to from where the player stands. */
   private parley(a: ActorState): boolean {
+    return !!this.content.enemies[a.ref]?.hail && this.keeping(a);
+  }
+
+  /** Something hostile holding its post, unhurt, with nobody yet come near enough to it to be gone for. */
+  private keeping(a: ActorState): boolean {
     const def = this.content.enemies[a.ref];
     const p = this.sim.p;
-    return !!def?.hail && a.act !== 'dead' && a.ai.post > 0 && !(a.ai.atk > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
+    return !!def && a.act !== 'dead' && a.ai.post > 0 && !(a.ai.atk > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > a.ai.post;
   }
 
   /** What pointing at this spot in the picture would do, in a few words; null where it would only walk there. */
@@ -605,6 +616,8 @@ export class Shell {
       // Near enough for what was typed, with something to spare (whoever it is may shift): no need to tread on its toes.
       else if (this.errand && this.sim.within(this.errand.x, this.errand.y, Math.min(this.errand.d - 4, this.errand.d * 0.8))) this.arrive();
       else {
+        // Stepping out across quiet country, the player can be a pace ahead of the way: keep up.
+        while (b.i < b.paces.length && Math.abs(p.x - b.paces[b.i].x) <= 0.5 && Math.abs(p.y - b.paces[b.i].y) <= 0.5) b.i++;
         // Knocked off the way (a blow, a swing, a raised guard): find it again from here.
         const at = b.i ? b.paces[b.i - 1] : null;
         if (at && (Math.abs(p.x - at.x) > 0.5 || Math.abs(p.y - at.y) > 0.5)) this.plan();
@@ -1308,7 +1321,11 @@ export class Shell {
   restore(slot: string): boolean {
     const f = this.read(slot);
     if (!f) return false;
+    // How fights go is the player's setting, not the saved game's: a game taken up again from
+    // before it was changed goes on as it was last set.
+    const gentle = this.sim.state.flags.gentle;
     this.fresh(f.state);
+    if (gentle !== undefined) this.sim.state.flags.gentle = gentle;
     return true;
   }
 
@@ -1332,11 +1349,21 @@ export class Shell {
     const safe = this.read('safe');
     const where = safe && roomOf(this.content, safe.state.room)?.name;
     const rows: [string, () => void][] = [
-      ...(where ? [[`Try again from ${where}`, () => this.restore('safe') && this.beats.push({ e: 'restore' })] as [string, () => void]] : []),
+      // Tried again, it is tried whole: from the last safe place, and with the wounds that were
+      // carried into it mended, so that a fight lost does not set up the next one to be lost.
+      ...(where ? [[`Try again from ${where}`, () => this.restore('safe') && this.mended() && this.beats.push({ e: 'restore' })] as [string, () => void]] : []),
       ['Restore a saved game', () => this.restoreMenu(true)],
       ['Start again', () => this.restart()],
     ];
     this.modals.push({ k: 'list', title: this.sim.text('deathPrompt'), items: rows.map((r) => r[0]), sel: 0, cancel: false, pick: (i) => rows[i][1]() });
+  }
+
+  /** Whole again, as somebody is who comes back to try a thing a second time. */
+  private mended(): true {
+    const p = this.sim.p;
+    p.hp = p.maxHp;
+    p.sp = p.maxSp;
+    return true;
   }
 
   private restoreMenu(afterDeath: boolean): void {
@@ -1359,7 +1386,9 @@ export class Shell {
   }
 
   restart(): void {
+    const gentle = this.sim.state.flags.gentle;
     this.fresh();
+    if (gentle !== undefined) this.sim.state.flags.gentle = gentle;
     this.beats.push({ e: 'start', d: 'again' });
   }
 }

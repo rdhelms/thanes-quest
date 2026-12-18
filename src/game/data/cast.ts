@@ -755,7 +755,7 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }],
-        say: `Halla has heard what the Elder has you doing. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They'll be dead before you're over the bridge; they always are." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
+        say: `Halla has heard where the Elder sent you. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They'll be dead before you're over the bridge; they always are." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
         do: [{ set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }],
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is six, a torch is three, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },
@@ -1019,13 +1019,13 @@ export const chars: Record<string, CharDef> = {
       ],
       sol: [
         { if: [{ knows: 'word:sol' }], say: `"SOL." Fenn says it under his breath, and the fire stands up straight for a moment. "Day. I had it from a book, as a rumour of a rumour, and you've had it from the stone. I shan't ask you to say it in here."` },
-        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone."` },
+        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. Reavers keep one, and will have everything you carry. Wolves keep the other, and will have the rest."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
       // The Giant's Table is where SOL is; asked about, he says where, as he would of the word.
       dolmen: [
         { if: [{ knows: 'word:sol' }], say: `"SOL." Fenn says it under his breath, and the fire stands up straight for a moment. "Day. I had it from a book, as a rumour of a rumour, and you've had it from the stone. I shan't ask you to say it in here."` },
-        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone."` },
+        { if: [{ quest: 'north', min: 2 }], say: `"It's the sun's own name, and the dead can't stand it. It's cut under the Giant's Table, in the south, beyond the first wall, and it only shows after dark. Wait for night, and look under the capstone." He sniffs. "There are two ways through the wall down there that I know of. Reavers keep one, and will have everything you carry. Wolves keep the other, and will have the rest."` },
         { say: `"There are tales of a word that is the sun's own name. If it was ever cut into a stone, the stone is a long way from here."` },
       ],
       orun: [

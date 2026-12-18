@@ -4,7 +4,7 @@
 import { buildScene } from './build';
 import { hasPerk, hostile, playerAttack, raiseGuard, swingHit, updateCombat } from './combat';
 import { command } from './commands';
-import { cellOf, depthOf, parseWild, roomOf } from './frontier';
+import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
@@ -724,10 +724,23 @@ export class Sim {
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
     const room = this.state.room;
     const mx = mdx ? this.tryStep(mdx * 2, 0) : false;
-    const my = mdy && this.state.room === room ? this.tryStep(0, mdy) : false;
+    let my = mdy && this.state.room === room ? this.tryStep(0, mdy) : false;
+    // Out in the open country beyond the valley, with nothing about that means harm, a traveller
+    // steps out: half as fast again, so that the wild between places is crossed at a walker's
+    // pace and not a stroller's.
+    if (this.state.tick % 2 && this.state.room === room && this.striding()) {
+      if (mdx && mx) this.tryStep(mdx * 2, 0);
+      if (mdy && this.state.room === room) my = this.tryStep(0, mdy) || my;
+    }
     p.act = 'walk';
     if (mx || my) p.t++;
     p.frame = Math.floor(p.t / 3) & 3;
+  }
+
+  /** Is this the open country beyond the valley, with nothing in it that means harm? */
+  private striding(): boolean {
+    const at = parseWild(this.state.room);
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && !this.rs.actors.some((a) => hostile(this, a));
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */
@@ -740,19 +753,24 @@ export class Sim {
     const leave = (side: Side, to: string | undefined, x: number, y: number, dir: Dir): boolean => {
       if (!to) return false;
       // A held way is not passed while whoever holds it is still standing (not whatever came in after the player).
+      // Stilled where they stand, they hold nothing: whoever walks by them while the word lasts
+      // is through, and leaves them holding it still.
       const held = this.room.holds?.[side];
-      if (held && this.rs.actors.some((a) => hostile(this, a) && !a.id.startsWith('dyn:'))) {
+      const holders = held ? this.rs.actors.filter((a) => hostile(this, a) && !a.id.startsWith('dyn:')) : [];
+      if (held && holders.some((a) => !((a.ai.frozen ?? 0) > 0))) {
         if (!(p.cd.held > 0)) {
           p.cd.held = 80;
           this.note(held);
         }
         return false;
       }
+      const slipped = holders.length ? this.room.slips?.[side] : undefined;
       const after = this.hunters(to);
       const [fromX, fromY] = [p.x, p.y];
       const from = this.state.room;
       this.enterRoom(to, x, y, dir);
       this.follow(after, from, side, fromX, fromY);
+      if (slipped) this.say(slipped);
       return true;
     };
     if (nx < EDGE) return leave('w', ex.w, PW - EDGE - 2, p.y, 'left');

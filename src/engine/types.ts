@@ -263,6 +263,11 @@ export interface RoomDef {
    * is still standing in it. Each is what is said to someone who tries.
    */
   holds?: { n?: string; s?: string; e?: string; w?: string };
+  /**
+   * What is said to someone who goes out by a held side while every one holding it is stilled
+   * (a word that stops them where they are): they are gone by, and still hold it.
+   */
+  slips?: { n?: string; s?: string; e?: string; w?: string };
   /** Extra nouns only this room needs: canonical word to synonyms. */
   vocab?: Record<string, string[]>;
 }
@@ -581,7 +586,7 @@ export interface FrontierDef {
      * they leave in the picture: a fire they keep, or the bones of what they ate.
      */
     holds: {
-      id: string; life: string[][]; look: string; beaten: string; held: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones';
+      id: string; life: string[][]; look: string; beaten: string; held: string; slip: string; open: string; first: string[]; far: string; mark: 'fire' | 'bones';
       /**
        * Those who hold a pass for a toll let anybody by who pays it: all the silver they carry.
        * `on` is what pays it (asked once, paid the second time); `offer` the way it is offered among

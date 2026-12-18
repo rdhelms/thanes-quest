@@ -458,7 +458,7 @@ const quests: Record<string, QuestDef> = {
     stages: {
       1: "Marta Coldhand, the Elder, wants you up at her hall, on the west side of the square.",
       2: "A girl of seven lies in the Elder's hall, under every fur in Hollowmere, with frost on her eyelashes. Marta wants a bottle of the black stuff that Runa the herb-wife makes. Runa's steading is {runa.way} of Hollowmere, out past the old watchtower: it is marked on the map. Halla at the inn has a flint.",
-      3: "Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her.",
+      3: "Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her.{hearth.news}",
       4: 'Marta has stopped. There is no fire in the hall to breathe in by.',
       5: "The Elder's hearth burns, Tova is mending, and you are Thane of Hollowmere.",
     },

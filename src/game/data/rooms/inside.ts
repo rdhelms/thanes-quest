@@ -23,7 +23,10 @@ const PUT = [
   'use bottle bench', 'drop bottle bench', 'use bottle stool', 'use bottle elder', 'drop bottle elder', 'use bottle hearth',
 ];
 const GIVE = ['give bottle', 'give bottle elder', 'give elder bottle', 'give tonic elder', 'give elder tonic'];
-const SET_DOWN = [{ lose: 'bottle' }, { set: 'hall.bottle' }, { show: 'tabled' }, { sound: 'take' }];
+// What the Thane makes of it, kept in the journal: the girl cannot swallow, and nothing in that
+// hall is going to warm her.
+const NEWS = ' It is on the table now, at her elbow, and she has not touched it. The girl has not moved, and nothing would go down her in a hall that cold. There has been no fire on the hearth in front of her for nine days.';
+const SET_DOWN = [{ lose: 'bottle' }, { set: 'hall.bottle' }, { set: 'hearth.news', to: NEWS }, { show: 'tabled' }, { sound: 'take' }];
 const DRINK = ['drink cup', 'take cup', 'use cup', 'eat cup', 'drink table', 'take table', 'drink', 'drink ale'];
 
 /**
@@ -224,6 +227,7 @@ export const hall: RoomDef = {
       on: STRIKE, if: [COLD, { flag: 'hall.laid' }, { has: 'flint' }],
       do: [{ set: 'hall.tried' }, { say: 'You strike the steel. The spark falls into the tinder, and catches; and then the little flame lies down flat, as if a wind were pressing on it, and goes out without smoking.\n\n"It won\'t take," says Marta, "while I—" and does not finish.\n\nThe hall is very quiet.' }],
     },
+    { on: STRIKE, if: [COLD, { has: 'flint' }, { has: 'log' }], do: [{ say: 'There is nothing on the hearth yet but ash nine days cold. The log and the kindling want laying on it first.' }] },
     { on: STRIKE, if: [COLD, { has: 'flint' }], do: [{ say: 'There is nothing on the hearth but ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square.' }] },
     { on: STRIKE, if: [COLD], do: [{ say: 'You have nothing to strike a light with. Halla has a flint. She has had it round her neck for nine days.' }] },
     { on: STRIKE, do: [{ say: 'It is burning beautifully. Leave it be.' }] },
@@ -254,8 +258,8 @@ export const hall: RoomDef = {
     // The bottle. Marta will not lift her hand from the girl to take it: it goes on the table, by her.
     { on: GIVE, if: [COLD, { has: 'bottle' }, { flag: 'marta.stopped' }], do: [{ say: 'Not yet. She has to breathe in first; and there is nothing in this hall to breathe in by.' }] },
     { on: ['give bottle tova', 'give tova bottle', 'give bottle girl', 'use bottle tova', 'use bottle girl'], if: [COLD, { has: 'bottle' }], do: [{ say: 'You go down on one knee with the bottle. The girl\'s mouth is a little open. Nothing goes in, and nothing comes out.\n\n"She can\'t swallow," says Marta. "Put it on the table."' }] },
-    { on: GIVE, if: [COLD, { has: 'bottle' }], do: [...SET_DOWN, { say: 'You hold out the bottle. Marta does not reach for it; she would have to take her hand off the furs. "On the table," she says. You set it on the end nearest the pallet, where she can reach it.' }] },
-    { on: PUT, if: [COLD, { has: 'bottle' }], do: [...SET_DOWN, { say: 'You set the bottle on the end of the table nearest the pallet, where Marta can reach it without lifting her hand from the furs. Her eyes go to it once, and back to the girl.' }] },
+    { on: GIVE, if: [COLD, { has: 'bottle' }], do: [...SET_DOWN, { say: 'You hold out the bottle. Marta does not reach for it; she would have to take her hand off the furs. "On the table," she says. You set it on the end nearest the pallet, where she can reach it.\n\nThe girl has not moved. Behind her, the hearth is as cold as the snow in the square.' }] },
+    { on: PUT, if: [COLD, { has: 'bottle' }], do: [...SET_DOWN, { say: 'You set the bottle on the end of the table nearest the pallet, where Marta can reach it without lifting her hand from the furs. Her eyes go to it once, and back to the girl.\n\nThe girl has not moved. Behind her, the hearth is as cold as the snow in the square.' }] },
     { on: ['take bottle', 'take bottle table', 'give bottle tova', 'give bottle girl', ...GIVE], if: [COLD, TABLED], do: [{ say: '"Leave it," says Marta. "I know where it is."' }] },
     { on: PUT, if: [COLD, TABLED], do: [{ say: 'It is on the table, at the end nearest the pallet, where she can reach it.' }] },
     { on: ['talk tova', 'talk girl', 'pet tova', 'pet girl', 'pet pallet', 'take tova', 'take girl', 'kiss tova'], if: [COLD], do: [{ say: 'You put out a hand. Marta\'s eyes come up, and you take it back. But you were near enough to know that there was no warmth coming off the child at all, and none going in.' }] },
