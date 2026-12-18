@@ -534,3 +534,57 @@ tell me if he comes home at the end."
 reason, understanding the fires because I'd said ISKA myself and watched the campfire lie down. Furthest: the bandit who chased and
 cut me down while the game was telling me to "go round", and the dead man turning on me when I went to look at a sack.
 What stays: "She was seven at harvest." "I'd forgotten it was so small." The notches on the door, "LITTLE ODA's fastest of all."
+
+## What didn't fit (most costly first)
+
+1. **Bandit camp, the Hungry Flat (east of it) — said against happens.** "'That's our fire,'... Nobody comes out. Nobody needs to:
+   there is an arrow pointing at you from the dark of the doorway. Go round." Two bandits were already beside me, one with a gold
+   "!". I did as told and walked away west; "What saw you back there has come on after you, following your track," and he kept
+   cutting me while I walked. ISKA ("Everything near you stops") didn't stop him for long; "The bandit's sword finds you." Cost:
+   my health to a sliver, a fight I tried to refuse, and most of my goodwill. This is the moment the game first stopped being
+   pleasant. Screenshot: shots/after-bandit.png (aftermath).
+2. **VETH in fights — words against picture.** "VETH! What is near you is thrown back." Both times (bandit, wolves) the enemy stayed
+   right next to me in the picture and kept hitting. Cost: I trusted the word to get me out of trouble and it didn't, twice.
+3. **The Black Firs — said against happens.** "One of the dead is walking north, and has not turned for you." I tapped the sack in a
+   tree (a thing the game had pointed out), which walked me near him, and "One of the dead has stopped walking. It turns, slowly,
+   toward you." Cost: this is where I stopped. Screenshot: shots/dead-turns.png.
+4. **The map on a phone — said against happens.** "The pad moves about it." With the map open the pad is hidden, so I couldn't scroll
+   to the High Garth. Cost: a few minutes walking instead, and irritation.
+5. **The Wolf Pines — no grace.** Walking in, the bear's warning ("Give it room") and "A wolf has its teeth in you" came in the same
+   moment. Cost: health, and a sense the south is unfair. Screenshot: shots/wolf-pines.png.
+6. **The fight's "!" — what is drawn.** The gold "!" seemed to sit over the enemy's head almost all the time, so I couldn't tell
+   when to Guard; when I moved, my man and the bandit became white outlines on the rocks and I couldn't tell which was me. No line
+   ever said a foe fell; I learned the bandit was dead from "There was a red draught on the body." (Some of this may be the tool
+   pausing between taps.)
+7. **The Common Brow — something prominent with nothing to say.** Two standing stones drawn with runes on them, like the one that
+   gave me ISKA. Tapping each walks to it and says nothing at all. Cost: a minute and a letdown.
+8. **Hayward's Lane / Alder Track — directions.** "The barrow lies north-west, the tarn north-east..." on a screen whose paths go up,
+   down, left, right; and Alder Track says "west to the barrow" when the barrow had no way east. Cost: a guess (it was right).
+9. **Toke in the Pinewood — words against picture.** "He looks at the door for a long time." We're in a wood. Broke the spell for a
+   second.
+10. **Calling Ash — words against picture.** "The wolf stands a while longer under the pines, watching her... goes off up the hill."
+    Only one grey animal, the dog, was drawn. Cost: "what wolf?"
+11. **The barrow — said against said.** One pair of boots goes up and back (Marta sweeping), but the door "would take a great many
+    people leaning on it together to move it." Only noticed; maybe there's an answer later.
+12. **The Black Firs — "Away to the north something like a great stone table stands against the sky."** Not drawn, and the map had it
+    east. Small confusion.
+13. **"Far off to the north a great dead tree stands up out of the country"** on four screens; never drawn.
+14. **The Old Watchtower — "A camper is keeping its own ground here, and watching you."** Repeats the sentence before it and calls
+    him "its"; also says I'm coming "up the road" when I came down it.
+15. **The woodpile — "Nobody is watching."** Odd is sitting on the step beside it.
+16. **Old Fenn — "He gets up off his knees"** after he had already got up when we first spoke.
+17. **Halla's horn of three coals** vanished from my bag without a word.
+18. **The ford and Alder Way** describe a frozen tarn, eleven roofs and the roofs coming into sight; none drawn there.
+19. **Small "Tap to go on" boxes** don't take a tap below them; I tapped empty black space several times before learning to tap the
+    box itself.
+20. **Play clock note:** the tool's clock jumped from 0:23 to 0:37 on a single Resume / Go out. Not the game's fault, as far as I can
+    tell; the times after that are about 14 minutes high.
+
+**TOLD, false or unchecked:**
+- "Go round" at the bandit camp: false; going round got me chased and cut.
+- Marta: Runa's is "there and back in a day": true (by the map's hours). Runa "down the south road past the old watchtower": true.
+- Sigga: "Everybody's in" the Kettle and Helm: true enough.
+- Halla: the coals "will be dead before you're over the bridge": never checked; the horn simply disappeared.
+- Fenn: a gate north "kept by the dead"; never got there. The word under the Giant's Table, south, at night: never got there.
+- Toke: the ridge stone "west and north": true.
+- The journal's VETH "on the west ridge": true.
