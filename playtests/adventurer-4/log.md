@@ -117,3 +117,22 @@ Resolved: Toke's "fires won't take out there" vs help's MAKE A FIRE. It's the va
 
 Map: tiny, "The country so far": the village, a blue river, a gold flag far south for Runa. Plain but readable.
 Now: I'm going to the pinewood first, west. Because I want to (the dog), not because I have to. I have a hatchet and no armour, and I know I may regret this.
+
+## 18:48 The pinewood: Ash
+
+Walked west: open grazing, "boulders rubbed smooth at the height of a sheep... to keep the flock off the road in some summer when there was a flock." A great dead tree far off north. Then the pinewood: two grey wolves under the pines, one ringed in red. And a button I hadn't asked for: "3 Call Ash".
+I'd have typed it anyway (that was the whole point of asking Toke about her), so I typed CALL ASH rather than press the button.
+"You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side... Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there. The wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself."
+OK. That's the nearest to "wow" so far, and it's real. Toke said "Two, that I saw." True, and he never thought it through, or couldn't. The second wolf was his dog, gone with a wolf. Surprising and, looking back, inevitable: Halla told me he went into the wood after HER and came back bitten, and he never says a word about her. I half-saw it coming the moment the button appeared, which is my one complaint: the button gave the game away a second before the picture would have. For a typist, offering "Call Ash" on screen takes the discovery away. (shots/ash-comes.png is after the scene, sadly.)
+And the wolf leaving "by itself" hit me harder than I expected. There's a whole story in that wolf I'll never get.
+
+DOESN'T FIT: LOOK AT ASH: "You see nothing like that here." She's drawn at my heel and CALL ASH knew her name. LOOK AT DOG works: "A grey bitch, thin as a rake, keeping close to your heel. There is a collar of plaited leather half grown into the fur of her neck." PET ASH: "Not here, at any rate." Cost: a moment of "did she vanish?" and a small dent: the game knows her name in one verb and not in another.
+
+GO TO INN from the pinewood: "The Kettle and Helm is in Hollowmere, two ridges east." It doesn't walk me there. A bit fussy; fine.
+
+Back at the inn with her: "Toke sees her before he sees you. He does not call her. He goes down on his heels and holds out the bitten hand, flat, and she goes to him with her ears down and smells it, the rag and the bite under the rag, for a long time. Then she puts her head against his knee."
+"She didn't know me... I came at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I didn't draw."
+So the bite was hers. Nobody says it. That's exactly two plus two. Then the bow: "I've a dog and no hand. You've a hand and no bow." He does not let go of it straight away. "She pulls a little to the left. You'll get used to her." The bow is "she" too. And the quiver: "My father's. I've never once got to the bottom of it, and I stopped looking a long time ago." (A bottomless quiver, said like an old man's joke. Nice.)
+Task complete: Wolf Winter. This side story was worth every minute: under ten minutes, no fight, and it made me feel something. If the whole game is like this I'll pay twice.
+Quibble: "the way you come at a wolf" is the fourth "the way you" construction in under an hour.
+TOLD (Toke, "Two, that I saw"): true, in the cruellest way. Held.
