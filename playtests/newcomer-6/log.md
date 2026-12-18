@@ -285,3 +285,27 @@ On gentle: one wolf at a time came at me; Guard when the "!" is gold, Hit otherw
 As her: on gentle it was OK. Not fun exactly, more like a chore with a rhythm: wait for gold, tap Guard, tap Hit. I could do it on the sofa. On "fair" it killed me at the first try. I'm glad the game told me about gentle; I'd have closed it otherwise, I think, after the second death.
 
 Did I care about killing the wolves? Not really. Old, scarred, ribs showing; I felt a bit sorry for them. The game didn't make anything of it.
+
+## 15:40 The Giant's Table and SOL (clock 1 h 33)
+
+Through the gap: The Lookout. "Sit and rest an hour" made me "a little mended". "Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder's hearth, and it costs nothing." Nice to be reminded someone is keeping a bed for me.
+
+Walking east along the inside of the wall: The Quiet Ring (standing stones, a fresh sprig of pine on a cairn), The Leaning Marker, The Grey Ward. It got dark as I walked (a moon came up; pretty). At the Quiet Ring I got stuck behind a pine tree: holding right did nothing for two tries until I stepped down first. A person would think the game had frozen.
+
+The Grey Ward: "One of the dead is walking north with snow on its shoulders, and has not looked round at you." Creepy and good; it didn't attack me, it just went on north. That made me think: they're all going somewhere.
+
+The Giant's Table (shots/giants-table.png): a big stone table, a red rune glowing under it, a glowing blue ghost and a dark dead man standing facing it. Lovely picture.
+
+I tapped the rune and my hero walked *out of the top of the screen* into the place I'd just come from. I had to walk back. On a phone, tapping something near the top edge of the picture is risky. Cost: a minute and a moment of "what just happened".
+
+DOESN'T FIT (small): "Under the capstone, where by day there was only bare rock, a rune has lit" — I've never been here by day. Only noticed.
+
+Got to the right spot by nudging the pad; a "Read rune" button came. "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north." "The word is SOL, and it tastes like summer, which you do not remember ever having had."
+
+DOESN'T FIT (small): Fenn's wife's amulet: "The stone in it is warm, which makes no sense at all." So this is not the first warm stone I've touched. Only noticed, but I did notice, because I liked the amulet line.
+
+Hard editor: "tastes like summer, which you do not remember ever having had" — I liked it; it's the stranger-with-no-past thread again. Keep.
+
+SOL button: "The dead flinch from it as from a blow, and turn their faces away, and go on their way as if you were not there." Good: a word that makes the dead go away rather than a fight. That is exactly my kind of magic. "Tip: SOL is on the buttons now. It can be typed, too." First time the game has suggested typing to me. I still don't feel any need to.
+
+"The gate in the north is marked on your map." So now it's all the way back north, past Hollowmere. That's a long walk. I'm about 35 minutes into this evening.
