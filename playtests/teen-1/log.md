@@ -799,3 +799,27 @@ DOESN'T FIT (words vs picture): the picture is just a flat white screen with one
 hanging snowflakes, no towers or town in the distance. This is the moment that should look amazing
 and it's the emptiest picture in the game. Cost: didn't mislead me, but it took the air out of it.
 
+## clock 2:37 (~2:04 real)
+
+The snow is a wall: "Each flake is as fixed as a nail". VETH: "pushes a path open through the
+hanging snow: the flakes go aside like a crowd". YES, that's the word being used for the right thing.
+Had to wait and VETH twice. "A raven hangs above you with its wings half open, at the top of a beat."
+(Not drawn. The picture is just white. And "so thick that you cannot see your own feet" while my
+little guy is drawn feet and all.) "The footprints go on" - first I'd heard of footprints. Then "the
+small ones stop, and the large ones go on deeper, as if she was carrying something."
+
+Then: "She is kneeling in a hollow in the snow... Her hands are spread flat on the drift in front of
+her, the way you would put your hands on somebody's back to feel them breathing, and her lips are
+moving. She is saying ISKA, ISKA, ISKA, without a breath between. On one of her hands is a brass
+ring. You look at your own hand."
+
+!!!!! The last Thane. Doing exactly what Marta did, for maybe a hundred years, over somebody (a kid?
+the small footprints!) under the snow. That's what's making every winter colder. "You look at your
+own hand." That line is perfect. I called "someone frozen with ISKA up north" back at Fenn's, but
+not the ring, and not that it's the exact same thing as Marta. Surprising and obvious at the same
+time. THIS is the wow moment. shots/thane.png (the picture is a tiny ice person on a blue puddle,
+which is a shame).
+
+Buttons: "Kneel beside her", "Give the coal to her". The coal brings you back to the hearth... "there
+is no fire in here to breathe in by" (Marta). Oh no. I think I know what to do.
+
