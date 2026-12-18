@@ -350,3 +350,19 @@ Marta: "Wipe your feet." Tova is by the hearth with a lump of purple wool Marta 
 Then Tova: "It was Marta's muffler. Now it's yours. It's got a hole for your head. That was a mistake, but it works." She winds it round me twice and tucks the end in, hard. "Marta says it's a long way north. I don't know how far a long way is."
 OK. That got me, properly. Marta never says she's afraid for me, or grateful; she unravels the only colourful thing she owns and lets a seven-year-old give it to me. That's two plus two. (shots/tova-muffler.png, though it's after the moment.) HOW COLD AM I now: "What you have on keeps some of the wind out." The gift is also a real thing in the cold system. That's the best marriage of system and story in the game so far.
 ASK MARTA ABOUT SOL first gave me her stock Thorn Dell nag ("It won't see to itself.") and then, in the next box, the real answer: "Don't say it in here. Don't say anything of that kind in here, ever." The nag-then-answer order was odd but the answer's right.
+
+## 20:20 North: the Hanging Tree
+
+Barrow: "There is no way north from here." WHERE IS THE HANGING TREE: "three ridges north." No route given round the obstacle, so I guessed east, then north. Fine.
+The Grey Crags: and there, finally, the dead tree is drawn on the skyline, black and spread like a hand, under an aurora. My purple muffler is drawn on the hero now. Both small, both pleased me.
+A dead traveller's pack: "You ease the pack free, with an apology. Inside: 6 silver, a flint, and a letter the damp has made unreadable." (Third "silver plus one sad object you leave behind" find. It's becoming a formula.)
+A wolf stands up off a kill and "growls, a long way down in its chest. It means: this is mine. It does not mean: come here." Good line. I tried to go round, and walking "n" took me close enough that it went for me; my next key took me out of the screen into the Dead Wood, with three dead in it.
+SAY SOL: "The dead flinch from it as from a blow, and turn their faces away." It works, and I walked through. Exactly what I'd been told it would do.
+WHERE IS THE HANGING TREE: "one ridge west."
+
+The Hanging Tree (shots/hanging-tree.png): an enormous dead oak, ropes all over it, bodies in some of them, and reavers camped right under it round a fire. Big striking picture. LOOK: "...from its boughs hang ropes: a dozen, more, each ending in a loop. Some of the loops are not empty." Then three sentences in a row: "A big reaver in a fur cloak keeps to his own ground, and watches you. A man with a sword keeps to his own ground, and watches you. Somebody with a bow keeps to their own ground..." That's a template showing through, three times.
+TALK TO REAVER CHIEF: "They're ours, up there. Go round."
+ASK CHIEF ABOUT THE HANGED: "My mother's up there. And Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see them again. Up there they stay where we can see them. Go round."
+That's the third "wow". I'd assumed a gallows, the reavers' victims. It's a grave. They hang their own dead so they won't get up and walk north. Surprising and, looking back, inevitable: the dead "walking north" south of the wall; Runa's "they only see what's warm"; the barrow door "for the dead, and for a village carrying one of them" with a rune "speaking to whoever lies behind the door". The barrow is to keep the dead IN. Everything clicks into place, and nobody said it.
+ASK CHIEF ABOUT THE GATE gave the same mother speech. He only has two answers. Fine; he's not chatty.
+Is this Marta's "reavers at Thorn Dell"? I don't think so (wrong place), and either way I'm not killing people for burying their mother. I'll go round, as told.
