@@ -426,3 +426,27 @@ Small: LOOK says "Snow is falling into it" but the picture shows clear air.
 
 I came to a village dying of a cold that wasn't weather, lit its hearth, and was made Thane. I was sent north with three words of power, past villages burning their own doors, past people who hang their dead in a tree so they won't walk north, to a gate in the last wall held by dead men waiting to be relieved. Beyond it the world had stopped, snow fixed in the air like nails, and at the centre of it a woman, a Thane like me with a brass ring, had been saying "be still" over her little boy for so long that she'd frozen the whole north to keep his last breath from finishing. I knelt and held it with her for one word, long enough for her to look up, and gave her my hearth coal. She let him go, picked him up, and breathed on the coal and went home. I have to walk.
 Against the bar: this is the "stays with you after you stop" story the vision asks for. The main story, end to end, is better than most novels I've read this year in the specific thing it does: it never says what it's about. What drags it down is the parser at the delicate moments (TAKE HER HAND, GIVE THE BOY) and combat that misfires words at boxes. The world between story beats is thinner than the beats.
+
+## 20:55 Home: the thaw and the feast
+
+"Fourteen days, on foot. The thaw goes south ahead of you... the dead are sitting at the side of the way, facing north, and not one of them gets up." They can rest now. One line, and it finishes the Hanging Tree.
+I overshot the square to Alder Way by walking (my fault, the text was mid-[more]). In the square: "a figure made of the last good snow, with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder." Tova built a snow Marta and gave her back the muffler. (I'd have cut "It is the Elder." Let me do the sum.)
+The hall. "Shut the door," says Marta, without looking up. The same line she met me with in Act 1. I laughed out loud.
+TELL MARTA ABOUT THE WOMAN: "She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did... We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing." The barrow door ("for the dead, and for a village carrying one of them") was for him. Everything paid off.
+Voices at the feast, all distinct, all good:
+- Tova: "You came back the long way. The box came back the short way. I told them you would. Nobody listens to me."
+- Toke: "You walked it. All of it. I can see by the leather." He nods, once, as he would at a clean shot.
+- Gorm: "I've a ewe leaning on my leg in a field gone soft, and I left her to come and eat with you. Don't tell her."
+- Odd: "Iron's the same, hot. People aren't. I've been thinking about that." It is, for Odd, a toast.
+- Sigga: "Well, I know where you're from now. Sit down before you fall down."
+SIT DOWN: the end of the bench nearest the door, "where somebody coming in out of the cold would sit down first", and the full cup. Halla goes to move it. "Leave it," says Marta, and walks the length of the hall and puts down a purse from many people and the horn box, warm. "It came back without you," says Marta Coldhand. "Don't do that again."
+DRINK FROM THE CUP: "You pick up the cup that nobody drinks, and you drink it, all of it. Then Halla fills it again." ASK MARTA ABOUT THE CUP: "Yours. It has been for longer than either of us has been alive."
+The cup was set for the Thane who never came back. I'm the one who did. I'll be thinking about that for a while.
+The epilogue lists my deeds as a little saga. Lovely, except "Felled 1 foes, and walked away from each." DOESN'T FIT: a "1 foes" counter bug in the last screen of the game. Cost: small, but it's the very last thing you read before "The end."
+Other things at the feast that didn't fit:
+- Fenn "is not here" and Runa "is not here", although "Everybody in Hollowmere is at the long table". Fenn turned back at that gate sixty years ago and read about ORUN all his life; I wanted, badly, to tell him. TELL FENN ABOUT THE GATE did nothing. Cost: the one conversation I most wanted.
+- Marta "does not look up from her mending" and "bites off a thread" at a feast. Stale lines.
+- ASK MARTA ABOUT THE REAVERS: "They took Gorm's seed grain" as if I hadn't settled it. ASK MARTA ABOUT THE WOMAN gets "Sigga bakes" (the parser mapped "woman" to Sigga) though TELL MARTA ABOUT THE WOMAN worked a minute earlier.
+- ASK MARTA ABOUT ELDMARK: "I was a girl when the last of them came through here going south." But Asgerd and the rest of Eldmark are alive at the Nick right now, burning their moot-hall door. A plot hole, or Marta is wrong (in which case nobody lets me tell her).
+- TALK TO KIT: "The game does not know the word 'kit'."
+The end at 3 h 56 by the clock.
