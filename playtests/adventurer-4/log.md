@@ -487,3 +487,61 @@ Along the way: I called a lost dog by her name out of a pair of wolves; I carrie
 Then the dead started walking north, and I went after them with three more words, past people who hang their dead in an oak, past what was left of Eldmark dragging their moot-hall door north to burn last, through a gate in the last wall held by dead soldiers waiting to be relieved. Beyond it the snow was nailed to the air, and in the middle of it was a woman with a ring like mine, kneeling over her little boy, saying ISKA over a breath he'd never finished, and she'd been saying it so long the whole north had stopped. It was the same thing Marta did, for longer. I said it with her for one word, so she could look up, and put the hearth coal in her empty hands. She let the breath go, picked him up, and breathed on the coal and was gone home. I walked back fourteen days through the thaw. At the feast I sat in the seat nobody sits in and drank the cup nobody drinks, and Marta told me not to do that again.
 Then an old reaver at Thorn Dell, sitting a fortnight in the snow with his mother's body on a sledge, not knowing how a reaver asks a village for anything. I carried her name to Marta, and Marta remembered her, and the village carried the stones.
 It's about what love will do to keep someone from going, and what it costs everyone else. Nobody in the game ever says so.
+
+## What didn't fit (most costly first)
+
+Screenshots: I kept few of the failures (I kept the moments, which in hindsight was the wrong way round). Where none was kept, I say so; the numbered screenshots in the cache were overwritten.
+
+1. **The parser fails the exact words the game itself asked for, on GIVE.** Kind: parser / said vs happens.
+   - The woman in the snow (climax): GIVE THE BOY TO HIS MOTHER: "Nobody here wants it." About a dead child, in the game's best scene. Real anger.
+   - Eldmark Nick: Asgerd says "Is that wood? Put it down here". GIVE WOOD TO REAVER: "'Wood,' she says. 'Or silver.'" GIVE FIREWOOD TO WOMAN: "Nobody here wants it." Only the hidden "Pay the toll" button under More worked. Two minutes and anger.
+   - Runa: GIVE FROSTCAPS failed for the thing she asked for.
+   - Cost overall: the highest. A typist learns that the plain verb for the thing in front of them is the one that fails, so typing is punished. Shot: the-boy.png is the scene, not the line.
+2. **Runewords hit the nearest thing, not the danger.** Kind: puzzle/combat. In two fights (the dead, south road; the Black Brake) ISKA and then SOL went into a frozen hummock box instead of the dead walking at me, and once told me I'd used it "the wrong way". I nearly died the first time. Cost: high, the "quietly furious" kind, because it felt like the game's fault. No shot kept.
+3. **Stock refusals inside delicate scenes.** Kind: parser / tone.
+   - TAKE HER HAND (the kneeling woman): "You see nothing like that here."
+   - TAKE BOOTS (frozen box with children's boots): "The boots are only part of the scenery. Leave it be."
+   - Cost: each one is a stagehand walking on mid-scene. Shot: the-kneeling-woman.png.
+4. **The typist is worse off than the clicker.** Kind: puzzle/parser.
+   - The hearth: LAY A FIRE IN THE HEARTH: "You think better of it." The next command told me to lay the log; the button "Lay the log on the hearth" worked.
+   - Typed SLEEP ignored the fire I'd built; the "Sleep by the fire" button used it.
+   - ASK HALLA ABOUT FLINT: a line that sounds like handing it over ("It's a flint, and it makes a spark well enough. The spark was never the trouble.") and no flint.
+   - "singed" (the item's own name) unknown to the parser.
+   - Cost: a minute or two each, and a slow loss of trust in typing, which the vision says should be the richer way. Shot: hall-fire.png (after).
+5. **People you can see but can't name.** Kind: parser. Sigrun ("Sigrun is not here", standing there), "the youngest", "woman" (Runa at the High Garth; Asgerd at the Nick), LOOK AT ASH (with Ash at my heel), ASK MARTA ABOUT THE WOMAN at the feast mapped to Sigga ("Sigga bakes"). Cost: small each time; it adds up to "half the people are props". No shot.
+6. **The quest that's disguised as the thing I skip.** Kind: framing. The Elder's Work is written in the journal as "wants the reavers driven out of Thorn Dell", which reads like a radiant bandit job; it's one of the three best stories. I very nearly stopped at the credits without it. Cost: potentially the best side story, for any reader like me.
+7. **Stale lines: the world not noticing what I did.**
+   - The camper's fire I'd just laid flat with ISKA: TALK TO CAMPER gives his opening line word for word.
+   - Fenn says nothing about the fires coming back; later greets me as a new Thane as if we hadn't met.
+   - Fenn and Runa aren't at the feast ("Everybody in Hollowmere is at the long table"), and nobody lets me tell Fenn about the gate he turned back from. The conversation I most wanted.
+   - Marta, at the feast, "does not look up from her mending" / "bites off a thread"; ASK MARTA ABOUT THE REAVERS still says "They took Gorm's seed grain" after I'd settled it.
+   - The empty camp: "taken nothing with them but themselves", after they'd left "with everything they own on their backs"; the chest still says "the bandits". THINK said "Halla has a flint" after she'd given it.
+   - Cost: small to medium; at the camper it was right at the moment the game should have noticed me most.
+8. **The watchtower camper attacks me on the road he gave me.** Kind: said vs happens. Day one: "The road's yours, and the stone. Go on up it." Later, walking past on the only road south: "'Far enough'", a gold "!", and he swings. No shot.
+9. **Plot hole: Eldmark.** ASK MARTA ABOUT ELDMARK: "I was a girl when the last of them came through here going south." But Asgerd and the rest of Eldmark are alive at the Nick, burning their moot-hall door. Either a hole, or Marta's wrong and I can't tell her. No shot.
+10. **The pasted "great dead tree".** Kind: words vs picture. "Far off to the north a great dead tree stands up out of the country, dark against the snow" on at least five screens, "to the north" from all of them, not drawn until the Grey Crags. Early on it sent me scanning skylines for nothing. No shot.
+11. **Diagonals.** Long Bottom: "the bandit camp south-west". GO SOUTHWEST: "The game does not know the word 'southwest'." Cost: a minute. No shot.
+12. **A level-up stat menu mid-scene.** Kind: UI/tone. It came up on the hush-quiet walk into the stopped snow while I was typing LOOK; I don't know what it picked. Cost: the spell, briefly, and my choice. Shot: wind-stops.png is just before.
+13. **Writing tics.**
+    - "the way you would…" at least six times (the hall, Odd, Toke, the woman in the snow; it earns it only once).
+    - Toke and Fenn share a "whether that was wise(dom)" ending inside five minutes.
+    - Marta retells Runa's stone story nearly word for word.
+    - "keeps to his own ground, and watches you" four times; "A reaver, a bandit and a bandit archer stand between you and the nick" is spreadsheet language in the middle of good prose.
+    - Lines that tell what I'd just felt: "It is the best noise you have heard in this valley", "It is the Elder" (the snow figure), "You, I can spare" after "Who would miss you?... Good."
+    - Cost: only noticed, but it makes the writer visible.
+14. **Words vs picture, colours.** "Gone grey" things drawn red (the hall shield, the cairn rag). The toll-house: "roofless ... smoke from inside the walls", drawn roofed with a fire in front. LOOK after the ending: "Snow is falling into it", nothing falling (after.png). The square's snow-Marta drawn as a stock carrot-nose snowman (thaw-square.png). The roofs "come into sight" at Alder Way, none drawn (alder-way.png). Cost: none; noticed.
+15. **Epilogue: "Felled 1 foes, and walked away from each."** The last line before "The end." Small. Shot: the-end.png.
+16. **Escape after talking to Marta opens her topic menu** instead of closing it (twice). Small.
+17. **"There is no way north from here."** after the ending, with the town I'd walked fourteen days toward standing on the horizon. I wanted one look at it. Small.
+18. **Sensible things the game should have taken:** offering Eldmark's last people Hollowmere's empty roofs (TELL ASGERD ABOUT HOLLOWMERE: "Ask the door"); carrying the children's boots home; TAKE HER HAND; RELIEVE THE GUARDS was understood but led nowhere (I'd have liked it to be half the gate's answer).
+
+### TOLDs that turned out false or never got checked
+- Toke: "a white deer a long way out." I saw a stag on the south road; never a white deer. Unchecked.
+- Toke: "Brekka says one of your words makes old snow show every print." I never met Brekka and never found that use. Unchecked.
+- Runa: the black tonic needs three frostcaps. I found one. Never finished.
+- Runa: a gap in the rock wall 2W 1S of the High Garth, "Something always lives in a gap." Never went.
+- Halla: "There are vaults out there, they say, under the old towers." Bought a torch for it; never found one.
+- Drovers' notch = wolves (Hanging Tree people). Never went.
+- Marta's job, "drive the reavers out of Thorn Dell": false, gloriously.
+- Halla "hands you" a horn of three coals for the road that never appeared in my bag. Maybe that was the point (she said they'd die before the bridge). Unclear.
+- Everything else I wrote down as TOLD held: Toke's two wolves (cruelly), the robbers (three, one with a bow, no fire), the stones on the ridge and by the watchtower, Runa past the watchtower, SOL at the Giant's Table after dark, the toll-house reavers, the gate "five ridges north".
