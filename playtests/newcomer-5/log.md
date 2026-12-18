@@ -588,3 +588,80 @@ What stays: "She was seven at harvest." "I'd forgotten it was so small." The not
 - Fenn: a gate north "kept by the dead"; never got there. The word under the Giant's Table, south, at night: never got there.
 - Toke: the ridge stone "west and north": true.
 - The journal's VETH "on the west ridge": true.
+
+## Puzzles
+
+1. **The cold hearth (save Tova).** Learned of it from Sigga ("Odd's girl"), Halla and Marta in the first ten minutes. Marta sent me
+   for Runa's medicine; Runa's "And she's breathing?" and the ISKA stone let me work out that Marta was holding the child with the
+   word. Back at the hall, "Light fire" told me I needed Halla's flint; the woodpile gave wood. Tapping Marta did the persuading for
+   me. Fair, well shown, and the answer made sense afterwards; it's the best thing in the game. The only thing I missed: I didn't get
+   to choose what to say to Marta; the game said it for me.
+2. **The amulet in the ice (Fenn).** Fenn said only something lighter than a hare could cross "unless the ice were made to freeze
+   harder; and there's a word for that". I had the word. Fair and satisfying. Giving it back was hidden under "Ask something else";
+   I'd expected a "Give" button when he held out his hand.
+3. **Ash the dog (Toke).** Toke's topic told me her name and that she had a collar; tapping the grey animal offered "Call Ash".
+   Fair, and lovely that it's solved by a name and not a sword. Wolf Winter finished without a fight.
+4. **VETH on the west ridge.** The journal and Toke told me where. Fair.
+5. **The wall.** Journal: the word is "beyond the first wall". I tried VETH at the wall (no), went east (bandits), then west to Den
+   Notch, the only gap, with three wolves in it. The way past was a fight. Fair in that the gap and the wolves are explained ("whatever
+   goes through the wall this way has to go by that den"), but nothing but fighting got me through, and VETH ("A shout in it would come
+   back to you off the stone" sounded like a hint) didn't do what the words said.
+6. **The Wolf Pines.** Got past by walking along the bottom of the screen. Fine.
+7. **The sack in the tree.** "Shoot the bundle" / "Chop down the tree" offered. Never tried: the dead man turned on me first.
+
+## Against the bar
+
+Where it reached it: the whole first story. Hollowmere is the best twenty minutes of anything I've played on my phone. People who want
+things and don't say them (Halla's "I've slept", Odd's "That's the trade"), a mystery I solved with my own hands (the word I learned
+made the campfire lie down, so I knew what had happened), a child I cared about, and a payoff with a picture to match. Then three small
+stories of grief that each end on one quiet line ("I'd forgotten it was so small"; the dog's head against his knee; the door's notches).
+That is a story that stays with you. It doesn't feel vast, but it feels deep, the way a good short story does.
+
+Where it fell short: as soon as the people stop, it turns into a fighting game I can't see well on a phone. Four fights in twelve minutes,
+two of which I tried to walk away from. The words, which I'd learned to trust completely, started telling me things that weren't true in the
+fights ("Go round"; "thrown back"; "has not turned for you"). Numbers I was never told about (Lore, Blade, levels, Health/Mana/Stamina)
+popped up at me. The south felt like a different, worse game.
+
+The one change, as a player: **south of the wall, make it like the valley: people and puzzles, with fights you can see coming and can always
+walk away from.** Keep the bandit at a distance if I keep my distance (he SAID go round), and let the words do what they say. If the gate
+needs a fight, one, with a reason I care about.
+
+## Against the alternatives (best first)
+
+1. **An episode of a TV drama.** The first hour of this beat most of them: it got the lump in my throat a good drama gets, and I did it
+   myself. But a drama doesn't suddenly make me fight wolves in the dark for fifteen minutes. On a typical night the TV is still more
+   reliably pleasant.
+   Honest order for a whole evening: the drama just edges it, because I know the drama won't turn on me.
+2. **This game.** For its first hour it would sit at the top; overall it comes second, dragged down by the last fifteen minutes.
+3. **A word puzzle app.** Pleasant, never stressful, never moving. The game's puzzles (ISKA on the ice, calling the dog by name) were better
+   puzzles than a word app's, but the word app never makes me feel bad.
+4. **A cosy farming game.** Close to the word app. Calmer than this, and I can play it half asleep; nothing in it ever made me feel what
+   Tova crying did.
+5. **Scrolling my phone.** Last. Even the fights were better than scrolling.
+
+## A public review
+
+**Recommended, for the first hour.** 1.2 hours played. ★★★★☆ for the story, ★★☆☆☆ for the fighting.
+"I'm not a gamer and a friend sent me this. The first hour is beautiful: a snowed-in village, a sick little girl, a stern old woman with a
+secret, and you work out what's going on yourself. I cried a bit. You only tap, nothing to type unless you want to. Then you're sent south
+and it's wolves and bandits and dead men one after another in the dark, on a small screen where I couldn't tell what was happening, and I
+stopped. If you're like me, put the fights on 'gentle' in Settings before you go past the wall. I'd love a version that stayed in the valley."
+
+## Paying
+
+Would she pay $5? **Yes, for the first hour alone**, the way you'd pay for a good short film. She wouldn't ask for it back. She'd feel a
+little cheated if she'd paid for "the whole game" and then hit the fighting.
+Would she tell a friend? Yes, a specific friend: "There's this lovely little snow game; the first story made me cry. It gets fighty later,
+stop when it does."
+
+## Anything else
+
+- Typing: she never typed and never wanted to. The "Type a command" box is on screen the whole time and nothing invited her to try it. How to
+  play says typing does "a good many things no button offers", but she never had a moment where a button was missing and typing seemed like
+  the answer. Tapping the runewords as buttons (ISKA, VETH) was perfect for her.
+- The pad: holding "down" or "left" walked me screen to screen easily, but walking "up" out of the village put me back through the hall door.
+- What I cannot judge: sound and music (Settings says music is on; I heard nothing); a real thumb on a real phone in the fights, which may be
+  better or worse than my taps through the tool; the tool pauses the world between my taps, which probably made the fights look worse than
+  they are to watch, but no more readable.
+- I saw project memory notes before playing (listed at the top of this log). They may have made me braver about walking past the wolves at
+  the bear's den ("creatures keep their ground") and quicker to turn on gentle fights.
