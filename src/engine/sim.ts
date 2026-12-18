@@ -170,8 +170,10 @@ export class Sim {
   }
 
   /** How something looks just now: its usual description, unless events have changed it. */
-  lookOf(def: { look: string; lookWhen?: LookWhen[]; also?: { look: string }[] }): string {
-    return def.lookWhen?.find((v) => all(this, v.if))?.look ?? this.toldHere(def).look;
+  lookOf(def: { look: string; lookWhen?: LookWhen[]; also?: { look: string }[]; lookParts?: { if?: Cond[]; look: string }[] }): string {
+    const base = def.lookWhen?.find((v) => all(this, v.if))?.look ?? this.toldHere(def).look;
+    const more = def.lookParts?.filter((v) => all(this, v.if)).map((v) => v.look) ?? [];
+    return [base, ...more].join(' ');
   }
 
   /** Of the ways something can be told (its own, and any `also`), the one this place has. */

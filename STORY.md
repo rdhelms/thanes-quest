@@ -691,6 +691,14 @@ out onto new ice: the sledge is still under it. One pair of prints comes back, r
 then sitting down at the edge for a long time. Where the drifts have taken a line before its end,
 the prints only say so.
 
+## A place of your own
+
+Not every steading in the wild has somebody in it. Some stand empty, with snow drifted in under the
+door, a cold hearth, a box bed, a broken stool and sky showing through the roof: whoever lived there
+took what they could carry. Where nothing else keeps the ground, the hero can put a shoulder to the
+door and make one of them theirs, and only one. What it becomes after that is the hero's doing: a
+fire kept in, the drift swept out, the roof patched, things hung on the walls, a name.
+
 ## Far places
 
 **The Sunken Bell**, far to the east. A great bronze bell stands frozen into a mere. Cast into its

@@ -482,6 +482,106 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say(lit + more + tip);
   },
 
+  // A home of the player's own (see HomeDef): its fire, its wood, its bed, its name, and what is put up in it.
+
+  /** Light the fire at home, or feed it if it is burning. */
+  homeFire: (sim) => {
+    const h = sim.content.frontier!.home!;
+    const t = h.text;
+    const f = sim.state.flags;
+    const p = sim.p;
+    const fuel = sim.content.cold?.fuel ?? 'firewood';
+    const stack = Number(f['home.wood'] ?? 0);
+    const carried = p.inv[fuel] ?? 0;
+    const burns = Number(f['home.burns'] ?? 0);
+    const take = (): void => void (carried ? sim.lose(fuel) : (f['home.wood'] = stack - 1));
+    if (burns > sim.state.tick) {
+      if (!carried && !stack) return sim.say(t.feedNone);
+      take();
+      // Fed, it burns a while longer: no more than three armfuls ahead, or it smothers.
+      f['home.burns'] = Math.min(burns + h.burns, sim.state.tick + h.burns * 3);
+      return sim.say(t.feed);
+    }
+    if (!carried && !stack) return sim.say(t.lightNoWood);
+    let how = p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
+    if (how === 'spell') {
+      const cost = sim.content.spells.flame?.cost ?? 6;
+      if (p.mp < cost) return sim.say(t.lightTired);
+      p.mp -= cost;
+    }
+    if (!how) return sim.say(t.lightNoSpark);
+    if (how === 'torch') sim.lose('torch');
+    take();
+    f['home.burns'] = sim.state.tick + h.burns;
+    warm(sim, 20);
+    sim.award('home.fire', 3);
+    sim.sound('take');
+    sim.say(how === 'spell' ? t.lightSpell : how === 'torch' ? t.lightTorch : t.light);
+  },
+
+  /** Stack the wood carried by the hearth at home, for later. */
+  homeStack: (sim) => {
+    const t = sim.content.frontier!.home!.text;
+    const fuel = sim.content.cold?.fuel ?? 'firewood';
+    const n = sim.p.inv[fuel] ?? 0;
+    if (!n) return sim.say(t.stackNone);
+    sim.lose(fuel, n);
+    sim.state.flags['home.wood'] = Number(sim.state.flags['home.wood'] ?? 0) + n;
+    sim.sound('take');
+    sim.say(n > 1 ? t.stackPutMany.replace('%s', String(n)) : t.stackPut);
+  },
+
+  /** A night in the bed at home: warm, if the fire is in. */
+  homeSleep: (sim) => {
+    const h = sim.content.frontier!.home!;
+    const t = h.text;
+    const f = sim.state.flags;
+    if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say('Not with that about.');
+    if (Number(f['home.burns'] ?? 0) <= sim.state.tick) return sim.say(t.sleepCold);
+    behaviours.pass(sim, 'dawn');
+    behaviours.rest(sim);
+    warm(sim, 100);
+    // Banked for the night, it is down to embers by morning, but in.
+    f['home.burns'] = Math.max(Number(f['home.burns'] ?? 0), sim.state.tick + 600);
+    sim.award('home.slept', 3);
+    sim.say(f['home.done.roof'] ? t.sleep : t.sleepDraught);
+  },
+
+  /** What the player calls the place. */
+  homeName: (sim) => {
+    const t = sim.content.frontier!.home!.text;
+    const name = String(sim.state.flags['said.name'] ?? '');
+    if (!name) return;
+    sim.state.flags['home.name'] = name;
+    sim.say(t.named.replace('%s', name));
+  },
+
+  /** Something put up about the place, out of the pack. */
+  homePut: (sim, arg) => {
+    const id = String(arg);
+    const p = sim.p;
+    if ((p.inv[id] ?? 0) <= 1) {
+      if (p.weapon === id) p.weapon = null;
+      if (p.shield === id) p.shield = null;
+      if (p.armor === id) p.armor = null;
+      if (p.trinket === id) p.trinket = null;
+      if (p.wrap === id) p.wrap = null;
+    }
+    sim.lose(id);
+    sim.state.flags[`home.has.${id}`] = true;
+    sim.award(`home.has.${id}`, 1);
+    sim.sound('take');
+  },
+
+  /** Asked to make a second hut home: one fire is all anybody can keep. */
+  homeElsewhere: (sim) => {
+    const t = sim.content.frontier!.home!.text;
+    const at = parseWild(String(sim.state.flags['home.at']));
+    const here = cellOf(sim.content, sim.state.room);
+    const way = at && here ? wayTo(at[0] - here[0], at[1] - here[1]) : 'a long way off';
+    sim.say(t.claimHave.replace('%w', way));
+  },
+
   /** Kick snow over the player's own fire. */
   douseFire: (sim) => {
     douse(sim);

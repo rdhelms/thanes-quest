@@ -307,6 +307,10 @@ export interface RoomDef {
   name: string;
   look: string;
   lookWhen?: LookWhen[];
+  /** Sentences added to the end of what LOOK says, each while its conditions hold. */
+  lookParts?: { if?: Cond[]; look: string }[];
+  /** More that can be done here with something carried, offered when it is chosen in the bag. */
+  itemActs?: { item: string; label: string; line: string; if?: Cond[] }[];
   scene: SceneDef;
   exits?: { n?: string; s?: string; e?: string; w?: string };
   doors?: DoorDef[];
@@ -849,6 +853,8 @@ export interface FrontierDef {
    * chosen by the place, with `{way}` for which way it lies. `near` is said instead from within
    * two screens of it.
    */
+  /** A home to claim: see HomeDef. */
+  home?: HomeDef;
   afar?: {
     at: string; v: string; reach: number; if?: Cond[]; look?: string | string[]; near?: string;
     /** What it answers to, and what LOOK says of it (`{way}` is which way it lies), from where it is seen. */
@@ -1075,7 +1081,8 @@ export interface FrontierDef {
     shrineLook: string;
     shrineFar: string;
     hutLived: string;
-    hutEmpty: string;
+    /** One of these, by cell. */
+    hutEmpty: string | string[];
     hutDoorLived: string;
     hutDoorEmpty: string;
     /** A waymark: one of these, by place (`%s` the way its arrow points). */
@@ -1451,3 +1458,62 @@ export type SimEvent =
    */
   | { t: 'walk'; x: number; y: number; door?: number; side?: 'n' | 's' | 'e' | 'w' };
 
+
+/**
+ * A home to claim. Any steading out in the wild that nobody lives in can be made the player's own,
+ * once nothing keeps it: one at a time. Its inside is made from the cell, as the vaults are, and
+ * what is in it is what the player has brought there and done to it. Flags are kept under `home.`:
+ * `at` (the room outside it), `burns` (the tick its fire burns until), `wood` (armfuls stacked by
+ * the hearth), `has.<item>` (a thing put up about the place), `done.<work>`, and `name`.
+ */
+export interface HomeDef {
+  /** What it is called on the map and under the picture, until the player gives it a name. */
+  name: string;
+  /** Ticks of fire in an armful of wood. */
+  burns: number;
+  /** The words, by key (see data). `%w` is which way something lies; `%s` a name. */
+  text: Record<string, string>;
+  /** Things that can be put up about the place: each drawn while it is there, and told of in LOOK. */
+  fixtures: HomeFixture[];
+  /** Work that can be done to the place: each changes how it looks for good. */
+  works: HomeWork[];
+}
+
+export interface HomeFixture {
+  /** The item, which is given up to the place, and can be taken back. */
+  item: string;
+  /** Where and how it is drawn, in the room's own coordinates. */
+  props: PropDef[];
+  /** Said on putting it up. */
+  put: string;
+  /** A sentence for LOOK while it is there. */
+  look: string;
+  /** Other ways of saying "put it up", beyond use/hang/put. */
+  on?: string[];
+  /** The bag's button for putting it up (by default, "Hang it up"). */
+  label?: string;
+}
+
+export interface HomeWork {
+  id: string;
+  /** Ways of saying it. */
+  on: string[];
+  /** What it uses up: an item, carried. */
+  uses?: string;
+  /** What must be had (not used): an item. */
+  needs?: string;
+  /** Said when it is done; and when it cannot be, for want of what it needs or uses. */
+  done: string;
+  want?: string;
+  /** Drawn before it is done, and after. */
+  before?: PropDef[];
+  after?: PropDef[];
+  /** For LOOK: a sentence while it is not done, and once it is. */
+  look?: string;
+  lookDone?: string;
+  /**
+   * What to tap to get it done: the thing's nouns, where it is, and the line it offers until it is
+   * done. If the hut already has a thing by the first noun, that thing offers it instead.
+   */
+  tap?: { nouns: string[]; x: number; y: number; line: string };
+}

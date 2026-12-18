@@ -38,6 +38,7 @@ const MARKS: Record<string, { rows: string[]; ramp: number; tone: number }> = {
   shrine: { rows: ['.......', '.X.X.X.', '.X.X.X.', '.......', 'X.....X', 'X.XXX.X', '.......'], ramp: R.glow, tone: 1 },
   steading: { rows: ['.....X.', '..XX.X.', '.XXXXX.', 'XXXXXXX', '.XXXXX.', '.XX.XX.', '.......'], ramp: R.wood, tone: 2 },
   gate: { rows: ['XXXXXXX', 'XXXXXXX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX'], ramp: R.ice, tone: 0 },
+  home: { rows: ['.X.....', '.X.X...', '..XXX..', '.XXXXX.', 'XXXXXXX', '.X...X.', '.XXXXX.'], ramp: R.fire, tone: 2 },
   barrow: { rows: ['.......', '..XXX..', '.XXXXX.', 'XXXXXXX', 'XXX.XXX', 'XXX.XXX', '.......'], ramp: R.glow, tone: 1 },
 };
 
