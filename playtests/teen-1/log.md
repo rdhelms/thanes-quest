@@ -503,3 +503,40 @@ Good story. But now I have to walk ALL the way back to Thorn Dell to say one sen
 is "grey" so no fast travel. This is the bit where I'd go "ugh this is so slow". Doing it because I
 have to.
 
+## 05:08 (1:08)
+
+Overshot west to "The Lee Hut": Ivar One-Glove. "the other one is inside a bear, and I hope it
+disagreed with him." lol. "The bear": "Watch for the moment before the blow. There's always a
+moment." (that's the fight tip, in a person's voice, nice; I'd already learnt it the hard way.)
+
+Told the reaver. "Toft," he says. "She never told us that." ... "Outside the door. She'd have liked
+that better. She never would sit where she was told." That's a good line, and it ties back to me
+sitting where I was told not to in the hall. Then they leave with the sledge. "That is the Elder's
+work done. She will want to hear of it."
+
+The side story was good! Short, no fight, everybody wanted something, and I put it together. But the
+walking: Thorn Dell -> village -> Thorn Dell -> village again to get paid. I'd have liked the old guy
+to just come with me.
+
+Their campfire and tents are still there after they left. Fine I guess (they'd leave the tents?).
+
+Coal: "wants time by a fire before it will do it again." There's a campfire RIGHT THERE. `put coal in
+fire` -> same line again. (Earlier Marta said "A coal knows its own hearth", so probably it means
+the hall fire. But the game said "a fire", and the answer to me putting it in a fire is just the
+same sentence.) Small, cost me a few seconds.
+
+## 05:10 (1:10)
+
+Walked back (a wolf "lifted its head" at the West Ridge but I just kept walking and got off the
+screen). Marta: "They were at the ford at first light, the three of them and the sledge, and the
+spears left on the far bank, as I said." 25 silver! "Half the village came out to watch, and stayed
+to carry stones. I never asked them to." "He hung his door-key on the cairn before he went."
+
+DOESN'T FIT (said vs happens): I walked straight back from Thorn Dell, it took me about two
+minutes, and it's already "first light" next day and the burial is done and they've gone. I never
+saw any of it. I'd have LOVED to see the village carrying stones for a reaver's mum. The best bit
+of the side story happened offscreen. Cost: no confusion, but it felt like the game skipped the
+payoff.
+
+25 silver. Shopping time. Fenn's spell books: Frost 20. Want.
+
