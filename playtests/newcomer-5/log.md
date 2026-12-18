@@ -388,3 +388,42 @@ turns into fighting skeletons at a gate (which is what Fenn's "men on the gate h
 Nothing has made me want to try it. Tapping words like ISKA and VETH as buttons is lovely.
 
 **What I cannot judge.** No sound. A real phone in the hand at night; my thumb on that pad.
+
+## 07:31 (clock 1:01): south, and the first fight
+
+Map: I wanted the High Garth, which was off the bottom of the little map. The map says "The pad moves about it",
+but while the map is open on the phone THERE IS NO PAD: the pad and buttons are hidden behind it.
+DOESN'T FIT (said vs happens): "The pad moves about it." Cost: I couldn't scroll; I walked to the ford instead and
+held "down" for a long while. A couple of minutes and some irritation.
+
+Past the High Garth: The Hungry Flat. A rocky wall along the bottom of the screen. "To the south is the wall, as it
+has been for miles. Something howls at the foot of it, to the west, and is answered." A stag. A "Breathe on the
+coal" button has appeared (so Marta's coal works out here). Tried VETH at the wall: "The snow jumps away from you in
+a ring". Not the place. Map: Giant's Table "2 south, 1 east".
+
+Walked east along the wall and walked straight into a bandit camp: a tent, two people. "'That's our fire,' calls
+somebody from the tents, 'and that's near enough to it.' Nobody comes out. Nobody needs to: there is an arrow
+pointing at you from the dark of the doorway. Go round."
+DOESN'T FIT (said vs happens, costly): "Nobody comes out... Go round." But two of them were standing RIGHT NEXT TO ME
+and one already had a gold "!" over his head: "A gold ! means a blow is coming. Hold Guard as it shows". I did what
+it said, I tried to "go round": I walked back west. "What saw you back there has come on after you, following your
+track." He chased me and kept hitting me while I walked away. I said ISKA ("Everything near you stops where it is")
+and walked away again: he caught me anyway ("The bandit's sword finds you"). Said VETH ("What is near you is thrown
+back"): in the picture he did not move an inch.
+DOESN'T FIT (words vs picture): "VETH! What is near you is thrown back." He stayed right beside me.
+
+I couldn't tell when to Guard: the "!" seemed to be over his head the whole time. When I walked away, my man and the
+bandit turned into white outlines against the rocks and I couldn't tell which one was me. My health went down to a
+sliver. The game said "Hurt, and in no hurry to be hurt again? Menu, then Settings, can make fights gentle. Running
+away is allowed too." Running away had NOT worked. I switched Fights to "gentle" in the middle of it (Menu, Settings,
+three taps) and went back and kept jabbing Hit. "Blade is now 6." (What's Blade?) Then a level-up box popped up mid-
+fight ("level 3. What will you raise?"), I tapped Health, and when it closed: "There was a red draught on the body."
+That's how I found out he was dead. Nothing said he fell. I got 3 silver.
+Kept: shots/after-bandit.png.
+
+As her: that was horrible. I didn't want it, I did what the game told me (go round) and it didn't let me, and I
+couldn't see what was going on. Two minutes of clock, but it felt long and nasty. This is exactly the bit where I'd
+put the phone down. I'm only still here because the stories before were so good and because my health bar is full
+again. If the next screen is another one of these, I'm done.
+(Tool note: some of the badness may be the tool pausing between my taps. But a real person also can't tell when the
+"!" means "now".)
