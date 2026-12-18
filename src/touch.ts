@@ -3,7 +3,7 @@
 // feeds the same key presses and typed lines a keyboard would. Also here, for every kind of
 // device: pointing at the picture, and the same suggestions as numbered buttons for a desktop.
 
-import { chart } from './engine/frontier';
+import { chart, roomOf } from './engine/frontier';
 import { SH, SW, type Renderer } from './engine/render';
 import type { Modal, Shell } from './engine/shell';
 
@@ -332,7 +332,7 @@ function setupPanel(shell: Shell): void {
       if (m.items.length > 5 && m.items.every((t) => t.length <= 16)) body.classList.add('two');
     } else {
       [c, body] = card('map', 'The map');
-      body.append(el('p', 'words', 'Tap a place on the map to see its name. The pad moves about it.'));
+      body.append(el('p', 'words', 'Tap a place on the map to see its name; tap a place you have been to a second time to walk there. The pad moves about it.'));
       // Each place you have been sent, to find on the map with one tap, however far off it is.
       const cells = chart(shell.sim.content, shell.sim.state.flags, shell.sim.state.room);
       const here = cells.find((g) => g.here);
@@ -347,9 +347,21 @@ function setupPanel(shell: Shell): void {
         });
         body.append(b);
       }
+      // A place already been to, under the cursor, with the way to it open: walk there.
+      const go = el('button', 'row', '');
+      go.type = 'button';
+      go.style.display = 'none';
+      go.addEventListener('click', () => shell.modal === m && shell.mapTarget() && shell.press());
+      body.prepend(go);
+      keep = (): void => {
+        const to = shell.modal === m ? shell.mapTarget() : null;
+        const name = to ? roomOf(shell.sim.content, to)?.name ?? to : '';
+        go.style.display = to ? '' : 'none';
+        if (to && go.textContent !== `Walk to ${name}`) go.textContent = `Walk to ${name}`;
+      };
       const b = el('button', 'row', 'Close the map');
       b.type = 'button';
-      b.addEventListener('click', () => shell.modal === m && shell.press());
+      b.addEventListener('click', () => shell.modal === m && shell.keyDown('Escape'));
       c.append(b);
     }
     // At the title and the main menu, under the rows: the ways out, to the rest of Daventry and to the source.

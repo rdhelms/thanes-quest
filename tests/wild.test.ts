@@ -35,6 +35,8 @@ function chased(room: string, x: number): Sim {
   sim.rs.actors = [wolf];
   wolf.x = x < 160 ? x + 40 : x - 40;
   wolf.y = 140;
+  // Roused: come at, it no longer keeps its own ground, and has had its moment to look.
+  [wolf.ai.post, wolf.ai.seen, wolf.ai.calm] = [0, 1, 0];
   return sim;
 }
 

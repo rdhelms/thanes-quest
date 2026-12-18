@@ -2,7 +2,7 @@
 
 import type { Sim, Spot } from './sim';
 import type { Cond, Effect, Rule, Topic } from './types';
-import { hasPerk, hostile } from './combat';
+import { hasPerk, hostile, threat } from './combat';
 import { command } from './commands';
 import { matches } from './parser';
 
@@ -30,6 +30,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('skill' in c) return (s.player.skills[c.skill]?.lv ?? 0) >= c.min;
   if ('night' in c) return sim.daylight() < 0.35 === c.night;
   if ('quiet' in c) return !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet;
+  if ('calm' in c) return !sim.rs.actors.some((a) => threat(sim, a)) === c.calm;
   if ('at' in c) return c.at.includes(s.room);
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;

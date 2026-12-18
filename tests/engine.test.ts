@@ -966,6 +966,7 @@ describe('reading a fight', () => {
     const sim = game('pinewood', 200, 132);
     const foe = sim.rs.actors.find((a) => a.id === 'wolf1')!;
     sim.rs.actors = [foe];
+    foe.ai.calm = 0;
     foe.x = sim.p.x + 16;
     foe.y = sim.p.y;
     let warned = 0;
@@ -985,8 +986,10 @@ describe('answering a blow', () => {
   const duel = (): { sim: Sim; foe: ActorState } => {
     const sim = game('camp', 200, 150);
     const foe = sim.rs.actors.find((a) => a.id === 'bandit1')!;
-    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight.
+    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight,
+    // already past the moment's grace anything has when the player has just walked in.
     foe.ai.post = 0;
+    foe.ai.calm = 0;
     sim.rs.actors = [foe];
     foe.x = sim.p.x + 16;
     foe.y = sim.p.y;
@@ -2407,8 +2410,10 @@ describe('fighting from the keyboard', () => {
     const sim = shell.sim;
     sim.enterRoom('camp', 200, 150);
     const foe = sim.rs.actors.find((a) => a.id === 'bandit1')!;
-    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight.
+    // The big man below the pinewood keeps to his fire; here he is let off it, to come and fight,
+    // already past the moment's grace anything has when the player has just walked in.
     foe.ai.post = 0;
+    foe.ai.calm = 0;
     sim.rs.actors = [foe];
     foe.x = sim.p.x + 16;
     foe.y = sim.p.y;

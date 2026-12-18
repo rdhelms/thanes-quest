@@ -153,7 +153,7 @@ const settle = async () => {
 };
 const PAUSE = `(() => { const m = game.shell.modal; if (!(m && m.k === 'msg' && m.any) && !game.shell.sim.state.player.dead) window.dispatchEvent(new Event('blur')); return 1; })()`;
 const resume = async () => { const m = await modal(); if (m && m.k === 'msg' && m.any) await post([{ press: 'Enter' }]); };
-const SNAP = `(() => { const s = game.shell.sim.state, p = s.player, r = s.rooms[s.room]; const prey = (a) => (game.content.enemies[a.ref] || {}).ai === 'prey'; const es = (r ? r.actors : []).filter((a) => a.kind === 'enemy' && a.act !== 'dead' && a.hp > 0 && !prey(a)).map((a) => ({ ref: a.ref, x: a.x, y: a.y, hp: a.hp, wind: a.ai && a.ai.wind, hostile: true })); return JSON.stringify({ x: p.x, y: p.y, dir: p.dir, hp: p.hp, sp: p.sp, dead: p.dead, modal: !!game.shell.modal, es }); })()`;
+const SNAP = `(() => { const s = game.shell.sim.state, p = s.player, r = s.rooms[s.room]; const prey = (a) => (game.content.enemies[a.ref] || {}).ai === 'prey'; const es = (r ? r.actors : []).filter((a) => a.kind === 'enemy' && a.act !== 'dead' && a.hp > 0 && !prey(a)).map((a) => ({ ref: a.ref, x: a.x, y: a.y, hp: a.hp, wind: a.ai && a.ai.wind, hostile: !game.shell.keeping(a) })); return JSON.stringify({ x: p.x, y: p.y, dir: p.dir, hp: p.hp, sp: p.sp, dead: p.dead, modal: !!game.shell.modal, es }); })()`;
 // A plain fighter: guards when a near enemy winds up, otherwise closes and swings. Stops if hurt below fleeHp.
 const fight = async (ms, fleeHp) => {
   const t0 = Date.now(); let guarding = false, swings = 0, guards = 0;
@@ -164,6 +164,8 @@ const fight = async (ms, fleeHp) => {
     const s = JSON.parse((await post([{ eval: SNAP }]))[0]);
     if (s.dead) { why = 'dead'; break; }
     if (s.modal) { why = 'box'; break; }
+    // Whatever is only keeping its own ground is left to it.
+    s.es = s.es.filter((e) => e.hostile);
     if (!s.es.length) { why = 'clear'; break; }
     if (s.hp < fleeHp) { why = 'hurt'; break; }
     const near = s.es.map((e) => ({ ...e, dx: e.x - s.x, dy: e.y - s.y, d: Math.hypot(e.x - s.x, e.y - s.y) })).sort((a, b) => a.d - b.d);

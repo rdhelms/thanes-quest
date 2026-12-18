@@ -1,8 +1,9 @@
 // What happens to a typed line. Order: the room's own rules, then the standard behaviour of
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
-import { hostile, playerAttack } from './combat';
+import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
+import { journey, journeyBar } from './journey';
 import { cast, invoke } from './magic';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
@@ -447,7 +448,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say(sim.lookOf(sim.room));
+      else if (!nouns.length) sim.say([sim.lookOf(sim.room), ...whatIsAbout(sim)].join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // After dark the sky is a different thing to look at.
@@ -774,6 +775,34 @@ function mentioned(sim: Sim, word: string): boolean {
 }
 
 /** Is the line a look of some kind, or a bare word? */
+/**
+ * What LOOK says of whatever is about, after the place itself: so that nothing in the picture that
+ * can bite is left out of the words, whether it is going about its business, keeping its own ground,
+ * or already coming. Several of a kind doing the same are told together.
+ */
+function whatIsAbout(sim: Sim): string[] {
+  const groups = new Map<string, { def: EnemyDef; n: number; how: 'about' | 'keeps' | 'coming'; keeps?: [string, string]; kinds: Map<string, number> }>();
+  for (const a of sim.rs.actors) {
+    const def = sim.content.enemies[a.ref];
+    if (!def || a.kind !== 'enemy' || a.act === 'dead' || coming(a) || a.ai.gone) continue;
+    const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
+    const keeps = how === 'keeps' ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.keeps : undefined;
+    // Those keeping ground together, in words of their own, are told of together, whatever their kinds.
+    const key = keeps ? `keeps:${keeps[0]}` : `${a.ref}:${how}`;
+    const g = groups.get(key) ?? groups.set(key, { def, n: 0, how, keeps, kinds: new Map() }).get(key)!;
+    g.n++;
+    g.kinds.set(def.name, (g.kinds.get(def.name) ?? 0) + 1);
+  }
+  return [...groups.values()].map(({ def, n, how, keeps, kinds }) => {
+    const names = [...kinds].map(([name, k]) => foes(name, k));
+    const many = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)!.replace(/^./, (c) => c.toLowerCase())}`.replace(/, ./g, (c) => c.toLowerCase()) : names[0];
+    const own = keeps ?? (how === 'keeps' ? def.keeps : how === 'about' ? def.about : undefined);
+    if (own) return n > 1 ? own[1].replace('%s', many) : own[0].replace('%s', many);
+    const key = how === 'keeps' ? (n > 1 ? 'foesKeep' : 'foeKeeps') : how === 'coming' ? (n > 1 ? 'foesComing' : 'foeComing') : n > 1 ? 'foesAbout' : 'foeAbout';
+    return sim.text(key, many);
+  });
+}
+
 function looking(sim: Sim, line: string): boolean {
   const words = line.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(' ').filter(Boolean);
   const verb = sim.parser.verbOf(words.slice(0, 2).join(' ')) ?? sim.parser.verbOf(words[0] ?? '');
@@ -834,6 +863,9 @@ function placeAsked(sim: Sim, line: string): boolean {
     sim.say(outer ? sim.text('placeBy', def.name).replace('%o', roomOf(c, outer)?.name ?? outer) : sim.text('placeOut', def.name));
     return true;
   }
+  // Asked to go to a place with a name of its own, already been to, with the way open: the player
+  // walks there, by the way they know, and the hours go by in a sentence.
+  if (/^\s*(go|walk|head|travel|take me|lead me)\b/i.test(line) && !journeyBar(sim, id)) return journey(sim, id), true;
   const way = wayTo(to[0] - from[0], to[1] - from[1]);
   let said = outer ? sim.text('placeIn', def.name).replace('%o', roomOf(c, outer)?.name ?? outer).replace('%w', way) : sim.text('placeWay', def.name).replace('%w', way);
   const pass = passBetween(c, from, to) ?? passBetween(c, to, from);

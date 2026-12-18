@@ -2,9 +2,10 @@
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
 import { buildScene } from './build';
-import { hasPerk, hostile, playerAttack, raiseGuard, swingHit, updateCombat } from './combat';
+import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
@@ -201,6 +202,10 @@ export class Sim {
   }
   sound(id: string): void {
     this.out.push({ t: 'sound', id });
+  }
+  /** A blow, to be felt: the browser shakes the picture, holds it for a moment, and on a phone buzzes. */
+  impact(k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void {
+    this.out.push({ t: 'impact', k });
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
   page(title: string, lines: string[], heads?: number[]): void {
@@ -460,6 +465,15 @@ export class Sim {
   }
 
   /** Is the player within reach of a point? Depth counts double, as the ground is foreshortened. */
+  /** Let time go by, as it would standing still that long: wounds mend, breath comes back, and whatever is cooling down cools. */
+  passTime(ticks: number): void {
+    const p = this.p;
+    this.state.tick += ticks;
+    for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
+    mend(this, ticks);
+    p.sp = p.maxSp;
+  }
+
   within(x: number, y: number, d: number): boolean {
     return Math.hypot(this.p.x - x, (this.p.y - y) * 2) <= d;
   }
@@ -549,6 +563,7 @@ export class Sim {
       left.shots = [];
       this.state.flags['hero.pose'] = false;
     }
+    const first = !this.state.rooms[id];
     this.state.room = id;
     const rs = this.roomState(id);
     const sc = this.scene(id);
@@ -575,6 +590,8 @@ export class Sim {
       a.ai.lv = s.level ?? 0;
       a.ai.max = a.hp;
       if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
+      // Whoever walks in is given a moment to see what is here before anything can come at them.
+      a.ai.calm = Math.round(ENTER_CALM * (this.state.flags.gentle ? 1.5 : 1));
       rs.actors.push(a);
     }
 
@@ -587,9 +604,14 @@ export class Sim {
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
 
-    this.out.push({ t: 'room', id });
+    // Arriving somewhere with a name of its own, or somewhere one was sent, is made plain: its name
+    // across the picture, and, the first time or when it was sent for, a halt, so that nobody
+    // walking with a thumb held down goes straight on through it without noticing.
+    const sent = Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id);
+    const place = sent || named(this, id);
+    this.out.push({ t: 'room', id, ...(place ? { place: def.name, halt: first || sent } : {}) });
     // Arriving somewhere one was sent is worth saying.
-    if (Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id)) this.note(this.text('atGoal', def.name));
+    if (sent) this.note(this.text('atGoal', def.name));
     // A place that was only pointed out (marked under its own name) is no longer a mark once found.
     if (this.state.flags[`goal.${id}`] === id) this.state.flags[`goal.${id}`] = false;
     if (this.isDark()) this.say(this.text('dark'));
@@ -652,6 +674,7 @@ export class Sim {
       else if (it.t === 'say') command(this, it.line, !!it.afoot);
       else if (it.t === 'ease') this.state.flags.gentle = it.gentle;
       else if (it.t === 'through') this.through(it.door);
+      else if (it.t === 'journey') journey(this, it.to);
       else if (it.t === 'level' && p.pendingLevels > 0) {
         p.pendingLevels--;
         if (it.pool === 'hp') p.hp = p.maxHp += 10;
@@ -734,15 +757,47 @@ export class Sim {
       if (mdx && mx) this.tryStep(mdx * 2, 0);
       if (mdy && this.state.room === room) my = this.tryStep(0, mdy) || my;
     }
+    // Caught on the corner of something (a trunk, a boulder) with open ground just to one side:
+    // ease round it, as anybody walking would, rather than stand pressing into it.
+    if (!mx && !my && this.state.room === room) my = this.easeRound(mdx, mdy);
     p.act = 'walk';
     if (mx || my) p.t++;
     p.frame = Math.floor(p.t / 3) & 3;
   }
 
+  /**
+   * Walking straight into something, find the nearest way round it within a few paces to either
+   * side, and take a step toward it. Nothing is found where the way is shut for more than that.
+   */
+  private easeRound(mdx: number, mdy: number): boolean {
+    const p = this.p;
+    const sc = this.scene();
+    const clearTo = (sx: number, sy: number, n: number, step: number): boolean => {
+      for (let k = step; k <= n; k += step) if (this.footBlocked(sc, p.x + sx * k, p.y + sy * k)) return false;
+      return true;
+    };
+    if (mdx && !mdy) {
+      for (let d = 1; d <= 10; d++)
+        for (const s of [-1, 1]) {
+          const y = p.y + s * d;
+          if (y <= sc.walkTop || y >= PH - 2 || this.footBlocked(sc, p.x + mdx * 2, y) || !clearTo(0, s, d, 1)) continue;
+          return this.tryStep(0, s);
+        }
+    } else if (mdy && !mdx) {
+      for (let d = 2; d <= 14; d += 2)
+        for (const s of [-1, 1]) {
+          const x = p.x + s * d;
+          if (x <= EDGE || x >= PW - 1 - EDGE || this.footBlocked(sc, x, p.y + mdy) || !clearTo(s, 0, d, 2)) continue;
+          return this.tryStep(s * 2, 0);
+        }
+    }
+    return false;
+  }
+
   /** Is this the open country beyond the valley, with nothing in it that means harm? */
   private striding(): boolean {
     const at = parseWild(this.state.room);
-    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && !this.rs.actors.some((a) => hostile(this, a));
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && !this.rs.actors.some((a) => threat(this, a));
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */
@@ -802,7 +857,7 @@ export class Sim {
     let turned = false;
     const close = this.rs.actors.filter((a) => {
       const def = this.content.enemies[a.ref];
-      if (!def || !hostile(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
+      if (!def || !hostile(this, a) || keeping(this, a) || def.ai === 'boss' || (a.ai.frozen ?? 0) > 0 || !a.ai.seen || (a.ai.chase ?? 0) >= CHASE_ROOMS) return false;
       // A thing with a home of its own, that does not come back once beaten, stays where it was put.
       if (!a.id.startsWith('dyn:') && !(this.room.spawns ?? []).find((sp) => sp.id === a.id)?.respawn) return false;
       const after = (a.ai.lag ?? 0) > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) <= CHASE_RANGE;

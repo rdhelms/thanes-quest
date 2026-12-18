@@ -130,6 +130,7 @@ export const vocab: VocabDef = {
     crag: ['crags', 'outcrop', 'tor', 'scar', 'ledge', 'den', 'cave', 'lair'],
     cairn: ['waymark', 'waymarker', 'marker', 'rag'],
     shrine: ['altar', 'circle', 'hallow', 'stone circle', 'ring of stones', 'offerings', 'offering', 'blessing', 'bead'],
+    carcass: ['carrion', 'carcase', 'deer carcass', 'dead deer'],
     bones: ['skeleton', 'remains', 'traveller', 'traveler', 'body', 'bodies', 'hanged'],
     ground: ['floor', 'earth'],
     river: ['stream', 'ford', 'bank'],

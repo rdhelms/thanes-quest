@@ -119,6 +119,45 @@ function tufts(sc: Scene, hz: number, count: number, seed: number): void {
   }
 }
 
+/**
+ * Prints across the snow, from one point to another: a beast's (pairs of small dents, staggered),
+ * a hare's (fours, in bounds), a person's (single file), or a sledge's runners (two long grooves).
+ */
+function prints(sc: Scene, pts: [number, number][], kind: string, seed: number): void {
+  const dent = (x: number, y: number, w: number): void => {
+    for (let i = 0; i < w; i++) {
+      const [px, py] = [Math.round(x) + i, Math.round(y)];
+      if (px < 0 || px >= PW || py < 0 || py >= PH || sc.ramp[py * PW + px] !== R.snow || sc.pri[py * PW + px] !== 0) continue;
+      sc.shadow(px, py, 0.72);
+      sc.shadow(px, py - 1, 0.9);
+    }
+  };
+  for (let s = 0; s + 1 < pts.length; s++) {
+    const [[x0, y0], [x1, y1]] = [pts[s], pts[s + 1]];
+    const len = Math.hypot(x1 - x0, (y1 - y0) * 2);
+    const [ux, uy] = [(x1 - x0) / (len || 1), (y1 - y0) / (len || 1)];
+    // Across the line of travel, for the two feet or the two runners.
+    const [nx, ny] = [-uy * 2, ux * 0.5];
+    if (kind === 'runners') {
+      for (let t = 0; t < len; t += 1) for (const side of [-1, 1]) dent(x0 + ux * t + nx * side * 2, y0 + uy * t + ny * side * 2, 1);
+      continue;
+    }
+    const pace = kind === 'hare' ? 11 : kind === 'boots' ? 6 : 7;
+    for (let t = hash2(s, 1, seed) * pace, k = 0; t < len; t += pace, k++) {
+      const [x, y] = [x0 + ux * t, y0 + uy * t];
+      if (kind === 'hare') {
+        dent(x, y, 1);
+        dent(x + 2, y, 1);
+        dent(x + 4 + nx, y + ny + 1, 2);
+      } else if (kind === 'boots') dent(x + (k & 1 ? nx : -nx), y + (k & 1 ? ny : -ny), 2);
+      else {
+        dent(x + (k & 1 ? nx : -nx), y + (k & 1 ? ny : -ny), 2);
+        dent(x + 3 + (k & 1 ? -nx : nx), y + (k & 1 ? -ny : ny), 1);
+      }
+    }
+  }
+}
+
 function dungeonWall(sc: Scene, fl: number): void {
   const bw = 26;
   const bh = 13;
@@ -250,6 +289,7 @@ export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => v
   snow: (sc, l, def) => snowfield(sc, num(l, 'from', hz(def) + 4)),
   path: (sc, l, def) => path(sc, hz(def), (l.pts ?? []) as [number, number][], num(l, 'w', 12)),
   tufts: (sc, l, def) => tufts(sc, hz(def), num(l, 'count', 40), num(l, 'seed', 90)),
+  prints: (sc, l) => prints(sc, (l.pts ?? []) as [number, number][], typeof l.v === 'string' ? l.v : 'paws', num(l, 'seed', 7)),
   stonewall: (sc, l) => dungeonWall(sc, num(l, 'floor', 98)),
   flagstones: (sc, l) => dungeonFloor(sc, num(l, 'floor', 98)),
   ice: (sc, l) => ice(sc, num(l, 'x', 160), num(l, 'y', 130), num(l, 'rx', 80), num(l, 'ry', 22)),

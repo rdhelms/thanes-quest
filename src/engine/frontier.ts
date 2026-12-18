@@ -178,6 +178,9 @@ function handAt(c: Content, x: number, y: number): string | undefined {
   return Object.entries(c.frontier?.grid ?? {}).find(([, at]) => at[0] === x && at[1] === y)?.[0];
 }
 
+/** The room that stands on a cell of the map: the hand-made one, or the generated one. */
+export const placeAt = (c: Content, x: number, y: number): string => handAt(c, x, y) ?? wildId(x, y);
+
 /**
  * Any room by id: hand-made, or generated if the id names a cell of the frontier. Hand-made
  * rooms come back with their gates onto the frontier added to their exits.
@@ -678,7 +681,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(valley ? [] : [{ enter: true, if: [{ not: { flag: 'hint.wild' } }], do: [{ set: 'hint.wild' }, { note: f.text.firstStep }] } as Rule]),
   ];
   if (road) things.push({ id: 'path', nouns: ['path'], x: 160, y: 136, reach: 400, look: road.says });
-  for (const [k, t] of (valley?.roads?.[`${X},${Y}`]?.things ?? []).entries()) things.push({ id: `road${k}`, nouns: t.nouns, x: 160, y: 140, reach: 400, look: t.look });
+  const own = valley?.roads?.[`${X},${Y}`];
+  for (const [k, t] of (own?.things ?? []).entries()) things.push({ id: `road${k}`, nouns: t.nouns, x: 160, y: 140, reach: 400, look: t.look });
+  // What a road of the valley is known for, drawn as its words have it.
+  if (own?.layers) layers.push(...own.layers);
   const npcs: NpcDef[] = [];
   const doors: DoorDef[] = [];
   const when: NonNullable<RoomDef['scene']['when']> = [];
@@ -791,6 +797,19 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       pines(2 + Math.floor(roll() * 3));
     }
   }
+  if (own?.props) props.push(...own.props);
+  // Now and then, somebody's or something's prints across the snow: whoever passed this way, and
+  // which way they were going. Drawn from the cell's own numbers, apart from everything else.
+  const tr = stream(mix(X, Y, f.seed, 733));
+  if (!bare && !valley && !hold && !sight && !theirs && f.text.prints && tr() < 0.35 && biome !== 'shrine') {
+    const kinds = Object.keys(f.text.prints).filter((k) => k !== 'paws' || biome !== 'camp');
+    const kind = kinds[Math.floor(tr() * kinds.length)];
+    const [ya, yb] = [walkTop + 14 + Math.floor(tr() * 20), 150 + Math.floor(tr() * 24)];
+    const flip = tr() < 0.5;
+    layers.push({ t: 'prints', v: kind, seed: Math.floor(tr() * 900), pts: flip ? [[-4, ya], [150, Math.round((ya + yb) / 2) + 6], [326, yb]] : [[-4, yb], [170, Math.round((ya + yb) / 2) - 4], [326, ya]] });
+    const says = f.text.prints[kind];
+    things.push({ id: 'prints', nouns: ['tracks'], x: 160, y: 150, reach: 400, look: says[Math.floor(tr() * says.length)] });
+  }
   // The wall of a march, along whichever sides it closes; a pass leaves a gap in it.
   for (const w of walls) props.push({ t: 'scarp', x: 160, y: w === 'n' ? walkTop + 9 : w === 's' ? 167 : 124, v: w, w: edgeOf(c, X, Y, w) === 'pass' ? 46 : 0, seed: mix(X, Y, 'nsew'.indexOf(w)) % 900 });
   if (walls.length && f.text.scarp) {
@@ -802,11 +821,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   }
   if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
   else things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: f.text.deadtrees });
-  // Trees in the foreground frame the picture and block nothing: their feet are off the screen.
+  // Trees in the foreground frame the picture and block nothing: their feet are below the foot of
+  // the picture, so that nobody walking along its edge, or off it, is caught on one.
   // Not where the wall of a march stands, which wants to be seen, nor in front of one.
   for (const x of [4 + Math.floor(roll() * 20), 296 + Math.floor(roll() * 20)])
     if (roll() < 0.75) {
-      const tree: PropDef = { t: biome === 'deadwood' && !bare ? 'deadtree' : 'pine', x, y: 180 + Math.floor(roll() * 8), h: 86 + Math.floor(roll() * 30), seed: Math.floor(roll() * 900) };
+      const tree: PropDef = { t: biome === 'deadwood' && !bare ? 'deadtree' : 'pine', x, y: 203 + Math.floor(roll() * 8), h: 86 + Math.floor(roll() * 30), seed: Math.floor(roll() * 900) };
       if (!walls.includes(x < 160 ? 'w' : 'e') && !walls.includes('s')) props.push(tree);
     }
 
@@ -841,6 +861,28 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, ...(valley ? { when: 'day' as const } : {}) };
     if (k < count) spawns.push(s);
   }
+  // What lives out here keeps to its own: a kill, a den, a camp, a roof. It warns anybody who
+  // comes near, and lets by anybody who goes round; it comes only for somebody who comes on, or
+  // strikes it. The dead are another matter: they have their own road. Drawn from the cell's own
+  // numbers, apart from everything else, so that a place's look does not hang on it.
+  const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
+  if (dwellers.length && f.keep) {
+    const kr = stream(mix(X, Y, f.seed, 517));
+    const fire = props.find((p) => p.t === 'campfire');
+    const [cx, cy] = fire && biome === 'camp' ? [fire.x, fire.y - 10] : [dwellers[0].x, dwellers[0].y];
+    const beasts = dwellers.every((sp) => c.enemies[sp.kind]?.spec.body && c.enemies[sp.kind]!.spec.body !== 'human');
+    const ways = beasts ? (dwellers.some((sp) => sp.kind === 'bear') ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
+    const warn = ways[Math.floor(kr() * ways.length)];
+    dwellers.forEach((sp, k) => {
+      sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));
+      sp.y = Math.round(Math.max(walkTop + 10, Math.min(168, cy + (k === 0 ? 0 : (k % 2 ? 4 : -4)))));
+      sp.post = beasts ? 36 : 52;
+      sp.warn = warn;
+    });
+    // A kill is left lying where it was made, to be looked at, whoever is keeping it.
+    if (beasts && !dwellers.some((sp) => sp.kind === 'bear') && f.text.kill) things.push({ id: 'kill', nouns: ['carcass'], x: cx - 4, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', look: f.text.kill });
+  }
+
   // A pass is held instead by whatever holds it, and once they are beaten they stay beaten.
   if (hold) {
     const m = marchOf(c, ringOf(X, Y));
@@ -855,7 +897,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const [x, y] = out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)];
       // Across a gap to the north or south, they keep to it: whoever walks in from the far side of
       // the picture is not rushed from both hands at once, and can choose which of them to go at.
-      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [{ not: { flag: `pass.${id}` } }], ...(out === 'n' || out === 's' ? { post: 36 } : {}) });
+      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [{ not: { flag: `pass.${id}` } }], ...(out === 'n' || out === 's' ? { post: 36, ...(f.text.hold ? { keeps: f.text.hold } : {}) } : {}) });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
     const way = WAY[out!];
