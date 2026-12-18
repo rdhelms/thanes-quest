@@ -992,3 +992,21 @@ main story and the side stories as far as they could have heard, and answer from
 view; no shared fallback lines; and every topic in a menu must work when typed. This is the crack I
 hit most often, it cost me the most trust, and it's what would make typing the richer way the game
 says it is. (The archer fight cost more in one go, but it's one place; this is everywhere.)
+
+## 6. Against the alternatives (best use of my weekend first)
+
+1. **A novel** (say, something like a literary fantasy I'd been meaning to read). It would have given
+   me the voice and depth this game has at its best, without the parser walls or the archer. The
+   game's writing is at that level in places, but only in places.
+2. **The best adventure game of my childhood** (a Quest for Glory). Honestly close. Thane's Quest's
+   first story beats it as a story; QfG beats it as a whole, because its world knew what had happened
+   and its fights, though clumsy, didn't block the plot. Nostalgia helps QfG, I admit.
+3. **Thane's Quest.** I'd put it here: above what follows because its first hour moved me, and the
+   side stories' people are specific and humane. Below the two above because the last hour was a chore.
+4. **A recent narrative indie** (a short, tightly written one). It would be shorter and more even, and
+   I'd have finished it. Thane's Quest has the higher peak, and the lower floor.
+5. **An episode of a prestige TV drama.** One hour, guaranteed quality, nothing to fight. But it
+   wouldn't have let me work out Marta myself, which is the thing I'll remember.
+6. **A big open-world RPG.** More vast, more systems, better fights, and far more generic writing. I'd
+   enjoy it less per hour than Thane's Quest's good hours. Thane's Quest wants that genre's sense of
+   scale; at the moment it has the walking without the abundance.
