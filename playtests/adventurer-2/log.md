@@ -960,3 +960,35 @@ I never opened the hint book. I used the game's own THINK once.
 
 Overall: when an obstacle came out of the story (the hearth, Ash, the tarn), it was the best part of
 the game. When it was a fight or a walk, it was the worst.
+
+## 5. Against the bar
+
+The bar: someone who plays it should say "wow"; stories should stay with them; typing should be the
+richer way; it should feel deep and vast; I should want to pay for it.
+
+- **Nearest "wow":** two moments. Saying ISKA at the stone, when the falling snow stopped in the air
+  "like seed in a jar" and I understood in the same instant what Marta had been doing for nine days.
+  And Fenn saying "None of the songs has the Thane come home", which made the cup at the end of the
+  hall table and the swept place in the barrow fall into place, two hours after I'd first wondered
+  about them. That second one is the closest the game came to what the vision asks: I did the sum.
+- **Furthest:** dying to an archer I could see while the game told me I couldn't; and Marta saying
+  "That's past what I know... Ask Fenn" about the word she'd held for nine days. Both made me feel the
+  game wasn't watching what I was watching.
+- **Deep:** the writing has real depth: the iceberg is there (Runa and Halla's feud, the key on the
+  cairn, the warm stone in the amulet, Odd's "He died out of it"). The world under the words is shallow:
+  people can't be looked at, don't know each other's stories, and fall back on the same lines.
+- **Vast:** it began to feel vast only at the end ("ten ridges south... eight north"), and then the
+  vastness was walking and fighting rather than discovery.
+- **Typing richer:** sometimes, gloriously ("tell marta to stop", "look at bow", "warm hands at fire",
+  VETH on the barrow stone). Too often worse than the menu.
+- **Stays with me:** Tova's long breath going out and the fire catching; Odd holding his daughter's
+  foot "the way you would hold a tool you had thought was lost"; robbers who wouldn't eat seed corn;
+  reavers who don't know how to ask. The first story will stay with me. The fights won't.
+- **Would people say wow?** After the first hour, yes, quietly. After three and a half, they'd say
+  "it's lovely, but".
+
+**The one change I'd make:** make the people know what has happened. Every character should know the
+main story and the side stories as far as they could have heard, and answer from their own point of
+view; no shared fallback lines; and every topic in a menu must work when typed. This is the crack I
+hit most often, it cost me the most trust, and it's what would make typing the richer way the game
+says it is. (The archer fight cost more in one go, but it's one place; this is everywhere.)
