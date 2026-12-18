@@ -73,6 +73,12 @@ export interface CharSpec {
   boots: RampName;
   collar?: RampName;
   cloak?: RampName;
+  /** A muffler wound round the neck, its end hanging. */
+  scarf?: RampName;
+  /** A pelt over the shoulders, short of a cloak. */
+  mantle?: RampName;
+  /** A shirt of rings over the tunic. */
+  mail?: boolean;
   dress?: boolean;
   apron?: RampName;
   eyes?: RampName;
@@ -358,6 +364,8 @@ export interface ItemDef {
   kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'wrap' | 'potion' | 'tome' | 'key' | 'food';
   /** Worn, how much of the cold's bite it keeps off, in percent (see Content.cold). A wrap is worn over whatever else is. */
   warm?: number;
+  /** Worn, how it changes the hero's look: armour first, then a wrap over it. */
+  wear?: Partial<CharSpec>;
   /**
    * What a trinket does for its wearer, in percent: harder blows (dmg), blows turned (armor),
    * faster mana (mana) or breath (stamina); or health returned per hundred seconds (regen).

@@ -40,6 +40,8 @@ const RAMPS = {
   cream: ['#8a7e6a', '#c4b8a0', '#efe6d2'],
   wight: ['#1c2a2c', '#36504e', '#5c7c74', '#8eac9e'],
   star: ['#aab4d8', '#fff6d6'],
+  /** Whatever a fire lights, out of doors at night: lit from within, so night does not dim it. */
+  ember: ['#3a2420', '#6a3c2c', '#985a38', '#c4824c', '#e8b070'],
 } as const;
 
 export type RampName = keyof typeof RAMPS;
@@ -55,7 +57,18 @@ export const PALETTE: RGB[] = [[0, 0, 0]];
 const rampIdx: number[][] = RAMP_NAMES.map((n) => RAMPS[n].map((c) => PALETTE.push(hex(c)) - 1));
 
 /** Colours that give their own light (flame, rune-glow): night does not dim them. */
-export const GLOWING = new Set<number>([...rampIdx[R.fire], ...rampIdx[R.glow], ...rampIdx[R.star]]);
+export const GLOWING = new Set<number>([...rampIdx[R.fire], ...rampIdx[R.glow], ...rampIdx[R.star], ...rampIdx[R.ember]]);
+
+/**
+ * For each colour, the ember tone it takes in firelight at night: [at the edge of the light, close
+ * to the fire]. The light is dim away from the fire, so even white snow takes a middle tone there.
+ */
+export const EMBER_OF = [0, 1].map((near) =>
+  PALETTE.map(([r, g, b]) => {
+    const lum = (0.3 * r + 0.55 * g + 0.15 * b) / 255;
+    return rampIdx[R.ember][Math.max(0, Math.min(4, Math.round(lum * 3.2 - 0.6) + near))];
+  }),
+);
 
 /** Interface colours. */
 export const UI = {

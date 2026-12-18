@@ -85,7 +85,7 @@ function cellarFloor(sc: Scene, fl: number, seed: number): void {
       const X = (x - 160) / scale + 1000 + hash2(r, 0, seed + 9) * 40;
       const tile = Math.floor(X / tw);
       const lx = X / tw - tile;
-      const flag = !earth || hash2(tile, r, seed + 16) > 0.72;
+      const flag = !earth;
       let s: number;
       if (flag) {
         s = 0.5 + 0.22 * (hash2(tile, r, seed + 15) - 0.5) + (fbm(x * 0.15, y * 0.3, seed + 18, 3) - 0.5) * 0.22;
@@ -103,21 +103,16 @@ function cellarFloor(sc: Scene, fl: number, seed: number): void {
  * dark stains where water seeps down. Laid on whatever the wall already is.
  */
 function mineVeins(sc: Scene, fl: number, seed: number): void {
-  const quartz = seed % 2 === 0;
+  // Flecks of ore in the rock, in a band where the seam ran, glinting under a light.
   const y0 = 24 + (seed % 7) * 6;
-  const tilt = ((seed % 5) - 2) * 0.08;
-  for (let x = 0; x < PW; x++) {
-    const cy = y0 + tilt * (x - 160) + 8 * (vnoise(x * 0.03, 1, seed) - 0.5);
-    // It comes and goes in the rock, thick in places and pinching out in others.
-    const run = vnoise(x * 0.025, 5, seed);
-    if (run < 0.42) continue;
-    const w = (0.5 + 2 * vnoise(x * 0.08, 2, seed)) * Math.min(1, (run - 0.42) * 6);
-    for (let y = Math.floor(cy - w); y <= cy + w; y++) {
-      if (y < 11 || y >= fl - 2) continue;
-      const i = y * PW + x;
-      if (sc.pri[i] !== 0) continue;
-      if (hash2(x, y, seed + 1) < 0.4) continue;
-      sc.put(x, y, quartz ? R.rock : R.earth, quartz ? 0.55 + 0.25 * hash2(x, y, seed + 2) : 0.35 + 0.25 * hash2(x, y, seed + 2), 0);
+  for (let k = 0; k < 40; k++) {
+    const fx = Math.floor(hash2(k, 1, seed) * PW);
+    const fy = Math.round(y0 + (hash2(k, 2, seed) - 0.5) * 18 + 6 * Math.sin(fx * 0.02 + seed));
+    if (fy < 11 || fy >= fl - 2) continue;
+    for (const [dx, dy] of [[0, 0], [1, 0], [0, 1]]) {
+      const i = (fy + dy) * PW + fx + dx;
+      if (fx + dx >= PW || sc.pri[i] !== 0 || sc.ramp[i] !== R.rock) continue;
+      sc.put(fx + dx, fy + dy, R.metal, dx || dy ? 0.35 : 0.6 + 0.3 * hash2(k, 3, seed), 0);
     }
   }
   // Seeps: dark wet streaks from the roof, two or three.

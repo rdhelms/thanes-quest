@@ -1,6 +1,6 @@
 // QA tool: a sheet of characters in every pose and facing, much enlarged, as a PNG.
 //
-//   npm run poses -- out.png odd marta kneeler hero
+//   npm run poses -- out.png odd marta kneeler hero hero+mail+muffler
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { charSprite } from '../src/engine/doll';
@@ -20,7 +20,9 @@ const W = cols * CW * K;
 const H = who.length * CH * K;
 const rgb = new Uint8Array(W * H * 3).fill(200);
 who.forEach((id, row) => {
-  const spec = id === 'hero' ? content.hero : content.chars[id].spec;
+  // hero+muffler+mail: the hero wearing those
+  const [base, ...worn] = id.split('+');
+  const spec = base === 'hero' ? Object.assign({}, content.hero, ...worn.map((w) => content.items[w].wear)) : content.chars[id].spec;
   let col = 0;
   for (const act of acts)
     for (const f of facings) {

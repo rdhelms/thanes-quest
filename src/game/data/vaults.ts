@@ -199,7 +199,7 @@ const floorHall: VaultPiece = {
       lookWhen: [{ if: [plate], look: 'The flagstone nobody wore. You know why now.' }],
       try: ['step round the flagstone'], tryWhen: [{ if: [plate], try: [] }],
     },
-    { id: 'pots', nouns: ['niche'], x: 120, y: 108, reach: 400, look: 'Pots in niches, stoppered once, and empty now. Whatever was in them was food, a long time ago, for somebody going a long way.' },
+    { id: 'pots', nouns: ['niche', 'pot'], x: 120, y: 108, reach: 400, look: 'Pots in niches, stoppered once, and empty now. Whatever was in them was food, a long time ago, for somebody going a long way.' },
   ],
   rules: [
     { on: ['look flagstone', 'look ground', 'knock flagstone', 'knock ground', 'pet flagstone'], if: [not(plate), not(plateSeen)], do: [{ set: '{room}.seen' }, { say: 'One flagstone, sharp at the edges and pale, in a path where every other has been worn hollow. Feet went round it, for as long as there were feet. You will go round it too.' }] },

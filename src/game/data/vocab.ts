@@ -164,6 +164,8 @@ export const vocab: VocabDef = {
     rune: ['runes', 'glyph', 'mark'],
     inscription: ['plaque', 'writing', 'letters', 'words', 'riddle', 'wall', 'walls', 'line', 'scratch', 'scratches', 'tally', 'tallies', 'count', 'notch', 'notches', 'chalk'],
     tarn: ['lake', 'pond', 'ice', 'mere', 'pool', 'lough', 'spring'],
+    pot: ['pots', 'crock', 'crocks', 'jar', 'jars', 'pottery', 'sherds', 'potsherds', 'shards'],
+    chink: ['crack', 'cracks', 'daylight', 'shaft of light', 'gap in the roof'],
     haystack: ['hay', 'haystacks', 'straw'],
     sheep: ['ewe', 'ewes', 'flock'],
     tent: ['tents'],
