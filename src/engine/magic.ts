@@ -5,13 +5,14 @@ import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
 
-export function cast(sim: Sim, noun: string | undefined): void {
+/** Cast a spell. Returns false (having said why) if it could not be cast. */
+export function cast(sim: Sim, noun: string | undefined): boolean {
   const p = sim.p;
-  if (!noun) return sim.say(sim.text('castWhat'));
+  if (!noun) return sim.say(sim.text('castWhat')), false;
   const spell = sim.content.spells[noun];
-  if (!spell || !p.spells.includes(spell.id)) return sim.say(sim.text('noSpell'));
+  if (!spell || !p.spells.includes(spell.id)) return sim.say(sim.text('noSpell')), false;
   const cost = spell.cost * (hasPerk(sim, 'thrift') ? 0.75 : 1);
-  if (p.mp < cost) return sim.say(sim.text('noMana'));
+  if (p.mp < cost) return sim.say(sim.text('noMana')), false;
   p.mp -= cost;
   sim.sound('cast');
   const sorcery = 1 + p.skills.sorcery.lv / 40;
@@ -33,6 +34,7 @@ export function cast(sim: Sim, noun: string | undefined): void {
     gainSkill(sim, 'mending', 5);
     sim.note('The air hardens around you.');
   }
+  return true;
 }
 
 /** Speak a runeword. Returns false (having explained why) if nothing happened. */

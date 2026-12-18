@@ -175,6 +175,132 @@ function icehole(sc: Scene, p: P): void {
   for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 4; dx++) sc.put(x + 8 + dx, y + 1 + dy, R.rock, 0.5 - 0.1 * dx, y + 3);
 }
 
+/** A small iron-bound box, its foot at x, y: shut, or (`open`) with its lid back, or (`broken`) in pieces. */
+function box(sc: Scene, x: number, y: number, v: string | undefined, base: number): void {
+  if (v === 'broken') {
+    // Staves and a lid, thrown apart, and a band of iron.
+    line(sc, x - 9, y - 1, x - 3, y - 3, R.wood, 0.42, base, 1.6);
+    line(sc, x + 2, y, x + 9, y - 2, R.wood, 0.3, base, 1.6);
+    line(sc, x - 2, y - 4, x + 3, y - 6, R.wood, 0.5, base, 1.4);
+    line(sc, x - 6, y + 1, x + 5, y + 1, R.metal, 0.35, base, 1);
+    return;
+  }
+  for (let dy = 0; dy < 6; dy++)
+    for (let dx = -6; dx <= 6; dx++) sc.put(x + dx, y - dy, R.wood, (dx < 0 ? 0.42 : 0.28) + 0.06 * hash2(x + dx, y - dy, 31), base);
+  for (const bx of [-4, 4]) for (let dy = 0; dy < 6; dy++) sc.put(x + bx, y - dy, R.metal, 0.3, base);
+  if (v === 'open') {
+    // The lid stands up behind it, and the inside is dark.
+    for (let dy = 6; dy < 11; dy++) for (let dx = -6; dx <= 6; dx++) sc.put(x + dx, y - dy, R.wood, 0.2 + 0.05 * hash2(dx, dy, 32), base - 1);
+    for (let dx = -5; dx <= 5; dx++) sc.put(x + dx, y - 6, R.ink, 0, base);
+  } else {
+    for (let dx = -6; dx <= 6; dx++) sc.put(x + dx, y - 6, R.wood, 0.55, base);
+    sc.put(x, y - 3, R.metal, 0.6, base);
+  }
+}
+
+/**
+ * A box frozen into a hummock of grey ice, where meltwater ran over it in some thaw and set again.
+ * `thawed`: thawed out and standing in slush; `open`: the same, opened; `broken`: burst, with the ice round it.
+ */
+function icebox(sc: Scene, p: P): void {
+  const { x, y } = p;
+  if (p.v === 'open' || p.v === 'broken' || p.v === 'thawed') {
+    for (let dy = -3; dy <= 3; dy++)
+      for (let dx = -15; dx <= 15; dx++) {
+        const d = Math.hypot(dx / 15, dy / 3.5);
+        if (d >= 1 + (hash2(x + dx, y + dy, 33) - 0.5) * 0.3) continue;
+        sc.put(x + dx, y + dy, d < 0.7 ? R.water : R.ice, d < 0.7 ? 0.25 + 0.2 * hash2(dx, dy, 34) : 0.5 + 0.3 * hash2(dx, dy, 35));
+      }
+    if (p.v === 'broken') for (const [dx, dy] of [[-12, -1], [11, 0], [-8, 2], [7, -3]]) for (let k = 0; k < 3; k++) sc.put(x + dx + k, y + dy - (k >> 1), R.ice, 0.85, y + 2);
+    box(sc, x, y, p.v === 'thawed' ? 'shut' : p.v, y + 2);
+    return;
+  }
+  // The hummock, and the box a dark shape in the heart of it.
+  for (let dy = -12; dy <= 2; dy++)
+    for (let dx = -14; dx <= 14; dx++) {
+      const top = -11 * Math.sqrt(Math.max(0, 1 - (dx / 14) ** 2)) + (hash2(x + dx, 5, 36) - 0.5) * 2;
+      if (dy < top) continue;
+      const inside = Math.abs(dx) <= 6 && dy <= 0 && dy > -7;
+      const rim = dy - top < 1.3;
+      // The box shows through the ice: wood and iron on every other pixel, ice on the rest.
+      if (inside && hash2(x + dx, y + dy, 39) < (dy === -6 ? 0.85 : 0.6)) sc.put(x + dx, y + dy, Math.abs(dx) === 4 ? R.metal : R.wood, Math.abs(dx) === 4 ? 0.35 : dx < 0 ? 0.4 : 0.28, y + 2);
+      else sc.put(x + dx, y + dy, R.ice, inside ? 0.45 : rim ? 0.95 : 0.55 + 0.25 * (dx < 0 ? 1 : 0.4) * (1 + dy / 12) + 0.1 * hash2(x + dx, y + dy, 38), y + 2);
+    }
+  // A glint on the iron of the lock, through the ice.
+  sc.put(x, y - 3, R.metal, 0.5, y + 2);
+  sc.put(x - 8, y - 7, R.snow, 1, y + 2);
+  sc.put(x - 7, y - 8, R.snow, 1, y + 2);
+  // It is drawn only while it is frozen in, so it is not in the way: nothing out of the ordinary
+  // in a place may ever shut anybody into a corner of it.
+}
+
+/**
+ * A pine with a bundle of hide hung high on one bough, on a cord, out of the reach of wolves.
+ * `down`: the bundle gone and the cord hanging; `felled`: the tree cut down, and only a stump
+ * left, with the trunk along the snow beside it.
+ */
+function hungpine(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const h = p.h ?? 78;
+  const seed = p.seed ?? 3;
+  if (p.v === 'felled') {
+    for (let dy = 0; dy < 5; dy++) for (let dx = -3; dx <= 3; dx++) sc.put(x + dx, y - dy, R.wood, dy === 4 ? 0.7 : dx < 0 ? 0.45 : 0.25, y);
+    // The trunk, lying where it fell, with a few green boughs still on it and snow along its top.
+    for (let k = 0; k < 44; k++) {
+      sc.put(x + 6 + k, y + 3 - Math.round(k * 0.06), R.wood, 0.3, y + 4);
+      sc.put(x + 6 + k, y + 2 - Math.round(k * 0.06), k % 7 < 3 ? R.snow : R.wood, k % 7 < 3 ? 0.9 : 0.42, y + 4);
+      if (k > 20 && k % 5 === 0) line(sc, x + 6 + k, y + 2, x + 9 + k, y - 2, R.pine, 0.3, y + 4, 1.4);
+    }
+    sc.blockEllipse(x, y - 1, 4, 2);
+    return;
+  }
+  PROPS.pine.draw(sc, { t: 'pine', x, y, h, seed }, { kind: 'outdoor' } as never);
+  const bx = x + Math.round(h * 0.16);
+  const by = y - Math.round(h * 0.62);
+  const low = y - Math.round(h * (p.v === 'down' ? 0.52 : 0.4));
+  for (let py = by; py < low; py++) sc.put(bx, py, R.cream, 0.55, y);
+  if (p.v === 'down') return;
+  // The bundle: oiled hide, roped round, with a little roof of snow on it.
+  for (let dy = -4; dy <= 4; dy++)
+    for (let dx = -3; dx <= 3; dx++) {
+      if ((dx / 3.4) ** 2 + (dy / 4.6) ** 2 >= 1) continue;
+      const roofed = dy < -2;
+      sc.put(bx + dx, low + 4 + dy, roofed ? R.snow : R.leather, roofed ? 0.95 : (dx < 0 ? 0.5 : 0.3) + (dy === 1 ? -0.15 : 0), y);
+    }
+}
+
+/**
+ * Something lying under the ice of a mere: a box lashed to a broken sledge. `under`: a dark shape
+ * seen through the ice; `up`: the ice broken open over it and the box afloat in black water;
+ * `held`: frozen fast at the top of new white ice; `gone`: a scar of new ice where it was.
+ */
+function sunken(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const v = p.v ?? 'under';
+  if (v === 'under') {
+    // Seen through the ice: the load, square and dark, and the long runner of the sledge beside it,
+    // curled up at its front. The edges go soft, the way things do under water.
+    const dark = (px: number, py: number, depth: number): void => {
+      if (hash2(px, py, 41) < depth) sc.put(px, py, R.water, 0.18 + 0.12 * hash2(px, py, 42));
+    };
+    for (let dy = -4; dy <= 2; dy++) for (let dx = -8; dx <= 6; dx++) dark(x + dx, y + dy, Math.abs(dx) > 6 || dy < -3 || dy > 1 ? 0.45 : 0.92);
+    for (let dx = -14; dx <= 12; dx++) dark(x + dx, y + 4, 0.75);
+    for (let k = 0; k < 3; k++) dark(x + 13 + k, y + 3 - k, 0.8);
+    return;
+  }
+  const rx = v === 'up' ? 15 : 13;
+  for (let dy = -5; dy <= 5; dy++)
+    for (let dx = -rx - 4; dx <= rx + 4; dx++) {
+      const d = Math.hypot(dx / rx, dy / 4.5);
+      if (d >= 1.2 + (hash2(x + dx, y + dy, 43) - 0.5) * 0.3) continue;
+      if (v === 'up') sc.put(x + dx, y + dy, d < 1 ? R.water : R.ice, d < 1 ? 0.04 + 0.12 * hash2(dx, dy, 44) : 0.85 + 0.15 * hash2(dx, dy, 45));
+      else sc.put(x + dx, y + dy, R.ice, 0.82 + 0.15 * hash2((x + dx) >> 1, y + dy, 46) - (hash2(dx, dy, 47) > 0.93 ? 0.4 : 0));
+    }
+  // Plates of broken ice, tipped up round the hole.
+  if (v === 'up') for (const [dx, dy] of [[-14, -2], [12, -3], [-9, 4], [10, 3]]) for (let k = 0; k < 4; k++) sc.put(x + dx + k, y + dy - (k >> 1), R.snow, 0.95, y + 5);
+  if (v === 'up' || v === 'held') box(sc, x + 1, y + 1, 'shut', y + 3);
+}
+
 /** A long hump of drifted snow with something asleep under it: a breathing-hole on top, and a little steam. */
 function hump(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -1110,6 +1236,9 @@ Object.assign(PROPS, {
   sledge: shaded(sledge, 6, 18, 3),
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),
+  icebox: shaded(icebox, 6, 14, 3),
+  hungpine: { draw: hungpine, shadow: (sc: Scene, p: P): void => void (p.v !== 'felled' && sc.shadowEllipse(p.x + (p.h ?? 78) * 0.2, p.y + 1, (p.h ?? 78) * 0.28, Math.max(2, (p.h ?? 78) * 0.05))) },
+  sunken: draw(sunken),
   post: draw(post),
   oven: shaded(oven, 6, 16, 3.5),
   scarp: draw(scarp),

@@ -486,6 +486,46 @@ export interface SightDef {
   life?: SpawnDef[];
 }
 
+/**
+ * Something that may be met many times out in the generated country: a small problem made of the
+ * world's own rules (ice melts, what is struck by VETH is thrown, the cold holds what ISKA holds),
+ * which can be solved more than one way. Placed by chance in cells of a kind that suits it, never
+ * where a sight stands, at most one to a cell. Its rules are a room's rules, with words filled in:
+ *
+ * - `{here}` is the cell's id, so that each place keeps its own flags (`{here}.open`);
+ * - `{purse}` is the silver it holds where it stands, which grows with distance from home, and
+ *   `{half}` half of it; in its rules' effects, `{ gold: 1 }` gives the whole purse and
+ *   `{ gold: 0.5 }` half of it;
+ * - `{trinket}` is one of the trinkets the country holds, and `{trinketName}` what it is called;
+ * - any other `{key}` is filled from one of `variants`, the same one throughout a place.
+ *
+ * The thing it is about is named by the find's own id.
+ */
+export interface FindDef {
+  id: string;
+  /** Kinds of country it may stand in. */
+  biomes: string[];
+  /** At least this far beyond the valley. */
+  minDepth?: number;
+  /** The chance of it in a cell of a kind that suits it. */
+  odds: number;
+  /**
+   * Where it stands: on a free spot in the foreground (the default), out on the ice of a mere
+   * (`ice`), or at the foot of a tree of its own, drawn as its prop, near the back (`tree`).
+   */
+  at?: 'spot' | 'ice' | 'tree';
+  /** A sentence for the place's description, so that it is noticed; and others used instead while their conditions hold, the first that fits. */
+  seen: string;
+  seenWhen?: { if: Cond[]; seen: string }[];
+  prop?: PropKind;
+  when?: { if: Cond[]; prop: PropKind }[];
+  thing: Omit<ThingDef, 'id' | 'x' | 'y'>;
+  rules: Rule[];
+  /** The silver in it near home: the purse grows by a third of this for every ring further out. */
+  purse?: number;
+  variants?: Record<string, string>[];
+}
+
 export interface FrontierDef {
   seed: number;
   /** Where each hand-made room sits on the map: x counts east, y counts south. */
@@ -609,6 +649,13 @@ export interface FrontierDef {
   trinkets?: string[];
   /** Things worth finding, each written by hand and each met once, somewhere out in the country. */
   sights?: SightDef[];
+  /** Things that may be met again and again out in the country, each a small problem the world's rules can solve. */
+  finds?: FindDef[];
+  /**
+   * What a runeword does to the country where nothing else answers it and nothing hostile is about:
+   * by kind of country as it is drawn, by the word's verb, one of these to each place.
+   */
+  wordSays?: Record<string, Record<string, string[]>>;
   text: {
     pines: BiomeText;
     open: BiomeText;
@@ -724,6 +771,13 @@ export interface FrontierDef {
     cryptReadAgain: string;
     cryptCoffins: string;
     cryptWayOut: string;
+    /** ORUN said in a vault: where a flagstone was laid to be stepped on, and where none was. Then the flagstone stepped round, once it has been seen. */
+    cryptTrapSeen?: string;
+    cryptOrun?: string;
+    cryptTrapStep?: string;
+    /** VETH said in a vault, by the coffins: a lid thrown off, %s being the silver under it; and said there again. */
+    cryptLid?: string;
+    cryptLidDone?: string;
   };
 }
 

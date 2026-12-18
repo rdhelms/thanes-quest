@@ -139,6 +139,12 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say('The pitch catches and the torch flares. The dark backs off a few paces and waits.');
   },
 
+  /** A deadline: `arg` is "flag=ticks", and the flag holds the tick that many from now (see the `due` condition). */
+  until: (sim, arg) => {
+    const [flag, ticks] = String(arg).split('=');
+    sim.state.flags[flag] = sim.state.tick + (Number(ticks) || 0);
+  },
+
   /** A night's sleep. */
   rest: (sim) => {
     const p = sim.p;
