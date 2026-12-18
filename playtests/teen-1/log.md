@@ -279,3 +279,59 @@ the delivery guy. But the ISKA reveal was mine because I touched the stone.
 shots/tova.png. Picture shows the fire roaring and the hall full. 31 minutes, first story done.
 That's like a short story-game chapter. Worth it so far.
 
+## 04:47 (0:47)
+
+Clock jumped from 0:32 to 0:44 in one go when I walked out of the hall. (Some long scene of words
+started; I don't know why so much time counted. Noting it, can't judge.)
+
+Marta gives me a coal in a horn box: "Breathe on that and it'll bring you back to this one,
+wherever you are. One, and what you can carry in your arms. Don't sneeze." lol. Fast travel home.
+"As far as you know, nothing has ever been made to bring you back anywhere." <- ok that's sad, I
+like that. I'm a nobody with no name and now somebody made me a way home.
+
+Marta: the old Elder showed her an empty place in the barrow "swept clean with nobody in it. She
+told me to keep it swept. She didn't know who for. I've swept it forty years." / "You can have the
+ring," says Marta. "I'll keep the broom." Ha. Also: so the empty cup and the swept place are for
+the Thane = me? or for whoever "the Thane" is. Theory: there's an old Thane who's coming back /
+was buried. I'm a bit worried the empty barrow place is for me (dead). lol.
+
+Tova wakes up: "Have you got a name?" ... "Then you're Biscuit," she says. HAHAHA. Best line in the
+game. I'm Biscuit now. I'd tell my friends that.
+"I was going to say something... It's gone." Aw. A bit of a letdown honestly, I wanted it to be
+something. But I get it.
+
+TOLD: Marta: "Go up past Gorm's to the tarn, at the top of the valley, and ask Fenn why. He'll tell
+you it's my fault. He'll be half right." "Next winter will be colder than this one. She'll be eight."
+Second story starting I guess. Fenn = the guy who taught Marta and Runa letters.
+
+First story done at ~0:31. It took me about half an hour. It was short but it actually had a twist
+I figured out. That's more than most phone games.
+
+## 04:51 (0:51)
+
+Marta "The old words": "I was nine. I never said it again. Not till midwinter, with the child going
+out of the world in front of me and nothing else in my hand." ... "I knew what it was costing, by
+the second day. I could not stop." So she confirms it. It's a bit of a spell-it-out after I'd worked
+it out, but it felt good to be right and it's short.
+
+Side job from Marta: reavers at Thorn Dell, 25 silver. "New task: The Elder's Work." The map now has
+"The Frozen Tarn (2 north, 2 east)" with a flag. That's helpful on a phone.
+
+Village picture after the fix: the words said "There is smoke from every roof." The picture still
+only shows smoke from the inn chimney, the hall and the other house don't smoke. Noticed, didn't
+cost me anything.
+
+Coals: "Halla's three coals have gone out in it, the way coals do that nobody feeds." ok fine, so
+they were just a "for all the good they'll do" thing. I wasted a minute on them earlier though.
+
+Walking out of the hall and pressing up on the pad walked me straight back INTO the hall, because
+the door is right there. Annoying on phone.
+
+The Barrow (north of the village). A big stone door with a rune. `touch rune`: "it is not a word of
+power, or not one meant for the living." `open door`: "It is a door for the dead, and for a village
+carrying one of them. It is not for one person with cold hands."
+DOESN'T FIT (story): Marta said the old Elder "took me up to the barrow, and showed me a place in it
+that was swept clean... I've swept it forty years." But the door needs a whole village to move. How
+does an old woman get in to sweep every year? Maybe there's another way in. Cost: none, it just made
+me go "huh?". Noting it in case it's a clue.
+
