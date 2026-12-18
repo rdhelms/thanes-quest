@@ -708,3 +708,38 @@ SOL: "For a moment it is noon here, whatever the hour." Cool.
 Fair puzzle: Fenn told me where, and "only after dark", and the game let me just type "wait until
 night". 
 
+## clock 2:21 (~1:48 real)
+
+Coal home. Marta: "Wipe your feet." And "Tova is sitting by the hearth with a lump of purple wool,
+which Marta is teaching her to knit, badly. It is Marta's own muffler, unravelled." !!! Her purple
+muffler was "the only colour about her". She unravelled it for the kid. I noticed that and it got
+me. That's the best "show don't tell" bit so far.
+
+Tova: "Not Door." She studies you. "Wolf." / You point out that you are not a wolf. / "Big Wolf,"
+says Tova, conceding the point. LOL. Biscuit -> Door -> Big Wolf. I'd screenshot this for my friends.
+
+Journal: "The gate is north: past the barrow, past the Hanging Tree, past the first wall, in the last
+wall you can see." Going. I want to see the end of this one.
+
+## clock 2:23 (~1:50 real)
+
+Barrow: there's a new little stone pile drawn by the left statue. Tapped it: "a new cairn of field
+stones, long enough for somebody lying down, outside the door. An iron door-key hangs on a thong
+from the top stone." OH. "The cairn" Marta meant was Ragna's grave, not the waymark. So my earlier
+DOESN'T FIT about the key was me misreading. Correcting that. And finding it here on my own, drawn
+in the picture, was a really nice quiet moment. "Outside the door. She'd have liked that better."
+
+## clock 2:25 (~1:52 real)
+
+The Gate is "8 north". Couldn't walk north from the barrow (the mound fills the top), went east to
+Alder Track, then north: The Grey Crags. Wolf AGAIN ("A wolf has lifted its head...") the moment I
+arrived. Guard/hit/guard/hit... and while guarding I somehow slid onto the next screen north, a dead
+wood, with "Two dead walkers have seen you, and are coming." and the wolf came WITH me.
+
+SOL: "The dead flinch from it as from a blow, and turn their faces away, and go on their way as if
+you were not there." OK, SOL works exactly like Fenn said. That felt fair and powerful. Killed the
+wolf ("You take the pelt"). Health about half.
+
+Third wolf fight tonight. Wolves are the most common thing in this game and every one is the same
+fight. I'm tired of wolves.
+
