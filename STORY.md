@@ -477,6 +477,36 @@ FURTHER TO GO THAN I DO. A hero who takes it can carry more for good. ORUN shows
 every stone of the cairn, the oldest at the bottom: BELLS, RED CLOTH, NEEDLES, THE GOOD KETTLE, then
 HER CHAIR, and on the top stone, THE FRAME. I GO ON LIGHTER.
 
+## Met again and again in the wild
+
+These are not stories so much as the country's own rules at work, and each can be met in many
+places. Each is a small problem with more than one way through: the quick ways are the runewords
+and spells, the slow ones need a tool and an hour or two. They are what people fleeing the cold
+left behind, and the boxes hold small glimpses of who they were (a pair of children's boots; a
+letter gone to pulp; a shirt with RAFN burned on the lid of its chest; a mended wooden bird).
+
+**A box frozen into the ice.** Meltwater ran over it in some thaw and set again. Flame, or SOL's
+noon, thaws it out; so does a fire lit against it with a flint, in an hour; so does a blade, in two.
+VETH bursts it, and half the silver goes into the drift. ISKA only freezes it in further.
+
+**A bundle hung high in a pine.** A hunter's, hung out of the reach of wolves, and never taken
+down. VETH shakes it out of the tree. An arrow can cut the cord, once the hand is steady enough. A
+hatchet brings the whole tree down, in an hour. Nobody can climb a trunk cased in ice.
+
+**A sledge under the ice of a mere.** Somebody crossed too early in the year. VETH breaks the ice
+over it and a box comes up, already sinking; ISKA (or Frost) freezes it fast at the top, to be
+opened at leisure. A blade can break the ice too, in an hour. Anybody who grabs the box out of the
+black water by hand gets it, and the cold of the mere with it.
+
+**In the vaults.** ORUN shows the flagstone laid to be stepped on, and it is then stepped round.
+VETH throws a coffin's lid off: the silver under the folded hands is there for the taking, and the
+hands unfold.
+
+Said anywhere else in the country, with nothing hostile about, each word does what it would to the
+kind of place it is said in: VETH brings the snow off the pines, ISKA fills a ruin's cut letters
+with frost so that for a moment they can be seen, SOL throws the shadows of walls that are no
+longer there.
+
 ## Far places
 
 **The Sunken Bell**, far to the east. A great bronze bell stands frozen into a mere. Cast into its

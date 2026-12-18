@@ -2,6 +2,7 @@
 // draws on; the screens themselves are made as the player walks into them.
 
 import type { FrontierDef, SightDef } from '../../engine/types';
+import { finds, wordSays } from './finds';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
 // something to read, something to try, and something that only ORUN shows. All but the last are
@@ -518,6 +519,8 @@ export const frontier: FrontierDef = {
   rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
   sights,
+  finds,
+  wordSays,
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
   // little does. A reaver camp is never empty.
   quiet: {
@@ -829,6 +832,11 @@ export const frontier: FrontierDef = {
     cryptReadAgain: 'It has nothing more to tell you.',
     cryptCoffins: 'Stone coffins and burial niches. You have learned not to lift lids.',
     cryptWayOut: 'The stair back up to the snow.',
+    cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
+    cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
+    cryptTrapStep: 'You step round the flagstone that sits proud of the others.',
+    cryptLid: 'VETH. The lid of the nearer coffin shoots off its end and breaks on the floor like a dropped plate. Inside, somebody lies with their hands folded on a heap of old silver. You take it: %s silver. Then the hands unfold.',
+    cryptLidDone: 'VETH. The broken lid rocks on the floor, and is still. The coffin has nothing more to give, and nobody left in it to give it.',
   },
 };
 

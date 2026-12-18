@@ -1062,7 +1062,10 @@ export function command(sim: Sim, line: string, afoot = false): void {
     }
     return;
   }
-  const { nouns } = r;
+  // "It" is whatever was last named, in this room: "look at the box", then "open it".
+  let { nouns } = r;
+  if (!nouns.length && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
+  else if (nouns.length) sim.it = nouns.filter((n) => !DIRS[n]);
   let { verb } = r;
   // "Take the bottle to Marta" is giving it to her; "leave the silver on the anvil" is putting it there.
   if (verb === 'take' && nouns.length === 2 && carriedItem(sim, nouns[0]) && find(sim, nouns[1])?.k === 'char') verb = 'give';
@@ -1075,7 +1078,8 @@ export function command(sim: Sim, line: string, afoot = false): void {
   // A runeword does its work first; the room may then react to having heard it. It can be typed
   // bare ("veth") or spoken ("say veth", "shout veth").
   const words = Object.values(sim.content.words);
-  const word = words.find((w) => w.verb === verb) ?? (SPEAKING.includes(verb) && nouns.length === 1 ? words.find((w) => w.verb === nouns[0]) : undefined);
+  // "Say veth to the box" is the word said, whatever it is said to.
+  const word = words.find((w) => w.verb === verb) ?? (SPEAKING.includes(verb) && nouns.length ? words.find((w) => w.verb === nouns[0]) : undefined);
   if (word) {
     // What saying it here would mean can be weighed before it is said: a room may answer the
     // thought of it ("say sol"), and then the word stays unspoken and costs nothing.
@@ -1097,6 +1101,16 @@ export function command(sim: Sim, line: string, afoot = false): void {
     if (at) sim.approach(at, line);
     return !!at;
   };
+  // A spell is cast first, and then what it was cast at may answer it, as a runeword's
+  // surroundings do: the cost is paid either way, and a spell that cannot be cast does nothing.
+  // Somebody who names a spell across the picture is walked to whatever would answer it first.
+  const spell = verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && sim.p.spells.includes(nouns[0]) ? nouns[0] : null;
+  if (verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && !spell) return void sim.say(sim.text('noSpell'));
+  if (spell) {
+    if (nearer(sim.room.rules)) return;
+    if (cast(sim, spell)) fire(sim, sim.room.rules, 'cast', [spell]);
+    return;
+  }
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;
   if (builtin(sim, verb, nouns, walk ? line : null, qty)) return;
   if (nearer(sim.content.rules) || fire(sim, sim.content.rules, verb, nouns)) return;

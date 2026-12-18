@@ -183,6 +183,12 @@ the game:
   bear, a ferry-horn by a frozen mere, a bread oven in a ruin, a door with no house round it.
   Each can be looked at and tried, and each shows something more to the word ORUN. Two of them send
   the finder back to the village with something for somebody.
+- **The world's own rules.** The runewords and spells work on the country as well as on what
+  lives in it. Out in the wild, again and again, there are boxes frozen into ice, bundles hung high
+  in pines, and sledges under the ice of meres: each can be got at with a word or a spell (fire
+  thaws, VETH throws, ISKA holds), or more slowly with a tool and an hour or two. In the vaults ORUN
+  shows the trap and VETH throws a coffin's lid off. Said anywhere else with nothing hostile about,
+  a word does what it would to that kind of country.
 - **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
   a bow does not have to.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
@@ -339,6 +345,13 @@ the player to it. Give each something to read, something to try, and something o
 Two things to know. A sight gives no score: the walkthrough test must earn every score award the
 content declares, and it does not go looking for these. And `npm test` checks every sight's words
 against the vocabulary, tries what each offers, and walks to each from across its screen.
+
+Things met again and again (a box frozen into ice, say) are "finds": the `finds` list in
+`src/game/data/finds.ts`, written the same way, with `{here}` for the place's own flags, `{purse}`
+for silver that grows with distance from home, and variants so that no two read alike (see
+`FindDef` in `src/engine/types.ts`). `tests/finds.test.ts` plays each one every way it can be done.
+A spell is cast before a room's rules hear it (`cast flame`), as a runeword is spoken before they
+hear it (`veth`), so a rule for either costs what the spell or the word costs.
 
 ## QA tools
 

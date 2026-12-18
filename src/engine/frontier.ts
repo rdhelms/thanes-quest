@@ -5,7 +5,7 @@
 
 import { buildScene } from './build';
 import { mix, stream } from './noise';
-import type { Content, DoorDef, Effect, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef } from './types';
+import type { Content, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef } from './types';
 import { blockedEdges, canReach, reachable } from './walk';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
@@ -952,6 +952,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     );
   }
 
+  // Now and then, a small problem made of the world's own rules (see placeFind). Which one is
+  // known before the small things are laid out, so that a chest of silver does not stand beside
+  // another box that answers to the same name.
+  const finding = bare || valley || sight || hold ? null : chooseFind(c, X, Y, biome, depth, attempt);
+  const boxed = !!finding?.def.thing.nouns.includes('chest');
+
   // Small things to find.
   if (!bare) {
     // A waymark: a cairn that points the way home.
@@ -971,8 +977,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         const silver = 6 + level * 4 + Math.floor(roll() * 6);
-        things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: f.text.chest });
-        rules.push(
+        if (!boxed) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: f.text.chest });
+        if (!boxed) rules.push(
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
             on: ['open chest', 'take chest'], if: [{ near: 'cache' }],
@@ -1000,6 +1006,16 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         );
       }
     }
+  }
+
+  // It goes where nothing else stands, placed after everything else so that nothing moves for it.
+  const found = finding ? placeFind(c, finding, level, layers, props, things, clear) : null;
+  if (found) {
+    const { def, at, fill } = found;
+    if (def.prop) props.push({ ...def.prop, x: at[0], y: at[1] });
+    for (const w of def.when ?? []) when.push({ if: fill(w.if), props: [{ ...w.prop, x: at[0], y: at[1] }] });
+    things.push({ reach: 34, ...fill(def.thing), id: def.id, x: at[0], y: at[1] + 2 });
+    rules.push(...fill(def.rules));
   }
 
   // Where the dead walked by day, they are still to be seen once they walk no longer.
@@ -1068,6 +1084,23 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(opened ? [{ if: [{ flag: opened.flag }], look: lookOpen }] : []),
     ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),
   ];
+  // A runeword said where nothing else answers it, and nothing hostile is about, does to the
+  // country what it would do: the same words every time in the same place.
+  for (const [verb, says] of Object.entries(f.wordSays?.[ground] ?? {}))
+    if (says.length) rules.push({ on: verb, if: [{ quiet: true }], do: [{ say: says[mix(X, Y, f.seed, 4409 + verb.charCodeAt(0)) % says.length] }] });
+
+  // What has been found here is part of how the place looks, as it now stands.
+  if (found) {
+    const { def, fill } = found;
+    const seen = fill(def.seen);
+    const states = (def.seenWhen ?? []).map((w) => ({ if: fill(w.if), seen: fill(w.seen) }));
+    const plain = lookWhen.splice(0);
+    for (const st of states) {
+      for (const e of plain) lookWhen.push({ if: [...st.if, ...e.if], look: `${e.look} ${st.seen}` });
+      lookWhen.push({ if: st.if, look: `${look} ${st.seen}` });
+    }
+    for (const e of plain) lookWhen.push({ if: e.if, look: `${e.look} ${seen}` });
+  }
   return {
     id,
     name: sight ? sight.name : nameAt(c, X, Y),
@@ -1075,7 +1108,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
     ...(hold && out ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
-    look,
+    look: found ? `${look} ${found.fill(found.def.seen)}` : look,
     ...(lookWhen.length ? { lookWhen } : {}),
     scene: { kind: 'outdoor', horizon: hz, walkTop, layers, props, ...(when.length ? { when } : {}) },
     exits,
@@ -1085,6 +1118,76 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     spawns,
     rules,
   };
+}
+
+/**
+ * Which of the finds, if any, stands in a cell, and where; and how its words are filled in there
+ * (see FindDef). Drawn from the cell's own dice for finds, never from the ones the rest of the cell
+ * is made from.
+ */
+function chooseFind(c: Content, X: number, Y: number, biome: string, depth: number, attempt: number): { def: FindDef; roll: () => number; id: string } | null {
+  const f = c.frontier!;
+  const roll = stream(mix(X, Y, f.seed, 6151 + attempt));
+  const fits = (f.finds ?? []).filter((d) => d.biomes.includes(biome) && depth >= (d.minDepth ?? 1));
+  if (!fits.length) return null;
+  // One roll decides whether there is anything, and which of those that suit the place.
+  const odds = fits.reduce((sum, d) => sum + d.odds, 0);
+  let r = roll() * Math.max(1, odds);
+  const def = fits.find((d) => (r -= d.odds) < 0);
+  return def ? { def, roll, id: wildId(X, Y) } : null;
+}
+
+function placeFind(
+  c: Content, chosen: { def: FindDef; roll: () => number; id: string }, level: number,
+  layers: LayerDef[], props: PropDef[], things: ThingDef[], clear: (x: number, y: number, r: number) => boolean,
+): { def: FindDef; at: [number, number]; fill: <T>(v: T) => T } | null {
+  const f = c.frontier!;
+  const { def, roll, id } = chosen;
+  // Two things answering to the same name would be one too many.
+  if (def.thing.nouns.some((n) => things.some((t) => t.nouns.includes(n) && (t.reach ?? 30) < 100))) return null;
+  const free = (x: number, y: number, r: number): boolean =>
+    !props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10) && !things.some((t) => (t.reach ?? 30) < 100 && Math.abs(t.x - x) < r + 16 && Math.abs(t.y - y) < 12);
+  let at: [number, number] | null = null;
+  for (let k = 0; k < 16 && !at; k++) {
+    if (def.at === 'ice') {
+      const ice = layers.find((l) => l.t === 'ice') as (LayerDef & { x: number; y: number; rx: number }) | undefined;
+      if (!ice) return null;
+      const x = Math.round(ice.x + (roll() - 0.5) * ice.rx * 0.9);
+      const y = Math.round(ice.y - 1 + roll() * 3);
+      if (Math.abs(x - 160) > 14 && free(x, y, 10)) at = [x, y];
+    } else if (def.at === 'tree') {
+      const x = Math.round(30 + roll() * 260);
+      const y = Math.round(114 + roll() * 7);
+      if (clear(x, y, 8) && free(x, y, 8)) at = [x, y];
+    } else {
+      const x = Math.round(roll() < 0.5 ? 40 + roll() * 90 : 190 + roll() * 90);
+      const y = Math.round(152 + roll() * 10);
+      if (free(x, y, 10)) at = [x, y];
+    }
+  }
+  if (!at) return null;
+  const purse = Math.round((def.purse ?? 0) * (1 + level / 3) + roll() * 4);
+  const variant = def.variants?.length ? def.variants[Math.floor(roll() * def.variants.length)] : {};
+  const trinket = f.trinkets?.length ? f.trinkets[Math.floor(roll() * f.trinkets.length)] : '';
+  const words: Record<string, string> = {
+    ...variant, here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
+    ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
+  };
+  // A variant's words may themselves hold words to fill in ("{purse} silver"): one more pass does them.
+  const once = (s: string): string => s.replace(/\{(\w+)\}/g, (all, k: string) => words[k] ?? all);
+  const text = (s: string): string => once(once(s));
+  // Silver is counted in purses only where it is given: in what a rule does, not what it asks.
+  const fill = <T>(v: T, given = false): T => {
+    if (typeof v === 'string') return text(v) as T;
+    if (Array.isArray(v)) return v.map((x) => fill(x, given)) as T;
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) out[k] = given && k === 'gold' && typeof x === 'number' ? Math.round(purse * x) : fill(x, k === 'do' || (given && k !== 'if'));
+      return out as T;
+    }
+    return v;
+  };
+  return { def, at, fill };
 }
 
 /** The vault under a ruined tower: dark, guarded, and worth the trouble. */
@@ -1123,6 +1226,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
   const trap = roll() < 0.4;
   const waking: Effect[] = ambush ? [...Array.from({ length: count }, (_, k) => ({ spawn: kinds[k % kinds.length], x: posts[k][0], y: posts[k][1], level })), { say: f.text.cryptWake }] : [];
   const silver = 24 + level * 12 + Math.floor(roll() * 10);
+  const lid = 10 + level * 6;
   const text = f.text.crypt;
   // Some hoards hold more than silver. Which, if any, depends on the place, so vaults differ.
   const trinket = f.trinkets?.length && roll() < 0.6 ? f.trinkets[mix(X, Y, f.seed, 5) % f.trinkets.length] : null;
@@ -1165,7 +1269,21 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       { on: ['read rune', 'pet rune', 'read inscription'], if: [{ near: 'rune' }], do: [{ set: `rune.${id}` }, { run: 'study', arg: 25 }, { sound: 'word' }, { score: 2, id: `rune.${id}` }, { say: f.text.cryptRead }] },
       { on: ['read rune', 'pet rune', 'read inscription'], do: [{ say: 'You are not close enough.' }] },
       { on: ['enter', 'climb', 'exits', 'enter arch', 'climb arch', 'enter door'], do: [{ say: f.text.stairBelow }] },
+      // A flagstone that ORUN has shown is stepped round; one that has not been seen is stepped on.
+      ...(trap && f.text.cryptTrapStep ? [{ zone: 'plate', if: [{ flag: `trap.${id}.seen` }, { not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { note: f.text.cryptTrapStep }] } as Rule] : []),
       ...(trap ? [{ zone: 'plate', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { sound: 'hurt' }, { hurt: 6 + level * 2, why: f.text.cryptTrap }, { say: f.text.cryptTrap }] } as Rule] : []),
+      ...(trap && f.text.cryptTrapSeen ? [{ on: 'orun', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}.seen` }, { say: f.text.cryptTrapSeen }] } as Rule] : []),
+      ...(f.text.cryptOrun ? [{ on: 'orun', do: [{ say: f.text.cryptOrun }] } as Rule] : []),
+      // The dead in the coffins keep what was buried with them, unless somebody throws the lid off.
+      ...(f.text.cryptLid && kinds.length
+        ? [
+            { on: 'veth', if: [{ flag: `lid.${id}` }, { quiet: true }], do: [{ say: f.text.cryptLidDone ?? '' }] },
+            {
+              on: 'veth', if: [{ not: { flag: `lid.${id}` } }, { quiet: true }],
+              do: [{ set: `lid.${id}` }, { gold: lid }, { sound: 'take' }, { say: f.text.cryptLid.replace('%s', String(lid)) }, { spawn: kinds[0], x: 124, y: 162, level }],
+            },
+          ] as Rule[]
+        : []),
     ],
   };
 }

@@ -191,6 +191,8 @@ export class Sim {
   }
   /** Whoever was last spoken with in this room: a bare "the walking dead" is said to them. Not saved. */
   talking: string | null = null;
+  /** The nouns of the last line that named anything, here: what "it" means. */
+  it: string[] = [];
   /** How many passing remarks have been made: lets a caller tell whether something already spoke up. */
   notes = 0;
   note(text: string): void {
@@ -541,7 +543,7 @@ export class Sim {
     const p = this.p;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
-    if (this.state.room !== id) this.talking = null;
+    if (this.state.room !== id) (this.talking = null), (this.it = []);
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];

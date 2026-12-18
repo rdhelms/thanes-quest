@@ -313,7 +313,8 @@ export function awardsOnOffer(): Map<string, number> {
     if (Array.isArray(v)) v.forEach(visit);
     else if (v && typeof v === 'object') {
       const o = v as Record<string, unknown>;
-      if (typeof o.score === 'number' && typeof o.id === 'string') points.set(o.id, o.score);
+      // An award with a place's id still to be filled in (a find's) is earned out in the country, not on the story's road.
+      if (typeof o.score === 'number' && typeof o.id === 'string' && !o.id.includes('{')) points.set(o.id, o.score);
       Object.values(o).forEach(visit);
     }
   };
@@ -328,7 +329,8 @@ export function pointsOnOffer(): number {
     if (Array.isArray(v)) v.forEach(visit);
     else if (v && typeof v === 'object') {
       const o = v as Record<string, unknown>;
-      if (typeof o.score === 'number' && typeof o.id === 'string') points.set(o.id, o.score);
+      // An award with a place's id still to be filled in (a find's) is earned out in the country, not on the story's road.
+      if (typeof o.score === 'number' && typeof o.id === 'string' && !o.id.includes('{')) points.set(o.id, o.score);
       Object.values(o).forEach(visit);
     }
   };

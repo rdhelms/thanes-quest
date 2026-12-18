@@ -1,0 +1,427 @@
+// Things that may be met again and again out in the generated country: small problems made of
+// the world's own rules, each to be solved more than one way. Ice melts for fire, for SOL's noon,
+// and for an hour's work with a blade. VETH throws whatever it is said at, and does not do it
+// gently. What ISKA holds stays where it is. A bow reaches what an arm does not. The quick ways
+// are the runewords and spells; the slow ones need only patience, and a tool, and time.
+//
+// {here}, {purse}, {half}, {trinket} and {trinketName} are filled in where each one stands, and
+// any other {word} from one of its variants: see FindDef.
+
+import type { Cond, FindDef } from '../../engine/types';
+
+const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
+const flag = (f: string): Cond => ({ flag: f });
+const not = (c: Cond): Cond => ({ not: c });
+const knows = (k: string): Cond => ({ knows: k });
+const QUIET: Cond = { quiet: true };
+const BUSY: Cond = { quiet: false };
+const THAW: Cond = { flag: 'winter.broken' };
+
+// ---------------------------------------------------------------------------------------------
+// A box frozen into ice.
+
+const thawed = flag('{here}.thawed');
+const burst = flag('{here}.burst');
+const freed: Cond = { any: [thawed, burst] };
+const opened = flag('{here}.box');
+
+const MELT = ['melt chest', 'melt tarn', 'melt', 'melt chest *', 'melt tarn *', 'warm chest', 'warm tarn', 'warm', 'warm chest *', 'warm tarn *'];
+const FLINT = ['light hearth', 'light', 'light tarn', 'light chest', 'use flint', 'use flint tarn', 'use flint chest', 'light hearth chest', 'light hearth tarn'];
+const TORCH = ['use torch chest', 'use torch tarn', 'melt chest torch', 'melt tarn torch', 'light tarn torch', 'light chest torch', 'warm chest torch', 'warm tarn torch'];
+// Cutting it out is a long job, and only somebody who says they mean to do it sets to.
+const HACK = ['chop tarn', 'chop chest', 'chop', 'dig tarn', 'dig chest', 'take tarn', 'dig', 'chop tarn *', 'chop chest *', 'dig tarn *', 'dig chest *'];
+const HIT = ['attack tarn', 'attack chest', 'attack tarn *', 'attack chest *'];
+const OPEN = ['open chest', 'take chest'];
+
+const icebox: FindDef = {
+  id: 'icebox',
+  biomes: ['pines', 'open', 'deadwood', 'crags', 'ruin', 'camp', 'mere'],
+  odds: 0.13,
+  purse: 14,
+  seen: 'Something square is frozen into a hummock of ice at the foot of a drift.',
+  seenWhen: [
+    { if: [opened, thawed], seen: 'A box stands open in a puddle of ice at the foot of a drift.' },
+    { if: [thawed], seen: 'A box stands in a puddle of ice at the foot of a drift, thawed out.' },
+    { if: [burst], seen: 'Bits of a box lie about in the snow at the foot of a drift.' },
+  ],
+  when: [
+    { if: [not(freed)], prop: { t: 'icebox' } },
+    { if: [thawed, not(opened)], prop: { t: 'icebox', v: 'thawed' } },
+    { if: [thawed, opened], prop: { t: 'icebox', v: 'open' } },
+    { if: [burst], prop: { t: 'icebox', v: 'broken' } },
+  ],
+  thing: {
+    nouns: ['chest', 'tarn'],
+    look: '{look}',
+    lookWhen: [
+      { if: [opened], look: 'The box stands open in a puddle that is already freezing again. You have had what was in it.' },
+      { if: [thawed], look: 'The box, thawed out of its ice and standing in a puddle, steaming a little. The lid is free.' },
+      { if: [burst], look: 'Staves, a lid and a band of iron, scattered over the snow with the ice they were frozen in. It was a box.' },
+      { if: [THAW], look: '{look} The ice round it has gone soft and grey, and is running at the edges.' },
+    ],
+    try: ['open the box', 'hack at the ice'],
+    tryWhen: [
+      { if: [{ any: [opened, burst] }], try: [] },
+      { if: [{ any: [thawed, THAW] }], try: ['open the box'] },
+      { if: [{ has: 'flint' }], try: ['open the box', 'light a fire', 'hack at the ice'] },
+    ],
+  },
+  rules: [
+    // Opening it.
+    { on: OPEN, if: [burst], do: [{ say: 'There is nothing left in it to take. There is not a great deal left of it.' }] },
+    { on: OPEN, if: [opened], do: [{ say: 'Empty. You saw to that.' }] },
+    {
+      on: OPEN, if: [thawed, near('icebox')],
+      do: [
+        { set: '{here}.box' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { say: 'The lid comes up stiffly. {inside}' },
+        { chance: 0.4, do: [{ give: 'potion', took: 'And a red draught, wrapped in a stocking.' }] },
+      ],
+    },
+    {
+      on: OPEN, if: [THAW, not(freed), near('icebox')],
+      do: [
+        { set: '{here}.thawed' }, { set: '{here}.box' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { say: 'The ice round the box is rotten with the thaw: it comes away in grey handfuls, and the lid comes up after it. {inside}' },
+      ],
+    },
+    { on: OPEN, if: [near('icebox')], do: [{ say: 'It is frozen in to the hasp. A blade would be a good two hours at it, and come away the worse. Something warm would be quicker.' }] },
+    { on: OPEN, do: [{ say: 'You are not close enough.' }] },
+
+    // Fire, and noon.
+    {
+      on: 'cast flame', if: [not(freed), near('icebox', 120)],
+      do: [{ set: '{here}.thawed' }, { say: 'The flame strikes the hummock and spreads over it like water. The ice slumps, and runs, and lets go; and there is the box, steaming, in a puddle.' }],
+    },
+    {
+      on: 'sol', if: [not(freed), near('icebox', 140)],
+      do: [{ set: '{here}.thawed' }, { say: 'SOL. For a moment it is noon, and noon in high summer: the hummock goes clear, then grey, then runs off the box in a hundred little streams. Then it is winter again, and the puddle is freezing round your boots.' }],
+    },
+    { on: [...MELT, ...FLINT, ...TORCH], if: [not(freed), near('icebox'), BUSY], do: [{ say: 'Not with that about.' }] },
+    {
+      on: TORCH, if: [not(freed), near('icebox'), { has: 'torch' }],
+      do: [
+        { run: 'pass', arg: 200 }, { set: '{here}.thawed' },
+        { say: 'You light the torch and hold it to the ice. It hisses, and sweats, and gives way a finger\'s breadth at a time, and the torch is half burned down before the box comes loose. It does.' },
+      ],
+    },
+    { on: MELT, if: [not(freed), near('icebox'), knows('flame')], do: [{ cmd: 'cast flame' }] },
+    {
+      on: [...MELT, ...FLINT], if: [not(freed), near('icebox'), { has: 'flint' }],
+      do: [
+        { run: 'pass', arg: 400 }, { set: '{here}.thawed' }, { set: 'hero.pose', to: 'sit' },
+        { say: 'You scrape the snow from the lee of the box, break dead twigs small, and coax a fire out of them against the ice. It is most of an hour before the ice lets go, and you have to feed it the whole time; but it does.' },
+      ],
+    },
+    { on: MELT, if: [not(freed), near('icebox')], do: [{ say: 'You have nothing to melt it with. A fire would do it, given time; so would a blade, given longer.' }] },
+
+    // A blade, and a long time.
+    { on: HIT, if: [not(freed), near('icebox')], do: [{ say: 'The ice does not notice. To cut the box out of it with a blade would be a good two hours\' work, and hard on the edge.' }] },
+    { on: HACK, if: [not(freed), near('icebox'), BUSY], do: [{ say: 'Not with that about.' }] },
+    {
+      on: HACK, if: [not(freed), near('icebox')],
+      do: [
+        { run: 'pass', arg: 800 }, { run: 'practise', arg: 'blade=6' }, { set: '{here}.thawed' },
+        { say: 'You set to with the edge of your blade. Ice flies; your arms ache; the light moves round the sky. It takes the best part of two hours, and the edge will want looking at, but in the end the box comes out of the hummock in one piece.' },
+      ],
+    },
+
+    // The words.
+    {
+      on: 'veth', if: [not(freed), near('icebox', 90)],
+      do: [
+        { set: '{here}.burst' }, { gold: 0.5 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { say: 'VETH. The hummock bursts like a dropped pot, and the box bursts with it: staves one way, lid another, and silver everywhere. You pick {half} silver out of the snow. The rest is somewhere in the drift, and the drift is keeping it.' },
+      ],
+    },
+    { on: 'veth', if: [not(freed), QUIET], do: [{ say: 'VETH. The snow jumps away from you in a ring. Over by the drift, the ice round the box hums like a struck bowl, and is still. The word was spent before it got there.' }] },
+    { on: 'iska', if: [not(freed), near('icebox', 140)], do: [{ say: 'ISKA. The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
+    { on: 'cast frost', if: [not(freed), near('icebox', 140)], do: [{ say: 'The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
+    { on: 'orun', if: [not(opened), not(burst)], do: [{ say: 'ORUN. The ice goes clear as water, and the box with it. Inside: {orun}' }] },
+    { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more. The box has told you all it had.' }] },
+  ],
+  variants: [
+    {
+      look: 'A strongbox bound with iron, frozen into a hummock of grey ice. Meltwater ran over it in some thaw and set again, and now you can see the lid through a hand\'s depth of ice, and the lock, and that nobody has opened it.',
+      inside: 'Packed in straw gone black: {purse} silver in a cloth bag, and under it a pair of children\'s boots, good ones, hardly worn. You take the silver. You leave the boots.',
+      orun: 'a cloth bag, heavy at the bottom, and a pair of small boots.',
+    },
+    {
+      look: 'A box the size of a lamb, roped round and frozen solid into a lump of old ice. Somebody set it down here in a thaw, meaning to come back for it before the frost. The frost came first.',
+      inside: 'Inside: {purse} silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now.',
+      orun: 'silver, a whetstone, and a folded letter. ORUN cannot read it for you.',
+    },
+    {
+      look: 'A travelling chest of the kind that rides on a sledge, sunk to its hasp in a hummock of ice. There is a name burned into the lid. Through the ice it cannot be read.',
+      inside: 'Inside, rolled in a good wool shirt with somebody\'s mother\'s stitching on it: {purse} silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that.',
+      orun: 'a shirt, rolled tight round something heavy. The name on the lid is RAFN.',
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------------------------
+// A bundle hung high in a pine.
+
+const down = flag('{here}.down');
+const felled = flag('{here}.felled');
+const got: Cond = { any: [down, felled] };
+const REACH = ['take bundle', 'open bundle', 'take rope', 'pull rope', 'pull bundle', 'push tree', 'pull tree', 'attack tree', 'pet tree', 'jump', 'jump bundle'];
+
+const bundle: FindDef = {
+  id: 'bundle',
+  biomes: ['pines', 'mere'],
+  at: 'tree',
+  odds: 0.12,
+  purse: 8,
+  seen: 'High on a bough of one of the pines, something hangs on a cord.',
+  seenWhen: [
+    { if: [felled], seen: 'One of the pines lies along the snow beside its stump.' },
+    { if: [down], seen: 'A cut cord hangs from a high bough of one of the pines.' },
+  ],
+  when: [
+    { if: [not(got)], prop: { t: 'hungpine', h: 76 } },
+    { if: [down], prop: { t: 'hungpine', h: 76, v: 'down' } },
+    { if: [felled], prop: { t: 'hungpine', v: 'felled' } },
+  ],
+  thing: {
+    nouns: ['bundle', 'rope'],
+    reach: 40,
+    look: '{look}',
+    lookWhen: [
+      { if: [felled], look: 'The pine lies where it fell, with the cord still tied to its bough. It was a good tree.' },
+      { if: [down], look: 'A cord, hanging from a high bough, cut a hand\'s width above the knot. You have what was on the end of it.' },
+    ],
+    try: ['climb the tree'],
+    tryWhen: [
+      { if: [got], try: [] },
+      { if: [{ has: 'bow' }, { has: 'hatchet' }], try: ['shoot the bundle', 'chop down the tree'] },
+      { if: [{ has: 'bow' }], try: ['shoot the bundle', 'climb the tree'] },
+      { if: [{ has: 'hatchet' }], try: ['chop down the tree', 'climb the tree'] },
+    ],
+  },
+  rules: [
+    { on: [...REACH, 'climb tree', 'climb bundle', 'climb rope', 'climb', 'shoot bundle', 'shoot rope', 'shoot tree', 'chop tree'], if: [got], do: [{ say: 'You have had what it had to give.' }] },
+    {
+      on: 'veth', if: [near('bundle', 100)],
+      do: [
+        { set: '{here}.down' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { say: 'VETH. The pine takes the word like a blow from a ram. Every bough lets go of its snow at once, and down through it all comes the bundle, cord and all, and lands at your feet with a thump. {inside}' },
+      ],
+    },
+    { on: 'veth', if: [QUIET], do: [{ say: 'VETH. The nearer pines shrug off their snow. Up the slope, the one with the bundle hardly stirs: the word was spent before it got there.' }] },
+    {
+      on: ['shoot bundle', 'shoot rope', 'shoot tree'], if: [{ has: 'bow' }, { skill: 'archery', min: 6 }],
+      do: [
+        { set: '{here}.down' }, { run: 'practise', arg: 'archery=10' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { say: 'You nock, and draw, and wait for the bundle to stop turning. The arrow takes the cord a hand\'s width above the knot, and the bundle drops into the snow like a shot hare. {inside}' },
+      ],
+    },
+    {
+      on: ['shoot bundle', 'shoot rope', 'shoot tree'], if: [{ has: 'bow' }],
+      do: [{ run: 'practise', arg: 'archery=6' }, { say: 'You loose, and miss the cord by a finger, and the arrow goes off into the trees. It is a thin cord, and a long way up. Your hand is steadier for trying, though.' }] },
+    {
+      on: ['climb tree', 'climb bundle', 'climb rope', 'climb'], if: [near('bundle')],
+      do: [{ say: 'The trunk is cased in ice to the height of a man. You get a little way up it, and come down again, all at once, on your back.' }],
+    },
+    { on: 'chop tree', if: [near('bundle'), BUSY], do: [{ say: 'Not with that about.' }] },
+    {
+      on: 'chop tree', if: [near('bundle'), { has: 'hatchet' }],
+      do: [
+        { run: 'pass', arg: 400 }, { set: '{here}.felled' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { say: 'It is a long hour\'s work with the hatchet, and the pine comes down slower than you would like and faster than you are ready for. The bundle comes down with it. {inside}' },
+      ],
+    },
+    { on: 'chop tree', if: [near('bundle')], do: [{ say: 'With that? You would be all day, and the blade would never forgive you. A hatchet would do it.' }] },
+    { on: REACH, if: [near('bundle')], do: [{ say: 'It is twice your height above the snow, and the cord is tied off round the trunk under a fist of ice. You shake the tree instead. Snow comes down, on you. The bundle stays where it is, turning gently.' }] },
+    { on: [...REACH, 'climb tree', 'chop tree'], do: [{ say: 'You are not close enough.' }] },
+    { on: 'orun', if: [not(got)], do: [{ say: 'ORUN. The hide goes thin as the horn of a lantern: inside, a haunch of meat frozen hard as wood, and a purse. {orun}' }] },
+  ],
+  variants: [
+    {
+      look: 'A bundle of oiled hide hangs from a pine bough, twice your height above the snow, on a cord: the way a hunter hangs meat where wolves cannot reach it. Snow has built a little roof on it. Nobody has come back to take it down.',
+      inside: 'In it, wrapped in hide: a haunch of venison, frozen hard, and a purse with {purse} silver in it.',
+      orun: 'Whoever hung it meant to be back by dark.',
+    },
+    {
+      look: 'Somebody has hung a sack from a high bough here, on a long cord tied off round the trunk. The knot is frozen into a lump of ice the size of a fist, and the sack turns a little in the wind, as if it were looking for whoever tied it.',
+      inside: 'In the sack: a haunch of venison, frozen as hard as a log, and wrapped up in the middle of it, where a thief would not look, {purse} silver.',
+      orun: 'Under the snow at the foot of the tree, a pair of snowshoes stand propped together. Whoever left them did not go far without them.',
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------------------------
+// A sledge under the ice of a mere.
+
+const held = flag('{here}.held');
+const taken = flag('{here}.got');
+const up: Cond = { not: { due: '{here}.up' } };
+const under: Cond = { due: '{here}.up' };
+const BOX = ['take chest', 'open chest', 'take sledge', 'open sledge', 'pull sledge', 'pull chest'];
+const BREAK = ['attack tarn', 'chop tarn', 'dig tarn', 'attack sledge', 'chop sledge', 'chop hole', 'attack hole', 'dig hole', 'take tarn', 'open tarn', 'dig', 'attack tarn *', 'chop tarn *', 'dig tarn *'];
+const FREEZE = ['freeze', 'freeze *', 'freeze * *'];
+
+const sunk: FindDef = {
+  id: 'sunk',
+  biomes: ['mere'],
+  at: 'ice',
+  odds: 0.5,
+  purse: 22,
+  seen: 'Out on the ice, something dark lies under it.',
+  seenWhen: [
+    { if: [taken], seen: 'Out on the mere is a patch of new white ice, the shape of a hole.' },
+    { if: [held], seen: 'Out on the mere, a box sits frozen into a patch of new white ice.' },
+    { if: [up], seen: 'Out on the mere there is a hole in the ice, and something afloat in it.' },
+  ],
+  when: [
+    { if: [taken], prop: { t: 'sunken', v: 'gone' } },
+    { if: [not(taken), held], prop: { t: 'sunken', v: 'held' } },
+    { if: [not(taken), not(held), up], prop: { t: 'sunken', v: 'up' } },
+    { if: [not(taken), not(held), under], prop: { t: 'sunken', v: 'under' } },
+  ],
+  thing: {
+    nouns: ['sledge', 'chest', 'hole'],
+    reach: 38,
+    look: '{look}',
+    lookWhen: [
+      { if: [taken], look: 'New ice, white and smooth, over a hole that was yours. The sledge is still down there. It can keep the rest.' },
+      { if: [held], look: 'The box, frozen fast into new white ice with its lid clear of it, like a loaf in a pan. It is not going anywhere now, and neither is anything in it.' },
+      { if: [up], look: 'A box, lashed to a broken sledge-rail, turning slowly in a hole of black water among plates of broken ice. It is low in the water, and getting lower.' },
+    ],
+    try: ['break the ice'],
+    tryWhen: [
+      { if: [taken], try: [] },
+      { if: [held], try: ['open the box'] },
+      { if: [up], try: ['grab the box'] },
+    ],
+  },
+  rules: [
+    { on: [...BOX, ...BREAK], if: [taken], do: [{ say: 'You have had what was in it. The rest of the sledge can stay where it is.' }] },
+    {
+      on: BOX, if: [held, near('sunk')],
+      do: [
+        { set: '{here}.got' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
+        { say: 'You chip the lid free of the new ice and lift it. {inside}' },
+        { chance: 0.4, do: [{ give: '{trinket}', took: 'And, wrapped in a scrap of oiled cloth at the bottom, {trinketName}.' }] },
+      ],
+    },
+    {
+      on: BOX, if: [up, near('sunk')],
+      do: [
+        { set: '{here}.got' }, { hurt: 12, why: 'You reached into a winter mere, and it kept you.' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
+        { say: 'You lie flat on the ice and reach in. The cold takes your arm to the shoulder, and then takes your breath, and you get your fingers under the rope at the very last. You haul the box out and lie there beside it a while, not thinking of anything. {inside}' },
+      ],
+    },
+    { on: BOX, if: [near('sunk')], do: [{ say: 'It is under a forearm\'s depth of ice, and then a good deal of water. The ice would have to be got out of the way first.' }] },
+    { on: BOX, do: [{ say: 'You are not close enough.' }] },
+    {
+      on: 'veth', if: [not(held), under, near('sunk', 100)],
+      do: [
+        { run: 'until', arg: '{here}.up=240' },
+        { say: 'VETH. The ice over the shape bursts upward in plates, and black water heaves up after it. Something has torn loose down there: a box, lashed to a broken sledge-rail, comes up turning among the plates. It is already starting to go down again.' },
+      ],
+    },
+    { on: 'veth', if: [not(held), under, QUIET], do: [{ say: 'VETH. The snow jumps away from you in a ring. Out on the mere, the ice booms, and holds. You were too far away.' }] },
+    {
+      on: 'iska', if: [not(held), up],
+      do: [{ set: '{here}.held' }, { say: 'ISKA. The black water goes white, and stops. The plates freeze where they float, and the box with them, its lid clear of the new ice like a loaf in a pan. It is not going anywhere now.' }],
+    },
+    {
+      on: 'cast frost', if: [not(held), up, near('sunk', 140)],
+      do: [{ set: '{here}.held' }, { say: 'You pour cold into the black water, and it goes white, and stops. The plates freeze where they float, and the box with them, its lid clear of the new ice like a loaf in a pan. It is not going anywhere now.' }],
+    },
+    { on: FREEZE, if: [not(held), near('sunk', 140), knows('word:iska')], do: [{ cmd: 'iska' }] },
+    { on: FREEZE, if: [not(held), near('sunk', 140), knows('frost')], do: [{ cmd: 'cast frost' }] },
+    { on: FREEZE, if: [not(held), near('sunk', 140), up], do: [{ say: 'You have nothing to freeze it with, and it is going down. Grab it, or let it go.' }] },
+    { on: 'iska', if: [not(held), QUIET], do: [{ say: 'ISKA. The mere was frozen already. It creaks, and thickens a little over the dark shape, and keeps it.' }] },
+    { on: BREAK, if: [not(held), under, near('sunk'), BUSY], do: [{ say: 'Not with that about.' }] },
+    {
+      on: BREAK, if: [not(held), under, near('sunk')],
+      do: [
+        { run: 'pass', arg: 400 }, { run: 'until', arg: '{here}.up=240' },
+        { say: 'You set to the ice with your blade. It is most of an hour\'s work, and your arms are numb to the elbow, when the last blow goes through and black water wells up round your boots. Something comes up with it: a box, lashed to a sledge-rail, turning slowly. It is already starting to go down.' },
+      ],
+    },
+    { on: ['swim', 'swim *', 'fish', 'fish *', 'drink tarn'], if: [near('sunk', 60)], do: [{ say: 'Not in this. You would not come up.' }] },
+    { on: 'orun', if: [not(taken)], do: [{ say: 'ORUN. The ice goes clear, all the way down. A sledge lies on its side in the mud with its load still lashed to it, and the traces running out over the bottom to nothing. {orun}' }] },
+  ],
+  variants: [
+    {
+      look: 'Under the ice, a long way down where the water goes black, something lies on the bottom: square at one end and long at the other, with a curl to it like the runner of a sledge. The ice over it is as thick as your arm.',
+      inside: 'Inside, dry as the day it was packed: {purse} silver, a horn spoon, and a child\'s wooden bird with one wing broken off and mended. You take the silver.',
+      orun: 'Somebody crossed too early in the year.',
+    },
+    {
+      look: 'There is a dark shape under the ice, lying askew on the bottom. Something about it is square. Something else about it is a runner, curled up at the front the way a sledge\'s is.',
+      inside: 'Inside: {purse} silver in a leather bag, and a sealed letter with a name on it you do not know. You take the silver. The letter you put back.',
+      orun: 'Whoever was in the traces got out, or did not.',
+    },
+  ],
+};
+
+export const finds: FindDef[] = [icebox, bundle, sunk];
+
+// What a runeword does to the country, said where nothing else answers it and nothing hostile is
+// about: by the kind of country drawn, then by the word.
+export const wordSays: Record<string, Record<string, string[]>> = {
+  pines: {
+    veth: [
+      'VETH. Every pine in front of you lets go of its snow at once, with a sound like a long breath out, and stands there green and surprised.',
+      'VETH. The word goes in among the pines and knocks the snow off a dozen boughs. Somewhere further in, something that was asleep is not any more.',
+    ],
+    iska: [
+      'ISKA. Frost runs up the trunks as fast as a squirrel, and stops at the first bough, as if it had thought better of it.',
+      'ISKA. A pine that was letting go of its snow holds it, halfway down, in a little hanging cloud. Then lets it go.',
+    ],
+    sol: ['SOL. For a moment it is noon under the pines, and the snow on every bough goes soft and slides. It is a long, wet minute before the wood stops dripping on you.'],
+  },
+  open: {
+    veth: [
+      'VETH. The snow jumps away from you in a ring, and the wind, glad of something to do, takes it the rest of the way.',
+      'VETH. The word goes out over the open snow and finds nothing to push but the wind, which pushes back.',
+    ],
+    iska: ['ISKA. Frost runs out over the snow in a ring and crusts it, so that the next few steps you take sound like somebody eating an apple.'],
+    sol: ['SOL. Noon, for a breath, over the whole fell: your shadow drops black and hard at your feet, and every crust of snow shines. Then it is winter again, and your eyes take a while to agree.'],
+  },
+  mere: {
+    veth: ['VETH. The word skips out across the ice like a flat stone, and the whole mere booms under it, a long way down. It holds. Probably it holds.'],
+    iska: ['ISKA. Out on the mere the ice groans, and goes whiter, and thicker. It was frozen already, but it seems to appreciate the thought.'],
+    sol: ['SOL. For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down. Something down there turns away from the light.'],
+  },
+  ruin: {
+    veth: ['VETH. A stone that has been thinking about falling off the old wall for a hundred years makes up its mind.'],
+    iska: ['ISKA. Frost fills the old cut letters on every stone, white, so that for a moment you can see how much was written here. Then it fades, and you cannot.'],
+    sol: ['SOL. For a breath it is noon in the ruin, and the shadows of walls that are no longer there lie across the snow, as sharp as the ones that are.'],
+  },
+  camp: {
+    veth: ['VETH. A tent flaps once like a startled bird, and the dead fire puffs up a little cloud of old ash.'],
+    iska: ['ISKA. The guy-ropes of the tents go stiff and white, and sing a little in the wind.'],
+    sol: ['SOL. For a breath it is noon in the camp, and you can see where everybody slept by the shapes they left in the snow.'],
+  },
+  crags: {
+    veth: [
+      'VETH. The word hits the rock and comes back at you from three directions, a little smaller each time, like a dog that has been told off.',
+      'VETH. Up on a ledge a little snow lets go, and then a little more, and for a long moment you watch to see whether the rest of the ledge will follow. It does not.',
+    ],
+    iska: ['ISKA. The trickles down the rock, which were ice already, go white. Somewhere on a ledge, something small stops chewing.'],
+    sol: ['SOL. For a breath it is noon among the crags, and every shadow you thought might have something in it has nothing in it. Then the shadows come back, and you are less sure.'],
+  },
+  deadwood: {
+    veth: [
+      'VETH. A dead tree leans, considers it, and comes down with a crack that goes round the hills and comes back.',
+      'VETH. The dead trees rattle together like sticks in a bag, and are still.',
+    ],
+    iska: ['ISKA. Nothing here was moving. Nothing here has moved for a long time. The word goes looking for something to hold, and comes back empty.'],
+    sol: ['SOL. For a breath it is noon in the dead wood, and for the space of that breath it looks like a wood that is only asleep.'],
+  },
+  shrine: {
+    veth: ['VETH. The word reaches the ring of stones and stops there, the way wind stops at a wall. Not here, then.'],
+    iska: ['ISKA. Frost runs out as far as the ring of stones, and no further. Inside the ring, the snow is untouched.'],
+    sol: ['SOL. For a breath it is noon, and the stones of the ring throw their shadows inward, every one of them, to the cairn in the middle.'],
+  },
+  steading: {
+    veth: ['VETH. The snow slides off the hut roof in one long piece and lands with a flump. If anybody is in there, they know you are here now.'],
+    iska: ['ISKA. The water-barrel by the hut, which was ice already, gives a sharp crack, like a knuckle.'],
+    sol: ['SOL. For a breath it is noon at the steading, and every icicle along the eaves drips at once.'],
+  },
+};
