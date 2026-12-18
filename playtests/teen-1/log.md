@@ -605,3 +605,24 @@ is the "so slow" part. The game is great when people talk and slow when I walk.
 
 Plan: try the wolves' way (west) this time, the reavers shot me to bits.
 
+## 05:32 (1:32)
+
+Walked back down: had to fight the bridge again (tapping the bottom of the screen at the River Ford
+just stands me at the top of the bridge; tapping the bridge itself works). Hungry Flat, then west:
+Wind-Cut Reach, then Den Notch. Wolves sleeping in a gap in the wall. "A shout in it would come back
+to you off the stone." -> I typed `shout`: "Your voice rolls off toward the mountains. Something up
+there may have heard it." Generic. I thought that was the hint (shout to scare them?). Nope, or not
+like that.
+
+Tried VETH on them ("What is near you is thrown back"), it just woke them up and one came for me.
+Then ISKA again:
+DOESN'T FIT (second time, now I'm sure): "ISKA! Everything near you stops where it is." and the very
+next line: "A wolf has its teeth in you." So ISKA does NOT stop wolves. Then what is it for in a
+fight? The game told me it stops everything. shots/iska-bite.png. Cost: wasted my best word twice,
+both times when I was about to die.
+
+Long hit/guard/hit/guard fight, maybe 10 rounds. "Blade is now 6. Blade is now 7. Blade is now 8."
+(skill going up, I guess). Killed one wolf, "You take the pelt." Health about a quarter. There's
+another wolf in the den. Honestly this is where I'm getting tired. Fights are just tap tap tap and
+hold, with no real choice in them.
+
