@@ -900,3 +900,32 @@ Ferry, the swept place in the barrow, the lone door's three names.
 Would I come back tomorrow? Yes. Specifically: to the barrow first, to stand in the swept place;
 then Fenn. Not for the main quest's sake (it's done), but because the valley has more questions in
 it than when I started, and because I want to brew the red moss and see what it does.
+
+## From memory
+
+I woke at a river ford with nothing, in a valley called Hollowmere in the middle of a winter that
+won't end. The fire in the village won't stay lit; it "lies down". The Elder, Marta, sits by a
+sick child, Tova, with her lips moving, and the frost grows round her. There's a cup on the table
+nobody drinks from.
+
+People I remember without looking: Sigga, who talked about fire lying down like a dog that's been
+told to, and said "Then I was a mother" in a way I still hear. Odd the smith, whose girl "had her
+mouth open for it". Halla at the inn, who gave me a horn of coals and told me straight that they'd
+die, and they did. Toke the hunter, who'd lost his dog Ash and said "I had her clear, and I didn't
+draw." Runa, up at the High Garth, who I never saw breathe, who brewed the bottle and went white when
+I said Fenn's name. Marta. Tova, at the end, asleep with her fists up.
+
+What happened: three runewords off three stones. VETH, open, at a ridge stone, and I cracked a pond
+with it. ISKA, stillness, at a watchtower; it's the word Marta was saying. SOL, the sun, at a giant's
+table at night. In between I wandered: I called Ash home through a pinewood in the dark, I claimed
+a ruined hut and fixed it, I lit a fire in a mountain pass and the wolves left, I got killed by a
+bear I couldn't see, I paid three reavers everything I had at a toll chain, I thawed a box by a
+fire and found a dead man's shirt with RAFN in the collar. Then home. I lit the fire and it lay
+down. Marta had to stop saying ISKA, and choose to let the child breathe out on her own, and it
+caught. She made me Thane.
+
+What I still wonder: who the swept place in the barrow is for (me, I think). Who the cup is for.
+Who Fenn is and where his gate goes. Where Eldmark went ("NOT ANY MORE"). Who Rafn was. Whose names
+are notched on the lone door: Eyvind, Sigrun, Little Oda. What glints on the tarn. What's on the
+reavers' sledge at Thorn Dell. Why the winter came, really; Marta holding still explains the hall,
+not the valley, and the frost on the shutters at the very end says the game knows that too.
