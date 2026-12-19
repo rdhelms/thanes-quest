@@ -1102,3 +1102,22 @@ answers LOOK, TAKE, USE and the runewords the same way wherever it appears: wood
 my pack and in the square; ice is ice at the pond, the tarn and the box; stone with writing can be
 read. If I can trust the nouns, the systems that are already here (fire, ice, cold, tracks, brewing)
 become a world I'd play for fifty hours.
+
+## Against the alternatives (best first, for this weekend)
+
+1. **A good tabletop D&D session.** The table never refuses a sensible action and never forgets what
+   it said. Thane's Quest wants to be that (typing, creative actions, a world that answers) and, when
+   CALL ASH worked, it was. It loses to the table on the hundred small refusals.
+2. **The best Sierra adventure I remember (Quest for Glory, the first one).** Smaller, sillier, but
+   every drawn thing answered LOOK, and the hero-building was a reason to replay. Thane's Quest is
+   deeper in its people and sadder in a better way; it loses on trust and on polish.
+3. **Thane's Quest.** Three hours, one finished story that I'll remember, a valley I want to go back
+   to, and systems I'd keep using. It sits here because its best (Ash, Marta) is as good as anything
+   below it, and its worst (the bear, the wood) is worse than anything below it.
+4. **A novel.** A good one goes deeper into Marta than three lines can. But a novel can't let me
+   choose to make a fire next to a frozen box, and that's what I'll remember from this weekend.
+5. **A recent narrative indie.** Polished, careful, never breaks the fourth wall by accident; usually
+   narrower and gone in an evening. Thane's Quest gives me more off the path, and the off-path is
+   what I play for.
+6. **A big open-world RPG (another Skyrim replay).** Vaster and more consistent, and I've already spent
+   hundreds of hours in it. Its people never made me put the laptop down. This one did, once.
