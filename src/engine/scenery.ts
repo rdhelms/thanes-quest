@@ -181,10 +181,31 @@ function icehole(sc: Scene, p: P): void {
       else if (Math.hypot(dx / 8.5, dy / 3.3) < 1) sc.put(x + dx, y + dy, R.snow, 0.98);
       else sc.put(x + dx, y + dy, R.ice, 0.45 + 0.3 * hash2((x + dx) >> 1, y + dy, 67) - 0.2 * d);
     }
+  // A hole new cut has no rod in it yet; one left a while has skinned over, white.
+  if (p.v === 'skin') for (let dy = -2; dy <= 2; dy++) for (let dx = -6; dx <= 6; dx++) if (Math.hypot(dx / 6.5, dy / 2.4) < 1) sc.put(x + dx, y + dy, R.ice, 0.78 + 0.12 * hash2(dx, dy, 68));
+  if (p.v) return;
   // The rod, wedged upright with a stone, and the line going down.
   line(sc, x + 9, y + 2, x + 3, y - 22, R.wood, 0.4, y + 3, 1.4);
   for (let k = 0; k < 21; k++) sc.put(x + 2, y - 21 + k, R.cream, 0.8, y + 3);
   for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 4; dx++) sc.put(x + 8 + dx, y + 1 + dy, R.rock, 0.5 - 0.1 * dx, y + 3);
+}
+
+/** A snare set across a hare's run: a peg, and a loop of wire at the height of a hare's head; with `hare`, a hare in it. */
+function snare(sc: Scene, p: P): void {
+  const { x, y } = p;
+  line(sc, x - 5, y + 1, x - 5, y - 8, R.wood, 0.42, y + 2, 1.4);
+  for (let k = 0; k < 16; k++) {
+    const t = (k / 16) * Math.PI * 2;
+    sc.put(Math.round(x + Math.cos(t) * 3.2), Math.round(y - 4 + Math.sin(t) * 2.6), R.metal, 0.7, y + 2);
+  }
+  line(sc, x - 5, y - 6, x - 2, y - 5, R.metal, 0.6, y + 2, 1);
+  if (p.v !== 'hare') return;
+  // Stretched out on the snow where the wire took it, white on white but for the ear tips.
+  for (let dy = -3; dy <= 1; dy++)
+    for (let dx = -7; dx <= 7; dx++) if ((dx / 7) ** 2 + ((dy + 1) / 2.2) ** 2 < 1) sc.put(x + 3 + dx, y + dy, R.white, 0.62 - 0.08 * dy + 0.1 * hash2(dx, dy, 69), y + 2);
+  line(sc, x - 3, y - 2, x - 8, y - 3, R.white, 0.55, y + 2, 1);
+  sc.put(x - 8, y - 3, R.ink, 0, y + 2);
+  sc.put(x - 7, y - 4, R.ink, 0, y + 2);
 }
 
 /** A small iron-bound box, its foot at x, y: shut, or (`open`) with its lid back, or (`broken`) in pieces. */
@@ -1301,6 +1322,7 @@ Object.assign(PROPS, {
   sledge: shaded(sledge, 6, 18, 3),
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),
+  snare: draw(snare),
   icebox: shaded(icebox, 6, 14, 3),
   icestag: shaded(icestag, 6, 20, 3.5),
   cart: shaded(cart, 14, 20, 3),

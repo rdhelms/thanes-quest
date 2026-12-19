@@ -9,6 +9,7 @@ import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, threat } from './combat';
+import { ravensNear } from './wildlife';
 import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
@@ -204,11 +205,12 @@ export class Renderer {
    * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
    * be followed behind a tree or a wall.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
-    const by = fy - sp.oy;
+    // Up in the air (a bird), it is drawn above its foot, and hidden only by what stands in front of where it is over.
+    const by = fy - sp.oy - Math.round(lift);
     for (let j = 0; j < sp.h; j++) {
       const y = by + j;
       if (y < 0 || y >= PH) continue;
@@ -839,16 +841,19 @@ export class Renderer {
       const l = sc.light[Math.max(0, Math.min(PH - 1, Math.round(y))) * PW + Math.max(0, Math.min(PW - 1, Math.round(x)))];
       return l < 0.3 ? 2 : l < 0.7 ? 1 : 0;
     };
-    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number }, flash: boolean, ghost = -1, white = false): void => {
+    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number; ai?: Record<string, number> }, flash: boolean, ghost = -1, white = false): void => {
+      const lift = a.ai?.alt ?? 0;
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
         y: key.startsWith('hero') ? a.y + 0.5 : a.y,
         draw: () => {
-          if (!dark) this.groundShadow(sc, a.x, a.y, Math.round((beast(spec) ? 12 : 7) * (spec.size ?? 1)));
+          // Something small is not much of a shadow; and a bird high up casts none to speak of.
+          const small = spec.body === 'hare' || spec.body === 'bird' || spec.body === 'fox';
+          if (!dark && lift < 10) this.groundShadow(sc, a.x, a.y, Math.round((small ? 5 : beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost, white && !dark ? UI.white : -1);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost, white && !dark ? UI.white : -1, lift);
         },
       });
     };
@@ -899,6 +904,25 @@ export class Renderer {
     // In the dark you can still just make out yourself.
     if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite(...this.heroLook(sim), p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
     if (!dark) {
+      // Ravens going round over a kill in the next place over, small against the sky that way.
+      if (outdoors)
+        for (const side of ravensNear(sim)) {
+          if (side === 's') continue;
+          const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
+          const cy = Math.max(12, sc.walkTop - 52);
+          items.push({
+            y: -2,
+            draw: () => {
+              for (let k = 0; k < 3; k++) {
+                const t = shell.uiTick * 0.035 + k * 2.1;
+                const x = Math.round(cx + Math.cos(t) * 16);
+                const y = Math.round(cy + Math.sin(t) * 5 + k * 2);
+                const up = ((shell.uiTick >> 3) + k) & 1;
+                for (const [dx, dy] of [[-2, up ? -1 : 0], [-1, 0], [0, 1], [1, 0], [2, up ? -1 : 0]]) if (sc.pri[(y + dy) * PW + x + dx] === 0) this.fill(x + dx, y + dy + PIC_Y, 1, 1, UI.black);
+              }
+            },
+          });
+        }
       for (const t of sim.things()) {
         const icon = t.icon && ICONS[t.icon];
         if (icon) items.push({ y: t.y, draw: () => this.drawIcon(sc, icon, t.x, t.y, t.lift ?? 0) });

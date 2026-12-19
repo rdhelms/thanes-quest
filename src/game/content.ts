@@ -16,6 +16,7 @@ import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
+import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
 const hero: CharSpec = {
@@ -29,6 +30,7 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 
 const items: Record<string, ItemDef> = {
   ...coldItems,
+  ...wildItems,
   ...brewItems,
   // Every draught that can be brewed from what grows wild.
   ...draughtItems(brew),
@@ -156,6 +158,7 @@ const robber: Effect[] = [{ add: 'bandits.killed', n: 1 }, { gold: 3 }, { chance
 const reaver: Effect[] = [...robber, { set: 'reaver.key' }];
 
 const enemies: Record<string, EnemyDef> = {
+  ...wildEnemies,
   wolf: {
     id: 'wolf', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1, run: 2.7,
     spec: { body: 'wolf', skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
@@ -273,6 +276,7 @@ const enemies: Record<string, EnemyDef> = {
   },
   deer: {
     id: 'deer', name: 'red deer', nouns: ['stag'], ai: 'prey', hp: 5, dmg: 0, speed: 2.5,
+    habit: deerHabit,
     spec: { body: 'deer', size: 1.15, skin: 'leather', hair: 'leather', hairStyle: 'short', tunic: 'leather', legs: 'leather', boots: 'leather' },
     look: 'A red stag, scraping at the snow for what is under it. It has not seen you yet. The moment it does, it will be somewhere else.',
     about: ['A red stag is scraping at the snow for what is under it. It has not seen you yet.', 'Red deer are scraping at the snow for what is under it. They have not seen you yet.'],
@@ -619,7 +623,7 @@ const trades: Record<string, Trade> = {
     bearskin: '"You killed that?" Brekka looks from the skin to you and back again, and counts out ten silver. "Well. I\'ll think better of you, then."',
     herb: '"Two silver. They\'ll go in the pot. I\'m sick to death of hare."',
     venison: '"Deer!" says Brekka. "I\'ve eaten nothing but hare since the leaves fell." She gives you four silver for it, and looks at the haunch the way other people look at a fire.',
-    other: '"I buy pelts, bearskins and frostcaps. Anything else I\'d only have to carry."',
+    other: '"I buy pelts and bearskins, frostcaps, fish and birds. Anything else I\'d only have to carry."',
   },
   ivar: {
     price: '"I\'ll sell you a draught for seven silver. I give four for a wolf pelt, ten for a bearskin, and two for a handful of frostcaps."',
@@ -629,7 +633,7 @@ const trades: Record<string, Trade> = {
     bearskin: 'Ivar spreads the skin over his knees and looks at it for a long time. "Ten silver," he says. "And the next time you come, you can tell me how."',
     herb: '"Two silver. Runa comes by for them now and then, and pretends she didn\'t need them."',
     venison: '"Venison!" Ivar gives you four silver for it, and holds the haunch a while before he puts it down. "I used to bring these home myself."',
-    other: '"Pelts, bearskins and frostcaps, I\'ll buy. Anything else, I\'d only sit and look at."',
+    other: '"Pelts and bearskins, frostcaps, hares, fish and birds, I\'ll buy. Anything else, I\'d only sit and look at."',
   },
   runa: {
     price: '"A draught is seven silver. I give four for a wolf pelt, ten for a bearskin and two for frostcaps, and three frostcaps will buy you a tonic."',
@@ -639,7 +643,7 @@ const trades: Record<string, Trade> = {
     bearskin: '"Ten silver, and I\'ll be glad of it at night." Runa rolls it up at once, as if you might change your mind.',
     herb: '"Two silver, and thank you. Those are good ones."',
     venison: '"Venison! I\'ve been living on hare and mushrooms." Runa gives you four silver for it.',
-    other: '"I buy pelts, bearskins and frostcaps. I\'ve no use for anything else, and no room to put it."',
+    other: '"I buy pelts and bearskins, frostcaps, hares, fish and birds. I\'ve no use for anything else, and no room to put it."',
   },
 };
 /** The same trade, said by whichever of them is standing there. */
@@ -701,7 +705,9 @@ const rules: Rule[] = [
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }]),
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }, { has: 'herb', n: 3 }], do: [{ lose: 'herb', n: 3 }, { give: 'tonic' }, { sound: 'take' }, { score: 3, id: 'tonic' }, { say: 'Runa takes the three frostcaps, bruises them in a little mortar with something black from a jar, and pours it into a bottle the size of your thumb. "Drink it when you\'re sitting down."' }] },
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two." She points with her chin at the pines. "Where the wind can\'t get. Look at your feet."' }] },
-  { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
+  // What the country gives, hunted, snared or fished for, and who will buy it.
+  ...wildRules,
+  { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison', 'sell hare', 'sell char', 'sell ptarmigan', 'sell foxpelt'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
   { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
@@ -854,6 +860,17 @@ for (const [id, topics] of Object.entries(brewTopics)) {
   ch.menu = at < 0 ? [...menu, ...brewMenus[id]] : [...menu.slice(0, at), ...brewMenus[id], ...menu.slice(at)];
 }
 
+// The trapper sells snares and hook and line, and knows the animals; everybody out there buys what the country gives.
+for (const id of ['brekka', 'ivar', 'runa', 'odd', 'halla']) {
+  const ch = chars[id];
+  if (!ch) continue;
+  const rows = id === 'brekka' ? brekkaMenu : folkMenu(id);
+  const menu = ch.menu ?? [];
+  const at = menu.findIndex((m) => m.say.startsWith('ask '));
+  ch.menu = at < 0 ? [...menu, ...rows] : [...menu.slice(0, at), ...rows, ...menu.slice(at)];
+  if (id === 'brekka') ch.topics = { ...ch.topics, ...brekkaTopics };
+}
+
 // Everybody has something to say about keeping warm, in their own way; those who live out in it say so unasked.
 for (const [id, topic] of Object.entries(warmthTopics)) {
   const ch = chars[id];
@@ -878,12 +895,19 @@ export const content: Content = {
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
     // A pot, a fire, and two different things gathered: a draught can be brewed.
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
+    // What lives wild: watched, taken when held, snared, fished for, cooked.
+    ...wildOffers,
   ],
   flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
   // The draughts brewed answer to what they do: "drink the draught of warmth".
-  vocab: { ...vocab, nouns: { ...vocab.nouns, ...brewNouns(brew) } },
+  vocab: {
+    ...vocab,
+    verbs: { ...vocab.verbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+  },
+  wildlife,
   drawn,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars: { ...chars, ...crossingFolk },

@@ -158,7 +158,7 @@ function prints(sc: Scene, pts: [number, number][], kind: string, seed: number, 
       for (let t = 0; t < len; t += 1) if (!fade || hash2(t, s, seed) > 0.25) for (const side of [-1, 1]) dent(x0 + ux * t + nx * side * 2, y0 + uy * t + ny * side * 2, 1);
       continue;
     }
-    const pace = kind === 'hare' ? 11 : kind === 'boots' ? 6 : kind === 'small' ? 4 : kind === 'bear' ? 10 : 7;
+    const pace = kind === 'hare' ? 11 : kind === 'hoof' ? 8 : kind === 'boots' ? 6 : kind === 'small' ? 4 : kind === 'bear' ? 10 : 7;
     for (let t = hash2(s, 1, seed) * pace, k = 0; t < len; t += pace, k++) {
       if (fade && hash2(k, s + 7, seed) < 0.2) continue;
       const [x, y] = [x0 + ux * t, y0 + uy * t];
@@ -166,6 +166,11 @@ function prints(sc: Scene, pts: [number, number][], kind: string, seed: number, 
         dent(x, y, 1);
         dent(x + 2, y, 1);
         dent(x + 4 + nx, y + ny + 1, 2);
+      } else if (kind === 'hoof') {
+        // A deer's: two narrow slots side by side, a walking pace apart.
+        const side = k & 1 ? 1 : -1;
+        dent(x + nx * side * 1.2, y + ny * side * 1.2, 1);
+        dent(x + nx * side * 1.2 + 1, y + ny * side * 1.2, 1);
       } else if (kind === 'boots') dent(x + (k & 1 ? nx : -nx) - 1, y + (k & 1 ? ny : -ny), 3);
       // A child's: short steps, small feet, and wandering a little either side of the way.
       else if (kind === 'small') dent(x + (k & 1 ? nx : -nx) * 0.7 + (vnoise(t * 0.08, s, seed) - 0.5) * 4, y + (k & 1 ? ny : -ny) * 0.7, 1);

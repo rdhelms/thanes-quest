@@ -1131,7 +1131,8 @@ describe('what the wild holds', () => {
   it('has shrines that mend whoever asks, once a day', async () => {
     const id = await cellOfKind('shrine');
     const sim = game(id, 160, 140);
-    expect(sim.rs.actors.filter((a) => a.kind === 'enemy')).toEqual([]);
+    // Nothing there is anybody's foe, though a hare may live there.
+    expect(sim.rs.actors.filter((a) => a.kind === 'enemy' && !content.enemies[a.ref].habit)).toEqual([]);
     const shrine = sim.room.things!.find((t) => t.id === 'shrine')!;
     sim.p.hp = 5;
     expect(type(sim, 'pray')[0]).toContain('do not seem to hear');
@@ -2041,10 +2042,14 @@ describe('game to hunt', () => {
     let sim = game(id, 160, 140);
     let deer = sim.rs.actors.find((a) => a.ref === 'deer')!;
     sim.rs.actors = [deer];
-    sim.p.x = deer.x > 160 ? deer.x - 60 : deer.x + 60;
+    sim.p.x = deer.x > 160 ? deer.x - 90 : deer.x + 90;
     sim.p.y = deer.y;
-    for (let i = 0; i < 200 && sim.rs.actors.length; i++) sim.step();
-    expect(sim.rs.actors.length).toBe(0);
+    // Walking up on it: a deer minds somebody walking a good deal more than somebody standing still.
+    const toward = deer.x > sim.p.x ? 1 : -1;
+    for (let i = 0; i < 30; i++) sim.step([{ t: 'move', dx: toward, dy: 0 }]);
+    sim.step([{ t: 'move', dx: 0, dy: 0 }]);
+    for (let i = 0; i < 200 && !deer.ai.gone; i++) sim.step();
+    expect(deer.ai.gone).toBeTruthy();
     expect(sim.p.inv.venison).toBeUndefined();
 
     sim = game(id, 160, 140);

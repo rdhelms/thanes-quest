@@ -6,6 +6,7 @@ import { hasPerk, hostile, threat } from './combat';
 import { command } from './commands';
 import { fireNear, stage, warm, woodHere } from './cold';
 import { brewable, brewKit, drinkBrew, learn } from './brew';
+import { lifeHere, wildTest } from './wildlife';
 import { matches } from './parser';
 import { nearestGround } from './walk';
 
@@ -21,6 +22,8 @@ export function test(sim: Sim, c: Cond): boolean {
   }
   if ('brewable' in c) return brewable(sim) === c.brewable;
   if ('brewkit' in c) return brewKit(sim) === c.brewkit;
+  if ('life' in c) return lifeHere(sim, c.life, c.held);
+  if ('wild' in c) return wildTest(sim, c.wild);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
     const pre = c.has.slice(0, -1);

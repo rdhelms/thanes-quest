@@ -6,6 +6,7 @@
 // breath, a little health or a little warmth, and is said to.
 
 import { warm } from './cold';
+import { due, scentName } from './wildlife';
 import { parseWild, roomOf } from './frontier';
 import { all, run } from './rules';
 import type { Sim } from './sim';
@@ -147,11 +148,10 @@ function livingIn(sim: Sim, id: string): Map<string, number> {
   const out = new Map<string, number>();
   const room = roomOf(sim.content, id);
   const rs = sim.state.rooms[id];
-  const night = sim.daylight() <= 0.35;
   for (const s of room?.spawns ?? []) {
     const e = sim.content.enemies[s.kind];
     if (!e || !all(sim, s.if)) continue;
-    if ((s.when === 'night' && !night) || (s.when === 'day' && sim.daylight() < 0.5)) continue;
+    if (!due(sim, s)) continue;
     if (e.undead && sim.atRest()) continue;
     const fell = rs?.deadAt?.[s.id];
     if (rs?.dead.includes(s.id) && !(s.respawn && fell !== undefined && sim.state.tick - fell >= s.respawn)) continue;
@@ -169,7 +169,7 @@ export function scent(sim: Sim): string | null {
   for (const [side, way] of SIDES) {
     const to = sim.room.exits?.[side as 'n'];
     if (!to || !parseWild(to)) continue;
-    const kinds = [...livingIn(sim, to).keys()].map((kind) => k.kinds[kind] ?? sim.content.enemies[kind].name.replace(/^the /i, ''));
+    const kinds = [...livingIn(sim, to).keys()].map((kind) => k.kinds[kind] ?? scentName(sim, kind) ?? sim.content.enemies[kind].name.replace(/^the /i, ''));
     if (kinds.length) parts.push(`${listed([...new Set(kinds)])} ${k.ways[way] ?? `to the ${way}`}`);
   }
   return parts.length ? `${k.lead} ${parts.join('; ')}.` : k.none;

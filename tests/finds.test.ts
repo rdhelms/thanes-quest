@@ -235,6 +235,9 @@ describe('the words, said out in the country', () => {
         }
       const sim = knowing(game(room!), 'word:veth');
       sim.rs.actors = [];
+      // (Well away from where a hole would be cut in the ice, which VETH said over it breaks open.)
+      const hole = sim.room.things?.find((t) => t.id === 'hole');
+      if (hole) sim.p.x = hole.x > 160 ? 30 : 290;
       const said = type(sim, 'veth')[0];
       expect(said, kind).toMatch(/^VETH\./);
       expect(content.frontier!.wordSays![kind].veth, kind).toContain(said);

@@ -699,6 +699,28 @@ out onto new ice: the sledge is still under it. One pair of prints comes back, r
 then sitting down at the edge for a long time. Where the drifts have taken a line before its end,
 the prints only say so.
 
+## What lives wild
+
+The country is not empty. Mountain hares in their winter white sit tight in their forms by day and
+feed at dusk, on the same runs every night. Ptarmigan go about in flocks in the open and on the
+crags by day, all getting up at once if one does, and at dusk dig themselves into the snow and sleep
+under it. Where there are hares there is a fox, from late in the day and all through the night,
+mousing at the snow and creeping up on the hares; now and then it gets one and trots off with it.
+Red deer keep two places: open ground or a mere where they feed by day, and the lee of the pines next
+door where they lie up at night, with a trodden way between that they walk at first light and as the
+light goes. Wherever something has been killed and left lying, the ravens come by day, and from the
+next screen they can be seen going round over it. Anything wild minds somebody walking more than
+somebody standing still; a fire, a blow or what hunts it sends it off, and ISKA holds it like
+anything else, long enough to take up a hare or a bird by hand, which breaks the word for the rest.
+
+Brekka sells snares and a hook and line, and tells how deer keep two places and where to set a snare.
+A snare set on a run and left through a night mostly takes a hare, unless a fox gets there first.
+A hole cut in the ice of a mere with a hatchet, or broken with VETH, can be fished through an hour at
+a time for char, fewer the more are taken in a day; ISKA shuts the hole again. Hares, ptarmigan and
+char are better cooked at a fire. Brekka, Ivar, Runa, Odd and Halla buy what the country gives, each
+in their own words; Brekka will not take a hare at any price, having eaten nothing else since the
+leaves fell.
+
 ## A place of your own
 
 Not every steading in the wild has somebody in it. Some stand empty, with snow drifted in under the

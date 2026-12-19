@@ -61,7 +61,7 @@ export interface SceneDef {
 }
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'hare' | 'fox' | 'bird';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -134,6 +134,10 @@ export type Cond =
   | { brewable: boolean }
   /** Carrying a pot and two different things to brew (whether or not there is a fire). */
   | { brewkit: boolean }
+  /** True while one of these animals (an enemy id, or * for any that lives wild) is in sight here; with `held`, only one ISKA holds still. */
+  | { life: string; held?: boolean }
+  /** One of the wild's own questions (see wildlife.ts): a snare here, a hole in the ice, somewhere a snare or a hole could be made. */
+  | { wild: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -313,6 +317,15 @@ export interface SpawnDef {
   keeps?: [string, string];
   /** What LOOK says of it while it goes about its business and has not seen the player, in place of its kind's own words. */
   about?: [string, string];
+  /**
+   * Only here at these times of day, as fractions of the day from first light (0 to 1; it may
+   * wrap past 1): an animal keeping its own hours. Coming and going while the player watches, it
+   * walks in, or away, by the side `by`.
+   */
+  hours?: [number, number];
+  by?: 'n' | 's' | 'e' | 'w';
+  /** One of a herd that keeps two places: where it feeds by day, and where it lies up at night (the cell's id). */
+  herd?: string;
 }
 
 export interface RoomDef {
@@ -499,6 +512,25 @@ export interface EnemyDef {
    * country it walks on out of the picture. (Whatever keeps a post, or is met nowhere else, stays.)
    */
   drift?: boolean;
+  /** An animal that lives its own life out in the wild and never fights (see wildlife.ts). */
+  habit?: HabitDef;
+}
+
+/** How an animal that is nobody's foe goes about its life, and what is said of it doing so. */
+export interface HabitDef {
+  /** How near it lets anybody come before it is off. */
+  shy: number;
+  /** It flies: when it goes, it goes up and away. */
+  flies?: boolean;
+  /** What it hunts, where both are about. */
+  hunts?: string;
+  /** Whatever it is, one of the rest of a flock: when one goes, they all go. */
+  flock?: boolean;
+  /** What ISKA leaves to be taken up in the hand, held still: the item. */
+  caught?: string;
+  /** What LOOK says of it at each of its doings, of one and of several (%s): by doing ('graze', 'sit', 'bed', 'hunt', 'fly', ...). */
+  /** What LOOK says of it at each thing it does, of one and of several; or several such pairs, one chosen for each place. */
+  doing: Record<string, [string, string] | [string, string][]>;
 }
 
 export interface SpellDef {
@@ -1375,6 +1407,8 @@ export interface Content {
   cold?: ColdDef;
   /** Things that grow wild, and draughts brewed from them, found out by trying (see brew.ts). None if absent. */
   brew?: BrewDef;
+  /** Animals that live their own lives out in the wild, and the hunting, snaring and fishing of them (see wildlife.ts). None if absent. */
+  wildlife?: WildlifeDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1648,4 +1682,35 @@ export interface HomeWork {
    * done. If the hut already has a thing by the first noun, that thing offers it instead.
    */
   tap?: { nouns: string[]; x: number; y: number; line: string };
+}
+
+/** Who lives where out in the wild, by kind of country: how likely in any one place, how many, and at what hours. */
+export interface LifeDef {
+  kind: string;
+  in: Record<string, number>;
+  n: [number, number];
+  hours?: [number, number];
+  /** Only where this other kind lives too (a fox, where there are hares). */
+  with?: string;
+}
+
+/** The wild's animals: who lives where, herds, ravens at kills, snares and fishing, and the words for all of it (see wildlife.ts). */
+export interface WildlifeDef {
+  live: LifeDef[];
+  /** Deer that feed in one place by day and lie up in another, sheltered, by night. */
+  herd: { kind: string; feed: string[]; shelter: string[]; odds: number; n: [number, number]; day: [number, number]; night: [number, number] };
+  /** What gathers where something has been killed, by day. */
+  ravens: { kind: string; n: [number, number]; hours: [number, number] };
+  /** A snare: the item, what it takes, and how long it must be left (ticks, and through the dark). */
+  snare: { item: string; takes: string; robber: string; wait: number; most: number };
+  /** Fishing through the ice: what lets a hole be cut, the line, the catch, and how long a hole stays open. */
+  fish: { line: string; catch: string; cut: string[]; open: number; hour: number; odds: number };
+  /** Words: what is said, by key (see data/wildlife.ts). */
+  words: Record<string, string>;
+  /** What watching each kind a while tells. */
+  watch: Record<string, string>;
+  /** What ORUN shows of each kind's comings and goings. */
+  orun: Record<string, string>;
+  /** What the journal says of each kind, once watched. */
+  journal: Record<string, string>;
 }

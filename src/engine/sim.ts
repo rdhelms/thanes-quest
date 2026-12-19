@@ -6,6 +6,7 @@ import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, 
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brewEnter, brewLook } from './brew';
+import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -13,7 +14,7 @@ import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
 import { nearestGround } from './walk';
 import type {
-  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, ThingDef, Value,
+  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
 
 /** How close to a side edge the player gets before stepping into the next room. */
@@ -84,6 +85,8 @@ export class Sim {
 
   constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour> } = {}) {
     if (opts.behaviours) this.behaviours = opts.behaviours;
+    // The wild's own: VETH breaking the ice on a mere (see wildlife.ts).
+    this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), ...this.behaviours };
     this.parser = new Parser(content.vocab);
     for (const room of Object.values(content.rooms)) if (room.vocab) this.parser.addNouns(room.vocab);
     // Whatever the game itself calls something, a player can call it too: "the singed tome", "the
@@ -611,6 +614,21 @@ export class Sim {
       if (!rs.actors.some((a) => a.id === `npc:${n.char}`)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
   }
 
+  /** Put whatever a spawn of the room puts here into the picture, at a spot: on arriving, or coming in while the player is here. */
+  placeSpawn(s: SpawnDef, x: number, y: number): ActorState | null {
+    const e = this.content.enemies[s.kind];
+    if (!e) return null;
+    const [sx, sy] = nearestGround(this.scene(), x, y, 12);
+    const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * (s.level ?? 0))));
+    a.ai.lv = s.level ?? 0;
+    a.ai.max = a.hp;
+    if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
+    // Whoever walks in is given a moment to see what is here before anything can come at them.
+    a.ai.calm = Math.round(ENTER_CALM * (this.state.flags.gentle ? 1.5 : 1));
+    this.rs.actors.push(a);
+    return a;
+  }
+
   enterRoom(id: string, x: number, y: number, dir?: Dir): void {
     const def = roomOf(this.content, id);
     if (!def) return;
@@ -643,17 +661,13 @@ export class Sim {
         delete rs.deadAt![s.id];
       }
       if (!e || rs.dead.includes(s.id) || !all(this, s.if) || (e.undead && this.atRest())) continue;
-      // Some things keep to the dark.
-      if ((s.when === 'night' && this.daylight() > 0.35) || (s.when === 'day' && this.daylight() < 0.5)) continue;
+      // Some things keep to the dark, and some to their own hours.
+      if (!due(this, s)) continue;
       const [sx, sy] = nearestGround(sc, s.x, s.y, 12);
-      const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * (s.level ?? 0))));
-      a.ai.lv = s.level ?? 0;
-      a.ai.max = a.hp;
-      if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
-      // Whoever walks in is given a moment to see what is here before anything can come at them.
-      a.ai.calm = Math.round(ENTER_CALM * (this.state.flags.gentle ? 1.5 : 1));
-      rs.actors.push(a);
+      this.placeSpawn(s, sx, sy);
     }
+    // A snare set here shows what is in it.
+    wildEnter(this);
 
     p.x = Math.max(EDGE + 1, Math.min(PW - EDGE - 2, x));
     p.y = Math.max(sc.walkTop + 1, Math.min(PH - 3, y));
@@ -787,6 +801,7 @@ export class Sim {
     this.updatePlayer();
     if (p.dead) return;
     this.updateActors();
+    wildTick(this);
     updateCombat(this);
     if (p.dead) return;
     this.checkTriggers();

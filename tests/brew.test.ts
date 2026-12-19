@@ -339,7 +339,7 @@ describe('what is drunk', () => {
     sim.state.flags.keen = sim.state.tick + 2400;
     sim.enterRoom(wildId(1, 2), 160, 160);
     const notes = sim.drain().flatMap((e) => (e.t === 'note' ? [e.text] : []));
-    expect(notes.join(' ')).toMatch(/On the wind:.*wolves to the south/);
+    expect(notes.join(' ')).toMatch(/On the wind:.*wolves( and carrion)? to the south/);
   });
 });
 
