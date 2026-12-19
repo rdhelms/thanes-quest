@@ -256,3 +256,43 @@ living. Whoever cut it was speaking to whoever lies behind the door." Good answe
 The two little warden stones: "They are not words you could learn. They have the look of names."
 So runes are words of power, some can be learned, some are names. That's a rule I can hold.
 PUSH STONE: "Nothing comes of it but cold hands." Fair.
+
+## 02:47 (clock 0h46) The West Ridge: a word, and a wolf
+
+Hollow under the ridge, old sheepfold. "Far off, north and east, a great dead tree". It moved to
+north-east because I moved west. The landmark keeps its place in the world as I walk. Quietly
+impressive; that's how a real country behaves.
+SEARCH SHEEPFOLD: no answer at all, not even "nothing there". Small, but silence reads as broken.
+
+West Ridge (title card "The West Ridge"): standing stone with a rune, glowing teal when I came
+close. A wolf "lifts its head from a kill". READ RUNE ON STONE: "You lay your palm on the rune.
+The stone hums, the wind drops, and a word is standing in your mind as if it had always been
+there: VETH. Open. Away. Make room." I found my first word of power by following a hint a hunter
+dropped about a stone his dog wouldn't go near. That's how I want to find things. Toke's dog
+line paid off. (Did I discover it myself? Half: Toke pointed, I chose to go.)
+
+Then I tried VETH on the wolf (typed SAY VETH TO WOLF). The typed form seemed to do nothing I
+could see; pressing its button "1" gave "VETH! What is near you is thrown back." The wolf was not
+visibly thrown back; it stayed nose to my knee. Then VETH showed a countdown (12, 10, 9 ...).
+The M bar didn't move that I could see, so the cost seems to be time, not mana? I can't tell yet.
+DOESN'T FIT (said vs happens): "What is near you is thrown back" and the wolf stays put. Cost:
+I don't yet trust what VETH does. That matters: magic has to be readable to be a system.
+
+Fight: a gold "!" over the wolf, the line says "A gold ! means a blow is coming. Guard (Shift)
+as it shows". Guarded: "Block is now 6. Parried!" Then swung. I have no weapon and killed a
+wolf with my fists without losing any health. Level 2. Raised Mana.
+DOESN'T FIT (believability): Toke, a hunter, lost part of his hand to one of these. I punched one
+dead, bare-handed, unhurt, in my first fight. The fight itself is fine (parry-then-hit is clear),
+but it shrank the wolves that the whole village is afraid of.
+
+Look said "a wolf stands over a kill"; LOOK AT KILL: "The game does not know the word 'kill'."
+SKIN WOLF: "When a pelt is worth taking, you take it. You have learned not to be sentimental about
+what tried to eat you." I had to open the bag to find out I'd got a wolf pelt (3 weight).
+Generic line, and it doesn't say what happened.
+
+SKILLS screen: Level, Day, Health/Mana/Stamina; skills Blade, Block, Archery, Sorcery, Mending,
+Lore, each with a perk at a threshold ("Thrift at 10", "Echo at 12"). Skyrim's learn-by-doing.
+Runewords: VETH. Places found 8.
+
+Plan: VETH = "Open". The barrow door has one rune and "would take a great many people leaning on
+it". I'm going back to try it, obviously. I'd be disappointed if it didn't at least answer.
