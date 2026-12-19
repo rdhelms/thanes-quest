@@ -11,6 +11,7 @@ import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
+import { populate } from './wildlife';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -619,7 +620,10 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const things = (def.things ?? []).every((t) => canReach(seen, t.x, t.y, t.reach ?? 30));
     const folk = (def.npcs ?? []).every((n) => canReach(seen, n.x, n.y, 40));
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
-    if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) return grow(c, X, Y, def, (x, y) => canReach(seen, x, y, 22));
+    if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
+      const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
+      return populate(c, X, Y, grow(c, X, Y, def, reach), reach);
+    }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
 }

@@ -17,7 +17,8 @@ function wolfKill(): string {
       for (let x = -r; x <= r; x++) {
         if (ring(x, y) !== r) continue;
         const def = roomOf(content, wildId(x, y));
-        const s = def?.spawns ?? [];
+        // What lives there wild and is nobody's foe (the ravens over the kill) is left out.
+        const s = (def?.spawns ?? []).filter((sp) => !content.enemies[sp.kind]?.habit);
         if (def && s.length && s.every((sp) => sp.kind === 'wolf' && !sp.when && !!sp.post && !!sp.warn)) return def.id;
       }
   throw new Error('no wolves keeping a kill near home');

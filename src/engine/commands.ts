@@ -3,6 +3,7 @@
 
 import { castCold, stage as coldStage } from './cold';
 import { brewAbout, brewable, brewCommand, brewJournal, brewLine, isPlant } from './brew';
+import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
@@ -271,6 +272,9 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
   // What has been found out about what grows wild, and what came of brewing it.
   const brewed = brewJournal(sim);
   if (brewed.length) lines.push(...brewed);
+  // And what has been watched of what lives wild, and where snares are set.
+  const wild = wildJournal(sim);
+  if (wild.length) lines.push(...wild);
   return { title: 'Journal', lines };
 }
 
@@ -472,7 +476,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([sim.lookOf(sim.room), brewAbout(sim), ...whatIsAbout(sim)].filter(Boolean).join(' '));
+      else if (!nouns.length) sim.say([sim.lookOf(sim.room), brewAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // After dark the sky is a different thing to look at.
@@ -485,7 +489,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         const size = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
         // Said of a beast as "it", and of a person as a person.
         const person = !target.def.spec.body || target.def.spec.body === 'human';
-        sim.say(sim.lookOf(target.def) + (size ? ' ' + sim.text(person && !target.def.undead ? `${size}One` : size) : ''));
+        // An animal at something other than feeding is seen at whatever it is doing.
+        const busy = target.def.habit && doing(target.actor) !== 'graze' ? doingWords(target.def, target.actor, sim.state.room)?.[0] : undefined;
+        sim.say((busy ?? sim.lookOf(target.def)) + (size ? ' ' + sim.text(person && !target.def.undead ? `${size}One` : size) : ''));
       } else if (target.k === 'thing' && target.def.store) sim.say(`${sim.lookOf(target.def)} ${storeText(sim)}`);
       else if (target.k === 'thing' && (target.def.pile ?? 0) > 1) sim.say(`${sim.lookOf(target.def)} ${sim.text('pileOf', sim.named(target.def.take!, target.def.pile!))}`);
       else sim.say(sim.lookOf(target.def));
@@ -876,9 +882,12 @@ function whatIsAbout(sim: Sim): string[] {
   for (const a of sim.rs.actors) {
     const def = sim.content.enemies[a.ref];
     if (!def || a.kind !== 'enemy' || a.act === 'dead' || coming(a) || a.ai.gone) continue;
+    // Gone up out of sight is not about.
+    if ((a.ai.alt ?? 0) >= 70) continue;
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
     const sp = (sim.room.spawns ?? []).find((x) => x.id === a.id);
-    const keeps = how === 'keeps' ? sp?.keeps : how === 'about' ? sp?.about : undefined;
+    // An animal living its own life is told of at whatever it is doing.
+    const keeps = how === 'keeps' ? sp?.keeps : how === 'about' ? doingWords(def, a, sim.state.room) ?? sp?.about : undefined;
     // Those keeping ground together, in words of their own, are told of together, whatever their
     // kinds; and so are any two of whom the same words would be said (a reaver and the bigger
     // reaver who speaks for him), so that nothing is said twice over.
@@ -1468,6 +1477,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   });
   // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.
   line = brewLine(sim, line);
+  // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.
+  line = wildLine(sim, line);
   if (placeAsked(sim, line)) return;
   if (menuAsked(sim, line, afoot)) return;
   if (questionAsked(sim, line, afoot)) return;
@@ -1578,6 +1589,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // Tasting, smelling and brewing what grows wild (Content.brew): the same wherever it is done.
   if (brewCommand(sim, verb, nouns, walk ? line : null)) return;
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;
+  // Watching, snaring, fishing and the rest of what lives wild (Content.wildlife).
+  if (wildCommand(sim, verb, nouns, walk ? line : null)) return;
   if (builtin(sim, verb, nouns, walk ? line : null, qty)) return;
   // The game's own rules for this, then what the person it is done to makes of it, and only then
   // the game's last word on the verb ("Nobody here wants it.").

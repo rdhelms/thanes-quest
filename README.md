@@ -264,8 +264,14 @@ the game:
   thaws, VETH throws, ISKA holds), or more slowly with a tool and an hour or two. In the vaults ORUN
   shows the trap and VETH throws a coffin's lid off. Said anywhere else with nothing hostile about,
   a word does what it would to that kind of country.
-- **Hunting.** By day there are deer in the woods and by the meres. They bolt if you come close;
-  a bow does not have to.
+- **What lives wild.** Hares, ptarmigan, foxes, ravens over a kill, and herds of red deer that
+  feed in the open by day and lie up in the pines next door at night, walking a trodden way between.
+  All of them bolt from somebody walking near (less from somebody standing still) and none of them
+  fights. Watch the deer (`watch the fox`, `where do the deer sleep`) to learn their habits, which
+  go in the journal; follow their tracks. A bow, or ISKA and a hand, takes them. Brekka sells a
+  snare (set it on a hare's run, see to it after a night) and a hook and line (cut a hole in a
+  mere's ice with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
+  fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
   tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
@@ -317,6 +323,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
+  wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
   noise.ts           seeded noise and hashing, for pictures and for generated country
   validate.ts        checks content before it is played
@@ -332,6 +339,7 @@ src/game/            the game itself, as data
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
+  data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country

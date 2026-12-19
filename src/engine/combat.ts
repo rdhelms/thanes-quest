@@ -8,6 +8,7 @@ import { all, run } from './rules';
 import { PH, PW } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
+import { beastAI } from './wildlife';
 import type { ActorState, Dir, EnemyDef, Shot } from './types';
 
 /** Practice needed for the next skill level: gentle at first, steep for a master. */
@@ -138,6 +139,8 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (a.hp > 0) return;
   a.act = 'dead';
   a.t = 0;
+  // Brought down out of the air, it comes down.
+  a.ai.alt = 0;
   sim.state.flags.kills = Number(sim.state.flags.kills ?? 0) + 1;
   if (!a.id.startsWith('dyn:')) {
     sim.rs.dead.push(a.id);
@@ -318,9 +321,17 @@ const PARRY_WINDOW = 8;
 
 const NUMBERS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** A foe, or a pack of them, as a sentence would begin with them: "A wolf", "Three wolves", "The Greyback". */
+/** One word made many: a wolf, two wolves; a fox, two foxes; a deer, two deer. */
+function pluralWord(w: string): string {
+  if (/(deer|ptarmigan|sheep)$/.test(w)) return w;
+  if (/f$/.test(w)) return w.slice(0, -1) + 'ves';
+  if (/(x|s|ch|sh)$/.test(w)) return w + 'es';
+  return w + 's';
+}
+
 export function plural(name: string, n: number): string {
   const bare = name.replace(/^the /, '');
-  const many = n > 1 ? `${NUMBERS[n] ?? n} ${bare.endsWith('f') ? bare.slice(0, -1) + 'ves' : bare + 's'}` : name.startsWith('the ') ? `the ${bare}` : `${/^[aeiou]/.test(bare) ? 'an' : 'a'} ${bare}`;
+  const many = n > 1 ? `${NUMBERS[n] ?? n} ${pluralWord(bare)}` : name.startsWith('the ') ? `the ${bare}` : `${/^[aeiou]/.test(bare) ? 'an' : 'a'} ${bare}`;
   return many[0].toUpperCase() + many.slice(1);
 }
 
@@ -389,7 +400,7 @@ export const ARRIVE_CALM = 10;
 export const ENTER_CALM = 40;
 
 /** Within the light of a fire that is burning (not one a word has pressed flat). */
-function byFire(sim: Sim, x: number, y: number): boolean {
+export function byFire(sim: Sim, x: number, y: number): boolean {
   return sim.scene().flames.some((f) => (f.flat ?? 0) < 0.5 && Math.hypot(x - f.x, (y - f.y) * 2) < 34 + f.size * 2);
 }
 
@@ -413,7 +424,7 @@ export function warded(sim: Sim, a: ActorState): { x: number; y: number; r: numb
 /** Is a point on a ward's ground? */
 export const onWard = (w: { x: number; y: number; r: number }, x: number, y: number): boolean => Math.hypot(x - w.x, (y - w.y) * 2) < w.r;
 
-function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: number, beast: boolean): void {
+export function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, speed: number, beast: boolean): void {
   const sc = sim.scene();
   // Something holding its ground goes no further from its post than it will answer for.
   const post = a.ai.post ?? 0;
@@ -635,6 +646,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
   }
 
+  // An animal living its own life: see wildlife.ts.
+  if (def.habit) return beastAI(sim, a, def);
   // Game: it grazes until somebody comes too near or draws blood, and then it is gone.
   if (def.ai === 'prey') {
     if (dist < (hushed(sim) ? 30 : 78) || ai.flash > 0) ai.flee = 50;
@@ -877,6 +890,8 @@ export function updateCombat(sim: Sim): void {
   const sc = sim.scene();
   for (const a of pack)
     for (const b of pack) {
+      // Animals keep their own spacing, and birds in the air none at all.
+      if (sim.content.enemies[a.ref]?.habit || sim.content.enemies[b.ref]?.habit) continue;
       // One standing its ground at a post is gone by, not shouldered aside, nor shouldering.
       if (a === b || Math.abs(a.x - b.x) > 16 || Math.abs(a.y - b.y) > 5 || a.ai.post > 0 || b.ai.post > 0) continue;
       const ny = a.y + (a.y > b.y || (a.y === b.y && a.id > b.id) ? 0.7 : -0.7);

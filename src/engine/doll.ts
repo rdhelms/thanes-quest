@@ -558,6 +558,128 @@ function bear(frame: number, F: number, size: number): Sprite {
   return raster(P.shapes, WW, WH, 1, 16, g, [R.ink, 0], size);
 }
 
+/**
+ * A hare: sitting tight in its form (frame 0 of anything but a run), or running, in long bounds.
+ * `F` is the coat; the ear tips are black, winter and summer.
+ */
+function hare(frame: number, run: boolean, F: number, size: number): Sprite {
+  const P = new Pose();
+  P.dy = 2;
+  const g = 11;
+  const tip = R.ink;
+  if (!run) {
+    // Crouched: a round back, the haunch tucked under, ears laid along the back or up.
+    P.ell(6, 8.2, 4.8, 2.9, F, 2);
+    P.ell(4.4, 8.6, 3.3, 2.5, F, 2);
+    P.ell(10.6, 6.6, 2.4, 2.1, F, 2);
+    P.rect(12.4, 6.6, 13.4, 7.6, F, 3);
+    P.seg(10, 5.2, 8.2, 1.6, 1.3, F, 3);
+    P.seg(10.8, 5, 10.2, 1.2, 1.2, F, 2);
+    P.rect(7.8, 1, 8.8, 2, tip, 0);
+    P.rect(9.8, 0.6, 10.8, 1.6, tip, 0);
+    P.rect(11.3, 6, 12.1, 6.8, tip, 0);
+    P.ell(1.6, 7.6, 1.1, 1.1, R.white, 2, true);
+    P.rect(8.2, 10.4, 11.6, g, F, 1);
+    return raster(P.shapes, 16, 14, 1, 7, g + 2, [R.ink, 0], size);
+  }
+  // Running: stretched out and gathered in turn.
+  const f = frame & 3;
+  const reach = [1, 0.5, 0, 0.5][f];
+  const lift = [-1.4, -0.6, 0, -0.6][f];
+  P.ell(7.4, 7.4 + lift, 4.6 + reach * 1.4, 2.5 - reach * 0.3, F, 2);
+  P.ell(12.3 + reach, 5.6 + lift, 2.2, 1.9, F, 2);
+  P.seg(11.4 + reach, 4.6 + lift, 8.6 + reach, 2.6 + lift, 1.2, F, 3);
+  P.rect(8 + reach, 2.2 + lift, 9 + reach, 3.2 + lift, tip, 0);
+  P.rect(13.2 + reach, 5 + lift, 14 + reach, 5.8 + lift, tip, 0);
+  P.ell(2.4 - reach, 6.6 + lift, 1, 1, R.white, 2, true);
+  // Hind legs thrown back, forelegs reaching, or all four gathered under.
+  P.seg(4.4 - reach, 8.6 + lift, 1 - reach * 2, g - 0.5, 1.6, F, 1);
+  P.seg(10.6 + reach, 8.4 + lift, 13.2 + reach * 2.6, g - 0.5, 1.2, F, 2);
+  return raster(P.shapes, 18, 14, 1, 8, g + 2, [R.ink, 0], size);
+}
+
+/** A fox: slight, on long dark legs, with a brush longer than its body that carries a white tip. Frame 0 of a swing is the pounce. */
+function fox(frame: number, act: Act, F: number, size: number): Sprite {
+  const P = new Pose();
+  const f = frame & 3;
+  const walk = act === 'walk';
+  const a = walk ? [2.2, 0.7, -2.2, -0.7][f] : 0;
+  const c = walk ? [-2.2, -0.7, 2.2, 0.7][f] : 0;
+  const b = walk && f & 1 ? -0.6 : 0;
+  const g = 15;
+  const L = R.brown;
+  if (act === 'swing') {
+    // The pounce: up in an arc, forefeet together and down, the brush streaming.
+    P.seg(5, 4, 0.5, 6.5, 3, F, 2);
+    P.ell(0.8, 6.8, 1.4, 1.2, R.white, 2, true);
+    P.ell(11, 5.5, 6, 2.6, F, 2);
+    P.ell(17, 7.6, 2.4, 2.1, F, 2);
+    P.rect(18.6, 8, 21, 9.4, F, 3);
+    P.rect(20.2, 8, 21, 8.8, R.ink, 0);
+    P.seg(15.8, 6, 15.6, 3.6, 1.4, F, 3);
+    P.seg(16, 9, 18.6, g - 1, 1.2, L, 1);
+    P.seg(7, 7, 3.5, 10.5, 1.2, L, 1);
+    return raster(P.shapes, 24, 18, 1, 12, g + 2, [R.ink, 0], size);
+  }
+  const low = act === 'kneel' ? 1.6 : 0;
+  // far legs
+  P.seg(16.5, 10 + b + low, 16.5 - a, g - 1, 1.2, L, 0);
+  P.seg(7.5, 10 + b + low, 7.5 - c, g - 1, 1.3, L, 0);
+  // the brush, long and low, white at the tip
+  P.seg(5, 8 + b + low, 0.6, 11.4 + b, 3.4, F, 2);
+  P.ell(0.8, 11.6 + b, 1.6, 1.4, R.white, 2, true);
+  // body, slim
+  P.ell(11.5, 8.6 + b + low, 6, 2.4, F, 2);
+  P.ell(12, 9.8 + b + low, 3.4, 1, R.cream, 2, true);
+  // head: up and pointed, the ears large
+  P.seg(16.2, 7.6 + b + low, 18.6, 5.4 + b + low * 1.4, 2.6, F, 2);
+  P.ell(19.4, 5.2 + b + low * 1.4, 1.9, 1.6, F, 2);
+  P.rect(20.6, 5.4 + b + low * 1.4, 23, 6.6 + b + low * 1.4, F, 3);
+  P.rect(22.2, 5.4 + b + low * 1.4, 23, 6.2 + b + low * 1.4, R.ink, 0);
+  P.rect(19.8, 4.4 + b + low * 1.4, 20.6, 5.2 + b + low * 1.4, R.ink, 0);
+  P.seg(18.6, 3.8 + b + low * 1.4, 18.2, 1.4 + b + low * 1.4, 1.5, F, 3);
+  P.seg(19.8, 3.8 + b + low * 1.4, 20.2, 1.6 + b + low * 1.4, 1.4, F, 1);
+  // near legs
+  P.seg(15.6, 10.4 + b + low, 15.6 + a, g - 1, 1.3, L, 1);
+  P.seg(8.4, 10.4 + b + low, 8.4 + c, g - 1, 1.4, L, 1);
+  return raster(P.shapes, 24, 16, 1, 12, g, [R.ink, 0], size);
+}
+
+/**
+ * A bird of the snow country: on the ground (idle), head down at something (kneel), or in the
+ * air (walk, its wings up and down by turns). `F` is the body, `T` the tail and flight feathers.
+ */
+function bird(frame: number, act: Act, F: number, T: number, size: number): Sprite {
+  const P = new Pose();
+  P.dy = 3;
+  const g = 9;
+  if (act === 'walk' || act === 'swing') {
+    const up = (frame & 1) === 0;
+    P.seg(6, 5, up ? 3.2 : 3.6, up ? 0 : 9.4, 2.2, T, 1);
+    P.ell(6.4, 5.4, 3.8, 1.8, F, 2);
+    P.seg(2.8, 5.2, 0.2, 4.6, 1.8, T, 1);
+    P.ell(10.2, 4.8, 1.7, 1.5, F, 2);
+    P.rect(11.6, 4.6, 13, 5.4, R.ink, 0);
+    P.seg(6.6, 5, up ? 8.4 : 8.2, up ? -0.4 : 9.8, 2.2, T, 3);
+    return raster(P.shapes, 14, 15, 1, 7, g + 3, [R.ink, 0], size);
+  }
+  const peck = act === 'kneel' ? 2.2 : 0;
+  P.seg(3.4, 5.6, 0.4, 4 + peck * 0.4, 2, T, 1);
+  P.ell(5.8, 6.2, 3.6, 2.6, F, 2);
+  P.ell(9 + peck * 0.3, 4 + peck, 1.8, 1.7, F, 2);
+  P.rect(10.5 + peck * 0.3, 3.8 + peck, 12 + peck * 0.3, 4.6 + peck, R.ink, 0);
+  P.rect(9.2 + peck * 0.3, 3.2 + peck, 10 + peck * 0.3, 4 + peck, R.ink, 0);
+  P.seg(5.4, 8.4, 5.2, g, 0.8, R.ink, 0);
+  P.seg(6.6, 8.4, 6.9, g, 0.8, R.ink, 0);
+  return raster(P.shapes, 13, 13, 1, 6, g + 3, [R.ink, 0], size);
+}
+
+/** A beast lying down: the legs folded out of sight under it, the body on the snow. */
+function lying(s: Sprite, legs: number): Sprite {
+  const h = Math.max(1, s.h - legs);
+  return { ...s, h, cells: s.cells.slice(0, h * s.w), oy: Math.max(1, s.oy - legs) };
+}
+
 // ---------------------------------------------------------------------------------------------
 
 function resolve(c: CharSpec): HumanSpec {
@@ -605,9 +727,18 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
   const pose: Action = act === 'walk' ? 'walk' : act === 'swing' || act === 'block' ? 'swing' : act === 'sit' || act === 'kneel' ? act : 'idle';
   if (act === 'block') frame = 1;
   const size = spec.size ?? 1;
+  if (spec.body === 'hare' || spec.body === 'fox' || spec.body === 'bird') {
+    const s = spec.body === 'hare' ? hare(frame, act === 'walk', R[spec.skin], size) : spec.body === 'fox' ? fox(frame, act === 'dead' ? 'idle' : act, R[spec.skin], size) : bird(frame, act === 'dead' ? 'idle' : act, R[spec.skin], R[spec.hair], size);
+    if (act !== 'dead') return s;
+    const cells = new Uint8Array(s.cells.length);
+    for (let y = 0; y < s.h; y++) cells.set(s.cells.subarray(y * s.w, (y + 1) * s.w), (s.h - 1 - y) * s.w);
+    return { ...s, cells, oy: s.h - 2 };
+  }
   if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer') {
     const f = act === 'walk' ? frame : 1;
     const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
+    // Lying down, for the night or out of the wind: the legs folded under.
+    if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;
     // A dead beast lies on its back, legs up.
     const cells = new Uint8Array(s.cells.length);
