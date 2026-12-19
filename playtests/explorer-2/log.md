@@ -929,3 +929,31 @@ Who Fenn is and where his gate goes. Where Eldmark went ("NOT ANY MORE"). Who Ra
 are notched on the lone door: Eyvind, Sigrun, Little Oda. What glints on the tarn. What's on the
 reavers' sledge at Thorn Dell. Why the winter came, really; Marta holding still explains the hall,
 not the valley, and the frost on the shutters at the very end says the game knows that too.
+
+## Last retelling
+
+A stranger with no past walks out of a river into a valley that has been held in winter by a
+woman who will not let a child die. Marta learned a word of stillness as a girl, from an old man's
+lessons at a stone, and froze the milk with it, and never said it again, until midwinter, with
+Tova going out of the world in front of her. She has been holding everything still ever since: the
+child, the hall, the fire, which lies down whenever anyone lights it. She knows what it costs. She
+can count. She can't stop.
+
+The stranger goes out into the wild for a bottle from Runa, the herb-wife who traced the same
+stone and tasted nothing, and on the way learns three words off three stones (open, stillness,
+sun), helps a hunter bring home the dog he didn't shoot to save, and makes a home in a ruin at
+the edge of every map. They come back with the bottle and a log, light the fire, and watch it die.
+The answer isn't a stronger word. It's Marta choosing to stop: "When I stop. Not before." The fire
+takes. The child cries. Marta makes the stranger Thane, gives them a coal that knows its way home,
+and tells them about a place in the barrow that her Elder told her to keep swept, for nobody, for
+forty years.
+
+In one sentence, as I understand it: holding on to what you love can be the thing that freezes it.
+Nobody in the game says that. Good.
+
+Against the bar: the story half of the bar is met. The ending is surprising and inevitable, the
+want costs, the heart is in conflict with itself, and a legend (the swept place, the cup, the
+Thane's ring) is somebody's half-understood version. The "deep and vast" half is met in feel and
+not yet in plumbing: the wild is generated and has real systems in it (ice and fire, tracks,
+cold, brewing, a home), but its text and its parser break trust often enough that I stopped
+believing the words on screen meant what they said.
