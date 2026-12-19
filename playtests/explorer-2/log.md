@@ -758,3 +758,37 @@ Cost: small; it's a quest marker in a game whose best moments come from being to
 THEORY (04:00): SOL is the answer to ISKA. Warmth against stillness. I could say it in Marta's
 hall. Or at the dead hearth. I haven't been told this, I've worked it out from three words and a
 cold hall, and if the game lets me do it, it's earned. If it doesn't, I'll be sore.
+
+## 04:08 (clock 2h20) The long way home: SOL in the dark, the Toll-House
+
+GO TO HOLLOWMERE: "Hollowmere lies eight ridges north and one ridge west. There is a wall between:
+the way through it is two ridges east and two ridges north, at The Toll-House." Directions are
+honest and useful. The walk is long.
+Lore reached 12: "Echo. Speaking a runeword gives a little strength back to your spells." So words
+feed mana for spells I don't have. Still no idea what a "spell" is here.
+Journal now has a Skyrim alchemy grid: "Frostcap: mending, warmth, ? / Pine resin: ?, hush, ? /
+Wolf's-beard: scent, ?, hush / Crowberries: bile, ?, ?". I like this very much. It's the system I
+would keep playing for.
+
+Tried SOL in the open at night: "For a moment the cloud tears open over you, and there is sun on
+the snow. SOL!" The sky in the picture is clear night with a moon and aurora, and stayed so.
+DOESN'T FIT (words vs picture): sun on the snow, at night, under a clear sky with no cloud to tear.
+Then the Toll-House LOOK said "The cloud is torn open overhead, for now, and the sun is on the snow"
+while the picture was still night. Noticed; it made SOL feel like a weather toggle more than a sun.
+"Chilled" went away, so it does warm you.
+
+The Toll-House: reavers on a chain across the gap. "Whoever goes south goes under that chain." I
+was going north. READ BOARD: got cut off by "(something is about to strike)". TALK TO THE REAVER:
+"All of it. That's 41 silver, 2 wolf pelts and 2 haunches of venison. There's a man at the Ferry who
+buys skins." Then three of them came at me at once. The bow at sword range is hopeless; the three
+sprites stacked on top of me; I couldn't see who I was hitting or whether I hit at all ("Your arrow
+goes where the reaver was when you loosed it"). VETH "thrown back" again did nothing visible.
+Health went to a sliver: "The big reaver's sword finds you. Hurt, and in no hurry to be hurt again?
+Menu, [Settings]" (cut off). That's a decent nudge toward the gentler setting.
+Paid the toll mid-fight: "You hand it over, all of it. ... 'Mind the step,' he says." Lost 41 silver,
+2 pelts, 2 venison. The black bottle survived; if it hadn't, I'd have quit here.
+Was it fair? I was told the price before the fight started, and given a button to pay. Yes, fair.
+Did it feel good? No: an hour of hunting and foraging gone in one line, to a chokepoint I was
+routed through by the game's own directions. The fight itself is where the tool hurts most (short
+bursts, no live view), so take my difficulty with salt; but the stacked sprites and missing health
+bars are the game's.
