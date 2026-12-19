@@ -28,10 +28,11 @@ const habit = (sim: Sim) => sim.rs.actors.filter((a) => content.enemies[a.ref]?.
 const at = (ph: number, from = DAY_LENGTH * 2): number => {
   for (let t = from; ; t += 10) if (Math.abs(phaseAt(t) - ph) < 0.002) return t;
 };
-/** A game at a given hour, dropped into a place. */
+/** A game at a given hour, dropped into a place, in fair weather (the weather's own tests are in weather.test.ts). */
 const when = (ph: number, room: string, x = 160, y = 150): Sim => {
   const sim = game();
   sim.state.tick = at(ph);
+  sim.state.flags['sky.is'] = 'clear';
   sim.enterRoom(room, x, y);
   sim.drain();
   return sim;

@@ -1,6 +1,7 @@
 // Real-time fighting: swings, blocking and parrying, arrows and bolts, enemy behaviour, and the
 // learn-by-doing skills (and their perks) that all of it feeds.
 
+import { noticeIn } from './weather';
 import { coldBlow, coldBreath } from './cold';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
@@ -572,7 +573,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
-    const notice = (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) ? 0.5 : 1);
+    // In a fog or a storm, nothing sees further than anybody can.
+    const notice = noticeIn(sim, (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) ? 0.5 : 1));
     // The dead before warded ground have eyes for nothing else, until somebody lays a hand on them.
     const rapt = !!def.drift && !!warded(sim, a);
     // The dead on their road turn for somebody coming at them, or brushing past them: not for

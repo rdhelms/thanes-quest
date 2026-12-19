@@ -17,6 +17,7 @@ import { all, run } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
+import { flyLow, lyingUp, sheltering, shyIn } from './weather';
 import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
@@ -40,7 +41,9 @@ export const inHours = (ph: number, h: [number, number]): boolean => (h[0] <= h[
 export function due(sim: Sim, s: SpawnDef): boolean {
   if (s.when === 'night' && sim.daylight() > 0.35) return false;
   if (s.when === 'day' && sim.daylight() < 0.5) return false;
-  if (s.hours && !inHours(phaseAt(sim.state.tick), s.hours)) return false;
+  // Out of their hours, unless a storm has sent a herd into the trees early; and nothing is out that is under cover from the weather.
+  if (s.hours && !inHours(phaseAt(sim.state.tick), s.hours) && !lyingUp(sim, s)) return false;
+  if (sheltering(sim, s)) return false;
   if (s.herd) {
     // The same deer, in the herd's other place: one shot there is not here either.
     const m = /^(.*):(?:herd|lie([nsew]))(\d+)$/.exec(s.id);
@@ -334,7 +337,8 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const dist = Math.hypot(p.x - a.x, (p.y - a.y) * 2);
   // Anything wild minds movement more than it minds a shape: somebody standing still can be a good
   // deal nearer than somebody walking, and nearer still if they are hushed.
-  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6);
+  // In a fog they let somebody come nearer still.
+  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim);
   // Just come into the place, they have not taken it in yet.
   if ((ai.settle ?? 0) > 0) ai.settle--;
   const tick = sim.state.tick;
@@ -357,7 +361,8 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   if (ai.mode === M.circle) {
     ai.ang = (ai.ang ?? 0) + 0.035;
-    const want = 52 + (a.t % 7);
+    // Before a storm they fly low.
+    const want = (flyLow(sim) ? 22 : 52) + (a.t % 7);
     ai.alt = (ai.alt ?? 0) + Math.sign(want - (ai.alt ?? 0)) * 0.8;
     a.x = (ai.cx ?? a.x) + Math.cos(ai.ang) * 46;
     a.dir = Math.sin(ai.ang) > 0 ? 'left' : 'right';
@@ -424,7 +429,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
 
   // Its hours are over here: it goes the way it always goes.
-  if (sp?.hours && !inHours(phaseAt(tick), sp.hours)) ai.mode = M.leave;
+  if (sp && ((sp.hours && !inHours(phaseAt(tick), sp.hours) && !lyingUp(sim, sp)) || sheltering(sim, sp))) ai.mode = M.leave;
   if (ai.mode === M.leave) {
     // A bird that sleeps under the snow digs itself in where it is, one and then another.
     if (h.doing.dig) {

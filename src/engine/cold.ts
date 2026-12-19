@@ -8,6 +8,7 @@ import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { mix } from './noise';
 import type { Sim } from './sim';
+import { skyBite, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
 
 /** Warmth, out of a hundred. */
@@ -46,6 +47,8 @@ function stageFor(sim: Sim, w: number, was: number): number {
 /** How hard the wind blows here, 0 to 2.4: none at home, harder the further out. The snow is drawn driving with it. */
 export function windAt(sim: Sim): number {
   const c = sim.content;
+  // With weather, the wind is the weather's: it blows harder in some than in others, and harder the further out.
+  if (c.weather) return windHere(sim);
   if (c.calm && all(sim, c.calm)) return 0;
   const at = parseWild(sim.state.room);
   if (!at) return 0;
@@ -200,11 +203,13 @@ export function bite(sim: Sim): number {
   const at = parseWild(sim.state.room) ?? cellOf(sim.content, sim.state.room);
   const kind = at ? kindAt(sim.content, at[0], at[1]) : null;
   const shelter = kind ? c.shelter?.[kind] ?? 1 : 1;
-  const night = 1 + 0.5 * (1 - sim.daylight());
+  // Cloud keeps the night's cold in, and a clear night lets it all out; the weather has its own bite too.
+  const sky = skyBite(sim);
+  const night = 1 + 0.5 * (1 - sim.daylight()) * sky.night;
   // Sitting down out of the wind, it gets in more slowly; and with the blood up in a fight, too.
   const sat = sim.state.flags['hero.pose'] === 'sit' ? 0.7 : 1;
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
-  return c.rate * (1 + windAt(sim) / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
+  return c.rate * sky.bite * (1 + windAt(sim) / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
 }
 
 /** Warmth put back (or, less than nothing, taken away), where the cold bites at all. */

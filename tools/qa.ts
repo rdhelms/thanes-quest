@@ -955,7 +955,8 @@ if (mode === 'knows') {
 // Way: a new Thane walks from the High Garth to the Giant's Table through each pass in the first
 // wall, by taps alone (a tap at the far edge of each screen, as a phone player walks), and never
 // fights. How many screens on the way have something set on them, by day and by night, fair and
-// gentle? The pass itself is counted apart: holding it is what it is for, and it has other ways by.
+// gentle, and in every kind of weather? The pass itself is counted apart: holding it is what it is
+// for, and it has other ways by. SKY=<kind> walks it in one weather only ('own' for the game's own).
 
 import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
@@ -996,14 +997,20 @@ function way(): void {
     const cells = path(from, to, pass);
     if (process.env.TRACE) console.log(cells.map((c) => c.join(",")).join(" "));
     console.log(`\nThrough ${roomOf(content, placeAt(content, ...pass))!.name} (${pass.join(',')}): ${cells.length - 1} screens`);
+    // The game's own weather at that hour, then each kind of weather held all the way.
+    const skies = process.env.SKY ? [process.env.SKY] : ['own', ...Object.keys(content.weather?.kinds ?? {})];
+    for (const sky of skies)
     for (const when of ['day', 'night'])
       for (const gentle of [false, true]) {
+        // On gentle the weather is only to be looked at: once is enough.
+        if (gentle && sky !== 'own') continue;
         const mem = new Map<string, string>();
         const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
         shell.startHint = '';
         const sim = shell.sim;
         sim.state.tick = DAY_LENGTH * 3 + (when === 'night' ? 0.62 : 0.12) * DAY_LENGTH;
         if (gentle) sim.state.flags.gentle = true;
+        if (sky !== 'own') sim.state.flags['sky.is'] = sky;
         sim.state.flags[`pass.${placeAt(content, ...pass)}`] = true;
         sim.enterRoom(placeAt(content, ...from), 160, 150);
         shell.modals = [];
@@ -1034,7 +1041,7 @@ function way(): void {
             chill();
           }
           if (sim.state.room === here) {
-            console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: stuck in ${sim.room.name}`);
+            console.log(`  ${sky} ${when} ${gentle ? 'gentle' : 'fair'}: stuck in ${sim.room.name}`);
             break;
           }
         }
@@ -1050,11 +1057,11 @@ function way(): void {
               low = Math.min(low, sim.p.hp);
             }
           }
-          if (!sim.p.words.includes('word:sol')) console.log(`  ${when} ${gentle ? 'gentle' : 'fair'}: the rune was not read`);
+          if (!sim.p.words.includes('word:sol')) console.log(`  ${sky} ${when} ${gentle ? 'gentle' : 'fair'}: the rune was not read`);
         }
         const list = [...struck].map(([room, kinds]) => `${room} (${[...kinds].join(', ')})`);
         const cold = `; warmth fell to ${Math.round(lowWarm)} (${['warm', 'chilled', 'cold', 'numb'][worst]}) in ${Math.round((sim.state.tick - t0) / 20)}s`;
-        console.log(`  ${when.padEnd(5)} ${gentle ? 'gentle' : 'fair  '}: ${struck.size} fight${struck.size === 1 ? '' : 's'}${list.length ? ': ' + list.join('; ') : ''}; lowest health ${Math.round(low)}/${sim.p.maxHp}${cold}${sim.p.dead ? ', DIED' : sim.state.room === 'dolmen' ? '' : `, did not arrive (in ${sim.room.name})`}`);
+        console.log(`  ${sky.padEnd(8)} ${when.padEnd(5)} ${gentle ? 'gentle' : 'fair  '}: ${struck.size} fight${struck.size === 1 ? '' : 's'}${list.length ? ': ' + list.join('; ') : ''}; lowest health ${Math.round(low)}/${sim.p.maxHp}${cold}${sim.p.dead ? ', DIED' : sim.state.room === 'dolmen' ? '' : `, did not arrive (in ${sim.room.name})`}`);
       }
   }
 }
@@ -1252,8 +1259,11 @@ function saysCheck(): void {
   const meant = /Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
   // What is said of a landmark seen far off, whichever way it lies.
   const afar = new Set((content.frontier?.afar ?? []).flatMap((a) => [...[a.look ?? []].flat(), ...(a.near ? [a.near] : [])]).flatMap((t) => ['due north', 'north and west', 'north and east'].flatMap((w) => sentences(t.replace('{way}', w)))));
+  // The weather is one sky over all the country: what is said of it is the same from screen to screen.
+  const w = content.weather;
+  const sky = new Set(w ? [...Object.values(w.kinds).flatMap((k) => [...k.look, ...(k.lookNight ?? [])]), ...Object.values(w.words).flat().map(String)].flatMap(sentences) : []);
   for (const [s, cells] of seenAt) {
-    if (meant.test(s) || afar.has(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
+    if (meant.test(s) || afar.has(s) || sky.has(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
     // How many times a player crossing the wild would meet it again within two screens of meeting it.
     const near = cells.reduce((n, [x, y], i) => n + cells.filter(([u, v], j) => j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2).length, 0);
     for (let k = 0; k < near; k++) problems.again.push(`${near}x  "${s.slice(0, 80)}"${k ? `#${k}` : ''}`);

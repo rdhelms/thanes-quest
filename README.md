@@ -170,7 +170,23 @@ it and lays a fire flat while it holds, SOL and mending warm you, and Runa's ton
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
 is off on gentle, in a fight it bites half as hard, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
-at the valley's mouth).
+at the valley's mouth), in the game's own weather and in each kind (`SKY=blizzard` for one).
+
+Out there the weather changes on its own, a spell (three game hours, a real minute) at a time, the
+same in every game: clear, overcast, light snow, heavy snow, a hard wind, a blizzard, freezing fog
+(`src/engine/weather.ts`, `src/game/data/weather.ts`). The cold bites harder in a wind or a storm and
+less under cloud at night; new snow fills prints and a wind scours them off open ground (VETH sweeps
+them clean); herds go into the trees before a storm, small things sit tight in one, ravens fly low
+before one and not at all in fog or heavy snow; fog and snow shorten sight both ways (the skyline
+goes, and keepers notice you later); a spark will not take in a wind on open ground, nor anything in
+a blizzard (a wood, the Flame or ISKA will do); starwort shows only under a clear sky and crowberry
+and moss only where no new snow lies; a blizzard takes the stride away and every third step on open
+ground, and a known way takes half as long again. SOL breaks the cloud or lifts a fog for a moment,
+VETH tears a fog, ISKA holds the falling snow. LOOK and TIME name it, `look at the sky`, `will it
+snow?` or asking Halla, Ivar or Brekka foretells it, and so do signs (a ring round the moon, the wind
+backing, ravens flying low). `wait out the storm` (a button by a fire or under a roof) passes it.
+None of it in the valley, indoors, at the watchtower, the Hanging Tree or the Giant's Table, and on
+gentle it is only to be looked at. `/set sky.is blizzard` forces a kind, for looking and testing.
 
 Eight hand-made outdoor screens are the valley, with a screen of road between each and the
 next, so the valley is five screens by five. (The ninth, the old watchtower, stands two screens

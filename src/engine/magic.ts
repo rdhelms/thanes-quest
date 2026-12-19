@@ -5,6 +5,7 @@ import { warm } from './cold';
 import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
+import { wordOnSky } from './weather';
 
 /** Cast a spell. Returns false (having said why) if it could not be cast. */
 export function cast(sim: Sim, noun: string | undefined): boolean {
@@ -133,6 +134,8 @@ export function invoke(sim: Sim, word: WordDef): boolean {
   } else {
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 240);
   }
+  // And the weather, out in it: the sun's word breaks the cloud, the throwing word tears a fog, the freezing word holds the snow.
+  wordOnSky(sim, word.kind, long);
   return true;
 }
 

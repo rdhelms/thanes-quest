@@ -138,6 +138,8 @@ export type Cond =
   | { life: string; held?: boolean }
   /** One of the wild's own questions (see wildlife.ts): a snare here, a hole in the ice, somewhere a snare or a hole could be made. */
   | { wild: string }
+  /** One of the weather's own questions (see weather.ts): 'now:<kind>', 'ahead:<storm|snow|wind|fog|clearing|fair>', 'filled', 'veiled', 'storm', 'on'. */
+  | { sky: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -364,6 +366,10 @@ export interface RoomDef {
    */
   ward?: { x: number; y: number; r: number; if?: Cond[]; edge?: string };
   /** Snow hangs in the air here instead of falling, this many flakes of it, until the weather breaks (Content.calm). */
+  /** What LOOK says of things far off on the skyline, to be left out when a fog or a storm hides them. */
+  afar?: string;
+  /** What LOOK says of prints crossing the place, to be left out while new snow has filled them. */
+  printsSeen?: string;
   hung?: number;
   /**
    * Sides that are held: nobody leaves this way while anything hostile that belongs to the room
@@ -1409,6 +1415,8 @@ export interface Content {
   brew?: BrewDef;
   /** Animals that live their own lives out in the wild, and the hunting, snaring and fishing of them (see wildlife.ts). None if absent. */
   wildlife?: WildlifeDef;
+  /** The weather out in the country, which changes on its own and which everything answers to (see weather.ts). None if absent. */
+  weather?: WeatherDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1692,6 +1700,53 @@ export interface LifeDef {
   hours?: [number, number];
   /** Only where this other kind lives too (a fox, where there are hares). */
   with?: string;
+}
+
+/** The kinds of weather out in the country. */
+export type SkyKind = 'clear' | 'overcast' | 'snow' | 'heavy' | 'wind' | 'blizzard' | 'fog';
+
+/** One kind of weather: what it does, by rules a player can learn, and how it is said. */
+export interface SkyDef {
+  /** How hard the wind blows in it, before the country's own exposure: 0 still, about 2.6 a gale. */
+  wind: number;
+  /** How far can be seen in it, from where the player stands, as the fight measures (depth counting double); 0 for no limit. */
+  sight: number;
+  /** Snow falling: 0 none, 1 light, 2 heavy, 3 driven. */
+  fall: number;
+  /** Cloud over everything: no sun, moon or stars, and the night is kinder. */
+  cloud: boolean;
+  /** The cold's bite in it, against a clear day. */
+  bite: number;
+  /** How much the night adds to the bite in it, against a clear night's half again (1). */
+  night: number;
+  /** LOOK's sentence for it, by day and (if different) by night: one of each list, the same in the same place. */
+  look: string[];
+  lookNight?: string[];
+  /** LOOK at the sky in it. */
+  sky: string;
+  skyNight?: string;
+  /** Said under the picture when it sets in. */
+  comes: string[];
+  /** Said by TIME after the hour. */
+  time: string;
+}
+
+/** Weather: a spell of each kind lasting a while, changing by chance from one to the next, the same in every game. */
+export interface WeatherDef {
+  /** Ticks in each spell of weather before it may change. */
+  slot: number;
+  kinds: Record<SkyKind, SkyDef>;
+  /** What each kind may turn into at the end of a spell, with how likely each is. */
+  next: Record<SkyKind, [SkyKind, number][]>;
+  /** The game's first spells, as they come, before chance takes over. */
+  first: SkyKind[];
+  /** Hand-made places out in the country that keep the weather they were written with. */
+  keep: string[];
+  /** Kinds of country with nothing to break the wind: prints are scoured off them, and a spark will not take there in a wind. */
+  exposed: string[];
+  /** Plants that show only under a clear sky, or only where no new snow lies (their item ids). */
+  plants: Record<string, 'clear' | 'bare'>;
+  words: Record<string, string | string[]>;
 }
 
 /** The wild's animals: who lives where, herds, ravens at kills, snares and fishing, and the words for all of it (see wildlife.ts). */
