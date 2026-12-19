@@ -1061,3 +1061,44 @@ believing the words on screen meant what they said.
     out; she stops; light it again; it takes. Fair and earned, except the wood. Sensible things the
     game should have taken: my own firewood. ASK MARTA ABOUT ISKA got the perfect lie; I'd have liked
     TELL MARTA TO STOP or SAY ISKA to her (as an answer, a name for what she's doing) to be a way in too.
+
+## Against the bar
+
+**Where it reached it**
+- *Stories that stay.* Marta's "When I stop. Not before." and "I could count, Thane. I knew what it
+  was costing, by the second day. I could not stop." are the two lines I'll still have next week.
+  Toke's "I had her clear, and I didn't draw." Sigga's "Then I was a mother." These are people who
+  want things and pay for them, and they talk to get something.
+- *Surprising yet inevitable.* I was sure the answer was SOL. The game said no, in character, and the
+  real answer was a person's choice I'd been shown for two hours. That's the Aristotle line, met.
+- *Iceberg.* The swept place in the barrow, the cup nobody drinks, the Elders' ring "for when there
+  is", RAFN in a shirt, ELDMARK "NOT ANY MORE", the three names on the lone door. I wanted to know
+  every one, and the game told me none of them. Exactly right.
+- *Typing is richer.* CALL ASH. ASK MARTA ABOUT ISKA. Making a fire beside a frozen box. None of
+  those are buttons, and each was the best moment of its hour.
+- *Systems over story, and they talk to each other.* Ice and fire, the cold and pelts, fires and wolves
+  in a gap, tracks that let me choose not to fight, brewing by tasting, a hut I fixed. Skyrim-ish in
+  the good way: I made my own small stories (the RAFN box) out of rules.
+- *Vast.* The map grew past "every map" and the dead tree kept the same bearing from everywhere I
+  saw it. It felt like a valley, with a world past it (Eldmark, the Ferry, the north road).
+
+**Where it fell short**
+- *Trust.* For a typing player the world's contract is "if it's described or drawn, it's real". This
+  game breaks that every half hour: wood you can't take, a glint that's "scenery", writing that isn't
+  there, cloaks that aren't cloaks, a bear that isn't drawn. Each is small. Together they made me stop
+  believing the screen, and a Sierra veteran never gets that trust back once it's gone.
+- *The wild's prose.* The hand-written places sing; the generated ones repeat ("has a right to be",
+  "it's mostly hot", "a roofless house to the east") and contradict themselves ("no birds" beside
+  birds). The wild is where I spent most of my time, and it's where the voice thins.
+- *Combat.* Fine against one wolf, murky against three reavers or anything at night. Not what I came
+  for, and it's where I lost the most.
+- *Magic readable as a system?* VETH and ISKA, yes, mostly. SOL is a weather switch. "Spells", mana
+  and Echo were never explained by anything in the world.
+- *Deep and vast?* Vast, yes. Deep in the people, yes. Deep in the world's physics, half: the fire/ice
+  rules are deep; almost every other noun is a painted flat.
+
+**The one change:** make the world keep its word. Every thing the words name or the picture draws
+answers LOOK, TAKE, USE and the runewords the same way wherever it appears: wood is wood at my hut, in
+my pack and in the square; ice is ice at the pond, the tarn and the box; stone with writing can be
+read. If I can trust the nouns, the systems that are already here (fire, ice, cold, tracks, brewing)
+become a world I'd play for fifty hours.
