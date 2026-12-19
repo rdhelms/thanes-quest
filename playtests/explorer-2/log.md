@@ -220,3 +220,39 @@ so the brush-off reads as her hiding something, not as the game not knowing. Wor
 TOLD: Runa the herb-wife, down the south road past the old watchtower, "there and back in a day,
 if the wolves are busy elsewhere". Wants a bottle of "black stuff".
 TOLD: "Halla will see you have a flint for the way."
+
+## 02:40 (clock 0h40) Off the path: north to the barrow
+
+Halla gives me her flint and steel from round her neck and a horn with three coals in it: "Take
+them, for all the good they'll do. They'll be dead before you're over the bridge; they always are.
+... Out past the valley, though, they say a fire will still take."
+TOLD: coals die in the valley; fire takes out past it.
+Tested MAKE A FIRE in the square: "It catches. Then the little flame lies down flat, as if a wind
+were pressing on it, though there is no wind; and it goes out, without smoking." Held. And when I
+left the square going NORTH (not over the bridge), the horn: "The three coals from Halla's fire
+are black and cold, all three, as she said they would be." Close enough. I like that the game
+checked the thing she'd told me and closed it.
+
+"look at horn" inside the inn gave "The ale barrel, and a full one." I meant the horn in my bag.
+Small parser slip.
+
+Common Brow: path "kept wide, wider than a path needs to be, and two old stones stand one each
+side of it, the way people stand either side of a door." "Everybody who carries anybody up to the
+barrow goes between them." Good: a funeral road, told by its width.
+DOESN'T FIT (words vs picture): "Two grey stones ... Nothing is cut on either." Both stones are
+drawn with a dark carved glyph on them (shots/stones-marked.png). I tried READ STONE: "There is
+nothing written on it that you can make out." Cost: a minute, and a small dent: I was looking for
+runes because runes are clearly a system here, and the picture said "rune" while the words said no.
+
+"Far off, due north, a great dead tree ... bigger than any tree has a right to be: black, and
+bare, and spread like a hand. ... From here you cannot tell what, if anything, hangs in it."
+Now THAT is a landmark seen from afar, and a line that makes me want to walk there. I'm going.
+
+Barrow: "The snow in front of it has been trodden by one pair of boots, going up and coming back."
+Boots: "Whoever it was stood a while in front of the stone, with the heels together. And then, by
+the scuffing, swept the step." Somebody's grieving, or keeping it tidy. Marta? I want to know.
+Door rune drawn glowing teal. READ RUNE: "it is not a word of power, or not one meant for the
+living. Whoever cut it was speaking to whoever lies behind the door." Good answer to a good try.
+The two little warden stones: "They are not words you could learn. They have the look of names."
+So runes are words of power, some can be learned, some are names. That's a rule I can hold.
+PUSH STONE: "Nothing comes of it but cold hands." Fair.
