@@ -296,3 +296,37 @@ Runewords: VETH. Places found 8.
 
 Plan: VETH = "Open". The barrow door has one rune and "would take a great many people leaning on
 it". I'm going back to try it, obviously. I'd be disappointed if it didn't at least answer.
+
+## 02:53 (clock 0h52) VETH at the pond and the barrow door
+
+Overshot the barrow going east and came to a frozen pond on the way to the tarn. Typed SAY VETH:
+"The word skips out across the ice like a flat stone, and the whole mere booms under it, a long
+way down. It holds. Probably it holds." Lovely. The same word does something particular to ice.
+"There are old slide-marks on the ice, under this year's snow." Children slid here, once. Ten cold
+houses. Nobody says that, I added it up. Good.
+"You notice pale frostcaps pushing up through the snow." PICK FROSTCAPS: into a rag. Foraging.
+A button appeared: "Break the ice with VETH". Did it: "The ice cracks across with a sound like a
+tree going over, and a round plate of it lifts and tips aside. Black water underneath."
+FISH: "You have no hook and line. Brekka sells them." So fishing exists, through the magic.
+That's two systems touching, which is what I want.
+DRINK WATER: "A crow watches you do it, and says nothing." A stock joke where a real answer
+should be. I'd rather be told it's cold.
+DOESN'T FIT (words vs picture): "On the skyline, north and west, there is a tree with no leaves on
+it, bigger than any tree has a right to be." Not drawn here; the skyline is mountains and pines.
+(It IS drawn as a small dark shape from the Brow and the sheepfold.) Noticed only.
+
+GO TO THE BARROW: "an hour on foot, through country you have seen before" for a walk of one
+screen. Fast-travel text; the hour is odd but harmless.
+
+At the barrow, typed SAY VETH TO DOOR from a few steps off: "The word goes out across the snow
+and is lost." Felt like the game didn't know I meant the door. I was annoyed: Open, and a door.
+Then I clicked the door to walk up to it and pressed VETH's button: "VETH. The great stone rocks a
+finger's breadth in its bed, and settles back. It was set there by a whole village leaning on it
+together, and it wants the same again before it will move. That is rather the point of it."
+That's a fair, good answer and a good line. The magic answered the most obvious thing to try.
+DOESN'T FIT (said vs happens): help says "Name something across the picture and you walk over to
+it first", but SAY VETH TO DOOR didn't walk me over; it fizzled. Cost: two minutes and a moment of
+thinking the magic was shallow. A typing player is exactly who'd type that.
+
+"The word will not come again so soon." VETH has a cooldown of about 12-15 seconds and (as far as
+I can see) no mana cost. So the M bar is for something else.
