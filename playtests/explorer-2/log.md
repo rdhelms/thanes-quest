@@ -518,3 +518,66 @@ DOESN'T FIT (words vs picture): three cloaks drawn on the pegs. LOOK AT CLOAKS /
 "You see nothing like that here." In a cold-survival game I want a cloak. Noticed, tried, lost.
 WEAR PELT: "You pull the pelt round your shoulders, fur in. It smells of wolf, and it keeps some of
 the wind out." Pelts warm you. Kill, skin, wear: that hangs together. Put the other in my chest.
+
+## 03:18 (clock 1h29) The Old Watchtower: ISKA
+
+"A broken tower on a hill over the south road, like a snapped tooth." A camper by a good fire
+with a bow. LOOK lists him twice: "The camper is on his feet with a bow, watching you along the
+road. The man by the fire keeps to it, with an arrow on the string, and watches you." Two men or
+one? The picture has one by the fire and one at the edge with a bow. I couldn't tell.
+The yellow line under the picture ran off the screen mid-sentence ("He has an arrow on the
+string. 'The") and I never got the rest.
+Camper: "Everything in this camp was somebody else's once, and none of it was ever yours. The
+road's yours, and the stone. Go on up it." A robber with manners. On Runa: "She left a pot of salve
+on the stone once, in the autumn. I don't know what she wanted for it." That's a good line: a man
+who can't imagine a gift. Two sentences and I know them both.
+
+READ RUNE ON STONE: "You do not learn the word so much as find it already in your mouth. It is
+ISKA: stillness. Said, it holds whatever is near you, for as long as you hold still yourself."
+
+THEORY, now strong (03:18): Marta is saying ISKA over Tova. "Nothing about her moves at all."
+"Marta's hand does not move on the furs." Nine days without leaving her. Her lips move and the
+frost grows. She's holding the child still (keeping her from dying of the lung-cold, or of
+something worse), and to do it she has to hold still herself. Maybe the fires lying down "like a
+dog that's been told to" are the same word, spread too wide. That's the magic I've been taught,
+used to explain what I've been shown. If the game goes where I think, it has earned it fairly.
+(Saw it coming? Half: I suspected a word since 0h30; ISKA gave the mechanism.)
+
+Level 3, Day 2. Lore 11 (rune reading), Block 8, Sorcery still 5 even though I've used VETH a
+lot; Mana 30 and unused. So words aren't "spells" and don't cost mana. I don't know yet what M is
+for. A little confusing: two kinds of magic and only one explained.
+
+## 03:25 (clock 1h38) The High Garth: Runa
+
+"The High Garth. This is the place you were sent to." Freezing fog, rime on every twig; the fog
+is drawn (the far side of the screen is washed white). A steading, a woman in green at the door.
+
+Runa: "She does not ask who you are. She asks who sent you, and when you tell her, she laughs once,
+without much pleasure in it." "Is Halla still telling people the red draughts are Fenn's?" A
+village feud in one line, about somebody (Fenn) I haven't met.
+The tonic: "It takes three frostcaps and a long night. It puts back what the cold takes out."
+"And she's breathing?" / "You think about it. You cannot remember having seen her breathe."
+That landed hard. The game made me look back over a scene I'd already played and see it
+differently, without showing me anything new. That's two-plus-two.
+"If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa.
+
+Asked her about ISKA (typed, my own idea): "That's the one I traced. It tasted of nothing, to me.
+To her it tasted of something. And now, by your face, to you." Then The winter Fenn taught her
+letters: Fenn sat them in front of the watchtower stone with a slate. "Marta traced it and went
+white, and wouldn't say why, and that night the milk froze in her mother's pail." / "Then go and
+look at that hall again."
+So: Marta has had ISKA since she was a girl, it froze things when she learned it, and Runa is
+telling me straight out to go back and look. My theory is being confirmed by somebody with her own
+reasons (she's the one who wasn't quick). Good: an in-world source, partial and biased.
+On Marta: "Quicker than me at everything, and never once enjoyed it." Very good.
+On the walking dead: "I think they only see what's warm, and I've been cold a long time." She has
+black fingers. Lovely and sad.
+"The country round about": "I go wherever the frostcaps grow, and that takes me about." Empty.
+
+Brewing: "Two different things in a pot over a fire, and what they've both got in them is what you
+get. Not what either one does on its own: what they both do. ... Taste a thing and you'll know one
+thing about it. Smell it ... and you'll know another. The rest you find with a pot." That's
+Skyrim alchemy, explained by a herb-wife in her own voice. Bought a little pot (4 silver). Frostcaps
+"come up under the snow, in the lee of trees and beside still water, never in the open". So
+foraging has rules I can use. That is a system that hangs together with the cold (warming
+draughts), the economy (2 silver each), and the main story (the tonic).
