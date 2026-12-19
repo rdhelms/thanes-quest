@@ -391,3 +391,72 @@ for in the last few years, and it set up a mystery I want solved. But the hour a
 that the world beyond the village is smaller than it looks and the parser is shallow in places
 where I push hardest. If the next hour is all wild screens with one line each, I'd want my money
 back. I'm still here because I want to be.
+
+## 03:06 (clock 1h04) Gorm's farm, back through the village, night falls
+
+Path to Gorm's farm: "Somebody has cut steps in the worst of it with a spade, and the snow has
+filled them in again." Nice small human trace. The farm: shut, nobody answers. Sheep: "Three ewes,
+huddled together and chewing at nothing. They regard you without hope." Fine. Haystack "pulled
+at; winter is eating into the stores". A screen I'd walk through in an RPG; it's set dressing.
+
+No-one buys my wolf pelt. SELL PELT TO ODD: "Ask me about iron." SELL PELT TO HALLA: "Shut the
+door." So I have a pelt, 0 silver, and a smith selling a 25-silver sword. The economy hasn't
+shown me its door yet.
+DOESN'T FIT (forgets what he said): ASK TOKE ABOUT BREKKA: "Ask somebody who sits indoors," says
+Toke. Toke is the one who told me about Brekka. Also he doesn't notice I killed a wolf on the
+ridge. Cost: small, but it's a person forgetting.
+Toke on the robbers: "three of them, in the hollow below the pinewood. I've heard them at night,
+trying to get a fire to take. It won't, out there, any more than in here." Consistent with the
+fire rule. Good.
+
+Drovers' Road, west: "The boulders beside the path are rubbed smooth at the height of a sheep ...
+to keep the flock off the road in some summer when there was a flock." Good: a past told by wear.
+The dead tree: "north and east" from here. I've now seen it from five places and every bearing
+agrees with one spot north of the barrow. Somebody built a real map. I notice and I like it.
+
+It is night now (WHAT TIME IS IT: "It is night. The cold has an edge on it.") and the screen went
+blue with green aurora and a moon. Beautiful. Two hares out feeding, which is exactly what the
+journal said hares do at night. The day/night clock and the bestiary agree. That's the kind of
+consistency I came for. HOW COLD AM I: "Warm enough."
+
+## 03:10 (clock 1h09) The Pinewood: Ash
+
+Walked into the pinewood at night expecting a fight. LOOK: "Under them two grey shapes keep close
+together, the way a pair does: a wolf, and something smaller, with a collar on." LOOK AT DOG: "Not
+a wolf. A grey bitch ... with a collar of plaited leather half grown into the fur of her neck.
+Somebody made that collar. She keeps her eyes on you, and her ears go back and forward as if she
+were listening for something that is not being said."
+
+"Something that is not being said." Her name. Which only Halla told me, which Toke wouldn't say.
+I typed CALL ASH.
+
+"You say her name. The grey dog stops as if she had walked into a wall. ... Then she comes, low,
+with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves
+it there. The wolf stands a while longer under the pines, watching her. Then it turns and goes off
+up the hill toward the ridge, by itself."
+
+That last line got me. And the ridge is where I punched a thin wolf to death off its kill an hour
+ago. I don't know if that's meant to connect. I connected it anyway.
+
+Took her back to the inn. She's drawn at my heel. Toke: "Toke sees her before he sees you. He does
+not call her. He goes down on his heels and holds out the bitten hand, flat, and she goes to him
+with her ears down and smells it, the rag and the bite under the rag, for a long time."
+Then: "She didn't know me. I came at her out of the dark with an arrow on the string, the way you
+come at a wolf. I had her clear, and I didn't draw."
+
+The dog bit him. That's why he never says her name. I worked it out half a line before he said it,
+which is exactly the right timing. Surprising and inevitable. Everything Halla and Toke said an hour
+ago turns over and means something else. I saw a bit of it coming (why won't he talk about her?)
+and not the bite. Looking back it all fits: "came back with his hand like that", "he looks up every
+time that door opens", "I had a dog".
+
+"I've a dog and no hand. You've a hand and no bow." He does not let go of it straight away. "She
+pulls a little to the left. You'll get used to her." And the quiver: "My father's. I've never once
+got to the bottom of it, and I stopped looking a long time ago." (A bottomless quiver told as a
+family shrug. Lovely.)
+
+Task complete: Wolf Winter. He asked me to clear the wood, and I brought his dog home instead, and
+the game took that as the end. It rewarded what I meant. This is the best thing in the game so
+far and it only happened because I typed a name I'd overheard. That IS the pitch for typing.
+
+Pang: Ash's wolf. I separated a pair. The game lets that sit. Good.
