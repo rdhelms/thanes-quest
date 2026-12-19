@@ -1022,3 +1022,42 @@ believing the words on screen meant what they said.
   can't call false.
 - Held, for the record: Halla's coals dying; fire taking out past the valley; "Something always lives
   in a gap"; the Giant's Table lit at night; Sigga's "she'll say exactly that"; Marta's moving lips.
+
+## Puzzles
+
+1. **Marta's errand (fetch Runa's bottle).** Learned from Marta in the hall. Got past by walking south
+   past the watchtower, as told. Fair; a plain errand, carried by Runa being worth the walk.
+2. **The fire that lies down.** Learned from Sigga, then Halla ("it lies down and dies while you
+   watch"), then shown by Halla's coals dying in my pack. Not solved until the end; it's the game's
+   one big question and it's planted well, from three mouths, in the first half hour.
+3. **The barrow door.** Seen in hour one; VETH rocks it "a finger's breadth" and "it wants a whole
+   village leaning on it". Not opened. Fair, and the refusal is a good line. SAY VETH TO DOOR from a
+   few steps off should have walked me over, as help promises.
+4. **The pond's ice.** VETH cracked it. My idea, it worked. Fair and a good first use of a word.
+5. **The tarn's glint.** Seen, clicked, never reached. Tried TAKE GLINT ("part of the scenery"), WALK
+   ONTO THE ICE (creaks, "you leave it be"), CRAWL ON THE ICE (nothing). Never tried ISKA on the ice
+   (stillness to hold it?), lying flat, or a pole or rope. Unfair as it stands, because the typed
+   answer says it isn't there at all.
+6. **Ash in the pinewood.** Learned from Toke. CALL ASH in the dark brought her. Fair, rewarded intent,
+   the best puzzle in the game: the answer is what a person who loved the dog would do.
+7. **The frozen strongbox (Bare Lea).** VETH burst it (8 silver). Later a second box thawed whole by a
+   fire next to it (16 silver, the RAFN shirt). Nobody told me fire thaws; I guessed from the cold
+   system, and the game agreed. Fair, systemic, and it rewards being gentle. More of this.
+8. **Making the croft a home.** Claim, patch, sweep, fix. Fair and pleasant, but the woodpile refusal
+   is a fault; MAKE A FIRE outside ("breaks an armful more to carry") was the workaround, found by luck.
+9. **Drovers' Notch.** Runa: "Something always lives in a gap." Wolves waiting at the gap; I lit the
+   drovers' old fire and they left. Fair, systemic, uses what the game had taught me about fire. Best
+   pure systems puzzle.
+10. **Hollow Grove (wolves, a bear, a white hart).** A fight. ISKA plus the bow killed the wolves. The
+    bear, invisible at night, killed me. Unfair because of the drawing, not the design.
+11. **The sack in the tree.** Saw the cord; shot it; venison and 28 silver. Fair and satisfying.
+12. **The Giant's Table.** Runa told me where; Runa's "woke in the night because it was light" hinted
+    when. Went at night, read SOL. Fair.
+13. **The Toll-House.** Pay or fight three reavers. Told the price up front, given a button. Fair; it
+    hurt, and it's a chokepoint the game's own directions route you into.
+14. **The hearth.** Bring the bottle; put it on the table; lay a log (my carried firewood refused; had
+    to take wood and the hatchet from the square); light it; it lies down. SAY SOL refused, in
+    character and with a reason ("This roof has had enough of words"). TALK TO MARTA with the flint
+    out; she stops; light it again; it takes. Fair and earned, except the wood. Sensible things the
+    game should have taken: my own firewood. ASK MARTA ABOUT ISKA got the perfect lie; I'd have liked
+    TELL MARTA TO STOP or SAY ISKA to her (as an answer, a name for what she's doing) to be a way in too.
