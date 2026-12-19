@@ -8,6 +8,7 @@ import { threat } from './combat';
 import { cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
 import { PH } from './scene';
 import type { Sim } from './sim';
+import { journeyPace } from './weather';
 
 /** Ticks of the clock for each screen of country between here and there: about what walking it takes. */
 export const JOURNEY_PACE = 200;
@@ -66,7 +67,7 @@ export function journeyTime(sim: Sim, id: string): string {
   const from = cellOf(sim.content, sim.state.room);
   const to = cellOf(sim.content, id);
   if (!from || !to) return '';
-  const hours = Math.max(1, Math.round(((Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1])) * JOURNEY_PACE) / 400));
+  const hours = Math.max(1, Math.round(((Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1])) * JOURNEY_PACE * journeyPace(sim)) / 400));
   return HOURS[hours] ?? (hours < 16 ? 'most of a day' : 'a day and more');
 }
 
@@ -80,7 +81,8 @@ export function journey(sim: Sim, id: string): boolean {
   const c = sim.content;
   const [from, to] = [cellOf(c, sim.state.room)!, cellOf(c, id)!];
   const took = journeyTime(sim, id);
-  sim.passTime((Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1])) * JOURNEY_PACE);
+  // Through a storm it takes half as long again.
+  sim.passTime(Math.round((Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1])) * JOURNEY_PACE * journeyPace(sim)));
   sim.say(sim.text('journeyed', roomOf(c, id)!.name).replace('%h', took));
   sim.enterRoom(id, 160, PH - 8, 'up');
   return true;

@@ -12,6 +12,7 @@ import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
 import { populate } from './wildlife';
+import { weatherPass } from './weather';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -622,7 +623,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return populate(c, X, Y, grow(c, X, Y, def, reach), reach);
+      return weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach));
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
@@ -1540,6 +1541,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     look: `${found ? `${look} ${found.fill(found.def.seen)}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
     ...(lookWhen.length ? { lookWhen: trailSeen ? lookWhen.map((e) => ({ ...e, look: `${e.look} ${trailSeen}` })) : lookWhen } : {}),
     scene: { kind: 'outdoor', horizon: hz, walkTop, layers, props, ...(when.length ? { when } : {}) },
+    ...(afar ? { afar } : {}),
+    ...(trailSeen ? { printsSeen: ' ' + trailSeen } : {}),
     exits,
     doors,
     things,

@@ -14,6 +14,7 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
@@ -657,6 +658,7 @@ const rules: Rule[] = [
   { on: 'named', if: [{ near: 'tova', d: 70 }, { flag: 'said.how', is: 'said' }], do: [{ run: 'nameTova' }] },
   { cleared: true, do: [{ run: 'bountyCheck' }] },
   // The cold out in the country: fires made, sat by and slept by; and what can be done without one.
+  ...weatherRules,
   ...coldRules,
   // Toke will not ask for a draught, but he will take one, wherever he is.
   {
@@ -879,6 +881,14 @@ for (const [id, topic] of Object.entries(warmthTopics)) {
   if (warmthAsked.includes(id)) ch.menu = [...(ch.menu ?? []), { label: 'Keeping warm out there', say: `ask ${id} about warmth` }];
 }
 
+// Those who live with the weather can say what it is going to do, each in their own way.
+for (const [id, topic] of Object.entries(forecastTopics)) {
+  const ch = chars[id];
+  if (!ch) continue;
+  ch.topics = { ...ch.topics, forecast: topic, storm: topic };
+  if (forecastAsked.includes(id)) ch.menu = [...(ch.menu ?? []), { label: 'What weather is coming?', say: `ask ${id} about forecast` }];
+}
+
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
@@ -892,6 +902,8 @@ export const content: Content = {
     // Out in the country, cold or benighted, with wood about and a way to light it.
     { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
+    // A storm out in the country, by a fire or under a roof: it can be sat out.
+    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
     // A pot, a fire, and two different things gathered: a draught can be brewed.
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
@@ -927,6 +939,7 @@ export const content: Content = {
   calm: [{ flag: 'winter.broken' }],
   rest: [{ flag: 'winter.broken' }],
   cold,
+  weather,
   brew,
   text,
   hints: [

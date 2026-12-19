@@ -220,7 +220,7 @@ describe('the cold', () => {
   // A newcomer walks from the valley's mouth to the Giant's Table through each pass in the first
   // wall, by taps at the far edge of each screen as a phone player walks, by day and by night. The
   // cold must be felt by night and never stop them: they arrive, alive, no worse than chilled.
-  it('never stops a newcomer walking to the Giant\'s Table, by day or by night', () => {
+  it('never stops a newcomer walking to the Giant\'s Table, by day or by night, in any weather', () => {
     const from: [number, number] = [0, 2];
     const to = content.frontier!.grid.dolmen;
     const ring = content.frontier!.marches!.rings[0];
@@ -248,16 +248,20 @@ describe('the cold', () => {
       for (let k = key(to); k; k = prev.get(k) ?? '') cells.unshift(k.split(',').map(Number) as [number, number]);
       return cells;
     };
+    // In the game's own weather, and in the worst there is: a blizzard, heavy snow, a fog.
+    for (const sky of ['own', 'blizzard', 'heavy', 'fog'])
     for (const pass of passes)
       for (const when of [DAY, NIGHT - 0.04 * DAY_LENGTH])
         for (const gentle of [false, true]) {
-          const label = `${key(pass)} ${when === DAY ? 'day' : 'night'} ${gentle ? 'gentle' : 'fair'}`;
+          if (gentle && sky !== 'own') continue;
+          const label = `${sky} ${key(pass)} ${when === DAY ? 'day' : 'night'} ${gentle ? 'gentle' : 'fair'}`;
           const mem = new Map<string, string>();
           const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
           shell.startHint = '';
           const sim = shell.sim;
           sim.state.tick = when;
           if (gentle) sim.state.flags.gentle = true;
+          if (sky !== 'own') sim.state.flags['sky.is'] = sky;
           sim.state.flags[`pass.${placeAt(content, ...pass)}`] = true;
           sim.enterRoom(placeAt(content, ...from), 160, 150);
           shell.modals = [];
@@ -282,8 +286,10 @@ describe('the cold', () => {
           }
           expect(sim.p.dead, label).toBe(false);
           expect(sim.state.room, label).toBe('dolmen');
-          expect(worst, label).toBeLessThanOrEqual(1);
+          // A storm walked through costs warmth: it never stops the walk. Only a whole night's walk in
+          // a blizzard that never lets up (as the weather itself never does) can leave a newcomer numb.
+          expect(worst, label).toBeLessThanOrEqual(sky === 'blizzard' ? (when === DAY ? 2 : 3) : 1);
           if (gentle) expect(low, label).toBe(100);
         }
-  }, 120_000);
+  }, 240_000);
 });

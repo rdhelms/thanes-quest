@@ -7,6 +7,7 @@ import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brewEnter, brewLook } from './brew';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
+import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -86,7 +87,7 @@ export class Sim {
   constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour> } = {}) {
     if (opts.behaviours) this.behaviours = opts.behaviours;
     // The wild's own: VETH breaking the ice on a mere (see wildlife.ts).
-    this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), ...this.behaviours };
+    this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), skySweep: (sim) => sweep(sim), ...this.behaviours };
     this.parser = new Parser(content.vocab);
     for (const room of Object.values(content.rooms)) if (room.vocab) this.parser.addNouns(room.vocab);
     // Whatever the game itself calls something, a player can call it too: "the singed tome", "the
@@ -498,7 +499,9 @@ export class Sim {
     // What grows wild comes back a while after it was taken; a flower that opens only at night is not there by day.
     const gone = (t: ThingDef): boolean => rs.gone.includes(t.id) && !(t.regrow && tick - (rs.goneAt?.[t.id] ?? tick) >= t.regrow);
     const now = (t: ThingDef): boolean => !t.when || (t.when === 'night' ? this.daylight() <= 0.35 : this.daylight() > 0.35);
-    const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && (!t.hidden || rs.shown.includes(t.id)));
+    // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm.
+    const shows = (t: ThingDef): boolean => (!t.take || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
+    const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
@@ -798,6 +801,7 @@ export class Sim {
       } else if (was < 0.94 && now >= 0.94) this.note(this.text('dawn'));
     }
     updateCold(this);
+    weatherTick(this);
     this.updatePlayer();
     if (p.dead) return;
     this.updateActors();
@@ -841,8 +845,8 @@ export class Sim {
     }
     if (pose) this.state.flags['hero.pose'] = false;
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
-    // Numb with cold, a step now and then does not come.
-    if (numbStep(this)) {
+    // Numb with cold, a step now and then does not come; nor, into the teeth of a storm on open ground.
+    if (numbStep(this) || stormStep(this)) {
       p.act = 'walk';
       return;
     }
@@ -896,7 +900,7 @@ export class Sim {
   /** Is this the open country beyond the valley, with nothing in it that means harm? */
   private striding(): boolean {
     const at = parseWild(this.state.room);
-    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && !this.rs.actors.some((a) => threat(this, a));
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && !stormy(this) && !this.rs.actors.some((a) => threat(this, a));
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */

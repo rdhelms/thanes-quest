@@ -81,6 +81,11 @@ says neither word is a coat. Past the north gate, on the road to the Hanging Tre
 the cold is not felt in this way at all. Once the winter breaks it is gone, and on gentle it never
 comes.
 
+The weather out there changes on its own: clear, grey, snowing, a hard wind, a blizzard, freezing
+fog. The valley keeps its own calm. Halla hears a storm in her chimney, Ivar feels it in his knees,
+and Brekka reads it in the beasts; anyone can learn the signs (a ring round the moon, the wind backing,
+the ravens keeping low). A storm can be sat out by a fire or under a roof, or walked through slowly.
+
 Old words of power are cut into standing stones. A word cannot be taught. A person learns it by
 reading the rune on the stone that holds it, and after speaking it must wait before it will come
 again. There are four:

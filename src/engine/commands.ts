@@ -14,6 +14,7 @@ import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { reachable } from './walk';
+import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
 
 type Target =
   | { k: 'thing'; def: ThingDef }
@@ -476,9 +477,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([sim.lookOf(sim.room), brewAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
+      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
+      // Out in the weather, the sky (and the wind, the fog, the storm) is the weather, and what it says is coming.
+      else if (['sky', 'weather', 'fog', 'storm', 'forecast'].includes(nouns[0]) && skyRead(sim)) sim.say(skyRead(sim)!);
       // After dark the sky is a different thing to look at.
       else if (nouns[0] === 'sky' && outside && sim.daylight() < 0.4) sim.say(sim.text('nightSky'));
       else if (!target && fallen(sim, nouns[0])) sim.say(fallen(sim, nouns[0])!);
@@ -713,7 +716,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'time': {
       const light = sim.daylight();
       const waning = sim.daylight() > 0 && light < 1 && ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH < 0.8;
-      sim.say(sim.text(light >= 1 ? 'timeDay' : light <= 0 ? 'timeNight' : waning ? 'timeDusk' : 'timeDawn'));
+      sim.say([sim.text(light >= 1 ? 'timeDay' : light <= 0 ? 'timeNight' : waning ? 'timeDusk' : 'timeDawn'), skyTime(sim)].filter(Boolean).join(' '));
       return true;
     }
     case 'enter':
@@ -877,11 +880,43 @@ function mentioned(sim: Sim, word: string): boolean {
  * can bite is left out of the words, whether it is going about its business, keeping its own ground,
  * or already coming. Several of a kind doing the same are told together.
  */
+/** Lines about the weather: asked of whoever is near, or read off the sky; and a storm sat out. */
+function skyLine(sim: Sim, line: string): string {
+  if (!sim.content.weather) return line;
+  if (/^\s*(?:wait|sit|hole up|hunker down|shelter|stay put|rest)\b.*\b(?:storm|blizzard|weather|gale|snow)\b.*(?:pass|over|out|stop|end|blow\w*|drop)?\s*[.!]*\s*$/i.test(line) && !/\b(?:fire|hour|dawn|morning|night)\b/i.test(line)) return 'wait storm';
+  const asked =
+    /^\s*(?:(?:what|how)(?:'s|s| is)\s+the\s+(?:weather|sky)(?:\s+(?:doing|like|going to do|going to be|up to|saying))?|(?:will|is|does)\s+it\s+(?:going\s+to\s+|look like\s+(?:it'll\s+)?)?(?:snow|storm|blow|clear|freeze|fog|stay\s+\w+|get\s+\w+)\b.*|(?:is|are)\s+(?:a|any|there\s+(?:a|any))\s+(?:storm|blizzard|snow|bad weather|weather)\s+coming.*|(?:read|watch|study|check)\s+the\s+(?:sky|weather|clouds|signs|wind)|what(?:'s| is)\s+coming|what\s+weather\s+is\s+coming|weather|forecast)\s*[?.!]*\s*$/i;
+  // A question put about the weather itself: "will the storm end soon?", "when will it stop snowing?"
+  const about =
+    /^\s*(?:(?:will|is|has|does|did|won't)\s+(?:the|this)\s+(?:storm|blizzard|snow|wind|fog|weather|sky|gale|cloud)\b|(?:when|how long)\b.*\b(?:storm|blizzard|snow\w*|wind|fog|weather|blow\w*)\b).*\?*\s*$/i;
+  if (!asked.test(line) && !about.test(line)) return line;
+  const who = nearestChar(sim);
+  if (who && sim.within(who.actor.x, who.actor.y, 90)) return `ask ${who.def.nouns[0]} about forecast`;
+  return 'look sky';
+}
+
+/** The place as it looks just now: what stands far off on the skyline is lost in a fog or a storm. */
+function placeLook(sim: Sim): string {
+  let look = sim.lookOf(sim.room);
+  if (sim.room.afar && skylineLost(sim)) look = look.replace(sim.room.afar, '');
+  // Prints the new snow has filled are not there to be told of.
+  if (sim.room.printsSeen && filled(sim)) look = look.replace(sim.room.printsSeen, '');
+  return look.replace(/ {2,}/g, ' ').trim();
+}
+
+/** Are there ravens about here, to be seen flying low? */
+function ravensHere(sim: Sim): boolean {
+  const r = sim.content.wildlife?.ravens.kind;
+  return !!r && sim.rs.actors.some((a) => a.ref === r && a.act !== 'dead' && !a.ai.gone);
+}
+
 function whatIsAbout(sim: Sim): string[] {
   const groups = new Map<string, { def: EnemyDef; n: number; how: 'about' | 'keeps' | 'coming'; keeps?: [string, string]; kinds: Map<string, number> }>();
   for (const a of sim.rs.actors) {
     const def = sim.content.enemies[a.ref];
     if (!def || a.kind !== 'enemy' || a.act === 'dead' || coming(a) || a.ai.gone) continue;
+    // Lost in the fog or the snow is not to be seen.
+    if (!seenFrom(sim, a.x, a.y)) continue;
     // Gone up out of sight is not about.
     if ((a.ai.alt ?? 0) >= 70) continue;
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
@@ -1479,6 +1514,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = brewLine(sim, line);
   // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.
   line = wildLine(sim, line);
+  // "Will it snow?", "what's the weather doing?", "wait out the storm": about the weather.
+  line = skyLine(sim, line);
   if (placeAsked(sim, line)) return;
   if (menuAsked(sim, line, afoot)) return;
   if (questionAsked(sim, line, afoot)) return;

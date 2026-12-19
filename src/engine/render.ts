@@ -10,6 +10,7 @@ import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, threat } from './combat';
 import { ravensNear } from './wildlife';
+import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
@@ -76,6 +77,9 @@ const INK: Record<string, [number, number]> = {
   gate: [R.water, 1],
 };
 
+
+/** The most that fog or driven snow hides of anything standing within reach: a ghost of it always shows. */
+const THING_VEIL = 0.8;
 export class Renderer {
   readonly fb = new Uint8Array(SW * SH);
   private pics = new Map<string, Uint8Array>();
@@ -163,14 +167,69 @@ export class Renderer {
     return r.first + Math.max(0, Math.min(r.n - 1, Math.floor((y - r.y) / r.pitch)));
   }
 
-  private pic(id: string, sc: Scene): Uint8Array {
-    let pic = this.pics.get(id);
+  private pic(id: string, sc: Scene, grey = false): Uint8Array {
+    const key = grey ? `${id}|grey` : id;
+    let pic = this.pics.get(key);
     if (!pic) {
       pic = new Uint8Array(PW * PH);
-      for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) pic[y * PW + x] = this.ground(sc, y * PW + x, x, y, 1);
-      this.pics.set(id, pic);
+      for (let y = 0; y < PH; y++)
+        for (let x = 0; x < PW; x++) {
+          const i = y * PW + x;
+          // Under cloud the blue goes out of the sky: grey, a little lighter toward the skyline.
+          pic[i] = grey && sc.ramp[i] === R.sky && sc.pri[i] === 0 && sc.mix[i] <= blendThreshold(x, y) ? sceneColour(R.snow, 0.5 + 0.32 * sc.shade[i], x, y) : this.ground(sc, i, x, y, 1);
+        }
+      this.pics.set(key, pic);
     }
     return pic;
+  }
+
+  /** The weather here as it was last drawn (or null for none), and a horizontal noise for gusts. */
+  private sky: SkyView | null = null;
+  private skyHz = 60;
+  private hero = { x: 0, y: 0 };
+  private static gustNoise = (() => {
+    const n = new Float32Array(64 * 32);
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) n[y * 64 + x] = vnoise(x * 0.18, y * 0.3, 77);
+    return n;
+  })();
+
+  /**
+   * How far into the fog or the snow a point on the ground is, 0 (clear) to 1 (lost): measured from
+   * the hero as the fight measures it, so that what the picture hides is what the words do not tell.
+   */
+  private veilAt(gx: number, gy: number, x: number, y: number, tick: number, most = 0.97): number {
+    const v = this.sky;
+    if (!v || !v.sight) return 0;
+    const d = sightDist(gx - this.hero.x, gy - this.hero.y);
+    const span = v.sight < 120 ? 50 : 110;
+    let a = (d - v.sight + 20) / span;
+    // In a wind the snow comes in gusts: the veil thickens and thins, and runs with it.
+    if (v.wind > 1) {
+      const n = Renderer.gustNoise[((y >> 2) & 31) * 64 + ((((x - Math.round(tick * v.wind * 0.7 * v.way)) >> 2) % 64) + 64) % 64];
+      a += (n - 0.5) * 0.5;
+    }
+    return clamp(a) * Math.min(most, v.sight <= 100 ? 0.97 : v.sight <= 160 ? 0.85 : 0.5);
+  }
+
+  /** The colour of the fog or the falling snow at a point: pale, and a little greyer in a storm. */
+  private veilColour(x: number, y: number): number {
+    return sceneColour(R.snow, this.sky?.kind === 'fog' ? 0.86 : 0.74 + 0.08 * (y / PH), x, y);
+  }
+
+  /** Lay the fog or the falling snow over the picture as it stands, by how far off each point of the ground is. */
+  private veil(sc: Scene, tick: number): void {
+    const v = this.sky;
+    if (!v || !v.sight) return;
+    for (let y = 0; y < PH; y++)
+      for (let x = 0; x < PW; x++) {
+        const i = y * PW + x;
+        // Where on the ground this point stands: what is drawn there stands at its own foot; the sky is beyond the skyline.
+        const edge = this.skyHz + 6;
+        const gy = sc.pri[i] > 0 ? sc.pri[i] : y >= edge ? y : y - (edge - y) * 3;
+        // Whatever stands on the ground that can be walked to keeps a ghost of its shape, to be found by.
+        const a = this.veilAt(x, gy, x, y, tick, sc.pri[i] > 0 && gy >= sc.walkTop ? THING_VEIL : 0.97);
+        if (a > bayer4(x, y) * 0.94 + 0.03) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
+      }
   }
 
   private ground(sc: Scene, i: number, x: number, y: number, dim: number): number {
@@ -205,7 +264,7 @@ export class Renderer {
    * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
    * be followed behind a tree or a wall.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0, veil = 0): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -219,6 +278,11 @@ export class Renderer {
         if (!c) continue;
         const x = bx + i;
         if (x < 0 || x >= PW) continue;
+        // Far off in a fog or a storm, a figure is only a shape in it, or nothing.
+        if (veil > 0 && veil > bayer4(x, y) * 0.94 + 0.03) {
+          if (sc.pri[y * PW + x] <= fy) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
+          continue;
+        }
         if (sc.pri[y * PW + x] > fy) {
           if (ghost < 0) continue;
           const at = (u: number, v: number): number => (u < 0 || u >= sp.w || v < 0 || v >= sp.h ? 0 : sp.cells[v * sp.w + (flip ? sp.w - 1 - u : u)]);
@@ -273,13 +337,13 @@ export class Renderer {
     }
   }
 
-  private drawFlame(sc: Scene, f: Flame, tick: number, seed: number): void {
-    // A flame pressed flat is squat and wide, and its tongues lie over to one side.
+  private drawFlame(sc: Scene, f: Flame, tick: number, seed: number, wind = 0): void {
+    // A flame pressed flat is squat and wide, and its tongues lie over to one side; in a wind it leans with it.
     const sy = f.size * (1 - (f.flat ?? 0) * 0.7);
     const sx = f.size * (1 + (f.flat ?? 0) * 0.4);
-    const lean = (f.flat ?? 0) * 1.6;
+    const lean = (f.flat ?? 0) * 1.6 + wind * 0.22;
     for (let up = 0; up <= 15 * sy; up++)
-      for (let dx = Math.floor(-8 * sx); dx <= 8 * sx + lean * up; dx++) {
+      for (let dx = Math.floor(-8 * sx + Math.min(0, lean * up)); dx <= 8 * sx + Math.max(0, lean * up); dx++) {
         const s = flameAt((dx - lean * up) / sx, up / sy, tick, seed);
         if (s <= 0) continue;
         const x = f.x + dx;
@@ -287,6 +351,68 @@ export class Renderer {
         if (x < 0 || x >= PW || y < 0 || y >= PH || sc.pri[y * PW + x] > f.y) continue;
         this.fb[(y + PIC_Y) * SW + x] = sceneColour(R.fire, s, x, y);
       }
+  }
+
+  /** The snow out in the weather: none under a clear sky, light, heavy, or driven flat by a gale; held in the air by ISKA. */
+  private weatherSnow(sc: Scene, v: SkyView, stilled: boolean): void {
+    const fb = this.fb;
+    const t = this.snowT;
+    const wind = stilled ? 0 : v.wind * v.way;
+    const n = [0, 70, 170, 320][v.fall] ?? 0;
+    for (let i = 0; i < n; i++) {
+      const near = i % 3 === 0;
+      const speed = stilled ? 0 : ((near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5) * (v.fall >= 3 ? 1.3 : 1);
+      const sway = v.fall >= 3 ? 1.5 : 5;
+      const x = Math.floor(hash2(i, 1, 7) * PW + Math.sin((t + i * 37) * 0.04) * sway + t * ((hash2(i, 4, 7) - 0.5) * 0.4 + wind * (near ? 1 : 0.6)));
+      const y = Math.floor(hash2(i, 2, 7) * PH + t * speed);
+      const [fx, fy] = [((x % PW) + PW) % PW, ((y % PH) + PH) % PH];
+      fb[(PIC_Y + fy) * SW + fx] = spriteColour(stilled && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+      // Driven by a gale, a flake is a streak.
+      if (!stilled && v.fall >= 3 && i % 2 === 0)
+        for (let k = 1; k <= (near ? 4 : 2); k++) {
+          const sx = fx - Math.sign(wind) * k;
+          if (sx >= 0 && sx < PW) fb[(PIC_Y + fy) * SW + sx] = spriteColour(R.snow, 2);
+        }
+      // Held by ISKA, the nearest are small crystals standing in the air.
+      if (stilled && near && i % 2 === 0)
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          const [cx, cy] = [fx + dx, fy + dy];
+          if (cx >= 0 && cx < PW && cy >= 0 && cy < PH) fb[(PIC_Y + cy) * SW + cx] = spriteColour(R.ice, 1);
+        }
+    }
+    // A hard wind lifts the snow off the ground and runs it along in streaks.
+    if (stilled || v.wind < 1.6) return;
+    const top = sc.walkTop;
+    for (let i = 0; i < 110; i++) {
+      const y = top + Math.floor(hash2(i, 5, 11) * (PH - top - 2));
+      const len = 3 + Math.floor(hash2(i, 6, 11) * 6);
+      const x0 = Math.floor(hash2(i, 7, 11) * PW + t * wind * (1.6 + hash2(i, 8, 11)));
+      for (let k = 0; k < len; k++) {
+        const x = ((((x0 - Math.sign(wind) * k) % PW) + PW) % PW);
+        if (sc.pri[y * PW + x] > y) continue;
+        fb[(PIC_Y + y) * SW + x] = spriteColour(R.snow, k < len / 2 ? 3 : 2);
+      }
+    }
+  }
+
+  /** Smoke off a fire out in the country: straight up in still air, leaning over in a wind. */
+  private smoke(sc: Scene, f: Flame, tick: number, seed: number, lean: number): void {
+    if ((f.flat ?? 0) > 0.5) return;
+    const slope = 0.12 + Math.abs(lean) * 0.55;
+    const dir = lean < 0 ? -1 : 1;
+    const rise = (tick * 0.15) % 1.4;
+    for (let k = 0; k < 26; k++) {
+      const up = k * 1.4 + rise;
+      const cx = f.x + dir * up * slope * Math.min(1, 0.3 + up / 12) + Math.sin(up * 0.35 + seed) * (1.2 + up * 0.05);
+      const cy = f.y - f.up - 14 * f.size - up * (1.3 - Math.min(0.9, Math.abs(lean) * 0.25));
+      const rad = 1.4 + up * 0.09;
+      for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
+        for (let px = Math.floor(cx - rad); px <= cx + rad; px++) {
+          if (px < 0 || px >= PW || py < 0 || py >= PH || Math.hypot(px - cx, py - cy) >= rad) continue;
+          if (hash2(px + (tick >> 3), py, 52 + seed) < 0.35 + k * 0.024 || sc.pri[py * PW + px] > f.y) continue;
+          this.fb[(py + PIC_Y) * SW + px] = sceneColour(R.rock, 0.62 + 0.25 * hash2(px, py, 53), px, py);
+        }
+    }
   }
 
   private drawIcon(sc: Scene, icon: { w: number; h: number; px: ([number, number] | null)[] }, ax: number, ay: number, lift: number): void {
@@ -786,9 +912,17 @@ export class Renderer {
   }
 
   /** Stars and a moon, when it is dark enough to see them and nothing is in the way. */
-  private nightSky(sc: Scene, tick: number, day: number): void {
+  private nightSky(sc: Scene, tick: number, day: number, ring = false): void {
     const depth = (this.night - 0.35) / 0.65;
     if (depth <= 0) return;
+    // A ring round the moon, faint, wide: snow coming.
+    if (ring)
+      for (let a = 0; a < 120; a++) {
+        const th = (a / 120) * Math.PI * 2;
+        const x = Math.round(262 + Math.cos(th) * 15);
+        const y = Math.round(20 + Math.sin(th) * 14);
+        if (x >= 0 && x < PW && y >= 0 && y < PH && sc.ramp[y * PW + x] === R.sky && sc.pri[y * PW + x] === 0 && (a & 1)) this.fb[(y + PIC_Y) * SW + x] = spriteColour(R.star, a % 4 === 1 ? 1 : 0);
+      }
     this.aurora(sc, day, tick, depth);
     const sky = (x: number, y: number): boolean => sc.ramp[y * PW + x] === R.sky && sc.pri[y * PW + x] === 0;
     for (let k = 0; k < 70; k++) {
@@ -826,13 +960,21 @@ export class Renderer {
     // The picture jolts for a moment when a blow lands: hardest when it is the hero who is struck.
     const jolt = shell.uiTick < shell.jolt.until ? shell.jolt.power : 0;
     const [jx, jy] = jolt ? [(shell.uiTick & 1 ? 1 : -1) * jolt, shell.uiTick & 2 ? Math.min(1, jolt - 1) : 0] : [0, 0];
+    // The weather here, if any: the sky, what is falling, the wind, and how far can be seen.
+    this.sky = dark ? null : skyView(sim);
+    this.skyHz = sim.room.scene.horizon ?? 60;
+    this.hero = { x: p.x, y: p.y };
+    const sky = this.sky;
     if (dark) fb.fill(UI.black, PIC_Y * SW, (PIC_Y + PH) * SW);
-    else fb.set(this.pic(sim.sceneKey(), sc).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
+    else fb.set(this.pic(sim.sceneKey(), sc, !!sky?.cloud).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
 
     const outdoors = sim.room.scene.kind === 'outdoor';
     this.night = outdoors ? 1 - sim.daylight() : 0;
-    if (outdoors && !dark) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH));
+    // Under cloud there are no stars, no moon and no lights in the sky.
+    if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
     if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick);
+    // A fog, or falling snow thick enough to hide things: whatever is far from the hero is lost in it.
+    if (sky) this.veil(sc, shell.uiTick);
 
     // Everything standing on the ground, back to front.
     const items: { y: number; draw: () => void }[] = [];
@@ -852,8 +994,10 @@ export class Renderer {
           if (!dark && lift < 10) this.groundShadow(sc, a.x, a.y, Math.round((small ? 5 : beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
+          // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
+          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, ghost, white && !dark ? UI.white : -1, lift);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, veil > 0.5 ? -1 : ghost, white && !dark ? UI.white : -1, lift, veil);
         },
       });
     };
@@ -909,7 +1053,8 @@ export class Renderer {
         for (const side of ravensNear(sim)) {
           if (side === 's') continue;
           const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
-          const cy = Math.max(12, sc.walkTop - 52);
+          // Before a storm they fly low.
+          const cy = Math.max(12, sc.walkTop - (flyLow(sim) ? 22 : 52));
           items.push({
             y: -2,
             draw: () => {
@@ -951,7 +1096,10 @@ export class Renderer {
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
       else this.trail = null;
       // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
-      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k) }));
+      // In a wind they lean with it, and so does their smoke.
+      const lean = sky && !stilled ? sky.wind * sky.way : 0;
+      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k, lean) }));
+      if (sky) sc.flames.forEach((f, k) => items.push({ y: f.y - 0.5, draw: () => this.smoke(sc, f, stilled ? this.snowT : shell.uiTick, k, lean) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
@@ -977,9 +1125,12 @@ export class Renderer {
       this.fill(vx + vw - w, PIC_Y, w, PH, UI.health);
     }
 
+    // Out in the weather: the snow falls as the weather has it, and a wind drives it, and lifts
+    // what lies on the ground and runs it along in streaks.
+    if (outdoors && sky) this.weatherSnow(sc, sky, stilled);
     // Snow on the air, out of doors: near flakes fall faster and brighter than far ones. Far from
     // the valley it comes thicker, and sideways.
-    if (outdoors) {
+    else if (outdoors) {
       const t = this.snowT;
       const at = parseWild(st.room);
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;

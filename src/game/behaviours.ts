@@ -7,6 +7,7 @@ import { run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { nearestGround } from '../engine/walk';
+import { noFireHere, stormLeft } from '../engine/weather';
 
 export { wayTo };
 
@@ -480,6 +481,12 @@ export const behaviours: Record<string, Behaviour> = {
       how = 'flame';
     }
     if (!how) return no('You have nothing to strike a light with. Halla\'s flint would do it, or a torch, or the Flame spell.');
+    // In a wind on open ground a spark will not take, and in a storm nothing will.
+    const gale = noFireHere(sim, how, trees);
+    if (gale) {
+      if (how === 'flame' && !cast) p.mp += sim.content.spells.flame?.cost ?? 6;
+      return no(gale);
+    }
     if (how === 'torch') sim.lose('torch');
     // Beside the hero, on the side he faces (or toward the middle), so that both can be seen; and he turns to it.
     const sc = sim.scene();
@@ -608,6 +615,18 @@ export const behaviours: Record<string, Behaviour> = {
   douseFire: (sim) => {
     douse(sim);
     sim.say('You kick snow over the fire until it stops hissing. A ring of stones and wet black ash.');
+  },
+
+  /** A storm sat out: by a fire, under a roof, or hunkered down in the open, until it blows itself out. */
+  waitStorm: (sim) => {
+    const w = sim.content.weather!.words;
+    const left = stormLeft(sim);
+    const fire = fireNear(sim);
+    const roof = sim.room.scene.kind !== 'outdoor';
+    if (fire) feed(sim, sim.state.tick + left + 400);
+    if (!roof) sim.state.flags['hero.pose'] = 'sit';
+    behaviours.pass(sim, left);
+    sim.say(String(fire ? w.waitFire : roof ? w.waitRoof : w.waitOpen));
   },
 
   /** An hour sat by a fire, out in the country, feeding it now and then. */
