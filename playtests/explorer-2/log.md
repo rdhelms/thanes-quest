@@ -581,3 +581,44 @@ Skyrim alchemy, explained by a herb-wife in her own voice. Bought a little pot (
 "come up under the snow, in the lee of trees and beside still water, never in the open". So
 foraging has rules I can use. That is a system that hangs together with the cold (warming
 draughts), the economy (2 silver each), and the main story (the tonic).
+
+## 03:33 (clock 1h45) Runa's directions; the shrine; a bear's breath; Drovers' Notch
+
+Asked Runa "The country round about" a second time and got a real answer: "There's a great stone
+table on a rise three ridges south and one ridge east of here: three stones, each bigger than my
+hut. I slept under it once, and woke in the night because it was light. I didn't stay to see why.
+... There's a wall of rock in the way, and the gap through it is two ridges west and one ridge
+south of here. Something always lives in a gap."
+That's directions as a person gives them, with a reason to go. Exactly what I want from a big map.
+TOLD: stone table 3S 1E of the High Garth; the gap 2W 1S; "Something always lives in a gap."
+
+TASTE FROSTCAP: "It tastes of cold earth and old pennies. Your hurts ease". It ate my only one.
+SMELL: "Snow, and pine. Cold has a smell of its own, you are finding." Fine.
+
+West: a stone circle, "Outside the ring somebody has heaped a second, smaller cairn, of flat stones
+with writing on them." READ STONES: "You kneel in the snow and say what comes to mind. Nothing
+answers. But the ache goes out of your wounds" -> buff "Might".
+DOESN'T FIT (words vs what you can do): READ CAIRN: "There is nothing written on it that you can
+make out." The description just told me the stones have writing. Second time the game has offered
+me writing and taken it away (the Common Brow stones). For a player who reads every book, that
+stings more than it should. Cost: a minute, and I now distrust the word "writing" in this game.
+And READ STONES became a prayer, which isn't what I typed.
+
+West again, pinewood: "a long hump under the snow ... a hole the size of a fist, with frost furred
+all round the rim. As you watch, a little steam comes out. Then, after a long while, a little
+more." A sleeping bear and nobody says "bear". That's how to do it. I let it sleep.
+Wolf's-beard lichen, TASTE: "Your nose comes awake all at once: smoke, fur, frost and old blood,
+from every side. (Wolf's-beard: scent. It is in your journal.)" Brewing knowledge, logged by
+tasting. Buff "Keen".
+
+South: Drovers' Notch (the gap). "Wolves lie across the throat of the notch, chins on their paws,
+the way dogs wait at a gate." TOLD held: something lives in the gap.
+Two rings of blackened fire-stones, wood "laid ready and never used", a stone "cut all over with
+strokes in rows" (a drovers' tally, I think). Then LOOK AT FIRE-STONES spells it out: "The drovers
+kept a fire at each side of the notch, and brought their beasts through between them." That's four,
+not two-plus-two; the rings and the wood were already enough. An editor would cut that sentence.
+LIGHT THE FIRE: "The wolves get up. They look at the fire, not at you, and one by one they go off up
+a cleft in the side of the notch, the way their mothers must have taught them to, and their
+mothers' mothers, when there were still droves to wait for." Lovely. The puzzle came out of the
+world (fire works out here; wolves fear it; the road was built around that), and the answer made
+history. Best systemic puzzle so far.
