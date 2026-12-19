@@ -957,3 +957,68 @@ Thane's ring) is somebody's half-understood version. The "deep and vast" half is
 not yet in plumbing: the wild is generated and has real systems in it (ice and fire, tracks,
 cold, brewing, a home), but its text and its parser break trust often enough that I stopped
 believing the words on screen meant what they said.
+
+## What didn't fit (most costly first)
+
+1. **The invisible snow bear.** Hollow Grove, at night. The bear's health bar and gold "!" floated
+   over empty snow; the bear itself wasn't drawn. Words vs picture. Cost: the fight, my life, and
+   twenty minutes back to a save. It's the only thing in the weekend that felt like the game cheated
+   me. (shots/bear-invisible.png)
+2. **Wood that isn't wood.** My own croft: "Split logs, stacked against the wall by somebody who did
+   not stay to burn them." TAKE WOOD: "It is not yours, not loose, or not worth the trouble." Then,
+   at the climax in Marta's hall, the armful of firewood in my pack was refused for the hearth, and I
+   was sent out to the square's woodpile, where TAKE WOOD works. Said vs happens, twice, on the
+   game's central verb (make a fire). Cost: four minutes and real trust at the croft; a deflating
+   errand at the ending. (shots/my-hut.png)
+3. **The tarn's glint.** TAKE GLINT: "The glint is only part of the scenery. Leave it be." Clicking it
+   says it is a small thing on thin ice, "where the ice is clear as glass and nearly as thin". Said vs
+   happens. A typing-only player walks away from a real puzzle believing it's backdrop. Cost: I never
+   solved it, and from then on I didn't trust "part of the scenery".
+4. **Writing offered and taken away, twice.** The Common Brow stones: "Nothing is cut on either",
+   drawn with a dark carved glyph each (shots/stones-marked.png). The cairn: described with
+   writing, then READ CAIRN: "There is nothing written on it that you can make out." Words vs
+   picture, then words vs words. Cost: in a game where runes are the magic, I stopped reading stones.
+5. **The hermit's door.** OPEN DOOR at the hut by the tarn answered with the ice's line ("The ice of
+   the tarn creaks"); KNOCK: silence; VETH: "the snow jumps away". Said vs happens. Cost: a few
+   minutes and the start of doubt about how far VETH reaches.
+6. **SAY VETH TO DOOR didn't walk me to the door.** Help: "Name something across the picture and you
+   walk over to it first." It fizzled: "The word goes out across the snow and is lost." Said vs
+   happens. Cost: two minutes, and a typed spell felt worse than a clicked one.
+7. **Reaver melee at the Toll-House.** Three sprites stacked on me, no health bars on them, arrows
+   that go "where the reaver was". Picture. Cost: everything I'd gathered for an hour (paid the toll).
+8. **VETH's "thrown back".** "What is near you is thrown back", and the wolf stayed nose to my knee,
+   every time I tried it in a fight. Said vs happens. Cost: I never used VETH as a combat word.
+9. **The roofless house with smoke "to the east".** Repeated on three screens; I walked east and never
+   found it. Said vs found. Cost: ten minutes.
+10. **SOL at night.** "The cloud tears open over you, and there is sun on the snow." Clear night sky,
+    moon, aurora, unchanged. Words vs picture. Cost: it made the sun word feel like a weather toggle.
+11. **Punching a wolf dead.** Toke lost part of his hand to one; I killed my first barehanded and
+    unhurt. Believability. Cost: the wolves the village fears shrank.
+12. **The journal knows things nobody told me.** The gate north past the barrow and the Hanging Tree
+    appeared in "Where the Wind Stops" without anyone saying them; EXITS at the very first screen
+    named "the bandit camp". Who knows what. Cost: small, but it's a quest marker in a game whose
+    best moments come from being told by people.
+13. **Parser nouns the prose just gave me.** "pick frostcaps" right after frostcaps were described;
+    "look at frost" right after the frost on the shutters (the last beat of the game); the three
+    cloaks drawn on my pegs; "look at kill"; DRINK HUSH ("a draught of hush" in the game's own words).
+    Said vs happens. Cost: each one small; together they taught me the words on screen are not all
+    real nouns, which is the opposite of what a typing game must teach.
+14. **Small time and memory slips.** Toke said "this morning" about Ash, whom I'd brought in at night
+    minutes before; Toke forgot he'd told me about Brekka ("Ask somebody who sits indoors"); "no
+    birds" beside four ptarmigan; the hart "has not seen you" then "looks straight at you" on the next
+    line, and is drawn beige, not white; a robbers'-chest line at an empty croft; "where is the dead
+    tree" answered with lore about walking dead I hadn't met; Alder Way's roofs and alders, not
+    drawn; "You leave it be" on walking into the inn; status lines cut off at the screen edge; "has
+    a right to be" three times, "It's mostly hot" too often; the save slot said score 153 after a 179
+    save; GATHER WOOD, SEARCH SHEEPFOLD and KNOCK answered with silence; READ BOARD at the Toll-House
+    cut off by "(something is about to strike)". Each noticed only.
+
+**TOLDs false or never checked**
+- Never checked: Brekka the trapper and her snares (and the hare's run "a snare would take it": I
+  never got a snare); the man at the Ferry who buys skins; the robbers below the pinewood; the
+  tarn's glint; Fenn's gate north past the barrow and the Hanging Tree (Where the Wind Stops);
+  Thorn Dell and the sledge (The Elder's Work); Eldmark, "three days".
+- False: none outright. The closest is "the roofless house to the east", which I never found and
+  can't call false.
+- Held, for the record: Halla's coals dying; fire taking out past the valley; "Something always lives
+  in a gap"; the Giant's Table lit at night; Sigga's "she'll say exactly that"; Marta's moving lips.
