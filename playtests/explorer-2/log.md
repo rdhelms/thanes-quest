@@ -330,3 +330,64 @@ thinking the magic was shallow. A typing player is exactly who'd type that.
 
 "The word will not come again so soon." VETH has a cooldown of about 12-15 seconds and (as far as
 I can see) no mana cost. So the M bar is for something else.
+
+## 02:59 (clock 0h58) The Frozen Tarn
+
+WHERE IS THE DEAD TREE (at the barrow): "Out here the ground is too hard for a spade, so nobody
+buries anybody, and the dead get up and walk. Every one you have seen was walking north, until it
+saw you, and then it came at you instead."
+DOESN'T FIT (who knows what): I have seen no walking dead. The parser grabbed "dead" and gave me a
+bestiary line for something I haven't met. It's an interesting line (the dead walk north: toward
+the tree?) but it's the game knowing what I don't. Also it didn't answer where the tree is.
+The map shows a tiny country so far: ford, village, barrow with a flagged square north of it,
+ridge west, pond and tarn east. No way north from the barrow.
+
+The Frozen Tarn: hermit's hut, shut, "Whoever lives here has gone where everybody has gone."
+"Out in the middle of the ice something small glints." Drawn: a little blue-and-gold thing in the
+middle of the ice, like a brooch or a bottle. Clicking it: "It is out in the middle, where the ice
+is clear as glass and nearly as thin. You can see the water moving under it." A proper puzzle.
+DOESN'T FIT (said vs happens): TAKE GLINT: "The glint is only part of the scenery. Leave it be."
+Clicking it says it's a thing on thin ice. If I'd only typed, I'd have walked away believing it
+was a backdrop. That is exactly the false clue that breaks a typing player's trust. Cost: it
+nearly sent me off; I only went on because I clicked.
+WALK ONTO THE ICE: "The ice of the tarn creaks, a long way out. You leave it be." Fair warning.
+CRAWL ON THE ICE: just the room description again. No answer.
+DOESN'T FIT (said vs happens): OPEN DOOR / OPEN HUT DOOR, standing on the hut's step: "The ice of
+the tarn creaks, a long way out. You leave it be." The door gets the ice's answer. KNOCK ON DOOR:
+silence. VETH at the door: "The snow in front of you jumps away from the word in a ring." So the
+word that means Open does nothing to a shut door, and doesn't say why. At the barrow it gave a
+reason; here it shrugs. Cost: a few minutes and the start of doubt about how deep VETH goes.
+
+I saved in slot 1 before trying the ice (I'm a Sierra child).
+
+## Retelling
+
+You turn up, nobody, at a frozen valley where every fire in eleven houses lay down on midwinter
+night "like a dog that's been told to", all but one, in the inn, which the innkeeper hasn't slept
+since, feeding it a stick every quarter hour. The smith's little girl is lying in the cold hall
+with frost on her eyelashes and her mouth open mid-word, and the Elder, who murmurs under her
+breath and makes the frost grow when she does, says it's "the lung-cold" and sends you, because
+you're the one nobody would miss, for medicine down the south road. I haven't gone yet. I went the
+other way: up the funeral road to the barrow, where somebody has been standing at the door and
+sweeping the step; up a ridge where a standing stone taught me a word of power, VETH, "open, away";
+punched a wolf to death; broke the ice on a pond with the word. There's a giant dead tree on the
+skyline I can't reach yet and a thing glinting in the middle of a frozen lake.
+
+The writing in the village is the real thing. The wild so far is thin: pretty screens, a few
+lines each, and the parser answers some of my best tries with the wrong object's message.
+
+Against the bar
+- Nearest to wow: Marta's cup. "It was the last Elder's to see filled, and the one's before her.
+  I asked her once who for. She didn't know." And I'd just sat in front of it. Close second: the
+  fire "lain down, like a dog that's been told to."
+- Furthest: OPEN DOOR at the hut getting "The ice of the tarn creaks". And TAKE GLINT calling a
+  real puzzle object "part of the scenery".
+- What would stay with me: the girl with her mouth open, about to say something.
+
+## The first hour
+
+Would I pay $20 now? Yes, just. The village alone is better written than most of what I've paid
+for in the last few years, and it set up a mystery I want solved. But the hour also showed me
+that the world beyond the village is smaller than it looks and the parser is shallow in places
+where I push hardest. If the next hour is all wild screens with one line each, I'd want my money
+back. I'm still here because I want to be.
