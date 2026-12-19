@@ -144,3 +144,79 @@ for a minute I thought Halla was answering the wrong questions. Probably my hand
 
 Journal has a "What lives wild:" section that learned the hare fact from watching it. A bestiary
 filled by observation. That's a system I like the shape of.
+
+## 02:28 (clock 0h26) Halla's menu, Toke
+
+Halla's talk menu is long: ale, stew, red draught, torch, bed, "a little pot" (cooking? brewing?),
+The fire, Odd's girl, Toke, What people are saying, Keeping warm out there, What weather is coming?
+So there's a shop, a weather system, a cold system. Picking "Keeping warm out there" gave
+"Feed it a stick at a time and don't go to sleep. That's all there is to it." In character, but
+the label promised advice for the wild and the answer is about her own fire. Mild let-down.
+Menus with arrow keys are clumsy for me through this tool; a person would just click.
+
+Halla's gossip ends: "And Marta's been looking for somebody she can spare." ... "She found you,
+then." That ties straight back to "Who would miss you?" Good. Cause, not sequence.
+
+Toke: "I'm Toke. I hunt, when I've two hands to do it with." He tells me about wolves in the
+pinewood, and never mentions the dog Halla told me about. When I type ASK TOKE ABOUT ASH (her name,
+which only Halla gave me): "I had a dog," says Toke. He is looking at the door. That's very good:
+he's hiding the real reason he went in, Halla told on him, and the typing got me a line the menu
+doesn't offer. This is what typing should buy.
+
+"Clear that wood for me, and you can have her. I'd sooner she went out with somebody than hung on
+a peg where I can see her." Her = his bow. Said right after the dog. Nice double meaning.
+New task: Wolf Winter.
+
+Reading tracks: proper woodcraft. "Count the pads where they bunch up at a drift, not along the
+line, or you'll count one and meet four." / "Deep and lazy, they've eaten, and they're going home.
+Follow them the way they're going and you'll find where they lie up." This is how a hunter talks.
+Also "Brekka says one of your words will make old snow give up every print that was ever in it.
+I'd sooner use my eyes. They don't run out." So: runewords exist, they run out (a cost), and
+somebody local has opinions about them. That's Sanderson done right, in passing.
+TOLD: Brekka, a trapper, out past the edge of the valley.
+TOLD: the stone on the bare ridge, west and north. "My dog wouldn't either."
+TOLD: wolves lie up in the pinewood west of the square.
+
+## 02:34 (clock 0h33) The Elder's Hall
+
+Walking in: "You are so tired that you sit down at the first place you come to, the end of the
+bench by the door. 'Not there,' says the woman at the far end of the hall. You get up. She does
+not say why." Then the look: "The long table is bare except for one cup, set at the end nearest
+the door." Frozen ale in it. Marta: "It was the last Elder's to see filled, and the one's before
+her. I asked her once who for. She didn't know. She saw it filled all the same. So do I."
+That is exactly the Tolkien glimpse: a custom whose reason is lost, and I sat in its seat.
+Best bit of world so far. I want to know who the cup is for, and I don't want to be told.
+
+Frost "in long white feathers ... all lean one way, the way grass leans in a stream: toward the
+hearth." The picture does draw frost along the walls (white ticks along the beams). The cold is
+flowing INTO the dead hearth. Something drinks heat.
+
+Tova: "lying on her back with her mouth a little open, as if she had been about to say something
+and had been interrupted. There is frost on her eyelashes. Nothing about her moves at all."
+Odd said the same thing in his own words. Two people, one image, different voices. Good.
+
+Marta: "She took the lung-cold on midwinter night." Flatly. Lung-cold doesn't put frost on your
+eyelashes and stop you mid-word. Then: "Her lips move once, without a sound you can catch. A cold
+goes through the hall like a door left open, and the frost feathers on the walls grow by a hair."
+And again when I asked about the hearth: "Her lips move."
+
+THEORY (02:33): Marta is speaking a word that holds Tova. She stopped the girl (and maybe every
+fire in the valley, "told to" lie down) to keep her from dying, and the cold is the price. She's
+"Coldhand". She is sending a stranger she can spare for medicine she knows won't work, or to get
+me out of the way. I may be wrong; I'll watch.
+
+"There's nobody in Hollowmere I can spare. You, I can spare." Hard and good. Callback to "Who
+would miss you?". Marta's voice is clipped, Halla's is practical, Sigga's chatty, Odd's circling,
+Toke's terse. Five people, five voices.
+
+The library: "nine books, three of them about sheep." READ BOOK: "It is about sheep. So is the
+next." Funny once. But I'm the person who reads every book in Skyrim, and the one bookshelf in the
+village is a joke. A little let down.
+
+Typed asks to Marta ("her lips", "midwinter") get a brush-off: "Runa is down the south road ...
+Go on, now." "the cold": "It's winter. We've had winters before." The evasions are in character,
+so the brush-off reads as her hiding something, not as the game not knowing. Works.
+
+TOLD: Runa the herb-wife, down the south road past the old watchtower, "there and back in a day,
+if the wolves are busy elsewhere". Wants a bottle of "black stuff".
+TOLD: "Halla will see you have a flint for the way."
