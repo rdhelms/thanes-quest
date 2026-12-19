@@ -622,3 +622,89 @@ a cleft in the side of the notch, the way their mothers must have taught them to
 mothers' mothers, when there were still droves to wait for." Lovely. The puzzle came out of the
 world (fire works out here; wolves fear it; the road was built around that), and the answer made
 history. Best systemic puzzle so far.
+
+## 03:47 (clock 1h59) South of the wall: the lone door, the white hart, a bear I couldn't see
+
+Through the notch: "Iron pegs have been driven into the face of one crag, one above another, like
+the rungs of a ladder. The tracks in the snow on this side of the wall are bigger." (Nice: the
+south is worse, told by footprint size.) CLIMB PEGS: "The whole country you have crossed lies
+below you ... one thread of smoke is going up. That is Hollowmere: one fire, and somebody keeping
+it in. You watch it for a while, to be sure, before you climb down." A viewpoint for its own sake
+that ties back to the first line of the game. Good. (Though "colder than iron has any right to
+be" is the second "has a right to be" in an hour; the white hart gets a third.)
+
+THE DOOR. "A door stands by itself in the snow, shut, in a frame with no house round it."
+LOOK: "On one post a row of notches climbs from knee height to shoulder height, with names cut
+beside them. You cannot tell which side was the inside." OPEN DOOR: "You lift the latch, step
+through, and shut the door behind you. You are standing in the snow, exactly as cold as you were a
+moment ago, on the other side of nothing. You wipe your boots anyway."
+READ THE NOTCHES: "EYVIND, SIGRUN, and LITTLE ODA. Their notches climb the post a hand at a time, a
+year at a time, LITTLE ODA's fastest of all. The last three were cut deeper than the rest, and all
+on the same day, by the look of them."
+KNOCK: "Nobody answers, as you knew nobody would, but you notice you were listening all the same."
+This is the best environmental storytelling in the game. A family took their house and left the
+door with the children's heights on it; or the house is gone and the door stayed. Three deep cuts
+on one day: a goodbye. I'm the person who stops at every ruin in Skyrim, and this is what I stop
+for. Kept shots/lone-door.png. Wow-adjacent.
+
+Crowberries: TASTE: "Your stomach turns over ... (Crowberries: bile. It is in your journal.)"
+
+Dead wood: "Every tree here is dead ... There are no birds. ... Four ptarmigan are pecking at
+whatever pokes up through the snow." DOESN'T FIT (words against words): no birds / four birds,
+same paragraph, and the birds are drawn. Noticed; it makes the wild feel stitched together.
+
+The Hollow Grove: a deer, two wolves and a "snow bear" standing in a clump together. "Two wolves
+and a snow bear keep to their own ground together." Then: "A white hart is about, and has not seen
+you." Toke's legend! But it's drawn beige, not "white as the drifts", and standing in a heap of
+predators like a spawn table. LOOK AT HART: "half as tall again as any deer has a right to be. It
+lifts its head and looks straight at you, without fear, the way a king looks at somebody who has
+come to ask for something."
+DOESN'T FIT: "has not seen you" / "looks straight at you", in consecutive lines. And the legend is
+just... there, next to a bear, not at the end of a trail. It cheapened Toke's story.
+BOW TO THE HART: "You think better of it." (Did it read "bow" as my weapon?) FOLLOW HART: "The trail
+crosses another, and that one a third, and all of them turn out to be yours." Nice line.
+I did not shoot it. Toke didn't.
+
+Fight: walking to the frostcaps took me into the pack. ISKA: "Everything near you stops where it
+is, and stays stopped for as long as you" (cut off). They froze; I loosed arrows standing still;
+killed both wolves. Quick Draw perk at Archery 10. "Chilled" -> "Cold" -> "Numb", and frost
+crawling in from the edges of the picture each time I said ISKA. I think the words cost warmth.
+If so, that's the best rule in the game: it's why Marta's hall is frozen and why the frost grows
+when her lips move. Magic, cold and story are one system. I worked that out from the picture, not
+from a box. (Not certain yet; the night also fell during the fight.)
+Then night fell mid-fight and the white snow bear VANISHED: its health bar and its gold "!" stayed,
+floating over empty snow (shots/bear-invisible.png). I was shooting at nothing I could see.
+DOESN'T FIT (picture): the enemy disappeared from the picture at night. Cost: the fight and my life.
+"The bear does not hurry, because it does not have to. Afterwards it goes back to sleep." Died.
+Good death line; bad death.
+VETH twice against the bear: "What is near you is thrown back" never visibly threw anything back.
+I've stopped trusting VETH in a fight.
+
+## Retelling
+
+It's a winter valley where the fires all lay down on midwinter night, and a girl lies frozen
+mid-word in the Elder's hall. You're the stranger nobody would miss, sent for medicine. On the way
+you pick up words of power off standing stones: VETH (open, away) and ISKA (stillness), and you
+slowly realise the Elder learned ISKA as a girl and is saying it over the child, and the cold that's
+killing the valley might be what the word costs. I got the medicine, and then I went wandering:
+brought a hunter's dog home from running with a wolf, claimed a ruined croft and patched its roof,
+opened a door that stood alone in the snow with three children's heights notched on it, and got
+killed by a bear I couldn't see.
+The writing in the people is the real thing, better than most games I've paid for. The country
+off the map is a kit of parts: some screens are gorgeous (the door, the notch), most are a line and
+a forage item and a fight.
+
+Against the bar
+- Nearest to wow: Toke and Ash. "I had her clear, and I didn't draw." The game let me find the dog
+  by typing a name I'd overheard, and then turned the hunter's bitten hand into the saddest thing
+  in the valley.
+- Close: the lone door's notches; the drovers' fire and the wolves "the way their mothers must
+  have taught them to".
+- Furthest: the invisible bear. Then the woodpile at my own hut.
+- What would stay with me: Ash's wolf going off up the hill toward the ridge, by itself.
+
+## Break (clock 2h00)
+
+Would my person come back tomorrow without being reminded? Yes. I have a bottle for a child and
+a theory I want proven, and the game has played fair with me on the main thread every time.
+The wild has spent some trust, but not all of it.
