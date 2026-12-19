@@ -1121,3 +1121,46 @@ become a world I'd play for fifty hours.
    what I play for.
 6. **A big open-world RPG (another Skyrim replay).** Vaster and more consistent, and I've already spent
    hundreds of hours in it. Its people never made me put the laptop down. This one did, once.
+
+## A public review
+
+**Recommended. 3.0 hours played.**
+
+A winter valley, a fire that won't stay lit, and an old woman at a sickbed whose lips keep moving.
+If you grew up typing LOOK AT TREE, this is the first new game in years that rewards it: I called a
+lost dog home through a dark wood by name, and thawed a frozen strongbox by building a fire next to
+it instead of smashing it, and neither of those was a button. The writing of the people is the real
+thing; the ending got me, and I'm not easy to get.
+
+Fair warning: the wild between the good bits is generated and its text repeats and sometimes lies to
+you (a glint that's "scenery" but isn't, wood you can't pick up at your own door, a bear you can't see
+at night). Fights with more than one enemy are a mess. Save often. Type more than you click.
+
+Three hours for the main story, and I stopped with five threads still open and every intention of
+going back for them.
+
+## Paying
+
+Yes, I'd pay $20, and I'd feel I'd got it: three hours for the main story is short, but the valley is
+still open and I'm going back. At the first hour it was "yes, just"; after Ash it was a clear yes;
+after the bear it wobbled; after Marta it's a yes I'd defend.
+
+Would I tell a friend? Yes, one specific friend: the one I played Quest for Glory with in 1990. What
+I'd say: "There's a new one where typing matters again. Go and find the hunter's dog, and don't ask
+me how. Don't fight at night. And when the Elder lies to you, watch her lips." I wouldn't tell my
+Skyrim friends yet; they'd bounce off the parser refusals and the fights.
+
+## Anything else
+
+- The writing that is hand-placed (village, Runa, the ending) is far ahead of the wild's. Where the
+  two meet you can hear the seam, mostly in repeated phrasings.
+- The menu-driven conversation fought me (I asked four topics and got "The girl" four times while
+  the message boxes queued). Typing ASK X ABOUT Y never failed. That's backwards for the players who
+  don't want to type.
+- Halla's coals dying in hour one and Marta's coal in a horn box at the end is the best structural
+  rhyme in the game. Nobody points it out. Keep it that way.
+- I saw CLAUDE.md and two project-memory notes before playing (logged at the top). They named some
+  systems I then met (tracks, the cold, a home to claim, magic acting on the world). I tried to play
+  as if I hadn't, but my guess that fire would thaw ice may have been helped by knowing "magic acting
+  on the world" was a recent focus. Weigh that one theory accordingly.
+- I never used the hint book, debug commands, or anything outside play.cjs to play.
