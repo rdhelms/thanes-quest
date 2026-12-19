@@ -792,3 +792,111 @@ Did it feel good? No: an hour of hunting and foraging gone in one line, to a cho
 routed through by the game's own directions. The fight itself is where the tool hurts most (short
 bursts, no live view), so take my difficulty with salt; but the stacked sprites and missing health
 bars are the game's.
+
+## 04:16 (clock 2h28) North of the wall: a fire that thaws, a name in a shirt, a signpost
+
+Slept by a fire I made. Waking warm after the toll is the only reason I didn't log off sulking.
+A ring of stones with red moss on them; picked the moss. No idea yet what it brews.
+Another frozen box. This time I didn't say VETH at it. I made a fire next to it and waited.
+"16 silver", whole, rolled in a shirt with a name stitched in the collar: RAFN. Nobody has said
+that name to me. THEORY CONFIRMED: fire thaws gently where VETH smashes. Ice is the world's lock,
+and there are two keys, one rough and one patient. Nobody told me this; I worked it out at the
+Bare Lea and it held here. That is the Sierra feeling, done with systems instead of a single
+hand-placed key. WANT, not have-to, the whole way.
+Two pairs of boot prints going east toward a "bandit stash". I read them, and went round. That I
+could choose not to fight because the tracks told me how many there were is exactly what I want
+from tracks.
+"pick frostcaps": "You see nothing like that here." The description a line earlier said there
+were frostcaps under the snow by the stones. DOESN'T FIT (said vs happens), small, but it's the
+third time the parser has failed to find a noun the prose just gave me.
+A signpost: "ELDMARK, THREE DAYS", with someone's knife under it: "NOT ANY MORE". Sigga said
+nearly that in my first ten minutes. Nobody explains it. Good. I want to go and find Eldmark and I
+know I'm not going to, tonight.
+GO TO HOLLOWMERE took me the last stretch: "three hours on foot". Fast travel that tells you what it
+spared you. Fine.
+
+## 04:22 (clock 2h33) The hall: the ending
+
+Walking in, the game told me what I'd half guessed: I can now hear the word on Marta's lips.
+"You know that word. Your fingers remember it." ISKA. She's been holding the child still.
+TOLD (first hour, "lips moving and frost growing"): held, and paid off two hours later.
+ASK MARTA ABOUT ISKA: "I don't know what you mean," says Marta, and her lips are still for exactly
+as long as it takes her to say it. That's the best single line in the game. She lies, and the
+lie costs her, and you see the cost.
+"Put it on the table." I put Runa's bottle on the table.
+LIGHT FIRE: I needed a dry log. I had an armful of firewood from my own croft in my pack.
+Refused. DOESN'T FIT (have-to, and it stung): the game wanted the square's woodpile, not mine.
+Went out, took the hatchet and wood from the square (TAKE WOOD works there, though it never worked
+at my own woodpile), came back, laid it. Marta: "It won't take."
+Lit it. "It lies down." "'It won't take,' says Marta, 'while I—' and does not finish."
+So the fire dies because ISKA is holding everything still, fire included. I had worked that much out.
+My theory was SOL. SAY SOL: "Not under this roof ... This roof has had enough of words."
+I was wrong, and refused, and it was FAIR. It tells me why, in character, and it points at the
+real answer: not another word, but someone stopping one.
+TALK TO MARTA, flint in my hand: "If I stop, she breathes out ... And if it doesn't catch?"
+"When I stop. Not before." She stops. The cold goes out "the way water goes out of a pool when a
+sluice is lifted." LIGHT FIRE: "It does not lie down." Tova swallows Runa's tonic, and cries: "the
+best noise you have heard in this valley."
+
+WOW? Close. Nearest-to-wow in the whole weekend is still Ash coming home in the dark, because
+that one I found myself, off every path. This one I was walked to. But Marta's "When I stop. Not
+before." is the human heart in conflict with itself in six words, and the payoff is built from
+things I'd been noticing for two and a half hours: frost, lips, the cup, Fenn's lessons, Runa
+going white about the letters. Surprising (I was wrong about SOL) and inevitable (of course it's
+her). I put the laptop down for a minute here. That's as close to "wow" as a text line gets.
+
+What cost: the puzzle at the end is "bring the bottle, bring a log, light, talk, light". The
+log is a fetch the game made me walk out for while my own logs sat in my pack. That one refusal,
+at the climax, nearly broke it.
+
+Marta gives me her brass ring: "Thane of Hollowmere." The village crowds in. "It roars."
+Task complete: The Cold Hearth. Score 179.
+
+## 04:30 (clock 2h45) After: Tova asleep, the cup, the swept place
+
+TALK TO TOVA: "Tova is asleep: properly asleep, with her mouth shut and her fists up by her face.
+Every so often somebody comes and looks at her breathing, and goes away again." Lovely.
+ASK MARTA ABOUT FENN: "Clever, rude, and older than he has any right to be. He taught me my
+letters." (Fenn is alive. I'd assumed dead.) ABOUT THE GATE: "Fenn's gate. Ask Fenn."
+ABOUT THE CUP: "It was the last Elder's to see filled ... She didn't know. She saw it filled all
+the same. So do I."
+ABOUT THE OLD WORDS: "I traced it, and that night the milk froze in the pail. I was nine ... I could
+count, Thane. I knew what it was costing, by the second day. I could not stop." That's the story
+in one confession. I believe her.
+ABOUT WORK: a new task, The Elder's Work: reavers sitting at Thorn Dell with a sledge, "as if there
+were somebody ill on it". 25 silver. A radiant-style job with a hook in it. I'd take it tomorrow.
+Menu note: talking via the menu is clumsy with the queued boxes; I asked four topics and got "The
+girl" four times. Typing ASK MARTA ABOUT X worked every time. Typing is the better way here.
+
+Then the epilogue, which I didn't expect: Marta rakes a coal into a horn box. "A coal knows its own
+hearth. Breathe on that and it'll bring you back to this one, wherever you are. One, and what you
+can carry in your arms. Don't sneeze." (Halla's horn of coals died, in hour one. This one won't.
+That's a callback I felt.) "As far as you know, nothing has ever been made to bring you back
+anywhere."
+And: the Elder before Marta took her to the barrow and "showed me a place in it that was swept
+clean with nobody in it. She told me to keep it swept. She didn't know who for. I've swept it
+forty years." "You can have the ring. I'll keep the broom."
+Sleep a day and a night. Smoke from every roof. Tova awake and waiting for me to wake. "There is
+frost on the inside of the shutters, all the same."
+Last picture: two beds by the hearth, one for a girl of seven and one for me, and "one cup, filled
+and not touched" (shot epilogue.png).
+
+THEORY (04:35): I am the one the barrow place was swept for, and the cup is poured for me, or for
+whoever I was. I woke at a ford with no past; the barrow had fresh boot prints and a swept step in
+my first hour; Elders have kept a ring "for when there is" a Thane. The game never says it. I
+think it's true and I want to go to the barrow and stand in the swept place. That's an iceberg.
+"look at frost": "You see nothing like that here," one line after the frost on the shutters.
+DOESN'T FIT, small, but at the very last beat.
+Saved to slot 3 (shows "Hollowmere, score 153", not 179: the slot label lags the save. Small).
+
+## Stopped (clock 3h00, about half past midnight on a Saturday)
+
+Where: the Elder's hall, after The Cold Hearth and its epilogue. Score 179, 16 silver, Thane.
+Why: it's the natural end of a chapter and it ended well. I'd been playing three hours; the
+story gave me a full stop and a bed; I took it. Not because anything broke.
+How far: main quest done. Open: Where the Wind Stops (Fenn's gate past the Hanging Tree), The
+Elder's Work (Thorn Dell), the tarn's glint, the roofless house to the east, Eldmark, Brekka, the
+Ferry, the swept place in the barrow, the lone door's three names.
+Would I come back tomorrow? Yes. Specifically: to the barrow first, to stand in the swept place;
+then Fenn. Not for the main quest's sake (it's done), but because the valley has more questions in
+it than when I started, and because I want to brew the red moss and see what it does.
