@@ -708,3 +708,53 @@ Against the bar
 Would my person come back tomorrow without being reminded? Yes. I have a bottle for a child and
 a theory I want proven, and the game has played fair with me on the main thread every time.
 The wild has spent some trust, but not all of it.
+
+## 04:00 (clock 2h12) Second sitting: the sack in the tree, brewing, the Giant's Table, SOL
+
+"Try again from The Hollow Grove": generous. Full health, the bear asleep-ish in daylight. Saved.
+
+Young firs: "High on a bough of one of the pines, something hangs on a cord ... The knot is frozen
+into a lump of ice the size of a fist, and the sack turns a little in the wind, as if it were
+looking for whoever tied it." I typed SHOOT THE CORD. "You nock, and draw, and wait for the bundle
+to stop turning. The arrow takes the cord a hand's width above the knot ... a haunch of venison,
+frozen as hard as a log, and wrapped up in the middle of it, where a thief would not look, 28
+silver." The game took the creative answer and described it better than I imagined it. That's the
+Ron Gilbert thing: reward intent. (Fire would probably have thawed the knot too.)
+
+Generated wild, more of it: another "One hut, one woodpile, one barrel: all that somebody thought
+worth building, this far out." Word for word the Lee Croft. Another frozen strongbox. Another pair
+of wolves over a kill. Another "Old boot prints, one pair." By the third repeat I can see the
+kit. "There is a roofless house at the foot of it, to the east, with smoke" repeated on three
+screens running, "close by to the east" on the third, and then on the fourth it was gone.
+DOESN'T FIT (said vs found): I walked east toward the roofless house with smoke for three screens
+and never found it. Cost: three screens' walking and a little faith in the wild's directions.
+Cold: "You are cold through. Your legs have gone stiff, so you cannot step out as" (cut off).
+Shot a red deer from range ("Venison. Tonight you eat like a jarl."), made a fire, COOK VENISON:
+"eat until you cannot. The warmth goes all the way down." Brew something: resin + wolf's-beard ->
+"a draught of hush. You can tell now what each of them brought to it (pine resin: hush;
+wolf's-beard: hush)." Wolf's-beard tasted of "scent" before; brewing found a second property.
+That's a real discovery loop. I like it a lot.
+DOESN'T FIT (parser): the game calls it "a draught of hush"; DRINK HUSH: "The game does not know the
+word 'hush'." I had to go through the bag menu. The typed way failed on the game's own word.
+Drinking it: "Your own steps go quiet in your ears, as if the snow were deeper than it is."
+
+Night came on again quickly (two days in two hours). The map marks a flag. Followed it:
+THE GIANT'S TABLE. "Two stones the height of a house and a third laid across them, black against
+the stars. Under the capstone ... a rune has lit: dull red, like a coal seen through a hand. A
+rime-walker and a dead walker stand at the edge of the rune's light with their faces to it".
+Runa: "woke in the night because it was light". TOLD and held. The dead, who "only see what's
+warm", are standing facing the one warm thing. That all fits.
+READ RUNE (hushed, past the dead): "You lie on your back on the frozen ground and put your palm flat
+against it, and it is warm. It is the first warm stone you have touched since you came north.
+The word is SOL, and it tastes like summer, which you do not remember ever having had."
+That last clause is the best sentence in the game. It says who I am (someone with no past) and
+what this country has lost, in eleven words.
+New task: Where the Wind Stops. Journal: "You have the sun's name. The gate is north: past the
+barrow, past the Hanging Tree, past the first wall, in the last wall you can see."
+DOESN'T FIT (who knows what): nobody told me about a gate, a first wall or a last wall. The journal
+knows it. And the map had a flag north of the barrow from my first hour, before I knew any of this.
+Cost: small; it's a quest marker in a game whose best moments come from being told by people.
+
+THEORY (04:00): SOL is the answer to ISKA. Warmth against stillness. I could say it in Marta's
+hall. Or at the dead hearth. I haven't been told this, I've worked it out from three words and a
+cold hall, and if the game lets me do it, it's earned. If it doesn't, I'll be sore.
