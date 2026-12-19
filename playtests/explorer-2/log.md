@@ -460,3 +460,61 @@ the game took that as the end. It rewarded what I meant. This is the best thing 
 far and it only happened because I typed a name I'd overheard. That IS the pitch for typing.
 
 Pang: Ash's wolf. I separated a pair. The game lets that sit. Good.
+
+## 03:15 (clock 1h27) Off every map: the Bare Lea and a hut of my own
+
+Toke after: ASK TOKE ABOUT ASH: "She took a hare this morning that I'd been watching a week.
+Showed it me, and then ate it."
+DOESN'T FIT (time): I brought her in at night, minutes before. There was no "this morning" with
+him. Cost: a small wobble right after the best scene, which is the worst place for one.
+Hunting deer: "only by day ... Halla pays for venison" and "a long way out ... there's a white one.
+I saw it once, at dusk, forty paces off. I didn't loose. I've never been sure whether that was
+wisdom." A white deer. A legend with a man's doubt attached. I want to find it now.
+
+South of the ford, the Bare Lea: "You are off the edge of every map but your own. MAP shows it."
+So the far country is the made-up-as-you-go kind. Fine, as long as it's dense.
+"Something square is frozen into a hummock of ice." Click: "A strongbox bound with iron, frozen
+into a hummock of grey ice ... nobody has opened it." Boot prints "go round and round the drift,
+the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They
+do not look back any more." Somebody buried their savings and ran. Good little story told in
+prints, the Harvey Smith way.
+I used VETH on it: "The hummock bursts like a dropped pot, and the box bursts with it ... You pick
+8 silver out of the snow. The rest is somewhere in the drift, and the drift is keeping it."
+I LOVED that. The blunt tool works and costs me. And a "Make a fire" button was sitting right
+there; I'd bet a fire would have thawed it whole. I learned that a beat too late, which is exactly
+how it should feel. (Theory, not tested: fire melts ice-locked things cleanly.)
+
+MAKE A FIRE out here: "Out here the spark takes: a flame stands up out of the sticks, and it stays
+up. You break an armful more to carry". Halla's promise held. SLEEP: "Something comes to the edge of
+the light once, and looks, and goes away again. ... It is the first night you have slept out in
+this country and woken up." Good line; it says the country kills people without saying so.
+Morning: cloud, "the snow is smoking: a mist is rising off it in the hollows". Weather changes.
+"Bits of a box lie about in the snow". The world remembered what I did.
+FOLLOW THE TRACKS (a button): just repeats the description. It didn't take me anywhere.
+
+The Lee Croft: a hut, a barrel, a woodpile, two wolves on a kill, ravens. "Claim the hut" button.
+Shot a wolf with Toke's bow (Ctrl looses, arrows fly, it's satisfying). "You take the pelt."
+A small chest in the snow: "Whatever they take off travellers that is worth keeping goes in there."
+OPEN CHEST: "8 silver. Nobody here came by any of it honestly."
+DOESN'T FIT (words vs place): there's no "they" here. It's a robbers' chest line at an abandoned
+croft. Noticed; made the place feel assembled from parts.
+
+CLAIM THE HUT: "It will do. It is yours now: nobody else is going to come for it." Then inside:
+hole in the thatch (drawn), drift on the floor (drawn), broken stool, cold hearth. Buttons:
+Patch the roof, Sweep the snow out, Fix the stool. Did all three; each with a short honest line
+("It is not handsome. The sky stops coming in." / "It wobbles. It will do"). That's a real little
+pleasure, a home in the snow. Skyrim's Hearthfire in four buttons.
+VETH inside on the drift: "The snow in front of you jumps away from the word in a ring, and
+settles." The word that means "away, make room" should have swept my floor. A missed rhyme.
+DOESN'T FIT (said vs happens, costly): woodpile beside MY hut, "Split logs, stacked against the
+wall by somebody who did not stay to burn them." TAKE WOOD: "It is not yours, not loose, or not
+worth the trouble." TAKE FIREWOOD FROM WOODPILE: same. GATHER WOOD: silence. Inside, MAKE A FIRE:
+"There is no wood to burn. Bring some in." I was quietly furious: the game describes wood and
+won't let me pick it up, at my own door. Got around it by MAKE A FIRE outside, which "breaks an
+armful more to carry", then lighting the hearth. Cost: about four minutes and real trust.
+Then: "It catches, and the hearth draws, and the room begins to warm." SIT ON STOOL: "You sit by
+your own fire with your hands out to it." That line earned back some of it.
+DOESN'T FIT (words vs picture): three cloaks drawn on the pegs. LOOK AT CLOAKS / TAKE CLOAK:
+"You see nothing like that here." In a cold-survival game I want a cloak. Noticed, tried, lost.
+WEAR PELT: "You pull the pelt round your shoulders, fur in. It smells of wolf, and it keeps some of
+the wind out." Pelts warm you. Kill, skin, wear: that hangs together. Put the other in my chest.
