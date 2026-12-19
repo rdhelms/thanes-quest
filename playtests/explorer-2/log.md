@@ -1,0 +1,146 @@
+# Playtest log: explorer-2
+
+Persona: mid-forties, grew up on Sierra adventures, hundreds of hours in big open-world RPGs, plays
+tabletop D&D. Laptop, 1280x800, types freely. Gives it a weekend; would pay $20.
+
+## Before playing: what I saw that I shouldn't have
+
+- The session's system context showed me the repository's CLAUDE.md (the game's "vision" and
+  writing rules). It says nothing about the game's content, but it tells me what the owner hopes
+  for (deep and vast, typing is richer, Sanderson-style magic with costs).
+- Project memory was shown to me unasked as background, despite being told not to read it. What
+  it revealed: that the owner thinks the story is the weakest part, and the names of systems that
+  were recently built: "magic acting on the world for systemic puzzles", "tracks you can follow",
+  "the cold as a light survival system (off on gentle)", "multi-room generated vaults", "a home to
+  claim", and that "brewing by discovery" and "landmarks seen from afar" were not yet built. Also
+  that earlier testers found "the generated wild" the weakest part. I will try to note honestly
+  which systems I would have found on my own anyway.
+
+## 02:02 Title
+
+Title screen: snowy mountains, a frozen-ish river with a pier or footbridge, a blonde figure in a
+green tunic seen from behind, a signpost. "A typing adventure in the north". One menu row: "Begin
+a new saga". Score, silver, and H/M/S bars across the top: that is a Quest for Glory status line
+and the 45-year-old in me smiles. "Saga" plus snow says Norse-ish.
+
+## 02:05 (clock 0h05) The River Ford, Alder Way
+
+Opening box: "There is smoke from one roof. ... eleven roofs, and one grey thread of smoke going
+straight up into the still air." Good hook. Eleven roofs and one fire: I immediately want to know
+what happened to the other ten. That is the right question to plant.
+
+The Ford: "Split logs laid over two trunks. Whoever built it did not trust it either: there are
+handrails." I like that. Signpost: "HOLLOWMERE, north. Below, in a different hand: 'Everywhere
+else: at your own risk.'" Somebody local has a sense of humour. Good.
+
+"look at me": "You see nothing like that here." First miss. Old Sierra games answered that.
+Small, but it's the first thing I type in any parser game.
+
+Drank from the river (score went to 1, a point for drinking from a river, fine). Then SWIM, as one
+does: "You are found in the spring, a long way downstream, looking surprised." That is a proper
+Sierra death and I laughed. Picture shows the body lying on the near bank by the bridge, not
+downstream, but it is a joke and I don't mind.
+
+"look at mountains": "The mountains north of here have a look of unfinished business." Generic.
+An editor would cut it; it tells me to feel foreboding.
+
+"look at stump": the dark shape on the far end of the bridge. "The game does not know the word
+'stump'." Fair enough, I don't know what it is either.
+
+HELP is seven pages. I read them all because I'm that person, but a lot of it is a manual dump.
+It does tell me there are runewords, spells, draughts, parrying on a gold "!", and THE COLD
+("faster at night, in the wind and further out ... MAKE A FIRE ... SLEEP by a fire"). So the
+survival system is told up front, not discovered.
+
+DOESN'T FIT (small): EXITS at the very first screen says "West: The Peat Brow, the road to the
+bandit camp." I have never heard of a bandit camp. Who told me? Cost: noticed only; it reads like
+the map knows more than I do.
+
+Alder Way: "where the valley opens and the roofs come into sight." Picture: snowfield, a path,
+two pines, mountains, one far thin smoke line. No roofs. No alders either.
+DOESN'T FIT (words vs picture, small): roofs said to be in sight, none drawn. Noticed only.
+
+Wolf tracks: "Where they cross the path they cross it straight, without stopping, the way you
+would cross a yard that is not yours." That is a good line, a real one. It says the wolves own
+the fell and the road is a trespass on it, and it doesn't say so.
+
+"Watch the hare" button: it explains hares go the same way every night and "A snare set on its
+run would take it." Useful, a bit tutorial-voiced, but it is teaching me a trapping system by
+looking at a thing, which is the right way. TOLD: a snare on the hare's run would catch it.
+
+## 02:15 (clock 0h12) Hollowmere square
+
+Picture: two log houses, a well, a woodpile, an anvil, a barrel, a table with a board, a bald man
+on a step, a woman in blue. Smoke from the right-hand house, window lit. A painted shield on the
+left house.
+
+LOOK: "Eleven roofs round a square, and smoke from only one ... Nothing here smells of anything."
+That last sentence is the kind of thing I want: it is odd, it is specific, and it makes me ask why
+(no cooking, no fires). Two roofs drawn for eleven; that's a picture budget and I accept it.
+The "long hall" on the west is drawn as the same size house as the inn. Noticed only.
+
+Sigga (woman in shawls): "I make it every morning," she says, before you have asked. "In case."
+Eleven loaves gone hard as river stones. She bakes for eleven households and nobody can bake.
+I didn't need that explained and it wasn't. Good.
+
+She has things to say about everything I asked. The ones that landed:
+- fire: "The fire had lain down. That's the only way I can say it: lain down, like a dog that's
+  been told to. They all had." That's the best line so far. It makes the fire an animal with a
+  master, and somebody told it.
+- the cold: "Every winter's colder than the one before. My mother said so, and I thought it was
+  only what mothers say. Then I was a mother." Very good. A whole life in three sentences.
+- Eldmark: "Forty roofs, they had. It got too cold to keep forty." Iceberg stuff. Good.
+- Halla "hasn't slept since midwinter, whatever she tells you."
+- Marta Coldhand, Elder forty winters, sat nine days in the hall with Odd's girl. "I wouldn't ask
+  her how the child is. Nobody asks twice."
+
+Odd the smith: "People think you can hold a heat. You can't. You work it while it's in the metal,
+and then it's gone, and you've had what you're going to get." He's talking about his daughter and
+not saying so. That is two-plus-two. Asked about his daughter: "She's seven. ... She was going to
+say something. She had her mouth open for it." That gave me a chill.
+
+THEORY: the midwinter night that put the fires down also stopped the girl, mid-word, like the
+fire. Not dead: stopped. Something commanded the fires ("told to").
+
+TOLD: "Go on to the Kettle and Helm, the house with the smoke. Everybody's in there."
+
+So far I want to keep playing because I want to, not because I have to. Two people, both with
+voices I could tell apart (Sigga chatty and nosy, Odd circling one thought).
+
+## 02:20 (clock 0h18) The Kettle and Helm
+
+Typing "go to the inn" right after asking Odd things landed in Odd's talk menu (His girl / The
+cold forge / Buy the iron sword / shield / mail). Had to Escape out. Small friction.
+
+Walked in and got: "Everybody in Hollowmere is crowded round one small fire in this room, and none
+of them has the strength to mind what you do. You leave it be." I hadn't done anything. That
+reads like the answer to something I tried, popped up on entering.
+DOESN'T FIT (small): a refusal message for an action I didn't take. Noticed only.
+
+The room picture is lovely: hearth with a small fire and a kettle, a curtained bed, shelves of
+jars, a cask rack, cloaks on pegs, a dozen people. It does feel like a whole village crammed into
+the only warm room. The look text: "The fire is small, and it lies flat on its sticks as if a wind
+were pressing on it, though there is no wind." The drawn fire is low, so that matches.
+
+Halla: "Shut the door behind you, and don't stand in its light ... It doesn't like being watched."
+The fire as a shy animal again; consistent with Sigga's "like a dog that's been told to". Then the
+man by the door: "Nine days, Halla, and you've not slept once." / "I've slept," says Halla.
+Nobody answers that. Sigga told me she'd say exactly that. TOLD and held. Nice.
+
+TOLD (Halla): "You can light a fire now, if you like, and it lies down and dies while you watch
+it." I will test this.
+
+Marta comes in: "Who would miss you?" Great. That's a question with a job attached: she's
+choosing someone expendable. I have no answer and she says "Good." Chilling. New task: The Cold
+Hearth.
+
+Halla on the girl: "Nine days is a long time not to be worse." Good.
+Halla says "It's mostly hot" in nearly every answer, and Sigga said it of her stew too. Once is
+character; four times is a tic. An editor would keep two.
+
+Message boxes queue: when I typed several commands in a row the answers came out one behind, so
+for a minute I thought Halla was answering the wrong questions. Probably my hands, not the game.
+"ask halla about sleep" (Sigga set this up) gets her generic line ("Mind the door..."). Small miss.
+
+Journal has a "What lives wild:" section that learned the hare fact from watching it. A bestiary
+filled by observation. That's a system I like the shape of.
