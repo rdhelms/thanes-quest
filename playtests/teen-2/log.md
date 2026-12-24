@@ -612,3 +612,24 @@ In the order I met them.
 23. **Brewing.** One try: frostcap and crowberries, "they have nothing in common". Fair answer. I never had two plants I knew went together.
 
 Never used the hint book.
+
+## Against the bar
+
+The bar is "wow", deep and vast, stories that stay with you, and people wanting to pay.
+
+**Reached it**
+
+- *Stories that stay.* "She stops." and then the breath. Kneeling with the last Thane, "You look at your own hand", and the coal I'd been annoyed at two hours before being the thing that takes her home. "It's staying a door." Nothing I've played lately did that, and nobody in it is just evil.
+- *Typing being the richer way.* "call ash", shooting the cord, the ring at the gate, the pelt on the floor, asking Asgerd about her door. In each one I thought of it and it was there.
+- *The world noticing.* The robbers farm, the whole map thaws, the guards sit down, Una moves in, the road appears, Odd's prices drop because of Dagny.
+- *Getting better.* The bear killed me in two hits, and the next evening I beat two of them and two wolves.
+
+**Fell short**
+
+- *The first half hour* is all talking and nearly everyone's sad. If I'd found it on my own I might have left before the dog.
+- *Vast.* The country just past the wall is packed. Three countries out it's the same sentences and the same animals, and I could see the pattern.
+- *The phone.* Words are the best thing here and the buttons sit on them. The picture is a strip at the top. The biggest moments (the Lookout, all the snow falling, the thaw) are mostly told and hardly shown.
+- *After the ending* there's lots to do and nobody tells you. Marta has one job for you and it's already done itself.
+- I had no sound, so I can't say what music would do to the kneeling. A person skims more than I did, too, and would miss some of the small lines.
+
+**The one change that'd do most:** show the houses early, inside the first two hours, by having one person move into one and something in the village visibly change. It's what I'd play for weeks, and it gives you a reason to open the game tomorrow, which the end of the story takes away. Close second: get the buttons off the text on a phone.
