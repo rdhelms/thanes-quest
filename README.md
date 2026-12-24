@@ -60,7 +60,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   weight, how full the pack is, and your silver. Choose a thing to read about it and to drink, eat,
   read, use, ready, wear, take off, drop, or put in a chest. The bag also lists what lies on the
   ground where you stand, and what is in the chest there, to take back.
-  **Esc** opens the menu (bag, map, journal, character, deeds, save, restore, settings, how to
+  **Esc** opens the menu (bag, map, quests, character, journal, save, restore, settings, how to
   play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
   and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
@@ -88,7 +88,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 
 Some things to type: `look`, `look at sign`, `take hatchet`, `equip hatchet`, `talk to woman`,
 `ask elder about barrow`, `read tome`, `cast flame`, `buy sword`, `wear torc`, `swap` (changes
-between your last two weapons), `map`, `exits`, `think`, `journal`, `skills` (the character
+between your last two weapons), `map`, `exits`, `think`, `quests`, `feats`, `journal`, `skills` (the character
 sheet), `deeds`, `time`, `save`, `help`.
 
 **Carrying.** A pack holds 35 to begin with. A wolf pelt weighs 3, a bearskin 15, a draught 1, a
@@ -340,6 +340,11 @@ the game:
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
+
+`quests` lists what you have been asked to do, who else has something to ask, and your achievements
+(`src/game/data/feats.ts`; `feats` lists them alone). Points and achievements add up to renown, and
+each step up in it earns a reward: `claim health`, `claim stamina` or `claim mana`. The working of it,
+and of what is new since you last looked, is in `src/engine/goals.ts`.
 
 `feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
 end) opens a box for a few words to whoever makes the game. The world waits while it is open.

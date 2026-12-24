@@ -498,7 +498,7 @@ export function unwrap(text: string, cols: number): string {
  * on the map; and with nothing open, it goes to the spot, or deals with who or what is there.
  * For fingers and for mice alike.
  */
-export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): void {
+export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): { tap: (e: PointerEvent) => void } {
   /** Where in the framebuffer a pointer is: the canvas may hold only a part of it, larger. */
   const at = (e: PointerEvent): [number, number] => {
     const r = canvas.getBoundingClientRect();
@@ -510,8 +510,8 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     let [x, y] = [fx, fy - 8];
     // The sky drawn on over the picture is still the sky: the way on, over the skyline.
     if (renderer.extra.up && y < 0) y = 0;
-    // And the ground just past where it can be walked on is the way out over the foot of it.
-    if (deep && y >= footOf() && y < footOf() + 16) y = footOf() - 1;
+    // And all the ground past where it can be walked on is the way out over the foot of it.
+    if (deep && y >= footOf()) y = footOf() - 1;
     // Over a narrower view (a phone held upright), a tap at its very edge means on that way, out
     // of the picture: the edge of what is shown is not yet the edge of the place.
     const { x: vx, w: vw } = renderer.view;
@@ -615,5 +615,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     }
     shell.press();
   });
+  // A tap that something lying over the picture (the thumbstick) had no use for.
+  return { tap: (e) => { const to = spot(e); if (to && !shell.modal) shell.point(...to, true); } };
 }
 

@@ -654,6 +654,34 @@ export interface QuestDef {
   repeats?: boolean;
   /** One of the game's main stories, in the order they are told (said with a player's feedback). */
   main?: boolean;
+  /**
+   * How it is told of before it is taken up: who has it to ask, known of once the player has been
+   * where they are (or from the start, `unmet`), and while the conditions hold.
+   */
+  lead?: { who: string; text: string; if?: Cond[]; unmet?: boolean };
+}
+
+/** Something worth having done, for its own sake: told of beforehand, unless it is a secret, and counted toward renown. */
+export interface FeatDef {
+  id: string;
+  name: string;
+  /** How it is done, and what is said of it once it is. */
+  how: string;
+  did: string;
+  points: number;
+  if?: Cond[];
+  /** So many of something: a flag's number, the flags under a prefix, or runewords, perks or stories finished. */
+  count?: { n: number; flag?: string; under?: string; of?: 'words' | 'perks' | 'quests' };
+  secret?: boolean;
+}
+
+/** What the player had seen of each thing when they last looked at it (see goals.ts). */
+export interface Looked {
+  quests?: string[];
+  feats?: string[];
+  bag?: string[];
+  map?: string[];
+  character?: string[];
 }
 
 export interface VocabDef {
@@ -1629,6 +1657,9 @@ export interface Content {
   related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
+  feats?: FeatDef[];
+  /** How the player is known, by how much renown they have: every step after the first earns a reward. */
+  renown?: { at: number; title: string }[];
   /** Replies when nothing else understood the command. */
   fallbacks: string[];
   intro: string;
@@ -1779,6 +1810,11 @@ export interface GameState {
   scored: string[];
   score: number;
   won: boolean;
+  /** Feats done, rewards for renown already chosen, how far up it the player has been told they are, and what the player has looked at (see goals.ts). */
+  feats?: string[];
+  rewards?: number;
+  rank?: number;
+  looked?: Looked;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1817,6 +1853,12 @@ export interface ChoiceRow {
   rows?: ChoiceRow[];
 }
 
+/** A page with a layout of its own, on a screen that has one: which, and what of it is new since it was last looked at. */
+export interface Board {
+  of: 'quests' | 'feats';
+  fresh: string[];
+}
+
 export type SimEvent =
   /** Something to be read. */
   | { t: 'say'; text: string; who?: string }
@@ -1836,7 +1878,9 @@ export type SimEvent =
   | { t: 'died'; text: string }
   | { t: 'won'; text: string; end: boolean }
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */
-  | { t: 'page'; title: string; lines: string[]; heads?: number[] }
+  | { t: 'page'; title: string; lines: string[]; heads?: number[]; board?: Board }
+  /** Something earned: points alone, a feat done, or a new name for the player (which has a reward with it). */
+  | { t: 'gain'; k: 'points' | 'feat' | 'rank'; points: number; name?: string }
   /** The player has asked to see the map. */
   | { t: 'map' }
   /** A choice to be made from a list: each row sends a line, or opens a list of its own. */

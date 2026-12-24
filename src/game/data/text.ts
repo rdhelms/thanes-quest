@@ -41,6 +41,7 @@ export const text: Record<string, string> = {
   shrug: 'That gets you a blank look.',
   emptyHanded: 'Nothing but the clothes you stand in.',
   noQuests: 'Nobody has asked anything of you yet.',
+  noNotes: 'Nothing yet. What you find out about plants, animals, houses and making things is written down here.',
   useWhat: 'With what?',
   pickFirst: 'You would have to pick it up first.',
   notCarried: 'You are not carrying that.',
@@ -92,6 +93,12 @@ export const text: Record<string, string> = {
   dusk: 'The light is going. Night is falling.',
   dawn: 'The sky is paling in the east. Day is coming.',
   noDeeds: 'Nothing yet that a skald would trouble to remember.',
+  featDone: 'Achievement: %s',
+  featSecret: 'A secret. Nobody will tell you how.',
+  rankUp: 'You are now %s. There is a reward to choose: see QUESTS.',
+  rewardOwed: 'You have a reward to choose. Type CLAIM HEALTH, CLAIM STAMINA or CLAIM MANA for %s more of it, for good.',
+  rewarded: 'Your %s goes up to %n.',
+  noReward: 'There is no reward waiting for you. Renown earns them: finish quests and achievements.',
   // The Elder's work. {bounty.x} is filled in from what she has asked for.
   'bounty.offer.camp': '"Reavers have made a camp at a place the trappers call {bounty.name}, {bounty.way} of here, and every week they come a little nearer. I won\'t have them at my doors in the spring. See to it, and there\'s {bounty.pay} silver for you."',
   'bounty.offer.bier': '"Reavers have been sitting at a place the trappers call {bounty.name}, {bounty.way} of here, for a fortnight. They have a sledge with them. They don\'t raid, and they don\'t move on, and the trapper who saw them says they take turns sitting by the sledge, as if there were somebody ill on it." She bites off a thread. "I don\'t like what I don\'t understand at my doors. Find out what they want, and see to it, and there\'s {bounty.pay} silver for you."',
@@ -206,8 +213,8 @@ export const text: Record<string, string> = {
   weighThere: 'You heft %s where it lies: %w, about.',
   weighStore: 'It is not going anywhere, and neither is anything you put in it.',
   weighWhat: 'You could not lift that to weigh it if you tried.',
-  questStart: 'New task: %s.',
-  questDone: 'Task complete: %s.',
+  questStart: 'New quest: %s.',
+  questDone: 'Quest complete: %s.',
   castWhat: 'Cast what? You have to name the spell.',
   healOther: 'MEND puts back whoever says it. There is no saying it for somebody else, and you keep your breath.',
   noSpell: 'You know no spell by that name.',
@@ -233,7 +240,7 @@ export const text: Record<string, string> = {
     'Hold Shift to guard. Raise it when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
     'Tab opens your bag: what each thing weighs, and how full your pack is. Choose a thing to drink, eat, read, use, ready, wear, drop or store it; a full pack takes nothing more. Esc opens the menu; its Settings can make fights and the cold gentler, or stop the anonymous play statistics the game sends. Whatever the menu opens goes back to it when closed.\n\n' +
     'Typing does all of that and more: LOOK, LOOK AT SIGN, TAKE HATCHET, TALK TO WOMAN, ASK ELDER ABOUT BARROW, READ TOME, CAST FLAME, BUY SWORD, WEAR TORC. Name something across the picture and you walk over to it first; an arrow key stops you. SWAP changes between your last two weapons. The world waits while you type.\n\n' +
-    'MAP shows where you have been, and the arrow keys look about it. JOURNAL lists your tasks, SKILLS shows your character (health, skills, perks, spells), and DEEDS what you have done. EXITS lists the ways out. THINK reminds you what to do next, and what is within reach. SAVE and RESTORE do what they say. FEEDBACK (or BUG) sends a word to whoever makes the game.\n\n' +
+    'MAP shows where you have been, and the arrow keys look about it. QUESTS lists what there is to do and what you have done, JOURNAL what you have found out, SKILLS shows your character (health, skills, perks, spells), and DEEDS what you have done. EXITS lists the ways out. THINK reminds you what to do next, and what is within reach. SAVE and RESTORE do what they say. FEEDBACK (or BUG) sends a word to whoever makes the game.\n\n' +
     'Out past the valley the cold gets in: faster at night, in the wind and further out, and frost creeps in at the edges of the picture as it does. MAKE A FIRE where there is wood and you have a light, or get under a roof, or go home; SLEEP by a fire to see a night out. Furs worn keep some of it off. HOW COLD AM I says how you are.\n\n' +
     'On a touch screen: the pad walks, Hit and Guard fight, OK answers, Bag opens your bag, Menu goes back, and the buttons above the pad offer what can be done where you stand.\n\n' +
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
@@ -241,7 +248,7 @@ export const text: Record<string, string> = {
     'Slide your thumb anywhere on the lower left to walk. Or tap the place you want to go, a person to talk to them, or a thing to take it or look at it. Drag across the picture to look along it.\n\n' +
     'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it. When a foe shows a gold !, the shield lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the screen as it does. Make a fire, or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
-    'At the top are your bag, the map, which marks where you have been sent with a gold flag, and the menu: the journal, which lists your tasks, saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends.\n\n' +
+    'At the top are your quests, your bag, the map, which marks where you have been sent with a gold flag, and the menu. A red mark on any of them means there is something new in it. Quests has what you have been asked to do, who else has something to ask, your achievements, and the rewards that renown earns you; the menu has saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends.\n\n' +
     'Type does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
   helpTouch:
     'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
@@ -249,7 +256,7 @@ export const text: Record<string, string> = {
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the picture as it does. Make a fire (a button offers it, where there is wood), or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
-    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it); the journal, which lists your tasks; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
+    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it); your quests and achievements, and the rewards they earn; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Typing, in the box above the pad, does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 

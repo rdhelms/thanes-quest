@@ -1149,6 +1149,18 @@ export class Renderer {
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
       person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
+      // Somebody with something to ask that has not been heard yet: a gold mark over them, that rises and falls.
+      if (char && this.bare && !dark && !shell.modal && shell.askers.has(a.ref)) {
+        const mx = Math.round(a.x);
+        const my = Math.round(a.y) - Math.round(38 * (spec.size ?? 1)) - 7 + ((shell.uiTick >> 3) & 1) + PIC_Y;
+        items.push({
+          y: 996,
+          draw: () => {
+            for (let j = -4; j <= 4; j++) this.fill(mx - 4 + Math.abs(j), my + j, 9 - 2 * Math.abs(j), 1, UI.black);
+            for (let j = -3; j <= 3; j++) this.fill(mx - 3 + Math.abs(j), my + j, 7 - 2 * Math.abs(j), 1, UI.gold);
+          },
+        });
+      }
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.

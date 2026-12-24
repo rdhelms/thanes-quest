@@ -14,6 +14,7 @@ import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { adoptGoals, goalsTick } from './goals';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -23,7 +24,7 @@ import { PW, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
-  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
+  ActorState, Board, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
 
 /** How close to a side edge the player gets before stepping into the next room. */
@@ -116,7 +117,7 @@ export class Sim {
       const seed = opts.seed ?? 1;
       this.state = {
         v: 1, seed, rng: seed | 0, tick: 0, room: content.start.room, player: newPlayer(content),
-        rooms: {}, flags: { ...content.flags }, scored: [], score: 0, won: false,
+        rooms: {}, flags: { ...content.flags }, scored: [], score: 0, won: false, feats: [], rewards: 0, rank: 0, looked: {},
       };
       this.enterRoom(content.start.room, content.start.x, content.start.y, content.start.dir);
     }
@@ -136,6 +137,7 @@ export class Sim {
     for (const r of Object.values(this.state.rooms)) if (r.ground) r.ground = r.ground.filter((g) => this.content.items[g.item]);
     this.settle(this.scene());
     adoptGrowth(this);
+    adoptGoals(this);
     // A game saved before packs had limits may be carrying more than a pack holds now. It can
     // still walk; it only cannot pick up more until something is put down.
     if (this.load() > this.limit()) this.note(this.text('overladen'));
@@ -319,9 +321,13 @@ export class Sim {
     this.out.push({ t: 'impact', k });
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
-  page(title: string, lines: string[], heads?: number[]): void {
+  /** Something earned, for the page to show. */
+  gain(e: { k: 'points' | 'feat' | 'rank'; points: number; name?: string }): void {
+    this.out.push({ t: 'gain', ...e });
+  }
+  page(title: string, lines: string[], heads?: number[], board?: Board): void {
     lines = lines.map((l) => toldAt(l, this.state.room, this.state.flags));
-    this.tell(heads?.length ? { t: 'page', title, lines, heads } : { t: 'page', title, lines });
+    this.tell({ t: 'page', title, lines, ...(heads?.length ? { heads } : {}), ...(board ? { board } : {}) });
   }
   showMap(): void {
     this.out.push({ t: 'map' });
@@ -525,6 +531,7 @@ export class Sim {
     if (this.state.scored.includes(id)) return;
     this.state.scored.push(id);
     this.state.score += points;
+    this.gain({ k: 'points', points });
     this.sound('score');
   }
 
@@ -962,6 +969,7 @@ export class Sim {
       this.settle(this.scene());
     }
     this.state.tick++;
+    goalsTick(this);
     // Out of doors, the day's turning is worth a word.
     if (this.room.scene.kind === 'outdoor') {
       const phase = (t: number): number => ((t + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;

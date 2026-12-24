@@ -1,6 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
+import { feats, renown } from './data/feats';
 import type { CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
@@ -597,6 +598,7 @@ const perks: PerkDef[] = [
 const quests: Record<string, QuestDef> = {
   hearth: {
     id: 'hearth', name: 'The Cold Hearth', done: 5, main: true,
+    lead: { who: 'halla', unmet: true, text: 'Only one house in the village has a fire going. Go in and ask whoever keeps it what has happened here.' },
     stages: {
       1: "Marta Coldhand, the Elder, wants you up at her hall, on the west side of the square.",
       2: "A girl of seven lies in the Elder's hall, under every fur in Hollowmere, with frost on her eyelashes. Marta wants a bottle of the black stuff that Runa the herb-wife makes. Runa's steading is {runa.way} of Hollowmere, out past the old watchtower: it is marked on the map. Halla at the inn has a flint.",
@@ -607,6 +609,7 @@ const quests: Record<string, QuestDef> = {
   },
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
+    lead: { who: 'gorm', text: 'Gorm the farmer has had something taken from him. Talk to him.' },
     stages: { 1: "Robbers took Gorm's seed grain. They are camped south-west of the village, in the hollow below the pinewood.{stores.news}", 2: 'Gorm has his grain back, and there will be a spring.' },
   },
   bench: {
@@ -618,10 +621,12 @@ const quests: Record<string, QuestDef> = {
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
+    lead: { who: 'toke', text: 'Toke the hunter has a hand in rags and a bow he cannot draw. Ask him about it.' },
     stages: { 1: 'Toke the hunter wants the pinewood cleared of the wolves lying up in it, west of the square. He went in after them himself, and came back with his hand bitten.{wolves.news}', 2: 'The pinewood is quiet, and Toke\'s bow is yours.' },
   },
   north: {
     id: 'north', name: 'Where the Wind Stops', done: 8, main: true,
+    lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'The hearth is lit, and it is no warmer out of doors. Talk to Elder Marta in her hall.' },
     stages: {
       1: 'There is smoke from every roof, and it is still the coldest winter anyone can remember. It is colder every day. Marta says to go to the tarn and ask Fenn why: it is north-east of Hollowmere, up past Gorm\'s farm, and marked on the map.',
       2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map.{veth.where}",
@@ -635,6 +640,7 @@ const quests: Record<string, QuestDef> = {
   },
   message: {
     id: 'message', name: 'Not Dead Yet', done: 3,
+    lead: { who: 'ivar', text: 'Ivar One-Glove has something to say to Hollowmere, and nobody to carry it. Talk to him at his steading.' },
     stages: {
       1: 'Ivar One-Glove wants Elder Marta told that he is not dead.',
       2: 'Marta has sent Ivar a glove, and does not want him told that she kept it. He lives at {ivar.home}, {ivar.way} of Hollowmere.',
@@ -643,6 +649,7 @@ const quests: Record<string, QuestDef> = {
   },
   greyback: {
     id: 'greyback', name: 'The Greyback', done: 3,
+    lead: { who: 'brekka', text: 'Something has been robbing Brekka the trapper. Ask her at her steading what is out there.' },
     stages: {
       1: "A great grey bear has been robbing Brekka's traps. He dens at {greyback.name}, {greyback.way} of her steading.",
       2: 'The Greyback is dead. Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
@@ -651,10 +658,12 @@ const quests: Record<string, QuestDef> = {
   },
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
+    lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
     stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.' },
   },
   errand: {
     id: 'errand', name: 'What the Ice Kept', done: 2,
+    lead: { who: 'fenn', text: "Something of Fenn's is out on the ice of the tarn, and he cannot get at it. Ask him about the tarn." },
     stages: { 1: "Fenn's amulet is frozen into the thin middle of the tarn. The ice would have to freeze harder before it would bear you.", 2: 'Fenn has the amulet back after forty years.' },
   },
 };
@@ -1051,6 +1060,8 @@ export const content: Content = {
     { text: 'Only one house in the village has a fire going. Whoever is keeping it will know what has happened here.' },
   ],
   deeds,
+  feats,
+  renown,
   wonder,
   common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'] },

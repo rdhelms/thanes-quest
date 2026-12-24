@@ -12,6 +12,7 @@ import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
+import { featsPage, fresh, goalsPage, look, rewardLine } from './goals';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { leaveLine } from './leave';
 import { tradeLine } from './price';
@@ -269,15 +270,9 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
   return out;
 }
 
+/** What the player has learned of the country, and who lives in it. What there is to do in it is under Quests (see goals.ts). */
 export function journalPage(sim: Sim): { title: string; lines: string[] } {
   const lines: string[] = [];
-  // What is still to do comes first; what is finished, after.
-  const known = Object.values(sim.content.quests)
-    .map((q) => ({ q, stage: Number(sim.state.flags[questKey(q.id)] ?? 0) }))
-    .filter((k) => k.stage > 0)
-    .sort((a, b) => Number(a.stage >= a.q.done) - Number(b.stage >= b.q.done));
-  for (const { q, stage } of known) lines.push(`${q.name}${stage >= q.done ? ' (done)' : ''}`, `  ${sim.fill(q.stages[stage] ?? '')}`, '');
-  if (!lines.length) lines.push(sim.text('noQuests'));
   // Who lives out in the country again, and how they do.
   lines.push(...settleJournal(sim));
   // What has been found out about what grows wild, and what came of brewing it.
@@ -288,6 +283,7 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
   // And what has been watched of what lives wild, and where snares are set.
   const wild = wildJournal(sim);
   if (wild.length) lines.push(...wild);
+  if (!lines.length) lines.push(sim.text('noNotes'));
   return { title: 'Journal', lines };
 }
 
@@ -769,6 +765,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'skills': {
       const pg = skillsPage(sim);
       sim.page(pg.title, pg.lines, pg.heads);
+      look(sim, 'character');
       return true;
     }
     case 'use':
@@ -861,6 +858,14 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       return true;
     case 'map':
       sim.showMap();
+      return true;
+    case 'quests':
+      sim.page('Quests', goalsPage(sim), undefined, { of: 'quests', fresh: fresh(sim, 'quests') });
+      look(sim, 'quests');
+      return true;
+    case 'feats':
+      sim.page('Achievements', featsPage(sim), undefined, { of: 'feats', fresh: fresh(sim, 'feats') });
+      look(sim, 'feats');
       return true;
     case 'deeds': {
       const done = (sim.content.deeds ?? []).filter((d) => !d.if || d.if.every((c) => test(sim, c))).map((d) => sim.fill(d.text));
@@ -1730,6 +1735,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   if (tradeLine(sim, line, afoot)) return;
   // "How is the country doing?", "what does this place need?", "mend the roof", "follow the road".
   if (settleLine(sim, line)) return;
+  // "Claim health": a reward for renown.
+  if (rewardLine(sim, line)) return;
   // "Make mittens", "what can I make from the hide?": made of what the country gives.
   if (makeLine(sim, line, afoot)) return;
   // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.

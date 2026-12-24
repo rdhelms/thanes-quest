@@ -65,7 +65,7 @@ function close(shell: Shell): void {
 
 describe('going back', () => {
   it('comes back to the menu from everything it opens, with the cursor where it was', () => {
-    for (const row of ['Bag', 'Map', 'Journal', 'Character', 'Deeds', 'Save game', 'Restore game', 'Settings', 'How to play', 'Start again']) {
+    for (const row of ['Bag', 'Map', 'Quests', 'Character', 'Journal', 'Save game', 'Restore game', 'Settings', 'How to play', 'Start again']) {
       const shell = playing();
       shell.keyDown('Escape');
       choose(shell, row);

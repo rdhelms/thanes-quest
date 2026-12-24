@@ -1286,7 +1286,7 @@ describe('once the hearth is lit', () => {
     const offer = says(heard);
     expect(offer.join(' ')).toMatch(/ridges? (north|south|east|west)/);
     // The task's name is a note under the picture, and not another box over what she says.
-    expect(heard.some((e) => e.t === 'note' && e.text.includes("New task: The Elder's Work"))).toBe(true);
+    expect(heard.some((e) => e.t === 'note' && e.text.includes("New quest: The Elder's Work"))).toBe(true);
     const first = String(sim.state.flags['bounty.room']);
     expect(first).toMatch(/^wild_/);
     expect(sim.state.flags.goal).toBe(first);
@@ -3199,7 +3199,8 @@ describe('notes and what is said', () => {
   it('keeps a note that comes with something said until the whole of it has been read', () => {
     const shell = playing('tower', 110, 140);
     shell.submit('read the rune');
-    for (let i = 0; i < 400; i++) {
+    // (Long enough for what the word itself has earned to be remarked on, and gone.)
+    for (let i = 0; i < 900; i++) {
       shell.tick();
       if (shell.modal) shell.keyDown('Enter');
     }

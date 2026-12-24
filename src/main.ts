@@ -199,10 +199,10 @@ if (touch) {
   content.text.parryHint = 'A gold ! means a blow is coming. The shield under your thumb lights up gold with it: hold it then, to turn the blow aside.';
   content.text.shieldHint = 'Shield on your arm. Hold the shield button to raise it.';
   setupTouch(shell, renderer, canvas, fit);
-  phone = setupPhone(shell, renderer, fit);
+  phone = setupPhone(shell, renderer, fit, (e) => pointer?.tap(e));
 }
 else setupBar(shell);
-setupPointer(shell, renderer, canvas);
+const pointer = setupPointer(shell, renderer, canvas);
 window.addEventListener('resize', fit);
 fit();
 

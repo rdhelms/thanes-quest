@@ -8,11 +8,12 @@ import { wrap } from './font';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
+import { askers, fresh, look, rewardLine, type Place } from './goals';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { PH, PW, footOf } from './scene';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
-import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
+import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, SimEvent } from './types';
 import { routeTo, type Pace } from './walk';
 
 export interface Store {
@@ -28,7 +29,7 @@ export type Modal = { at?: GameState; cues?: (() => void)[] } & (
   /** `any`: goes away on any key at all, not only the usual ones. */
   | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean }
   /** `heads`: which of these lines head a section. */
-  | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[] }
+  | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[]; board?: Board }
   /**
    * The map, with a cursor that can be moved about it: dx, dy are its offset from where the player
    * stands. vx, vy are where the middle of the view is, the same way; the picture keeps them.
@@ -38,9 +39,10 @@ export type Modal = { at?: GameState; cues?: (() => void)[] } & (
    * A menu. `lead`: the first line of the title is a heading (the name of the thing shown).
    * `top`: the first row in view, when there are more rows than fit; the picture keeps it.
    * `bag`: the first rows are these things carried, by id; `item`: it is about this one thing.
+   * `fresh`: the rows that lead to something not yet looked at.
    * `front`: the title screen or the main menu, where the page may show what lies outside the game.
    */
-  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[]; bag?: string[]; item?: string }
+  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[]; bag?: string[]; item?: string; fresh?: number[] }
   /**
    * A word to whoever makes the game. The box itself is drawn and typed into by the browser layer;
    * while it is open every key belongs to it, and the world waits.
@@ -247,6 +249,7 @@ export class Shell {
     this.banner = null;
     this.stillFor = 0;
     this.sim = sim;
+    this.gains = [];
     this.scoredSeen = sim.state.scored.length;
     this.keptAt = sim.state.tick;
     this.keptScore = sim.state.score;
@@ -326,8 +329,9 @@ export class Shell {
   }
 
   /** A page to read, over as many boxes as it takes. A line that is only "\f" starts a new box. */
-  private pageOut(title: string, lines: string[], heads: number[] = []): void {
+  private pageOut(title: string, lines: string[], heads: number[] = [], board?: Board): void {
     this.remember(`[${title}]`);
+    if (board && this.boards) return void this.modals.push({ k: 'page', title, lines, board });
     const PAGE = BOX_LINES - 1;
     const boxes: { text: string; head: boolean }[][] = [[]];
     lines.forEach((l, n) => {
@@ -348,6 +352,32 @@ export class Shell {
       const hs = box.flatMap((b, j) => (b.head ? [j] : []));
       this.modals.push({ k: 'page', title, lines: box.map((b) => b.text), more: i < all.length - 1, ...(hs.length ? { heads: hs } : {}) });
     });
+  }
+
+  private asking = { at: -99, who: new Set<string>() };
+  /** Everybody with something to ask of the player that they have not heard yet, reckoned now and then. */
+  get askers(): Set<string> {
+    if (Math.abs(this.uiTick - this.asking.at) >= 20) this.asking = { at: this.uiTick, who: askers(this.sim) };
+    return this.asking.who;
+  }
+
+  /** Set by a screen that lays out the quests and the feats itself, and shows what is earned as it is earned. */
+  boards = false;
+  /** Things earned and not yet shown, drained by such a screen. */
+  gains: Extract<SimEvent, { t: 'gain' }>[] = [];
+  /** With no such screen: feats and steps up are remarked on one at a time, once there is nothing else to read. */
+  private tellGains(): void {
+    if (this.boards || this.modal || this.uiTick < this.noteUntil) return;
+    for (let e = this.gains.shift(); e; e = this.gains.shift())
+      if (e.k !== 'points') return this.showNote(this.sim.text(e.k === 'feat' ? 'featDone' : 'rankUp', e.name));
+  }
+
+  /** A reward chosen from the open board of quests, which stays open. */
+  claim(pool: 'health' | 'stamina' | 'mana'): void {
+    const m = this.modal;
+    if (m?.k !== 'page' || !m.board || !rewardLine(this.sim, `claim ${pool}`)) return;
+    this.absorb();
+    this.save('auto', true);
   }
 
   private list(title: string, items: string[], pick: (i: number) => void, cancel = true): void {
@@ -374,6 +404,7 @@ export class Shell {
 
   tick(): void {
     this.uiTick++;
+    if (this.gains.length) this.tellGains();
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     // The name of a place waits behind a box, and is shown once there is a picture to show it across.
@@ -846,8 +877,9 @@ export class Shell {
         else this.showNote(noted && this.noteText !== e.text ? `${this.noteText} ${e.text}` : e.text);
         noted = true;
       }
-      else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
-      else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
+      else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads, e.board);
+      else if (e.t === 'gain') this.gains.push(e);
+      else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 }), look(this.sim, 'map');
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
       else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push(e.id)));
       else if (e.t === 'impact') this.feel(e.k);
@@ -1402,9 +1434,9 @@ export class Shell {
       ['Resume', () => {}],
       ['Bag', () => this.bag()],
       ['Map', () => this.send('map')],
-      ['Journal', () => this.send('journal')],
+      ['Quests', () => this.send('quests')],
       ['Character', () => this.send('skills')],
-      ['Deeds', () => this.send('deeds')],
+      ['Journal', () => this.send('journal')],
       ['Save game', () => this.saveMenu()],
       ['Restore game', () => this.restoreMenu(false)],
       ['Settings', () => this.settingsMenu()],
@@ -1421,6 +1453,8 @@ export class Shell {
     if (m.k === 'list') {
       m.sel = Math.max(0, Math.min(rows.length - 1, sel));
       m.front = true;
+      const news: [string, Place][] = [['Bag', 'bag'], ['Map', 'map'], ['Quests', 'quests'], ['Quests', 'feats'], ['Character', 'character']];
+      m.fresh = news.filter(([, at]) => fresh(this.sim, at).length).map(([row]) => rows.findIndex((r) => r[0] === row));
     }
   }
 
@@ -1428,6 +1462,8 @@ export class Shell {
   bag(item?: string): void {
     const sim = this.sim;
     const rows = bagRows(sim);
+    const news = fresh(sim, 'bag');
+    look(sim, 'bag');
     const close = this.backToMenu ? 'Back' : 'Close';
     // How full the pack is, beside the silver: a full pack is worth knowing about before a fight, not after.
     const load = `Load: ${loadText(sim)}${sim.load() > sim.limit() ? ' (too full)' : ''}`;
@@ -1440,7 +1476,7 @@ export class Shell {
     if (ground.length) extra.push([`On the ground here (${ground.reduce((n, g) => n + g.n, 0)})`, () => this.heap('ground')]);
     if (store) extra.push([`In the ${store.nouns[0]} (${kept.reduce((n, g) => n + g.n, 0)})`, () => this.heap('store')]);
     this.modals.unshift({
-      k: 'list', title, lead: true, items: [...rows.map((r) => weighed(r.label, r.weight)), ...extra.map((e) => e[0]), close], cancel: true, bag: rows.map((r) => r.id),
+      k: 'list', title, lead: true, items: [...rows.map((r) => weighed(r.label, r.weight)), ...extra.map((e) => e[0]), close], cancel: true, bag: rows.map((r) => r.id), fresh: rows.flatMap((r, i) => (news.includes(r.id) ? [i] : [])),
       sel: Math.max(0, item?.startsWith(':') ? rows.length + extra.findIndex((e) => e[0].startsWith(item === ':ground' ? 'On the ground' : 'In the')) : rows.findIndex((r) => r.id === item)),
       pick: (i) => (rows[i] ? this.itemMenu(rows[i].id) : extra[i - rows.length]?.[1]()),
     });
