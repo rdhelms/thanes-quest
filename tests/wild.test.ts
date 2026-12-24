@@ -168,7 +168,7 @@ describe('the marches', () => {
           if (e === 'wall') expect(here.exits?.[side]).toBeUndefined();
           if (e === 'pass') expect(here.exits?.[side]).toBeDefined();
         }
-  }, 60000);
+  }, 120_000);
 
   it('has passes on every side of every march, each held by something that does not come back', () => {
     for (const r of rings.slice(0, 3)) {

@@ -8,6 +8,7 @@ import { fireNear, stage, warm, woodHere } from './cold';
 import { brewable, brewKit, drinkBrew, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
+import { thawAt } from './thaw';
 import { skyTest } from './weather';
 import { matches } from './parser';
 import { nearestGround } from './walk';
@@ -27,6 +28,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('life' in c) return lifeHere(sim, c.life, c.held);
   if ('wild' in c) return wildTest(sim, c.wild);
   if ('sky' in c) return skyTest(sim, c.sky);
+  if ('thaw' in c) return thawAt(sim) >= c.thaw;
   if ('make' in c) return makeTest(sim, c.make);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
@@ -66,14 +68,14 @@ export const all = (sim: Sim, conds?: Cond[]): boolean => !conds || conds.every(
 
 export function run(sim: Sim, effects: Effect[]): void {
   // "Task complete" comes after the telling of whatever completed it, never a box before.
-  if (sim.questNews) return carry(sim, effects);
+  if (sim.questNews) return sim.telling(() => carry(sim, effects));
   sim.questNews = [];
   try {
-    carry(sim, effects);
+    sim.telling(() => carry(sim, effects));
   } finally {
     const news = sim.questNews;
     sim.questNews = null;
-    for (const line of news) sim.say(line);
+    for (const line of news) sim.note(line);
     for (const line of sim.idleNews.splice(0)) sim.sayWhenIdle(line);
   }
 }
@@ -83,7 +85,7 @@ function carry(sim: Sim, effects: Effect[]): void {
   const p = s.player;
   for (const e of effects) {
     if (p.dead) return;
-    if ('say' in e) sim.say(e.say);
+    if ('say' in e) sim.say(e.say, undefined, e.held);
     else if ('note' in e) sim.note(e.note);
     else if ('set' in e) s.flags[e.set] = e.to ?? true;
     else if ('add' in e) s.flags[e.add] = Number(s.flags[e.add] ?? 0) + e.n;
@@ -97,7 +99,8 @@ function carry(sim: Sim, effects: Effect[]): void {
         [p.x, p.y] = nearestGround(sim.scene(), e.x, e.y, 12);
         if (e.dir) p.dir = e.dir;
         p.mdx = p.mdy = 0;
-      } else sim.enterRoom(e.goto, e.x, e.y, e.dir);
+        sim.emit({ t: 'placed' });
+      } else sim.enterRoom(e.goto, e.x, e.y, e.dir, e.said);
     }
     else if ('die' in e) sim.die(e.die);
     else if ('teach' in e) sim.teach(e.teach);
@@ -107,6 +110,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('show' in e) sim.setThing(e.show, true);
     else if ('spawn' in e) sim.spawn(e.spawn, e.x, e.y, e.level);
     else if ('muster' in e) sim.muster();
+    else if ('place' in e) sim.place(e.place, e.x === undefined ? undefined : { x: e.x, y: e.y ?? 0, dir: e.dir, pose: e.pose });
     else if ('sound' in e) sim.sound(e.sound);
     else if ('run' in e) sim.behaviours[e.run]?.(sim, e.arg);
     else if ('cmd' in e) command(sim, e.cmd);
@@ -197,8 +201,10 @@ export function speak(sim: Sim, topic: Topic, who?: string): boolean | 'brief' {
   for (const branch of topic) {
     if (!all(sim, branch.if)) continue;
     // A branch that only hands the question on to another says nothing of its own.
-    if (branch.say) sim.say(branch.say, who);
-    if (branch.do) run(sim, branch.do);
+    sim.telling(() => {
+      if (branch.say) sim.say(branch.say, who);
+      if (branch.do) run(sim, branch.do);
+    });
     return branch.brief ? 'brief' : true;
   }
   return false;

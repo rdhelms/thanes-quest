@@ -441,6 +441,14 @@ export function brewLine(sim: Sim, line: string): string {
   return line;
 }
 
+/** The first thing picked that can be brewed: what such things are for is said, once. */
+export function brewPicked(sim: Sim, id: string): void {
+  const b = def(sim);
+  if (!b?.plants[id] || !b.words.firstPick || sim.state.flags['brew.picked']) return;
+  sim.state.flags['brew.picked'] = true;
+  sim.say(b.words.firstPick);
+}
+
 /** Each tick nothing; on coming into a room with a keen nose, what is about is said. */
 export function brewEnter(sim: Sim): void {
   const s = scent(sim);

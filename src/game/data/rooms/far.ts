@@ -102,8 +102,8 @@ export const hangtree: RoomDef = {
   spawns: [
     // Somebody walking in up the road from the south stands outside the ground they keep.
     { id: 'treechief', kind: 'treechief', x: 148, y: 130, level: 2, post: 50 },
-    { id: 'treebandit', kind: 'bandit', x: 204, y: 140, level: 2, post: 56 },
-    { id: 'treearcher', kind: 'archer', x: 112, y: 134, level: 2, post: 56 },
+    { id: 'treebandit', kind: 'treebandit', x: 204, y: 140, level: 2, post: 56 },
+    { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 2, post: 56 },
   ],
   things: [
     { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [{ flag: 'tree.cut' }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',

@@ -13,18 +13,19 @@ import { all } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { mix } from './noise';
 import { DAY_LENGTH, type Sim } from './sim';
+import { thawAt, thawedSince, thawing } from './thaw';
 import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef } from './types';
 
 // ---------------------------------------------------------------------------------------------
 // What the weather is, when
 
-const seqs = new WeakMap<Content, SkyKind[]>();
+const seqs = new WeakMap<object, SkyKind[]>();
 
-/** The weather in the country in a given spell (counted from the start of the game). */
-function spell(c: Content, k: number): SkyKind {
-  const w = c.weather!;
-  let seq = seqs.get(c);
-  if (!seq) seqs.set(c, (seq = []));
+/** The weather in the country in a given spell, counted from the start of the game; or from the end of the winter, with the thaw's own table. */
+function spell(c: Content, k: number, thaw = false): SkyKind {
+  const w = thaw ? c.weather!.thaw! : c.weather!;
+  let seq = seqs.get(w);
+  if (!seq) seqs.set(w, (seq = []));
   while (seq.length <= k) {
     const i = seq.length;
     if (i < w.first.length) {
@@ -32,7 +33,7 @@ function spell(c: Content, k: number): SkyKind {
       continue;
     }
     const prev = seq[i - 1];
-    const opts = w.next[prev];
+    const opts = w.next[prev]!;
     const total = opts.reduce((n, [, p]) => n + p, 0);
     let roll = (mix(i, c.frontier?.seed ?? 1, 6007) / 4294967296) * total;
     let kind = opts[opts.length - 1][0];
@@ -51,18 +52,28 @@ function spell(c: Content, k: number): SkyKind {
 export function skyAt(sim: Sim, tick = sim.state.tick): SkyKind {
   const forced = sim.state.flags['sky.is'];
   if (typeof forced === 'string' && sim.content.weather?.kinds[forced as SkyKind]) return forced as SkyKind;
-  return spell(sim.content, Math.floor(Math.max(0, tick) / sim.content.weather!.slot));
+  const slot = sim.content.weather!.slot;
+  const now = Math.floor(Math.max(0, tick) / slot);
+  if (!thawing(sim)) return spell(sim.content, now);
+  // Above the snow line, the thaw's rain falls as snow.
+  const k = spell(sim.content, Math.max(0, now - Math.floor(thawedSince(sim) / slot)), true);
+  return k === 'rain' && !thawAt(sim) ? 'snow' : k;
 }
 
 /** The weather out in the country just now, wherever the player is. */
 export const skyNow = (sim: Sim): SkyKind => skyAt(sim);
 
-const defOf = (sim: Sim, k: SkyKind): SkyDef => sim.content.weather!.kinds[k];
+/** A kind of weather as it is here: the winter's, or the thaw's where that has got to. */
+function defOf(sim: Sim, k: SkyKind): SkyDef {
+  const w = sim.content.weather!;
+  const mild = w.thaw?.kinds[k];
+  return mild && thawAt(sim) ? { ...w.kinds[k], ...mild } : w.kinds[k];
+}
 
-/** Is there weather out in the country at all: a game with it, and the winter not yet broken. */
+/** Is there weather out in the country at all: a game with it, and either the winter still on or a thaw with weather of its own. */
 export function weatherOn(sim: Sim): boolean {
   const c = sim.content;
-  return !!c.weather && !(c.calm && all(sim, c.calm));
+  return !!c.weather && (!!c.weather.thaw || !(c.calm && all(sim, c.calm)));
 }
 
 /** Is the weather here, where the player stands: out of doors beyond the valley, not where a story keeps its own. */
@@ -182,17 +193,19 @@ function coming(sim: Sim, n: number): SkyKind[] {
 
 const STORMY: SkyKind[] = ['heavy', 'blizzard'];
 const FALLING: SkyKind[] = ['snow', 'heavy', 'blizzard'];
+const WET: SkyKind[] = [...FALLING, 'rain'];
 
 /** What the weather is going to do over the next half day or so, as anybody who knows the signs would put it. */
-export function ahead(sim: Sim): 'storm' | 'snow' | 'wind' | 'fog' | 'clearing' | 'fair' {
+export function ahead(sim: Sim): 'storm' | 'snow' | 'rain' | 'wind' | 'fog' | 'clearing' | 'fair' {
   const now = skyNow(sim);
   const next = coming(sim, 3);
   if (STORMY.includes(now)) return STORMY.includes(next[0]) ? 'storm' : 'clearing';
   if (next.includes('blizzard')) return 'storm';
+  if (next.slice(0, 2).includes('rain')) return now === 'rain' ? 'fair' : 'rain';
   if (next.slice(0, 2).some((k) => FALLING.includes(k))) return now === 'snow' && !next.slice(0, 2).some((k) => STORMY.includes(k)) ? 'fair' : 'snow';
   if (next.slice(0, 2).includes('wind')) return now === 'wind' ? 'fair' : 'wind';
   if (next.slice(0, 2).includes('fog')) return now === 'fog' ? 'fair' : 'fog';
-  if (now === 'fog' || now === 'snow') return 'clearing';
+  if (now === 'fog' || now === 'snow' || now === 'rain') return 'clearing';
   return 'fair';
 }
 
@@ -215,9 +228,9 @@ export function signs(sim: Sim, ravens: boolean): string[] {
   const out: string[] = [];
   // What is coming shows before it comes, not while it is here.
   const before = !STORMY.includes(k);
-  if ((a === 'storm' || a === 'snow') && night && clear) out.push(String(w.ring));
+  if ((a === 'storm' || a === 'snow' || a === 'rain') && night && clear) out.push(String(w.ring));
   if (a === 'storm' && !night && before) out.push(String(w.backing));
-  if (a === 'snow' && !night && !FALLING.includes(k)) out.push(String(w.tops));
+  if ((a === 'snow' || a === 'rain') && !night && !WET.includes(k)) out.push(String(w.tops));
   if (a === 'storm' && ravens && before) out.push(String(w.ravensLow));
   if (a === 'fog') out.push(String(w.fogComing));
   if (a === 'clearing') out.push(String(w.clearing));
@@ -232,7 +245,7 @@ export function moonRing(sim: Sim): boolean {
   const k = skyHere(sim);
   if (!k || defOf(sim, k).cloud || sim.daylight() >= 0.35) return false;
   const a = ahead(sim);
-  return a === 'storm' || a === 'snow';
+  return a === 'storm' || a === 'snow' || a === 'rain';
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -242,8 +255,9 @@ export function moonRing(sim: Sim): boolean {
  * Are the prints here filled by new snow, or scoured off by the wind? Heavy snow fills them, and
  * light snow in time; for a while after it stops, until something walks again, they stay filled.
  * A wind scours them off open country while it blows. VETH sweeps the new snow off for a while.
+ * In a thaw it is the rain that takes them, and a wind does nothing to mud.
  */
-export function filled(sim: Sim): false | 'snow' | 'wind' {
+export function filled(sim: Sim): false | 'snow' | 'wind' | 'rain' {
   if (!skyBites(sim)) return false;
   const sw = String(sim.state.flags['sky.swept'] ?? '').split('|');
   if (sw[0] === sim.state.room && Number(sw[1]) > sim.state.tick) return false;
@@ -252,6 +266,9 @@ export function filled(sim: Sim): false | 'snow' | 'wind' {
   const forced = typeof sim.state.flags['sky.is'] === 'string';
   const into = forced ? slot : t % slot;
   const [now, was] = [skyAt(sim, t), skyAt(sim, t - slot)];
+  if (now === 'rain') return into > slot / 5 || was === 'rain' ? 'rain' : false;
+  if (was === 'rain' && into < slot / 2 && !forced) return 'rain';
+  if (thawAt(sim)) return false;
   if ((now === 'wind' || now === 'blizzard') && exposed(sim)) return 'wind';
   if (STORMY.includes(now) && into > slot / 5) return 'snow';
   if (now === 'snow' && FALLING.includes(was)) return 'snow';
@@ -268,6 +285,7 @@ function blown(sim: Sim): boolean {
 /** Does a plant that grows here show in this weather: some only under a clear sky, some only where no new snow lies. */
 export function plantShows(sim: Sim, item: string): boolean {
   const need = sim.content.weather?.plants[item];
+  if (sim.content.weather?.thaw?.gone.includes(item) && thawAt(sim) > 1) return false;
   if (!need || !skyBites(sim)) return true;
   if (need === 'clear') return !defOf(sim, skyNow(sim)).cloud || broken(sim);
   if (need === 'blown') return blown(sim);
@@ -293,23 +311,27 @@ export function weatherPass(c: Content, def: RoomDef): RoomDef {
   const words = w.words;
   const snowLook = String(words.filledTracks);
   const windLook = String(words.scouredTracks);
+  const rainLook = String(words.rainedTracks);
   const WIND: Cond = { sky: 'filled:wind' };
+  const RAIN: Cond = { sky: 'filled:rain' };
   const things: ThingDef[] = (def.things ?? []).map((t) =>
     t.nouns.includes('tracks') && ['trail', 'prints', 'herdway'].includes(t.id)
-      ? { ...t, lookWhen: [{ if: [WIND], look: windLook }, { if: [FILLED], look: snowLook }, ...(t.lookWhen ?? [])], tryWhen: [{ if: [FILLED], try: [] }, ...(t.tryWhen ?? [])] }
+      ? { ...t, lookWhen: [{ if: [RAIN], look: rainLook }, { if: [WIND], look: windLook }, { if: [FILLED], look: snowLook }, ...(t.lookWhen ?? [])], tryWhen: [{ if: [FILLED], try: [] }, ...(t.tryWhen ?? [])] }
       : t,
   );
   const TRACKING: Cond = { flag: 'tracking' };
   const rules: Rule[] = (def.rules ?? []).map((r) => (r.enter && r.if?.some((x) => 'flag' in x && x.flag === 'tracking') ? { ...r, if: [...r.if, CLEAN] } : r));
   const FOLLOW = ['follow', 'follow tracks', 'follow wolf', 'follow bear', 'follow bandit', 'follow person', 'follow sledge', 'follow stag', 'follow tracks stag', 'backtrack', 'backtrack tracks', 'age tracks', 'age'];
   rules.unshift(
+    { on: FOLLOW, if: [RAIN], do: [{ say: String(words.rainedFollow) }] },
     { on: FOLLOW, if: [WIND], do: [{ say: String(words.scouredFollow) }] },
     { on: FOLLOW, if: [FILLED], do: [{ say: String(words.filledFollow) }] },
+    { enter: true, if: [TRACKING, RAIN], do: [{ note: String(words.rainedTrail) }, { set: 'tracking', to: false }] },
     { enter: true, if: [TRACKING, FILLED], do: [{ note: String(words.lostTrail) }, { set: 'tracking', to: false }] },
   );
   // VETH sweeps the new snow off, after anything else here that VETH is for (a box in the ice, a
   // hole), and before what the country says to it otherwise.
-  const sweep: Rule = { on: 'veth', if: [FILLED, { quiet: true }], do: [{ run: 'skySweep' }] };
+  const sweep: Rule = { on: 'veth', if: [FILLED, { not: RAIN }, { quiet: true }], do: [{ run: 'skySweep' }] };
   const at = rules.findIndex((r) => r.on === 'veth' && r.if?.length === 1 && 'quiet' in r.if[0]);
   if (at >= 0) rules.splice(at, 0, sweep);
   else rules.push(sweep);
@@ -373,6 +395,7 @@ export function noFireHere(sim: Sim, how: string, trees: boolean): string | null
   const k = skyNow(sim);
   const w = sim.content.weather!.words;
   if (k === 'blizzard') return String(w.noFire);
+  if (k === 'rain') return String(w.noFireRain);
   if (k === 'wind' && how !== 'flame') return String(w.noSpark);
   return null;
 }
@@ -441,7 +464,7 @@ export function weatherTick(sim: Sim): void {
   const [was, now] = [skyAt(sim, sim.state.tick - 1), skyAt(sim, sim.state.tick)];
   if (was === now) return;
   // Prints on the ground are the first thing it takes: said while they can still be followed.
-  const prints = STORMY.includes(now) && skyBites(sim) && !filled(sim) && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks'));
+  const prints = (STORMY.includes(now) || now === 'rain') && skyBites(sim) && !filled(sim) && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks'));
   sim.note(pick(defOf(sim, now).comes, sim) + (prints ? ` ${w.words.filling}` : ''));
 }
 
@@ -467,6 +490,7 @@ export function skyTest(sim: Sim, q: string): boolean {
   if (q === 'on') return skyOn(sim);
   if (q === 'filled') return !!filled(sim);
   if (q === 'filled:wind') return filled(sim) === 'wind';
+  if (q === 'filled:rain') return filled(sim) === 'rain';
   if (q === 'veiled') return sightHere(sim) > 0;
   if (q === 'storm') return stormOut(sim);
   if (q.startsWith('now:')) return weatherOn(sim) && skyNow(sim) === q.slice(4);
@@ -482,6 +506,8 @@ export interface SkyView {
   wind: number;
   sight: number;
   ring: boolean;
+  /** The thaw has got here: there is no dry snow for a wind to lift. */
+  wet: boolean;
   /** Which way the wind blows: 1 to the right (east), -1 to the left. */
   way: number;
 }
@@ -492,5 +518,5 @@ export function skyView(sim: Sim): SkyView | null {
   const d = defOf(sim, k);
   // The wind comes mostly one way, driving the snow to the left; on some days it backs round the other way.
   const way = mix(Math.floor(sim.state.tick / sim.content.weather!.slot), 41) % 5 === 0 ? 1 : -1;
-  return { kind: k, cloud: d.cloud && !broken(sim), fall: d.fall, wind: windHere(sim), sight: sightHere(sim), ring: moonRing(sim), way };
+  return { kind: k, cloud: d.cloud && !broken(sim), fall: d.fall, wind: windHere(sim), sight: sightHere(sim), ring: moonRing(sim), wet: thawAt(sim) > 0, way };
 }

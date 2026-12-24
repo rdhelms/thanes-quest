@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { holdAt, isPass, parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { all } from '../src/engine/rules';
 import { content } from '../src/game/content';
 import { game, offered, says, type } from './helpers';
 
@@ -74,7 +75,13 @@ describe('a pass', () => {
       if (holdAt(content, x, y)?.cross) continue;
       const room = roomOf(content, id)!;
       const reavers = /reavers|Reavers/.test(room.look);
-      if (reavers) expect(room.scene.props?.some((p) => p.t === 'campfire'), id).toBe(true);
+      // Burning while they hold the way, and ash once they do not.
+      const fire = (when: boolean): (string | undefined)[] => {
+        const sim = game();
+        if (when) sim.state.flags[`pass.${id}`] = true;
+        return (room.scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => (w.props ?? []).filter((p) => p.t === 'campfire').map((p) => p.v));
+      };
+      if (reavers) expect([fire(false), fire(true)], id).toEqual([[undefined], ['ash']]);
       else expect(room.things?.some((t) => t.icon === 'bones'), id).toBe(true);
     }
   });

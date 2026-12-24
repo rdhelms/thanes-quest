@@ -1,6 +1,7 @@
 // QA tool: measurements a person would otherwise have to play for hours to get.
 //
 //   npm run qa -- words      words used in descriptions that the parser does not know
+//   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
@@ -9,6 +10,8 @@ import type { ActorState, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { tellings } from '../src/engine/glimpse';
+import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -43,6 +46,19 @@ function words(): void {
   unknown.sort((a, b) => b[1].length - a[1].length);
   console.log(`${seen.size} distinct words in descriptions; ${unknown.length} unknown to the parser.`);
   console.log(unknown.map(([w, where]) => `${w} (${[...new Set(where)].slice(0, 3).join(', ')})`).join('\n'));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Glimpses: a playthrough that sees and reads everything there is within so many rings of the
+// valley. No glimpse of anybody's life may be told of in two places; and what else is said word for
+// word in several, and speaks of people, is listed, for somebody to judge whether it is one.
+
+function glimpsesReport(rings: number): void {
+  const { places, told, twice, common } = glimpses(content, rings);
+  console.log(`${places} places in ${rings} rings: ${told} glimpses told, ${twice.length} of them in more than one place.`);
+  for (const [text, where] of twice) console.log(`  TWICE  ${where.join(', ')}  ${text.slice(0, 200)}`);
+  console.log(`\n${common.length} sentences about people said in more than one place, not marked as glimpses:`);
+  for (const [text, n] of common) console.log(`${String(n).padStart(5)}  ${text}`);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1281,19 +1297,19 @@ function saysCheck(): void {
         const at = /^wild_(-?\d+)_(-?\d+)$/.exec(id);
         // What the place says of itself, and of whatever in it is to be taken or tried: what a player reads.
         const tried = sim.things().filter((t) => t.take || t.try?.length || t.icon);
-        if (at) for (const s of new Set([...list, ...tried.flatMap((t) => sentences(sim.lookOf(t)))])) (seenAt.get(s) ?? seenAt.set(s, []).get(s)!).push([Number(at[1]), Number(at[2])]);
+        if (at) for (const s of new Set([...list, ...tried.flatMap((t) => sentences(sim.told(sim.lookOf(t))))])) (seenAt.get(s) ?? seenAt.set(s, []).get(s)!).push([Number(at[1]), Number(at[2])]);
       }
     }
   // The far landmarks and the walls are the same things seen from different places: those may repeat.
   // So are the ways through a wall, told from all along it: what can be seen of whoever holds each.
   const marches = content.frontier?.marches;
-  const fars = [...(marches?.holds ?? []).flatMap((h) => [h.far].flat()), ...Object.values(marches?.crossings ?? {}).flatMap((x) => (x.far ? [x.far] : []))].map((t) => t.split('%s')[0]);
+  const fars = [...(marches?.holds ?? []).flatMap((h) => [h.far].flat()), ...Object.values(marches?.crossings ?? {}).flatMap((x) => (x.far ? [x.far] : []))].flatMap(tellings).map((t) => t.split('%s')[0]);
   const meant = /Far off to the north|A long way north|Away to the north|wall of grey rock|To the (north|south|east|west) the land goes up/;
   // What is said of a landmark seen far off, whichever way it lies.
-  const afar = new Set((content.frontier?.afar ?? []).flatMap((a) => [...[a.look ?? []].flat(), ...(a.near ? [a.near] : [])]).flatMap((t) => ['due north', 'north and west', 'north and east'].flatMap((w) => sentences(t.replace('{way}', w)))));
+  const afar = new Set((content.frontier?.afar ?? []).flatMap((a) => [...[a.look ?? []].flat(), ...(a.near ? [a.near] : [])]).flatMap((t) => ['due north', 'north and west', 'north and east'].flatMap((w) => tellings(t.replaceAll('{way}', w)).flatMap(sentences))));
   // The weather is one sky over all the country: what is said of it is the same from screen to screen.
   const w = content.weather;
-  const sky = new Set(w ? [...Object.values(w.kinds).flatMap((k) => [...k.look, ...(k.lookNight ?? [])]), ...Object.values(w.words).flat().map(String)].flatMap(sentences) : []);
+  const sky = new Set(w ? [...Object.values(w.kinds).flatMap((k) => [...k.look, ...(k.lookNight ?? [])]), ...Object.values(w.words).flat().map(String)].flatMap(tellings).flatMap(sentences) : []);
   for (const [s, cells] of seenAt) {
     if (meant.test(s) || afar.has(s) || sky.has(s) || fars.some((f) => s.includes(f)) || cells.length < 2) continue;
     // How many times a player crossing the wild would meet it again within two screens of meeting it.
@@ -1317,4 +1333,5 @@ if (mode === 'says') saysCheck();
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
 import { scenes, scenesCheck } from './scenes';
+if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');

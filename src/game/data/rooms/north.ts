@@ -105,8 +105,9 @@ export const northgate: RoomDef = {
     {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }],
       do: [
+        { say: 'You say the sun\'s name.' },
         { set: 'gate.open' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'door' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
-        { say: 'You say the sun\'s name.\n\nThey cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
+        { say: 'They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
       ],
     },
     // What the gate makes a person want to try. Only somebody who posted them could stand them down.
@@ -187,8 +188,9 @@ export const oldroad: RoomDef = {
     {
       on: 'orun', if: [{ not: { flag: 'road.prints' } }],
       do: [
+        { say: 'You say it at the road.' },
         { set: 'road.prints' }, { show: 'prints' }, { score: 5, id: 'road.prints' }, { quest: 'north', stage: 5 },
-        { say: 'You say it at the road.\n\nThe snow on the road thins like breath on cold glass. You can see down into it, layer under layer, a fine grey line between each winter\'s snow and the next, like the rings in a cut log; more of them than you can count. Under them all there are footprints. A woman\'s, long-strided, and beside them, wandering from side to side, a child\'s. They come up the road from the gate behind you and go on north, the way you are going.' },
+        { say: 'The snow on the road thins like breath on cold glass. You can see down into it, layer under layer, a fine grey line between each winter\'s snow and the next, like the rings in a cut log; more of them than you can count. Under them all there are footprints. A woman\'s, long-strided, and beside them, wandering from side to side, a child\'s. They come up the road from the gate behind you and go on north, the way you are going.' },
       ],
     },
     { on: 'orun', do: [{ say: 'ORUN. The footprints are as they were: hers, long in the stride, and the small ones beside them, wandering. North.' }] },
@@ -318,8 +320,9 @@ export const hanging: RoomDef = {
       enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
       do: [
         { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' }, { run: 'rest' },
-        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.\n\nAt last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
-        { goto: 'village', x: 160, y: 120, dir: 'down' },
+        { set: 'thaw.home' }, { set: 'hall.thaw' },
+        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.' },
+        { goto: 'village', x: 160, y: 120, dir: 'down', said: 'At last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
       ],
     },
     { enter: true, if: [{ not: { flag: 'seen.hanging' } }], do: [{ set: 'seen.hanging' }, { score: 3, id: 'seen.hanging' }] },
@@ -349,6 +352,13 @@ const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.include
 const GIVE = her(['give ember', 'give ember kneeler', 'give kneeler ember', 'use ember kneeler', 'drop ember', 'give ember boy']);
 const TAKE = ['take boy', 'pull boy', 'open boy', 'pet boy', 'take boy ember', 'use ember boy'];
 
+/**
+ * How far an ending has been told, a box at a time; never set but while it is. The coal: the 'box' in
+ * her hands, the word 'ends', the coal 'wakes', the boy in her 'arms'. The sun's name: she 'leaves';
+ * and, afterwards, the boy 'lifted' by the Thane.
+ */
+const AT = (now: string): Cond => ({ flag: 'hollow.now', is: now });
+
 export const hollow: RoomDef = {
   id: 'hollow',
   mark: 'open',
@@ -370,20 +380,28 @@ export const hollow: RoomDef = {
     // The town she was taking him to, still a long way off. The hollow: the drift under her hands,
     // then (once the word has wiped it) the boy under it; after, what is left.
     when: [
-      { if: [HELD], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4 }, { t: 'hands', x: 136, y: 129 }] },
+      { if: [HELD], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4 }] },
+      { if: [HELD, { not: { flag: 'hollow.now' } }], props: [{ t: 'hands', x: 136, y: 129 }] },
       { if: [BROKEN], props: [{ t: 'town', x: 212, y: 55, w: 110, seed: 4, v: 'thaw' }] },
       { if: [HELD, { not: { flag: 'hollow.seen' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'drift' }] },
       { if: [HELD, { flag: 'hollow.seen' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'window' }] },
-      { if: [BROKEN, { flag: 'coal.given' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'empty' }] },
+      // The coal in her hands, a box at a time: the word ended and the boy still lying there; the coal
+      // awake; and the boy gathered up off the snow. Then she is gone, and what is left is left.
+      { if: [AT('box')], props: [{ t: 'coalbox', x: 136, y: 126, v: 'dull' }] },
+      { if: [AT('ends')], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }, { t: 'coalbox', x: 136, y: 126, v: 'dull' }] },
+      { if: [AT('wakes')], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }, { t: 'coalbox', x: 136, y: 126, v: 'awake' }] },
+      { if: [AT('arms')], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'bare' }, { t: 'gathered', x: 136, y: 126 }, { t: 'coalbox', x: 136, y: 128, v: 'awake' }] },
+      { if: [BROKEN, { flag: 'coal.given' }, { not: { flag: 'hollow.now' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'empty' }] },
+      { if: [AT('lifted')], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'both' }, { t: 'gathered', x: 152, y: 129, w: 14 }] },
       { if: [BROKEN, { flag: 'boy.home' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'both' }] },
-      { if: [BROKEN, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }] },
+      { if: [BROKEN, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }, { not: { flag: 'hollow.now' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }] },
       { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
     ],
   },
   exits: { s: 'hanging' },
   haven: true,
   zones: [{ id: 'away', x0: 0, y0: 160, x1: 320, y1: 172 }],
-  npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [HELD] }],
+  npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
       id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
@@ -433,8 +451,11 @@ export const hollow: RoomDef = {
     {
       on: 'sol', if: [HELD],
       do: [
-        { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
-        { say: 'You say the sun\'s name.\n\nShe cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
+        { say: 'You say the sun\'s name.' },
+        { set: 'hollow.now', to: 'leaves' }, { place: 'kneeler', x: 176, y: 106, dir: 'up' },
+        { say: 'She cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.' },
+        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
+        { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
     { on: 'sol', do: [{ say: 'SOL. Nobody is here to hear it. The sun is coming up anyway.' }] },
@@ -460,9 +481,17 @@ export const hollow: RoomDef = {
     {
       on: GIVE, if: [HELD, { flag: 'hollow.joined' }, { has: 'ember' }],
       do: [
-        { lose: 'ember' }, { set: 'coal.given' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { hide: 'boy' }, { score: 25, id: 'winter.coal' }, { quest: 'north', stage: 7 }, { sound: 'win' },
-        { say: 'You put the box into her hands.\n\nThe word ends.\n\nAll the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.\n\nIn her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.\n\nAnd she gathers him up. Stiffly at first, and then not stiffly, she gets him into her arms, and holds him against her, and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it.\n\nThen there is a hollow in the snow in front of you, and the print of two knees, and you.' },
-        { run: 'pass', arg: 'dawn' },
+        { lose: 'ember' }, { set: 'hollow.now', to: 'box' },
+        { say: 'You put the box into her hands.\n\nThe word ends.' },
+        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'door' },
+        { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.' },
+        { set: 'hollow.now', to: 'wakes' },
+        { say: 'In her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.' },
+        { set: 'hollow.now', to: 'arms' }, { hide: 'boy' },
+        { say: 'And she gathers him up. Stiffly at first, and then not stiffly, she gets him into her arms, and holds him against her, and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it.' },
+        { set: 'hollow.now', to: false }, { muster: true }, { sound: 'win' },
+        { say: 'Then there is a hollow in the snow in front of you, and the print of two knees, and you.' },
+        { run: 'pass', arg: 'dawn' }, { score: 25, id: 'winter.coal' }, { quest: 'north', stage: 7 }, { set: 'hero.pose', to: false },
         { say: 'You did not say the sun\'s name. It comes up anyway.\n\nThe box is gone. You have the ring on your finger, and it is a very long way back on foot. You start walking.' },
       ],
     },
@@ -479,9 +508,13 @@ export const hollow: RoomDef = {
       on: TAKE, if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }, { has: 'ember' }, { near: 'boy', d: 60 }],
       do: [
         // Not a homecoming for "Wipe your feet": the hall's line for coming home by the coal is spent.
-        { set: 'boy.home' }, { set: 'marta.asked' }, { set: 'hall.wiped' }, { hide: 'boy' }, { sound: 'word' }, { run: 'emberReady' },
-        { say: 'You get him up out of the hollow. He weighs nothing. It takes one, and what one can carry. You open the horn box, and the coal in it is awake, and you breathe on it.\n\nThen you are standing on the Elder\'s hearthstone, in the middle of supper, with a small boy in your arms. Marta is on her feet before the bowl she dropped has stopped rolling. She looks at the boy, and at you, and asks nothing yet. Tova, in the bed on the other side of the hearth, says: "He can have my blanket."\n\nLater you tell Marta the rest: the footprints, the hollow, the hands flat on the snow, the brass ring; what you said, and how she went off into the white with her hands over her face.\n\n"A ring like that one," says Marta. She is quiet for a long time. "There\'s a place swept, up at the barrow, with nobody in it. He can have it. I\'ll go on sweeping the rest of it."' },
-        { goto: 'hall', x: 160, y: 124, dir: 'down' },
+        { set: 'hollow.now', to: 'lifted' }, { goto: 'hollow', x: 152, y: 136, dir: 'down', stay: true },
+        { say: 'You get him up out of the hollow. He weighs nothing. It takes one, and what one can carry. You open the horn box, and the coal in it is awake, and you breathe on it.' },
+        { set: 'hollow.now', to: false }, { set: 'boy.home' }, { set: 'marta.asked' }, { set: 'hall.wiped' }, { hide: 'boy' }, { sound: 'word' }, { run: 'emberReady' },
+        { set: 'hall.now', to: 'supper' }, { goto: 'hall', x: 160, y: 118, dir: 'down' }, { place: 'marta', x: 190, y: 122, dir: 'left' },
+        { say: 'Then you are standing on the Elder\'s hearthstone, in the middle of supper, with a small boy in your arms. Marta is on her feet before the bowl she dropped has stopped rolling. She looks at the boy, and at you, and asks nothing yet. Tova, in the bed on the other side of the hearth, says: "He can have my blanket."' },
+        { set: 'hall.now', to: false }, { muster: true }, { goto: 'hall', x: 160, y: 124, dir: 'right', stay: true },
+        { say: 'Later you tell Marta the rest: the footprints, the hollow, the hands flat on the snow, the brass ring; what you said, and how she went off into the white with her hands over her face.\n\n"A ring like that one," says Marta. She is quiet for a long time. "There\'s a place swept, up at the barrow, with nobody in it. He can have it. I\'ll go on sweeping the rest of it."' },
       ],
     },
     { on: ['use ember', 'blow ember', 'open ember', 'light ember', 'warm ember', 'pet ember'], if: [{ flag: 'sol.said' }, { not: { flag: 'boy.home' } }, { has: 'ember' }, { near: 'boy', d: 60 }], do: [{ say: 'You open the box. The coal is awake. It takes one, and what one can carry.\n\nYou look at the boy.' }] },

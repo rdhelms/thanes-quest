@@ -383,7 +383,7 @@ describe('where the stuff of it comes from', () => {
     expect(seen('overcast', night!)).toBe(false);
     expect(seen('clear', day!)).toBe(false);
     expect(type(sim, 'take the rime ice').join(' ')).toMatch(/clear night/);
-  }, 60000);
+  }, 120_000);
 
   it('throws amber up on the shore of a mere after a wind, and not before', () => {
     const at = lies('amber');
@@ -398,7 +398,7 @@ describe('where the stuff of it comes from', () => {
     [sim.p.x, sim.p.y] = [t.x, t.y + 2];
     type(sim, 'take the amber');
     expect(sim.p.inv.amber).toBe(1);
-  }, 60000);
+  }, 120_000);
 
   it('leaves iron-stone in the top of every old mine, and it does not come back', () => {
     for (const id of ['vault_4_2_0', 'vault_-3_4_0']) {

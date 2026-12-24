@@ -1147,6 +1147,25 @@ function crag(sc: Scene, p: P): void {
 function cairn(sc: Scene, p: P): void {
   const { x, y } = p;
   const seed = p.seed ?? 1;
+  // Raised over somebody: as long as a person lying down, and low, one round stone laid against another.
+  if (p.v === 'grave') {
+    for (const [row, half, n] of [[0, 25, 9], [1, 21, 8], [2, 15, 6]])
+      for (let i = 0; i < n; i++) {
+        const cx = x - half + ((2 * half) / (n - 1)) * i + (hash2(i, row, seed) - 0.5) * 2;
+        const cy = y - 3 - row * 4 + (hash2(i, row, seed + 1) - 0.5) * 1.5;
+        const rw = 3.2 + hash2(i, row, seed + 2) * 1.6;
+        const tone = 0.52 + row * 0.05 + (hash2(i, row, seed + 3) - 0.5) * 0.16;
+        for (let py = Math.floor(cy - 3); py <= cy + 3; py++)
+          for (let px = Math.floor(cx - rw); px <= cx + rw; px++) {
+            const nx = (px - cx) / rw;
+            const ny = (py - cy) / 2.9;
+            const d = nx * nx + ny * ny;
+            if (d <= 1.1) sc.put(px, py, R.rock, d > 0.8 ? tone - 0.26 : tone - 0.16 * nx - 0.2 * ny, y);
+          }
+      }
+    sc.blockEllipse(x, y - 1, 25, 3);
+    return;
+  }
   for (let k = 0; k < 5; k++) {
     const cy = y - 2 - k * 3;
     const rw = 9 - k * 1.5 + hash2(seed, k, 9);
@@ -1172,6 +1191,14 @@ function cairn(sc: Scene, p: P): void {
     for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) sc.put(x + 3 + i, y - 33 + j + (i >> 2), R.red, 0.62 - i * 0.04, y);
   }
   sc.blockEllipse(x, y - 1, 9, 2.5);
+}
+
+/** An iron door-key on a thong, hung from the top stone of a cairn. */
+function doorkey(sc: Scene, p: P): void {
+  const { x, y } = p;
+  line(sc, x - 3, y - 15, x, y - 11, R.leather, 0.35, y + 1, 1);
+  line(sc, x + 3, y - 15, x, y - 11, R.leather, 0.35, y + 1, 1);
+  for (const [dx, dy] of [[-1, -11], [0, -11], [1, -11], [-1, -10], [1, -10], [-1, -9], [0, -9], [1, -9], [0, -8], [0, -7], [0, -6], [0, -5], [1, -6], [2, -6], [1, -4], [2, -4], [0, -4]]) sc.put(x + dx, y + dy, R.ink, 0.5, y + 1);
 }
 
 /** A length of ruined wall, its top broken down. */
@@ -1345,6 +1372,7 @@ Object.assign(PROPS, {
   bell: shaded(bell, 8, 22, 3.5),
   dolmen: shaded(dolmen, 10, 40, 5),
   cairn: shaded(cairn, 5, 12, 2.5),
+  doorkey: draw(doorkey),
   sledge: shaded(sledge, 6, 18, 3),
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),

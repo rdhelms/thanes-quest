@@ -8,7 +8,8 @@ import type { ColdDef, Cond, ItemDef, Rule } from '../../engine/types';
 // does not bite at all when the fights are gentle.
 
 export const cold: ColdDef = {
-  off: [{ flag: 'winter.broken' }],
+  // Where the thaw has got to, it is over; above the snow line there is still a little of it.
+  off: [{ thaw: 1 }],
   // Past the gate the story is being told, and the cold is in the telling of it.
   spare: [{ at: ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'] }],
   rate: 0.032,
@@ -70,7 +71,7 @@ export const coldItems: Record<string, ItemDef> = {
     use: [{ cmd: 'light hearth' }],
   },
   muffler: {
-    id: 'muffler', weight: 0, keep: 'Tova would know. Somehow, from the other end of the valley, she would know.', name: 'purple muffler', nouns: ['muffler'], kind: 'wrap', warm: 30, wear: { scarf: 'purple' }, icon: 'muffler',
+    id: 'muffler', weight: 0, keep: 'Tova would know. Somehow, from the other end of the valley, she would know.', name: 'purple muffler', nouns: ['muffler'], kind: 'gear', slot: 'neck', warm: 20, wear: { scarf: 'purple' }, icon: 'muffler',
     look: "A muffler of purple wool, knitted by somebody of seven with more spirit than method. It has more edges than it should, and a hole in the middle that goes over your head, and Marta's muffler in every stitch. It is warmer than it looks.",
     don: [{ say: 'You put your head through the hole and wind the rest round your neck, twice, and tuck the end in.' }],
   },
@@ -102,7 +103,7 @@ export const coldRules: Rule[] = [
   { on: ['rub', 'rub *', 'blow self', 'blow self *', 'warm', 'warm *'], if: [{ cold: 1 }], do: [{ run: 'chafe', arg: 'rub' }] },
   { on: ['stamp', 'stamp *'], if: [{ cold: 1 }], do: [{ run: 'chafe', arg: 'stamp' }] },
   { on: ['huddle', 'huddle *'], if: [...OUT, { cold: 1 }], do: [{ set: 'hero.pose', to: 'sit' }, { run: 'chafe', arg: 'huddle' }] },
-  { on: ['rub', 'rub *', 'stamp', 'stamp *', 'blow self', 'huddle', 'huddle *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'Out of habit. It is not cold any more, not like that.' }] },
+  { on: ['rub', 'rub *', 'stamp', 'stamp *', 'blow self', 'huddle', 'huddle *'], if: [{ thaw: 1 }], do: [{ say: 'Out of habit. It is not cold any more, not like that.' }] },
   { on: ['rub', 'rub *', 'stamp', 'stamp *', 'blow self'], do: [{ say: 'You rub your hands and stamp your feet. They were warm enough already, but it is a hard habit to break this winter.' }] },
   { on: ['huddle', 'huddle *'], if: OUT, do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You hunker down in the lee of whatever is nearest, with your back to the wind. The cold gets in more slowly, as long as you stay put.' }] },
   { on: ['huddle', 'huddle *'], do: [{ say: 'There is no wind in here to get out of.' }] },

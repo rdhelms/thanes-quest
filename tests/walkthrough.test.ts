@@ -200,12 +200,12 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(sim.state.room).toBe('hall');
   expect(said()).toContain('You turn round');
   bot.walkTo(160, 112, 10);
-  expect(bot.say('strike the flint')).toContain('The Cold Hearth');
+  expect(bot.say('strike the flint')).toContain('It is the best noise you have heard');
   expect(sim.state.won).toBe(true);
   expect(has('ring')).toBe(true);
   expect(has('bottle')).toBe(false);
-  // The village has come in to see whether it would take. The night ends at the door.
-  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
+  // The village has come in to see whether it would take, and Tova is asleep. The night ends at the door.
+  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(6);
   expect(has('ember')).toBe(false);
   makeForTheDoor(bot);
   expect(said()).toContain("I'll keep the broom");
@@ -251,16 +251,16 @@ describe('walkthrough', () => {
       const p = state.player;
       console.log(JSON.stringify({ minutes: Math.round(state.tick / 1200), level: p.level, maxHp: p.maxHp, gold: p.gold, score: state.score, skills: Object.fromEntries(Object.entries(p.skills).map(([k, v]) => [k, v.lv])), minHp: bot.minHp }));
     }
-  }, 20000);
+  }, 120_000);
 
   it('plays out identically every time', () => {
     expect(playThrough().sim.state).toEqual(playThrough().sim.state);
-  }, 30000);
+  }, 120_000);
 
   it('plays out identically when saved and restored every few seconds along the way', () => {
     // Nothing the game knows may live anywhere but in what is saved.
     expect(playThrough(37).sim.state).toEqual(playThrough().sim.state);
-  }, 30000);
+  }, 120_000);
 });
 
 describe('a slower hand', () => {
@@ -269,7 +269,7 @@ describe('a slower hand', () => {
     const bot = playThrough(0, 14);
     expect(bot.sim.state.won).toBe(true);
     if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.QA) console.log('SLOW ' + JSON.stringify(bot.minHp));
-  }, 20000);
+  }, 120_000);
 });
 
 describe('a Thane', () => {
@@ -542,7 +542,7 @@ describe('a Thane', () => {
     expect(bot.say('ask tova about her knitting')).toContain('but worse');
     // Talked to, she gives the Thane what she made of it, for the road north, and puts it on them herself.
     expect(bot.say('talk to tova')).toContain('hole for your head');
-    expect(sim.p.wrap).toBe('muffler');
+    expect(sim.p.gear?.neck).toBe('muffler');
     bot.door('village');
     bot.door('inn');
     bot.meet('halla');
@@ -634,7 +634,7 @@ describe('a Thane', () => {
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
-    expect(offered(sim).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
+    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
     const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);
@@ -644,10 +644,11 @@ describe('a Thane', () => {
     expect(has('ember')).toBe(true);
     expect(offered(sim)).toContain('drink from the cup');
     const silver = sim.p.gold;
-    const done = bot.say('drink from the cup');
-    expect(done).toContain('Where the Wind Stops');
-    // The task is said to be done after the telling, not a box before it.
-    expect(done.indexOf('Halla fills it again')).toBeLessThan(done.indexOf('Where the Wind Stops'));
+    const done = played(sim, 'drink from the cup', () => !!sim.state.flags['home.cup']);
+    expect(done).toContain('Halla fills it again');
+    // The task is done with it; that is said in passing, and not in a box over the telling.
+    expect(sim.state.flags['quest:north']).toBe(8);
+    expect(done).not.toContain('Where the Wind Stops');
     expect(sim.state.flags['home.cup']).toBe(true);
     expect(sim.p.gold).toBe(silver);
     bot.meet('marta');

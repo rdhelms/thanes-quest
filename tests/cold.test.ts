@@ -193,7 +193,13 @@ describe('the cold', () => {
       const sim = out(OPEN, NIGHT);
       sim.give('muffler');
       expect(type(sim, line)[0], line).toContain('round your neck');
-      expect(sim.p.wrap, line).toBe('muffler');
+      expect(sim.p.gear?.neck, line).toBe('muffler');
+      // A cloak goes on over it, and neither takes the other off.
+      sim.give('oldcloak');
+      expect(type(sim, 'wear cloak').join(' '), line).not.toContain('comes off');
+      expect(sim.wearing(), line).toEqual(expect.arrayContaining(['muffler', 'oldcloak']));
+      sim.give('pelt');
+      expect(type(sim, 'wear pelt').join(' '), line).toContain('grey wool cloak comes off');
     }
     expect(type(out(OPEN, NIGHT), 'wrap up')[0]).toContain('back to the wind');
   });

@@ -19,7 +19,11 @@ export interface Store {
   set(key: string, value: string): void;
 }
 
-export type Modal =
+/**
+ * What every box may carry: `at`, the moment its words were said at, which the picture shows for as
+ * long as the box is up; and `cues`, whatever is to be heard or named as it comes up.
+ */
+export type Modal = { at?: GameState; cues?: (() => void)[] } & (
   /** `any`: goes away on any key at all, not only the usual ones. */
   | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean }
   /** `heads`: which of these lines head a section. */
@@ -39,7 +43,8 @@ export type Modal =
    * A word to whoever makes the game. The box itself is drawn and typed into by the browser layer;
    * while it is open every key belongs to it, and the world waits.
    */
-  | { k: 'feedback' };
+  | { k: 'feedback' }
+);
 
 /**
  * Lines that ask to send a word to whoever makes the game: FEEDBACK, BUG, REPORT A BUG and the
@@ -98,10 +103,14 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
   return out;
 }
 export const TICK_MS = 50;
+/** How long, in ticks, after the last box has been read before the game brings up any business of its own (three seconds). */
+const SETTLE = 60;
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
+/** How near somebody must be to be offered a word with (depth counting double): the player goes up to them to say it. */
+const TALK = 84;
 
 /**
  * Something offered as a button: its label, the line it stands for, the digit key that does the
@@ -229,6 +238,8 @@ export class Shell {
     this.errand = null;
     this.waiting = [];
     this.modals = [];
+    this.viewed = null;
+    this.afterBoxes = [];
     this.input = '';
     this.talkingTo = null;
     this.after = [];
@@ -263,6 +274,34 @@ export class Shell {
 
   get modal(): Modal | undefined {
     return this.modals[0];
+  }
+
+  /** The game as it stood when the words now showing were said. */
+  private viewed: { at: GameState; sim: Sim } | null = null;
+
+  /**
+   * The game as the picture has it: while a box is being read, as things stood when its words were
+   * said; otherwise as they stand. A story told over several boxes happens a box at a time, as the
+   * player reads it, though it was all done in the one tick.
+   */
+  get view(): Sim {
+    const at = this.modals.find((m) => m.at)?.at;
+    if (!at) return this.sim;
+    if (this.viewed?.at !== at) this.viewed = { at, sim: this.sim.asOf(at) };
+    return this.viewed.sim;
+  }
+
+  /** What waits for every box to have been read: the sound of a door gone through after the last words, the name of the place it leads to. */
+  private afterBoxes: (() => void)[] = [];
+
+  /** Let the box now showing be heard, if there is anything to hear. */
+  private cueUp(): void {
+    const m = this.modal;
+    const cues = m ? m.cues : this.afterBoxes;
+    if (!cues?.length) return;
+    if (m) m.cues = undefined;
+    else this.afterBoxes = [];
+    for (const f of cues) f();
   }
 
   /** The box showing, and when it came up. */
@@ -334,7 +373,11 @@ export class Shell {
 
   tick(): void {
     this.uiTick++;
+    if (this.modal) this.readAt = this.uiTick;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
+    this.cueUp();
+    // The name of a place waits behind a box, and is shown once there is a picture to show it across.
+    if (this.modal && this.banner) this.banner.until = this.uiTick + 70;
     if (this.noteHeld && this.modal?.k !== 'msg') {
       this.showNote(this.noteHeld);
       this.noteHeld = '';
@@ -777,13 +820,25 @@ export class Shell {
     const events = this.sim.drain();
     // Two remarks made at the same moment are both shown, one after the other, not the second over the first.
     let noted = false;
+    // Whatever is heard between one box and the next is heard as the next comes up; and after the
+    // last, with the last, unless the player has been taken somewhere else since it was said.
+    const boxed = events.some((e) => this.sim.momentOf(e));
+    let cues: (() => void)[] = [];
+    let last: Modal | undefined;
+    let moved = false;
+    const cue = (f: () => void): void => void (boxed ? cues.push(f) : f());
     for (const [i, e] of events.entries()) {
+      const at = this.sim.momentOf(e);
+      const open = this.modals.length;
       if (e.t === 'say') {
-        // News that keeps is not told in the middle of a fight: a word of it under the picture, the rest after.
-        if (e.idle && this.pressed()) {
+        // News that keeps is not told in the middle of a fight (a word of it under the picture, the
+        // rest after), nor on top of anything else there is to read.
+        if (e.idle && (boxed && events.some((x) => x !== e && this.sim.momentOf(x)) || !this.atEase())) {
           this.waiting.push(e.text);
-          this.noteText = e.text.split('\n')[0];
-          this.noteUntil = this.uiTick + 70;
+          if (this.pressed()) {
+            this.noteText = e.text.split('\n')[0];
+            this.noteUntil = this.uiTick + 70;
+          }
         } else this.message(e.text, e.who);
       }
       else if (e.t === 'talk') {
@@ -802,8 +857,9 @@ export class Shell {
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
-      else if (e.t === 'sound') this.settings.sound && this.sounds.push(e.id);
+      else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push(e.id)));
       else if (e.t === 'impact') this.feel(e.k);
+      else if (e.t === 'placed') this.bound = this.errand = null;
       else if (e.t === 'room') {
         this.beats.push({ e: 'room', d: e.id });
         this.talkingTo = null;
@@ -815,10 +871,14 @@ export class Shell {
           // fight that was lost before it began.
           if (!this.sim.rs.actors.some((a) => threat(this.sim, a))) this.save('safe', true);
         }
-        this.noteText = this.sim.room.name;
-        this.noteUntil = this.uiTick + 60;
-        // A place with a name of its own is named across the picture.
-        this.banner = e.place ? { text: e.place, until: this.uiTick + 70 } : null;
+        const name = this.sim.room.name;
+        moved = true;
+        cue(() => {
+          this.noteText = name;
+          this.noteUntil = this.uiTick + 60;
+          // A place with a name of its own is named across the picture.
+          this.banner = e.place ? { text: e.place, until: this.uiTick + 70 } : null;
+        });
         // Come somewhere for the first time, or to somewhere sent for: the walk stops there, and
         // a held key or thumb must be lifted and pressed again to go on.
         if (e.halt) {
@@ -859,7 +919,18 @@ export class Shell {
         this.message(e.text);
         ended ||= e.end;
       }
+      // Every box this made shows the moment it was said at; the first of them is what was waited for.
+      const made = at ? this.modals.slice(open) : [];
+      if (made.length) {
+        for (const m of made) m.at = at;
+        made[0].cues = cues;
+        [cues, last, moved] = [[], made[0], false];
+      }
     }
+    if (last && !moved) last.cues = [...(last.cues ?? []), ...cues];
+    else if (last) this.afterBoxes.push(...cues);
+    else for (const f of cues) f();
+    this.cueUp();
     // The end of the story: after its last words, the saga as a skald would sing it (what this
     // player did, and nothing they did not), and then the game's name, as at the start.
     if (ended) {
@@ -871,7 +942,8 @@ export class Shell {
     for (; this.scoredSeen < scored.length; this.scoredSeen++) this.beats.push({ e: 'score', d: scored[this.scoredSeen] });
     // With nothing pressing: whatever news was kept back, and any level earned meanwhile. Neither
     // is worth being bitten for, and a level chosen by a key meant for a wolf is not chosen at all.
-    const calm = !this.pressed();
+    // Nor does either come on the heels of a story: what somebody has just said is left to stand.
+    const calm = this.atEase();
     if (calm && !this.sim.p.dead) for (const text of this.waiting.splice(0)) this.message(text);
     if (calm && this.sim.p.pendingLevels > 0 && !this.modals.some((m) => m.k === 'list')) {
       const pools = ['hp', 'mp', 'sp'] as const;
@@ -990,6 +1062,9 @@ export class Shell {
         }
       } else if (m.k === 'map' && key === 'Enter' && this.mapTarget()) {
         this.askJourney(this.mapTarget()!);
+      } else if (m.k === 'map' && key === 'Enter' && this.mapBar()) {
+        // Pointed at and not to be walked to: the reason is given, and the map is still there under it.
+        this.modals.unshift({ k: 'msg', text: this.mapBar()! });
       } else if (m.k === 'map' && key.startsWith('Arrow')) {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
         const [x0, y0, x1, y1] = this.mapBounds();
@@ -1171,14 +1246,18 @@ export class Shell {
     if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
     else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
+    // By a door, going in at it, as going out is offered indoors.
+    if (sim.room.scene.kind === 'outdoor' && sim.room.doors?.some((d) => all(sim, d.if) && dist((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2) <= 70)) here.push({ label: 'Go in', line: 'go in' });
     const people = sim.rs.actors.filter((a) => a.kind === 'npc' && c.chars[a.ref]);
     // Whoever was offered last stays offered a little further off, so that a button does not
     // blink out under a thumb as somebody shifts their feet, or the nearest changes by a step.
-    const nearest = people.filter((a) => dist(a.x, a.y) <= 48).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
-    const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= 64);
+    const nearest = people.filter((a) => dist(a.x, a.y) <= TALK).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
+    const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= TALK + 16);
     const who = kept && (!nearest || dist(nearest.x, nearest.y) > dist(kept.x, kept.y) - 6) ? kept : nearest;
     this.talkOffer = who?.ref ?? null;
-    if (who) here.push({ label: `Talk to ${c.chars[who.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
+    // Where several stand together, each has a button, the nearest first: nobody should have to be typed to.
+    const others = people.filter((a) => a !== who && dist(a.x, a.y) <= TALK).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y)).slice(0, 2);
+    for (const a of who ? [who, ...others] : []) here.push({ label: `Talk to ${c.chars[a.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[a.ref].nouns[0]}` });
     // Somebody hostile who has words and is keeping to their own ground can be spoken to, rather than fought.
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
     if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
@@ -1233,6 +1312,8 @@ export class Shell {
   private fightUntil = 0;
   /** When a box or a menu was last put away (uiTick). */
   private closed = -100;
+  /** When there was last a box up. */
+  private readAt = -100;
   /** News kept back until the fight is over. */
   private waiting: string[] = [];
 
@@ -1243,11 +1324,16 @@ export class Shell {
     return !p.dead && sim.rs.actors.some((a) => threat(sim, a) && (a.ai.atk > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 120));
   }
 
+  /** Is this a moment for the game's own business: no fight on, nobody being talked to, and nothing read just now? */
+  private atEase(): boolean {
+    return !this.modal && !this.talkingTo && this.uiTick - this.readAt >= SETTLE && !this.pressed();
+  }
+
   /** Which tune suits this moment: the title, a fight, or wherever the player is standing. */
   musicCue(): string {
     const { cues } = this.content;
     if (this.modals.some((m) => m.k === 'list' && m.banner)) return cues.title;
-    const sim = this.sim;
+    const sim = this.view;
     const p = sim.p;
     // A fight is on while something hostile is close or mid-swing; the music lingers a little after.
     if (this.pressed()) this.fightUntil = this.uiTick + 70;
@@ -1447,6 +1533,14 @@ export class Shell {
     if (!at) return null;
     const id = placeAt(this.content, at[0] + m.dx, at[1] + m.dy);
     return journeyBar(this.sim, id) ? null : id;
+  }
+
+  /** Why the place under the open map's cursor cannot be walked to from here, if it cannot. */
+  private mapBar(): string | null {
+    const m = this.modal;
+    const at = cellOf(this.content, this.sim.state.room);
+    if (m?.k !== 'map' || !(m.dx || m.dy) || !at) return null;
+    return journeyBar(this.sim, placeAt(this.content, at[0] + m.dx, at[1] + m.dy));
   }
 
   /** Asked from the map: walk to the place under its cursor? Staying goes back to the map. */

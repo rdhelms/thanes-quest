@@ -187,6 +187,7 @@ function hangsnow(sc: Scene, p: P): void {
  *   'window'  the drift wiped clear as a window by ORUN, and under it a small boy curled on his
  *             side facing her, with his breath hanging white in front of his mouth, not finished
  *   'boy'     the drift gone, and the boy lying in the open, snow settling on him
+ *   'bare'    only the hollow, while she is still kneeling in it
  *   'empty'   only the hollow, and the print of two knees
  *   'both'    the hollow, the print of two knees, and a smaller hollow in front of them
  */
@@ -230,8 +231,8 @@ function hollow(sc: Scene, p: P): void {
       const by = cy;
       const bx = cx;
       const base = y + cy + 3;
-      // Coat (blue), legs drawn up (brown), boots (dark).
-      for (let dx = -5; dx <= 2; dx++) for (let dy = -1; dy <= 1; dy++) ground(bx + dx, by + dy, R.blue, dy < 0 ? 0.55 : 0.4, base);
+      // Coat (red), legs drawn up (brown), boots (dark).
+      for (let dx = -5; dx <= 2; dx++) for (let dy = -1; dy <= 1; dy++) ground(bx + dx, by + dy, R.red, dy < 0 ? 0.62 : 0.45, base);
       for (const [dx, dy] of [[3, 0], [4, 0], [4, 1], [3, 1], [2, 1]]) ground(bx + dx, by + dy, R.brown, 0.55, base);
       ground(bx + 5, by + 1, R.leather, 0.2, base);
       ground(bx + 5, by, R.leather, 0.2, base);
@@ -248,7 +249,7 @@ function hollow(sc: Scene, p: P): void {
     // the snow beginning to lie on his coat.
     const by = 6;
     const base = y + by + 3;
-    for (let dx = -5; dx <= 2; dx++) for (let dy = -1; dy <= 1; dy++) ground(dx, by + dy, hash2(dx, dy, 5) < 0.3 ? R.snow : R.blue, hash2(dx, dy, 5) < 0.3 ? 0.95 : dy < 0 ? 0.5 : 0.36, base);
+    for (let dx = -5; dx <= 2; dx++) for (let dy = -1; dy <= 1; dy++) ground(dx, by + dy, hash2(dx, dy, 5) < 0.3 ? R.snow : R.red, hash2(dx, dy, 5) < 0.3 ? 0.95 : dy < 0 ? 0.62 : 0.45, base);
     for (const [dx, dy] of [[3, 0], [4, 0], [4, 1], [3, 1], [2, 1]]) ground(dx, by + dy, R.brown, 0.5, base);
     for (const [dx, dy] of [[-7, -1], [-8, -1], [-7, 0], [-8, 0], [-6, -1]]) ground(dx, by + dy, R.skin, 0.62, base);
     for (const [dx, dy] of [[-8, -2], [-7, -2], [-6, -2], [-9, -1]]) ground(dx, by + dy, R.brown, 0.45, base);
@@ -258,6 +259,79 @@ function hollow(sc: Scene, p: P): void {
     for (const kx of [-3, 3]) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 0; dy++) ground(kx + dx, dy - 2, R.snow, 0.5, 0);
   }
   if (v === 'both') for (let dx = -9; dx <= 9; dx++) for (let dy = -2; dy <= 2; dy++) if ((dx / 9) ** 2 + (dy / 2.4) ** 2 < 1) ground(dx, 6 + dy, R.snow, 0.62 + 0.04 * dy, 0);
+}
+
+/**
+ * The horn box, open, in her hands, at (x, y): with v 'dull', the coal in it as grey as it was; with
+ * 'awake', gone from grey to orange, and the light of it on her hands and on the snow.
+ */
+function coalbox(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const base = y + 4;
+  const awake = p.v === 'awake';
+  if (awake)
+    for (let dy = -7; dy <= 7; dy++)
+      for (let dx = -14; dx <= 14; dx++) {
+        const d = Math.hypot(dx / 14, dy / 7);
+        if (d < 1 && dy > 1 && hash2(x + dx, y + dy, 71) > d * 0.9 + 0.12) sc.put(x + dx, y + dy, R.cream, 0.95 - 0.3 * d, 1);
+      }
+  // Her two hands, cupped round it, and the ring on one.
+  for (const s of [-1, 1]) for (let dy = -1; dy <= 1; dy++) sc.put(x + s * 4, y + dy, R.white, dy < 0 ? 0.8 : 0.6, base);
+  sc.put(x - 4, y, R.gold, 0.95, base);
+  for (let dx = -3; dx <= 3; dx++) {
+    sc.put(x + dx, y + 1, R.leather, 0.25, base);
+    sc.put(x + dx, y, R.leather, 0.6, base);
+    if (Math.abs(dx) < 3) {
+      sc.put(x + dx, y - 1, awake ? R.fire : R.rock, awake ? 0.75 + 0.25 * (1 - Math.abs(dx) / 3) : 0.5, base);
+      if (Math.abs(dx) < 2) sc.put(x + dx, y - 2, awake ? R.fire : R.rock, awake ? 0.85 : 0.65, base);
+    }
+  }
+}
+
+/**
+ * The boy in her arms, held against her, over the figure of her kneeling at (x, y): his head on her
+ * shoulder, his legs across her lap, her sleeves round him, and the snow still on his coat. `w`
+ * brings it in front of somebody standing (the Thane, with him in the hall), whose feet are lower.
+ */
+function gathered(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const base = y + (p.w ?? 3);
+  const put = (dx: number, dy: number, ramp: number, shade: number): void => sc.put(x + dx, y + dy, ramp, shade, base);
+  // Row by row, from his hair down: h hair, s skin, e a shut eye, r and R his red coat, w the snow
+  // on it, l his legs over her arm, b boots, f and F her sleeves, k her hands, and o the edge that
+  // tells him from her.
+  const ART = [
+    '  ohhhho        ',
+    ' ohhhhhho       ',
+    ' ohhsssso       ',
+    ' ohsseseo       ',
+    ' oosssssoo      ',
+    ' offsssrwwo     ',
+    ' ofFrrrrrrwoo   ',
+    ' ofFFrrrrrrrroo ',
+    '  offFFrrRRRllo ',
+    '  ooffFFFkkRlllo',
+    '    ooffFFkkollo',
+    '      ooooo olbo',
+    '            obbo',
+    '             oo ',
+  ];
+  const INK: Record<string, [number, number]> = {
+    h: [R.brown, 0.55], s: [R.skin, 0.85], e: [R.brown, 0.15], r: [R.red, 0.68], R: [R.red, 0.4], w: [R.snow, 1], l: [R.brown, 0.75], b: [R.leather, 0.3],
+    f: [R.fur, 0.85], F: [R.fur, 0.5], k: [R.white, 0.9], o: [R.ink, 0],
+  };
+  ART.forEach((row, j) => [...row].forEach((c, i) => INK[c] && put(i - 8, j - 19, INK[c][0], INK[c][1])));
+}
+
+/** A breath going out of somebody lying at (x, y): a long thin thread of white, up toward the roof. */
+function breath(sc: Scene, p: P): void {
+  for (let k = 0; k < 46; k++) {
+    const px = Math.round(p.x - 3 - k * 0.5 + Math.sin(k * 0.22) * (1 + k * 0.05));
+    const s = clamp(1.05 - k * 0.014);
+    if (k % 5 === 4 && k > 20) continue;
+    sc.put(px, p.y - k, R.white, s, 124);
+    if (k > 8 && k % 3) sc.put(px + 1, p.y - k, R.white, s * 0.8, 124);
+  }
 }
 
 /** Her two hands, spread flat on the drift in front of her, pale with cold; a brass ring on one. */
@@ -366,6 +440,9 @@ Object.assign(PROPS, {
   hangsnow: { draw: hangsnow },
   hollow: { draw: hollow },
   hands: { draw: hands },
+  coalbox: { draw: coalbox },
+  gathered: { draw: gathered },
+  breath: { draw: breath },
 });
 
 export const STILL_READY = PW > 0;

@@ -3,14 +3,16 @@
 // valley, as far as the place where each of them put something down.
 //
 // {way} is the way the prints go, {from} the way they came; {count} and {Count} how many made
-// them; {one|many} is said one way for one and the other for more.
+// them; {one|many} is said one way for one and the other for more; {goal} is the place the trail
+// comes to, whose glimpses these are, wherever along it they are told.
 
+import { once } from '../../engine/glimpse';
 import type { TrailsDef } from '../../engine/types';
 
 const OLD = [
-  'A week old, or more. Whoever made them is a long way off by now, one way or another.',
-  'They are old: a week at least, softened by the wind and glazed over. Whatever made them is not coming back this way.',
-  'Old prints, a week or more, with a crust of ice in every one. Whoever made them has long since got wherever they were going, or not.',
+  'A week old, or more.' + once('trail.old', '', ' Whoever made them is a long way off by now, one way or another.'),
+  'They are old: a week at least, softened by the wind and glazed over.' + once('trail.old', '', ' Whatever made them is not coming back this way.'),
+  'Old prints, a week or more, with a crust of ice in every one.' + once('trail.old', '', ' Whoever made them has long since got wherever they were going, or not.'),
 ];
 const LOST = 'The old prints come in from the {from}, and here the drifts have them. Whatever they were coming to, the snow has it now.';
 const BEHIND = [
@@ -73,9 +75,9 @@ export const trails: TrailsDef = {
       prints: ['boots', 'boots', 'boots'],
       seen: 'Boot prints cross the snow here, going {way}: {one pair, heavy|{count} pairs, together}.',
       read: [
-        'Boots: {one pair, heavy, walking as if the country were his|{count} pairs, heavy, walking together and not caring who sees}, going {way}. Things have been dropped and left: a crust, a strap, a bone gnawed white.',
+        'Boots: {one pair, heavy, walking as if the country were his|{count} pairs, heavy, walking together and not caring who sees}, going {way}.' + once('band', '', ' Things have been dropped and left: a crust, a strap, a bone gnawed white.'),
         'The boot prints go on {way}, trodden into a path. Beside them runs a smooth furrow, where a sack was dragged. Whatever was taken, it is going home with them.',
-        'The boot prints go on {way}. Here {he|they} stopped to argue, by the look of the trampling, and went on.',
+        'The boot prints go on {way}. Here {he|they}' + once('band', ' stopped, and went on.', ' stopped to argue, by the look of the trampling, and went on.'),
       ],
       fresh: 'The snow in the heel-marks is still loose. They came this way today.',
       old: 'The heel-marks are full of snow and glazed over, though. Nobody has come back along them for a day or two.',
@@ -85,10 +87,10 @@ export const trails: TrailsDef = {
       end: 'The boot prints come in from the {from}, trodden into a path, to where {he keeps|they keep} what {he takes|they take}. Whatever was in the sack is here somewhere.',
       follow: 'You follow the boot prints {way}, keeping off the path they trod.',
       back: 'You follow the boot prints back the way they came, {from}.',
-      orun: 'ORUN. The trodden snow gives up the rest: {a man with a sack over his shoulder|men with a sack between them}, going {way}, and the breath going up from one of them in gusts. He is singing.',
+      orun: 'ORUN. The trodden snow gives up the rest: {a man with a sack over his shoulder|men with a sack between them}, going {way}, and the breath going up from one of them in gusts.' + once('band', '', ' He is singing.'),
       more: [
         { on: ['smell tracks'], say: 'Smoke and wet wool. They have had a fire, somewhere.' },
-        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'Bigger boots than yours, and hobnailed. Somebody else\'s boots, very likely, to begin with.' },
+        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'Bigger boots than yours, and hobnailed.' + once('band', '', ' Somebody else\'s boots, very likely, to begin with.') },
       ],
     },
 
@@ -97,63 +99,63 @@ export const trails: TrailsDef = {
       prints: ['boots'],
       seen: 'Old boot prints, one pair, cross the snow here, going {way}.',
       read: [
-        'Boot prints, one pair, going {way}, snowed into and blown over until they are only dimples. Somebody in boots too big for them, by the long shuffling stride; stuffed with straw, by the shape of the heel.',
-        'The old prints go on {way}. Every few steps they turn half round: whoever made them kept looking back. And the left foot goes in deeper than the right. They were carrying something heavy, on that side.',
-        'The old prints go on {way}. Here they stop, and stand a long time, and go on; and now it is the right foot that goes in deeper.',
+        'Boot prints, one pair, going {way}' + once('trail.icebox@{goal}', ', snowed into and blown over until they are only dimples.', ', snowed into and blown over until they are only dimples. Somebody in boots too big for them, by the long shuffling stride; stuffed with straw, by the shape of the heel.'),
+        'The old prints go on {way}.' + once('trail.icebox@{goal}', ' The left foot goes in deeper than the right.', ' Every few steps they turn half round: whoever made them kept looking back. And the left foot goes in deeper than the right. They were carrying something heavy, on that side.'),
+        'The old prints go on {way}.' + once('trail.icebox@{goal}', '', ' Here they stop, and stand a long time, and go on; and now it is the right foot that goes in deeper.'),
       ],
       old: OLD,
       start: BEHIND,
       near: 'The stride has got short, and slow. They are not going much further: {way}, over the next rise.',
       endSeen: 'Old boot prints come in from the {from}, to the drift.',
-      end: 'The old prints come in from the {from} and go round and round the drift, the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They do not look back any more.',
+      end: 'The old prints come in from the {from}' + once('trail.icebox@{goal}', ' to the foot of the drift, and go off again, lighter.', ' and go round and round the drift, the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They do not look back any more.'),
       lost: LOST,
       follow: 'You follow the old prints {way}, setting your own boots down beside them.',
       back: 'You follow the old prints back the way they came, {from}.',
-      orun: 'ORUN. The dimples fill and sharpen until the prints are as clean as if they were made this morning. The boots are a man\'s. The foot inside them, by the way the straw is pressed, is a girl\'s of twelve or thirteen.',
+      orun: 'ORUN. The dimples fill and sharpen until the prints are as clean as if they were made this morning.' + once('trail.icebox.orun', ' One pair of boots, going {way}.', ' The boots are a man\'s. The foot inside them, by the way the straw is pressed, is a girl\'s of twelve or thirteen.'),
       more: [
-        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You set your boot in one of the prints. There is room in it all round, and your feet are not small. Whoever was in these boots, theirs were.' },
+        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You set your boot in one of the prints.' + once('trail.icebox.prints', ' It is about the size of yours.', ' There is room in it all round, and your feet are not small. Whoever was in these boots, theirs were.') },
       ],
     },
     bundle: {
       prints: ['boots', 'small'],
       seen: 'Old prints, one big pair and one small, cross the snow here, going {way}.',
       read: [
-        'Old prints, nearly snowed over, going {way}: boots, one big pair and one small, the small ones taking two steps for every one of the others, and wandering off, and coming back.',
-        'The old prints go on {way}. Here the small ones stop, and the big ones go on alone, deeper than before. Somebody is carrying somebody.',
-        'The big prints go on {way}, alone, and deep. Once they go down on one knee, and get up again.',
+        'Old prints, nearly snowed over, going {way}: boots, one big pair and one small' + once('trail.bundle@{goal}', '.', ', the small ones taking two steps for every one of the others, and wandering off, and coming back.'),
+        'The old prints go on {way}.' + once('trail.bundle@{goal}', ' Here the small ones stop.', ' Here the small ones stop, and the big ones go on alone, deeper than before. Somebody is carrying somebody.'),
+        'The big prints go on {way}, alone, and deep.' + once('trail.bundle@{goal}', '', ' Once they go down on one knee, and get up again.'),
       ],
       old: OLD,
       start: BEHIND,
       near: 'They are not going much further: {way}, and not far.',
       endSeen: 'Old prints come in from the {from}, to the foot of a pine.',
-      end: 'The old prints come in from the {from}, to the foot of the pine, and tread a ring round it. Here the small ones begin again. Somebody hung up what they could not carry, out of the wolves\' reach, and the two of them went on together, slowly, toward the valley.',
+      end: 'The old prints come in from the {from}, to the foot of the pine, and tread a ring round it.' + once('trail.bundle@{goal}', ' Here the small ones begin again, and both go on toward the valley.', ' Here the small ones begin again. Somebody hung up what they could not carry, out of the wolves\' reach, and the two of them went on together, slowly, toward the valley.'),
       lost: LOST,
       follow: 'You follow the old prints {way}.',
       back: 'You follow the old prints back the way they came, {from}.',
-      orun: 'ORUN. The prints sharpen in the snow. Beside the small ones, all the way, runs a thin wavering groove: something dragged along by one leg. A doll, by the size of it.',
+      orun: 'ORUN. The prints sharpen in the snow.' + once('trail.bundle.orun', ' One big pair and one small, going {way}.', ' Beside the small ones, all the way, runs a thin wavering groove: something dragged along by one leg. A doll, by the size of it.'),
       more: [
-        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You crouch and set your hand in one of the small prints. It covers it.' },
+        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You crouch and set your hand in one of the small prints.' + once('trail.bundle.prints', '', ' It covers it.') },
       ],
     },
     sunk: {
       prints: ['runners', 'boots'],
       seen: 'The grooves of a sledge\'s runners cross the snow here, going {way}, with old boot prints between them.',
       read: [
-        'Two long grooves, a sledge\'s width apart, going {way}, and between them one pair of boots, leaning into it: the prints are nearly all toe. One person, pulling a load meant for two, or for a pony.',
-        'The grooves go on {way}. Here the sledge stood a long while, and the snow beside it is trodden flat where somebody walked up and down, up and down, deciding something.',
-        'The grooves go on {way}, straighter now, and the boot prints are further apart. Whatever it was, it has been decided.',
+        'Two long grooves, a sledge\'s width apart, going {way}, and between them one pair of boots' + once('trail.sunk@{goal}', '.', ', leaning into it: the prints are nearly all toe. One person, pulling a load meant for two, or for a pony.'),
+        'The grooves go on {way}.' + once('trail.sunk@{goal}', ' Here the sledge stood a while.', ' Here the sledge stood a long while, and the snow beside it is trodden flat where somebody walked up and down, up and down, deciding something.'),
+        'The grooves go on {way}' + once('trail.sunk@{goal}', '.', ', straighter now, and the boot prints are further apart. Whatever it was, it has been decided.'),
       ],
       old: OLD,
       start: BEHIND,
       near: 'They are going down toward flat, open ground: {way}, and not far.',
       endSeen: 'The grooves of a sledge come in from the {from} and go out onto the ice.',
-      end: 'The grooves come in from the {from} and go straight out onto the ice, a long way out, to where the ice is new. They do not come back. One pair of prints does: running, and then walking, and then sitting down in the snow at the edge for a long time.',
+      end: 'The grooves come in from the {from} and go straight out onto the ice, a long way out, to where the ice is new. They do not come back.' + once('trail.sunk@{goal}', ' One pair of prints does.', ' One pair of prints does: running, and then walking, and then sitting down in the snow at the edge for a long time.'),
       lost: LOST,
       follow: 'You follow the grooves {way}.',
       back: 'You follow the grooves back the way they came, {from}.',
-      orun: 'ORUN. The old grooves fill and sharpen, and the load shows in how deep they go: everything a household owned. The boots between them are a woman\'s, and in all this way they never once stop to rest.',
+      orun: 'ORUN. The old grooves fill and sharpen, and the load shows in how deep they go: everything a household owned.' + once('trail.sunk.orun', '', ' The boots between them are a woman\'s, and in all this way they never once stop to rest.'),
       more: [
-        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You stand between the grooves and lean forward, as if into a harness. It is a long way to the valley, like that.' },
+        { on: ['pet tracks', 'use self tracks', 'measure tracks'], say: 'You stand between the grooves and lean forward, as if into a harness.' + once('trail.sunk.prints', '', ' It is a long way to the valley, like that.') },
       ],
     },
   },

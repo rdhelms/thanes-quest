@@ -35,7 +35,7 @@ const TOLD: Cond = { quest: 'north', min: 2 };
 /** The winter is broken, up north. */
 const BROKEN: Cond = { flag: 'winter.broken' };
 /** What Marta tells of the woman who came home by the coal. */
-const SHE_CAME = `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."`;
+export const SHE_CAME = `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."`;
 
 export const chars: Record<string, CharDef> = {
   sigga: {
@@ -285,8 +285,8 @@ export const chars: Record<string, CharDef> = {
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"You came back the long way," says Tova, with her mouth full. "The box came back the short way. I told them you would. Nobody listens to me."` },
       {
         if: [{ knows: 'word:sol' }, { flag: 'hall.wiped' }, { not: { flag: 'tova.gave' } }, { not: { flag: 'winter.broken' } }],
-        say: `Tova holds up a length of purple knitting with more than the usual number of edges. "It was Marta's muffler," she says. "Now it's yours. It's got a hole for your head. That was a mistake, but it works."\n\nShe makes you bend down, and puts it over your head herself, and winds the rest round twice, and tucks the end in, hard.\n\n"Marta says it's a long way north," she says. "I don't know how far a long way is."`,
-        do: [{ set: 'tova.gave' }, { give: 'muffler' }, { run: 'wrapIn', arg: 'muffler' }, { score: 2, id: 'tova.muffler' }],
+        say: `Tova holds up a length of purple knitting with more than the usual number of edges. "It was Marta's muffler," she says. "Now it's yours. It's got a hole for your head. That was a mistake, but it works."`,
+        do: [{ set: 'tova.gave' }, { give: 'muffler' }, { run: 'wrapIn', arg: 'muffler' }, { score: 2, id: 'tova.muffler' }, { say: `She makes you bend down, and puts it over your head herself, and winds the rest round twice, and tucks the end in, hard.\n\n"Marta says it's a long way north," she says. "I don't know how far a long way is."` }],
       },
       { if: [{ not: { flag: 'tova.n' } }], say: `"Have you got a name?" says Tova.\n\nYou tell her you have not. She accepts this at once, as a thing that can be mended.\n\n"Then you're Biscuit," she says.`, do: [{ set: 'tova.n', to: 1 }] },
       { if: [{ flag: 'tova.n', is: 1 }], say: `"Biscuit was wrong," says Tova. "I thought about it. You're Door. Because you came in by it."`, do: [{ set: 'tova.n', to: 2 }] },
@@ -328,6 +328,7 @@ export const chars: Record<string, CharDef> = {
     name: 'Elder Marta',
     nouns: ['elder', 'woman'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'long', tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, collar: 'purple' },
+    specWhen: [{ if: [{ any: [{ flag: 'marta.unwound' }, THAW] }], spec: { collar: undefined } }],
     look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour about her. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
     lookWhen: [
       { if: [THAW], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back. She has lost the muffler somewhere and does not seem to miss it.' },
@@ -1023,6 +1024,7 @@ export const chars: Record<string, CharDef> = {
           say: `"Forty years ago my wife went through that ice. Her amulet came up the next winter and froze in where you can see it, right in the thin middle, and I've looked at it every day since. Nine days I have not, sitting in that inn." He does not look at you. "I can't reach it. Nothing heavier than a hare can cross there. Unless the ice were made to freeze harder; and there's a word for that, as this valley has cause to know. Bring me the amulet, and I'll give you Light. You'll want it, in the dark places."`,
           do: [{ quest: 'errand', stage: 1 }, { score: 2, id: 'errand.start' }],
         },
+        { if: [{ quest: 'errand', is: 2 }, THAW], say: `"It will be water in a week or two." Fenn turns a page. "I have not seen it be water since I was seventy. I may go down and look."` },
         { if: [{ quest: 'errand', is: 2 }], say: `"It's only ice now. Forty years I went down to that shore every morning, to look at one bright thing I couldn't reach." Fenn turns a page. "I shall have to find something else to do with my mornings. I'm told that is what books are for."` },
         { if: [{ knows: 'word:iska' }], say: `"Thin in the middle. It wouldn't hold you unless something froze it harder." He looks at you over the top of the book. "And you have the word for it now. Don't stand there telling me so. Go and say it."` },
         { say: `"Thin in the middle. It wouldn't hold you unless something froze it harder. ISKA would, if you had it. The stone that holds ISKA stands by the old watchtower, out past the ford."` },
@@ -1165,8 +1167,8 @@ export const chars: Record<string, CharDef> = {
       // His dog, brought home: whenever and wherever that is.
       {
         if: [{ has: 'dog' }],
-        say: `Toke sees her before he sees you. He does not call her. He goes down on his heels and holds out the bitten hand, flat, and she goes to him with her ears down and smells it, the rag and the bite under the rag, for a long time.\n\nThen she puts her head against his knee.\n\n"She didn't know me," he says, to the dog. "I came at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I didn't draw." He stands up and unslings the bow, and holds it out to you. "I've a dog and no hand. You've a hand and no bow." He does not let go of it straight away. "She pulls a little to the left. You'll get used to her." He hands you the quiver after it. "My father's. I've never once got to the bottom of it, and I stopped looking a long time ago."`,
-        do: [{ lose: 'dog' }, { set: 'ash.home' }, { set: 'pinewood.clear' }, { quest: 'wolves', stage: 1 }, { quest: 'wolves', stage: 2 }, { give: 'bow' }, { score: 2, id: 'wolves.start' }, { score: 10, id: 'wolves.done' }, { score: 5, id: 'ash.home' }, { muster: true }, { note: 'Tip: READY BOW, then strike to shoot. The quiver never runs dry.' }],
+        say: `Toke sees her before he sees you. He does not call her. He goes down on his heels and holds out the bitten hand, flat, and she goes to him with her ears down and smells it, the rag and the bite under the rag, for a long time.`,
+        do: [{ lose: 'dog' }, { set: 'ash.home' }, { set: 'pinewood.clear' }, { muster: true }, { say: `Then she puts her head against his knee.\n\n"She didn't know me," he says, to the dog. "I came at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I didn't draw." He stands up and unslings the bow, and holds it out to you. "I've a dog and no hand. You've a hand and no bow." He does not let go of it straight away. "She pulls a little to the left. You'll get used to her." He hands you the quiver after it. "My father's. I've never once got to the bottom of it, and I stopped looking a long time ago."` }, { quest: 'wolves', stage: 1 }, { quest: 'wolves', stage: 2 }, { give: 'bow' }, { score: 2, id: 'wolves.start' }, { score: 10, id: 'wolves.done' }, { score: 5, id: 'ash.home' }, { note: 'Tip: READY BOW, then strike to shoot. The quiver never runs dry.' }],
       },
       {
         if: [{ has: 'collar' }],
@@ -1304,6 +1306,7 @@ export const chars: Record<string, CharDef> = {
         say: `"Dead? The Greyback?" She makes you tell it twice, and the second time she wants the details. Then she is gone, with a sledge and a knife, and back before dark with the hide. She cuts and stitches by the fire while you wait, and does not say a word until it is done. "There." She hangs it round your shoulders. "He kept me cold for six winters. He can keep you warm."\n\nThen she opens her other hand. In it is a dog's tooth, broken off short, yellow with age.\n\n"It was in the scar," she says. "Under the eye. It's been in there six winters." She sits a while, turning it over. "He couldn't see on that side. He couldn't hunt. So he followed my lines, and ate what I'd caught for him."\n\nShe gets up and threads the tooth onto the collar on the peg by the door.\n\n"Stone did that," she says. "Good dog."`,
         do: [{ give: 'bearcloak' }, { quest: 'greyback', stage: 3 }, { score: 8, id: 'greyback.done' }, { set: 'goal.brekka', to: false }],
       },
+      { if: [BROKEN], say: `"Listen to that drip," says Brekka. "I've had the door open since morning. The pelts won't be worth the skinning till autumn, and I find I don't mind."` },
       { say: `"You're still alive, then. Out here that's most of the news there is."` },
     ],
     topics: {
@@ -1348,8 +1351,11 @@ export const chars: Record<string, CharDef> = {
       tracks: `"Snow's a page. Most of what it says is: something was here, and it was hungry." She points with the knife, out at the country. "Boots in a crowd, trodden flat and going home heavy: reavers, and what they took is wherever they're going. Old prints, a week under the drift, one pair or two, and slow: somebody who ran when the cold came. They put things down out here, when they couldn't carry them any further, and the ice has most of it now." She shrugs. "Ice gives things back to a fire. Or to one of those words of yours, if you're that sort. Not the one that throws things. Not if you want what's inside."`,
       wild: `"Wood, fell, water, wood again, and then a wall of rock right round the lot, with reavers sat in every gap. And past that, more of it, and another wall. It gets worse the further you go, and so does the pay, for those who hunt."`,
       north: `"There's a gate up there with dead men on it. I've seen it from the last ridge. I've no skins to sell to dead men."`,
-      reaver: `"They take pelts off my lines when the wolves leave any, and I take arrows out of my door. We understand each other." Brekka spits. "They hang their dead in a tree, up north. I don't hold with it. I don't say I've a better idea."`,
-      bandit: `"They take pelts off my lines when the wolves leave any, and I take arrows out of my door. We understand each other."`,
+      reaver: [
+        { if: [BROKEN], say: `"Half of them have gone. They came by here with their sledges, going east, and not one of them looked at my lines. One nodded." Brekka scratches her neck with the back of the knife. "The other half are still where they were. Give it time."` },
+        { say: `"They take pelts off my lines when the wolves leave any, and I take arrows out of my door. We understand each other." Brekka spits. "They hang their dead in a tree, up north. I don't hold with it. I don't say I've a better idea."` },
+      ],
+      bandit: [{ say: '', do: [{ cmd: 'ask brekka about reaver' }] }],
     },
     shrug: `Brekka looks at you the way she would look at a snare with nothing in it.`,
     full: `"You're carrying more than my sledge does," says Brekka. "Empty something out first. And don't leave it here; I don't keep things for people. They never come back for them."`,
@@ -1420,7 +1426,7 @@ export const chars: Record<string, CharDef> = {
       ],
       glove: [{ if: [{ quest: 'message', is: 3 }], say: `"The left, and it fits." He holds it up. "She always did know my size."` }, { say: `"The right one went with the hand, into a bear. I kept the left out of spite, and then I lost that too, crossing the mere. So now I'm One-Glove with no gloves at all, and the name's stuck anyway."` }],
       trap: `"Hunting is waiting, mostly. You wait till the thing you want is where you want it, and then you don't miss. Fighting is the same, only the waiting is shorter. Watch for the moment before the blow."`,
-      wild: `"There are towers out there that nobody remembers building, and vaults under them that somebody was at pains to keep shut. Take a light, if you go down. And there are walls: rock, right round the country, one outside another. Somebody holds every gap."`,
+      wild: [{ if: [BROKEN], say: `"The gaps are emptying. They've been going home past my door in twos and threes, with their kettles on their backs. It's only the wolves hold any of them now." He considers. "And the ones with no home to go to."` }, { say: `"There are towers out there that nobody remembers building, and vaults under them that somebody was at pains to keep shut. Take a light, if you go down. And there are walls: rock, right round the country, one outside another. Somebody holds every gap."` }],
       wight: [
         { if: [{ flag: 'winter.broken' }], say: `"One sat down outside my door. He's there yet, with his back to the wall, facing north. I put a blanket over him. I don't know why. It seemed the least a neighbour could do."` },
         { say: `"They go north. I've watched them forty winters. None ever comes back south, so wherever it is they're going, they don't get there."` },
@@ -1597,8 +1603,8 @@ export const chars: Record<string, CharDef> = {
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `"I've a ewe leaning on my leg in a field gone soft," says Gorm, "and I left her to come and eat with you. Don't tell her."` },
       {
         if: [{ has: 'ewe' }, { at: ['farm'] }],
-        say: `Gorm sees her before he sees you. He does not say anything. He goes down on one knee in the snow and takes her face in both hands, and she lets him, which you would not have bet on. "Bryn," he says. "That's Bryn. She went through the fence the night they took the grain." He stands, and counts along the pen with his lips moving, and gets to four. "Four," says Gorm, to the sheep, the farm, and you. "I can count to four again." He turns out his pockets into your hands: nine silver, and the end of a cheese.`,
-        do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }],
+        say: `Gorm sees her before he sees you. He does not say anything. He goes down on one knee in the snow and takes her face in both hands, and she lets him, which you would not have bet on. "Bryn," he says. "That's Bryn. She went through the fence the night they took the grain."`,
+        do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { say: `He stands, and counts along the pen with his lips moving, and gets to four. "Four," says Gorm, to the sheep, the farm, and you. "I can count to four again." He turns out his pockets into your hands: nine silver, and the end of a cheese.` }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }],
       },
       {
         if: [{ quest: 'stores', is: 0 }, LIT],

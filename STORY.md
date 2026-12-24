@@ -306,12 +306,19 @@ Elder out of the last good snow, with a straight back and a scrap of purple wool
 nobody has dared tell her. There is a feast in the hall. The Thane sits down, tired, at the first
 place there is: the end of the bench nearest the door. Halla's hand goes out to move the cup. "Leave
 it," says Marta. She comes the length of the hall and puts down a purse from every household, and
-the horn box. "It came back without you. Don't do that again." The Thane drinks the cup that nobody
-drinks, and Halla fills it again.
+the horn box. "It came back without you. Don't do that again." Then she tells it. The woman came by
+the coal onto the Elder's hearthstone in the middle of supper, with the boy in her arms, and Tova saw
+the ring before anybody. The whole village took them up to the barrow the next morning. The place was
+swept. The Thane drinks the cup that nobody drinks, and Halla fills it again.
 
-Then Marta tells it. The woman came by the coal onto the Elder's hearthstone in the middle of supper,
-with the boy in her arms, and Tova saw the ring before anybody. The whole village took them up to
-the barrow the next morning. The place was swept.
+The rest of the country hears of it as the thaw gets there, low ground first and the heights last.
+Snow goes from the fells, the meres give, it rains, hares and ptarmigan go brown, and the wolves have
+deer to follow and less interest in anybody walking. Near half the reavers' camps are empty, with the
+fires out. At the ways through the first wall nobody asks for anything: the wolves have gone after
+the deer or lie full, the chalk is wiped off the toll-house board, the old man at Tally Gap goes on
+writing, and Bram stands on his landing listening to the mere let go. Asgerd says that all of the
+dead sat down in one night, and she slept, and that they will not be burning the door. Under the
+Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
 before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up

@@ -2,7 +2,7 @@
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
 import { castCold, stage as coldStage, treesHere } from './cold';
-import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant } from './brew';
+import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant, brewPicked } from './brew';
 import { isStuff, makeAbout, makeJournal, makeLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
@@ -655,6 +655,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
           sim.setThing(target.def.id, false);
           sim.sound('take');
           sim.say(target.def.takeSay ?? sim.text('taken', sim.content.items[item]?.name ?? ''));
+          brewPicked(sim, item);
         }
       }
       return true;
@@ -718,7 +719,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // Something at heel (a dog) has its say in the game's own rules.
       else if (target?.k === 'item' && target.def.follows) return false;
       else if (target && target.k !== 'char' && verb === 'talk') {
-        if (!(target.k === 'enemy' && !target.def.hail && personal(sim, 'talk', nouns))) sim.say((target.k === 'enemy' && target.def.hail) || sim.text('talkThing'));
+        if (!(target.k === 'enemy' && !target.def.hail && personal(sim, 'talk', nouns))) sim.say((target.k === 'enemy' && hailOf(sim, target.def)) || sim.text('talkThing'));
       }
       // Asking something that will not answer what it is asked: it answers as it would be spoken to.
       else if (!who && target?.k === 'enemy' && target.def.hail) enemyAnswers(sim, target.def, verb === 'ask' ? nouns.slice(1) : []);
@@ -793,19 +794,13 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       } else if (target.def.kind === 'shield') {
         p.shield = target.def.id;
         sim.say(sim.text('equipped', target.def.name));
-      } else if (target.def.kind === 'armor') {
-        p.armor = target.def.id;
-        sim.say(sim.text('equipped', target.def.name));
-      } else if (target.def.kind === 'trinket') {
-        p.trinket = target.def.id;
-        sim.say(sim.text('wearing', worn(target.def)));
-      } else if (target.def.kind === 'wrap') {
-        p.wrap = target.def.id;
-        if (target.def.don) run(sim, target.def.don);
-        else sim.say(sim.text('wrapped', target.def.name));
-      } else if (target.def.kind === 'gear' && target.def.slot) {
-        p.gear = { ...p.gear, [target.def.slot]: target.def.id };
-        sim.say(sim.text('wearing', worn(target.def)));
+      } else if (['armor', 'trinket', 'wrap', 'gear'].includes(target.def.kind)) {
+        const { def } = target;
+        const off = sim.putOn(def.id);
+        if (def.don) run(sim, def.don);
+        else sim.say(sim.text(def.kind === 'armor' ? 'equipped' : def.kind === 'wrap' ? 'wrapped' : 'wearing', def.kind === 'armor' || def.kind === 'wrap' ? def.name : worn(def)));
+        // One thing to each place: what had to come off for it is named, not left to be found out.
+        if (off) sim.say(sim.text('cameOff', worn(sim.content.items[off])));
       } else if (target.def.kind === 'arrows') {
         const w = sim.content.make!.words;
         const bow = Object.keys(p.inv).some((id) => sim.content.items[id]?.kind === 'bow');
@@ -1274,7 +1269,13 @@ function questionAsked(sim: Sim, line: string, afoot: boolean): boolean {
 function enemyAnswers(sim: Sim, def: EnemyDef, nouns: string[]): void {
   const asked = nouns.filter((n) => !def.nouns.includes(n));
   const topic = asked.find((n) => { const t = def.topics?.[n]; return !!t && (typeof t === 'string' || t.some((b) => all(sim, b.if))); });
-  if (!(topic && speak(sim, def.topics![topic], def.name))) sim.say(def.hail!);
+  if (!(topic && speak(sim, def.topics![topic], def.name))) sim.say(hailOf(sim, def));
+}
+
+/** What one of the folk of the road says to being spoken to, as things stand. */
+function hailOf(sim: Sim, def: EnemyDef): string {
+  const h = def.hail ?? '';
+  return typeof h === 'string' ? h : h.find((b) => !b.if || all(sim, b.if))?.say ?? '';
 }
 
 /** The nearest living thing near enough to hear that would answer questions, if there is one. */
