@@ -299,3 +299,35 @@ boot prints going up and back. I came here special, half an hour of my evening o
 that broom, and got a no and a bit of cheek ("rather the point of it"). (shots/barrow-no)
 THEORY: the whole village opens it at the end. For me? For whoever's up north?
 Now what. The Giant's Table, miles south, at night. Off we go.
+11:05 (clock 1 h 55, really about 1 h 26). Runa, about the kid: "She'll be loud for a month. They
+are, after." and of Marta stopping: "I'd not have bet on that... No. For a child, I would." Very good.
+Everybody knows what happened and says something of their own about it.
+Pine resin is "pine tears", chew it to stay warm, or it makes your feet quiet. I'd need a pot and
+to learn brewing. Maybe. It's another list. Not tonight.
+Directions: table's 3 south 1 east, but there's a rock wall, and the gap is 2 west 1 south.
+"Something always lives in a gap." TOLD. Uh oh. I bet I have to fight something.
+That quick-walk paragraph ("you walk it without stopping and without hurrying...") is word for word
+the same every time. I've read it five times; I just tap through it now.
+Buttons are piling up: nine of them now, three rows. ISKA, VETH, Cast Light, coal, fire, draught.
+11:22 (clock 2 h 01, really about 1 h 32). On the way, The Wishing Stones: small things left on a
+cairn, a bead, a bent coin. Only button was "Pray", I wanted to make a WISH and leave something. "the
+ache goes out of your wounds" when I hadn't any. DOESN'T FIT, only noticed.
+A chest with 17 silver and a draught. The other chest was 17 too. Spooky hump under the snow in "The
+Sleeper's Hollow"; I tiptoed off.
+The gap: THREE WOLVES lying across it "the way dogs wait at a gate". My stomach sank, here's the
+fight. But then: a stone with a tally of cattle, each row shorter, "the last row has nine strokes in
+it, and below that the stone is clean." And two rings of burnt stones, one each side. So I thought,
+the drovers lit fires! Tapped the ring, pressed Light fire, and the wolves got up and left, "the way
+their mothers must have taught them to". I SOLVED it. Nobody told me. That felt better than any word
+puzzle this month. (shots/gap-wolves.) TOLD "something always lives in a gap": true.
+Bit off: it says a fire at EACH side, and lighting one was enough. I was about to go and do the
+second. Only noticed; glad really.
+That box describing it before I lit it did hand me the answer a bit, but I'd got there first.
+11:35 (clock 2 h 04, really about 1 h 35). The Lookout. The words said iron pegs like a ladder. I
+tapped two big crags, nothing said, no pegs that I could see; third go, the little rock in front.
+They ARE drawn, tiny. Fair enough. Climbed up: Hollowmere, tiny, "with smoke going straight up from
+all eleven of its roofs... You sit and look at it for a while before you climb down." Oh, I loved
+that. My eleven roofs. BUT the picture didn't change, it's still my head stuck behind a rock. That
+was the one time I'd have paid to SEE it.
+"Look around" said "A gap goes through it to the north. / There is a gap through it to the north."
+twice running. Daft.
