@@ -448,3 +448,32 @@ DOESN'T FIT (the map): place names sit halfway between two drawings, so you read
 - DOESN'T FIT (picture): he's drawn standing bolt upright. The text is so good about him sitting that it's a real shame. Also "sit with him": "An old man is not here." (I didn't say old man.)
 - It's raining, out of a blue sky, while the words say the cloud's torn open and the sun's on the ground. Fine, April.
 There's a button that says "Push the slab". Here we go. Going down into a thing!
+
+**7h36, The Laid Mound.** (shots: laid-mound, laid-hall) Pushed the slab and it had me cut a pine pole with the hatchet and lever it, "a finger's width at a time... your shoulders will remember it". It used a thing I own the way I'd have used it. "Going into the dark: Something nearby is breathing, and you hope it is you."
+SOL wasn't wrong, only early: "For a moment it is noon in the passage, and the wheel over the way on throws its shadow down the floor: a wheel of light, with a dark hub. It was cut to be seen by that light, and not by a torch." The wheel is "the sun, drawn by somebody who expected to see it again."
+ORUN: "one pair of boots, going down heavy and coming back up light, and again, and again."
+Then the hall: the dead on shelves, wrapped, feet to the way on, "On each chest is a flat stone, as much as a grown person can lift. One shelf is bare, with its stone lying on the floor in front of it." The stones are "field stones and river stones, and one is half of a quern. They were brought down here one at a time from somewhere people lived."
+OH. The one pair of boots. When people started getting up and walking north, someone here carried every one of their own down and put a stone on them to keep them home. And one got up anyway. ORUN: "bare feet, from the bare shelf, going to the back wall and standing there a long while, and then going on, down."
+DOWN. Not out. Why down? What was on the back wall?
+"Lift the stone": "It is heavy, and it was put there to be heavy, and under the folded hands beneath it something glints. Lift it, if you mean to." No. I do not mean to. (First time in years a game has offered me loot and I've been ASHAMED.)
+This is the best dungeon premise I've seen. Not a trap in it so far.
+
+**7h45, the bottom.** (shot: last-room) Third room: flags worn hollow by feet "all but one, near the way on, that nobody has worn at all". I'd have spotted that without ORUN. Typed "step over the pale flagstone" and: "You go round the pale flagstone the way the feet went, close along the wall, and nothing happens, which is what you wanted to happen." Ha. A trap that's fair, drawn, and has a joke.
+Then the round room. "On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands." 
+...The one who carried the others. Last one left, nobody to put the stone on. So they did it themselves.
+"Two of the dead stand against the back wall with their faces to the stone, as close to it as they can get... The back wall is the north wall." (That's why down. It isn't down, it's NORTH.) ORUN: "worn in a ring, all the way round, by somebody walking it... Then two marks in the middle, where somebody knelt; and the ring stops."
+Names cut in the wall "each by a different hand": STEINAR. RUNA. EGIL. RAG- and the chisel laid down beside its mallet "the way somebody lays down tools they mean to pick up again".
+And SOL: the dead turn their faces away and turn back. "The one on the floor does not move at all."
+I have played forty years' worth of dungeons and I don't think one's done that to me. No boss. No key. It isn't even marked. This is the best side place in the game and it is better than most games' main ones. It's AFTER THE END for me because I got ORUN last.
+DOESN'T FIT, and it hurts because of where it is: "finish the name" -> "You ... finish the name: RAGNHILD." How do I know that? Nothing anywhere told me. RAG could be RAGNA, RAGNAR, RAGNVALD. I even KNOW a Ragna. Let it be a thing I have to find out (the marks on the shelves? a quern half with a name on it back at that Cold Camp? ask Marta, who knew who lived there?) and carry back. As it is, the narrator knew and I didn't, which is the one thing the game's been careful never to do. (words vs story; cost: the end of the best side story)
+DOESN'T FIT: the call has stopped. She's let go; "not one of them gets up"; the one sitting outside this very mound "has heard it". But the two in here are still pressed up to the north wall listening. In winter that's horrifying. Now it reads like nobody told the room. It should have changed: I'd have come down and found them sitting.
+DOESN'T FIT (small): one bare shelf, two dead at the wall. Where's the other's shelf?
+There's a button "Take the treasure". It was a gift to the first of them. I'm rich. I leave it. The game says nothing about my leaving it, and that's right.
+Verdict on going down: worth more than the fifteen minutes. Worth the evening.
+
+**7h48, back in the hall by the coal** ("the snow, the cold and the long way back all fold up like a letter").
+ORUN in the hall: "Under the cup the board is worn into a shallow ring; and round it, fainter and fainter, one laid over another, are the rings of other cups on other tables, older than this one. Always in the same place: at the end nearest the door, where somebody coming in out of the cold would sit down first." 
+And TOVA: "Marta says I'm to stop. I said you hadn't got one, and everybody has to have one, and she said it wasn't mine to give." Tova lowers her voice. "My da's Odd. So you can be Even. Don't tell her."
+She's NAMED me. Seven hours without a name and a nine-year-old gives me one out of a pun on her dad's. I laughed out loud and then went a bit quiet. Something changes how I saw a thing before: I'd taken "you have no name" for the usual cheap amnesiac hero. It was being saved.
+DOESN'T FIT: Marta about "ragnhild" and "the mound": nothing. I went and found eight or nine people in a hill and put the last name on the wall, and I've nobody in the world to tell. She answers "the mound" with the speech about the barrow, word for word again, and "ragnhild" with "Thane. You have the look of someone with idle hands." She is the person who'd have wanted to know.
+DOESN'T FIT (small): VETH down in the round chamber: "The snow in front of you jumps away from the word in a ring." No snow down there to speak of. "say iska" down there: "Frost runs out over the ground." Fine.
