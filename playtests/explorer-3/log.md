@@ -213,3 +213,21 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - And then, the thing I play these games for: the camper by the tower, whose fire I accidentally put out yesterday by saying ISKA next to it: "Whatever it was you did to my fire, don't do it again. It got up. I'd like to know why it lay down." NOBODY REMEMBERS THAT KIND OF THING IN GAMES. That is a bigger wow than any cutscene.
 - "Everything in this camp was somebody else's once, and none of it was ever yours." Reavers have a voice.
 - So, being south, I go south: Giant's Table, 4 south and 1 east. My own choice, Marta's job in the north can wait. WANT TO.
+
+10:54 (3 h 46). **The Toll-House.**
+- From the wall, LOOK tells me an old road goes into a notch to the west with grey shapes across it, and a roofless house with smoke to the east. As I walked the bearing changed: "close by to the east", "a long way to the west". Landmarks seen from far off that move properly as you walk. This is how you make a flat screen-by-screen country feel like a place. Very good.
+- An empty reaver camp on the way, "the fire is burning down, the tents hang open". Nothing to take although "whatever these people took from other people is lying about". SEARCH TENTS and SEARCH CAMP gave me the general description. DOESN'T FIT: the heap is in the words, not on the screen, and can't be touched. Cost: small disappointment; exactly the kind of place I'd loot.
+- Toll-House: the best looking single screen so far. A chain across a gap in the wall and three men (shots/toll-house.png). The board: "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING." and over it in chalk "ALL OF IT". Then he itemises: "That's 4 silver and 6 red draughts." They counted my bag. Wonderful. Whole history of a road in two notices.
+- I argued: "Read the board. The chalk, not the paint." I showed the ring: "All of it, not bits." They took my typing seriously.
+- Asking about Eyvind, or about work, just repeats the itemised line. "There's a man at the Ferry who buys skins" hangs in that speech with no reason to be there: DOESN'T FIT, I have no skins. TOLD: a Ferry, a man who buys skins.
+- PUZZLE: getting past. Fenn had said ISKA stops a man "Long enough to walk past." So I said ISKA and walked under the chain. "You duck under the chain beside a man who cannot turn his head to see you do it... and the chain is swinging." I laughed out loud. That's a D&D solution, and it cost nothing, and it was MY idea (well, Fenn's). Second nearest-to-wow of the sitting. Fair, layered: pay, talk, fight, or this.
+- DOESN'T FIT: Runa on the first day told me about the stone table, how many ridges, and the gap. Today, asked about the table, the notch or the toll-house: "If it doesn't grow, I've no opinion about it." She had an opinion yesterday. Cost: medium; I trust ASK less.
+- Runa on the news: "She swallowed it? All of it? Then she'll do. She'll be loud for a month." "And Marta stopped. I'd not have bet on that. No. For a child, I would." Reacts to the hall. Good.
+- DOESN'T FIT: at the High Garth LOOK says only "A steading, small and stubborn, where the path gives out" while the path runs clean across the screen from edge to edge and Runa stands at her door. Cost small.
+
+10:55 (3 h 52). Over the wall, at night, in freezing fog.
+- "The tracks in the snow on this side of the wall are bigger." Uneasy. Good.
+- A cairn: "an arrow is scratched, pointing north-west, and beside it what might be a kettle, or a helmet." I want to know. Old boot prints: "The left foot goes in deeper than the right." WANT TO follow.
+- A dead man half seen in the fog with the deer dissolving in dots behind him (shots/dead-man-in-fog.png). "It has the walk of somebody who has been going to the same place for a long time and is no nearer." Best monster description I have read in a while. Beaten, it lies "with its face to the north. For now."
+- I SAID VETH IN THE FOG AND THE FOG WENT AWAY. The whole valley opened up behind the dead man, mountains and all, for as long as the word lasted, then closed back in. I only meant to shove him. Nobody told me. This is what a magic SYSTEM is: the word means open, so it opens. Real wow, a grin.
+- Fight itself: flame, flame, VETH, guard, hit. Fine, slightly fiddly, over quickly. Took off a slice of health.
