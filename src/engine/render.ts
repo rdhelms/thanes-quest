@@ -1,6 +1,7 @@
 // Draws one frame into a 320x200 indexed framebuffer from the simulation and interface state.
 // Pure with respect to the game: it reads state and keeps only caches.
 
+import { above, below, type Beyond } from './beyond';
 import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
@@ -16,7 +17,7 @@ import { all } from './rules';
 import { PH, PW, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
-import type { Act, CharSpec, Dir, Shot } from './types';
+import type { Act, CharSpec, Dir, SceneDef, Shot } from './types';
 
 export const SW = 320;
 export const SH = 200;
@@ -107,6 +108,22 @@ export class Renderer {
   private cam = { x: 0, room: '' };
   /** The game's words are shown beside the picture (a phone held upright): no box is drawn over it. */
   panel = false;
+  /**
+   * Rows of the place to draw beyond the picture, over it (more sky, or a high roof) and under it
+   * (the ground running on toward the eye). A phone held upright is taller than the picture is, and
+   * fills the rest of its screen with them. Nothing happens there: nobody can walk on them. With any,
+   * the page also shows for itself what is otherwise written over the picture (see `bare`).
+   */
+  extra = { up: 0, down: 0 };
+  /** What is drawn on those rows just now, `extra.up` rows and `extra.down` rows of indexed colour. */
+  top = new Uint8Array(0);
+  foot = new Uint8Array(0);
+  /** The page shows the bars, the names and the frost and blood at the edges: none of it is drawn over the picture. */
+  private get bare(): boolean {
+    return this.extra.up + this.extra.down > 0;
+  }
+  /** Looking about: how far the view has been dragged from where it would be. It goes back as the hero moves. */
+  peek = 0;
   /** The falling snow's own clock: it stands still while ISKA holds it. */
   private snowT = 0;
   private snowAt = 0;
@@ -235,6 +252,29 @@ export class Renderer {
         const a = this.veilAt(x, gy, x, y, tick, sc.pri[i] > 0 && gy >= sc.walkTop ? THING_VEIL : 0.97);
         if (a > bayer4(x, y) * 0.94 + 0.03) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
       }
+    const { up, down } = this.extra;
+    for (let y = 0; y < up; y++)
+      for (let x = 0; x < PW; x++) if (this.veilAt(x, -400, x, y, tick) > bayer4(x, y - up & 3) * 0.94 + 0.03) this.top[y * PW + x] = this.veilColour(x, y - up & 3);
+    for (let y = 0; y < down; y++)
+      for (let x = 0; x < PW; x++) if (this.veilAt(x, PH + y, x, PH + y, tick) > bayer4(x, y) * 0.94 + 0.03) this.foot[y * PW + x] = this.veilColour(x, y);
+  }
+
+  private around = new Map<string, Beyond>();
+  /** Lay out what lies over and under the picture, as the place itself goes on there. */
+  private beyond(id: string, def: SceneDef, sc: Scene, dark: boolean, grey: boolean): void {
+    const { up, down } = this.extra;
+    if (this.top.length !== up * PW) this.top = new Uint8Array(up * PW);
+    if (this.foot.length !== down * PW) this.foot = new Uint8Array(down * PW);
+    if (dark) return void (this.top.fill(UI.black), this.foot.fill(UI.black));
+    const key = `${id}|${grey}|${up}|${down}`;
+    let b = this.around.get(key);
+    if (!b) {
+      // A few places' worth, and no more: a long walk goes through hundreds of them.
+      if (this.around.size > 12) this.around.clear();
+      this.around.set(key, (b = { top: above(sc, def, up, grey), foot: below(sc, def, down) }));
+    }
+    this.top.set(b.top);
+    this.foot.set(b.foot);
   }
 
   private ground(sc: Scene, i: number, x: number, y: number, dim: number): number {
@@ -577,6 +617,7 @@ export class Renderer {
    * only once he is a little way off the middle, so that a step or two does not swing the picture.
    */
   private aim(shell: Shell): void {
+    // Drawn on for the page, the picture is as wide as the page asks for.
     const w = shell.modal?.k === 'map' ? SW : Math.max(160, Math.min(SW, Math.round(this.zoomW)));
     if (w >= SW) {
       this.view = { x: 0, w: SW };
@@ -600,7 +641,9 @@ export class Renderer {
     const target = Math.max(lo, Math.min(hi, want - w / 2));
     if (fresh) this.cam = { x: Math.max(lo, Math.min(hi, focus - w / 2)), room: sim.state.room };
     else this.cam.x += (target - this.cam.x) * 0.12;
-    this.view = { x: Math.max(lo, Math.min(hi, Math.round(this.cam.x))), w };
+    if (fresh || foes.length || p.act === 'walk') this.peek = Math.abs(this.peek) < 1 ? 0 : this.peek * 0.85;
+    this.peek = Math.max(lo - this.cam.x, Math.min(hi - this.cam.x, this.peek));
+    this.view = { x: Math.max(lo, Math.min(hi, Math.round(this.cam.x + this.peek))), w };
   }
 
   private box(cols: number, rows: number): { x: number; y: number } {
@@ -632,7 +675,7 @@ export class Renderer {
     const { fb } = this;
     // With the words beside the picture, nothing is drawn over it but the game's name on the title page.
     if (this.panel && m.k !== 'map') {
-      if (m.k === 'list' && m.banner) {
+      if (m.k === 'list' && m.banner && !this.bare) {
         const bx = this.view.x + ((this.view.w - m.banner.length * 16) >> 1);
         drawText(fb, SW, bx + 2, 26, m.banner, UI.black, -1, 2);
         drawText(fb, SW, bx, 24, m.banner, UI.gold, -1, 2);
@@ -699,6 +742,14 @@ export class Renderer {
       if (first > 0) arrow(top, false);
       if (first + n < m.items.length) arrow(top + (n - 1) * pitch + 4, true);
     }
+  }
+
+  /** Whatever is lending the hero its help just now (a ward, borrowed strength, a carried light, something drunk), and what the cold has done. */
+  boons(sim: Sim): string[] {
+    const st = sim.state;
+    const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
+    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
+    return [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', until('rested') ? 'Rested' : '', chill].filter(Boolean);
   }
 
   /** How to leave what is open, in a word or two: back to the menu, or out to the game. */
@@ -939,16 +990,22 @@ export class Renderer {
     for (let x = 0; x < PW; x++) {
       const strength = clamp((vnoise(x * 0.012, t * 0.2 + day, 8) - 0.18) * 2.6) * depth;
       if (strength <= 0) continue;
-      const top = 1 + 6 * Math.sin(x * 0.021 + t * 0.6) + 7 * vnoise(x * 0.03, t * 0.3, 5);
-      const len = 20 + 20 * vnoise(x * 0.06 + 40, t * 0.5, 6);
+      // With more sky over the picture the curtains hang in that, and are the longer for it.
+      const { up } = this.extra;
+      const top = up ? 20 - up + 16 * Math.sin(x * 0.021 + t * 0.6) + 20 * vnoise(x * 0.03, t * 0.3, 5) : 1 + 6 * Math.sin(x * 0.021 + t * 0.6) + 7 * vnoise(x * 0.03, t * 0.3, 5);
+      const len = (20 + 20 * vnoise(x * 0.06 + 40, t * 0.5, 6)) * (up ? 1 + up / 80 : 1);
       const ray = 0.4 + 0.6 * vnoise(x * 0.45, t * 1.2, 7);
       for (let k = 0; k < len; k++) {
         const y = Math.round(top + k);
-        if (y < 0 || y >= PH) continue;
+        if (y < -up || y >= PH) continue;
         const i = y * PW + x;
-        if (sc.ramp[i] !== R.sky || sc.pri[i] !== 0) continue;
+        if (y >= 0 && (sc.ramp[i] !== R.sky || sc.pri[i] !== 0)) continue;
         const s = strength * ray * (1 - k / len) ** 0.8;
-        if (s < 0.04 + 0.62 * bayer4(x, y)) continue;
+        if (s < 0.04 + 0.62 * bayer4(x, y & 3)) continue;
+        if (y < 0) {
+          this.top[(y + up) * PW + x] = sceneColour(R.glow, 0.45 + 0.55 * s, x, y & 3);
+          continue;
+        }
         this.fb[(y + PIC_Y) * SW + x] = sceneColour(R.glow, 0.45 + 0.55 * s, x, y);
       }
     }
@@ -973,6 +1030,9 @@ export class Renderer {
       if (hash2(k, 5, 19) > depth) continue;
       const x = Math.floor(hash2(k, 1, 19) * PW);
       const y = Math.floor(hash2(k, 2, 19) ** 1.4 * 78);
+      // And the same number again, higher up, where there is any higher to see.
+      const up = this.extra.up - 1 - Math.floor(hash2(k, 4, 19) * 100);
+      if (up >= 0) this.top[up * PW + x] = spriteColour(R.star, ((tick >> 3) + k * 5) % 23 === 0 ? 0 : hash2(k, 6, 19) < 0.3 ? 3 : 0);
       if (!sky(x, y)) continue;
       const twinkle = ((tick >> 3) + k * 7) % 23 === 0;
       this.fb[(y + PIC_Y) * SW + x] = spriteColour(R.star, twinkle ? 0 : hash2(k, 3, 19) < 0.3 ? 3 : 0);
@@ -1010,6 +1070,7 @@ export class Renderer {
     const sky = this.sky;
     if (dark) fb.fill(UI.black, PIC_Y * SW, (PIC_Y + PH) * SW);
     else fb.set(this.pic(sim.sceneKey(), sc, !!sky?.cloud).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
+    if (this.bare) this.beyond(sim.sceneKey(), sim.room.scene, sc, dark, !!sky?.cloud);
 
     const outdoors = sim.room.scene.kind === 'outdoor';
     // The sun's word makes a noon of any hour, for a moment, and lets it go again.
@@ -1158,13 +1219,13 @@ export class Renderer {
       const scale = ban.text.length * 16 <= vw - 16 ? 2 : 1;
       const bx = vx + ((vw - ban.text.length * 8 * scale) >> 1);
       const by = PIC_Y + 8;
-      for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
-      drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
+      if (!this.bare) for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
+      if (!this.bare) drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
     }
     // The cold creeps in from the edges of the picture as it gets into the hero, and goes as it goes.
-    if (!dark) this.frost(warmth(sim));
+    if (!dark && !this.bare) this.frost(warmth(sim));
     // Struck, the edges of the picture go red for a moment: on a small screen, a blow taken must not be missed.
-    if (jolt && shell.jolt.hurt) {
+    if (jolt && shell.jolt.hurt && !this.bare) {
       const w = jolt > 2 ? 3 : 2;
       const { x: vx, w: vw } = this.view;
       this.fill(vx, PIC_Y, vw, w, UI.health);
@@ -1173,6 +1234,9 @@ export class Renderer {
       this.fill(vx + vw - w, PIC_Y, w, PH, UI.health);
     }
 
+    // Whatever falls over the picture falls over the rest of the page too: the same flakes, on into
+    // the rows above and below, where they were or will be.
+    const clear = this.bare && outdoors ? fb.slice(PIC_Y * SW, (PIC_Y + PH) * SW) : null;
     // Out in the weather: the snow falls as the weather has it, and a wind drives it, and lifts
     // what lies on the ground and runs it along in streaks.
     if (outdoors && sky) this.weatherSnow(sc, sky, stilled);
@@ -1216,6 +1280,17 @@ export class Renderer {
       }
     }
 
+    if (clear) {
+      const { up, down } = this.extra;
+      for (let y = 0; y < PH; y++)
+        for (let x = 0, i = y * PW; x < PW; x++, i++) {
+          const c = fb[PIC_Y * SW + i];
+          if (c === clear[i]) continue;
+          if (y - PH + up >= 0) this.top[(y - PH + up) * PW + x] = c;
+          if (y < down) this.foot[y * PW + x] = c;
+        }
+    }
+
     this.statusLine(shell);
 
     // Typing line
@@ -1249,12 +1324,8 @@ export class Renderer {
     const tips = p.nock && sim.content.items[p.weapon ?? '']?.kind === 'bow' ? p.nock : null;
     const held = [...[p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id), ...(tips ? [`${p.inv[tips]} ${sim.content.items[tips].name}${p.inv[tips] === 1 ? '' : 's'}`] : [])];
     const hands = held.length ? `[${held.join(' + ')}]` : '';
-    // Whatever is lending its help just now, at the right-hand end: a ward, borrowed strength, a carried light.
-    const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
-    // And whatever the cold has done: it is said here too, for as long as it lasts.
-    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
-    // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind.
-    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', until('rested') ? 'Rested' : '', chill].filter(Boolean).join(' ');
+    // Whatever is lending its help just now, and whatever the cold has done, at the right-hand end.
+    const boons = this.boons(sim).join(' ');
     if (boons) drawText(fb, SW, SW - boons.length * 8, PIC_Y + PH + 16, boons, UI.gold);
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.
@@ -1267,7 +1338,7 @@ export class Renderer {
 
     // Something that takes a whole fight to bring down gets its name and its health across the top.
     const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai === 'boss');
-    if (boss) {
+    if (boss && !this.bare) {
       const name = sim.content.enemies[boss.ref].name;
       const w = Math.min(160, this.view.w - 16);
       const x0 = this.view.x + ((this.view.w - w) >> 1);
