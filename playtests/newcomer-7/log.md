@@ -353,3 +353,40 @@ Slept. "You wake whole, and warm through, and for a moment you do not know where
 you do." That's lovely. That's somebody who had nowhere.
 This half hour's been the cosiest bit of anything I've played on a phone. I want curtains.
 Snag: I need NIGHT for the Giant's Table and bed only gets me morning.
+12:25 (clock 2 h 27, really about 1 h 47). DOESN'T FIT: outside my hut it's a white-out, can hardly
+see the trees; one step east at the Table it's bright blue sky (shots/giants-table-day). Only noticed.
+31 silver in a chest by my hut. Rich.
+The Giant's Table: big picture, properly big. "IT SHOWS ITSELF WHEN THE SUN IS GONE" and I'd been
+worrying how to make it night, and there's a button: Wait. "The sun goes down. The cold comes up out
+of the ground." and a red letter lights up. Very nice moment. "it tastes like summer, which you do
+not remember ever having had." Good, sad. Word: SOL. TOLD (Fenn): held.
+DOESN'T FIT: the glowing letter is meant to be on the rock under the capstone and I'm meant to be on
+my back touching it. It's drawn hanging in thin air between the legs of the table. And it's the SAME
+letter, R, as on the tower stone that gave me ISKA. (shots/sun-rune) They're different words!
+12:38 (clock 2 h 29, really about 1 h 49). Breathed on the coal: "the long way back all fold up like
+a letter", and I'm on the hearth. Marta, not looking up: "Wipe your feet." I said "aww" out loud.
+And then Tova. She's knitted me a muffler out of Marta's own purple one, unravelled. "It's got a hole
+for your head. That was a mistake, but it works." She makes me bend down and tucks the end in, HARD.
+"I don't know how far a long way is." And my little man on the screen has purple at his neck now!
+(shots/tova-muffler-gift) That's it, I'm gone. Moment of the game so far. It isn't even a plot thing.
+The colour at the start ("the only colour about her") was for THIS. I didn't see it coming.
+DOESN'T FIT: Marta gave hers up, it's unravelled, and she's still standing there drawn with purple at
+her neck (same picture). Such a shame, it's the one thing you'd look at. And Tova "sitting by the
+hearth" is drawn in bed. Noticed, winced.
+12:43 (clock 2 h 34, really about 1 h 53). Walked by map to the Last Steading and on to Thorn Dell for
+the Elder's job, expecting a fight and dreading it. There was a button "Talk to the old reaver", so I
+tapped that, of course. "I can hear you from there." And then: it's his MOTHER on the sledge. She was
+born in Hollowmere and he's taking her home to be put with her own people. They've sat a fortnight
+"working out how a reaver asks a village for anything". Oh, that's good. That's properly good. I came
+to throw them out. "Tell her the name was Ragna, and see what she says." I want to do this one, I'm
+not doing it for the 25 silver.
+DOESN'T FIT (big one, and right after): I walked over to look at the sledge, respectfully, and the old
+man swung his sword at me. A gold ! and "The old reaver's blade. He is slower than he was, and not by
+much." We had JUST talked. I ran back to the fire, tapped Talk, and he says calmly "Ask her. We'll be
+here. We've nowhere else to be." So he stabs me and goes on with the conversation. It broke the
+loveliest side story so far in two seconds. "keep to their own ground, and watch you" was in the long
+Look around text, which I only read because I was looking for the sledge. (shots/ragna-attacked)
+Also my man stands IN the campfire and nothing happens. Small.
+The dead oak with "something in its branches" is the Hanging Tree, north-east. "not hung up on the oak
+with ours". So that's not reavers murdering people, that's how they bury them? Theory: Brekka's
+got it wrong about the Hanging Tree.
