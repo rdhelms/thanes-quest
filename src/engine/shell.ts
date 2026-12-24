@@ -12,6 +12,7 @@ import { ICONS } from './icons';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { PH, PW } from './scene';
+import { offerOf } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { routeTo, type Pace } from './walk';
@@ -1259,7 +1260,8 @@ export class Shell {
       const left = p.cd[id] ?? 0;
       belt.push(left > 0 ? { label: w.verb.toUpperCase(), line: w.verb, wait: Math.ceil(left / 20) } : { label: w.verb.toUpperCase(), line: w.verb });
     }
-    for (const id of p.spells) belt.push({ label: `Cast ${c.spells[id]?.name ?? id}`, line: `cast ${id}` });
+    const busy = this.pressed();
+    for (const id of p.spells) belt.push(offerOf(sim, id, busy));
     const draughts = p.inv.potion ?? 0;
     const drink: Offer = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
     if (draughts > 0) belt.push(drink);
@@ -1324,10 +1326,10 @@ export class Shell {
     const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
     if (shown.length <= OFFERS) return shown;
     // Too many: spells are dropped from the end before anything else.
-    const spells = new Set(p.spells.map((id) => `cast ${id}`));
+    const isSpell = (line: string): boolean => p.spells.some((id) => line === `cast ${id}` || line.startsWith(`cast ${id} at`));
     let over = shown.length - OFFERS;
     const out = [...shown];
-    for (let i = out.length - 1; i >= 0 && over > 0; i--) if (spells.has(out[i].line)) out.splice(i, 1), over--;
+    for (let i = out.length - 1; i >= 0 && over > 0; i--) if (isSpell(out[i].line)) out.splice(i, 1), over--;
     return out.slice(0, OFFERS);
   }
 

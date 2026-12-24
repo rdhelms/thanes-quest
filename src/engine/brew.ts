@@ -6,7 +6,8 @@
 // breath, a little health or a little warmth, and is said to.
 
 import { plantShows } from './weather';
-import { warm } from './cold';
+import { fireLow, warm } from './cold';
+import { canPay, learnUse, pay } from './spellwork';
 import { due, scentName } from './wildlife';
 import { parseWild, roomOf } from './frontier';
 import { gainSkill, hasPerk } from './growth';
@@ -63,11 +64,14 @@ export function draughtOf(b: BrewDef, effects: string[]): string {
   return b.known?.[key(effects)] ?? `brew:${key(effects)}`;
 }
 
+/** What more a draught of these effects does than they would, if it is one of those. */
+const blendOf = (b: BrewDef, effects: string[]): NonNullable<BrewDef['blends']>[string] | undefined => b.blends?.[key(effects)];
+
 const listed = (parts: string[]): string => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
 /** The name of a draught of these effects. */
 export function draughtName(b: BrewDef, effects: string[]): string {
-  return `draught of ${listed(Object.keys(b.effects).filter((e) => effects.includes(e)).map((e) => b.effects[e].name))}`;
+  return blendOf(b, effects)?.name ?? `draught of ${listed(Object.keys(b.effects).filter((e) => effects.includes(e)).map((e) => b.effects[e].name))}`;
 }
 
 /**
@@ -127,6 +131,7 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
   const f = sim.state.flags;
   const said: string[] = [];
   const long = strength < 1 ? 1 : keeping(sim);
+  const blend = strength < 1 ? undefined : blendOf(b, effects);
   for (const id of effects) {
     const e = b.effects[id];
     if (!e) continue;
@@ -138,6 +143,12 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
     if (e.breath !== undefined) p.sp = e.breath > 0 ? Math.min(p.maxSp, p.sp + p.maxSp * e.breath * s) : 0;
     for (const flag of [e.boon, e.also]) if (flag) f[flag] = Math.max(Number(f[flag] ?? 0), sim.state.tick + Math.round((e.ticks ?? 0) * s * long));
     said.push(e.felt);
+  }
+  // What some of them do together, and none of them does alone.
+  if (blend) {
+    if (blend.boon) f[blend.boon] = sim.state.tick + Math.round((blend.ticks ?? 0) * long);
+    if (blend.mana) p.mp = p.maxMp;
+    said.push(blend.felt);
   }
   return said;
 }
@@ -185,6 +196,16 @@ function livingIn(sim: Sim, id: string): Map<string, number> {
     out.set(s.kind, (out.get(s.kind) ?? 0) + 1);
   }
   return out;
+}
+
+/** With a keen nose, out in the wild: the kinds of thing living in the screen on each side, for the picture's edges. */
+export function scents(sim: Sim): { side: 'n' | 'e' | 's' | 'w'; kinds: string[] }[] {
+  if (!def(sim) || !boon(sim, 'keen') || !parseWild(sim.state.room)) return [];
+  return SIDES.flatMap(([side]) => {
+    const to = sim.room.exits?.[side as 'n'];
+    const kinds = to && parseWild(to) ? [...livingIn(sim, to).keys()] : [];
+    return kinds.length ? [{ side: side as 'n', kinds }] : [];
+  });
 }
 
 /** With a keen nose, out in the wild: what can be smelt in the screens on every side. Null where there is nothing to say. */
@@ -284,6 +305,11 @@ function smell(sim: Sim, plant: string): void {
 function brew(sim: Sim, plants: string[]): void {
   const b = def(sim)!;
   const w = b.words;
+  // With no fire, the Flame spell will boil it, for whoever has the strength for it.
+  const spell = !canBrewHere(sim);
+  if (spell && !pay(sim, 'flame')) return;
+  if (spell) learnUse(sim, 'flame.pot');
+  const at = (t: string): string => (spell ? t.replace('over the fire', sim.content.spellwork!.words.byFlame) : t);
   for (const id of plants) sim.lose(id);
   const fx = effectsOf(b, plants);
   sim.sound('take');
@@ -291,7 +317,9 @@ function brew(sim: Sim, plants: string[]): void {
     const tried = new Set(String(sim.state.flags['brew.none'] ?? '').split(';').filter(Boolean));
     tried.add([...plants].sort().join(','));
     sim.state.flags['brew.none'] = [...tried].join(';');
-    sim.say(w.nothing.replace('%s', listed(plants.map((id) => name(sim, id)))));
+    // It is hot water, all the same.
+    warm(sim, 8);
+    sim.say(at(w.nothing.replace('%s', listed(plants.map((id) => name(sim, id))))));
     return;
   }
   // Each of what went in is seen to have done its part.
@@ -309,8 +337,13 @@ function brew(sim: Sim, plants: string[]): void {
   const bad = poured.filter((e) => b.effects[e].bad);
   let said = w.made.replace('%s', listed(plants.map((id) => name(sim, id)))).replace('%d', flasks > 1 ? sim.named(item, flasks) : `a ${name(sim, item)}`);
   if (found.length) said += ' ' + w.found.replace('%s', found.join('; '));
+  const blend = blendOf(b, poured);
+  if (blend && !sim.state.flags[`brew.blend.${key(poured)}`]) {
+    sim.state.flags[`brew.blend.${key(poured)}`] = true;
+    said += ' ' + w.blended.replace('%d', blend.name).replace('%e', blend.does);
+  }
   if (bad.length) said += ' ' + w.badMade;
-  sim.say(said);
+  sim.say(at(said));
   gainSkill(sim, 'brewing', BREWED + found.length * FOUND);
   if (!sim.state.flags['brew.first']) {
     sim.state.flags['brew.first'] = true;
@@ -404,11 +437,11 @@ export function brewCommand(sim: Sim, verb: string, nouns: string[], afoot: stri
   if (!canBrewHere(sim)) {
     // A fire in sight is walked to first, and the line said again there.
     const flame = afoot && Number(sim.state.flags.stilled ?? 0) <= sim.state.tick ? sim.scene().flames.filter((f) => !f.flat).sort((a, b) => Math.hypot(a.x - sim.p.x, a.y - sim.p.y) - Math.hypot(b.x - sim.p.x, b.y - sim.p.y))[0] : undefined;
-    if (flame) {
+    if (flame && !fireLow(sim)) {
       sim.approach({ x: flame.x, y: Math.max(flame.y + 8, sim.scene().walkTop + 2), d: 40 }, afoot!);
       return true;
     }
-    return said(sim, w.noFire);
+    if (!canPay(sim, 'flame') || !sim.content.spellwork) return said(sim, w.noFire);
   }
   const plants = named.filter((x): x is string => !!x);
   const missing = plants.find((id) => !((sim.p.inv[id] ?? 0) > 0));
@@ -447,7 +480,8 @@ export function brewLook(sim: Sim, id: string): string {
   if (b && made.length) {
     const long = lasting(sim, made);
     const [spans, once] = [made.filter((e) => b.effects[e].hold ?? b.effects[e].ticks), made.filter((e) => !(b.effects[e].hold ?? b.effects[e].ticks))].map((list) => list.map((e) => b.effects[e].does));
-    return b.words.doesLine.replace('%s', [...(once.length ? [listed(once)] : []), ...(spans.length ? [`${listed(spans)}, for ${long}`] : [])].join('; and it '));
+    const more = blendOf(b, made);
+    return b.words.doesLine.replace('%s', [...(more ? [more.does] : []), ...(once.length ? [listed(once)] : []), ...(spans.length ? [`${listed(spans)}, for ${long}`] : [])].join('; and it '));
   }
   if (!b || !p) return '';
   const k = knownOf(sim, id);
@@ -469,6 +503,8 @@ export function brewJournal(sim: Sim): string[] {
   }
   const sure = pairs(sim, Object.keys(b.plants));
   if (sure.length) lines.push(b.words.known, ...sure.map(([a, c2, fx]) => `  ${cap(listed(fx.map((e) => b.effects[e].name)))}: ${name(sim, a)} and ${name(sim, c2)}`));
+  const named = Object.entries(b.blends ?? {}).filter(([k]) => sim.state.flags[`brew.blend.${k}`]);
+  if (named.length) lines.push(`${b.words.blends.replace('%n', String(named.length)).replace('%m', String(Object.keys(b.blends!).length))}`, ...named.map(([, x]) => `  ${cap(x.name)}: it ${x.does}`));
   const none = String(sim.state.flags['brew.none'] ?? '').split(';').filter(Boolean);
   for (const n of none) lines.push(`  ${b.words.nothingOf.replace('%s', cap(listed(n.split(',').map((id) => name(sim, id)))))}`);
   return lines.length ? [b.words.journal, ...lines, ''] : [];

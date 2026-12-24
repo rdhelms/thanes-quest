@@ -22,7 +22,7 @@ const waste = (hz: number, seed: number): RoomDef['scene']['layers'] => [{ t: 'w
 
 /** Nothing burns in the still country, and the coal will not wake. */
 const noFire = (ids: string[]): RoomDef['rules'] => [
-  { on: ['light', 'light *', 'use flint', 'use flint *', 'cast flame'], if: [HELD], do: [{ say: 'Nothing will burn here. You strike the steel, and the sparks hang in the air like little red seeds, and go dark where they hang.' }] },
+  { on: ['light', 'light *', 'use flint', 'use flint *', 'cast flame'], aim: { at: 'light a fire', use: '', nouns: ['hearth', 'woodpile', 'camp', 'torch', 'lamp', 'candle', 'self'], quiet: true }, if: [HELD], do: [{ say: 'Nothing will burn here. You strike the steel, and the sparks hang in the air like little red seeds, and go dark where they hang.' }] },
   { on: ['warm', 'warm *'], if: [HELD], do: [{ say: 'There is nothing here to be warm by, and there has not been for a very long time.' }] },
   { on: ['listen', 'listen *'], if: [HELD, { at: ids }], do: [{ say: 'Nothing. No wind. You can hear your own eyelids.' }] },
 ];

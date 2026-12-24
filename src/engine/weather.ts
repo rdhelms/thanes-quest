@@ -111,6 +111,18 @@ const broken = (sim: Sim): boolean => Number(sim.state.flags['sky.sol'] ?? 0) > 
 const gusted = (sim: Sim): boolean => Number(sim.state.flags['sky.gust'] ?? 0) > sim.state.tick;
 export const stilled = (sim: Sim): boolean => Number(sim.state.flags.stilled ?? 0) > sim.state.tick;
 
+/** Is something a spell did to this place (a flag holding the room and the tick it wears off) still so? */
+export function spelt(sim: Sim, flag: string, room = sim.state.room): boolean {
+  const [at, until] = String(sim.state.flags[flag] ?? '').split('|');
+  return at === room && Number(until) > sim.state.tick;
+}
+
+/** Are the player's eyes made clear, by a draught or the Light spell: a fog thinner, and prints plainer? */
+export const sharpEyed = (sim: Sim): boolean => Number(sim.state.flags.clear ?? 0) > sim.state.tick;
+
+/** Is the air held still round the player by the Ward spell? */
+export const airStill = (sim: Sim): boolean => Number(sim.state.flags.ward ?? 0) > sim.state.tick;
+
 /** How open a place is to the wind: more the further out from home. */
 function exposure(sim: Sim): number {
   const at = cellOf(sim.content, sim.state.room);
@@ -267,6 +279,13 @@ export function moonRing(sim: Sim): boolean {
  * In a thaw it is the rain that takes them, and a wind does nothing to mud.
  */
 export function filled(sim: Sim): false | 'snow' | 'wind' | 'rain' {
+  const by = snowed(sim);
+  // The Light spell, held low, shows the edges of prints through new snow; it cannot put back what a wind took.
+  return by === 'snow' && spelt(sim, 'sky.lit') ? false : by;
+}
+
+/** Is the ground here under new snow, or scoured by the wind, or washed by the rain, whatever can be made out through it? */
+export function snowed(sim: Sim): false | 'snow' | 'wind' | 'rain' {
   if (!skyBites(sim) || hasPerk(sim, 'oldsnow')) return false;
   const sw = String(sim.state.flags['sky.swept'] ?? '').split('|');
   if (sw[0] === sim.state.room && Number(sw[1]) > sim.state.tick) return false;
@@ -298,7 +317,8 @@ export function plantShows(sim: Sim, item: string): boolean {
   if (!need || !skyBites(sim)) return true;
   if (need === 'clear') return !defOf(sim, skyNow(sim)).cloud || broken(sim);
   if (need === 'blown') return blown(sim);
-  return filled(sim) !== 'snow';
+  // New snow melted off with the Flame spell shows what it had covered; the Light spell only shows prints.
+  return spelt(sim, 'sky.melt') || snowed(sim) !== 'snow';
 }
 
 /**
@@ -395,12 +415,12 @@ export function stormy(sim: Sim): boolean {
 }
 
 export function stormStep(sim: Sim): boolean {
-  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts') && !hasPerk(sim, 'headdown') && !windowNear(sim);
+  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts') && !hasPerk(sim, 'headdown') && !windowNear(sim) && !airStill(sim) && !spelt(sim, 'firm');
 }
 
 /** Why a fire will not take here in this wind, if it will not: no spark in a wind, nothing at all in a storm, where nothing breaks it. */
 export function noFireHere(sim: Sim, how: string, trees: boolean): string | null {
-  if (!skyBites(sim) || trees || !exposed(sim) || stilled(sim)) return null;
+  if (!skyBites(sim) || trees || !exposed(sim) || stilled(sim) || airStill(sim)) return null;
   const k = skyNow(sim);
   const w = sim.content.weather!.words;
   if (k === 'blizzard') return String(w.noFire);

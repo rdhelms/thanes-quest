@@ -875,7 +875,7 @@ export const tarn: RoomDef = {
     { on: 'take amulet', if: [{ not: { flag: 'tarn.frozen' } }], do: [{ say: 'It is out in the middle, where the ice is clear as glass and nearly as thin. You can see the water moving under it.' }] },
     { on: 'iska', if: [{ flag: 'tarn.frozen' }], do: [{ say: 'The tarn is already frozen as hard as it can freeze. It creaks at you reproachfully.' }] },
     { on: 'iska', do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'ISKA. The word leaves your mouth as frost. Out on the tarn the ice groans, whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse now.' }] },
-    { on: ['cast frost', 'cast tarn'], if: [{ knows: 'frost' }, { not: { flag: 'tarn.frozen' } }], do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore. It would bear a horse now.' }] },
+    { on: ['cast frost', 'cast tarn'], aim: { at: 'thicken the ice', use: 'water', nouns: ['tarn', 'ground'] }, if: [{ knows: 'frost' }, { not: { flag: 'tarn.frozen' } }], do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore. It would bear a horse now.' }] },
     { on: ['take woodpile', 'take log'], if: [LIT], do: [{ say: '"I counted those," says Fenn, from wherever he is. You leave the pile alone.' }] },
     { on: ['take woodpile', 'take log'], do: [{ say: 'Birch, and frozen into one piece. It is somebody else\'s winter, stacked. You leave it.' }] },
     ...fennRules,

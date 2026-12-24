@@ -20,7 +20,7 @@ import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
 import { tamed } from './settle';
-import { filled, flyLow, lyingUp, sheltering, shyIn } from './weather';
+import { filled, flyLow, lyingUp, sheltering, shyIn, spelt } from './weather';
 import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
@@ -343,7 +343,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Anything wild minds movement more than it minds a shape: somebody standing still can be a good
   // deal nearer than somebody walking, and nearer still if they are hushed.
   // In a fog they let somebody come nearer still.
-  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim) * (hasPerk(sim, 'lightfoot') ? 0.8 : 1);
+  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim) * (hasPerk(sim, 'lightfoot') ? 0.8 : 1) * (Number(sim.state.flags.hare ?? 0) > sim.state.tick ? 0.3 : 1);
   // Just come into the place, they have not taken it in yet.
   if ((ai.settle ?? 0) > 0) ai.settle--;
   const tick = sim.state.tick;
@@ -582,7 +582,7 @@ export function snareState(sim: Sim, room = sim.state.room): 'none' | 'wait' | '
   if (!spawns.some((s) => s.kind === w.snare.takes)) return 'empty';
   const at = parseWild(room) ?? [0, 0];
   const roll = mix(set, at[0], at[1], 77) / 4294967296;
-  if (spawns.some((s) => s.kind === w.snare.robber) && roll < 0.3) return 'robbed';
+  if (spawns.some((s) => s.kind === w.snare.robber) && roll < 0.3 && !sim.state.flags[`snare.${room}.ward`]) return 'robbed';
   return roll < 0.85 ? 'hare' : 'empty';
 }
 
@@ -789,6 +789,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
     if (take) {
       sim.state.flags[`snare.${id}`] = false;
       sim.state.flags[`snare.${id}.got`] = false;
+      delete sim.state.flags[`snare.${id}.ward`];
       sim.setThing('snare', false);
       sim.give(w.snare.item);
       return void sim.say(w.words.snareUp), true;
@@ -798,6 +799,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
   if (st === 'hare' && !sim.fits(w.snare.takes)) return void sim.say(sim.text('tooHeavy', sim.named(w.snare.takes, 1, true))), true;
   sim.state.flags[`snare.${id}`] = false;
   sim.state.flags[`snare.${id}.got`] = false;
+  delete sim.state.flags[`snare.${id}.ward`];
   sim.setThing('snare', false);
   sim.give(w.snare.item);
   sim.sound('take');
@@ -812,7 +814,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
 }
 
 /** Cutting a hole in the ice, with a blade or the word that breaks things. */
-export function cutHole(sim: Sim, how: 'blade' | 'veth', afoot: string | null = null): boolean {
+export function cutHole(sim: Sim, how: 'blade' | 'veth' | 'flame', afoot: string | null = null): boolean {
   const w = sim.content.wildlife;
   const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
   if (!w || !t) return false;
@@ -825,7 +827,7 @@ export function cutHole(sim: Sim, how: 'blade' | 'veth', afoot: string | null = 
   sim.state.flags[key] = sim.state.tick + w.fish.open;
   sim.setThing('hole', true);
   sim.sound('break.ice');
-  sim.say(skinned ? w.words.cutAgain : how === 'veth' ? w.words.cutVeth : w.words.cutBlade);
+  sim.say(how === 'flame' ? w.words.cutFlame : skinned ? w.words.cutAgain : how === 'veth' ? w.words.cutVeth : w.words.cutBlade);
   return true;
 }
 
@@ -845,11 +847,12 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
   sim.state.flags['hero.pose'] = 'sit';
   // The hole stays open as long as somebody keeps the ice off it.
   sim.state.flags[key] = Math.max(Number(sim.state.flags[key]), sim.state.tick + w.fish.open / 2);
+  // They come to a light held over it (the Light spell), as they do not by day or in the dark.
   // Every fish taken from a hole leaves fewer that day to come to it.
   const day = Math.floor(sim.state.tick / DAY_LENGTH);
   const [d0, n0] = String(sim.state.flags[`fished.${sim.state.room}`] ?? '0:0').split(':').map(Number);
   const taken = d0 === day ? n0 : 0;
-  const odds = w.fish.odds * (sim.daylight() < 0.5 ? 0.7 : 1) * 0.5 ** taken;
+  const odds = w.fish.odds * (spelt(sim, 'hole.lit') ? 1.3 : sim.daylight() < 0.5 ? 0.7 : 1) * 0.5 ** taken;
   if (sim.rand() < odds) {
     sim.state.flags[`fished.${sim.state.room}`] = `${day}:${taken + 1}`;
     sim.give(w.fish.catch);
@@ -862,10 +865,10 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
 }
 
 /** Meat cooked at a fire, and eaten hot: more to it, and the warmth goes all the way down. */
-function cook(sim: Sim, w: WildlifeDef, item: string): boolean {
-  const said = w.words[`cook.${item}`];
+export function cook(sim: Sim, w: WildlifeDef, item: string, bySpell?: string): boolean {
+  const said = bySpell ?? w.words[`cook.${item}`];
   if (!said || !((sim.p.inv[item] ?? 0) > 0)) return false;
-  if (!all(sim, [{ fire: true }])) return void sim.say(w.words.cookNoFire), true;
+  if (!bySpell && !all(sim, [{ fire: true }])) return void sim.say(w.words.cookNoFire), true;
   const use = sim.content.items[item].use ?? [];
   const heal = use.reduce((n, e) => n + ('heal' in e ? e.heal : 0), 0);
   sim.lose(item);

@@ -231,6 +231,12 @@ export interface Rule {
    * that, and goes past it.
    */
   find?: boolean;
+  /**
+   * For a rule that answers a spell: what it does there, as a button has it ("melt the ice"), and
+   * which of the spell's uses it is (SpellworkDef.uses). `quiet`: answered, but not offered, where
+   * the button would give away what is there to be found.
+   */
+  aim?: { at: string; use: string; nouns?: string[]; quiet?: boolean };
 }
 
 /**
@@ -654,6 +660,13 @@ export interface SpellDef {
   /** Damage, healing, or duration in ticks. */
   power: number;
   shot?: 'flame' | 'frost';
+}
+
+/** What spells do to things and to the weather (engine/spellwork.ts), in the game's words. */
+export interface SpellworkDef {
+  /** Every use there is to be found, as "flame.thaw": what it does, for the list of what has been found, and what is said as it is done. */
+  uses: Record<string, { does: string; say?: string; label?: string }>;
+  words: Record<string, string>;
 }
 
 export interface WordDef {
@@ -1377,6 +1390,11 @@ export interface BrewDef {
   regrow: number;
   /** Draughts that are an item of the game's own: the effects (sorted ids joined by '+') to the item. */
   known?: Record<string, string>;
+  /**
+   * Draughts that are more than the sum of what is in them: the effects (sorted ids joined by '+')
+   * to a name of its own, and a thing more it does: a boon, for as long as the rest, or strength for spells at once.
+   */
+  blends?: Record<string, { name: string; does: string; felt: string; boon?: string; ticks?: number; mana?: boolean }>;
   /** Under the ground, now and then, in a room of a vault: this plant (Content.vaults). */
   under?: { item: string; chance: number };
   words: BrewWords;
@@ -1431,6 +1449,10 @@ export interface BrewPlant {
 
 export interface BrewWords {
   noFire: string;
+  /** %d: a draught with a name of its own, the first time it is brewed; %e what more it does. */
+  blended: string;
+  /** %n of %m of them found. */
+  blends: string;
   /** %s: a plant growing here, to be picked before it is tasted. */
   tasteFirst: string;
   fewer: string;
@@ -1594,6 +1616,8 @@ export interface Content {
   drawn?: Record<string, DrawnDef>;
   /** What things are made of, and what each kind of stuff answers to a verb or a runeword. */
   matter?: MatterDef;
+  /** What spells do beyond a fight. */
+  spellwork?: SpellworkDef;
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;

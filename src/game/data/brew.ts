@@ -13,6 +13,14 @@ export const brew: BrewDef = {
   pot: 'brewpot',
   regrow: 19200,
   known: { mend: 'potion' },
+  // A few that go together better than they should.
+  blends: {
+    'hush+warm': { name: "hare's draught", boon: 'hare', ticks: 4800, does: 'lets you walk among the deer and the hares, who take you for something that eats grass', felt: 'You feel, for no reason, that nothing out here has anything to fear from you.' },
+    'hush+keen': { name: "wolf's draught", boon: 'pack', ticks: 4800, does: 'makes wolves slow to mind you, as they are with their own', felt: 'You know which way the wind is without thinking about it, and stand so as not to be on it.' },
+    'light+still': { name: 'clear draught', boon: 'clearhead', ticks: 4800, does: 'brings back your strength for spells twice as fast', felt: 'Your head is as clear as a cold morning. The spells you know stand in it in a row.' },
+    'hush+keen+light': { name: "owl's draught", boon: 'owl', ticks: 4800, does: 'makes a night outdoors half as dark', felt: 'You find that you have not blinked for some time.' },
+    'mend+still+wind': { name: 'long draught', mana: true, does: 'gives you back all your strength for spells at once', felt: 'It goes down, and goes on going down, and everything you had spent comes back up to meet it.' },
+  },
   effects: {
     mend: {
       name: 'mending', heal: 20, taste: 0.4, does: 'closes a wound',
@@ -256,9 +264,11 @@ export const brew: BrewDef = {
     fewer: 'Brewing wants two different things at least, and you have only the one kind with you.',
     same: 'More %s in the pot is only more %s. It is things that are not the same that do something to each other.',
     notCarried: 'You have no %s with you.',
-    nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. You tip it into the snow.',
+    nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. It is hot, though, and you drink it for that.',
     made: 'You brew the %s over the fire, stirring, until it goes dark and smells of what it is, and pour it off: %d.',
     found: 'You can tell now what each of them brought to it (%s).',
+    blended: 'And it is more than that. This is one with a name of its own: %d, which %e.',
+    blends: 'Draughts with a name of their own (%n of %m)',
     badMade: 'By the smell of it, some of it is not going to be pleasant.',
     learned: '(%p: %e. It is in your journal.)',
     pickFirst: 'Brew: what goes in first?',

@@ -9,6 +9,7 @@ import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
 import { matter } from './data/matter';
+import { spellMatter, spellwork } from './data/spellwork';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
 import { music } from './data/music';
@@ -1029,7 +1030,9 @@ export const content: Content = {
   },
   wildlife,
   drawn,
-  matter,
+  // What a thing is made of answers a spell as it does a runeword.
+  matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
+  spellwork,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars: { ...chars, ...crossingFolk, ...settlers },
   items,

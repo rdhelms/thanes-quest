@@ -19,6 +19,7 @@ import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { answerFor } from './asked';
+import { castAtThing, chooseAim, glow, harden, learnUse, pay, spellLine, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
@@ -1671,6 +1672,43 @@ function passing(sim: Sim, r: Rule, to: Subject): boolean {
   return !new RegExp(`\\b${to.word.split(' ').pop()!.replace(/(es|s)$/, '')}`).test(text);
 }
 
+/**
+ * A spell said at something: a creature, a person, or a thing here. False only where it is said at
+ * oneself in the way it would be said at nothing ("cast mend on me").
+ */
+function castNamed(sim: Sim, spell: string, nouns: string[], spoken: Subject | undefined, line: string | null): boolean {
+  const w = sim.content.spellwork;
+  const kind = sim.content.spells[spell].kind;
+  const targets = nouns.map((n) => find(sim, n)).filter((t) => t?.k === 'char' || t?.k === 'enemy');
+  const alive = targets[0];
+  if (!w) return false;
+  if (alive?.k === 'enemy') {
+    if (kind === 'bolt') return cast(sim, spell, alive.actor), true;
+    if (kind === 'light') return false;
+    return sim.say(sim.text(kind === 'heal' ? 'healOther' : 'wardOther')), true;
+  }
+  if (alive?.k === 'char') {
+    // A place may have somebody in it who is meant by a healing.
+    if (kind === 'heal' && fire(sim, sim.room.rules, 'heal', nouns)) return true;
+    if (kind === 'light') return false;
+    return sim.say(kind === 'heal' ? sim.text('healOther') : kind === 'ward' ? sim.text('wardOther') : w.words.person), true;
+  }
+  if (nouns[0] === 'self' && kind !== 'bolt') return false;
+  // In the dark there is nothing to be seen to say it at, but the dark.
+  const s = spoken ?? named(sim, nouns) ?? (sim.isDark() ? { word: 'dark', noun: nouns[0] } : null);
+  if (!s) return sim.say(sim.text('notHere')), true;
+  if (castAtThing(sim, spell, s, fighting(sim) ? null : line)) return true;
+  // No use for it there: it is said all the same, and what the thing is made of answers.
+  if (line && goTo(sim, s, line)) return true;
+  if (kind === 'light' && sim.isDark()) return false;
+  if (!pay(sim, spell)) return true;
+  if (kind === 'light') glow(sim, true);
+  if (kind === 'ward') harden(sim);
+  if (kindOf(sim, s) === 'writing' && kind === 'light') learnUse(sim, 'light.read'), practiseOnce(sim, `lit.${sim.state.room}`, 'lore', 6);
+  if (!matter(sim, `cast ${spell}`, s)) sim.say(sim.text('nothingSpecial', s.word));
+  return true;
+}
+
 let depth = 0;
 
 /**
@@ -1736,6 +1774,11 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = brewLine(sim, line);
   // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.
   line = wildLine(sim, line);
+  // "Frost the river", "thaw the box", "light the floor": a spell, by what it does.
+  line = spellLine(sim, line);
+  const which = /^\s*(?:cast|use|say)\s+(?:the\s+)?(\w+)(?:\s+spell)?\s+(?:at|on|over|to)\s*$/i.exec(line)?.[1].toLowerCase();
+  if (which && sim.p.spells.includes(which)) return chooseAim(sim, which);
+  if (/^\s*(?:my |list |show |what are my |what )?(?:spells?|magic|do my spells do|can my spells do|spell ?book)[.?! ]*$/i.test(line) && sim.p.spells.length) return void sim.say(spellPage(sim));
   // "Will it snow?", "what's the weather doing?", "wait out the storm": about the weather.
   line = skyLine(sim, line);
   if (placeAsked(sim, line)) return;
@@ -1861,6 +1904,10 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     }
     return;
   }
+  // A spell goes at whatever is named, and at nothing else.
+  const spell = verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] ? nouns[0] : null;
+  if (spell && !sim.p.spells.includes(spell)) return void sim.say(sim.text('noSpell'));
+  if (spell && (spoken || nouns.length > 1) && castNamed(sim, spell, nouns.slice(1), spoken, afoot ? line : null)) return;
   // Something the place only speaks of has no rules of its own: what it is made of answers, or the game's last word on the verb.
   if (spoken) {
     if (byNature(sim, verb, nouns, null, spoken)) return;
@@ -1876,16 +1923,12 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // A spell is cast first, and then what it was cast at may answer it, as a runeword's
   // surroundings do: the cost is paid either way, and a spell that cannot be cast does nothing.
   // Somebody who names a spell across the picture is walked to whatever would answer it first.
-  const spell = verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && sim.p.spells.includes(nouns[0]) ? nouns[0] : null;
-  if (verb === 'cast' && nouns[0] && sim.content.spells[nouns[0]] && !spell) return void sim.say(sim.text('noSpell'));
   if (spell) {
     if (nearer(sim.room.rules)) return;
     // A healing is weighed before it is spent: a place may have somebody in it who is meant by it,
     // and it is only ever the one who says it who is healed.
     if (sim.content.spells[spell].kind === 'heal') {
-      const whom = nouns.slice(1).filter((n) => n !== 'self');
-      if (fire(sim, sim.room.rules, 'heal', whom)) return;
-      if (whom.some((n) => find(sim, n)?.k === 'char')) return void sim.say(sim.text('healOther'));
+      if (fire(sim, sim.room.rules, 'heal', nouns.slice(1).filter((n) => n !== 'self'))) return;
     }
     const rules = fighting(sim) ? (sim.room.rules ?? []).filter((x) => !x.find) : sim.room.rules;
     if (cast(sim, spell) && !fire(sim, rules, 'cast', [spell])) castCold(sim, spell);

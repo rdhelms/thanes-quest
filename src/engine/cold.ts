@@ -11,13 +11,15 @@ import { mix } from './noise';
 import type { Sim } from './sim';
 import { settled } from './settle';
 import { thawing } from './thaw';
-import { skyBite, windHere } from './weather';
+import { airStill, noFireHere, skyBite, spelt, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
 
 /** Warmth, out of a hundred. */
 export const FULL = 100;
 /** How near a fire must be to warm somebody, as the fight measures (depth counting double). */
 export const FIRE_REACH = 52;
+/** Warmth a warming draught goes on putting back, each tick, where the cold would have been taking it. */
+const WARMING = 0.006;
 /** How many old fires are remembered, to be found again where they were made. */
 const ASHES = 6;
 
@@ -139,9 +141,12 @@ export function campKey(sim: Sim, id: string): string {
   return campProps(sim, id).map((p) => `~${p.v ?? 'lit'}${p.x},${p.y}`).join('');
 }
 
+/** Has the Frost spell laid the fire here down low, for a while? */
+export const fireLow = (sim: Sim): boolean => spelt(sim, 'fire.low');
+
 /** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. `low`: one that somebody only just keeps in will do. */
 export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {
-  if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick) return false;
+  if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick || fireLow(sim)) return false;
   return sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
 }
 
@@ -199,8 +204,8 @@ export function drift(sim: Sim): number {
   if (c.warmAt?.includes(sim.state.room)) return c.roof;
   // Where somebody lives there is a fire, and a door that opens.
   if (settled(sim, sim.state.room)) return c.home;
-  // Warmed through by something drunk, it stays put back for a while.
-  if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return 0;
+  // Warmed through by something drunk, it goes on warming, slowly, for as long as that lasts: the frost can be seen to go.
+  if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return WARMING;
   return -bite(sim);
 }
 
@@ -217,7 +222,8 @@ export function bite(sim: Sim): number {
   const sat = sim.state.flags['hero.pose'] === 'sit' ? 0.7 : 1;
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
   // A hood keeps half the wind out of it.
-  const wind = windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
+  // And while the Ward spell holds the air still, there is none.
+  const wind = airStill(sim) ? 0 : windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
   const mild = thawing(sim) ? 0.5 : 1;
   return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);
@@ -309,9 +315,15 @@ export function numbStep(sim: Sim): boolean {
  * A flame cast with nothing hostile about, out of doors beyond home, does what a flame does to
  * that kind of country: where there is wood and no fire, the game's `flame` effects make one.
  */
-export function castCold(sim: Sim, spell: string): void {
+export function castCold(sim: Sim, spell: string): boolean {
   const c = sim.content.cold;
-  if (!c?.flame || sim.content.spells[spell]?.shot !== 'flame') return;
-  if (sim.room.scene.kind !== 'outdoor' || !sim.afield() || sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a))) return;
+  if (!c?.flame || sim.content.spells[spell]?.shot !== 'flame' || !couldKindle(sim)) return false;
   run(sim, c.flame);
+  return true;
+}
+
+/** Could the Flame spell make a fire here: out of doors beyond home, with wood and no fire, and nothing hostile about? */
+export function couldKindle(sim: Sim): boolean {
+  if (sim.room.scene.kind !== 'outdoor' || !sim.afield() || sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a))) return false;
+  return !fireNear(sim) && woodHere(sim) && !noFireHere(sim, 'flame', treesHere(sim));
 }

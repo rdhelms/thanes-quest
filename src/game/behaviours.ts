@@ -570,7 +570,7 @@ export const behaviours: Record<string, Behaviour> = {
   // A home of the player's own (see HomeDef): its fire, its wood, its bed, its name, and what is put up in it.
 
   /** Light the fire at home, or feed it if it is burning. */
-  homeFire: (sim) => {
+  homeFire: (sim, arg) => {
     const h = sim.content.frontier!.home!;
     const t = h.text;
     const f = sim.state.flags;
@@ -592,7 +592,7 @@ export const behaviours: Record<string, Behaviour> = {
       return sim.say(t.feed);
     }
     if (!carried && !stack) return sim.say(t.lightNoWood);
-    let how = p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
+    let how = arg === 'flame' ? 'spell' : p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
     if (how === 'spell') {
       const cost = sim.content.spells.flame?.cost ?? 6;
       if (p.mp < cost) return sim.say(t.lightTired);

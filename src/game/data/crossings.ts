@@ -117,7 +117,7 @@ const drovers: CrossingDef = {
   ],
   rules: [
     {
-      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], if: [shut(DROVERS), near('rings'), SPARK],
+      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], aim: { at: 'light the fire', use: 'hearth' }, if: [shut(DROVERS), near('rings'), SPARK],
       do: [
         { run: 'letBy', arg: wild(DROVERS) }, { warm: 20 },
         { say: 'The wood under the stone is as dry as the day it was split, and it goes up at the first spark. The wolves get up. They look at the fire, not at you, and one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers\' mothers, when there were still droves to wait for. The road south is open.' },
@@ -290,7 +290,7 @@ const stag: CrossingDef = {
   ],
   rules: [
     {
-      on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], if: [shut(STAG), near('spring')],
+      on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], aim: { at: 'melt the ice', use: 'thaw', nouns: ['stag', 'tarn'] }, if: [shut(STAG), near('spring')],
       do: [
         { say: 'You go at the ice with your heels and with whatever you have, and it is a long hour\'s work, with the wolves watching every stroke. At last it gives with a crack like a branch, and the stag tips forward out of it onto the snow.' },
         { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(STAG) },

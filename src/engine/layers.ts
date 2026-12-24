@@ -170,9 +170,9 @@ function tufts(sc: Scene, hz: number, count: number, seed: number): void {
  * child's, or a sledge's runners (two long grooves). 'wings' is the brush of an owl's two wings
  * either side of the first point. `fade` 1 is prints a day or two old, rounded and half filled.
  */
-function prints(sc: Scene, pts: [number, number][], kind: string, seed: number, fade = 0): void {
-  // Fresh prints are sharp and dark at the bottom; old ones shallow, and some are gone altogether.
-  const [deep, lip] = fade ? [0.72, 0.88] : [0.62, 0.82];
+function prints(sc: Scene, pts: [number, number][], kind: string, seed: number, fade = 0, plain = 0): void {
+  // Fresh prints are sharp and dark at the bottom; old ones shallow, and some are gone altogether. `plain`: seen with eyes made sharp, or by a light held low.
+  const [deep, lip] = plain ? [0.3, 0.6] : fade ? [0.72, 0.88] : [0.62, 0.82];
   const steps = rampSize(R.snow);
   const dent = (x: number, y: number, w: number): void => {
     for (let i = 0; i < w; i++) {
@@ -363,7 +363,7 @@ export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => v
   snow: (sc, l, def) => snowfield(sc, num(l, 'from', hz(def) + 4)),
   path: (sc, l, def) => path(sc, hz(def), (l.pts ?? []) as [number, number][], num(l, 'w', 12)),
   tufts: (sc, l, def) => tufts(sc, hz(def), num(l, 'count', 40), num(l, 'seed', 90)),
-  prints: (sc, l) => prints(sc, (l.pts ?? []) as [number, number][], typeof l.v === 'string' ? l.v : 'paws', num(l, 'seed', 7), num(l, 'fade', 0)),
+  prints: (sc, l) => prints(sc, (l.pts ?? []) as [number, number][], typeof l.v === 'string' ? l.v : 'paws', num(l, 'seed', 7), num(l, 'fade', 0), num(l, 'plain', 0)),
   stonewall: (sc, l) => dungeonWall(sc, num(l, 'floor', 98)),
   flagstones: (sc, l) => dungeonFloor(sc, num(l, 'floor', 98)),
   ice: (sc, l) => ice(sc, num(l, 'x', 160), num(l, 'y', 130), num(l, 'rx', 80), num(l, 'ry', 22)),
