@@ -470,3 +470,5 @@ Then somebody in the pub said there's a bell in a frozen lake a long way east so
 
 Reached for it: the cut string, the box coming up and going down again with the bear waking, the road growing on the map by itself. Those are things I'd say to somebody the next day without being asked. Every screen in the east had something in it I wanted.
 Fell short: the fight still hits air because of which way I'm facing; the letter; the "¦ ⟧" symbols; and the houses thing, the best thing in the game, I found by accident after the credits.
+
+# Sitting 4 (fourth evening), starts 16:29 UTC, 7h07
