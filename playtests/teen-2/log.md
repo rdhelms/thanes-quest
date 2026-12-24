@@ -199,3 +199,16 @@ Heading east to The Last Steading (flag) to see what that is.
 Theory: whatever's up north calls the dead / or wants them / or they're just going to the cold.
 Nobody will talk about the snowman. Everyone I ask brushes me off. It's now a personal quest.
 Going to the hanging oak. Rich reavers + I've got a fireball I haven't used.
+
+**2h43 (15:30).** THE HANGING TREE. OK this picture. Giant dead oak, bodies in it, stars, tents, big guy in a red cloak. "That's far enough... Go round." One of them came at me, I blocked twice and cut him down (Block 6 now), took his 3 silver. The chief and the archer **just stood there** while I killed their friend a metre away. DOESN'T FIT: said vs happens. Chief still says the same "They're ours, up there. Go round." with his man dead on the floor. Cost: broke belief a bit. Shot hanging-tree / hanging-names.
+
+Then I typed "look at tree" and got this: "Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL'S BOY. MOTHER... every one of them hangs facing the same way: north."
+
+OH. They're not victims. The dead walk north. They tied their own families up so they CAN'T walk off. "They're ours, up there" = ours, like our mum. And I just killed one of them for three silver. That's horrible. That's actually the best bit since Marta, and the game didn't say it, I worked it out. Nobody would get this without tapping the tree though.
+
+I typed "say sorry": "The game does not know the word 'sorry'." DOESN'T FIT: words. Of all the moments. That's the one thing anyone would type here. Cost: broke the moment.
+2h45. Asked him about the dead (typed it, no button for it) and he said it: "My mother's up there. And Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see them again. Up there they stay where we can see them. Go round." I GOT IT RIGHT. Best line in the game so far maybe. I tried to give the silver back: "Keep it." Ouch. That IS an answer. Leaving them alone. I'd tell a friend about this one. But the talk button only gives "They're ours, up there. Go round", so if you only tap you don't get the mum bit.
+DOESN'T FIT (small): "look at body" after I killed a man at my feet talks about the hanged ones, not him.
+Freezing now. Using the ember to go home for my 25 silver.
+2h48. Sat down to warm up at THEIR fire like an idiot, archer pulled his bow. Fair. ISKA'd them (their fire stopped mid flicker, still the coolest effect in the game) and legged it. Good story, all in about ten seconds, nobody told me to do any of it.
+Next place back: the Kept Circle, five rune stones. Prayed (there's a button). "the world has edges it did not have: you could count the needles on a pine across the valley." Healed + night vision. Nice free thing. Also you can "watch the hare". ok.
