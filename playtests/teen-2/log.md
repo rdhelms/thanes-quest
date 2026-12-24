@@ -643,3 +643,26 @@ The bar is "wow", deep and vast, stories that stay with you, and people wanting 
 5. **A popular free phone game.** Quicker to start and better made for a thumb. It's all timers and adverts. This never asked me for anything.
 
 For tomorrow evening though, honestly: the open-world one, because my friends are there and I've run out of story here.
+
+## A public review
+
+**Recommended.** 7.6 hours.
+
+> looks like something off my grandad's computer. give it an hour. you can type ANYTHING and it mostly knows what you meant. i typed the name of a dog and it changed the whole quest. i shot a bag out of a tree because i thought of it, no button. the second story made me cry and there isn't even a bad guy. then after the end you can fix up empty houses and people move in and build roads, which it should REALLY tell you about.
+> bad stuff: first half hour is just talking. on a phone the buttons cover the words. it doesn't know the word "sorry". don't fight the bear until you've bought the spells.
+
+## Paying
+
+**Would I ask a parent for $5 for it?** Yes, but only after I'd played the first hour. From the title screen, or the store picture, no, I'd scroll past. After the dog and the robbers, yes. After "She stops", I'd have been annoying about it. If the free bit ended at half an hour I probably wouldn't have asked.
+
+**Would I show it to friends?** Two of them, the ones who read. I'd show the dog, or the dead standing at the wall, on my phone, and I'd say: "it looks terrible, shut up, type something, type anything." The rest of the group wouldn't get past the graphics and I'd get laughed at. I would tell everyone about dying in one minute by typing "swim".
+
+Which bits I'd tell them about: the houses, first. Then beating the bear once I was better. Then making the snow stop with a word. I wouldn't mention brewing or fishing.
+
+## Anything else
+
+- By the clock: first story done at 1h53, second at 4h19 ("The end" at 4h27), and I played another 3h11 after it, over two more evenings and a bit of the second. Stopped at 7h38.
+- What I found on my own: skills that go up as you use them, weather, hunting, campfire making (mittens, snowshoes), a house of my own, tracks. What I found late: spells for sale at Fenn's (5h01) and what mending houses really does (5h56). What I barely touched: brewing (one go, at 6h55) and fishing (one nothing, one fish, and the fish got rid of two wolves).
+- Side stories I did because I wanted to: Ash, the robbers, Fenn's amulet, Thorn Dell, the Hanging Tree, Asgerd's door, the bear, three houses. Marta's Pale Stand is the only one that felt like a chore, and it can't be finished.
+- One "don't fix": pressing the coal by mistake and hating it is why the ending worked on me.
+- Tester's notes. The project's memory index was put in front of me again partway through the third evening. It repeats that the owner prefers "systems over story" and says nothing about the game's content. I had already found the houses by then, but weigh my praise of them knowing I'd seen that line and a file name containing "settlers" before I started. I don't think it moved what I did, and I can't prove it. Some fights were harder for me than for a thumb because of the delay between a screenshot and a press. All in one session, so "evenings" are pretend, and so is anyone's real wish to come back tomorrow.
