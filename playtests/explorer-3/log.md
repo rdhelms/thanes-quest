@@ -570,3 +570,15 @@ New thing on Marta's list: **The empty houses out there.** "Mend a roof, put by 
 - DOESN'T FIT: Marta said the light speech again, word for word, "There is a light out there that is not one of ours... There are more houses than that one", with two fires lit. Medium. The best line of the epilogue spent twice.
 - DOESN'T FIT: my journal, under The Elder's Work: "Elder Marta wants the old stones cleared at The Broken Marker... **They have taken her to the ford, to be at Hollowmere at first light.**" Taken WHO? Marta? Una? I dropped everything and ran two hours to the ford. Nobody there but the river. Then to the village: Marta's at home. Nobody's heard of it. High: it frightened me and then it was nothing.
   (The ford in flood is a beautiful picture, though. `ford-in-flood` "with whole plates of it going down on the flood".)
+
+11:57 (10 h 05). **Third house: somebody's already in it.**
+- High Garth. Runa's. I'd forgotten, and the map gives her the same little brown house as an empty one. DOESN'T FIT, low: three hours' walk with my meat for nobody.
+- But RUNA, on the dead: "**They've stopped. I went into the dead wood at dusk to see, and they were sitting down, every one, like people who've been told they can.**" Turns a frostcap over. "I'd got used to them. That's a terrible thing to say, but I had." WOW. I'd put that against any line in any game I've bought in ten years. On the settlers: "People make me nervous. But they do get ill, and that's a living." On Marta: "Born two roofs from me. Quicker than me at everything, and never once enjoyed it."
+- (Bought a pot by Entering through her greeting. AGAIN. Third time. The first row of a talk menu should never be something that costs money.)
+- Halla: "Brekka sent word that she's alive, which from Brekka is a love letter." and "I hear there's smoke out there again, and a road to it. They'll want ale. Find them some neighbours." DOESN'T FIT: she still passes on "talk of a bell stuck in a frozen mere, a long way east" when I've stood on it and rung it. And you'd think somebody'd have heard THAT. Medium: I wanted the whole country to have heard that bell.
+
+11:58 (10 h 11). **Home.** `home-with-old-man`
+- An old man standing on my path by a new bit of dug ground. "'I'm resting,' says the old man. 'I walked here.'" Ha! LOOK: "another, where Una lives, and not alone. They keep your fire in when you are away." Una: "Better than I'd have said in the winter. There's more of us now." So it grows on its own while I'm off. THAT is a system.
+- DOESN'T FIT: ASK UNA ABOUT OLD MAN, who lives in her house: "I couldn't tell you. I've not been here long." ASK OLD MAN ABOUT HOME: "Eh?" LOOK AT GARDEN: 'does not know the word "garden"'. High, because by now I love them and they're cardboard as soon as I lean on them.
+- DOESN'T FIT: GO TO MY HUT, which the map, the journal and the neighbours all call "your Hut": "You consider it, and the moment passes." GO HOME at Runa's: walked me into RUNA'S house. GO TO THE LEE CROFT works. Medium. It's my HOUSE.
+- One more outing, Marta's 55 silver at The Broken Marker, because it's a corner I've not seen, and then I think I'm done for the weekend.
