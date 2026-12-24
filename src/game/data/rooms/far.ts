@@ -12,7 +12,7 @@ export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
 
 export const bellmere: RoomDef = {
   id: 'bellmere',
-  mark: 'mere',
+  mark: 'bell',
   music: 'barrow',
   name: 'The Sunken Bell',
   look: 'A wide mere, frozen grey from shore to shore, and out in the middle of it the green shoulder of a great bronze bell, canted over and held fast in the ice. There was a village here once, or a ferry, or a chapel: something that wanted a bell. Only the bell is left. Nothing moves here, not even a wolf. Toward the middle the ice goes clear as glass, the way thin ice does.',
@@ -72,7 +72,7 @@ const CUT: Cond = { flag: 'tree.cut' };
 
 export const hangtree: RoomDef = {
   id: 'hangtree',
-  mark: 'dead',
+  mark: 'oak',
   music: 'wild',
   name: 'The Hanging Tree',
   look: 'A dead oak the size of a hall stands alone on a rise, and from its boughs hang ropes: a dozen, more, each ending in a loop. Some of the loops are not empty. Reavers have pitched their tents under it, as close to it as they can get.',
@@ -192,7 +192,7 @@ const rapt: [string, string] = [
 
 export const dolmen: RoomDef = {
   id: 'dolmen',
-  mark: 'stone',
+  mark: 'table',
   music: 'wild',
   name: "The Giant's Table",
   look: "Two stones the height of a house, and a third laid across them like a lintel, stand alone on a bare rise. Whoever raised them was either very many or very large. There is no snow under the capstone at all.",

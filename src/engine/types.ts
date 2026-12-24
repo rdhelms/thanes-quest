@@ -398,7 +398,10 @@ export interface RoomDef {
   tuneless?: Cond[];
   /** What can be heard here now and then, besides what everything here makes for itself (see heard.ts). */
   hears?: SoundDef[];
-  /** What to draw for this place on the map: wood, open, mere, water, village, farm, camp, tower, stone, barrow. */
+  /**
+   * What to draw for this place on the map: wood, open, dead, mere, bell, water, village, farm,
+   * camp, tower, stone, crag, shrine, steading, barrow, gate, oak, table (see `place` in src/inks.ts).
+   */
   mark?: string;
   /** Nothing hunting the player follows them in here. */
   haven?: boolean;

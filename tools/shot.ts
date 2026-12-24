@@ -7,9 +7,9 @@
 //
 // Options: --night, --ticks N (run the game N ticks first), --cmd "line" (type a line; repeatable),
 // --flag name=value, --give item, --scale N, --keep (leave message boxes open), --score N,
-// --silver N, --touch (rows spaced for fingers, as on a phone), --seen R (every screen within R of the valley counts as walked, for a picture of the
-// map). A --cmd of "key:..." presses a key instead of typing: "key:Escape" opens the menu, "key:Tab"
-// the bag.
+// --silver N, --touch (rows spaced for fingers, as on a phone). The map is drawn by the browser
+// (src/chart.ts), and is not in these pictures: see tools/browser.cjs. A --cmd of "key:..." presses
+// a key instead of typing: "key:Escape" opens the menu, "key:Tab" the bag.
 
 import { writeFileSync } from 'node:fs';
 import { drawText } from '../src/engine/font';
@@ -20,13 +20,12 @@ import { frame, png, setup, type Opts } from './shotlib';
 
 function main(): void {
   const args = process.argv.slice(2);
-  const o: Opts = { touch: false, score: 0, silver: 0, seen: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 0, cmds: [], flags: [], gives: [], spawns: [], scale: 2, keep: false };
+  const o: Opts = { touch: false, score: 0, silver: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 0, cmds: [], flags: [], gives: [], spawns: [], scale: 2, keep: false };
   const rest: string[] = [];
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--night') o.night = true;
     else if (a === '--live') o.live = true;
-    else if (a === '--seen') o.seen = Number(args[++i]);
     else if (a === '--score') o.score = Number(args[++i]);
     else if (a === '--touch') o.touch = true;
     else if (a === '--silver') o.silver = Number(args[++i]);

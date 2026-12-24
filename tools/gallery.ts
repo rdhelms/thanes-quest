@@ -6,7 +6,7 @@ import { content } from '../src/game/content';
 import { frame, png, setup, type Opts } from './shotlib';
 import type { Shell } from '../src/engine/shell';
 
-const base = (): Opts => ({ touch: false, score: 0, silver: 0, seen: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 0, cmds: [], flags: [], gives: [], spawns: [], scale: 2, keep: false });
+const base = (): Opts => ({ touch: false, score: 0, silver: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 0, cmds: [], flags: [], gives: [], spawns: [], scale: 2, keep: false });
 const renderer = new Renderer();
 export function sheet(out: string, shots: Uint8Array[], cols = 3): void {
   const rows = Math.ceil(shots.length / cols);

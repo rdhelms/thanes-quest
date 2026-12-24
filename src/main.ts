@@ -1,6 +1,7 @@
 // Browser boot: a canvas, the keyboard, sound and a frame loop. Everything else is headless.
 
 import { lookAhead } from './ahead';
+import { setupChart } from './chart';
 import { GLOWING, PALETTE } from './engine/palette';
 import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
@@ -124,7 +125,7 @@ function fit(): void {
       const rows = PIC_BOTTOM;
       // Narrow as a phone is, the whole picture across it would be a strip. Where there is the
       // height, it is shown larger and a part at a time (never less than three quarters of it),
-      // following the hero; the map is always shown whole.
+      // following the hero.
       const across = vw / SW;
       if (!typing) steady.view = room > across * rows ? Math.max(MIN_VIEW, Math.min(SW, vw / (room / rows))) : SW;
       const vwCols = steady.view || SW;
@@ -164,7 +165,7 @@ function fit(): void {
 
 /**
  * The picture's frame, as fit() sized it, and the picture in it: the canvas holds just what is
- * shown (the map, held upright, is shown whole within the same frame, smaller).
+ * shown.
  */
 function sizeCanvas(): void {
   const s = Math.min(box.w / canvas.width, box.h / canvas.height);
@@ -181,7 +182,8 @@ if (touch) {
 }
 else setupBar(shell);
 setupPointer(shell, renderer, canvas);
-window.addEventListener('resize', fit);
+const chart = setupChart(shell, touch);
+window.addEventListener('resize', () => (fit(), chart.fit()));
 fit();
 
 window.addEventListener('keydown', (e) => {
@@ -209,7 +211,7 @@ window.addEventListener('focus', () => restSound(false));
 /**
  * The game moves twenty times a second, and a screen is refreshed sixty times or more: a picture is
  * drawn only when there is something new to show. That is each of the shell's ticks, and at once
- * whatever the player does to a menu, the map, the typing line or the window. Once a box has been
+ * whatever the player does to a menu, the typing line or the window. Once a box has been
  * left open and nothing touched for some while, whoever was playing has put the game down: the
  * snow behind the box then moves once a second, to spare the battery.
  */
@@ -219,7 +221,7 @@ let touched = performance.now();
 for (const type of ['keydown', 'pointerdown', 'pointermove', 'focus'] as const) window.addEventListener(type, () => (touched = performance.now()), { capture: true, passive: true });
 function news(now: number): boolean {
   const m = shell.modal;
-  const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : m?.k === 'map' ? [m.dx, m.dy, `${m.vx},${m.vy}`] : [0, 0, 0];
+  const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : [0, 0, 0];
   const tick = m && now - touched > ASLEEP_MS ? Math.floor(shell.uiTick / 20) : shell.uiTick;
   const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.panel, canvas.width];
   if (is.every((v, i) => v === drawn[i])) return false;
@@ -233,6 +235,8 @@ function frame(now: number): void {
   shell.advance(now - last);
   last = now;
   hear(shell, now);
+  // The map covers the window: there is no call to draw the place under it.
+  if (chart.update()) return void (drawn.length = 0);
   if (!news(now)) return;
   // A blow is felt in the hand, on a phone that allows it (and only while sound effects are on: the
   // same switch turns both off). Several in one frame are felt as the hardest of them.
@@ -248,7 +252,7 @@ function frame(now: number): void {
   // Only the columns in view are put on the canvas; held upright, without the lines under the
   // picture either (the page shows what they would say).
   const { x: vx, w: vw } = renderer.view;
-  const rows = renderer.panel && shell.modal?.k !== 'map' ? PIC_BOTTOM : SH;
+  const rows = renderer.panel ? PIC_BOTTOM : SH;
   if (canvas.width !== vw || canvas.height !== rows) {
     canvas.width = vw;
     canvas.height = rows;
@@ -274,7 +278,8 @@ everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
 everyFrame(() => document.getElementById('coming')?.remove());
 lookAhead(shell);
-startFrames(() => shell.due);
+// Under the open map nothing stirs, and the map wakes for itself when it is touched.
+startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 
 if (hosted) startStats(shell, touch);
 setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));

@@ -42,7 +42,7 @@ export const HOURS = [0.3, 0.49, 0.52, 0.538, 0.55, 0.7];
 /** One place, one hour and one sky, with every foe stood in it in turn, `at` steps off. */
 export function seenIn(room: string, hour: number, sky: string, ats: number[], only = foes()): Seen[] {
   const out: Seen[] = [];
-  const shell: Shell = setup(room, 60, 140, { touch: false, score: 0, silver: 0, seen: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 2, cmds: [], flags: [['sky.is', sky]], gives: [], spawns: [], scale: 1, keep: false });
+  const shell: Shell = setup(room, 60, 140, { touch: false, score: 0, silver: 0, live: false, hurt: 0, tick: 0, night: false, ticks: 2, cmds: [], flags: [['sky.is', sky]], gives: [], spawns: [], scale: 1, keep: false });
   const sim = shell.sim;
   sim.state.tick = Math.round(DAY_LENGTH * hour);
   sim.rs.actors.length = 0;

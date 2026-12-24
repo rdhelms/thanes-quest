@@ -4,8 +4,7 @@
 import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
-import { chart, depthOf, edgeOf, made, parseWild } from './frontier';
-import { chartRoads } from './settle';
+import { depthOf, made, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
@@ -24,62 +23,6 @@ const PIC_Y = 8;
 
 const facingOf = (d: Dir): Facing => (d === 'left' || d === 'right' ? 'side' : d);
 const beast = (spec: CharSpec): boolean => !!spec.body && spec.body !== 'human';
-
-/** Map symbols, seven cells square. */
-const MARKS: Record<string, { rows: string[]; ramp: number; tone: number }> = {
-  wood: { rows: ['...X...', '..XXX..', '..XXX..', '.XXXXX.', '.XXXXX.', 'XXXXXXX', '...X...'], ramp: R.pine, tone: 2 },
-  open: { rows: ['.......', '.......', '.X.....', '.....X.', '.......', '..X....', '.......'], ramp: R.rock, tone: 2 },
-  mere: { rows: ['.......', '..XXX..', '.XXXXX.', 'XXXXXXX', '.XXXXX.', '..XXX..', '.......'], ramp: R.water, tone: 3 },
-  water: { rows: ['.......', '.X...X.', 'X.X.X.X', '...X...', '.X...X.', 'X.X.X.X', '...X...'], ramp: R.water, tone: 3 },
-  village: { rows: ['...X...', '..XXX..', '.XXXXX.', 'XXXXXXX', '.XXXXX.', '.XX.XX.', '.XX.XX.'], ramp: R.red, tone: 2 },
-  farm: { rows: ['.......', '..XXX..', '.XXXXX.', '.XXXXX.', 'XXXXXXX', 'XXXXXXX', '.......'], ramp: R.thatch, tone: 1 },
-  camp: { rows: ['...X...', '...X...', '..XXX..', '..X.X..', '.XX.XX.', '.X...X.', 'XX...XX'], ramp: R.leather, tone: 2 },
-  tower: { rows: ['.X.X.X.', '.XXXXX.', '..XXX..', '..XXX..', '..XXX..', '..X.X..', '.XX.XX.'], ramp: R.rock, tone: 1 },
-  stone: { rows: ['..XX...', '.XXXX..', '.XXXX..', '.XXXX..', '.XXXX..', '.XXXX..', 'XXXXXX.'], ramp: R.rock, tone: 1 },
-  crag: { rows: ['.......', '..X....', '.XXX.X.', '.XXXXXX', 'XXXXXXX', 'XXXXXXX', '.......'], ramp: R.rock, tone: 1 },
-  dead: { rows: ['X..X..X', '.X.X.X.', '..XXX..', '...X...', '.X.X...', '..XX...', '...X...'], ramp: R.wood, tone: 1 },
-  shrine: { rows: ['.......', '.X.X.X.', '.X.X.X.', '.......', 'X.....X', 'X.XXX.X', '.......'], ramp: R.glow, tone: 1 },
-  steading: { rows: ['.....X.', '..XX.X.', '.XXXXX.', 'XXXXXXX', '.XXXXX.', '.XX.XX.', '.......'], ramp: R.wood, tone: 2 },
-  gate: { rows: ['XXXXXXX', 'XXXXXXX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX'], ramp: R.ice, tone: 0 },
-  home: { rows: ['.X.....', '.X.X...', '..XXX..', '.XXXXX.', 'XXXXXXX', '.X...X.', '.XXXXX.'], ramp: R.fire, tone: 2 },
-  lived: { rows: ['....X..', '.....X.', '..XXX..', '.XXXXX.', 'XXXXXXX', '.XX.XX.', '.XX.XX.'], ramp: R.fire, tone: 2 },
-  barrow: { rows: ['.......', '..XXX..', '.XXXXX.', 'XXXXXXX', 'XXX.XXX', 'XXX.XXX', '.......'], ramp: R.glow, tone: 1 },
-};
-
-/** The map's tiles: their size, and how many are in view. */
-const MAP = { cw: 26, ch: 16, cols: 11, rows: 7 };
-
-/** The ground each kind of place is coloured on the map, as a material and a brightness. */
-const GROUND: Record<string, [number, number]> = {
-  open: [R.snow, 0.82],
-  village: [R.snow, 0.82],
-  farm: [R.snow, 0.82],
-  camp: [R.snow, 0.78],
-  steading: [R.snow, 0.82],
-  lived: [R.snow, 0.86],
-  tower: [R.snow, 0.74],
-  barrow: [R.snow, 0.74],
-  shrine: [R.snow, 0.86],
-  gate: [R.ice, 0.85],
-  wood: [R.pine, 0.86],
-  dead: [R.earth, 0.86],
-  mere: [R.ice, 0.62],
-  water: [R.water, 0.82],
-  crag: [R.rock, 0.74],
-  stone: [R.rock, 0.8],
-};
-
-/** Marks whose own colour would vanish into their ground are inked darker on the map. */
-const INK: Record<string, [number, number]> = {
-  wood: [R.pine, 0],
-  mere: [R.water, 1],
-  water: [R.ice, 3],
-  crag: [R.rock, 0],
-  stone: [R.rock, 0],
-  dead: [R.wood, 0],
-  gate: [R.water, 1],
-};
-
 
 /** How far above the top of the picture the sky's furthest point is reckoned to stand, in rows (see Renderer.feetOf). */
 const FAR = 512;
@@ -100,7 +43,7 @@ export class Renderer {
   /**
    * How many columns of the picture to show, at most. A phone held upright is narrow: there the
    * picture is shown larger, a part of it at a time, and the part shown follows the hero (and
-   * whatever is coming for him). The map is always shown whole.
+   * whatever is coming for him).
    */
   zoomW = SW;
   /** The columns of the framebuffer being shown just now: the line across the top is drawn inside them. */
@@ -146,25 +89,6 @@ export class Renderer {
   private noteTill = 0;
   /** Where the rows of the list on screen are, so a tap can pick one. */
   private listRows: { x: number; y: number; w: number; n: number; pitch: number; first: number } | null = null;
-
-  /** Where the map's grid is on screen, so a tap can pick a cell. */
-  private mapAt: { x: number; y: number; cw: number; ch: number; cols: number; rows: number; x0: number; y0: number } | null = null;
-  /** The arrows at the map's edge, pointing to where you have been sent: where each is drawn, and the cell it points to. */
-  private mapArrows: { x: number; y: number; dx: number; dy: number }[] = [];
-
-  /** Which cell of the open map a framebuffer point is in, as an offset from the middle; or null. */
-  /** The size of one place on the open map, in framebuffer pixels: for dragging it about. */
-  get mapCell(): { cw: number; ch: number } | null {
-    return this.mapAt ? { cw: this.mapAt.cw, ch: this.mapAt.ch } : null;
-  }
-
-  hitMap(x: number, y: number): [number, number] | null {
-    // An arrow at the edge, pointing to somewhere you have been sent that is out of view, goes there.
-    for (const a of this.mapArrows) if (Math.abs(x - a.x) <= 9 && Math.abs(y - a.y) <= 9) return [a.dx, a.dy];
-    const m = this.mapAt;
-    if (!m || x < m.x || y < m.y || x >= m.x + m.cols * m.cw || y >= m.y + m.rows * m.ch) return null;
-    return [Math.floor((x - m.x) / m.cw) + m.x0, Math.floor((y - m.y) / m.ch) + m.y0];
-  }
 
   /** Which row of the open list contains a framebuffer point, or -1. */
   hitList(x: number, y: number): number {
@@ -651,7 +575,7 @@ export class Renderer {
    * only once he is a little way off the middle, so that a step or two does not swing the picture.
    */
   private aim(shell: Shell): void {
-    const w = shell.modal?.k === 'map' ? SW : Math.max(160, Math.min(SW, Math.round(this.zoomW)));
+    const w = Math.max(160, Math.min(SW, Math.round(this.zoomW)));
     if (w >= SW) {
       this.view = { x: 0, w: SW };
       this.cam.room = '';
@@ -700,14 +624,12 @@ export class Renderer {
   private drawModal(shell: Shell): void {
     const m = shell.modal;
     this.listRows = null;
-    this.mapAt = null;
-    this.mapArrows = [];
     this.overlay = null;
-    // The feedback box is the browser's own, over the picture.
-    if (!m || m.k === 'feedback') return;
+    // The feedback box and the map are the page's own, over the picture.
+    if (!m || m.k === 'feedback' || m.k === 'map') return;
     const { fb } = this;
     // With the words beside the picture, nothing is drawn over it but the game's name on the title page.
-    if (this.panel && m.k !== 'map') {
+    if (this.panel) {
       if (m.k === 'list' && m.banner) {
         const bx = this.view.x + ((this.view.w - m.banner.length * 16) >> 1);
         drawText(fb, SW, bx + 2, 26, m.banner, UI.black, -1, 2);
@@ -725,8 +647,6 @@ export class Renderer {
       if (m.who) this.fill(o.x, o.y + 10, m.who.length * 8, 1, UI.red);
       // A long message continues in the next box.
       if (m.more) drawText(fb, SW, o.x + (cols - 6) * 8, o.y + lines.length * 9, '(more)', UI.red);
-    } else if (m.k === 'map') {
-      this.drawMap(shell, m);
     } else if (m.k === 'page') {
       const body = m.lines.flatMap((l, n) => (l ? wrap(l, 34) : ['']).map((text) => ({ text, head: !!m.heads?.includes(n) })));
       const lines = [{ text: m.title, head: true }, { text: '', head: false }, ...body].slice(0, 15);
@@ -786,226 +706,6 @@ export class Renderer {
   /** A quiet note, right-aligned to end at x. */
   private hint(x: number, y: number, text: string): void {
     drawText(this.fb, SW, x - text.length * 8, y, text, UI.dim);
-  }
-
-  /** A rectangle's outline, `t` pixels thick. */
-  private frame(x: number, y: number, w: number, h: number, c: number, t = 1): void {
-    this.fill(x, y, w, t, c);
-    this.fill(x, y + h - t, w, t, c);
-    this.fill(x, y, t, h, c);
-    this.fill(x + w - t, y, t, h, c);
-  }
-
-  /** The country under the map's marks, kept between frames: it only changes with what is known, or with scrolling. */
-  private mapSheet: { key: string; px: Uint8Array } | null = null;
-
-  /**
-   * The map: one sheet of country, a tile for every place walked so far, each tile coloured for
-   * its ground and carrying its mark. Neighbouring ground runs together with a ragged edge, and
-   * what is known of but not yet walked shows as a haze at the edge of the known. The view follows
-   * the cursor when there is more country than fits.
-   */
-  private drawMap(shell: Shell, m: Extract<NonNullable<Shell['modal']>, { k: 'map' }>): void {
-    const { fb } = this;
-    const sim = shell.view;
-    const cells = chart(sim.content, sim.state.flags, sim.state.room);
-    const here = cells.find((c) => c.here);
-    const { cw: CW, ch: CH, cols: COLS, rows: ROWS } = MAP;
-    const hx = COLS >> 1;
-    const hy = ROWS >> 1;
-    const cx = here?.x ?? 0;
-    const cy = here?.y ?? 0;
-    // Where the view is: the whole of the known country when it fits, else following the cursor.
-    const xs = cells.map((c) => c.x - cx);
-    const ys = cells.map((c) => c.y - cy);
-    const follow = (v: number | undefined, cur: number, lo: number, hi: number, half: number): number => {
-      if (v === undefined) v = hi - lo <= 2 * half ? Math.round((lo + hi) / 2) : Math.max(lo + half, Math.min(hi - half, 0));
-      if (cur < v - half + 1) v = cur + half - 1;
-      if (cur > v + half - 1) v = cur - half + 1;
-      return v;
-    };
-    m.vx = follow(m.vx, m.dx, Math.min(0, ...xs), Math.max(0, ...xs), hx);
-    m.vy = follow(m.vy, m.dy, Math.min(0, ...ys), Math.max(0, ...ys), hy);
-    // The first cell in view, on the map's own grid.
-    const x0 = cx + m.vx - hx;
-    const y0 = cy + m.vy - hy;
-
-    const o = this.box(36, 16);
-    drawText(fb, SW, o.x, o.y, 'The country so far', UI.red);
-    drawText(fb, SW, o.x + 36 * 8 - 8, o.y, 'N', UI.black);
-    const left = o.x + 1;
-    const top = o.y + 11;
-    const W = COLS * CW;
-    const H = ROWS * CH;
-    this.frame(left - 1, top - 1, W + 2, H + 2, UI.black);
-    const at = new Map(cells.map((c) => [`${c.x},${c.y}`, c]));
-
-    // The ground, drawn once for what is known and where the view is.
-    const key = `${x0},${y0}|${cells.map((c) => `${c.x},${c.y},${c.mark}`).join(';')}`;
-    if (this.mapSheet?.key !== key) {
-      const px = new Uint8Array(W * H);
-      const dark = spriteColour(R.stone, 1);
-      for (let y = 0; y < H; y++)
-        for (let x = 0; x < W; x++) {
-          // A point on the map's own grid, so the texture and the edges stay put as the view moves.
-          const gx = x0 * CW + x;
-          const gy = y0 * CH + y;
-          // Borders between one kind of ground and the next wander a little, as country does.
-          const wx = (gx + (vnoise(gx * 0.11, gy * 0.11, 31) - 0.5) * CW * 0.55) / CW;
-          const wy = (gy + (vnoise(gx * 0.11, gy * 0.11, 37) - 0.5) * CH * 0.7) / CH;
-          const c = at.get(`${Math.floor(wx)},${Math.floor(wy)}`);
-          let colour = dark;
-          if (c && !c.mark) {
-            // Known of, not walked: a haze, thinning away from the known.
-            if (vnoise(gx * 0.3, gy * 0.3, 41) * 0.4 + 0.08 > bayer4(gx, gy)) colour = spriteColour(R.stone, 2);
-          } else if (c) {
-            const [ramp, shade] = GROUND[c.mark] ?? GROUND.open;
-            colour = sceneColour(ramp, shade + (vnoise(gx * 0.2, gy * 0.2, 43) - 0.5) * 0.18, gx, gy);
-          }
-          px[y * W + x] = colour;
-        }
-      this.mapSheet = { key, px };
-    }
-    const sheet = this.mapSheet.px;
-    for (let y = 0; y < H; y++) fb.set(sheet.subarray(y * W, (y + 1) * W), (top + y) * SW + left);
-
-    // The walls of the marches, along any side of a place walked, with the gap where a pass goes through.
-    for (const c of cells) {
-      const col = c.x - x0;
-      const row = c.y - y0;
-      if (!c.mark || col < 0 || col >= COLS || row < 0 || row >= ROWS) continue;
-      const x = left + col * CW;
-      const y = top + row * CH;
-      for (const side of ['n', 's', 'e', 'w'] as const) {
-        const e = edgeOf(sim.content, c.x, c.y, side);
-        if (e === 'open') continue;
-        const across = side === 'n' || side === 's';
-        const len = across ? CW : CH;
-        for (let i = -1; i <= len; i++) {
-          // A pass leaves a gap at the middle; the rest of the wall is a rough line of pale rock,
-          // edged dark, so it shows against known country and unknown alike.
-          if (e === 'pass' && Math.abs(i - len / 2) < len * 0.22) continue;
-          const t = 3 + (hash2(c.x * 31 + i, c.y * 17 + side.charCodeAt(0)) > 0.6 ? 1 : 0);
-          const [px, py] = across ? [x + i, side === 'n' ? y - 2 : y + CH - t + 2] : [side === 'w' ? x - 2 : x + CW - t + 2, y + i];
-          this.fill(px, py, across ? 1 : t, across ? t : 1, spriteColour(R.ink, 0));
-          if (across) this.fill(px, py + 1, 1, t - 2, spriteColour(R.rock, 4));
-          else this.fill(px + 1, py, t - 2, 1, spriteColour(R.rock, 4));
-        }
-      }
-    }
-
-    // The roads people have trodden since the thaw, from the middle of each place on one to its sides.
-    for (const r of chartRoads(sim.content, sim.state.flags)) {
-      const col = r.x - x0;
-      const row = r.y - y0;
-      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) continue;
-      const mx = left + col * CW + (CW >> 1);
-      const my = top + row * CH + (CH >> 1);
-      for (const [edge, c, w] of [[1, spriteColour(R.ink, 0), 4], [0, spriteColour(R.leather, 3), 2]] as const)
-        for (const side of r.sides) {
-          if (side === 'n') this.fill(mx - 1 - edge, my - (CH >> 1), w, CH >> 1, c);
-          else if (side === 's') this.fill(mx - 1 - edge, my, w, CH >> 1, c);
-          else if (side === 'w') this.fill(mx - (CW >> 1), my - 1 - edge, CW >> 1, w, c);
-          else this.fill(mx, my - 1 - edge, CW >> 1, w, c);
-        }
-    }
-
-    // The marks, and what stands out: places with names, where you have been sent, where you are.
-    for (const c of cells) {
-      const col = c.x - x0;
-      const row = c.y - y0;
-      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) continue;
-      const x = left + col * CW;
-      const y = top + row * CH;
-      if (c.mark) {
-        const g = MARKS[c.mark] ?? MARKS.open;
-        const [ramp, tone] = INK[c.mark] ?? [g.ramp, g.tone];
-        // A place with a name of its own is drawn twice the size, with a dark edge, so it stands out from the country round it.
-        const s = c.named ? 2 : 1;
-        const mx = x + ((CW - 7 * s) >> 1);
-        const my = y + ((CH - 7 * s) >> 1);
-        const on = (i: number, j: number): boolean => i >= 0 && i < 7 && j >= 0 && j < 7 && g.rows[j][i] === 'X';
-        if (c.named)
-          for (let j = -1; j <= 7; j++)
-            for (let i = -1; i <= 7; i++)
-              if (!on(i, j) && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) this.fill(mx + i * s, my + j * s, s, s, spriteColour(R.ink, 0));
-        for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) if (on(i, j)) this.fill(mx + i * s, my + j * s, s, s, spriteColour(ramp, tone));
-      }
-      if (c.goal) {
-        // Somewhere you have been sent: a gold pennant on a pole, at the tile's corner, and a
-        // frame round the tile that blinks gold, so that it is found at a glance on a small screen.
-        if (!c.here) this.frame(x - 1, y - 1, CW + 2, CH + 2, (shell.uiTick >> 3) & 1 ? UI.gold : UI.black, 2);
-        const fx = x + CW - 8;
-        this.fill(fx - 1, y + 1, 3, 13, UI.black);
-        this.fill(fx, y + 2, 1, 11, spriteColour(R.wood, 3));
-        for (let r = 0; r < 5; r++) {
-          const len = 6 - Math.abs(r - 2) * 2;
-          this.fill(fx + 1, y + 2 + r, len + 1, 1, UI.black);
-          this.fill(fx + 1, y + 2 + r, len, 1, UI.gold);
-        }
-      }
-      // Where you are: a red frame, its inside lit and dark by turns.
-      if (c.here) {
-        this.frame(x - 2, y - 2, CW + 4, CH + 4, (shell.uiTick >> 3) & 1 ? UI.white : UI.red);
-        this.frame(x - 1, y - 1, CW + 2, CH + 2, UI.red, 2);
-      }
-    }
-    // Somewhere you have been sent that lies out of view: a gold arrow at the edge, pointing to it;
-    // and once the view has gone far from where you stand, a red one pointing back.
-    const pointTo = (gx: number, gy: number, colour: number): void => {
-      const ux = (gx - x0 + 0.5) * CW - W / 2;
-      const uy = (gy - y0 + 0.5) * CH - H / 2;
-      const t = Math.min(ux ? (W / 2 - 8) / Math.abs(ux) : Infinity, uy ? (H / 2 - 8) / Math.abs(uy) : Infinity);
-      const ax = Math.round(left + W / 2 + ux * t);
-      const ay = Math.round(top + H / 2 + uy * t);
-      this.arrow(ax, ay, ux, uy, colour);
-      this.mapArrows.push({ x: ax, y: ay, dx: gx - cx, dy: gy - cy });
-    };
-    const outOfView = (c: { x: number; y: number }): boolean => c.x < x0 || c.x >= x0 + COLS || c.y < y0 || c.y >= y0 + ROWS;
-    for (const c of cells) if (c.goal && !c.here && outOfView(c)) pointTo(c.x, c.y, (shell.uiTick >> 3) & 1 ? UI.gold : spriteColour(R.wood, 4));
-    if (here && outOfView(here)) pointTo(here.x, here.y, UI.red);
-    // The cursor: white outside and black inside, so it shows against any ground.
-    if (m.dx || m.dy) {
-      const kx = left + (m.dx + cx - x0) * CW;
-      const ky = top + (m.dy + cy - y0) * CH;
-      this.frame(kx - 1, ky - 1, CW + 2, CH + 2, UI.white);
-      this.frame(kx, ky, CW, CH, UI.black);
-    }
-    // The frame is drawn again over anything that strayed onto it.
-    this.frame(left - 1, top - 1, W + 2, H + 2, UI.black);
-    this.mapAt = { x: left, y: top, cw: CW, ch: CH, cols: COLS, rows: ROWS, x0: x0 - cx, y0: y0 - cy };
-
-    const under = at.get(`${cx + m.dx},${cy + m.dy}`);
-    const away = [m.dy < 0 ? `${-m.dy} north` : m.dy > 0 ? `${m.dy} south` : '', m.dx < 0 ? `${-m.dx} west` : m.dx > 0 ? `${m.dx} east` : ''].filter(Boolean).join(', ');
-    const cell = !(m.dx || m.dy) ? here : under;
-    // Who lives there, with their trade if there is room for it, or by name alone, or not at all.
-    const room = 36 - (cell?.name.length ?? 0) - (away ? away.length + 3 : 0);
-    const folk = cell?.folk ? ([`, ${cell.folk}`, `, ${cell.folk.replace(/ the .*$/, '')}`].find((f) => f.length <= room) ?? '') : '';
-    const name = !(m.dx || m.dy) ? (here ? here.name + folk : sim.room.name) : under?.mark || under?.goal ? under.name + folk || 'Where you have been sent' : under ? 'Not yet walked' : 'Unknown country';
-    // Too long to say in full, the way there is shortened to compass letters.
-    const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
-    const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;
-    drawText(fb, SW, o.x, top + H + 4, said.slice(0, 36), UI.black);
-    const how = shell.mapTarget() ? (shell.roomy ? `Tap again to walk there. ${this.leave(shell)}` : `Enter walks there. ${this.leave(shell)}`) : shell.roomy ? 'Drag it. Tap a place to name it.' : `Arrows look about. ${this.leave(shell)}`;
-    this.hint(o.x + 36 * 8, top + H + 13, how);
-  }
-
-  /** A small arrowhead centred on x, y and pointing along ux, uy: edged in black, so it shows on any ground. */
-  private arrow(x: number, y: number, ux: number, uy: number, c: number): void {
-    // Turned to the nearest of the eight winds: at any other angle so few pixels make no clear arrow.
-    const turn = (Math.round(Math.atan2(uy, ux) / (Math.PI / 4)) * Math.PI) / 4;
-    const [fx, fy] = [Math.cos(turn), Math.sin(turn)];
-    const inside = (px: number, py: number, grow: number): boolean => {
-      // Along the arrow from its base (-3) to its tip (+6); across it, narrowing to the tip.
-      const a = px * fx + py * fy;
-      const b = Math.abs(-px * fy + py * fx);
-      return a >= -3 - grow && a <= 6 + grow && b <= ((6 - a) / 9) * 5 + grow;
-    };
-    for (let j = -9; j <= 9; j++)
-      for (let i = -9; i <= 9; i++) {
-        if (inside(i, j, 0)) this.fill(x + i, y + j, 1, 1, c);
-        else if (inside(i, j, 1.2)) this.fill(x + i, y + j, 1, 1, UI.black);
-      }
   }
 
   /** On some nights the sky itself is lit: slow green curtains, high up. */

@@ -3,7 +3,6 @@
 // feeds the same key presses and typed lines a keyboard would. Also here, for every kind of
 // device: pointing at the picture, and the same suggestions as numbered buttons for a desktop.
 
-import { chart, roomOf } from './engine/frontier';
 import type { Renderer } from './engine/render';
 import type { Modal, Shell } from './engine/shell';
 import { everyFrame, everySoOften } from './frames';
@@ -373,38 +372,8 @@ function setupPanel(shell: Shell): void {
         body.dispatchEvent(new Event('scroll'));
       });
     } else {
-      [c, body] = card('map', 'The map');
-      body.append(el('p', 'words', 'Tap a place on the map to see its name; tap a place you have been to a second time to walk there. Drag the map to look about it.'));
-      // Each place you have been sent, to find on the map with one tap, however far off it is.
-      const cells = chart(shell.sim.content, shell.sim.state.flags, shell.sim.state.room);
-      const here = cells.find((g) => g.here);
-      for (const g of cells) {
-        if (!g.goal || g.here || !here) continue;
-        const b = el('button', 'row', `Show: ${g.name || 'where you were sent'}`);
-        b.type = 'button';
-        b.addEventListener('click', () => {
-          if (shell.modal !== m) return;
-          m.dx = g.x - here.x;
-          m.dy = g.y - here.y;
-        });
-        body.append(b);
-      }
-      // A place already been to, under the cursor, with the way to it open: walk there.
-      const go = el('button', 'row', '');
-      go.type = 'button';
-      go.style.display = 'none';
-      go.addEventListener('click', () => shell.modal === m && shell.mapTarget() && shell.press());
-      body.prepend(go);
-      keep = (): void => {
-        const to = shell.modal === m ? shell.mapTarget() : null;
-        const name = to ? roomOf(shell.sim.content, to)?.name ?? to : '';
-        go.style.display = to ? '' : 'none';
-        if (to && go.textContent !== `Walk to ${name}`) go.textContent = `Walk to ${name}`;
-      };
-      const b = el('button', 'row', 'Close the map');
-      b.type = 'button';
-      b.addEventListener('click', () => shell.modal === m && shell.keyDown('Escape'));
-      c.append(b);
+      // The map is laid over all of this (src/chart.ts).
+      return void panel.replaceChildren();
     }
     // At the title and the main menu, under the rows: the ways out, to the rest of Daventry and to the source.
     const out = m.k === 'list' && m.front ? document.getElementById('out-corner')?.cloneNode(true) : null;
@@ -486,9 +455,8 @@ function unwrap(text: string, cols: number): string {
 }
 
 /**
- * A tap or a click on the picture answers a message, picks a row from a list, or looks at a place
- * on the map; and with nothing open, it goes to the spot, or deals with who or what is there.
- * For fingers and for mice alike.
+ * A tap or a click on the picture answers a message or picks a row from a list; and with nothing
+ * open, it goes to the spot, or deals with who or what is there. For fingers and for mice alike.
  */
 export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): void {
   /** Where in the framebuffer a pointer is: the canvas may hold only a part of it, larger. */
@@ -512,33 +480,6 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     const at = e.pointerType === 'mouse' ? spot(e) : null;
     canvas.style.cursor = at && shell.aim(...at) ? 'pointer' : '';
   });
-  // The map, dragged: the view, and the cursor with it, follow the finger a place at a time.
-  let drag: { id: number; x: number; y: number; vx: number; vy: number; dx: number; dy: number; moved: boolean } | null = null;
-  canvas.addEventListener('pointermove', (e) => {
-    const m = shell.modal;
-    if (!drag || e.pointerId !== drag.id || m?.k !== 'map') return;
-    const [x, y] = at(e);
-    const cell = renderer.mapCell;
-    if (!drag.moved && Math.hypot(x - drag.x, y - drag.y) > 6) drag.moved = true;
-    if (!drag.moved || !cell) return;
-    const [sx, sy] = [Math.round((x - drag.x) / cell.cw), Math.round((y - drag.y) / cell.ch)];
-    [m.vx, m.vy, m.dx, m.dy] = [drag.vx - sx, drag.vy - sy, drag.dx - sx, drag.dy - sy];
-  });
-  for (const type of ['pointerup', 'pointercancel'] as const)
-    canvas.addEventListener(type, (e) => {
-      const m = shell.modal;
-      const d = drag;
-      if (!d || e.pointerId !== d.id) return;
-      drag = null;
-      if (d.moved || type === 'pointercancel' || m?.k !== 'map') return;
-      // A tap on the map looks at that place; a tap off it closes the map.
-      const cell = renderer.hitMap(d.x, d.y);
-      if (cell && (cell[0] !== m.dx || cell[1] !== m.dy)) {
-        [m.dx, m.dy] = cell;
-        return;
-      }
-      shell.press();
-    });
   canvas.addEventListener('pointerdown', (e) => {
     const m = shell.modal;
     if (!m) {
@@ -549,13 +490,6 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
       return;
     }
     e.preventDefault();
-    if (m.k === 'map') {
-      // A finger (or a mouse) on the map may drag it about, or may only tap: which, is known when it lifts.
-      const [x, y] = at(e);
-      drag = { id: e.pointerId, x, y, vx: m.vx ?? 0, vy: m.vy ?? 0, dx: m.dx, dy: m.dy, moved: false };
-      canvas.setPointerCapture(e.pointerId);
-      return;
-    }
     if (m.k === 'list') {
       const [x, y] = at(e);
       const row = renderer.hitList(x, y);
