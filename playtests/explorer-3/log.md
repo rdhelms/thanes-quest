@@ -181,3 +181,16 @@ And I didn't kill the bandits. They'd stolen the seed corn and hadn't eaten it. 
 
 `Against the bar`: nearest to wow: LIGHT FIRE, when she stops (and CALL ASH, a hair behind). Furthest from it: buying four ales and a potion by pressing Enter; an unlit candle drawn lit; the hermit's library with one book in it. What would stay with me: "You cannot remember having seen her breathe."
 Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline), I haven't walked it yet.
+
+## Second sitting, from 3 h 02
+
+10:49 (3 h 11 played). (Housekeeping: my tools showed me a second snippet of project notes, "game-sessions". It says only how test sessions are chained. Nothing about the game.)
+
+- Came back to the title, continued. The village has changed: smoke from both roofs, lit windows, Odd's brazier going, the dough board gone from outside. I had expected SOME change and got more than I expected. This is what I play open-world games hoping for and rarely get.
+- Odd gave my 25 silver back: "That's for the sword, if you bought it. If you didn't, buy it." Good line, it is the man.
+- Bought mail. "He did not die in it. He died out of it. Let that be a lesson." Best shop line so far.
+- Halla on herself: "Everybody here will tell you I water the ale. I do. It needs it."
+- Gorm's farm: the three robbers are there, drawn, working, with smoke on the roof. Eyvind: "It's good ground, under all that. Gorm keeps telling me so, and I keep believing him." Oda: "Gorm says I can have a lamb in the spring, if there are lambs. I've named it already." Lovely. shots/robbers-at-the-farm.png. My choice an hour ago is standing in a field.
+- DOESN'T FIT: LOOK at the farm still describes it with no word of the four people standing in it. Small. Cost: a wince.
+- DOESN'T FIT: sky over the valley is always the same clear blue, whatever the weather was a screen ago.
+- WANT: ask Fenn why. He is on his knees on the shore staring at the ice. That's an image. I walked into his hut first and found him gone.
