@@ -95,6 +95,10 @@ export const settle: SettleDef = {
   trades,
   food: ['char', 'hare', 'ptarmigan', 'smokedmeat', 'venison', 'ewecheese', 'cheese'],
   roof: { hut: 1, camp: 3, stone: 3, home: 3 },
+  // Thatch can be tied down; whatever is built, or roofed from nothing, wants nailing.
+  nails: { item: 'nails', for: ['camp', 'stone', 'home'] },
+  pane: 'pane',
+  share: 'settle.share',
   stock: { wood: 2, food: 1 },
   laid: { wood: 3, food: 2 },
   mends: 800,
@@ -124,6 +128,7 @@ export const settle: SettleDef = {
     'ask.food': 'something to eat put by',
     'ask.fire': 'a fire lit, so I can see it',
     woodFrom: 'There is wood to break wherever there are trees.',
+    nailsFrom: 'Odd makes nails, at the forge in Hollowmere.',
     foodFrom: 'Any meat, fish or cheese will do, and Halla sells smoked meat at the inn.',
     unfit: 'Somebody could live here, but not before the winter is over. Nobody would come out this far in it, and what you did would be under the snow by then. There are people at the inn in Hollowmere who would take a house nearer in.',
     unfitHome: 'There is room by your hut for another. But nobody will be coming up from the south to live in one until the winter is over.',
@@ -153,9 +158,9 @@ export const settle: SettleDef = {
     'noroof.stone': 'There is no roof on it. That wants seeing to first, or it will all be wet by morning.',
     'noroof.home': 'There is only your own hut here. Another wants building first.',
     'did.hut': 'You split an armful of wood thin, climb up, and lay it across the hole in the thatch. Then you pull the old thatch over it and tie it down. It takes two hours, and it will keep the weather out.',
-    'did.camp': 'You pull down the tents, and spend half a day putting up a hut where they stood: logs notched at the corners, moss in the gaps, and the tent hides under the thatch. It is small and it is sound.',
-    'did.stone': 'You lay poles from wall to wall, and spend half a day covering them with brushwood and turf. The toll-house has a roof.',
-    'did.home': 'You spend half a day putting up another hut, across the way from your own: logs notched at the corners, moss in the gaps, and thatch on top. It is small and it is sound.',
+    'did.camp': 'You pull down the tents, and spend half a day putting up a hut where they stood: logs notched at the corners, moss in the gaps, the rafters nailed, and the tent hides under the thatch. It is small and it is sound.',
+    'did.stone': 'You lay poles from wall to wall, nail them down, and spend half a day covering them with brushwood and turf. The toll-house has a roof.',
+    'did.home': 'You spend half a day putting up another hut, across the way from your own: logs notched at the corners, moss in the gaps, the rafters nailed, and thatch on top. It is small and it is sound.',
     'did.wood': 'You stack the wood by the wall, under the eaves, where it will stay dry. There is enough now to begin with.',
     'did.woodSome': 'You stack the wood by the wall, under the eaves. It wants %s more.',
     'did.food': 'You hang %s under the eaves, too high for a fox.',
@@ -195,6 +200,15 @@ export const settle: SettleDef = {
     'gave.food': '"That\'s us right for food," says %w, "from now on."',
     'gave.foodSome': 'It is taken with thanks, and hung up. "%s would see us right for good."',
     oneMeal: 'One more like it',
+    'gave.silver': '"%d silver will have a load of %g sent up from the village," says %w, and counts it. "That\'s us right for %g, from now on."',
+    'short.silver': '"%d silver would do it, and you\'ve not got it on you."',
+    'enough.silver': '"We want for nothing you could buy. Keep it."',
+    // A window.
+    paneSet: 'You cut a square hole in the wall by the door, set the glass in it with moss and resin, and %w stands a lamp behind it. It will show from the next hill, whatever the weather is doing.',
+    paneNowhere: 'It wants a house to go in, with somebody living there to put a light behind it.',
+    paneDone: 'There is a window here already, and a lamp in it.',
+    paneNone: 'You have no glass. Halla has some, at the inn.',
+    paneLook: 'A little window of clear glass, with a lamp behind it.',
     'enough.wood': '"We\'ve wood enough. Keep it for somebody who hasn\'t."',
     'enough.food': '"We\'ve food enough. Keep it for somebody who hasn\'t."',
     // How they do.
@@ -269,6 +283,7 @@ const country = (who: string): NonNullable<CharDef['menu']> => [
   { label: 'How are you getting on?', say: `ask ${who} about settling`, if: [HERE] },
   { label: 'Give them wood', say: 'give wood', if: [on('give:wood')] },
   { label: 'Give them food', say: 'give food', if: [on('give:food')] },
+  { label: 'Pay for what they lack ({cost:settle.share} silver)', say: 'give silver', if: [on('pay'), { gold: 'settle.share' }] },
   { label: 'What do you do here?', say: `ask ${who} about work`, if: [HERE] },
   { label: 'Have you seen anything about?', say: `ask ${who} about tracks`, if: [HERE] },
   { label: 'What will the weather do?', say: `ask ${who} about the weather`, if: [HERE] },
@@ -430,7 +445,7 @@ export const settleTopics: Record<string, CharDef['topics']> = {
       { if: [on('winter')], say: '"There\'s three on my floor who\'d take any roof they were given, and I\'d like my floor back." Halla points at them, one at a time, as if they were for sale. "Mend a hole, put by some wood and a bit of meat, and light a fire so as they can find it. Ask them. They\'ve each got a place in mind."', do: [mark] },
       { say: '"There\'s folk coming up from the south with everything they own on their backs, looking for a roof. And there\'s roofs, out there, with nobody under them." Halla shrugs. "They only want a hole mended, and a bit put by, and a fire lit so as they can find the place."', do: [mark] },
     ],
-    smokedmeat: '"Smoked mutton. It keeps for ever, and it tastes like it. It\'s three silver."',
+    smokedmeat: '"Smoked mutton. It keeps for ever, and it tastes like it. It\'s {price:halla.smokedmeat} silver."',
   },
   odd: {
     settling: [
@@ -441,7 +456,7 @@ export const settleTopics: Record<string, CharDef['topics']> = {
   },
   brekka: {
     settling: [
-      { if: [on('trade:carter')], say: '"There\'s a woman with a cart at the toll-house, and she takes my furs down by the bale. So it\'s five for a wolf, now." Brekka sniffs. "I\'d got used to the quiet."' },
+      { if: [on('trade:carter')], say: '"There\'s a woman with a cart at the toll-house, and she takes my furs down by the bale. So it\'s {price:brekka.pelt} for a wolf, now." Brekka sniffs. "I\'d got used to the quiet."' },
       { if: [on('n:3')], say: '"Smoke to the south. Smoke, everywhere you look. I\'ll have to start wearing a clean shirt."' },
       { say: '"If anybody kept a cart at the toll-house, down at the south gap, I could sell my furs instead of sitting on them. There\'s only the roof wants doing."' },
     ],
@@ -477,25 +492,26 @@ const LIVED: Cond = { flag: 'hearth.lit' };
 export const settleMenus: Record<string, NonNullable<CharDef['menu']>> = Object.fromEntries(
   Object.keys(settleTopics).map((who) => [who, [{ label: who === 'marta' || who === 'halla' ? 'The empty houses out there' : 'The people coming back', say: `ask ${who === 'marta' ? 'elder' : who} about the empty houses`, if: [LIVED, ...(who === 'marta' || who === 'halla' ? [] : [on('n:1')])] }]]),
 );
-settleMenus.halla.unshift({ label: 'Buy smoked meat (3 silver)', say: 'buy smoked meat', if: [LIVED] });
+settleMenus.halla.unshift({ label: 'Buy smoked meat ({cost:halla.smokedmeat} silver)', say: 'buy smoked meat', if: [LIVED] });
 
 export const settleRules: Rule[] = [
-  { on: ['buy smokedmeat'], if: [LIVED, { near: 'halla' }, { gold: 3 }], do: [{ gold: -3 }, { give: 'smokedmeat' }, { sound: 'take' }, { say: 'Halla unhooks a strip of smoked mutton from over the hearth. "Three silver. It\'ll outlast the pair of us."' }] },
-  { on: ['buy smokedmeat'], if: [LIVED, { near: 'halla' }], do: [{ say: '"Three silver," says Halla, "or you can stand there and smell it."' }] },
+  { on: ['buy smokedmeat'], if: [LIVED, { near: 'halla' }, { gold: 'halla.smokedmeat' }], do: [{ gold: '-halla.smokedmeat' }, { give: 'smokedmeat' }, { sound: 'take' }, { say: 'Halla unhooks a strip of smoked mutton from over the hearth. "{Price:halla.smokedmeat} silver. It\'ll outlast the pair of us."' }] },
+  { on: ['buy smokedmeat'], if: [LIVED, { near: 'halla' }], do: [{ say: '"{Price:halla.smokedmeat} silver," says Halla, "or you can stand there and smell it."' }] },
   // Better stew, once somebody out there sends something to put in it.
   {
     on: ['buy food', 'eat food'], if: [{ near: 'halla' }, { any: [on('trade:fisher'), on('trade:herder')] }, { gold: 1 }],
     do: [{ gold: -1 }, { heal: 16 }, { say: 'One silver buys a bowl of stew, and there is something in it: you could stand a spoon up. "It all comes down the road now," says Halla. "I hardly have to lie about it."' }],
   },
-  { on: ['sell pelt', 'give pelt', 'give pelt brekka'], if: [{ near: 'brekka' }, on('trade:carter'), { has: 'pelt' }], do: [{ lose: 'pelt' }, { gold: 5 }, { sound: 'take' }, { say: '"Five silver," says Brekka. "It goes down on the cart now, with the rest."' }] },
+  { on: ['sell pelt', 'give pelt', 'give pelt brekka'], if: [{ near: 'brekka' }, on('trade:carter'), { has: 'pelt' }], do: [{ lose: 'pelt' }, { gold: '+brekka.pelt' }, { sound: 'take' }, { say: '"{Price:brekka.pelt} silver," says Brekka. "It goes down on the cart now, with the rest."' }] },
 ];
 
 /** The buttons for it, out in the country. */
 export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
+  { label: 'Set the glass in the wall', say: 'put the glass in the wall', if: [on('pane'), { has: 'pane' }] },
   { label: 'Mend the roof (1 wood)', say: 'mend the roof', if: [on('kind:hut'), on('do:roof')] },
-  { label: 'Build a hut here (3 wood)', say: 'build a hut', if: [on('kind:camp'), on('do:roof')] },
-  { label: 'Put a roof on (3 wood)', say: 'put a roof on', if: [on('kind:stone'), on('do:roof')] },
-  { label: 'Build a second hut (3 wood)', say: 'build a second hut', if: [on('kind:home'), on('do:roof')] },
+  { label: 'Build a hut here (wood, nails)', say: 'build a hut', if: [on('kind:camp'), on('do:roof')] },
+  { label: 'Put a roof on (wood, nails)', say: 'put a roof on', if: [on('kind:stone'), on('do:roof')] },
+  { label: 'Build a second hut (wood, nails)', say: 'build a second hut', if: [on('kind:home'), on('do:roof')] },
   { label: 'Break some wood', say: 'gather wood', if: [on('short')] },
   { label: 'Stack wood by the wall', say: 'stack wood', if: [on('do:wood')] },
   { label: 'Hang food under the eaves', say: 'hang food', if: [on('do:food')] },
@@ -505,13 +521,26 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
 ];
 
 export const settleItems: Record<string, ItemDef> = {
+  nails: { id: 'nails', weight: 1, name: 'bag of nails', plural: 'bags of nails', nouns: ['nails'], kind: 'misc', icon: 'sack', look: 'Square iron nails, a finger long, in a leather bag: enough for one roof.', use: [{ cmd: 'build a hut' }] },
+  pane: { id: 'pane', weight: 2, name: 'pane of glass', plural: 'panes of glass', nouns: ['pane'], kind: 'misc', icon: 'pane', look: 'A pane of greenish glass, wrapped in straw. In the wall of a house where people live, with a lamp behind it, it would show through fog and storm.', use: [{ run: 'settle', arg: 'pane' }] },
   ewecheese: {
     id: 'ewecheese', weight: 1, name: 'round of white cheese', plural: 'rounds of white cheese', nouns: ['cheese'], kind: 'food', consumed: true, icon: 'cheese',
     look: 'A small white cheese, wrapped in a leaf.', use: [{ heal: 12 }, { say: 'It is soft and salt and tastes of grass, which you had forgotten about.' }],
   },
 };
 
+/** What goes into a house and is not to be had out there: nails from Odd, and glass from Halla. */
+export const settleShop: Rule[] = [
+  { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }, { not: { flag: 'hearth.lit' } }], do: [{ say: '"With what fire?" says Odd.' }] },
+  { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }, { gold: 'odd.nails' }], do: [{ gold: '-odd.nails' }, { give: 'nails' }, { sound: 'take' }, { say: 'Odd counts nails into a bag, loses count, and puts in a handful more. "{Price:odd.nails} silver. That\'s a roof\'s worth."' }] },
+  { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }], do: [{ say: '"{Price:odd.nails} silver the bag," says Odd.' }] },
+  { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }, { gold: 'halla.pane' }], do: [{ gold: '-halla.pane' }, { give: 'pane' }, { sound: 'take' }, { say: 'Halla brings a pane of glass up from the cellar, wrapped in straw. "{Price:halla.pane} silver. Put a lamp behind it and you\'ll see it through anything. Don\'t sit on it."' }] },
+  { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }], do: [{ say: '"{Price:halla.pane} silver," says Halla. "It\'s glass, not ice."' }] },
+];
+
 export const settleNouns: Record<string, string[]> = {
+  nails: ['bag of nails', 'nail', 'iron nails'],
+  pane: ['glass', 'pane of glass', 'panes', 'panes of glass', 'window glass', 'window pane', 'lit window'],
   settling: ['steadings', 'settlers', 'settler', 'settlement', 'settlements', 'empty house', 'empty houses', 'empty hut', 'empty huts', 'people coming back', 'people on the floor', 'people on your floor', 'your floor', 'living here', 'getting on', 'life here'],
   newhut: ['second hut', 'other hut', 'new hut', 'second house', 'new house'],
   neighbours: ['neighbour', 'neighbors', 'neighbor', 'lives near', 'live near', 'living near', 'lives nearby', 'anybody near', 'anyone near', 'nearby'],

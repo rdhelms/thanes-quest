@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { bagRows, groundRows, storedRows } from '../src/engine/commands';
 import { homes, sights, wildId } from '../src/engine/frontier';
+import { toughen } from '../src/engine/growth';
 import { Renderer } from '../src/engine/render';
 import { Shell, type Modal } from '../src/engine/shell';
 import { Sim } from '../src/engine/sim';
@@ -360,10 +361,9 @@ describe('carrying more', () => {
   it('comes of a deeper wind: every level put into stamina', () => {
     const sim = game();
     const before = sim.limit();
-    sim.p.pendingLevels = 2;
-    sim.step([{ t: 'level', pool: 'hp' }]);
+    toughen(sim, 'hp');
     expect(sim.limit()).toBe(before);
-    sim.step([{ t: 'level', pool: 'sp' }]);
+    toughen(sim, 'sp');
     expect(sim.limit()).toBe(before + 5);
     expect(sim.drain().some((e) => e.t === 'note' && e.text.includes(`carry ${before + 5}`))).toBe(true);
   });

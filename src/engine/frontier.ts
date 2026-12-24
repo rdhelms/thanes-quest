@@ -1130,6 +1130,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       sp.warn = warn;
       // Wolves that keep company with a bear are keeping its ground, not a kill.
       if (den && f.text.denKeeps) sp.keeps = f.text.denKeeps;
+      // Paid, or led off with meat, they are gone until this comes round.
+      if (c.enemies[sp.kind]?.leaves) sp.if = [...(sp.if ?? []), { due: `left.${id}` }];
     });
     // Some who had only been out here because of the winter go home when it ends.
     if (!beasts && f.gone && !sight?.life && kr() < f.gone.odds) {
@@ -1350,9 +1352,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const theirs = spawns.some((s) => s.post) && !!f.text.chestKept?.length && !!f.text.chestKeptOpen?.length;
         const one = (v: string | string[]): string => (Array.isArray(v) ? v[mix(X, Y, f.seed, 4501) % v.length] : v);
         const [chestLook, chestOpen] = theirs ? [one(f.text.chestKept!), one(f.text.chestKeptOpen!)] : [one(f.text.chest), one(f.text.chestOpen)];
-        // One left behind is a rare thing; and what is in either is as often something to use as silver.
+        // One left behind is a rare thing; and what is in either is more often something to use than silver.
         const lies = !boxed && (theirs || (ends && leg!.trail.by === 'folk') || mix(X, Y, f.seed, 4531) % 100 < 45);
-        const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 65 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
+        const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
         const coins = goods ? Math.ceil(silver / 3) : silver;
         const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
         if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
@@ -1447,12 +1449,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // Whoever follows them is told, on each screen they come to, what the prints say there.
     const TRACKING = { set: 'tracking', to: leg.goal };
     const tracking = { flag: 'tracking', is: leg.goal };
+    // Following them is practice at it, and the end of them more so.
+    const practised = { run: 'tracked', arg: ends ? 14 : 7 };
     // (At the end of people's trail, only where they come to: following them that last way tells the rest.)
-    if (ends && by === 'fled' && goal) rules.push({ enter: true, if: [tracking], do: [{ note: fill(w.endSeen) }] });
-    else if (ends || by === 'fled') rules.push({ enter: true, if: [tracking], do: [{ say: fill(ends ? reading : `${reading} ${fresh}`) }] });
+    if (ends && by === 'fled' && goal) rules.push({ enter: true, if: [tracking], do: [{ note: fill(w.endSeen) }, practised] });
+    else if (ends || by === 'fled') rules.push({ enter: true, if: [tracking], do: [{ say: fill(ends ? reading : `${reading} ${fresh}`) }, practised] });
     else rules.push(
-      { enter: true, if: [tracking, { kept: leg.goal }], do: [{ say: fill(`${reading} ${fresh}`) }] },
-      { enter: true, if: [tracking, { not: { kept: leg.goal } }], do: [{ say: fill(`${reading} ${w.old}`) }] },
+      { enter: true, if: [tracking, { kept: leg.goal }], do: [{ say: fill(`${reading} ${fresh}`) }, practised] },
+      { enter: true, if: [tracking, { not: { kept: leg.goal } }], do: [{ say: fill(`${reading} ${w.old}`) }, practised] },
     );
     if (leg.to) follow.push({ on: FOLLOW, do: [TRACKING, { cmd: `go ${WAY[leg.to]}` }, { note: fill(w.follow) }] });
     else if (by === 'fled' && goal) follow.push({ on: FOLLOW, if: [{ near: found!.def.id, d: 40 }], do: [{ say: fill(w.end) }] }, { on: FOLLOW, do: [{ say: fill(w.end) }] });

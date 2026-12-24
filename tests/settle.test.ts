@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chart, edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
 import { drift } from '../src/engine/cold';
 import { journeyBar, journeyTime } from '../src/engine/journey';
-import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settling } from '../src/engine/settle';
+import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settling, windowNear } from '../src/engine/settle';
 import type { Sim } from '../src/engine/sim';
 import { validate } from '../src/engine/validate';
 import { content } from '../src/game/content';
@@ -43,7 +43,7 @@ function arrive(sim: Sim, room: string): void {
 /** Everything a place needs, done with what is in the pack. */
 function bringBack(sim: Sim, room: string): void {
   arrive(sim, room);
-  Object.assign(sim.p.inv, { firewood: 5, char: 1 });
+  Object.assign(sim.p.inv, { firewood: 5, char: 1, nails: 1 });
   type(sim, sim.state.flags['home.at'] === room ? 'build a second hut' : 'mend the roof');
   type(sim, 'stack wood');
   type(sim, 'hang the char');
@@ -279,6 +279,9 @@ describe('the country coming back', () => {
     sim.p.inv.firewood = 2;
     expect(type(sim, 'build a hut').join()).toMatch(/three armfuls.*You have two/);
     sim.p.inv.firewood = 3;
+    // Whatever is built wants nailing: Odd makes nails.
+    expect(type(sim, 'build a hut').join()).toMatch(/a bag of nails.*Odd makes nails/);
+    sim.p.inv.nails = 2;
     type(sim, 'build a hut');
     expect(drawn('tent')).toBe(false);
     expect(drawn('hall')).toBe(true);
@@ -475,6 +478,31 @@ describe('the country coming back', () => {
       type(sim, 'put the char under the eaves');
       expect(sim.state.flags[`back.${CROFT}.food`], line).toBe(1);
     }
+  });
+
+  it('has what a settler is short of paid for, and a window set that is seen from the next ground in any weather', () => {
+    const sim = winter('overcast', CROFT);
+    bringBack(sim, CROFT);
+    settle(sim, CROFT);
+    arrive(sim, CROFT);
+    expect(settled(sim, CROFT)).toBe(true);
+    sim.p.gold = 20;
+    beside(sim, 'hild');
+    const said = type(sim, 'pay hild for what they need').join(' ');
+    expect(said).toMatch(/"Eight silver will have a load of \w+ sent up from the village/);
+    expect(said).not.toMatch(/%/);
+    expect(sim.p.gold).toBe(12);
+    // A window, and a light behind it.
+    type(sim, 'set the glass in the wall');
+    expect(windowNear(sim)).toBeNull();
+    sim.p.inv.pane = 1;
+    type(sim, 'set the glass in the wall');
+    expect(sim.p.inv.pane ?? 0).toBe(0);
+    expect(windowNear(sim)).toBe('here');
+    sim.enterRoom(wildId(1, 4), 160, 150);
+    expect(windowNear(sim)).toBe('north');
+    sim.enterRoom(wildId(1, 5), 160, 150);
+    expect(windowNear(sim)).toBeNull();
   });
 
   it('answers for every row of every menu of the people who come', () => {

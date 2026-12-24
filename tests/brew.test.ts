@@ -359,7 +359,8 @@ describe('Runa and Halla', () => {
     sim.give('moss', 2);
     sim.give('reed');
     const gold = sim.p.gold;
-    tap(sim, 'talk to runa', ['Sell your pickings']);
+    // One, two or all of them, with what each comes to.
+    tap(sim, 'talk to runa', ['Sell your pickings', 'All three (6 silver)']);
     expect(sim.p.gold).toBe(gold + 6);
     expect(sim.p.inv.moss ?? 0).toBe(0);
     const inn = game('inn', 160, 150);

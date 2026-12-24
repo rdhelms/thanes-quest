@@ -1,8 +1,8 @@
-// Real-time fighting: swings, blocking and parrying, arrows and bolts, enemy behaviour, and the
-// learn-by-doing skills (and their perks) that all of it feeds.
+// Real-time fighting: swings, blocking and parrying, arrows and bolts, and enemy behaviour.
 
 import { noticeIn } from './weather';
 import { thawAt } from './thaw';
+import { gainSkill, hasPerk } from './growth';
 import { coldBlow, coldBreath } from './cold';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
@@ -15,42 +15,6 @@ import type { ActorState, Dir, EnemyDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
 const tame = (sim: Sim, a: ActorState): number => (sim.content.enemies[a.ref]?.spec.body && thawAt(sim) > 0 ? 0.6 : 1);
-
-/** Practice needed for the next skill level: gentle at first, steep for a master. */
-const skillNeed = (lv: number): number => 8 + lv * 2 + Math.floor(Math.max(0, lv - 10) ** 2 * 0.06);
-export const levelNeed = (level: number): number => 6 + level * 4;
-
-/** Has the player earned a perk? Perks are data; what each one does lives where it applies. */
-export function hasPerk(sim: Sim, id: string): boolean {
-  const perk = sim.content.perks.find((k) => k.id === id);
-  return !!perk && (sim.p.skills[perk.skill]?.lv ?? 0) >= perk.lv;
-}
-
-/** Practise a skill. Skill gains are what raise the character's level, and unlock perks. */
-export function gainSkill(sim: Sim, id: string, amount: number): void {
-  const p = sim.p;
-  const s = p.skills[id];
-  if (!s || s.lv >= 100) return;
-  // Well rested, there is more in everything done.
-  s.xp += amount * (Number(sim.state.flags.rested ?? 0) > sim.state.tick ? 1.25 : 1);
-  while (s.xp >= skillNeed(s.lv) && s.lv < 100) {
-    s.xp -= skillNeed(s.lv);
-    s.lv++;
-    p.xp += 1 + s.lv * 0.2;
-    sim.note(`${id[0].toUpperCase()}${id.slice(1)} is now ${s.lv}.`);
-    for (const perk of sim.content.perks)
-      if (perk.skill === id && perk.lv === s.lv) {
-        sim.sound('level');
-        sim.sayWhenIdle(`${perk.name}.\n\n${perk.text}`);
-      }
-  }
-  while (p.xp >= levelNeed(p.level)) {
-    p.xp -= levelNeed(p.level);
-    p.level++;
-    p.pendingLevels++;
-    sim.sound('level');
-  }
-}
 
 const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead';
 
@@ -70,6 +34,9 @@ export function keeping(sim: Sim, a: ActorState): boolean {
   return !!def && alive(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > postOf(sim, a);
 }
 
+/** How near the side of the picture somebody with a bow will back. */
+const EDGE = 34;
+
 /** Going quietly (a `hush` drunk), nothing hears the player coming until they are much nearer. */
 export const hushed = (sim: Sim): boolean => Number(sim.state.flags.hush ?? 0) > sim.state.tick;
 
@@ -82,7 +49,8 @@ export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some(
  */
 export function postOf(sim: Sim, a: ActorState): number {
   if (atPeace(sim, a)) return -1;
-  return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 : a.ai.post;
+  const light = hasPerk(sim, 'lightfoot') ? 0.8 : 1;
+  return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 * light : a.ai.post * (a.id.includes(':hold') ? 1 : light);
 }
 
 /** Talked with, and not one of them struck: the player may come right up to them. */
@@ -173,6 +141,9 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   sim.dropAt = { x: a.x, y: a.y };
   try {
     if (def.death) run(sim, def.death);
+    // A hunter wastes nothing: one more of whatever a beast gives.
+    const gave = def.spec.body ? (def.death ?? []).find((e) => 'give' in e) : undefined;
+    if (gave && 'give' in gave && hasPerk(sim, 'nothingwasted')) sim.give(gave.give);
   } finally {
     sim.dropAt = null;
   }
@@ -744,7 +715,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
 
   if (def.ai === 'archer') {
-    const stand = p.x + (a.x >= p.x ? 1 : -1) * 96;
+    // Never so far as the edge of the picture: with that at their back they have come to the end of giving ground.
+    const stand = Math.max(EDGE, Math.min(PW - EDGE, p.x + (a.x >= p.x ? 1 : -1) * 96));
     if (!calm && Math.abs(dy) <= 3 && dist > 44 && !(ai.cool > 0)) {
       a.dir = dx >= 0 ? 'right' : 'left';
       ai.draw = k.windup;
@@ -754,7 +726,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       // anybody coming on; and once closed with, has no room left to draw, and only gives ground
       // a step at a time.
       const back = Math.abs(stand - a.x) > 2 && Math.sign(stand - a.x) !== Math.sign(dx || 1);
-      moveToward(sim, a, Math.max(12, Math.min(PW - 13, stand)), p.y, back ? speed * (dist < 48 ? 0.3 : 0.6) : speed, false);
+      moveToward(sim, a, stand, p.y, back ? speed * (dist < 48 ? 0.3 : 0.6) : speed, false);
       a.dir = dx >= 0 ? 'right' : 'left';
     }
     return;

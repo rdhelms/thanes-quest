@@ -2,7 +2,7 @@
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
 import { buildScene } from './build';
-import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
+import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
@@ -14,9 +14,11 @@ import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
+import { priced } from './price';
 import { PH, PW, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
@@ -43,8 +45,6 @@ export const DAY_LENGTH = 9600;
 
 export type Behaviour = (sim: Sim, arg?: Value) => void;
 
-export const SKILLS = ['blade', 'block', 'archery', 'sorcery', 'mending', 'lore'] as const;
-
 /** The stamina every player starts with: what can be carried grows with stamina beyond this. */
 const FIRST_SP = 30;
 
@@ -63,8 +63,7 @@ function newPlayer(c: Content): PlayerState {
   return {
     x: c.start.x, y: c.start.y, dir: c.start.dir, act: 'idle', frame: 0, t: 0, mdx: 0, mdy: 0, blocking: false,
     hp: 40, mp: 20, sp: FIRST_SP, maxHp: 40, maxMp: 20, maxSp: FIRST_SP,
-    level: 1, xp: 0, pendingLevels: 0,
-    skills: Object.fromEntries(SKILLS.map((s) => [s, { lv: 5, xp: 0 }])),
+    level: 1, xp: 0, skills: freshSkills(),
     inv: {}, weapon: null, shield: null, spells: [], words: [], cd: {}, gold: 0, inside: [], dead: false, hurtT: 0,
   };
 }
@@ -81,11 +80,19 @@ export class Sim {
   since(n: number): SimEvent[] {
     return this.out.slice(n);
   }
+  /** The same, taken back: nobody will see them. */
+  cut(n: number): SimEvent[] {
+    return this.out.splice(n);
+  }
   readonly parser: Parser;
   /** Named behaviours that data can call with { run: name }. */
   behaviours: Record<string, Behaviour> = {};
   /** Enables debug commands (tp, give, set). */
   dev = false;
+  /** Pictures already built, to be shared with a copy of this game. */
+  get shared(): Map<string, Scene> {
+    return this.scenes;
+  }
   private scenes = new Map<string, Scene>();
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
@@ -95,12 +102,13 @@ export class Sim {
     if (opts.scenes) this.scenes = opts.scenes;
     if (opts.behaviours) this.behaviours = opts.behaviours;
     // The wild's own: VETH breaking the ice on a mere (see wildlife.ts).
-    this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), skySweep: (sim) => sweep(sim), ...this.behaviours };
+    this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), skySweep: (sim) => sweep(sim), tracked: (sim, arg) => practiseOnce(sim, `track.${sim.state.room}`, 'tracking', Number(arg)), ...this.behaviours };
     this.parser = new Parser(content.vocab);
     for (const room of Object.values(content.rooms)) if (room.vocab) this.parser.addNouns(room.vocab);
     // Whatever the game itself calls something, a player can call it too: "the singed tome", "the
     // reaver chief", "Old Fenn". Only names made of words the game does not already read otherwise.
     for (const d of [...Object.values(content.items), ...Object.values(content.chars), ...Object.values(content.enemies)]) this.parser.addName(d.name, d.nouns[0]);
+    for (const d of Object.values(content.items)) this.parser.addName(d.plural ?? `${d.name}s`, d.nouns[0]);
     if (opts.saved) {
       this.state = opts.saved;
       this.adopt(opts.saved);
@@ -127,6 +135,7 @@ export class Sim {
     // Things the content no longer knows are no longer anywhere.
     for (const r of Object.values(this.state.rooms)) if (r.ground) r.ground = r.ground.filter((g) => this.content.items[g.item]);
     this.settle(this.scene());
+    adoptGrowth(this);
     // A game saved before packs had limits may be carrying more than a pack holds now. It can
     // still walk; it only cannot pick up more until something is put down.
     if (this.load() > this.limit()) this.note(this.text('overladen'));
@@ -209,7 +218,7 @@ export class Sim {
 
   /** Fill {flag.name} in a piece of text with that flag's value, as it stands (or stood at the start). */
   fill(text: string): string {
-    return text.replace(/\{([\w.]+)\}/g, (_, k: string) => String(this.state.flags[k] ?? this.content.flags?.[k] ?? ''));
+    return priced(this, text).replace(/\{([\w.]+)\}/g, (_, k: string) => String(this.state.flags[k] ?? this.content.flags?.[k] ?? ''));
   }
 
   // -------------------------------------------------------------------------------------------
@@ -273,22 +282,12 @@ export class Sim {
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   private told(text: string): string {
-    return thawed(this, toldAt(text, this.state.room, this.state.flags));
+    return priced(this, thawed(this, toldAt(text, this.state.room, this.state.flags)));
   }
   /** The last things told here, in the game's own voice. */
   heard: string[] = [];
   /** The last things anybody has said here, for whatever they mentioned to be asked about. Not saved. */
   spoken: string[] = [];
-  /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
-  sayWhenIdle(text: string): void {
-    text = this.told(text);
-    // Inside a rule's effects, after whatever the rule tells (a perk learned while reading a rune
-    // comes after the rune).
-    if (this.questNews) this.idleNews.push(text);
-    else this.tell({ t: 'say', text, idle: true });
-  }
-  /** What a rule's effects would say when idle, kept until the rule has told its own story. */
-  idleNews: string[] = [];
   talked(char: string): void {
     this.talking = char;
     this.out.push({ t: 'talk', char });
@@ -400,6 +399,8 @@ export class Sim {
 
   /** Does something worn keep this from being lost (the strength of a blow in numb hands, a step in deep snow)? */
   keeps(what: Kept): boolean {
+    // A deep wind (a `wind` drunk) goes through drifts as if they were not there.
+    if (what === 'drifts' && Number(this.state.flags.wind ?? 0) > this.state.tick) return true;
     return this.wearing().some((id) => this.content.items[id]?.keeps?.includes(what));
   }
 
@@ -666,18 +667,25 @@ export class Sim {
     });
   }
 
+  /** Where somebody is served from, if they stand behind something: that side of it, and not theirs. */
+  across(actor: ActorState): Spot | null {
+    const n = actor.kind === 'npc' ? this.room.npcs?.find((x) => x.across && x.char === actor.ref && x.x === actor.x && x.y === actor.y) : undefined;
+    return n ? { x: n.across![0], y: n.across![1], d: 30 } : null;
+  }
+
   isNear(id: string, d?: number): boolean {
     const thing = this.things().find((t) => t.id === id);
     const actor = thing ? undefined : this.rs.actors.find((a) => a.id === id || a.ref === id);
     const at = thing ? { x: thing.x, y: thing.y, d: d ?? thing.reach ?? 30 } : actor ? { x: actor.x, y: actor.y, d: d ?? 44 } : null;
     // What is not here at all cannot be walked up to.
     if (!at) return false;
-    if (this.within(at.x, at.y, at.d)) {
+    const side = actor && this.across(actor);
+    if (this.within(at.x, at.y, at.d) || (side && this.within(side.x, side.y, side.d))) {
       if (this.probe) this.probe.hits++;
       return true;
     }
     if (!this.probe) return false;
-    this.probe.misses.push(at);
+    this.probe.misses.push(side ?? at);
     return this.probe.assume;
   }
 
@@ -687,6 +695,9 @@ export class Sim {
    * see what the answer would be from there. Never part of a saved game.
    */
   probe: { assume: boolean; hits: number; misses: Spot[] } | null = null;
+
+  /** Set while a line that trades several of a thing is being carried out, one of them at a time. Never part of a saved game. */
+  dealing = false;
 
   /** Ask whoever is sending the player's lines to walk within reach of a spot, and send this one again. */
   approach(at: Spot, line: string): void {
@@ -931,17 +942,6 @@ export class Sim {
       else if (it.t === 'ease') this.state.flags.gentle = it.gentle;
       else if (it.t === 'through') this.through(it.door);
       else if (it.t === 'journey') journey(this, it.to);
-      else if (it.t === 'level' && p.pendingLevels > 0) {
-        p.pendingLevels--;
-        if (it.pool === 'hp') p.hp = p.maxHp += 10;
-        else if (it.pool === 'mp') p.mp = p.maxMp += 10;
-        else {
-          // A deeper wind makes a broader back.
-          const could = this.limit();
-          p.sp = p.maxSp += 10;
-          if (this.limit() > could) this.note(this.text('strongerBack', String(this.limit())));
-        }
-      }
       if (p.dead) return;
     }
     // A room's picture can change while the player stands in it (a hearth lit, and a bed made up

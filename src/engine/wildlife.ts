@@ -12,6 +12,7 @@
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
 import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
+import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { mix, stream } from './noise';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -341,7 +342,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Anything wild minds movement more than it minds a shape: somebody standing still can be a good
   // deal nearer than somebody walking, and nearer still if they are hushed.
   // In a fog they let somebody come nearer still.
-  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim);
+  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim) * (hasPerk(sim, 'lightfoot') ? 0.8 : 1);
   // Just come into the place, they have not taken it in yet.
   if ((ai.settle ?? 0) > 0) ai.settle--;
   const tick = sim.state.tick;
@@ -690,6 +691,7 @@ function watch(sim: Sim, w: WildlifeDef, noun?: string): boolean {
   const first = !sim.state.flags[`wild.known.${a.ref}`];
   sim.state.flags[`wild.known.${a.ref}`] = true;
   if (first) sim.award(`wild.watched.${a.ref}`, 1);
+  practiseOnce(sim, `watch.${a.ref}.${sim.state.room}`, 'tracking', first ? 10 : 4);
   const herd = def.id === w.herd.kind ? herdTold(sim, w, a) : null;
   sim.say(herd ?? w.watch[a.ref] ?? w.words.watchNothing);
   return true;
@@ -746,6 +748,7 @@ function catchHeld(sim: Sim, w: WildlifeDef, noun: string, afoot: string | null)
   if (w.with?.[def.habit.caught]) sim.give(w.with[def.habit.caught]);
   sim.sound('take');
   sim.award(`wild.caught.${a.ref}`, 2);
+  gainSkill(sim, 'tracking', 6);
   // Stooping for it breaks the word for the rest of what lives here: they feel it go, and go.
   for (const b of sim.rs.actors) if (b !== a && live(b) && sim.content.enemies[b.ref]?.habit && (b.ai.frozen ?? 0) > 0) [b.ai.frozen, b.ai.flash] = [1, 1];
   sim.say(w.words[`catch.${a.ref}`] ?? w.words.catchNo);
@@ -801,6 +804,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
     sim.give(w.snare.takes);
     if (w.with?.[w.snare.takes]) sim.give(w.with[w.snare.takes]);
     sim.award(`wild.snared`, 2);
+    gainSkill(sim, 'tracking', 12);
   }
   sim.say(st === 'hare' ? w.words.snareCaught : st === 'robbed' ? w.words.snareRobbed : w.words.snareEmpty);
   return true;
@@ -850,6 +854,7 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
     sim.give(w.fish.catch);
     sim.sound('take');
     sim.award('wild.fished', 2);
+    gainSkill(sim, 'tracking', 8);
     sim.say(w.words.fishCatch);
   } else sim.say(w.words.fishNone);
   return true;

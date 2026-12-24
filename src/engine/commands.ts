@@ -5,6 +5,7 @@ import { castCold, stage as coldStage, treesHere } from './cold';
 import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant, brewPicked } from './brew';
 import { isStuff, makeAbout, makeJournal, makeLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
+import { practiseOnce } from './growth';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
@@ -12,8 +13,10 @@ import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
+import { leaveLine } from './leave';
+import { tradeLine } from './price';
 import { PH, PW } from './scene';
-import { DAY_LENGTH, type Sim } from './sim';
+import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { answerFor } from './asked';
 import { roadSays, settleJournal, settleLine } from './settle';
@@ -292,9 +295,9 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
 export const PAGE_BREAK = '\f';
 
 /**
- * The character sheet: who you are now (level, health, mana, stamina, the day), what you can do
- * (skills, and the perk each is working towards), and what you have to show for it. `heads` are
- * the lines that head a section.
+ * The character sheet: who you are now (health, mana, stamina, the day), what you have practised
+ * (skills, and the perk each is working towards), what that has earned, and what you have to show
+ * for it. `heads` are the lines that head a section.
  */
 export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: number[] } {
   const p = sim.p;
@@ -306,10 +309,12 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   const heads: number[] = [];
   const head = (text: string): void => void (heads.push(lines.length), lines.push(text));
   lines.push(
-    pair('Level', String(p.level), 'Day', String(Math.floor(sim.state.tick / DAY_LENGTH) + 1)),
     pair('Health', of(p.hp, p.maxHp), 'Mana', of(p.mp, p.maxMp)),
-    pair('Stamina', of(p.sp, p.maxSp), 'Score', String(sim.state.score)),
+    pair('Stamina', of(p.sp, p.maxSp), 'Day', String(Math.floor(sim.state.tick / DAY_LENGTH) + 1)),
+    pair('Score', String(sim.state.score), '', ''),
     '',
+    sim.text('growth'),
+    PAGE_BREAK,
   );
   head(`${'Skill'.padEnd(12)}  Next perk`);
   for (const [id, s] of Object.entries(p.skills)) {
@@ -320,7 +325,7 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   lines.push(PAGE_BREAK);
   const perks = sim.content.perks.filter((k) => (p.skills[k.skill]?.lv ?? 0) >= k.lv);
   head('Perks');
-  lines.push(perks.length ? '  ' + perks.map((k) => k.name).join(', ') : '  None yet: practice earns them.', '');
+  lines.push(...(perks.length ? perks.map((k) => `  ${k.name}: ${k.text}`) : ['  None yet: practice earns them.']), '');
   if (p.spells.length) {
     head('Spells');
     lines.push('  ' + p.spells.map((id) => sim.content.spells[id]?.name ?? id).join(', '), '');
@@ -589,9 +594,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     if (fit.length === 1) nouns = [sim.content.items[fit[0]].nouns[0]];
   }
   const target = nouns.length ? find(sim, nouns[0], MINE.includes(verb)) : null;
-  const needNear = (x: number, y: number, d: number): boolean => {
-    if (sim.within(x, y, d)) return true;
-    if (afoot) sim.approach({ x, y, d }, afoot);
+  const needNear = (x: number, y: number, d: number, side: Spot | null = null): boolean => {
+    if (sim.within(x, y, d) || (side && sim.within(side.x, side.y, side.d))) return true;
+    if (afoot) sim.approach(side ?? { x, y, d }, afoot);
     else sim.say(sim.text('notClose'));
     return false;
   };
@@ -733,7 +738,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // Asking about something with nobody to ask: what the hero knows of it.
       else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
-      else if (needNear(who.actor.x, who.actor.y, 48)) {
+      else if (needNear(who.actor.x, who.actor.y, 48, sim.across(who.actor))) {
         const busy = verb === 'ask' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
         if (busy) { sim.say(busy.say, who.def.name); return true; }
         const topic = verb === 'ask' ? topicOf(sim, who.def, nouns.slice(target?.k === 'char' || anyone ? 1 : 0)) : undefined;
@@ -742,6 +747,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         // Something they have only just mentioned, or that anybody knows, gets an answer whether or not one was written for it.
         if (!said && verb === 'ask' && answerFor(sim, who.def, askedWord(sim, nouns, who.def.id in (sim.content.settle?.talk.manner ?? {})))) return sim.talked(who.def.id), true;
         if (!said && !settledShrug(sim, who.def) && !(who.def.shrug && speak(sim, who.def.shrug, who.def.name))) sim.say(sim.text('shrug'), who.def.name);
+        // Something new heard out of anybody is practice at getting it out of the next.
+        if (said) practiseOnce(sim, `ask.${who.def.id}.${topic ?? 'talk'}`, 'speech', topic ? 3 : 5);
         if (said !== 'brief') sim.talked(who.def.id);
       }
       return true;
@@ -1711,6 +1718,10 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const place = /^(?:the\s+)?valley$/i.test(said) ? 'hollowmere' : said;
     return who && !/^(?:them|him|her|it|everyone|everybody|all of them|you)$/i.test(who) ? `ask ${who} about ${place}` : `ask about ${place}`;
   });
+  // "Pay them to leave", "throw the wolf some meat".
+  if (leaveLine(sim, line)) return;
+  // "Buy two draughts", "sell all the pelts".
+  if (tradeLine(sim, line, afoot)) return;
   // "How is the country doing?", "what does this place need?", "mend the roof", "follow the road".
   if (settleLine(sim, line)) return;
   // "Make mittens", "what can I make from the hide?": made of what the country gives.

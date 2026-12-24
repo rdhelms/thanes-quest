@@ -87,6 +87,10 @@ export function validate(c: Content, only?: RoomDef): string[] {
   for (const t of Object.values(c.music)) errs.push(...validateTune(t));
   for (const [k, id] of Object.entries(c.cues)) c.music[id] || errs.push(`music cue ${k}: unknown tune "${id}"`);
 
+  // A price named anywhere, in what is said or in what is paid, is one that is set.
+  const priced = JSON.stringify([c.rules, c.rooms, c.chars, c.text, c.common ?? {}, c.settle ?? {}]);
+  for (const id of new Set([...priced.matchAll(/\{(?:price|Price|cost):([^}]*)\}|"gold":"[+-]?([^"]*)"/g)].map((m) => m[1] ?? m[2]))) c.prices?.[id] || errs.push(`unknown price "${id}"`);
+
   if (c.tagline.length > 32) errs.push(`the tagline is ${c.tagline.length} characters long, and will not sit on one line`);
   errs.push(...frontierProblems(c));
   room('start', c.start.room);
@@ -99,7 +103,7 @@ export function validate(c: Content, only?: RoomDef): string[] {
     for (const m of ch.menu ?? []) {
       conds(`${w} menu`, m.if);
       // A menu row is as wide as the screen allows; anything filled in later is allowed four characters.
-      if (m.label.replace(/\{[\w.]+\}/g, '0000').length > 35) errs.push(`${w} menu: "${m.label}" is too long to fit on a row`);
+      if (m.label.replace(/\{cost:([\w.]+)\}/g, '00').replace(/\{[\w.]+\}/g, '0000').length > 35) errs.push(`${w} menu: "${m.label}" is too long to fit on a row`);
       if (!m.prefill && !parser.parse(m.say).ok) errs.push(`${w} menu: "${m.say}" is not a command the parser understands`);
     }
     for (const [k, t] of Object.entries(ch.topics ?? {})) {

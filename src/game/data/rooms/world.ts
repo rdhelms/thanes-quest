@@ -296,10 +296,10 @@ export const village: RoomDef = {
       do: [{ lose: 'pelt' }, { set: 'sigga.mittens' }, { run: 'mittens' }, { sound: 'take' }, { say: 'Sigga takes the pelt, turns it over, and looks at your hands, which are the colour of raw beef. "Come back before dark," she says. You do. She has made you a pair of mittens, fur inward, with the thumbs set so that you can still grip a hilt. "Do not thank me. I cannot stand to look at chilblains."' }, { note: 'Warm hands: you tire a little less quickly.' }],
     },
     { on: ['sell pelt', 'give pelt', 'give pelt odd'], if: [{ near: 'odd' }, { has: 'foxpelt' }, { not: { has: 'pelt' } }], do: [{ cmd: 'sell foxpelt' }] },
-    { on: ['sell pelt', 'give pelt', 'give pelt odd'], if: [{ near: 'odd' }, { has: 'pelt' }], do: [{ lose: 'pelt' }, { gold: 3 }, { sound: 'take' }, { say: 'Odd turns the pelt over, grunts, and counts three silver into your palm. "Bellows leather," he says. "If I ever need bellows again."' }] },
-    { on: ['sell pelt'], if: [{ near: 'odd' }], do: [{ say: '"Bring me a pelt and I will give you three silver for it," says Odd.' }] },
+    { on: ['sell pelt', 'give pelt', 'give pelt odd'], if: [{ near: 'odd' }, { has: 'pelt' }], do: [{ lose: 'pelt' }, { gold: '+odd.pelt' }, { sound: 'take' }, { say: 'Odd turns the pelt over, grunts, and counts {price:odd.pelt} silver into your palm. "Bellows leather," he says. "If I ever need bellows again."' }] },
+    { on: ['sell pelt'], if: [{ near: 'odd' }], do: [{ say: '"Bring me a pelt and I will give you {price:odd.pelt} silver for it," says Odd.' }] },
     { on: ['sell trinket', 'sell token', 'sell torc', 'sell hearthstone', 'sell brooch', 'sell harefoot', 'sell antlers'], if: [{ near: 'odd' }], do: [{ run: 'sellTrinket' }] },
-    { on: ['sell bearskin', 'give bearskin'], if: [{ near: 'odd' }, { has: 'bearskin' }], do: [{ lose: 'bearskin' }, { gold: 8 }, { sound: 'take' }, { say: 'Odd runs a thumb through the white fur and almost whistles. "Eight silver. And I am not asking how."' }] },
+    { on: ['sell bearskin', 'give bearskin'], if: [{ near: 'odd' }, { has: 'bearskin' }], do: [{ lose: 'bearskin' }, { gold: '+odd.bearskin' }, { sound: 'take' }, { say: 'Odd runs a thumb through the white fur and almost whistles. "{Price:odd.bearskin} silver. And I am not asking how."' }] },
     // What Odd made he will buy back, for less than he sold it; what he did not make, he will not.
     { on: ['sell sword'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ run: 'buyBack', arg: 'sword=10' }] },
     { on: ['sell longsword', 'sell sword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ run: 'buyBack', arg: 'longsword=25' }] },

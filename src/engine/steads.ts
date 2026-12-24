@@ -59,6 +59,19 @@ function roofsmoke(sc: Scene, p: P): void {
   smoke(sc, p.x + w * 0.5, p.y - 38 - Math.min(50, Math.round(w * 0.45)), 30, 0.7, 50);
 }
 
+/** A small window in the front of a hut, a light behind it: four panes, and the snow under it yellow. The hut is a `hall` of the same x, y and w. */
+function litpane(sc: Scene, p: P): void {
+  const w = p.w ?? 64;
+  const x = p.x + Math.round(w * 0.2);
+  const y = p.y - 25;
+  for (let dy = -1; dy <= 10; dy++)
+    for (let dx = -1; dx <= 10; dx++) {
+      const frame = dx < 0 || dx > 9 || dy < 0 || dy > 9 || dx === 4 || dx === 5 || dy === 4;
+      if (frame) sc.put(x + dx, y + dy, R.wood, dy < 0 ? 0.8 : 0.34, p.y + 1);
+      else sc.put(x + dx, y + dy, R.fire, 0.92 - 0.05 * Math.hypot(dx - 5, dy - 6), p.y + 1);
+    }
+}
+
 /** Smoke at the toll-house, once it has a roof on, and that roof: boards, going back with the walls. */
 function tollroof(sc: Scene, p: P): void {
   const w = p.w ?? 56;
@@ -337,6 +350,7 @@ Object.assign(PROPS, {
   roofpatch: { draw: roofpatch },
   roofsmoke: { draw: roofsmoke },
   tollroof: { draw: tollroof },
+  litpane: { draw: litpane },
   eavemeat: { draw: eavemeat },
   fishrack: cast(fishrack, 19, 3),
   logpile: cast(logpile, 20, 3),
