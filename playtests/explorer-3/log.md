@@ -55,3 +55,22 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - THROW SNARE AT GLINT: "There is nowhere here to keep things safe." Wrong verb entirely.
 - Then I walked out and died. "The ice says one word, which is CRACK". A Sierra death. I grinned. ("tidy as a healed wound" is one simile too many after "like being struck".)
 - DOESN'T FIT (picture v words, noticed): "you are through it... The hole freezes over" and I'm drawn lying on top of an unbroken lake (ice-death.png).
+
+### The barrow and the ridge (1 h 10)
+- Barrow door: one pair of boot prints up and back. FOLLOW THE TRACKS: "Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step." Somebody I haven't met is grieving here. Marta? The best thing the game does is footprints.
+- TOLD: "It would take a great many people leaning on it together" / "a door for the dead, and for a village carrying one of them." So the village will open it, or there's another way. (THEORY: it's for Tova. Oh no.)
+- The ridge stone: palm on the rune, "a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room." and then I TYPE the word. In a game where you type! That's the right idea, and the northern lights came up while I read it (first-word-veth.png). Nearest to wow so far. The parser *is* the magic.
+- Also: it's Skyrim. Word walls, a shout learned from a stone, a cooldown counter, on a snowy ridge. My person says so out loud at once. It's done in good taste but he'd clock it in half a second.
+- Spoke it at a wolf, which then came for me. Fists + guard on the gold "!". Won with half my health. Then: "Blade is now 6." DOESN'T FIT: I have no blade. I punched a wolf to death. Broke the moment a little (funny more than annoying).
+- SKILLS: improve by use, like Quest for Glory. Yes please.
+- SKIN WOLF: "When a pelt is worth taking, you take it." So... did I get one? No. It ducks the question. 
+
+**After the first hour: would he pay $20?** Not a refund, no. He'd say "yes, probably", on the strength of the hall, the inn, the boot prints and the parser. What he doesn't know yet is whether the country is really big or just a dozen screens with nice sentences on them, or whether fighting is more than guard-hit-hit.
+- VETH at the barrow door: "It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." That's how to say no to a player. TOLD: the whole village must lean on it.
+- The hermit's hut (door isn't locked, I just hadn't waited for the walk). Books floor to ceiling. "Some have locks. One has teeth marks, from the inside." READ BOOK: "You would have to pick it up first." So TAKE BOOK, a singed one, and it taught me fire: "how fire is spoken to. It is mostly a matter of tone." Properly funny, and a word I'd not expect in Skyrim.
+- But: a room with four walls of books and exactly one to read. In an open-world RPG I'd have been here half an hour. Disappointed.
+- DOESN'T FIT (who knows what): taking it says "He said he never liked it." Who said? I've never met the man. TALK TO HERMIT also gives away his name, "Old Fenn is not here."
+- DOESN'T FIT (words v world): VETH indoors: "The snow in front of you jumps away from the word in a ring." There's a rug in front of me. (hermit-hut-night-window-snow.png)
+- DOESN'T FIT (picture): it's deep night outside with a moon and aurora; the window in the hut shows bright blue daylight. And the candle is drawn lit in a room where "the hearth is dead" and lighting the candle makes it lie down and die. In a story about fires that won't burn that's the one thing that shouldn't be wrong. Same picture.
+- LIGHT CANDLE: it "lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking." The curse holds everywhere I poke it. Good.
+- "No, I can't take the candle, it's not a winter to go taking things from people", two minutes after I took his book and Gorm's silver. Hm.
