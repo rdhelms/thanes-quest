@@ -11,6 +11,8 @@ export function lookAhead(shell: Shell): void {
   let from = '';
   let jobs: (() => unknown)[] = [];
   everySoOften(150, () => {
+    // Not before the title is up.
+    if (shell.uiTick < 10) return;
     const { sim } = shell;
     const { room, player: p } = sim.state;
     if (room !== from) {

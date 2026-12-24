@@ -4,7 +4,7 @@
 import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
-import { chart, depthOf, edgeOf, parseWild } from './frontier';
+import { chart, depthOf, edgeOf, made, parseWild } from './frontier';
 import { chartRoads } from './settle';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
@@ -1173,9 +1173,11 @@ export class Renderer {
     if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite(...this.heroLook(sim), p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
     if (!dark) {
       // Ravens going round over a kill in the next place over, small against the sky that way.
-      if (outdoors)
-        for (const side of ravensNear(sim)) {
-          if (side === 's') continue;
+      if (outdoors) {
+        // (To know, the next place has to be made: one at a time, a frame apart, not all at once.)
+        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s]);
+        const slow = next.filter((s) => !made(sim.content, sim.room.exits![s]!));
+        for (const side of ravensNear(sim, next.filter((s) => !slow.includes(s) || s === slow[0]))) {
           const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
           // Before a storm they fly low.
           const cy = Math.max(12, sc.walkTop - (flyLow(sim) ? 22 : 52));
@@ -1192,6 +1194,7 @@ export class Renderer {
             },
           });
         }
+      }
       for (const t of sim.things()) {
         const icon = t.icon && ICONS[t.icon];
         if (icon) items.push({ y: t.y, draw: () => this.drawIcon(sc, icon, t.x, t.y, t.lift ?? 0) });

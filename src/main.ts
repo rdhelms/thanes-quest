@@ -265,6 +265,8 @@ function frame(now: number): void {
   ctx.putImageData(image, 0, 0);
 }
 everyFrame(frame);
+// The first picture is up: the page's word that the game is loading has done its work.
+everyFrame(() => document.getElementById('coming')?.remove());
 lookAhead(shell);
 startFrames(() => shell.due);
 

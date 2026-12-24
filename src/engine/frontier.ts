@@ -208,6 +208,9 @@ function handAt(c: Content, x: number, y: number): string | undefined {
 /** The room that stands on a cell of the map: the hand-made one, or the generated one. */
 export const placeAt = (c: Content, x: number, y: number): string => handAt(c, x, y) ?? wildId(x, y);
 
+/** Whether this place has been made already, so that asking for it costs nothing. */
+export const made = (c: Content, id: string): boolean => !!cache.get(c)?.has(id);
+
 /**
  * Any room by id: hand-made, or generated if the id names a cell of the frontier. Hand-made
  * rooms come back with their gates onto the frontier added to their exits.

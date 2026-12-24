@@ -977,12 +977,12 @@ export function wildAbout(sim: Sim): string {
 }
 
 /** The sides of this place beyond which, by day, ravens are going round over a kill. */
-export function ravensNear(sim: Sim): Side[] {
+export function ravensNear(sim: Sim, sides: Side[] = ['n', 'e', 's', 'w']): Side[] {
   const w = sim.content.wildlife;
   const here = parseWild(sim.state.room);
   if (!w || !here || sim.daylight() < 0.5 || !inHours(phaseAt(sim.state.tick), w.ravens.hours)) return [];
   const out: Side[] = [];
-  for (const side of ['n', 'e', 's', 'w'] as Side[]) {
+  for (const side of sides) {
     const to = sim.room.exits?.[side];
     const def = to && parseWild(to) ? roomOf(sim.content, to) : undefined;
     if (def?.spawns?.some((s) => s.kind === w.ravens.kind) && sim.kept(to!)) out.push(side);
