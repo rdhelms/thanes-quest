@@ -34,7 +34,7 @@ const hero: CharSpec = {
 
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
-  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it, by itself or AT something: a spell does what the thing lets it.` }],
+  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it, by itself or AT something.` }],
   offer: { label: `Read the book of ${spell[0].toUpperCase()}${spell.slice(1)}`, say: `read ${spell}`, if: [{ not: { knows: spell } }] },
 });
 

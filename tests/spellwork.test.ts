@@ -132,7 +132,7 @@ describe('with buttons alone', () => {
   });
 
   it('spells with nothing to do here share a button, until there is a fight or a hurt to mend', () => {
-    const sim = mage('hut');
+    const sim = mage('village');
     expect(offered(sim).filter((l) => l.startsWith('cast'))).toEqual(['cast']);
     const rows = events(sim, 'cast').find((e) => e.t === 'choose');
     expect(rows && rows.t === 'choose' && rows.rows.map((r) => r.line)).toEqual([...SPELLS.map((s) => `cast ${s}`), 'spells']);
