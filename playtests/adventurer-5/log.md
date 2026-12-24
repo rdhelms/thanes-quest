@@ -493,3 +493,33 @@ DOESN'T FIT: his window's bright blue-white day; outside it's night with the aur
 "Give back the books you have read": "A book in a pack is only a weight. A book on a shelf is a book." and he'll take them back. Nice. Got rid of my dead weight too. Gold strip: "Long Voice: Your runewords carry further and last half as" ... as long again, presumably. Cut off again.
 TOLD, and never settled: "the gate... they turned someone back, asking for the rest of a word." I drove them off with SOL so I'll never know.
 One more thing I want to see: the Hanging Tree with ORUN, now it's spring. Then home to my hut to sleep, and I think that's me.
+
+**8h09, THE HANGING TREE IN THE THAW.** (shots: tree-spring... tree-cut-down) Went up just to look. The ones up the tree were still up it. I typed "cut them down", hoping:
+> "Go on, then," says the big man in the fur cloak.
+> You cut, and they take the weight of each one as it comes, and lay it straight under its name. It takes a long time. When it comes to MOTHER, he puts the others aside, and carries her down by himself.
+> There is nothing left up there but rope.
+And they're DRAWN. Four of them in a row in the wet grass, with their faces showing, and somebody standing by them.
+"The ground wouldn't take a spade before," says the big man in the fur cloak. He tries it with his heel. "It will now."
+"The reavers are standing about under the tree, and nobody tells you to go round."
+"They do not look as if they mean to get up."
+I'm sitting here with my hand over my mouth. THAT is the ending. That's what she put down the word for. The village got its feast, but this is what it was FOR: people can bury their dead. And I found it by going for a walk. (It'd be a crime if most people stop at the feast and never see it. Nobody and nothing told me it was here.)
+DOESN'T FIT: "help dig": "The game does not know the word 'dig'." In that scene! He's just told me the ground will take a spade!
+DOESN'T FIT: slept a night by their fire, and in the morning the dead are still lying in the grass and the reavers "standing about". They had one job. "The Toft stone"-style cairns in a row by morning would finish it.
+ORUN there: "The trodden place between the roots shows for what it is: a lid, with a hand's depth of mud over it." ... Well, now I have to.
+
+At the Circle on the way (shot: circle-fox): I stood still and "The fox comes down on the hare before it can get going, and that is that." Nobody asked for that. Then it trotted off with it in its jaws. World goes on without me.
+
+**8h13. And then it broke its own heart scene.**
+DOESN'T FIT (this one makes me properly cross): I said "open the lid" to LOOK, standing two steps from the reavers, over the four dead I'd just laid down with them, in broad daylight. "Seventy silver in a wet leather bag, two red draughts, and an iron torc with somebody else's hair still caught in the twist. You take all of it. You wash the torc in a puddle first." And then: "The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny."
+No I haven't! I didn't choose that! Nobody looks up! Thirty seconds ago he carried his mother down out of a tree and now I'm the comic relief robbing him, and he doesn't notice. That text was written for a version of this place where they're villains and I've sneaked in. The game knew enough to say "nobody tells you to go round" and not enough to hide the chest. (words vs story; the cost: I nearly reloaded to un-know it.)
+Tried to undo it: "give the silver to the chief": "Keep it," says the big man in the fur cloak. OK: by luck, that's an answer. Almost a great one. "put the silver back": "You can see nobody here who would take it." With three of them standing there.
+In the mound it let me put my hand on the stone and said "Lift it, if you mean to." It knows how to do this. It should do that everywhere.
+
+Eldmark's only round the corner. Asgerd first, then home.
+
+**8h17, Eldmark Nick in the thaw.** Asgerd by the fire. "The sledge wants dry ground. Then we go home, and see what there is of it." About the moot-hall door with everybody's name in it, the one they were going to burn: she looks at it. "It's staying a door." FOUR WORDS. Whoever writes this woman is very, very good.
+On Hollowmere: "Three days, with dry roads. That's near enough to sell each other things." (That's a treaty.) On the thaw: "It's over. I don't altogether trust it yet."
+ORUN: tracks going north in the dark, "bare feet and boots and rag-bound feet"... "Beside the fire, small prints walk round and round the sledge, and stop, and go north with the rest." A child. Hers? She's never said. I'm not going to ask... I am going to ask.
+And firewood: NOW she takes the question: "Keep it. We've beams enough for what's left of this." So it can understand it. It couldn't in the winter when it mattered.
+Asgerd on the dead: "They sat down." She puts a beam on. "My mother went up there, the first winter. I'll go and find where, when the others have slept." Everyone in this country has a mother up that road. MOTHER on the tree. Ragna on the sledge. The Thane in the hollow. And Asgerd's.
+DOESN'T FIT (really bad luck of a place for it): "ask asgerd about the child": "The girl? You'll find The girl out in the square, back in the valley, this time of day." "ask asgerd about her daughter": "Tova? You'll find Tova up at the hall, back in the valley." She lives behind a mountain and has never met anybody in Hollowmere. The signpost line should never come out of a stranger's mouth, and "The girl" with a capital T should never come out of anybody's.
