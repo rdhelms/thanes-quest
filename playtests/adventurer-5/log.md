@@ -190,3 +190,23 @@ And the chief says "They're ours, up there. Go round."
 They hang their OWN dead. So they can't walk. I worked that out standing at the edge of the snow and it went right through me. Nobody explained it. Two and two. MOTHER. This is the real wow, I think, more than the hearth, because the hearth I was told to do. And it changes the reavers for me, all of them, back to the burnt steadings.
 Second look at what I'd been told: Brekka said "They hang their dead in a tree. I don't hold with it. I don't say I've a better idea." Their dead. She *told* me, and I heard "their victims". Beautiful.
 DOESN'T FIT (small): the strip says "This is the place you had marked." I never marked it.
+I asked the chief: "My mother's up there... Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see them again... Up there they stay where we can see them. Go round." So I'd got it, and then he said it. He only has the one speech: about the steadings, the gate, winter, his mother, all the same paragraph. Fine for him. I offered silver: "Keep it. Go round." Right. I went round.
+
+**4h20, Thorn Dell** (the 25-silver job from Marta to clear reavers). After the Tree I walked in with the sword already put away. The sledge: "one long shape under a hide, roped down at the head, the middle and the feet. It is the length of a person. The old reaver keeps a hand on it."
+"This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours."
+"We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far... We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit."
+"Tell her the name was Ragna, and see what she says."
+If I hadn't been to the oak first this would have been half as strong. I went off the road and the job I'd been given turned inside out. A lazier game would have made this five wolves. This is what I mean by a story: he wants something, it costs him.
+There's a button that says "Pay them to leave here" sitting under the scene. Seeing it after that speech is a bit ugly.
+DOESN'T FIT (again): the button says "Drink the warmth draught". I typed exactly those words. "You see nothing like that here." Pressed the button: works. Typing the game's own words should never fail. Third time.
+
+**4h28, home by the coal, and out again.** "The snow, the cold and the long way back all fold up like a letter." It goes grey after and wants its own fire a while. A magic item with a cost I understood in one go. (It dropped me in the hall just when I needed Marta.)
+Marta: "Ragna Toft... Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch." She picks the mending up again and does not sew. "It's Sigga's bakehouse now." Then the terms: the ford, first light, spears on the far side. "Odd and I will carry the stones."
+I asked about the father: "I have told you what I know about the father, and it did not take long." Ha.
+Then I went straight to Sigga, because who wouldn't: "I've baked on that hearth twenty years, and never known whose it was." The game had thought of that. This is the density I want everywhere.
+DOESN'T FIT (small, but it's the fourth of its kind): Sigga says "Marta told me at the well." I walked straight from Marta's chair to Sigga. Marta is still in the chair. The afterwards is always there before me.
+And there's a new stall in the square because somebody moved into a house I built: "Somebody comes back to a house out there, and then there's something new on my stall. So keep on." OK. NOW I want to build another house. That's the first time a crafting system in one of these has made me want to use it again.
+
+**4h35, West Ridge again.** A wolf in plain sight. "attack the wolf": I swing at the air by the edge of the screen, three times, and nobody says a word. "walk to the wolf": "Not here, at any rate." (shot: wolf-not-here). It is right there. "give meat to the wolf": "Nobody here wants it." A WOLF doesn't want meat. Then the strip told me the wolf was on a kill and not bothered with me, which is a lovely touch and which I'd have had sooner if it had answered me at all. DOESN'T FIT, all three.
+Odd, about the stones: "Marta says I'm to carry stones for a woman I never met. I'll carry them." Good man.
+Liv at the new stall sells wood for a silver an armful. That kills the wood-gathering chore. Thank you.
