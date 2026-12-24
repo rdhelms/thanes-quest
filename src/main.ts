@@ -274,7 +274,8 @@ everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
 everyFrame(() => document.getElementById('coming')?.remove());
 lookAhead(shell);
-startFrames(() => shell.due);
+// Under the open map nothing stirs, and the map wakes for itself when it is touched.
+startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 
 if (hosted) startStats(shell, touch);
 setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));

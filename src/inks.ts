@@ -638,7 +638,7 @@ const VELLUM: [number, number, number] = [217, 193, 145];
 const smooth = (t: number): number => clamp(t) * clamp(t) * (3 - 2 * clamp(t));
 
 /** So many points of the wash to a place, across: it is laid on small and spread, as a wash is. */
-const GRAIN = 14;
+const GRAIN = 12;
 
 /** The vellum itself, and the wash over the country known, for a part of the sheet. */
 function wash(a: Atlas, x0: number, y0: number, w: number, h: number): HTMLCanvasElement {
@@ -648,9 +648,23 @@ function wash(a: Atlas, x0: number, y0: number, w: number, h: number): HTMLCanva
   c.height = Math.ceil(h * k) + 1;
   const g = c.getContext('2d')!;
   const img = g.createImageData(c.width, c.height);
+  // The places in this part of the sheet, in rows, with two to spare at every side; and which of them
+  // are anywhere near a place that is known. (Most of a map is not, and has no need of a wash.)
+  const [gx, gy] = [Math.floor(x0 / CELL.w) - 2, Math.floor(y0 / CELL.h) - 2];
+  const cols = Math.ceil(w / CELL.w) + 6;
+  const rows = Math.ceil(h / CELL.h) + 6;
+  const spots: (Spot | undefined)[] = Array.from({ length: cols * rows }, (_, i) => a.at.get(`${gx + (i % cols)},${gy + Math.floor(i / cols)}`));
+  const near = spots.map((_, i) => [-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => spots[i + dy * cols + dx])));
   for (let j = 0, o = 0; j < c.height; j++)
     for (let i = 0; i < c.width; i++, o += 4) {
       const [wx, wy] = [x0 + i / k, y0 + j / k];
+      const old = vnoise(wx * 0.011, wy * 0.011, 5) * 0.6 + vnoise(wx * 0.05, wy * 0.05, 6) * 0.4;
+      const age = 0.86 + old * 0.22;
+      img.data[o + 3] = 255;
+      if (!near[(Math.floor(wy / CELL.h) - gy) * cols + Math.floor(wx / CELL.w) - gx]) {
+        for (let q = 0; q < 3; q++) img.data[o + q] = VELLUM[q] * age;
+        continue;
+      }
       // The edges of one kind of ground wander into the next, as country does.
       const u = wx / CELL.w + (vnoise(wx * 0.035, wy * 0.035, 31) - 0.5) * 0.5 - 0.5;
       const v = wy / CELL.h + (vnoise(wx * 0.035, wy * 0.035, 37) - 0.5) * 0.56 - 0.5;
@@ -662,15 +676,13 @@ function wash(a: Atlas, x0: number, y0: number, w: number, h: number): HTMLCanva
         const [dx, dy] = [q & 1, q >> 1];
         const f = (dx ? fu : 1 - fu) * (dy ? fv : 1 - fv);
         if (f <= 0) continue;
-        const s = a.at.get(`${xi + dx},${yi + dy}`);
+        const s = spots[(yi + dy - gy) * cols + xi + dx - gx];
         if (s) told += f;
         if (!s?.mark) continue;
         much += f;
         const col = WASH[WASHED[s.mark] ?? 'open'][s.thaw];
         (r += col[0] * f), (gr += col[1] * f), (b += col[2] * f), (n += f);
       }
-      const old = vnoise(wx * 0.011, wy * 0.011, 5) * 0.6 + vnoise(wx * 0.05, wy * 0.05, 6) * 0.4;
-      const age = 0.86 + old * 0.22;
       const edge = much + (vnoise(wx * 0.09, wy * 0.09, 43) - 0.5) * 0.22;
       const lay = smooth((edge - 0.24) / 0.3) * 0.94;
       // Known of, and not walked: the vellum is rubbed a little paler, and that is all.
@@ -682,7 +694,6 @@ function wash(a: Atlas, x0: number, y0: number, w: number, h: number): HTMLCanva
         const skin = lerp(VELLUM[q] * age, HEARSAY[q], pale);
         img.data[o + q] = (n ? lerp(skin, ([r, gr, b][q] / n) * tone, lay) : skin) * rim;
       }
-      img.data[o + 3] = 255;
     }
   g.putImageData(img, 0, 0);
   return c;
@@ -732,13 +743,13 @@ function names(g: Ctx, a: Atlas, z: number, part: { x: number; y: number; w: num
     if (cx < part.x - 100 || cx > part.x + part.w + 100 || cy < part.y - 100 || cy > part.y + part.h + 100) continue;
     const great = s.mark === 'village' || s.mark === 'home';
     // In the screen's own pixels, so that a name can be read however far off the map is held.
-    const px = (great ? 17 : 13.5) * clamp(z / 0.85, 0.86, 1.3);
+    const px = (great ? 17 : 13.5) * clamp(z / 0.85, 0.74, 1.3);
     const size = px / z;
     g.font = `${great ? '600 ' : 'italic 600 '}${size}px ${LETTERS}`;
     if ('letterSpacing' in g) (g as unknown as { letterSpacing: string }).letterSpacing = `${(great ? 0.08 : 0.02) * size}px`;
     const text = great ? s.name.toUpperCase() : s.name;
     const w = g.measureText(text).width;
-    const spot = [31, -39, 39, -47].map((dy) => ({ x: cx - w / 2, y: cy + dy + (dy > 0 ? size * 0.35 : -size * 0.2) - size / 2, w, h: size })).find((b) => !set.some((o) => b.x < o.x + o.w + 3 && b.x + b.w + 3 > o.x && b.y < o.y + o.h && b.y + b.h > o.y));
+    const spot = [31, -39, 39, -47].map((dy) => ({ x: cx - w / 2, y: cy + dy + (dy > 0 ? size * 0.35 : -size * 0.2) - size / 2, w, h: size })).find((b) => !set.some((o) => b.x < o.x + o.w + size * 0.4 && b.x + b.w + size * 0.4 > o.x && b.y < o.y + o.h * 1.25 && b.y + b.h * 1.25 > o.y));
     if (!spot) continue;
     set.push(spot);
     g.lineWidth = size * 0.34;

@@ -376,7 +376,11 @@ export function setupChart(shell: Shell, touch: boolean): Chart {
     update(): boolean {
       const m = shell.modal;
       if (m?.k !== 'map') {
-        if (!root.hidden) root.hidden = true;
+        if (!root.hidden) {
+          root.hidden = true;
+          // It is drawn afresh whenever it is opened: until then it need take up no room.
+          for (const c of [sheet, spareSheet, border]) c.width = c.height = 0;
+        }
         return false;
       }
       if (root.hidden || m !== map) open(m);
