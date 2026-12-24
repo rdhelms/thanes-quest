@@ -390,3 +390,28 @@ Also my man stands IN the campfire and nothing happens. Small.
 The dead oak with "something in its branches" is the Hanging Tree, north-east. "not hung up on the oak
 with ours". So that's not reavers murdering people, that's how they bury them? Theory: Brekka's
 got it wrong about the Hanging Tree.
+12:49 (clock 2 h 39, really about 1 h 58). Told Marta. "Ragna Toft. Two roofs from the well." Her
+father burned everything she'd left, in the square, so the whole valley could watch. Marta "picks the
+mending up again, and does not sew". That's how my mother was when somebody died. And: "there's not
+enough of the village that remembers her kindly", so the barrow stone won't move. That makes the big
+stone mean something. Best side story by a mile, and it's all just people talking.
+DOESN'T FIT: at the reavers' camp the map won't let me walk home. No reason given, no button, and the
+second tap just shuts the map. I thought it was broken. One screen along it works.
+DOESN'T FIT: getting in at the hall door means steering round the fire in front of it every single
+time. 3 goes with the pad. "Go out" is a button, why isn't "Go in".
+12:56 (clock 2 h 46, really about 2 h 5). Went back and told the old man. "He takes his hand off the
+sledge, for the first time since you came, and rubs his face with it. 'Toft. She never told us
+that.'" And "She never would sit where she was told." Then home, and Marta: "Half the village came
+out to watch, and stayed to carry stones. I never asked them to." The same village that watched her
+things burn! And he hung his door-key on the cairn and "I don't suppose he has a door to go with it".
+I had a lump. That is a whole short story and nobody explained it to me. I'd tell my friend this one.
+Nobody hit anybody, which is what I like. (Except him hitting me, see above.)
+DOESN'T FIT: "at the ford at first light". I told him in broad daylight and walked straight home, three
+hours, still the same day. First light hadn't come round yet. Cost: a frown, no more.
+DOESN'T FIT: the payoff is hidden behind "Done". First box is only "Marta looks up from her mending,
+and reads the answer in how you are standing" with [Ask something else] [Done]. I thought that was
+all I got. I tapped Done to leave and THEN she says it. If I'd... well, I'd have got it anyway I
+suppose, but it felt like an accident.
+DOESN'T FIT: when I went back to him he called "We're not here for anything of yours", as if we'd
+never met.
+The cairn should be by the barrow, on my way north. I want to see the key.
