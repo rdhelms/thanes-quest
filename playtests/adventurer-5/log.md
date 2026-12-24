@@ -523,3 +523,38 @@ ORUN: tracks going north in the dark, "bare feet and boots and rag-bound feet"..
 And firewood: NOW she takes the question: "Keep it. We've beams enough for what's left of this." So it can understand it. It couldn't in the winter when it mattered.
 Asgerd on the dead: "They sat down." She puts a beam on. "My mother went up there, the first winter. I'll go and find where, when the others have slept." Everyone in this country has a mother up that road. MOTHER on the tree. Ragna on the sledge. The Thane in the hollow. And Asgerd's.
 DOESN'T FIT (really bad luck of a place for it): "ask asgerd about the child": "The girl? You'll find The girl out in the square, back in the valley, this time of day." "ask asgerd about her daughter": "Tova? You'll find Tova up at the hall, back in the valley." She lives behind a mountain and has never met anybody in Hollowmere. The signpost line should never come out of a stranger's mouth, and "The girl" with a capital T should never come out of anybody's.
+
+**8h25.** Marta on the reavers: "Three of them stood at my ford at first light with no spears, and the oldest one cried, and didn't wipe it. I've thought worse of reavers all my life. I shall have to think again, and I'm too old for it." On Fenn, when I asked about SPRING of all things: "Fenn came to the hall door and stood in it, and didn't come in, and said you'd fetched Asa's necklace off the ice. Then he went home. It was the longest visit he's paid me in forty years."
+DOESN'T FIT: "ask marta about the hanging tree": "I've heard what hangs in that tree. I don't want it told me in my own hall." Nothing hangs in it now. I cut them down. That is exactly the news I came to bring her.
+The field between here and Gorm's is mud and green and one haystack. I'd wondered if I'd ever see that field.
+Home now. My own hut.
+
+**8h32, home.** (shots: croft-spring, home-spring) Hild's got three ewes in a pen and red scarves on the wall and somebody living with her. A road's been trodden to my door. (That puts right the ewes'-cheese-with-no-ewes complaint.) "They keep your fire in when you are away." Went in. The fire was in.
+> "You bank the fire, pull the curtain across, and sleep in a bed of your own, under a roof of your own, until it is light. You wake whole, and warm through, and for a moment you do not know where you are; and then you do."
+That's my ending. That's the whole journey of somebody who "came north on foot with nothing". I bet it's just the standard sleep text. It's perfect.
+DOESN'T FIT: there's a chest by the sheep pen: "Whatever they take off travellers that is worth keeping goes in there." Hild?! That's bandit-camp text beside my neighbour's ewes (the place had bandits once, I suppose).
+DOESN'T FIT: ORUN outside: "ravens' feet all round the carcass". What carcass? "look at the carcass": "You see nothing like that here."
+DOESN'T FIT: Hild has nothing at all to say about the winter ending. She opens with deer. Then "I'd like somebody nearer." Liv too. The village got new words for spring, the people I brought here myself did not. My own neighbours! 
+
+## Retelling, 8h32 (the story's done)
+
+You walk into a village at the end of winter with nothing, not even a name. A little girl, Tova, is asleep and won't wake, and the fires are out. The Elder, Marta, an old hard woman, did it: she knows one old word, ISKA, which means *hold*, and when the girl fell ill she said it, and held her, for nine days, without stopping, because she was afraid that if she stopped she'd die. You find her the medicine from the sister she hasn't spoken to for decades, and you light the fire, and she stops, and Tova wakes up. You've learned in the meantime that everyone who dies out there gets up and walks north.
+So then you go north, because why. You learn the other words: VETH opens, SOL is the sun's name, ORUN shows what's hidden. On the way there are reavers who hang their own dead in a tree so they can't walk, and one who's hauling his mother home on a sledge to be buried in the village she ran away from. There's a man dead in a chair who let his own fire go out. There's a woman camped in a pass with the door of her town's hall, with everyone's names cut in it, meaning to burn it.
+Past the last wall and a gate where dead soldiers are still waiting to be relieved, there's a hollow where the wind stops, and the snow's hanging in the air. In it there's a woman on her knees with a little boy in her arms. She's the last Thane. Three hundred years ago he was dying and she said the word, and she's been saying it ever since, and the whole winter is that. Everything that dies hears her and walks to her. You kneel down and say it with her, so she can stop. She breathes. And you give her the coal that's your way home, and she goes home on it, with him.
+Then you walk home fourteen days with the snow melting ahead of you and the dead sitting down by the road.
+He didn't live. He was never going to. They bury them in the place Marta had been sweeping. You sit down in the seat nobody sits in, and drink the cup nobody drinks, and somebody fills it again.
+Then if you keep going (and I nearly didn't) you find out what it was for: the reavers cut their dead down, because the ground will take a spade now. And the town keeps its door.
+
+It's about letting go of the thing you're holding because it hurts less than putting it down. Nobody says so. Nobody at all. Fenn gets close, and he's talking about his wife.
+
+What I'm hazy on: who the guards at the gate were actually guarding against (turned Fenn back, wanted the rest of a word; I scared them off and never learned it). Why the dead come to her: does the word call them, or do they just want to be held too? I prefer the second. RAFN. The kettles and helmets on cairns.
+
+### Against the bar, 8h32
+**Nearest to wow:** ORUN at the barrow door (Tova's blanket). Cutting down the Tree. The one on the floor of the Laid Mound holding their own stone. The reaver at the toll-house. Then the Hollow, and "Then Halla fills it again." That's six. Most games I love have two.
+**Furthest from it:** "You have robbed the reavers. The crows think this is very funny," ninety seconds after the best scene. "You'll find The boy out in the square." Anything where the machine talks through a person's mouth. And the pines: between those six there's a LOT of walking over fields that read off a list.
+**What'd stay with me:** The stone held on with both hands. "It's staying a door." Even.
+**A hard editor:** would cut a third of the short dry stings. The narrator, Marta, Halla, Gorm, Toke and Fenn all land the last short sentence of the paragraph the same way ("Do the sum." "Nobody listens to me." "The crows think this is very funny."). One at a time I love them. Forty in a row you hear the author.
+
+## Stopped (first time), 8h32
+**What I was doing:** going to bed in the hut. **Why:** it was over, and right. 8.5 hours over a Friday night and a Saturday, and it earned every one of the last three.
+**Would I open it again tomorrow without being asked? Yes.** Sunday, with coffee. Because ORUN's turned the map into a different map and I've only said it in ten places; because there's another flag west (the Pale Stand) and one east (the Cold Steading), and a bear; and because the mound taught me there are places under the snow with no marker. If the next two I find are good I'll keep going, and if they're pines I'll stop.
