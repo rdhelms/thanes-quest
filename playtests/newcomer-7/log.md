@@ -171,3 +171,39 @@ DOESN'T FIT: Sigga: "There's bread again, and you're having some. Don't argue." 
 No bread. I wanted the bread!! Only noticed, but I did go and look.
 DOESN'T FIT / loose: Halla's three coals in a horn: "gone out... You tip them out". What were they
 for? I never got to do anything with them.
+08:36 (0 h 58). Inn is empty and tidy, Halla at her bar. "I slept. A day and a night, they tell me."
+Shopping! Bought a hook and line (fishing! that's my farming game), a red draught and a stew.
+MIS-TAP: I went for the hook and got "The bed for a night (4 silver)" and lost 4 of my 17 silver, no
+"are you sure". I think that was the tool tapping while the list was still sliding (it opens slid
+down to the last thing I picked), not the game; but a real thumb on a list that moves could do it
+too, and there's no undo.
+DOESN'T FIT: Halla: "eat something hot before you go. That's not advice, that's two silver." The stew
+is 1 silver in the same list, and she charged me 1. Only noticed.
+TOLD: the meres are full of char; cut a hole and sit; she'll buy what I catch. Find Brekka the
+trapper or Ivar One-Glove if I mean to walk far.
+
+## The first hour
+Would she pay $5 now? Yes. The bit with Marta and the girl is worth it on its own, and it didn't make
+me type or fight. She wouldn't ask for it back. If the next hour is walking about hitting wolves, ask
+me again. What nearly lost me: the words "typing adventure" on the first screen, and the big red Hit
+button.
+
+08:55 (1 h 03). Up the path from the village: a big burial mound, "The Barrow", stone door that
+"would take a great many people leaning on it together to move it." DOESN'T FIT: Marta told me she's
+gone in and swept a place in there for forty years. With a broom. Through that? One pair of
+boot prints up and back, so she comes, but how's she get in? Made me stop and wonder; might be a
+secret, might be a mistake.
+The tarn's due north on the map with the mound in the way. I tried to walk round it, on open snow,
+and just stopped against nothing. Went a screen west and round. The map doesn't say you can't.
+Cold Camp: "Look around" gives a great long paragraph, oak, wall, towers, wind, resin. Skimmed it.
+A gold thing on the snow by the fire was resin "off the bark", but it was lying on the ground.
+No idea what it's for. In my farming game it'd tell me.
+09:05 (1 h 05). Got to a hut and it isn't Gorm's at all, it's Brekka the trapper. The game said "The
+Last Steading. This is the place you were sent to." DOESN'T FIT: I was sent to the tarn. (Halla did
+say find Brekka or Ivar.) I'd gone the WRONG WAY: three identical yellow flags on the map and I took
+the nearest for the tarn. The tarn is over east. Cost me 6 minutes. My fault half, but why don't the
+flags have names on, or the main one a different colour?
+Brekka: "All one way, like geese that have got it wrong: north." Nice. Then a list of 13 things to
+ask or buy. Too many; I picked two. "The country round about" got me "I walk a long way for my
+skins, and I see what there is to see." which is no answer at all.
+She wants somebody to sort out reavers at a hanging tree. No thank you. Not at this hour.
