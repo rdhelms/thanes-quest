@@ -280,3 +280,25 @@ Tova by the hearth with purple wool: "It is Marta's own muffler, unravelled." Th
 (RAFN means nothing to Marta: "You have the look of someone with idle hands.")
 Tova gives me the muffler, now a sort of tube: "It's got a hole for your head. That was a mistake, but it works." She ties it on, "tucks the end in, hard." "Marta says it's a long way north. I don't know how far a long way is." ...I've got something in my eye. Seven-year-olds are hard to write and this one's right.
 DOESN'T FIT (small): "ask tova about ragna": "I don't know. I've been asleep." Days ago, love.
+
+**5h45, the pond on the Alder Track, with SOL.** "For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down. Something down there turns away from the light." Shivers. Then I flame a hole: "Black water wells up in the hole and steams." Then I look at the pond: "A pond, frozen to the bottom." (shot state: the hole's right there in the drawing.) Third time I've logged that one line; it now contradicts four others. DOESN'T FIT.
+I'm wearing the muffler. It's DRAWN, purple, on me. (shot: muffler) I'll go to the end of the world in this.
+Dagny, left alone at Halla's: "I've the whole of Halla's floor to myself now. I find I don't want it."
+
+**5h52, Fenn.** Two knee-prints in the snow at the edge of the tarn "and nobody in it". Fenn's been out to where Asa went in. Nobody says so.
+"You have it. I can tell: you keep your mouth shut like a man carrying a full cup." The gate: "It's two towers and a row of dead men. I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home."
+And I tried him on Ragna: he "actually puts the book down. 'She stole a book from me when she was twelve. A geography. I always supposed she meant to use it.'" She did, Fenn. She did. FIVE people now, five different Ragnas: the shame, the noise, the whistling, the mother, the geography. This is the best-made character in the game and she's dead and under a sheet from start to finish.
+"Speak one and you must wait before it will come to you again... Unless you are past needing breath." There it is. The thing holding the winter doesn't breathe.
+Asking him about RAFN gives me the SOL greeting all over again, as if I'd said hello.
+Bought Ward. 25 silver.
+
+**5h55, north by the east side.** Drowned Copse. A walker. Said SOL at it, expecting something: "For a moment the cloud tears open over you, and there is sun on the snow." The dead man didn't care. I was told it was "a word the dead can't stand". Maybe too far off. TOLD, not held yet.
+A chest I clicked beside and "You are not close enough." Twice. Not worth a third go.
+One screen north, another frozen pool, and: "Where the wind has swept the snow off the ice, something long and dark goes by underneath, slowly, and is gone." That's the SAME sentence as the Alder Track pond, to the letter. So it isn't a something. It's a sentence. I've been carrying that shape under the ice in my head for four hours and it just died. That hurts more than any bug. If there's one line in a game that has to be used once, it's that one.
+
+**5h59, Eldmark Nick.** (shot: eldmark-nick) The black smoke "the way painted wood burns", that I first read from a screen away hours ago. "A sledge stands at the mouth of it, piled with house-timbers: beams, a lintel, a pair of doorposts with the marks of hinges on them. On top of all is a door, studded with iron... They feed it one beam at a time, and the door on the sledge they do not touch."
+The woman: "Is that wood?... Put it down here, and keep your silver. Silver doesn't burn." "She is looking at an armful of firewood as if it were a meal." So the toll here is WOOD, and I'm carrying some from building a hut.
+The door: "That's Eldmark. The door of the moot-hall. Every name in the town is on it. When the last beam's gone, we burn the door. Then there's no Eldmark."
+Oh, man. They're not raiders, they're a town. They're eating their own town to stay warm.
+And because I'd be a fool not to: "Ragna of Thorn Dell," says the woman, slowly. "We heard. Half the village carried stones." She sits down again. "Go on up. Keep your silver."
+Second time that name's opened a gate and it's still good, because the news travelled and it's a different sentence.
