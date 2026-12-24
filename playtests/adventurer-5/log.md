@@ -558,3 +558,7 @@ What I'm hazy on: who the guards at the gate were actually guarding against (tur
 ## Stopped (first time), 8h32
 **What I was doing:** going to bed in the hut. **Why:** it was over, and right. 8.5 hours over a Friday night and a Saturday, and it earned every one of the last three.
 **Would I open it again tomorrow without being asked? Yes.** Sunday, with coffee. Because ORUN's turned the map into a different map and I've only said it in ten places; because there's another flag west (the Pale Stand) and one east (the Cold Steading), and a bear; and because the mound taught me there are places under the snow with no marker. If the next two I find are good I'll keep going, and if they're pines I'll stop.
+
+---
+# Sitting 3 (Sunday, coffee). From 8h33.
+Title screen: "Continue: Your Hut, score 458". Going west and north for the flag at the Pale Stand (40 silver, whatever), saying ORUN wherever I haven't.
