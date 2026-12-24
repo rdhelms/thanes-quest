@@ -480,3 +480,38 @@ Marta's still sending me to the Pale Stand to see dead people who've all gone. (
 And the fish cart is "Arne's cart... Said wolves." Bram sniffs. "**Said fat wolves, which I've never heard of.**" I'VE SEEN THEM. HE'S RIGHT. I tried to tell him, "tell bram about fat wolves", and: "I only know the water," says Bram. DOESN'T FIT (words/world): I'm the only witness in the world. Let me back Arne up!
 Look: "There is no water within a day of here. The ferry folk carry on as if there were." I don't get if they're mad or if there WAS a river. I like not getting it.
 "The tracks on this side of the wall are bigger." is in the dead trees too, word for word. It was so scary the first time. Second time it's just a sign.
+7h24. New sword on two wolves at a kill: two swings. Two wolves. I used to die to ONE. "Their chest: iron-bound, with the lid wiped dry." next to them. DOESN'T FIT small: whose chest, the wolves'?
+7h26. Trapper's Garth, another broken hut!!! Tried to fix it. "mend roof": "**What do you want to do with it?**" MEND IT. DOESN'T FIT (words). So some huts are for fixing and some are just drawn, and it doesn't say which. "You have no answer to that yourself, and there is nobody here to ask." I nearly carried wood here.
+A gap where reavers used to be: "Their fire is out, and their tracks go off in a line, **the way people walk who are going home**." Good line. But I'd just got a new sword and there's no one to fight. I made the winter end and now the bad guys all left before I met them.
+7h31. TWO bears and two wolves. Did it! Parried four in a row. "The bear goes down like a drift falling in." shot: two-bears. Last night one of those killed me in two hits. That's the money I spent and the house I built and my actual hands. 56 silver in a dead guy's pack.
+"Somebody has a fire going at the foot of it, to the north." Went there on purpose, half dead, hoping for a person. "The gap is empty. Whoever held it has gone, **and put the fire out first**." DOESN'T FIT (world): it said from next door the fire was GOING.
+And again I slid along a rock at the bottom of the gap and thought it was shut. That's twice. You have to go higher up.
+7h36. Next country. "The tracks on this side of the wall are bigger." FOURTH TIME. "One of the dead has sat down here... and does not get up as you pass." third time and I never see them, nobody's drawn sitting. Then two bears and two wolves, same as before, same words. shot: same-gang-again. Oh. It's just going to keep doing this isn't it. The game's got a pattern and I can see it now.
+Asked Marta about the ferryman: "Ask me at supper. I'll have forgotten I didn't mean to answer." (she says that for everything she hasn't got an answer to)
+
+## Stopped (16:36 UTC, 7h38, fourth evening)
+
+Walked three countries east for a bell and never found it. "A long way east" is all anybody will say, in the same words, and nothing on the map marks it. The far-out bits started repeating themselves and that's when I went home. Not angry. Just, done for now.
+
+Would I open it tomorrow without anybody reminding me? **No.** Honestly. Maybe at the weekend, if I'm bored, to look for the bell or do the Lee Hut one. If somebody had marked the bell on my map, or if one of my three people had turned up wanting something, yes. The houses gave me the most and there wasn't a next one I knew how to do.
+
+TOLD: bell under the ice, far east. Not kept (not found, after about 25 minutes of looking).
+TOLD: "none of them is a word you know" on the stones. Not checked, nobody offered another word.
+
+# When I finished
+
+(Written before rereading the log.)
+
+## From memory
+
+It's about a village called Hollowmere where winter won't stop, and you walk in and the old lady in charge, Marta, makes you the Thane, which is like a sheriff who has to do everything. You've got words that do things. VETH pushes, ISKA is something like stop or rest, SOL is sun. I remember those without looking.
+
+First story: something's in the barrow, an old Thane, and there's a hollow boy. You lay the dead one down. I remember the going-in-the-dark bit less than I should.
+
+Second story: a little girl called Ash (I think you get to name what you call her, or Toke does) and her mum's up north. There's a tree with people's bodies tied to it so they don't walk away north, and the names cut in the bark, and one just says MOTHER. That's the thing I'd forget last. Then a wall and a gate and a town where the dead stand in a row facing a wall. And the last Thane, a woman, kneeling over her boy saying ISKA for a hundred years or however long so he can't finish dying, and that's what the winter is. You kneel down and say it with her. You don't fight her. She gives up. You give her the coal and she goes home. It takes you two weeks to walk back and everything's dripping.
+
+Best bits in order that come to me: the kneeling. "It's staying a door" (the chief took the door of her hall with all the names on it to use as a door again). Shooting the string. Dagny's charcoal making my sword cheaper. The boot.
+
+People: Marta (never sits, says no by not saying it), Odd (smith, mumbles, soft), Halla (inn, talks), Sigga (bread), Asgerd (chief, scary, I like her), Fenn (magic guy in a hut, weird), Dagny, Torunn, Una, Bram the ferryman with no river, Oda who names worms, Tova who sells coats. Brekka up a tower. That's a lot of names to still know. I couldn't tell you Marta's story apart from the empty cup.
+
+What I felt: scared at the tree. Sad at the kneeling but in a good way. Proud about the houses. Annoyed at the buttons covering the words, pretty much all the time.
