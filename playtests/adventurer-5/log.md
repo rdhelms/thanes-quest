@@ -679,3 +679,31 @@ Most costly first. Kind in brackets. "Shot" is a file in shots/. Where I took no
 - **SOL, "a word the dead can't stand"**: held close to, did nothing from further off.
 - **The mound facing the sun**: my theory, half held. ORUN finds the door, SOL shows the wheel.
 - **Fenn is "half right"**, "nothing has ever been made to bring you back", "mend a house, light a fire, people will come": all held. So did nearly everything else I was told in the first act.
+
+## Puzzles
+In the order I met them. I never looked anything up. I used THINK twice at most.
+
+| # | Obstacle | How I learned of it | How I got past it | Fair? | Sensible things it should have taken |
+|---|---|---|---|---|---|
+| 1 | A fire to carry / a way to light one | Halla, the inn | flint, from Halla | Yes | "blow on fire" got the warm-your-hands line |
+| 2 | Toke's dog in the pinewood | Halla gives the name, Toke won't | typed "call ash" | Yes, and the best sort: gossip is the key | none |
+| 3 | Gorm's seed and the three robbers | Gorm, 25 silver | talked, didn't fight; carried terms both ways | Yes. A hasty player will shoot them and never know | offering silver was answered well |
+| 4 | The tarn, Asa's amulet | Fenn | Frost on the ice, walk out | Yes, Fenn all but sells it to you | "chop ice" and "break ice with hatchet" both used my heel; "crawl on ice" ignored; "walk on ice" straight after freezing it said the ice creaks |
+| 5 | VETH stone with a wolf on it | the ridge itself | palm on the stone mid-fight | Yes | none |
+| 6 | The barrow door | walking there | can't: "It wants the same again" | Yes, best refusal in the game | none |
+| 7 | The strongbox in the ice | found it | VETH burst it, Mend put it back | Yes; the wrong way is still a way | none |
+| 8 | The ruined tower stair | found it | Light, then a fight | The door wasn't (item 26) | "go in", "enter tower" |
+| 9 | Runa's bottle | Marta | walked | Yes | none |
+| 10 | ISKA, past the man at the watchtower | the light in the tower | read it, was shot at | Fair enough | none |
+| 11 | Tova can't swallow, Marta can't stop, the fire can't stand | the three facts, from three people | lay the fire, hold out the flint, light it when she stops | Yes. The best puzzle in it; you solve a person | none |
+| 12 | Ragna's sons at Thorn Dell | Marta's job board | put the sword away, asked, carried the message | Yes | none |
+| 13 | The Shut House | wandering | VETH | Yes | "bury the man" |
+| 14 | The toll | the board: ALL OF IT | asked about Ragna | Yes if you've been to Thorn Dell; invisible if you haven't | I'd planned to bury my silver first; never tried it |
+| 15 | SOL, only at night | Fenn | "wait until dark" | Yes | none |
+| 16 | Eldmark Nick wants wood | Asgerd | Ragna's name | The name was fair; refusing the wood afterwards wasn't | "give firewood" and five others |
+| 17 | The gate | Fenn; the ring | SOL | Half. The ring and the watchword pointed somewhere better and I couldn't find it | ISKA, VETH and "relieve the guards" were all answered, which is a lot |
+| 18 | The Hollow | everything before it | ISKA beside her, give her the coal | Yes, and it's inevitable; the buttons told me too soon | none |
+| 19 | The Laid Mound | saw it in act two | ORUN, then a pole cut with the hatchet; walked round the pale flagstone | Yes | "wedge", "slot" not known; "finish the name" gave me what I should have found |
+| 20 | The Tree in the thaw | nothing tells you | "cut them down" | Yes, for a person who goes back | "dig" |
+
+What they have in common is that nearly all of them are solved by listening to somebody. That's rare and it's the game's best idea.
