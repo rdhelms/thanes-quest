@@ -455,3 +455,45 @@ had 17 silver "and under it a pair of children's boots, good ones, hardly worn. 
 You leave the boots." Word for word. It was the first thing in this game that got me, and it's a
 stock line that comes with the silver. So there was no family, there was never anybody. I felt a bit
 of a fool. It makes me wonder what else is a stock line. Costs more than a bug would.
+13:27 (clock 3 h 8, really about 2 h 27). In the Dead Wood a dead man with a blue edge came walking at
+me between the trees. I said SOL (I had to wait 8 seconds for it, heart going) and "The dead flinch
+from it as from a blow" and he was just GONE. No hitting. I like SOL. That's what the Giant's Table
+promised me and it held. TOLD: SOL is what the dead can't stand: TRUE.
+Then the nick. "Nobody goes up the nick who doesn't pay for it." All my silver. Buttons: Talk, Pay the
+toll. I nearly just paid. But Look around says their fire is "a fire of somebody's house. They feed it
+one beam at a time, and the door on the sledge they do not touch." And I thought: the old man's KEY.
+No door to go with it. So I typed (third time): "ask the woman about the door".
+"That's Eldmark. The door of the moot-hall. Every name in the town is on it. When the last beam's
+gone, we burn the door. Then there's no Eldmark." And the hand comes out again. "Wood or silver."
+(shots/the-door-on-the-sledge)
+WOW. Yes. That one. I put the phone down for a second. They're burning their own town to stay warm,
+one beam at a time. The bandits. And the key on the grave. I worked that out, nobody told me.
+Nearest to wow so far, and the thing that gets me is it was behind TYPING. A tapper gets "Your
+silver. All of it" and a Pay button and walks on up the hill none the wiser.
+"Wood or silver." I've got a hatchet and there's a whole dead wood behind me. I'm bringing wood.
+13:31 (clock 3 h 10, really about 2 h 29). I typed "chop wood" in the Dead Wood with two dead men
+standing there and the game just did it: "an armful, for somewhere with no trees." Then "give the
+wood to the woman". "She puts it on, all of it, and sits looking at it burn, and then at the door on
+the sledge, that will not have to go on tonight." I am a grown woman and I'm welling up at stick
+people. I didn't pay a penny and I'm prouder of that than of anything with a score on it. THAT'S what
+the typing box is for. I'd have gone to my grave not knowing. Nobody pointed me at it except "Wood or
+silver", and I only got that by typing too. Actually no: "Silver doesn't burn" was in the tap version,
+that was the hint, and I missed it.
+DOESN'T FIT: she "sits looking at it burn" and at the same second all three of them are off the
+picture. Fire, sledge, nobody.
+(No, wrong, sorry: I walked to the right and there she is, SITTING by the fire, looking at it. She was
+off the edge of my phone. That's lovely, and I nearly walked north without seeing it.
+Shot: she-sits.)
+13:37 (clock 3 h 13, really about 2 h 32). Up past the fire in the dark. The dead walk about in the
+snow and you say SOL and go gold and hurry on. I'm actually good at this! It's like a game of
+What's the Time Mr Wolf. No fighting, just keep walking and mind the number on the SOL button.
+Then I came round the last rock and there's a whole ROW of them, black, all along the wall
+(shots/dead-in-a-row). I thought that's it, I'm dead. Look around: "the dead are standing, close
+together, with their faces to the rock, the way people wait at a door that has not been opened yet.
+None of them turns round." Goosebumps, arms and neck. THAT is the scariest and saddest thing in it.
+They're not guarding it. They're waiting to be let in. Doors again: the key, the door on the sledge,
+"Door" the word in Marta's hall. Somebody has thought about this.
+DOESN'T FIT: right in the middle of seeing them, a box: YOU HAVE GROWN STRONGER: LEVEL 3. WHAT WILL
+YOU RAISE? Health, Mana, Stamina. Could not have come at a worse second. I tapped Health to get rid
+of it.
+Theory: something shut the Gate and the dead can't go home, and that's where the wind stops.
