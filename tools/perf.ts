@@ -124,7 +124,7 @@ function serve(): Promise<{ server: Server; url: string }> {
     if (!path.startsWith(DIST) || !existsSync(path) || !statSync(path).isFile()) return void res.writeHead(404).end();
     let body = squeezed.get(path);
     if (!body) squeezed.set(path, (body = existsSync(`${path}.br`) ? readFileSync(`${path}.br`) : brotliCompressSync(readFileSync(path), { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } })));
-    const kept = path.includes('/assets/') && existsSync(join(DIST, '_headers'));
+    const kept = path.includes('/assets/') && existsSync(`${path}.br`);
     res.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream', 'Content-Encoding': 'br', 'Content-Length': body.length, 'Cache-Control': kept ? 'public, max-age=31536000, immutable' : 'no-store' });
     res.end(body);
   });
