@@ -613,3 +613,24 @@ What the story's about, if you made me say it: somebody has to sit up with the f
 What I couldn't tell you: what level I was or why. What any of the potions did except red ones. The names of about half the places. Why there were bears. What the silver was for. How the robbers' chief was called; I had to be reminded he's Eyvind. What was going on with the journal and "her" at the ford.
 
 What still annoys me: typing exactly what somebody told me to do and getting "What do you want to do with it?" Being told a thing's there and looking at a picture where it isn't. The same three sentences on the end of every LOOK. And that the best system in the game, the houses, was sitting there from who knows when and nobody told me until after the credits.
+
+(Added after reading back over the log. My memory got the opening wrong. No ember in a barrow: Marta herself was holding Tova with ISKA, and that was what put the fires out. The Greyback isn't a white monster, he's an old half-blind bear. Eyvind is one of the grain robbers, not the reaver chief. The "held a door for people" line isn't in my notes and I may have made it up. I've left the section as I wrote it, because what blurred is worth knowing: the first three hours went soft and the Hollow didn't.)
+
+## Retelling (the last, 10 h 28)
+
+"You know those old Sierra games where you typed? Somebody's made a new one, and it's huge, and it made me cry about a sheep.
+
+It's a country where winter's stuck. You think it's weather. The first village has gone dark because the elder has a magic word that means *stillness*, and she's been saying it for nine days to keep one little girl from dying. It holds the girl and it holds every fire in the valley too. You talk her into stopping, and the girl breathes. That's the first three hours. Then you find out the whole NORTH is like that. Everybody you meet has their own way of living with a world where nothing can finish. The reavers hang their dead in a tree so they won't get up and walk. A town burned its own houses, one at a time. A man went home, took his boots off, laid a fire and didn't light it.
+
+And at the end there's no baddie. There's a woman kneeling in the snow over her little boy, and she's been saying the word for three hundred years. You kneel down next to her and say it for her, once, so she can stop. Then you give her the only thing you've got that would take you home.
+
+Then it thaws. And I kept playing! I found a ferry on the bottom of a lake, and a bell that drowned a village. I took a farmer his lost ewe and he said 'I can count to four again.' I mended a hut and put up another next to it, hung a cheese in it, lit the fire and went to bed, and in the morning a woman had moved in, and she said 'I look at it when I look at mine.' There's a road on my map now that I put there.
+
+It's rough. People go deaf if you ask the wrong word, and it tells you things are there that aren't in the picture. The last job I took couldn't be done. But I've not had a game in my head like this for years."
+
+### Against the bar
+- Nearest to "wow": the Hollow, and inside it the cooldown. The timer I'd been watching in bear fights became the reason a child was going to finish dying. Then CALL ASH, then Marta's LIGHT FIRE.
+- Nearest after the end: "Somebody came".
+- Furthest: walking five hours in the dark after "They have taken her to the ford" and finding nothing at either end. Before the end: healing myself when I cast MEND on the boy.
+- What would stay with me: the two lines of footprints where the small ones stop. The man's boots. "I was not answered." The dead sitting down "like people who've been told they can".
+- **A check on my own enthusiasm.** I wrote WOW far too often, and I called four different things the best in the game inside two hours. At 6 h 38 I wrote up the Hanging Tree as a reversal, but the chief had told me the same thing in the same words at 1 h 32 and I'd forgotten. That one counts once. If I'm strict there are five: Ash, Marta's fire, the man in the chair, the Hollow, and Una at the door. Five in ten and a half hours is still more than most games manage.
