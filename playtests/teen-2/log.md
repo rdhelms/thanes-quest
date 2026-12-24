@@ -578,6 +578,37 @@ Most costly first. Kind in brackets.
 **TOLD that was false or never checked**
 
 - A bandit in the Cold Steading (Dagny): nobody there. False when I got there.
-- Three-coals, snares "leave it a night", the night word shows "only at night": the snare never caught anything in one night, the rune shows by day.
+- Toke's snare, "leave it a night": nothing caught, and I couldn't tell whether a night had counted. False as far as I saw.
+- The SOL rune shows "only at night": it was glowing in daylight on my second visit.
 - The bell: not found. Bigger tracks: only the same bears. Old rune stones "none of them is a word you know": no other word found. The white deer: never seen. The box the wolves guard on the Blind Flat, and the wolf at Snow-Bent Brake: didn't go.
 - Held: somebody comes to a mended house, the dead can't stand SOL, 25 silver for Thorn Dell, the bow for the wolves, the coal and the fires, the 3 armfuls and the nails.
+
+## Puzzles
+
+In the order I met them.
+
+1. **Two wolves in the pinewood, one with a collar.** Learned from Toke ("two, that I saw") and Look. Typed "call ash". Fair, and the best kind: no button, and you can get it wrong for good. Should also have taken "pet ash" afterwards.
+2. **Gorm's stolen grain.** Gorm, then the robbers. Carried messages both ways. Fair, more a choice than a puzzle.
+3. **The frozen strongbox outside the valley.** Two buttons, hack or fire. Fair and easy.
+4. **What's wrong in Marta's hall.** Lips moving, frost leaning to the hearth, "lain down, like a dog that's been told to". Worked out when I read ISKA myself. The best puzzle in the game, and the answer is also a thing you can do. Then the bottle, the log and the flint at the right second. Buttons nearly gave it away. "let go" and "word" both worked on Marta.
+5. **Fenn's amulet in the tarn.** ISKA to freeze the water. Fair, uses what you just learned.
+6. **The barrow stone and the reavers' mother.** Tried VETH; it says no and why. Told Marta. Fair.
+7. **The Hanging Tree.** Look at the tree, read the names. Not a puzzle with an answer. I got it wrong by hitting somebody first. Should take "sorry", and in spring "bury" and "cut them down".
+8. **Drovers' Notch.** Two fire rings with wood laid, wolves lying in the gap. Knew at once. The doing was messy: my named target was ignored and one fire was enough.
+9. **The Toll-House.** Fight, or pay all of it. Fair. Should let you claim it and wipe the chalk board.
+10. **SOL under the Giant's Table.** Fenn told me where and that it's at night. Walked there. Fair, no puzzle, great arrival.
+11. **The cairn with the meat.** The button is broken. "open cache" works. Not fair.
+12. **Eldmark Nick.** Asgerd looks at my firewood "as if it were a meal". Gave it. Fair, and lovely, because nobody says it's a puzzle.
+13. **The gate.** "the look of a man waiting to be relieved." The ring makes him look at my mouth and wait. Tried relieve, thane, hollowmere, dismissed, VETH, ISKA. SOL opened it. Fair by the way Fenn gives you. If there's a better way I had half of it and nothing else to go on.
+14. **The hanging snow.** VETH, twice. Knew right away. Fair.
+15. **The last Thane.** Kneel, say ISKA with her, give up the coal. I pressed the coal in a panic because the word was running out. Fair, everything in it I'd already used.
+16. **The snow bear.** Died, bought spells from Fenn, came back, died, won. Fair. Nobody sets it.
+17. **Mending a house.** "What does this place need?" is a clear list. Not fair about the haunch.
+18. **The way east past the fish cart.** Walk up along the rock, not by the wolves. I thought it was shut, and again at a later gap. The way through could show better.
+19. **The bag in the tree.** Shot the cord. Fair, no button, felt brilliant.
+20. **The box in the lake.** Break the ice and grab it before it sinks. Fair and tense. "cast frost at water" should hold it up.
+21. **Fang Gap.** Two wolves and a bear asleep. Died once walking past. Fair.
+22. **The bell.** Not solved. "A long way east" isn't enough to go on.
+23. **Brewing.** One try: frostcap and crowberries, "they have nothing in common". Fair answer. I never had two plants I knew went together.
+
+Never used the hint book.
