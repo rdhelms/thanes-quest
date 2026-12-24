@@ -497,3 +497,61 @@ DOESN'T FIT: right in the middle of seeing them, a box: YOU HAVE GROWN STRONGER:
 YOU RAISE? Health, Mana, Stamina. Could not have come at a worse second. I tapped Health to get rid
 of it.
 Theory: something shut the Gate and the dead can't go home, and that's where the wind stops.
+13:44 (clock 3 h 18, really about 2 h 36). The Gate (shots/gate). "still at their posts, like men
+waiting to be relieved". I saved first. Walked up, all four came at me, the word still had 3 seconds
+on it, I ran back and hit SOL the moment it lit. "You say the sun's name. They cannot bear it." and
+the whole picture went from night to broad DAY (shots/gate-day). YES. I actually said yes, on the
+sofa. Same sum as Fenn's: get the word, bring the word. It's fair and I felt clever and I didn't hit
+one person.
+DOESN'T FIT: "do not move", says Look around, while they are strolling about swapping places.
+DOESN'T FIT: the journal's got What the Ice Kept (done) but no sign of Ragna and the old man, which
+is the best thing I've done. (Maybe under Deeds. I didn't look.)
+13:51 (clock 3 h 20, really about 2 h 39). Beyond the gate. New word, ORUN, "shows what is hidden". I
+pressed it straight away, on nothing, and the snow on the road went like glass, "layer under layer, a
+fine grey line between each winter's snow and the next, like the rings in a cut log; more of them than
+you can count. Under them all there are footprints. A woman's, long-strided, and beside them,
+wandering from side to side, a child's." And they're drawn on the road!! (shots/orun-footprints)
+"wandering from side to side." Every mother who's ever walked anywhere with a four year old. WOW,
+number two, or it might be number one.
+THEORY, and I'd put money on it: it's Marta all over again. A mother, a dying child, and the word that
+stops things. She stopped it so hard it stopped the winter. And the dead can't go because the child
+can't go. Oh no. I don't want to have to do that twice.
+DOESN'T FIT: "Ahead, the sky is white" and it's dark blue night. And it was broad daylight thirty
+seconds ago on the other side of the wall, with no word about it going dark again.
+DOESN'T FIT, small: "thinking about Fenn, and sixty years, and this on the far side of a gate he
+turned back from". Don't tell me what I'm thinking, I was thinking it.
+It's bedtime. I'm not going to bed.
+13:58 (clock 3 h 23, really about 2 h 42). I'm in it, where the wind stops. The snow hangs in the air
+and you can't get through it. So I'd to choose a word, and I thought: ISKA's the holding one, so what
+undoes a hold, the pushing one: VETH. First go. "the flakes go aside like a crowd". A raven stuck in
+the sky "at the top of a beat" and it's DRAWN there (shots/raven-hangs).
+And then: "After a while, a long way short of the town, the small ones stop, and the large ones go on
+deeper, as if she was carrying something."
+I had to stop and look at the ceiling. That's the best sentence in it. That's as good as anything I've
+read this year. She picked him up. Every one of us has picked them up when their legs gave out. And I
+know what's at the end of those footprints and I'm going anyway.
+WOW: that's the moment. Not the muffler any more, or not only.
+14:08 (clock 3 h 31, really about 2 h 50). I'm crying. Actual tears, over a phone game.
+She's kneeling in the snow with frost grown on her "like a fur", hands on the drift "the way you would
+put your hands on somebody's back to feel them breathing", saying ISKA, ISKA, ISKA. And she's got my
+RING on. "You look at your own hand." I'd forgotten I even had a ring, it's just been "brass ring" in
+the bag. My theory was right and it didn't matter that it was right, it was worse.
+You kneel by her and say it WITH her. "For the space of one word there are two people holding it. Her
+lips stop." So she can stop because somebody else has got him. That's not a puzzle, that's just true.
+That's what my sister did when Mum was dying. I sat there. Then your own word's running out and there's
+a button, Give the coal to her. I didn't have to think. "The word ends." All the snow comes down.
+"The boy's breath finishes going out of him." And the coal smells of a hall with a fire at one end and
+a door at the other. "Then there is a hollow in the snow in front of you, and the print of two knees,
+and you." "You did not say the sun's name. It comes up anyway."
+That's the best ending I've had off a screen in a long time. It beats the telly.
+WOW: that's it. Kneeling, and holding it with her. That's the top of the game.
+DOESN'T FIT, and it's the same crime as with Tova: the PICTURE gives it away. The second I gave her
+the coal, on the box that says "The word ends", the woman's gone, it's morning, it's just me by an
+empty hollow. And then I read three more boxes about the coal waking and her gathering him up, looking
+at a picture where she's already not there. The one thing in the game I'd have wanted to SEE, her with
+him in her arms and the coal gone orange, isn't drawn at all. Screens: y-kneeling (shots/kneeling,
+shots/holding-together, shots/she-is-gone).
+DOESN'T FIT: when the snow all came down and the storm ended there's no movement I noticed, it's just
+a different still picture.
+DOESN'T FIT: I still don't know whose ring it was or why I've got one. I think it's Marta's family?
+I'm all right not knowing tonight. I'd want it before the end.
