@@ -337,3 +337,8 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - No choice in it beyond going. I'd have liked to be able to get it wrong.
 - DOESN'T FIT: at ASK OLD REAVER ABOUT OAK, after he'd just mentioned the oak: nothing at all came back. Blank.
 - DOESN'T FIT: when I first typed GO TO HALL from the Dell I got directions but didn't walk, GO TO HOLLOWMERE does. Two commands for one wish.
+
+11:17 (5 h 47).
+- Marta: "Half the village came out to watch, and stayed to carry stones. I never asked them to." "He hung his door-key on the cairn before he went. I don't suppose he has a door to go with it." I typed ASK SIGGA ABOUT TOFT on a hunch, since she bakes in that house: "I took a loaf up and left it on the Toft stone. Well. She'd been away a long time, and it was her oven." IT KNEW I'D ASK. That is the reward for typing, right there. Wow number three and maybe the nearest to the bar.
+- DOESN'T FIT: "They were at the ford at first light", says Marta, on the same night I left them, with the moon still up over the square. A whole dawn, a burial and a loaf happened in the three hours I took to walk home. Went by the barrow in between: no new cairn. Cost: medium. It is the one crack in the best story, and I noticed at once.
+- "The dead are walking at The Pale Stand... Put them down, and there's 40 silver in it." Sounds radiant again. Fool me once.
