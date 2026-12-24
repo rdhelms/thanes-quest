@@ -746,3 +746,47 @@ Nobody explained these to me first, or I'd found them before anyone did:
 I should be fair here. There was a "Claim the hut" button on a hut in the wild at minute 8, with a wolf by it. I think it was the same Lee Croft. I didn't have a weapon, I walked off, and nobody mentioned it for nine hours. So the system was there. What's missing is somebody *wanting* it. The robbers want ground. Asgerd wants a roof. I spent the middle of the game asking whether I could take those people somewhere, and nothing answered, and all the while there were empty houses on my map with no label. If Toke or Halla said "there were steadings all over that country" on day one, and the people who came were people I'd met, or came from places I'd seen burn, the big country between the good places would have a point, the silver would have a use, and the thaw would land on houses I'd lit myself. And let me ask Una what's on the cart.
 
 If that's too big for one go: make people answer to the last noun they said, everywhere. That's the cheapest trust you can buy.
+
+## Against the alternatives
+
+What I'd rather have had these ten hours with, best first:
+
+1. **A tabletop D&D session with my own friends.** Still first, for one reason: at the table, "I bury him" works. This game came closer than any computer game has (the robbers, the firewood, Gorm's cheese in a stranger's house). It lost each time I had a good idea and the noun wasn't in the book.
+2. **A novel, a really good one.** Close. The Hollow is as good as a fine short story, and no novel could have made me *do* it. But a good novel hasn't got the same chest in it nine times, and its people don't go blank.
+3. **Thane's Quest.** Above the rest because it's the only one here where I worked something out, typed it, and it turned out somebody had been waiting for me to.
+4. **The best Sierra adventure I remember (Quest for Glory).** It would beat this on polish, on jokes, on a town full of people with faces, and on every screen being made by hand. This has the better story and it's fairer; it never once left me stuck. Take off the nostalgia and I'd choose this.
+5. **A recent narrative indie.** Four tidy hours, better looking, nothing broken, and I'd remember one scene from it. I remember a dozen from this. If I were tired I'd pick the indie.
+6. **A big open-world RPG.** Better at being big, at having things to do for a month, at fighting, at being looked at. For a *hundred* hours it's miles ahead. For these ten, no: I've cleared a hundred caves and I couldn't tell you who was in them. I can tell you about the man in the chair.
+
+I notice I've put it above two things it's rougher than. I've just finished it, so knock one place off for that.
+
+## Public review
+
+**Recommended.** 10.5 hours on record (story finished at 7.8).
+
+*Typed "CALL ASH" at a wolf. Sat back in my chair.*
+
+You arrive in a valley where every fire has gone flat, and it takes about three hours to work out why, and nobody tells you: the magic does. That's the whole game in small. The words you learn mean one thing each and they work on everything. The people in it are all living with the same impossible winter in different ways, and it all comes together at the end with no boss fight in it. I'm a grown man and I'm not discussing the sheep.
+
+You can type nearly anything, and often enough somebody's thought of it. When they haven't, it's jarring: people don't recognise a word they've just said, the text describes a camp that isn't in the picture, and I took one job after the credits that I don't think can be finished. The spaces between the good places are samey, and there's nothing to spend your money on. The fighting is OK.
+
+After the ending, go and see Marta about the empty houses. Then go east. Don't ask, just go.
+
+If you ever loved a parser game, buy it. If you need it to look expensive or you hate reading, don't.
+
+## Paying
+
+**Would he pay $20? Yes.** At the end of the first hour it was "yes, probably". At three hours, yes. At the Hollow I'd have paid it twice. Ten and a half hours, one story I'll keep, and an evening or two left in it. He wouldn't pay $40: the seams show.
+
+What nearly lost the sale: at 4 h 45 to 5 h, boxes of silver in the snow and a camp that wasn't there. If he'd stopped there he'd have called it "lovely writing, a bit thin", and not told anybody. The refund window on most shops is two hours, and it's safe there: the inn, the hall and Ash all come before that.
+
+**Would he tell a friend?** Yes, two of them, by name: the one he played Sierra games with and the one who runs the D&D game. He'd say: "Don't look anything up. When you get to the hunter with the bandaged hand, pay attention to what he won't say. And when it's over, keep going." He wouldn't tell his wife's friends. He'd have to explain typing.
+
+## Anything else
+
+- **What I can't judge.** Sound and music (I heard none; if there's wind, the moment it stops at the Hollow must be something). How it feels in the hand, at real speed; I played through a tool that types for me, so some of the fumbled buying and the buttons that did nothing may be the tool. I read every word; a skimmer would miss the thing about the bear's eye, and probably the sum in the hall.
+- **Speed.** The time is the tool's clock, which is meant to stand in for a person's. A real evening might come out longer.
+- **Hints:** never used one. Never really stuck. I died twice, both times in the cold: through the tarn ice, and frozen in the night. Both fair.
+- **What I'd seen beforehand.** My session showed me a few lines of project notes without my asking: the index of notes, one on how test sessions are run, a list of file names, and the owner's vision. It included the phrase "systems over story", which may have tilted me toward praising the houses. I don't think it did: I'd have wanted a house anyway. But say so when you weigh it. I read nothing about the game's story or code.
+- **Not tried:** fighting the robbers, killing Ash, paying the tolls, going into the barrow early, the Lee Hut, the toll-house roof. I played one kind of person. Someone who comes in swinging gets a different game, and I can't speak for it.
+- **The thing I'd protect, whatever else changes:** nobody ever says what it's about.
