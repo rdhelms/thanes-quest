@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { crossingAt, edgeOf, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
-import { wayTo } from '../src/game/behaviours';
-import type { Sim } from '../src/engine/sim';
+import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { setJob, wantsDoing, wayTo } from '../src/game/behaviours';
+import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { game, type, walk } from './helpers';
 
@@ -351,5 +351,35 @@ describe('quiet country', () => {
     sim.behaviours.bountyOffer?.(sim, 'Marta');
     const room = String(sim.state.flags['bounty.room']);
     expect(lived(room)).toBe(true);
+  });
+
+  it('keeps the dead where the Elder sent somebody to put them down, however long they are watched first', () => {
+    const at = findNear(content, 0, 0, ['deadwood'], 20, 3, (x, y) => wantsDoing(game(), x, y))!;
+    const room = wildId(at.x, at.y);
+    const dead = (sim: Sim): number => sim.rs.actors.filter((a) => a.kind === 'enemy' && content.enemies[a.ref].undead).length;
+    const watch = (sent: boolean): Sim => {
+      const sim = game();
+      if (sent) setJob(sim, at, 'Marta');
+      sim.enterRoom(room, 10, 190);
+      for (let i = 0; i < 3000; i++) sim.step();
+      return sim;
+    };
+    expect(dead(watch(false))).toBe(0);
+    const sim = watch(true);
+    expect(dead(sim)).toBeGreaterThan(0);
+    for (const a of [...sim.rs.actors]) if (a.kind === 'enemy') hitEnemy(sim, a, 999, 'blade');
+    expect(sim.state.flags['bounty.done']).toBe(true);
+  });
+
+  it('counts a job done, by day or by night, where whatever she wanted gone has gone already', () => {
+    const at = findNear(content, 0, 0, ['deadwood'], 20, 3, (x, y) => wantsDoing(game(), x, y))!;
+    for (const hour of [0.2, 0.7]) {
+      const sim = game();
+      setJob(sim, at, 'Marta');
+      sim.state.flags['winter.broken'] = sim.state.flags['thaw.home'] = true;
+      sim.state.tick = Math.round((3 + hour) * DAY_LENGTH);
+      sim.enterRoom(wildId(at.x, at.y), 160, 150);
+      expect(sim.state.flags['bounty.done']).toBe(true);
+    }
   });
 });

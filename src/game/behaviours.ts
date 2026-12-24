@@ -24,7 +24,31 @@ export const TEMPER_COST = (n: number): number => 40 + 30 * n;
 const temperCost = (sim: Sim, n: number): number => TEMPER_COST(n) - (settleTest(sim, 'trade:burner') ? 10 : 0);
 
 /** The kinds of place the Elder sends a Thane to, and the kinds the folk of the steadings tell of. Their words are in the game's text. */
-const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
+export const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
+/** Is this a place the Elder could send somebody to: with something living in it by day, that is there as things stand, and that nobody has been at yet? */
+export const wantsDoing = (sim: Sim, x: number, y: number): boolean =>
+  !sim.state.rooms[wildId(x, y)]?.dead.length &&
+  !tamed(sim, wildId(x, y)) &&
+  !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+/** She names it: the job is that place, and it is on the map. */
+export function setJob(sim: Sim, found: { x: number; y: number; kind: string }, who: string): void {
+  const f = sim.state.flags;
+  const def = roomOf(sim.content, wildId(found.x, found.y))!;
+  const n = Number(f['bounty.n'] ?? 0);
+  f['bounty.room'] = def.id;
+  // What was news of the last of them is not news of this one.
+  delete f['bounty.news'];
+  f['bounty.name'] = def.name;
+  f['bounty.way'] = wayTo(found.x, found.y);
+  f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
+  f['bounty.pay'] = 25 + 15 * n;
+  f.goal = def.id;
+  delete f['bounty.done'];
+  sim.say(sim.fill(sim.text(`bounty.offer.${found.kind}`)), who);
+  f['quest:bounty'] = 0;
+  sim.setQuest('bounty', 1);
+  sim.note('The place is marked on your map.');
+}
 const RUMOUR_KINDS = ['camp', 'shrine', 'ruin', 'steading', 'crags'];
 
 /** The country past the north gate, where nothing burns and the coal will not wake until the word ends. */
@@ -868,11 +892,7 @@ export const behaviours: Record<string, Behaviour> = {
     }
     const n = Number(f['bounty.n'] ?? 0);
     // Each task lies further out than the last, and is somewhere still in need of it.
-    // Somewhere with something living in it by day, that is there as things stand, and that nobody has been at yet.
-    const fresh = (x: number, y: number): boolean =>
-      !sim.state.rooms[wildId(x, y)]?.dead.length &&
-      !tamed(sim, wildId(x, y)) &&
-      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+    const fresh = (x: number, y: number): boolean => wantsDoing(sim, x, y);
     // Further out each time at first, starting just beyond the valley; after that, anywhere in the
     // far country that still wants it.
     const edge = sim.content.frontier?.valley?.reach ?? 1;
@@ -881,24 +901,8 @@ export const behaviours: Record<string, Behaviour> = {
     const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
     const at = bier && parseWild(bier);
     const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'bier' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
-    const def = found && roomOf(sim.content, wildId(found.x, found.y));
-    if (!found || !def || !(def.spawns ?? []).length) {
-      sim.say(sim.text('bounty.none'), who);
-      return;
-    }
-    f['bounty.room'] = def.id;
-    // What was news of the last of them is not news of this one.
-    delete f['bounty.news'];
-    f['bounty.name'] = def.name;
-    f['bounty.way'] = wayTo(found.x, found.y);
-    f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
-    f['bounty.pay'] = 25 + 15 * n;
-    f.goal = def.id;
-    delete f['bounty.done'];
-    sim.say(sim.fill(sim.text(`bounty.offer.${found.kind}`)), who);
-    f['quest:bounty'] = 0;
-    sim.setQuest('bounty', 1);
-    sim.note('The place is marked on your map.');
+    if (!found) sim.say(sim.text('bounty.none'), who);
+    else setJob(sim, found, who);
   },
 
   /** Called when a room is cleared: was it the one the Elder asked about? */
@@ -911,12 +915,12 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /**
-   * Come by day to the place the Elder named, and whatever she wanted gone from there is gone: moved on
+   * Come to the place the Elder named, and whatever she wanted gone from there is gone: moved on
    * with the thaw, or by itself. That is what she wanted to know, and it is done.
    */
   bountyGone: (sim) => {
     const f = sim.state.flags;
-    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || sim.daylight() < 1) return;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done']) return;
     // Led off it for a day is not gone.
     if (Number(f[`left.${sim.state.room}`] ?? 0) > sim.state.tick) return;
     // The reavers with the sledge have business of their own, and that is not done by their being elsewhere.

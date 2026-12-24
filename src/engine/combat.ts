@@ -624,7 +624,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
         a.t++;
         a.frame = Math.floor(a.t / (beast ? 2 : 4)) & 3;
       } else if (a.y > top + 1) moveToward(sim, a, a.x + aside, top, pace, beast);
-      else if (parseWild(sim.state.room) && sim.room.exits?.n) ai.gone = 1;
+      // Somebody sent to deal with them finds them still there, however long they stand and watch first.
+      else if (parseWild(sim.state.room) && sim.room.exits?.n && !sim.sentTo()) ai.gone = 1;
       else {
         a.act = 'idle';
         a.dir = 'up';
