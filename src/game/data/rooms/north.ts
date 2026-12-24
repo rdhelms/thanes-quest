@@ -454,7 +454,7 @@ export const hollow: RoomDef = {
         { say: 'You say the sun\'s name.' },
         { set: 'hollow.now', to: 'leaves' }, { place: 'kneeler', x: 176, y: 106, dir: 'up' },
         { say: 'She cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.' },
-        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
+        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
         { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
@@ -483,7 +483,7 @@ export const hollow: RoomDef = {
       do: [
         { lose: 'ember' }, { set: 'hollow.now', to: 'box' },
         { say: 'You put the box into her hands.\n\nThe word ends.' },
-        { set: 'coal.given' }, { set: 'winter.broken' }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'door' },
+        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'door' },
         { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.' },
         { set: 'hollow.now', to: 'wakes' },
         { say: 'In her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.' },

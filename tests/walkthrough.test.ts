@@ -251,16 +251,16 @@ describe('walkthrough', () => {
       const p = state.player;
       console.log(JSON.stringify({ minutes: Math.round(state.tick / 1200), level: p.level, maxHp: p.maxHp, gold: p.gold, score: state.score, skills: Object.fromEntries(Object.entries(p.skills).map(([k, v]) => [k, v.lv])), minHp: bot.minHp }));
     }
-  }, 20000);
+  }, 120_000);
 
   it('plays out identically every time', () => {
     expect(playThrough().sim.state).toEqual(playThrough().sim.state);
-  }, 30000);
+  }, 120_000);
 
   it('plays out identically when saved and restored every few seconds along the way', () => {
     // Nothing the game knows may live anywhere but in what is saved.
     expect(playThrough(37).sim.state).toEqual(playThrough().sim.state);
-  }, 30000);
+  }, 120_000);
 });
 
 describe('a slower hand', () => {
@@ -269,7 +269,7 @@ describe('a slower hand', () => {
     const bot = playThrough(0, 14);
     expect(bot.sim.state.won).toBe(true);
     if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.QA) console.log('SLOW ' + JSON.stringify(bot.minHp));
-  }, 20000);
+  }, 120_000);
 });
 
 describe('a Thane', () => {

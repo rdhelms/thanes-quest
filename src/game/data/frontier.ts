@@ -618,7 +618,7 @@ export const frontier: FrontierDef = {
   // When the winter breaks, near half of those who had been living off the road go home.
   gone: {
     if: [{ flag: 'winter.broken' }], odds: 0.45,
-    look: 'A camp with nobody in it. The fire is burning down and the tents hang open. Whoever was here has gone, all together, and taken only what they could carry.',
+    look: 'A camp with nobody in it. The fire has gone to ash and the tents hang open. Whoever was here has gone, all together, and taken only what they could carry.',
   },
   deadRoad: { side: 'n', from: 6, to: 10, life: [['wight']], quiet: 0.6, most: 2 },
   // Walls of rock round the valley's country, one beyond another, each crossed only at a pass that
@@ -637,7 +637,7 @@ export const frontier: FrontierDef = {
         id: 'reavers',
         thaw: {
           if: [{ flag: 'winter.broken' }],
-          say: ['Nobody holds the gap now. Their fire is burning down, and their tracks go off in a line, the way people walk who are going home.', 'The gap is empty. Whoever held it has gone, and left the fire.', 'Nobody asks you for anything. The reavers have packed up and gone, and the gap is only a gap.'],
+          say: ['Nobody holds the gap now. Their fire is out, and their tracks go off in a line, the way people walk who are going home.', 'The gap is empty. Whoever held it has gone, and put the fire out first.', 'Nobody asks you for anything. The reavers have packed up and gone, and the gap is only a gap.'],
         },
         life: [['bandit', 'archer', 'bandit'], ['chief', 'archer', 'bandit'], ['chief', 'archer', 'bandit', 'archer'], ['chief', 'chief', 'archer', 'archer']],
         first: ['Toll', 'Reaver', 'Ransom', "Robbers'", "Thieves'"],
@@ -649,7 +649,7 @@ export const frontier: FrontierDef = {
           'The way %s through the wall is held. Reavers have built a fire in the throat of it and hung a kettle over it, and they look like people who mean to be here a while.',
         ],
         beaten: [
-          'A way goes %s through the wall here. Reavers held it, and their fire is burning down with nobody to feed it.',
+          'A way goes %s through the wall here. Reavers held it, and their fire has been trodden out.',
           'The way %s through the wall is open. The reavers\' camp is trampled snow and a cold kettle.',
           'A gap goes %s through the wall. Nobody sits across it now.',
         ],
@@ -1008,6 +1008,7 @@ export const frontier: FrontierDef = {
         'A hare\'s prints, in fours, a long bound apart, going hard across the open snow.' + once('owl', ' In the middle of it they stop, and the snow either side is brushed smooth.', ' In the middle of it they stop. Either side of the last print the snow is brushed in two long fans, like the strokes of a broom. Nothing goes on from there.'),
       ],
     },
+    theirAsh: 'A ring of stones round grey ash. Nobody has fed it today.',
     denKeeps: ['%s keeps to its own ground, and watches you.', '%s keep to their own ground together, and watch you. Nothing has come at you yet.'],
     kill: 'What is left of a red deer, opened up and frozen stiff, with the snow round it trodden pink. Whatever killed it has been at it a day or two, and means to be at it a day or two more.',
     killTake: 'You go down on one knee by the carcass and work fast, with one ear on the trees, and come away with a haunch: frozen hard, and whole, and nobody else\'s now.',

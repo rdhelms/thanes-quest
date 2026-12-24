@@ -1115,6 +1115,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     if (!beasts && f.gone && !sight?.life && kr() < f.gone.odds) {
       left = true;
       dwellers.forEach((sp) => (sp.if = [...(sp.if ?? []), ...f.gone!.if.map((x): Cond => ({ not: x }))]));
+      // Their fire goes out behind them.
+      if (fire && biome === 'camp') {
+        props.splice(props.indexOf(fire), 1);
+        when.push({ if: [{ any: f.gone.if.map((x): Cond => ({ not: x })) }], props: [fire] }, { if: f.gone.if, props: [{ ...fire, v: 'ash' }] });
+      }
     }
     // A kill is left lying where it was made, to be looked at, whoever is keeping it; and what is
     // left on it can be had, by somebody who has seen off whatever was keeping it.
@@ -1208,7 +1213,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     // What they leave in the picture, between them and the gap, off to one side of the way through.
     const [mx, my] = out === 'e' ? [276, 124] : out === 'w' ? [44, 124] : out === 'n' ? [118, walkTop + 16] : [148, 160];
-    if (hold.mark === 'fire') props.push({ t: 'campfire', x: mx, y: my });
+    // Their fire, which is ash once nobody holds the way.
+    if (hold.mark === 'fire') {
+      when.push({ if: [shut], props: [{ t: 'campfire', x: mx, y: my }] }, { if: [{ not: shut }], props: [{ t: 'campfire', x: mx, y: my, v: 'ash' }] });
+      things.push({ id: 'theirs', nouns: ['hearth', 'ash'], x: mx, y: my, reach: 400, look: c.drawn?.campfire?.look ?? '', lookWhen: [{ if: [{ not: shut }], look: f.text.theirAsh ?? '' }] });
+    }
     else if (hold.mark === 'bones') things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
     rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${way}: walk on through it, if they let you.` }] });
     rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });

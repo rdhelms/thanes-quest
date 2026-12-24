@@ -167,7 +167,7 @@ an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloa
 pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
 it and lays a fire flat while it holds, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
-is off on gentle, in a fight it bites half as hard, and the road past the north gate does not have it.
+is off on gentle, in a fight it bites half as hard, once the winter has broken it is felt only above the snow line, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
 at the valley's mouth), in the game's own weather and in each kind (`SKY=blizzard` for one).
 
@@ -303,7 +303,9 @@ the game:
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
   shows only at night, and then north through a gate nobody living has passed, to where the snow
-  hangs in the air. It can end in two ways. And three places with names of their own, a long way
+  hangs in the air. It can end in two ways, and either way the whole country thaws: the snow line
+  climbs, the weather softens, the beasts lose interest, and those who held the crossings and half of
+  the camps let go of them (`src/game/data/thaw.ts`). And three places with names of their own, a long way
   north, east and south.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
@@ -349,6 +351,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
+  thaw.ts            how far the thaw has come at each place, once the winter has broken
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
   noise.ts           seeded noise and hashing, for pictures and for generated country
@@ -485,8 +488,8 @@ nothing but the buttons.
 
 ## QA tools
 
-Five scripts stand in for hours of play. (Four are bundled with the esbuild that Vite brings. The
-fifth drives a real browser on the development server, and needs Playwright and a Chromium, which
+Six scripts stand in for hours of play. (Five are bundled with the esbuild that Vite brings. The
+sixth drives a real browser on the development server, and needs Playwright and a Chromium, which
 are not dependencies of the game.)
 
 ```
@@ -494,6 +497,8 @@ npm run shot -- out.png sheet village inn wild_2_1 --night   # screens as a PNG,
 npm run shot -- out.png room camp 200 150 --spawn bear --cmd "look" --keep
 npm run poses -- out.png odd marta hero hero+muffler                # characters standing, sitting and kneeling, enlarged (the hero wearing what is named)
 npx esbuild tools/gallery.ts --bundle --platform=node --format=esm --outfile=/tmp/gal.mjs && node /tmp/gal.mjs vaults   # contact sheets in /tmp/gal: every vault room, rooms, fires and frost
+
+npm run moments -- out.png state.json "strike the flint"            # a scripted moment as a strip: the picture beside each box of words (`list` for those that change it)
 
 npm run play -- :new look ":go north" "talk to sigga" ":pick 2"   # play in text; tools/play.ts lists the commands
 npm run play -- :new ":state save.json" look                    # ...from a saved game's state
@@ -515,6 +520,7 @@ npm run qa -- words      # words used in descriptions that the parser does not k
 npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
                          # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)
 npm run qa -- seen       # how well each foe stands out from the snow at its worst, by hour and weather
+npm run qa -- glimpses 14 # every line about people who are gone, across the country that far out: each must be told in one place only
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered

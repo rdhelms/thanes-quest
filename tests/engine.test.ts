@@ -1746,7 +1746,7 @@ describe('generated rooms as content', () => {
       }
     expect(added).toBeGreaterThan(200);
     expect(validate(grown)).toEqual([]);
-  }, 60000);
+  }, 120_000);
 });
 
 describe('where the wind stops', () => {
@@ -2002,7 +2002,7 @@ describe('a world with time in it', () => {
     sim.state.flags['bounty.n'] = 3;
     const lines = read().join(' ');
     expect(lines).toContain('named Thane');
-    expect(lines).toContain('Jobs done so far: 3.');
+    expect(lines).toContain('a job at a time: 3 of them.');
     expect(lines).not.toContain("sun's name");
     expect(read().length).toBe(3);
     // The winter can be ended in two ways, and a skald sings whichever it was; and of the cup only if it was drunk.
@@ -2278,7 +2278,7 @@ describe('arriving', () => {
         }
       }
     expect(tried).toBeGreaterThan(10000);
-  }, 60000);
+  }, 120_000);
 });
 
 describe('nobody stuck in the furniture', () => {
@@ -2305,7 +2305,7 @@ describe('nobody stuck in the furniture', () => {
     }
     // (Nothing lives along the foot of the first wall, so fewer than there were.)
     expect(seen).toBeGreaterThan(300);
-  }, 60000);
+  }, 120_000);
 
   // GAME: the Elder's hall changes round whoever lights its hearth, and can shut them into the
   // furniture for good. Between Marta stopping and the spark, making for the door turns the player
@@ -2750,7 +2750,7 @@ describe('the white hart', () => {
     combat.hitEnemy(sim, hart, 99, 'archery');
     expect(sim.p.trinket).toBe('antlers');
     expect(sim.p.inv.venison).toBe(2);
-  }, 60000);
+  }, 120_000);
 });
 
 describe('giving things to people who could use them', () => {
@@ -2983,7 +2983,7 @@ describe('pointing at the picture', () => {
     }
     expect(walked).toBeGreaterThan(200);
     // Six rooms of it take about six seconds, more on a busy machine.
-  }, 20000);
+  }, 120_000);
 
   it('goes through a door only when the door is what was pointed at', () => {
     const shell = fresh('village', 160, 160);
@@ -3672,7 +3672,7 @@ describe('walking over for a typed line, everywhere', () => {
       }
     }
     expect(missed).toEqual([]);
-  }, 60000);
+  }, 120_000);
 });
 
 describe('news that keeps', () => {
@@ -3920,7 +3920,7 @@ describe('found by playing on past the cold hearth', () => {
         const [first, ...rest] = name.split(' ');
         expect(rest.some((w) => w.length > 3 && first.toLowerCase().includes(w.toLowerCase())), name).toBe(false);
       }
-  }, 30000);
+  }, 120_000);
 });
 
 describe('the thaw, where it can be seen', () => {

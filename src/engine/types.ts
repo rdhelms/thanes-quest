@@ -1162,6 +1162,8 @@ export interface FrontierDef {
     deadTurn?: string;
     /** What LOOK says of whatever keeps a bear's ground with it: of one, and of several (`%s`). */
     denKeeps?: [string, string];
+    /** The fire of whoever held a way through a wall, once nobody does. */
+    theirAsh?: string;
     /** What the snow says on the dead's road, one of these to each place. */
     deadRoad?: string[];
     /** On the dead's road: their trail looked at, and followed. */

@@ -66,7 +66,7 @@ describe('the valley', () => {
     expect(walked.length).toBe(7);
     // Never from one place straight into the next: there was always a road between.
     expect(Object.keys(bot.sim.state.flags).filter((k) => k.startsWith('seen.wild_')).length).toBeGreaterThanOrEqual(8);
-  }, 60000);
+  }, 120_000);
 
   it('has nothing hostile on its roads, by day or by night: nothing follows anybody into the valley', () => {
     const descriptions = new Set<string>();

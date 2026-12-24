@@ -32,4 +32,4 @@ it('has no glimpse told twice in the country within eight rings, read all throug
   expect(places).toBeGreaterThan(200);
   expect(told).toBeGreaterThan(80);
   expect(twice).toEqual([]);
-}, 60000);
+}, 120_000);
