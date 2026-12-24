@@ -472,3 +472,11 @@ Reached for it: the cut string, the box coming up and going down again with the 
 Fell short: the fight still hits air because of which way I'm facing; the letter; the "¦ ⟧" symbols; and the houses thing, the best thing in the game, I found by accident after the credits.
 
 # Sitting 4 (fourth evening), starts 16:29 UTC, 7h07
+7h12. First thing: slept, then went to Odd to spend my money. And he goes: "**Charcoal. Proper charcoal, by the sack." Odd very nearly smiles. "I've taken ten silver off the tempering. Don't tell people I'm soft.**" THAT'S DAGNY. That's MY DAGNY's charcoal. I put her there!!! And Halla's torches went from 3 to 2. This is unbelievable actually. It's like a tiny farming game / base game hidden in it. I had my sword and my mail done twice each. "'Better,' he says, handing it back. From Odd, that is a poem."
+Everybody's got the bell. Marta: "They say there's one under the ice, out on a mere to the east, and that it was never brought up. I've not been to look." Halla: EXACTLY THE SAME WORDS. DOESN'T FIT (words), and Halla already told me she only pours the ale. Then later the ferryman ALSO: "I've not been to look", word for word. Three people one brain. It makes them robots, and they're not robots the rest of the time.
+Marta's still sending me to the Pale Stand to see dead people who've all gone. (said before)
+7h16. You can only fast walk to the big places, so it's Carter's Hause and then on foot. OK.
+7h21. The smoke out of the ground!! It's a tent, by a gap, with a jetty dug out of SNOW and steps, and a ferryman. No river. "**Mind the step," says Bram. "She's wet.**" shot: ferryman-no-river. "She's still under the ice, but the ice is talking. A week, and I'll have her up."
+And the fish cart is "Arne's cart... Said wolves." Bram sniffs. "**Said fat wolves, which I've never heard of.**" I'VE SEEN THEM. HE'S RIGHT. I tried to tell him, "tell bram about fat wolves", and: "I only know the water," says Bram. DOESN'T FIT (words/world): I'm the only witness in the world. Let me back Arne up!
+Look: "There is no water within a day of here. The ferry folk carry on as if there were." I don't get if they're mad or if there WAS a river. I like not getting it.
+"The tracks on this side of the wall are bigger." is in the dead trees too, word for word. It was so scary the first time. Second time it's just a sign.
