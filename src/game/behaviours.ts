@@ -7,6 +7,8 @@ import { run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
+import { carrierSays, needs, settled, settleDo, settleGive, settleKeep, settleMark, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
+import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { noFireHere, stormLeft } from '../engine/weather';
 
@@ -14,6 +16,8 @@ export { wayTo };
 
 /** What Odd charges for the next tempering, having done `n` already. */
 export const TEMPER_COST = (n: number): number => 40 + 30 * n;
+/** The same, less what charcoal saves him, once somebody burns it out in the country. */
+const temperCost = (sim: Sim, n: number): number => TEMPER_COST(n) - (settleTest(sim, 'trade:burner') ? 10 : 0);
 
 /** The kinds of place the Elder sends a Thane to, and the kinds the folk of the steadings tell of. Their words are in the game's text. */
 const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
@@ -700,13 +704,29 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** Odd improves what the player carries. `arg` is "weapon" or "armor". Each step costs more than the last. */
+  /** The country coming back (see engine/settle.ts): `arg` is what is done, or said. */
+  settle: (sim, arg) => {
+    const [what, of] = String(arg).split(':');
+    if (what === 'give') settleGive(sim, of as Want);
+    else if (what === 'talk') settleTalk(sim, of);
+    else if (what === 'carrier') carrierSays(sim);
+    else if (what === 'mark') settleMark(sim);
+    else if (what === 'sleep') settleSleep(sim);
+    else if (what === 'keep') settleKeep(sim);
+    else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, sim.state.room) ? 'theirs' : 'taken']);
+    else if (what === 'need') needs(sim);
+    // Charcoal down the road makes Odd's work cheaper: the prices he has given are given again.
+    else if (what === 'charcoal') for (const k of ['weapon', 'armor'] as const) sim.state.flags[`temper.${k}Cost`] = temperCost(sim, sim.p.temper?.[k] ?? 0);
+    else settleDo(sim, what as Step);
+  },
+
   temper: (sim, arg) => {
     const p = sim.p;
     const what = arg === 'armor' ? 'armor' : 'weapon';
     const held = what === 'armor' ? p.armor : p.weapon;
     const item = held ? sim.content.items[held] : null;
     const temper = (p.temper ??= { weapon: 0, armor: 0 });
-    const cost = TEMPER_COST(temper[what]);
+    const cost = temperCost(sim, temper[what]);
     if (!item || (what === 'weapon' && item.kind !== 'weapon')) {
       sim.say(what === 'armor' ? '"Temper what? You\'re wearing wool," says Odd. "I can\'t harden wool."' : '"Put a blade in your hand and I\'ll look at it," says Odd. "I don\'t do bows. Bows are carpentry."', 'Odd the smith');
       return;
@@ -723,7 +743,7 @@ export const behaviours: Record<string, Behaviour> = {
     }
     p.gold -= cost;
     temper[what]++;
-    sim.state.flags[`temper.${what}Cost`] = TEMPER_COST(temper[what]);
+    sim.state.flags[`temper.${what}Cost`] = temperCost(sim, temper[what]);
     sim.sound('take');
     sim.award(`temper.${what}.${temper[what]}`, 1);
     sim.say(
@@ -819,6 +839,7 @@ export const behaviours: Record<string, Behaviour> = {
     // Somewhere with something living in it by day, that nobody has been at yet.
     const fresh = (x: number, y: number): boolean =>
       !sim.state.rooms[wildId(x, y)]?.dead.length &&
+      !tamed(sim, wildId(x, y)) &&
       !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => s.when !== 'night' && sim.content.enemies[s.kind]?.ai !== 'prey');
     // Further out each time at first, starting just beyond the valley; after that, anywhere in the
     // far country that still wants it.

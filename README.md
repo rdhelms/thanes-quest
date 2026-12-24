@@ -307,6 +307,14 @@ the game:
   climbs, the weather softens, the beasts lose interest, and those who held the crossings and half of
   the camps let go of them (`src/game/data/thaw.ts`). And three places with names of their own, a long way
   north, east and south.
+- **The country lived in again.** After the second story, empty steadings, reavers' camps you have
+  cleared and the toll-house can be brought back. `what does this place need` says what is wanted (a
+  roof, wood, food, a fire; each has a button), and a day or so later somebody comes to live there.
+  Roads are trodden between the places and Hollowmere, where nothing attacks and walking is quicker,
+  and what each trade makes turns up on a stall in the village and with the others. The map shows the lit roofs and
+  the roads; `how is the country doing` and the journal say who lives where and what they are short
+  of. Nothing is ever lost by leaving it alone. The places, people and words are in
+  `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.

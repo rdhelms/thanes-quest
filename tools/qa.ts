@@ -641,14 +641,25 @@ function menus(): void {
   const where: Record<string, string> = {};
   for (const r of Object.values(content.rooms)) for (const n of r.npcs ?? []) where[n.char] = r.id;
   for (const [who, at] of Object.entries(homes(content))) where[who] = `wild_${at[0]}_${at[1]}`;
+  // And after the thaw, with every empty place in the country lived in again.
+  const back: Record<string, string | number | boolean> = { 'hearth.lit': true, 'quest:hearth': 5, 'quest:north': 9, 'winter.broken': true, 'winter.tick': -90000, 'thaw.home': true, 'home.done': true, 'back.n': 9 };
+  for (const [at, site] of Object.entries(content.settle?.sites ?? {})) {
+    const id = `wild_${at.replace(',', '_')}`;
+    where[site.who] = where[site.kin] = id;
+    for (const [k, n] of Object.entries({ roof: 1, wood: 2, food: 1, lit: 1, come: 1, grown: 1 })) back[`back.${id}.${k}`] = n;
+    back[`back.trade.${site.trade}`] = 1;
+    back[`road.${id}`] = 'ns';
+  }
   const stock = new Set([...content.fallbacks, content.text.noVerb, content.text.notHere, content.text.shrug, content.text.talkNoOne, content.text.notClose, content.text.personAway]);
   let tried = 0;
   const bad: string[] = [];
   for (const ch of Object.values(content.chars)) {
-    for (const lit of [false, true]) {
+    for (const lit of [false, true, 'back']) {
       for (const m of ch.menu ?? []) {
         const sim = new Sim(content, { behaviours });
         if (lit) Object.assign(sim.state.flags, { 'hearth.lit': true, 'quest:hearth': 5, 'quest:north': 1 });
+        if (lit === 'back') Object.assign(sim.state.flags, back);
+        if (!where[ch.id]) continue;
         for (const id of Object.keys(content.items)) sim.give(id, 3);
         for (const w of Object.values(content.words)) sim.teach(w.id);
         sim.p.gold = 999;
@@ -708,6 +719,12 @@ function tries(): void {
         for (const w of Object.values(content.words)) sim.teach(w.id);
         // A flower that is open only at night is tried at night.
         if (t.when === 'night') sim.state.tick = 6000;
+        // What is there only once something has been done is tried with it done.
+        for (const k of t.if ?? []) {
+          const one = 'any' in k ? k.any[0] : k;
+          if ('flag' in one) sim.state.flags[one.flag] = one.is ?? one.min ?? true;
+          if ('settle' in one) Object.assign(sim.state.flags, { 'thaw.home': true, [`back.${one.settle.replace(':', '.')}`]: 1 });
+        }
         sim.enterRoom(id, 160, 140);
         sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
         if (t.hidden) sim.setThing(t.id, true);

@@ -751,6 +751,22 @@ took what they could carry. Where nothing else keeps the ground, the hero can pu
 door and make one of them theirs, and only one. What it becomes after that is the hero's doing: a
 fire kept in, the drift swept out, the roof patched, things hung on the walls, a name.
 
+## The country lived in again
+
+Once the winter has broken and the hero has come home, there are people on the roads out of the south
+with everything they own on their backs, looking for a roof. Halla and Marta say so, and mark the
+nearest empty house. An empty steading, a reavers' camp with nobody left in it, and the toll-house at
+the south gap can each be brought back: a roof mended or a hut put up, wood stacked, something to eat
+hung under the eaves, and a fire lit. Whoever has seen the smoke comes in a day or so. They are plain
+people with a trade: herders, hunters, fishers, woodcutters, charcoal burners, stonecutters, a carter.
+The way they came becomes a road, with waymarks, and nothing hostile keeps to it. What they make goes
+down it to a stall by Odd's forge, which Liv minds, and to each other: cheese and wood and smoked meat
+from one place to the next, carried by Snorri. A place that wants for nothing for a day has more
+people in it. Beside the hero's own hut a second can be built, and Una comes to live in it, and keeps
+the hero's fire in. Nobody who comes leaves again, and nothing that is mended falls down.
+
+Nobody has to do any of this, and neither story waits on it.
+
 ## Far places
 
 **The Sunken Bell**, far to the east. A great bronze bell stands frozen into a mere. Cast into its

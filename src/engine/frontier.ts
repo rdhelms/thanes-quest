@@ -15,6 +15,7 @@ import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home'
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
+import { settlePass } from './settle';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -256,6 +257,8 @@ export interface MapCell {
   goal?: boolean;
   /** A place with a name of its own: made by hand, or where one of the hand-written sights stands. */
   named?: boolean;
+  /** Who has come to live there, since the winter. */
+  folk?: string;
 }
 
 /** The map as the player knows it: everywhere visited, and the unvisited places those lead to. */
@@ -284,6 +287,19 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
   // The player's own hut, under the name they gave it.
   const home = typeof flags['home.at'] === 'string' ? cells.get(key(...((parseWild(flags['home.at'] as string) ?? [NaN, NaN]) as [number, number]))) : undefined;
   if (home) Object.assign(home, { mark: 'home', named: true, name: String(flags['home.name'] ?? c.frontier?.home?.name ?? home.name) });
+  // The empty places the player has seen could be lived in, by name; and wherever there is smoke at a roof again.
+  for (const at of Object.keys(c.settle?.sites ?? {})) {
+    const [x, y] = at.split(',').map(Number);
+    const cell = cells.get(key(x, y));
+    if (cell?.mark && (flags[`told.${wildId(x, y)}`] || flags[`back.${wildId(x, y)}.roof`])) cell.named = true;
+  }
+  for (const [k, v] of Object.entries(flags)) {
+    const lit = /^back\.(wild_.*)\.lit$/.exec(k);
+    const at = lit && v ? parseWild(lit[1]) : null;
+    const cell = at && cells.get(key(at[0], at[1]));
+    if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
+    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' ? c.settle?.home : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
+  }
   if (at) {
     const here = cells.get(key(at[0], at[1]));
     if (here) here.here = true;
@@ -628,7 +644,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach));
+      return settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)));
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);

@@ -17,6 +17,7 @@ import { all, run } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
+import { tamed } from './settle';
 import { filled, flyLow, lyingUp, sheltering, shyIn } from './weather';
 import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
@@ -39,6 +40,8 @@ export const inHours = (ph: number, h: [number, number]): boolean => (h[0] <= h[
  * hours if it keeps any, and, for one of a herd, not if it was killed in the herd's other place.
  */
 export function due(sim: Sim, s: SpawnDef): boolean {
+  // What means harm keeps off a road that people use, and away from where they live.
+  if (!sim.content.enemies[s.kind]?.habit && tamed(sim, sim.state.room)) return false;
   if (s.when === 'night' && sim.daylight() > 0.35) return false;
   if (s.when === 'day' && sim.daylight() < 0.5) return false;
   // Out of their hours, unless a storm has sent a herd into the trees early; and nothing is out that is under cover from the weather.
@@ -535,7 +538,7 @@ export function wildTick(sim: Sim): void {
   for (const s of sim.room.spawns ?? []) {
     if (!s.hours) continue;
     if (rs.actors.some((a) => a.id === s.id && !a.ai.gone)) continue;
-    if (gone(sim).has(s.id) || !due(sim, s)) continue;
+    if (gone(sim).has(s.id) || !all(sim, s.if) || !due(sim, s)) continue;
     const fell = rs.deadAt?.[s.id];
     if (rs.dead.includes(s.id) && !(s.respawn && fell !== undefined && sim.state.tick - fell >= s.respawn)) continue;
     rs.actors = rs.actors.filter((a) => a.id !== s.id);

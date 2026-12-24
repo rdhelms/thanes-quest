@@ -11,6 +11,7 @@ import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
+import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
@@ -152,7 +153,7 @@ export class Sim {
       const def = roomOf(this.content, id)!.scene;
       // The player's own fire, or its ashes, is part of the picture where it was made.
       const fire = campProps(this, id);
-      this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : [])])));
+      this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
       thawScene(sc, thawDrawn(this, id, def.kind), [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
@@ -162,7 +163,7 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id, kind);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + (thaw ? `*${thaw}` : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (thaw ? `*${thaw}` : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -607,12 +608,21 @@ export class Sim {
     const now = (t: ThingDef): boolean => !t.when || (t.when === 'night' ? this.daylight() <= 0.35 : this.daylight() > 0.35);
     // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm.
     const shows = (t: ThingDef): boolean => (!t.take || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
-    const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)));
+    const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)) && all(this, t.if));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
     here.push(...coldThings(this));
-    // Whatever has been put down here is a thing like any other, to be looked at and taken up again.
+    // The road trodden here since people came back to the country.
+    const road = settleThings(this);
+    if (road.length) return [...road, ...here.filter((t) => t.id !== 'path')].concat(this.lying());
+    return here.concat(this.lying());
+  }
+
+  /** Whatever has been put down here, a thing like any other, to be looked at and taken up again. */
+  private lying(): ThingDef[] {
+    const rs = this.rs;
+    const here: ThingDef[] = [];
     for (const g of rs.ground ?? []) {
       const it = this.content.items[g.item];
       if (it && g.n > 0) here.push({ id: PILE + g.item, nouns: it.nouns, x: g.x, y: g.y, reach: 26, look: it.look, take: g.item, icon: iconOf(it), pile: g.n });
@@ -643,6 +653,8 @@ export class Sim {
   kept(id: string): boolean {
     const def = roomOf(this.content, id);
     const rs = this.state.rooms[id];
+    // Nothing keeps a road that people use, nor a place they live.
+    if (tamed(this, id)) return false;
     return (def?.spawns ?? []).some((s) => {
       if (!s.post || this.content.enemies[s.kind]?.undead || !all(this, s.if)) return false;
       if (!rs?.dead.includes(s.id)) return true;
@@ -952,6 +964,7 @@ export class Sim {
     if (p.dead) return;
     this.updateActors();
     wildTick(this);
+    settleTick(this);
     updateCombat(this);
     if (p.dead) return;
     this.checkTriggers();
@@ -1115,7 +1128,7 @@ export class Sim {
       if (after && def.drift && (a.ai.chase ?? 0) >= 1) return !(turned = true);
       return after;
     });
-    if (close.length && (!parseWild(to) || roomOf(this.content, to)?.haven)) {
+    if (close.length && (!parseWild(to) || roomOf(this.content, to)?.haven || settled(this, to))) {
       const shaken = this.content.frontier?.text.shaken;
       if (shaken) this.note(shaken);
       return [];

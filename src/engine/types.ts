@@ -150,6 +150,13 @@ export type Cond =
   | { thaw: number }
   /** One of making's own questions (see make.ts): 'here', 'meat', 'hung', 'smoked', 'ready:<recipe>'. */
   | { make: string }
+  /**
+   * One of the country's own questions, once it is coming back (see settle.ts): 'on', 'want' (a place
+   * here that nobody lives in yet), 'kind:<hut|camp|stone|home>', 'do:<roof|wood|food|fire>' (that can be
+   * done here now), 'settled', 'lacks:<wood|food>', 'give:<wood|food>', 'road', 'carrier', 'trade:<trade>'
+   * (somebody of it has come back somewhere), 'n:<how many places>'.
+   */
+  | { settle: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -275,6 +282,8 @@ export interface ThingDef {
   regrow?: number;
   /** Only there by night (or only by day): a flower that opens in the dark. */
   when?: 'day' | 'night';
+  /** Only there while these hold: a hut that was built where there was none. */
+  if?: Cond[];
 }
 
 export interface LookWhen {
@@ -1550,6 +1559,8 @@ export interface Content {
   calm?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
+  /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
+  settle?: SettleDef;
   /** The cold, out in the country: something to live with (see cold.ts). None if absent. */
   cold?: ColdDef;
   /** Things that grow wild, and draughts brewed from them, found out by trying (see brew.ts). None if absent. */
@@ -2056,4 +2067,71 @@ export interface WildlifeDef {
   orun: Record<string, string>;
   /** What the journal says of each kind, once watched. */
   journal: Record<string, string>;
+}
+
+/** What a place that is lived in may be short of. */
+export type Want = 'wood' | 'food';
+
+/**
+ * The country coming back (see settle.ts). An empty hut mended, stocked and with a fire lit in it is
+ * seen a long way off, and somebody comes to live there; a road is trodden to it; what they make goes
+ * to whoever is short of it, and to the village; and a place that wants for nothing grows. Nothing here
+ * is ever lost again.
+ */
+export interface SettleDef {
+  /** When the country can begin to come back. */
+  if: Cond[];
+  /** The places that can be lived in again, by cell ("1,3"), and who comes to each. */
+  sites: Record<string, SettleSite>;
+  /** Who comes to a second hut beside the player's own. */
+  home: SettleSite;
+  trades: Record<string, SettleTrade>;
+  /** What counts as something to eat, put by: item ids, the first given up first. */
+  food: string[];
+  /** Armfuls of wood it takes to mend a hut, to build one, and to roof the stone house. */
+  roof: Record<'hut' | 'camp' | 'stone' | 'home', number>;
+  /** How much must be put by before anybody would come, and how much more sees a place short of it right for good. */
+  stock: Record<Want, number>;
+  laid: Record<Want, number>;
+  /** Ticks of work in mending, and in building. */
+  mends: number;
+  builds: number;
+  /** Ticks from a fire being lit until somebody has come to it (they travel by day). */
+  comes: number;
+  /** Ticks that a place wants for nothing before it has grown. */
+  grows: number;
+  /** How many other places each one that makes wood or food can keep in it. */
+  loads: number;
+  /** Somebody met on the roads by day (a character), once this many places are lived in. */
+  carrier: { who: string; from: number };
+  words: Record<string, string>;
+  /** Ways the same thing is said by different households. */
+  says: Record<string, string[]>;
+}
+
+export interface SettleSite {
+  who: string;
+  /** Somebody else, who comes once the place has grown. */
+  kin: string;
+  trade: string;
+  /** Parts of how the place is told that are no longer so once somebody lives there, and what is so. */
+  swap?: [string, string][];
+}
+
+export interface SettleTrade {
+  /** "herder" */
+  name: string;
+  /** What they have enough of to send on. */
+  gives?: Want;
+  /** What they are short of until somebody sees to it. */
+  lacks: Want[];
+  /** What they keep about the place: how it is drawn, what it answers to, and how it looks to begin with and once it has grown. */
+  yard: { t: string; nouns: string[]; look: string; more: string };
+  /** A sentence for the place's own description, to begin with and once it has grown. */
+  seen: string;
+  seenMore: string;
+  /** What can be bought from them. */
+  sells?: { item: string; n?: number; silver: number; on: string[]; say: string; poor: string }[];
+  /** What happens in the wider world when the first of them comes back. */
+  first?: Effect[];
 }
