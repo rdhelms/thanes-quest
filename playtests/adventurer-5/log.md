@@ -681,7 +681,7 @@ Most costly first. Kind in brackets. "Shot" is a file in shots/. Where I took no
 - **Fenn is "half right"**, "nothing has ever been made to bring you back", "mend a house, light a fire, people will come": all held. So did nearly everything else I was told in the first act.
 
 ## Puzzles
-In the order I met them. I never looked anything up. I used THINK twice at most.
+In the order I met them. I never looked anything up. My log has me using THINK once, at the hearth.
 
 | # | Obstacle | How I learned of it | How I got past it | Fair? | Sensible things it should have taken |
 |---|---|---|---|---|---|
@@ -709,10 +709,10 @@ In the order I met them. I never looked anything up. I used THINK twice at most.
 What they have in common is that nearly all of them are solved by listening to somebody. That's rare and it's the game's best idea.
 
 ## Against the bar
-The bar as I was given it: does it make people say "wow". I said it out loud, by my own notes, at: calling Ash; Marta stopping; "ask the reaver about ragna"; the dead at the last wall; the small footprints stopping; the breath "halfway out of him, not finished"; Tova's blanket; "cut them down". Eight in nearly nine hours. I'd distrust my own keenness a bit, as I was playing it to look for things and I read every word. I'd stand by four of them with a stranger: the toll-house, the Hollow, the Tree, the Hearth.
+The bar as I was given it: does it make people say "wow". Going by my notes, the moments that got it, or near it, were: calling Ash; Marta stopping; "ask the reaver about ragna"; the dead at the last wall; the small footprints stopping; the breath "halfway out of him, not finished"; Tova's blanket; "cut them down". That's eight in nearly nine hours. I'd distrust my own keenness a bit, as I was playing it to look for things and I read every word. I'd stand by four of them with a stranger: the toll-house, the Hollow, the Tree, the Hearth.
 
 **Where it reached it**
-- *Typing being the richer way.* Three of the best moments (Ash, the toll-house, the Tree) had no button when I got to them, and came from me thinking "surely not" and typing it.
+- *Typing being the richer way.* Ash and the toll-house had no button offering what I did, and came from me thinking "surely not" and typing it. "Cut them down" was the same thought; I typed it before I'd looked at the buttons, so there may have been one.
 - *Stories that stay.* Two and two, nearly every time. Ragna never appears and never speaks, and six people each hand you a bit of her.
 - *Rules for its magic.* Four words. Each is a verb, each has a cost, and the plot is just what happens when one's used too long.
 - *Depth.* Depth comes from everything being the same story told by different people, and from people having heard about what you did.
@@ -738,3 +738,16 @@ The question is where I'd put it for what I got from the time, best first.
 6. **A big open-world RPG.** Last, for this weekend. It'd win on vast, easily, and on things to do with your hands. But I've put a hundred hours into those and can't tell you what a single person in them wanted.
 
 With an ordinary weeknight and no brain left, 6 goes to the top. This one wants you awake.
+
+## A public review
+**Recommended.** 8.8 hours played (finished the story at 6.9).
+
+You type. Let me start there, because that'll put some of you off, and there are buttons for everything you need if it does. But type. I got through a gang of robbers by asking them about a dead woman I'd been kind to three hours earlier, because I wondered if I could, and I could.
+
+It looks like a lost Sierra game from 1988 and it's written like a good short novel. A winter that won't end; an old woman who won't stop saying a word; and a second story behind the first that uses only what the first one taught you. Hardly any fighting. Nobody explains anything. When you finish, DON'T stop: walk back round the places you've been. Trust me.
+
+It's rough. It will tell you somebody "is not here" while you're standing next to them. People sometimes know about things before they've happened. There are a lot of pine trees. One woman begged me for firewood and then refused the firewood I was holding, and I'm still cross.
+
+I cried at a coal in a box. Get it.
+
+(I can't tell you about the sound or music, or how it plays on a phone.)
