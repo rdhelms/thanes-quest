@@ -160,3 +160,9 @@ OK so the fires went out because the old lady had this magic word that stops thi
 
 **Against the bar.** Nearest to wow: "She stops." and the fire. Furthest: the first half hour being nothing but talking, and Ash not being pettable. What'd stay with me: that she knew what it was costing by the second day and couldn't stop. That's a real thing people do. It's a better twist than most of the fantasy I read, because nobody's evil.
 
+
+## Sitting 2, the next evening, 15:20
+
+Reloaded and carried on from the title menu.
+Continue gives a recap: "The Elder's Hall. Where the Wind Stops: There is smoke from every roof, and it is still the coldest winter..." and tells you where to go next. Good for coming back. "Begin a new saga" is ABOVE Continue though, that's how you lose a save (hope it asks).
+The village has changed: the forge has a real fire, windows are lit, Odd's standing up. 
