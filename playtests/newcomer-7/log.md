@@ -68,3 +68,50 @@ DOESN'T FIT: "Nobody is watching." Odd is sitting right there, two steps away, a
 well. Only made me laugh.
 Map: tiny, but has a flag for where I'm to go, and "tap a place you have been to a second time to
 walk there". Good, that saves walking.
+06:52 (0 h 15). Past the ford. Open white. A chest frozen in ice; buttons popped up by themselves:
+"Hack at the ice", "Open the box". So that's what the hatchet is for. Really nice, no guessing, no
+typing. Inside: 17 silver, "and under it a pair of children's boots, good ones, hardly worn. You
+take the silver. You leave the boots." Oh, that's sad. Nobody explained it, either. First thing that
+felt properly good to find. (shots/boots)
+"Follow the tracks" told me about somebody who hid it. Fine but I couldn't tell what was tracks.
+06:58 (0 h 17). Night comes down blue over a broken tower. Lovely picture. A stone with a rune, and
+a hollow "about the size of two children sitting". Kids again. THEORY: this whole thing is about
+children somebody lost. A man with a bow by a fire: "Everything in this camp was somebody else's
+once, and none of it was ever yours." A robber. I go round. (His fire burns fine, and I was told
+fires don't stay lit in this valley. Clue or mistake? Don't know. Maybe we're out of the valley.)
+Saved in the menu: fine, plain. After saving it puts you back in the menu, one more tap than I like.
+07:06 (0 h 21). The High Garth, Runa's hut. "This is the place you were sent to." Thank you, game.
+A line about the cold getting in at my collar and cuffs, out here only gets worse. Hmm, is there a
+clock on me? A bit worried but nothing on the bars.
+DOESN'T FIT: the watchtower was deep blue night with a fire glowing. I walked off the bottom of the
+picture and seconds later it's bright white daytime at Runa's. (shots/high-garth-daylight). I
+wondered if I'd slept or lost a night. Broke it for a moment.
+Runa pours the medicine. "And she's breathing?" / You cannot remember having seen her breathe. /
+Runa stops pouring for a moment, and then goes on. OH. That gave me goosebumps, honestly. Her
+mouth open to say something. THEORY: Marta's frozen the girl so she won't die, and that's what's
+put out all the fires. She's not a villain, she's scared.
+"The walking dead" is on the list of things to ask about. Nobody has said one word about any walking
+dead. So that's how I find out there are zombies. DOESN'T FIT, a bit. Only noticed.
+DOESN'T FIT: I asked about "The winter Fenn taught her letters" and she answers "The one by the old
+watchtower? That's where he taught us." I never mentioned any "one". I had to read it twice. She
+means the stone. But then: the two children's hollow in front of the stone was Runa and Marta! I
+worked that out by myself and felt clever. Marta traced it and the milk froze.
+TOLD: tracing the rune on the stone does something to some people.
+07:15 (0 h 22). Runa told me to touch the stone and go and look at the hall again. Did it: a magic
+word, ISKA, stillness. "It holds whatever is near you, for as long as you hold still yourself." So
+Marta's lips moving! She's saying it over and over to keep the child from dying. I GUESSED it. This
+is like the twist in a good drama and I got there half a minute before it told me. Really pleased.
+DOESN'T FIT: walked back up from Runa's, in bright day, and at the tower it's deep night again
+(shots/tower-night-again). So the picture is just always night there? Then the "night came down"
+feeling was a cheat. Mild annoyance now.
+07:27 (0 h 26). The hall again. This time I can hear the word she's saying. "You look at the girl,
+who has not moved, or breathed, since you first saw her." Quiet, very good (shots/hall-iska).
+(But "Your fingers remember it" is a bit fancy.) Marta won't take the bottle: "Put it on the table."
+Button for it. Then it says the hearth's cold. Pressed "Light fire": no light, "Halla has a flint.
+She has had it round her neck for nine days." Bit of a signpost but I'm grateful at this hour.
+DOESN'T FIT: there's a LIT CANDLE drawn on the hall table with a yellow flame. Every flame in the
+village has lain down and died, and I'm told I've nothing to strike a light with. I tapped it,
+thinking I could light the hearth from it. The answer: "A long table, bare except for one cup at the
+end nearest the door, and Runa's bottle". No candle. (shots/candle-lit). Sent me the wrong way for a
+minute, and it's the exact room where the no-fire thing matters most.
+Frost creeping in the corners of the picture because I'm cold. Nice touch, didn't get it at first.
