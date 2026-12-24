@@ -166,3 +166,25 @@ OK so the fires went out because the old lady had this magic word that stops thi
 Reloaded and carried on from the title menu.
 Continue gives a recap: "The Elder's Hall. Where the Wind Stops: There is smoke from every roof, and it is still the coldest winter..." and tells you where to go next. Good for coming back. "Begin a new saga" is ABOVE Continue though, that's how you lose a save (hope it asks).
 The village has changed: the forge has a real fire, windows are lit, Odd's standing up. 
+02:10. Bought the mail shirt: "He did not die in it. He died out of it. Let that be a lesson." HA. Odd gave me my 25 back for the sword. 
+The robbers live on Gorm's farm now! Oda: "Gorm says I can have a lamb in the spring, if there are lambs. I've named it already." I love her. Things just MOVE ON in this game when you're not looking.
+DOESN'T FIT: Sigrun: "Mind the fourth ewe. She bites. I like her." There are three. Gorm said three, Look says "Three ewes", and three-ish are drawn. shots/gorms-farm.png. Cost: I went and counted sheep. (Is there a missing sheep quest? Gorm said one went through the fence.)
+"lamb" -> "The game does not know the word 'lamb'." when Oda's literally just said it. It's the first time it's talked like a computer and it was a bit of a slap.
+"ride sheep" just gave me the description of the farm. Let me ride the sheep.
+02:17. Froze the tarn with ISKA ("a sound like a slow door closing. It would bear a horse now"), got Fenn's dead wife's amulet. "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." ...that one's a killer line. He walks off without looking back at the ice, and then I went in his hut and HE'S HUNG IT IN THE WINDOW and it's drawn there. That's the kind of thing I'll remember. Fenn's hut is my favourite room (books everywhere). shots/fenns-hut.png
+Marta: "He'll tell you it's my fault." Fenn: "I should have taught her sums." heh.
+New quest: something bigger than a child is being held, up north past a gate with dead soldiers, the wind stops there. "The last Thane went up that road, the songs say. None of the songs has the Thane come home." THEORY: the last Thane is up there saying ISKA, still, for hundreds of years, and the cup and the bench and the swept grave are all for them. Holding... the sun? A monster? Someone they loved? I'm going with: someone they loved, because of Marta. Same mistake but massive.
+TOLD: word for the dead (the sun's name) is under the Giant's Table in the south, only shows at night. Two ways through the wall: toll-house with reavers, or drovers' notch with wolves.
+"Turns a page" again, sitting outside by a lake with no book.
+02:19. The free book: "FLAME, and How to Mean It." hahaha. "You understand, suddenly, how fire is spoken to. It is mostly a matter of tone." I HAVE FIREBALL. And Light.
+DOESN'T FIT: "read singed book" -> The game does not know the word "singed". The game called it a "singed book" itself one minute earlier. Had to dig through the bag. Small.
+The bag's a big list with weights, 19 things, reads fine.
+Next: up through the barrow (swept grave!) and then the reavers at Thorn Dell.
+02:25. The inn's half empty now, everyone's gone home, Halla's behind the counter: "I slept. A day and a night, they tell me."
+Settlers: Dagny (Cold Steading, 4 north 3 east) and Torunn (Ash Rest, 3 north 2 east), both houses have a bandit in. "I've split everything Halla has. Twice. Find me a roof, or I'll start on the tables." lol. "I've been on this floor with the sensible people, and they snore." Good, jokes at last, everyone was so sad last night.
+Bought a fishing line. There's FISHING. TOLD: "I'll buy what you catch".
+"biscuit" -> The game does not know the word "biscuit". RUDE. That's my NAME.
+The buttons are taking over. Ten buttons and the text box is down to four lines. shots/too-many-buttons.png
+02:29. The Barrow. Same squiggle on the door as the VETH stone (the pictures match, nice), so I said VETH: "It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." OK good answer. So it'll open at the end when everyone pushes. Calling it.
+From four steps back the same word gave "The word goes out across the snow and is lost." which made me think it was the wrong word for a second.
+The Look says trodden "by one pair of boots, going up and coming back" = Marta and her broom.
