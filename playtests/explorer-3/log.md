@@ -194,3 +194,22 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - DOESN'T FIT: LOOK at the farm still describes it with no word of the four people standing in it. Small. Cost: a wince.
 - DOESN'T FIT: sky over the valley is always the same clear blue, whatever the weather was a screen ago.
 - WANT: ask Fenn why. He is on his knees on the shore staring at the ice. That's an image. I walked into his hut first and found him gone.
+
+10:50 (3 h 24). **Fenn at the tarn.** The best quarter hour since the hall.
+- Fenn: "it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums." and then "Do the sum." You do it. He watches you do it. Something bigger than a child, further off than a room. The game LET ME DO THE SUM. I had already done it (my theory from yesterday: the last Thane went north and is still saying ISKA). I am flattered rather than bored, but he half gives it away a minute later ("None of the songs has the Thane come home").
+- The task: a word the dead can't stand, the sun's name, under the Giant's Table in the south, shows only at night. "in the south, which is the wrong way entirely. These things are always arranged like that." A joke at its own expense, and it gets away with it.
+- "They turned their heads, all together. I found I had business at home." Chilling and funny. TOLD: a gate of two towers with a row of dead men who all turn their heads together. I'll check.
+- TOLD: "Held longer than anybody could who has to stop for breath", "Unless you are past needing breath." So he's dead. And I bet he has to be told so.
+- Fenn's wife went through the ice forty years ago; amulet froze where he can see it. "Nine days I have not, sitting in that inn." PUZZLE: say ISKA so the ice bears me. I said it at once: the word I learnt from the thing that froze a girl. Fair, obvious, satisfying. "with a sound like a slow door closing."
+- Giving it: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." That got me. Real writer's line. Then he gets up "which takes some time" and does not look back at the ice.
+- DOESN'T FIT: "the ice groans, whitens, and thickens from shore to shore" and the drawing of the ice does not change by a pixel. shots/tarn-after-iska.png. Cost: small, a missed trick.
+- DOESN'T FIT: Fenn is on his knees on a frozen shore, but two of his answers have him reading: "says Fenn, and turns a page", "He looks at you over the book". Cost: small.
+- DOESN'T FIT: menu says "Give back the books you have read"; I typed GIVE FENN BOOKS and he says "I don't want it. Unless it's a book. Is it a book? No." Cost: made me feel stupid for typing the menu's own words.
+- Level-up box ("What will you raise?") jumped in between my speaking the word and the ice freezing. Bad timing for a pop-up.
+- Books in his hut: "Some have locks. One has teeth marks, from the inside." Ha.
+
+10:51 (3 h 35).
+- I typed GO TO WATCHTOWER meaning the dark ruin on the NW of the map. Wrong ruin; the watchtower is in the south. My fault, but the map has no labels until you put the cursor on each square. Fast travel line: "with nothing in it that you have not." Good sentence, tidily excuses the skip.
+- And then, the thing I play these games for: the camper by the tower, whose fire I accidentally put out yesterday by saying ISKA next to it: "Whatever it was you did to my fire, don't do it again. It got up. I'd like to know why it lay down." NOBODY REMEMBERS THAT KIND OF THING IN GAMES. That is a bigger wow than any cutscene.
+- "Everything in this camp was somebody else's once, and none of it was ever yours." Reavers have a voice.
+- So, being south, I go south: Giant's Table, 4 south and 1 east. My own choice, Marta's job in the north can wait. WANT TO.
