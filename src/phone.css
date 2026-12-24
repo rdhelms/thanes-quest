@@ -6,7 +6,7 @@
   --b: max(14px, env(safe-area-inset-bottom));
   --t: max(12px, env(safe-area-inset-top));
   --ink: #f4f3ee; --dim: #b9becb; --gold: #f0c75e; --card: #161a28; --edge: rgba(255, 255, 255, 0.13);
-  display: block; position: absolute; inset: 0 0 auto; height: 100%; overflow: hidden; color: var(--ink);
+  display: block; position: absolute; inset: 0 0 auto; height: 100%; overflow: hidden; overflow: clip; color: var(--ink);
   font: 17px/1.45 -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; touch-action: none; pointer-events: none;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
@@ -261,3 +261,10 @@
 #phone .send { background: #333a52; color: #9aa0b2; }
 #phone .full .send { background: var(--gold); color: #1b1405; }
 @media (prefers-reduced-motion: reduce) { #phone *, .touch.upright #view { animation: none !important; transition: none !important; } }
+/* The narrowest phones: shorter bars, so that all four buttons fit beside them. */
+@media (max-width: 350px) {
+  #phone .bar .gauge { width: 96px; }
+  #phone .bar .sp, #phone .bar .mp { width: 82px; }
+  #phone .tools { gap: 5px; }
+  #phone .row.feats { gap: 8px; }
+}
