@@ -27,7 +27,8 @@ export function gainSkill(sim: Sim, id: string, amount: number): void {
   const p = sim.p;
   const s = p.skills[id];
   if (!s || s.lv >= 100) return;
-  s.xp += amount;
+  // Well rested, there is more in everything done.
+  s.xp += amount * (Number(sim.state.flags.rested ?? 0) > sim.state.tick ? 1.25 : 1);
   while (s.xp >= skillNeed(s.lv) && s.lv < 100) {
     s.xp -= skillNeed(s.lv);
     s.lv++;
@@ -68,12 +69,15 @@ export function keeping(sim: Sim, a: ActorState): boolean {
 /** Going quietly (a `hush` drunk), nothing hears the player coming until they are much nearer. */
 export const hushed = (sim: Sim): boolean => Number(sim.state.flags.hush ?? 0) > sim.state.tick;
 
+/** Wearing the skins of its own kind, the player is taken for one of them until they are close. */
+export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some((id) => sim.content.items[id]?.passes === a.ref);
+
 /**
  * How much ground something keeping a post answers for, against the player as they are: less for
  * somebody going quietly. Whoever holds a pass holds the whole gap, quiet or not.
  */
 export function postOf(sim: Sim, a: ActorState): number {
-  return a.ai.post > 0 && hushed(sim) && !a.id.includes(':hold') ? a.ai.post * 0.6 : a.ai.post;
+  return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 : a.ai.post;
 }
 
 /** Hostile, and out to hurt the player now: not merely keeping its own ground. */
@@ -83,7 +87,7 @@ export const threat = (sim: Sim, a: ActorState): boolean => hostile(sim, a) && !
 const felt = (sim: Sim, k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void => sim.impact(k);
 
 /** What the trinket being worn adds, by kind. */
-export const worn = (sim: Sim, key: 'dmg' | 'armor' | 'regen' | 'mana' | 'stamina'): number => (sim.p.trinket ? sim.content.items[sim.p.trinket]?.mods?.[key] ?? 0 : 0);
+export const worn = (sim: Sim, key: 'dmg' | 'armor' | 'regen' | 'mana' | 'stamina' | 'words'): number => (sim.p.trinket ? sim.content.items[sim.p.trinket]?.mods?.[key] ?? 0 : 0);
 
 /** What a smith's tempering (and anything worn) adds to a weapon: an eighth again for each step. */
 export const edge = (sim: Sim): number =>
@@ -243,6 +247,11 @@ export function swingHit(sim: Sim): void {
     const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish;
     const k = p.dir === 'right' ? [8, 0] : p.dir === 'left' ? [-8, 0] : p.dir === 'down' ? [0, 4] : [0, -4];
     hitEnemy(sim, a, dmg, 'blade', k[0], k[1]);
+    // An edge with rime worked into it slows whatever it cuts, as the cold would.
+    if (p.temper?.rime && w?.kind === 'weapon' && alive(a)) {
+      if (!(a.ai.slow > 0)) sim.note(sim.text('frosted', (sim.content.enemies[a.ref]?.name ?? 'foe').replace(/^the /, '')));
+      a.ai.slow = Math.max(a.ai.slow ?? 0, 60);
+    }
     if (riposte) {
       p.cd.riposte = 0;
       sim.note('Riposte!');
@@ -269,7 +278,14 @@ export function playerAttack(sim: Sim, at?: string): void {
     // turning to it, as a spell is. With nothing hostile about, it goes at game standing ahead,
     // or straight on the way the player faces.
     const target = sim.rs.actors.find((a) => a.id === at && alive(a) && !coming(a)) ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a))) ?? nearest(sim, sim.rs.actors.filter((a) => alive(a) && !coming(a) && ahead(p.dir, a.x - p.x, a.y - p.y)));
-    if (target) aimAt(sim, target, 'arrow', dmg);
+    // The arrows readied are spent one to a shot, and only on a foe; the plain ones never run out.
+    const tip = target && hostile(sim, target) && p.nock && (p.inv[p.nock] ?? 0) > 0 ? p.nock : undefined;
+    if (target && tip) {
+      aimAt(sim, target, 'arrow', dmg * (sim.content.items[tip].arrow?.power ?? 1), tip);
+      const name = sim.content.items[tip].name;
+      sim.lose(tip);
+      if (!p.nock) sim.note(sim.content.make?.words.nockLast.replace('%s', name) ?? '');
+    } else if (target) aimAt(sim, target, 'arrow', dmg);
     else shoot(sim, 'arrow', dmg);
     sim.sound('swing');
     return;
@@ -296,14 +312,14 @@ const ahead = (dir: Dir, dx: number, dy: number): boolean =>
   dir === 'right' ? dx > 0 && Math.abs(dy) * 2 <= dx : dir === 'left' ? dx < 0 && Math.abs(dy) * 2 <= -dx : dir === 'down' ? dy > 0 && Math.abs(dx) <= dy * 2 : dy < 0 && Math.abs(dx) <= -dy * 2;
 
 /** Loose something from the player at one actor, turning to it. */
-function aimAt(sim: Sim, a: ActorState, kind: Shot['kind'], dmg: number): void {
+function aimAt(sim: Sim, a: ActorState, kind: Shot['kind'], dmg: number, tip?: string): void {
   const p = sim.p;
   const dx = a.x - p.x;
   const dy = a.y - p.y;
   p.dir = towards(dx, dy);
   // The same pace as any other bolt: six across a tick, or three up or down the picture.
   const v = 6 / (Math.hypot(dx, dy * 2) || 1);
-  sim.rs.shots.push({ x: p.x + dx * v * 2, y: p.y + dy * v, dx: dx * v, dy: dy * v, from: 'player', kind, dmg, life: 60, aim: a.id });
+  sim.rs.shots.push({ x: p.x + dx * v * 2, y: p.y + dy * v, dx: dx * v, dy: dy * v, from: 'player', kind, dmg, life: 60, aim: a.id, ...(tip ? { tip } : {}) });
 }
 
 /** Send a missile from the player in the direction they face. */
@@ -574,7 +590,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     // In a fog or a storm, nothing sees further than anybody can.
-    const notice = noticeIn(sim, (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) ? 0.5 : 1));
+    const notice = noticeIn(sim, (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) || passing(sim, a) ? 0.5 : 1));
     // The dead before warded ground have eyes for nothing else, until somebody lays a hand on them.
     const rapt = !!def.drift && !!warded(sim, a);
     // The dead on their road turn for somebody coming at them, or brushing past them: not for
@@ -832,7 +848,8 @@ function updateShots(sim: Sim): void {
           a.ai.slow = 100;
         }
         // Fire, a beast will not stand: it bolts, and comes back when it has thought better of it.
-        if (s.kind === 'flame' && def?.spec.body && def.spec.body !== 'human' && def.ai !== 'prey' && a.hp - s.dmg > 0) {
+        const burns = s.kind === 'flame' || (!!s.tip && !!sim.content.items[s.tip]?.arrow?.burns);
+        if (burns && def?.spec.body && def.spec.body !== 'human' && def.ai !== 'prey' && a.hp - s.dmg > 0) {
           if (!(a.ai.scared > 0) && a === hit) sim.note(sim.text('scorched', what));
           a.ai.scared = 50;
           a.ai.atk = 0;

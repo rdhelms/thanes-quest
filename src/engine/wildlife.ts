@@ -11,7 +11,7 @@
 
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
-import { depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
+import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
 import { mix, stream } from './noise';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -705,7 +705,7 @@ function whereabouts(sim: Sim, w: WildlifeDef, noun: string): boolean {
     }
     const known = Object.keys(sim.state.flags).filter((k) => k.startsWith('herd.known.') && sim.state.flags[k]).map((k) => k.slice(11));
     if (!known.length) return void sim.say(here ? w.words.whereLook : w.words.whereUnknown), true;
-    const at = cellOf(sim);
+    const at = cellOf(sim.content, sim.state.room);
     const parts = known.slice(0, 3).map((f) => {
       const cell = parseWild(f)!;
       const h = herdOf(sim.content, ...cell);
@@ -717,10 +717,6 @@ function whereabouts(sim: Sim, w: WildlifeDef, noun: string): boolean {
   }
   sim.say(sim.state.flags[`wild.known.${kind}`] ? w.watch[kind] : w.words.whereUnknown);
   return true;
-}
-
-function cellOf(sim: Sim): [number, number] | null {
-  return parseWild(sim.state.room);
 }
 
 /** Taking up something ISKA holds still in the air: a hare out of its bound, a bird out of its flight. */
@@ -744,6 +740,7 @@ function catchHeld(sim: Sim, w: WildlifeDef, noun: string, afoot: string | null)
     (sim.rs.deadAt ??= {})[a.id] = sim.state.tick;
   }
   sim.give(def.habit.caught);
+  if (w.with?.[def.habit.caught]) sim.give(w.with[def.habit.caught]);
   sim.sound('take');
   sim.award(`wild.caught.${a.ref}`, 2);
   // Stooping for it breaks the word for the rest of what lives here: they feel it go, and go.
@@ -799,6 +796,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
   sim.sound('take');
   if (st === 'hare') {
     sim.give(w.snare.takes);
+    if (w.with?.[w.snare.takes]) sim.give(w.with[w.snare.takes]);
     sim.award(`wild.snared`, 2);
   }
   sim.say(st === 'hare' ? w.words.snareCaught : st === 'robbed' ? w.words.snareRobbed : w.words.snareEmpty);
@@ -990,7 +988,7 @@ export function wildJournal(sim: Sim): string[] {
   if (!w) return [];
   const lines: string[] = [];
   for (const [kind, text] of Object.entries(w.journal)) if (sim.state.flags[`wild.known.${kind}`]) lines.push(`  ${text}`);
-  const here = parseWild(sim.state.room) ?? (sim.state.flags['home.at'] ? parseWild(String(sim.state.flags['home.at'])) : null);
+  const here = cellOf(sim.content, sim.state.room);
   for (const k of Object.keys(sim.state.flags).filter((f) => f.startsWith('herd.known.') && sim.state.flags[f])) {
     const cell = parseWild(k.slice(11));
     const h = cell ? herdOf(sim.content, ...cell) : null;
@@ -1000,7 +998,8 @@ export function wildJournal(sim: Sim): string[] {
   for (const room of snaresOut(sim)) {
     const cell = parseWild(room)!;
     const way = here ? wayTo(cell[0] - here[0], cell[1] - here[1]) : '';
-    lines.push(`  ${w.words.journalSnare.replace('%s', nameAt(sim.content, ...cell)).replace('%w', way)}`);
+    // Where it is from here; standing at it, or nowhere on the map, there is no way to tell.
+    lines.push(`  ${w.words.journalSnare.replace('%s', nameAt(sim.content, ...cell)).replace(way ? '%w' : / \(%w\)/, way)}`);
   }
   return lines.length ? [w.words.journal, ...lines, ''] : [];
 }

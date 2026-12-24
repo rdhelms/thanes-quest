@@ -108,7 +108,7 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     { enter: true, if: [{ not: { flag: `seen.${id}` } }], do: [{ set: `seen.${id}` }] },
     // The fire: lit, fed, put out.
     { on: ['light hearth', 'light', 'light woodpile', 'light hearth woodpile', 'light hearth flint', 'light hearth torch', 'use flint', 'use flint hearth', 'use torch hearth', 'use woodpile hearth', 'give woodpile hearth', 'use woodpile', 'camp', 'warm hearth', 'feed hearth', 'feed hearth woodpile', 'feed woodpile hearth', 'feed'], do: [{ run: 'homeFire' }] },
-    { on: ['douse hearth', 'douse'], if: [lit], do: [{ set: 'home.burns', to: 0 }, { say: t.douse }] },
+    { on: ['douse hearth', 'douse'], if: [lit], do: [{ run: 'smokeSettle' }, { set: 'home.burns', to: 0 }, { say: t.douse }] },
     // Wood, stacked by the hearth, and taken back.
     { on: ['drop woodpile', 'store woodpile', 'drop woodpile hearth', 'use woodpile woodpile', 'drop woodpile woodpile'], if: [{ has: 'firewood' }], do: [{ run: 'homeStack' }] },
     { on: ['take woodpile'], if: [{ flag: 'home.wood', min: 1 }], do: [{ add: 'home.wood', n: -1 }, { give: 'firewood' }, { sound: 'take' }, { say: t.stackTake }] },
@@ -127,6 +127,32 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     { on: 'named', if: [{ flag: 'said.how', is: 'called' }], do: [{ run: 'homeName' }] },
     { on: ['leave', 'enter door', 'open door'], do: [{ goto: outside, x: out[0], y: out[1], dir: 'down' }] },
   ];
+  // The rack in the smoke, once there is one: meat goes up on it before it goes up anywhere else, and comes down smoked.
+  const smoke = c.make?.smoke;
+  if (smoke) {
+    const meat = Object.keys(smoke.meats).filter((id) => c.items[id]);
+    const up: Cond = done(smoke.work);
+    const out = c.items[smoke.into].nouns[0];
+    things.push({
+      id: 'rack', nouns: ['rack'], x: fx(124), y: 46, reach: 400, look: t.rackNone,
+      lookWhen: [{ if: [{ not: up }], look: t.rackNone }, { if: [{ make: 'smoked' }], look: t.rackDone }, { if: [{ make: 'hung' }], look: t.rackHung }, { if: [up], look: t.rackEmpty }],
+      try: [], tryWhen: [{ if: [up, { make: 'smoked' }], try: ['take the smoked meat'] }, { if: [up, { make: 'meat' }], try: ['hang the meat on the rack'] }],
+    });
+    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 116, y: 40, h: 1, v: 'meat' }), at({ t: 'hang', x: 132, y: 40, h: 1, v: 'meat' })] });
+    rules.push(
+      { on: [`take ${out}`, `take ${out} rack`, 'take rack', 'open rack', 'use rack', 'unequip rack'], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
+      { on: [`hang ${out}`, `hang ${out} *`, 'hang rack', 'hang', 'use rack', 'smoke', ...(meat.length ? [`hang ${c.items[meat[0]].nouns[0]} rack`] : [])], if: [up], do: [{ run: 'smokeHang' }] },
+      ...meat.flatMap((id): Rule[] => {
+        const n = c.items[id].nouns[0];
+        return [
+          { on: [`hang ${n}`, `hang ${n} *`, `smoke ${n}`, `smoke ${n} *`, `use ${n} rack`, `drop ${n} rack`, `use ${n} hearth`], if: [up, { has: id }], do: [{ run: 'smokeHang', arg: id }] },
+          { on: [`take ${n}`, `take ${n} rack`], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
+          { on: [`smoke ${n}`, `smoke ${n} *`, `hang ${n} rack`, `use ${n} rack`], if: [{ has: id }], do: [{ say: t.rackWant }] },
+        ];
+      }),
+      { on: ['smoke', 'smoke *'], do: [{ say: t.rackWant }] },
+    );
+  }
   // Things put up about the place, and taken down again.
   for (const f of h.fixtures) {
     const item = c.items[f.item];
@@ -140,15 +166,21 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     );
   }
   // Work done to the place.
-  for (const w of h.works)
+  for (const w of h.works) {
+    // Work that takes the stuff of several things is a thing made, like any other.
+    if (c.make?.recipes.some((r) => r.work && r.id === w.id)) {
+      rules.push({ on: w.on, do: [{ run: 'make', arg: w.id }] });
+      continue;
+    }
     rules.push(
       { on: w.on, if: [done(w.id)], do: [{ say: t.workDone }] },
       ...(w.needs ? [{ on: w.on, if: [{ not: { has: w.needs } }], do: [{ say: w.want ?? t.workWant }] } as Rule] : []),
       // What it uses comes out of the pack, or, if it is wood, off the stack by the hearth.
       ...(w.uses ? [{ on: w.on, if: [{ not: { has: w.uses } }, ...(w.uses === fuel ? [{ not: { flag: 'home.wood', min: 1 } }] : [])], do: [{ say: w.want ?? t.workWant }] } as Rule] : []),
-      ...(w.uses === fuel ? [{ on: w.on, if: [{ not: { has: fuel } }], do: [{ set: `home.done.${w.id}` }, { add: 'home.wood', n: -1 }, { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done }] } as Rule] : []),
-      { on: w.on, do: [{ set: `home.done.${w.id}` }, ...(w.uses ? [{ lose: w.uses }] : []), { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done }] },
+      ...(w.uses === fuel ? [{ on: w.on, if: [{ not: { has: fuel } }], do: [{ set: `home.done.${w.id}` }, { add: 'home.wood', n: -1 }, { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done ?? '' }] } as Rule] : []),
+      { on: w.on, do: [{ set: `home.done.${w.id}` }, ...(w.uses ? [{ lose: w.uses }] : []), { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done ?? '' }] },
     );
+  }
 
   return {
     id,
@@ -157,7 +189,8 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     look: t.look,
     // From the bag: put something up, or stack wood by the hearth.
     itemActs: [
-      ...h.fixtures.flatMap((f) => (c.items[f.item] ? [{ item: f.item, label: f.label ?? 'Hang it up', line: `hang ${c.items[f.item].nouns[0]}`, if: [{ not: has(f.item) }] }] : [])),
+      ...h.fixtures.flatMap((f) => (c.items[f.item] ? [{ item: f.item, label: f.label ?? 'Hang it up', line: `hang ${c.items[f.item].nouns[0]}`, if: [{ not: has(f.item) }, ...(c.make?.smoke.meats[f.item] ? [{ not: done(c.make.smoke.work) }] : [])] }] : [])),
+      ...Object.keys(c.make?.smoke.meats ?? {}).flatMap((id) => (c.items[id] ? [{ item: id, label: 'Hang it in the smoke', line: `hang ${c.items[id].nouns[0]}`, if: [done(c.make!.smoke.work)] }] : [])),
       ...(c.items[fuel] ? [{ item: fuel, label: 'Stack it by the hearth', line: `stack ${c.items[fuel].nouns[0]}` }] : []),
     ],
     lookParts: [

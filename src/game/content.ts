@@ -18,6 +18,7 @@ import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/co
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
+import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
@@ -33,6 +34,7 @@ const tome = (id: string, spell: string, name: string, look: string, learned: st
 const items: Record<string, ItemDef> = {
   ...coldItems,
   ...wildItems,
+  ...makeItems,
   ...brewItems,
   // Every draught that can be brewed from what grows wild.
   ...draughtItems(brew),
@@ -298,7 +300,7 @@ const enemies: Record<string, EnemyDef> = {
       },
     ],
     kills: '',
-    death: [{ set: 'deer.killed' }, { give: 'venison', took: 'Venison. Tonight you eat like a jarl.' }],
+    death: [{ set: 'deer.killed' }, { give: 'venison', took: 'Venison, and the hide. Tonight you eat like a jarl.' }, { give: 'deerhide' }],
   },
   whitehart: {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
@@ -716,6 +718,7 @@ const rules: Rule[] = [
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two." She points with her chin at the pines. "Where the wind can\'t get. Look at your feet."' }] },
   // What the country gives, hunted, snared or fished for, and who will buy it.
   ...wildRules,
+  ...makeRules,
   { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison', 'sell hare', 'sell char', 'sell ptarmigan', 'sell foxpelt'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
   { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
@@ -882,6 +885,18 @@ for (const id of ['brekka', 'ivar', 'runa', 'odd', 'halla', 'toke']) {
   ch.topics = { ...ch.topics, ...own };
 }
 
+// What can be made of skins and iron-stone and the rest, from those who make it or know where it lies.
+for (const [id, topics] of Object.entries(makeTopics)) {
+  const ch = chars[id];
+  if (!ch) continue;
+  ch.topics = { ...ch.topics, ...topics };
+  const menu = ch.menu ?? [];
+  const at = menu.findIndex((m) => m.say.startsWith('ask '));
+  const rows = makeMenus[id] ?? [];
+  // What can be bought or had made goes with the buying and selling; what is only told of, with the questions.
+  ch.menu = [...menu.slice(0, at), ...rows.filter((m) => !m.say.startsWith('ask ')), ...menu.slice(at), ...rows.filter((m) => m.say.startsWith('ask '))];
+}
+
 // Everybody has something to say about keeping warm, in their own way; those who live out in it say so unasked.
 for (const [id, topic] of Object.entries(warmthTopics)) {
   const ch = chars[id];
@@ -909,13 +924,15 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
     // A storm out in the country, by a fire or under a roof: it can be sat out.
     { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
     // A pot, a fire, and two different things gathered: a draught can be brewed.
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
+    // A fire, and the stuff of something: it can be made.
+    { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
   ],
@@ -925,8 +942,8 @@ export const content: Content = {
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
-    verbs: { ...vocab.verbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
-    nouns: { ...vocab.nouns, ...brewNouns(brew), ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+    verbs: { ...vocab.verbs, ...makeVerbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
   },
   wildlife,
   drawn,
@@ -951,6 +968,7 @@ export const content: Content = {
   cold,
   weather,
   brew,
+  make,
   text,
   hints: [
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },

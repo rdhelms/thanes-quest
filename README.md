@@ -142,7 +142,7 @@ button offered is a draught (its number does not change). The health bar flashes
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
-Light, Warmed, Hush, Keen, Still, Wind), and how cold you are (Chilled, Cold, Numb).
+Light, Warmed, Hush, Keen, Still, Wind, Rested), and how cold you are (Chilled, Cold, Numb).
 
 Eight things grow wild, each in its own country (frostcaps, red moss, pine resin, wolf's-beard,
 crowberries, reed root, starwort only at night, glowcaps only under the ground); a tap or `take`
@@ -283,10 +283,20 @@ the game:
   feed in the open by day and lie up in the pines next door at night, walking a trodden way between.
   All of them bolt from somebody walking near (less from somebody standing still) and none of them
   fights. Watch the deer (`watch the fox`, `where do the deer sleep`) to learn their habits, which
-  go in the journal; follow their tracks. A bow, or ISKA and a hand, takes them. Ask Toke for a
+  go in the journal; follow their tracks. A bow (tap an animal to shoot at it, or `shoot the deer`),
+  or ISKA and a hand, takes them. Ask Toke for a
   snare or buy one from Brekka (set it on a hare's run, see to it after a night) and buy a hook and line from Halla or Brekka (cut a hole in a
   mere's ice with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
   fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
+- **Making things.** What the country gives can be made into things that change how you play. By a
+  fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
+  what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
+  you; snowshoes; snares; a torch; fire arrows, which send a beast running; an amber bead, which
+  brings a runeword back sooner. Brekka sews a wolfskin cloak, and Odd, with his forge lit, makes
+  iron arrows and puts rime in a blade. At home a smoke rack, a hide for the door and a fur blanket
+  can be put in, and each does something. What is worn shows on you. Rime-ice is found only on a
+  clear night, and amber only by a mere after a wind or a storm; iron-stone lies in the old mines.
+  The recipes are in `src/game/data/make.ts`, and the working of them in `src/engine/make.ts`.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
   tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.

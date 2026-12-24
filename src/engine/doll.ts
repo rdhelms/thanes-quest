@@ -111,6 +111,11 @@ interface HumanSpec {
   cloak?: number;
   scarf?: number;
   mantle?: number;
+  /** What the hands are: skin, or whatever is worn on them. */
+  hand: number;
+  mitts?: boolean;
+  hood?: number;
+  rackets?: number;
   mail?: boolean;
   dress?: boolean;
   apron?: number;
@@ -161,6 +166,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     P.bias = bias;
   };
   const skinTone = (t: number): number => t;
+  // Mittens make a hand a little bigger.
+  const fat = sp.mitts ? 0.6 : 0;
 
   if (dir === 'side') {
     const st = walk ? [3.2, 0, -3.2, 0][f] : swing ? 2.5 : 0.6;
@@ -176,7 +183,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       if (sit || kneel) P.seg(CX + 0.5, 17 + b, hx2 - 1, hy2, 2.2, sp.tunic, 0);
       else P.seg(CX + 0.5, 17 + b, CX + 0.5 - sw, 23 + b, 2.2, sp.tunic, 0);
       P.bias = 0;
-      P.ell(sit || kneel ? hx2 - 1 : CX + 0.5 - sw, sit || kneel ? hy2 + 1.3 : 24.3 + b, 1.2, 1.2, sp.skin, 0, true);
+      P.ell(sit || kneel ? hx2 - 1 : CX + 0.5 - sw, sit || kneel ? hy2 + 1.3 : 24.3 + b, 1.2 + fat, 1.2 + fat, sp.hand, 0, true);
       P.bias = bias;
     }
     if (sit && sp.dress) {
@@ -214,6 +221,11 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
         const fx = CX - 0.5 + stride;
         const fy = G - 3 - lift;
         P.seg(CX - 0.5, 27 + b, fx, fy, 3.2, sp.legs, tone);
+        // A snowshoe is long, and turned up a little at the toe.
+        if (sp.rackets !== undefined) {
+          P.seg(fx - 4.5, fy + 3, fx + 5, fy + 3, 1.4, sp.rackets, tone + 1);
+          P.seg(fx + 5, fy + 3, fx + 6.5, fy + 1.8, 1.2, sp.rackets, tone + 1);
+        }
         P.rect(fx - 1.6, fy, fx + 3.2, fy + 3, sp.boots, tone);
       };
       leg(-st, liftFar, 0);
@@ -250,6 +262,13 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX - 3 + hx, 10 + b, CX + hx, sp.hairStyle === 'long' ? 17 + b : 13 + b, sp.hair, 1);
       P.rect(CX - 4 + hx, 9 + b, CX - 3 + hx, sp.hairStyle === 'long' ? 16 + b : 12 + b, sp.hair, 0);
     }
+    // A fur hood, up: over the crown and down the neck, pale at the edge round the face.
+    if (sp.hood !== undefined) {
+      P.rect(CX - 3.5 + hx, 6 + b, CX + 2 + hx, 9 + b, sp.hood, 2);
+      P.rect(CX - 4.5 + hx, 7.5 + b, CX + hx, 16.5 + b, sp.hood, 1);
+      P.rect(CX + 0 + hx, 8.5 + b, CX + 3.6 + hx, 9.6 + b, R.cream, 3);
+      P.rect(CX - 0.6 + hx, 9 + b, CX + 0.6 + hx, 14.5 + b, R.cream, 3);
+    }
     // A muffler wound high round the neck, its end streaming out behind.
     if (sp.scarf !== undefined) {
       P.bias = bias;
@@ -266,17 +285,17 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.seg(CX - 0.5, 16.5, ax, ay, 2.6, sp.tunic, 3);
       blade(ax, ay, sx, sy);
       P.bias = 0;
-      P.ell(ax, ay, 1.4, 1.4, sp.skin, 2, true);
+      P.ell(ax, ay, 1.4 + fat, 1.4 + fat, sp.hand, 2, true);
     } else if (sit || kneel) {
       P.seg(CX - 0.5, 16.5 + b, hx2, hy2, 2.6, sp.tunic, 3);
       P.bias = 0;
-      P.ell(hx2, hy2 + 1.3, 1.3, 1.3, sp.skin, 2, true);
+      P.ell(hx2, hy2 + 1.3, 1.3 + fat, 1.3 + fat, sp.hand, 2, true);
     } else {
       const ax = CX - 0.5 + sw;
       P.seg(CX - 0.5, 16.5 + b, ax, 23 + b, 2.6, sp.tunic, 3);
       if (sp.armed) blade(ax, 24 + b, 8, 4);
       P.bias = 0;
-      P.ell(ax, 24.3 + b, 1.3, 1.3, sp.skin, 2, true);
+      P.ell(ax, 24.3 + b, 1.3 + fat, 1.3 + fat, sp.hand, 2, true);
     }
     if (sp.mantle !== undefined) {
       P.bias = bias;
@@ -322,6 +341,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX - hw, 26 + b, CX, G - 3 - liftL, sp.legs, 1);
       P.rect(CX, 26 + b, CX + hw, G - 3 - liftR, sp.legs, 1, 1);
       P.rect(CX - 0.5, 29 + b, CX + 0.5, G - 3, sp.legs, 0);
+      if (sp.rackets !== undefined)
+        for (const [x, lift] of [[-3.2, liftL], [3.2, liftR]]) P.ell(CX + x, G - 0.8 - lift, 3.4, 1.7, sp.rackets, 2, true);
       P.rect(CX - 4, G - 3 - liftL, CX, G - liftL, sp.boots, 1);
       P.rect(CX, G - 3 - liftR, CX + 4, G - liftR, sp.boots, 0);
     }
@@ -358,20 +379,20 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
         P.rect(x0, 15 + b, x0 + 2, 21 + b, sp.tunic, tone);
         P.rect(x0 + inward, 21 + b, x0 + 2 + inward, end, sp.tunic, tone);
         P.bias = 0;
-        P.rect(x0 + inward * (kneel ? 2 : 1), end, x0 + 2 + inward * (kneel ? 2 : 1) + (kneel ? 1 : 0), end + 2, sp.skin, tone === 3 ? 2 : 1);
+        P.rect(x0 + inward * (kneel ? 2 : 1), end, x0 + 2 + inward * (kneel ? 2 : 1) + (kneel ? 1 : 0), end + 2, sp.hand, tone === 3 ? 2 : 1);
         P.bias = bias;
       }
     } else {
     P.rect(CX - 6, 15 + b + aL, CX - 4, 23 + b + aL, sp.tunic, 3);
     P.bias = 0;
-    P.rect(CX - 6, 23 + b + aL, CX - 4, 25 + b + aL, sp.skin, 2);
+    P.rect(CX - 6 - fat, 23 + b + aL - fat, CX - 4, 25 + b + aL + fat, sp.hand, 2);
     P.bias = bias;
     }
     if (!swingArm && !sit && !kneel) {
       P.rect(CX + 4, 15 + b + aR, CX + 6, 23 + b + aR, sp.tunic, 1);
       if (sp.armed) blade(CX + 5, 24 + b + aR, 3, 9);
       P.bias = 0;
-      P.rect(CX + 4, 23 + b + aR, CX + 6, 25 + b + aR, sp.skin, 1);
+      P.rect(CX + 4, 23 + b + aR - fat, CX + 6 + fat, 25 + b + aR + fat, sp.hand, 1);
       P.bias = bias;
     }
     if (sp.mantle !== undefined) {
@@ -430,6 +451,19 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
         if (sp.hairStyle === 'long') P.rect(CX - 4, 9 + b, CX + 4, 18 + b, sp.hair, 1, 2);
       }
     }
+    if (sp.hood !== undefined) {
+      if (front) {
+        P.rect(CX - 4, 6 + b, CX + 4, 9 + b, sp.hood, 2, 2, 1);
+        P.rect(CX - 5, 8 + b, CX - 3, 16 + b, sp.hood, 2);
+        P.rect(CX + 3, 8 + b, CX + 5, 16 + b, sp.hood, 1);
+        P.rect(CX - 3, 8.6 + b, CX + 3, 9.6 + b, R.cream, 3);
+        P.rect(CX - 3.4, 9.4 + b, CX - 2.6, 14.4 + b, R.cream, 3);
+        P.rect(CX + 2.6, 9.4 + b, CX + 3.4, 14.4 + b, R.cream, 2);
+      } else {
+        P.rect(CX - 4, 6 + b, CX + 4, 9 + b, sp.hood, 2, 2, 1);
+        P.rect(CX - 5, 8 + b, CX + 5, 16.5 + b, sp.hood, 1, 2, 1);
+      }
+    }
     if (swingArm) {
       const [ax, ay] = [[CX + 7, 11], [CX + 9, 17], [CX + 6.5, 24]][f];
       const [sx, sy] = [[1.5, -9.5], [7, -5], [2.5, 10]][f];
@@ -437,7 +471,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.seg(CX + 4.5, 16.5, ax, ay, 2.6, sp.tunic, front ? 2 : 1);
       blade(ax, ay, sx, sy);
       P.bias = 0;
-      P.ell(ax, ay, 1.4, 1.4, sp.skin, 2, true);
+      P.ell(ax, ay, 1.4 + fat, 1.4 + fat, sp.hand, 2, true);
     }
   }
   const out = sp.outline ?? (outlined ? ([R.ink, 0] as [number, number]) : null);
@@ -697,6 +731,10 @@ function resolve(c: CharSpec): HumanSpec {
     cloak: c.cloak && R[c.cloak],
     scarf: c.scarf && R[c.scarf],
     mantle: c.mantle && R[c.mantle],
+    hand: R[c.mitts ?? c.skin],
+    mitts: !!c.mitts,
+    hood: c.hood && R[c.hood],
+    rackets: c.rackets && R[c.rackets],
     mail: c.mail,
     dress: c.dress,
     apron: c.apron && R[c.apron],

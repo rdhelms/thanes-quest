@@ -48,6 +48,7 @@ export const text: Record<string, string> = {
   wearing: 'You put on the %s.',
   wrapped: 'You wrap the %s round you, against the cold.',
   tookOff: 'You take off the %s.',
+  notOn: 'You have not got that on, or in your hands.',
   shieldHint: 'Shield on your arm. Hold Shift (or Guard) to raise it.',
   foundSilver: 'You take %s silver from the body.',
   tough: 'It is bigger than any of its kind you saw near the valley.',

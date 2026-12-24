@@ -3,6 +3,7 @@
 
 import { castCold, stage as coldStage, treesHere } from './cold';
 import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant } from './brew';
+import { isStuff, makeAbout, makeJournal, makeLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
@@ -113,11 +114,11 @@ export function bagRows(sim: Sim): { id: string; label: string; weight: number }
     .filter(([, n]) => n > 0)
     .map(([id, n]) => {
       const it = c.items[id];
-      const worn = p.weapon === id || p.shield === id ? ' (in hand)' : p.armor === id || p.trinket === id || p.wrap === id ? ' (worn)' : '';
+      const worn = p.weapon === id || p.shield === id ? ' (in hand)' : sim.wearing().includes(id) ? ' (worn)' : p.nock === id ? ' (ready)' : '';
       // A smith's work shows as a number after the name.
       const temper = p.weapon === id ? p.temper?.weapon : p.armor === id ? p.temper?.armor : 0;
       const weight = sim.weight(id) * (n - (sim.onPerson(id) ? 1 : 0));
-      return { id, label: `${it?.short ?? it?.name ?? id}${temper ? ` +${temper}` : ''}${n > 1 ? ` x${n}` : ''}${worn}`, weight };
+      return { id, label: `${it?.short ?? it?.name ?? id}${temper ? ` +${temper}` : ''}${p.weapon === id && it?.kind === 'weapon' && p.temper?.rime ? ', rimed' : ''}${n > 1 ? ` x${n}` : ''}${worn}`, weight };
     });
 }
 
@@ -241,10 +242,10 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
   if (it.kind === 'weapon' || it.kind === 'bow' || it.kind === 'shield') {
     const held = p.weapon === id || p.shield === id;
     out.push(held ? { label: 'Put away', line: `unequip ${noun}` } : { label: 'Ready', line: `equip ${noun}` });
-  } else if (it.kind === 'armor' || it.kind === 'trinket' || it.kind === 'wrap') {
-    const worn = p.armor === id || p.trinket === id || p.wrap === id;
-    out.push(worn ? { label: 'Take off', line: `unequip ${noun}` } : { label: 'Wear', line: `equip ${noun}` });
-  }
+  } else if (it.kind === 'armor' || it.kind === 'trinket' || it.kind === 'wrap' || it.kind === 'gear') {
+    out.push(sim.onPerson(id) ? { label: 'Take off', line: `unequip ${noun}` } : { label: 'Wear', line: `equip ${noun}` });
+  } else if (it.kind === 'arrows') out.push(p.nock === id ? { label: 'Use plain arrows', line: `unequip ${noun}` } : { label: 'Ready for the bow', line: `equip ${noun}` });
+  if (isStuff(sim.content, id)) out.push({ label: 'What could it make?', line: `make something from ${noun}` });
   // What this place in particular has a use for.
   for (const a of sim.room.itemActs ?? []) if (a.item === id && all(sim, a.if ?? [])) out.push({ label: a.label, line: a.line });
   // Anything but what a story needs can be put down, or put away somewhere safe.
@@ -274,6 +275,8 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
   // What has been found out about what grows wild, and what came of brewing it.
   const brewed = brewJournal(sim);
   if (brewed.length) lines.push(...brewed);
+  // What can be made of what has been come by.
+  lines.push(...makeJournal(sim));
   // And what has been watched of what lives wild, and where snares are set.
   const wild = wildJournal(sim);
   if (wild.length) lines.push(...wild);
@@ -554,6 +557,9 @@ function byNature(sim: Sim, verb: string, nouns: string[], line: string | null, 
   return matter(sim, verb, s, (noun) => goIn(sim, noun));
 }
 
+/** What a thing is called as it is put on or taken off: "the fur mittens", not "the pair of" them. */
+const worn = (def: ItemDef): string => def.name.replace(/^pair of /, '');
+
 /** Is this rule the last word on a line: does every pattern of it that fits, fit anything ("give * *")? */
 function lastWord(r: Rule, verb: string, nouns: string[]): boolean {
   const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
@@ -590,7 +596,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), brokenAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
+      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), makeAbout(sim), brokenAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // Out in the weather, the sky (and the wind, the fog, the storm) is the weather, and what it says is coming.
@@ -604,7 +610,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         if (said) sim.say(said);
         // Under a roof, the hut is what one is standing in.
         else if (!outside && ['hut', 'hall', 'inn'].includes(nouns[0])) sim.say(placeLook(sim));
-        else if (!byNature(sim, 'look', nouns, null)) sim.say(plantMissing(sim, nouns[0]) || sim.text('notHere'));
+        else if (!byNature(sim, 'look', nouns, null)) sim.say(plantMissing(sim, nouns[0]) || makeMissing(sim, nouns[0]) || sim.text('notHere'));
       } else if (target.k === 'enemy') {
         // A creature grown tougher than its kind looks it: fair warning, far from home.
         const lv = target.def.alone ? 0 : target.actor.ai.lv ?? 0;
@@ -628,8 +634,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         else if (needNear(store.x, store.y, store.reach ?? 30)) takeFromStore(sim, kept, qty);
       } else if (!nouns.length) sim.say(sim.text('takeWhat'));
       else if (!target) {
-        if (!natural(sim, 'take', nouns, afoot)) sim.say(plantMissing(sim, nouns[0]) || sim.text('notHere'));
-      } else if (target.k === 'item') sim.say(plantMissing(sim, nouns[0]) || sim.text('haveIt'));
+        if (!natural(sim, 'take', nouns, afoot)) sim.say(plantMissing(sim, nouns[0]) || makeMissing(sim, nouns[0]) || sim.text('notHere'));
+      } else if (target.k === 'item') sim.say(plantMissing(sim, nouns[0]) || makeMissing(sim, nouns[0]) || sim.text('haveIt'));
       else if (target.k !== 'thing') {
         if (!personal(sim, 'take', nouns) && !byNature(sim, 'take', nouns, null, undefined, true)) sim.say(sim.text('takePerson'));
       }
@@ -668,11 +674,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!into || needNear(store!.x, store!.y, store!.reach ?? 30)) {
         // What is in hand or worn comes off first.
         if ((p.inv[what.id] ?? 0) - n < 1) {
-          if (p.weapon === what.id) p.weapon = null;
-          if (p.shield === what.id) p.shield = null;
-          if (p.armor === what.id) p.armor = null;
-          if (p.trinket === what.id) p.trinket = null;
-          if (p.wrap === what.id) p.wrap = null;
+          sim.takeOff(what.id);
         }
         sim.lose(what.id, n);
         if (into) {
@@ -796,23 +798,33 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         sim.say(sim.text('equipped', target.def.name));
       } else if (target.def.kind === 'trinket') {
         p.trinket = target.def.id;
-        sim.say(sim.text('wearing', target.def.name));
+        sim.say(sim.text('wearing', worn(target.def)));
       } else if (target.def.kind === 'wrap') {
         p.wrap = target.def.id;
         if (target.def.don) run(sim, target.def.don);
         else sim.say(sim.text('wrapped', target.def.name));
+      } else if (target.def.kind === 'gear' && target.def.slot) {
+        p.gear = { ...p.gear, [target.def.slot]: target.def.id };
+        sim.say(sim.text('wearing', worn(target.def)));
+      } else if (target.def.kind === 'arrows') {
+        const w = sim.content.make!.words;
+        const bow = Object.keys(p.inv).some((id) => sim.content.items[id]?.kind === 'bow');
+        if (bow) p.nock = target.def.id;
+        sim.say((bow ? w.nock : w.nockNoBow).replace('%s', target.def.name));
       } else if (target.def.don) run(sim, target.def.don);
       else sim.say(sim.text('cantEquip'));
       return true;
     }
     case 'unequip':
       // Naming something worn takes off that one thing; otherwise the hands are emptied.
-      if (target?.k === 'item' && (p.armor === target.def.id || p.trinket === target.def.id || p.wrap === target.def.id)) {
-        if (p.armor === target.def.id) p.armor = null;
-        else if (p.trinket === target.def.id) p.trinket = null;
-        else p.wrap = null;
-        sim.say(sim.text('tookOff', target.def.name));
-      } else if (!p.weapon && !p.shield) sim.say(sim.text('handsEmpty'));
+      if (target?.k === 'item' && sim.wearing().includes(target.def.id)) {
+        sim.takeOff(target.def.id);
+        sim.say(sim.text('tookOff', worn(target.def)));
+      } else if (target?.k === 'item' && target.def.kind === 'arrows') {
+        p.nock = null;
+        sim.say(sim.content.make!.words.unnock.replace('%s', target.def.name));
+      } else if (nouns.length && ![p.weapon, p.shield].some((id) => sim.content.items[id ?? '']?.nouns.includes(nouns[0]))) sim.say(sim.text('notOn'));
+      else if (!p.weapon && !p.shield) sim.say(sim.text('handsEmpty'));
       else {
         p.weapon = p.shield = null;
         sim.say(sim.text('unequipped'));
@@ -891,8 +903,12 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       return true;
     case 'shoot': {
       const w = p.weapon ? sim.content.items[p.weapon] : null;
-      if (w?.kind === 'bow') playerAttack(sim);
-      else sim.say(sim.text('noBow'));
+      if (w?.kind !== 'bow') return sim.say(sim.text('noBow')), true;
+      // "Shoot the deer" is at a deer, whatever else is nearer; and with no deer here, at nothing.
+      const named = (id: string): boolean => sim.content.enemies[id]?.nouns.includes(nouns[0]) ?? false;
+      const at = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && named(a.ref)).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (!at && Object.keys(sim.content.enemies).some(named)) sim.say(sim.text('notHere'));
+      else playerAttack(sim, at?.id);
       return true;
     }
     case 'attack':
@@ -1658,6 +1674,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const place = /^(?:the\s+)?valley$/i.test(said) ? 'hollowmere' : said;
     return who && !/^(?:them|him|her|it|everyone|everybody|all of them|you)$/i.test(who) ? `ask ${who} about ${place}` : `ask about ${place}`;
   });
+  // "Make mittens", "what can I make from the hide?": made of what the country gives.
+  if (makeLine(sim, line, afoot)) return;
   // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.
   line = brewLine(sim, line);
   // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.

@@ -47,6 +47,11 @@ export const home: HomeDef = {
     already: 'There is one up already.',
     takeDown: 'You take down the %s.',
     workDone: 'That is done already.',
+    rackNone: 'The smoke goes up past there on its way out by the roof-hole. A rack for meat would go there: two armfuls of wood and a deer hide would make one.',
+    rackEmpty: 'Your smoke rack, slung from the rafters, with nothing on it.',
+    rackHung: 'Meat on the rack, darkening in the smoke. It is not done yet.',
+    rackDone: 'Meat on the rack, gone dark and hard. It is done.',
+    rackWant: 'You have nowhere to smoke it. A rack in the rafters would do: two armfuls of wood and a deer hide would make one.',
     workWant: 'You have nothing to do that with.',
     // The fire.
     light: 'You lay the fire, and strike the steel into the tinder. It catches, and the hearth draws, and the room begins to warm.',
@@ -68,11 +73,11 @@ export const home: HomeDef = {
     { item: 'pelt', props: [{ t: 'pelts', x: 64, y: 132, h: 2 }], put: 'You lay the pelt by the bed, where your feet go in the morning.', look: 'Pelts are laid by the bed.', label: 'Lay it by the bed', on: ['drop pelt'] },
     { item: 'shield', props: [{ t: 'shield', x: 206, y: 66, r: 9 }], put: 'You hang the shield on the wall by the hearth.', look: 'A shield hangs on the wall.' },
     { item: 'spear', props: [{ t: 'arms', x: 96, y: 34, v: 'spear' }], put: 'You lay the spear across the wall above the pegs.', look: 'A boar-spear rests above the pegs.' },
-    { item: 'sword', props: [{ t: 'arms', x: 119, y: 42, v: 'sword' }], put: 'You hang the sword on the wall by the hearth.', look: 'An iron sword hangs on the wall by the hearth.' },
-    { item: 'longsword', props: [{ t: 'arms', x: 126, y: 38, v: 'longsword' }], put: 'You hang the longsword on the wall by the hearth.', look: 'A steel longsword hangs on the wall by the hearth.' },
+    { item: 'sword', props: [{ t: 'arms', x: 119, y: 64, v: 'sword' }], put: 'You hang the sword on the wall by the hearth.', look: 'An iron sword hangs on the wall by the hearth.' },
+    { item: 'longsword', props: [{ t: 'arms', x: 126, y: 60, v: 'longsword' }], put: 'You hang the longsword on the wall by the hearth.', look: 'A steel longsword hangs on the wall by the hearth.' },
     { item: 'bow', props: [{ t: 'arms', x: 252, y: 40, v: 'bow' }], put: 'You hang the bow by the door.', look: 'A bow hangs by the door.' },
     { item: 'hatchet', props: [{ t: 'arms', x: 262, y: 46, v: 'hatchet' }], put: 'You hang the hatchet by the door, handy.', look: 'A hatchet hangs by the door.' },
-    { item: 'venison', props: [{ t: 'hang', x: 124, y: 22, h: 8, v: 'sausages' }], put: 'You hang the venison from the rafters, up in the smoke, to keep.', look: 'Venison hangs from the rafters in the smoke.' },
+    { item: 'venison', props: [{ t: 'hang', x: 206, y: 22, h: 8, v: 'sausages' }], put: 'You hang the venison from the rafters, up in the smoke, to keep.', look: 'Venison hangs from the rafters in the smoke.' },
     { item: 'herb', props: [{ t: 'hang', x: 196, y: 22, h: 5, v: 'herbs' }], put: 'You hang the herbs up to dry.', look: 'Herbs hang up to dry.' },
   ],
   works: [
@@ -101,5 +106,9 @@ export const home: HomeDef = {
       lookDone: 'A stool stands by the hearth.',
       tap: { nouns: ['stool'], x: 118, y: 142, line: 'fix the stool' },
     },
+    // And what takes the stuff of more than one thing: a recipe each (see data/make.ts).
+    { id: 'smokerack', on: ['hang rack', 'use rack', 'lash rack'], after: [{ t: 'smokerack', x: 124, y: 36, w: 38 }], lookDone: 'A smoke rack hangs from the rafters.' },
+    { id: 'doorhide', on: ['hang doorhide', 'hang deerhide', 'hang deerhide *', 'use deerhide door', 'close door', 'use doorhide door'], after: [{ t: 'doorhide', x: 278, y: 98, w: 38, h: 62 }], lookDone: 'A deer hide hangs inside the door, and keeps the draught out.' },
+    { id: 'furblanket', on: ['use furblanket', 'use pelt bed', 'use furblanket bed', 'use hareskin bed'], after: [{ t: 'furblanket', x: 44, y: 97, w: 34 }], lookDone: 'A blanket of wolf and hare is spread on the bed.' },
   ],
 };

@@ -6,6 +6,7 @@ import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween,
 import { run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
+import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { nearestGround } from '../engine/walk';
 import { noFireHere, stormLeft } from '../engine/weather';
 
@@ -376,11 +377,6 @@ export const behaviours: Record<string, Behaviour> = {
     const p = sim.p;
     const it = sim.content.items[id];
     if (!it || !(p.inv[id] > 0)) return;
-    if (p.inv[id] === 1) {
-      if (p.weapon === id) p.weapon = null;
-      if (p.shield === id) p.shield = null;
-      if (p.armor === id) p.armor = null;
-    }
     sim.lose(id);
     p.gold += Number(price);
     sim.sound('take');
@@ -524,11 +520,15 @@ export const behaviours: Record<string, Behaviour> = {
     const carried = p.inv[fuel] ?? 0;
     const burns = Number(f['home.burns'] ?? 0);
     const take = (): void => void (carried ? sim.lose(fuel) : (f['home.wood'] = stack - 1));
+    // With a hide over the door, the same wood lasts longer.
+    const longer = sim.content.make?.home.longer;
+    const lasts = Math.round(h.burns * (longer && f[`home.done.${longer}`] ? 1.5 : 1));
+    smokeSettle(sim);
     if (burns > sim.state.tick) {
       if (!carried && !stack) return sim.say(t.feedNone);
       take();
       // Fed, it burns a while longer: no more than three armfuls ahead, or it smothers.
-      f['home.burns'] = Math.min(burns + h.burns, sim.state.tick + h.burns * 3);
+      f['home.burns'] = Math.min(burns + lasts, sim.state.tick + lasts * 3);
       return sim.say(t.feed);
     }
     if (!carried && !stack) return sim.say(t.lightNoWood);
@@ -541,7 +541,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (!how) return sim.say(t.lightNoSpark);
     if (how === 'torch') sim.lose('torch');
     take();
-    f['home.burns'] = sim.state.tick + h.burns;
+    f['home.burns'] = sim.state.tick + lasts;
     warm(sim, 20);
     sim.award('home.fire', 3);
     sim.sound('take');
@@ -567,14 +567,26 @@ export const behaviours: Record<string, Behaviour> = {
     const f = sim.state.flags;
     if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say('Not with that about.');
     if (Number(f['home.burns'] ?? 0) <= sim.state.tick) return sim.say(t.sleepCold);
+    smokeSettle(sim);
     behaviours.pass(sim, 'dawn');
     behaviours.rest(sim);
     warm(sim, 100);
     // Banked for the night, it is down to embers by morning, but in.
     f['home.burns'] = Math.max(Number(f['home.burns'] ?? 0), sim.state.tick + 600);
+    // Slept under furs, a body wakes readier than it lay down, and learns the quicker for it.
+    const under = sim.content.make?.home.rested;
+    const rested = !!under && !!f[`home.done.${under}`];
+    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75);
     sim.award('home.slept', 3);
-    sim.say(f['home.done.roof'] ? t.sleep : t.sleepDraught);
+    sim.say((f['home.done.roof'] ? t.sleep : t.sleepDraught) + (rested ? ` ${sim.content.make!.words.rested}` : ''));
   },
+
+  /** What can be made, asked for by a rule: one recipe, by its id (see make.ts). */
+  make: (sim, arg) => makeById(sim, String(arg)),
+  /** Meat hung in the smoke at home (all of it, or one kind), and taken down; and the smoking brought up to date before the fire is put out. */
+  smokeHang: (sim, arg) => smokeHang(sim, arg === undefined ? undefined : String(arg)),
+  smokeTake: (sim) => smokeTake(sim),
+  smokeSettle: (sim) => smokeSettle(sim),
 
   /** What the player calls the place. */
   homeName: (sim) => {
@@ -588,14 +600,6 @@ export const behaviours: Record<string, Behaviour> = {
   /** Something put up about the place, out of the pack. */
   homePut: (sim, arg) => {
     const id = String(arg);
-    const p = sim.p;
-    if ((p.inv[id] ?? 0) <= 1) {
-      if (p.weapon === id) p.weapon = null;
-      if (p.shield === id) p.shield = null;
-      if (p.armor === id) p.armor = null;
-      if (p.trinket === id) p.trinket = null;
-      if (p.wrap === id) p.wrap = null;
-    }
     sim.lose(id);
     sim.state.flags[`home.has.${id}`] = true;
     sim.award(`home.has.${id}`, 1);

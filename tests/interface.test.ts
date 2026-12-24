@@ -229,7 +229,7 @@ describe('the bag', () => {
     expect(acts('torc')).toEqual(['Take off: unequip torc', 'Drop: drop torc']);
     expect(acts('token')).toEqual(['Wear: equip token', 'Drop: drop token']);
     // A pelt can be worn against the cold, over whatever else is worn.
-    expect(acts('pelt')).toEqual(['Wear: equip pelt', 'Drop: drop pelt']);
+    expect(acts('pelt')).toEqual(['Wear: equip pelt', 'What could it make?: make something from pelt', 'Drop: drop pelt']);
     // What a story needs is never to be put down, and offers nothing but what it is for.
     expect(acts('ember')).toEqual(['Use: use ember']);
     expect(acts('glove')).toEqual([]);
@@ -309,7 +309,7 @@ describe('the bag', () => {
     const shell = packed();
     shell.keyDown('Tab');
     choose(shell, 'wolf pelt');
-    expect(list(shell).items).toEqual(['Wear', 'Drop', 'Back']);
+    expect(list(shell).items).toEqual(['Wear', 'What could it make?', 'Drop', 'Back']);
     choose(shell, 'Back');
     expect(list(shell).title).toContain('Your bag');
     expect(list(shell).items[list(shell).sel]).toBe(weighed('wolf pelt', 3));
@@ -666,6 +666,30 @@ describe('playing without typing', () => {
     expect(said).toEqual(settle(typed));
     expect(said.length).toBeGreaterThan(0);
     expect(shell.suggest().map((s) => s.line)).toContain(thing.try![0]);
+  });
+
+  it("walks over to Halla's fire to make something by it, low as she keeps it", () => {
+    const shell = playing('inn', 200, 140);
+    shell.sim.give('feather');
+    shell.sim.give('resin');
+    shell.submit('make fire arrows');
+    settle(shell);
+    expect(shell.sim.p.inv.firearrows).toBe(6);
+  });
+
+  it('shoots at game that is pointed at with a bow in hand, and with none walks', () => {
+    const shell = playing('wild_3_3', 60, 140);
+    const sim = shell.sim;
+    sim.rs.actors = [];
+    sim.spawn('deer', 160, 140);
+    const deer = sim.rs.actors[0];
+    expect(shell.aim(160, 132)).toBeNull();
+    sim.give('bow');
+    sim.p.weapon = 'bow';
+    expect(shell.aim(160, 132)).toBe('Shoot the red deer');
+    shell.point(160, 132);
+    shell.tick();
+    expect(sim.rs.shots[0]?.aim).toBe(deer.id);
   });
 
   it('only walks when the click is on bare ground, far scenery, a door, or the edge of the picture', () => {

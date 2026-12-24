@@ -7,6 +7,7 @@ import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
 import { brewEnter, brewLook } from './brew';
+import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
@@ -14,8 +15,9 @@ import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
-import { nearestGround } from './walk';
+import { inSight, nearestGround } from './walk';
 import type {
+  GearSlot, Kept,
   ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
 
@@ -49,7 +51,7 @@ export const PILE = 'ground:';
 /** The small picture for a thing lying on the ground: its own, or one that suits its kind. */
 export function iconOf(it: ItemDef): string {
   const byKind: Record<ItemDef['kind'], string> = {
-    misc: 'sack', weapon: 'sword', shield: 'shield', bow: 'bow', armor: 'sack', trinket: 'amulet', wrap: 'pelt', potion: 'potion', tome: 'tome', key: 'key', food: 'sack',
+    misc: 'sack', weapon: 'sword', shield: 'shield', bow: 'bow', armor: 'sack', trinket: 'amulet', wrap: 'pelt', gear: 'pelt', arrows: 'arrows', potion: 'potion', tome: 'tome', key: 'key', food: 'sack',
   };
   return it.icon ?? byKind[it.kind];
 }
@@ -183,7 +185,7 @@ export class Sim {
     const more = def.lookParts?.filter((v) => all(this, v.if)).map((v) => v.look) ?? [];
     // Something that grows, carried: what has been found out about it.
     const id = (def as { id?: string }).id;
-    if (id && this.content.items[id] === def) more.push(brewLook(this, id));
+    if (id && this.content.items[id] === def) more.push(brewLook(this, id), makeLook(this, id));
     return [base, ...more].filter(Boolean).join(' ');
   }
 
@@ -274,6 +276,7 @@ export class Sim {
     const fit = Math.min(n, (slot ? 1 : 0) + this.space(item));
     if (fit > 0) {
       p.inv[item] = (p.inv[item] ?? 0) + fit;
+      makeGiven(this, item);
       if (slot === 'weapon') {
         if (p.weapon) p.other = p.weapon;
         p.weapon = item;
@@ -324,7 +327,31 @@ export class Sim {
   /** Is this carried thing in hand or worn? Then it is on the player, not in the pack. */
   onPerson(item: string): boolean {
     const p = this.p;
-    return p.weapon === item || p.shield === item || p.armor === item || p.trinket === item || p.wrap === item;
+    return p.weapon === item || p.shield === item || this.wearing().includes(item);
+  }
+
+  /** Everything worn, by item: armour, trinket, whatever is wrapped round, and mittens, hood, boots and snowshoes. */
+  wearing(): string[] {
+    const p = this.p;
+    return [p.armor, p.trinket, p.wrap, ...Object.values(p.gear ?? {})].filter((id): id is string => !!id && (p.inv[id] ?? 0) > 0);
+  }
+
+  /** Does something worn keep this from being lost (the strength of a blow in numb hands, a step in deep snow)? */
+  keeps(what: Kept): boolean {
+    return this.wearing().some((id) => this.content.items[id]?.keeps?.includes(what));
+  }
+
+  /** Take one thing off, or out of the hand, whatever it is worn as. True if it was on. */
+  takeOff(item: string): boolean {
+    const p = this.p;
+    const was = this.onPerson(item);
+    if (p.weapon === item) p.weapon = null;
+    if (p.shield === item) p.shield = null;
+    if (p.armor === item) p.armor = null;
+    if (p.trinket === item) p.trinket = null;
+    if (p.wrap === item) p.wrap = null;
+    for (const [slot, id] of Object.entries(p.gear ?? {})) if (id === item) delete p.gear![slot as GearSlot];
+    return was;
   }
 
   /** How much is in the pack: everything carried but what is in hand or worn. */
@@ -358,7 +385,7 @@ export class Sim {
   /** "a wolf pelt", "3 wolf pelts"; or, with `the`, "the wolf pelt". */
   named(item: string, n: number, the = false): string {
     const def = this.content.items[item];
-    const name = def?.name ?? item;
+    const name = def?.one ?? def?.name ?? item;
     if (n !== 1) return `${n} ${def?.plural ?? `${name}s`}`;
     // "Gorm's cheese" is already particular.
     if (/^[A-Z]|'s /.test(name)) return name;
@@ -404,11 +431,8 @@ export class Sim {
     if (left > 0) this.p.inv[item] = left;
     else {
       delete this.p.inv[item];
-      if (this.p.weapon === item) this.p.weapon = null;
-      if (this.p.shield === item) this.p.shield = null;
-      if (this.p.armor === item) this.p.armor = null;
-      if (this.p.trinket === item) this.p.trinket = null;
-      if (this.p.wrap === item) this.p.wrap = null;
+      this.takeOff(item);
+      if (this.p.nock === item) this.p.nock = null;
     }
   }
 
@@ -684,6 +708,8 @@ export class Sim {
     if (dir) p.dir = dir;
     p.inside = [];
     this.settle(sc);
+    // Walking in from the side of the picture, nobody arrives where a tree hides them from whoever is playing.
+    if (def.scene.kind === 'outdoor' && (p.x < 24 || p.x > PW - 25)) [p.x, p.y] = inSight(sc, p.x, p.y);
     this.sceneWas = this.sceneKey(id);
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
@@ -863,7 +889,8 @@ export class Sim {
     // Out in the open country beyond the valley, with nothing about that means harm, a traveller
     // steps out: half as fast again, so that the wild between places is crossed at a walker's
     // pace and not a stroller's.
-    if (this.state.tick % 2 && this.state.room === room && this.striding()) {
+    // On snowshoes, over the drifts and not through them, a little further again.
+    if ((this.state.tick % 2 || (this.state.tick % 4 === 0 && this.keeps('drifts'))) && this.state.room === room && this.striding()) {
       if (mdx && mx) this.tryStep(mdx * 2, 0);
       if (mdy && this.state.room === room) my = this.tryStep(0, mdy) || my;
     }
@@ -907,7 +934,7 @@ export class Sim {
   /** Is this the open country beyond the valley, with nothing in it that means harm? */
   private striding(): boolean {
     const at = parseWild(this.state.room);
-    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && !stormy(this) && !this.rs.actors.some((a) => threat(this, a));
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && (!stormy(this) || this.keeps('drifts')) && !this.rs.actors.some((a) => threat(this, a));
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */

@@ -241,8 +241,9 @@ export class Renderer {
 
   /** The hero as he is dressed just now: whatever armour he has on, and a wrap over it. */
   private heroLook(sim: Sim): [string, CharSpec] {
-    const { armor, wrap, inv } = sim.p;
-    const worn = [armor, wrap].filter((id): id is string => !!id && !!inv[id] && !!sim.content.items[id]?.wear);
+    // Snowshoes come off at the door, and in the dark under the ground.
+    const outdoors = sim.room.scene.kind === 'outdoor';
+    const worn = sim.wearing().filter((id) => sim.content.items[id]?.wear && (outdoors || sim.content.items[id].slot !== 'under'));
     if (!worn.length) return ['hero', sim.content.hero];
     const key = `hero:${worn.join('+')}`;
     return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear))];
@@ -425,7 +426,7 @@ export class Renderer {
   }
 
   /** Arrows are a dark streak; bolts are a flickering knot of fire or frost. */
-  private drawShot(sc: Scene, s: Shot, tick: number): void {
+  private drawShot(sc: Scene, s: Shot, tick: number, burns = false): void {
     const cx = Math.round(s.x);
     // Let go after being held, it drops, faster as it goes, to lie in the snow.
     const fall = s.drop === undefined ? 0 : Math.min(15, Math.round(s.drop * s.drop * 0.25));
@@ -442,12 +443,20 @@ export class Renderer {
       const sx = Math.round(Math.cos(oct * (Math.PI / 4)));
       const sy = Math.round(Math.sin(oct * (Math.PI / 4)));
       const glint = held && ((tick >> 3) & 3) === 0;
+      // One lit before it was loosed carries its fire at the head, streaming back along the shaft.
+      const lit = burns && !held && s.drop === undefined;
       // Thick enough to see coming on a phone: a dark shaft with a pale fletch, and a bright head.
       for (let k = 0; k < 9; k++) {
         const c = held ? spriteColour(R.ice, glint && k < 2 ? 4 : k < 2 ? 2 : 0) : k < 2 ? spriteColour(R.metal, 3) : k > 6 ? spriteColour(R.white, 2) : spriteColour(R.wood, 1);
         put(cx - sx * k, cy - sy * k, c);
         put(cx - sx * k + (sy ? 1 : 0), cy - sy * k + (sx ? 1 : 0), k > 6 ? spriteColour(R.white, 1) : UI.black);
       }
+      if (lit)
+        for (let dy = -2; dy <= 2; dy++)
+          for (let dx = -2; dx <= 2; dx++) {
+            const d = Math.hypot(dx, dy) + ((dx * 7 + dy * 13 + tick * 5) & 3) * 0.4;
+            if (d < 2.8) put(cx + dx, cy + dy, sceneColour(R.fire, 1 - d / 3.6, cx + dx, cy + dy));
+          }
       return;
     }
     const ramp = s.kind === 'frost' ? R.ice : R.fire;
@@ -1097,7 +1106,7 @@ export class Renderer {
       const lean = sky && !stilled ? sky.wind * sky.way : 0;
       sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k, lean) }));
       if (sky) sc.flames.forEach((f, k) => items.push({ y: f.y - 0.5, draw: () => this.smoke(sc, f, stilled ? this.snowT : shell.uiTick, k, lean) }));
-      for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick) });
+      for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick, !!(s.tip && sim.content.items[s.tip]?.arrow?.burns)) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
     // Come to a place with a name of its own: the name, large, across the top of the picture.
@@ -1198,14 +1207,16 @@ export class Renderer {
       const left = p.cd[id] ?? 0;
       return `${id.replace('word:', '').toUpperCase()}${left > 0 ? ' ' + Math.ceil(left / 20) : ''}`;
     });
-    const held = [p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id);
+    // With a bow out, the arrows that are readied are said with it, and how many are left.
+    const tips = p.nock && sim.content.items[p.weapon ?? '']?.kind === 'bow' ? p.nock : null;
+    const held = [...[p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id), ...(tips ? [`${p.inv[tips]} ${sim.content.items[tips].name}${p.inv[tips] === 1 ? '' : 's'}`] : [])];
     const hands = held.length ? `[${held.join(' + ')}]` : '';
     // Whatever is lending its help just now, at the right-hand end: a ward, borrowed strength, a carried light.
     const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
     // And whatever the cold has done: it is said here too, for as long as it lasts.
     const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
     // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind.
-    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', chill].filter(Boolean).join(' ');
+    const boons = [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', until('rested') ? 'Rested' : '', chill].filter(Boolean).join(' ');
     if (boons) drawText(fb, SW, SW - boons.length * 8, PIC_Y + PH + 16, boons, UI.gold);
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.

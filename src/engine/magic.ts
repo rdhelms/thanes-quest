@@ -2,7 +2,7 @@
 // typing the word itself, limited by a cooldown).
 
 import { warm } from './cold';
-import { castAt, gainSkill, hasPerk, hitEnemy } from './combat';
+import { castAt, gainSkill, hasPerk, hitEnemy, worn } from './combat';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
 import { wordOnSky } from './weather';
@@ -57,7 +57,7 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     return false;
   }
   // Lore shortens the wait.
-  p.cd[word.id] = Math.round(word.cooldown * (1 - Math.min(0.5, p.skills.lore.lv * 0.005)) * (hasPerk(sim, 'oldtongue') ? 0.6 : 1));
+  p.cd[word.id] = Math.round(word.cooldown * (1 - Math.min(0.5, p.skills.lore.lv * 0.005)) * (hasPerk(sim, 'oldtongue') ? 0.6 : 1) * (1 - worn(sim, 'words') / 100));
   sim.sound('word');
   gainSkill(sim, 'lore', 8);
   sim.state.flags.spoke = sim.state.tick;

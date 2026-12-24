@@ -11,6 +11,7 @@ import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
+import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
 
@@ -634,26 +635,36 @@ function generate(c: Content, X: number, Y: number): RoomDef {
  * the place is made, and only where it can be reached, so that nothing else in the place moves for it.
  */
 function grow(c: Content, X: number, Y: number, def: RoomDef, reachable: (x: number, y: number) => boolean): RoomDef {
-  const b = c.brew;
   const biome = kindAt(c, X, Y);
-  if (!b || !biome || biome === 'valley' || biome === 'pass') return def;
+  if (!biome || biome === 'valley' || biome === 'pass') return def;
   const f = c.frontier!;
   const gr = stream(mix(X, Y, f.seed, 4711));
   const things = [...(def.things ?? [])];
   const props = def.scene.props;
-  for (const g of b.grow) {
+  /** Clear of everything there, and to be got to. */
+  const clear = (x: number, y: number): boolean =>
+    reachable(x, y) && !props.some((p) => Math.abs(p.x - x) < 20 && Math.abs(p.y - y) < 10) && !things.some((t) => t.reach !== 400 && Math.abs(t.x - x) < 24 && Math.abs(t.y - y) < 10) && !(def.doors ?? []).some((d) => x > d.x0 - 14 && x < d.x1 + 14 && y < d.y1 + 18);
+  const spot = (roll: () => number): { x: number; y: number } | null => {
+    const x = Math.round(roll() < 0.5 ? 36 + roll() * 96 : 190 + roll() * 94);
+    const y = Math.round(142 + roll() * 14);
+    return clear(x, y) ? { x, y } : null;
+  };
+  const b = c.brew;
+  for (const g of b?.grow ?? []) {
     if (!g.in.includes(biome) || gr() >= g.chance) continue;
-    const plant = b.plants[g.item];
+    const plant = b!.plants[g.item];
     const item = c.items[g.item];
     if (!plant || !item) continue;
     for (let k = 0; k < 10; k++) {
-      const x = Math.round(gr() < 0.5 ? 36 + gr() * 96 : 190 + gr() * 94);
-      const y = Math.round(142 + gr() * 14);
-      if (!reachable(x, y) || props.some((p) => Math.abs(p.x - x) < 20 && Math.abs(p.y - y) < 10) || things.some((t) => t.reach !== 400 && Math.abs(t.x - x) < 24 && Math.abs(t.y - y) < 10) || (def.doors ?? []).some((d) => x > d.x0 - 14 && x < d.x1 + 14 && y < d.y1 + 18)) continue;
-      things.push({ id: `grow.${g.item}`, nouns: item.nouns, x, y, reach: 26, icon: plant.icon, take: g.item, takeSay: plant.took, look: plantLook(plant, mix(X, Y, f.seed, 4713), mix(X, Y, f.seed, 4719)), regrow: b.regrow, ...(g.when ? { when: g.when } : {}) });
+      const at = spot(gr);
+      if (!at) continue;
+      const { x, y } = at;
+      things.push({ id: `grow.${g.item}`, nouns: item.nouns, x, y, reach: 26, icon: plant.icon, take: g.item, takeSay: plant.took, look: plantLook(plant, mix(X, Y, f.seed, 4713), mix(X, Y, f.seed, 4719)), regrow: b!.regrow, ...(g.when ? { when: g.when } : {}) });
       break;
     }
   }
+  // And whatever lies about here now and then, to be made something of (Content.make).
+  things.push(...lieAbout(c, X, Y, biome, spot));
   return { ...def, things };
 }
 
@@ -943,7 +954,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const cx = 160 + side * 78;
       [-36, -18, 18, 36].forEach((dx, i) => props.push({ t: 'stone', x: cx + dx, y: 117 + (i % 2) * 4, h: 26 + Math.floor(roll() * 12), v: pick(['a', 'b', 'c']), seed: Math.floor(roll() * 900) }));
       props.push({ t: 'cairn', x: cx, y: 121, seed: Math.floor(roll() * 900) });
-      things.push({ id: 'shrine', nouns: ['shrine', 'menhir', 'rune', 'cairn'], x: cx, y: 126, reach: 40, try: ['pray'], look: f.text.shrineLook });
+      things.push({ id: 'shrine', nouns: ['shrine', 'menhir', 'rune', 'cairn', 'bead'], x: cx, y: 126, reach: 40, try: ['pray'], look: f.text.shrineLook });
       rules.push(
         { on: ['pray', 'pray *', 'pet shrine', 'pet menhir', 'pet rune', 'read rune', 'read menhir', 'read shrine'], if: [{ near: 'shrine', d: 54 }], do: [{ run: 'bless', arg: id }] },
         { on: ['pray', 'pray *'], do: [{ say: f.text.shrineFar }] },

@@ -286,8 +286,8 @@ export const brew: BrewDef = {
   },
 };
 
-const plantItem = (id: string, name: string, look: string, plural?: string): ItemDef => ({
-  id, weight: 1, name, nouns: brew.plants[id].nouns, kind: 'food', consumed: true, icon: brew.plants[id].icon, look, use: [], ...(plural ? { plural } : {}),
+const plantItem = (id: string, name: string, look: string, plural?: string, one?: string): ItemDef => ({
+  id, weight: 1, name, nouns: brew.plants[id].nouns, kind: 'food', consumed: true, icon: brew.plants[id].icon, look, use: [], ...(plural ? { plural } : {}), ...(one ? { one } : {}),
 });
 
 export const brewItems: Record<string, ItemDef> = {
@@ -296,10 +296,10 @@ export const brewItems: Record<string, ItemDef> = {
     look: 'A little iron pot with a bail handle, black from a good many fires. With a fire under it, and two different things in it, it brews a draught.',
     use: [{ cmd: 'brew' }],
   },
-  moss: plantItem('moss', 'red moss', 'A handful of red moss, peeled off a stone. It is the colour of rust, and dry as paper.', 'handfuls of red moss'),
-  resin: plantItem('resin', 'pine resin', 'A few beads of pine resin, amber and sticky.', 'beads of pine resin'),
-  lichen: plantItem('lichen', "wolf's-beard", "A beard of grey-green lichen off a dead tree. It weighs nothing.", "beards of wolf's-beard"),
-  crowberry: plantItem('crowberry', 'crowberries', 'A handful of black crowberries, frozen hard.', 'handfuls of crowberries'),
+  moss: plantItem('moss', 'red moss', 'A handful of red moss, peeled off a stone. It is the colour of rust, and dry as paper.', 'handfuls of red moss', 'handful of red moss'),
+  resin: plantItem('resin', 'pine resin', 'A few beads of pine resin, amber and sticky.', 'beads of pine resin', 'bead of pine resin'),
+  lichen: plantItem('lichen', "wolf's-beard", "A beard of grey-green lichen off a dead tree. It weighs nothing.", "beards of wolf's-beard", "beard of wolf's-beard"),
+  crowberry: plantItem('crowberry', 'crowberries', 'A handful of black crowberries, frozen hard.', 'handfuls of crowberries', 'handful of crowberries'),
   reed: plantItem('reed', 'reed root', 'A few reeds with their white roots, broken off at the ice.', 'reed roots'),
   glowcap: plantItem('glowcap', 'glowcap', 'A pale mushroom that glows faintly green, even out of the dark.'),
   starwort: plantItem('starwort', 'starwort', 'A few white flowers, closed tight. They open only at night.'),

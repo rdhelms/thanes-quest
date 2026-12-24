@@ -72,6 +72,38 @@ export function nearestGround(sc: Scene, x: number, y: number, margin = 7): [num
   return [x, y];
 }
 
+/** How much of somebody standing here shows, 0 to 1, past whatever stands in front of them. */
+export function showing(sc: Scene, x: number, y: number): number {
+  let all = 0;
+  let seen = 0;
+  for (let py = Math.max(0, y - 32); py <= y; py++)
+    for (let px = Math.max(0, x - 4); px <= Math.min(PW - 1, x + 4); px++) {
+      all++;
+      if (sc.pri[py * PW + px] <= y) seen++;
+    }
+  return seen / all;
+}
+
+/**
+ * Where somebody walking in at the edge of a picture comes into it: here, or if a tree or a wall
+ * would hide them, the nearest spot a few steps along the edge or in from it where they show.
+ */
+export function inSight(sc: Scene, x: number, y: number): [number, number] {
+  const [rx, ry] = [Math.round(x), Math.round(y)];
+  if (showing(sc, rx, ry) >= 0.4) return [x, y];
+  const ground = mainGround(sc);
+  let best: [number, number] = [x, y];
+  let least = Infinity;
+  const inward = rx < PW / 2 ? 1 : -1;
+  for (let dx = 0; dx <= 40; dx += 4)
+    for (let dy = -44; dy <= 44; dy += 4) {
+      const [px, py] = [rx + dx * inward, ry + dy];
+      const cost = dx + Math.abs(dy) * 1.5;
+      if (cost < least && py > sc.walkTop && py < PH - 2 && ground[py * PW + px] === 1 && showing(sc, px, py) >= 0.6) [best, least] = [[px, py], cost];
+    }
+  return best;
+}
+
 /** Could the player get within reach of a point? */
 export function canReach(seen: Uint8Array, x: number, y: number, d: number): boolean {
   for (let py = Math.max(0, Math.floor(y - d / 2)); py <= Math.min(PH - 1, y + d / 2); py++)

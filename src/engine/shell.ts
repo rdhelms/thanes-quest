@@ -452,9 +452,12 @@ export class Shell {
     const c = this.content;
     if (sim.isDark()) return null;
     // People, and creatures that mean harm, by the room their figures take up: the nearest, if figures overlap.
+    // With a bow in hand, so is game: to point at a deer is to shoot at it, and not to walk up to it.
+    // It has to be hit on, though: a thumb that is only near a bird means the ground it is on.
+    const bow = c.items[sim.p.weapon ?? '']?.kind === 'bow';
     let who: ActorState | null = null;
     for (const a of sim.rs.actors) {
-      const spec = a.kind === 'npc' ? c.chars[a.ref]?.spec : hostile(sim, a) ? c.enemies[a.ref]?.spec : undefined;
+      const spec = a.kind === 'npc' ? c.chars[a.ref]?.spec : hostile(sim, a) || (bow && !loose && a.act !== 'dead') ? c.enemies[a.ref]?.spec : undefined;
       if (!spec) continue;
       const four = !!spec.body && spec.body !== 'human';
       const size = spec.size ?? 1;
@@ -477,6 +480,7 @@ export class Shell {
       const def = c.enemies[who.ref];
       return { k: 'look', label: `Look at the ${def.name.replace(/^the /, '')}`, line: `look at ${def.nouns[0]}`, x: who.x, y: who.y, d: 400, eyed: who.id };
     }
+    if (who && !hostile(sim, who)) return { k: 'fight', label: `Shoot the ${c.enemies[who.ref].name}`, foe: who };
     // Some are named with their article ("the Greyback"), and most are not ("wolf").
     if (who) return { k: 'fight', label: `Fight the ${c.enemies[who.ref].name.replace(/^the /, '')}`, foe: who };
     if (this.doorAt(x, y)) return null;

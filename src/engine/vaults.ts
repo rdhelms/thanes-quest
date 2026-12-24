@@ -6,6 +6,7 @@
 import { depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
 import { plantLook } from './brew';
+import { lieUnder } from './make';
 import type { Cond, Content, DoorDef, Effect, LayerDef, PropDef, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
 
 export const vaultId = (x: number, y: number): string => `vault_${x}_${y}`;
@@ -192,17 +193,25 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
   const under = c.brew?.under;
   const grows = under && c.brew!.plants[under.item] && c.items[under.item];
   const gr = stream(mix(X, Y, f.seed, 7801 + k * 13));
+  const standing = [...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y1 })), ...fill(piece.spawns ?? []), { x: ARRIVE[0], y: ARRIVE[1] }, { x: RETURN[0], y: RETURN[1] }];
+  const spot = (roll: () => number): { x: number; y: number } | null => {
+    const x = Math.round(80 + roll() * 160);
+    const y = Math.round(130 + roll() * 22);
+    const taken = [...things, ...standing].some((t) => Math.abs(t.x - x) < 26 && Math.abs(t.y - y) < 14) || props.some((p) => p.y > FLOOR + 6 && Math.abs(p.x - x) < (p.w ?? 20) / 2 + 14 && Math.abs(p.y - y) < 14) || zoned.some((z) => x > z.x0 - 10 && x < z.x1 + 10 && y > z.y0 - 10 && y < z.y1 + 10);
+    return taken ? null : { x, y };
+  };
   if (grows && gr() < under!.chance) {
     const plant = c.brew!.plants[under!.item];
-    const busy = [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y1 })), ...fill(piece.spawns ?? []), { x: ARRIVE[0], y: ARRIVE[1] }, { x: RETURN[0], y: RETURN[1] }];
     for (let n = 0; n < 12; n++) {
-      const x = Math.round(80 + gr() * 160);
-      const y = Math.round(130 + gr() * 22);
-      if (busy.some((t) => Math.abs(t.x - x) < 26 && Math.abs(t.y - y) < 14) || props.some((p) => p.y > FLOOR + 6 && Math.abs(p.x - x) < (p.w ?? 20) / 2 + 14 && Math.abs(p.y - y) < 14) || zoned.some((z) => x > z.x0 - 10 && x < z.x1 + 10 && y > z.y0 - 10 && y < z.y1 + 10)) continue;
+      const at = spot(gr);
+      if (!at) continue;
+      const { x, y } = at;
       things.push({ id: `grow.${under!.item}`, nouns: grows.nouns, x, y, reach: 26, icon: plant.icon, take: under!.item, takeSay: plant.took, look: plantLook(plant, mix(X, Y, k, 7803), mix(X, Y, k, 7807)), regrow: c.brew!.regrow });
       break;
     }
   }
+  // Nearer to hand than anything in the walls, so first to be meant by its name.
+  things.unshift(...lieUnder(c, def.id, X, Y, k, spot));
   return {
     id,
     name: plan.name,

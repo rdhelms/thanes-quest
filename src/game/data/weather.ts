@@ -77,7 +77,7 @@ export const weather: WeatherDef = {
   // The old watchtower, the Hanging Tree and the Giant's Table keep the weather their stories are told in.
   keep: ['tower', 'hangtree', 'dolmen'],
   exposed: ['open', 'mere', 'shrine', 'pass'],
-  plants: { starwort: 'clear', crowberry: 'bare', moss: 'bare' },
+  plants: { rimeice: 'clear', amber: 'blown', starwort: 'clear', crowberry: 'bare', moss: 'bare' },
   words: {
     filledTracks: 'Whatever prints there were here, the new snow has filled them in. There is nothing to read until something walks this way again.',
     scouredTracks: 'The wind has scoured the snow smooth here. Whatever prints there were, it has taken them.',

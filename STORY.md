@@ -727,6 +727,15 @@ char are better cooked at a fire. Brekka, Ivar, Runa, Odd and Halla buy what the
 in their own words; Brekka will not take a hare at any price, having eaten nothing else since the
 leaves fell.
 
+What the country gives can also be made into things, by a fire. Nobody in the valley makes much of
+this: it is how people here have always lived, and they say so when they are asked. Toke will not
+have a deer hide sold. Brekka sews, for silver, and thinks little of anybody who buys what they could
+stitch. Odd, once his forge is lit, takes the iron-stone that the silver miners threw aside and draws
+arrowheads out of it, and can put rime-ice into the edge of a blade, so that whatever it cuts is
+slowed. Ivar knows where rime-ice grows, on bare stone on a clear night. Halla's mother had a bead of
+amber, which is thrown up on the shore of a mere after a wind, and which keeps the tongue warm: worn,
+it brings a word of power back sooner.
+
 ## A place of your own
 
 Not every steading in the wild has somebody in it. Some stand empty, with snow drifted in under the
