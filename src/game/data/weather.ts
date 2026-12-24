@@ -61,6 +61,14 @@ export const weather: WeatherDef = {
       comes: ['A fog comes down, white and cold.', 'Mist rises off the snow and thickens into fog.'],
       time: 'There is a freezing fog.',
     },
+    // Only once the winter has broken.
+    rain: {
+      wind: 0.9, sight: 260, fall: 1, cloud: true, bite: 1, night: 0.5,
+      look: ['It is raining, steadily, and the ground is running with it.', 'Rain is coming down, and the far side of the place has gone soft at the edges.'],
+      sky: 'Grey, with rain coming out of it. Not snow: rain.',
+      comes: ['It has started to rain.', 'The rain comes on.'],
+      time: 'It is raining.',
+    },
   },
   next: {
     clear: [['clear', 0.5], ['overcast', 0.25], ['wind', 0.12], ['fog', 0.13]],
@@ -74,6 +82,43 @@ export const weather: WeatherDef = {
   // The first day is kind to somebody new to the country; then each kind of weather comes round
   // once before long, the first storm last, and foretold.
   first: ['overcast', 'snow', 'snow', 'overcast', 'clear', 'clear', 'clear', 'overcast', 'fog', 'fog', 'overcast', 'clear', 'wind', 'wind', 'clear', 'overcast', 'snow', 'heavy', 'blizzard', 'heavy', 'snow', 'overcast'],
+  // Once the winter has broken the weather goes on, and it is another weather: rain (which is snow
+  // above the snow line), mild days, a wind with no edge to it, and mist off the wet ground.
+  thaw: {
+    first: ['rain', 'overcast', 'rain', 'clear', 'clear', 'wind', 'overcast', 'rain', 'fog', 'clear', 'clear', 'overcast'],
+    next: {
+      clear: [['clear', 0.55], ['overcast', 0.3], ['wind', 0.15]],
+      overcast: [['overcast', 0.3], ['rain', 0.4], ['clear', 0.3]],
+      rain: [['rain', 0.4], ['overcast', 0.3], ['clear', 0.15], ['fog', 0.15]],
+      wind: [['wind', 0.3], ['clear', 0.4], ['rain', 0.3]],
+      fog: [['clear', 0.6], ['overcast', 0.4]],
+    },
+    kinds: {
+      clear: {
+        look: ['The sky is clear, and there is some warmth in the sun.', 'A clear day, and mild. Everything that can drip is dripping.'],
+        lookNight: ['A clear night, and not a hard one. Water is running somewhere in the dark.', 'The stars are out, and the puddles have them too.'],
+        sky: 'Clear, and a softer blue than it was.',
+        comes: ['The cloud breaks up, and the sun comes out.', 'The last of the cloud goes over, and the sky is clear.'],
+      },
+      overcast: {
+        look: ['Grey cloud from edge to edge, moving.', 'The cloud is low, and the air under it is mild and wet.'],
+        lookNight: ['Cloud hides the moon and the stars. It is a mild night, and a dark one.'],
+        sky: 'Grey, low, and going somewhere.',
+      },
+      wind: {
+        look: ['A west wind is blowing, wet and strong, with no edge to it.', 'The wind has got up, and the puddles run in front of it.'],
+        sky: 'Rags of cloud, going over fast.',
+        comes: ['The wind is getting up.', 'The wind rises, out of the west.'],
+      },
+      fog: {
+        look: ['Mist is coming up off the wet ground, and everything a little way off is lost in it.', 'A white mist has come down. You can hear water in it on every side.'],
+        sky: 'Mist, white and close.',
+        comes: ['A mist comes up off the wet ground.', 'Mist rises, and thickens.'],
+        time: 'There is a mist.',
+      },
+    },
+    gone: ['rimeice'],
+  },
   // The old watchtower, the Hanging Tree and the Giant's Table keep the weather their stories are told in.
   keep: ['tower', 'hangtree', 'dolmen'],
   exposed: ['open', 'mere', 'shrine', 'pass'],
@@ -81,6 +126,10 @@ export const weather: WeatherDef = {
   words: {
     filledTracks: 'Whatever prints there were here, the new snow has filled them in. There is nothing to read until something walks this way again.',
     scouredTracks: 'The wind has scoured the snow smooth here. Whatever prints there were, it has taken them.',
+    rainedTracks: 'Whatever prints there were here, the rain has washed them out. There is nothing to read until something walks this way again.',
+    rainedFollow: 'There is nothing left to follow: the rain has washed the prints out.',
+    rainedTrail: 'The prints you were following have been washed out by the rain.',
+    noFireRain: 'The rain puts it out as fast as it catches. Get in among trees, or rocks, or wait for it to stop.',
     filling: 'The prints on the ground are losing their edges already.',
     filledFollow: 'There is nothing left to follow: the new snow has filled the prints in.',
     scouredFollow: 'There is nothing to follow. The wind has wiped the snow clean.',
@@ -113,8 +162,11 @@ export const weather: WeatherDef = {
   },
 };
 
-/** Who reads the weather, and how they put it: Halla by the chimney, Ivar by his knees, Brekka by the beasts. */
-const forecast = (lines: Record<'storm' | 'snow' | 'wind' | 'fog' | 'clearing' | 'fair', string>): { if?: Cond[]; say: string }[] => [
+/** Who reads the weather, and how they put it (first, how they put it once the thaw has come): Halla by the chimney, Ivar by his knees, Brekka by the beasts. */
+const forecast = (lines: Record<'storm' | 'snow' | 'wind' | 'fog' | 'clearing' | 'fair', string>, mild: Record<'rain' | 'wind' | 'fair', string>): { if?: Cond[]; say: string }[] => [
+  { if: [{ thaw: 1 }, { sky: 'ahead:rain' }], say: mild.rain },
+  { if: [{ thaw: 1 }, { sky: 'ahead:wind' }], say: mild.wind },
+  { if: [{ thaw: 1 }, { not: { sky: 'ahead:fog' } }, { not: { sky: 'ahead:clearing' } }], say: mild.fair },
   ...(['storm', 'snow', 'wind', 'fog', 'clearing'] as const).map((k) => ({ if: [{ sky: `ahead:${k}` }], say: lines[k] })),
   { say: lines.fair },
 ];
@@ -127,6 +179,10 @@ export const forecastTopics: Record<string, { if?: Cond[]; say: string }[]> = {
     fog: `"Fog. The smoke's lying down on the roofs instead of going up. Out there you'll not see your hand."`,
     clearing: `"It'll blow itself out by and by. They always do. It's the waiting that costs."`,
     fair: `"Fair, for a while. Don't thank me, I only run an inn."`,
+  }, {
+    rain: `"Rain." She listens to the chimney. "I'd forgotten the sound of it coming."`,
+    wind: `"Wind, but a soft one. Good for the washing. There's six weeks of washing."`,
+    fair: `"Fair, and mild with it. Don't thank me, I only run an inn."`,
   }),
   ivar: forecast({
     storm: `"My knees say a storm." He rubs one. "They've never been wrong, and I've never once been glad they were right. Get under something before it comes."`,
@@ -135,6 +191,10 @@ export const forecastTopics: Record<string, { if?: Cond[]; say: string }[]> = {
     fog: `"Fog, by and by. The knees go quiet before a fog. Everything goes quiet."`,
     clearing: `"It's going off. The knees have stopped complaining, and they'd say if there was more."`,
     fair: `"Clear and cold. The knees are content, which is the worst news there is for your fingers. A clear night's the coldest night."`,
+  }, {
+    rain: `"Rain. Both knees." He sounds pleased about it. "I've not had a rain knee since autumn."`,
+    wind: `"Wind, by and by. It'll dry the paths, if it does nothing else."`,
+    fair: `"Fair. The knees have nothing to say, and nor have I."`,
   }),
   brekka: forecast({
     storm: `"Storm. The hares have gone to ground, and the hares know." She taps your chest with the knife. "When the beasts get under cover, you get under cover."`,
@@ -143,6 +203,10 @@ export const forecastTopics: Record<string, { if?: Cond[]; say: string }[]> = {
     fog: `"Fog coming. You'll walk past a wolf at twenty paces and neither of you the wiser. That can go either way."`,
     clearing: `"It's breaking. The beasts'll be out after it, and hungry."`,
     fair: `"Fair. A good day for tracking. A bad night for sleeping out: a clear night bites."`,
+  }, {
+    rain: `"Rain. It'll wash out every print in the country, so if you're tracking anything, track it now."`,
+    wind: `"Wind. It won't touch a print in mud. It'll carry your smell a mile, though."`,
+    fair: `"Fair. And mud. I never thought I'd be glad to see mud."`,
   }),
 };
 

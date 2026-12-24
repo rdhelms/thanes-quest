@@ -13,6 +13,9 @@ const let_ = (cell: string): Cond => ({ flag: `let.${wild(cell)}` });
 const open = (cell: string): Cond => ({ flag: `pass.${wild(cell)}` });
 const shut = (id: string): Cond => ({ not: open(id) });
 
+/** The winter has broken: whoever held a gap because of it has no more reason to. */
+const BROKEN: Cond = { flag: 'winter.broken' };
+
 /** What pays a toll, and how it is offered: as at any pass. */
 const PAY = ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy gap', 'buy'];
 
@@ -77,6 +80,7 @@ const DROVERS = '-2,6';
 const drovers: CrossingDef = {
   name: "Drovers' Notch",
   hold: 'pack',
+  thaw: { if: [{ thaw: 1 }], say: 'The notch is empty. There are deer on the move again, and the wolves have gone after them.' },
   life: ['wolf', 'wolf', 'wolf'],
   opening: 'An old drove road comes across the fell here between two walls of piled stones, and goes into a notch in the wall. At either side of the mouth of it is a ring of blackened fire-stones, and beside the road a standing stone is cut all over with strokes.',
   look: 'Wolves lie across the throat of the notch, chins on their paws, the way dogs wait at a gate. Whatever comes down the road to go %s has to go by them, and they know it.',
@@ -133,6 +137,7 @@ const drovers: CrossingDef = {
 const TOLLHOUSE = '3,6';
 const tollhouse: CrossingDef = {
   name: 'The Toll-House',
+  thaw: { if: [BROKEN], let: true, do: [{ set: 'tollhouse.wiped' }], say: 'Nobody is sitting on the chain, and the chain is down. On the board by the door somebody has wiped out the chalk with a sleeve.' },
   hold: 'reavers',
   opening: 'A toll-house stands at the mouth of the gap: four stone walls, roofless, with smoke going up from inside them. Two posts stand across the road from it with a chain slung between them, and a board is nailed up on the wall beside the door.',
   look: 'Reavers have the toll-house. They keep a fire going inside the walls, and one of them sits on the chain. Whoever goes %s goes under that chain.',
@@ -191,6 +196,10 @@ const ELDMARK = '1,-6';
 const eldmark: CrossingDef = {
   name: 'Eldmark Nick',
   hold: 'reavers',
+  thaw: {
+    if: [BROKEN], let: true,
+    say: '"Go on through," says the woman by the fire. "Keep your silver. They sat down, all of them, in one night, and I slept." She looks at the door on the sledge. "We\'ll not be burning that."',
+  },
   life: ['bandit', 'bandit', 'archer'],
   bare: true,
   opening: 'The nick is bare rock with the wind coming down it. A sledge stands at the mouth of it, piled with house-timbers: beams, a lintel, a pair of doorposts with the marks of hinges on them. On top of all is a door, studded with iron.',
@@ -254,6 +263,7 @@ const eldmark: CrossingDef = {
 const STAG = '-3,-6';
 const stag: CrossingDef = {
   name: 'Stag Spring',
+  thaw: { if: [{ thaw: 1 }], let: true, say: 'The ice has let go of the stag, and the wolves have had it. Water is running where they lay waiting.' },
   hold: 'pack',
   life: ['wolf', 'wolf', 'wolf', 'wolf'],
   opening: 'A spring comes out of the rock at the mouth of the gap, or did: it froze as it ran, in a long grey tongue of ice down over the stones.',
@@ -333,6 +343,7 @@ const carter: CrossingDef = {
 const FERRY = '6,0';
 const ferry: CrossingDef = {
   name: "Ferrymen's Gap",
+  thaw: { if: [BROKEN], let: true, say: '"No fare," says the ferryman. He is standing on the landing with his head on one side. "Hear that? That\'s the mere, letting go. I\'ve a boat under there."' },
   hold: 'reavers',
   life: ['bandit', 'bandit', 'bandit'],
   opening: 'A tent of black tarred canvas stands at the mouth of the gap, with a stovepipe through the top of it and smoke coming out. In front of it the snow has been dug into a landing, square and flat, with steps cut down to it, the way you would dig one at a river.',
@@ -383,6 +394,7 @@ const ferry: CrossingDef = {
 const TALLY = '-6,-5';
 const tally: CrossingDef = {
   name: 'Tally Gap',
+  thaw: { if: [BROKEN], let: true, say: '"Go through," says the old man in the tent. "The reeve has gone to see what the road home is like. Nobody is paying." He dips the pen. "I have written that down too."' },
   hold: 'reavers',
   life: ['bandit', 'archer', 'bandit'],
   opening: 'A tent stands at the mouth of the gap, with its front tied back. Inside it, on a sledge for a table, a great book lies open, with a stone on each page to keep the wind from turning them.',
@@ -429,6 +441,8 @@ const tally: CrossingDef = {
 const ROBBERS = '-6,3';
 const robbers: CrossingDef = {
   name: "Robbers' Gap",
+  // Ulf waits for somebody from Hollowmere, whatever the weather; once he has met one, he has no more to wait for.
+  thaw: { if: [BROKEN, { quest: 'bench', min: 1 }], let: true, say: 'Nobody is at the table. The big man and the others have gone, and left the cask.' },
   hold: 'reavers',
   life: ['bandit', 'bandit', 'archer'],
   opening: 'Somebody has rolled a cask up here, all the way from the valley by the look of the track it has left, and stood it on end in the mouth of the gap for a table. There are seats round it cut out of the snow.',
@@ -498,16 +512,26 @@ export const crossingFolk: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A tall woman sitting by a fire of house-beams, with frost in her eyebrows and an iron key on a thong at her neck. The others have gone to lie down out of the wind.',
     talk: [
+      { if: [BROKEN], say: '"The sledge wants dry ground," says Asgerd. "Then we go home, and see what there is of it."' },
       { if: [{ flag: 'eldmark.watched' }], say: '"You sat up," says Asgerd. "Nobody\'s done that for us since we left." She puts a beam on. "Go on, if you\'re going. They come up after dark."' },
       { say: '"You paid," says Asgerd. "Go on, if you\'re going."' },
     ],
     topics: {
-      door: '"The moot-hall door. Every name in Eldmark is cut in it, and some that aren\'t in Eldmark any more." She does not look at it. "When the last beam\'s gone, we burn it."',
+      door: [
+        { if: [BROKEN], say: '"The moot-hall door. Every name in Eldmark is cut in it." She looks at it. "It\'s staying a door."' },
+        { say: '"The moot-hall door. Every name in Eldmark is cut in it, and some that aren\'t in Eldmark any more." She does not look at it. "When the last beam\'s gone, we burn it."' },
+      ],
       eldmark: '"Three days east, it was. Then the cold came, and the wood went, and we burned the houses one at a time, the empty ones first." She puts a beam on. "Then we came here, with what was left."',
-      key: '"Our door." She closes her hand round it. "It\'s on the sledge. I could open it. There\'s nothing on the other side."',
-      wight: '"They come up the nick after dark, going north," she says. "My mother went up it, the first winter, while we were asleep. That\'s why somebody sits up now."',
+      key: '"Our door." She closes her hand round the key at her neck. "It\'s on the sledge. I could open it. There\'s nothing on the other side."',
+      wight: [
+        { if: [BROKEN], say: '"They sat down." She puts a beam on. "My mother went up there, the first winter. I\'ll go and find where, when the others have slept."' },
+        { say: '"They come up the nick after dark, going north," she says. "My mother went up it, the first winter, while we were asleep. That\'s why somebody sits up now."' },
+      ],
       name: '"Asgerd."',
-      village: '"Hollowmere." She looks at the door on the sledge, and not at you. "We were a village too. Villages don\'t take in villages. They take in people, one at a time, and the people stop being what they were." She puts a beam on. "When the last beam\'s gone, we\'ll see."',
+      village: [
+        { if: [BROKEN], say: '"Hollowmere." She turns it over. "Three days, with dry roads. That\'s near enough to sell each other things."' },
+        { say: '"Hollowmere." She looks at the door on the sledge, and not at you. "We were a village too. Villages don\'t take in villages. They take in people, one at a time, and the people stop being what they were." She puts a beam on. "When the last beam\'s gone, we\'ll see."' },
+      ],
     },
     shrug: '"Ask the door," says Asgerd. "It knows more names than I do."',
     menu: [
@@ -521,14 +545,17 @@ export const crossingFolk: Record<string, CharDef> = {
     nouns: ['bram', 'ferryman'],
     spec: { skin: 'skin', hair: 'grey', hairStyle: 'short', beard: true, tunic: 'blue', legs: 'leather', boots: 'fur', cloak: 'leather' },
     look: 'A big grey ferryman in oilskins, standing on his landing in the snow the way a man stands in a boat.',
-    talk: [{ say: '"Mind the step," says Bram. "She\'s icy on the far side."' }],
+    talk: [
+      { if: [BROKEN], say: '"Mind the step," says Bram. "She\'s wet."' },
+      { say: '"Mind the step," says Bram. "She\'s icy on the far side."' },
+    ],
     topics: {
-      ferry: '"Froze one night with the ferry tied up at the post. I\'ll have her up in the spring." He looks east. "If there\'s a spring."',
+      ferry: [{ if: [BROKEN], say: '"She\'s still under the ice, but the ice is talking. A week, and I\'ll have her up." He looks east. "Two, if I have to do it with this lot."' }, { say: '"Froze one night with the ferry tied up at the post. I\'ll have her up in the spring." He looks east. "If there\'s a spring."' }],
       cart: '"Arne\'s cart. He took the fish up to Eldmark the week the water went, and came back without it. Said wolves." Bram sniffs. "Said fat wolves, which I\'ve never heard of."',
       herring: '"Arne\'s cart. He took the fish up to Eldmark the week the water went, and came back without it. Said wolves." Bram sniffs. "Said fat wolves, which I\'ve never heard of."',
       name: '"Bram. Ferryman. Still."',
     },
-    shrug: '"I only know the water," says Bram, "and there isn\'t any."',
+    shrug: [{ if: [BROKEN], say: '"I only know the water," says Bram. "Ask me in a week."' }, { say: '"I only know the water," says Bram, "and there isn\'t any."' }],
     menu: [{ label: 'The ferry', say: 'ask bram about ferry' }, { label: 'The fish-cart', say: 'ask bram about cart' }],
   },
   reckoner: {

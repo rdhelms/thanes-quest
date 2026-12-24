@@ -350,11 +350,26 @@ export class Renderer {
       }
   }
 
+  /** Rain, so many drops of it, slanting with the wind; held by ISKA, it stands in the air where it was. */
+  private rain(n: number, wind: number, stilled: boolean): void {
+    const t = this.snowT;
+    for (let i = 0; i < n; i++) {
+      const near = i % 3 === 0;
+      const x = Math.floor(hash2(i, 1, 9) * PW + t * wind);
+      const y = Math.floor(hash2(i, 2, 9) * PH + t * (near ? 5 : 3.5));
+      for (let k = 0; k < (stilled ? 1 : near ? 4 : 2); k++) {
+        const yy = (((y - k) % PH) + PH) % PH;
+        this.fb[(PIC_Y + yy) * SW + ((((x - Math.sign(wind) * (k >> 1)) % PW) + PW) % PW)] = spriteColour(R.ice, stilled ? 2 : near ? 1 : 0);
+      }
+    }
+  }
+
   /** The snow out in the weather: none under a clear sky, light, heavy, or driven flat by a gale; held in the air by ISKA. */
   private weatherSnow(sc: Scene, v: SkyView, stilled: boolean): void {
     const fb = this.fb;
     const t = this.snowT;
     const wind = stilled ? 0 : v.wind * v.way;
+    if (v.kind === 'rain') return this.rain(110, wind, stilled);
     const n = [0, 70, 170, 320][v.fall] ?? 0;
     for (let i = 0; i < n; i++) {
       const near = i % 3 === 0;
@@ -378,7 +393,7 @@ export class Renderer {
         }
     }
     // A hard wind lifts the snow off the ground and runs it along in streaks.
-    if (stilled || v.wind < 1.6) return;
+    if (stilled || v.wet || v.wind < 1.6) return;
     const top = sc.walkTop;
     for (let i = 0; i < 110; i++) {
       const y = top + Math.floor(hash2(i, 5, 11) * (PH - top - 2));
@@ -1011,8 +1026,9 @@ export class Renderer {
     for (const a of sim.rs.actors) {
       const char = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
       // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
-      const now = char?.specWhen?.findIndex((w) => all(sim, w.if)) ?? -1;
-      const spec = now >= 0 ? { ...char!.spec, ...char!.specWhen![now].spec } : char ? char.spec : sim.content.enemies[a.ref]?.spec;
+      const who = char ?? sim.content.enemies[a.ref];
+      const now = who?.specWhen?.findIndex((w) => all(sim, w.if)) ?? -1;
+      const spec = now >= 0 ? { ...who!.spec, ...who!.specWhen![now].spec } : who?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
       person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
@@ -1154,15 +1170,7 @@ export class Renderer {
       // That holds for the places made by hand out there too (the gate, the Hanging Tree), not only the generated country.
       const cell = at ?? sim.content.frontier?.grid[st.room] ?? null;
       if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
-        for (let i = 0, n = 70 + Math.min(80, far * 10); i < n; i++) {
-          const near = i % 3 === 0;
-          const x = Math.floor(hash2(i, 1, 9) * PW - t * 0.6);
-          const y = Math.floor(hash2(i, 2, 9) * PH + t * (near ? 5 : 3.5));
-          for (let k = 0; k < (near ? 4 : 2); k++) {
-            const yy = (((y - k) % PH) + PH) % PH;
-            fb[(PIC_Y + yy) * SW + ((((x + (k >> 1)) % PW) + PW) % PW)] = spriteColour(R.ice, near ? 1 : 0);
-          }
-        }
+        this.rain(70 + Math.min(80, far * 10), -0.6, stilled);
       } else
       for (let i = 0, n = hung ?? (loosed ? 320 : still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {
         const near = i % 3 === 0;

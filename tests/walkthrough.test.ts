@@ -542,7 +542,7 @@ describe('a Thane', () => {
     expect(bot.say('ask tova about her knitting')).toContain('but worse');
     // Talked to, she gives the Thane what she made of it, for the road north, and puts it on them herself.
     expect(bot.say('talk to tova')).toContain('hole for your head');
-    expect(sim.p.wrap).toBe('muffler');
+    expect(sim.p.gear?.neck).toBe('muffler');
     bot.door('village');
     bot.door('inn');
     bot.meet('halla');

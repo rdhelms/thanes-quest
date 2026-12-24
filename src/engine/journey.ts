@@ -49,7 +49,8 @@ export function journeyBar(sim: Sim, id: string): string | null {
   const c = sim.content;
   const from = cellOf(c, sim.state.room);
   const to = cellOf(c, id);
-  if (!from || !to || !named(sim, id) || !been(sim, id)) return sim.text('journeyUnknown');
+  if (!from || !to || !been(sim, id)) return sim.text('journeyUnknown');
+  if (!named(sim, id)) return sim.text('journeyUnnamed');
   if (from[0] === to[0] && from[1] === to[1]) return sim.text('journeyHere');
   // Beyond the gate there is only the road, and it is walked.
   const hand = placeAt(c, from[0], from[1]);

@@ -2,6 +2,7 @@
 // learn-by-doing skills (and their perks) that all of it feeds.
 
 import { noticeIn } from './weather';
+import { thawAt } from './thaw';
 import { coldBlow, coldBreath } from './cold';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
@@ -11,6 +12,9 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { beastAI } from './wildlife';
 import type { ActorState, Dir, EnemyDef, Shot } from './types';
+
+/** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
+const tame = (sim: Sim, a: ActorState): number => (sim.content.enemies[a.ref]?.spec.body && thawAt(sim) > 0 ? 0.6 : 1);
 
 /** Practice needed for the next skill level: gentle at first, steep for a master. */
 const skillNeed = (lv: number): number => 8 + lv * 2 + Math.floor(Math.max(0, lv - 10) ** 2 * 0.06);
@@ -77,7 +81,14 @@ export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some(
  * somebody going quietly. Whoever holds a pass holds the whole gap, quiet or not.
  */
 export function postOf(sim: Sim, a: ActorState): number {
+  if (atPeace(sim, a)) return -1;
   return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 : a.ai.post;
+}
+
+/** Talked with, and not one of them struck: the player may come right up to them. */
+function atPeace(sim: Sim, a: ActorState): boolean {
+  const truce = sim.content.enemies[a.ref]?.truce;
+  return !!truce && all(sim, truce) && !sim.rs.actors.some((b) => b.kind === 'enemy' && sim.content.enemies[b.ref]?.truce && (b.act === 'dead' || b.hp < (b.ai.max ?? sim.content.enemies[b.ref]!.hp)));
 }
 
 /** Hostile, and out to hurt the player now: not merely keeping its own ground. */
@@ -590,7 +601,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     // In a fog or a storm, nothing sees further than anybody can.
-    const notice = noticeIn(sim, (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) || passing(sim, a) ? 0.5 : 1));
+    const notice = noticeIn(sim, (def.ai === 'archer' ? 170 : def.drift ? 72 : 120) * (hushed(sim) || passing(sim, a) ? 0.5 : 1) * tame(sim, a));
     // The dead before warded ground have eyes for nothing else, until somebody lays a hand on them.
     const rapt = !!def.drift && !!warded(sim, a);
     // The dead on their road turn for somebody coming at them, or brushing past them: not for

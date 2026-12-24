@@ -157,13 +157,14 @@ const runWorld = async (cap, min = 250) => {
 // How long a person would have been playing: the time the world ran, a few seconds to see and do
 // each thing, and the time to read the words that came up (at 240 words a minute).
 const CLOCK = path.join(OUT, 'clock.json');
+const STARTED = Date.now();
 const clock = (tell, cmds, said) => {
   const c = fs.existsSync(CLOCK) ? JSON.parse(fs.readFileSync(CLOCK, 'utf8')) : { seconds: 0, tick: 0 };
   const tick = tell ? tell.tick : c.tick;
-  // A game taken up again from a save ("Try again", Restore) starts from an earlier tick: the
-  // world's own count says nothing then about how long ran since, so only a new game (which
-  // starts near nought) is counted from its start.
-  c.seconds += (tick >= c.tick ? tick - c.tick : tick < 600 ? tick : 0) / 20;
+  // The world's own count leaps where nobody sat and waited: a night slept through, a long walk
+  // home, a game taken up again from a save after a reload. So no more of it is counted than
+  // there was real time for since this command began.
+  c.seconds += Math.min(Math.max(0, tick - c.tick) / 20, (Date.now() - STARTED) / 1000);
   c.tick = tick;
   for (const x of cmds) c.seconds += x.startsWith(':') ? 3 : 3 + x.length / 4;
   c.seconds += said.join(' ').split(/\s+/).filter(Boolean).length / 4;

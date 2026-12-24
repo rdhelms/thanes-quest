@@ -267,6 +267,7 @@ export const brew: BrewDef = {
     had: 'You look about for more %s, and find none. You have had what was here.',
     covered: 'You look about for %s, and find none: not in this weather.',
     noRecipes: 'Nothing you carry has anything in common with anything else, by what you know so far. Taste things, smell them, ask Runa, and brew them, to find out more.',
+    firstPick: 'Runa buys anything that grows, and knows what it does. To find out for yourself, taste it or smell it, from your bag. Two different kinds brewed together over a fire make a draught, and Runa and Halla both sell a little pot to do it in.',
     firstBrew: 'Tip: what two things have in common is what the draught does, and brewing shows you which. The journal keeps what you have found out.',
     knownLine: 'Known: %s.',
     noneKnown: 'You do not know yet what it does. There are three things in it to find: a taste would tell you one, and a smell another.',

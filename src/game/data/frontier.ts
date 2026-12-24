@@ -615,6 +615,11 @@ export const frontier: FrontierDef = {
   // Between the first wall and the last, on the way to the gate, is the road the dead walk, all of
   // them going north. The living keep out of their way: a few of the dead, now and then, and
   // nothing else.
+  // When the winter breaks, near half of those who had been living off the road go home.
+  gone: {
+    if: [{ flag: 'winter.broken' }], odds: 0.45,
+    look: 'A camp with nobody in it. The fire is burning down and the tents hang open. Whoever was here has gone, all together, and taken only what they could carry.',
+  },
   deadRoad: { side: 'n', from: 6, to: 10, life: [['wight']], quiet: 0.6, most: 2 },
   // Walls of rock round the valley's country, one beyond another, each crossed only at a pass that
   // somebody holds. The first stands a long day's walking out: past every place with a name.
@@ -630,6 +635,10 @@ export const frontier: FrontierDef = {
     holds: [
       {
         id: 'reavers',
+        thaw: {
+          if: [{ flag: 'winter.broken' }],
+          say: ['Nobody holds the gap now. Their fire is burning down, and their tracks go off in a line, the way people walk who are going home.', 'The gap is empty. Whoever held it has gone, and left the fire.', 'Nobody asks you for anything. The reavers have packed up and gone, and the gap is only a gap.'],
+        },
         life: [['bandit', 'archer', 'bandit'], ['chief', 'archer', 'bandit'], ['chief', 'archer', 'bandit', 'archer'], ['chief', 'chief', 'archer', 'archer']],
         first: ['Toll', 'Reaver', 'Ransom', "Robbers'", "Thieves'"],
         // Each line is one of several, so that no two passes in sight of each other say the same.

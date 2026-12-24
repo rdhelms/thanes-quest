@@ -7,6 +7,7 @@ import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
 import { toldAt } from './glimpse';
+import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
@@ -152,14 +153,16 @@ export class Sim {
       // The player's own fire, or its ashes, is part of the picture where it was made.
       const fire = campProps(this, id);
       this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : [])])));
+      thawScene(sc, thawDrawn(this, id, def.kind), [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
   }
 
   /** Identifies the room's picture as it stands now, including which conditional parts are showing. */
   sceneKey(id = this.state.room): string {
-    const when = roomOf(this.content, id)!.scene.when;
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id);
+    const { when, kind } = roomOf(this.content, id)!.scene;
+    const thaw = thawDrawn(this, id, kind);
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + (thaw ? `*${thaw}` : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -268,7 +271,7 @@ export class Sim {
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   private told(text: string): string {
-    return toldAt(text, this.state.room, this.state.flags);
+    return thawed(this, toldAt(text, this.state.room, this.state.flags));
   }
   /** The last things told here, in the game's own voice. */
   heard: string[] = [];
@@ -394,6 +397,23 @@ export class Sim {
   /** Does something worn keep this from being lost (the strength of a blow in numb hands, a step in deep snow)? */
   keeps(what: Kept): boolean {
     return this.wearing().some((id) => this.content.items[id]?.keeps?.includes(what));
+  }
+
+  /** Put on something carried, in its place. Whatever was worn there already comes off, and is what is given back. */
+  putOn(id: string): string | null {
+    const p = this.p;
+    const it = this.content.items[id];
+    let was: string | null = null;
+    if (it.kind === 'armor') [was, p.armor] = [p.armor ?? null, id];
+    else if (it.kind === 'trinket') [was, p.trinket] = [p.trinket ?? null, id];
+    else if (it.kind === 'wrap') [was, p.wrap] = [p.wrap ?? null, id];
+    else if (it.kind === 'gear' && it.slot) {
+      was = p.gear?.[it.slot] ?? null;
+      p.gear = { ...p.gear, [it.slot]: id };
+      // A save from when a muffler was worn as a cloak is has it there still.
+      if (p.wrap === id) p.wrap = null;
+    }
+    return was && was !== id && p.inv[was] ? was : null;
   }
 
   /** Take one thing off, or out of the hand, whatever it is worn as. True if it was on. */

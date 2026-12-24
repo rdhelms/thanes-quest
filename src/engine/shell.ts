@@ -109,6 +109,8 @@ const SETTLE = 60;
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
+/** How near somebody must be to be offered a word with (depth counting double): the player goes up to them to say it. */
+const TALK = 84;
 
 /**
  * Something offered as a button: its label, the line it stands for, the digit key that does the
@@ -1059,6 +1061,9 @@ export class Shell {
         }
       } else if (m.k === 'map' && key === 'Enter' && this.mapTarget()) {
         this.askJourney(this.mapTarget()!);
+      } else if (m.k === 'map' && key === 'Enter' && this.mapBar()) {
+        // Pointed at and not to be walked to: the reason is given, and the map is still there under it.
+        this.modals.unshift({ k: 'msg', text: this.mapBar()! });
       } else if (m.k === 'map' && key.startsWith('Arrow')) {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
         const [x0, y0, x1, y1] = this.mapBounds();
@@ -1240,14 +1245,18 @@ export class Shell {
     if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
     else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
+    // By a door, going in at it, as going out is offered indoors.
+    if (sim.room.scene.kind === 'outdoor' && sim.room.doors?.some((d) => all(sim, d.if) && dist((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2) <= 70)) here.push({ label: 'Go in', line: 'go in' });
     const people = sim.rs.actors.filter((a) => a.kind === 'npc' && c.chars[a.ref]);
     // Whoever was offered last stays offered a little further off, so that a button does not
     // blink out under a thumb as somebody shifts their feet, or the nearest changes by a step.
-    const nearest = people.filter((a) => dist(a.x, a.y) <= 48).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
-    const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= 64);
+    const nearest = people.filter((a) => dist(a.x, a.y) <= TALK).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
+    const kept = people.find((a) => a.ref === this.talkOffer && dist(a.x, a.y) <= TALK + 16);
     const who = kept && (!nearest || dist(nearest.x, nearest.y) > dist(kept.x, kept.y) - 6) ? kept : nearest;
     this.talkOffer = who?.ref ?? null;
-    if (who) here.push({ label: `Talk to ${c.chars[who.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[who.ref].nouns[0]}` });
+    // Where several stand together, each has a button, the nearest first: nobody should have to be typed to.
+    const others = people.filter((a) => a !== who && dist(a.x, a.y) <= TALK).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y)).slice(0, 2);
+    for (const a of who ? [who, ...others] : []) here.push({ label: `Talk to ${c.chars[a.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[a.ref].nouns[0]}` });
     // Somebody hostile who has words and is keeping to their own ground can be spoken to, rather than fought.
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
     if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
@@ -1523,6 +1532,14 @@ export class Shell {
     if (!at) return null;
     const id = placeAt(this.content, at[0] + m.dx, at[1] + m.dy);
     return journeyBar(this.sim, id) ? null : id;
+  }
+
+  /** Why the place under the open map's cursor cannot be walked to from here, if it cannot. */
+  private mapBar(): string | null {
+    const m = this.modal;
+    const at = cellOf(this.content, this.sim.state.room);
+    if (m?.k !== 'map' || !(m.dx || m.dy) || !at) return null;
+    return journeyBar(this.sim, placeAt(this.content, at[0] + m.dx, at[1] + m.dy));
   }
 
   /** Asked from the map: walk to the place under its cursor? Staying goes back to the map. */

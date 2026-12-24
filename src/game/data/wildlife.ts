@@ -27,6 +27,7 @@ export const wildEnemies: Record<string, EnemyDef> = {
   hare: {
     id: 'hare', name: 'mountain hare', nouns: ['hare'], ai: 'prey', hp: 2, dmg: 0, speed: 2.9,
     spec: { body: 'hare', skin: 'white', hair: 'white', hairStyle: 'short', tunic: 'white', legs: 'white', boots: 'white' },
+    specWhen: [{ if: [{ thaw: 2 }], spec: { skin: 'wood', hair: 'wood', tunic: 'wood', legs: 'wood', boots: 'wood' } }, { if: [{ thaw: 1 }], spec: { hair: 'wood', tunic: 'wood' } }],
     look: 'A mountain hare in its winter white, with black tips to its ears.',
     about: ['A hare is out on the snow, nibbling at whatever pokes through it.', '%s are out on the snow, nibbling at whatever pokes through it.'],
     kills: '',
@@ -50,6 +51,7 @@ export const wildEnemies: Record<string, EnemyDef> = {
   ptarmigan: {
     id: 'ptarmigan', name: 'ptarmigan', nouns: ['ptarmigan'], ai: 'prey', hp: 2, dmg: 0, speed: 1,
     spec: { body: 'bird', skin: 'white', hair: 'ink', hairStyle: 'short', tunic: 'white', legs: 'white', boots: 'white' },
+    specWhen: [{ if: [{ thaw: 2 }], spec: { skin: 'wood', tunic: 'wood' } }, { if: [{ thaw: 1 }], spec: { tunic: 'wood' } }],
     look: 'A ptarmigan in its winter white, plump as a loaf, with a black tail and a red comb over the eye.',
     about: ['A ptarmigan is picking about in the snow.', '%s are picking about in the snow.'],
     kills: '',
@@ -133,7 +135,7 @@ export const wildItems: Record<string, ItemDef> = {
     use: [{ heal: 10 }, { say: 'You shave it thin with your knife and eat it frozen, the way the fishers do. It tastes of cold water and nothing else, and it fills you.' }],
   },
   foxpelt: {
-    id: 'foxpelt', weight: 2, icon: 'pelt', name: 'fox pelt', nouns: ['foxpelt'], kind: 'wrap', warm: 12, wear: { scarf: 'stoneW' },
+    id: 'foxpelt', weight: 2, icon: 'pelt', name: 'fox pelt', nouns: ['foxpelt'], kind: 'gear', slot: 'neck', warm: 12, wear: { scarf: 'stoneW' },
     look: 'A fox\'s winter pelt, red and thick, with the brush still on it. Brekka would give silver for it, and so would the smith. Worn round the neck, it keeps the wind off a little.',
     don: [{ say: 'You wind the fox pelt round your neck, brush and all. It keeps the wind off your throat.' }],
   },

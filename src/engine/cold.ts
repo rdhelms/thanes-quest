@@ -8,6 +8,7 @@ import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { mix } from './noise';
 import type { Sim } from './sim';
+import { thawing } from './thaw';
 import { skyBite, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
 
@@ -208,7 +209,9 @@ export function bite(sim: Sim): number {
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
   // A hood keeps half the wind out of it.
   const wind = windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
-  return c.rate * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
+  // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
+  const mild = thawing(sim) ? 0.5 : 1;
+  return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
 }
 
 /** Warmth put back (or, less than nothing, taken away), where the cold bites at all. */

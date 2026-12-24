@@ -769,7 +769,8 @@ export const barrow: RoomDef = {
       { if: CAME, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
       { if: LAID, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
       // Ragna Toft, under the stone of her own people, outside the door.
-      { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 76, y: 150, seed: 31 }] },
+      { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 70, y: 152, seed: 31, v: 'grave' }] },
+      { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], props: [{ t: 'doorkey', x: 76, y: 153 }] },
     ],
   },
   things: [
@@ -784,7 +785,7 @@ export const barrow: RoomDef = {
       lookWhen: [{ if: CAME, look: 'A great many feet, large and small, all of Hollowmere\'s, going up together and coming back in ones and twos. And the ruts of a sledge.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     {
-      id: 'stones', nouns: ['menhir', 'cairn', 'ragna', 'key'], x: 96, y: 138, reach: 60, look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.',
+      id: 'stones', nouns: ['menhir', 'cairn', 'ragna', 'key'], x: 90, y: 140, reach: 60, tryWhen: [{ if: [{ flag: 'bier.buried' }], try: ['look at the cairn'] }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it. They are not words you could learn. They have the look of names.',
       lookWhen: [
         { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door. An iron door-key hangs on a thong from the top stone.' },
         { if: [{ flag: 'bier.buried' }], look: 'Two smaller stones flank the path like door-wardens, each with a rune cut in it, like names. At the foot of the left-hand one is a new cairn of field stones, long enough for somebody lying down, outside the door.' },

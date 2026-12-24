@@ -6,7 +6,7 @@
 import { buildScene } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TollDef, TrailWords } from './types';
+import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
@@ -386,6 +386,7 @@ export interface PassHold {
   far: string;
   mark: 'fire' | 'bones' | 'none';
   toll?: TollDef;
+  thaw?: StoodDown;
   cross?: CrossingDef;
 }
 
@@ -403,6 +404,7 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
   const base = holds.find((h) => h.id === cross?.hold) ?? holds[mix(X, Y, f!.seed, 23) % holds.length];
   const m = marchOf(c, ringOf(X, Y));
   const k = mix(X, Y, f!.seed, 29);
+  const thaw = cross?.thaw === false ? undefined : cross?.thaw ?? base.thaw;
   const toll: TollDef | undefined = cross?.toll === false || !base.toll ? undefined : { ...base.toll, ...(cross?.toll ?? {}) };
   return {
     id: base.id,
@@ -416,6 +418,7 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
     far: cross?.far ?? byPlace(base.far, k),
     mark: cross?.mark ?? base.mark,
     ...(toll ? { toll } : {}),
+    ...(thaw ? { thaw: { ...thaw, say: byPlace(thaw.say, k) } } : {}),
     ...(cross ? { cross } : {}),
   };
 }
@@ -1084,6 +1087,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
   // Where the ground keeper's den holds bones of its own, the country's other bones keep away from it.
   let remains = false;
+  // Whoever keeps it goes home when the winter ends.
+  let left = false;
   // Where whatever keeps this ground has it, for a trail that ends here.
   let keptAt: [number, number] | null = null;
   if (dwellers.length && f.keep) {
@@ -1106,6 +1111,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // Wolves that keep company with a bear are keeping its ground, not a kill.
       if (den && f.text.denKeeps) sp.keeps = f.text.denKeeps;
     });
+    // Some who had only been out here because of the winter go home when it ends.
+    if (!beasts && f.gone && !sight?.life && kr() < f.gone.odds) {
+      left = true;
+      dwellers.forEach((sp) => (sp.if = [...(sp.if ?? []), ...f.gone!.if.map((x): Cond => ({ not: x }))]));
+    }
     // A kill is left lying where it was made, to be looked at, whoever is keeping it; and what is
     // left on it can be had, by somebody who has seen off whatever was keeping it.
     if (beasts && !den && f.text.kill) {
@@ -1181,6 +1191,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // Whoever only keeps ground beside the way does not hold it: it is open to whoever has come by it.
       if (cross.kept) rules.push({ enter: true, if: [shut], do: [{ set: `pass.${id}` }, { set: `let.${id}` }] });
     }
+    // Some give it up of their own accord, when the reason for holding it is gone.
+    if (hold.thaw) rules.push({ enter: true, if: [shut, ...hold.thaw.if], do: [{ run: 'letBy', arg: hold.thaw.let ? id : `${id}:gone` }, ...(hold.thaw.do ?? []), { say: String(hold.thaw.say) }] });
     // Whoever holds a pass for what can be taken off travellers will take it as a toll, and let them by.
     if (toll) {
       rules.push({ on: toll.on, if: [shut, { quiet: false }], do: [{ run: 'payToll', arg: id }] });
@@ -1508,7 +1520,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     rules.push({ on: ['follow', 'follow *'], do: [{ say: f.text.deadTrack[1] }] });
   }
   const pile = biome === 'steading' && at('woodpile');
-  if (pile && f.text.woodpile) things.push({ id: 'woodpile', nouns: ['woodpile'], x: pile.x + 16, y: pile.y, reach: 400, look: npcs.length ? f.text.woodpile : f.text.woodpileLeft ?? f.text.woodpile });
+  if (pile && f.text.woodpile) things.push({ id: 'woodpile', nouns: ['woodpile'], x: pile.x + 16, y: pile.y, ...(npcs.length ? { reach: 400, look: f.text.woodpile } : { reach: 56, try: ['take wood'], look: f.text.woodpileLeft ?? f.text.woodpile }) });
   const barrel = biome === 'steading' && at('barrel');
   if (barrel && f.text.barrel) things.push({ id: 'barrel', nouns: ['barrel'], x: barrel.x, y: barrel.y, reach: 400, look: f.text.barrel });
   const isSet = (fl: string[]): Cond[] => fl.map((flag) => ({ flag }));
@@ -1516,6 +1528,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(atWall && f.text.wallDead && c.rest?.length ? [{ if: c.rest, look: describe(wayText(), false, ' ' + f.text.wallDead.restedSeen) }] : []),
     ...(rested && f.text.deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${f.text.deadRestSeen}` })) : []),
     ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
+    ...(left && biome === 'camp' && !bare ? [{ if: [...f.gone!.if, { quiet: true } as Cond], look: f.gone!.look }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
     ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
     ...(hold?.cross?.let ? [{ if: [{ flag: `let.${id}` }], look: describe('', hold.cross.let) }] : []),

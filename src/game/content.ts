@@ -15,6 +15,7 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
@@ -436,6 +437,8 @@ enemies.mourner = {
   look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He stands at the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
   warn: 'An old reaver at the end of a sledge lifts one hand off it, palm out, and puts it back. "We\'re not here for anything of yours," he calls.',
   hail: '"I can hear you from there," says the old reaver. "My ears are older than the rest of me, but not by much."',
+  // He has said his piece: whoever has heard it may come and look at what is on the sledge.
+  truce: [{ flag: 'bier.asked' }, { not: { flag: 'bier.fought' } }],
   notice: 'The old reaver has taken his hand off the sledge, and the others are coming with him.',
   strikes: 'The old reaver\'s blade. He is slower than he was, and not by much.',
   dead: 'The old reaver, dead beside the sledge, with one hand still out toward it. On a thong round his neck is an iron door-key.',
@@ -450,6 +453,7 @@ enemies.bearer = {
   spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur' },
   look: 'A reaver in a fur cloak, with a spear, standing between you and the sledge. He has the look of somebody who has pulled a heavy load a long way.',
   hail: 'The reaver looks at the old man on the sledge, and leaves it to him.',
+  truce: [{ flag: 'bier.asked' }, { not: { flag: 'bier.fought' } }],
   notice: 'The reavers by the sledge have their spears up.',
   strikes: 'A reaver\'s spear.',
   dead: 'A reaver, dead in the snow by the sledge. Round his neck, on a thong, is an iron door-key.',
@@ -480,8 +484,17 @@ enemies.treechief = {
   ...enemies.chief,
   id: 'treechief',
   warn: '"That\'s far enough," calls a big man in a fur cloak, from under the tree. The others are getting up. "Go round."',
-  hail: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."',
+  hail: [
+    { if: [{ flag: 'winter.broken' }], say: '"Come up to it, if you want," says the big man in the fur cloak. He is looking at the ropes. "They\'ve stopped pulling."' },
+    { say: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."' },
+  ],
+  topics: {
+    ragna: [{ if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
+    wight: [{ if: [{ flag: 'winter.broken' }], say: '"Every one of them was pulling at the rope, night and day, to get north. Then they weren\'t." He looks at you. "I don\'t ask what did it."' }],
+  },
+  truce: [{ flag: 'winter.broken' }],
 };
+for (const id of ['treebandit', 'treearcher'] as const) enemies[id] = { ...enemies[id === 'treebandit' ? 'bandit' : 'archer'], id, truce: enemies.treechief.truce };
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
@@ -748,10 +761,10 @@ const rules: Rule[] = [
   // "Wait for night", "wait till morning": waiting is waiting.
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
   { on: 'wait', if: [{ calm: false }], do: [{ say: 'Not with that about.' }] },
-  { on: 'wait', if: [{ flag: 'winter.broken' }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
+  { on: 'wait', if: [{ thaw: 1 }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
   { on: 'wait', do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. It is still cold.' }] },
   { on: ['shout', 'shout *'], do: [{ say: 'Your voice rolls off toward the mountains. Something up there may have heard it.' }] },
-  { on: ['listen', 'listen *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'Wind, and under it water: dripping, running, talking to itself under the ice.' }] },
+  { on: ['listen', 'listen *'], if: [{ thaw: 1 }], do: [{ say: 'Wind, and under it water: dripping, running, talking to itself under the ice.' }] },
   { on: ['listen', 'listen *'], do: [{ say: 'Wind, and under it the creak of snow settling.' }] },
   { on: ['smell', 'smell *'], do: [{ say: 'Snow, and pine. Cold has a smell of its own, you are finding.' }] },
   { on: ['sit', 'sit *'], do: [{ say: 'You sit down in the snow for a moment. The cold comes up through you, and you stand again.' }] },
@@ -760,13 +773,13 @@ const rules: Rule[] = [
   { on: ['sell', 'sell *'], do: [{ say: 'Nobody here is buying.' }] },
   { on: ['chop', 'chop *'], do: [{ say: 'It does not need chopping, and would not thank you.' }] },
   { on: ['wish', 'wish *'], do: [{ say: 'You wish, briefly and hard. Nothing changes, which is the usual arrangement.' }] },
-  { on: ['warm', 'warm *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'You blow on your fingers, out of habit, and find they did not need it.' }] },
+  { on: ['warm', 'warm *'], if: [{ thaw: 1 }], do: [{ say: 'You blow on your fingers, out of habit, and find they did not need it.' }] },
   { on: ['warm', 'warm *'], do: [{ say: 'You blow on your fingers. They stay cold. Everything stays cold.' }] },
   { on: ['bye', 'bye *'], do: [{ say: 'You nod. Nods are free.' }] },
   { on: ['yes', 'no'], do: [{ say: 'Nobody has asked you anything.' }] },
   { on: ['curse', 'curse *'], do: [{ say: 'You swear at the cold. It does not mind.' }] },
   { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Runewords are learned by reading the standing stones that hold them.' }] },
-  { on: ['melt', 'melt *', 'melt * *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'Give it a week. Everything else is.' }] },
+  { on: ['melt', 'melt *', 'melt * *'], if: [{ thaw: 1 }], do: [{ say: 'Give it a week. Everything else is.' }] },
   { on: ['melt', 'melt *', 'melt * *'], do: [{ say: 'You breathe on it until your lips are numb. It does not notice. Nothing you carry is hot enough to argue with a winter like this one.' }] },
   { on: ['freeze', 'freeze *'], do: [{ say: 'It is frozen enough already. Everything here is.' }] },
   { on: ['skate', 'skate *'], do: [{ say: 'There is nothing here smooth enough to slide on.' }] },
@@ -967,6 +980,7 @@ export const content: Content = {
   rest: [{ flag: 'winter.broken' }],
   cold,
   weather,
+  thaw,
   brew,
   make,
   text,

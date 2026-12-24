@@ -34,10 +34,12 @@ function carried(sim: Sim): string {
 }
 
 /** Whoever holds a pass lets the player by: they go from it, and it is open. */
-function letBy(sim: Sim, id: string): void {
+function letBy(sim: Sim, arg: string): void {
+  // `id:gone`: they have left it, and nobody stays to stand aside.
+  const [id, gone] = arg.split(':');
   sim.rs.actors = sim.rs.actors.filter((a) => !a.id.startsWith(`${id}:hold`));
   sim.state.flags[`pass.${id}`] = true;
-  sim.state.flags[`let.${id}`] = true;
+  if (!gone) sim.state.flags[`let.${id}`] = true;
   // Whoever stays on, once they have let the player by, is to be seen at once.
   if (sim.state.room === id) sim.muster();
   sim.award(`pass.${id}`, 5);
@@ -691,10 +693,10 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say(`${how[s]}${wear}${fire}`);
   },
 
-  /** Wrapped in something given, without a word about it: whoever gave it saw to that. */
+  /** Something given put straight on, without a word about it: whoever gave it saw to that. */
   wrapIn: (sim, arg) => {
     const id = String(arg);
-    if (sim.p.inv[id]) sim.p.wrap = id;
+    if (sim.p.inv[id]) sim.putOn(id);
   },
 
   /** Odd improves what the player carries. `arg` is "weapon" or "armor". Each step costs more than the last. */
