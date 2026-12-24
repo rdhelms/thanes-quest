@@ -450,3 +450,23 @@ A stone with a rune: "None of them is a word you know." ooh so there's more word
 Fang Gap. Bones, wolves, a bear "asleep", "a heap of snow". DOESN'T FIT (drawn): bear is standing up with its eyes open.
 Two wolves came and I parried and killed BOTH in about four seconds. RIPOSTE RIPOSTE. I'm so much better than I was. Blade 18.
 Walked past the bear and it did this: "The bear's paw comes round like a door in a gale." Dead in two hits, from full. ok. ok. one more go.
+7h05. GOT THE BEAR. Ward up, parry, hit, parry, hit, drank two potions, I had a sliver left and it had a sliver left. "**The last of the pack is down, and the gap is open.**" I actually said YES out loud. shot: gap-is-open. That's the best fight I've had, the toll-house one was more people but this one I lost first.
+(Controls: I still stop facing it sometimes and hit air. Twice in that fight. If I'd died from that I'd have thrown the phone.)
+Went through with no health to have a look. "Pines on every side, their boughs sprung up again and dripping. **The tracks on this side of the wall are bigger.**" NOPE. NOPE. Going home.
+DOESN'T FIT (words), small: same place says "A gap goes through it to the west. There is a gap through it to the west." twice in a row.
+
+## Stopped (16:29 UTC, 7h07, third evening)
+
+Stopped because I'm nearly dead, it's late and the tracks are bigger. Went home with the coal so I'm in my own bed for next time. Not bored. This is the first evening I stopped with a list.
+
+Would I open it tomorrow without anybody reminding me? **Yes**, and it's more yes than last night. Last night I came back to be nosy. Now there's: the bell in the lake (still haven't seen it, TOLD not kept yet), what makes the bigger tracks, stones with words I don't know, 222 silver and nothing I know I want, and whether there's another empty house (the map's got a flag on "The Lee Hut"). My friends would still be on something else and I might do that first.
+
+## Retelling (after the third evening)
+
+So I'd finished it. The ending's done, everything's melting. And there's these empty huts out in the wild and I thought they were just scenery but you can fix the roof and hang food up and light the fire, and then you go to sleep and IN THE MORNING SOMEBODY LIVES THERE. And they made a road. On the map. By themselves. And a shop opened in my village because of it. I did three. The last one is this charcoal woman called Dagny who's like "sit upwind, you'll thank me."
+Then somebody in the pub said there's a bell in a frozen lake a long way east so I went, and I thought the map stopped at this cliff but there's a gap with a crashed fish cart and wolves too fat to move, and the other side is a whole other bit. There was a bag up a tree and I SHOT THE STRING with my bow and money fell out, nobody told me to do that. There's a dead guy who had a potion "in a pocket the bear did not find". I pulled a box out of a lake while a bear was after me and it had someone's letter in and it wouldn't let me keep the letter. And then a bear killed me and then I killed the bear. Never found the bell.
+
+### Against the bar
+
+Reached for it: the cut string, the box coming up and going down again with the bear waking, the road growing on the map by itself. Those are things I'd say to somebody the next day without being asked. Every screen in the east had something in it I wanted.
+Fell short: the fight still hits air because of which way I'm facing; the letter; the "¦ ⟧" symbols; and the houses thing, the best thing in the game, I found by accident after the credits.
