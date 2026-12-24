@@ -415,3 +415,15 @@ suppose, but it felt like an accident.
 DOESN'T FIT: when I went back to him he called "We're not here for anything of yours", as if we'd
 never met.
 The cairn should be by the barrow, on my way north. I want to see the key.
+13:03 (clock 2 h 51, really about 2 h 10). Rich! 105 silver. Odd also gave me 25 "for the sword, if
+you bought it. If you didn't, buy it." So I did: mail shirt, shield, sword, all of it. Not because I
+want to fight, because an old man stabbed me. "He did not die in it. He died out of it. Let that be a
+lesson." Ha! And his girl has named the bellows and he's not to tell me what. Odd has six lines and I
+adore him.
+DOESN'T FIT: my grey cloak isn't (worn) in the bag. When did that come off? It turns out Tova's
+muffler took it off, and nobody said. So I put the cloak on ("over everything else") and it took off
+TOVA'S MUFFLER, again without a word. (shots/muffler-off) You cannot make me choose between a warm
+coat and the thing a seven year old made me! Who can't wear a scarf with a coat? I put the muffler
+back on, of course, cold or not. The bag says "Marta's muffler in every stitch. It is warmer than it
+looks", which is lovely, and there's no Drop button on it, which is lovelier. But that description is
+in SMALL GOLD CAPITALS like a warning on a packet, all the bag ones are.
