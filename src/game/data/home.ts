@@ -107,8 +107,8 @@ export const home: HomeDef = {
       tap: { nouns: ['stool'], x: 118, y: 142, line: 'fix the stool' },
     },
     // And what takes the stuff of more than one thing: a recipe each (see data/make.ts).
-    { id: 'smokerack', on: ['hang rack', 'use rack', 'lash rack'], after: [{ t: 'smokerack', x: 124, y: 22, w: 38 }], lookDone: 'A smoke rack hangs from the rafters.' },
+    { id: 'smokerack', on: ['hang rack', 'use rack', 'lash rack'], after: [{ t: 'smokerack', x: 124, y: 36, w: 38 }], lookDone: 'A smoke rack hangs from the rafters.' },
     { id: 'doorhide', on: ['hang doorhide', 'hang deerhide', 'hang deerhide *', 'use deerhide door', 'close door', 'use doorhide door'], after: [{ t: 'doorhide', x: 278, y: 98, w: 38, h: 62 }], lookDone: 'A deer hide hangs inside the door, and keeps the draught out.' },
-    { id: 'furblanket', on: ['use furblanket', 'use pelt bed', 'use furblanket bed', 'use hareskin bed'], after: [{ t: 'furblanket', x: 44, y: 84, w: 34 }], lookDone: 'A blanket of wolf and hare is spread on the bed.' },
+    { id: 'furblanket', on: ['use furblanket', 'use pelt bed', 'use furblanket bed', 'use hareskin bed'], after: [{ t: 'furblanket', x: 44, y: 97, w: 34 }], lookDone: 'A blanket of wolf and hare is spread on the bed.' },
   ],
 };

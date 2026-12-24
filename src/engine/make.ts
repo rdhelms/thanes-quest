@@ -201,6 +201,8 @@ export function makeById(sim: Sim, id: string): void {
 // Typed
 
 const MAKE = 'make|craft|sew|stitch|fashion|knit|fletch|weave|carve|build|construct|assemble|create|forge|put together|sew up|make up';
+/** Of those, the ones that say nothing else. ("Knit" is Tova's.) */
+const CRAFT = /\b(?:craft|sew|stitch|fletch|weave|carve|forge) /;
 /** Little words at the front of what is to be made, and what trails after it. */
 const LEAD = /^(?:(?:me|myself|us|up|a|an|the|some|my|one|another|more|new|few|two|pair|couple|set|bundle|of|good|warm|proper|\d+)\s+)+/;
 const TAIL = /\s+(?:please|now|here|for me|for myself|(?:at|by|over|beside|on) (?:the|this|my|a) (?:fire|hearth|campfire|forge))$/;
@@ -273,7 +275,8 @@ export function makeLine(sim: Sim, line: string, afoot = false): boolean {
   const [thing, of] = into ? [into[2], into[1]] : (does![1] ?? '').split(/(?:^|\s+)(?:from|out of|with|using)\s+|\s+of\s+(?=the |my |this |a )/, 2);
   const which = namedBy(sim, thing ?? '');
   if (!which.length) {
-    if (!SOMETHING.test((thing ?? '').trim())) return false;
+    // Words that are only ever about making are answered; "make" and "build" may be about something else.
+    if (!SOMETHING.test((thing ?? '').trim())) return !!thing && CRAFT.test(t) && said(sim, w.unknown);
     // "Make something of it": of what is named, or of whatever there is.
     if (of && !/^(?:it|this|these|that|them)$/.test(of)) {
       const ids = stuffNamed(sim, of);

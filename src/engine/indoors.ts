@@ -994,25 +994,27 @@ function doorHide(sc: Scene, p: P): void {
   }
   for (let py = top + 2; py < y - 2; py++) {
     const k = (py - top) / (y - top);
-    // Gathered in at the thong that holds it back, and spread again under it.
-    const span = Math.round(w * (0.44 - 0.2 * Math.sin(Math.min(1, k * 1.5) * Math.PI)));
+    // Drawn in at the thong that holds it back, and spread again under it.
+    const span = Math.round(w * (0.62 - 0.2 * Math.exp(-(((k - 0.55) / 0.16) ** 2)) - 0.06 * k));
     for (let d = 0; d < span; d++) {
       const fold = Math.sin(d * 1.1 + k * 2);
       const edge = d === 0 || d === span - 1;
       const hair = d > span - 4;
-      sc.put(x0 + d, py, hair ? R.cream : R.leather, edge ? 0.2 : 0.5 + 0.18 * fold + 0.12 * (hash2(x0 + d, py >> 1, 331) - 0.5), b);
+      sc.put(x0 + d, py, hair ? R.cream : R.stoneW, edge ? 0.3 : 0.66 + 0.18 * fold + 0.12 * (hash2(x0 + d, py >> 1, 331) - 0.5), b);
     }
   }
-  const tie = Math.round(top + (y - top) * 0.36);
-  for (let d = -1; d < Math.round(w * 0.26); d++) sc.put(x0 + d, tie, R.wood, 0.75, b);
+  const tie = Math.round(top + (y - top) * 0.55);
+  for (let d = -1; d < Math.round(w * 0.4); d++) sc.put(x0 + d, tie, R.wood, 0.75, b);
 }
 
 /** Furs sewn into one, thrown over a bed: `w` across, a pale border and the skins showing as squares. */
 function furBlanket(sc: Scene, p: P): void {
-  const { x, y } = p;
+  // Drawn over the bed, whose floor line is a hand's breadth under it.
+  const x = p.x;
+  const y = p.y - 13;
   const w = p.w ?? 38;
   const x0 = Math.round(x - w / 2);
-  const b = y + 1;
+  const b = p.y;
   for (let px = 0; px <= w; px++) {
     const u = px / w;
     const top = y - 9 - Math.round(3 * Math.sin(u * Math.PI) + Math.sin(u * 19));

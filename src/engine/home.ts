@@ -138,7 +138,7 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
       lookWhen: [{ if: [{ not: up }], look: t.rackNone }, { if: [{ make: 'smoked' }], look: t.rackDone }, { if: [{ make: 'hung' }], look: t.rackHung }, { if: [up], look: t.rackEmpty }],
       try: [], tryWhen: [{ if: [up, { make: 'smoked' }], try: ['take the smoked meat'] }, { if: [up, { make: 'meat' }], try: ['hang the meat on the rack'] }],
     });
-    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 118, y: 26, h: 6, v: 'meat' }), at({ t: 'hang', x: 130, y: 26, h: 6, v: 'meat' })] });
+    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 116, y: 40, h: 1, v: 'meat' }), at({ t: 'hang', x: 132, y: 40, h: 1, v: 'meat' })] });
     rules.push(
       { on: [`take ${out}`, `take ${out} rack`, 'take rack', 'open rack', 'use rack', 'unequip rack'], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
       { on: [`hang ${out}`, `hang ${out} *`, 'hang rack', 'hang', 'use rack', 'smoke', ...(meat.length ? [`hang ${c.items[meat[0]].nouns[0]} rack`] : [])], if: [up], do: [{ run: 'smokeHang' }] },

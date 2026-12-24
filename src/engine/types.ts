@@ -1819,6 +1819,8 @@ export interface MakeWords {
   nothing: string;
   nothingWith: string;
   notCarried: string;
+  /** To "sew a sail": a thing there is no way of making. */
+  unknown: string;
   noHome: string;
   notHome: string;
   notBy: string;
