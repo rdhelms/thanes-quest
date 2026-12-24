@@ -221,24 +221,30 @@ async function main(): Promise<void> {
   const wanted = (name: string): boolean => name.includes(ONLY);
 
   if (wanted('load')) {
-    const { page, cdp, ctx } = await phone(browser, { 'thanes-quest:settings': '{"stats":false}' }, true);
-    let sent = 0;
-    cdp.on('Network.loadingFinished', (e: { encodedDataLength: number }) => (sent += e.encodedDataLength));
-    const see = (): Promise<number> => page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0);
-    await page.goto(url);
-    await page.waitForSelector('#panel .row');
-    await page.waitForTimeout(500);
-    note('load', 'sent, KB', sent / 1000);
-    note('load', 'something to see, ms', await see());
-    note('load', 'title, ms', await page.evaluate('window.__watch.first'));
-    const from = (await page.evaluate(() => performance.now())) as number;
-    await page.locator('#panel .row').first().tap();
-    await page.waitForSelector('#panel .words');
-    note('load', 'playable, ms', ((await page.evaluate('window.__watch.first')) as number) + ((await page.evaluate(() => performance.now())) as number) - from);
-    await page.goto(url);
-    await page.waitForSelector('#panel .row');
-    note('again', 'title, ms', await page.evaluate('window.__watch.first'));
-    await ctx.close();
+    // The middle one of three, each a phone that has never seen the game: the first page a browser opens is slower than the rest.
+    const runs: number[][] = [];
+    for (let i = 0; i < 3; i++) {
+      const { page, cdp, ctx } = await phone(browser, { 'thanes-quest:settings': '{"stats":false}' }, true);
+      let sent = 0;
+      cdp.on('Network.loadingFinished', (e: { encodedDataLength: number }) => (sent += e.encodedDataLength));
+      const drawn = (): Promise<number> => page.evaluate('window.__watch.first');
+      const now = (): Promise<number> => page.evaluate(() => performance.now());
+      await page.goto(url);
+      await page.waitForSelector('#panel .row');
+      await page.waitForTimeout(500);
+      const run = [sent / 1000, await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0), await drawn()];
+      const from = await now();
+      await page.locator('#panel .row').first().tap();
+      await page.waitForSelector('#panel .words');
+      run.push(run[2] + (await now()) - from);
+      await page.goto(url);
+      await page.waitForSelector('#panel .row');
+      runs.push([...run, await drawn()]);
+      await ctx.close();
+    }
+    const middle = (k: number): number => runs.map((r) => r[k]).sort((a, b) => a - b)[1];
+    ['sent, KB', 'something to see, ms', 'title, ms', 'playable, ms'].forEach((what, k) => note('load', what, middle(k)));
+    note('again', 'title, ms', middle(4));
   }
 
   for (const [name, sim] of Object.entries(scenes())) {
