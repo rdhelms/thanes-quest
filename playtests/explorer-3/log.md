@@ -582,3 +582,34 @@ New thing on Marta's list: **The empty houses out there.** "Mend a roof, put by 
 - DOESN'T FIT: ASK UNA ABOUT OLD MAN, who lives in her house: "I couldn't tell you. I've not been here long." ASK OLD MAN ABOUT HOME: "Eh?" LOOK AT GARDEN: 'does not know the word "garden"'. High, because by now I love them and they're cardboard as soon as I lean on them.
 - DOESN'T FIT: GO TO MY HUT, which the map, the journal and the neighbours all call "your Hut": "You consider it, and the moment passes." GO HOME at Runa's: walked me into RUNA'S house. GO TO THE LEE CROFT works. Medium. It's my HOUSE.
 - One more outing, Marta's 55 silver at The Broken Marker, because it's a corner I've not seen, and then I think I'm done for the weekend.
+
+12:02 (10 h 28). **The last outing, and home.**
+- Map had grown two new flags. Good: Marta has marked the next empty house (The Lee Hut) and one's on Brekka. "'Listen to that drip,' says Brekka. 'I've had the door open since morning. The pelts won't be worth the skinning till autumn, and I find I don't mind.'" And on settlers: "If anybody kept a cart at the toll-house, down at the south gap, I could sell my furs instead of sitting on them. There's only the roof wants doing." So people ASK for houses, and it's the toll-house I poked about in at the very start. That's a quest with a reason and I'd do it tomorrow. (BREKKA ABOUT STONE, her dead dog, whose tooth I brought her: "looks at you the way she would look at a snare with nothing in it." Still. DOESN'T FIT.)
+- The Broken Marker. "This is the place you were sent to." Marta: "Something has moved into the old stones." Nothing had. Two stones, a bit of wall, red moss. ORUN: "Nothing here is hidden." VETH: "A stone that has been thinking about falling off the old wall for a hundred years makes up its mind." (Ha.) Made a fire, sat an hour. Nobody.
+- Theory: the "They have taken her to the ford, to be at Hollowmere at first light" in the journal is the things that were in the stones, gone raiding. So I marched five hours to the ford in the dark. Nobody. Waited. On into Hollowmere. Nobody. Marta: "I said The Broken Marker. It won't see to itself." DOESN'T FIT, high: **the job can't be done.** I went where I was sent, there was nothing there, she won't hear it, and I can't tell her. The nearest I've come to furious in ten hours. It's only 55 silver, but this is how open worlds lose me.
+- The children were building the snowman at dead of night under the moon, with the smith standing about. DOESN'T FIT, low. The picture's gorgeous. `hollowmere-last-night`
+- Went home. "You sit by your own fire with your hands out to it." There's a woodpile by the hearth I didn't stack. That'll be Una.
+
+## Stopped
+
+12:02, **10 h 28 min** on the clock. The story ended at 7 h 45, so 2 h 43 past the end.
+
+What I was doing: sitting by my own fire in my own hut. Why I stopped: the job I'd been given turned out to have nothing at the end of it, and I'd met the bottom of the settlers' conversation, and it's Sunday night. Not boredom. I went home before I shut it because I wanted to leave the thane there.
+
+Would I open it again tomorrow? Yes, for an evening: the Lee Hut, and the toll-house for Brekka, and to see what Liv has on the stall. Would I still be playing in two weeks? Only if the people who come have something to say, because the building itself is the same six commands each time. What kept me after the end was not what the game told me to do. It was the ferry, the bell, the sheep, and the smoke from a roof.
+
+## From memory
+
+Written before looking back at any of the above.
+
+You turn up in a snowed-in village called Hollowmere, eleven roofs, and the Elder, Marta, has a fire that's gone out and a girl, Tova, who's dying of cold. There's a barrow with an ember in it. You go down, you learn a word, VETH, that opens doors, you bring the coal back, the hearth's lit, and they make you Thane, which seems to mean you do the errands. A farmer's had his grain stolen by robbers who turn out to be hungry people. You can fight them or not; I didn't, and they ended up working on his farm. There's an old hermit, Fenn, on a frozen lake, who lost his Asa through the ice forty years ago, and you get her amulet back. There's a trapper, Brekka, and a white monster with her dog's tooth in him.
+
+And the winter isn't weather. It's somebody. That's the thing I'll remember. North, past a tree with dead men in it, past the people from Eldmark who burned their own village for warmth plank by plank and kept one door, there's a gate, and past the gate a hollow where the wind stops, and a woman kneeling in the snow over her boy saying ISKA, the cold word, over and over, to keep him from going. For three hundred years. Everybody in the country's been freezing because one mother couldn't stop. And you don't kill her. You say it for her a bit so she can rest, and you give her the coal, and she goes home. Then it thaws and everyone who'd been walking about dead sits down.
+
+Moments, in the order they come to me: Runa saying the dead were sitting down "like people who've been told they can". Gorm counting to four. "I called them in. I called them home. I was not answered." The green at the tarn. The man in the chair whose fire went out. Una: "I look at it when I look at mine." The kettle. The chief saying "You held a door for people," I think it was. The shape of the Hollow with no wind in it. My own house with the stool that wobbles.
+
+What the story's about, if you made me say it: somebody has to sit up with the fire, and somebody has to come and relieve them. Nobody in the game says so.
+
+What I couldn't tell you: what level I was or why. What any of the potions did except red ones. The names of about half the places. Why there were bears. What the silver was for. How the robbers' chief was called; I had to be reminded he's Eyvind. What was going on with the journal and "her" at the ford.
+
+What still annoys me: typing exactly what somebody told me to do and getting "What do you want to do with it?" Being told a thing's there and looking at a picture where it isn't. The same three sentences on the end of every LOOK. And that the best system in the game, the houses, was sitting there from who knows when and nobody told me until after the credits.
