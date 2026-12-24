@@ -529,3 +529,55 @@ And then it doesn't stop. You do up empty huts and people come and live in them,
 It looks like a game from before my parents were born. Give it an hour.
 
 **Against the bar.** Nearest to wow: kneeling with her, and the thaw over the whole map after. Furthest: the chief at the Hanging Tree saying "They've stopped pulling" and then the game not knowing the word "bury". What stays: the two sets of footprints, and the small ones stopping.
+
+## What didn't fit
+
+Most costly first. Kind in brackets.
+
+**Cost me something I really wanted**
+
+1. **The Hanging Tree after the thaw** (story, and said vs happens). The chief says "Come up to it, if you want" and "They've stopped pulling." Then every question gets the winter speech: "Out here the ground won't take a spade... Go round." "bury" isn't a word the game knows. A **Cut rope** button appears and says "Its owners are standing between you and it, and they have noticed where you are looking." He'd just invited me. About 6 minutes, and the quest I most wanted. `tree-in-spring`
+2. **I nearly missed the houses** (not told). Filling huts brings people, roads, a market and cheaper prices. I heard "mend empty houses" as a small errand, and found out what it does at 5h56, an hour and a half after "The end". The best system in the game and the easiest to miss.
+3. **Too many buttons on a phone** (screen). 17 buttons pushed the text box off when I built the second hut, so I couldn't read what I'd just done. Ten or more is normal once you have words and spells, and leaves four lines for the text. The writing is the best part and it's what gets squashed. `second-hut-buttons-cover-text`, `too-many-buttons`
+4. **"Lift the stones off" doesn't work** (broken). Button and the same words typed both give "There is nothing about the stones to open or shut." Typing "open cache" works. Somebody who only taps never gets it. `stones-button-broken`
+5. **Petting Ash** (words). Straight after calling her by name, "pet ash" answers about the fire, "pet the dog" says "nobody in the room looks up". Everybody will type this. `pet-dog-in-inn`
+6. **Plain words it doesn't know**: "sorry" (typed after killing one of the tree people), "hello", "bury", "dismissed" (at the guards), "green" (my "small green tome"; "drop grey tome" dropped the green one), and words it had just said itself: "lamb", "singed", "biscuit" (my own name).
+7. **Hitting air** (controls). Bear pressed up against me, "Your blow finds only air", because I was facing the wrong way and tapping the walk pad lightly didn't turn me. Tapping the bear does. Happened in every big fight from the lake on. (Tester: my short key presses may be harsher than a thumb, so check on a real phone.)
+8. **The bell** (words). Marta, Halla and Bram the ferryman all say, word for word, "They say there's one under the ice, out on a mere to the east, and that it was never brought up. I've not been to look." Nothing marks it on the map. About 25 minutes looking, not found, and it's where I stopped playing.
+9. **The far east repeats itself** (words). "The tracks on this side of the wall are bigger" four times. "One of the dead has sat down here... does not get up as you pass" three times, and I never saw one drawn there. Two snow bears and two wolves twice in a few screens. `same-gang-again`
+10. **The sealed letter from the lake** (words). It makes me put it back. "read letter": "You turn a page or two. You have had what there is to have out of it." I hadn't opened it.
+
+**Broke the belief for a moment**
+
+11. Raw symbols in the Raven Wood: two descriptions run together with "¦" and "⟧" in them, after "look at dark thing under ice". `raw-symbols-in-text`
+12. "Read the board," says the man on the chain, after I'd killed all three at the Toll-House. A **Pay the toll** button too.
+13. Hanging Tree in winter: I killed one of them a metre from the chief and he didn't move or change his line. `hanging-tree`
+14. "show bearskin" to Marta sold my coat without asking, and a second later Tova hands me back the same skin. Lovely scene, wants a yes first.
+15. Asgerd: "Wood I'll take, any day." After the thaw she won't take it.
+16. The melting Watcher snowman: I've got Frost, Mend, a scarf and a word that stops time, and none of them does anything. The kids say "You're not to tell her" about the snow Elder; telling her gets a generic line.
+17. Said vs aimed: "cast flame at fire stones" hit a wolf; "light fire" walked me through three wolves to the far ring; "cast frost at water" hit the bear and the box sank. `drovers-notch`
+18. "Breathe on the coal" doesn't say it takes you home. Cost a walk. (It pays off so well at the end that I nearly don't want it changed.)
+19. "Any meat, fish or cheese will do", with a fresh haunch in my bag: "You have nothing to eat that would keep."
+20. Fenn sends you north, isn't at the feast, and never asks who was up there. Eyvind, Sigrun and Oda aren't at the feast either.
+21. Marta's Pale Stand job: the dead had walked off before I could do anything, and she still wants it done after every one of them has sat down for good.
+22. "Somebody has a fire going at the foot of it, to the north." I went. "The gap is empty. Whoever held it has gone, and put the fire out first."
+23. Marta at the feast speaks "from the far end of the table" and crosses the hall, and is drawn standing by the fire throughout. `feast`
+24. "tell bram about fat wolves": "I only know the water." I'm the only witness Arne's got.
+25. Trapper's Garth, a hut with a broken roof: "mend roof" gives "What do you want to do with it?" Nothing says which huts can be mended.
+26. "Chop wood with longsword", after Odd says not to: "You take a swing at the longsword." Missed joke.
+
+**Only noticed**
+
+27. "Nobody is watching", with two people there (`hatchet-nobody-watching`). Oda "asleep in the one coat", standing in the middle of the inn (`tapped-oda-asleep`). The robber who "has not got up", standing (`robbers-standing`). "One of them sits on the chain", standing. The bear "asleep", standing with its eyes open (`fang-gap`).
+28. A dead wolf still "watches you" (`dead-wolf-watches-you`). The camper talks while he's stopped (`camper-talks-while-stopped`). "The fourth ewe" and there are three (`gorms-farm`). Fenn "turns a page" with no book. Halla says Toke "came in", when he never left. Marta says the reavers have Gorm's grain after they gave it back. The West Ridge wolf I killed is back with the same line.
+29. After the thaw: the map is still white, "nothing in it that you have not" seen, "Snow is falling into it. In a day there will be nothing here" in the rain, "white on white" on brown ground, ice on the knot of the bag in the tree.
+30. The SOL rune is drawn as an R, and glows in daylight when it should show only at night.
+31. "Take the yellow thing": "only part of the scenery", when Look had just pointed at it. "A gap goes through it to the west. There is a gap through it to the west." "eat meat" and "drop hook" fail with both in my bag. "Their chest" beside a wolf kill. "Wear wolf pelt" ridiculous after it became a rug.
+32. The stuck snow at the end: the picture is mostly clear blue, and the moment it all falls is only in the text. `stopped-raven`, `sun-comes-up`
+
+**TOLD that was false or never checked**
+
+- A bandit in the Cold Steading (Dagny): nobody there. False when I got there.
+- Three-coals, snares "leave it a night", the night word shows "only at night": the snare never caught anything in one night, the rune shows by day.
+- The bell: not found. Bigger tracks: only the same bears. Old rune stones "none of them is a word you know": no other word found. The white deer: never seen. The box the wolves guard on the Blind Flat, and the wolf at Snow-Bent Brake: didn't go.
+- Held: somebody comes to a mended house, the dead can't stand SOL, 25 silver for Thorn Dell, the bow for the wolves, the coal and the fires, the 3 armfuls and the nails.
