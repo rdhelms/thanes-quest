@@ -13,3 +13,33 @@ Persona: fourteen, plays loads of games, phone held upright, evenings, mostly ta
   story". I did not open any of them. I will try not to act on them.
 - CLAUDE.md (the vision and writing rules), which is loaded automatically.
 
+
+## Sitting 1, 15:00
+
+Title: "A TYPING ADVENTURE IN THE NORTH". Pixel art, snow, a guy with a cape at a wooden bridge. Typing adventure? on my phone? ehh. The picture is a small strip at the top and the whole rest of the screen is black. Looks retro, kind of like those indie pixel games, ok. Tapping.
+Ok so tapping the sign works, he walks over and reads it. "Everywhere else: at your own risk." lol good. That's the first funny line. Mostly the screen is black though, only the top third is the game.
+
+There are proper phone controls: a walking pad, Hit, Guard, Menu, Bag. That's better than I expected.
+Typed "swim". DIED. One minute in. "You are found in the spring, a long way downstream, looking surprised." OK that's actually hilarious, I'd screenshot that and send it. (He's drawn lying by the signpost, not in the river, whatever.) If it sent me back an hour I'd be mad but it's one minute.
+It offered "Restore a saved game" first but every slot was empty. Why offer it. Start again, fine. There's a "Last safe place" autosave so I guess it saves for you.
+Tapping the big black area under a box does nothing, you have to tap the box or the picture. Annoying: half my screen is empty black and it's where my thumb is. (From now on I press Enter to go on, to save the tool time.)
+"jump" got "nothing else here cares what you do." ha ok rude.
+A hare! Button says "Watch the hare", and I typed "pet the hare": "It looks at the hand, and at you, and moves off a little." Works, I like that it knew. (It says it moved off a little; it didn't move in the picture, look sitting in the same place.) Dotted lines in the snow = hare tracks I guess? So there's snares. Hunting. I got 1 point for something, no idea what points are for.
+Hollowmere looks really nice actually, best pixel art so far. Kept shots/hollowmere.png. Sigga the baker: every fire went out on midwinter night. "It had lain down, like a dog that's been told to." That's creepy-good. And a little girl Tova who's sick the same night. So the fires going out = magic. She made a loaf for the girl and it's just sitting there unbaked. ok that got me a bit, not going to lie.
+Theory: something "told" the fires to lie down. Something asked for them or took them.
+Talking is tap topic, tap to go on, tap topic. Quick. Good.
+Took a hatchet off the snow. "Nobody is watching" - there are two people right there, one of them three steps away.
+DOESN'T FIT: "Nobody is watching." with Sigga standing at her table and Odd on his step, both on screen. shots/hatchet-nobody-watching.png. Cost: nothing, just made me laugh.
+Odd the smith talks about heat in metal but he's really talking about his kid. I got that. It's a bit much with saying "That's the trade" twice.
+Tried "hit odd": "Hit something that deserves it." Good answer. "chop wood" worked!! gave me kindling. Well's frozen. So typing stuff actually does things.
+The hall: I sat on the bench and the old woman goes "Not there." and doesn't say why. Ooh. Someone's seat, someone dead. TOLD-ish: find out whose seat. Frost feathers all leaning toward the fireplace, that's cool and creepy.
+Elder Marta: "Who would miss you?" / you have no answer / "Good," she says. OK SHE'S COOL. And "There's nobody in Hollowmere I can spare. You, I can spare." Brutal. This is the best "go fetch me a thing" quest giver I've seen, because she's straight up telling you you're disposable.
+Then her lips move with no sound and it gets colder and the frost grows. THEORY: Marta did it. She made some deal and that's why the fires are out. She says "I don't mean to lose anybody this winter". Calling it now at 12 minutes.
+TOLD: Runa the herb-wife, down the south road past the old watchtower, there and back in a day, wolves on the way. Bring a bottle of black stuff.
+Tried everything silly in here. "drink from cup": "And it's not for you," says Marta without turning round. LOL. "sit on bench": "Not there." again. "light the hearth" told me Halla has a flint. It really does answer what you type. That surprised me.
+Look at girl: frost on her eyelashes, mouth open like she was interrupted. Nothing moves at all. So she's not sick. She's paused. Frozen in time. Marta paused her?
+The game told me "Halla has had it round her neck for nine days", how do I know that, I haven't met Halla. Small.
+The inn (Kettle and Helm): full of people. Halla hasn't slept for nine days, keeping the last fire alive. "I've slept," says Halla. Nobody answers that. <- good, didn't need explaining.
+Toke lost HIS DOG. Ash. OK now I have a goal of my own. I am finding this dog. (want to, not have to)
+Halla told me about Toke's dog in exactly the same words under two different topics ("A grey bitch with the best nose in the valley", "came back with his hand like that, and he's not said a word about her since"). Copy paste.
+Got flint, steel and three coals in a horn. TOLD: the coals will be dead before the bridge; past the valley a fire will still take.
