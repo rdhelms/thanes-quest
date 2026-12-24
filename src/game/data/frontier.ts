@@ -4,7 +4,7 @@
 import { home } from './home';
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
-import { finds, wordSays } from './finds';
+import { finds, stores, wordSays } from './finds';
 import { trails } from './trails';
 import { once } from '../../engine/glimpse';
 import { vaults } from './vaults';
@@ -598,6 +598,7 @@ export const frontier: FrontierDef = {
   home,
   vaults,
   finds,
+  stores,
   trails,
   wordSays,
   // Near home, a good deal of the country has nothing in it but snow and quiet; far out, very
@@ -978,6 +979,7 @@ export const frontier: FrontierDef = {
       'Inside, folded into somebody\'s good cloak: %s silver. Nobody here came by any of it honestly.',
     )],
     chestEmpty: 'Empty. You saw to that.',
+    chestGoods: 'You break the hasp and lift the lid. Inside: %g, and %s silver.',
     herb: [
       'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
       'A cluster of frostcaps, pale as the snow they are pushing up through, in the lee where the wind cannot get at them. Halla will want them for the stew.',

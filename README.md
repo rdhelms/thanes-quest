@@ -275,8 +275,9 @@ the game:
   the finder back to the village with something for somebody.
 - **The world's own rules.** The runewords and spells work on the country as well as on what
   lives in it. Out in the wild, again and again, there are boxes frozen into ice, bundles hung high
-  in pines, and sledges under the ice of meres: each can be got at with a word or a spell (fire
-  thaws, VETH throws, ISKA holds), or more slowly with a tool and an hour or two. In the vaults ORUN
+  in pines, sledges under the ice of meres, and hunters' stores under a heap of stones: each can be
+  got at with a word or a spell (fire thaws, VETH throws, ISKA holds), or more slowly with a tool and
+  an hour or two, and holds something to use more often than silver. In the vaults ORUN
   shows the trap and VETH throws a coffin's lid off. Said anywhere else with nothing hostile about,
   a word does what it would to that kind of country.
 - **What lives wild.** Hares, ptarmigan, foxes, ravens over a kill, and herds of red deer that
@@ -307,14 +308,22 @@ the game:
   climbs, the weather softens, the beasts lose interest, and those who held the crossings and half of
   the camps let go of them (`src/game/data/thaw.ts`). And three places with names of their own, a long way
   north, east and south.
-- **The country lived in again.** After the second story, empty steadings, reavers' camps you have
-  cleared and the toll-house can be brought back. `what does this place need` says what is wanted (a
-  roof, wood, food, a fire; each has a button), and a day or so later somebody comes to live there.
-  Roads are trodden between the places and Hollowmere, where nothing attacks and walking is quicker,
-  and what each trade makes turns up on a stall in the village and with the others. The map shows the lit roofs and
-  the roads; `how is the country doing` and the journal say who lives where and what they are short
-  of. Nothing is ever lost by leaving it alone. The places, people and words are in
-  `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`.
+- **The country lived in again.** Once the first story is done, empty steadings, reavers' camps you
+  have cleared and the toll-house can be brought back. `what does this place need` says what is wanted
+  (a roof, wood, food, a fire; each has a button), and a day or so later, if the weather lets them,
+  somebody comes to live there. While the winter lasts there are only three who would, sleeping on the
+  floor of the inn: ask them which house they want, and it goes on the map. After the thaw anybody may
+  come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and
+  walking is quicker, and what each trade makes turns up on a stall in the village and with the others.
+  The map shows the lit roofs and the roads; `how is the country doing` and the journal say who lives
+  where and what they are short of. Nothing is ever lost by leaving it alone. The places, people and
+  words are in `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`. What the
+  people out there say is made from how things stand (the weather, what keeps the ground near by, who
+  their neighbours are, what they are short of, what was brought): the ways of putting it are in
+  `src/game/data/settletalk.ts`, and what is so is worked out in `src/engine/settletalk.ts`.
+- **Asked about what they just said.** Anybody can be asked about any word of what they have just
+  told you. What everybody knows, and what each says of what they only mentioned, is in
+  `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
@@ -532,9 +541,10 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these three:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these four:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
+npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is

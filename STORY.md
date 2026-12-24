@@ -622,6 +622,10 @@ over it and a box comes up, already sinking; ISKA (or Frost) freezes it fast at 
 opened at leisure. A blade can break the ice too, in an hour. Anybody who grabs the box out of the
 black water by hand gets it, and the cold of the mere with it.
 
+**A hunter's store under stones.** A heap of stones too tidy to have fallen, over what somebody
+meant to come back for: meat, hides, wood, a tool. The stones come off by hand, in half an hour. VETH
+throws the heap over, and half of what was under it with it.
+
 **In the vaults.** ORUN shows the flagstone laid to be stepped on, and it is then stepped round.
 VETH throws a coffin's lid off: the silver under the folded hands is there for the taking, and the
 hands unfold.
@@ -753,17 +757,26 @@ fire kept in, the drift swept out, the roof patched, things hung on the walls, a
 
 ## The country lived in again
 
-Once the winter has broken and the hero has come home, there are people on the roads out of the south
-with everything they own on their backs, looking for a roof. Halla and Marta say so, and mark the
-nearest empty house. An empty steading, a reavers' camp with nobody left in it, and the toll-house at
-the south gap can each be brought back: a roof mended or a hut put up, wood stacked, something to eat
-hung under the eaves, and a fire lit. Whoever has seen the smoke comes in a day or so. They are plain
-people with a trade: herders, hunters, fishers, woodcutters, charcoal burners, stonecutters, a carter.
-The way they came becomes a road, with waymarks, and nothing hostile keeps to it. What they make goes
-down it to a stall by Odd's forge, which Liv minds, and to each other: cheese and wood and smoked meat
-from one place to the next, carried by Snorri. A place that wants for nothing for a day has more
-people in it. Beside the hero's own hut a second can be built, and Una comes to live in it, and keeps
-the hero's fire in. Nobody who comes leaves again, and nothing that is mended falls down.
+Once the fires are lit again in Hollowmere, three people are sleeping on the floor of the inn who
+came in out of the country when their own went out: Hild, a herder, Torunn, a woodcutter, and Dagny, a
+charcoal burner. Halla would like her floor back, and says so. Each of them can name an empty place
+not far off, and what is in the way of living in it: a hole in the roof, and often a wolf or a pair of
+reavers. An empty steading, a reavers' camp with nobody left in it, and the toll-house at the south gap
+can each be brought back: a roof mended or a hut put up, wood stacked, something to eat hung under the
+eaves, and a fire lit. The one who was watching for the smoke comes by daylight, in a day or so, and in
+no storm.
+
+As long as the winter lasts those three are all there are, and a place near in wants more wood before
+anybody will try it. Once the winter has broken and the hero has come home, there are people on the
+roads out of the south with everything they own on their backs, looking for a roof, and anywhere will
+do. They are plain people with a trade: herders, hunters, fishers, woodcutters, charcoal burners,
+stonecutters, a carter. They talk about what is so: the weather, what keeps the ground near by, who
+lives closest, what they are short of, and who did the roof. The way they came becomes a road, with
+waymarks, and nothing hostile keeps to it. What they make goes down it to a stall by Odd's forge, which
+Liv minds, and to each other: cheese and wood and smoked meat from one place to the next, carried by
+Snorri. After the thaw, a place that wants for nothing for a day has more people in it. Beside the
+hero's own hut a second can be built, and Una comes to live in it, and keeps the hero's fire in. Nobody
+who comes leaves again, and nothing that is mended falls down.
 
 Nobody has to do any of this, and neither story waits on it.
 

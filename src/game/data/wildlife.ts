@@ -195,7 +195,7 @@ export const wildlife: WildlifeDef = {
     'catch.deer': 'You put a hand on its neck. Under the frost its coat is warm, and you can feel its heart going. When the word lets go of it, it will be gone before it knows you were there.',
     'catch.raven': 'You leave it hanging there. Nobody eats raven, and nobody who has met one would care to.',
     aboutRun: 'A narrow way is trodden into the snow here from bush to bush, no wider than a hand. Something small goes by it every night.',
-    aboutFish: 'Where the wind has swept the ice clear, something long and dark goes by underneath, slowly, and is gone.',
+    aboutFish: 'Where the wind has swept the snow off the ice, something long and dark goes by underneath, slowly, and is gone.',
     snareNone: 'You have no snare. A hunter would: Toke, in Hollowmere, or Brekka, who makes them.',
     snareSet: 'You find a hare\'s run, a narrow way trodden into the snow from cover to cover, and set the snare across it on its peg, a fist above the snow. It wants leaving through a night.',
     snareNoRun: 'You set the snare, but you have seen no sign of hares here. You may be setting it for nothing.',

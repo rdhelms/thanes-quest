@@ -76,12 +76,21 @@ function tollroof(sc: Scene, p: P): void {
   if (p.v === 'lit') smoke(sc, p.x + 12, eave - 20, 28, 0.7, 53);
 }
 
-/** Meat or fish hung to keep under the eave of a hut. The hut is a `hall` of the same x, y and w. */
+/** Meat or fish hung to keep under the eave of a hut, or a couple of cheeses (`v: 'cheese'`). The hut is a `hall` of the same x, y and w. */
 function eavemeat(sc: Scene, p: P): void {
   const w = p.w ?? 64;
   const x0 = p.x + Math.round(w * 0.1);
   const y0 = p.y - 33;
   for (let k = 0; k < 13; k++) sc.put(x0 - 1 + k, y0, R.wood, 0.16, p.y);
+  if (p.v === 'cheese') {
+    // Two rounds of it, white, each in a net on a cord.
+    for (const cx of [x0 + 2, x0 + 9]) {
+      const drop = cx === x0 + 2 ? 4 : 6;
+      for (let k = 1; k < drop; k++) sc.put(cx, y0 + k, R.wood, 0.3, p.y);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++) if (Math.hypot(dx / 3.4, dy / 2.6) < 1) sc.put(cx + dx, y0 + drop + 2 + dy, R.cream, 0.86 - 0.05 * dx - 0.09 * dy, p.y);
+    }
+    return;
+  }
   for (let i = 0; i < 4; i++) {
     const len = 8 + Math.floor(hash2(i, p.x, 83) * 5);
     for (let k = 1; k < len; k++) {

@@ -19,6 +19,7 @@ import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
+import { common } from './data/common';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settlers, settleTopics } from './data/settle';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
@@ -681,6 +682,7 @@ const rules: Rule[] = [
   // A name, told in the player's own words, to the one person who asked for one.
   { on: 'named', if: [{ near: 'tova', d: 70 }, { flag: 'said.how', is: 'said' }], do: [{ run: 'nameTova' }] },
   { cleared: true, do: [{ run: 'bountyCheck' }] },
+  { enter: true, if: [{ flag: 'bounty.room' }, { not: { flag: 'bounty.done' } }], do: [{ run: 'bountyGone' }] },
   // The cold out in the country: fires made, sat by and slept by; and what can be done without one.
   ...weatherRules,
   ...coldRules,
@@ -966,7 +968,8 @@ export const content: Content = {
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
   ],
-  flags: { 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
+  // (`bounty.news` is an aside: most of the Elder's work has none.)
+  flags: { 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   start: { room: 'ford', x: 160, y: 160, dir: 'up' },
   hero,
   // The draughts brewed answer to what they do: "drink the draught of warmth".
@@ -1007,13 +1010,15 @@ export const content: Content = {
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
     { if: [{ flag: 'winter.broken' }, { flag: 'sol.said' }, { flag: 'marta.thaw' }], text: 'The winter has broken. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
     { if: [{ flag: 'winter.broken' }], text: 'The winter is breaking, and the thaw goes south faster than you can walk. There is smoke at eleven roofs, a long way off, and a hall with a fire at one end and a door at the other.' },
-    { if: [{ flag: 'hearth.lit' }, { quest: 'north', max: 0 }], text: "You are Thane of Hollowmere, with a ring on your finger and a coal in a horn box. It is still colder every day. The Elder had something more to say, the last time you were by her fire." },
+    { if: [{ flag: 'hearth.lit' }, { quest: 'north', max: 0 }], text: "You are Thane of Hollowmere, with a ring on your finger and a coal in a horn box. It is still colder every day. The Elder had something more to say, the last time you were by her fire. And there are people sleeping on Halla's floor at the inn who want houses." },
+    { if: [{ flag: 'hearth.lit' }, { not: { flag: 'back.n', min: 1 } }], text: "You are Thane of Hollowmere. The Elder has work for you whenever you ask, Odd will temper your blade, and there are people sleeping on Halla's floor at the inn who want houses. Beyond the valley there are some with nobody in them." },
     { if: [{ flag: 'hearth.lit' }], text: 'You are Thane of Hollowmere. The Elder has work for you whenever you ask, Odd will temper your blade, and beyond the valley there are people and places you have not found yet.' },
     { if: [{ flag: 'marta.met' }], text: 'Everybody in Hollowmere is in one room. Most of them have something to say, and one or two have something they want.' },
     { text: 'There is smoke from one roof. Whoever is under it will know what has happened here.' },
   ],
   deeds,
   wonder,
+  common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'] },
   fallbacks,
   intro,

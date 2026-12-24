@@ -419,12 +419,20 @@ export const hall: RoomDef = {
   ],
 };
 
+/** Somebody on the inn's floor, wanting a house of their own. */
+const WAITS = (who: string): Cond[] => [LIT, { not: FEAST }, { settle: `waits:${who}` }];
 export const inn: RoomDef = {
   id: 'inn',
   music: 'hearth',
   name: 'The Kettle and Helm',
   look: 'The room is full of people: at the table, on the benches, on the floor, and every one of them turned toward the hearth. The fire is small, and it lies flat on its sticks as if a wind were pressing on it, though there is no wind. A woman on a stool beside it feeds it one stick at a time.',
   lookWhen: [{ if: [LIT], look: 'The inn: one room, a counter, a table, a bed in the corner that is let by the night. The fire burns without being begged to. It smells of ale, wet wool and bread, and of having been scrubbed.' }],
+  // Whoever is still waiting for a roof (see data/settle.ts).
+  lookParts: [
+    { if: [...WAITS('hild')], look: 'A broad woman with a crook sits at the end of the table, with her things in a bundle under it.' },
+    { if: [...WAITS('torunn')], look: 'A tall woman with an axe is standing where there is nothing to chop.' },
+    { if: [...WAITS('dagny')], look: 'A small woman in a hood has the bit of floor next to the fire, and looks as if she has had it for some time.' },
+  ],
   scene: {
     kind: 'indoor', walkTop: 104, ambient: 0.6,
     layers: [{ t: 'interior', floor: FL, wall: 'log' }, { t: 'boards', from: 22, floor: FL }, { t: 'joists', y: 18 }],
@@ -466,6 +474,9 @@ export const inn: RoomDef = {
   npcs: [
     { char: 'halla', x: 129, y: 118, dir: 'left', pose: 'sit', if: [COLD] },
     { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
+    { char: 'hild', x: 112, y: 154, dir: 'left', pose: 'sit', if: WAITS('hild') },
+    { char: 'torunn', x: 192, y: 146, dir: 'left', if: WAITS('torunn') },
+    { char: 'dagny', x: 138, y: 120, dir: 'left', pose: 'sit', if: WAITS('dagny') },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD] },
     { char: 'ash', x: 210, y: 134, dir: 'left', if: [COLD, { flag: 'ash.home' }] },
@@ -498,6 +509,10 @@ export const inn: RoomDef = {
     firstVisit('inn'),
     { enter: true, if: [COLD], do: [{ show: 'children' }, { show: 'crowd' }] },
     { enter: true, if: [LIT], do: [{ hide: 'children' }, { hide: 'crowd' }] },
+    {
+      enter: true, if: [LIT, { not: FEAST }, { settle: 'winter' }, { settle: 'waits:hild' }, { not: { flag: 'inn.floor' } }],
+      do: [{ set: 'inn.floor' }, { say: '"Mind the bundles," says Halla. "I\'ve three on my floor who came in out of the country when the fires went, and there\'s nothing for them to go back to." She looks at them, and then at you. "There\'s houses out there with nobody under them, only wanting a roof mended. I\'d like my floor back. Ask them where."' }],
+    },
     { on: ['talk crowd', 'ask crowd', 'ask crowd *'], if: [COLD], do: [{ say: 'Nobody here is saying much. Talk lets the warm out.' }] },
     { on: ['talk girl', 'talk boy', 'pet girl', 'pet boy', 'take girl'], if: [COLD], do: [{ say: 'They are asleep, in the one coat. Let them be. It is the warmest either of them will be today.' }] },
     { on: ['warm', 'warm *'], if: [COLD], do: [{ say: 'You hold your hands out, from as far back as everybody else does. There is not much to be had. Nobody goes nearer: it would be taking it from the fire.' }] },

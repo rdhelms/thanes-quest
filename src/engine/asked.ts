@@ -1,0 +1,101 @@
+// People answer for what they say (Content.common). Asked about something they have nothing particular
+// to say of, but have only just mentioned, somebody gives the best there is, in this order: what anybody
+// here would know (the night, the ford, where Odd is); something else they would say themselves that
+// touches on it; and, failing that, that it was only something to say.
+
+import { parseWild, homes, roomOf, wayTo } from './frontier';
+import { all } from './rules';
+import { calledIn, settleWants, waitsFor } from './settle';
+import { settlerSays, settlerShrugs, skyWords } from './settletalk';
+import type { Sim } from './sim';
+import type { CharDef, CommonFact, Topic } from './types';
+
+const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const singular = (w: string): string => w.replace(/(?<=..)s$/, '');
+const same = (a: string, b: string): boolean => a === b || singular(a) === singular(b);
+const escaped = (w: string): string => w.replace(/[^a-z' -]/gi, '');
+
+/** Has somebody here just said this word? */
+export function mentioned(sim: Sim, word: string): boolean {
+  const re = new RegExp(`\\b${escaped(singular(word))}(?:s|es)?\\b`, 'i');
+  return word.length > 1 && sim.spoken.some((t) => [...t.matchAll(/"([^"]*)"/g)].some(([, q]) => re.test(q)));
+}
+
+/** What somebody would say of one thing or another, as things stand, where saying it does nothing else. */
+function lineOf(sim: Sim, topic: Topic): string | null {
+  if (typeof topic === 'string') return topic;
+  const b = topic.find((x) => all(sim, x.if));
+  return b && b.say && !b.do ? b.say : null;
+}
+
+/** Something else they would say themselves that has this in it, not said just now. */
+function alsoSays(sim: Sim, def: CharDef, word: string): string | null {
+  const re = new RegExp(`\\b${escaped(singular(word))}(?:s|es)?\\b`, 'i');
+  let best: { text: string; at: number } | null = null;
+  for (const topic of Object.values(def.topics ?? {})) {
+    const text = lineOf(sim, topic);
+    if (!text || sim.spoken.includes(text)) continue;
+    const at = [...text.matchAll(/"([^"]*)"/g)].map((m) => ({ q: m[1], i: m.index! })).map(({ q, i }) => { const m = re.exec(q); return m ? i + m.index : Infinity; }).reduce((a, b) => Math.min(a, b), Infinity);
+    if (at < Infinity && (!best || at < best.at)) best = { text, at };
+  }
+  return best?.text ?? null;
+}
+
+/** Where somebody is just now, by the rooms people are to be found in: "at the inn", "at the Lee Croft, two ridges south". */
+function whereabouts(sim: Sim, id: string): string | null {
+  const c = sim.content;
+  const common = c.common!;
+  const name = c.chars[id].name.replace(/ the .*$/, '');
+  const says = (all: [string, string], p: string): string => all[tally(id) % 2].replaceAll('%n', name).replace('%p', p);
+  // Asked for in the same room, they are pointed at.
+  if (sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.hereSays, '');
+  for (const [room, where] of Object.entries(common.where))
+    if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.whereSays, parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
+  const home = homes(c)[id];
+  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.wildSays, `at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
+  return null;
+}
+
+/** The name of the house somebody waits for, as they would say it. */
+function wantedName(sim: Sim, who: string): string {
+  const p = waitsFor(sim, who);
+  return p ? calledIn(sim, p).replace(/^the /, '') : '\n';
+}
+
+/** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
+export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
+  const say = (text: string): true => (sim.say(text, def.name), true);
+  const w = word.toLowerCase().replace(/'s$/, '');
+  if (!w) return false;
+  const theirs = settlerSays(sim, def.id, w) ?? settlerSays(sim, def.id, sim.parser.nounOf(w) ?? w);
+  if (theirs) {
+    say(theirs);
+    // Whoever has said which house they want has it put on the map.
+    if (theirs.includes(wantedName(sim, def.id))) settleWants(sim, def.id);
+    return true;
+  }
+  const common = sim.content.common;
+  if (!common) return false;
+  const hush = common.hush?.[def.id];
+  const ours = !(hush && all(sim, hush) && !mentioned(sim, w)) && (!!common.passing[def.id] || !!settlerShrugs(sim, def.id, null));
+  if (ours) {
+    const person = Object.values(sim.content.chars).filter((ch) => ch.id !== def.id && ch.nouns[0] === (sim.parser.nounOf(w) ?? w) && ch.name.toLowerCase().includes(ch.nouns[0]));
+    const at = person.length === 1 ? whereabouts(sim, person[0].id) : null;
+    const fits = (f: CommonFact): boolean => f.words.split(' ').some((x) => same(x, w)) && !f.not?.includes(def.id) && all(sim, f.if);
+    const fact = common.facts.find(fits);
+    const told = fact && fact.says[common.full.includes(def.id) ? 1 : 0].replace('%sky', skyWords(sim).now);
+    const also = mentioned(sim, w) || fact ? alsoSays(sim, def, w) : null;
+    if (also && (!told || fact.after)) return say(also);
+    if (told) return say(told);
+    if (at) return say(at);
+  }
+  // It was only something to say.
+  if (!mentioned(sim, w)) return false;
+  const name = sim.content.chars[sim.parser.nounOf(w) ?? '']?.name ?? '';
+  const spelt = new RegExp(`"[^"]*\\w[^"]* (${escaped(w)})\\b`, 'i').exec(sim.spoken.join(' '))?.[1] ?? w;
+  const thing = name.toLowerCase().startsWith(w) || /^[A-Z]/.test(spelt) ? spelt : `the ${w}`;
+  const theirShrug = settlerShrugs(sim, def.id, thing);
+  if (theirShrug) return say(theirShrug);
+  const lines = common.passing[def.id] ?? common.passing['*'];
+  return say(lines[(tally(def.id) + tally(w)) % lines.length].replaceAll('%t', thing).replaceAll('%T', thing[0].toUpperCase() + thing.slice(1)));
+}

@@ -795,7 +795,8 @@ export interface StoodDown {
  *   `{ gold: 0.5 }` half of it;
  * - `{trinket}` is one of the trinkets the country holds, and `{trinketName}` what it is called;
  * - any other `{key}` is filled from one of `variants`, the same one throughout a place, and never
- *   the same one in two places (see glimpse.ts): once each has been met, from `spare`.
+ *   the same one in two places (see glimpse.ts): once each has been met, from `spare`;
+ * - what is in it, where that differs, is given by `{ run: 'spoils', arg: '{take}' }`: "silver*14 ore*2".
  *
  * The thing it is about is named by the find's own id.
  */
@@ -824,6 +825,8 @@ export interface FindDef {
   variants?: Record<string, string>[];
   /** What fills in the same words once every one of `variants` has been told of somewhere else. */
   spare?: Record<string, string>;
+  /** Different things the same pattern turns out to be then, one to a place, over `spare`. */
+  spares?: Record<string, string>[];
 }
 
 /**
@@ -1129,6 +1132,8 @@ export interface FrontierDef {
   sights?: SightDef[];
   /** Things that may be met again and again out in the country, each a small problem the world's rules can solve. */
   finds?: FindDef[];
+  /** What a chest may hold besides a little silver: the things, by item id, and how they are told of ("two lumps of iron-stone"). */
+  stores?: { give: [string, number][]; say: string }[];
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**
@@ -1233,6 +1238,8 @@ export interface FrontierDef {
     chestKept?: string[];
     chestKeptOpen?: string[];
     chestEmpty: string;
+    /** A chest opened, with something in it to use: %g is what, %s the silver. */
+    chestGoods?: string;
     /** Frostcaps: one of these, by place. */
     herb: string | string[];
     herbTake: string;
@@ -1580,6 +1587,8 @@ export interface Content {
    * ("who are the reavers?") or to ASK with nobody near. Only what the hero has seen or been told.
    */
   wonder?: Record<string, Topic>;
+  /** What anybody would know, asked about something they have just mentioned. */
+  common?: CommonDef;
   /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
   related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
@@ -2081,6 +2090,12 @@ export type Want = 'wood' | 'food';
 export interface SettleDef {
   /** When the country can begin to come back. */
   if: Cond[];
+  /**
+   * While the winter still holds (until these), only these few would live out there: people who are in
+   * the valley already, waiting somewhere for a roof (see the `waits:` condition). They want more wood
+   * put by, nobody sets out in a storm, and nobody else comes to join them until it is over.
+   */
+  winter?: { until: Cond[]; who: string[]; wood: number };
   /** The places that can be lived in again, by cell ("1,3"), and who comes to each. */
   sites: Record<string, SettleSite>;
   /** Who comes to a second hut beside the player's own. */
@@ -2105,8 +2120,52 @@ export interface SettleDef {
   /** Somebody met on the roads by day (a character), once this many places are lived in. */
   carrier: { who: string; from: number };
   words: Record<string, string>;
-  /** Ways the same thing is said by different households. */
-  says: Record<string, string[]>;
+  /** What the people out there say, asked about anything (see settletalk.ts). */
+  talk: SettleTalk;
+}
+
+/** Ways of talking, and what is said in each: every line is filled in from how things stand when it is said. */
+export interface SettleTalk {
+  /** Which way of talking each of them has, by character. */
+  manner: Record<string, string>;
+  /** What the words somebody may ask about come to: subject -> the words, with spaces between. */
+  about: Record<string, string>;
+  /** The weather there is, as the beginning of a sentence. */
+  now: Record<string, string>;
+  /** manner -> what is being said -> ways of saying it. */
+  says: Record<string, Record<string, string[]>>;
+}
+
+/** What anybody would know, asked about something they had just mentioned and have nothing of their own to say about (see asked.ts). */
+export interface CommonDef {
+  facts: CommonFact[];
+  /** Which way of putting it each character has (an index into `says`). */
+  full: string[];
+  /** When somebody has something better to do than say what anybody knows. */
+  hush?: Record<string, Cond[]>;
+  /** Something only mentioned: said by character, or `*`. "%t" is the thing ("the shirt"), "%T" the same to begin with. */
+  passing: Record<string, string[]>;
+  /** Where somebody is: "at the inn", by room. */
+  where: Record<string, string>;
+  /** Put after that, by whoever is asked out in the country: ", back in the valley". */
+  afar: string;
+  /** Of somebody in the same room: "%n is right there." */
+  hereSays: [string, string];
+  /** "%n is %p." */
+  whereSays: [string, string];
+  /** "%n lives %p.": out in the country, by the way there. */
+  wildSays: [string, string];
+}
+export interface CommonFact {
+  /** The words it answers to, with spaces between. */
+  words: string;
+  if?: Cond[];
+  /** Not said by these: they know better. */
+  not?: string[];
+  /** Briefly, and at more length. "%sky" is the weather. */
+  says: [string, string];
+  /** Whatever else they have said themselves that touches on it is better than this. */
+  after?: true;
 }
 
 export interface SettleSite {

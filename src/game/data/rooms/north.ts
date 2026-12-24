@@ -526,6 +526,10 @@ export const hollow: RoomDef = {
     { on: her(['give ring', 'give ring kneeler', 'use ring']), if: [HELD], do: [{ say: 'She has one already, on her hand, just like it. She does not look at yours.' }] },
     { on: ['listen', 'listen *'], if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ say: 'ISKA, ISKA, ISKA: a small dry sound, like ice settling in a cold night, with no space at all between one and the next.' }] },
     { on: ['listen', 'listen *'], if: [HELD], do: [{ say: 'Nothing. Not a sound anywhere, and you are the only thing holding it up.' }] },
+    // The spell of mending: it is only ever for the one who says it, and that is found out here without wasting it.
+    { on: ['heal', 'heal *'], if: [HELD, { flag: 'hollow.seen' }], do: [{ say: 'You get as far as the first of it. MEND puts back whoever says it, and there is no saying it for somebody else. And there is nothing on the boy to mend: no blood, no bruise. He is only cold, and has been for a very long time.' }] },
+    { on: ['heal', 'heal *'], if: [HELD], do: [{ say: 'You get as far as the first of it, and stop. MEND puts back whoever says it. You are not the one here who wants it.' }] },
+    { on: ['heal boy'], if: [{ not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], do: [{ say: 'MEND puts back whoever says it, and there is no saying it for somebody else. He wants what he wanted before: to be somewhere warm.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
     // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
