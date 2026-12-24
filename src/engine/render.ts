@@ -87,7 +87,7 @@ const THING_VEIL = 0.8;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
 const FOE_VEIL = 0.62;
 export class Renderer {
-  readonly fb = new Uint8Array(SW * SH);
+  fb = new Uint8Array(SW * SH);
   private pics = new Map<string, Uint8Array>();
   private sprites = new Map<string, Sprite>();
   /** How dark the picture should be shown, 0 (day) to 1 (night). Indoors it is always 0. */
@@ -118,6 +118,20 @@ export class Renderer {
   /** What is drawn on those rows just now, `extra.up` rows and `extra.down` rows of indexed colour. */
   top = new Uint8Array(0);
   foot = new Uint8Array(0);
+  /** Which row of the framebuffer the first row on the page is: above it (negative), where rows are drawn over the picture. */
+  get row0(): number {
+    return this.bare && !this.mapped ? PIC_Y - this.extra.up : 0;
+  }
+  /** The map is open, and shown on a sheet of its own: `chart`, drawn over the picture's columns from 0. */
+  private mapped = false;
+  /** On a tall screen the map is as many places high as there is room for, and fewer across, so that each is as big as a fingertip. */
+  tall = { cols: 7, rows: 13 };
+  readonly chart = new Uint8Array(SW * 400);
+  get chartSize(): { w: number; h: number } {
+    return { w: this.tall.cols * MAP.cw + 2, h: this.tall.rows * MAP.ch + 2 };
+  }
+  /** What is under the map's cursor, in words. */
+  charted = '';
   /** The page shows the bars, the names and the frost and blood at the edges: none of it is drawn over the picture. */
   private get bare(): boolean {
     return this.extra.up + this.extra.down > 0;
@@ -302,7 +316,7 @@ export class Renderer {
   }
 
   private fill(x0: number, y0: number, w: number, h: number, c: number): void {
-    for (let y = Math.max(0, y0); y < Math.min(SH, y0 + h); y++) this.fb.fill(c, y * SW + Math.max(0, x0), y * SW + Math.min(SW, x0 + w));
+    for (let y = Math.max(0, y0); y < Math.min(this.fb.length / SW, y0 + h); y++) this.fb.fill(c, y * SW + Math.max(0, x0), y * SW + Math.min(SW, x0 + w));
   }
 
   /**
@@ -617,8 +631,13 @@ export class Renderer {
    * only once he is a little way off the middle, so that a step or two does not swing the picture.
    */
   private aim(shell: Shell): void {
-    // Drawn on for the page, the picture is as wide as the page asks for.
+    this.mapped = shell.modal?.k === 'map';
     const w = shell.modal?.k === 'map' ? SW : Math.max(160, Math.min(SW, Math.round(this.zoomW)));
+    if (this.mapped && this.bare) {
+      this.view = { x: 0, w: this.chartSize.w };
+      this.cam.room = '';
+      return;
+    }
     if (w >= SW) {
       this.view = { x: 0, w: SW };
       this.cam.room = '';
@@ -693,7 +712,11 @@ export class Renderer {
       // A long message continues in the next box.
       if (m.more) drawText(fb, SW, o.x + (cols - 6) * 8, o.y + lines.length * 9, '(more)', UI.red);
     } else if (m.k === 'map') {
+      if (!this.bare) return this.drawMap(shell, m);
+      const { fb } = this;
+      this.fb = this.chart;
       this.drawMap(shell, m);
+      this.fb = fb;
     } else if (m.k === 'page') {
       const body = m.lines.flatMap((l, n) => (l ? wrap(l, 34) : ['']).map((text) => ({ text, head: !!m.heads?.includes(n) })));
       const lines = [{ text: m.title, head: true }, { text: '', head: false }, ...body].slice(0, 15);
@@ -785,7 +808,7 @@ export class Renderer {
     const sim = shell.view;
     const cells = chart(sim.content, sim.state.flags, sim.state.room);
     const here = cells.find((c) => c.here);
-    const { cw: CW, ch: CH, cols: COLS, rows: ROWS } = MAP;
+    const { cw: CW, ch: CH, cols: COLS, rows: ROWS } = this.bare ? { ...MAP, ...this.tall } : MAP;
     const hx = COLS >> 1;
     const hy = ROWS >> 1;
     const cx = here?.x ?? 0;
@@ -805,19 +828,21 @@ export class Renderer {
     const x0 = cx + m.vx - hx;
     const y0 = cy + m.vy - hy;
 
-    const o = this.box(36, 16);
-    drawText(fb, SW, o.x, o.y, 'The country so far', UI.red);
-    drawText(fb, SW, o.x + 36 * 8 - 8, o.y, 'N', UI.black);
+    const o = this.bare ? { x: 0, y: -10 } : this.box(36, 16);
+    if (!this.bare) {
+      drawText(fb, SW, o.x, o.y, 'The country so far', UI.red);
+      drawText(fb, SW, o.x + 36 * 8 - 8, o.y, 'N', UI.black);
+    }
     const left = o.x + 1;
     const top = o.y + 11;
     const W = COLS * CW;
     const H = ROWS * CH;
-    this.frame(left - 1, top - 1, W + 2, H + 2, UI.black);
+    if (!this.bare) this.frame(left - 1, top - 1, W + 2, H + 2, UI.black);
     const at = new Map(cells.map((c) => [`${c.x},${c.y}`, c]));
 
     // The ground, drawn once for what is known and where the view is.
     const key = `${x0},${y0}|${cells.map((c) => `${c.x},${c.y},${c.mark}`).join(';')}`;
-    if (this.mapSheet?.key !== key) {
+    if (this.mapSheet?.key !== key || this.mapSheet.px.length !== W * H) {
       const px = new Uint8Array(W * H);
       const dark = spriteColour(R.stone, 1);
       for (let y = 0; y < H; y++)
@@ -947,7 +972,7 @@ export class Renderer {
       this.frame(kx, ky, CW, CH, UI.black);
     }
     // The frame is drawn again over anything that strayed onto it.
-    this.frame(left - 1, top - 1, W + 2, H + 2, UI.black);
+    this.frame(left - 1, top - 1, W + 2, H + 2, this.bare ? spriteColour(R.stone, 1) : UI.black);
     this.mapAt = { x: left, y: top, cw: CW, ch: CH, cols: COLS, rows: ROWS, x0: x0 - cx, y0: y0 - cy };
 
     const under = at.get(`${cx + m.dx},${cy + m.dy}`);
@@ -957,6 +982,8 @@ export class Renderer {
     const room = 36 - (cell?.name.length ?? 0) - (away ? away.length + 3 : 0);
     const folk = cell?.folk ? ([`, ${cell.folk}`, `, ${cell.folk.replace(/ the .*$/, '')}`].find((f) => f.length <= room) ?? '') : '';
     const name = !(m.dx || m.dy) ? (here ? here.name + folk : sim.room.name) : under?.mark || under?.goal ? under.name + folk || 'Where you have been sent' : under ? 'Not yet walked' : 'Unknown country';
+    this.charted = away ? `${name}, ${away}` : name;
+    if (this.bare) return;
     // Too long to say in full, the way there is shortened to compass letters.
     const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
     const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;

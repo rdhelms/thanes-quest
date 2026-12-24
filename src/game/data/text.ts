@@ -216,6 +216,12 @@ export const text: Record<string, string> = {
     'Out past the valley the cold gets in: faster at night, in the wind and further out, and frost creeps in at the edges of the picture as it does. MAKE A FIRE where there is wood and you have a light, or get under a roof, or go home; SLEEP by a fire to see a night out. Furs worn keep some of it off. HOW COLD AM I says how you are.\n\n' +
     'On a touch screen: the pad walks, Hit and Guard fight, OK answers, Bag opens your bag, Menu goes back, and the buttons above the pad offer what can be done where you stand.\n\n' +
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
+  helpPhone:
+    'Slide your thumb anywhere on the lower left to walk. Or tap the place you want to go, a person to talk to them, or a thing to take it or look at it. Drag across the picture to look along it.\n\n' +
+    'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it. When a foe shows a gold !, the shield lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
+    'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the screen as it does. Make a fire, or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
+    'At the top are your bag, the map, which marks where you have been sent with a gold flag, and the menu: the journal, which lists your tasks, saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends.\n\n' +
+    'Type does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
   helpTouch:
     'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
     'When a foe shows a gold !, the Guard button lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +

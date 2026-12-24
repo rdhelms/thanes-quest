@@ -36,9 +36,10 @@ export type Modal = { at?: GameState; cues?: (() => void)[] } & (
   /**
    * A menu. `lead`: the first line of the title is a heading (the name of the thing shown).
    * `top`: the first row in view, when there are more rows than fit; the picture keeps it.
+   * `bag`: the first rows are these things carried, by id; `item`: it is about this one thing.
    * `front`: the title screen or the main menu, where the page may show what lies outside the game.
    */
-  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[] }
+  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[]; bag?: string[]; item?: string }
   /**
    * A word to whoever makes the game. The box itself is drawn and typed into by the browser layer;
    * while it is open every key belongs to it, and the world waits.
@@ -202,6 +203,8 @@ export class Shell {
   prefill: (text: string) => void = (text) => void (this.input = text);
   /** Space list rows further apart, for fingers. */
   roomy = false;
+  /** The page has its keyboard up for a line to be typed: the world waits for it. */
+  writing = false;
   /** The text the help page is read from. The browser layer swaps in one written for touch screens. */
   helpText = 'help';
   /**
@@ -394,6 +397,8 @@ export class Shell {
     // While a line is being typed the world waits for it, as the old typing adventures did: nobody
     // should be eaten halfway through a word.
     if (this.input && this.sim.state.tick > 0) return;
+    // The same with a phone's keyboard up and nothing on the line yet, unless something said is still being done.
+    if (this.writing && this.sim.state.tick > 0 && !this.queue.length && !this.busy) return;
     const [dx, dy] = this.direction();
     if (dx !== this.sent[0] || dy !== this.sent[1]) {
       this.queue.push({ t: 'move', dx, dy });
@@ -1324,6 +1329,11 @@ export class Shell {
     return !p.dead && sim.rs.actors.some((a) => threat(sim, a) && (a.ai.atk > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 120));
   }
 
+  /** Is a fight on, or about to be? For the page to know what to put under the thumb. */
+  get danger(): boolean {
+    return this.pressed();
+  }
+
   /** Is this a moment for the game's own business: no fight on, nobody being talked to, and nothing read just now? */
   private atEase(): boolean {
     return !this.modal && !this.talkingTo && this.uiTick - this.readAt >= SETTLE && !this.pressed();
@@ -1459,7 +1469,7 @@ export class Shell {
     if (ground.length) extra.push([`On the ground here (${ground.reduce((n, g) => n + g.n, 0)})`, () => this.heap('ground')]);
     if (store) extra.push([`In the ${store.nouns[0]} (${kept.reduce((n, g) => n + g.n, 0)})`, () => this.heap('store')]);
     this.modals.unshift({
-      k: 'list', title, lead: true, items: [...rows.map((r) => weighed(r.label, r.weight)), ...extra.map((e) => e[0]), close], cancel: true,
+      k: 'list', title, lead: true, items: [...rows.map((r) => weighed(r.label, r.weight)), ...extra.map((e) => e[0]), close], cancel: true, bag: rows.map((r) => r.id),
       sel: Math.max(0, item?.startsWith(':') ? rows.length + extra.findIndex((e) => e[0].startsWith(item === ':ground' ? 'On the ground' : 'In the')) : rows.findIndex((r) => r.id === item)),
       pick: (i) => (rows[i] ? this.itemMenu(rows[i].id) : extra[i - rows.length]?.[1]()),
     });
@@ -1513,7 +1523,7 @@ export class Shell {
     const weight = it?.keep ? 'Weighs nothing to speak of.' : each === 0 ? 'Weighs next to nothing.' : `Weighs ${each}${n > 1 ? ` each, ${each * n} in all` : ''}.`;
     this.modals.unshift({
       k: 'list', title: `${cap(it?.name ?? id)}${n > 1 ? ` x${n}` : ''}\n${weight}${sim.onPerson(id) && n === 1 ? (sim.p.weapon === id || sim.p.shield === id ? ' In hand, not in the pack.' : ' Worn, not in the pack.') : ''}\n${it ? sim.lookOf(it) : ''}`, lead: true,
-      items: [...acts.map((a) => a.label), 'Back'], sel: 0, cancel: true,
+      items: [...acts.map((a) => a.label), 'Back'], sel: 0, cancel: true, item: id,
       onCancel: () => this.bag(id),
       pick: (i) => {
         const a = acts[i];

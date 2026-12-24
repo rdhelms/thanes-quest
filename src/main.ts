@@ -9,6 +9,8 @@ import { Music, measure } from './music';
 import { playSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
 import { outbox, sendFeedback, startSentry, startStats } from './stats';
+import { setupPhone, type Phone } from './phone';
+import { PH } from './engine/scene';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -60,7 +62,8 @@ const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
 const wake = (): void => music.attach(unlockSound());
 
-const touch = isTouchDevice();
+const touch = isTouchDevice() || !!import.meta.env.VITE_PRIVATE;
+let phone: Phone | null = null;
 const bar = document.getElementById('bar')!;
 /**
  * The buttons that offer what can be done, where there is a keyboard: how tall one is, the gap
@@ -74,8 +77,23 @@ const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
  * or else for the buttons that offer what can be done.
  */
 const steady = { w: 0, h: 0, view: 0 };
-/** The fewest columns of the picture ever shown at once: three quarters of it. */
-const MIN_VIEW = 240;
+/**
+ * A phone held upright: how many columns of the picture fill the width of it; the most rows of sky
+ * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side.
+ */
+const TALL = { cols: 200, sky: 96, hands: 232 };
+const tall = { scale: 1 };
+function lay(vw: number, vh: number): { up: number; down: number; scale: number; cols: number } {
+  const room = vh - TALL.hands - probe.offsetHeight;
+  // A screen too short for that shows more of the picture's width, and so less of its height in all.
+  const cols = Math.min(SW, Math.max(TALL.cols, Math.ceil((PH * vw) / Math.max(120, room))));
+  const scale = vw / cols;
+  const up = Math.max(0, Math.min(TALL.sky, Math.floor(room / scale) - PH));
+  // (As much again is drawn past the foot of the screen, for when the picture is lifted.)
+  return { up, down: Math.max(0, Math.ceil(vh / scale) - PH), scale, cols };
+}
+/** As tall as the strip at the foot of the screen that belongs to the phone itself. */
+const probe = document.getElementById('safe')!;
 const box = { w: SW, h: SH };
 const frameEl = document.getElementById('view')!;
 function fit(): void {
@@ -88,7 +106,6 @@ function fit(): void {
   const vh = vv?.height ?? window.innerHeight;
   let w = vw;
   let h = vh;
-  let upright = false;
   if (touch) {
     document.body.style.height = `${vh}px`;
     document.body.style.top = `${vv?.offsetTop ?? 0}px`;
@@ -106,33 +123,22 @@ function fit(): void {
       w -= 2 * 156;
       h -= (document.getElementById('ui')?.offsetHeight ?? 0) + 24;
     } else {
-      // Upright, the picture sits at the top, the pad and buttons at the foot of the screen, and
-      // between them the game's words and the offers. The picture is given all the height that
-      // leaves, but for room for a few lines of words and two rows of offers (more rows push the
-      // words up, never the picture down, so that it does not jump about as they come and go).
-      upright = true;
-      const pads = document.getElementById('pads');
-      const say = document.getElementById('say');
-      const low = steady.h <= 700;
-      const words = typing ? 100 : low ? 150 : 190;
-      const controls = typing ? 0 : (pads?.offsetHeight ?? 136) + (low ? 14 : 18) + 30 + 2 * 36 + 6;
-      const room = h - 6 - controls - (say?.offsetHeight || 40) - 24 - words;
-      const rows = PIC_BOTTOM;
-      // Narrow as a phone is, the whole picture across it would be a strip. Where there is the
-      // height, it is shown larger and a part at a time (never less than three quarters of it),
-      // following the hero; the map is always shown whole.
-      const across = vw / SW;
-      if (!typing) steady.view = room > across * rows ? Math.max(MIN_VIEW, Math.min(SW, vw / (room / rows))) : SW;
-      const vwCols = steady.view || SW;
-      const scale = Math.max(0.5, Math.min(vw / vwCols, room / rows));
-      renderer.zoomW = vwCols;
+      // Upright, the place fills the screen: the picture across it, with more sky over it, and the
+      // ground running on under it to the foot of the screen, where the controls are (src/phone.ts).
+      const { up, down, scale, cols } = lay(steady.w, steady.h);
+      renderer.zoomW = cols;
       renderer.panel = true;
-      box.w = vwCols * scale;
-      box.h = rows * scale;
+      renderer.extra = { up, down };
+      // The map: seven places across, and as many up and down as the middle of the screen holds.
+      const cell = (steady.w * 16) / renderer.chartSize.w;
+      renderer.tall.rows = Math.max(5, Math.min(23, Math.floor((steady.h - 250) / cell) - 1 | 1));
+      tall.scale = scale;
       sizeCanvas();
+      phone?.fitted(vh, (up + PH) * scale);
       return;
     }
   }
+  renderer.extra = { up: 0, down: 0 };
   renderer.zoomW = SW;
   renderer.panel = false;
   // With a keyboard, snap to whole device pixels for even lettering. On a phone, size matters more:
@@ -163,6 +169,13 @@ function fit(): void {
  * shown (the map, held upright, is shown whole within the same frame, smaller).
  */
 function sizeCanvas(): void {
+  if (renderer.extra.up + renderer.extra.down > 0) {
+    // The map is shown whole, across the screen; the place, from the top of it to the foot.
+    const s = steady.w / canvas.width;
+    frameEl.style.width = canvas.style.width = `${steady.w}px`;
+    frameEl.style.height = canvas.style.height = `${canvas.height * s}px`;
+    return;
+  }
   const s = Math.min(box.w / canvas.width, box.h / canvas.height);
   frameEl.style.width = `${box.w}px`;
   frameEl.style.height = `${box.h}px`;
@@ -171,9 +184,10 @@ function sizeCanvas(): void {
 }
 if (touch) {
   // There is no Shift key on a phone: the button says Guard.
-  content.text.parryHint = 'A gold ! means a blow is coming, and the Guard button lights up gold with it. Hold Guard while it is lit, to turn the blow aside.';
-  content.text.shieldHint = 'Shield on your arm. Hold Guard to raise it.';
+  content.text.parryHint = 'A gold ! means a blow is coming. The shield under your thumb lights up gold with it: hold it then, to turn the blow aside.';
+  content.text.shieldHint = 'Shield on your arm. Hold the shield button to raise it.';
   setupTouch(shell, renderer, canvas, fit);
+  phone = setupPhone(shell, renderer, fit);
 }
 else setupBar(shell);
 setupPointer(shell, renderer, canvas);
@@ -215,7 +229,10 @@ function frame(now: number): void {
   // Only the columns in view are put on the canvas; held upright, without the lines under the
   // picture either (the page shows what they would say).
   const { x: vx, w: vw } = renderer.view;
-  const rows = renderer.panel && shell.modal?.k !== 'map' ? PIC_BOTTOM : SH;
+  const { up, down } = renderer.extra;
+  const page = up + down > 0;
+  const map = shell.modal?.k === 'map';
+  const rows = page ? (map ? renderer.chartSize.h : up + PH + down) : SH;
   if (canvas.width !== vw || canvas.height !== rows) {
     canvas.width = vw;
     canvas.height = rows;
@@ -226,7 +243,14 @@ function frame(now: number): void {
   // The picture takes on the hour; the status line, typing line and any message box do not.
   const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
   const over = renderer.overlay;
-  for (let y = 0, i = 0; y < rows; y++) {
+  if (page && !map) {
+    // Three sheets one over another: the sky, the picture, and the ground.
+    for (let y = 0, i = 0; y < rows; y++) {
+      const [sheet, row] = y < up ? [renderer.top, y] : y < up + PH ? [fb, y - up + PIC_TOP] : [renderer.foot, y - up - PH];
+      for (let x = 0, j = row * SW + vx; x < vw; x++, i++, j++) rgba[i] = dusk[sheet[j]];
+    }
+  } else if (page) for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < vw; x++, i++) rgba[i] = pal32[renderer.chart[y * SW + x]];
+  else for (let y = 0, i = 0; y < rows; y++) {
     const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
     for (let x = vx, j = y * SW + vx; x < vx + vw; x++, i++, j++) {
       const plain = !inPic || (over && x >= over.x && x < over.x + over.w && y >= over.y && y < over.y + over.h);
@@ -234,16 +258,18 @@ function frame(now: number): void {
     }
   }
   ctx.putImageData(image, 0, 0);
+  if (page) phone?.frame();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 // Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
 // locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
-const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+const hosted = !import.meta.env.DEV && !import.meta.env.VITE_PRIVATE && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
 startSentry(shell, touch, !hosted);
 if (hosted) startStats(shell, touch);
-setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
+// (A private copy, made to be tried, sends nothing at all, and says that it could not.)
+setupFeedback(shell, touch, (words, email) => (import.meta.env.VITE_PRIVATE ? Promise.resolve(false) : sendFeedback(shell, touch, words, email)));
 
 if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure, outbox } });
 

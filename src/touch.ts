@@ -13,6 +13,33 @@ export function isTouchDevice(): boolean {
   return new URLSearchParams(location.search).has('touch') || matchMedia('(hover: none) and (pointer: coarse)').matches;
 }
 
+/**
+ * Walking by a thumb held away from a middle, in any of eight directions: given how far it is from
+ * the middle, and how near counts as not at all, holds down the arrow keys that go that way, and
+ * lets go of the rest. Answers with the ways, in words.
+ */
+export function steering(shell: Shell): (dx: number, dy: number, dead: number) => string {
+  const held = new Set<string>();
+  return (dx, dy, dead) => {
+    const want = new Set<string>();
+    if (Math.hypot(dx, dy) > dead) {
+      const a = Math.atan2(dy, dx);
+      const slice = Math.PI / 8;
+      if (Math.abs(a) < 3 * slice) want.add('ArrowRight');
+      if (Math.abs(a) > 5 * slice) want.add('ArrowLeft');
+      if (a > slice && a < 7 * slice) want.add('ArrowDown');
+      if (a < -slice && a > -7 * slice) want.add('ArrowUp');
+    }
+    for (const k of ARROWS) {
+      if (want.has(k) && !held.has(k)) shell.keyDown(k);
+      if (!want.has(k) && held.has(k)) shell.keyUp(k);
+    }
+    held.clear();
+    want.forEach((k) => held.add(k));
+    return [...want].map((k) => k.slice(5).toLowerCase()).join(' ');
+  };
+}
+
 export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement, refit: () => void): void {
   document.documentElement.classList.add('touch');
   shell.startHint = 'Pad walks. Tap a button below, or type.';
@@ -23,30 +50,10 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
 
   // --- thumb pad: slide in any of eight directions
   const pad = document.getElementById('dpad')!;
-  const held = new Set<string>();
-  const press = (want: Set<string>): void => {
-    for (const k of ARROWS) {
-      if (want.has(k) && !held.has(k)) shell.keyDown(k);
-      if (!want.has(k) && held.has(k)) shell.keyUp(k);
-    }
-    held.clear();
-    want.forEach((k) => held.add(k));
-    pad.dataset.dir = [...want].map((k) => k.slice(5).toLowerCase()).join(' ');
-  };
+  const steer = steering(shell);
   const aim = (e: PointerEvent): void => {
     const r = pad.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height / 2);
-    const want = new Set<string>();
-    if (Math.hypot(dx, dy) > r.width * 0.12) {
-      const a = Math.atan2(dy, dx);
-      const slice = Math.PI / 8;
-      if (Math.abs(a) < 3 * slice) want.add('ArrowRight');
-      if (Math.abs(a) > 5 * slice) want.add('ArrowLeft');
-      if (a > slice && a < 7 * slice) want.add('ArrowDown');
-      if (a < -slice && a > -7 * slice) want.add('ArrowUp');
-    }
-    press(want);
+    pad.dataset.dir = steer(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2), r.width * 0.12);
   };
   pad.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -54,7 +61,7 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
     aim(e);
   });
   pad.addEventListener('pointermove', (e) => pad.hasPointerCapture(e.pointerId) && aim(e));
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) pad.addEventListener(type, () => press(new Set()));
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) pad.addEventListener(type, () => (pad.dataset.dir = steer(0, 0, 1)));
 
   // --- action buttons
   for (const b of document.querySelectorAll<HTMLButtonElement>('#acts button')) {
@@ -471,7 +478,7 @@ function setupPanel(shell: Shell): void {
  * The game wraps its words to fit the box in the picture. Here they reflow to the panel's width
  * instead: a line break the wrapping made is a space again, and one the writer made is kept.
  */
-function unwrap(text: string, cols: number): string {
+export function unwrap(text: string, cols: number): string {
   const lines = text.split('\n');
   // A line too long for the box was never wrapped at all.
   if (lines.some((l) => l.length > cols)) return text;
@@ -494,17 +501,21 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
   /** Where in the framebuffer a pointer is: the canvas may hold only a part of it, larger. */
   const at = (e: PointerEvent): [number, number] => {
     const r = canvas.getBoundingClientRect();
-    return [((e.clientX - r.left) / r.width) * canvas.width + renderer.view.x, ((e.clientY - r.top) / r.height) * canvas.height];
+    return [((e.clientX - r.left) / r.width) * canvas.width + renderer.view.x, ((e.clientY - r.top) / r.height) * canvas.height + renderer.row0];
   };
   /** Where in the picture a pointer is, or null if it is on the lines above or below it. */
   const spot = (e: PointerEvent): [number, number] | null => {
     const [fx, fy] = at(e);
     let [x, y] = [fx, fy - 8];
+    // The sky drawn on over the picture is still the sky: the way on, over the skyline.
+    if (renderer.extra.up && y < 0) y = 0;
     // Over a narrower view (a phone held upright), a tap at its very edge means on that way, out
     // of the picture: the edge of what is shown is not yet the edge of the place.
     const { x: vx, w: vw } = renderer.view;
-    if (vw < 320 && x <= vx + 5) x = 0;
-    else if (vw < 320 && x >= vx + vw - 6) x = 319;
+    // (Where the view can be dragged along, only the edge of the place itself is.)
+    const drags = renderer.extra.up + renderer.extra.down > 0;
+    if (vw < 320 && x <= vx + 5 && (!drags || vx < 2)) x = 0;
+    else if (vw < 320 && x >= vx + vw - 6 && (!drags || vx + vw > 318)) x = 319;
     return y >= 0 && y < 168 ? [Math.round(x), Math.round(y)] : null;
   };
   // A mouse shows a hand over anybody or anything that a click would do more than walk to.
@@ -539,8 +550,32 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
       }
       shell.press();
     });
+  // On a tall screen the picture is wider than what is shown of it: a finger drawn across it looks
+  // along it, and one that only touches it means the spot, as it lifts.
+  let look: { id: number; x: number; peek: number; moved: boolean; at: [number, number] | null } | null = null;
+  canvas.addEventListener('pointermove', (e) => {
+    if (!look || e.pointerId !== look.id) return;
+    const dx = e.clientX - look.x;
+    if (Math.abs(dx) > 10) look.moved = true;
+    if (look.moved) renderer.peek = look.peek - (dx / canvas.getBoundingClientRect().width) * canvas.width;
+  });
+  for (const type of ['pointerup', 'pointercancel'] as const)
+    canvas.addEventListener(type, (e) => {
+      const l = look;
+      if (!l || e.pointerId !== l.id) return;
+      look = null;
+      if (type === 'pointerup' && !l.moved && l.at && !shell.modal) shell.point(...l.at, e.pointerType !== 'mouse');
+    });
   canvas.addEventListener('pointerdown', (e) => {
     const m = shell.modal;
+    if (!m && renderer.extra.up + renderer.extra.down > 0) {
+      // (In a fight there is no time to wait for the finger to lift.)
+      const at = spot(e);
+      if (shell.danger) return void (at && shell.point(...at, e.pointerType !== 'mouse'));
+      look = { id: e.pointerId, x: e.clientX, peek: renderer.peek, moved: false, at };
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
     if (!m) {
       // With nothing to answer, pointing at the picture means: go there, and talk to whoever or
       // take or look at whatever was pointed at.
