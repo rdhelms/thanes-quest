@@ -244,5 +244,5 @@ export const fallbacks: string[] = [
 ];
 
 export const intro =
-  'There is smoke from one roof.\n\nFrom the top of the pass you can see the whole valley: snow, a tarn frozen white, eleven roofs, and one grey thread of smoke going straight up into the still air. You have walked north for a long time with nothing. You go down toward the smoke.';
+  'You have been walking north for a long time, with nothing to your name.\n\nAt the top of the pass, a whole valley opens out below you: snow, a frozen lake, and a village of eleven houses. Only one of them has a fire going. You start down toward it.';
 

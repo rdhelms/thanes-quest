@@ -614,7 +614,7 @@ describe('things found in QA', () => {
   it('reminds the player what to do next', () => {
     const sim = game();
     // Before anybody has asked anything, there is still the smoke to go by.
-    expect(type(sim, 'think')).toEqual(['There is smoke from one roof. Whoever is under it will know what has happened here.']);
+    expect(type(sim, 'think')).toEqual(['Only one house in the village has a fire going. Whoever is keeping it will know what has happened here.']);
     sim.setQuest('hearth', 1);
     sim.drain();
     expect(type(sim, 'hint')[0]).toContain('The Cold Hearth: Marta Coldhand, the Elder, wants you up at her hall');

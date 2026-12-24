@@ -1010,7 +1010,7 @@ export const content: Content = {
     { if: [{ flag: 'hearth.lit' }, { quest: 'north', max: 0 }], text: "You are Thane of Hollowmere, with a ring on your finger and a coal in a horn box. It is still colder every day. The Elder had something more to say, the last time you were by her fire." },
     { if: [{ flag: 'hearth.lit' }], text: 'You are Thane of Hollowmere. The Elder has work for you whenever you ask, Odd will temper your blade, and beyond the valley there are people and places you have not found yet.' },
     { if: [{ flag: 'marta.met' }], text: 'Everybody in Hollowmere is in one room. Most of them have something to say, and one or two have something they want.' },
-    { text: 'There is smoke from one roof. Whoever is under it will know what has happened here.' },
+    { text: 'Only one house in the village has a fire going. Whoever is keeping it will know what has happened here.' },
   ],
   deeds,
   wonder,
