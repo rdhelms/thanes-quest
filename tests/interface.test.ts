@@ -2,7 +2,7 @@
 // sheet, the map, and the line across the top.
 
 import { describe, expect, it } from 'vitest';
-import { atlas, middle, onScreen, placeName, pointer, under, within, type Atlas } from '../src/engine/atlas';
+import { atlas, framed, middle, onScreen, placeName, pointer, under, within, type Atlas } from '../src/engine/atlas';
 import { inventoryPage, itemActions, weighed } from '../src/engine/commands';
 import { Renderer } from '../src/engine/render';
 import { asksFeedback, type Offer, Shell, type Modal } from '../src/engine/shell';
@@ -391,6 +391,28 @@ describe('the map', () => {
       for (const s of a.spots) {
         const [x, y] = middle(s.x, s.y);
         expect(pointer(within({ x, y, z: 1.7, w, h }, a, edge), s.x, s.y, edge), `${s.x},${s.y}`).toBeNull();
+      }
+  });
+
+  it('can be dragged any way however little is known, and never clean out of sight', () => {
+    const { a } = opened('village');
+    // All of it fits in a window with room to spare.
+    expect(Math.max((a.x1 - a.x0 + 1) * 100, (a.y1 - a.y0 + 1) * 76)).toBeLessThan(600);
+    for (const [w, h] of [[390, 760], [1280, 800], [844, 390]])
+      for (const z of [0.3, 0.9, 1.9]) {
+        const [x, y] = middle(a.x, a.y);
+        const v = framed({ x, y, z, w, h }, a, edge);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          // A short drag moves it by just so much, as it is opened.
+          const near = within({ ...v, x: v.x + (dx * 40) / z, y: v.y + (dy * 40) / z }, a, edge);
+          expect([(near.x - v.x) * z, (near.y - v.y) * z].map(Math.round), `${w}x${h} at ${z}`).toEqual([dx * 40 || 0, dy * 40 || 0]);
+          // However long a one leaves some of what is known clear of the edges.
+          const far = within({ ...v, x: v.x + dx * 1e5, y: v.y + dy * 1e5 }, a, edge);
+          const [l, t] = onScreen(far, a.x0 * 100, a.y0 * 76);
+          const [r, b] = onScreen(far, (a.x1 + 1) * 100, (a.y1 + 1) * 76);
+          expect(Math.min(r, w - edge.right) - Math.max(l, edge.left)).toBeGreaterThan(20);
+          expect(Math.min(b, h - edge.bottom) - Math.max(t, edge.top)).toBeGreaterThan(20);
+        }
       }
   });
 

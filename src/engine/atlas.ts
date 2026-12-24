@@ -127,12 +127,23 @@ export interface Edge {
   left: number;
 }
 
-/** The view kept over the country known: any of it can be brought clear of what covers the sides, and no more than a little past that. */
-export function within(v: View, a: Atlas, e: Edge): View {
+/** The view as the map is opened: filled with the country known, or with all of that in the middle of it, if it is less than a viewful. */
+export function framed(v: View, a: Atlas, e: Edge): View {
   const hold = (at: number, lo: number, hi: number, before: number, after: number): number => (hi - lo <= before + after ? (lo + hi + after - before) / 2 : clamp(at, lo + before, hi - after));
   const m = 0.6;
   const [w, h] = [v.w / 2, v.h / 2];
   return { ...v, x: hold(v.x, (a.x0 - m) * CELL.w, (a.x1 + 1 + m) * CELL.w, (w - e.left) / v.z, (w - e.right) / v.z), y: hold(v.y, (a.y0 - m) * CELL.h, (a.y1 + 1 + m) * CELL.h, (h - e.top) / v.z, (h - e.bottom) / v.z) };
+}
+
+/** The view as it is moved about: anywhere, so long as a place's breadth of the country known is still clear of what covers the sides. However little is known, it can be moved. */
+export function within(v: View, a: Atlas, e: Edge): View {
+  const hold = (at: number, lo: number, hi: number, size: number, before: number, after: number, cell: number): number => {
+    // The middle of what is not covered, and how far past the country known that may go.
+    const off = (before - after) / 2 / v.z;
+    const past = Math.max(0, (size - before - after) / 2 / v.z - cell);
+    return clamp(at + off, lo - past, hi + past) - off;
+  };
+  return { ...v, x: hold(v.x, a.x0 * CELL.w, (a.x1 + 1) * CELL.w, v.w, e.left, e.right, CELL.w), y: hold(v.y, a.y0 * CELL.h, (a.y1 + 1) * CELL.h, v.h, e.top, e.bottom, CELL.h) };
 }
 
 /** An arrow at the edge of the view, toward a place out of it: where it stands, and which way it points. Null if the place is in view. */

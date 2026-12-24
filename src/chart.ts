@@ -7,7 +7,7 @@
 // the page laid on it. The shell knows only which place is pointed at (its `map` modal).
 
 import './chart.css';
-import { CELL, atlas, middle, onScreen, placeName, pointer, under, within, type Atlas, type Edge, type View } from './engine/atlas';
+import { CELL, atlas, framed, middle, onScreen, placeName, pointer, under, within, type Atlas, type Edge, type View } from './engine/atlas';
 import { clamp } from './engine/noise';
 import type { Modal, Shell } from './engine/shell';
 import { roomOf } from './engine/frontier';
@@ -280,7 +280,10 @@ export function setupChart(shell: Shell, touch: boolean): Chart {
 
   /** Point at a place, as far as the shell lets the map be looked over. */
   function point(x: number, y: number): void {
-    if (map && a && shell.modal === map) shell.pointMap(x - a.x, y - a.y);
+    if (!map || !a || shell.modal !== map) return;
+    shell.pointMap(x - a.x, y - a.y);
+    // (Also when it was pointed at already, and has been dragged out of view since.)
+    seek(a.x + map.dx, a.y + map.dy);
   }
 
   // --- opening it
@@ -345,6 +348,7 @@ export function setupChart(shell: Shell, touch: boolean): Chart {
       [v.x, v.y] = middle(a.x, a.y);
       v.x -= (edge.left - edge.right) / 2 / v.z;
       v.y -= (edge.top - edge.bottom) / 2 / v.z;
+      v = framed(v, a, edge);
     }
     to = glide = null;
     fingers.clear();
