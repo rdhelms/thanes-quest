@@ -224,6 +224,13 @@ describe('a sledge under the ice of a mere', () => {
   });
 });
 
+describe('a hunter\'s store', () => {
+  it('has its stones lifted off by the button that says so, and by any plain way of saying it', () => {
+    expect(offered(beside('store'))).toContain('lift the stones off');
+    for (const line of ['lift the stones off', 'move the stones', 'dig under the stones', 'open the cairn']) expect(type(beside('store'), line)[0], line).toContain('You lift the stones off');
+  });
+});
+
 describe('the words, said out in the country', () => {
   it('do to each kind of country what they would, where nothing else answers them', () => {
     const says = new Set<string>();

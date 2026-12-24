@@ -812,7 +812,7 @@ export const chars: Record<string, CharDef> = {
         {
           if: [THAW],
           say: `"They say there's rain, up north. Rain! And trappers coming in with pelts and all their fingers. Brekka sent word that she's alive, which from Brekka is a love letter." Halla leans on the counter. "And there's talk of a bell stuck in a frozen mere, a long way east. I only pour the ale. I don't vouch for it."`,
-          do: [{ run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
+          do: [{ run: 'point', arg: 'bellmere' }, { run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
         },
         {
           if: [LIT],

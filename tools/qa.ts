@@ -4,11 +4,13 @@
 //   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
 //   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
+//   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
-import type { ActorState, Intent } from '../src/engine/types';
+import { all } from '../src/engine/rules';
+import type { ActorState, Cond, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -17,6 +19,7 @@ import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
 import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
+import { strayReport } from './stray';
 import { thawReport } from './thawed';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -612,9 +615,20 @@ if (mode === 'menus') menus();
 
 function tries(): void {
   const stock = new Set([...content.fallbacks, content.text.noVerb, content.text.notHere, content.text.cantUse, content.text.notCarried]);
+  // What is said of anything at all ("There is nothing about the stones to open or shut") is no answer to a button.
+  const anything = Object.entries(content.matter!.kinds.thing.says).flatMap(([verb, s]) => (typeof s === 'string' && verb !== 'read' ? [new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[sSiI]/g, '.+')}$`)] : []));
+  const no = (said: string): boolean => stock.has(said) || said === '(nothing)' || said.startsWith('The saga has no use') || anything.some((r) => r.test(said));
+  const make = (sim: Sim, k: Cond): void => {
+    if ('any' in k) make(sim, k.any[0]);
+    else if ('flag' in k) sim.state.flags[k.flag] = k.is ?? k.min ?? true;
+    else if ('has' in k) sim.p.inv[k.has] = Math.max(sim.p.inv[k.has] ?? 0, k.n ?? 1);
+    else if ('settle' in k) Object.assign(sim.state.flags, { 'hearth.lit': true, 'thaw.home': true, [`back.${k.settle.replace(':', '.')}`]: 1 });
+    else if ('not' in k && 'flag' in k.not) delete sim.state.flags[k.not.flag];
+  };
   const ids = Object.keys(content.rooms);
-  for (let y = -5; y <= 5; y++)
-    for (let x = -5; x <= 5; x++) {
+  const rings = Number(process.argv[3] ?? 5);
+  for (let y = -rings; y <= rings; y++)
+    for (let x = -rings; x <= rings; x++) {
       const def = roomOf(content, `wild_${x}_${y}`);
       if (!def) continue;
       ids.push(def.id);
@@ -629,36 +643,40 @@ function tries(): void {
     }
   let tried = 0;
   const bad: string[] = [];
-  for (const id of ids) {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  let unmade = 0;
+  for (const [n, id] of ids.entries()) {
+    if (n % parts !== part - 1) continue;
     const def = roomOf(content, id)!;
     for (const t of def.things ?? []) {
-      for (const line of [...(t.try ?? []), `look ${t.nouns[0]}`, ...(t.take ? [`take ${t.nouns[0]}`] : [])]) {
+      const lines: [string, Cond[]][] = [...(t.try ?? []), `look ${t.nouns[0]}`, ...(t.take ? [`take ${t.nouns[0]}`] : [])].map((l) => [l, []]);
+      // And what is offered only once things have come to be so.
+      for (const w of t.tryWhen ?? []) for (const l of w.try) lines.push([l, w.if ?? []]);
+      for (const [line, when] of lines) {
         const sim = new Sim(content, { behaviours });
         sim.state.flags.light = 1e9;
         for (const w of Object.values(content.words)) sim.teach(w.id);
         // A flower that is open only at night is tried at night.
         if (t.when === 'night') sim.state.tick = 6000;
         // What is there only once something has been done is tried with it done.
-        for (const k of t.if ?? []) {
-          const one = 'any' in k ? k.any[0] : k;
-          if ('flag' in one) sim.state.flags[one.flag] = one.is ?? one.min ?? true;
-          if ('settle' in one) Object.assign(sim.state.flags, { 'hearth.lit': true, 'thaw.home': true, [`back.${one.settle.replace(':', '.')}`]: 1 });
-        }
+        for (const k of [...(t.if ?? []), ...when]) make(sim, k);
         sim.enterRoom(id, 160, 140);
         sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
         if (t.hidden) sim.setThing(t.id, true);
         sim.p.x = t.x;
         sim.p.y = t.y + 2;
+        if (when.length && !all(sim, when)) { unmade++; continue; }
         sim.drain();
         sim.step([{ t: 'say', line }]);
         // A walk, with a word under the picture, is an answer too (following tracks).
-        const first = sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'died' ? ['(died)'] : e.t === 'walk' ? ['(walks)'] : []))[0] ?? '(nothing)';
+        const went = sim.state.room !== id;
+        const first = went ? '(goes in)' : sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'died' ? ['(died)'] : e.t === 'walk' ? ['(walks)'] : []))[0] ?? '(nothing)';
         tried++;
-        if (stock.has(first) || first === '(nothing)' || first.startsWith('The saga has no use')) bad.push(`${id} / ${t.id}: "${line}" -> ${first.slice(0, 60)}`);
+        if (no(first)) bad.push(`${id} / ${t.id}: "${line}" -> ${first.slice(0, 60)}`);
       }
     }
   }
-  console.log(`${tried} commands tried in ${ids.length} rooms.`);
+  console.log(`${tried} commands tried in ${ids.length} rooms${parts > 1 ? ` (part ${part}/${parts})` : ''}; ${unmade} wait on something this cannot bring about.`);
   console.log(bad.length ? [...new Set(bad)].slice(0, 30).join('\n') : 'Every one got a real answer.');
 }
 if (mode === 'tries') tries();
@@ -678,7 +696,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['jobs', 'thaw', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1269,6 +1287,7 @@ if (mode === 'says') saysCheck();
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
 import { scenes, scenesCheck } from './scenes';
+if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));

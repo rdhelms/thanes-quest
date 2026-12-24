@@ -537,7 +537,7 @@ function goTo(sim: Sim, s: Subject, line: string | null): boolean {
 function writingOn(sim: Sim, s: Subject, line: string | null): boolean {
   const writing = new RegExp(`\\b(${sim.content.matter!.writing.join('|')})\\b`, 'i');
   const head = s.word.split(' ').pop()!.replace(/s$/, '');
-  const said = seenHere(sim).find((t) => writing.test(t) && new RegExp(`\\b${head}`, 'i').test(t));
+  const said = seenHere(sim).find(({ s: t }) => writing.test(t) && new RegExp(`\\b${head}`, 'i').test(t));
   if (!said) return false;
   // "Nothing is cut on either": that is an answer to it, and all there is.
   for (const t of sim.things()) if (writing.test(sim.lookOf(t))) for (const n of t.nouns) {
@@ -545,7 +545,8 @@ function writingOn(sim: Sim, s: Subject, line: string | null): boolean {
     if (at) return sim.approach(at, line!), true;
     if (fire(sim, sim.room.rules, 'read', [n])) return true;
   }
-  sim.say(said);
+  sim.told(said.of);
+  sim.say(said.s);
   return true;
 }
 
@@ -982,12 +983,13 @@ let typedNow: string[] = [];
 
 /**
  * What the player can see here, in words: the place, whatever is about in it, and each thing in it,
- * a sentence at a time. Anything these name can be looked at, if only as these say it.
+ * a sentence at a time, each with the text it is from. Anything these name can be looked at, if only
+ * as these say it.
  */
-function seenHere(sim: Sim): string[] {
+function seenHere(sim: Sim): { s: string; of: string }[] {
   if (sim.isDark()) return [];
   const texts = [sim.lookOf(sim.room), ...whatIsAbout(sim), ...sim.things().map((t) => sim.lookOf(t)), ...sim.heard];
-  return texts.flatMap((t) => t.split(/(?<=[.!?]["”]?)\s+/)).map((s) => s.trim()).filter(Boolean);
+  return texts.flatMap((of) => sim.wouldTell(of).split(/(?<=[.!?]["”]?)\s+/).map((s) => ({ s: s.trim(), of }))).filter(({ s }) => s);
 }
 
 /**
@@ -1011,14 +1013,16 @@ function described(sim: Sim, words = typedNow): string | null {
     return !!canon && sim.parser.nounsIn(low).includes(canon);
   };
   const head = content[content.length - 1];
-  let best: string | null = null;
+  let best: { s: string; of: string } | null = null;
   let score = 0;
-  for (const s of seenHere(sim)) {
-    if (!has(s, head)) continue;
-    const n = content.filter((w) => has(s, w)).length;
-    if (n > score) [best, score] = [s, n];
+  for (const one of seenHere(sim)) {
+    if (!has(one.s, head)) continue;
+    const n = content.filter((w) => has(one.s, w)).length;
+    if (n > score) [best, score] = [one, n];
   }
-  return best;
+  // Now it is told here, and so nowhere else (see engine/glimpse.ts).
+  if (best) sim.told(best.of);
+  return best?.s ?? null;
 }
 const IGNORED = (sim: Sim, w: string): boolean => sim.parser.ignored(w);
 
@@ -1029,7 +1033,7 @@ const isAre = (word: string): string => (/[^s]s$/.test(word) || /(ies|es)$/.test
 function mentioned(sim: Sim, word: string): boolean {
   if (word.length < 3 || sim.isDark()) return false;
   const stem = word.replace(/(es|s)$/, '');
-  const texts = [sim.room.name, ...seenHere(sim)].join(' ').toLowerCase();
+  const texts = [sim.room.name, ...seenHere(sim).map(({ s }) => s)].join(' ').toLowerCase();
   return new RegExp(`\\b${stem}(s|es)?\\b`).test(texts);
 }
 

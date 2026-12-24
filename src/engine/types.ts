@@ -2223,6 +2223,10 @@ export interface CommonFact {
   not?: string[];
   /** Briefly, and at more length. "%sky" is the weather. */
   says: [string, string];
+  /** What each of these says instead, by who they are: better than anything else they have said of it. */
+  own?: Record<string, string>;
+  /** A place with a name of its own that it tells of: "%way" is the way there from here, and it goes on the map. */
+  place?: string;
   /** Whatever else they have said themselves that touches on it is better than this. */
   after?: true;
 }

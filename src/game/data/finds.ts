@@ -455,7 +455,7 @@ const sunk: FindDef = {
 // A hunter's store under a heap of stones.
 
 const lifted = flag('{here}.lifted');
-const LIFT = ['open cairn', 'take cairn', 'dig cairn', 'dig', 'push cairn', 'pull cairn', 'open chest', 'take menhir', 'pull menhir', 'dig menhir'];
+const LIFT = ['open cairn', 'take cairn', 'dig cairn', 'dig', 'push cairn', 'pull cairn', 'open chest', 'open menhir', 'take menhir', 'push menhir', 'pull menhir', 'dig menhir'];
 
 const store: FindDef = {
   id: 'store',

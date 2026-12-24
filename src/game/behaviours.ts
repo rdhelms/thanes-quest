@@ -6,6 +6,7 @@ import { gainSkill, hasPerk } from '../engine/growth';
 import { lure, payOff } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
+import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
@@ -320,23 +321,23 @@ export const behaviours: Record<string, Behaviour> = {
     const at = parseWild(sim.state.room);
     const found = at && findNear(sim.content, at[0], at[1], RUMOUR_KINDS, 4);
     const who = String(arg ?? '');
-    // A place with a name of its own is better worth telling of than a camp or a crag.
-    const marks = Object.entries(sim.content.frontier?.grid ?? {})
-      .filter(([id, cell]) => at && sim.content.text[`rumour.${id}`] && !sim.state.flags[`seen.${id}`] && Math.max(Math.abs(cell[0] - at[0]), Math.abs(cell[1] - at[1])) <= 7)
-      .sort((a, b) => Math.hypot(a[1][0] - at![0], a[1][1] - at![1]) - Math.hypot(b[1][0] - at![0], b[1][1] - at![1]));
-    if (at && marks.length) {
-      const [id, cell] = marks[0];
-      sim.state.flags[`goal.${id}`] = id;
-      // With a wall between, the way through it is worth more than the way to it.
-      const pass = passBetween(sim.content, at, cell);
-      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
-      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
-      sim.note('The place is marked on your map.');
-      return;
-    }
     // Each of them says it in their own words, where they have any: "Brekka the trapper" says rumour.kind.camp.brekka.
     const voice = who.split(' ')[0].toLowerCase();
     const said = (key: string): string => (sim.content.text[`${key}.${voice}`] ? `${key}.${voice}` : key);
+    // A place with a name of its own is better worth telling of than a camp or a crag.
+    const marks = Object.entries(sim.content.frontier?.grid ?? {})
+      .filter(([id, cell]) => at && sim.content.text[`rumour.${id}`] && !sim.state.flags[`seen.${id}`] && Math.max(Math.abs(cell[0] - at[0]), Math.abs(cell[1] - at[1])) <= 7)
+      // The nearest; but one that somebody else has already told of comes after the rest.
+      .sort((a, b) => Number(!!sim.state.flags[`goal.${a[0]}`]) - Number(!!sim.state.flags[`goal.${b[0]}`]) || Math.hypot(a[1][0] - at![0], a[1][1] - at![1]) - Math.hypot(b[1][0] - at![0], b[1][1] - at![1]));
+    if (at && marks.length) {
+      const [id, cell] = marks[0];
+      // With a wall between, the way through it is worth more than the way to it.
+      const pass = passBetween(sim.content, at, cell);
+      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
+      sim.say(sim.text(said(`rumour.${id}`), wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
+      pointOut(sim, id);
+      return;
+    }
     if (!at || !found) sim.say(sim.text(said('rumour.kind.none')), who);
     else sim.say(sim.text(said(`rumour.kind.${found.kind}`), wayTo(found.x - at[0], found.y - at[1])), who);
   },
@@ -362,6 +363,9 @@ export const behaviours: Record<string, Behaviour> = {
     sim.state.flags[`goal.${kind}`] = wildId(at[0], at[1]);
     sim.note('The place is marked on your map.');
   },
+
+  /** Somebody says where a place with a name of its own is: it goes on the map until it is found. */
+  point: (sim, arg) => pointOut(sim, String(arg)),
 
   /** Mark where one of the frontier's folk lives on the map. */
   mark: (sim, arg) => {
