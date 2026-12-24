@@ -119,7 +119,12 @@ export const village: RoomDef = {
     { if: [THAW], look: "Hollowmere, with smoke at every roof and a drip at every eave. The snow has drawn back from the doors and left the square brown and wet. The Elder's hall is to the west, the inn east of it. The forge is roaring, the well-rope is running, and two children are building something out of the last good snow." },
     { if: [{ flag: 'hearth.lit' }], look: "Hollowmere, with smoke standing straight up from every roof. The Elder's hall is to the west, the inn east of it; between them the smith's forge is roaring, and people look up as you pass and nod. Somebody has swept the snow from the well." },
   ],
-  lookParts: [{ if: [STALL], look: 'By the forge there is a stall with a striped awning, for what comes in down the roads.' }],
+  lookParts: [
+    { if: [LIT, HOME, { night: false }, { settle: 'asks:hild' }], look: 'A broad woman with a crook is standing about in the square with a bundle at her feet, looking south.' },
+    { if: [LIT, HOME, { night: false }, { settle: 'asks:torunn' }], look: 'A tall woman with an axe is standing about in the square, with nothing to chop.' },
+    { if: [LIT, HOME, { night: false }, { settle: 'asks:dagny' }], look: 'A small woman in a hood is standing as near the forge as she can get.' },
+    { if: [STALL], look: 'By the forge there is a stall with a striped awning, for what comes in down the roads.' },
+  ],
   scene: {
     kind: 'outdoor', horizon: 70, walkTop: 92,
     layers: [
@@ -233,6 +238,8 @@ export const village: RoomDef = {
     // On the hall step while his daughter lies inside; at his forge once it will light.
     { char: 'odd', x: 84, y: 121, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'odd', x: 124, y: 154, wander: [116, 152, 140, 158], if: [LIT, HOME] },
+    // Whoever is next to want a roof (see data/settle.ts), by day.
+    ...(['hild', 'torunn', 'dagny'] as const).map((char) => ({ char, x: 112, y: 134, wander: [106, 131, 126, 138] as [number, number, number, number], if: [LIT, HOME, { night: false }, { settle: `asks:${char}` }] as Cond[] })),
     { char: 'liv', x: 82, y: 164, wander: [78, 163, 90, 166], if: [STALL, HOME] },
   ],
   rules: [
@@ -240,6 +247,8 @@ export const village: RoomDef = {
     { on: ['take sword'], if: [COLD, { not: { has: 'sword' } }], do: [{ say: 'Odd has it put away out of the snow. Twenty-five silver, he says, left on the anvil.' }] },
     ...stallRules,
     firstVisit('village', 1),
+    { enter: true, if: [LIT, HOME, STALL, { not: { flag: 'stall.seen' } }], do: [{ set: 'stall.seen' }, { say: 'There is a stall by the forge, with a striped awning, that was not there before.\n\n"Somebody comes back to a house out there, and then there\'s something new on my stall," says the woman behind it. "So keep on."' }] },
+    { enter: true, if: [LIT, HOME, { night: false }, { settle: 'ask' }], do: [{ run: 'settle', arg: 'ask' }] },
     { enter: true, if: [COLD], do: [{ show: 'dough' }] },
     { enter: true, if: [LIT], do: [{ hide: 'dough' }] },
     { on: ['take dough', 'eat dough', 'take food', 'eat food'], if: [COLD], do: [{ say: 'You pick one up. It is as hard as a river stone, and as cold. You put it back on the board, in its place, with the others.' }] },

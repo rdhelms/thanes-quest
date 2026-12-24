@@ -420,7 +420,8 @@ export const hall: RoomDef = {
 };
 
 /** Somebody on the inn's floor, wanting a house of their own. */
-const WAITS = (who: string): Cond[] => [LIT, { not: FEAST }, { settle: `waits:${who}` }];
+/** (Whoever is next to want one is out in the square by day: see world.ts.) */
+const WAITS = (who: string): Cond[] => [LIT, { not: FEAST }, { settle: `waits:${who}` }, { any: [{ night: true }, { not: { settle: `asks:${who}` } }] }];
 export const inn: RoomDef = {
   id: 'inn',
   music: 'hearth',
@@ -510,8 +511,8 @@ export const inn: RoomDef = {
     { enter: true, if: [COLD], do: [{ show: 'children' }, { show: 'crowd' }] },
     { enter: true, if: [LIT], do: [{ hide: 'children' }, { hide: 'crowd' }] },
     {
-      enter: true, if: [LIT, { not: FEAST }, { settle: 'winter' }, { settle: 'waits:hild' }, { not: { flag: 'inn.floor' } }],
-      do: [{ set: 'inn.floor' }, { say: '"Mind the bundles," says Halla. "I\'ve three on my floor who came in out of the country when the fires went, and there\'s nothing for them to go back to." She looks at them, and then at you. "There\'s houses out there with nobody under them, only wanting a roof mended. I\'d like my floor back. Ask them where."' }],
+      enter: true, if: [LIT, { not: FEAST }, { settle: 'winter' }, { settle: 'waits:dagny' }, { settle: 'waits:torunn' }, { not: { flag: 'inn.floor' } }],
+      do: [{ set: 'inn.floor' }, { say: '"Mind the bundles," says Halla. "I\'ve had three on my floor since the fires went, who came in out of the country, and there\'s nothing for them to go back to." She looks at the bundles, and then at you. "There\'s houses out there with nobody under them, only wanting a roof mended. I\'d like my floor back. Ask them where."' }],
     },
     { on: ['talk crowd', 'ask crowd', 'ask crowd *'], if: [COLD], do: [{ say: 'Nobody here is saying much. Talk lets the warm out.' }] },
     { on: ['talk girl', 'talk boy', 'pet girl', 'pet boy', 'take girl'], if: [COLD], do: [{ say: 'They are asleep, in the one coat. Let them be. It is the warmest either of them will be today.' }] },

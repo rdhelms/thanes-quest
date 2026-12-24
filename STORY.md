@@ -295,7 +295,7 @@ left with a brass ring and a very long walk.
 The walk home takes fourteen days, for anybody who walks it. The thaw goes south faster than
 anybody can walk. The dead have stopped walking: the guards sit in a
 row inside their towers like men at the end of a long watch, the dead still lying under the Hanging Tree sink
-into the soft snow as into a bed, and those on the roads have sat down where they were, facing
+into the soft snow as into a bed, those still hanging there have stopped turning to the north, and those on the roads have sat down where they were, facing
 north, and those at the last wall with their heads against the stone. At the barrow the stone has been moved and set back, and the snow is trodden by the whole
 village. ORUN shows the swept place: a woman with a brass ring, a small boy in the crook of her arm,
 and Tova's blanket over both.
@@ -318,7 +318,10 @@ fires out. At the ways through the first wall nobody asks for anything: the wolv
 the deer or lie full, the chalk is wiped off the toll-house board, the old man at Tally Gap goes on
 writing, and Bram stands on his landing listening to the mere let go. Asgerd says that all of the
 dead sat down in one night, and she slept, and that they will not be burning the door. Under the
-Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling.
+Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling, and not
+one of them wants to be the first with a knife. If the Thane cuts, they take the weight of each as it
+comes. The ground takes a spade now, and the dead who are lying there can be buried, with the
+reavers' help or without it, a grave under every name.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
 before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up
@@ -762,11 +765,13 @@ Once the fires are lit again in Hollowmere, three people are sleeping on the flo
 in out of the country when their own went out: Hild, a herder, Torunn, a woodcutter, and Dagny, a
 charcoal burner. Halla would like her floor back, and says so. Each of them can name an empty place
 not far off, and what is in the way of living in it: a hole in the roof, and often a wolf or a pair of
-reavers. Reavers will go for silver, and a wolf can be led off with meat. An empty steading, a
+reavers. The first morning after the fires are lit, Hild comes across the square to the hero, says which
+house she wants, and gives the hero meat to hang in it. Reavers will go for silver, and a wolf can be led off with meat. An empty steading, a
 reavers' camp with nobody left in it, and the toll-house at the south gap can each be brought back: a
 roof mended or a hut put up with nails from Odd's forge, wood stacked, something to eat hung under the
 eaves, and a fire lit. The one who was watching for the smoke comes by daylight, in a day or so, and
-in no storm.
+in no storm; Hild, who has her things packed, comes as soon as she sees it. With one house lived in, the
+next of the three asks for theirs.
 
 As long as the winter lasts those three are all there are, and a place near in wants more wood before
 anybody will try it. Once the winter has broken and the hero has come home, there are people on the
@@ -785,7 +790,8 @@ Nobody has to do any of this, and neither story waits on it.
 
 ## Far places
 
-**The Sunken Bell**, far to the east. A great bronze bell stands frozen into a mere. Cast into its
+**The Sunken Bell**, far to the east. Anybody asked about the bell says which way it lies, and what they
+make of it. A great bronze bell stands frozen into a mere. Cast into its
 rim are the words "I called them in. I called them home. I was not answered." The hero hardens the
 ice and rings it. It gives one note that does not stop, and part of that note stays with the hero.
 Spoken there, ORUN clears the ice to the bottom: a street of roofs runs to the bell's foot, and

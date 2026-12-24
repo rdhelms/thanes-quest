@@ -281,7 +281,7 @@ export const charDoes: Record<string, Does> = {
 
   // People at the crossings, once they have let the Thane by.
   asgerd: {
-    give: [{ say: `"Wood," says Asgerd, "I'll take, any day. Anything else, keep."` }],
+    give: [{ if: [{ flag: 'winter.broken' }], say: `"Keep it," says Asgerd. "We've beams enough for what's left of this."` }, { say: `"Wood," says Asgerd, "I'll take, any day. Anything else, keep."` }],
     thank: [{ say: `"You paid," says Asgerd. "Nobody thanks a toll."` }],
     pet: [{ say: `Asgerd looks at your hand on her shoulder. "Sit down, if you're stopping," she says. "Don't stand over me."` }],
     sit: [{ say: `You sit by the fire with Asgerd. She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door.` }],
@@ -351,10 +351,10 @@ export const foeDoes: Record<string, Does> = {
     else: [{ say: `"I can hear you from there," says the old reaver. "My ears are older than the rest of me, but not by much."` }],
   },
   treechief: {
-    give: [{ say: `"Keep it," says the big man in the fur cloak. "Go round."` }],
-    thank: [{ say: `"Go round," says the big man in the fur cloak.` }],
-    pray: [{ say: `You bow your head to the tree. The big man in the fur cloak watches you do it, and does not tell you to go round, for once.` }],
-    else: [{ say: `"They're ours, up there," says the big man in the fur cloak. "Go round."` }],
+    give: [{ if: [{ flag: 'winter.broken' }], say: `"Keep it," says the big man in the fur cloak.` }, { say: `"Keep it," says the big man in the fur cloak. "Go round."` }],
+    thank: [{ if: [{ flag: 'winter.broken' }], say: `The big man in the fur cloak shrugs, and looks at the tree.` }, { say: `"Go round," says the big man in the fur cloak.` }],
+    pray: [{ if: [{ flag: 'winter.broken' }], say: `You bow your head to the tree. After a moment the big man in the fur cloak bows his.` }, { say: `You bow your head to the tree. The big man in the fur cloak watches you do it, and does not tell you to go round, for once.` }],
+    else: [{ if: [{ flag: 'winter.broken' }], say: `"Suit yourself," says the big man in the fur cloak. He goes back to looking at the tree.` }, { say: `"They're ours, up there," says the big man in the fur cloak. "Go round."` }],
   },
   chainman: {
     give: [{ say: `"Read the board," says the man on the chain. "It says what we take. That isn't on it."` }],
@@ -439,7 +439,7 @@ export const asides: Record<string, Aside[]> = {
   ],
   tarn: [{ say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
   dolmen: [{ say: [`The stones stand as they have always stood. Nothing you do here will hurry them.`, `You leave it. Whatever this place is for, it is not that.`] }],
-  hangtree: [{ say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
+  hangtree: [{ if: [{ flag: 'winter.broken' }, { calm: true }, { quiet: false }], say: [`The ropes creak in the tree, and one of the reavers looks round at you and away again. You leave it be.`] }, { if: [{ quiet: true }], say: [`The ropes creak in the tree. You leave it be.`] }, { say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
   northgate: [{ if: [{ not: { flag: 'gate.open' } }], say: [`The dead at their posts do not move, and do not take their eyes off the road.`, `Nothing in the gap moves but your breath.`] }, { say: [`The gate stands open, and the wind comes through it. You leave it be.`] }],
   oldroad: [{ say: [`The old road goes on north under the snow, and does not care.`] }],
   hanging: [{ say: [`The snow hangs, all of it, as far up as you can see. Nothing you do here will bring it down.`] }],
@@ -482,9 +482,9 @@ export const crossingRules: Record<string, Rule[]> = {
 
 export const crossingAsides: Record<string, Aside[]> = {
   '-2,6': [{ say: [`The wind comes down the notch and goes on south without you. You leave it be.`] }],
-  '3,6': [{ say: [`"Read the board," says the man on the chain, without getting off it.`] }],
+  '3,6': [{ if: [{ flag: 'pass.wild_3_6' }], say: [`The board by the door knocks against the wall in the wind. Nobody comes out.`] }, { say: [`"Read the board," says the man on the chain, without getting off it.`] }],
   '1,-6': [{ say: [`The beams on the fire spit their paint. Nobody looks up from the snow below the nick.`, `The door on the sledge is cut all over with names. You leave it be.`] }],
-  '-3,-6': [{ say: [`Up in the rocks, the wolves watch you, and the stag in the ice.`] }],
+  '-3,-6': [{ if: [{ flag: 'pass.wild_-3_-6' }], say: [`Water runs over the stones at the mouth of the gap. You leave it be.`] }, { say: [`Up in the rocks, the wolves watch you, and the stag in the ice.`] }],
   '6,-5': [{ say: [`The cart lies on its side with one wheel in the air, smelling of herring. You leave it be.`] }],
   '6,0': [{ say: [`There is no water within a day of here. The ferry folk carry on as if there were.`] }],
   '-6,-5': [{ say: [`In the tent the old man writes something down. You suspect it is you.`] }],
@@ -575,10 +575,12 @@ export const dogRules: Rule[] = [
 
 /** The Hanging Tree: what is in it, and the reavers under it. */
 export const hangtreeRules: Rule[] = [
-  { on: ['chop bones', 'chop rope', 'take bones', 'take rope', 'pull rope', 'pull bones', 'chop tree', 'climb tree'], if: [{ quiet: false }], do: [{ say: `"Leave them," calls the big man in the fur cloak, and the others are getting up. "They're ours, up there. Go round."` }] },
+  { on: ['chop bones', 'chop rope', 'take bones', 'take rope', 'pull rope', 'pull bones', 'chop tree', 'climb tree'], if: [{ quiet: false }, { not: { flag: 'winter.broken' } }], do: [{ say: `"Leave them," calls the big man in the fur cloak, and the others are getting up. "They're ours, up there. Go round."` }] },
   { on: ['chop bones', 'chop rope', 'take bones', 'take rope', 'pull rope', 'pull bones', 'chop tree'], do: [{ say: `You look up at the ropes for a long time. They were put up there by people who meant them to stay, and the ones under them meant it too. You leave them, and the tree keeps them.` }] },
+  { on: ['bow', 'bow *', 'pray', 'pray *'], if: [{ quiet: false }, { flag: 'winter.broken' }], do: [{ say: `You bow your head to the tree. After a moment the big man in the fur cloak bows his.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], if: [{ quiet: false }], do: [{ say: `You bow your head to the tree. Under it the big man in the fur cloak watches you do it, and for once does not tell you to go round.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], do: [{ say: `You stand under the tree with your head bowed, for whoever they were. The ropes creak. Nobody else is here to do it.` }] },
+  { on: ['avoid', 'avoid *'], if: [{ any: [{ quiet: true }, { flag: 'winter.broken' }] }], do: [{ say: `There is nobody asking you to go round.` }] },
   { on: ['avoid', 'avoid *'], do: [{ say: `You go round, as they ask, wide of the tree, and they watch you all the way.` }] },
 ];
 

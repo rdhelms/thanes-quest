@@ -54,7 +54,7 @@ export function postOf(sim: Sim, a: ActorState): number {
 }
 
 /** Talked with, and not one of them struck: the player may come right up to them. */
-function atPeace(sim: Sim, a: ActorState): boolean {
+export function atPeace(sim: Sim, a: ActorState): boolean {
   const truce = sim.content.enemies[a.ref]?.truce;
   return !!truce && all(sim, truce) && !sim.rs.actors.some((b) => b.kind === 'enemy' && sim.content.enemies[b.ref]?.truce && (b.act === 'dead' || b.hp < (b.ai.max ?? sim.content.enemies[b.ref]!.hp)));
 }
@@ -624,7 +624,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
         a.t++;
         a.frame = Math.floor(a.t / (beast ? 2 : 4)) & 3;
       } else if (a.y > top + 1) moveToward(sim, a, a.x + aside, top, pace, beast);
-      else if (parseWild(sim.state.room) && sim.room.exits?.n) ai.gone = 1;
+      // Somebody sent to deal with them finds them still there, however long they stand and watch first.
+      else if (parseWild(sim.state.room) && sim.room.exits?.n && !sim.sentTo()) ai.gone = 1;
       else {
         a.act = 'idle';
         a.dir = 'up';
@@ -697,7 +698,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
   const warn = ai.post > 0 ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.warn ?? def.warn : undefined;
   const ground = postOf(sim, a);
-  if (ai.post > 0 && !ai.warned && (warn ? fromPost < ground + 90 : fromPost <= ground)) {
+  // (At peace, there is nothing to warn anybody off.)
+  if (ai.post > 0 && !ai.warned && ground >= 0 && (warn ? fromPost < ground + 90 : fromPost <= ground)) {
     // One word for the pack: those keeping the same ground with it have had their say too. A
     // warning in so many words speaks for everybody keeping that ground, of whatever kind.
     let pack = 0;

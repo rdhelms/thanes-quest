@@ -2,17 +2,25 @@
 //
 //   npm run qa -- words      words used in descriptions that the parser does not know
 //   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
+//   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
+//   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
+//   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
-import type { ActorState, Intent } from '../src/engine/types';
+import { all } from '../src/engine/rules';
+import type { ActorState, Cond, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
+import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
+import { jobsReport } from './jobs';
+import { strayReport } from './stray';
+import { thawReport } from './thawed';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
@@ -63,90 +71,6 @@ function glimpsesReport(rings: number): void {
 
 // ---------------------------------------------------------------------------------------------
 // Fights: a stand-in for a person. It sees what a person sees, and is as slow as one.
-
-interface Skill { react: number; guards: boolean; drinks: boolean }
-const NOVICE: Skill = { react: 8, guards: false, drinks: true };
-const DECENT: Skill = { react: 6, guards: true, drinks: true };
-/** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
-const TAPPER: Skill = { react: 16, guards: false, drinks: false };
-
-const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead';
-
-/** Fight everything in the room. Returns health left (0 if dead) and how long it took. */
-function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: number; parries: number } {
-  const p = sim.p;
-  let wait = 0;
-  let guardFor = 0;
-  let sawWind = -1;
-  let parries = 0;
-  const start = sim.state.tick;
-  // HALT=n: walks n ticks at a time, then stands n ticks looking, as somebody does who walks by
-  // tapping, or plays with a slow hand.
-  const halt = Number(process.env.HALT ?? 0);
-  const send = (it: Intent[]): void => {
-    sim.step(it);
-    for (const e of sim.drain())
-      if (e.t === 'note' && e.text === 'Parried!') {
-        parries++;
-        // The opening is the point of a parry: drop the guard and strike.
-        guardFor = Math.min(guardFor, 2);
-        wait = 0;
-      }
-  };
-  for (let t = 0; t < maxTicks && !p.dead; t++) {
-    const foes = sim.rs.actors.filter((a) => alive(a) && content.enemies[a.ref]?.ai !== 'prey');
-    if (!foes.length) break;
-    const e = foes.reduce((a, b) => (Math.hypot(a.x - p.x, (a.y - p.y) * 2) < Math.hypot(b.x - p.x, (b.y - p.y) * 2) ? a : b));
-    const dx = e.x - p.x;
-    const dy = e.y - p.y;
-    const it: Intent[] = [];
-    if (who.drinks && p.hp < p.maxHp * 0.35 && p.inv.potion && wait <= 0) {
-      it.push({ t: 'say', line: 'drink potion' });
-      wait = 14;
-    }
-    // Guarding: notice a wind-up, and get the shield up a reaction time later.
-    const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60);
-    if (who.guards && threat && sawWind < 0 && guardFor <= 0) sawWind = who.react;
-    if (sawWind > 0 && --sawWind === 0) {
-      const tdx = threat ? threat.x - p.x : dx;
-      it.push({ t: 'move', dx: Math.sign(tdx) || 1, dy: 0 }, { t: 'block', on: true });
-      guardFor = 12;
-      sawWind = -1;
-      send(it);
-      continue;
-    }
-    if (guardFor > 0) {
-      if (--guardFor === 0) it.push({ t: 'block', on: false });
-      send(it);
-      continue;
-    }
-    if (wait > 0) {
-      wait--;
-      send(it);
-      continue;
-    }
-    const facing = (dx > 0 && p.dir === 'right') || (dx < 0 && p.dir === 'left');
-    // With a bow in hand: stand and loose at whatever is nearest, which the arrow is aimed at.
-    if (p.weapon && content.items[p.weapon]?.kind === 'bow') {
-      if (!(p.cd.bow > 0)) {
-        it.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
-        wait = who.react;
-      }
-      send(it);
-      continue;
-    }
-    if (Math.abs(dx) < 24 && Math.abs(dy) <= 6) {
-      if (!facing) it.push({ t: 'move', dx: Math.sign(dx) || 1, dy: 0 });
-      else if (p.act !== 'swing') {
-        it.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
-        wait = 8 + who.react;
-      }
-    } else if (halt && t % (halt * 2) >= halt) it.push({ t: 'move', dx: 0, dy: 0 });
-    else it.push({ t: 'move', dx: Math.abs(dx) >= 20 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
-    send(it);
-  }
-  return { hp: p.dead ? 0 : Math.round(p.hp), ticks: sim.state.tick - start, parries };
-}
 
 interface Kit { name: string; items: string[]; hp: number; blade: number }
 const KITS: Kit[] = [
@@ -691,9 +615,20 @@ if (mode === 'menus') menus();
 
 function tries(): void {
   const stock = new Set([...content.fallbacks, content.text.noVerb, content.text.notHere, content.text.cantUse, content.text.notCarried]);
+  // What is said of anything at all ("There is nothing about the stones to open or shut") is no answer to a button.
+  const anything = Object.entries(content.matter!.kinds.thing.says).flatMap(([verb, s]) => (typeof s === 'string' && verb !== 'read' ? [new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[sSiI]/g, '.+')}$`)] : []));
+  const no = (said: string): boolean => stock.has(said) || said === '(nothing)' || said.startsWith('The saga has no use') || anything.some((r) => r.test(said));
+  const make = (sim: Sim, k: Cond): void => {
+    if ('any' in k) make(sim, k.any[0]);
+    else if ('flag' in k) sim.state.flags[k.flag] = k.is ?? k.min ?? true;
+    else if ('has' in k) sim.p.inv[k.has] = Math.max(sim.p.inv[k.has] ?? 0, k.n ?? 1);
+    else if ('settle' in k) Object.assign(sim.state.flags, { 'hearth.lit': true, 'thaw.home': true, [`back.${k.settle.replace(':', '.')}`]: 1 });
+    else if ('not' in k && 'flag' in k.not) delete sim.state.flags[k.not.flag];
+  };
   const ids = Object.keys(content.rooms);
-  for (let y = -5; y <= 5; y++)
-    for (let x = -5; x <= 5; x++) {
+  const rings = Number(process.argv[3] ?? 5);
+  for (let y = -rings; y <= rings; y++)
+    for (let x = -rings; x <= rings; x++) {
       const def = roomOf(content, `wild_${x}_${y}`);
       if (!def) continue;
       ids.push(def.id);
@@ -708,36 +643,40 @@ function tries(): void {
     }
   let tried = 0;
   const bad: string[] = [];
-  for (const id of ids) {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  let unmade = 0;
+  for (const [n, id] of ids.entries()) {
+    if (n % parts !== part - 1) continue;
     const def = roomOf(content, id)!;
     for (const t of def.things ?? []) {
-      for (const line of [...(t.try ?? []), `look ${t.nouns[0]}`, ...(t.take ? [`take ${t.nouns[0]}`] : [])]) {
+      const lines: [string, Cond[]][] = [...(t.try ?? []), `look ${t.nouns[0]}`, ...(t.take ? [`take ${t.nouns[0]}`] : [])].map((l) => [l, []]);
+      // And what is offered only once things have come to be so.
+      for (const w of t.tryWhen ?? []) for (const l of w.try) lines.push([l, w.if ?? []]);
+      for (const [line, when] of lines) {
         const sim = new Sim(content, { behaviours });
         sim.state.flags.light = 1e9;
         for (const w of Object.values(content.words)) sim.teach(w.id);
         // A flower that is open only at night is tried at night.
         if (t.when === 'night') sim.state.tick = 6000;
         // What is there only once something has been done is tried with it done.
-        for (const k of t.if ?? []) {
-          const one = 'any' in k ? k.any[0] : k;
-          if ('flag' in one) sim.state.flags[one.flag] = one.is ?? one.min ?? true;
-          if ('settle' in one) Object.assign(sim.state.flags, { 'hearth.lit': true, 'thaw.home': true, [`back.${one.settle.replace(':', '.')}`]: 1 });
-        }
+        for (const k of [...(t.if ?? []), ...when]) make(sim, k);
         sim.enterRoom(id, 160, 140);
         sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
         if (t.hidden) sim.setThing(t.id, true);
         sim.p.x = t.x;
         sim.p.y = t.y + 2;
+        if (when.length && !all(sim, when)) { unmade++; continue; }
         sim.drain();
         sim.step([{ t: 'say', line }]);
         // A walk, with a word under the picture, is an answer too (following tracks).
-        const first = sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'died' ? ['(died)'] : e.t === 'walk' ? ['(walks)'] : []))[0] ?? '(nothing)';
+        const went = sim.state.room !== id;
+        const first = went ? '(goes in)' : sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'died' ? ['(died)'] : e.t === 'walk' ? ['(walks)'] : []))[0] ?? '(nothing)';
         tried++;
-        if (stock.has(first) || first === '(nothing)' || first.startsWith('The saga has no use')) bad.push(`${id} / ${t.id}: "${line}" -> ${first.slice(0, 60)}`);
+        if (no(first)) bad.push(`${id} / ${t.id}: "${line}" -> ${first.slice(0, 60)}`);
       }
     }
   }
-  console.log(`${tried} commands tried in ${ids.length} rooms.`);
+  console.log(`${tried} commands tried in ${ids.length} rooms${parts > 1 ? ` (part ${part}/${parts})` : ''}; ${unmade} wait on something this cannot bring about.`);
   console.log(bad.length ? [...new Set(bad)].slice(0, 30).join('\n') : 'Every one got a real answer.');
 }
 if (mode === 'tries') tries();
@@ -757,7 +696,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1214,7 +1153,7 @@ function nounsCheck(): void {
     for (const a of sim.rs.actors) a.ai.calm = 1e6;
     sim.step([{ t: 'say', line: 'look' }]);
     const lookText = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
-    const texts = [lookText, ...sim.things().map((th) => sim.lookOf(th))];
+    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))];
     const phrases = new Set(texts.flatMap(namedIn));
     // What is drawn, by the name a player would give it: the first word that maps to what it answers.
     const typedFor = (t: string): string | undefined => DRAWN[t] ?? (content.drawn?.[t] ? content.drawn[t].nouns[0] : undefined);
@@ -1305,7 +1244,7 @@ function saysCheck(): void {
       }
       const kept = sim.rs.actors.some((a) => a.kind === 'enemy' && (a.ai.post ?? 0) > 0);
       if (kept) {
-        const things = sim.things().map((t) => sim.lookOf(t)).join(' ');
+        const things = sim.things().map((t) => sim.wouldTell(sim.lookOf(t))).join(' ');
         if (/meant to come back for it|nobody has been back/i.test(things)) problems.left.push(`${where}`);
       }
       if (!night) {
@@ -1348,6 +1287,9 @@ if (mode === 'says') saysCheck();
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
 import { scenes, scenesCheck } from './scenes';
+if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
+if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
+if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 

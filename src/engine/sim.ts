@@ -281,8 +281,12 @@ export class Sim {
     if (text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
-  private told(text: string): string {
-    return priced(this, thawed(this, toldAt(text, this.state.room, this.state.flags)));
+  told(text: string, flags = this.state.flags): string {
+    return priced(this, thawed(this, toldAt(text, this.state.room, flags)));
+  }
+  /** A text as it would be told here, for looking through: nothing is settled by it, since nobody has been told. */
+  wouldTell(text: string): string {
+    return this.told(text, { ...this.state.flags });
   }
   /** The last things told here, in the game's own voice. */
   heard: string[] = [];
@@ -316,6 +320,7 @@ export class Sim {
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
   page(title: string, lines: string[], heads?: number[]): void {
+    lines = lines.map((l) => toldAt(l, this.state.room, this.state.flags));
     this.tell(heads?.length ? { t: 'page', title, lines, heads } : { t: 'page', title, lines });
   }
   showMap(): void {
@@ -871,7 +876,7 @@ export class Sim {
     // Arriving somewhere with a name of its own, or somewhere one was sent, is made plain: its name
     // across the picture, and, the first time or when it was sent for, a halt, so that nobody
     // walking with a thumb held down goes straight on through it without noticing.
-    const sent = Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id);
+    const sent = this.sentTo(id);
     const place = sent || named(this, id);
     this.out.push({ t: 'room', id, ...(place ? { place: def.name, halt: first || sent } : {}) });
     if (said) this.say(said);
@@ -890,6 +895,11 @@ export class Sim {
   afield(): boolean {
     const at = cellOf(this.content, this.state.room);
     return !!at && depthOf(this.content, at[0], at[1]) > 0;
+  }
+
+  /** Has the player been sent to this place? Flags named "goal", or "goal.something", name such places. */
+  sentTo(id = this.state.room): boolean {
+    return Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id);
   }
 
   /** Have the dead stopped walking? */
@@ -1116,8 +1126,7 @@ export class Sim {
    */
   private hunters(to: string): ActorState[] {
     if (!parseWild(this.state.room) || this.state.flags.gentle) return [];
-    const sent = Object.entries(this.state.flags).some(([name, room]) => (name === 'goal' || name.startsWith('goal.')) && room === this.state.room);
-    if (sent) return [];
+    if (this.sentTo()) return [];
     const p = this.p;
     // The dead have somewhere to be: one picture behind the living they turn from, and go on north.
     let turned = false;

@@ -6,12 +6,13 @@ import { gainSkill, hasPerk } from '../engine/growth';
 import { lure, payOff } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
+import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { burns, camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, needs, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
+import { carrierSays, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { noFireHere, stormLeft } from '../engine/weather';
@@ -24,7 +25,31 @@ export const TEMPER_COST = (n: number): number => 40 + 30 * n;
 const temperCost = (sim: Sim, n: number): number => TEMPER_COST(n) - (settleTest(sim, 'trade:burner') ? 10 : 0);
 
 /** The kinds of place the Elder sends a Thane to, and the kinds the folk of the steadings tell of. Their words are in the game's text. */
-const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
+export const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
+/** Is this a place the Elder could send somebody to: with something living in it by day, that is there as things stand, and that nobody has been at yet? */
+export const wantsDoing = (sim: Sim, x: number, y: number): boolean =>
+  !sim.state.rooms[wildId(x, y)]?.dead.length &&
+  !tamed(sim, wildId(x, y)) &&
+  !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+/** She names it: the job is that place, and it is on the map. */
+export function setJob(sim: Sim, found: { x: number; y: number; kind: string }, who: string): void {
+  const f = sim.state.flags;
+  const def = roomOf(sim.content, wildId(found.x, found.y))!;
+  const n = Number(f['bounty.n'] ?? 0);
+  f['bounty.room'] = def.id;
+  // What was news of the last of them is not news of this one.
+  delete f['bounty.news'];
+  f['bounty.name'] = def.name;
+  f['bounty.way'] = wayTo(found.x, found.y);
+  f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
+  f['bounty.pay'] = 25 + 15 * n;
+  f.goal = def.id;
+  delete f['bounty.done'];
+  sim.say(sim.fill(sim.text(`bounty.offer.${found.kind}`)), who);
+  f['quest:bounty'] = 0;
+  sim.setQuest('bounty', 1);
+  sim.note('The place is marked on your map.');
+}
 const RUMOUR_KINDS = ['camp', 'shrine', 'ruin', 'steading', 'crags'];
 
 /** The country past the north gate, where nothing burns and the coal will not wake until the word ends. */
@@ -296,23 +321,23 @@ export const behaviours: Record<string, Behaviour> = {
     const at = parseWild(sim.state.room);
     const found = at && findNear(sim.content, at[0], at[1], RUMOUR_KINDS, 4);
     const who = String(arg ?? '');
-    // A place with a name of its own is better worth telling of than a camp or a crag.
-    const marks = Object.entries(sim.content.frontier?.grid ?? {})
-      .filter(([id, cell]) => at && sim.content.text[`rumour.${id}`] && !sim.state.flags[`seen.${id}`] && Math.max(Math.abs(cell[0] - at[0]), Math.abs(cell[1] - at[1])) <= 7)
-      .sort((a, b) => Math.hypot(a[1][0] - at![0], a[1][1] - at![1]) - Math.hypot(b[1][0] - at![0], b[1][1] - at![1]));
-    if (at && marks.length) {
-      const [id, cell] = marks[0];
-      sim.state.flags[`goal.${id}`] = id;
-      // With a wall between, the way through it is worth more than the way to it.
-      const pass = passBetween(sim.content, at, cell);
-      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
-      sim.say(sim.content.text[`rumour.${id}`].replace('%s', wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
-      sim.note('The place is marked on your map.');
-      return;
-    }
     // Each of them says it in their own words, where they have any: "Brekka the trapper" says rumour.kind.camp.brekka.
     const voice = who.split(' ')[0].toLowerCase();
     const said = (key: string): string => (sim.content.text[`${key}.${voice}`] ? `${key}.${voice}` : key);
+    // A place with a name of its own is better worth telling of than a camp or a crag.
+    const marks = Object.entries(sim.content.frontier?.grid ?? {})
+      .filter(([id, cell]) => at && sim.content.text[`rumour.${id}`] && !sim.state.flags[`seen.${id}`] && Math.max(Math.abs(cell[0] - at[0]), Math.abs(cell[1] - at[1])) <= 7)
+      // The nearest; but one that somebody else has already told of comes after the rest.
+      .sort((a, b) => Number(!!sim.state.flags[`goal.${a[0]}`]) - Number(!!sim.state.flags[`goal.${b[0]}`]) || Math.hypot(a[1][0] - at![0], a[1][1] - at![1]) - Math.hypot(b[1][0] - at![0], b[1][1] - at![1]));
+    if (at && marks.length) {
+      const [id, cell] = marks[0];
+      // With a wall between, the way through it is worth more than the way to it.
+      const pass = passBetween(sim.content, at, cell);
+      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
+      sim.say(sim.text(said(`rumour.${id}`), wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
+      pointOut(sim, id);
+      return;
+    }
     if (!at || !found) sim.say(sim.text(said('rumour.kind.none')), who);
     else sim.say(sim.text(said(`rumour.kind.${found.kind}`), wayTo(found.x - at[0], found.y - at[1])), who);
   },
@@ -338,6 +363,9 @@ export const behaviours: Record<string, Behaviour> = {
     sim.state.flags[`goal.${kind}`] = wildId(at[0], at[1]);
     sim.note('The place is marked on your map.');
   },
+
+  /** Somebody says where a place with a name of its own is: it goes on the map until it is found. */
+  point: (sim, arg) => pointOut(sim, String(arg)),
 
   /** Mark where one of the frontier's folk lives on the map. */
   mark: (sim, arg) => {
@@ -742,6 +770,7 @@ export const behaviours: Record<string, Behaviour> = {
     else if (what === 'talk') settleTalk(sim);
     else if (what === 'carrier') carrierSays(sim);
     else if (what === 'mark') settleMark(sim);
+    else if (what === 'ask') settleAsk(sim);
     else if (what === 'sleep') settleSleep(sim);
     else if (what === 'keep') settleKeep(sim);
     else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, sim.state.room) ? 'theirs' : 'taken']);
@@ -867,11 +896,7 @@ export const behaviours: Record<string, Behaviour> = {
     }
     const n = Number(f['bounty.n'] ?? 0);
     // Each task lies further out than the last, and is somewhere still in need of it.
-    // Somewhere with something living in it by day, that is there as things stand, and that nobody has been at yet.
-    const fresh = (x: number, y: number): boolean =>
-      !sim.state.rooms[wildId(x, y)]?.dead.length &&
-      !tamed(sim, wildId(x, y)) &&
-      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+    const fresh = (x: number, y: number): boolean => wantsDoing(sim, x, y);
     // Further out each time at first, starting just beyond the valley; after that, anywhere in the
     // far country that still wants it.
     const edge = sim.content.frontier?.valley?.reach ?? 1;
@@ -880,24 +905,8 @@ export const behaviours: Record<string, Behaviour> = {
     const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
     const at = bier && parseWild(bier);
     const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'bier' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
-    const def = found && roomOf(sim.content, wildId(found.x, found.y));
-    if (!found || !def || !(def.spawns ?? []).length) {
-      sim.say(sim.text('bounty.none'), who);
-      return;
-    }
-    f['bounty.room'] = def.id;
-    // What was news of the last of them is not news of this one.
-    delete f['bounty.news'];
-    f['bounty.name'] = def.name;
-    f['bounty.way'] = wayTo(found.x, found.y);
-    f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
-    f['bounty.pay'] = 25 + 15 * n;
-    f.goal = def.id;
-    delete f['bounty.done'];
-    sim.say(sim.fill(sim.text(`bounty.offer.${found.kind}`)), who);
-    f['quest:bounty'] = 0;
-    sim.setQuest('bounty', 1);
-    sim.note('The place is marked on your map.');
+    if (!found) sim.say(sim.text('bounty.none'), who);
+    else setJob(sim, found, who);
   },
 
   /** Called when a room is cleared: was it the one the Elder asked about? */
@@ -910,12 +919,12 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /**
-   * Come by day to the place the Elder named, and whatever she wanted gone from there is gone: moved on
+   * Come to the place the Elder named, and whatever she wanted gone from there is gone: moved on
    * with the thaw, or by itself. That is what she wanted to know, and it is done.
    */
   bountyGone: (sim) => {
     const f = sim.state.flags;
-    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || sim.daylight() < 1) return;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done']) return;
     // Led off it for a day is not gone.
     if (Number(f[`left.${sim.state.room}`] ?? 0) > sim.state.tick) return;
     // The reavers with the sledge have business of their own, and that is not done by their being elsewhere.

@@ -552,9 +552,19 @@ export const frontier: FrontierDef = {
     // Nothing hunts on the valley's roads, by day or by night: it is the one place nothing follows anybody into.
     valley: [[]],
     // What walks in any country after dark.
-    night: [['wight'], ['wight'], ['rimewalker']],
+    night: [['wight'], ['wight'], ['rimewalker', 'wight', 'rimewalker']],
     crypt: [['wight'], ['wight', 'wight'], ['wight', 'rimewalker', 'wight']],
     steading: [['wolf', 'wolf'], ['bandit', 'archer'], ['bandit', 'chief', 'archer']],
+  },
+  lifeToo: {
+    pines: [['wolf', 'wolf', 'wolf', 'wolf'], ['bear'], ['rimewalker', 'rimewalker'], ['bear', 'bear'], ['wolf', 'wolf', 'wolf']],
+    open: [['wolf', 'wolf', 'wolf', 'wolf'], ['rimewalker', 'rimewalker', 'rimewalker'], ['bear', 'wolf', 'wolf'], ['rimewalker'], ['bear', 'bear']],
+    mere: [['bear'], ['wolf', 'wolf', 'wolf'], ['rimewalker', 'rimewalker']],
+    ruin: [['bandit', 'archer', 'chief'], ['rimewalker', 'rimewalker'], ['wight', 'wight', 'wight', 'wight'], ['archer', 'archer', 'bandit']],
+    camp: [['chief', 'bandit', 'bandit'], ['bandit', 'archer', 'bandit', 'archer'], ['chief', 'archer', 'archer'], ['chief', 'chief', 'archer']],
+    crags: [['bear', 'bear'], ['wolf', 'wolf', 'wolf', 'bear'], ['rimewalker', 'rimewalker'], ['bear'], ['wolf', 'wolf', 'wolf', 'wolf']],
+    deadwood: [['wight', 'wight', 'wight', 'wight'], ['rimewalker', 'rimewalker'], ['wight', 'rimewalker'], ['rimewalker', 'rimewalker', 'rimewalker']],
+    steading: [['wolf', 'wolf', 'wolf'], ['bear', 'bear'], ['archer', 'archer', 'bandit']],
   },
   folk: ['brekka', 'ivar', 'runa'],
   // Runa lives out past the old watchtower: the next screen down the south road is her steading.
@@ -754,7 +764,12 @@ export const frontier: FrontierDef = {
       tried: 'You take the nearest of them by the shoulder and try to turn it round. It is like trying to turn a post. When you let go, it is facing the rock again, as near to it as it can get.',
       restedTry: 'They have sat down, and they have earned it. You let them be.',
     },
-    deadRestSeen: 'One of the dead has sat down here, at the side of the way, facing north, and does not get up as you pass.',
+    deadRestSeen: [
+      'One of the dead has sat down here, at the side of the way, facing north, and does not get up as you pass.',
+      'One of the dead is sitting here with its hands in its lap and its face to the north. It lets you go by.',
+      'A dead walker has stopped here and sat down, and is not going to walk any further.',
+      'Somebody long dead is sitting here, looking north. They do not turn round.',
+    ],
     deadRest: 'One of the dead, sitting where it stopped, with its back against a drift and its face to the north: the way it was going. It does not get up.' + once('deadrest', '', ' It has the look of somebody who walked a long way to hear a thing, and has heard it.'),
     deadRestNouns: ['wight'],
     pines: {
@@ -770,6 +785,13 @@ export const frontier: FrontierDef = {
         'Old firs, hung with long grey lichen.',
         'Pines' + once('squirrel', ', with the husks of their cones scattered over the snow under them.', ', with the husks of their cones scattered over the snow under them, and small tracks running from trunk to trunk. A squirrel has been busy here.'),
       ],
+      lookFar: [
+        'Tall dark firs. It is a good deal quieter in here than outside.',
+        'Thin black pines, growing closer together than they should.',
+        'Big pines, older than anything in the valley, with a long way between them.',
+        'Firs, thick overhead. Very little light gets down between them.',
+        'Pinewood, with a smell of resin, and a bough creaking somewhere out of sight.',
+      ],
     },
     open: {
       first: ['The White', 'The Long', 'The Bare', 'The Wind-Cut', 'The Empty', 'The Far', 'The Crow', 'The Blind', 'The Hungry', 'The Wide'],
@@ -783,6 +805,13 @@ export const frontier: FrontierDef = {
         'Moorland under the snow. Here and there a tuft of dead heather pokes through.',
         'High open ground, where the country goes on in folds, white on white, further than you would want to walk.',
       ],
+      lookFar: [
+        'Open fell, and a wind with nothing in its way.',
+        'A wide empty moor. Whatever is out here can see you as well as you can see it.',
+        'High bare ground. Your own breath is the loudest thing on it.',
+        'Broad flat country, with one low ridge after another beyond it.',
+        'Rough open ground, all humps and hollows, where you lose sight of your own feet.',
+      ],
     },
     mere: {
       first: ['Greywater', 'Stillwater', 'Reedglass', 'Crow', 'Hollow', 'Blind', 'Heron', 'Otter', 'Black', 'Lost', 'Moon'],
@@ -795,6 +824,11 @@ export const frontier: FrontierDef = {
         'A pool in a hollow of the land. The ice booms once as you come near, deep down, and then is quiet.',
         'A mere, frozen hard and swept bare by the wind.' + once('mere.lines', '', ' Something has scratched long curving lines across it, going round and round.'),
       ],
+      lookFar: [
+        'Black ice, with cracks running through it like the veins in a leaf.',
+        'A wide pool, iced over from shore to shore, and dark underneath.',
+        'A mere under thick ice. Now and then it groans, and is answered from the far shore.',
+      ],
     },
     ruin: {
       first: ['The Broken', 'The Old', 'The Leaning', 'The Forgotten', 'The Crow-Kept', 'The Last', 'The Fallen', 'The Grey'],
@@ -805,6 +839,11 @@ export const frontier: FrontierDef = {
         'Fallen stonework, half under the snow. Whoever built here meant to stay.',
         'A ruin. The frost has been taking it apart a stone at a time, and has most of the way still to go.',
       ],
+      lookFar: [
+        'Old squared stones, too heavy for anybody to have stolen.',
+        'Somebody had a stronghold here. The weather has it now.',
+        'Broken stonework, with lichen in every joint of it.',
+      ],
     },
     camp: {
       first: ["Cutpurse", "Reaver's", 'Ash', "Wolf's-Head", 'Smoke', "Thief's", "Raider's", 'Bone', "Crow's"],
@@ -814,6 +853,11 @@ export const frontier: FrontierDef = {
         'Tents, a fire pit, gnawed bones.' + once('camp.eat', '', ' Whoever lives here does not grow what they eat.'),
         'A rough camp. Its owners heard you coming a long way off.',
         'Tents pitched in the lee of the ground, with the fire between them kept high.',
+      ],
+      lookFar: [
+        'A camp, with the tents set close together, and somebody always looking out.',
+        'A big smoky fire, and round it tents patched with whatever came to hand.',
+        'Tents and a fire. Somebody has been here long enough to wear paths between them.',
       ],
     },
     crags: {
@@ -827,6 +871,11 @@ export const frontier: FrontierDef = {
         'A tumble of grey rock, split by the frost into blocks as square as if they had been cut. Ice hangs in the cracks.',
         'Crags, and the wind going through the gaps between them in two notes, one high and one low.',
       ],
+      lookFar: [
+        'Black rock, piled up in shelves, with a line of shadow under each.',
+        'Sharp grey rocks, close together. You could lose somebody among them.',
+        'Rocks lie about here where they came down from the heights, the big ones furthest.',
+      ],
     },
     deadwood: {
       first: ['The Dead', 'The Drowned', 'The Ashen', 'The Bone', 'The Hanging', 'The Pale', 'The Grey', 'The Burnt', 'The Whispering', 'The Widow'],
@@ -838,6 +887,11 @@ export const frontier: FrontierDef = {
         'Dead trees, stripped of their bark by the wind and worn smooth, like wood the sea has had.',
         'Trees that died all at once, by the look of them, and are still standing.',
       ],
+      lookFar: [
+        'Dead trunks, grey as bone, with nothing growing between them.',
+        'A dead wood. The branches click together when the wind blows.',
+        'Bare dead trees. There is not a nest in any of them.',
+      ],
     },
     shrine: {
       first: ['The Quiet', 'The Old', 'The Kept', 'The Listening', 'The Still', 'The Grey', 'The Silent', 'The Watching'],
@@ -848,6 +902,9 @@ export const frontier: FrontierDef = {
         'Somebody raised these stones and heaped that cairn' + once('shrine.sprig', '.', ', and somebody still comes: there is a sprig of pine laid on top, fresh.'),
         'A ring of stones on a rise, each about the height of a sitting man, with a cairn in the middle. People leave things here.',
       ],
+      lookFar: [
+        'Old stones in a ring, sunk deep, and a cairn that people have been adding to for a long time.',
+      ],
     },
     steading: {
       first: ["Trapper's", 'The Lone', 'The Last', 'Smoke-Hole', 'The Lee', 'The High', 'The Cold', 'The Far'],
@@ -856,6 +913,10 @@ export const frontier: FrontierDef = {
         'A single hut of logs stands here, a long way from any other roof, with a woodpile against its wall.',
         'One hut, one woodpile, one barrel' + once('hut.built', ', and nothing else for a long way.', ': all that somebody thought worth building, this far out.'),
         'A steading, small and stubborn, where the path gives out.',
+      ],
+      lookFar: [
+        'A log hut stands here on its own. It is a long walk to the next one.',
+        'A hut, low and square, with its back to the wind.',
       ],
     },
     pass: {
@@ -930,7 +991,13 @@ export const frontier: FrontierDef = {
       'Big old pines, with no axe-marks on any of them.',
       'Dark boughs, white loads, and now and then the thump of one letting go.',
     ],
-    deep: 'The tracks in the snow on this side of the wall are bigger.',
+    deep: [
+      'The tracks in the snow on this side of the wall are bigger.',
+      'There is less to hear on this side of the wall.',
+      'On this side of the wall the wind has a longer run at you.',
+      'The hills are further apart on this side of the wall.',
+      'Nobody comes to this side of the wall for firewood.',
+    ],
     pond: 'A pond, frozen to the bottom.',
     boulders: 'Boulders under caps of snow, where the ice left them.',
     trodden: 'A path trodden into the snow.' + once('path.made', '', ' Whoever made it comes this way more than once.'),

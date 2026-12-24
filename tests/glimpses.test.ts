@@ -2,7 +2,9 @@
 
 import { expect, it } from 'vitest';
 import { once, tellings, toldAt } from '../src/engine/glimpse';
+import { roomOf, wildId } from '../src/engine/frontier';
 import { content } from '../src/game/content';
+import { game, type } from './helpers';
 import { glimpses } from '../tools/glimpses';
 import type { Value } from '../src/engine/types';
 
@@ -33,3 +35,22 @@ it('has no glimpse told twice in the country within eight rings, read all throug
   expect(told).toBeGreaterThan(80);
   expect(twice).toEqual([]);
 }, 120_000);
+
+it('are settled on before anything is picked out of a text, by any word of it', () => {
+  let read = 0;
+  for (let x = -4; x <= 4; x++)
+    for (const y of [-4, 4]) {
+      const room = roomOf(content, wildId(x, y));
+      if (!room) continue;
+      const sim = game(room.id, 160, 150);
+      sim.rs.actors = [];
+      for (const text of [sim.lookOf(sim.room), ...sim.things().map((t) => sim.lookOf(t))]) {
+        if (!text.includes('\u27e6')) continue;
+        for (const word of new Set(text.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 4))) {
+          read++;
+          expect(type(sim, `look at the ${word}`).join(' '), `${room.id}: ${word}`).not.toMatch(/[\u27e6\u00a6\u27e7]/);
+        }
+      }
+    }
+  expect(read).toBeGreaterThan(40);
+});

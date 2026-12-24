@@ -86,6 +86,8 @@ function beside(sim: Sim, who: string): void {
 describe('houses in the long winter', () => {
   it('has a few people waiting at the inn, who say which house they want and what is in the way of it', () => {
     const sim = winter('overcast', 'village');
+    sim.state.tick += DAY / 2; // By night, all three of them are in.
+    while (!testOf(sim, { night: true })) sim.state.tick += 100;
     sim.enterRoom('inn', 160, 130);
     expect(says(sim.drain()).join()).toMatch(/three on my floor/);
     for (const who of WAITING) {
@@ -118,7 +120,7 @@ describe('houses in the long winter', () => {
     expect(roadSides(sim.state.flags, CROFT).length).toBeGreaterThan(0);
     sim.enterRoom('inn', 160, 130);
     expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(false);
-    expect(sim.rs.actors.some((a) => a.ref === 'torunn')).toBe(true);
+    expect(sim.rs.actors.some((a) => a.ref === 'dagny')).toBe(true);
     // Nobody else joins them until it is over.
     sim.state.flags[`back.${CROFT}.laid.wood`] = 3;
     pass(sim, 3 * DAY);
@@ -135,7 +137,73 @@ describe('houses in the long winter', () => {
     expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
     pass(sim, DAY);
     expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').map((a) => a.ref).sort()).toEqual(['dagny', 'halla', 'torunn']);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(false);
+    expect(sim.rs.actors.some((a) => a.ref === 'dagny')).toBe(true);
+  });
+
+  it('has whoever wants the nearest of them come out into the square to say so, with something for it', () => {
+    const sim = winter('overcast', 'inn');
+    sim.enterRoom('village', 160, 150);
+    const said = says(sim.drain()).join();
+    expect(said).toMatch(/I'm Hild.*Lee Croft, three ridges south and one ridge east.*a wolf on the doorstep/);
+    expect(sim.p.inv.smokedmeat).toBe(1);
+    expect(sim.state.flags[`goal.${CROFT}`] ?? sim.state.flags[`told.${CROFT}`]).toBeTruthy();
+    // Once is enough, and she is there to be asked again.
+    sim.enterRoom('inn', 160, 130);
+    sim.enterRoom('village', 160, 150);
+    expect(says(sim.drain()).join()).not.toMatch(/I'm Hild/);
+    beside(sim, 'hild');
+    // And what she says is hers, whoever was spoken to last.
+    sim.talking = 'dagny';
+    type(sim, 'talk to hild');
+    expect(sim.talking).toBe('hild');
+  });
+
+  it('can be done with nothing but what is offered, an armful at a time, and she is there the same hour', () => {
+    const sim = winter();
+    sim.p.inv.smokedmeat = 1;
+    while (sim.daylight() < 1) sim.state.tick += 100;
+    let lines = 0;
+    while (!sim.state.flags[`back.${CROFT}.lit`] && lines++ < 20) {
+      sim.p.inv.firewood = Math.max(1, sim.p.inv.firewood ?? 0);
+      for (const line of ['mend the roof', 'stack wood', 'hang food', 'light the fire in the hut']) type(sim, line);
+    }
+    expect(sim.state.flags[`back.${CROFT}.lit`]).toBeTruthy();
+    for (let i = 0; i < 700 && !lived(sim).length; i++) sim.step();
+    expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
+    // What she makes is on a stall in the village, and the next of them asks.
+    sim.drain();
+    sim.enterRoom('village', 160, 150);
+    const said = says(sim.drain()).join();
+    expect(said).toMatch(/stall by the forge/);
+    expect(said).toMatch(/I'm next/);
+  });
+
+  it('lets wood be broken beside the stack, while the stack is still short of it', () => {
+    const sim = winter();
+    sim.p.inv.firewood = 2;
+    type(sim, 'mend the roof');
+    type(sim, 'stack wood');
+    const pile = sim.things().find((t) => t.id === 'putby');
+    if (pile) [sim.p.x, sim.p.y] = [pile.x, pile.y + 6];
+    expect(type(sim, 'take wood').join()).not.toMatch(/for whoever lives here/);
+  });
+
+  it('has whoever wanted the house the player took come to live beside them, winter or no', () => {
+    const sim = winter();
+    type(sim, 'claim the hut');
+    sim.enterRoom('village', 160, 150);
+    expect(says(sim.drain()).join()).toMatch(/now I hear it's yours/);
+    expect(sim.p.inv.nails).toBe(1);
+    arrive(sim, CROFT);
+    sim.p.inv.firewood = 6;
+    for (const line of ['build a second hut', 'stack wood', 'hang food', 'light the fire in the second hut']) type(sim, line);
+    expect(sim.state.flags[`back.${CROFT}.lit`]).toBeTruthy();
+    pass(sim, DAY);
+    expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
+    sim.enterRoom('village', 160, 150);
+    expect(sim.things().some((t) => t.id === 'stall')).toBe(true);
   });
 
   it('is told apart, inside, as it was found, mended, and with a fire in it', () => {
@@ -171,13 +239,15 @@ describe('houses in the long winter', () => {
     expect(type(sim, 'what does this place need').join()).toMatch(/not before the winter is over.*inn/);
     type(sim, 'build a hut');
     expect(sim.p.inv.firewood).toBe(5);
-    arrive(sim, CROFT);
+    const far = Object.keys(content.settle!.sites).find((k) => {
+      const room = wildId(...(k.split(',').map(Number) as [number, number]));
+      return !WAITING.includes(content.settle!.sites[k].who) && roomOf(content, room)!.rules!.some((r) => r.on?.includes('claim hut'));
+    })!;
+    arrive(sim, wildId(...(far.split(',').map(Number) as [number, number])));
     type(sim, 'claim the hut');
+    expect(sim.state.flags['home.at']).toBe(sim.state.room);
     expect(type(sim, 'build a second hut').join()).toMatch(/until the winter is over/);
     expect(sim.p.inv.firewood).toBe(5);
-    // And whoever wanted that one is not left asking for it.
-    sim.enterRoom('inn', 160, 130);
-    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(false);
   });
 
   it('keeps the cold off, where somebody lives', () => {
@@ -393,7 +463,7 @@ describe('the country coming back', () => {
     expect(sim.state.flags['home.at']).toBe(CROFT);
     bringBack(sim, CROFT);
     pass(sim, DAY);
-    expect(sim.rs.actors.some((a) => a.ref === 'una')).toBe(true);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
     pass(sim, 5 * DAY);
     expect(Number(sim.state.flags['home.burns'])).toBeGreaterThan(sim.state.tick);
     expect(Number(sim.state.flags['home.wood'])).toBeGreaterThan(3);
