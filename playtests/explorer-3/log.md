@@ -164,3 +164,20 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - "I've swept it forty years." So those were Marta's boot prints at the barrow (TOLD, the swept step: answered). A place in the barrow swept clean for nobody, a cup poured for nobody, a bench nobody may sit on, three Elders who don't know why. "You can have the ring. I'll keep the broom."
 - THEORY (2 h 53): what Marta did to the valley, somebody did to the whole north. A Thane, long ago, went north and said ISKA to hold something, and is still holding it. That's why Eldmark "got too cold to keep", why the dead walk north, why it all leans that way. The cup and the swept place are his. And the ending will be the hall again, at the size of the world: somebody will have to talk him into stopping. If I'm right I'll be proud and a bit sad to have got it before going anywhere. We'll see if there's a turn I haven't seen.
 - The magic coal: "Breathe on that and it'll bring you back... One, and what you can carry in your arms." Fetch-home spell, with a promise in "in your arms". 
+- 3 h 02. "Have you got a name?" You tell her you have not. "Then you're Biscuit." I typed MY NAME IS HALFDAN: "That's your old one. From before you came in by the door. I'll keep it for you, in case you want it back. But here you're Biscuit." Laughed out loud, then didn't. The first child in a game I'd walk north for.
+- "What she was going to say": "I had my mouth open for it. It's gone." TOLD: a loose thread I'll be waiting on.
+- Marta: "I knew what it was costing, by the second day. I could not stop." and "Next winter will be colder than this one. She'll be eight." That's a motive. No prophecy. 
+- TOLD: ask Fenn at the tarn "why. He'll tell you it's my fault. He'll be half right." TOLD: reavers at Thorn Dell, three ridges N and two W, sitting by a sledge "as if there were somebody ill on it"; 25 silver.
+- Bug-ish: in Marta's talk menu, after each answer the highlight went back to the top, so choosing the next row gave me "The girl" seven times (partly the tool). With Sigga it stayed put.
+
+## Stopped (first evening, 3 h 02)
+Bedtime. He's got the fire lit, he's been named Biscuit, and there's somewhere to go in the morning. **Would he open it tomorrow without being reminded? Yes, before coffee.**
+
+## Retelling (3 h)
+"OK so it looks like King's Quest. You TYPE. You walk down into this valley, eleven houses, one chimney smoking. Everybody's in the inn round one tiny fire that lies flat, because nine days ago every fire in the valley lay down and went out. There's a little girl in the elder's hall under all the furs and the elder won't take her hand off her. And the elder looks at you and says 'Who would miss you?' and you've no answer, and she says 'Good,' and sends you off for medicine.
+You learn these words off standing stones. One of them means *stillness*: it stops everything near you for as long as you keep still. And I said it out in the snow and the snow stopped in the air and the bandit's campfire lay down flat. And I went, oh no. Oh, it's the old woman. She's been saying it for nine days, she can't get up, she's taking the heat out of everybody's house to hold one breath in one kid. Nobody TOLD me that! I worked it out from a campfire.
+And there's a hunter with a bitten hand who won't tell you what bit him, and I called the 'wolf' by his dog's name. Just typed it. And she came.
+And I didn't kill the bandits. They'd stolen the seed corn and hadn't eaten it. I got the farmer to give them half a field. 'Halves? He'll be robbed.'"
+
+`Against the bar`: nearest to wow: LIGHT FIRE, when she stops (and CALL ASH, a hair behind). Furthest from it: buying four ales and a potion by pressing Enter; an unlit candle drawn lit; the hermit's library with one book in it. What would stay with me: "You cannot remember having seen her breathe."
+Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline), I haven't walked it yet.
