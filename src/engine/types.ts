@@ -436,6 +436,8 @@ export type Kept = 'hands' | 'legs' | 'wind' | 'drifts';
 export interface ItemDef {
   id: string;
   name: string;
+  /** What one of it is called, where its name is of a stuff that is not counted: a "bead of pine resin". */
+  one?: string;
   nouns: string[];
   look: string;
   kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'wrap' | 'gear' | 'arrows' | 'potion' | 'tome' | 'key' | 'food';
@@ -1830,6 +1832,7 @@ export interface MakeWords {
   noBlade: string;
   /** Said after what has been made: that it was put on, or readied. */
   puton: string;
+  putonPair: string;
   nocked: string;
   /** What of a thing in the pack: "It could go into %s." */
   uses: string;

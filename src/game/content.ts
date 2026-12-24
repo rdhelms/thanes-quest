@@ -924,7 +924,7 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
     // A storm out in the country, by a fire or under a roof: it can be sat out.
     { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },

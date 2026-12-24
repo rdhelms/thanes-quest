@@ -131,10 +131,10 @@ export function campKey(sim: Sim, id: string): string {
   return campProps(sim, id).map((p) => `~${p.v ?? 'lit'}${p.x},${p.y}`).join('');
 }
 
-/** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. */
-export function fireNear(sim: Sim, d = FIRE_REACH): boolean {
+/** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. `low`: one that somebody only just keeps in will do. */
+export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {
   if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick) return false;
-  return sim.scene().flames.some((f) => !f.flat && sim.within(f.x, f.y, d));
+  return sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
 }
 
 /** Wood to burn: trees in the picture, or wood carried. */

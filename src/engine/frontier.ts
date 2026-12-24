@@ -954,7 +954,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const cx = 160 + side * 78;
       [-36, -18, 18, 36].forEach((dx, i) => props.push({ t: 'stone', x: cx + dx, y: 117 + (i % 2) * 4, h: 26 + Math.floor(roll() * 12), v: pick(['a', 'b', 'c']), seed: Math.floor(roll() * 900) }));
       props.push({ t: 'cairn', x: cx, y: 121, seed: Math.floor(roll() * 900) });
-      things.push({ id: 'shrine', nouns: ['shrine', 'menhir', 'rune', 'cairn'], x: cx, y: 126, reach: 40, try: ['pray'], look: f.text.shrineLook });
+      things.push({ id: 'shrine', nouns: ['shrine', 'menhir', 'rune', 'cairn', 'bead'], x: cx, y: 126, reach: 40, try: ['pray'], look: f.text.shrineLook });
       rules.push(
         { on: ['pray', 'pray *', 'pet shrine', 'pet menhir', 'pet rune', 'read rune', 'read menhir', 'read shrine'], if: [{ near: 'shrine', d: 54 }], do: [{ run: 'bless', arg: id }] },
         { on: ['pray', 'pray *'], do: [{ say: f.text.shrineFar }] },

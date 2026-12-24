@@ -65,21 +65,21 @@ describe('the recipes', () => {
   });
 
   it('can each be asked for by every name they have, and by nothing else that is meant', () => {
+    const sim = byFire();
     for (const r of make.recipes)
       for (const n of r.names) {
-        const sim = byFire();
         const text = type(sim, `make ${n}`).join(' ');
         const list = text ? undefined : chosen(sim, `make ${n}`);
         expect(text || list?.rows.length, `make ${n}`).toBeTruthy();
         expect(text, `make ${n}`).not.toMatch(/nothing like that|don't know the word/i);
       }
     // MAKE goes on meaning what it did for anything that is not on the list.
-    const sim = game('wild_3_1', 160, 150);
-    sim.rs.actors = [];
-    sim.give('flint');
-    sim.give('firewood');
-    type(sim, 'make a fire');
-    expect(sim.state.flags['camp.room']).toBe('wild_3_1');
+    const wild = game('wild_3_1', 160, 150);
+    wild.rs.actors = [];
+    wild.give('flint');
+    wild.give('firewood');
+    type(wild, 'make a fire');
+    expect(wild.state.flags['camp.room']).toBe('wild_3_1');
   });
 });
 
@@ -88,7 +88,7 @@ describe('making things', () => {
     const sim = byFire();
     stuffFor(sim, 'mittens');
     const t = sim.state.tick;
-    expect(type(sim, 'sew a pair of mittens from the hareskins').join(' ')).toMatch(/put it on/i);
+    expect(type(sim, 'sew a pair of mittens from the hareskins').join(' ')).toMatch(/put them on/i);
     expect(sim.p.inv.hareskin).toBeUndefined();
     expect(sim.p.inv.mittens).toBe(1);
     expect(sim.p.gear?.hands).toBe('mittens');
@@ -467,5 +467,57 @@ describe('at home', () => {
     stuffFor(sim, 'furblanket');
     expect(type(sim, 'make a fur blanket').join(' ')).toMatch(/house/);
     expect(chosen(sim, 'what can i make')?.rows.some((r) => /blanket/.test(r.label))).toBe(false);
+  });
+});
+
+describe('getting the stuff of it', () => {
+  it('is offered a fire by day, once there is something to make and nothing lit', () => {
+    const sim = game('wild_2_3', 160, 150);
+    sim.rs.actors = [];
+    sim.state.flags['sky.is'] = 'clear';
+    sim.give('flint');
+    sim.give('firewood');
+    expect(offered(sim)).not.toContain('light hearth');
+    stuffFor(sim, 'mittens');
+    expect(offered(sim)).toContain('light hearth');
+  });
+
+  it('shoots at the animal that is named, whatever else is nearer, and at nothing if it is not here', () => {
+    const sim = game('wild_3_3', 60, 140);
+    sim.rs.actors = [];
+    sim.give('bow');
+    sim.p.weapon = 'bow';
+    sim.spawn('ptarmigan', 90, 140);
+    sim.spawn('deer', 200, 140);
+    const deer = sim.rs.actors.find((a) => a.ref === 'deer')!;
+    type(sim, 'shoot the deer');
+    expect(sim.rs.shots[0]?.aim).toBe(deer.id);
+    sim.rs.shots = [];
+    sim.p.cd = {};
+    type(sim, 'shoot the hare');
+    expect(sim.rs.shots).toEqual([]);
+  });
+
+  it('leaves the hands alone when something is taken off that is not on', () => {
+    const sim = byFire();
+    sim.give('sword');
+    sim.p.weapon = 'sword';
+    expect(type(sim, 'take off the mittens').join(' ')).toMatch(/not got that on/);
+    expect(sim.p.weapon).toBe('sword');
+    sim.give('amberbead');
+    type(sim, 'wear the bead');
+    expect(type(sim, 'take off the bead').join(' ')).toMatch(/take off the amber bead/);
+    expect(sim.p.weapon).toBe('sword');
+  });
+
+  it('is asked of whoever does it as anybody would ask', () => {
+    const sim = game('village', 130, 140);
+    sim.state.flags['hearth.lit'] = true;
+    sim.enterRoom('village', 130, 140);
+    sim.p.gold = 30;
+    stuffFor(sim, 'ironarrows');
+    type(sim, 'ask odd for some iron arrows');
+    for (let i = 0; i < 200 && !sim.p.inv.ironarrows; i++) sim.step();
+    expect(sim.p.inv.ironarrows).toBe(12);
   });
 });

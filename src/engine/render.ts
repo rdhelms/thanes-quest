@@ -1207,7 +1207,9 @@ export class Renderer {
       const left = p.cd[id] ?? 0;
       return `${id.replace('word:', '').toUpperCase()}${left > 0 ? ' ' + Math.ceil(left / 20) : ''}`;
     });
-    const held = [p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id);
+    // With a bow out, the arrows that are readied are said with it, and how many are left.
+    const tips = p.nock && sim.content.items[p.weapon ?? '']?.kind === 'bow' ? p.nock : null;
+    const held = [...[p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id), ...(tips ? [`${p.inv[tips]} ${sim.content.items[tips].name}${p.inv[tips] === 1 ? '' : 's'}`] : [])];
     const hands = held.length ? `[${held.join(' + ')}]` : '';
     // Whatever is lending its help just now, at the right-hand end: a ward, borrowed strength, a carried light.
     const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;

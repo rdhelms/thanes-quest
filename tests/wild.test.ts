@@ -75,8 +75,10 @@ describe('the wild remembers', () => {
     const wolves = (): number => foes(sim).filter((a) => a.ref === 'wolf').length;
     // Over and back, over and back: the wolf comes every time, and never doubles.
     for (let k = 0; k < 4; k++) {
-      walk(sim, k % 2 ? -1 : 1, 0, 14);
-      expect(sim.state.room).toBe(k % 2 ? from : roomOf(content, from)!.exits!.e);
+      // Back over it, from wherever in from the edge they came into sight.
+      const next = k % 2 ? from : roomOf(content, from)!.exits!.e;
+      for (let i = 0; i < 40 && sim.state.room !== next; i++) walk(sim, k % 2 ? -1 : 1, 0, 1);
+      expect(sim.state.room).toBe(next);
       // On its way, or already at the player's heels.
       expect(foes(sim).some((a) => a.ref === 'wolf' && ((a.ai.lag ?? 0) > 0 || Math.abs(a.x - sim.p.x) < 40))).toBe(true);
     }

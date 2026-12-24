@@ -301,7 +301,13 @@ function setupPanel(shell: Shell): void {
       // Kept scrolled to the newest, as the space for it changes, unless the player has scrolled back.
       let pinned = true;
       const pin = (): void => void (pinned && (body.scrollTop = body.scrollHeight));
-      body.addEventListener('scroll', () => (pinned = body.scrollTop + body.clientHeight >= body.scrollHeight - 4));
+      // Only going up is scrolling back: the space for it getting smaller (another row of buttons) is not.
+      let was = 0;
+      body.addEventListener('scroll', () => {
+        if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4) pinned = true;
+        else if (body.scrollTop < was - 1) pinned = false;
+        was = body.scrollTop;
+      });
       keep = pin;
       pin();
       return;

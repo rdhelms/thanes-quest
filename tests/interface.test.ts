@@ -668,6 +668,30 @@ describe('playing without typing', () => {
     expect(shell.suggest().map((s) => s.line)).toContain(thing.try![0]);
   });
 
+  it("walks over to Halla's fire to make something by it, low as she keeps it", () => {
+    const shell = playing('inn', 200, 140);
+    shell.sim.give('feather');
+    shell.sim.give('resin');
+    shell.submit('make fire arrows');
+    settle(shell);
+    expect(shell.sim.p.inv.firearrows).toBe(6);
+  });
+
+  it('shoots at game that is pointed at with a bow in hand, and with none walks', () => {
+    const shell = playing('wild_3_3', 60, 140);
+    const sim = shell.sim;
+    sim.rs.actors = [];
+    sim.spawn('deer', 160, 140);
+    const deer = sim.rs.actors[0];
+    expect(shell.aim(160, 132)).toBeNull();
+    sim.give('bow');
+    sim.p.weapon = 'bow';
+    expect(shell.aim(160, 132)).toBe('Shoot the red deer');
+    shell.point(160, 132);
+    shell.tick();
+    expect(sim.rs.shots[0]?.aim).toBe(deer.id);
+  });
+
   it('only walks when the click is on bare ground, far scenery, a door, or the edge of the picture', () => {
     const shell = playing('village', 160, 150);
     const sim = shell.sim;

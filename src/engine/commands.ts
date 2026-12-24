@@ -557,6 +557,9 @@ function byNature(sim: Sim, verb: string, nouns: string[], line: string | null, 
   return matter(sim, verb, s, (noun) => goIn(sim, noun));
 }
 
+/** What a thing is called as it is put on or taken off: "the fur mittens", not "the pair of" them. */
+const worn = (def: ItemDef): string => def.name.replace(/^pair of /, '');
+
 /** Is this rule the last word on a line: does every pattern of it that fits, fit anything ("give * *")? */
 function lastWord(r: Rule, verb: string, nouns: string[]): boolean {
   const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
@@ -795,14 +798,14 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         sim.say(sim.text('equipped', target.def.name));
       } else if (target.def.kind === 'trinket') {
         p.trinket = target.def.id;
-        sim.say(sim.text('wearing', target.def.name));
+        sim.say(sim.text('wearing', worn(target.def)));
       } else if (target.def.kind === 'wrap') {
         p.wrap = target.def.id;
         if (target.def.don) run(sim, target.def.don);
         else sim.say(sim.text('wrapped', target.def.name));
       } else if (target.def.kind === 'gear' && target.def.slot) {
         p.gear = { ...p.gear, [target.def.slot]: target.def.id };
-        sim.say(sim.text('wearing', target.def.name));
+        sim.say(sim.text('wearing', worn(target.def)));
       } else if (target.def.kind === 'arrows') {
         const w = sim.content.make!.words;
         const bow = Object.keys(p.inv).some((id) => sim.content.items[id]?.kind === 'bow');
@@ -816,11 +819,12 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // Naming something worn takes off that one thing; otherwise the hands are emptied.
       if (target?.k === 'item' && sim.wearing().includes(target.def.id)) {
         sim.takeOff(target.def.id);
-        sim.say(sim.text('tookOff', target.def.name));
+        sim.say(sim.text('tookOff', worn(target.def)));
       } else if (target?.k === 'item' && target.def.kind === 'arrows') {
         p.nock = null;
         sim.say(sim.content.make!.words.unnock.replace('%s', target.def.name));
-      } else if (!p.weapon && !p.shield) sim.say(sim.text('handsEmpty'));
+      } else if (nouns.length && ![p.weapon, p.shield].some((id) => sim.content.items[id ?? '']?.nouns.includes(nouns[0]))) sim.say(sim.text('notOn'));
+      else if (!p.weapon && !p.shield) sim.say(sim.text('handsEmpty'));
       else {
         p.weapon = p.shield = null;
         sim.say(sim.text('unequipped'));
@@ -899,8 +903,12 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       return true;
     case 'shoot': {
       const w = p.weapon ? sim.content.items[p.weapon] : null;
-      if (w?.kind === 'bow') playerAttack(sim);
-      else sim.say(sim.text('noBow'));
+      if (w?.kind !== 'bow') return sim.say(sim.text('noBow')), true;
+      // "Shoot the deer" is at a deer, whatever else is nearer; and with no deer here, at nothing.
+      const named = (id: string): boolean => sim.content.enemies[id]?.nouns.includes(nouns[0]) ?? false;
+      const at = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && named(a.ref)).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (!at && Object.keys(sim.content.enemies).some(named)) sim.say(sim.text('notHere'));
+      else playerAttack(sim, at?.id);
       return true;
     }
     case 'attack':

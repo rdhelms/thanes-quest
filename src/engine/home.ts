@@ -147,7 +147,7 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
         return [
           { on: [`hang ${n}`, `hang ${n} *`, `smoke ${n}`, `smoke ${n} *`, `use ${n} rack`, `drop ${n} rack`, `use ${n} hearth`], if: [up, { has: id }], do: [{ run: 'smokeHang', arg: id }] },
           { on: [`take ${n}`, `take ${n} rack`], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
-          { on: [`smoke ${n}`, `smoke ${n} *`], if: [{ has: id }], do: [{ say: t.rackWant }] },
+          { on: [`smoke ${n}`, `smoke ${n} *`, `hang ${n} rack`, `use ${n} rack`], if: [{ has: id }], do: [{ say: t.rackWant }] },
         ];
       }),
       { on: ['smoke', 'smoke *'], do: [{ say: t.rackWant }] },

@@ -74,7 +74,7 @@ function open(sim: Sim, of: string[] = stuff(sim)): MakeRecipe[] {
 
 /** Can things be made here and now: a fire, quiet, and something to make them of? */
 export function makeHere(sim: Sim): boolean {
-  return !!def(sim) && fireNear(sim) && open(sim).some((r) => !r.by && !wanting(sim, r).length);
+  return !!def(sim) && fireNear(sim, undefined, true) && open(sim).some((r) => !r.by && !wanting(sim, r).length);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -153,10 +153,10 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
     if (sim.rs.actors.some((a) => threat(sim, a))) return said(sim, w.busy);
     if (r.work) {
       if (!atHome(sim)) return said(sim, w.notHome);
-    } else if (!fireNear(sim)) {
+    } else if (!fireNear(sim, undefined, true)) {
       // A fire in sight is walked to first, and the line said again there.
       const near = (x: number, y: number): number => Math.hypot(x - p.x, (y - p.y) * 2);
-      const flame = line && Number(f.stilled ?? 0) <= sim.state.tick ? sim.scene().flames.filter((x) => !x.flat).sort((a, b) => near(a.x, a.y) - near(b.x, b.y))[0] : undefined;
+      const flame = line && Number(f.stilled ?? 0) <= sim.state.tick ? [...sim.scene().flames].sort((a, b) => near(a.x, a.y) - near(b.x, b.y))[0] : undefined;
       if (!flame) return said(sim, w.noFire);
       sim.approach({ x: flame.x, y: Math.max(flame.y + 8, sim.scene().walkTop + 2), d: 40 }, line!);
       return true;
@@ -183,7 +183,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
   }
   sim.give(r.id, r.n ?? 1);
   let text = r.done;
-  if (p.inv[r.id] && putOn(sim, r.id)) text += ` ${w.puton}`;
+  if (p.inv[r.id] && putOn(sim, r.id)) text += ` ${/^pair of /.test(sim.content.items[r.id].name) ? w.putonPair : w.puton}`;
   else if (sim.content.items[r.id]?.arrow && !p.nock && Object.keys(p.inv).some((id) => sim.content.items[id]?.kind === 'bow')) {
     p.nock = r.id;
     text += ` ${w.nocked}`;
@@ -269,6 +269,10 @@ export function makeLine(sim: Sim, line: string, afoot = false): boolean {
     const ids = stuffNamed(sim, become[1]);
     return ids.length ? choose(sim, ids) : ofNothing(sim, become[1]);
   }
+  // "Ask Odd for a rime edge" is asking him to make one: of him, and only for what is his to make.
+  const wanted = /^ask (\w+) for (?:an? |the |some |my )?(.+)$/.exec(t);
+  const his = wanted ? namedBy(sim, wanted[2]).find((r) => r.by && sim.content.chars[r.by.who]?.nouns.includes(sim.parser.nounsIn(wanted[1])[0])) : undefined;
+  if (his) return make(sim, his, again);
   const into = /^(?:make|turn|sew|craft|cut|work|fashion) (.+?) into (.+)$/.exec(t) ?? /^use (.+?) to (?:make|craft|sew|build) (.+)$/.exec(t);
   const does = new RegExp(`^(?:(?:ask|get|have|tell) (?:\\w+) (?:to )?)?(?:please )?(?:${MAKE})(?: (.*))?$`).exec(t);
   if (!into && !does) return false;
@@ -462,6 +466,8 @@ export function smokeTake(sim: Sim): void {
 export function makeTest(sim: Sim, q: string): boolean {
   if (!def(sim)) return false;
   if (q === 'here') return makeHere(sim);
+  // Something could be made by hand out of what is carried, given a fire.
+  if (q === 'stuff') return open(sim).some((r) => !r.by && !r.work && !wanting(sim, r).length);
   if (q === 'meat') return rack(sim) && meats(sim).length > 0;
   if (q === 'hung') return hung(sim) > 0;
   if (q === 'smoked') return hung(sim) > 0 && smokeLeft(sim) === 0;

@@ -15,7 +15,7 @@ import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { PH, PW, type Scene } from './scene';
-import { nearestGround } from './walk';
+import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
   ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
@@ -385,7 +385,7 @@ export class Sim {
   /** "a wolf pelt", "3 wolf pelts"; or, with `the`, "the wolf pelt". */
   named(item: string, n: number, the = false): string {
     const def = this.content.items[item];
-    const name = def?.name ?? item;
+    const name = def?.one ?? def?.name ?? item;
     if (n !== 1) return `${n} ${def?.plural ?? `${name}s`}`;
     // "Gorm's cheese" is already particular.
     if (/^[A-Z]|'s /.test(name)) return name;
@@ -708,6 +708,8 @@ export class Sim {
     if (dir) p.dir = dir;
     p.inside = [];
     this.settle(sc);
+    // Walking in from the side of the picture, nobody arrives where a tree hides them from whoever is playing.
+    if (def.scene.kind === 'outdoor' && (p.x < 24 || p.x > PW - 25)) [p.x, p.y] = inSight(sc, p.x, p.y);
     this.sceneWas = this.sceneKey(id);
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
