@@ -760,3 +760,39 @@ I cried at a coal in a box. Get it.
 I wouldn't push it on somebody who doesn't like reading. They'd be out in the pines by hour two asking what they're meant to be doing.
 
 **What would make it a game I'd tell everyone about:** if the first half hour did on purpose what the toll-house did by luck. Let everybody, early, open something by typing a thing they thought of themselves, so they know that's the game. I got Ash at 1h08 because I'm the sort who tries. Then let me stand at the ford. And pictures of the insides: the Shut House, the barrow with the two of them in it.
+
+## Anything else
+
+**Off the main path, and was it worth it?**
+- Toke's dog: yes, the best first hour side story. Gorm's robbers: yes. Fenn's amulet: yes, until the second nail.
+- The Nameless Crypt (goes down): the walker with snow on its shoulders, yes; the room, no. One fight, 40 silver.
+- My hut, Torunn's house, Hild's: yes, and I didn't expect to say that. It's smoke from roofs, which is the first line of the game.
+- The pond on the Alder Track: no. A great promise and a sentence.
+- The Shut House: yes, entirely.
+- The Kept Circle: a "no" from something I wanted to give to. Half.
+- The Hanging Tree: yes, twice, and the second time's better.
+- Thorn Dell and the toll-house: the best of it.
+- The south beyond the wall: RAFN's box yes, the Giant's Table yes, the far wall no.
+- Eldmark Nick: yes, and also the worst five minutes.
+- The Pale Stand: no.
+- Stag Spring: yes, for having missed it.
+- The Laid Mound (goes down): yes. The best dungeon I've been in for years and it has one trap and no monster.
+- Road stones with ORUN: yes. "Here the small ones are still keeping up."
+- Did: 3 houses, 1 robbery paid off, 2 other gates by a name. Didn't: the bear (I like it more than the reward), the Cold Steading (another bandit), the cart, the Ferry.
+
+**The systems, and whether they belong**
+- *The old words*: part of the world, completely. They are the world.
+- *Weather and cold*: part of it. Fog you can tear, snow that covers tracks and a word that sweeps it off, a settler who won't travel in a blizzard. The numb meter's less sure of itself than the words are.
+- *Houses and settlers*: started as a bolt-on (nails, armfuls, a full pack) and turned into part of the world when the road and the stall appeared.
+- *Tracks*: part of it. RAFN is told in nothing else.
+- *Fenn's spells*: in between. Mend and Frost and Light do real things; Flame's a match; I bought Ward and never cast it.
+- *Making things*: useful, neat, forgettable. Snowshoes and a pole.
+- *Brewing*: bolted on. One draught, once, and the button's name didn't work.
+- *Hunting*: one pelt, one supper, some char. The animals are part of the world (that fox); hunting them for silver isn't.
+- *Fighting, silver, score*: bolted on. The score popped +5 at the barrow door while I was looking at a dead child. Hide it there.
+
+**After the end.** Just under two hours, 6h55 to 8h50, over two sittings. I stopped on a line I didn't want to follow with anything, and because I could feel the pines coming.
+
+**What I can't judge:** sound and music; a phone; what a skimmer gets out of it (I read every box, and I think a skimmer loses most of what I loved: the names, Ragna, the swept place). And the first two-thirds of my "from memory" is weaker evidence than it looks, as I said there.
+
+**Whether it was a fair test:** I saw some of the project's memory notes without asking, more than once (listed at the top and at 6h55). They named some systems, and the brief for the test named several of them too, so I can't claim to have discovered on my own that there were, say, houses. The story, the people and every puzzle I came to cold.
