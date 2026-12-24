@@ -489,7 +489,9 @@ enemies.treechief = {
   id: 'treechief',
   warn: '"That\'s far enough," calls a big man in a fur cloak, from under the tree. The others are getting up. "Go round."',
   hail: [
-    { if: [{ flag: 'winter.broken' }], say: '"Come up to it, if you want," says the big man in the fur cloak. He is looking at the ropes. "They\'ve stopped pulling."' },
+    { if: [{ flag: 'tree.buried' }], say: '"That\'s done, then," says the big man in the fur cloak. He is looking at the stones. "We\'ll strike the tents when the road dries."' },
+    { if: [{ flag: 'winter.broken' }, { flag: 'tree.cut' }], say: '"The ground wouldn\'t take a spade before," says the big man in the fur cloak. He tries it with his heel. "It will now."' },
+    { if: [{ flag: 'winter.broken' }], say: '"Come up to it, if you want," says the big man in the fur cloak. He is looking at the ropes. "They\'ve stopped pulling. Somebody ought to have them down."' },
     { say: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."' },
   ],
   topics: {
@@ -497,8 +499,9 @@ enemies.treechief = {
     wight: [{ if: [{ flag: 'winter.broken' }], say: '"Every one of them was pulling at the rope, night and day, to get north. Then they weren\'t." He looks at you. "I don\'t ask what did it."' }],
   },
   truce: [{ flag: 'winter.broken' }],
+  rests: ['One of the reavers is standing about under the tree, and does not tell you to go round.', 'The reavers are standing about under the tree, and nobody tells you to go round.'],
 };
-for (const id of ['treebandit', 'treearcher'] as const) enemies[id] = { ...enemies[id === 'treebandit' ? 'bandit' : 'archer'], id, truce: enemies.treechief.truce };
+for (const id of ['treebandit', 'treearcher'] as const) enemies[id] = { ...enemies[id === 'treebandit' ? 'bandit' : 'archer'], id, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
@@ -776,6 +779,8 @@ const rules: Rule[] = [
   { on: ['relieve', 'relieve *'], do: [{ say: 'Nobody here is waiting for you to say they may go.' }] },
   { on: ['dance', 'dance *'], do: [{ say: 'You dance a few steps. Nobody applauds, but nobody stops you either.' }] },
   { on: ['sing', 'sing *'], do: [{ say: 'You sing the one verse you know. The echo improves it slightly.' }] },
+  { on: ['bury', 'bury *'], if: [{ not: { flag: 'winter.broken' } }], do: [{ say: 'The ground is as hard as iron. Nothing will go into it, or come out of it, until the winter ends.' }] },
+  { on: ['bury', 'bury *'], do: [{ say: 'The ground would take a spade now. But there is nothing here that wants burying.' }] },
   { on: ['pray', 'pray *'], do: [{ say: 'You offer a few words to whoever is listening. The cold does not let up, but you feel a little better.' }] },
   { on: ['jump', 'jump *'], do: [{ say: 'You jump, and come down again in the same place.' }] },
   // A night's sleep wants a bed, and once the hearth is lit there is one in the Elder's hall that

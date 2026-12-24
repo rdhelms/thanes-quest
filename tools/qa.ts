@@ -3,6 +3,7 @@
 //   npm run qa -- words      words used in descriptions that the parser does not know
 //   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
+//   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
@@ -16,6 +17,7 @@ import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
 import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
+import { thawReport } from './thawed';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
@@ -676,7 +678,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['jobs', 'thaw', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1267,6 +1269,7 @@ if (mode === 'says') saysCheck();
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
 import { scenes, scenesCheck } from './scenes';
+if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');

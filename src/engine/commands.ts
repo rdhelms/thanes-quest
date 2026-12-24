@@ -6,7 +6,7 @@ import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, 
 import { isStuff, makeAbout, makeJournal, makeLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { practiseOnce } from './growth';
-import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
+import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
@@ -1081,7 +1081,7 @@ function whatIsAbout(sim: Sim): string[] {
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
     const sp = (sim.room.spawns ?? []).find((x) => x.id === a.id);
     // An animal living its own life is told of at whatever it is doing.
-    const keeps = how === 'keeps' ? sp?.keeps : how === 'about' ? doingWords(def, a, sim.state.room) ?? sp?.about : undefined;
+    const keeps = how === 'keeps' ? (def.rests && atPeace(sim, a) ? def.rests : sp?.keeps) : how === 'about' ? doingWords(def, a, sim.state.room) ?? sp?.about : undefined;
     // Those keeping ground together, in words of their own, are told of together, whatever their
     // kinds; and so are any two of whom the same words would be said (a reaver and the bigger
     // reaver who speaks for him), so that nothing is said twice over.

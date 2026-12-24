@@ -1,0 +1,106 @@
+// The thaw, read through: every place there is, as it is once the winter has broken (`begun`) and as
+// it is when the thaw is well on, looked at, with everything in it looked at, everybody in it asked
+// about what the winter did, and everything the buttons offer there tried. Listed is whatever is
+// still told in the winter's words, where the ground is supposed to be bare: each sentence once, with
+// a place it is told in. A sentence that is true for all that (old snow in a hollow, the white hills,
+// what somebody says the winter was) is let by, below.
+//
+//   npm run qa -- thaw [rings]     (STATES=<dir> as after `STATES=<dir> npm test`; PART=1/4 a quarter of the places; ONLY=<rooms>; ALL=1 lists what is let by, too)
+
+import { readFileSync } from 'node:fs';
+import { depthOf, roomOf, wildId } from '../src/engine/frontier';
+import { DAY_LENGTH, Sim } from '../src/engine/sim';
+import { Shell } from '../src/engine/shell';
+import { thawAt } from '../src/engine/thaw';
+import type { SimEvent } from '../src/engine/types';
+import { behaviours } from '../src/game/behaviours';
+import { content } from '../src/game/content';
+
+/** Winter's own words. */
+const COLD = /\b(snow\w*|froze\w*|frost\w*|ice|icy|icicles?|freez\w*|drift(s|ed)?|rime|sleet|blizzard|winter('s)?)\b/i;
+/** What is still so, or is told of the time before. */
+const STILL: RegExp[] = [
+  // Standing water keeps its ice, and it still bears.
+  /^(?!.*\b(snow|frost|drifts?|winter)\b).*\b(ice|frostcaps?)\b/i,
+  // What is true of any winter, or of the thaw itself.
+  /a winter at least|before the frost|which\w* way the snow left it|has melted|frost has split|into slush|weeping|frozen into the surface|LESS SNOW|first snow|snow has lasted|expecting a long winter|not worried about winter/,
+  /\b(old|last|wet|soft|melting|grey|sinking|rotten|dirty|patch\w*|heaps?|what is left|remains?|sliding|slid|letting go|lets go|gone|going|goes|came|coming up|out of|no|without|from under|was|were|had|used to|white mountains|far|high|hills?|heights|summits?|peaks?|mountains?)\b/i,
+];
+/** Out past the gate it goes on snowing: that is what the breaking of this winter was. */
+const NORTHERN = /snow|frozen/i;
+/** The things everybody is asked about. */
+const ASK = ['winter', 'the dead', 'the weather', 'the cold', 'the snow', 'the tree', 'the road', 'the fire'];
+
+const said = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'page' ? e.lines : []));
+const sentences = (t: string): string[] => t.replace(/\s+/g, ' ').split(/(?<=[.!?]["']?)\s+/).filter(Boolean);
+
+export function thawReport(rings: number, part = '1/1'): number {
+  const [nth, of] = part.split('/').map(Number);
+  const only = process.env.ONLY?.split(',');
+  // Kept by `STATES=<dir> npm test`: the winter just broken, and the end of the story. Without them the
+  // north, where everything hangs on what was done there, is left out.
+  const dir = process.env.STATES;
+  const states = dir ? ['m-thaw-home', 'o-end'].map((f) => readFileSync(`${dir}/${f}.json`, 'utf8')) : [];
+  const NORTH = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'];
+  const rooms = Object.keys(content.rooms).filter((r) => dir || !NORTH.includes(r));
+  for (let y = -rings; y <= rings; y++) for (let x = -rings; x <= rings; x++) if (depthOf(content, x, y) > 0 && roomOf(content, wildId(x, y))) rooms.push(wildId(x, y));
+  const found = new Map<string, { n: number; where: string }>();
+  let places = 0;
+  let read = 0;
+  const seen = new Set<string>();
+  rooms.forEach((room, k) => {
+    if (only ? !only.includes(room) : k % of !== nth - 1) return;
+    places++;
+    for (const well of [false, true]) {
+      const mem = new Map<string, string>();
+      const shell = new Shell(content, { get: (q) => mem.get(q) ?? null, set: (q, v) => void mem.set(q, v) }, false, behaviours);
+      const base = shell.sim;
+      const from = states[well ? 1 : 0];
+      if (from) base.state.flags = { ...JSON.parse(from).flags };
+      Object.assign(base.state.flags, { 'hearth.lit': true, 'winter.broken': true, 'winter.tick': DAY_LENGTH * 10, 'sky.is': 'overcast', gentle: true, ...(well ? { 'thaw.home': true, 'home.cup': true } : {}) });
+      base.state.tick = Math.round(DAY_LENGTH * (well ? 14.2 : 10.2));
+      base.enterRoom(room, 160, 150);
+      const stage = thawAt(base);
+      if (!stage) continue;
+      const arrived = said(base.drain());
+      const frozen = JSON.stringify(base.state);
+      const lines = new Set(['look']);
+      for (const t of base.things()) for (const n of t.nouns ?? []) lines.add(`look ${n}`);
+      shell.modals = [];
+      for (const o of shell.suggest()) if (!/^(save|restore|map|journal|bag|inventory)/.test(o.line)) lines.add(o.line);
+      for (const a of base.rs.actors) {
+        const def = a.kind === 'npc' ? content.chars[a.ref] : content.enemies[a.ref];
+        if (!def?.nouns?.length || (a.kind === 'enemy' && content.enemies[a.ref].spec.body)) continue;
+        lines.add(`talk to ${def.nouns[0]}`);
+        for (const w of ASK) lines.add(`ask ${def.nouns[0]} about ${w}`);
+      }
+      const tell = (line: string, texts: string[]): void => {
+        for (const text of texts)
+          for (const s of sentences(text)) {
+            if (seen.has(`${stage}|${s}`) && !found.has(s)) continue;
+            seen.add(`${stage}|${s}`);
+            read++;
+            if (!COLD.test(s.replace(/snow bears?|frostcaps?|snowshoes?/gi, ''))) continue;
+            if (!process.env.ALL && (STILL.some((r) => r.test(s)) || (NORTH.includes(room) && NORTHERN.test(s)))) continue;
+            const had = found.get(s);
+            if (had) had.n++;
+            else found.set(s, { n: 1, where: `${room} (${stage === 1 ? 'begun' : 'well on'}): ${line}` });
+          }
+      };
+      tell('(arriving)', arrived);
+      for (const line of lines) {
+        const sim = new Sim(content, { saved: JSON.parse(frozen), behaviours });
+        // Close enough to whatever it is.
+        const t = sim.things().find((q) => q.nouns?.some((n) => line.endsWith(` ${n}`)));
+        if (t && t.reach < 400) [sim.p.x, sim.p.y] = [t.x, Math.min(190, t.y + 6)];
+        sim.drain();
+        sim.step([{ t: 'say', line }]);
+        tell(line, said(sim.drain()));
+      }
+    }
+  });
+  const list = [...found].sort((a, b) => b[1].n - a[1].n);
+  for (const [s, { n, where }] of list) console.log(`${String(n).padStart(4)}  ${s.slice(0, 260)}\n        ${where}`);
+  console.log(`thaw: ${places} places${of > 1 ? ` (part ${part})` : ''}, ${read} sentences; ${list.length} told as if it were still winter.`);
+  return list.length;
+}

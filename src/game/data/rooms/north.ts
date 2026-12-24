@@ -367,6 +367,7 @@ export const hollow: RoomDef = {
   hung: 420,
   look: 'She is kneeling in a hollow in the snow. Frost has grown over her shoulders like a fur. Her hands are spread flat on the drift in front of her, and her lips are moving. All round, as far up as you can look, the snow hangs.',
   lookWhen: [
+    { if: [BROKEN, { flag: 'coal.given' }, { flag: 'thaw.home' }], look: 'There is a shallow dip in the snow, gone soft at the edges, where somebody knelt. The new snow has nearly filled it.' },
     { if: [BROKEN, { flag: 'coal.given' }], look: 'There is a hollow in the snow, and the print of two knees, and you. Snow is falling into it. In a day there will be nothing here to show where anybody knelt.' },
     { if: [BROKEN, { flag: 'boy.home' }], look: 'There is a hollow in the snow, and the print of two knees, and a smaller hollow in front of them. Snow is falling into both.' },
     { if: [BROKEN], look: 'There is a hollow in the snow, and the print of two knees. In front of them a small boy lies curled on his side, with the snow coming down on him. He has finished his breath. A track goes off north into the white, where nobody is.' },

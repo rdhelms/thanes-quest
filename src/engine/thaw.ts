@@ -52,14 +52,15 @@ export function thawDrawn(sim: Sim, id: string, kind: string): number {
  */
 export function thawed(sim: Sim, text: string): string {
   const t = sim.content.thaw;
-  if (!t || !thawing(sim) || t.own.includes(sim.state.room)) return text;
-  return turned(t, thawAt(sim), text);
+  if (!t || !thawing(sim)) return text;
+  // In a place whose words were written for the thaw, only the common scenery has to be turned.
+  return turned(t, thawAt(sim), text, t.told.includes(sim.state.room) ? t.plain : undefined);
 }
 
 /** A winter text as it is said at a stage of the thaw. */
-export function turned(t: ThawDef, stage: number, text: string): string {
+export function turned(t: ThawDef, stage: number, text: string, turns = [...t.plain, ...t.turns]): string {
   if (!stage) return text;
-  for (const [was, one, two] of t.turns) {
+  for (const [was, one, two] of turns) {
     const now = stage > 1 ? two ?? one : one;
     if (typeof was === 'string') {
       if (text.includes(was)) text = text.split(was).join(now);

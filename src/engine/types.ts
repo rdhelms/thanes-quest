@@ -535,6 +535,8 @@ export interface EnemyDef {
    * strikes only if it, or one of those with it, is struck.
    */
   truce?: Cond[];
+  /** What LOOK says of it then, one of them or `%s`, several, in place of its keeping its ground. */
+  rests?: [string, string];
   /** What it says when asked about one thing or another, keyed by noun, as people's topics are. Anything else gets the hail. */
   topics?: Record<string, Topic>;
   /** For one worth speaking to: what they do when a verb is done to them that nothing else answers (see Does). */
@@ -2091,8 +2093,12 @@ export interface ThawDef {
   climbs: number;
   /** Kinds of country above the snow line: a stage behind the rest. */
   heights: string[];
-  /** Hand-made places that draw and tell the thaw for themselves. */
+  /** Hand-made places that draw the thaw for themselves. */
   own: string[];
+  /** Those of them where the winter's words are left as they are: whatever is told there is told for its own day. */
+  told: string[];
+  /** As `turns`, for common scenery that may stand anywhere: these hold in the `told` places too. */
+  plain: [string | RegExp, string, string?][];
   /** Sentences the thaw makes untrue, each with what is said instead once it has begun there, and once it is well on (if different). */
   turns: [string | RegExp, string, string?][];
 }

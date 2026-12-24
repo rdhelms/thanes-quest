@@ -52,7 +52,7 @@ describe('the thaw', () => {
     expect(turned(T, 2, winter)).not.toBe(winter);
     expect(look(since(low, T.climbs))).not.toBe(look(game(low)));
     // Nothing turned is itself turned again by the same rules into something else.
-    for (const [, first, second] of T.turns) for (const [stage, text] of [[1, first], [2, second ?? first]] as const) expect(turned(T, stage, text), text).toBe(text);
+    for (const [, first, second] of [...T.plain, ...T.turns]) for (const [stage, text] of [[1, first], [2, second ?? first]] as const) expect(turned(T, stage, text), text).toBe(text);
   });
 
   it('is in the picture', () => {
@@ -126,5 +126,49 @@ describe('the buttons by the picture', () => {
         return;
       }
     throw new Error('nothing grows');
+  });
+});
+
+describe('the Hanging Tree, once the winter has broken', () => {
+  const tree = (): Sim => {
+    const sim = game();
+    sim.state.tick = 40000 + T.climbs;
+    Object.assign(sim.state.flags, { 'winter.broken': true, 'winter.tick': 40000, 'thaw.home': true });
+    sim.enterRoom('hangtree', 160, 190);
+    sim.drain();
+    return sim;
+  };
+  const reavers = (sim: Sim): number => sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead').length;
+
+  it('has its people warn nobody off, and say what is so', () => {
+    const sim = tree();
+    const heard: string[] = [];
+    for (let t = 0; t < 80; t++) {
+      sim.step([{ t: 'move', dx: 0, dy: t < 40 ? -1 : 0 }]);
+      for (const e of sim.drain()) if (e.t === 'note' || e.t === 'say') heard.push(e.text);
+    }
+    expect(heard.join(' ')).not.toMatch(/Go round|the snow/);
+    expect(reavers(sim)).toBeGreaterThan(0);
+    expect(type(sim, 'look')[0]).toContain('nothing in them is pulling to the north any more');
+    expect(type(sim, 'ask the big man about the tree')[0]).toContain('one night they stopped');
+  });
+
+  it('offers what can be done there, and they help with it', () => {
+    const sim = tree();
+    [sim.p.x, sim.p.y] = [174, 138];
+    expect(offered(sim)).toContain('cut rope');
+    expect(type(sim, 'cut rope')[0]).toContain('MOTHER');
+    expect(offered(sim)).toContain('bury the dead');
+    expect(type(sim, 'bury the dead')[0]).toContain('a grave under every name');
+    expect(offered(sim)).not.toContain('bury the dead');
+    expect(type(sim, 'look')[0]).toContain('a row of graves');
+    expect(reavers(sim)).toBeGreaterThan(0);
+  });
+
+  it('cannot be dug under in winter', () => {
+    const sim = game('hangtree', 174, 150);
+    sim.rs.actors = [];
+    type(sim, 'cut rope');
+    expect(type(sim, 'bury the dead')[0]).toContain('hard as the tree');
   });
 });

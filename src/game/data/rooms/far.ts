@@ -1,6 +1,6 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
-import type { RoomDef } from '../../../engine/types';
+import type { Cond, RoomDef } from '../../../engine/types';
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -63,6 +63,13 @@ export const bellmere: RoomDef = {
   ],
 };
 
+/** Once the winter has broken, the reavers under the tree keep nobody from it, unless they are set upon. */
+const ROPES = ['chop rope', 'take rope', 'attack rope', 'pull rope', 'open rope', 'chop tree', 'chop', 'chop wight', 'chop bones', 'take wight', 'take bones', 'pull wight', 'pull bones', 'chop person', 'relieve wight'];
+const THAW: Cond = { flag: 'winter.broken' };
+const LET: Cond[] = [THAW, { calm: true }];
+const NOT_LET: Cond = { any: [{ not: THAW }, { calm: false }] };
+const CUT: Cond = { flag: 'tree.cut' };
+
 export const hangtree: RoomDef = {
   id: 'hangtree',
   mark: 'dead',
@@ -70,8 +77,11 @@ export const hangtree: RoomDef = {
   name: 'The Hanging Tree',
   look: 'A dead oak the size of a hall stands alone on a rise, and from its boughs hang ropes: a dozen, more, each ending in a loop. Some of the loops are not empty. Reavers have pitched their tents under it, as close to it as they can get.',
   lookWhen: [
-    { if: [{ flag: 'winter.broken' }, { flag: 'tree.walked' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs, dripping. Under the names, the snow has thawed into hollows where you laid the dead, before they went.' },
+    { if: [{ flag: 'tree.buried' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs. Under it is a row of graves, with stones heaped on them, one to a name.' },
+    { if: [THAW, { flag: 'tree.walked' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs, dripping. The ground under the names is soft and flat, and there is nobody lying on it. They went north.' },
     { if: [{ flag: 'winter.broken' }, { flag: 'tree.cut' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs, dripping. The dead you laid straight beneath it have sunk into the soft snow as if into a bed.' },
+    { if: [THAW, { quiet: false }], look: 'A dead oak the size of a hall stands alone on a rise, and from its boughs hang ropes: a dozen, more, each ending in a loop. Some of the loops are not empty, but nothing in them is pulling to the north any more. Reavers have their tents under it.' },
+    { if: [THAW], look: 'A dead oak the size of a hall stands alone on a rise, with ropes hanging from its boughs, and not all of them empty. The tents beneath it are empty, and the fire is out. The wind turns whatever is up there, a little, any way it likes.' },
     { if: [{ quiet: true }, { flag: 'tree.walked' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs. Under each name the snow is pressed flat in the shape of somebody lying straight, where you laid them; and from every one of those shapes a line of footprints goes away north. The tents are empty, and the fire is out.' },
     { if: [{ quiet: true }, { flag: 'tree.cut' }], look: 'A dead oak the size of a hall stands alone on a rise, with cut ropes hanging from its boughs. Under it, laid straight in the snow, are the dead you took down. The tents are empty, and the fire is going out.' },
     { if: [{ quiet: true }], look: 'A dead oak the size of a hall stands alone on a rise, with ropes hanging from its boughs, and not all of them empty. The tents beneath it are empty now, and the fire is going out. Nothing up there turns; there is not the wind for it.' },
@@ -92,10 +102,15 @@ export const hangtree: RoomDef = {
       { if: [{ not: { flag: 'tree.cut' } }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'ropes' }] },
       // The dead you cut down, laid straight side by side.
       {
-        if: [{ flag: 'tree.cut' }, { not: { flag: 'tree.walked' } }],
+        if: [{ flag: 'tree.cut' }, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }],
         props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'cut' }, ...[0, 1, 2, 3].map((k) => ({ t: 'folk', x: 204 + (k % 2) * 3, y: 127 + k * 12, v: 'dead-right', seed: [0, 2, 7, 5][k] }))],
       },
       { if: [{ flag: 'tree.walked' }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'cut' }] },
+      // And buried, once the ground would take them.
+      {
+        if: [{ flag: 'tree.buried' }],
+        props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'cut' }, ...[0, 1, 2, 3].map((k) => ({ t: 'cairn', x: [118, 232, 212, 268][k], y: [132, 130, 150, 144][k], v: 'grave', seed: 531 + k }))],
+      },
     ],
   },
   // They keep to the tree: whoever goes round it is let go round, and whoever comes up to it has
@@ -107,12 +122,14 @@ export const hangtree: RoomDef = {
     { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 2, post: 56 },
   ],
   things: [
-    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [{ flag: 'tree.cut' }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
-      lookWhen: [{ if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it, and a name cut into the bark over each. ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. It is only a tree again.' }],
+    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, try: ['cut rope'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
+      lookWhen: [{ if: [THAW, { not: CUT }], look: 'An oak, long dead and hard as iron. The ropes are newer. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. What is in the loops hangs straight down, like any weight on a rope.' }, { if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it, and a name cut into the bark over each. ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. It is only a tree again.' }],
     },
     {
       id: 'laid', nouns: ['wight', 'bones', 'tracks'], x: 204, y: 144, reach: 60, hidden: true, look: 'The dead you cut down, laid straight in the snow, side by side, with their hands put together. All of them had been hanging with their faces to the north.',
       lookWhen: [
+        { if: [{ flag: 'tree.buried' }], look: 'A row of graves under the tree, each below its name, with stones heaped on it.' },
+        { if: [{ flag: 'tree.walked' }, THAW], look: 'There is nobody lying under the tree. You laid them here with their hands put together, and they got up and went north, and the thaw has had their tracks.' },
         { if: [{ flag: 'tree.walked' }], look: 'Only the shapes they left in the snow where you laid them, with their hands put together; and from each shape, the tracks of bare feet, going north.' },
         { if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' },
       ],
@@ -125,21 +142,41 @@ export const hangtree: RoomDef = {
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.hangtree' } }], do: [{ set: 'seen.hangtree' }, { score: 5, id: 'seen.hangtree' }] },
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ quiet: false }], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
+    { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     // Asked, the reavers say whose the dead are, and why they are up there.
     {
-      on: ['ask reaver *', 'ask bandit *', 'ask reaver', 'ask bandit', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }],
+      on: ['ask reaver *', 'ask bandit *', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, ...LET, { not: CUT }],
+      do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. They pulled at those ropes night and day, to get north. Then one night they stopped." He looks up at them. "We put them there to keep them. Not one of us wants to be the first with a knife."' }],
+    },
+    {
+      on: ['ask reaver *', 'ask bandit *', 'ask reaver', 'ask bandit', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, { not: THAW }],
       do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. Out here the ground won\'t take a spade, and if you leave them lying they get up and walk off north, and you never see them again." He has not taken his eyes off you. "Up there they stay where we can see them. Go round."' }],
     },
     { on: ['read name', 'read inscription', 'read tree'], do: [{ say: 'ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. And more, further up, cut by somebody who had to climb to do it.' }] },
     { enter: true, if: [{ flag: 'tree.cut' }], do: [{ show: 'laid' }] },
+    { on: ['look bones', 'look wight'], if: [{ not: { flag: 'tree.cut' } }, THAW], do: [{ say: 'You do not look closely; only closely enough to see that they hang as anything hangs, and have stopped facing north.' }] },
     { on: ['look bones', 'look wight'], if: [{ not: { flag: 'tree.cut' } }], do: [{ say: 'You do not look closely; only closely enough to see that every one of them hangs facing the same way.' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ flag: 'tree.cut' }], do: [{ say: 'There is nothing left up there but rope.' }] },
+    { on: ROPES, if: [{ flag: 'tree.cut' }], do: [{ say: 'There is nothing left up there but rope.' }] },
     // Cut down while the dead still walk, they walk: by the time anybody comes back, they have gone north.
     { enter: true, if: [{ flag: 'tree.cold' }, { not: { flag: 'tree.walked' } }], do: [{ set: 'tree.walked' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ near: 'oak', d: 60 }, { not: { flag: 'winter.broken' } }], do: [{ set: 'tree.cut' }, { set: 'tree.cold' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow under their names. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if a wind had turned them; though there is no wind.' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], if: [{ near: 'oak', d: 60 }], do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow under their names. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if a wind had turned them; though there is no wind.' }] },
-    { on: ['chop rope', 'take rope', 'attack rope', 'pull rope', 'chop tree'], do: [{ say: 'You are not close enough.' }] },
+    { on: ROPES, if: [{ near: 'oak', d: 60 }, { not: { flag: 'winter.broken' } }], do: [{ set: 'tree.cut' }, { set: 'tree.cold' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow under their names. It takes a long time. Nobody will thank you for it.\n\nAll of them had been hanging with their faces turned north, as if a wind had turned them; though there is no wind.' }] },
+    {
+      on: ROPES, if: [{ near: 'oak', d: 60 }, { quiet: false }],
+      do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: '"Go on, then," says the big man in the fur cloak.\n\nYou cut, and they take the weight of each one as it comes, and lay it straight under its name. It takes a long time. When it comes to MOTHER, he puts the others aside, and carries her down by himself.' }],
+    },
+    { on: ROPES, if: [{ near: 'oak', d: 60 }], do: [{ set: 'tree.cut' }, { show: 'laid' }, { score: 2, id: 'tree.ropes' }, { say: 'You cut the dead down, every one you can reach, and lay them straight in the snow under their names. It takes a long time. Nobody is here to thank you for it.' }] },
+    { on: ROPES, do: [{ say: 'You are not close enough.' }] },
+    // Now that the ground will take them.
+    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], if: [{ flag: 'tree.buried' }], do: [{ say: 'It is done. There is a grave under every name.' }] },
+    { on: ['bury', 'bury *'], if: [{ flag: 'tree.walked' }], do: [{ say: 'There is nobody here to bury. You laid them straight, and they got up and went north.' }] },
+    { on: ['bury', 'bury *'], if: [{ not: THAW }], do: [{ say: 'The ground is as hard as the tree. No spade would go into it, as long as the winter holds.' }] },
+    { on: ['bury', 'bury *'], if: [{ quiet: false }, NOT_LET], do: [{ say: 'Not with their owners coming at you.' }] },
+    { on: ['bury', 'bury *'], if: [{ not: CUT }], do: [{ say: 'They would have to come down out of the tree first.' }] },
+    {
+      on: ['bury', 'bury *', 'dig wight', 'dig bones'], if: [{ quiet: false }],
+      do: [{ set: 'tree.buried' }, { sound: 'quest' }, { score: 4, id: 'tree.buried' }, { say: 'The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones.\n\n"That\'s her seen to," says the big man in the fur cloak, when it is done. He stays where he is, and the others go and see to the fire.' }],
+    },
+    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { sound: 'quest' }, { score: 4, id: 'tree.buried' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
     { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tree.looted' }], do: [{ say: 'Empty. The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny.' }] },
