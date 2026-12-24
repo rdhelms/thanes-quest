@@ -1566,8 +1566,12 @@ export interface Content {
    * turned away, and its player told so. A change that asks for less goes in `mend`.
    */
   saveVersion: number;
-  /** What to put right in a game saved before the content was as it is: where `if` holds, the flags are set. */
-  mend?: { if: Cond[]; set: Record<string, Value> }[];
+  /**
+   * What to put right in a game saved before the content was as it is: where `if` holds, the flags
+   * are set, a thing named (`room/thing`) is gone from its place, and whoever is named (by room and
+   * spawn) is up again, if they had been killed.
+   */
+  mend?: { if: Cond[]; set?: Record<string, Value>; gone?: string; back?: [room: string, spawn: string] }[];
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
   offers?: { label: string; say: string; if?: Cond[] }[];
   /** World flags as they stand before anything has happened. */

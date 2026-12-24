@@ -64,7 +64,7 @@ const goodNumbers = (v: unknown): boolean => (typeof v === 'number' ? Number.isF
 describe('games saved in the past', () => {
   it('are here from every version there has been of them', () => {
     const versions = new Set(past.map((p) => p.file.content));
-    for (let v = 2; v <= content.saveVersion; v++) expect(versions.has(v), `a game saved at version ${v}`).toBe(true);
+    for (let v = 1; v <= content.saveVersion; v++) expect(versions.has(v), `a game saved at version ${v}`).toBe(true);
   });
 
   for (const { name, file } of fits)
@@ -78,8 +78,10 @@ describe('games saved in the past', () => {
       const { state } = shell.sim;
       expect(state.room).toBe(was.room);
       expect(Math.hypot(state.player.x - was.player.x, state.player.y - was.player.y)).toBeLessThan(40);
-      for (const k of ['inv', 'gold', 'hp', 'weapon', 'shield', 'armor', 'trinket', 'words', 'spells'] as const) expect(state.player[k], k).toEqual(was.player[k]);
+      for (const k of ['inv', 'gold', 'weapon', 'shield', 'armor', 'trinket', 'words', 'spells'] as const) expect(state.player[k], k).toEqual(was.player[k]);
       for (const [k, s] of Object.entries(was.player.skills)) expect(state.player.skills[k], k).toEqual(s);
+      // (Growth once waited to be chosen; it is given when the game is taken up, and mends as it is.)
+      expect(state.player.hp).toBeGreaterThanOrEqual(was.player.hp);
       expect(state.score).toBeGreaterThanOrEqual(was.score);
       expect(state.tick).toBe(was.tick);
       for (const id of Object.keys(was.player.inv)) expect(content.items[id], id).toBeDefined();
@@ -122,6 +124,8 @@ describe('games saved in the past', () => {
       expect(shell.sim.p.gold).toBe(Math.min(40, file.state.player.gold));
       expect(kept.get(AUTO)).toBe(raw);
       // The new saga is kept in its turn, and the old one put by.
+      shell.modals = [];
+      shell.tick();
       shell.save('auto', true);
       expect(kept.get('thanes-quest:old:auto')).toBe(raw);
       expect(rows(open(kept))[1]).toContain('Continue');
@@ -188,5 +192,31 @@ describe('a saved game that is not as it should be', () => {
     expect(words()).toBe(content.text.unkept);
     shell.save('Slot 1');
     expect(words()).toBe(content.text.unkept);
+  });
+});
+
+describe('what has changed since a game was saved', () => {
+  it('leaves nothing that cannot be finished: the wolves, killed before one of them was a dog', () => {
+    const { file } = past.find((p) => p.name.endsWith('wolves-killed'))!;
+    const was = file.state;
+    expect([was.flags[questKey('wolves')], was.rooms.pinewood.dead.includes('wolf2')]).toEqual([1, true]);
+    const shell = open(new Map([[AUTO, JSON.stringify(file)]]));
+    choose(shell, 'Continue');
+    const { sim } = shell;
+    sim.enterRoom('pinewood', 160, 140);
+    expect(sim.rs.actors.some((a) => a.ref === 'ash')).toBe(true);
+  });
+
+  it('and nothing that gives the story the lie', () => {
+    const { file } = past.find((p) => p.name.endsWith('hall-lit'))!;
+    const shell = open(new Map([[AUTO, JSON.stringify(file)]]));
+    choose(shell, 'Continue');
+    const { sim } = shell;
+    // The wood was cleared, the grain is Gorm's again, and VETH has been learned.
+    sim.enterRoom('pinewood', 160, 140);
+    expect(sim.rs.actors.some((a) => a.ref === 'ash')).toBe(false);
+    sim.enterRoom('camp', 160, 140);
+    expect(sim.things().some((t) => t.id === 'sack')).toBe(false);
+    expect(sim.fill('{veth.where}')).toBe('');
   });
 });

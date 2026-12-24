@@ -157,7 +157,13 @@ export class Sim {
       this.enterRoom(standIn(this.content, room), PW / 2, 140);
       this.say(this.text('placeGone', this.room.name));
     }
-    for (const m of this.content.mend ?? []) if (all(this, m.if)) Object.assign(this.state.flags, m.set);
+    for (const { if: when, set, gone, back } of this.content.mend ?? []) {
+      if (!all(this, when)) continue;
+      Object.assign(this.state.flags, set);
+      if (gone) this.setThing(gone, false);
+      const rs = back && this.state.rooms[back[0]];
+      if (rs) rs.dead = rs.dead.filter((id) => id !== back[1]);
+    }
     this.settle(this.scene());
     adoptGrowth(this);
     // A game saved before packs had limits may be carrying more than a pack holds now. It can
