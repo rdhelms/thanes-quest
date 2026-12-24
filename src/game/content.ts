@@ -20,7 +20,8 @@ import { forecastAsked, forecastTopics, weather, weatherRules } from './data/wea
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { common } from './data/common';
-import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settlers, settleTopics } from './data/settle';
+import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
+import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
@@ -173,7 +174,7 @@ const reaver: Effect[] = [...robber, { set: 'reaver.key' }];
 const enemies: Record<string, EnemyDef> = {
   ...wildEnemies,
   wolf: {
-    id: 'wolf', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1, run: 2.7,
+    id: 'wolf', leaves: 'meat', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1, run: 2.7,
     spec: { body: 'wolf', skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'Lean and grey, with its ribs showing, and its eyes on you.',
     notice: 'A wolf has lifted its head. It looks at you a long moment, and then it is coming, low and quick.',
@@ -196,7 +197,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ set: 'ash.dead' }, { set: 'wolves.news', to: ' The grey dog is dead, and you have her collar.' }, { give: 'collar' }, { note: 'She had a collar on, of plaited leather, half grown into her ruff. You take it.' }],
   },
   bandit: {
-    id: 'bandit', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
+    id: 'bandit', leaves: 'silver', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
     look: 'A hard-faced man in a cloak cut for somebody shorter, with a sword in his hand. He has not taken his eyes off your pack.',
     hail: '"Everything you\'re carrying," he says, "and then we\'ll see."',
@@ -209,7 +210,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [...reaver],
   },
   archer: {
-    id: 'archer', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
+    id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
@@ -348,7 +349,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ gold: 10 }, { note: 'It breaks like a dropped jug. There is silver in the pieces.' }, { chance: 0.3, do: [{ give: 'potion' }] }],
   },
   chief: {
-    id: 'chief', name: 'reaver chief', nouns: ['reaver', 'bandit'], ai: 'melee', reach: 24, hp: 58, dmg: 10, speed: 1.3, run: 2.4,
+    id: 'chief', leaves: 'silver', name: 'reaver chief', nouns: ['reaver', 'bandit'], ai: 'melee', reach: 24, hp: 58, dmg: 10, speed: 1.3, run: 2.4,
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', beard: true, tunic: 'red', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.15 },
     look: 'Bigger than the others, better fed, in a good fur cloak that was not made for him. The rest watch him before they do anything.',
     hail: '"Toll," says the chief. "It\'s whatever you\'ve got. Today that\'s all of it."',
@@ -567,6 +568,21 @@ const perks: PerkDef[] = [
   { id: 'hale', skill: 'mending', lv: 35, name: 'Hale', text: 'Draughts, food and mending all restore half as much again.' },
   { id: 'oldtongue', skill: 'lore', lv: 40, name: 'Old Tongue', text: 'Runewords come back to you far sooner.' },
   { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives a little strength back to your spells.' },
+  { id: 'lightfoot', skill: 'tracking', lv: 10, name: 'Light Foot', text: 'Beasts, and whatever keeps a place, let you a fifth nearer before they stir.' },
+  { id: 'oldsnow', skill: 'tracking', lv: 20, name: 'Old Snow', text: 'You can follow prints that new snow, wind or rain has been over.' },
+  { id: 'nothingwasted', skill: 'tracking', lv: 35, name: 'Nothing Wasted', text: 'You bring away more from every beast you take.' },
+  { id: 'winterblood', skill: 'hardiness', lv: 10, name: 'Winter Blood', text: 'The cold takes a quarter longer to get into you.' },
+  { id: 'headdown', skill: 'hardiness', lv: 20, name: 'Head Down', text: 'A storm no longer slows your walking.' },
+  { id: 'banked', skill: 'hardiness', lv: 35, name: 'Banked Fire', text: 'However cold you get, your hands and feet never go numb.' },
+  { id: 'slowsimmer', skill: 'brewing', lv: 10, name: 'Slow Simmer', text: 'What a draught does, it does for half as long again.' },
+  { id: 'fullpot', skill: 'brewing', lv: 20, name: 'Full Pot', text: 'You get two flasks out of one brewing.' },
+  { id: 'cleanhands', skill: 'brewing', lv: 35, name: 'Clean Hands', text: 'Whatever is bad in a draught, you leave in the pot.' },
+  { id: 'kindling', skill: 'craft', lv: 10, name: 'Good Kindling', text: 'The fires you build burn half as long again.' },
+  { id: 'sparing', skill: 'craft', lv: 20, name: 'Sparing Hand', text: 'Whatever you build or make takes an armful less wood.' },
+  { id: 'goodmeasure', skill: 'craft', lv: 35, name: 'Good Measure', text: 'Arrows, torches, snares and suchlike: you make twice as many from the same stuff.' },
+  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'Whatever you sell fetches a silver more.' },
+  { id: 'goodname', skill: 'speech', lv: 20, name: 'Good Name', text: 'Anybody who holds a road or a house for silver will take half.' },
+  { id: 'welcomeguest', skill: 'speech', lv: 35, name: 'Welcome Guest', text: 'A bed does you good for twice as long after you leave it.' },
   { id: 'longvoice', skill: 'lore', lv: 25, name: 'Long Voice', text: 'Your runewords carry further and last half as long again.' },
 ];
 
@@ -642,39 +658,39 @@ const withFolk: Cond = { any: [{ near: 'brekka' }, { near: 'ivar' }, { near: 'ru
 interface Trade { price: string; buy: string; poor: string; pelt: string; bearskin: string; herb: string; venison: string; other: string }
 const trades: Record<string, Trade> = {
   brekka: {
-    price: '"A draught is seven silver. I give four for a wolf pelt, ten for a bearskin and two for frostcaps, which is better than that smith gives."',
-    buy: 'You count out seven silver. Brekka takes a red draught out from under a fur and puts it in your hand. "It works. Don\'t ask me what\'s in it."',
-    poor: '"It\'s seven silver. I don\'t give credit to people who walk about out here. They don\'t come back to pay it."',
-    pelt: 'Brekka goes over the pelt, hair and hide, the way she went over you, and finds it sound. "Four silver."',
-    bearskin: '"You killed that?" Brekka looks from the skin to you and back again, and counts out ten silver. "Well. I\'ll think better of you, then."',
-    herb: '"Two silver. They\'ll go in the pot. I\'m sick to death of hare."',
-    venison: '"Deer!" says Brekka. "I\'ve eaten nothing but hare since the leaves fell." She gives you four silver for it, and looks at the haunch the way other people look at a fire.',
+    price: '"A draught is {price:folk.potion} silver. I give {price:brekka.pelt} for a wolf pelt, {price:brekka.bearskin} for a bearskin and {price:brekka.herb} for frostcaps, which is better than that smith gives."',
+    buy: 'You count out {price:folk.potion} silver. Brekka takes a red draught out from under a fur and puts it in your hand. "It works. Don\'t ask me what\'s in it."',
+    poor: '"It\'s {price:folk.potion} silver. I don\'t give credit to people who walk about out here. They don\'t come back to pay it."',
+    pelt: 'Brekka goes over the pelt, hair and hide, the way she went over you, and finds it sound. "{Price:brekka.pelt} silver."',
+    bearskin: '"You killed that?" Brekka looks from the skin to you and back again, and counts out {price:brekka.bearskin} silver. "Well. I\'ll think better of you, then."',
+    herb: '"{Price:brekka.herb} silver. They\'ll go in the pot. I\'m sick to death of hare."',
+    venison: '"Deer!" says Brekka. "I\'ve eaten nothing but hare since the leaves fell." She gives you {price:brekka.venison} silver for it, and looks at the haunch the way other people look at a fire.',
     other: '"I buy pelts and bearskins, frostcaps, fish and birds. Anything else I\'d only have to carry."',
   },
   ivar: {
-    price: '"I\'ll sell you a draught for seven silver. I give four for a wolf pelt, ten for a bearskin, and two for a handful of frostcaps."',
-    buy: 'You count out seven silver, and Ivar reaches a red draught down off the shelf with his one hand. "Runa\'s. She swears by them. I swear at them, but they work."',
-    poor: '"They\'re seven silver. I\'d give you one, but Runa would hear of it, and she doesn\'t give them to me."',
-    pelt: 'Ivar runs his thumb against the lie of the fur, and nods. "That\'s a good pelt. Four silver."',
-    bearskin: 'Ivar spreads the skin over his knees and looks at it for a long time. "Ten silver," he says. "And the next time you come, you can tell me how."',
-    herb: '"Two silver. Runa comes by for them now and then, and pretends she didn\'t need them."',
-    venison: '"Venison!" Ivar gives you four silver for it, and holds the haunch a while before he puts it down. "I used to bring these home myself."',
+    price: '"I\'ll sell you a draught for {price:folk.potion} silver. I give {price:ivar.pelt} for a wolf pelt, {price:ivar.bearskin} for a bearskin, and {price:ivar.herb} for a handful of frostcaps."',
+    buy: 'You count out {price:folk.potion} silver, and Ivar reaches a red draught down off the shelf with his one hand. "Runa\'s. She swears by them. I swear at them, but they work."',
+    poor: '"They\'re {price:folk.potion} silver. I\'d give you one, but Runa would hear of it, and she doesn\'t give them to me."',
+    pelt: 'Ivar runs his thumb against the lie of the fur, and nods. "That\'s a good pelt. {Price:ivar.pelt} silver."',
+    bearskin: 'Ivar spreads the skin over his knees and looks at it for a long time. "{Price:ivar.bearskin} silver," he says. "And the next time you come, you can tell me how."',
+    herb: '"{Price:ivar.herb} silver. Runa comes by for them now and then, and pretends she didn\'t need them."',
+    venison: '"Venison!" Ivar gives you {price:ivar.venison} silver for it, and holds the haunch a while before he puts it down. "I used to bring these home myself."',
     other: '"Pelts and bearskins, frostcaps, hares, fish and birds, I\'ll buy. Anything else, I\'d only sit and look at."',
   },
   runa: {
-    price: '"A draught is seven silver. I give four for a wolf pelt, ten for a bearskin and two for frostcaps, and three frostcaps will buy you a tonic."',
-    buy: 'You count out seven silver. Runa takes a red draught from the row of them on her sill. "Drink it when you\'re hurt, and not before. It isn\'t ale."',
-    poor: '"They\'re seven silver. Frostcaps don\'t pick themselves."',
-    pelt: 'Runa turns the pelt over and smells the inside of it. "That\'s sound enough. Four silver."',
-    bearskin: '"Ten silver, and I\'ll be glad of it at night." Runa rolls it up at once, as if you might change your mind.',
-    herb: '"Two silver, and thank you. Those are good ones."',
-    venison: '"Venison! I\'ve been living on hare and mushrooms." Runa gives you four silver for it.',
+    price: '"A draught is {price:folk.potion} silver. I give {price:runa.pelt} for a wolf pelt, {price:runa.bearskin} for a bearskin and {price:runa.herb} for frostcaps, and three frostcaps will buy you a tonic."',
+    buy: 'You count out {price:folk.potion} silver. Runa takes a red draught from the row of them on her sill. "Drink it when you\'re hurt, and not before. It isn\'t ale."',
+    poor: '"They\'re {price:folk.potion} silver. Frostcaps don\'t pick themselves."',
+    pelt: 'Runa turns the pelt over and smells the inside of it. "That\'s sound enough. {Price:runa.pelt} silver."',
+    bearskin: '"{Price:runa.bearskin} silver, and I\'ll be glad of it at night." Runa rolls it up at once, as if you might change your mind.',
+    herb: '"{Price:runa.herb} silver, and thank you. Those are good ones."',
+    venison: '"Venison! I\'ve been living on hare and mushrooms." Runa gives you {price:runa.venison} silver for it.',
     other: '"I buy pelts and bearskins, frostcaps, hares, fish and birds. I\'ve no use for anything else, and no room to put it."',
   },
 };
 /** The same trade, said by whichever of them is standing there. */
 const folkSay = (line: keyof Trade, also: Cond[], first: Effect[] = []): Rule[] =>
-  Object.entries(trades).map(([id, t]) => ({ if: [{ near: id }, ...also], do: [...first, { say: t[line] }] }) as Rule);
+  Object.entries(trades).map(([id, t]) => ({ if: [{ near: id }, ...also], do: [...first.map((e) => ('gold' in e && e.gold === 'sold' ? { gold: `+${id}.${line}` } : e)), { say: t[line] }] }) as Rule);
 const folkRules = (on: string[], line: keyof Trade, also: Cond[] = [], first: Effect[] = []): Rule[] => folkSay(line, also, first).map((r) => ({ on, ...r }) as Rule);
 
 const rules: Rule[] = [
@@ -693,7 +709,7 @@ const rules: Rule[] = [
   },
   { on: ['price', 'price *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. The steel is sixty. Tempering starts at forty and climbs, because iron does not get easier to improve," says Odd.' }] },
   { on: ['price', 'price *'], if: [{ near: 'odd' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. The steel is sixty, to someone who has earned it," says Odd.' }] },
-  { on: ['price', 'price *'], if: [{ near: 'halla' }], do: [{ say: '"Ale is a silver. So is stew. A red draught is six, a torch is three, and the bed is four a night," says Halla. "Same as yesterday."' }] },
+  { on: ['price', 'price *'], if: [{ near: 'halla' }], do: [{ say: '"Ale is a silver. So is stew. A red draught is {price:halla.potion}, a torch is {price:halla.torch}, and the bed is four a night," says Halla. "Same as yesterday."' }] },
   { on: ['price', 'price *'], if: [{ near: 'fenn' }], do: [{ say: '"Mend is fifteen silver, Frost twenty, Ward twenty-five," says Fenn. "Knowledge has never been cheaper, and it is still too dear for most."' }] },
   ...folkRules(['price', 'price *'], 'price'),
   { on: ['price', 'price *'], do: [{ say: 'Nobody here is selling anything.' }] },
@@ -701,6 +717,11 @@ const rules: Rule[] = [
   { on: ['heal', 'heal *'], do: [{ say: 'A red draught would do it, or a night in a bed, or the stones of a shrine, if you can find one.' }] },
   // Plants and draughts: a pot from Runa or Halla, and what can be done with it.
   ...brewRules,
+  ...settleShop,
+  // Whoever keeps a camp or a roof out there will leave it for silver; wolves will leave a kill to go after meat.
+  { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'give bandit work', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
+  { on: ['ask bandit work', 'ask bandit toll', 'ask bandit hut', 'ask bandit camp', 'ask bandit tent', 'ask bandit roof', 'ask bandit settling', 'talk bandit', 'ask bandit'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff', arg: 'ask' }] },
+  { on: ['feed wolf', 'feed', ...['food', 'venison', 'char', 'hare', 'ptarmigan', 'smokedmeat'].flatMap((n) => [`feed ${n} wolf`, `feed wolf ${n}`, `give ${n} wolf`, `give wolf ${n}`, `drop ${n} wolf`])], if: [{ leaves: 'meat' }], do: [{ run: 'lure' }] },
   { on: ['brew', 'brew *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
   { on: ['brew', 'brew *'], do: [{ say: 'That is not something that goes in a pot.' }] },
   { on: ['hide', 'hide *'], do: [{ say: 'There is nowhere to hide that a wolf\'s nose would not find. You stand up again, with snow down your neck.' }] },
@@ -719,7 +740,7 @@ const rules: Rule[] = [
   { on: ['blow', 'blow *'], do: [{ say: 'You breathe out. Your breath hangs in the air a moment, and drifts off.' }] },
   { on: ['temper', 'temper *'], do: [{ say: 'That is smith\'s work, and the only smith is Odd, in Hollowmere.' }] },
   // Trade at the lone steadings.
-  ...folkRules(['buy potion', 'buy'], 'buy', [{ gold: 7 }], [{ gold: -7 }, { give: 'potion' }, { sound: 'take' }]),
+  ...folkRules(['buy potion', 'buy'], 'buy', [{ gold: 'folk.potion' }], [{ gold: '-folk.potion' }, { give: 'potion' }, { sound: 'take' }]),
   ...folkRules(['buy potion', 'buy'], 'poor'),
   // What somebody out here asked to be brought them, handed over in any words.
   { on: ['give herb runa', 'give runa herb', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
@@ -728,9 +749,9 @@ const rules: Rule[] = [
   { on: ['give dog', 'give dog toke', 'give toke dog', 'call dog', 'call ash'], if: [{ near: 'toke', d: 400 }, { has: 'dog' }], do: [{ cmd: 'talk to toke' }] },
   { on: ['give collar', 'give collar toke', 'give toke collar'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
   { on: ['give glove', 'give glove ivar', 'give ivar glove', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
-  ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 4 }, { sound: 'take' }]),
-  ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 10 }, { sound: 'take' }]),
-  ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }]),
+  ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 'sold' }, { sound: 'take' }]),
+  ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 'sold' }, { sound: 'take' }]),
+  ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 'sold' }, { sound: 'take' }]),
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }, { has: 'herb', n: 3 }], do: [{ lose: 'herb', n: 3 }, { give: 'tonic' }, { sound: 'take' }, { score: 3, id: 'tonic' }, { say: 'Runa takes the three frostcaps, bruises them in a little mortar with something black from a jar, and pours it into a bottle the size of your thumb. "Drink it when you\'re sitting down."' }] },
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two." She points with her chin at the pines. "Where the wind can\'t get. Look at your feet."' }] },
   // What there is to buy and sell since people came back to the country.
@@ -742,7 +763,7 @@ const rules: Rule[] = [
   ...folkRules(['sell *', 'sell'], 'other'),
   { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
-  ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 4 }, { sound: 'take' }]),
+  ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 'sold' }, { sound: 'take' }]),
   { on: ['sell venison'], do: [{ say: 'Nobody here is buying. Halla at the inn would pay for fresh meat.' }] },
   { on: ['pet stag', 'take stag', 'talk stag', 'kiss stag'], if: [{ life: '*' }], do: [{ say: 'You take one step toward it. It takes thirty away from you.' }] },
   { on: ['light torch', 'use torch'], if: [{ has: 'torch' }], do: [{ run: 'lightTorch' }] },
@@ -964,6 +985,8 @@ export const content: Content = {
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
+    { label: 'Pay them to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Throw them some meat', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
     ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
@@ -989,6 +1012,7 @@ export const content: Content = {
   spells,
   words,
   perks,
+  prices,
   frontier,
   rules,
   // A pack holds thirty-five to begin with; a deeper wind adds five for every level put into stamina.

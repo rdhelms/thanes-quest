@@ -43,7 +43,7 @@ function arrive(sim: Sim, room: string): void {
 /** Everything a place needs, done with what is in the pack. */
 function bringBack(sim: Sim, room: string): void {
   arrive(sim, room);
-  Object.assign(sim.p.inv, { firewood: 5, char: 1 });
+  Object.assign(sim.p.inv, { firewood: 5, char: 1, nails: 1 });
   type(sim, sim.state.flags['home.at'] === room ? 'build a second hut' : 'mend the roof');
   type(sim, 'stack wood');
   type(sim, 'hang the char');
@@ -279,6 +279,9 @@ describe('the country coming back', () => {
     sim.p.inv.firewood = 2;
     expect(type(sim, 'build a hut').join()).toMatch(/three armfuls.*You have two/);
     sim.p.inv.firewood = 3;
+    // Whatever is built wants nailing: Odd makes nails.
+    expect(type(sim, 'build a hut').join()).toMatch(/a bag of nails.*Odd makes nails/);
+    sim.p.inv.nails = 2;
     type(sim, 'build a hut');
     expect(drawn('tent')).toBe(false);
     expect(drawn('hall')).toBe(true);

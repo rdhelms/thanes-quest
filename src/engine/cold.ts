@@ -6,6 +6,7 @@
 import { hostile as hostileNow } from './combat';
 import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
+import { growthTick, hasPerk, practiseOnce } from './growth';
 import { mix } from './noise';
 import type { Sim } from './sim';
 import { settled } from './settle';
@@ -39,10 +40,10 @@ export function stage(sim: Sim): number {
 
 function stageFor(sim: Sim, w: number, was: number): number {
   const [a, b, c] = sim.content.cold!.stages;
-  const raw = w < c ? 3 : w < b ? 2 : w < a ? 1 : 0;
+  const raw = w < c && !hasPerk(sim, 'banked') ? 3 : w < b ? 2 : w < a ? 1 : 0;
   if (raw >= was) return raw;
   // Coming back up wants a little more than the line itself.
-  const up = w < c + 3 ? 3 : w < b + 3 ? 2 : w < a + 3 ? 1 : 0;
+  const up = w < c + 3 && !hasPerk(sim, 'banked') ? 3 : w < b + 3 ? 2 : w < a + 3 ? 1 : 0;
   return Math.max(raw, Math.min(was, up));
 }
 
@@ -86,6 +87,9 @@ function ashes(sim: Sim): [string, number, number][] {
   return s ? s.split(';').map((e) => e.split(',')).map(([r, x, y]) => [r, Number(x), Number(y)] as [string, number, number]) : [];
 }
 
+/** How long a fire the player lays burns. */
+export const burns = (sim: Sim): number => sim.content.cold!.burns * (hasPerk(sim, 'kindling') ? 1.5 : 1);
+
 /** Make a fire here, at a point: it burns for the game's while. */
 export function kindle(sim: Sim, x: number, y: number): void {
   const f = sim.state.flags;
@@ -95,7 +99,8 @@ export function kindle(sim: Sim, x: number, y: number): void {
   f['camp.room'] = sim.state.room;
   f['camp.x'] = Math.round(x);
   f['camp.y'] = Math.round(y);
-  f['camp.out'] = sim.state.tick + sim.content.cold!.burns;
+  f['camp.out'] = sim.state.tick + burns(sim);
+  practiseOnce(sim, `fire.${sim.state.room}`, 'craft', 5);
 }
 
 /** Keep the player's fire going until this tick at least: fed through the night, say. */
@@ -214,7 +219,7 @@ export function bite(sim: Sim): number {
   const wind = windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
   const mild = thawing(sim) ? 0.5 : 1;
-  return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
+  return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);
 }
 
 /** Warmth put back (or, less than nothing, taken away), where the cold bites at all. */
@@ -228,6 +233,9 @@ export function warm(sim: Sim, n: number): void {
 /** Each tick: warmth falls or comes back, and a change of stage is said in passing. A fire burnt out leaves ashes. */
 export function updateCold(sim: Sim): void {
   bank(sim);
+  // Out in the open away from any fire, whether or not the cold is let bite.
+  const out = sim.afield() && sim.room.scene.kind === 'outdoor' && !settled(sim, sim.state.room);
+  growthTick(sim, out ? Math.min(3, 0.8 * skyBite(sim).bite * (1 + windAt(sim) / 4) * (stage(sim) === 1 || stage(sim) === 2 ? 1.5 : 1)) : 0);
   if (!coldOn(sim)) {
     if (sim.p.warm !== undefined) delete sim.p.warm;
     sim.state.flags['cold.stage'] = 0;

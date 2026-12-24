@@ -10,12 +10,14 @@
 // It is all in the flags, and all of it is to be seen: in the picture, on the map, and in what LOOK
 // and the people themselves say. Nothing here goes backwards: nobody leaves, and nothing falls down.
 //
-//   back.<room>.roof / wood / food / lit / come / laid.wood / laid.food / well / grown
+//   back.<room>.roof / wood / food / lit / come / laid.wood / laid.food / well / grown / pane
 //   road.<room>   the sides its road goes out by ("ns")
 //   back.n, back.trade.<trade>   how many places are lived in, and how many by each trade
 
 import { treesHere } from './cold';
+import { gainSkill, sparing } from './growth';
 import { parseHome } from './home';
+import { inWords, priceOf } from './price';
 import { all, run } from './rules';
 import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, openingAt, parseWild, placeAt, roadOf, roomOf, sights, wayTo, wildId, crossingAt } from './frontier';
 import { mine } from './home';
@@ -143,7 +145,7 @@ const quiet = (sim: Sim): boolean => all(sim, [{ quiet: true }]);
 /** Could this be done here, now, with what the player has? */
 function can(sim: Sim, p: Place, step: Step): boolean {
   if (done(sim, p, step) || !quiet(sim)) return false;
-  if (step === 'roof') return wood(sim) >= def(sim)!.roof[p.kind];
+  if (step === 'roof') return wood(sim) >= poles(sim, p) && nailed(sim, p);
   if (!done(sim, p, 'roof')) return false;
   if (step === 'wood') return wood(sim) > 0;
   if (step === 'food') return foods(sim).length > 0;
@@ -152,13 +154,21 @@ function can(sim: Sim, p: Place, step: Step): boolean {
 
 const armfuls = (n: number): string => `${count(n)} ${n === 1 ? 'armful' : 'armfuls'} of wood`;
 
+/** The wood it takes to put a roof on a place, or to mend it. */
+const poles = (sim: Sim, p: Place): number => sparing(sim, def(sim)!.roof[p.kind]);
+/** Are there nails to be had for it, if it takes any? */
+const nails = (sim: Sim, p: Place): string | null => (def(sim)!.nails.for.includes(p.kind) ? def(sim)!.nails.item : null);
+const nailed = (sim: Sim, p: Place): boolean => !nails(sim, p) || (sim.p.inv[nails(sim, p)!] ?? 0) > 0;
+/** All of what it takes, in words: "three armfuls of wood and a bag of nails". */
+const timber = (sim: Sim, p: Place): string => listed([armfuls(poles(sim, p)), ...(nails(sim, p) ? [sim.named(nails(sim, p)!, 1)] : [])]);
+
 /** What a place still wants, in words, before anybody would live in it. `spoken`: as somebody would put it, without the count. */
 export function wants(sim: Sim, p: Place, spoken = false): string[] {
   const s = def(sim)!;
   const w = s.words;
   const out: string[] = [];
   if (spoken) return (['roof', 'wood', 'food', 'fire'] as Step[]).filter((k) => !done(sim, p, k)).map((k) => w[k === 'roof' ? `ask.roof.${p.kind}` : `ask.${k}`]);
-  if (!done(sim, p, 'roof')) out.push(w[`want.${p.kind}`].replace('%s', armfuls(s.roof[p.kind])));
+  if (!done(sim, p, 'roof')) out.push(w[`want.${p.kind}`].replace('%s', timber(sim, p)));
   if (!done(sim, p, 'wood')) out.push(w['want.wood'].replace('%s', armfuls(stock(sim, 'wood') - num(sim, p.id, 'wood'))));
   if (!done(sim, p, 'food')) out.push(w['want.food']);
   out.push(w['want.fire']);
@@ -177,7 +187,7 @@ export function needs(sim: Sim): void {
   const w = s.words;
   // At the player's own door it is a second hut that is spoken of.
   const lead = p.kind === 'home' ? w.needsHome : w.needs;
-  const from = wood(sim) < s.roof[p.kind] && !done(sim, p, 'roof') ? ` ${w.woodFrom}` : done(sim, p, 'roof') && !done(sim, p, 'food') && !foods(sim).length ? ` ${w.foodFrom}` : '';
+  const from = !done(sim, p, 'roof') && !nailed(sim, p) ? ` ${w.nailsFrom}` : wood(sim) < poles(sim, p) && !done(sim, p, 'roof') ? ` ${w.woodFrom}` : done(sim, p, 'roof') && !done(sim, p, 'food') && !foods(sim).length ? ` ${w.foodFrom}` : '';
   // Whatever would keep people from getting here is worth knowing before the work and not after it.
   const r = route(sim, p);
   sim.say(`${lead.replace('%s', listed(wants(sim, p)))}${from}${r.path ? '' : ` ${r.why}`}`);
@@ -205,9 +215,15 @@ export function settleDo(sim: Sim, step: Step): void {
   const f = sim.state.flags;
   const fuel = sim.content.cold?.fuel ?? 'firewood';
   if (step === 'roof') {
-    const n = s.roof[p.kind];
-    if (wood(sim) < n) return sim.say(`${w[`short.${p.kind}`].replace('%s', armfuls(n))}${wood(sim) ? ` ${w.have.replace('%s', armfuls(wood(sim)))}` : ''}`);
+    const n = poles(sim, p);
+    const iron = nails(sim, p);
+    if (wood(sim) < n || !nailed(sim, p)) {
+      const has = [...(wood(sim) ? [armfuls(wood(sim))] : []), ...(iron && nailed(sim, p) ? [sim.named(iron, 1)] : [])];
+      return sim.say(`${w[`short.${p.kind}`].replace('%s', timber(sim, p))}${has.length ? ` ${w.have.replace('%s', listed(has))}` : ''}${nailed(sim, p) ? '' : ` ${w.nailsFrom}`}`);
+    }
     sim.lose(fuel, n);
+    if (iron) sim.lose(iron);
+    gainSkill(sim, 'craft', p.kind === 'hut' ? 12 : 24);
     sim.passTime(p.kind === 'hut' ? s.mends : s.builds);
     f[flag(p.id, 'roof')] = sim.state.tick;
     // Whatever had come to a kill lying here goes when it is cleared.
@@ -265,6 +281,48 @@ export function settleGive(sim: Sim, what: Want): void {
   sim.sound('take');
   const left = need - gave;
   sim.say(left ? w[`gave.${what}Some`].replace('%s', what === 'wood' ? armfuls(left) : left === 1 ? w.oneMeal : `${count(left)} more`) : w[`gave.${what}`].replace('%w', nameOf(sim, p.who)), who);
+}
+
+/** Silver for what people are short of: a load of it is sent for, and it sees them right for good. */
+export function settlePay(sim: Sim): void {
+  const w = def(sim)!.words;
+  const p = placeOn(sim, sim.state.room);
+  if (!p || !settled(sim, p.id)) return sim.say(w.nowhere);
+  const who = sim.content.chars[p.who].name;
+  const what = lacking(sim, p.id)[0];
+  if (!what) return sim.say(w['enough.silver'], who);
+  const cost = priceOf(sim, def(sim)!.share);
+  if (sim.p.gold < cost) return sim.say(w['short.silver'].replace('%d', inWords(cost)), who);
+  sim.p.gold -= cost;
+  sim.state.flags[flag(p.id, `laid.${what}`)] = def(sim)!.laid[what];
+  gainSkill(sim, 'speech', 8);
+  sim.sound('take');
+  sim.say(w['gave.silver'].replace('%d', inWords(cost)).replace('%g', w[`of.${what}`]).replace('%w', nameOf(sim, p.who)), who);
+}
+
+/** A pane of glass set in the wall of a house that is lived in, for a light to stand behind. */
+export function settlePane(sim: Sim): void {
+  const s = def(sim)!;
+  const w = s.words;
+  const p = placeOn(sim, sim.state.room);
+  if (!p || !settled(sim, p.id)) return sim.say(w.paneNowhere);
+  if (num(sim, p.id, 'pane')) return sim.say(w.paneDone);
+  if (!(sim.p.inv[s.pane] > 0)) return sim.say(w.paneNone);
+  sim.lose(s.pane);
+  sim.state.flags[flag(p.id, 'pane')] = sim.state.tick;
+  gainSkill(sim, 'craft', 10);
+  sim.award(`pane.${p.id}`, 2);
+  sim.sound('take');
+  sim.say(w.paneSet.replace('%w', nameOf(sim, p.who)));
+}
+
+/** The way to a lit window near enough to be seen through any weather: here, or on the next ground over ("north"). Null where there is none. */
+export function windowNear(sim: Sim): string | null {
+  const at = parseWild(sim.state.room);
+  if (!at || !def(sim)) return null;
+  if (num(sim, sim.state.room, 'pane')) return 'here';
+  const side = SIDES.find((k) => num(sim, placeAt(sim.content, at[0] + STEP[k][0], at[1] + STEP[k][1]), 'pane') > 0);
+  return side ? WAY[side] : null;
 }
 
 /** The player takes a hut they had begun on for others as their own: what was put into it is theirs. */
@@ -825,13 +883,15 @@ export function settleTest(sim: Sim, what: string): boolean {
     // Short of wood for what comes next here, with trees about to break it from.
     case 'short': {
       const p = open(sim);
-      const next = !p ? 0 : !done(sim, p, 'roof') ? s.roof[p.kind] : stock(sim, 'wood') - num(sim, id, 'wood');
+      const next = !p ? 0 : !done(sim, p, 'roof') ? poles(sim, p) : stock(sim, 'wood') - num(sim, id, 'wood');
       return quiet(sim) && wood(sim) < next && treesHere(sim);
     }
     case 'begun': return !!placeOn(sim, id) && num(sim, id, 'roof') > 0;
     case 'lit': return !!placeOn(sim, id) && num(sim, id, 'lit') > 0;
     case 'settled': return settled(sim, id);
     case 'lacks': return lacking(sim, id).includes(arg as Want);
+    case 'pay': return lacking(sim, id).length > 0;
+    case 'pane': return settled(sim, id) && !num(sim, id, 'pane');
     case 'give': return lacking(sim, id).includes(arg as Want) && (arg === 'wood' ? wood(sim) > 0 : foods(sim).length > 0);
     case 'road': return !!sim.state.flags[`road.${id}`];
     case 'trade': return !!sim.state.flags[`back.trade.${arg}`];
@@ -962,6 +1022,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     when.push(...hung(h), { if: lit, props: [{ t: 'roofsmoke', ...h }] });
   }
   if (kind === 'stone') when.push(...hung({ x: h.x + 24, y: h.y + 8, w: 60 }));
+  when.push({ if: [...came, is('pane')], props: [{ t: 'litpane', ...(kind === 'stone' ? { x: h.x + 34, y: h.y, w: 0 } : h) }] });
   when.push({ if: [...on, is('wood')], props: [{ t: 'woodpile', x: l.pile[0], y: l.pile[1], v: 'dry' }] });
   when.push({ if: [...on, is('wood', s.stock.wood)], props: [{ t: 'woodpile', x: l.pile[0] + 5 * l.dir, y: l.pile[1] + 7, v: 'dry' }] });
   const yard = (v?: string): PropDef => ({ t: trade.yard.t, x: l.yard[0], y: l.yard[1], ...(v ? { v } : {}) });
@@ -998,6 +1059,8 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
   things.push({ id: home ? 'annexyard' : 'yard', nouns: trade.yard.nouns, x: l.yard[0], y: l.yard[1] + 2, reach: 400, look: trade.yard.look, lookWhen: [{ if: grown, look: trade.yard.more }], if: came });
   things.push({ id: home ? 'annexpile' : 'putby', nouns: ['woodpile', 'venison'], x: l.pile[0] + 16, y: l.pile[1] + 2, reach: 400, look: w.woodby, lookWhen: [{ if: [is('food')], look: w.putby }], if: [...on, is('wood')] });
 
+  things.push({ id: home ? 'annexpane' : 'litpane', nouns: ['pane'], x: h.x + h.w * 0.2, y: h.y + 2, reach: 400, look: w.paneLook, if: [...came, is('pane')] });
+
   // --- Who comes.
   const wander = ([x, y]: [number, number], r: number): [number, number, number, number] => [Math.max(24, x - r), y - 3, Math.min(296, x + r), y + 4];
   const npcs: NpcDef[] = [
@@ -1033,6 +1096,8 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: w.thanked.replace('%w', who(c, site)) }] },
     { on: ['give woodpile', `give woodpile *`, 'give * woodpile'], if: [...came, near], do: [{ run: 'settle', arg: 'give:wood' }] },
     { on: ['give food', 'give food *', ...foodNouns.flatMap((n) => [`give ${n}`, `give ${n} *`, `give * ${n}`])], if: [...came, near], do: [{ run: 'settle', arg: 'give:food' }] },
+    { on: ['give work', 'give work *', 'give * work', 'buy woodpile *', 'buy food *'], if: [...came, near], do: [{ run: 'settle', arg: 'pay' }] },
+    { on: ['give pane', 'give pane *', 'give * pane', 'use pane', 'use pane *', 'hang pane', 'hang pane *', 'drop pane *', 'store pane *', 'close pane *'], if: came, do: [{ run: 'settle', arg: 'pane' }] },
     { on: ['take woodpile', 'take venison'], if: [...on, is('wood'), { near: home ? 'annexpile' : 'putby', d: 40 }], do: [{ say: w.leaveIt }] },
     // What they have to sell.
     ...(trade.sells ?? []).flatMap((t): Rule[] => [

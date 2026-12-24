@@ -265,22 +265,22 @@ export const wildlife: WildlifeDef = {
 const folk = (id: string): Cond => ({ near: id });
 
 /** What each of them pays for what the country gives, in their own words; and what they will not take. */
-const sales: { who: string; item: string; silver: number; say: string }[] = [
-  { who: 'brekka', item: 'foxpelt', silver: 3, say: 'Brekka blows into the fur to see the underwool. "Winter coat. Three silver. They come to my snares, the thieves; it\'s only fair."' },
-  { who: 'brekka', item: 'char', silver: 2, say: '"Fish! Now that I haven\'t had since the leaves fell." Brekka gives you two silver for it.' },
-  { who: 'brekka', item: 'ptarmigan', silver: 1, say: '"One silver. It\'ll go in the pot with the rest."' },
-  { who: 'ivar', item: 'hare', silver: 1, say: '"Hare. I used to snare these by the dozen." Ivar gives you a silver for it.' },
-  { who: 'ivar', item: 'foxpelt', silver: 3, say: 'Ivar runs his thumb against the lie of the fur. "That\'s a good one. Three silver."' },
-  { who: 'ivar', item: 'char', silver: 2, say: '"Char! Runa will want half." Ivar gives you two silver for it.' },
-  { who: 'ivar', item: 'ptarmigan', silver: 1, say: 'Ivar weighs the bird in his hand. "One silver."' },
-  { who: 'runa', item: 'hare', silver: 1, say: '"I\'ve been living on hare and mushrooms." Runa takes it anyway, and gives you a silver.' },
-  { who: 'runa', item: 'foxpelt', silver: 3, say: 'Runa turns the pelt over and smells the inside of it. "Sound. Three silver."' },
-  { who: 'runa', item: 'char', silver: 2, say: '"Fish. Thank you." Runa gives you two silver, and looks at it as if it were a draught.' },
-  { who: 'runa', item: 'ptarmigan', silver: 1, say: '"One silver, and I\'ll have the feathers off it before you\'re out of the door."' },
-  { who: 'odd', item: 'foxpelt', silver: 2, say: 'Odd turns the pelt over. "Fox. Two silver. Somebody will want a collar."' },
-  { who: 'halla', item: 'hare', silver: 2, say: '"Hare, for the pot." Halla gives you two silver for it. "Bring me ten and I\'ll make a stew they\'ll talk about."' },
-  { who: 'halla', item: 'ptarmigan', silver: 1, say: '"One silver. It won\'t go far, but it\'ll go."' },
-  { who: 'halla', item: 'char', silver: 2, say: '"Char!" Halla gives you two silver for it. "Fried, with butter, if there were butter."' },
+const sales: { who: string; item: string; say: string }[] = [
+  { who: 'brekka', item: 'foxpelt', say: 'Brekka blows into the fur to see the underwool. "Winter coat. {Price:brekka.foxpelt} silver. They come to my snares, the thieves; it\'s only fair."' },
+  { who: 'brekka', item: 'char', say: '"Fish! Now that I haven\'t had since the leaves fell." Brekka gives you {price:brekka.char} silver for it.' },
+  { who: 'brekka', item: 'ptarmigan', say: '"{Price:brekka.ptarmigan} silver. It\'ll go in the pot with the rest."' },
+  { who: 'ivar', item: 'hare', say: '"Hare. I used to snare these by the dozen." Ivar gives you {price:ivar.hare} silver for it.' },
+  { who: 'ivar', item: 'foxpelt', say: 'Ivar runs his thumb against the lie of the fur. "That\'s a good one. {Price:ivar.foxpelt} silver."' },
+  { who: 'ivar', item: 'char', say: '"Char! Runa will want half." Ivar gives you {price:ivar.char} silver for it.' },
+  { who: 'ivar', item: 'ptarmigan', say: 'Ivar weighs the bird in his hand. "{Price:ivar.ptarmigan} silver."' },
+  { who: 'runa', item: 'hare', say: '"I\'ve been living on hare and mushrooms." Runa takes it anyway, and gives you {price:runa.hare} silver.' },
+  { who: 'runa', item: 'foxpelt', say: 'Runa turns the pelt over and smells the inside of it. "Sound. {Price:runa.foxpelt} silver."' },
+  { who: 'runa', item: 'char', say: '"Fish. Thank you." Runa gives you {price:runa.char} silver, and looks at it as if it were a draught.' },
+  { who: 'runa', item: 'ptarmigan', say: '"{Price:runa.ptarmigan} silver, and I\'ll have the feathers off it before you\'re out of the door."' },
+  { who: 'odd', item: 'foxpelt', say: 'Odd turns the pelt over. "Fox. {Price:odd.foxpelt} silver. Somebody will want a collar."' },
+  { who: 'halla', item: 'hare', say: '"Hare, for the pot." Halla gives you {price:halla.hare} silver for it. "Bring me ten and I\'ll make a stew they\'ll talk about."' },
+  { who: 'halla', item: 'ptarmigan', say: '"{Price:halla.ptarmigan} silver. It won\'t go far, but it\'ll go."' },
+  { who: 'halla', item: 'char', say: '"Char!" Halla gives you {price:halla.char} silver for it. "Fried, with butter, if there were butter."' },
 ];
 
 /** The nouns each sale answers to: the item's own, and the ways it might be typed. */
@@ -295,7 +295,7 @@ export const wildRules: Rule[] = [
     (s): Rule => ({
       on: [`sell ${NAMES[s.item]}`, `give ${NAMES[s.item]}`, `give ${NAMES[s.item]} ${s.who}`, `give ${s.who} ${NAMES[s.item]}`],
       if: [folk(s.who), { has: s.item }],
-      do: [{ lose: s.item }, { gold: s.silver }, { sound: 'take' }, { say: s.say }],
+      do: [{ lose: s.item }, { gold: `+${s.who}.${s.item}` }, { sound: 'take' }, { say: s.say }],
     }),
   ),
   // What she makes for the work: snares, and a hook and line.
@@ -315,13 +315,13 @@ export const wildRules: Rule[] = [
 export const brekkaMenu = [
   { label: 'Buy a snare (2 silver)', say: 'buy snare' },
   { label: 'Buy a hook and line (3 silver)', say: 'buy tackle' },
-  { label: 'Sell a fox pelt (3 silver)', say: 'sell foxpelt', if: [{ has: 'foxpelt' }] },
-  { label: 'Sell a char (2 silver)', say: 'sell char', if: [{ has: 'char' }] },
-  { label: 'Sell a ptarmigan (1 silver)', say: 'sell ptarmigan', if: [{ has: 'ptarmigan' }] },
+  { label: 'Sell a fox pelt ({cost:brekka.foxpelt} silver)', say: 'sell foxpelt', if: [{ has: 'foxpelt' }] },
+  { label: 'Sell a char ({cost:brekka.char} silver)', say: 'sell char', if: [{ has: 'char' }] },
+  { label: 'Sell a ptarmigan ({cost:brekka.ptarmigan} silver)', say: 'sell ptarmigan', if: [{ has: 'ptarmigan' }] },
   { label: 'Snaring hares', say: 'ask brekka about hare' },
 ];
 export const folkMenu = (who: string): { label: string; say: string; if?: Cond[] }[] =>
-  sales.filter((s) => s.who === who && who !== 'brekka').map((s) => ({ label: `Sell ${s.item === 'foxpelt' ? 'a fox pelt' : s.item === 'char' ? 'a char' : `a ${s.item}`} (${s.silver} silver)`, say: `sell ${s.item}`, if: [{ has: s.item }] }));
+  sales.filter((s) => s.who === who && who !== 'brekka').map((s) => ({ label: `Sell ${s.item === 'foxpelt' ? 'a fox pelt' : s.item === 'char' ? 'a char' : `a ${s.item}`} ({cost:${s.who}.${s.item}} silver)`, say: `sell ${s.item}`, if: [{ has: s.item }] }));
 
 /** Toke's and Halla's, about the same. */
 export const tokeTopics: CharDef['topics'] = {

@@ -7,6 +7,7 @@
 import { brewable } from './brew';
 import { feed, fireNear } from './cold';
 import { threat } from './combat';
+import { gainSkill, hasPerk, sparing } from './growth';
 import { homeAt, homeId } from './home';
 import { mix, stream } from './noise';
 import { all } from './rules';
@@ -43,19 +44,25 @@ function spend(sim: Sim, item: string, n: number): void {
   if (own < n) sim.state.flags['home.wood'] = Math.max(0, Number(sim.state.flags['home.wood'] ?? 0) - (n - own));
 }
 
+/** What a recipe takes: an armful less, to a sparing hand, of any wood it takes two or more of. */
+const takes = (sim: Sim, r: MakeRecipe): Record<string, number> =>
+  Object.fromEntries(Object.entries(r.of).map(([id, n]) => [id, id === sim.content.cold?.fuel ? sparing(sim, n) : n]));
+
 /** What a recipe still wants, by item: how many more of each. */
 const wanting = (sim: Sim, r: MakeRecipe): [string, number][] =>
-  Object.entries(r.of).map(([id, n]): [string, number] => [id, n - have(sim, id)]).filter(([, n]) => n > 0);
+  Object.entries(takes(sim, r)).map(([id, n]): [string, number] => [id, n - have(sim, id)]).filter(([, n]) => n > 0);
 
 /** The things a recipe takes, in words: "2 hareskins and a deer hide". */
-const parts = (sim: Sim, r: MakeRecipe): string => listed(Object.entries(r.of).map(([id, n]) => sim.named(id, n)));
+const parts = (sim: Sim, r: MakeRecipe): string => listed(Object.entries(takes(sim, r)).map(([id, n]) => sim.named(id, n)));
+
+/** Is it something to be worn and kept, and not used up? */
+const keeps = (sim: Sim, r: MakeRecipe): boolean => ['gear', 'wrap', 'trinket'].includes(sim.content.items[r.id]?.kind ?? '');
 
 /** Has it been made already, where one is all anybody wants? */
 function got(sim: Sim, r: MakeRecipe): boolean {
   if (r.work) return built(sim, r.id);
   if (r.edge) return !!sim.p.temper?.rime;
-  const kind = sim.content.items[r.id]?.kind;
-  return (kind === 'gear' || kind === 'wrap' || kind === 'trinket') && (sim.p.inv[r.id] ?? 0) > 0;
+  return keeps(sim, r) && (sim.p.inv[r.id] ?? 0) > 0;
 }
 
 /** Is this something that things are made of (firewood, which is for burning, only besides)? */
@@ -162,7 +169,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
       return true;
     }
   }
-  for (const [id, n] of Object.entries(r.of)) spend(sim, id, n);
+  for (const [id, n] of Object.entries(takes(sim, r))) spend(sim, id, n);
   if (!r.by) {
     // An hour's work, by a fire that is kept in the while.
     feed(sim, sim.state.tick + m.time + 200);
@@ -171,6 +178,8 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
     if (!r.work) f['hero.pose'] = 'sit';
   }
   sim.sound('take');
+  // What somebody else makes for the player is no practice.
+  if (!r.by) gainSkill(sim, 'craft', r.work ? 20 : f[`made.${r.id}`] ? 8 : 14);
   f[`made.${r.id}`] = Number(f[`made.${r.id}`] ?? 0) + 1;
   sim.award(`made.${r.id}`, 2);
   if (r.work) {
@@ -181,8 +190,10 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
     p.temper = { weapon: 0, armor: 0, ...p.temper, rime: true };
     return said(sim, r.done);
   }
-  sim.give(r.id, r.n ?? 1);
-  let text = r.done;
+  // What is used up as it is used, a practised hand turns out two for one.
+  const twice = !r.by && !keeps(sim, r) && hasPerk(sim, 'goodmeasure');
+  sim.give(r.id, (r.n ?? 1) * (twice ? 2 : 1));
+  let text = r.done + (twice ? ` ${w.twice}` : '');
   if (p.inv[r.id] && putOn(sim, r.id)) text += ` ${/^pair of /.test(sim.content.items[r.id].name) ? w.putonPair : w.puton}`;
   else if (sim.content.items[r.id]?.arrow && !p.nock && Object.keys(p.inv).some((id) => sim.content.items[id]?.kind === 'bow')) {
     p.nock = r.id;

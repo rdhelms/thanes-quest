@@ -15,47 +15,47 @@ export const brew: BrewDef = {
   known: { mend: 'potion' },
   effects: {
     mend: {
-      name: 'mending', heal: 20, taste: 0.4,
+      name: 'mending', heal: 20, taste: 0.4, does: 'closes a wound',
       felt: 'Your hurts ease, the way they would after a night in a bed.',
       smelt: 'Under that is something clean, like the smell of a wound that is going to heal.',
     },
     warm: {
-      name: 'warmth', warm: 35, hold: 1200, taste: 0.3,
+      name: 'warmth', warm: 35, hold: 4800, taste: 0.1, does: 'keeps the cold out of you',
       felt: 'Warmth spreads out from the middle of you into your hands and feet, and stays there.',
       smelt: 'Under that, faintly, it smells of a hearth you have been sitting by.',
     },
     wind: {
-      name: 'wind', breath: 1, boon: 'wind', ticks: 2400, taste: 0.25,
+      name: 'wind', breath: 1, boon: 'wind', ticks: 4800, taste: 0.12, does: 'brings your breath back twice as fast, and takes you through drifts and storms without slowing',
       felt: 'Your chest opens, and your breath comes deep and easy, and keeps coming.',
       smelt: 'Breathing it in, your chest goes wider than it was.',
     },
     still: {
-      name: 'calm', boon: 'still', ticks: 2400, taste: 0.25,
+      name: 'calm', boon: 'still', ticks: 4800, taste: 0.12, does: 'makes a runeword last longer',
       felt: 'Your heart slows, and your breath goes long and even. A word said now would be said for longer.',
       smelt: 'There is something slow under it, like a breath held and let go.',
     },
     hush: {
-      name: 'hush', boon: 'hush', ticks: 2400, taste: 0.25,
+      name: 'hush', boon: 'hush', ticks: 4800, taste: 0.12, does: 'lets you pass close to beasts, reavers and whatever keeps a place without being heard',
       felt: 'Your own steps go quiet in your ears, as if the snow were deeper than it is. Nothing will hear you coming until you are close.',
       smelt: 'Under that it smells of nothing at all, so much so that you find you are holding your breath to listen.',
     },
     keen: {
-      name: 'scent', boon: 'keen', ticks: 2400, taste: 0.25,
+      name: 'scent', boon: 'keen', ticks: 4800, taste: 0.12, does: 'tells you what is over the next hill by the smell of it',
       felt: 'Your nose comes awake all at once: smoke, fur, frost and old blood, from every side.',
       smelt: 'One breath of it and you can smell your own hands, and the snow, and something a long way off.',
     },
     light: {
-      name: 'sight', boon: 'light', ticks: 2400, taste: 0.25,
-      felt: 'Everything goes grey at the edges, and then clear, as if your eyes had been rinsed. The dark under the ground will be no darker than dusk.',
+      name: 'sight', boon: 'light', also: 'clear', ticks: 4800, taste: 0.12, does: 'shows you the way in the dark under the ground, and through fog',
+      felt: 'Everything goes grey at the edges, and then clear, as if your eyes had been rinsed. The dark under the ground will be no darker than dusk, and a fog no thicker than breath.',
       smelt: 'It has a faint glimmer to its smell, if a smell can glimmer.',
     },
     sick: {
-      name: 'bile', bad: true, heal: -4, breath: 0, taste: 0.5,
+      name: 'bile', bad: true, heal: -4, breath: 0, taste: 0.5, does: 'turns your stomach',
       felt: 'Your stomach turns over, and goes on turning. It passes, and leaves you without a breath in your body.',
       smelt: 'Under that it smells of a cellar where something has gone off.',
     },
     chill: {
-      name: 'chill', bad: true, warm: -25, taste: 0.4,
+      name: 'chill', bad: true, warm: -25, taste: 0.4, does: 'chills you',
       felt: 'A cold goes through you from the inside, out to the ends of your fingers.',
       smelt: 'Under that it smells of the wind off a mere.',
     },
@@ -253,7 +253,7 @@ export const brew: BrewDef = {
     same: 'More %s in the pot is only more %s. It is things that are not the same that do something to each other.',
     notCarried: 'You have no %s with you.',
     nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. You tip it into the snow.',
-    made: 'You brew the %s over the fire, stirring, until it goes dark and smells of what it is, and pour it off into a flask: a %d.',
+    made: 'You brew the %s over the fire, stirring, until it goes dark and smells of what it is, and pour it off: %d.',
     found: 'You can tell now what each of them brought to it (%s).',
     badMade: 'By the smell of it, some of it is not going to be pleasant.',
     learned: '(%p: %e. It is in your journal.)',
@@ -264,6 +264,11 @@ export const brew: BrewDef = {
     journal: 'What grows wild, and what it does',
     nothingOf: '%s: nothing in common.',
     recipes: 'Of what you carry, by what you know so far:',
+    needs: { cold: 'warm', winter: 'warm', frost: 'warm', snow: 'wind', storm: 'wind', drifts: 'wind', walking: 'wind', breath: 'wind', 'long walk': 'wind', road: 'wind', dark: 'light', night: 'light', fog: 'light', wounds: 'mend', hurts: 'mend', quiet: 'hush', keepers: 'hush', wolves: 'hush', silence: 'hush' },
+    noneFor: 'You do not know yet of any two things that make a draught of %e. Taste and smell what you pick, or ask Runa.',
+    doesLine: 'Drunk, it %s.',
+    lasts: 'It will last %s.',
+    known: 'What goes together',
     had: 'You look about for more %s, and find none. You have had what was here.',
     covered: 'You look about for %s, and find none: not in this weather.',
     noRecipes: 'Nothing you carry has anything in common with anything else, by what you know so far. Taste things, smell them, ask Runa, and brew them, to find out more.',
@@ -312,7 +317,7 @@ const PLANTS = ['moss', 'resin', 'lichen', 'crowberry', 'reed', 'glowcap', 'star
 
 /** What Runa says of each thing that grows, asked: and what she says is then known. */
 const runaOn: Record<string, { say: string; learn: string[] }> = {
-  herb: { say: `"Frostcaps. They come up under the snow, in the lee of trees and beside still water, never in the open. Two silver, and I'll take as many as you bring." She turns one over. "They mend, and brewed right they'll warm you through. That's what the tonic is, and patience."`, learn: ['mend', 'warm'] },
+  herb: { say: `"Frostcaps. They come up under the snow, in the lee of trees and beside still water, never in the open. {Price:runa.herb} silver, and I'll take as many as you bring." She turns one over. "They mend, and brewed right they'll warm you through. That's what the tonic is, and patience."`, learn: ['mend', 'warm'] },
   moss: { say: `"It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back." She relents a little. "It's what makes the draughts red, and what makes them mend."`, learn: ['mend'] },
   resin: { say: `"Pine tears. Chew it and you're warm for as long as you're chewing. Brewed with the right thing it takes the noise out of your feet, which is worth more."`, learn: ['warm', 'hush'] },
   lichen: { say: `"Wolf's-beard. The wolves don't grow it, whatever it's called. It sharpens a nose, and it'll put a cold in you if you're careless with it."`, learn: ['keen', 'chill'] },
@@ -321,6 +326,26 @@ const runaOn: Record<string, { say: string; learn: string[] }> = {
   glowcap: { say: `"Glowcaps? Where were you, to find those?" She does not wait to be told. "Under the ground. They'll show you the dark, and they'll steady you. I don't pick them. I don't like the places they grow."`, learn: ['light', 'still'] },
   starwort: { say: `"Starwort. It opens at night and shuts if you look at it too hard. It goes quiet in you, and brewed it'll show you the dark. Pick it in the dark, and go home quietly."`, learn: ['hush', 'light'] },
 };
+
+/**
+ * The draughts Runa will teach for silver, one at a time, the first that is wanted first: against
+ * the cold, for a long road, to go unheard, for the dark. Whatever has been found out already she
+ * does not sell.
+ */
+const RECIPES: { does: string; of: [string, string]; label: string; short: string; say: string }[] = [
+  { does: 'warm', of: ['herb', 'resin'], label: 'for the cold', short: '"There\'s one for the cold. {Price:runa.first} silver, and that\'s with the makings of it."', say: '"One frostcap, one bead of pine resin, over a fire. That\'s all it is. It\'ll keep the cold out of you for half a day." She puts one of each into your hand. "Those are to try it with."' },
+  { does: 'wind', of: ['moss', 'reed'], label: 'for a long road', short: '"There\'s one for a long road. {Price:runa.recipe} silver."', say: '"Red moss off a stone, and reed root from the edge of a mere. You\'ll have breath for two, and you\'ll go through a drift like a plough." She sniffs. "You\'ll still have to walk it."' },
+  { does: 'hush', of: ['resin', 'lichen'], label: 'to go unheard', short: '"There\'s one that takes the noise out of your feet. {Price:runa.recipe} silver."', say: '"Pine resin and wolf\'s-beard. Wolves won\'t hear you, nor men, nor the other things, unless you walk into them." She thinks about it. "Don\'t walk into them."' },
+  { does: 'light', of: ['glowcap', 'starwort'], label: 'for the dark', short: '"There\'s one for the dark. {Price:runa.recipe} silver, and you\'ll have to go down into it for the glowcap."', say: '"A glowcap, from under the ground, and starwort, which you pick at night. One\'s no use without the other. You\'ll see in the dark, and in a fog."' },
+];
+/** Not known yet to go together. */
+const wanted = (r: (typeof RECIPES)[number]): Cond => ({ any: r.of.map((id) => ({ not: { learnt: `${id}:${r.does}` } })) });
+const known = (r: (typeof RECIPES)[number]): Cond[] => r.of.map((id) => ({ learnt: `${id}:${r.does}` }));
+/** The one she would teach next: everything before it is known. */
+const next = (k: number): Cond[] => [...RECIPES.slice(0, k).flatMap(known), wanted(RECIPES[k])];
+const costs = (k: number): string => (k ? 'runa.recipe' : 'runa.first');
+/** One of them paid for and told: the first with its makings, and a pot for whoever has none. */
+const teach = (r: (typeof RECIPES)[number], k: number): Rule['do'] => [{ gold: `-${costs(k)}` }, ...(k ? [] : [{ run: 'potToo' }, ...r.of.map((id) => ({ give: id }))]), ...r.of.map((id) => ({ learn: `${id}:${r.does}` })), { sound: 'take' as const }, { say: r.say }, { note: `Tip: at a fire, BREW ${brewItems[r.of[0]]?.nouns[0].toUpperCase() ?? 'FROSTCAP'} AND ${brewItems[r.of[1]].nouns[0].toUpperCase()}. It is in your journal.` }];
 
 /** Runa's say on brewing, on pots, and on each thing that grows; Halla's on brewing, pots and draughts. */
 export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; say: string; do?: Rule['do'] }[]>> = {
@@ -331,6 +356,7 @@ export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; s
       { say: `"I've two. The small one's four silver, and you'll scour it after."` },
     ],
     ...Object.fromEntries(Object.entries(runaOn).map(([id, r]) => [id, [{ say: r.say, do: [...r.learn.map((e) => ({ learn: `${id}:${e}` })), { set: `runa.told.${id}` }] }]])),
+    recipe: [...RECIPES.map((r, k) => ({ if: next(k), say: r.short })), { say: `"You know all I'd sell you. The rest you find out with a pot, like anybody."` }],
     // What she makes of whatever has been picked that she has not been asked about.
     plant: [
       ...[...PLANTS, 'herb'].map((id) => ({ if: [{ has: id }, { not: { flag: `runa.told.${id}` } }], say: '', do: [{ cmd: `ask runa about ${brewItems[id]?.nouns[0] ?? 'herb'}` }] })),
@@ -338,7 +364,7 @@ export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; s
     ],
   },
   halla: {
-    brew: `"In my kitchen? You'll not." Halla wipes the counter. "Out by your own fire, if you must, and bring me what comes of it. Three silver a flask, and I sell it on for six, and that's business."`,
+    brew: `"In my kitchen? You'll not." Halla wipes the counter. "Out by your own fire, if you must, and bring me what comes of it. {Price:halla.brew} silver a flask, and I sell it on for {price:halla.potion}, and that's business."`,
     pot: [
       { if: [{ has: 'brewpot' }, { flag: 'pot.halla' }], say: `"You've one of mine. I know my pots."` },
       { if: [{ has: 'brewpot' }], say: `She looks at the pot hanging off your pack. "That's one of mine. Runa had it off me before you were born, and she's never paid for it either."` },
@@ -351,13 +377,14 @@ export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; s
 export const brewMenus: Record<string, { label: string; say: string; if?: Cond[] }[]> = {
   runa: [
     { label: 'Buy a little pot (4 silver)', say: 'buy pot', if: [{ not: { has: 'brewpot' } }] },
+    ...RECIPES.map((r, k) => ({ label: `Recipe ${r.label} ({cost:${costs(k)}} silver)`, say: 'buy recipe', if: next(k) })),
     { label: 'How brewing is done', say: 'ask runa about brew' },
     { label: "What she makes of what you picked", say: 'ask runa about plant', if: [{ any: [...PLANTS, 'herb'].map((id) => ({ has: id })) }] },
-    { label: 'Sell your pickings (2 silver each)', say: 'sell plant', if: [{ any: PLANTS.map((id) => ({ has: id })) }] },
+    { label: 'Sell your pickings ({cost:runa.plant} silver)', say: 'sell plant', if: [{ any: PLANTS.map((id) => ({ has: id })) }] },
   ],
   halla: [
     { label: 'Buy a little pot (4 silver)', say: 'buy pot', if: [{ not: { has: 'brewpot' } }] },
-    { label: 'Sell a brewed draught (3 silver)', say: 'sell brew', if: [{ has: 'brew:*' }] },
+    { label: 'Sell a brewed draught ({cost:halla.brew} silver)', say: 'sell brew', if: [{ has: 'brew:*' }] },
   ],
 };
 
@@ -370,10 +397,25 @@ export const brewRules: Rule[] = [
   { on: ['buy pot'], if: [RUNA], do: [{ say: '"Four silver," says Runa. "I\'m fond of that pot."' }] },
   { on: ['buy pot'], if: [HALLA, { gold: 4 }], do: [{ gold: -4 }, { give: 'brewpot' }, { sound: 'take' }, { say: 'Halla fetches a little iron pot from the back, looks into it, and wipes it out with her apron before she hands it over. "Four silver. Brew outside."' }, { set: 'pot.halla' }, { note: 'Tip: at a fire, BREW two different things you have gathered.' }] },
   { on: ['buy pot'], if: [HALLA], do: [{ say: '"Four silver," says Halla. "It\'s a good pot."' }] },
-// What has been picked, sold to the one who has a use for all of it.
+  // What goes with what, for silver: from Runa, one at a time.
+  ...RECIPES.flatMap((r, k): Rule[] => [
+    { on: ['buy recipe', 'buy recipe runa'], if: [RUNA, ...next(k), { gold: costs(k) }], do: teach(r, k) },
+    { on: ['buy recipe', 'buy recipe runa'], if: [RUNA, ...next(k)], do: [{ say: r.short }] },
+  ]),
+  { on: ['buy recipe', 'buy recipe runa'], if: [RUNA], do: [{ cmd: 'ask runa about recipe' }] },
+  // Or the one that is asked for by what it does, in whatever order.
+  ...RECIPES.flatMap((r, k): Rule[] => {
+    const on = [`buy ${r.does}recipe`, `buy ${r.does}recipe runa`];
+    return [
+      { on, if: [RUNA, wanted(r), { gold: costs(k) }], do: teach(r, k) },
+      { on, if: [RUNA, wanted(r)], do: [{ say: r.short }] },
+      { on, if: [RUNA], do: [{ cmd: 'recipes' }] },
+    ];
+  }),
+  // What has been picked, sold to the one who has a use for all of it.
   { on: ['sell plant'], if: [RUNA], do: [{ run: 'sellPicked' }] },
   { on: ['sell plant runa', 'give plant runa'], if: [RUNA], do: [{ run: 'sellPicked' }] },
-  ...PLANTS.map((id): Rule => ({ on: [`sell ${brewItems[id].nouns[0]}`, `sell|give ${brewItems[id].nouns[0]} runa`], if: [RUNA, { has: id }], do: [{ lose: id }, { gold: 2 }, { sound: 'take' }, { say: '"Two silver. I\'ll find a use for it, if you don\'t."' }] })),
+  ...PLANTS.map((id): Rule => ({ on: [`sell ${brewItems[id].nouns[0]}`, `sell|give ${brewItems[id].nouns[0]} runa`], if: [RUNA, { has: id }], do: [{ lose: id }, { gold: '+runa.plant' }, { sound: 'take' }, { say: '"{Price:runa.plant} silver. I\'ll find a use for it, if you don\'t."' }] })),
   // A draught brewed, sold to the one who sells draughts.
   { on: [`sell ${DRAUGHT}`, `sell|give ${DRAUGHT} halla`, `give ${DRAUGHT}`], if: [HALLA, { has: 'brew:*' }], do: [{ run: 'sellBrew' }] },
   { on: ['sell brew', 'sell brew halla'], if: [HALLA], do: [{ say: '"Brew me one first," says Halla. "Then we\'ll talk."' }] },

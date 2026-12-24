@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { itemActions, bagRows, journalPage } from '../src/engine/commands';
 import { bite, canStride, coldBlow, kindle, numbStep, wornWarmth } from '../src/engine/cold';
-import { gainSkill, hitEnemy, passing, playerAttack, postOf, updateCombat } from '../src/engine/combat';
+import { hitEnemy, passing, playerAttack, postOf, updateCombat } from '../src/engine/combat';
 import { kindAt, roomOf, wildId } from '../src/engine/frontier';
+import { gainSkill } from '../src/engine/growth';
 import { homeId } from '../src/engine/home';
 import type { Sim } from '../src/engine/sim';
 import type { ChoiceRow, SimEvent } from '../src/engine/types';

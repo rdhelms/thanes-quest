@@ -84,7 +84,6 @@ function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: numb
   // tapping, or plays with a slow hand.
   const halt = Number(process.env.HALT ?? 0);
   const send = (it: Intent[]): void => {
-    if (p.pendingLevels > 0) it = [...it, { t: 'level', pool: 'hp' }];
     sim.step(it);
     for (const e of sim.drain())
       if (e.t === 'note' && e.text === 'Parried!') {
@@ -536,7 +535,6 @@ function fuzz(ticks: number): void {
         for (const q of paces) if (sc.blocked(q.x, q.y) || q.y <= sc.walkTop || q.y >= 166) note(`a route off the ground in ${sim.state.room}`);
         if (paces.length) intents.push({ t: 'move', dx: paces[0].dx, dy: paces[0].dy });
       }
-      if (sim.p.pendingLevels > 0) intents.push({ t: 'level', pool: pick(['hp', 'mp', 'sp'] as const) });
       sim.step(intents);
       sim.drain();
       // What must always hold.
@@ -629,7 +627,7 @@ function campaign(rounds: number): void {
     }
   }
   const p = sim.p;
-  console.log(`Level ${p.level}, blade ${p.skills.blade.lv}, score ${sim.state.score}, ${Number(sim.state.flags.kills ?? 0)} foes felled.`);
+  console.log(`Blade ${p.skills.blade.lv}, score ${sim.state.score}, ${Number(sim.state.flags.kills ?? 0)} foes felled.`);
 }
 if (mode === 'campaign') campaign(Number(process.argv[3] ?? 10));
 

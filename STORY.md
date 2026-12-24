@@ -421,7 +421,8 @@ wood, round still water, wherever something keeps the wind off. "Look at your fe
 
 **What grows wild.** Runa sells the hero a little iron pot and tells what she knows: two different
 things over a fire, and what they both have in them is what comes out. She knows frostcaps mend and
-warm (her tonic is that, and patience), and that red moss is what makes the red draughts red. The
+warm (her tonic is that, and patience), and that red moss is what makes the red draughts red. For
+silver she will tell four more things that go together, the first of them for the cold. The
 rest the hero finds by tasting, smelling and brewing. Runa buys whatever is picked, because her
 knees would rather somebody else picked it. Halla will not have brewing in her kitchen, buys what is
 brewed for three silver and sells it on for six, and says the pot Runa sold is one of hers that Runa
@@ -757,14 +758,15 @@ fire kept in, the drift swept out, the roof patched, things hung on the walls, a
 
 ## The country lived in again
 
-Once the fires are lit again in Hollowmere, three people are sleeping on the floor of the inn who
-came in out of the country when their own went out: Hild, a herder, Torunn, a woodcutter, and Dagny, a
+Once the fires are lit again in Hollowmere, three people are sleeping on the floor of the inn who came
+in out of the country when their own went out: Hild, a herder, Torunn, a woodcutter, and Dagny, a
 charcoal burner. Halla would like her floor back, and says so. Each of them can name an empty place
 not far off, and what is in the way of living in it: a hole in the roof, and often a wolf or a pair of
-reavers. An empty steading, a reavers' camp with nobody left in it, and the toll-house at the south gap
-can each be brought back: a roof mended or a hut put up, wood stacked, something to eat hung under the
-eaves, and a fire lit. The one who was watching for the smoke comes by daylight, in a day or so, and in
-no storm.
+reavers. Reavers will go for silver, and a wolf can be led off with meat. An empty steading, a
+reavers' camp with nobody left in it, and the toll-house at the south gap can each be brought back: a
+roof mended or a hut put up with nails from Odd's forge, wood stacked, something to eat hung under the
+eaves, and a fire lit. The one who was watching for the smoke comes by daylight, in a day or so, and
+in no storm.
 
 As long as the winter lasts those three are all there are, and a place near in wants more wood before
 anybody will try it. Once the winter has broken and the hero has come home, there are people on the
@@ -772,11 +774,12 @@ roads out of the south with everything they own on their backs, looking for a ro
 do. They are plain people with a trade: herders, hunters, fishers, woodcutters, charcoal burners,
 stonecutters, a carter. They talk about what is so: the weather, what keeps the ground near by, who
 lives closest, what they are short of, and who did the roof. The way they came becomes a road, with
-waymarks, and nothing hostile keeps to it. What they make goes down it to a stall by Odd's forge, which
-Liv minds, and to each other: cheese and wood and smoked meat from one place to the next, carried by
-Snorri. After the thaw, a place that wants for nothing for a day has more people in it. Beside the
-hero's own hut a second can be built, and Una comes to live in it, and keeps the hero's fire in. Nobody
-who comes leaves again, and nothing that is mended falls down.
+waymarks, and nothing hostile keeps to it. What they make goes down it to a stall by Odd's forge,
+which Liv minds, and to each other: cheese and wood and smoked meat from one place to the next,
+carried by Snorri. Halla sells window glass, and a light behind it can be seen through a fog. After
+the thaw, a place that wants for nothing for a day has more people in it. Beside the hero's own hut a
+second can be built, and Una comes to live in it, and keeps the hero's fire in. Nobody who comes
+leaves again, and nothing that is mended falls down.
 
 Nobody has to do any of this, and neither story waits on it.
 

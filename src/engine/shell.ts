@@ -9,6 +9,7 @@ import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
 import { all, questKey } from './rules';
+import { howMany } from './price';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
@@ -103,8 +104,6 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
   return out;
 }
 export const TICK_MS = 50;
-/** How long, in ticks, after the last box has been read before the game brings up any business of its own (three seconds). */
-const SETTLE = 60;
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
@@ -236,7 +235,6 @@ export class Shell {
     this.tapDir = [0, 0];
     this.bound = null;
     this.errand = null;
-    this.waiting = [];
     this.modals = [];
     this.viewed = null;
     this.afterBoxes = [];
@@ -373,7 +371,6 @@ export class Shell {
 
   tick(): void {
     this.uiTick++;
-    if (this.modal) this.readAt = this.uiTick;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     // The name of a place waits behind a box, and is shown once there is a picture to show it across.
@@ -830,17 +827,7 @@ export class Shell {
     for (const [i, e] of events.entries()) {
       const at = this.sim.momentOf(e);
       const open = this.modals.length;
-      if (e.t === 'say') {
-        // News that keeps is not told in the middle of a fight (a word of it under the picture, the
-        // rest after), nor on top of anything else there is to read.
-        if (e.idle && (boxed && events.some((x) => x !== e && this.sim.momentOf(x)) || !this.atEase())) {
-          this.waiting.push(e.text);
-          if (this.pressed()) {
-            this.noteText = e.text.split('\n')[0];
-            this.noteUntil = this.uiTick + 70;
-          }
-        } else this.message(e.text, e.who);
-      }
+      if (e.t === 'say') this.message(e.text, e.who);
       else if (e.t === 'talk') {
         // A new conversation starts at the top of its menu, wherever the last one was left.
         if (this.talkingTo !== e.char) this.talkLast = null;
@@ -940,19 +927,6 @@ export class Shell {
     }
     const scored = this.sim.state.scored;
     for (; this.scoredSeen < scored.length; this.scoredSeen++) this.beats.push({ e: 'score', d: scored[this.scoredSeen] });
-    // With nothing pressing: whatever news was kept back, and any level earned meanwhile. Neither
-    // is worth being bitten for, and a level chosen by a key meant for a wolf is not chosen at all.
-    // Nor does either come on the heels of a story: what somebody has just said is left to stand.
-    const calm = this.atEase();
-    if (calm && !this.sim.p.dead) for (const text of this.waiting.splice(0)) this.message(text);
-    if (calm && this.sim.p.pendingLevels > 0 && !this.modals.some((m) => m.k === 'list')) {
-      const pools = ['hp', 'mp', 'sp'] as const;
-      this.modals.push({
-        k: 'list', title: `You have grown stronger: level ${this.sim.p.level - this.sim.p.pendingLevels + 1}. What will you raise?`,
-        items: ['Health', 'Mana', 'Stamina'], sel: 0, cancel: false,
-        pick: (i) => this.queue.push({ t: 'level', pool: pools[i] }),
-      });
-    }
     // Arriving in a room stops the walk, so a held key does not carry the player straight through.
     if (this.modal) this.held.clear();
   }
@@ -1312,10 +1286,6 @@ export class Shell {
   private fightUntil = 0;
   /** When a box or a menu was last put away (uiTick). */
   private closed = -100;
-  /** When there was last a box up. */
-  private readAt = -100;
-  /** News kept back until the fight is over. */
-  private waiting: string[] = [];
 
   /** Is a fight on: something hostile close by, or in the middle of a blow? */
   private pressed(): boolean {
@@ -1324,10 +1294,6 @@ export class Shell {
     return !p.dead && sim.rs.actors.some((a) => threat(sim, a) && (a.ai.atk > 0 || Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 120));
   }
 
-  /** Is this a moment for the game's own business: no fight on, nobody being talked to, and nothing read just now? */
-  private atEase(): boolean {
-    return !this.modal && !this.talkingTo && this.uiTick - this.readAt >= SETTLE && !this.pressed();
-  }
 
   /** Which tune suits this moment: the title, a fight, or wherever the player is standing. */
   musicCue(): string {
@@ -1385,7 +1351,12 @@ export class Shell {
           if (options[i].prefill) {
             leave();
             this.prefill(options[i].say);
-          } else this.queue.push({ t: 'say', line: options[i].say, afoot: true });
+            return;
+          }
+          // More than one could change hands: how many is asked, and what it comes to, before anything does.
+          const many = howMany(this.sim, options[i].say);
+          if (many) this.modals.unshift(this.choice(this.sim.text('howMany'), many));
+          else this.queue.push({ t: 'say', line: options[i].say, afoot: true });
         }
       },
     });

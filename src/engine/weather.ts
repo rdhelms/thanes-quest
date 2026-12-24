@@ -11,7 +11,9 @@
 
 import { all } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
+import { hasPerk } from './growth';
 import { mix } from './noise';
+import { windowNear } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
 import { thawAt, thawedSince, thawing } from './thaw';
 import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef } from './types';
@@ -149,6 +151,10 @@ export function sightHere(sim: Sim): number {
   if (!k) return 0;
   const d = defOf(sim, k);
   if (!d.sight) return 0;
+  // A lit window shows through whatever there is between.
+  if (windowNear(sim)) return k === 'fog' ? 0 : d.sight * 2;
+  // Eyes made clear by a draught see twice as far through a storm, and through a fog as if it were not there.
+  if (Number(sim.state.flags.clear ?? 0) > sim.state.tick) return k === 'fog' ? 0 : d.sight * 2;
   if (broken(sim) || (gusted(sim) && k === 'fog')) return k === 'blizzard' ? d.sight * 2 : 0;
   return d.sight;
 }
@@ -258,7 +264,7 @@ export function moonRing(sim: Sim): boolean {
  * In a thaw it is the rain that takes them, and a wind does nothing to mud.
  */
 export function filled(sim: Sim): false | 'snow' | 'wind' | 'rain' {
-  if (!skyBites(sim)) return false;
+  if (!skyBites(sim) || hasPerk(sim, 'oldsnow')) return false;
   const sw = String(sim.state.flags['sky.swept'] ?? '').split('|');
   if (sw[0] === sim.state.room && Number(sw[1]) > sim.state.tick) return false;
   const slot = sim.content.weather!.slot;
@@ -386,7 +392,7 @@ export function stormy(sim: Sim): boolean {
 }
 
 export function stormStep(sim: Sim): boolean {
-  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts');
+  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts') && !hasPerk(sim, 'headdown') && !windowNear(sim);
 }
 
 /** Why a fire will not take here in this wind, if it will not: no spark in a wind, nothing at all in a storm, where nothing breaks it. */
@@ -436,7 +442,9 @@ export function skyLook(sim: Sim, ravens: boolean): string {
   const night = sim.daylight() < 0.35;
   const w = sim.content.weather!.words;
   const now = broken(sim) && (d.cloud || d.sight) ? String(k === 'fog' ? w.solFogLook : night ? w.solNightLook : w.solLook) : stilled(sim) && d.fall ? String(w.stillLook) : pick(night && d.lookNight ? d.lookNight : d.look, sim);
-  return [now, ...signs(sim, ravens)].join(' ');
+  const way = d.sight && !broken(sim) ? windowNear(sim) : null;
+  const window = way ? [way === 'here' ? String(w.windowHere) : String(w.window).replace('%s', way)] : [];
+  return [now, ...window, ...signs(sim, ravens)].join(' ');
 }
 
 /** LOOK at the sky, or reading it: what it is doing, and what it says is coming. */

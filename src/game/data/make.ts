@@ -65,6 +65,12 @@ export const make: MakeDef = {
       done: 'Odd breaks the stone, feeds it to the forge, and draws a dozen heads out of what runs down. "Small work," he says. "I don\'t mind small work." The fletching he leaves to you.',
     },
     {
+      id: 'nails', label: 'A bag of nails', names: ['nails', 'bag of nails', 'iron nails'], of: { ore: 1 },
+      by: { who: 'odd', silver: 1, if: [FORGE], not: '"With what fire?" says Odd.', short: '"A silver for the charcoal," says Odd.' },
+      why: 'A hut wants a bag of them to build.',
+      done: 'Odd breaks the stone, runs it, and draws it out into rod, and cuts and heads the nails off the end of it one after another while he talks about something else.',
+    },
+    {
       id: 'rimeedge', edge: true, label: 'A rime edge', names: ['rime edge', 'rimed edge', 'frost edge', 'cold edge', 'rime blade', 'rimed blade', 'frost blade'], of: { rimeice: 2, ore: 1 },
       by: { who: 'odd', silver: 20, if: [FORGE], not: '"With what fire?" says Odd.', short: '"Twenty silver," says Odd. "I\'ve one quench to get it right."' },
       why: 'Whatever your blade cuts is slowed, as Frost would slow it. It is for good, on whatever blade you carry.',
@@ -144,6 +150,7 @@ export const make: MakeDef = {
     noBlade: '"Put a blade in your hand first," says Odd. "I\'ll not do it to the air."',
     puton: 'You put it on.',
     putonPair: 'You put them on.',
+    twice: 'There is stuff enough left over for as many again, and you make them.',
     nocked: 'You put them where your hand will find them first.',
     uses: 'It could go into %s.',
     journal: 'Things that can be made:',
