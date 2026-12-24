@@ -859,6 +859,7 @@ export class Shell {
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
       else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push(e.id)));
       else if (e.t === 'impact') this.feel(e.k);
+      else if (e.t === 'placed') this.bound = this.errand = null;
       else if (e.t === 'room') {
         this.beats.push({ e: 'room', d: e.id });
         this.talkingTo = null;

@@ -1372,7 +1372,7 @@ Object.assign(PROPS, {
   bell: shaded(bell, 8, 22, 3.5),
   dolmen: shaded(dolmen, 10, 40, 5),
   cairn: shaded(cairn, 5, 12, 2.5),
-  doorkey,
+  doorkey: draw(doorkey),
   sledge: shaded(sledge, 6, 18, 3),
   hump: shaded(hump, 8, 26, 4),
   icehole: draw(icehole),

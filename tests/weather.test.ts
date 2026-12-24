@@ -79,7 +79,9 @@ describe('the weather', () => {
     // The first day is mild, whatever comes after.
     expect(seq.slice(0, W.first.length)).toEqual(W.first);
     expect(seq.slice(0, 8)).not.toContain('blizzard');
-    for (const k of KINDS) expect(seq, k).toContain(k);
+    // Rain is for once the winter has broken, and never falls before.
+    for (const k of KINDS.filter((k) => k !== 'rain')) expect(seq, k).toContain(k);
+    expect(seq).not.toContain('rain');
     const changes = seq.filter((k, i) => i && k !== seq[i - 1]).length;
     expect(changes).toBeGreaterThan(120);
     // A storm blows itself out: never three spells of blizzard running.

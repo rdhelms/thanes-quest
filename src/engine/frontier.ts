@@ -1140,7 +1140,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         { on: SEARCH, if: [{ near: 'remains', d: 40 }, { calm: false }], do: [{ say: f.text.killBusy ?? f.text.den }] },
         {
           on: SEARCH, if: [{ near: 'remains', d: 40 }],
-          do: [{ set: `den.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `den.${id}` }, { say: (f.text.denSearch ?? '').replace('{purse}', String(silver)) }, { chance: 0.5, do: [{ give: 'potion', took: 'And a red draught, in a pocket the bear did not find.' }] }],
+          do: [{ set: `den.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `den.${id}` }, { say: (f.text.denSearch ?? '').replaceAll('{purse}', String(silver)) }, { chance: 0.5, do: [{ give: 'potion', took: 'And a red draught, in a pocket the bear did not find.' }] }],
         },
       );
     }

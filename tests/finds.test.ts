@@ -3,6 +3,7 @@ import { kindAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
 import { vaultAt } from '../src/engine/vaults';
 import type { Sim } from '../src/engine/sim';
+import { tellings } from '../src/engine/glimpse';
 import { content } from '../src/game/content';
 import { game, offered, type } from './helpers';
 
@@ -240,7 +241,7 @@ describe('the words, said out in the country', () => {
       if (hole) sim.p.x = hole.x > 160 ? 30 : 290;
       const said = type(sim, 'veth')[0];
       expect(said, kind).toMatch(/^VETH\./);
-      expect(content.frontier!.wordSays![kind].veth, kind).toContain(said);
+      expect(content.frontier!.wordSays![kind].veth.flatMap(tellings), kind).toContain(said);
       says.add(said);
     }
     expect(says.size).toBe(4);

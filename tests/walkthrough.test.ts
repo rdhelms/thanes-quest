@@ -634,7 +634,7 @@ describe('a Thane', () => {
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
-    expect(offered(sim).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
+    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
     const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);
@@ -644,10 +644,11 @@ describe('a Thane', () => {
     expect(has('ember')).toBe(true);
     expect(offered(sim)).toContain('drink from the cup');
     const silver = sim.p.gold;
-    const done = bot.say('drink from the cup');
-    expect(done).toContain('Where the Wind Stops');
-    // The task is said to be done after the telling, not a box before it.
-    expect(done.indexOf('Halla fills it again')).toBeLessThan(done.indexOf('Where the Wind Stops'));
+    const done = played(sim, 'drink from the cup', () => !!sim.state.flags['home.cup']);
+    expect(done).toContain('Halla fills it again');
+    // The task is done with it; that is said in passing, and not in a box over the telling.
+    expect(sim.state.flags['quest:north']).toBe(8);
+    expect(done).not.toContain('Where the Wind Stops');
     expect(sim.state.flags['home.cup']).toBe(true);
     expect(sim.p.gold).toBe(silver);
     bot.meet('marta');

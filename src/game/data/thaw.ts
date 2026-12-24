@@ -346,7 +346,7 @@ export const thaw: ThawDef = {
     ['filling with snow. Nothing has made new ones.', 'filling with water. Nothing has made new ones.'],
     ['The pinewood is below you now, a dark sea with snow on it.', 'The pinewood is below you now, a dark green sea.'],
     ['a track runs north to a frozen tarn', 'a track runs north to the tarn'],
-    ['Peaks all round', 'Peaks all round, white still'],
+    ['Peaks all round', 'Mountains all round, still white'],
     ['Blown thin over the ice, so the lake shows through like a bruise.', 'Thin and wet over the ice, so the lake shows through like a bruise.'],
   ],
 };

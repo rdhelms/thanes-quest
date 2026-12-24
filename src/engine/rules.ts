@@ -99,6 +99,7 @@ function carry(sim: Sim, effects: Effect[]): void {
         [p.x, p.y] = nearestGround(sim.scene(), e.x, e.y, 12);
         if (e.dir) p.dir = e.dir;
         p.mdx = p.mdy = 0;
+        sim.emit({ t: 'placed' });
       } else sim.enterRoom(e.goto, e.x, e.y, e.dir, e.said);
     }
     else if ('die' in e) sim.die(e.die);

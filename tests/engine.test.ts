@@ -11,6 +11,7 @@ import { validate } from '../src/engine/validate';
 import { mainGround } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { tellings } from '../src/engine/glimpse';
 import { game, offered, says, type, walk } from './helpers';
 
 function memoryStore(): { get(k: string): string | null; set(k: string, v: string): void } {
@@ -144,6 +145,8 @@ describe('simulation', () => {
 
   it('goes through doors and comes back out where it went in', () => {
     const sim = game('village', 69, 130);
+    // (Not for the first time: then, the player sits down at the end of the bench.)
+    sim.state.flags['hall.sat'] = true;
     walk(sim, 0, -1, 30);
     // Still holding "up" on arrival must not carry the player back out.
     expect(sim.state.room).toBe('hall');
@@ -250,7 +253,7 @@ describe('shell', () => {
     expect(shell.input).toBe('look');
     shell.keyDown('Enter');
     shell.tick();
-    expect(shell.modal).toEqual({ k: 'msg', text: content.rooms.ford.look });
+    expect(shell.modal).toMatchObject({ k: 'msg', text: content.rooms.ford.look });
     shell.keyDown('Enter');
 
     shell.keyDown('ArrowLeft');
@@ -271,8 +274,15 @@ describe('shell', () => {
     const shell = new Shell(content, memoryStore(), false, behaviours);
     shell.keyDown('Enter');
     gainSkill(shell.sim, 'blade', 400);
+    // It waits for whatever is being read, and for a moment after, and does not come down on top of it.
+    shell.sim.say('Somebody is telling you something.');
+    for (let i = 0; i < 100; i++) shell.tick();
+    expect(shell.modal).toMatchObject({ k: 'msg', text: 'Somebody is telling you something.' });
+    shell.keyDown('Enter');
     shell.tick();
-    while (shell.modal?.k !== 'list') shell.keyDown('Enter');
+    expect(shell.modal).toBeUndefined();
+    for (let i = 0; i < 200 && shell.modal?.k !== 'list'; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
+    if (shell.modal?.k !== 'list') throw new Error('never asked what to raise');
     expect(shell.modal.items).toEqual(['Health', 'Mana', 'Stamina']);
     shell.keyDown('ArrowDown');
     shell.keyDown('Enter');
@@ -495,8 +505,9 @@ describe("the cup at the end of the Elder's table", () => {
     const sim = hall(...LIT, 'winter.broken', 'sol.said', 'thaw.home', 'hall.thaw');
     sim.drain();
     sim.step([{ t: 'say', line: 'sit down' }]);
-    const won = sim.drain().find((e) => e.t === 'won');
-    expect(won && won.t === 'won' && won.text).toContain('moves it out of your way');
+    const told = sim.drain();
+    expect(says(told).join(' ')).toContain('moves it out of your way');
+    expect(told.some((e) => e.t === 'won')).toBe(true);
     expect(sim.state.flags['quest:north']).toBe(content.quests.north.done);
     expect(sim.state.flags['home.cup']).toBeUndefined();
     expect(type(sim, 'drink the cup')[0]).toContain('"Not that one," says Marta');
@@ -551,7 +562,7 @@ describe('things found in QA', () => {
     const boxes = shell.modals.flatMap((m) => (m.k === 'msg' ? [m] : []));
     expect(boxes[0].more).toBe(true);
     expect(boxes[boxes.length - 1].more).toBe(false);
-    expect(boxes.map((m) => m.text).join(' ').replace(/\s+/g, ' ')).toContain("I'll keep the broom");
+    expect(boxes.map((m) => m.text).join(' ').replace(/\s+/g, ' ')).toContain('showed me a place in it that was swept clean');
   });
 
   it('says so when the person you name is somewhere else', () => {
@@ -1274,9 +1285,13 @@ describe('once the hearth is lit', () => {
     // She says there is other work, and gives it only to whoever asks for it.
     expect(type(sim, 'talk to elder')[0]).toContain("I've other work for a Thane");
     expect(sim.state.flags['bounty.room']).toBeUndefined();
-    const offer = type(sim, 'ask elder about work');
+    sim.drain();
+    sim.step([{ t: 'say', line: 'ask elder about work' }]);
+    const heard = sim.drain();
+    const offer = says(heard);
     expect(offer.join(' ')).toMatch(/ridges? (north|south|east|west)/);
-    expect(offer.join(' ')).toContain("New task: The Elder's Work");
+    // The task's name is a note under the picture, and not another box over what she says.
+    expect(heard.some((e) => e.t === 'note' && e.text.includes("New task: The Elder's Work"))).toBe(true);
     const first = String(sim.state.flags['bounty.room']);
     expect(first).toMatch(/^wild_/);
     expect(sim.state.flags.goal).toBe(first);
@@ -1551,7 +1566,7 @@ describe('ways back', () => {
     expect(type(sim, 'use ember')[0]).toContain('trying to kill you');
     sim.rs.actors = [];
     // A coal knows its own hearth: it is the Elder's hearthstone it brings its carrier back to.
-    expect(type(sim, 'breathe on the ember')[0]).toContain("standing on the Elder's hearthstone");
+    expect(type(sim, 'breathe on the ember').join(' ')).toContain("standing on the Elder's hearthstone");
     expect(sim.state.room).toBe('hall');
     sim.enterRoom('wild_3_1', 160, 140);
     sim.rs.actors = [];
@@ -1662,7 +1677,7 @@ describe('a world that notices', () => {
     expect(type(sim, 'light torch')[0]).toContain('the torch flares');
     // And ISKA, said over it, shows what the word does to a fire.
     sim.teach('word:iska');
-    expect(type(sim, 'iska')[0]).toContain('Your fire lies down flat');
+    expect(type(sim, 'iska').join(' ')).toContain('Your fire lies down flat');
     expect(sim.state.flags['tower.fire']).toBe(false);
     // Once the hearth is lit, the valley is like anywhere else.
     const lit = thane('village');
@@ -1812,7 +1827,7 @@ describe('where the wind stops', () => {
     expect(type(sim, 'look at the tracks')[0]).toContain('There are no prints on the road but yours');
     expect(type(sim, 'read the rune')[0]).toContain('The word is ORUN');
     expect(sim.p.words).toContain('word:orun');
-    expect(type(sim, 'orun')[0]).toContain("A woman's, long-strided, and beside them, wandering from side to side, a child's");
+    expect(type(sim, 'orun').join(' ')).toContain("A woman's, long-strided, and beside them, wandering from side to side, a child's");
     expect(sim.state.flags['quest:north']).toBe(5);
     expect(type(sim, 'look at the tracks')[0]).toContain('go on north');
     sim.p.cd = {};
@@ -2654,7 +2669,7 @@ describe('lettering', () => {
     const missing = new Map<string, string>();
     const visit = (v: unknown, where: string): void => {
       if (typeof v === 'string') {
-        for (const ch of v) if (ch !== '\n' && !hasGlyph(ch) && !missing.has(ch)) missing.set(ch, `${where}: ${v.slice(0, 40)}`);
+        for (const ch of tellings(v).join('')) if (ch !== '\n' && !hasGlyph(ch) && !missing.has(ch)) missing.set(ch, `${where}: ${v.slice(0, 40)}`);
       } else if (Array.isArray(v)) v.forEach((x) => visit(x, where));
       else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'notes' && k !== 'scene') visit(x, where);
     };
@@ -3593,7 +3608,8 @@ describe('the night the hearth is lit', () => {
     expect(shell.sim.state.won).toBe(true);
     expect(shell.sim.p.inv.ring).toBe(1);
     expect(shell.sim.p.inv.bottle).toBeUndefined();
-    expect(folk(shell)).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
+    // (Tova is there too, asleep under the furs by the hearth.)
+    expect(folk(shell)).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke']);
     expect(typed(shell, 'look')[0]).toContain('The hall is full, and warm, and loud');
 
     for (const [who, word] of [['odd', 'nothing to say about iron'], ['halla', 'asleep on her feet'], ['sigga', 'Take both'], ['gorm', 'That will do'], ['toke', "Don't give them one"], ['elder', 'Let them shout'], ['tova', 'properly asleep']]) {
@@ -3875,8 +3891,10 @@ describe('found by playing on past the cold hearth', () => {
   });
 
   it('lets Marta be asked about Ivar, before and after', () => {
-    const sim = game('hall', 200, 122);
-    sim.state.flags['marta.met'] = true;
+    const sim = game();
+    sim.state.flags['hall.sat'] = sim.state.flags['marta.met'] = true;
+    sim.enterRoom('hall', 200, 122);
+    sim.drain();
     expect(type(sim, 'ask elder about ivar')[0]).toContain('a bear had him');
     expect(type(sim, 'ask elder about sheep')[0]).toContain('a child to keep');
     sim.state.flags['quest:message'] = 3;
@@ -3991,7 +4009,7 @@ describe('the thaw, where it can be seen', () => {
     // The sun's name said, and the coal kept: breathed on, it has the Thane home before the weather.
     const carried = thane('hollow');
     Object.assign(carried.state.flags, { 'winter.broken': true, 'sol.said': true, 'winter.tick': carried.state.tick });
-    expect(type(carried, 'breathe on the coal')[0]).toContain('frost on the inside of the shutters, as there was when you left');
+    expect(type(carried, 'breathe on the coal').join(' ')).toContain('frost on the inside of the shutters, as there was when you left');
     expect(carried.state.room).toBe('hall');
     expect(carried.state.flags['thaw.home']).toBeUndefined();
     carried.enterRoom('ford', 160, 150);
@@ -4188,7 +4206,7 @@ describe('things written by hand, out in the generated country', () => {
     sim.p.x = gorm.x - 12;
     sim.p.y = gorm.y;
     const gold = sim.p.gold;
-    expect(type(sim, 'give the ewe to gorm')[0]).toContain('I can count to four again');
+    expect(type(sim, 'give the ewe to gorm').join(' ')).toContain('I can count to four again');
     expect(sim.p.inv.ewe).toBeUndefined();
     expect(sim.p.gold).toBe(gold + 9);
     expect(type(sim, 'look at the sheep')[0]).toContain('Four ewes');

@@ -1763,6 +1763,8 @@ export type SimEvent =
   | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
   /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */
   | { t: 'room'; id: string; place?: string; halt?: boolean }
+  /** The player has been put somewhere else in the same room, as a telling goes on: the walk they were on is over. */
+  | { t: 'placed' }
   /** Something has warned the player off its ground: a walk that would take them onto it stops. */
   | { t: 'warned' }
   | { t: 'died'; text: string }
