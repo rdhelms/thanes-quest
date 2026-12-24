@@ -74,3 +74,21 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - DOESN'T FIT (picture): it's deep night outside with a moon and aurora; the window in the hut shows bright blue daylight. And the candle is drawn lit in a room where "the hearth is dead" and lighting the candle makes it lie down and die. In a story about fires that won't burn that's the one thing that shouldn't be wrong. Same picture.
 - LIGHT CANDLE: it "lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking." The curse holds everywhere I poke it. Good.
 - "No, I can't take the candle, it's not a winter to go taking things from people", two minutes after I took his book and Gorm's silver. Hm.
+
+### North of the valley, by night (1 h 26)
+- Off the path north. The silhouette of the dead oak is drawn on the skyline and gets bigger as I go; there's a ruin on the horizon, and words say "A long way north the last wall runs right across the world, and in it, very small, two square towers." OK: *that* is how a world feels vast. I'm going to that wall.
+- FLAME on a wolf: "The wolf yelps at the fire and bolts from it." Two bolts killed it. 
+- Another strongbox in ice. CAST FLAME AT BOX: "The ice slumps, and runs, and lets go; and there is the box, steaming, in a puddle." Nobody told me to do that. I'd carried that locked thing in my head for an hour and then I had the key and I knew it. Nearest to wow, with the word. (box-thawed-by-flame.png)
+- Inside: "rolled in a good wool shirt with somebody's mother's stitching on it: 21 silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that." Lovely. The best loot text I've read in a game in a while.
+- DOESN'T FIT (cost: a minute, some confusion, a wasted fire): on the box screen I typed GO TO BOX. The box is at the bottom edge, so he walked off the bottom of the picture to the next screen, and my CAST FLAME AT ICE lit a campfire there. I only understood after opening the map.
+- Out here a fire does burn ("Out past the valley they say a fire will still take." TOLD: kept). The campfire's glow at night is beautiful. 
+- The map is lovely too, with a flag on "The Last Steading", which nobody has told me about yet.
+
+### The Kept Circle and the Hanging Tree (1 h 32) — the moment so far
+- At the stone circle a fox stalked and killed a hare in front of me without any help from me. ("...and that is that.") Alive in the way that makes me stop walking.
+- LEAVE A COIN ON THE CAIRN, where LOOK says people leave coins: "You can see nobody here who would take it." That was the obvious thing to type; miss.
+- VETH at the ring: "stops there, the way wind stops at a wall. Not here, then." TOLD: another word will work here.
+- The Hanging Tree. I'd seen it on the skyline for forty minutes. Bandits camped under a tree full of hanged people. I thought: right, evil bandits, got it. "They're ours, up there... Go round." So I asked. "My mother's up there. And Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see them again. Up there they stay where we can see them. Go round."
+  **That's the wow.** (hanging-tree.png) It took what I'd assumed and turned it right over, it did it because I ASKED, and it told me something about the world that frightens me (the dead walk north; they all hang facing the same way). I didn't see it coming; and it's fair: the tents are "as close to it as they can get."
+- "You wonder what it does to a man", in LOOK IN TENTS: cut it. Telling me what to wonder.
+- DOESN'T FIT (noticed): first TALK TO MAN got a stock bandit line, "Put it all down and walk on," while the whole camp is only telling me to go round. Two different scripts in one camp.
