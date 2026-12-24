@@ -633,3 +633,13 @@ The bar is "wow", deep and vast, stories that stay with you, and people wanting 
 - I had no sound, so I can't say what music would do to the kneeling. A person skims more than I did, too, and would miss some of the small lines.
 
 **The one change that'd do most:** show the houses early, inside the first two hours, by having one person move into one and something in the village visibly change. It's what I'd play for weeks, and it gives you a reason to open the game tomorrow, which the end of the story takes away. Close second: get the buttons off the text on a phone.
+
+## Against the alternatives
+
+1. **A fantasy book I liked.** Still first. A good one keeps it up for four hundred pages and I never have to work out which way I'm facing. But this is the only game I'd put next to a book for the story, and in the book I don't get to be the one who kneels down.
+2. **This game.** On the two story evenings it beat everything else on the list, and I didn't look at videos once.
+3. **A big open-world game.** Better to look at, better to move in, friends are on it, and more of it. If you ask me on a random Saturday I'd open that first. It's below because I can't remember a single thing anyone said in the last one, and I remember about twenty from this.
+4. **Watching short videos.** Easier, and what I'd really be doing at the half-hour mark of this if I'd been bored. Doesn't leave anything behind.
+5. **A popular free phone game.** Quicker to start and better made for a thumb. It's all timers and adverts. This never asked me for anything.
+
+For tomorrow evening though, honestly: the open-world one, because my friends are there and I've run out of story here.
