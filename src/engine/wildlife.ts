@@ -744,6 +744,7 @@ function catchHeld(sim: Sim, w: WildlifeDef, noun: string, afoot: string | null)
     (sim.rs.deadAt ??= {})[a.id] = sim.state.tick;
   }
   sim.give(def.habit.caught);
+  if (w.with?.[def.habit.caught]) sim.give(w.with[def.habit.caught]);
   sim.sound('take');
   sim.award(`wild.caught.${a.ref}`, 2);
   // Stooping for it breaks the word for the rest of what lives here: they feel it go, and go.
@@ -799,6 +800,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
   sim.sound('take');
   if (st === 'hare') {
     sim.give(w.snare.takes);
+    if (w.with?.[w.snare.takes]) sim.give(w.with[w.snare.takes]);
     sim.award(`wild.snared`, 2);
   }
   sim.say(st === 'hare' ? w.words.snareCaught : st === 'robbed' ? w.words.snareRobbed : w.words.snareEmpty);

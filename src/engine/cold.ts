@@ -57,10 +57,7 @@ export function windAt(sim: Sim): number {
 
 /** Out of a hundred, how much of the cold's bite whatever is worn keeps off: three quarters at most. */
 export function wornWarmth(sim: Sim): number {
-  const p = sim.p;
-  const items = sim.content.items;
-  const sum = [p.armor, p.trinket, p.wrap].reduce((n, id) => n + (id && p.inv[id] ? items[id]?.warm ?? 0 : 0), 0);
-  return Math.min(75, sum);
+  return Math.min(75, sim.wearing().reduce((n, id) => n + (sim.content.items[id]?.warm ?? 0), 0));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -209,7 +206,9 @@ export function bite(sim: Sim): number {
   // Sitting down out of the wind, it gets in more slowly; and with the blood up in a fight, too.
   const sat = sim.state.flags['hero.pose'] === 'sit' ? 0.7 : 1;
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
-  return c.rate * sky.bite * (1 + windAt(sim) / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
+  // A hood keeps half the wind out of it.
+  const wind = windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
+  return c.rate * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100);
 }
 
 /** Warmth put back (or, less than nothing, taken away), where the cold bites at all. */
@@ -270,8 +269,9 @@ function settle(sim: Sim, said: boolean): void {
 // ---------------------------------------------------------------------------------------------
 // What the cold costs
 
-/** Blows land weaker in the cold. */
+/** Blows land weaker in the cold, but not from hands kept warm. */
 export function coldBlow(sim: Sim): number {
+  if (sim.keeps('hands')) return 1;
   return [1, 1, 0.85, 0.7][stage(sim)];
 }
 
@@ -280,14 +280,14 @@ export function coldBreath(sim: Sim): number {
   return [1, 0.8, 0.6, 0.4][stage(sim)];
 }
 
-/** Cold through, a traveller can no longer step out across open country. */
+/** Cold through, a traveller can no longer step out across open country, unless what is on their feet sees to it. */
 export function canStride(sim: Sim): boolean {
-  return stage(sim) < 2;
+  return stage(sim) < 2 || sim.keeps('legs');
 }
 
 /** Numb, every fourth step does not come. */
 export function numbStep(sim: Sim): boolean {
-  return stage(sim) >= 3 && sim.state.tick % 4 === 0;
+  return stage(sim) >= 3 && sim.state.tick % 4 === 0 && !sim.keeps('legs');
 }
 
 /**

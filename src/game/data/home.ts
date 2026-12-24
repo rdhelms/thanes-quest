@@ -47,6 +47,11 @@ export const home: HomeDef = {
     already: 'There is one up already.',
     takeDown: 'You take down the %s.',
     workDone: 'That is done already.',
+    rackNone: 'Nothing hangs up there but smoke, on its way out by the roof-hole. A rack for meat would go there: two armfuls of wood and a deer hide would make one.',
+    rackEmpty: 'Your smoke rack, slung from the rafters, with nothing on it.',
+    rackHung: 'Meat on the rack, darkening in the smoke. It is not done yet.',
+    rackDone: 'Meat on the rack, gone dark and hard. It is done.',
+    rackWant: 'You have nowhere to smoke it. A rack in the rafters would do: two armfuls of wood and a deer hide would make one.',
     workWant: 'You have nothing to do that with.',
     // The fire.
     light: 'You lay the fire, and strike the steel into the tinder. It catches, and the hearth draws, and the room begins to warm.',
@@ -101,5 +106,9 @@ export const home: HomeDef = {
       lookDone: 'A stool stands by the hearth.',
       tap: { nouns: ['stool'], x: 118, y: 142, line: 'fix the stool' },
     },
+    // And what takes the stuff of more than one thing: a recipe each (see data/make.ts).
+    { id: 'smokerack', on: ['hang rack', 'use rack', 'lash rack'], after: [{ t: 'smokerack', x: 124, y: 22, w: 38 }], lookDone: 'A smoke rack hangs from the rafters.' },
+    { id: 'doorhide', on: ['hang doorhide', 'hang deerhide', 'hang deerhide *', 'use deerhide door', 'close door', 'use doorhide door'], after: [{ t: 'doorhide', x: 278, y: 98, w: 38, h: 62 }], lookDone: 'A deer hide hangs inside the door, and keeps the draught out.' },
+    { id: 'furblanket', on: ['use furblanket', 'use pelt bed', 'use furblanket bed', 'use hareskin bed'], after: [{ t: 'furblanket', x: 44, y: 84, w: 34 }], lookDone: 'A blanket of wolf and hare is spread on the bed.' },
   ],
 };

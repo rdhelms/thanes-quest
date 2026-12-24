@@ -77,6 +77,12 @@ export interface CharSpec {
   scarf?: RampName;
   /** A pelt over the shoulders, short of a cloak. */
   mantle?: RampName;
+  /** Mittens, over the hands. */
+  mitts?: RampName;
+  /** A fur hood, up over the head. */
+  hood?: RampName;
+  /** Snowshoes, strapped under the boots. */
+  rackets?: RampName;
   /** A shirt of rings over the tunic. */
   mail?: boolean;
   dress?: boolean;
@@ -140,6 +146,8 @@ export type Cond =
   | { wild: string }
   /** One of the weather's own questions (see weather.ts): 'now:<kind>', 'ahead:<storm|snow|wind|fog|clearing|fair>', 'filled', 'veiled', 'storm', 'on'. */
   | { sky: string }
+  /** One of making's own questions (see make.ts): 'here', 'meat', 'hung', 'smoked', 'ready:<recipe>'. */
+  | { make: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -421,21 +429,37 @@ export interface CharDef {
   does?: Does;
 }
 
+/** Where on the body a piece of gear is worn: the hands, the head, the feet, and under the feet. */
+export type GearSlot = 'hands' | 'head' | 'feet' | 'under';
+export type Kept = 'hands' | 'legs' | 'wind' | 'drifts';
+
 export interface ItemDef {
   id: string;
   name: string;
   nouns: string[];
   look: string;
-  kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'wrap' | 'potion' | 'tome' | 'key' | 'food';
+  kind: 'misc' | 'weapon' | 'shield' | 'bow' | 'armor' | 'trinket' | 'wrap' | 'gear' | 'arrows' | 'potion' | 'tome' | 'key' | 'food';
+  /** For gear: where on the body it is worn. One thing to each place. */
+  slot?: GearSlot;
+  /**
+   * Worn, what it keeps from being lost: the strength of a blow in numb hands ('hands'), the stride of
+   * cold legs ('legs'), half of the wind's bite ('wind'), a step in deep snow or a storm ('drifts').
+   */
+  keeps?: Kept[];
+  /** Worn, this kind of foe (an enemy id) sees the wearer only from half as far off. */
+  passes?: string;
+  /** For arrows readied for the bow, one spent for each shot at a foe: how much harder they strike, and whether they burn. */
+  arrow?: { power: number; burns?: boolean };
   /** Worn, how much of the cold's bite it keeps off, in percent (see Content.cold). A wrap is worn over whatever else is. */
   warm?: number;
   /** Worn, how it changes the hero's look: armour first, then a wrap over it. */
   wear?: Partial<CharSpec>;
   /**
    * What a trinket does for its wearer, in percent: harder blows (dmg), blows turned (armor),
-   * faster mana (mana) or breath (stamina); or health returned per hundred seconds (regen).
+   * faster mana (mana) or breath (stamina), runewords sooner said again (words); or health
+   * returned per hundred seconds (regen).
    */
-  mods?: Partial<Record<'dmg' | 'armor' | 'regen' | 'mana' | 'stamina', number>>;
+  mods?: Partial<Record<'dmg' | 'armor' | 'regen' | 'mana' | 'stamina' | 'words', number>>;
   /** Damage for weapons; percent of harm turned aside for armour. */
   power?: number;
   /** What happens when it is used, drunk, read or eaten. */
@@ -1475,6 +1499,8 @@ export interface Content {
   cold?: ColdDef;
   /** Things that grow wild, and draughts brewed from them, found out by trying (see brew.ts). None if absent. */
   brew?: BrewDef;
+  /** What can be made of what the country gives. */
+  make?: MakeDef;
   /** Animals that live their own lives out in the wild, and the hunting, snaring and fishing of them (see wildlife.ts). None if absent. */
   wildlife?: WildlifeDef;
   /** The weather out in the country, which changes on its own and which everything answers to (see weather.ts). None if absent. */
@@ -1563,6 +1589,8 @@ export interface Shot {
   by?: string;
   /** Loosed by the player at this foe (its actor id): if it flies on past, the player is told. */
   aim?: string;
+  /** The arrow it was, if not a plain one (an item id). */
+  tip?: string;
   /** Held where it is by a word, for this many ticks more: it neither flies nor strikes. */
   held?: number;
   /** Let go after being held, it falls: ticks it has been falling. It strikes nothing. */
@@ -1605,12 +1633,16 @@ export interface PlayerState {
   trinket?: string | null;
   /** What is wrapped round the player against the cold, over whatever else is worn. */
   wrap?: string | null;
+  /** Mittens, a hood, boots, snowshoes: what is worn, by where it is worn. */
+  gear?: Partial<Record<GearSlot, string>>;
+  /** The arrows readied for the bow, if not the plain ones (an item id). */
+  nock?: string | null;
   /** How warm the player is, out of a hundred (absent: through and through). See Content.cold. */
   warm?: number;
   /** The tick at which the guard was last raised: a blow soon after is parried. */
   guardT?: number;
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */
-  temper?: { weapon: number; armor: number };
+  temper?: { weapon: number; armor: number; rime?: boolean };
   spells: string[];
   words: string[];
   /** Ticks until each power can be used again. */
@@ -1717,6 +1749,111 @@ export interface HomeDef {
   works: HomeWork[];
 }
 
+/**
+ * What can be made of what the country gives (Content.make): clothes sewn at a fire, arrows, a few
+ * things for a house, and what the trapper and the smith will make for whoever brings them the
+ * stuff of it. Nothing has to be learned first: whatever a thing in the pack could go into is
+ * told of it, and what is still wanting.
+ */
+export interface MakeDef {
+  /** Ticks it takes, at a fire. */
+  time: number;
+  recipes: MakeRecipe[];
+  /** What lies about out in the country to be made things of, by the kind of country: one roll per screen. */
+  lie: MakeStuff[];
+  /** The same, under the ground, in every room of one kind of vault; `first` is always in the topmost. */
+  under: (Omit<MakeStuff, 'in'> & { vault: string; first?: boolean })[];
+  /** Meat that can be hung in the smoke at home, and what it comes down as; and how long it hangs. */
+  smoke: { work: string; meats: Record<string, number>; into: string; time: number; most: number };
+  /** Works at home, by what they do: the fire lasts longer; a night's sleep rests one longer. */
+  home: { longer: string; rested: string };
+  words: MakeWords;
+}
+
+export interface MakeStuff {
+  item: string;
+  in: string[];
+  chance: number;
+  regrow?: number;
+  when?: 'day' | 'night';
+  icon: string;
+  look: string[];
+  took: string;
+  /** For LOOK: a sentence for it, seen from where one stands. */
+  here: string[];
+}
+
+export interface MakeRecipe {
+  /** The item made; or, with `work`, the work done at home; or, with `edge`, what is done to a blade. */
+  id: string;
+  n?: number;
+  work?: boolean;
+  edge?: boolean;
+  /** What it is called in a list ("Fur mittens"). */
+  label: string;
+  /** Every way of naming it, as typed after "make". */
+  names: string[];
+  of: Record<string, number>;
+  /** Made by one of these people, for silver, and not by hand; `if`, when they can. */
+  by?: { who: string; silver: number; if?: Cond[]; not?: string; /** What they say to somebody short of it. */ short: string };
+  /** What it does for whoever has it, in a sentence. */
+  why: string;
+  done: string;
+}
+
+export interface MakeWords {
+  /** Over the list: of everything carried, or of one thing (`%s`). */
+  pick: string;
+  pickOf: string;
+  /** The rows under a recipe: make it, have it made, do the work, put it off, ask where to get what it wants; and the pot. */
+  go: string;
+  goBy: string;
+  goWork: string;
+  notNow: string;
+  whereFrom: string;
+  brew: string;
+  /** "You still want %s." */
+  want: string;
+  noFire: string;
+  busy: string;
+  nothing: string;
+  nothingWith: string;
+  notCarried: string;
+  noHome: string;
+  notHome: string;
+  notBy: string;
+  haveOne: string;
+  workDone: string;
+  edgeDone: string;
+  noBlade: string;
+  /** Said after what has been made: that it was put on, or readied. */
+  puton: string;
+  nocked: string;
+  /** What of a thing in the pack: "It could go into %s." */
+  uses: string;
+  journal: string;
+  /** Said once, when the first thing to be made something of is come by. */
+  first: string;
+  /** Where each thing comes from, by item, for whoever has none. */
+  from: Record<string, string>;
+  /** Why something that lies about here now and then is not here now, by item. */
+  gone: Record<string, string>;
+  smokeNoFire: string;
+  smokeHung: string;
+  smokeFull: string;
+  smokeNone: string;
+  smokeEmpty: string;
+  smokeNotYet: string;
+  smokeOut: string;
+  smokeTaken: string;
+  rested: string;
+  /** Readied arrows run out; there is no bow for them; readied; put back. */
+  nockLast: string;
+  nockNoBow: string;
+  nock: string;
+  unnock: string;
+}
+
 export interface HomeFixture {
   /** The item, which is given up to the place, and can be taken back. */
   item: string;
@@ -1736,12 +1873,12 @@ export interface HomeWork {
   id: string;
   /** Ways of saying it. */
   on: string[];
-  /** What it uses up: an item, carried. */
+  /** What it uses up: an item, carried. (Work that takes more than one thing is a recipe: see MakeDef.) */
   uses?: string;
   /** What must be had (not used): an item. */
   needs?: string;
-  /** Said when it is done; and when it cannot be, for want of what it needs or uses. */
-  done: string;
+  /** Said when it is done; and when it cannot be, for want of what it needs or uses. (A recipe has its own.) */
+  done?: string;
   want?: string;
   /** Drawn before it is done, and after. */
   before?: PropDef[];
@@ -1809,7 +1946,7 @@ export interface WeatherDef {
   /** Kinds of country with nothing to break the wind: prints are scoured off them, and a spark will not take there in a wind. */
   exposed: string[];
   /** Plants that show only under a clear sky, or only where no new snow lies (their item ids). */
-  plants: Record<string, 'clear' | 'bare'>;
+  plants: Record<string, 'clear' | 'bare' | 'blown'>;
   words: Record<string, string | string[]>;
 }
 
@@ -1824,6 +1961,8 @@ export interface WildlifeDef {
   snare: { item: string; takes: string; robber: string; wait: number; most: number };
   /** Fishing through the ice: what lets a hole be cut, the line, the catch, and how long a hole stays open. */
   fish: { line: string; catch: string; cut: string[]; open: number; hour: number; odds: number };
+  /** What else each thing taken gives, besides itself: a hare, its skin. */
+  with?: Record<string, string>;
   /** Words: what is said, by key (see data/wildlife.ts). */
   words: Record<string, string>;
   /** What watching each kind a while tells. */

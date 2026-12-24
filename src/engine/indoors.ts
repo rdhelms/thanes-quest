@@ -882,6 +882,17 @@ function hang(sc: Scene, p: P): void {
       for (let k = 0; k < 8 + (i % 2) * 2; k++) sc.put(sx, top + k, R.red, k === 0 ? 0.3 : 0.55 - (i % 2) * 0.1, b);
       for (let k = 0; k < 8 + (i % 2) * 2; k++) sc.put(sx + 1, top + k, R.red, 0.35, b);
     }
+  } else if (v === 'meat') {
+    // Strips of meat gone dark in the smoke, over a stick.
+    for (let k = -6; k <= 6; k++) sc.put(x + k, top, R.wood, 0.5, b);
+    for (let i = 0; i < 4; i++) {
+      const sx = x - 5 + i * 3;
+      const len = 9 + Math.floor(hash2(x, i, 317) * 5);
+      for (let k = 1; k < len; k++) {
+        sc.put(sx, top + k, R.red, 0.5 - 0.2 * (k / len), b);
+        sc.put(sx + 1, top + k, R.red, 0.28 - 0.12 * (k / len), b);
+      }
+    }
   } else if (v === 'onions') {
     for (let i = 0; i < 6; i++) {
       const ox = x + (i % 2 ? 2 : -2);
@@ -951,6 +962,68 @@ function boxbed(sc: Scene, p: P): void {
   // A tie-back.
   const tieY = Math.round(top + 8 + (sill - top) * 0.55);
   for (let px = x1 - cw + 4; px <= x1 - 4; px++) sc.put(px, tieY, R.gold, 0.6, y);
+}
+
+/** A rack of split poles lashed up under the rafters, in the smoke: `w` across. */
+function smokeRack(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const hw = Math.round((p.w ?? 36) / 2);
+  const b = 96;
+  for (const s of [-1, 1]) {
+    // The thongs it hangs by, up into the thatch, and the knots.
+    for (let k = -12; k < 0; k++) sc.put(x + s * (hw - 3), y + k, R.leather, k % 3 === 0 ? 0.3 : 0.6, b);
+    for (let k = -1; k <= 3; k++) for (let d = -1; d <= 1; d++) sc.put(x + s * (hw - 3) + d, y + k, R.leather, 0.55 - 0.15 * d, b);
+  }
+  for (const [dy, tone] of [[0, 0.66], [3, 0.5]] as const)
+    for (let k = -hw; k <= hw; k++) {
+      sc.put(x + k, y + dy, R.wood, tone + 0.1 * Math.sin(k * 0.7), b);
+      sc.put(x + k, y + dy + 1, R.wood, tone - 0.3, b);
+    }
+}
+
+/** A deer hide hung inside a door, laced to a pole along the top and heavy enough to hang straight; drawn back to one side, so the door can still be used. */
+function doorHide(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const w = p.w ?? 34;
+  const top = y - (p.h ?? 54);
+  const x0 = Math.round(x - w / 2);
+  const b = y + 1;
+  for (let k = -2; k <= w + 2; k++) {
+    sc.put(x0 + k, top, R.wood, 0.7, b);
+    sc.put(x0 + k, top + 1, R.wood, 0.35, b);
+  }
+  for (let py = top + 2; py < y - 2; py++) {
+    const k = (py - top) / (y - top);
+    // Gathered in at the thong that holds it back, and spread again under it.
+    const span = Math.round(w * (0.44 - 0.2 * Math.sin(Math.min(1, k * 1.5) * Math.PI)));
+    for (let d = 0; d < span; d++) {
+      const fold = Math.sin(d * 1.1 + k * 2);
+      const edge = d === 0 || d === span - 1;
+      const hair = d > span - 4;
+      sc.put(x0 + d, py, hair ? R.cream : R.leather, edge ? 0.2 : 0.5 + 0.18 * fold + 0.12 * (hash2(x0 + d, py >> 1, 331) - 0.5), b);
+    }
+  }
+  const tie = Math.round(top + (y - top) * 0.36);
+  for (let d = -1; d < Math.round(w * 0.26); d++) sc.put(x0 + d, tie, R.wood, 0.75, b);
+}
+
+/** Furs sewn into one, thrown over a bed: `w` across, a pale border and the skins showing as squares. */
+function furBlanket(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const w = p.w ?? 38;
+  const x0 = Math.round(x - w / 2);
+  const b = y + 1;
+  for (let px = 0; px <= w; px++) {
+    const u = px / w;
+    const top = y - 9 - Math.round(3 * Math.sin(u * Math.PI) + Math.sin(u * 19));
+    const hem = y + 5 + Math.round(1.2 * Math.sin(u * 14) + (hash2(px >> 1, 3, 337) > 0.6 ? 1 : 0));
+    for (let py = top; py <= hem; py++) {
+      const seam = px % 10 === 0 || py === y - 3;
+      const pale = py > hem - 3 || px < 2 || px > w - 2;
+      const patch = (Math.floor(px / 10) + (py > y - 3 ? 1 : 0)) & 1;
+      sc.put(x0 + px, py, pale ? R.cream : R.fur, py === top ? 0.92 : seam ? 0.2 : (patch ? 0.45 : 0.68) + 0.24 * (hash2(px, py, 341) - 0.5), b);
+    }
+  }
 }
 
 /** A rail of pegs with cloaks hung up to dry, and what drips off them. */
@@ -1347,6 +1420,9 @@ Object.assign(PROPS, {
   fireplace: draw(fireplace),
   hang: draw(hang),
   boxbed: draw(boxbed),
+  smokerack: draw(smokeRack),
+  doorhide: draw(doorHide),
+  furblanket: draw(furBlanket),
   pegs: draw(pegs),
   caskrack: draw(caskrack),
   stool: draw(stool),

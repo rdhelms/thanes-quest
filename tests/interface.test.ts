@@ -229,7 +229,7 @@ describe('the bag', () => {
     expect(acts('torc')).toEqual(['Take off: unequip torc', 'Drop: drop torc']);
     expect(acts('token')).toEqual(['Wear: equip token', 'Drop: drop token']);
     // A pelt can be worn against the cold, over whatever else is worn.
-    expect(acts('pelt')).toEqual(['Wear: equip pelt', 'Drop: drop pelt']);
+    expect(acts('pelt')).toEqual(['Wear: equip pelt', 'What could it make?: make something from pelt', 'Drop: drop pelt']);
     // What a story needs is never to be put down, and offers nothing but what it is for.
     expect(acts('ember')).toEqual(['Use: use ember']);
     expect(acts('glove')).toEqual([]);
@@ -309,7 +309,7 @@ describe('the bag', () => {
     const shell = packed();
     shell.keyDown('Tab');
     choose(shell, 'wolf pelt');
-    expect(list(shell).items).toEqual(['Wear', 'Drop', 'Back']);
+    expect(list(shell).items).toEqual(['Wear', 'What could it make?', 'Drop', 'Back']);
     choose(shell, 'Back');
     expect(list(shell).title).toContain('Your bag');
     expect(list(shell).items[list(shell).sel]).toBe(weighed('wolf pelt', 3));

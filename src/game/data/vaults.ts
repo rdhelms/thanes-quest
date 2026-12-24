@@ -555,14 +555,14 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
     ],
     when: [{ if: [not(deepGoods)], props: [{ t: 'baskets', x: 112, y: 150, r: 3 }] }],
     things: [
-      { id: 'seam', nouns: ['seam'], x: 116, y: 108, reach: 400, look: 'A seam of silver in the rock, followed back in a long scoop as far as arms could reach. It is not worked out. They stopped.', try: [], tryWhen: [{ if: [deepGoods, not(flag('{room}.worked'))], try: ['dig the seam'] }] },
-      { id: 'baskets', nouns: ['treasure', 'pack'], x: 112, y: 152, reach: 400, look: 'Baskets of broken ore set down by the face, ready to go up. Silver glints in the broken rock. Somebody has been through them since and picked out the best, and put it in a bag on top, as if for whoever came.', lookWhen: [{ if: [deepGoods], look: 'Baskets, emptied of the best of what was in them. You have it.' }], try: ['take the treasure'], tryWhen: [{ if: [deepGoods], try: [] }] },
+      { id: 'seam', nouns: ['seam', 'ore'], x: 116, y: 108, reach: 400, look: 'A seam of silver in the rock, followed back in a long scoop as far as arms could reach. It is not worked out. They stopped.', try: [], tryWhen: [{ if: [deepGoods, not(flag('{room}.worked'))], try: ['dig the seam'] }] },
+      { id: 'baskets', nouns: ['treasure', 'pack', 'ore'], x: 112, y: 152, reach: 400, look: 'Baskets of broken ore set down by the face, ready to go up. Silver glints in the broken rock. Somebody has been through them since and picked out the best, and put it in a bag on top, as if for whoever came.', lookWhen: [{ if: [deepGoods], look: 'Baskets, emptied of the best of what was in them. You have it.' }], try: ['take the treasure'], tryWhen: [{ if: [deepGoods], try: [] }] },
       { id: 'dead', nouns: ['wight'], x: standing[Math.floor(n / 2)], y: 108, reach: 400, look: `${COUNT[n]} of them, standing close together at the end of the gallery with their faces to the rock, as near to it as they can get. Their clothes are the clothes of people who lived in the warm. They do not turn. The end of the gallery is its north end.` },
     ],
     rules: [
-      { on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take pack', 'open pack'], if: [deepGoods], do: [{ say: 'You have had the best of it. There is the seam, if you have two hours.' }] },
+      { on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take ore', 'take pack', 'open pack'], if: [deepGoods], do: [{ say: 'You have had the best of it. There is the seam, if you have two hours.' }] },
       {
-        on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take pack', 'open pack'], if: [near('baskets', 50)],
+        on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take ore', 'take pack', 'open pack'], if: [near('baskets', 50)],
         do: [
           { set: '{here}.goods' }, { gold: 1 }, { sound: 'take' }, { score: 5, id: '{here}.goods' },
           { say: 'You take the bag from the top of the baskets: {purse} silver, picked out of the ore and beaten into rough bars. And at the bottom of the bag, {trinketName}.' },
@@ -570,10 +570,10 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
         ],
       },
       { on: ['take treasure', 'open treasure'], do: [{ say: 'You are not close enough.' }] },
-      { on: ['dig seam', 'chop seam', 'attack seam', 'dig'], if: [flag('{room}.worked')], do: [{ say: 'You have had what two hours will get out of it. It goes on into the rock, further than anybody will follow it now.' }] },
-      { on: ['dig seam', 'chop seam', 'attack seam', 'dig'], if: [BUSY], do: [{ say: 'Not with that about.' }] },
-      { on: ['dig seam', 'chop seam', 'attack seam', 'dig'], if: [near('seam', 70)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.worked' }, { gold: 0.3 }, { sound: 'take' }, { say: 'There is a pick by the baskets. You work the seam the way they did, by the light you brought, while the dead stand at the end of the gallery and do not turn. It is two hours, and what comes out of it is {p30} silver, and an ache in both arms.' }] },
-      { on: ['dig seam', 'chop seam', 'attack seam'], do: [{ say: 'You are not close enough.' }] },
+      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [flag('{room}.worked')], do: [{ say: 'You have had what two hours will get out of it. It goes on into the rock, further than anybody will follow it now.' }] },
+      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [BUSY], do: [{ say: 'Not with that about.' }] },
+      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [near('seam', 70)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.worked' }, { gold: 0.3 }, { sound: 'take' }, { say: 'There is a pick by the baskets. You work the seam the way they did, by the light you brought, while the dead stand at the end of the gallery and do not turn. It is two hours, and what comes out of it is {p30} silver, and an ache in both arms.' }] },
+      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam'], do: [{ say: 'You are not close enough.' }] },
       { on: 'orun', do: [{ say: 'ORUN. The dust of the floor gives up their prints: one pair at a time, over years, each coming straight here from the way up, and stopping at the rock. None going back.' }] },
       { on: 'sol', do: [{ say: 'SOL. For a moment it is noon at the end of the working, and the dead turn their faces from it, every one, and stand so with their eyes shut until it is gone. Then they turn back to the rock.' }] },
       { on: ['talk wight', 'ask wight *', 'ask wight', 'call wight', 'shout'], do: [{ say: 'They do not answer. One of them is no taller than your belt.' }] },

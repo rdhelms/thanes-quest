@@ -7,6 +7,7 @@ import { command } from './commands';
 import { fireNear, stage, warm, woodHere } from './cold';
 import { brewable, brewKit, drinkBrew, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
+import { makeTest } from './make';
 import { skyTest } from './weather';
 import { matches } from './parser';
 import { nearestGround } from './walk';
@@ -26,6 +27,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('life' in c) return lifeHere(sim, c.life, c.held);
   if ('wild' in c) return wildTest(sim, c.wild);
   if ('sky' in c) return skyTest(sim, c.sky);
+  if ('make' in c) return makeTest(sim, c.make);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
     const pre = c.has.slice(0, -1);

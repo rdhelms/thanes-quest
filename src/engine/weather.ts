@@ -259,11 +259,18 @@ export function filled(sim: Sim): false | 'snow' | 'wind' {
   return false;
 }
 
+/** Has a wind or a storm been over the country in the last quarter of a day, or is one now: what it has scoured or thrown up is lying there. */
+function blown(sim: Sim): boolean {
+  const slot = sim.content.weather!.slot;
+  return [0, 1, 2].some((k) => sim.state.tick - k * slot >= 0 && ['wind', 'blizzard'].includes(skyAt(sim, sim.state.tick - k * slot)));
+}
+
 /** Does a plant that grows here show in this weather: some only under a clear sky, some only where no new snow lies. */
 export function plantShows(sim: Sim, item: string): boolean {
   const need = sim.content.weather?.plants[item];
   if (!need || !skyBites(sim)) return true;
   if (need === 'clear') return !defOf(sim, skyNow(sim)).cloud || broken(sim);
+  if (need === 'blown') return blown(sim);
   return filled(sim) !== 'snow';
 }
 
@@ -357,7 +364,7 @@ export function stormy(sim: Sim): boolean {
 }
 
 export function stormStep(sim: Sim): boolean {
-  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0;
+  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts');
 }
 
 /** Why a fire will not take here in this wind, if it will not: no spark in a wind, nothing at all in a storm, where nothing breaks it. */

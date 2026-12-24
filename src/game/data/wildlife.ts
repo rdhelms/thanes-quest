@@ -30,7 +30,7 @@ export const wildEnemies: Record<string, EnemyDef> = {
     look: 'A mountain hare in its winter white, with black tips to its ears.',
     about: ['A hare is out on the snow, nibbling at whatever pokes through it.', '%s are out on the snow, nibbling at whatever pokes through it.'],
     kills: '',
-    death: [{ give: 'hare', took: 'A hare, for the pot.' }],
+    death: [{ give: 'hare', took: 'A hare, for the pot, and its skin.' }, { give: 'hareskin' }],
     habit: {
       shy: 34,
       caught: 'hare',
@@ -53,7 +53,7 @@ export const wildEnemies: Record<string, EnemyDef> = {
     look: 'A ptarmigan in its winter white, plump as a loaf, with a black tail and a red comb over the eye.',
     about: ['A ptarmigan is picking about in the snow.', '%s are picking about in the snow.'],
     kills: '',
-    death: [{ give: 'ptarmigan', took: 'A ptarmigan.' }],
+    death: [{ give: 'ptarmigan', took: 'A ptarmigan, and its feathers.' }, { give: 'feather' }],
     habit: {
       shy: 44,
       flies: true,
@@ -119,13 +119,13 @@ export const wildEnemies: Record<string, EnemyDef> = {
 export const wildItems: Record<string, ItemDef> = {
   hare: {
     id: 'hare', weight: 2, name: 'hare', nouns: ['hare'], kind: 'food', consumed: true, icon: 'pelt',
-    look: 'A mountain hare in its white winter coat, frozen stiff. A meal, and not a large one. Better cooked, at a fire.',
-    use: [{ heal: 8 }, { say: 'You skin it and eat what you can of it cold. It keeps you going.' }],
+    look: 'A mountain hare, skinned, and frozen stiff. A meal, and not a large one. Better cooked, at a fire.',
+    use: [{ heal: 8 }, { say: 'You eat what you can of it cold. It keeps you going.' }],
   },
   ptarmigan: {
     id: 'ptarmigan', weight: 1, name: 'ptarmigan', plural: 'ptarmigan', nouns: ['ptarmigan'], kind: 'food', consumed: true,
-    look: 'A ptarmigan, white and plump, frozen hard. Better cooked, at a fire.',
-    use: [{ heal: 6 }, { say: 'You pluck it and eat it cold, a strip at a time. It is not much, but it is something.' }],
+    look: 'A ptarmigan, plucked and plump, frozen hard. Better cooked, at a fire.',
+    use: [{ heal: 6 }, { say: 'You eat it cold, a strip at a time. It is not much, but it is something.' }],
   },
   char: {
     id: 'char', weight: 2, name: 'char', plural: 'char', nouns: ['char'], kind: 'food', consumed: true,
@@ -139,7 +139,7 @@ export const wildItems: Record<string, ItemDef> = {
   },
   snare: {
     id: 'snare', weight: 1, name: 'snare', nouns: ['trap'], kind: 'misc',
-    look: 'A loop of brass wire on a twist of cord and a peg. Set across a hare\'s run and left through a night, it takes the hare.',
+    look: 'A loop on a twist of cord and a peg. Set across a hare\'s run and left through a night, it takes the hare.',
     offer: { label: 'Set a snare', say: 'set a snare', if: [{ wild: 'canSnare' }, { calm: true }] },
   },
   tackle: {
@@ -157,6 +157,7 @@ export const wildlife: WildlifeDef = {
   ],
   herd: { kind: 'deer', feed: ['open', 'mere'], shelter: ['pines'], odds: 0.5, n: [2, 4], day: DAY, night: [0.6, 0.97] },
   ravens: { kind: 'raven', n: [3, 5], hours: DAY },
+  with: { hare: 'hareskin', ptarmigan: 'feather' },
   snare: { item: 'snare', takes: 'hare', robber: 'fox', wait: 1200, most: 6 },
   fish: { line: 'tackle', catch: 'char', cut: ['hatchet', 'spear'], open: 2400, hour: 400, odds: 0.6 },
   words: {
@@ -199,7 +200,7 @@ export const wildlife: WildlifeDef = {
     snareMost: 'You have snares out in %n places already, and that is as many as anybody can walk round in a day. See to one of those first.',
     snareUp: 'You take the snare up again and coil it.',
     snareWait: 'Nothing in it yet. It wants leaving through a night.',
-    snareCaught: 'There is a hare in the snare, frozen stiff. You work the wire off it and coil the snare.',
+    snareCaught: 'There is a hare in the snare, frozen stiff. You work the loop off it, skin it, and coil the snare.',
     snareRobbed: 'The snare has been sprung, and there is nothing in it but a tuft of white fur. A fox\'s prints go round it twice, and away. You coil the snare.',
     snareEmpty: 'The snare is as you left it. Nothing has come this way. You coil it up again.',
     snareLook: 'Your snare, set across a hare\'s run on its peg.',
@@ -220,8 +221,8 @@ export const wildlife: WildlifeDef = {
     fishNone: 'You sit by the hole for an hour and work the line. Nothing. The cold gets into you instead.',
     cookNoFire: 'You would want a fire for that.',
     cookNothing: 'You have nothing to cook.',
-    'cook.hare': 'You skin the hare and roast it on a stick over the fire, and eat it hot. The warmth goes all the way down.',
-    'cook.ptarmigan': 'You pluck the ptarmigan and roast it over the fire, and eat it hot, bones and all. The warmth goes all the way down.',
+    'cook.hare': 'You roast the hare on a stick over the fire, and eat it hot. The warmth goes all the way down.',
+    'cook.ptarmigan': 'You roast the ptarmigan over the fire, and eat it hot, bones and all. The warmth goes all the way down.',
     'cook.char': 'You lay the char on a hot stone at the edge of the fire until the skin crackles, and eat it hot. The warmth goes all the way down.',
     'cook.venison': 'You cut steaks off the haunch and sear them over the fire, and eat until you cannot. The warmth goes all the way down.',
     ravensAfar: 'To the %w, ravens are going round and round over something.',
