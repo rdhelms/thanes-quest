@@ -751,3 +751,12 @@ It's rough. It will tell you somebody "is not here" while you're standing next t
 I cried at a coal in a box. Get it.
 
 (I can't tell you about the sound or music, or how it plays on a phone.)
+
+## Paying
+**Would I pay $20?** Yes. I'd have said yes at one hour, for the words; I say it now for the ending and what's after it. It's about two dollars and a quarter an hour, and I paid more than that for worse last month. I would not pay $40 with the clangers in it. I would not ask for the money back at any point, including the firewood.
+
+**Would I tell a friend?** Yes, three of them by name, and not everybody. I'd say: "It's a typing adventure, like we used to play, except somebody can write. Play it in long sittings, read everything, and be nice to people's mothers. Ring me when you get to the end and I'll tell you where to go next."
+
+I wouldn't push it on somebody who doesn't like reading. They'd be out in the pines by hour two asking what they're meant to be doing.
+
+**What would make it a game I'd tell everyone about:** if the first half hour did on purpose what the toll-house did by luck. Let everybody, early, open something by typing a thing they thought of themselves, so they know that's the game. I got Ash at 1h08 because I'm the sort who tries. Then let me stand at the ford. And pictures of the insides: the Shut House, the barrow with the two of them in it.
