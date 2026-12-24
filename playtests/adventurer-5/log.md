@@ -331,3 +331,55 @@ There's a watchword. "like ice settling". Is... Isk... I think it's ISKA. I'm go
 ("say you are relieved": "The game does not know the word 'relieved'." Eight words later it knows it perfectly well.)
 ISKA: "They stop where they stand; but they were not going anywhere." Ha! VETH: "It throws the nearest of them back a spear's length. They get up, without hurry, and walk back to their places in the row." Oh, that's funny and awful. SOL: "They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open."
 So SOL does it. I'm a little let down, honestly: SOL drives them off like vermin, and what I wanted was the rest of that word. He was waiting for me to finish it. TOLD, and I'm holding the game to it: there's a watchword, and somebody knows it.
+
+**6h22, beyond the gate.** The tower doors: "The doorways are dark, and what is in the dark belongs there. You stay on the road." I like being told no in a sentence like that.
+A worn stone. "You read the worn rune, and stand in the road for a while with your hand on the stone, thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from. The word is ORUN. It shows what is hidden." So the book-man's word was here the whole time and he went home. That's the best way I've ever been handed a power-up.
+DOESN'T FIT: "the old road runs on north, straight, under snow that nobody has trodden", and it's drawn as the same muddy brown trodden track as everywhere else.
+
+I said ORUN at the road. "The snow on the road thins like breath on cold glass. You can see down into it, layer under layer, a fine grey line between each winter's snow and the next, like the rings in a cut log; more of them than you can count. Under them all there are footprints. A woman's, long-strided, and beside them, wandering from side to side, a child's."
+Oh no.
+Oh NO.
+THEORY, and I'm sure: it isn't a king or a war. It's Marta and Tova again. She's holding a child. The whole winter's a mother who won't let go. Everything the first story taught me about ISKA was for this. I'm sitting very still at the kitchen table.
+"wandering from side to side." That's how children walk.
+
+**6h25, Where the Wind Stops.** (shot: where-the-wind-stops) The snow hangs. Actually hangs, on screen, still, and it's been moving on every outdoor screen for six hours.
+I typed everything I could think of and it had them ALL:
+- touch a snowflake: "It is like taking hold of a nail driven into the air. It does not come."
+- listen: "Nothing. No wind. You can hear your own eyelids."
+- the footprints: "They are nearer the top of the snow here. Less has fallen on them." Because it stopped snowing here. Two and two.
+- VETH: "it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed."
+- SOL: "For the length of the word there are shadows: yours, and ten thousand small ones, one under every hanging flake."
+I read that last one to my partner. This is the most beautiful place I've been in a game in years and it's forty pixels of blue dots.
+
+**6h27, The Hanging Snow.** (shot: hanging-snow) A raven stopped "at the top of a beat". And: "After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something."
+I had to get up and get a glass of water.
+And it's in the drawing. The little line of prints just ends.
+
+**6h31, The Hollow.** (shot: the-hollow) You hear it before you see it: "a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next." And then her. "She might be any age. Frost has grown over her shoulders like a fur. Her eyes are open and white. Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing, and her lips are moving. She is saying ISKA, ISKA, ISKA, without a breath between."
+"On one of her hands is a brass ring. You look at your own hand."
+So I'm the next Thane, and she's the last one, and she did what Marta did. Everything has been two and two and I've had to add it myself every time.
+One complaint, and it's the buttons. Under the picture, while I'm sitting here with my hand over my mouth: [Kneel beside her] [Give the coal to her]. It's told me what to do. Three seconds in. I'd have got there! Let me get there. DOESN'T FIT the rest of the game's trust in me.
+Kneeling: "You know the word. You are near enough, now, to say it with her."
+ORUN: "the drift in front of her clears like a window. Under her hands a small boy lies curled on his side, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished."
+...
+HALFWAY OUT OF HIM. NOT FINISHED. That's the whole winter. That's the whole country and the dead and the burned door and Ragna. It's all inside one breath. Nobody's explained a thing. That's the wow. I said the toll-house was it, and it was; this is bigger.
+What do I do? I know what we did for Tova: a fire laid and lit first, THEN let go. There's no wood up here and fire won't stand up in this. But I've got a coal in a horn box that carries me home to a lit hearth in one breath. And if I say ISKA with her... she could stop. She could stop and he wouldn't. I think I take the watch. That's what a Thane is.
+"For the space of one word there are two people holding him. Her lips stop. The silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word."
+She turns her head "with a sound like ice cracking on a pond in spring". The coal's grey because I'm holding everything still. "Your word is going... and you know you cannot say it again, not for a long while, not in time."
+So the clock's running and I've two choices and I know which. I could take the boy and breathe on the coal and be home. But she's his mother. And there's a cup on the table in the hall that's been full all winter, and a place on the bench nobody sits in. It's HER coal. I'm giving it to her. I'll walk.
+
+**6h38. She breathes on it.** (shot: she-breathes)
+"The word ends. All the snow in the sky comes down at once. It comes down with a sound like a long sigh... and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy's breath finishes going out of him."
+(I stopped there. FINISHES GOING OUT. I thought he'd died. I sat with my finger over the key.)
+"In her hands the coal wakes... the smell of a hall with a fire at one end and a door at the other." "And she gathers him up. Stiffly at first, and then not stiffly... and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it."
+SHE BREATHES. She hasn't drawn a breath all winter, for however many hundred winters. It's the magic item's instructions. It's what you do with the coal, it's the thing I've been typing for four hours to save myself a walk, and it's the first breath she takes. I am crying at a parser game.
+"Then there is a hollow in the snow in front of you, and the print of two knees, and you."
+"You did not say the sun's name. It comes up anyway."
+Whoever wrote that sentence can stop now. They've done it.
+
+And it cost me something real, the free ride home, and it said so: "it is a very long way back on foot. You start walking." I don't know if he lived. I have to walk home to find out. That's the best use of a long walk in any game I've played.
+
+**6h42, THE THAW.** "Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water."
+I overshot the village because I wanted to look at it: THE GROUND IS GREEN. (shot: thaw) Six and a half hours of white and then brown and green and mud and blue water and the ford running loud under the bridge. A black river "with whole plates of it going down on the flood". "A hare sits tight in its form, brown on brown." They re-drew the WORLD. I actually put both hands on my head.
+"The town is still a long way off... Wherever she was taking him, it was there. She got this far." (That was before I left the hollow. God.)
+Going to the hall. Noise and a feast. I still don't know about the boy.
