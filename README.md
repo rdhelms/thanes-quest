@@ -82,7 +82,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **F1** is help, **F2** turns sound on and off, **F3** brings back your last line to edit, **F4**
   is the map.
 - **The mouse** also answers a message (click it), picks a row from a menu, and looks about the
-  map: a click on a place names it, and a click off the map closes it.
+  map: drag it, scroll (or **+** and **-**) to go nearer or further off, and click a place to name it.
 - **Looking away pauses the game.** When the window or tab loses focus the world stops; any key,
   click or tap goes on.
 
@@ -117,7 +117,7 @@ On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu bu
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
 stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the
 picture is shown larger, as a window three quarters of its width or more that follows the hero
-(and any foe near), with nothing drawn over it; the map is always shown whole, and dragged to look about it. The space between
+(and any foe near), with nothing drawn over it. The map fills the screen, and is dragged and pinched. The space between
 the picture and the controls shows the game's words in large type: the open message or page (tap
 it to go on), the open menu as rows to tap (in two columns, or tighter, when there are many), and
 with nothing open, the last few things said. In a talk, a reply offers Ask something else and
@@ -249,10 +249,10 @@ through; they go on holding it. The first march's eight passes are each a place 
 neither fight nor pay: lighting the drovers' fires, breaking the ice off a stag, sitting up with a
 fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has
-no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
-names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
-with a gold pennant, and the walls of the marches with the gaps where passes go through; the
-arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
+no passes, only a gate. `map` shows everywhere you have been, drawn in ink and wash on a sheet of vellum over the
+whole window: the places that have names of their own by name, a red pin where you stand, a gold pennant
+anywhere you have been sent, the walls of the marches as mountains with the gaps where passes go
+through, and the snow going from it as the thaw does its work. The arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
 of view, and a click or tap on it looks there; a red one points back to where you stand. A place
 with a name of its own that you have stood in can be walked to from the map (tap it twice, or Enter,
 or `go to <place>`): the hours pass and you are there. Not with anything hostile about, not from the
@@ -368,6 +368,8 @@ src/main.ts          browser boot: canvas, keyboard, sound, frame loop
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
 src/ahead.ts         makes the places next door ready while nothing much is happening
+src/chart.ts         the map: a sheet over the whole window, dragged and pinched (its styles in src/chart.css)
+src/inks.ts          how everything on the map is drawn, at the screen's own resolution
 src/sound.ts         square-wave jingles
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
@@ -383,6 +385,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   render.ts          draws a frame from simulation + shell state
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
+  atlas.ts           what the map has on it, and the reckoning of its view
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go

@@ -43,7 +43,7 @@
       body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
       canvas { image-rendering: pixelated; display: block; touch-action: none; }
       /* The picture's frame: on a phone, a fixed size, with the canvas in the middle of it (held
-         upright the canvas shows a part of the picture, larger, and the map whole, smaller). */
+         upright the canvas shows a part of the picture, larger). */
       #view { display: contents; }
       .touch #view { display: flex; flex: none; align-items: center; justify-content: center; overflow: hidden; }
 
@@ -205,9 +205,6 @@
       #panel .ways .row { flex: 1 1 0; text-align: center; font-size: 16px; }
       #panel .ways .done { flex: 0 0 34%; }
       #panel .row .num { float: right; margin-left: 12px; color: #8d919c; font-variant-numeric: tabular-nums; }
-      #panel .map > .row { flex: none; margin-top: 10px; }
-      #panel .map .row { display: block; width: 100%; }
-      #panel .map .words + .row, #panel .map .row + .row { margin-top: 8px; }
       #panel .past { background: transparent; border-color: #262a36; color: #8d919c; font-size: 15px; }
       #panel .past p { margin: 0 0 8px; white-space: pre-line; }
       #panel .past p:last-child { margin-bottom: 0; color: #b4b7bf; }

@@ -394,7 +394,10 @@ export interface RoomDef {
   bright?: Cond[];
   /** Which tune plays here. */
   music?: string;
-  /** What to draw for this place on the map: wood, open, mere, water, village, farm, camp, tower, stone, barrow. */
+  /**
+   * What to draw for this place on the map: wood, open, dead, mere, bell, water, village, farm,
+   * camp, tower, stone, crag, shrine, steading, barrow, gate, oak, table (see `place` in src/inks.ts).
+   */
   mark?: string;
   /** Nothing hunting the player follows them in here. */
   haven?: boolean;

@@ -24,7 +24,7 @@ export const text: Record<string, string> = {
   // Walking somewhere already walked to, by the way already known.
   journeyed: 'You know the way to %s now, and you walk it without stopping and without hurrying: %h on foot, through country you have seen before, with nothing in it that you have not.',
   journeyUnknown: 'You would have to find the way there first, on foot, a screen at a time.',
-  journeyUnnamed: 'You have crossed that ground, but there is nothing on it to steer by. You can walk straight to the places drawn large on the map.',
+  journeyUnnamed: 'You have crossed that ground, but there is nothing on it to steer by. You can walk straight to the places named on the map.',
   journeyHere: 'You are as near there as walking will get you.',
   journeyRoad: 'From here there is only the road, and it is walked a step at a time.',
   journeyFight: 'Not with something so close that means you harm. Get clear of it first: the next screen along will do.',
@@ -259,7 +259,7 @@ export const text: Record<string, string> = {
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the picture as it does. Make a fire (a button offers it, where there is wood), or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
-    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it); the journal, which lists your tasks; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
+    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it, pinch it to go nearer); the journal, which lists your tasks; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Typing, in the box above the pad, does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 
