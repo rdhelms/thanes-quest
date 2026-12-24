@@ -848,3 +848,18 @@ stay, for anyone, typing optional but richer.)
 **The one change that would do most:** hold the picture to the words in the two big scenes, and draw the
 one that's missing: the woman with her boy in her arms and the coal gone orange, for one tap, before the
 empty hollow. And let me see them arrive on Marta's hearth BEFORE it says The End.
+
+## Against the alternatives
+Best first, for an evening once the kids are down.
+1. **An episode of a good TV drama.** Just. It asks nothing of me and it never makes me steer round a fire.
+   But the last hour of this beat any single episode I've seen this year, and I can't say I DID anything in
+   a drama. If it was the last hour against an episode, the game's first.
+2. **This game.** I stayed up past midnight for it. I've never done that for a phone game. It's second
+   because it wants a clear hour, and because the middle sags.
+3. **The cosy farming game.** The farming game's better every day and this is better once. The hut, the
+   fishing and the curtains are the start of a cosy game and then there's nothing to do there: one tap to
+   fish, the same sentence each time. I'd go back to the farm on Thursday; I wouldn't go back to the hut.
+4. **A word puzzle app.** Ten minutes in a queue, and this can't do ten minutes. But the wolves in the gap
+   gave me more of a glow than a week of word puzzles.
+5. **Scrolling my phone.** What I'd really have done with those three evenings. Not one thing off it I
+   remember.
