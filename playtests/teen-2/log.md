@@ -119,3 +119,17 @@ Tracks: "Follow the tracks" on wolf prints literally walked me to my own house w
 01:29. Shot a deer I could barely see, off the edge of the screen, one arrow, whilst hugging a snowman. Toke went on about how close you can get and "all you'll have is the white of a tail", it's not that hard mate.
 Lit a campfire about ten centimetres from the snowman, sat there two hours making SNOWSHOES. Snowman fine. Missed joke!! He should've melted or the game should've told me off.
 "Tonight you eat like a jarl." lol
+01:31. Found Runa (next to the snowman, turns out). I CALLED IT, the two girls Fenn taught were Marta and Runa. "And she's breathing?" ... "You cannot remember having seen her breathe." Got actual chills. And "Marta Coldhand". So Marta froze her with the word.
+"If the girl can swallow it, it'll mend her." "If," you say. "If," says Runa. Good. Snappy.
+01:37. Bought a pot and a recipe. Brewing: any two things that share an effect = Skyrim alchemy again, I know this one. Good.
+The wood's edge: "I think they only see what's warm, and I've been cold a long time." Runa's voice is good, dry. Told me to put my hand on the watchtower stone on the way back. TOLD: the stone's what Marta used, "that night the milk froze in her mother's pail".
+Typed "breathe" while talking and it made me breathe out. lol.
+Asked Runa about the snowman next door to her: "If it doesn't grow, I've no opinion about it." Ha.
+01:39. ISKA: stillness. "it holds whatever is near you, FOR AS LONG AS YOU HOLD STILL YOURSELF." OHHHH. That's what Marta's doing!!! She's sat on that stool with her lips moving, holding the girl still. For nine days. And it's holding ALL the fires still too. That's why the frost leans to the hearth. She's not evil, the girl would've died and she just... won't let go. And I worked it out myself, nobody said it. That is SO good. I actually said "ohhh" out loud.
+This is better than most twists I've read. It's a magic word I can use AND it's the answer.
+01:42. SAID ISKA. The snowflakes STOPPED in the air "like seed in a jar", and the campfire lay down flat, exactly like Sigga said ("lain down, like a dog that's been told to"). WOW. Three separate things clicked at once. Nearest to "wow" so far, tied with the dog. shots/iska-snow-stops.png. Also "Your tongue is slow and thick with it."
+(One nitpick: it says "lies down flat on its sticks", drawn as a tiny low fire. Good enough.)
+The guy with the bow standing 2 metres away watched me stop the snow in mid-air and has nothing to say about it.
+I TAKE IT BACK. Talked to him: "Whatever it was you did to my fire, don't do it again... It got up. I'd like to know why it lay down." LOL. This game remembers everything.
+DOESN'T FIT: hang on, the word is actually still holding when he says that (the log says "Everything near you stops where it is, and stays stopped for as long as you stand still", and the fire's drawn flat). So he's frozen, and telling me the fire "got up". shots/camper-talks-while-stopped.png. Cost: nothing really, noticed it after laughing.
+01:47. Said ISKA in front of Marta. "Marta's head comes round as if you had called her by her name... 'Don't,' says Marta. 'Please. Not in here.'" She's never said please. GOOSEBUMPS. The game let me confront her with magic instead of a dialogue option.
