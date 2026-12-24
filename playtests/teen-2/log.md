@@ -76,3 +76,27 @@ Now the robbers.
 00:51. The robbers TALK. They haven't eaten the seed, they want to plant it further south and pay him back. And: "tell him we're sorry Sigrun laughed. She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow. LOL. And that's the exact thing Gorm said ("That's what I remember. They laughed."). That's so well done. Now I don't want to fight them. Ugh.
 DOESN'T FIT: "He does not get up" / "He has not got up, and you are not sure he can" - he's standing up in the picture, all three are. shots/robbers-standing.png. Cost: noticed it, spoils a good bit slightly.
 It got dark, it's night now with a moon. "Out past the valley, the dead walk further in the dark." ooh.
+00:54. Told Gorm. He's going to let the robbers farm his field with him, halves, "and there's a roof for them". And "tell the one with the bow I'd just got out of bed. A man doesn't look his best." HAHA. I was grinning. So you can solve this whole thing by just carrying messages. I'm the postman and I love it. This is the opposite of how games usually do "clear bandit camp".
+Northern lights at night over the camp!! shots/northern-lights.png. Pretty.
+00:59. "Halves," he says. "He'll be robbed." LMAO. That's a joke a robber makes. And the kid gives me a sock full of silver: "Don't tell the others." This quest is better than most quests in huge games, and it took about ten minutes. Zero fighting and I didn't miss it.
+01:03. The three robbers are IN the inn now, with names: Eyvind, Sigrun, Oda. "Halla's put us by the door, so we can be got rid of quickly." Ha. The world actually changed because of what I did. (shots/robbers-in-the-inn.png)
+Gorm: "There's three more to feed now, so you'll not get the cheese." What cheese lol. I was never offered cheese.
+DOESN'T FIT: tapped the young one, Oda (standing up, in the middle of the floor) and got "They are asleep, in the one coat. Let them be. It is the warmest either of them will be today." Typed "talk to oda": same. shots/tapped-oda-asleep.png. Who are "they"? There's nobody asleep in a coat that I can see. Cost: I wanted to say hi to the kid who gave me the sock, and couldn't. Annoying, I tried twice.
+
+## The first hour (01:04 by the clock)
+
+Would I pay now / ask for my money back? I'd keep it. If it was $5 of my own money I would not ask for it back. The dog and the robbers did that. If I'd stopped at the 30-minute mark, before I'd left the village, I honestly don't know, I'd been reading for half an hour. If nobody'd told me I could type "call ash" I might have killed the dog and thought it was an OK wolf fight.
+
+## Retelling
+
+So it's this pixel game, it looks super old, but listen. You walk into this village where every fire went out on the same night, and the boss lady asks "who would miss you?" and you've got no answer and she goes "good" and sends you off because she can spare you. And there's a hunter with a bitten hand who wants you to clear out two wolves, and one of the wolves is HIS DOG. He doesn't tell you! It's got a collar on. So I typed "call ash" and the dog came to me. You can type anything. I typed "swim" at the very start and died in one minute and it said they found me in spring "looking surprised". And then the bandits aren't even bad and you carry messages between them and the farmer till they move in with him.
+
+**Against the bar.** Nearest to wow: calling Ash. Furthest: petting Ash five minutes later and the game not knowing who Ash is. What'd stay with me: "I've a dog and no hand. You've a hand and no bow."
+
+Bought a sword (25) and shield (15). "Leave the silver on the anvil", then "It's not pretty. It's not meant to be." Odd's good.
+There's a "Deeds" page that writes your story: "Called a grey dog by her name in the pinewood, and brought her home to Toke." I love that. That's the thing I'd screenshot to show someone.
+Journal still says "Halla at the inn has a flint", I've had it for ages.
+Leaving a character sheet drops you back in the menu, so you have to close about three things to get out.
+01:10. Checked the snare. "Nothing has come this way." There were two hares sitting literally ON it a second ago. (And they vanished when I touched it.)
+TOLD (Toke): "leave it a night". It went dark, northern lights and all, then light again, but the Character page says Day 1 and the snare's empty. So was that a night or not? Either I was unlucky or that wasn't a night. Can't tell. Set it again.
+01:13. Outside the valley: "You are off the edge of every map but your own." That's a good line. Random frozen strongbox, buttons for "Hack at the ice" / "Light a fire", I lit a fire and it melted out. 17 silver and "a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." Oh no. This game loves being sad. A blizzard came in while I waited for the fire (whiteout, can't see the mountains) which was actually cool because that's an hour passing.
