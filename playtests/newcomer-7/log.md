@@ -331,3 +331,25 @@ that. My eleven roofs. BUT the picture didn't change, it's still my head stuck b
 was the one time I'd have paid to SEE it.
 "Look around" said "A gap goes through it to the north. / There is a gap through it to the north."
 twice running. Daft.
+11:52 (clock 2 h 08, really about 1 h 39). A snow bear AND two wolves in one place, standing
+together like a petting zoo; "Give it room, and go round." Went round, fine, but bear and wolves
+as mates? DOESN'T FIT, a bit silly (shots/bear-and-wolves). The words never mention the wolves.
+Then: an empty hut, a hare out front, and a button CLAIM THE HUT. "It will do. It is yours now:
+nobody else is going to come for it." I HAVE A HOUSE. Swept the snow out, mended the stool, and the
+picture changed each time. This is my farming game. Delighted. (shots/my-hut)
+DOESN'T FIT, cost me 2 minutes: the roof "would need wood... an armful, split thin." There's a big
+woodpile by the door. I tapped it four times: nothing, no words, no button, and in the village it's a
+button, "Take wood". (shots/woodpile-no-wood). So I gave in and TYPED, first time ever: "take wood".
+And it worked. Easy, one go, fine; but if I'd been a bit more tired I'd have given up on my roof.
+"It is not handsome. The sky stops coming in." Lovely.
+Tapped the three cloaks on the wall (whoever left "took what they could carry", so why three nice
+cloaks?) and it walked me out of the door.
+12:08 (clock 2 h 19; it jumped 7 minutes on "Sleep", so I think the clock is counting sleeping and
+the like. Really about 1 h 43.) Lit my own fire. Found a chest, a box bed with red curtains, and a
+good grey cloak on the pegs; two of the three "come apart at the shoulder". So the three cloaks made
+sense after all. I take that back. Put it on through the bag (three taps; I looked for a "Wear"
+button first). "The wind has to work for it now."
+Slept. "You wake whole, and warm through, and for a moment you do not know where you are; and then
+you do." That's lovely. That's somebody who had nowhere.
+This half hour's been the cosiest bit of anything I've played on a phone. I want curtains.
+Snag: I need NIGHT for the Giant's Table and bed only gets me morning.
