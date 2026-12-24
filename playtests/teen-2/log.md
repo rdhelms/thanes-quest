@@ -300,3 +300,29 @@ Also wait: the road is open now. So why don't the ones at the wall come through?
 4h10. Through the gate. "**The wind has stopped.** Here and there a flake of snow hangs in the air at the height of your face, fixed, so that you have to go round it." And a dead town on the horizon, "no smoke over any of it". Shot wind-stops. OK this is a dream. Typed "touch snowflake": "It is like taking hold of a nail driven into the air. It does not come." YES.
 There are footprints going north, only going. "They are nearer the top of the snow here. Less has fallen on them." = whoever walked here is still... in the moment? It's the last Thane. I called it. The missing one from the barrow.
 Not bored at all now. Not checking my phone (it's on my phone).
+4h12. The snow wall: VETH. "the flakes go aside like a crowd". Knew it right away, fair puzzle. (Picture doesn't change at all when you do it. DOESN'T FIT, picture: no path, no wall, the big moment is only in the text.)
+Next one: a raven stuck in the sky mid flap, shot stopped-raven. And. There were two sets of footprints. I didn't look properly. "**After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something.**"
+oh no
+oh NO it's a kid. She was taking a kid. That's the bench. That's "not there". That's the cup.
+"so thick that you cannot see your own feet" but the picture has my feet and one bird on a mostly clear blue. DOESN'T FIT small, picture. Fill the sky with stuck snow!! it's the whole point.
+
+**4h15.** (Take back the path thing: if you look hard the lane you push open IS drawn, faint, and in the picture the small footprints do stop. Just really dark on a phone.)
+Second VETH. "Then you hear it, before you see anything: a small dry sound, over and over... with no space at all between one and the next." [no sound for me, but the words did it]
+**"She is kneeling in a hollow in the snow... Frost has grown over her shoulders like a fur... Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing, and her lips are moving. She is saying ISKA, ISKA, ISKA, without a breath between. On one of her hands is a brass ring. You look at your own hand."**
+Goosebumps. Actual. "You look at your own hand." She's the Thane before me. I GUESSED IT. An hour ago. And it got me anyway. Shot kneeling.
+There's buttons: Kneel beside her / Give the coal to her / Make a fire / SOL. I'm not using SOL on her. No way.
+
+**4h19. THE END OF THE SECOND STORY.** ok ok ok.
+I knelt. I pressed ISKA. "You say her word with her... For the space of one word there are two people holding it. **Her lips stop.** The silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you."
+She turns her head and looks at the ring. And then it says my word is running out and I can't say it again. And the button for ISKA is counting down FOR REAL. I panicked and pressed Give the coal to her because the coal smells of home.
+"The word ends. All the snow in the sky comes down at once... and the raven drops out of the air, and catches itself, and flaps away north, complaining. **The boy's breath finishes going out of him.**"
+...
+He was mid-breath. The WHOLE TIME. She was holding him before the end of his last breath, for however many years. That's what Tova's "very long breath" was.
+And then "she gathers him up... and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it." And she's gone. SHE WENT HOME. IT'S THE TELEPORT. The stupid button that annoyed me so much two hours ago. She used it to take him HOME.
+"Then there is a hollow in the snow in front of you, and the print of two knees, and you."
+"You did not say the sun's name. It comes up anyway."
+"The box is gone... it is a very long way back on foot. You start walking."
+I am actually crying a bit on my bed, don't tell anyone. That's a proper WOW. Nothing I've played this year did that. The game taught me the one item by making me use it by accident and then I gave it away.
+Shots say-it-with-her, sun-comes-up.
+Fair? Yes. Every bit of it was something I'd already used. I never felt lost.
+Only moan: the picture stays tiny and blue, two little blue people in the dark, I'd want to see her face. The big moment (all the snow falling at once) isn't on the picture, it's just text and then it's day.
