@@ -523,7 +523,7 @@ export const inn: RoomDef = {
     { on: ['give sheep', 'give sheep gorm', 'give gorm sheep', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }, { say: 'Gorm looks at her, and at you, and at her again, as if one of you might not be real. "Bryn," he says. "That\'s Bryn. She went through the fence the night they took the grain." He gets up, Halla or no Halla, and takes her out to the pen himself. When he comes back he gives you everything he has in his pockets, which is nine silver and the end of a cheese. "I can count to four again."' }] },
     { on: ['close door', 'close'], do: [{ say: 'You shut the door. The cold stays out, for now.' }] },
     { on: ['give flint halla', 'give halla flint', 'give flint'], if: [LIT, { has: 'flint' }], do: [{ say: '"Keep it," says Halla. "I never want to strike that thing again as long as I live."' }] },
-    { on: ['sleep', 'sleep bed', 'buy bed', 'use bed'], if: [{ gold: 4 }], do: [{ gold: -4 }, { run: 'rest' }, { say: 'Four silver. You sleep like a felled tree, under a fur that has opinions of its own. In the morning you are whole again, and only slightly bitten.' }] },
+    { on: ['sleep', 'sleep bed', 'buy bed', 'use bed'], if: [{ gold: 4 }], do: [{ gold: -4 }, { run: 'rest' }, { run: 'pass', arg: 'dawn' }, { say: 'Four silver. You sleep like a felled tree, under a fur that has opinions of its own. In the morning you are whole again, and only slightly bitten.' }] },
     { on: ['sleep', 'sleep bed', 'buy bed', 'use bed'], do: [{ say: '"Four silver for the bed," says Halla. "The floor is free, and so is the door."' }] },
     ...fennRules,
   ],

@@ -5,6 +5,7 @@ import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
 import { chart, depthOf, edgeOf, parseWild } from './frontier';
+import { chartRoads } from './settle';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
@@ -41,6 +42,7 @@ const MARKS: Record<string, { rows: string[]; ramp: number; tone: number }> = {
   steading: { rows: ['.....X.', '..XX.X.', '.XXXXX.', 'XXXXXXX', '.XXXXX.', '.XX.XX.', '.......'], ramp: R.wood, tone: 2 },
   gate: { rows: ['XXXXXXX', 'XXXXXXX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX', 'XX...XX'], ramp: R.ice, tone: 0 },
   home: { rows: ['.X.....', '.X.X...', '..XXX..', '.XXXXX.', 'XXXXXXX', '.X...X.', '.XXXXX.'], ramp: R.fire, tone: 2 },
+  lived: { rows: ['....X..', '.....X.', '..XXX..', '.XXXXX.', 'XXXXXXX', '.XX.XX.', '.XX.XX.'], ramp: R.fire, tone: 2 },
   barrow: { rows: ['.......', '..XXX..', '.XXXXX.', 'XXXXXXX', 'XXX.XXX', 'XXX.XXX', '.......'], ramp: R.glow, tone: 1 },
 };
 
@@ -54,6 +56,7 @@ const GROUND: Record<string, [number, number]> = {
   farm: [R.snow, 0.82],
   camp: [R.snow, 0.78],
   steading: [R.snow, 0.82],
+  lived: [R.snow, 0.86],
   tower: [R.snow, 0.74],
   barrow: [R.snow, 0.74],
   shrine: [R.snow, 0.86],
@@ -815,6 +818,22 @@ export class Renderer {
       }
     }
 
+    // The roads people have trodden since the thaw, from the middle of each place on one to its sides.
+    for (const r of chartRoads(sim.content, sim.state.flags)) {
+      const col = r.x - x0;
+      const row = r.y - y0;
+      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) continue;
+      const mx = left + col * CW + (CW >> 1);
+      const my = top + row * CH + (CH >> 1);
+      for (const [edge, c, w] of [[1, spriteColour(R.ink, 0), 4], [0, spriteColour(R.leather, 3), 2]] as const)
+        for (const side of r.sides) {
+          if (side === 'n') this.fill(mx - 1 - edge, my - (CH >> 1), w, CH >> 1, c);
+          else if (side === 's') this.fill(mx - 1 - edge, my, w, CH >> 1, c);
+          else if (side === 'w') this.fill(mx - (CW >> 1), my - 1 - edge, CW >> 1, w, c);
+          else this.fill(mx, my - 1 - edge, CW >> 1, w, c);
+        }
+    }
+
     // The marks, and what stands out: places with names, where you have been sent, where you are.
     for (const c of cells) {
       const col = c.x - x0;
@@ -882,7 +901,11 @@ export class Renderer {
 
     const under = at.get(`${cx + m.dx},${cy + m.dy}`);
     const away = [m.dy < 0 ? `${-m.dy} north` : m.dy > 0 ? `${m.dy} south` : '', m.dx < 0 ? `${-m.dx} west` : m.dx > 0 ? `${m.dx} east` : ''].filter(Boolean).join(', ');
-    const name = !(m.dx || m.dy) ? (here ? here.name : sim.room.name) : under?.mark || under?.goal ? under.name || 'Where you have been sent' : under ? 'Not yet walked' : 'Unknown country';
+    const cell = !(m.dx || m.dy) ? here : under;
+    // Who lives there, with their trade if there is room for it, or by name alone, or not at all.
+    const room = 36 - (cell?.name.length ?? 0) - (away ? away.length + 3 : 0);
+    const folk = cell?.folk ? ([`, ${cell.folk}`, `, ${cell.folk.replace(/ the .*$/, '')}`].find((f) => f.length <= room) ?? '') : '';
+    const name = !(m.dx || m.dy) ? (here ? here.name + folk : sim.room.name) : under?.mark || under?.goal ? under.name + folk || 'Where you have been sent' : under ? 'Not yet walked' : 'Unknown country';
     // Too long to say in full, the way there is shortened to compass letters.
     const brief = [m.dy ? `${Math.abs(m.dy)}${m.dy < 0 ? 'N' : 'S'}` : '', m.dx ? `${Math.abs(m.dx)}${m.dx < 0 ? 'W' : 'E'}` : ''].filter(Boolean).join(' ');
     const said = !away ? name : `${name} (${away})`.length <= 36 ? `${name} (${away})` : `${name.slice(0, 36 - brief.length - 3)} (${brief})`;

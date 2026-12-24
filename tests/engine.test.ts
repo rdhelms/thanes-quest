@@ -1461,7 +1461,7 @@ describe('the people of the steadings', () => {
     const lived: Record<string, number> = {};
     for (let y = -10; y <= 10; y++)
       for (let x = -10; x <= 10; x++)
-        if (kindAt(content, x, y) === 'steading') for (const n of roomOf(content, `wild_${x}_${y}`)!.npcs ?? []) lived[n.char] = (lived[n.char] ?? 0) + 1;
+        if (kindAt(content, x, y) === 'steading') for (const n of (roomOf(content, `wild_${x}_${y}`)!.npcs ?? []).filter((p) => !p.if?.some((i) => 'flag' in i && i.flag === 'thaw.home') && p.char !== 'snorri')) lived[n.char] = (lived[n.char] ?? 0) + 1;
     expect(lived).toEqual({ brekka: 1, ivar: 1, runa: 1 });
     for (const [who, [x, y]] of Object.entries(at)) expect(roomOf(content, `wild_${x}_${y}`)!.npcs![0].char).toBe(who);
   });

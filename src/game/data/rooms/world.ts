@@ -13,6 +13,7 @@
 // None has an exit to another; each opens onto the roads round it through its gates.
 
 import type { Cond, Effect, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
+import { STALL, stallRules, stallScene, stallThing } from '../settle';
 import { fennRules } from './inside';
 
 const LIT: Cond = { flag: 'hearth.lit' };
@@ -118,6 +119,7 @@ export const village: RoomDef = {
     { if: [THAW], look: "Hollowmere, with smoke at every roof and a drip at every eave. The snow has drawn back from the doors and left the square brown and wet. The Elder's hall is to the west, the inn east of it. The forge is roaring, the well-rope is running, and two children are building something out of the last good snow." },
     { if: [{ flag: 'hearth.lit' }], look: "Hollowmere, with smoke standing straight up from every roof. The Elder's hall is to the west, the inn east of it; between them the smith's forge is roaring, and people look up as you pass and nod. Somebody has swept the snow from the well." },
   ],
+  lookParts: [{ if: [STALL], look: 'By the forge there is a stall with a striped awning, for what comes in down the roads.' }],
   scene: {
     kind: 'outdoor', horizon: 70, walkTop: 92,
     layers: [
@@ -140,7 +142,6 @@ export const village: RoomDef = {
       { t: 'well', x: 196, y: 152 },
       { t: 'anvil', x: 104, y: 152 },
       { t: 'barrel', x: 86, y: 150 },
-      { t: 'boulder', x: 60, y: 162, r: 7, seed: 22 },
       { t: 'boulder', x: 290, y: 156, r: 8, seed: 23 },
       { t: 'fence', x: 8, y: 150, x1: 50, y1: 156 },
       { t: 'pine', x: 316, y: 186, h: 96, seed: 12 },
@@ -150,6 +151,9 @@ export const village: RoomDef = {
       { if: [COLD], props: [{ t: 'hall', x: 14, y: 116, w: 112, v: 'cold' }] },
       // Once the hearths will hold a flame again, the smith's forge is alight and the hall has smoke at its roof.
       { if: [LIT], props: [{ t: 'brazier', x: 68, y: 150 }, { t: 'hall', x: 14, y: 116, w: 112 }] },
+      { if: [{ not: STALL }], props: [{ t: 'boulder', x: 60, y: 162, r: 7, seed: 22 }] },
+      // What comes down the roads, once people live out there again, is sold from a stall.
+      ...stallScene,
       // When the winter breaks: wet thatch showing, the snow drawn back from the doors and the
       // well, and something being built out of what is left of it.
       // While the fires are out, Sigga's board of dough stands in the square.
@@ -209,6 +213,7 @@ export const village: RoomDef = {
       id: 'anvil', nouns: ['anvil', 'barrel', 'hearth', 'ash'], x: 104, y: 154, reach: 34, look: "A smith's anvil, set on a stump in the open, with a quenching barrel beside it frozen solid. Nobody is at either. There is nothing on the anvil, and the snow on it is old.",
       lookWhen: [{ if: [{ flag: 'hearth.lit' }], look: "The smith's anvil, ringing. The forge beside it is lit and has not been allowed to cool since. Odd feeds it like a man making up for lost time." }],
     },
+    stallThing,
     {
       id: 'smoke', nouns: ['smoke'], x: 252, y: 116, reach: 400, look: "One grey thread, from the inn's roof and no other, going straight up.",
       lookWhen: [
@@ -228,10 +233,12 @@ export const village: RoomDef = {
     // On the hall step while his daughter lies inside; at his forge once it will light.
     { char: 'odd', x: 84, y: 121, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'odd', x: 124, y: 154, wander: [116, 152, 140, 158], if: [LIT, HOME] },
+    { char: 'liv', x: 82, y: 164, wander: [78, 163, 90, 166], if: [STALL, HOME] },
   ],
   rules: [
     { on: ['smell', 'smell *'], if: [COLD], do: [{ say: 'You breathe in through your nose, and get nothing: no smoke, no bread, no beasts, no midden. Only cold.' }] },
     { on: ['take sword'], if: [COLD, { not: { has: 'sword' } }], do: [{ say: 'Odd has it put away out of the snow. Twenty-five silver, he says, left on the anvil.' }] },
+    ...stallRules,
     firstVisit('village', 1),
     { enter: true, if: [COLD], do: [{ show: 'dough' }] },
     { enter: true, if: [LIT], do: [{ hide: 'dough' }] },

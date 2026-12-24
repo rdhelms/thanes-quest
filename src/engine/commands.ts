@@ -15,6 +15,7 @@ import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
+import { roadSays, settleJournal, settleLine } from './settle';
 import { nearestGround, reachable } from './walk';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
 
@@ -272,6 +273,8 @@ export function journalPage(sim: Sim): { title: string; lines: string[] } {
     .sort((a, b) => Number(a.stage >= a.q.done) - Number(b.stage >= b.q.done));
   for (const { q, stage } of known) lines.push(`${q.name}${stage >= q.done ? ' (done)' : ''}`, `  ${sim.fill(q.stages[stage] ?? '')}`, '');
   if (!lines.length) lines.push(sim.text('noQuests'));
+  // Who lives out in the country again, and how they do.
+  lines.push(...settleJournal(sim));
   // What has been found out about what grows wild, and what came of brewing it.
   const brewed = brewJournal(sim);
   if (brewed.length) lines.push(...brewed);
@@ -1044,7 +1047,7 @@ function placeLook(sim: Sim): string {
   if (sim.room.afar && skylineLost(sim)) look = look.replace(sim.room.afar, '');
   // Prints the new snow has filled are not there to be told of.
   if (sim.room.printsSeen && filled(sim)) look = look.replace(sim.room.printsSeen, '');
-  return look.replace(/ {2,}/g, ' ').trim();
+  return `${look} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
 }
 
 /** Are there ravens about here, to be seen flying low? */
@@ -1675,6 +1678,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const place = /^(?:the\s+)?valley$/i.test(said) ? 'hollowmere' : said;
     return who && !/^(?:them|him|her|it|everyone|everybody|all of them|you)$/i.test(who) ? `ask ${who} about ${place}` : `ask about ${place}`;
   });
+  // "How is the country doing?", "what does this place need?", "mend the roof", "follow the road".
+  if (settleLine(sim, line)) return;
   // "Make mittens", "what can I make from the hide?": made of what the country gives.
   if (makeLine(sim, line, afoot)) return;
   // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.

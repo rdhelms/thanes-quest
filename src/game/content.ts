@@ -19,6 +19,7 @@ import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
+import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settlers, settleTopics } from './data/settle';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
@@ -36,6 +37,7 @@ const items: Record<string, ItemDef> = {
   ...coldItems,
   ...wildItems,
   ...makeItems,
+  ...settleItems,
   ...brewItems,
   // Every draught that can be brewed from what grows wild.
   ...draughtItems(brew),
@@ -729,6 +731,8 @@ const rules: Rule[] = [
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }]),
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }, { has: 'herb', n: 3 }], do: [{ lose: 'herb', n: 3 }, { give: 'tonic' }, { sound: 'take' }, { score: 3, id: 'tonic' }, { say: 'Runa takes the three frostcaps, bruises them in a little mortar with something black from a jar, and pours it into a bottle the size of your thumb. "Drink it when you\'re sitting down."' }] },
   { on: ['buy tonic', 'buy herb tonic', 'buy tonic herb', 'light tonic'], if: [{ near: 'runa' }], do: [{ say: '"Bring me three frostcaps and I\'ll brew you a tonic," says Runa. "Not two. I\'ve tried it with two." She points with her chin at the pines. "Where the wind can\'t get. Look at your feet."' }] },
+  // What there is to buy and sell since people came back to the country.
+  ...settleRules,
   // What the country gives, hunted, snared or fished for, and who will buy it.
   ...wildRules,
   ...makeRules,
@@ -926,6 +930,17 @@ for (const [id, topic] of Object.entries(forecastTopics)) {
   if (forecastAsked.includes(id)) ch.menu = [...(ch.menu ?? []), { label: 'What weather is coming?', say: `ask ${id} about forecast` }];
 }
 
+// What those who were here all along have to say about the houses being lived in again.
+for (const [id, topics] of Object.entries(settleTopics)) {
+  const ch = chars[id];
+  if (!ch) continue;
+  ch.topics = { ...ch.topics, ...topics };
+  const rows = settleMenus[id] ?? [];
+  const menu = ch.menu ?? [];
+  const at = Math.max(0, menu.findIndex((m) => m.say.startsWith('ask ')));
+  ch.menu = [...menu.slice(0, at), ...rows, ...menu.slice(at)];
+}
+
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
@@ -937,7 +952,7 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
     // A storm out in the country, by a fire or under a roof: it can be sat out.
     { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },
@@ -946,6 +961,8 @@ export const content: Content = {
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
+    // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
+    ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
   ],
@@ -956,13 +973,13 @@ export const content: Content = {
   vocab: {
     ...vocab,
     verbs: { ...vocab.verbs, ...makeVerbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
-    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
   },
   wildlife,
   drawn,
   matter,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars: { ...chars, ...crossingFolk },
+  chars: { ...chars, ...crossingFolk, ...settlers },
   items,
   enemies,
   quests,
@@ -983,8 +1000,10 @@ export const content: Content = {
   thaw,
   brew,
   make,
+  settle,
   text,
   hints: [
+    { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
     { if: [{ flag: 'winter.broken' }, { flag: 'sol.said' }, { flag: 'marta.thaw' }], text: 'The winter has broken. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
     { if: [{ flag: 'winter.broken' }], text: 'The winter is breaking, and the thaw goes south faster than you can walk. There is smoke at eleven roofs, a long way off, and a hall with a fire at one end and a door at the other.' },

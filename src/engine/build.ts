@@ -8,6 +8,7 @@ import './indoors';
 import './under';
 import './passes';
 import './deep';
+import './steads';
 import { Scene, lightPass } from './scene';
 import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 
