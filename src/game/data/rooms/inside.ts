@@ -419,12 +419,20 @@ export const hall: RoomDef = {
   ],
 };
 
+/** Somebody on the inn's floor, wanting a house of their own. */
+const WAITS = (who: string): Cond[] => [LIT, { not: FEAST }, { settle: `waits:${who}` }];
 export const inn: RoomDef = {
   id: 'inn',
   music: 'hearth',
   name: 'The Kettle and Helm',
   look: 'The room is full of people: at the table, on the benches, on the floor, and every one of them turned toward the hearth. The fire is small, and it lies flat on its sticks as if a wind were pressing on it, though there is no wind. A woman on a stool beside it feeds it one stick at a time.',
   lookWhen: [{ if: [LIT], look: 'The inn: one room, a counter, a table, a bed in the corner that is let by the night. The fire burns without being begged to. It smells of ale, wet wool and bread, and of having been scrubbed.' }],
+  // Whoever is still waiting for a roof (see data/settle.ts).
+  lookParts: [
+    { if: [...WAITS('hild')], look: 'A broad woman with a crook sits at the end of the table, with her things in a bundle under it.' },
+    { if: [...WAITS('torunn')], look: 'A tall woman with an axe is standing where there is nothing to chop.' },
+    { if: [...WAITS('dagny')], look: 'A small woman in a hood has the bit of floor next to the fire, and looks as if she has had it for some time.' },
+  ],
   scene: {
     kind: 'indoor', walkTop: 104, ambient: 0.6,
     layers: [{ t: 'interior', floor: FL, wall: 'log' }, { t: 'boards', from: 22, floor: FL }, { t: 'joists', y: 18 }],
@@ -465,7 +473,10 @@ export const inn: RoomDef = {
   doors: [{ x0: 152, y0: 105, x1: 168, y1: 107, to: 'village', x: 252, y: 120, dir: 'down' }],
   npcs: [
     { char: 'halla', x: 129, y: 118, dir: 'left', pose: 'sit', if: [COLD] },
-    { char: 'halla', x: 250, y: 114, if: [LIT, { not: FEAST }] },
+    { char: 'halla', x: 250, y: 114, across: [250, 146], if: [LIT, { not: FEAST }] },
+    { char: 'hild', x: 112, y: 154, dir: 'left', pose: 'sit', if: WAITS('hild') },
+    { char: 'torunn', x: 192, y: 146, dir: 'left', if: WAITS('torunn') },
+    { char: 'dagny', x: 138, y: 120, dir: 'left', pose: 'sit', if: WAITS('dagny') },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
     { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD] },
     { char: 'ash', x: 210, y: 134, dir: 'left', if: [COLD, { flag: 'ash.home' }] },
@@ -498,6 +509,10 @@ export const inn: RoomDef = {
     firstVisit('inn'),
     { enter: true, if: [COLD], do: [{ show: 'children' }, { show: 'crowd' }] },
     { enter: true, if: [LIT], do: [{ hide: 'children' }, { hide: 'crowd' }] },
+    {
+      enter: true, if: [LIT, { not: FEAST }, { settle: 'winter' }, { settle: 'waits:hild' }, { not: { flag: 'inn.floor' } }],
+      do: [{ set: 'inn.floor' }, { say: '"Mind the bundles," says Halla. "I\'ve three on my floor who came in out of the country when the fires went, and there\'s nothing for them to go back to." She looks at them, and then at you. "There\'s houses out there with nobody under them, only wanting a roof mended. I\'d like my floor back. Ask them where."' }],
+    },
     { on: ['talk crowd', 'ask crowd', 'ask crowd *'], if: [COLD], do: [{ say: 'Nobody here is saying much. Talk lets the warm out.' }] },
     { on: ['talk girl', 'talk boy', 'pet girl', 'pet boy', 'take girl'], if: [COLD], do: [{ say: 'They are asleep, in the one coat. Let them be. It is the warmest either of them will be today.' }] },
     { on: ['warm', 'warm *'], if: [COLD], do: [{ say: 'You hold your hands out, from as far back as everybody else does. There is not much to be had. Nobody goes nearer: it would be taking it from the fire.' }] },
@@ -507,17 +522,17 @@ export const inn: RoomDef = {
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ say: 'It is lit. That is the whole of what can be said for it, and Halla is the only one who goes near it.' }] },
     // The horn Halla pushed across the counter, the morning the wind changed.
     { on: ['drink', 'drink ale', 'take ale', 'drink cup'], if: [{ flag: 'halla.horn' }], do: [{ set: 'halla.horn', to: false }, { say: 'You drink it. It is not the thin stuff. Halla does not say where she has been keeping it.' }] },
-    { on: ['buy potion'], if: [{ gold: 6 }], do: [{ gold: -6 }, { give: 'potion' }, { sound: 'take' }, { say: 'Six silver. Halla hands you a red draught. "For when you\'re hurt, not when you\'re thirsty."' }] },
-    { on: ['buy potion'], do: [{ say: '"Six silver for a draught," says Halla, "and you haven\'t got six silver."' }] },
+    { on: ['buy potion'], if: [{ gold: 'halla.potion' }], do: [{ gold: '-halla.potion' }, { give: 'potion' }, { sound: 'take' }, { say: '{Price:halla.potion} silver. Halla hands you a red draught. "For when you\'re hurt, not when you\'re thirsty."' }] },
+    { on: ['buy potion'], do: [{ say: '"{Price:halla.potion} silver for a draught," says Halla, "and you haven\'t got {price:halla.potion} silver."' }] },
     { on: ['buy torch'], if: [{ has: 'torch' }], do: [{ say: '"One torch is plenty."' }] },
-    { on: ['buy torch'], if: [{ gold: 3 }], do: [{ gold: -3 }, { give: 'torch' }, { sound: 'take' }, { say: 'Three silver for a pitch torch. "For the dark places," says Halla. "There are vaults out there, they say, under the old towers."' }, { note: 'Tip: LIGHT TORCH when you need to see.' }] },
-    { on: ['buy torch'], do: [{ say: '"Three silver," says Halla. You do not have three silver.' }] },
+    { on: ['buy torch'], if: [{ gold: 'halla.torch' }], do: [{ gold: '-halla.torch' }, { give: 'torch' }, { sound: 'take' }, { say: '{Price:halla.torch} silver for a pitch torch. "For the dark places," says Halla. "There are vaults out there, they say, under the old towers."' }, { note: 'Tip: LIGHT TORCH when you need to see.' }] },
+    { on: ['buy torch'], do: [{ say: '"{Price:halla.torch} silver," says Halla. You do not have {price:halla.torch} silver.' }] },
     { on: ['buy food', 'eat food', 'eat'], if: [{ gold: 1 }], do: [{ gold: -1 }, { heal: 6 }, { say: 'One silver buys a bowl of something brown with barley in it. It is mostly hot, which just now is the best thing a food can be.' }] },
     { on: ['buy food', 'eat food'], do: [{ say: '"One silver for the stew," says Halla. "Smelling it is free."' }] },
     { on: ['buy ale', 'drink ale', 'buy'], if: [{ gold: 1 }], do: [{ gold: -1 }, { heal: 4 }, { say: 'One silver buys a horn of ale. It is thin, sour, and exactly what you needed.' }] },
     { on: ['buy ale', 'drink ale', 'buy'], do: [{ say: '"No silver, no ale," says Halla, not unkindly.' }] },
-    { on: ['sell venison', 'give venison', 'give venison halla'], if: [{ has: 'venison' }], do: [{ lose: 'venison' }, { gold: 4 }, { sound: 'take' }, { say: '"Venison!" Halla weighs the haunch in both hands as if it were a baby. "Four silver, and there\'ll be a proper stew tonight."' }] },
-    { on: ['sell herb', 'give herb', 'give herb halla'], if: [{ has: 'herb' }], do: [{ lose: 'herb' }, { gold: 2 }, { sound: 'take' }, { say: '"Frostcaps!" Halla has two silver out before you have finished unwrapping them. "That\'s the stew saved. Bring more."' }] },
+    { on: ['sell venison', 'give venison', 'give venison halla'], if: [{ has: 'venison' }], do: [{ lose: 'venison' }, { gold: '+halla.venison' }, { sound: 'take' }, { say: '"Venison!" Halla weighs the haunch in both hands as if it were a baby. "{Price:halla.venison} silver, and there\'ll be a proper stew tonight."' }] },
+    { on: ['sell herb', 'give herb', 'give herb halla'], if: [{ has: 'herb' }], do: [{ lose: 'herb' }, { gold: '+halla.herb' }, { sound: 'take' }, { say: '"Frostcaps!" Halla has {price:halla.herb} silver out before you have finished unwrapping them. "That\'s the stew saved. Bring more."' }] },
     // While the fires are out Gorm is here, and so is where his grain comes home to.
     { on: ['give grain', 'give grain gorm', 'give gorm grain', 'use grain', 'use grain gorm', 'drop grain'], if: [{ has: 'grain' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
     { on: ['give sheep', 'give sheep gorm', 'give gorm sheep', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }, { say: 'Gorm looks at her, and at you, and at her again, as if one of you might not be real. "Bryn," he says. "That\'s Bryn. She went through the fence the night they took the grain." He gets up, Halla or no Halla, and takes her out to the pen himself. When he comes back he gives you everything he has in his pockets, which is nine silver and the end of a cheese. "I can count to four again."' }] },

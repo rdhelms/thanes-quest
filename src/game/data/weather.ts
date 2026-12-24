@@ -141,6 +141,8 @@ export const weather: WeatherDef = {
     solFog: 'For a moment the fog thins and lifts, as if the sun had looked through it, and you can see a long way.',
     solStorm: 'For a moment the sun shows through the storm, a pale coin, and the snow goes gold in it.',
     solLook: 'The cloud is torn open overhead, for now, and the sun is on the snow.',
+    window: 'A lit window shows through it, to the %s.',
+    windowHere: 'The lit window shows through it, as plain as a lantern.',
     solFogLook: 'The fog is lifted for now, as if the sun had looked through it.',
     vethFog: 'The word goes out across the snow, and the fog goes with it, torn open for a little way.',
     iskaSnow: 'The snow stops in the air all round you, and the wind with it.',

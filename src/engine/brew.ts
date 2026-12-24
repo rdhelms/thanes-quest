@@ -9,8 +9,9 @@ import { plantShows } from './weather';
 import { warm } from './cold';
 import { due, scentName } from './wildlife';
 import { parseWild, roomOf } from './frontier';
+import { gainSkill, hasPerk } from './growth';
 import { all, run } from './rules';
-import type { Sim } from './sim';
+import { DAY_LENGTH, type Sim } from './sim';
 import type { BrewDef, ChoiceRow, Content, ItemDef } from './types';
 
 /** The game's plants and draughts, if it has any. */
@@ -49,6 +50,12 @@ export function effectsOf(b: BrewDef, plants: string[]): string[] {
   return Object.keys(b.effects).filter((e) => plants.filter((p) => b.plants[p]?.effects.includes(e)).length >= 2);
 }
 
+/** Those of these effects that nobody would mind; or all of them, if there is no good in it at all. */
+function wholesome(b: BrewDef, effects: string[]): string[] {
+  const good = effects.filter((e) => !b.effects[e].bad);
+  return good.length ? good : effects;
+}
+
 const key = (effects: string[]): string => [...effects].sort().join('+');
 
 /** The item a draught of these effects is. */
@@ -71,14 +78,20 @@ export function draughtItems(b: BrewDef): Record<string, ItemDef> {
   const plants = Object.keys(b.plants);
   const out: Record<string, ItemDef> = {};
   const add = (list: string[]): void => {
-    const fx = effectsOf(b, list);
+    const all = effectsOf(b, list);
+    put(all);
+    put(wholesome(b, all));
+  };
+  const put = (fx: string[]): void => {
     const id = draughtOf(b, fx);
     if (!fx.length || out[id] || b.known?.[key(fx)]) return;
     const names = fx.map((e) => b.effects[e].name);
+    const wanted = fx.map((e) => b.effects[e]).find((e) => e.wanted);
     out[id] = {
       id, weight: 1, name: draughtName(b, fx), short: `draught: ${Object.keys(b.effects).filter((e) => fx.includes(e)).map((e) => b.effects[e].name).join(', ')}`, nouns: [...new Set([ownNoun(b, fx), 'brew', ...fx.map((e) => `brew${e}`)])], kind: 'potion', consumed: true, icon: 'flask',
-      look: `A stoppered flask of something you brewed yourself. You know what went into it, and what it does: ${listed(names)}.`,
+      look: `A stoppered flask of something you brewed yourself, for ${listed(names)}.`,
       use: [{ brewed: fx }],
+      ...(wanted ? { offer: { label: `Drink the ${wanted.name} draught`, say: `drink ${ownNoun(b, fx)}`, if: wanted.wanted! } } : {}),
     };
   };
   for (let i = 0; i < plants.length; i++)
@@ -113,6 +126,7 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
   const p = sim.p;
   const f = sim.state.flags;
   const said: string[] = [];
+  const long = strength < 1 ? 1 : keeping(sim);
   for (const id of effects) {
     const e = b.effects[id];
     if (!e) continue;
@@ -120,18 +134,30 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
     if (e.heal && e.heal > 0) run(sim, [{ heal: Math.round(e.heal * s) }]);
     else if (e.heal) p.hp = Math.max(1, p.hp + Math.round(e.heal * s));
     if (e.warm) warm(sim, Math.round(e.warm * s));
-    if (e.hold) f['warm.until'] = Math.max(Number(f['warm.until'] ?? 0), sim.state.tick + Math.round(e.hold * s));
+    if (e.hold) f['warm.until'] = Math.max(Number(f['warm.until'] ?? 0), sim.state.tick + Math.round(e.hold * s * long));
     if (e.breath !== undefined) p.sp = e.breath > 0 ? Math.min(p.maxSp, p.sp + p.maxSp * e.breath * s) : 0;
-    if (e.boon) f[e.boon] = Math.max(Number(f[e.boon] ?? 0), sim.state.tick + Math.round((e.ticks ?? 0) * s));
+    for (const flag of [e.boon, e.also]) if (flag) f[flag] = Math.max(Number(f[flag] ?? 0), sim.state.tick + Math.round((e.ticks ?? 0) * s * long));
     said.push(e.felt);
   }
   return said;
+}
+
+/** How much longer than it might a draught lasts, from a hand that has brewed enough of them. */
+const keeping = (sim: Sim): number => (hasPerk(sim, 'slowsimmer') ? 1.5 : 1);
+
+/** How long the longest of these effects lasts, in words; or nothing, if it is all done as it is drunk. */
+function lasting(sim: Sim, effects: string[]): string {
+  const b = def(sim)!;
+  const days = (Math.max(0, ...effects.map((e) => b.effects[e].hold ?? b.effects[e].ticks ?? 0)) * keeping(sim)) / DAY_LENGTH;
+  return !days ? '' : days < 0.4 ? 'a few hours' : days < 0.6 ? 'half a day' : days < 0.9 ? 'most of a day' : 'a day';
 }
 
 /** Drink a draught of these effects: done, and said in one go. */
 export function drinkBrew(sim: Sim, effects: string[]): void {
   const felt = apply(sim, effects);
   if (felt.length) sim.say(felt.join(' '));
+  const long = lasting(sim, effects);
+  if (long) sim.note(def(sim)!.words.lasts.replace('%s', long));
   // A nose made keen says at once what it can smell.
   if (effects.some((e) => def(sim)?.effects[e]?.boon === 'keen')) {
     const s = scent(sim);
@@ -228,6 +254,10 @@ export function brewKit(sim: Sim): boolean {
   return !!b && (sim.p.inv[b.pot] ?? 0) > 0 && carried(sim).length >= 2;
 }
 
+/** What brewing a draught is worth as practice, and finding out what is in a thing. */
+const BREWED = 8;
+const FOUND = 6;
+
 /** Taste a plant: one is eaten, its first effect is felt (a little of it), and known. */
 function taste(sim: Sim, plant: string): void {
   const b = def(sim)!;
@@ -236,6 +266,7 @@ function taste(sim: Sim, plant: string): void {
   const first = p.effects[0];
   const fresh = learn(sim, plant, first);
   const felt = apply(sim, [first], 0.3);
+  if (fresh) gainSkill(sim, 'brewing', FOUND);
   sim.say(`${p.taste} ${felt.join(' ')}${fresh ? ' ' + b.words.learned.replace('%p', cap(name(sim, plant))).replace('%e', b.effects[first].name) : ''}`);
 }
 
@@ -245,6 +276,7 @@ function smell(sim: Sim, plant: string): void {
   const p = b.plants[plant];
   const second = p.effects[1];
   const fresh = learn(sim, plant, second);
+  if (fresh) gainSkill(sim, 'brewing', FOUND);
   sim.say(`${p.smell} ${b.effects[second].smelt}${fresh ? ' ' + b.words.learned.replace('%p', cap(name(sim, plant))).replace('%e', b.effects[second].name) : ''}`);
 }
 
@@ -268,14 +300,18 @@ function brew(sim: Sim, plants: string[]): void {
     const fresh = fx.filter((e) => b.plants[id].effects.includes(e) && learn(sim, id, e));
     if (fresh.length) found.push(`${name(sim, id)}: ${listed(fresh.map((e) => b.effects[e].name))}`);
   }
-  const item = draughtOf(b, fx);
-  sim.give(item);
+  // A clean hand leaves what is bad in it at the bottom of the pot; and there are two flasks in a full one.
+  const poured = hasPerk(sim, 'cleanhands') ? wholesome(b, fx) : fx;
+  const item = draughtOf(b, poured);
+  const flasks = hasPerk(sim, 'fullpot') ? 2 : 1;
+  sim.give(item, flasks);
   sim.state.flags['brew.made'] = Number(sim.state.flags['brew.made'] ?? 0) + 1;
-  const bad = fx.filter((e) => b.effects[e].bad);
-  let said = w.made.replace('%s', listed(plants.map((id) => name(sim, id)))).replace('%d', name(sim, item));
+  const bad = poured.filter((e) => b.effects[e].bad);
+  let said = w.made.replace('%s', listed(plants.map((id) => name(sim, id)))).replace('%d', flasks > 1 ? sim.named(item, flasks) : `a ${name(sim, item)}`);
   if (found.length) said += ' ' + w.found.replace('%s', found.join('; '));
   if (bad.length) said += ' ' + w.badMade;
   sim.say(said);
+  gainSkill(sim, 'brewing', BREWED + found.length * FOUND);
   if (!sim.state.flags['brew.first']) {
     sim.state.flags['brew.first'] = true;
     sim.note(w.firstBrew);
@@ -306,7 +342,20 @@ function choices(sim: Sim, first?: string): { title: string; rows: ChoiceRow[] }
       };
     });
   if (first) return { title: w.pickNext.replace('%s', name(sim, first)), rows: second(first) };
-  return { title: w.pickFirst, rows: have.map((a) => ({ label: count(a), title: w.pickNext.replace('%s', name(sim, a)), rows: second(a) })) };
+  // What is known to go together comes first, by what it makes.
+  const sure = pairs(sim, have).map(([a, c2, fx]): ChoiceRow => ({ label: `${cap(listed(fx.map((e) => b.effects[e].name)))}: ${name(sim, a)}, ${name(sim, c2)}`, line: `brew ${noun(sim, a)} ${noun(sim, c2)}` }));
+  return { title: w.pickFirst, rows: [...sure, ...have.map((a) => ({ label: count(a), title: w.pickNext.replace('%s', name(sim, a)), rows: second(a) }))] };
+}
+
+/** The pairs of these plants known to have something in common that is worth having, and what. */
+function pairs(sim: Sim, plants: string[]): [string, string, string[]][] {
+  const b = def(sim)!;
+  return plants.flatMap((a, i) =>
+    plants.slice(i + 1).flatMap((c2): [string, string, string[]][] => {
+      const fx = Object.keys(b.effects).filter((e) => knownOf(sim, a).includes(e) && knownOf(sim, c2).includes(e));
+      return fx.length && !fx.some((e) => b.effects[e].bad) ? [[a, c2, fx]] : [];
+    }),
+  );
 }
 
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
@@ -341,6 +390,14 @@ export function brewCommand(sim: Sim, verb: string, nouns: string[], afoot: stri
     return true;
   }
   if (verb !== 'brew') return false;
+  // "Brew warmth", "brew a draught against the cold": by what it is for, of whatever is known to make it.
+  const wanted = Object.keys(b.effects).find((e) => nouns.includes(`brew${e}`));
+  if (wanted && (sim.p.inv[b.pot] ?? 0) > 0) {
+    const ways = pairs(sim, Object.keys(b.plants)).filter(([, , fx]) => fx.includes(wanted)).sort((x, y) => x[2].length - y[2].length);
+    const [a, c2] = ways.find(([x, y]) => (sim.p.inv[x] ?? 0) > 0 && (sim.p.inv[y] ?? 0) > 0) ?? ways[0] ?? [];
+    if (!a || !c2) return said(sim, w.noneFor.replace('%e', b.effects[wanted].name));
+    return brewCommand(sim, verb, [noun(sim, a), noun(sim, c2)], afoot && `brew ${noun(sim, a)} ${noun(sim, c2)}`);
+  }
   // Something other than what grows named: the game's own rules have it (a tonic, say).
   if (nouns.some((n, i) => !named[i] && n !== 'pot' && n !== 'brew' && n !== 'potion')) return false;
   if (!((sim.p.inv[b.pot] ?? 0) > 0)) return false;
@@ -386,6 +443,12 @@ function recipes(sim: Sim, with_?: string): string {
 export function brewLook(sim: Sim, id: string): string {
   const b = def(sim);
   const p = b?.plants[id];
+  const made = b && isBrewed(sim.content, id) ? sim.content.items[id]?.use?.flatMap((e) => ('brewed' in e ? e.brewed : [])) ?? [] : [];
+  if (b && made.length) {
+    const long = lasting(sim, made);
+    const [spans, once] = [made.filter((e) => b.effects[e].hold ?? b.effects[e].ticks), made.filter((e) => !(b.effects[e].hold ?? b.effects[e].ticks))].map((list) => list.map((e) => b.effects[e].does));
+    return b.words.doesLine.replace('%s', [...(once.length ? [listed(once)] : []), ...(spans.length ? [`${listed(spans)}, for ${long}`] : [])].join('; and it '));
+  }
   if (!b || !p) return '';
   const k = knownOf(sim, id);
   const left = p.effects.length - k.length;
@@ -404,6 +467,8 @@ export function brewJournal(sim: Sim): string[] {
     const marks = p.effects.map((e) => (k.includes(e) ? b.effects[e].name : '?'));
     lines.push(`  ${cap(name(sim, id))}: ${marks.join(', ')}`);
   }
+  const sure = pairs(sim, Object.keys(b.plants));
+  if (sure.length) lines.push(b.words.known, ...sure.map(([a, c2, fx]) => `  ${cap(listed(fx.map((e) => b.effects[e].name)))}: ${name(sim, a)} and ${name(sim, c2)}`));
   const none = String(sim.state.flags['brew.none'] ?? '').split(';').filter(Boolean);
   for (const n of none) lines.push(`  ${b.words.nothingOf.replace('%s', cap(listed(n.split(',').map((id) => name(sim, id)))))}`);
   return lines.length ? [b.words.journal, ...lines, ''] : [];
@@ -424,6 +489,11 @@ export function brewLine(sim: Sim, line: string): string {
   const sip = /^\s*(?:drink|quaff|sip|swallow)\s+(?:the\s+|a\s+|my\s+|some\s+)?(.+?)\s*$/i.exec(line);
   const fx = sip && Object.keys(def(sim)!.effects).find((e) => def(sim)!.effects[e].name === sip[1].toLowerCase());
   if (fx) return `drink draught of ${def(sim)!.effects[fx].name}`;
+  // "Brew warmth", "brew something against the cold": by what it is for.
+  const make = /^\s*(?:brew|mix|make|boil|concoct)\s+(?:me\s+)?(?:up\s+)?(?:a\s+|some\s+|the\s+)?(?:(?:draught|brew|potion|something)\s+)?(?:(?:of|for|against)\s+)?(?:the\s+)?(.+?)\s*$/i.exec(line);
+  const need = make && def(sim)!.words.needs[make[1].toLowerCase()];
+  const sort = make && (Object.keys(def(sim)!.effects).find((e) => def(sim)!.effects[e].name === make[1].toLowerCase()) ?? need);
+  if (sort) return `brew draught of ${def(sim)!.effects[sort].name}`;
   const what = /^\s*what(?:'s| is| are)?\s+(?:does|do|would|will|can|could)?\s*(?:the\s+|a\s+|an\s+|my\s+|this\s+|these\s+|that\s+)?(.+?)\s+(?:do|good for|for|used for|do for you|do to you)\s*\??\s*$/i.exec(line);
   if (what) {
     const ns = sim.parser.nounsIn(what[1]);

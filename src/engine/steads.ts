@@ -59,6 +59,19 @@ function roofsmoke(sc: Scene, p: P): void {
   smoke(sc, p.x + w * 0.5, p.y - 38 - Math.min(50, Math.round(w * 0.45)), 30, 0.7, 50);
 }
 
+/** A small window in the front of a hut, a light behind it: four panes, and the snow under it yellow. The hut is a `hall` of the same x, y and w. */
+function litpane(sc: Scene, p: P): void {
+  const w = p.w ?? 64;
+  const x = p.x + Math.round(w * 0.2);
+  const y = p.y - 25;
+  for (let dy = -1; dy <= 10; dy++)
+    for (let dx = -1; dx <= 10; dx++) {
+      const frame = dx < 0 || dx > 9 || dy < 0 || dy > 9 || dx === 4 || dx === 5 || dy === 4;
+      if (frame) sc.put(x + dx, y + dy, R.wood, dy < 0 ? 0.8 : 0.34, p.y + 1);
+      else sc.put(x + dx, y + dy, R.fire, 0.92 - 0.05 * Math.hypot(dx - 5, dy - 6), p.y + 1);
+    }
+}
+
 /** Smoke at the toll-house, once it has a roof on, and that roof: boards, going back with the walls. */
 function tollroof(sc: Scene, p: P): void {
   const w = p.w ?? 56;
@@ -76,12 +89,21 @@ function tollroof(sc: Scene, p: P): void {
   if (p.v === 'lit') smoke(sc, p.x + 12, eave - 20, 28, 0.7, 53);
 }
 
-/** Meat or fish hung to keep under the eave of a hut. The hut is a `hall` of the same x, y and w. */
+/** Meat or fish hung to keep under the eave of a hut, or a couple of cheeses (`v: 'cheese'`). The hut is a `hall` of the same x, y and w. */
 function eavemeat(sc: Scene, p: P): void {
   const w = p.w ?? 64;
   const x0 = p.x + Math.round(w * 0.1);
   const y0 = p.y - 33;
   for (let k = 0; k < 13; k++) sc.put(x0 - 1 + k, y0, R.wood, 0.16, p.y);
+  if (p.v === 'cheese') {
+    // Two rounds of it, white, each in a net on a cord.
+    for (const cx of [x0 + 2, x0 + 9]) {
+      const drop = cx === x0 + 2 ? 4 : 6;
+      for (let k = 1; k < drop; k++) sc.put(cx, y0 + k, R.wood, 0.3, p.y);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++) if (Math.hypot(dx / 3.4, dy / 2.6) < 1) sc.put(cx + dx, y0 + drop + 2 + dy, R.cream, 0.86 - 0.05 * dx - 0.09 * dy, p.y);
+    }
+    return;
+  }
   for (let i = 0; i < 4; i++) {
     const len = 8 + Math.floor(hash2(i, p.x, 83) * 5);
     for (let k = 1; k < len; k++) {
@@ -328,6 +350,7 @@ Object.assign(PROPS, {
   roofpatch: { draw: roofpatch },
   roofsmoke: { draw: roofsmoke },
   tollroof: { draw: tollroof },
+  litpane: { draw: litpane },
   eavemeat: { draw: eavemeat },
   fishrack: cast(fishrack, 19, 3),
   logpile: cast(logpile, 20, 3),

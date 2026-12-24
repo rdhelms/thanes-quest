@@ -121,7 +121,7 @@ const TELL = `(() => {
   const s = g.shell.sim.state, p = s.player;
   const quests = Object.fromEntries(Object.entries(s.flags).filter(([k]) => k.startsWith('quest:')).map(([k, v]) => [k.slice(6), v]));
   return JSON.stringify({ tick: s.tick, room: s.room, x: Math.round(p.x), y: Math.round(p.y), hp: Math.round(p.hp), maxHp: p.maxHp,
-    level: p.level, silver: p.gold, score: s.score, scored: s.scored, dead: !!p.dead, weapon: p.weapon || null, quests, won: !!s.won });
+    silver: p.gold, score: s.score, scored: s.scored, dead: !!p.dead, weapon: p.weapon || null, quests, won: !!s.won });
 })()`;
 
 const PAUSE = `(() => { const g = window.game; if (!g) return 1; const m = g.shell.modal; if (!(m && m.k === 'msg' && m.any) && !g.shell.sim.state.player.dead) window.dispatchEvent(new Event('blur')); return 1; })()`;

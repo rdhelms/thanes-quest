@@ -84,7 +84,6 @@ function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: numb
   // tapping, or plays with a slow hand.
   const halt = Number(process.env.HALT ?? 0);
   const send = (it: Intent[]): void => {
-    if (p.pendingLevels > 0) it = [...it, { t: 'level', pool: 'hp' }];
     sim.step(it);
     for (const e of sim.drain())
       if (e.t === 'note' && e.text === 'Parried!') {
@@ -536,7 +535,6 @@ function fuzz(ticks: number): void {
         for (const q of paces) if (sc.blocked(q.x, q.y) || q.y <= sc.walkTop || q.y >= 166) note(`a route off the ground in ${sim.state.room}`);
         if (paces.length) intents.push({ t: 'move', dx: paces[0].dx, dy: paces[0].dy });
       }
-      if (sim.p.pendingLevels > 0) intents.push({ t: 'level', pool: pick(['hp', 'mp', 'sp'] as const) });
       sim.step(intents);
       sim.drain();
       // What must always hold.
@@ -629,7 +627,7 @@ function campaign(rounds: number): void {
     }
   }
   const p = sim.p;
-  console.log(`Level ${p.level}, blade ${p.skills.blade.lv}, score ${sim.state.score}, ${Number(sim.state.flags.kills ?? 0)} foes felled.`);
+  console.log(`Blade ${p.skills.blade.lv}, score ${sim.state.score}, ${Number(sim.state.flags.kills ?? 0)} foes felled.`);
 }
 if (mode === 'campaign') campaign(Number(process.argv[3] ?? 10));
 
@@ -723,7 +721,7 @@ function tries(): void {
         for (const k of t.if ?? []) {
           const one = 'any' in k ? k.any[0] : k;
           if ('flag' in one) sim.state.flags[one.flag] = one.is ?? one.min ?? true;
-          if ('settle' in one) Object.assign(sim.state.flags, { 'thaw.home': true, [`back.${one.settle.replace(':', '.')}`]: 1 });
+          if ('settle' in one) Object.assign(sim.state.flags, { 'hearth.lit': true, 'thaw.home': true, [`back.${one.settle.replace(':', '.')}`]: 1 });
         }
         sim.enterRoom(id, 160, 140);
         sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
@@ -759,7 +757,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes'];
+const MODES = ['way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1352,3 +1350,9 @@ if (mode === 'says') saysCheck();
 import { scenes, scenesCheck } from './scenes';
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
+
+// ---------------------------------------------------------------------------------------------
+// Said: whatever somebody has just named, they can be asked about (tools/said.ts).
+
+import { saidCheck } from './said';
+if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');

@@ -1,0 +1,87 @@
+// Getting whoever keeps a place to leave it without a fight. Reavers sitting on a camp or a roof of
+// somebody else's will go for silver, so much a head, and stay gone; wolves at a kill will follow
+// meat thrown out past them, and be gone for a day. Which of them would is told of the kind
+// (EnemyDef.leaves), and what is kept in it for the place is one flag, `left.<room>`: the tick they
+// are back, or as good as never.
+
+import { threat } from './combat';
+import { parseWild } from './frontier';
+import { gainSkill, hasPerk } from './growth';
+import { inWords, priceOf } from './price';
+import { DAY_LENGTH, type Sim } from './sim';
+import type { ActorState } from './types';
+
+type For = 'silver' | 'meat';
+
+/** Those who keep the ground here and would leave it for this, if it is all of them, and nothing has been started. */
+function keepers(sim: Sim, what: For): ActorState[] {
+  if (!parseWild(sim.state.room)) return [];
+  const here = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai !== 'prey');
+  const would = here.every((a) => (a.ai.post ?? 0) > 0 && !a.id.includes(':hold') && sim.content.enemies[a.ref]?.leaves === what && !threat(sim, a));
+  return would ? here : [];
+}
+
+/** What they would leave for: so much for each of them, and half to somebody with a good name. */
+const asked = (sim: Sim, n: number): number => {
+  const all = n * priceOf(sim, 'reaver.leave');
+  return hasPerk(sim, 'goodname') ? Math.ceil(all / 2) : all;
+};
+
+const food = (sim: Sim): string | undefined => sim.content.settle?.food.find((id) => (sim.p.inv[id] ?? 0) > 0 && !sim.content.items[id].nouns.includes('cheese'));
+
+/** Is there anybody here to be paid to leave, or led off with meat that is carried? */
+export function wouldLeave(sim: Sim, what: For): boolean {
+  return keepers(sim, what).length > 0 && (what === 'silver' || !!food(sim));
+}
+
+function gone(sim: Sim, list: ActorState[], until: number): void {
+  sim.state.flags[`left.${sim.state.room}`] = until;
+  sim.rs.actors = sim.rs.actors.filter((a) => !list.includes(a));
+  sim.award(`left.${sim.state.room}`, 3);
+}
+
+/** Reavers paid to leave: what they want is said the first time it comes up, and taken the second. True if they have gone. */
+export function payOff(sim: Sim, only?: string): boolean {
+  const list = keepers(sim, 'silver');
+  const f = sim.state.flags;
+  const words = sim.content.frontier!.text.leave;
+  if (!list.length) return sim.say(words.nobody), false;
+  const cost = asked(sim, list.length);
+  const fill = (text: string): string => text.replace('%d', inWords(cost)).replace('%D', inWords(cost).replace(/^./, (c) => c.toUpperCase()));
+  if (!f[`asked.${sim.state.room}`] || only === 'ask') {
+    f[`asked.${sim.state.room}`] = true;
+    return sim.say(fill(list.length > 1 ? words.ask : words.askOne)), false;
+  }
+  if (sim.p.gold < cost) return sim.say(fill(words.short)), false;
+  sim.p.gold -= cost;
+  gone(sim, list, Number.MAX_SAFE_INTEGER);
+  sim.sound('quest');
+  sim.say(fill(list.length > 1 ? words.paid : words.paidOne));
+  gainSkill(sim, 'speech', 20);
+  return true;
+}
+
+/** Meat thrown out for wolves to follow. */
+export function lure(sim: Sim): void {
+  const list = keepers(sim, 'meat');
+  const words = sim.content.frontier!.text.leave;
+  const meat = food(sim);
+  if (!list.length) return sim.say(words.nothing);
+  if (!meat) return sim.say(words.noMeat);
+  sim.lose(meat);
+  gone(sim, list, sim.state.tick + DAY_LENGTH);
+  sim.sound('take');
+  sim.say((list.length > 1 ? words.lured : words.luredOne).replace('%s', sim.named(meat, 1, true)));
+  gainSkill(sim, 'tracking', 12);
+}
+
+/** "Pay them to leave", "ask them to go", "throw the meat to the wolves", however it is said. True if this was one, and is answered. */
+export function leaveLine(sim: Sim, line: string): boolean {
+  const l = line.trim().toLowerCase().replace(/[?.!]+$/, '');
+  if (/^(?:pay|bribe|buy off|pay off)\s+(?:the |these |those )?(?:them|him|her|it|men|man|reavers?|bandits?|robbers?|camp|both|all)?(?:\s+(?:off|to\s+.*|silver|money|\w+ silver))?$/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim), true;
+  if (/^(?:ask|tell|get|make)\s+(?:the |these |those )?(?:them|him|her|men|man|reavers?|bandits?|robbers?)\s+(?:to\s+)?(?:leave|go|move|clear off|be off)\b/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim, 'ask'), true;
+  if (/^(?:throw|toss|give|feed|chuck|leave|drop|offer)\s+(?:(?:them|it|the wol(?:f|ves)|wol(?:f|ves))\s+)?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?:\s+(?:to|at|for|past|near|by)\s+.*)?$/.test(l) && wouldLeave(sim, 'meat')) return lure(sim), true;
+  // Nobody here, or not in a mood for it.
+  if (/^(?:pay|bribe)\b.*\bto (?:leave|go|move|clear off|be off|go away)$/.test(l) && !sim.parser.parse(line).ok) return sim.say(sim.content.frontier!.text.leave.nobody), true;
+  return false;
+}

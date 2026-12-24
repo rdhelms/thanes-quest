@@ -1,13 +1,17 @@
 // Named behaviours: the few things rooms and items need that the rule language cannot express.
 // Data refers to them by name with { run: 'name' }.
 
-import { gainSkill, hostile, mend, threat } from '../engine/combat';
+import { hostile, mend, threat } from '../engine/combat';
+import { gainSkill, hasPerk } from '../engine/growth';
+import { lure, payOff } from '../engine/leave';
+import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
-import { run } from '../engine/rules';
+import { toldAt } from '../engine/glimpse';
+import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
-import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
+import { burns, camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, needs, settled, settleDo, settleGive, settleKeep, settleMark, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
+import { carrierSays, needs, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { noFireHere, stormLeft } from '../engine/weather';
@@ -84,7 +88,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (!toll || !sim.rs.actors.some((a) => a.id.startsWith(`${id}:hold`) && hostile(sim, a))) return;
     const f = sim.state.flags;
     const p = sim.p;
-    if (only === 'free') return void letBy(sim, id);
+    if (only === 'free') return letBy(sim, id), gainSkill(sim, 'speech', 20);
     // What they would take: the goods they deal in, every one carried, and the silver, unless the goods are taken instead of it.
     const goods = (toll.goods ?? []).map((g) => [g, spare(sim, g)] as const).filter(([, n]) => n > 0);
     const coin = toll.instead && goods.length ? 0 : toll.price ? (p.gold >= toll.price ? toll.price : 0) : p.gold;
@@ -99,12 +103,21 @@ export const behaviours: Record<string, Behaviour> = {
       f[`toll.${id}`] = true;
       return void sim.say(fill(goods.length && toll.askGoods ? toll.askGoods : toll.ask));
     }
-    const said = fill(goods.length && toll.paidGoods ? toll.paidGoods : toll.paid);
-    p.gold -= coin;
+    // Somebody with a good name gets half of it back.
+    const back = hasPerk(sim, 'goodname') ? Math.floor(coin / 2) : 0;
+    const said = fill(goods.length && toll.paidGoods ? toll.paidGoods : toll.paid) + (back ? ` ${sim.text('tollHalf', String(back))}` : '');
+    p.gold -= coin - back;
     for (const [g, n] of goods) sim.lose(g, n);
     letBy(sim, id);
     sim.say(said);
+    gainSkill(sim, 'speech', 20);
   },
+
+  /** Whoever keeps this ground paid to leave it (`ask`: only what they would want), or led off it with meat. */
+  payOff: (sim, arg) => {
+    if (payOff(sim, arg === undefined ? undefined : String(arg))) behaviours.bountyCheck(sim);
+  },
+  lure: (sim) => lure(sim),
 
   /** Those holding a pass let the traveller by: they are gone from it, or stand aside, and it is open. */
   letBy: (sim, arg) => letBy(sim, String(arg ?? sim.state.room)),
@@ -423,26 +436,33 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** Runa's tonic: a little more health, for good; and what the cold took out put back, and kept back for half a day. */
-  /** Runa buys whatever has been picked out in the country (frostcaps have their own row): two silver each. */
+  /** Runa buys whatever has been picked out in the country (frostcaps have their own row): one at a time. */
+  /** The pot that comes with the first thing Runa teaches, for whoever has none. */
+  potToo: (sim) => {
+    if (sim.p.inv.brewpot) return;
+    sim.give('brewpot');
+    sim.note(sim.text('potToo'));
+  },
   sellPicked: (sim) => {
     const b = sim.content.brew;
     const ids = Object.keys(b?.plants ?? {}).filter((id) => id !== 'herb' && (sim.p.inv[id] ?? 0) > 0);
     if (!ids.length) return void sim.say('"You\'ve nothing I\'d buy," says Runa. "Frostcaps I\'ll always take."');
-    const n = ids.reduce((k, id) => k + sim.p.inv[id], 0);
-    for (const id of ids) sim.lose(id, sim.p.inv[id]);
-    sim.p.gold += 2 * n;
+    sim.lose(ids[0]);
     sim.sound('take');
-    sim.say(`Runa goes through what you have picked, a handful at a time, and smells some of it. "${n === 1 ? 'Two silver' : `${2 * n} silver`}. I'd have picked it myself, but my knees would rather you did."`);
+    sim.say(`Runa takes ${sim.named(ids[0], 1, true)}, and smells it. "{Price:runa.plant} silver. I'd have picked it myself, but my knees would rather you did."`);
+    pay(sim, '+runa.plant');
+    soldFor(sim, '+runa.plant');
   },
 
-  /** Halla buys a draught that was brewed: one, the first in the pack, for three silver. */
+  /** Halla buys a draught that was brewed: one, the first in the pack. */
   sellBrew: (sim) => {
     const id = Object.keys(sim.p.inv).find((k) => k.startsWith('brew:') && sim.p.inv[k] > 0);
     if (!id) return;
     sim.lose(id);
-    sim.p.gold += 3;
     sim.sound('take');
-    sim.say(`Halla unstops the ${sim.content.items[id]?.name ?? 'draught'}, smells it, and stops it again. "Three silver." It goes on the shelf behind her, with the red ones. "If anybody dies of it, I never saw you."`);
+    sim.say(`Halla unstops the ${sim.content.items[id]?.name ?? 'draught'}, smells it, and stops it again. "{Price:halla.brew} silver." It goes on the shelf behind her, with the red ones. "If anybody dies of it, I never saw you."`);
+    pay(sim, '+halla.brew');
+    soldFor(sim, '+halla.brew');
   },
 
   tonic: (sim) => {
@@ -471,7 +491,7 @@ export const behaviours: Record<string, Behaviour> = {
       const mine = camp(sim);
       if (!cast && mine?.room === sim.state.room && (p.inv[c.fuel] ?? 0) > 0) {
         sim.lose(c.fuel);
-        feed(sim, sim.state.tick + c.burns);
+        feed(sim, sim.state.tick + burns(sim));
         return sim.say('You put the wood on a stick at a time, the way Halla does, so as not to smother it. It will burn a good while yet.');
       }
       return no('There is a fire burning here already. Sit by it.');
@@ -586,7 +606,7 @@ export const behaviours: Record<string, Behaviour> = {
     // Slept under furs, a body wakes readier than it lay down, and learns the quicker for it.
     const under = sim.content.make?.home.rested;
     const rested = !!under && !!f[`home.done.${under}`];
-    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75);
+    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75 * (hasPerk(sim, 'welcomeguest') ? 2 : 1));
     sim.award('home.slept', 3);
     sim.say((f['home.done.roof'] ? t.sleep : t.sleepDraught) + (rested ? ` ${sim.content.make!.words.rested}` : ''));
   },
@@ -704,11 +724,22 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** Odd improves what the player carries. `arg` is "weapon" or "armor". Each step costs more than the last. */
+  /** What a find turned out to hold ("silver*14 ore*2"): the words of it are settled where it stands, as its telling is. */
+  spoils: (sim, arg) => {
+    for (const part of toldAt(String(arg ?? ''), sim.state.room, sim.state.flags).split(' ').filter(Boolean)) {
+      const [what, n] = part.split('*');
+      if (what === 'silver') sim.p.gold += Number(n ?? 1);
+      else sim.give(what, Number(n ?? 1));
+    }
+  },
+
   /** The country coming back (see engine/settle.ts): `arg` is what is done, or said. */
   settle: (sim, arg) => {
     const [what, of] = String(arg).split(':');
     if (what === 'give') settleGive(sim, of as Want);
-    else if (what === 'talk') settleTalk(sim, of);
+    else if (what === 'pay') settlePay(sim);
+    else if (what === 'pane') settlePane(sim);
+    else if (what === 'talk') settleTalk(sim);
     else if (what === 'carrier') carrierSays(sim);
     else if (what === 'mark') settleMark(sim);
     else if (what === 'sleep') settleSleep(sim);
@@ -836,11 +867,11 @@ export const behaviours: Record<string, Behaviour> = {
     }
     const n = Number(f['bounty.n'] ?? 0);
     // Each task lies further out than the last, and is somewhere still in need of it.
-    // Somewhere with something living in it by day, that nobody has been at yet.
+    // Somewhere with something living in it by day, that is there as things stand, and that nobody has been at yet.
     const fresh = (x: number, y: number): boolean =>
       !sim.state.rooms[wildId(x, y)]?.dead.length &&
       !tamed(sim, wildId(x, y)) &&
-      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => s.when !== 'night' && sim.content.enemies[s.kind]?.ai !== 'prey');
+      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
     // Further out each time at first, starting just beyond the valley; after that, anywhere in the
     // far country that still wants it.
     const edge = sim.content.frontier?.valley?.reach ?? 1;
@@ -855,6 +886,8 @@ export const behaviours: Record<string, Behaviour> = {
       return;
     }
     f['bounty.room'] = def.id;
+    // What was news of the last of them is not news of this one.
+    delete f['bounty.news'];
     f['bounty.name'] = def.name;
     f['bounty.way'] = wayTo(found.x, found.y);
     f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
@@ -876,6 +909,24 @@ export const behaviours: Record<string, Behaviour> = {
     sim.note("That is the Elder's work done. She will want to hear of it.");
   },
 
+  /**
+   * Come by day to the place the Elder named, and whatever she wanted gone from there is gone: moved on
+   * with the thaw, or by itself. That is what she wanted to know, and it is done.
+   */
+  bountyGone: (sim) => {
+    const f = sim.state.flags;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || sim.daylight() < 1) return;
+    // Led off it for a day is not gone.
+    if (Number(f[`left.${sim.state.room}`] ?? 0) > sim.state.tick) return;
+    // The reavers with the sledge have business of their own, and that is not done by their being elsewhere.
+    if (sights(sim.content).get(sim.state.room)?.id === 'bier') return;
+    if (sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai !== 'prey')) return;
+    f['bounty.done'] = true;
+    f['bounty.news'] = ` ${sim.text('bounty.goneNews')}`;
+    sim.setQuest('bounty', 2);
+    sim.say(sim.text('bounty.gone'));
+  },
+
   /** The Elder pays for finished work. */
   bountyPay: (sim, arg) => {
     const f = sim.state.flags;
@@ -888,7 +939,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.award(`bounty.${n}`, 5);
     sim.sound('quest');
     f['bounty.n'] = n + 1;
-    for (const k of ['bounty.room', 'bounty.done', 'goal']) delete f[k];
+    for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'goal']) delete f[k];
     f['quest:bounty'] = 0;
   },
 

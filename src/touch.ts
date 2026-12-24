@@ -105,7 +105,7 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
     // The keyboard stays up, for the next line: what is said back is shown above it.
     // Over an open box or menu the line is kept, and sent as it is put away.
     const m = shell.modal;
-    // A choice that must be made (a level, or what now after dying) is made by its own rows.
+    // A choice that must be made (what now, after dying) is made by its own rows.
     if (m?.k === 'list' && !m.cancel) shell.input = '';
     else if (m) {
       shell.input = line.trim() ? line : '';

@@ -1,0 +1,196 @@
+// What the people out in the country say (Content.settle.talk): asked about anything, they answer from
+// how things stand where they live. What the weather is doing and will do, what keeps ground near by,
+// where the deer feed, who their neighbours are, what they are short of and who sends it, what was
+// done to the house and brought to the door, and by whom. Nothing is said that is not so.
+
+import { depthOf, keeperAt, parseWild, roomOf, wayTo, wildId } from './frontier';
+import { plural } from './combat';
+import { mix } from './noise';
+import { byRoad, calledIn, lacking, listed, lived, nameOf, num, placeOn, places, roadWays, settled, supply, waitsFor, wants, wintry, count, type Place } from './settle';
+import { ahead, skyNow } from './weather';
+import { herdOf } from './wildlife';
+import type { Sim } from './sim';
+import type { Want } from './types';
+
+/** Every sentence begun with a capital, whatever was put at the front of it. */
+const cap = (s: string): string => s.replace(/(^\W*|[.!?]"? "?)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+const low = (s: string): string => s[0].toLowerCase() + s.slice(1);
+const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const DAY = 9600;
+
+/** The weather there is, and what it is going to do, as somebody would say it. */
+export const skyWords = (sim: Sim): { now: string; next: string } => {
+  const [sky, next] = [skyNow(sim), ahead(sim)];
+  // More of the same is only good news when it is good.
+  return { now: sim.content.settle?.talk.now[sky] ?? '', next: next === 'fair' && !['clear', 'overcast'].includes(sky) ? 'same' : next };
+};
+
+/** What keeps its own ground nearest to a place, within a couple of ridges: what it is, where, and which way. */
+function keptNear(sim: Sim, x: number, y: number): { what: string; id: string; way: string } | null {
+  const c = sim.content;
+  let best: { what: string; id: string; way: string; d: number } | null = null;
+  for (let dx = -2; dx <= 2; dx++)
+    for (let dy = -2; dy <= 2; dy++) {
+      const d = Math.hypot(dx, dy);
+      if (!d || (best && d >= best.d) || depthOf(c, x + dx, y + dy) < 1 || !keeperAt(c, x + dx, y + dy)) continue;
+      const id = wildId(x + dx, y + dy);
+      if (!sim.kept(id)) continue;
+      const there = roomOf(c, id)!.spawns!.filter((s) => s.post);
+      const kind = c.enemies[there[0].kind];
+      best = { what: low(plural(kind.name, there.filter((s) => s.kind === there[0].kind).length)), id, way: wayTo(dx, dy), d };
+    }
+  return best;
+}
+
+/** Which way the nearest deer feed, if any do near by. */
+function herdNear(sim: Sim, x: number, y: number): string | null {
+  const near: [number, string][] = [];
+  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if ((dx || dy) && herdOf(sim.content, x + dx, y + dy)) near.push([Math.hypot(dx, dy), wayTo(dx, dy)]);
+  return near.sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
+}
+
+/** What a word asked about is about, to them: a subject, or somebody's name. */
+function subjectOf(sim: Sim, p: Place | null, word: string): string | null {
+  const s = sim.content.settle!;
+  const one = word.replace(/s$/, '');
+  if (Object.keys(s.talk.manner).includes(word) && !/^settler/.test(word)) return `person:${word}`;
+  const yard = p ? s.trades[p.trade] : null;
+  if (yard && [...yard.yard.nouns, ...(yard.sells ?? []).map((x) => x.item)].some((n) => n === word || n === one)) return 'work';
+  // The word itself before the word without its s: tracks are not the track.
+  for (const n of [word, one]) for (const [subject, words] of Object.entries(s.talk.about)) if (words.split(' ').includes(n)) return subject;
+  // A place by name, or by a word of it: whoever lives there, or whatever keeps it.
+  if (word.length > 2 && word !== 'the') {
+    const has = (name: string): boolean => name.toLowerCase().split(/[^a-z]+/).includes(word);
+    const q = places(sim).find((r) => settled(sim, r.id) && r.id !== p?.id && has(calledIn(sim, r)));
+    if (q) return `person:${q.who}`;
+    const k = p && keptNear(sim, p.x, p.y);
+    if (k && (has(roomOf(sim.content, k.id)!.name) || has(k.what) || has(k.what.replace(/s$/, '')))) return 'seen';
+    if (p && has(calledIn(sim, p))) return 'house';
+  }
+  return null;
+}
+
+/** Somebody who lives out there, or is waiting to: what they say, asked about something, or null if it is nothing they know of. `''` is only being talked to. */
+export function settlerSays(sim: Sim, who: string, word: string): string | null {
+  const s = sim.content.settle;
+  const manner = s?.talk.says[s.talk.manner[who]];
+  if (!s || !manner) return null;
+  const here = placeOn(sim, sim.state.room);
+  const p = here && settled(sim, here.id) ? here : null;
+  const waits = p ? null : waitsFor(sim, who);
+  if (!p && !waits) return null;
+  const day = Math.floor(sim.state.tick / DAY);
+  // One way of putting it today, and perhaps another tomorrow; and not the one just heard.
+  const say = (key: string, put: Record<string, string> = {}): string => {
+    const all = manner[key].map((t) => cap(Object.entries({ w: nameOf(sim, who), ...put }).reduce((a, [k, v]) => a.replaceAll(`%${k}`, v), t.replaceAll('%now', skyWords(sim).now))));
+    const fresh = all.filter((t) => !sim.spoken.includes(t));
+    const from = fresh.length ? fresh : all;
+    return from[mix(tally(who), tally(key), day) % from.length];
+  };
+  const at = p ?? waits!;
+  const near = lived(sim).filter((q) => q.id !== at.id).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y));
+  const whither = (q: { x: number; y: number }): string => (waits ? wayTo(q.x, q.y) : wayTo(q.x - at.x, q.y - at.y));
+  const sky = (): string => say(`sky.${skyWords(sim).next}`);
+  const seen = (): string => {
+    const k = keptNear(sim, at.x, at.y);
+    if (k) return say('seen', { k: k.what, p: roomOf(sim.content, k.id)!.name.replace(/^The /, 'the '), d: k.way });
+    const h = herdNear(sim, at.x, at.y);
+    return h ? say('herd', { d: h }) : say('unseen');
+  };
+  const person = (id: string): string | null => {
+    const q = places(sim).find((r) => r.who === id && settled(sim, r.id));
+    if (q) return say('person', { n: nameOf(sim, id), p: calledIn(sim, q), d: whither(q) });
+    // (Of one still at the inn, to somebody at the inn beside them, there is nothing to say but where to look.)
+    return waitsFor(sim, id) && !waits ? say('waiting', { n: nameOf(sim, id) }) : null;
+  };
+  const toll = (): string => {
+    const q = places(sim).find((r) => r.kind === 'stone' && settled(sim, r.id));
+    return q ? say('toll.lived', { n: nameOf(sim, q.who) }) : say('toll');
+  };
+
+  if (waits) {
+    // The barrow is a hill, to anybody who has not got one with a wheel.
+    if (word === 'barrow') return null;
+    const held = sim.kept(waits.id) ? roomOf(sim.content, waits.id)!.spawns!.filter((x) => x.post) : [];
+    const put = { p: calledIn(sim, waits), d: wayTo(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
+    // Whoever holds it might be got to go without a fight, and so it is said.
+    const go = held.length ? sim.content.enemies[held[0].kind].leaves : undefined;
+    const house = (): string => say(num(sim, waits.id, 'lit') ? 'wait.lit' : held.length ? 'wait.held' : 'wait.house', { ...put, g: go ? say(`wait.${go}`) : '' });
+    if (!word) return say(num(sim, waits.id, 'lit') ? 'wait.lit' : 'wait.hello', put);
+    const about = subjectOf(sim, waits, word);
+    if (about?.startsWith('person:')) return about.slice(7) === who ? say('wait.hello') : person(about.slice(7));
+    switch (about) {
+      case 'house': case 'work': case 'near': case 'wood': case 'food': case 'kin': return house();
+      case 'sky': return sky();
+      case 'seen': return seen();
+      case 'winter': case 'why': return say(wintry(sim) ? 'wait.winter' : 'winter.off');
+      case 'ground': case 'toll': return about === 'toll' ? toll() : say(about);
+      default: return ['settling', 'newhut', 'name'].includes(word) ? house() : null;
+    }
+  }
+
+  const place = p!;
+  const short = lacking(sim, place.id);
+  const grown = !!num(sim, place.id, 'grown');
+  const item = (key: string): string => sim.named(String(sim.state.flags[`back.${place.id}.${key}`]), 1, true);
+  const how = (): string => {
+    if (short.length) return say('short', { s: listed(short.map((x) => s.words[`of.${x}`])) });
+    return say(grown ? 'grown' : 'well');
+  };
+  const goods = (want: Want): string => {
+    const trade = s.trades[place.trade];
+    if (trade.gives === want) return say(`${want}.gives`);
+    if (short.includes(want)) return say(`${want}.short`);
+    const by = supply(sim).get(place.id)?.[want];
+    if (by === 'hand' || !by) return say(by ? `${want}.hand` : grown ? 'grown' : 'well');
+    const q = placeOn(sim, by)!;
+    return say(`${want}.from`, { n: nameOf(sim, q.who), p: calledIn(sim, q) });
+  };
+  const neighbour = (): string => {
+    if (!near.length) return say('alone');
+    const q = near[0];
+    return say(Math.hypot(q.x - place.x, q.y - place.y) > 4 ? 'far' : 'near', { n: nameOf(sim, q.who), p: calledIn(sim, q), d: whither(q) });
+  };
+  const gift = (): string => (sim.state.flags[`back.${place.id}.gave`] ? say('gift', { f: item('gave') }) : sim.state.flags[`back.${place.id}.hung`] ? say('hung', { f: item('hung') }) : say('you'));
+  const house = (): string => say(`house.${place.kind === 'stone' || place.kind === 'camp' || place.kind === 'home' ? place.kind : 'hut'}`);
+
+  // Only talked to: what is most on their minds, and then one thing after another.
+  if (!word) {
+    const turn = num(sim, place.id, 'talked');
+    sim.state.flags[`back.${place.id}.talked`] = turn + 1;
+    const mind = [...(short.length ? [how] : []), ...(['storm', 'snow'].includes(skyWords(sim).next) ? [sky] : []), seen, neighbour, gift, ...(short.length ? [] : [how]), () => say('hello')];
+    return mind[turn % mind.length]();
+  }
+  const about = subjectOf(sim, place, word);
+  if (about?.startsWith('person:')) return person(about.slice(7));
+  switch (about) {
+    case 'sky': return sky();
+    case 'night': return say('night');
+    case 'road': return say('road', { s: roadWays(sim, place) });
+    case 'seen': return seen();
+    case 'house': case 'why': return house();
+    case 'wood': case 'food': return goods(about);
+    case 'near': return neighbour();
+    case 'village': {
+      const n = byRoad(sim, [place.x, place.y], [0, 0]);
+      return say('village', { c: n ? `${count(n)} ${n === 1 ? 'ridge' : 'ridges'}` : 'a good way' });
+    }
+    case 'winter': return say(wintry(sim) ? 'winter.on' : 'winter.off');
+    case 'kin': return grown ? say(who === place.kin ? 'grown' : 'kinned') : say('kin');
+    case 'you': return say('you');
+    case 'ground': return say('ground');
+    case 'gift': return gift();
+    case 'toll': return place.kind === 'stone' ? house() : toll();
+    case 'work': return null;
+  }
+  return ['settling', 'how'].includes(word) ? how() : null;
+}
+
+/** Said of something they only mentioned, or did not. */
+export const settlerShrugs = (sim: Sim, who: string, thing: string | null): string | null => {
+  const s = sim.content.settle;
+  const all = s?.talk.says[s.talk.manner[who]]?.[thing ? 'passing' : 'shrug'];
+  if (!all) return null;
+  const t = all[mix(tally(who), tally(thing ?? ''), sim.spoken.length) % all.length];
+  return cap(thing ? t.replace(/"%t/, `"${thing.replace(/^./, (c) => c.toUpperCase())}`).replaceAll('%t', thing) : t);
+};

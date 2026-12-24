@@ -86,7 +86,6 @@ export class Bot {
 
   step(intents: Intent[] = []): void {
     const sim = this.sim;
-    if (sim.p.pendingLevels > 0) intents = [...intents, { t: 'level', pool: 'hp' }];
     sim.step(intents);
     if (this.reloadEvery && sim.state.tick % this.reloadEvery === 0 && !sim.p.dead) sim.adopt(JSON.parse(JSON.stringify(sim.state)));
     this.minHp[sim.state.room] = Math.min(this.minHp[sim.state.room] ?? Infinity, Math.round(sim.p.hp));

@@ -103,10 +103,13 @@ export type Cond =
   | { flag: string; is?: Value; min?: number }
   /** Carrying this many of a thing (or, with a trailing *, of anything whose id starts so: "brew:*"). */
   | { has: string; n?: number }
-  | { gold: number }
+  /** This much silver, or as much as something costs (a price's id: see Content.prices). */
+  | { gold: number | string }
   | { near: string; d?: number }
   | { quest: string; is?: number; min?: number; max?: number }
   | { knows: string }
+  /** This effect of this plant has been found out (Content.brew): 'herb:warm'. */
+  | { learnt: string }
   | { skill: string; min: number }
   /** True after dark (or, with false, by day). */
   | { night: boolean }
@@ -157,6 +160,8 @@ export type Cond =
    * (somebody of it has come back somewhere), 'n:<how many places>'.
    */
   | { settle: string }
+  /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). */
+  | { leaves: 'silver' | 'meat' }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -170,7 +175,8 @@ export type Effect =
   /** Into the pack; whatever will not fit is left on the ground, to be fetched. `took` is a passing hint, given only if all of it was taken. */
   | { give: string; n?: number; took?: string }
   | { lose: string; n?: number }
-  | { gold: number }
+  /** Silver given or (less than nothing) taken; or a price by its id with a sign, '-halla.potion' paid and '+brekka.pelt' got for something sold. */
+  | { gold: number | string }
   | { score: number; id: string }
   | { quest: string; stage: number }
   /**
@@ -322,6 +328,8 @@ export interface NpcDef {
   dir?: Dir;
   /** Box to stroll around in: x0, y0, x1, y1. */
   wander?: [number, number, number, number];
+  /** Where to stand to talk to them, if they are behind something (a counter): near enough there is near enough to them. */
+  across?: [number, number];
   /** Sitting or kneeling where they are, facing `dir`, and staying so. */
   pose?: 'sit' | 'kneel';
   if?: Cond[];
@@ -520,6 +528,8 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: Topic;
+  /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
+  leaves?: 'silver' | 'meat';
   /**
    * While these hold (it has been talked with, say) it lets the player come and go on its ground, and
    * strikes only if it, or one of those with it, is struck.
@@ -795,7 +805,8 @@ export interface StoodDown {
  *   `{ gold: 0.5 }` half of it;
  * - `{trinket}` is one of the trinkets the country holds, and `{trinketName}` what it is called;
  * - any other `{key}` is filled from one of `variants`, the same one throughout a place, and never
- *   the same one in two places (see glimpse.ts): once each has been met, from `spare`.
+ *   the same one in two places (see glimpse.ts): once each has been met, from `spare`;
+ * - what is in it, where that differs, is given by `{ run: 'spoils', arg: '{take}' }`: "silver*14 ore*2".
  *
  * The thing it is about is named by the find's own id.
  */
@@ -824,6 +835,8 @@ export interface FindDef {
   variants?: Record<string, string>[];
   /** What fills in the same words once every one of `variants` has been told of somewhere else. */
   spare?: Record<string, string>;
+  /** Different things the same pattern turns out to be then, one to a place, over `spare`. */
+  spares?: Record<string, string>[];
 }
 
 /**
@@ -1129,6 +1142,8 @@ export interface FrontierDef {
   sights?: SightDef[];
   /** Things that may be met again and again out in the country, each a small problem the world's rules can solve. */
   finds?: FindDef[];
+  /** What a chest may hold besides a little silver: the things, by item id, and how they are told of ("two lumps of iron-stone"). */
+  stores?: { give: [string, number][]; say: string }[];
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**
@@ -1215,6 +1230,8 @@ export interface FrontierDef {
     tents: string;
     /** How a camp looks once nobody is left in it. */
     campQuiet: string;
+    /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
+    leave: Record<'ask' | 'askOne' | 'short' | 'paid' | 'paidOne' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string>;
     crag: string;
     deadtrees: string;
     shrineLook: string;
@@ -1233,6 +1250,8 @@ export interface FrontierDef {
     chestKept?: string[];
     chestKeptOpen?: string[];
     chestEmpty: string;
+    /** A chest opened, with something in it to use: %g is what, %s the silver. */
+    chestGoods?: string;
     /** Frostcaps: one of these, by place. */
     herb: string | string[];
     herbTake: string;
@@ -1337,6 +1356,12 @@ export interface BrewEffect {
   breath?: number;
   /** A flag set to the tick it wears off: a boon (`might`, `light`) the engine knows. */
   boon?: string;
+  /** Another flag set for as long. */
+  also?: string;
+  /** What it does, plainly, to be planned with: "keeps the cold off you". How long is said after it, if it lasts. */
+  does: string;
+  /** When it is just what is wanted: whoever carries a draught of it is offered it then. */
+  wanted?: Cond[];
   ticks?: number;
   /** A bad one: brewing a draught with it is a risk. */
   bad?: boolean;
@@ -1386,6 +1411,16 @@ export interface BrewWords {
   journal: string;
   nothingOf: string;
   recipes: string;
+  /** What a draught may be asked for by, and the effect that answers it: "cold", "the dark". */
+  needs: Record<string, string>;
+  /** %e: an effect asked for by name that two things carried would give, if any were known to. */
+  noneFor: string;
+  /** %s: what a brewed draught does. */
+  doesLine: string;
+  /** %s: how long what was drunk will last. */
+  lasts: string;
+  /** Heads the journal's list of what is known to go together. */
+  known: string;
   noRecipes: string;
   /** Gone looking for a plant that was here: picked already, or not showing in this weather. `%s` is the plant. */
   had: string;
@@ -1537,6 +1572,8 @@ export interface Content {
   spells: Record<string, SpellDef>;
   words: Record<string, WordDef>;
   perks: PerkDef[];
+  /** What things cost, by id: said in any text as {price:id} (in words), {Price:id} or {cost:id} (in figures). See price.ts. */
+  prices?: Record<string, PriceDef>;
   /** Country beyond the hand-made map, generated as it is walked into. */
   frontier?: FrontierDef;
   /** Rules tried in every room, after the room's own. */
@@ -1580,6 +1617,8 @@ export interface Content {
    * ("who are the reavers?") or to ASK with nobody near. Only what the hero has seen or been told.
    */
   wonder?: Record<string, Topic>;
+  /** What anybody would know, asked about something they have just mentioned. */
+  common?: CommonDef;
   /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
   related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
@@ -1687,7 +1726,8 @@ export interface PlayerState {
   maxSp: number;
   level: number;
   xp: number;
-  pendingLevels: number;
+  /** How much of late has gone into what builds up health, mana and stamina (see growth.ts). */
+  bent?: { hp: number; mp: number; sp: number };
   skills: Record<string, Skill>;
   inv: Record<string, number>;
   weapon: string | null;
@@ -1748,7 +1788,6 @@ export type Intent =
    * be that something is too far away: the simulation then asks for that walk instead of refusing.
    */
   | { t: 'say'; line: string; afoot?: boolean }
-  | { t: 'level'; pool: 'hp' | 'mp' | 'sp' }
   /** Go on through the door (by its place in the room's list) the player stands at. */
   | { t: 'through'; door: number }
   /** Walk to a place already been to, by the way already known (see journey.ts). */
@@ -1757,6 +1796,14 @@ export type Intent =
   | { t: 'ease'; gentle: boolean };
 
 /** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
+/** What a thing costs, or, with `fetches`, what somebody gives the hero for it (less, for a while, the more of it they have been sold). */
+export interface PriceDef {
+  base: number;
+  fetches?: true;
+  /** What moves it, and by how much. */
+  by?: { if: Cond[]; add: number }[];
+}
+
 export interface ChoiceRow {
   label: string;
   line?: string;
@@ -1765,8 +1812,8 @@ export interface ChoiceRow {
 }
 
 export type SimEvent =
-  /** Something to be read. `idle` marks news that keeps: it need not stop a fight to be told. */
-  | { t: 'say'; text: string; who?: string; idle?: boolean }
+  /** Something to be read. */
+  | { t: 'say'; text: string; who?: string }
   /** A conversation with this character has begun or continued. */
   | { t: 'talk'; char: string }
   /** A passing remark that does not stop play. */
@@ -1866,6 +1913,8 @@ export interface MakeRecipe {
   by?: { who: string; silver: number; if?: Cond[]; not?: string; /** What they say to somebody short of it. */ short: string };
   /** What it does for whoever has it, in a sentence. */
   why: string;
+  /** Another way to come by one, told to whoever has not got what it takes. */
+  or?: string;
   done: string;
 }
 
@@ -1899,6 +1948,8 @@ export interface MakeWords {
   /** Said after what has been made: that it was put on, or readied. */
   puton: string;
   putonPair: string;
+  /** Added when a practised hand has made as many again. */
+  twice: string;
   nocked: string;
   /** What of a thing in the pack: "It could go into %s." */
   uses: string;
@@ -2081,6 +2132,12 @@ export type Want = 'wood' | 'food';
 export interface SettleDef {
   /** When the country can begin to come back. */
   if: Cond[];
+  /**
+   * While the winter still holds (until these), only these few would live out there: people who are in
+   * the valley already, waiting somewhere for a roof (see the `waits:` condition). They want more wood
+   * put by, nobody sets out in a storm, and nobody else comes to join them until it is over.
+   */
+  winter?: { until: Cond[]; who: string[]; wood: number };
   /** The places that can be lived in again, by cell ("1,3"), and who comes to each. */
   sites: Record<string, SettleSite>;
   /** Who comes to a second hut beside the player's own. */
@@ -2090,6 +2147,12 @@ export interface SettleDef {
   food: string[];
   /** Armfuls of wood it takes to mend a hut, to build one, and to roof the stone house. */
   roof: Record<'hut' | 'camp' | 'stone' | 'home', number>;
+  /** What else is wanted besides wood where there is building to do (an item, one of it), and for which of them. */
+  nails: { item: string; for: ('hut' | 'camp' | 'stone' | 'home')[] };
+  /** What goes in the wall of a house that is lived in, with a light behind it: seen through any weather, there and one place off. */
+  pane: string;
+  /** What a settler's missing wood or food can be paid for with instead: a price (Content.prices). */
+  share: string;
   /** How much must be put by before anybody would come, and how much more sees a place short of it right for good. */
   stock: Record<Want, number>;
   laid: Record<Want, number>;
@@ -2105,8 +2168,52 @@ export interface SettleDef {
   /** Somebody met on the roads by day (a character), once this many places are lived in. */
   carrier: { who: string; from: number };
   words: Record<string, string>;
-  /** Ways the same thing is said by different households. */
-  says: Record<string, string[]>;
+  /** What the people out there say, asked about anything (see settletalk.ts). */
+  talk: SettleTalk;
+}
+
+/** Ways of talking, and what is said in each: every line is filled in from how things stand when it is said. */
+export interface SettleTalk {
+  /** Which way of talking each of them has, by character. */
+  manner: Record<string, string>;
+  /** What the words somebody may ask about come to: subject -> the words, with spaces between. */
+  about: Record<string, string>;
+  /** The weather there is, as the beginning of a sentence. */
+  now: Record<string, string>;
+  /** manner -> what is being said -> ways of saying it. */
+  says: Record<string, Record<string, string[]>>;
+}
+
+/** What anybody would know, asked about something they had just mentioned and have nothing of their own to say about (see asked.ts). */
+export interface CommonDef {
+  facts: CommonFact[];
+  /** Which way of putting it each character has (an index into `says`). */
+  full: string[];
+  /** When somebody has something better to do than say what anybody knows. */
+  hush?: Record<string, Cond[]>;
+  /** Something only mentioned: said by character, or `*`. "%t" is the thing ("the shirt"), "%T" the same to begin with. */
+  passing: Record<string, string[]>;
+  /** Where somebody is: "at the inn", by room. */
+  where: Record<string, string>;
+  /** Put after that, by whoever is asked out in the country: ", back in the valley". */
+  afar: string;
+  /** Of somebody in the same room: "%n is right there." */
+  hereSays: [string, string];
+  /** "%n is %p." */
+  whereSays: [string, string];
+  /** "%n lives %p.": out in the country, by the way there. */
+  wildSays: [string, string];
+}
+export interface CommonFact {
+  /** The words it answers to, with spaces between. */
+  words: string;
+  if?: Cond[];
+  /** Not said by these: they know better. */
+  not?: string[];
+  /** Briefly, and at more length. "%sky" is the weather. */
+  says: [string, string];
+  /** Whatever else they have said themselves that touches on it is better than this. */
+  after?: true;
 }
 
 export interface SettleSite {

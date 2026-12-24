@@ -303,6 +303,15 @@ const ART: Record<string, string[]> = {
     '.krsssrk.',
     '..kkkkk..',
   ],
+  pane: [
+    'kkkkkkkkk',
+    'kHhkHhhhk',
+    'khhkhhhhk',
+    'kkkkkkkkk',
+    'kHhkHhhhk',
+    'khhkhhhhk',
+    'kkkkkkkkk',
+  ],
   icicles: [
     '.k..k..k.',
     'kHkkBkkHk',

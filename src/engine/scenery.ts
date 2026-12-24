@@ -1166,7 +1166,8 @@ function cairn(sc: Scene, p: P): void {
     sc.blockEllipse(x, y - 1, 25, 3);
     return;
   }
-  for (let k = 0; k < 5; k++) {
+  // Pulled apart, there is only the bottom of it.
+  for (let k = 0; k < (p.v === 'down' ? 1 : 5); k++) {
     const cy = y - 2 - k * 3;
     const rw = 9 - k * 1.5 + hash2(seed, k, 9);
     const off = (hash2(seed, k + 9, 9) - 0.5) * 2;

@@ -345,7 +345,7 @@ class Play {
     const lines: string[] = [];
     const light = sim.room.scene.kind === 'outdoor' ? (sim.daylight() < 0.3 ? 'night' : sim.daylight() < 0.6 ? 'dusk or dawn' : 'day') : 'indoors';
     lines.push(`== ${sim.room.name} ==  ${light}${sim.isDark() ? ', and too dark to see' : ''}`);
-    lines.push(`Health ${Math.ceil(p.hp)}/${p.maxHp}  Mana ${Math.floor(p.mp)}/${p.maxMp}  Stamina ${Math.floor(p.sp)}/${p.maxSp}  |  ${p.gold} silver  |  score ${sim.state.score}  |  level ${p.level}`);
+    lines.push(`Health ${Math.ceil(p.hp)}/${p.maxHp}  Mana ${Math.floor(p.mp)}/${p.maxMp}  Stamina ${Math.floor(p.sp)}/${p.maxSp}  |  ${p.gold} silver  |  score ${sim.state.score}`);
     const held = [p.weapon, p.shield].filter(Boolean).map((id) => c.items[id!]?.name ?? id);
     const worn = [p.armor, p.trinket].filter(Boolean).map((id) => c.items[id!]?.name ?? id);
     lines.push(`You stand at ${at(p.x, p.y)}, facing ${p.dir}. In hand: ${held.join(' and ') || 'nothing'}.${worn.length ? ` Wearing: ${worn.join(' and ')}.` : ''}${p.dead ? '  YOU ARE DEAD.' : ''}`);

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import * as combat from '../src/engine/combat';
-import { GENTLE, gainSkill, hurtPlayer, levelNeed } from '../src/engine/combat';
+import { GENTLE, hurtPlayer } from '../src/engine/combat';
 import { homes, kindAt, roomOf, sights, wildId, withArticle } from '../src/engine/frontier';
+import { gainSkill, hasPerk, levelNeed } from '../src/engine/growth';
 import { Parser, matches } from '../src/engine/parser';
 import { all } from '../src/engine/rules';
 import { Shell } from '../src/engine/shell';
@@ -125,7 +126,7 @@ describe('simulation', () => {
     expect(type(sim, 'talk to woman')[0]).toContain('Still out here?');
     expect(type(sim, 'ask sigga about the barrow')[0]).toContain('the mound up north');
     expect(type(sim, 'ask sigga about snow')[0]).toContain('Every winter\'s colder');
-    expect(type(sim, 'ask sigga about stag')[0]).toContain('Nobody\'s said a word about that');
+    expect(type(sim, 'ask sigga about shield')[0]).toContain('Nobody\'s said a word about that');
   });
 
   it('cannot cross the river except by the bridge', () => {
@@ -270,24 +271,19 @@ describe('shell', () => {
     expect(shell.restore('Slot 3')).toBe(false);
   });
 
-  it('offers a choice of what to raise on gaining a level', () => {
+  it('says what practice has come to in passing, and never stops anything to have it chosen', () => {
     const shell = new Shell(content, memoryStore(), false, behaviours);
     shell.keyDown('Enter');
     gainSkill(shell.sim, 'blade', 400);
-    // It waits for whatever is being read, and for a moment after, and does not come down on top of it.
     shell.sim.say('Somebody is telling you something.');
     for (let i = 0; i < 100; i++) shell.tick();
     expect(shell.modal).toMatchObject({ k: 'msg', text: 'Somebody is telling you something.' });
     shell.keyDown('Enter');
-    shell.tick();
-    expect(shell.modal).toBeUndefined();
-    for (let i = 0; i < 200 && shell.modal?.k !== 'list'; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
-    if (shell.modal?.k !== 'list') throw new Error('never asked what to raise');
-    expect(shell.modal.items).toEqual(['Health', 'Mana', 'Stamina']);
-    shell.keyDown('ArrowDown');
-    shell.keyDown('Enter');
-    shell.tick();
-    expect(shell.sim.p.maxMp).toBe(30);
+    for (let i = 0; i < 400; i++) {
+      shell.tick();
+      expect(shell.modal).toBeUndefined();
+    }
+    expect(shell.sim.p.maxHp).toBeGreaterThan(40);
   });
 });
 
@@ -387,11 +383,10 @@ describe('combat', () => {
     expect(sim.p.skills.blade.lv).toBe(6);
     gainSkill(sim, 'blade', 400);
     expect(sim.p.level).toBeGreaterThan(1);
-    expect(sim.p.pendingLevels).toBe(sim.p.level - 1);
     expect(sim.p.xp).toBeLessThan(levelNeed(sim.p.level));
-    sim.step([{ t: 'level', pool: 'hp' }]);
-    expect(sim.p.maxHp).toBe(50);
-    expect(sim.p.pendingLevels).toBe(sim.p.level - 2);
+    // Every step up goes into what has been practised most: a blade makes for health.
+    expect(sim.p.maxHp).toBe(40 + 10 * (sim.p.level - 1));
+    expect([sim.p.maxMp, sim.p.maxSp]).toEqual([20, 30]);
   });
 });
 
@@ -889,13 +884,13 @@ describe('fighting with some skill', () => {
 
   it('grants perks as skills rise, and they do something', () => {
     const sim = game('pinewood', 200, 132);
-    expect(combat.hasPerk(sim, 'thrift')).toBe(false);
+    expect(hasPerk(sim, 'thrift')).toBe(false);
     sim.p.skills.sorcery.lv = 9;
     sim.p.skills.sorcery.xp = 0;
     sim.drain();
     gainSkill(sim, 'sorcery', 30);
-    expect(combat.hasPerk(sim, 'thrift')).toBe(true);
-    expect(sim.drain().some((e) => e.t === 'say' && e.text.startsWith('Thrift.'))).toBe(true);
+    expect(hasPerk(sim, 'thrift')).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Sorcery is now 10. Thrift: '))).toBe(true);
     sim.teach('flame');
     sim.p.mp = 20;
     type(sim, 'cast flame');
@@ -1461,7 +1456,7 @@ describe('the people of the steadings', () => {
     const lived: Record<string, number> = {};
     for (let y = -10; y <= 10; y++)
       for (let x = -10; x <= 10; x++)
-        if (kindAt(content, x, y) === 'steading') for (const n of (roomOf(content, `wild_${x}_${y}`)!.npcs ?? []).filter((p) => !p.if?.some((i) => 'flag' in i && i.flag === 'thaw.home') && p.char !== 'snorri')) lived[n.char] = (lived[n.char] ?? 0) + 1;
+        if (kindAt(content, x, y) === 'steading') for (const n of (roomOf(content, `wild_${x}_${y}`)!.npcs ?? []).filter((p) => !p.if?.some((i) => 'flag' in i && i.flag.startsWith('back.')) && p.char !== 'snorri')) lived[n.char] = (lived[n.char] ?? 0) + 1;
     expect(lived).toEqual({ brekka: 1, ivar: 1, runa: 1 });
     for (const [who, [x, y]] of Object.entries(at)) expect(roomOf(content, `wild_${x}_${y}`)!.npcs![0].char).toBe(who);
   });
@@ -1634,7 +1629,8 @@ describe('a world that notices', () => {
     expect(type(cold, 'look')[0]).toContain('gone where there is a fire');
 
     const lit = thane('ford');
-    expect(folk(lit, 'inn')).toEqual(['halla']);
+    // And the three with no home to be sent to (data/settle.ts).
+    expect(folk(lit, 'inn')).toEqual(['dagny', 'halla', 'hild', 'torunn']);
     expect(folk(lit, 'hall')).toEqual(['marta', 'tova']);
     expect(folk(lit, 'village')).toEqual(['odd', 'sigga']);
     expect(folk(lit, 'pinewood')).toEqual(['toke']);
@@ -1946,7 +1942,7 @@ describe('growing stronger over a long game', () => {
     const sim = game('pinewood', 200, 132);
     const wolf = sim.rs.actors.find((a) => a.kind === 'enemy')!;
     sim.rs.actors = [wolf];
-    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(6);
+    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(11);
     sim.p.skills.lore.lv = 40;
     sim.teach('word:veth');
     type(sim, 'veth');
@@ -2140,7 +2136,7 @@ describe('places with names of their own', () => {
     sim = game('bellmere', 160, 158);
     sim.rs.actors = [];
     sim.teach('word:iska');
-    expect(type(sim, 'ring the bell')[0]).toContain('a long way out');
+    expect(type(sim, 'ring the bell')[0]).toContain('It is thin all round the bell');
     type(sim, 'iska');
     walk(sim, 0, -1, 14);
     expect(sim.p.dead).toBe(false);
@@ -2513,7 +2509,7 @@ describe('marks on the map', () => {
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(true);
     sim.drain();
     sim.enterRoom('bellmere', 60, 156);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you were sent to'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you had marked'))).toBe(true);
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(false);
     // A task's mark stays until the task is done.
     sim.state.flags['goal.gate'] = 'northgate';
@@ -3675,8 +3671,8 @@ describe('walking over for a typed line, everywhere', () => {
   }, 120_000);
 });
 
-describe('news that keeps', () => {
-  it('holds a perk and a level back until the fight is over', () => {
+describe('news of the hero', () => {
+  it('is a word in passing, in a fight or out of one, and never a box', () => {
     const shell = playing('pinewood', 200, 132);
     const sim = shell.sim;
     const wolf = sim.rs.actors.find((a) => a.kind === 'enemy')!;
@@ -3684,22 +3680,15 @@ describe('news that keeps', () => {
     wolf.x = sim.p.x + 60;
     wolf.y = sim.p.y;
     wolf.ai.stun = 100000;
-    // Enough practice at once for a perk and a level, with a wolf a few paces off.
     sim.p.skills.blade.lv = 11;
     sim.p.skills.blade.xp = 0;
+    const at = sim.mark();
     gainSkill(sim, 'blade', 400);
-    for (let i = 0; i < 20; i++) shell.tick();
-    expect(sim.p.pendingLevels).toBeGreaterThan(0);
+    const told = sim.since(at);
+    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Blade is now 12. Riposte: '))).toBe(true);
+    expect(told.some((e) => e.t === 'say')).toBe(false);
+    for (let i = 0; i < 200; i++) shell.tick();
     expect(shell.modal).toBeUndefined();
-
-    // The wolf gone, both are told: the perk first, then the choice.
-    sim.rs.actors = [];
-    shell.tick();
-    const first = shell.modal;
-    expect(first?.k === 'msg' && first.text).toContain('Riposte.');
-    while (shell.modal?.k === 'msg') shell.keyDown('Enter');
-    const then = shell.modal;
-    expect(then?.k === 'list' && then.items).toEqual(['Health', 'Mana', 'Stamina']);
   });
 });
 
@@ -3902,7 +3891,7 @@ describe('found by playing on past the cold hearth', () => {
     sim.state.flags['hearth.lit'] = true;
     expect(type(sim, 'ask elder about sheep')[0]).toContain('I count them');
     expect(type(sim, 'ask elder about snow')[0]).toContain('colder every day');
-    expect(type(sim, 'ask elder about stag')[0]).toContain('wish you had not asked');
+    expect(type(sim, 'ask elder about shield')[0]).toContain('wish you had not asked');
     // Ivar says she sang once. She says otherwise.
     expect(type(sim, 'ask elder about the rhyme')[0]).toContain("I don't sing");
   });

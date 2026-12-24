@@ -37,7 +37,7 @@ const OPEN = ['open chest', 'take chest'];
 const icebox: FindDef = {
   id: 'icebox',
   biomes: ['pines', 'open', 'deadwood', 'crags', 'ruin', 'camp', 'mere'],
-  odds: 0.13,
+  odds: 0.08,
   purse: 14,
   seen: 'Something square is frozen into a hummock of ice at the foot of a drift.',
   seenWhen: [
@@ -74,7 +74,7 @@ const icebox: FindDef = {
     {
       on: OPEN, if: [thawed, near('icebox')],
       do: [
-        { set: '{here}.box' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { set: '{here}.box' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.box' },
         { say: 'The lid comes up stiffly. {inside}' },
         { chance: 0.4, do: [{ give: 'potion', took: 'And a red draught, wrapped in a stocking.' }] },
       ],
@@ -82,7 +82,7 @@ const icebox: FindDef = {
     {
       on: OPEN, if: [THAW, not(freed), near('icebox')],
       do: [
-        { set: '{here}.thawed' }, { set: '{here}.box' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { set: '{here}.thawed' }, { set: '{here}.box' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.box' },
         { say: 'The ice round the box is rotten with the thaw: it comes away in grey handfuls, and the lid comes up after it. {inside}' },
       ],
     },
@@ -131,8 +131,8 @@ const icebox: FindDef = {
     {
       on: 'veth', if: [not(freed), near('icebox', 90)],
       do: [
-        { set: '{here}.burst' }, { gold: 0.5 }, { sound: 'take' }, { score: 3, id: '{here}.box' },
-        { say: 'VETH. The hummock bursts like a dropped pot, and the box bursts with it: staves one way, lid another, and silver everywhere. You pick {half} silver out of the snow. The rest is somewhere in the drift, and the drift is keeping it.' },
+        { set: '{here}.burst' }, { run: 'spoils', arg: '{takeHalf}' }, { sound: 'take' }, { score: 3, id: '{here}.box' },
+        { say: 'VETH. The hummock bursts like a dropped pot, and the box bursts with it: staves one way, lid another, and what was in it everywhere. You pick {half_} out of the snow. The rest is somewhere in the drift, and the drift is keeping it.' },
       ],
     },
     { on: 'veth', if: [not(freed), QUIET], do: [{ say: 'VETH. The snow jumps away from you in a ring. Over by the drift, the ice round the box hums like a struck bowl, and is still. The word was spent before it got there.' }] },
@@ -148,25 +148,57 @@ const icebox: FindDef = {
   ],
   variants: [
     {
+      take: 'silver*{purse}', takeHalf: 'silver*{half}', half_: '{half} silver',
       look: 'A strongbox bound with iron, frozen into a hummock of grey ice. Meltwater ran over it in some thaw and set again, and now you can see the lid through a hand\'s depth of ice, and the lock, and that nobody has opened it.',
       inside: 'Packed in straw gone black: {purse} silver in a cloth bag, and under it a pair of children\'s boots, good ones, hardly worn. You take the silver. You leave the boots.',
       orun: 'a cloth bag, heavy at the bottom, and a pair of small boots.',
       boots: 'You lift one of the boots out of the straw and turn it over. Somebody\'s child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for. They would fit nobody you know. You put it back beside the other one, and close the lid on them.',
     },
     {
+      take: 'silver*{purse}', takeHalf: 'silver*{half}', half_: '{half} silver',
       look: 'A box the size of a lamb, roped round and frozen solid into a lump of old ice. Somebody set it down here in a thaw, meaning to come back for it before the frost. The frost came first.',
       inside: 'Inside: {purse} silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now.',
       orun: 'silver, a whetstone, and a folded letter. ORUN cannot read it for you.',
       letter: 'You unfold the letter as far as it will go, which is not far. The ink has run into the paper and frozen there, and whatever it said, it says it to nobody now. You fold it again and put it back in the box.',
     },
     {
+      take: 'silver*{purse}', takeHalf: 'silver*{half}', half_: '{half} silver',
       look: 'A travelling chest of the kind that rides on a sledge, sunk to its hasp in a hummock of ice. There is a name burned into the lid. Through the ice it cannot be read.',
       inside: 'Inside, rolled in a good wool shirt with somebody\'s mother\'s stitching on it: {purse} silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that.',
       orun: 'a shirt, rolled tight round something heavy. The name on the lid is RAFN.',
       shirt: 'You hold the shirt up. Somebody\'s mother made it for somebody called Rafn, and stitched it well, and it was meant to be worn. You fold it back into the box along the creases it already has.',
     },
   ],
+  // After those it is somebody's goods, set down on the road and frozen in: things to use.
+  spares: [
+    {
+      look: 'A wooden crate, frozen into a hummock of grey ice. It is a small one, but it has sunk a long way into the ice under its own weight.',
+      take: 'ore*2 silver*4', takeHalf: 'ore', half_: 'a lump of iron-stone',
+      inside: 'Two lumps of iron-stone, packed in straw, and 4 silver.', orun: 'iron-stone, two lumps, in straw.',
+    },
+    {
+      look: 'A long flat box, frozen into a hummock of grey ice. A corner of hide has been shut in the lid.',
+      take: 'deerhide feather', takeHalf: 'feather', half_: 'a bunch of feathers',
+      inside: 'A deer hide, rolled up hair in, and a bunch of white feathers pushed down the middle of the roll.', orun: 'a hide, rolled, with feathers in the roll.',
+    },
+    {
+      look: 'A fish box, frozen into a hummock of grey ice. You can smell what it was for, a little, even so.',
+      take: 'char*3', takeHalf: 'char', half_: 'a char',
+      inside: 'Three char, gutted and packed in salt. They are as good as the day they went in.', orun: 'fish, three of them, in salt.',
+    },
+    {
+      look: 'A little box with a lid that slides, frozen into a hummock of grey ice.',
+      take: 'crowberry*2 reed*2', takeHalf: 'reed', half_: 'a reed root',
+      inside: 'Two twists of dried crowberries, and two reed roots tied together with a thread.', orun: 'dried berries, and roots tied with a thread.',
+    },
+    {
+      look: 'A tool box, frozen into a hummock of grey ice. The handle is worn thin in the middle.',
+      take: 'snare*2 tackle resin', takeHalf: 'snare', half_: 'a snare',
+      inside: 'Two snares, a hook and line wound on a stick, and a lump of pine resin.', orun: 'wire, a hook, and a lump of something yellow.',
+    },
+  ],
   spare: {
+    take: 'silver*{purse}', takeHalf: 'silver*{half}', half_: '{half} silver',
     look: 'A wooden box, frozen into a hummock of grey ice. The lid is shut.',
     inside: 'Inside, under a wad of straw: {purse} silver.',
     orun: 'silver, and straw.',
@@ -188,7 +220,7 @@ const bundle: FindDef = {
   id: 'bundle',
   biomes: ['pines', 'mere'],
   at: 'tree',
-  odds: 0.12,
+  odds: 0.08,
   purse: 8,
   seen: 'High on a bough of one of the pines, something hangs on a cord.',
   seenWhen: [
@@ -221,7 +253,7 @@ const bundle: FindDef = {
     {
       on: 'veth', if: [near('bundle', 100)],
       do: [
-        { set: '{here}.down' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { set: '{here}.down' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
         { say: 'VETH. The pine takes the word like a blow from a ram. Every bough lets go of its snow at once, and down through it all comes the bundle, cord and all, and lands at your feet with a thump. {inside}' },
       ],
     },
@@ -229,7 +261,7 @@ const bundle: FindDef = {
     {
       on: ['shoot bundle', 'shoot rope', 'shoot tree'], if: [{ has: 'bow' }, { skill: 'archery', min: 6 }],
       do: [
-        { set: '{here}.down' }, { run: 'practise', arg: 'archery=10' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { set: '{here}.down' }, { run: 'practise', arg: 'archery=10' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
         { say: 'You nock, and draw, and wait for the bundle to stop turning. The arrow takes the cord a hand\'s width above the knot, and the bundle drops into the snow like a shot hare. {inside}' },
       ],
     },
@@ -244,28 +276,53 @@ const bundle: FindDef = {
     {
       on: 'chop tree', if: [near('bundle'), { has: 'hatchet' }],
       do: [
-        { run: 'pass', arg: 400 }, { set: '{here}.felled' }, { give: 'venison' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
+        { run: 'pass', arg: 400 }, { set: '{here}.felled' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.bundle' },
         { say: 'It is a long hour\'s work with the hatchet, and the pine comes down slower than you would like and faster than you are ready for. The bundle comes down with it. {inside}' },
       ],
     },
     { on: 'chop tree', if: [near('bundle')], do: [{ say: 'With that? You would be all day, and the blade would never forgive you. A hatchet would do it.' }] },
     { on: REACH, if: [near('bundle')], do: [{ say: 'It is twice your height above the snow, and the cord is tied off round the trunk under a fist of ice. You shake the tree instead. Snow comes down, on you. The bundle stays where it is, turning gently.' }] },
     { on: [...REACH, 'climb tree', 'chop tree'], do: [{ say: 'You are not close enough.' }] },
-    { on: 'orun', if: [not(got)], do: [{ say: 'ORUN. The hide goes thin as the horn of a lantern: inside, a haunch of meat frozen hard as wood, and a purse. {orun}' }] },
+    { on: 'orun', if: [not(got)], do: [{ say: 'ORUN. The hide goes thin as the horn of a lantern: inside, {holds}. {orun}' }] },
   ],
   variants: [
     {
+      take: 'venison silver*{purse}', holds: 'a haunch of meat frozen hard as wood, and a purse',
       look: 'A bundle of oiled hide hangs from a pine bough, twice your height above the snow, on a cord: the way a hunter hangs meat where wolves cannot reach it. Snow has built a little roof on it. Nobody has come back to take it down.',
       inside: 'In it, wrapped in hide: a haunch of venison, frozen hard, and a purse with {purse} silver in it.',
       orun: 'Whoever hung it meant to be back by dark.',
     },
     {
+      take: 'venison silver*{purse}', holds: 'a haunch of meat frozen hard as wood, and a purse',
       look: 'Somebody has hung a sack from a high bough here, on a long cord tied off round the trunk. The knot is frozen into a lump of ice the size of a fist, and the sack turns a little in the wind, as if it were looking for whoever tied it.',
       inside: 'In the sack: a haunch of venison, frozen as hard as a log, and wrapped up in the middle of it, where a thief would not look, {purse} silver.',
       orun: 'Under the snow at the foot of the tree, a pair of snowshoes stand propped together. Whoever left them did not go far without them.',
     },
   ],
+  spares: [
+    {
+      look: 'A roll of hide hangs from a high bough here on a cord, twice your height above the snow, to keep it from the foxes.',
+      take: 'deerhide venison', holds: 'a deer hide, and the best of the deer', orun: '',
+      inside: 'A deer hide, with a haunch of the deer rolled up in it, frozen hard.',
+    },
+    {
+      look: 'A bag of netting hangs from a high bough here on a cord, twice your height above the snow, with something white in it.',
+      take: 'hare*2 snare', holds: 'two hares, in their winter white, and a loop of wire', orun: '',
+      inside: 'Two hares, frozen stiff, and the snare that took them.',
+    },
+    {
+      look: 'A bundle of grey fur hangs from a high bough here on a cord, twice your height above the snow.',
+      take: 'pelt*2 resin', holds: 'two pelts, folded, and something yellow and sticky', orun: '',
+      inside: 'Two wolf pelts, scraped and folded, with a lump of pine resin wrapped up in them.',
+    },
+    {
+      look: 'A brace of birds hangs from a high bough here on a cord, twice your height above the snow, tied up in a cloth.',
+      take: 'ptarmigan*2 feather', holds: 'two ptarmigan, and the feathers of a third', orun: '',
+      inside: 'Two ptarmigan, frozen, and a bunch of feathers tied with a thread.',
+    },
+  ],
   spare: {
+    take: 'venison silver*{purse}', holds: 'a haunch of meat frozen hard as wood, and a purse',
     look: 'A bundle hangs from a high bough here on a cord, twice your height above the snow.',
     inside: 'In it: a haunch of venison, frozen hard, and {purse} silver.',
     orun: '',
@@ -287,7 +344,7 @@ const sunk: FindDef = {
   id: 'sunk',
   biomes: ['mere'],
   at: 'ice',
-  odds: 0.5,
+  odds: 0.3,
   purse: 22,
   seen: 'Out on the ice, something dark lies under it.',
   seenWhen: [
@@ -322,7 +379,7 @@ const sunk: FindDef = {
     {
       on: BOX, if: [held, near('sunk')],
       do: [
-        { set: '{here}.got' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
+        { set: '{here}.got' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
         { say: 'You chip the lid free of the new ice and lift it. {inside}' },
         { chance: 0.4, do: [{ give: '{trinket}', took: 'And, wrapped in a scrap of oiled cloth at the bottom, {trinketName}.' }] },
       ],
@@ -330,7 +387,7 @@ const sunk: FindDef = {
     {
       on: BOX, if: [up, near('sunk')],
       do: [
-        { set: '{here}.got' }, { hurt: 12, why: 'You reached into a winter mere, and it kept you.' }, { gold: 1 }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
+        { set: '{here}.got' }, { hurt: 12, why: 'You reached into a winter mere, and it kept you.' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 3, id: '{here}.sunk' },
         { say: 'You lie flat on the ice and reach in. The cold takes your arm to the shoulder, and then takes your breath, and you get your fingers under the rope at the very last. You haul the box out and lie there beside it a while, not thinking of anything. {inside}' },
       ],
     },
@@ -369,24 +426,87 @@ const sunk: FindDef = {
   ],
   variants: [
     {
+      take: 'silver*{purse}',
       look: 'Under the ice, a long way down where the water goes black, something lies on the bottom: square at one end and long at the other, with a curl to it like the runner of a sledge. The ice over it is as thick as your arm.',
       inside: 'Inside, dry as the day it was packed: {purse} silver, a horn spoon, and a child\'s wooden bird with one wing broken off and mended. You take the silver.',
       orun: 'Somebody crossed too early in the year.',
     },
     {
+      take: 'silver*{purse}',
       look: 'There is a dark shape under the ice, lying askew on the bottom. Something about it is square. Something else about it is a runner, curled up at the front the way a sledge\'s is.',
       inside: 'Inside: {purse} silver in a leather bag, and a sealed letter with a name on it you do not know. You take the silver. The letter you put back.',
       orun: 'Whoever was in the traces got out, or did not.',
     },
   ],
+  spares: [
+    { take: 'ore*3 silver*6', look: 'There is a sledge under the ice here, lying on the bottom with a box lashed to it. It went down nose first, by the look of it, with something heavy aboard.', inside: 'Inside: three lumps of iron-stone, and 6 silver.', orun: '' },
+    { take: 'smokedmeat*2 tackle silver*6', look: 'There is a small sledge under the ice here, lying on the bottom with a box lashed to it: somebody\'s fishing, and their dinner.', inside: 'Inside, tied up tight in a bladder and quite dry: two strips of smoked meat, a hook and line, and 6 silver.', orun: '' },
+    { take: 'amber*2 silver*6', look: 'There is a sledge under the ice here, lying on the bottom with a box lashed to it, and one runner in the air.', inside: 'Inside: two pieces of amber, wrapped in moss, and 6 silver.', orun: '' },
+  ],
   spare: {
+    take: 'silver*{purse}',
     look: 'There is a sledge under the ice here, lying on the bottom with a box lashed to it.',
     inside: 'Inside: {purse} silver, wet and very cold.',
     orun: '',
   },
 };
 
-export const finds: FindDef[] = [icebox, bundle, sunk];
+// ---------------------------------------------------------------------------------------------
+// A hunter's store under a heap of stones.
+
+const lifted = flag('{here}.lifted');
+const LIFT = ['open cairn', 'take cairn', 'dig cairn', 'dig', 'push cairn', 'pull cairn', 'open chest', 'take menhir', 'pull menhir', 'dig menhir'];
+
+const store: FindDef = {
+  id: 'store',
+  biomes: ['open', 'crags', 'ruin', 'pines'],
+  odds: 0.16,
+  seen: 'Somebody has heaped stones over something here, too carefully for it to be a grave.',
+  seenWhen: [{ if: [lifted], seen: 'A heap of stones has been pulled apart here.' }],
+  when: [
+    { if: [not(lifted)], prop: { t: 'cairn' } },
+    { if: [lifted], prop: { t: 'cairn', v: 'down' } },
+  ],
+  thing: {
+    nouns: ['cairn', 'menhir'],
+    look: 'A heap of stones, each as much as you could lift, fitted close so that a fox could not get its nose in: the way hunters put by what they cannot carry.',
+    lookWhen: [{ if: [lifted], look: 'Stones, thrown about, with a hollow in the middle where something was kept. You have it.' }],
+    try: ['lift the stones off'],
+    tryWhen: [{ if: [lifted], try: [] }],
+  },
+  rules: [
+    { on: LIFT, if: [lifted], do: [{ say: 'You have had what was under them.' }] },
+    { on: LIFT, if: [near('store'), BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: LIFT, if: [near('store')], do: [{ run: 'pass', arg: 200 }, { set: '{here}.lifted' }, { run: 'spoils', arg: '{take}' }, { sound: 'take' }, { score: 2, id: '{here}.store' }, { say: 'You lift the stones off one at a time, which takes half an hour and most of the skin off your knuckles. {inside}' }] },
+    { on: LIFT, do: [{ say: 'You are not close enough.' }] },
+    { on: 'veth', if: [not(lifted), near('store', 90)], do: [{ set: '{here}.lifted' }, { run: 'spoils', arg: '{takeHalf}' }, { sound: 'take' }, { score: 2, id: '{here}.store' }, { say: 'VETH. The heap goes over like a kicked bucket. The stones have not been kind to what was under them, but you save {half_}.' }] },
+    { on: 'iska', if: [not(lifted), near('store', 90)], do: [{ say: 'ISKA. Frost runs into the cracks between the stones and creaks there. They will come apart no easier for that.' }] },
+    { on: 'orun', if: [not(lifted)], do: [{ say: 'ORUN. The stones go clear as water. Under them: {holds}.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more.' }] },
+  ],
+  spares: [
+    { take: 'hareskin*2 hare', takeHalf: 'hareskin', half_: 'a hareskin', holds: 'two skins and a hare', inside: 'Under them, two hareskins and a hare, frozen.' },
+    { take: 'smokedmeat*2 feather', takeHalf: 'smokedmeat', half_: 'a strip of smoked meat', holds: 'meat, wrapped up, and feathers', inside: 'Under them, two strips of smoked meat in a cloth, and a bunch of feathers.' },
+    { take: 'deerhide resin', takeHalf: 'resin', half_: 'a lump of resin', holds: 'a hide, folded small, and a lump of resin', inside: 'Under them, a deer hide folded small, and a lump of pine resin to go with it.' },
+    { take: 'firewood*2 torch', takeHalf: 'firewood', half_: 'an armful of wood', holds: 'dry wood, and a torch', inside: 'Under them, two armfuls of split wood, bone dry, and a torch: a night\'s fire, for whoever was caught out here.' },
+    { take: 'pelt snare*2', takeHalf: 'snare', half_: 'a snare', holds: 'a pelt, and two loops of wire', inside: 'Under them, a wolf pelt and two snares.' },
+  ],
+  spare: { take: 'hareskin', takeHalf: 'hareskin', half_: 'a hareskin', holds: 'a hareskin', inside: 'Under them, a hareskin.' },
+};
+
+/** What a chest left out in the country may have in it, besides a little silver. */
+export const stores: { give: [string, number][]; say: string }[] = [
+  { give: [['ore', 2]], say: 'two lumps of iron-stone' },
+  { give: [['deerhide', 1]], say: 'a deer hide, folded small' },
+  { give: [['feather', 2]], say: 'two bunches of white feathers' },
+  { give: [['smokedmeat', 2]], say: 'two strips of smoked meat in a cloth' },
+  { give: [['resin', 2]], say: 'two lumps of pine resin' },
+  { give: [['snare', 2]], say: 'two snares' },
+  { give: [['crowberry', 2], ['reed', 1]], say: 'dried crowberries and a reed root' },
+  { give: [['tackle', 1], ['torch', 1]], say: 'a hook and line, and a torch' },
+];
+
+export const finds: FindDef[] = [icebox, bundle, sunk, store];
 
 // What a runeword does to the country, said where nothing else answers it and nothing hostile is
 // about: by the kind of country drawn, then by the word.

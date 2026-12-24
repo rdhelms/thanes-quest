@@ -2,7 +2,8 @@
 // typing the word itself, limited by a cooldown).
 
 import { warm } from './cold';
-import { castAt, gainSkill, hasPerk, hitEnemy, worn } from './combat';
+import { castAt, hitEnemy, worn } from './combat';
+import { gainSkill, hasPerk } from './growth';
 import type { Sim } from './sim';
 import type { WordDef } from './types';
 import { wordOnSky } from './weather';

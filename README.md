@@ -98,13 +98,15 @@ will not fit stays where it fell, and sellers will not sell what will not fit. E
 back what he made; Fenn takes back books you have read), `drop` things (they stay where they are
 put, to be taken again), or keep them in the chest at the inn (`put pelts in chest`, `take sword
 from chest`). `weigh` tells what something weighs. Three things let you carry more: a pack Brekka
-the trapper makes from six wolf pelts, every level put into Stamina, and something found far out
+the trapper makes from six wolf pelts, the wind that comes of long practice at walking, tracking and making (Stamina), and something found far out
 in the wild.
 
-There are six skills, and they rise only by use: swing to raise Blade, shoot to raise Archery,
-block to raise Block, cast to raise Sorcery, heal yourself to raise Mending, read runes and books
-(and speak runewords) to raise Lore. Skill gains raise your level, and each level lets you add to
-Health, Mana or Stamina. Runewords are learned from standing stones and spoken by typing the word.
+There are eleven skills, and they rise only by use: Blade, Block, Archery, Sorcery and Mending in
+fights and after them; Lore by reading runes and books and speaking runewords; Tracking by following
+prints and by watching, catching and fishing for what lives wild; Hardiness by being out in the
+weather beyond the valley; Brewing by tasting and brewing; Craft by fires, mending, making and
+building; Speech by getting people round. What is practised most makes Health, Mana or Stamina
+stronger, in time, with nothing to choose (`src/engine/growth.ts`). Runewords are learned from standing stones and spoken by typing the word.
 
 Talking to someone opens a menu of things to say, buy or give; you can also type `ask <name>
 about <thing>` for subjects the menu does not list. A row ending in `...` (telling Tova a name, writing in the
@@ -153,8 +155,18 @@ lichen`, `mix X with Y`) makes a draught of whatever two or three of them have i
 which brought what. Draughts mend, warm, give wind, steady a word (ISKA holds longer), hush your
 steps (what keeps its ground gives you more room), sharpen your nose (what is in the screens around
 is said as you come in) or let you see in the dark; bile and chill are the bad ones, never deadly.
-The journal keeps what is known; `what does the resin do`, `what goes with moss` and `what can i
-brew` are typed. Runa buys what you pick and Halla buys what you brew.
+A draught lasts half a day, says what it is good for, and says when it is wearing off. Runa sells
+four recipes, the first of them for the cold, with the makings and a pot in the price. The journal keeps what is known; `what does the resin do`, `what goes with moss`, `what can i
+brew` and `brew something against the cold` are typed. Runa buys what you pick and Halla buys what you brew.
+
+**Silver.** `buy two draughts`, `sell all the pelts` and the like trade several at once; tapped, a
+row asks how many. A buyer gives less for more of the same until some of it has been used, skins and
+meat fetch more in the winter, and people who come back to the country bring the price of what they
+make down (`src/game/data/prices.ts`). Building anything takes a bag of nails from Odd's forge
+(bought, or made from iron-stone); Halla sells window glass, to set in a house that is lived in: its
+light can be seen, from there and the next screen, through fog and storm. What a settler is short
+of can be paid for. Reavers who keep a camp or a roof will leave it for silver (`pay them to
+leave`), and wolves will follow meat thrown to them, for a day.
 
 Out past the valley the cold gets in. It falls faster in the open, in the wind, the further
 out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
@@ -275,8 +287,9 @@ the game:
   the finder back to the village with something for somebody.
 - **The world's own rules.** The runewords and spells work on the country as well as on what
   lives in it. Out in the wild, again and again, there are boxes frozen into ice, bundles hung high
-  in pines, and sledges under the ice of meres: each can be got at with a word or a spell (fire
-  thaws, VETH throws, ISKA holds), or more slowly with a tool and an hour or two. In the vaults ORUN
+  in pines, sledges under the ice of meres, and hunters' stores under a heap of stones: each can be
+  got at with a word or a spell (fire thaws, VETH throws, ISKA holds), or more slowly with a tool and
+  an hour or two, and holds something to use more often than silver. In the vaults ORUN
   shows the trap and VETH throws a coffin's lid off. Said anywhere else with nothing hostile about,
   a word does what it would to that kind of country.
 - **What lives wild.** Hares, ptarmigan, foxes, ravens over a kill, and herds of red deer that
@@ -307,14 +320,22 @@ the game:
   climbs, the weather softens, the beasts lose interest, and those who held the crossings and half of
   the camps let go of them (`src/game/data/thaw.ts`). And three places with names of their own, a long way
   north, east and south.
-- **The country lived in again.** After the second story, empty steadings, reavers' camps you have
-  cleared and the toll-house can be brought back. `what does this place need` says what is wanted (a
-  roof, wood, food, a fire; each has a button), and a day or so later somebody comes to live there.
-  Roads are trodden between the places and Hollowmere, where nothing attacks and walking is quicker,
-  and what each trade makes turns up on a stall in the village and with the others. The map shows the lit roofs and
-  the roads; `how is the country doing` and the journal say who lives where and what they are short
-  of. Nothing is ever lost by leaving it alone. The places, people and words are in
-  `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`.
+- **The country lived in again.** Once the first story is done, empty steadings, reavers' camps you
+  have cleared, or paid them to leave, and the toll-house can be brought back. `what does this place need` says what is wanted
+  (a roof, wood, food, a fire; each has a button), and a day or so later, if the weather lets them,
+  somebody comes to live there. While the winter lasts there are only three who would, sleeping on the
+  floor of the inn: ask them which house they want, and it goes on the map. After the thaw anybody may
+  come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and
+  walking is quicker, and what each trade makes turns up on a stall in the village and with the others.
+  The map shows the lit roofs and the roads; `how is the country doing` and the journal say who lives
+  where and what they are short of. Nothing is ever lost by leaving it alone. The places, people and
+  words are in `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`. What the
+  people out there say is made from how things stand (the weather, what keeps the ground near by, who
+  their neighbours are, what they are short of, what was brought): the ways of putting it are in
+  `src/game/data/settletalk.ts`, and what is so is worked out in `src/engine/settletalk.ts`.
+- **Asked about what they just said.** Anybody can be asked about any word of what they have just
+  told you. What everybody knows, and what each says of what they only mentioned, is in
+  `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
@@ -358,6 +379,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
+  growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   thaw.ts            how far the thaw has come at each place, once the winter has broken
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
@@ -377,6 +399,7 @@ src/game/            the game itself, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
   data/matter.ts     what each kind of thing (wood, stone, cloth, ice...) says to each verb and word,
                      what can be broken up, and what is somebody's
+  data/prices.ts     what everything costs, and what moves it
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
@@ -448,6 +471,8 @@ dropped, stored or left behind. `carry` makes a kept item raise what can be carr
 itself is `carry` in the same file. Give an item from a rule with `{ give: 'pelt', took: 'You take
 the pelt.' }`: what will not fit is left on the ground, and `took` is said only if all of it was taken.
 A rule that pays silver for an item is refused when it will not fit, in the seller's `full` line.
+A price that moves is an entry in `data/prices.ts`, paid with `{ gold: '-halla.potion' }` or `'+halla.char'`,
+and said with `{price:halla.potion}` in words or `{cost:halla.potion}` in figures.
 
 ### Adding a room
 
@@ -532,9 +557,10 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these three:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these four:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
+npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is

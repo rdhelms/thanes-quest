@@ -33,8 +33,10 @@ export function glimpses(c: Content, rings: number): { places: number; told: num
       const as = toldAt(text, room.id, flags);
       const ways = tellings(text);
       // The last way of telling it is the plain one; anything else is a glimpse of something.
-      if (ways.length > 1 && as !== ways[ways.length - 1]) {
-        const key = as.replace(/\d+/g, '#').replace(/\b(north|south|east|west)\b/g, '~');
+      // One told the same way by several (only the number different) is not a glimpse either.
+      const bare = (t: string): string => t.replace(/\d+/g, '#').replace(/\b(north|south|east|west)\b/g, '~');
+      if (ways.length > 1 && as !== ways[ways.length - 1] && ways.filter((w) => bare(w) === bare(as)).length < 2) {
+        const key = bare(as);
         (where.get(key) ?? where.set(key, new Set()).get(key)!).add(place);
       } else if (!written.has(place)) {
         for (const s of as.split(/(?<=[.!?]"?)\s+/)) {

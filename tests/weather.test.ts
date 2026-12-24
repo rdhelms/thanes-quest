@@ -213,7 +213,8 @@ describe('the weather', () => {
   it('slows a walk through a blizzard on open ground, but never stops it', () => {
     const far = (sky: SkyKind) => {
       const sim = quiet(out(OPEN, sky));
-      sim.p.x = 120;
+      // (Clear of whatever is about lower down the picture.)
+      [sim.p.x, sim.p.y] = [120, 136];
       sim.step([{ t: 'move', dx: 1, dy: 0 }]);
       for (let i = 0; i < 36; i++) sim.step();
       expect(sim.state.room).toBe(OPEN);

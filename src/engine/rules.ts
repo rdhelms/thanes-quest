@@ -2,16 +2,19 @@
 
 import type { Sim, Spot } from './sim';
 import type { Cond, Effect, Rule, Topic } from './types';
-import { hasPerk, hostile, threat } from './combat';
+import { hostile, threat } from './combat';
+import { hasPerk } from './growth';
 import { command } from './commands';
 import { fireNear, stage, warm, woodHere } from './cold';
-import { brewable, brewKit, drinkBrew, learn } from './brew';
+import { wouldLeave } from './leave';
+import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
 import { settleTest } from './settle';
 import { thawAt } from './thaw';
 import { skyTest } from './weather';
 import { matches } from './parser';
+import { pay, silver, soldFor } from './price';
 import { nearestGround } from './walk';
 
 export const questKey = (id: string): string => `quest:${id}`;
@@ -37,7 +40,7 @@ export function test(sim: Sim, c: Cond): boolean {
     const pre = c.has.slice(0, -1);
     return Object.entries(s.player.inv).reduce((n, [id, k]) => n + (id.startsWith(pre) ? k : 0), 0) >= (c.n ?? 1);
   }
-  if ('gold' in c) return s.player.gold >= c.gold;
+  if ('gold' in c) return s.player.gold >= silver(sim, c.gold);
   if ('near' in c) return sim.isNear(c.near, c.d);
   if ('quest' in c) {
     const stage = Number(s.flags[questKey(c.quest)] ?? 0);
@@ -45,6 +48,11 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.min !== undefined && stage < c.min) return false;
     if (c.max !== undefined && stage > c.max) return false;
     return true;
+  }
+  if ('leaves' in c) return wouldLeave(sim, c.leaves);
+  if ('learnt' in c) {
+    const [plant, effect] = c.learnt.split(':');
+    return knownOf(sim, plant).includes(effect);
   }
   if ('knows' in c) return s.player.spells.includes(c.knows) || s.player.words.includes(c.knows);
   if ('skill' in c) return (s.player.skills[c.skill]?.lv ?? 0) >= c.min;
@@ -78,13 +86,13 @@ export function run(sim: Sim, effects: Effect[]): void {
     const news = sim.questNews;
     sim.questNews = null;
     for (const line of news) sim.note(line);
-    for (const line of sim.idleNews.splice(0)) sim.sayWhenIdle(line);
   }
 }
 
 function carry(sim: Sim, effects: Effect[]): void {
   const s = sim.state;
   const p = s.player;
+  const sold: (number | string)[] = [];
   for (const e of effects) {
     if (p.dead) return;
     if ('say' in e) sim.say(e.say, undefined, e.held);
@@ -93,7 +101,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('add' in e) s.flags[e.add] = Number(s.flags[e.add] ?? 0) + e.n;
     else if ('give' in e) sim.give(e.give, e.n ?? 1, e.took);
     else if ('lose' in e) sim.lose(e.lose, e.n ?? 1);
-    else if ('gold' in e) p.gold = Math.max(0, p.gold + e.gold);
+    else if ('gold' in e) pay(sim, e.gold), sold.push(e.gold);
     else if ('score' in e) sim.award(e.id, e.score);
     else if ('quest' in e) sim.setQuest(e.quest, e.stage);
     else if ('goto' in e) {
@@ -122,6 +130,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('brewed' in e) drinkBrew(sim, e.brewed);
     else if ('learn' in e) learn(sim, ...(e.learn.split(':') as [string, string]));
   }
+  for (const amount of sold) soldFor(sim, amount);
 }
 
 /** The rules a command could be answered by: those whose pattern it matches, in order. */
@@ -141,7 +150,7 @@ export function fire(sim: Sim, rules: Rule[] | undefined, verb: string, nouns: s
  * left on their floor: the sale is refused, and nothing changes hands.
  */
 function unpackable(sim: Sim, effects: Effect[]): boolean {
-  if (!effects.some((e) => 'gold' in e && e.gold < 0)) return false;
+  if (!effects.some((e) => 'gold' in e && silver(sim, e.gold) < 0)) return false;
   const buying = effects.flatMap((e) => ('give' in e ? [e] : []));
   const extra = buying.reduce((sum, e) => sum + sim.weight(e.give) * (e.n ?? 1), 0);
   if (!buying.length || extra === 0) return false;

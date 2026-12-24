@@ -337,19 +337,20 @@ describe('the character sheet', () => {
         pages.push(shell.modal);
         shell.keyDown('Enter');
       }
-      expect(pages.length).toBe(2);
+      expect(pages.length).toBe(3);
       expect(pages.every((p) => p.title === 'Character')).toBe(true);
+      // Health, mana and stamina, what builds them, and no levels to count.
       const first = pages[0].lines;
-      expect(first[0]).toMatch(/^Level +1 +Day +1$/);
-      expect(first[1]).toMatch(/^Health +\d+\/\d+ +Mana +\d+\/\d+$/);
-      expect(first[2]).toMatch(/^Stamina +\d+\/\d+ +Score +\d+$/);
+      expect(first[0]).toMatch(/^Health +\d+\/\d+ +Mana +\d+\/\d+$/);
+      expect(first[1]).toMatch(/^Stamina +\d+\/\d+ +Day +1$/);
+      expect(pages.flatMap((p) => p.lines).join('\n')).not.toMatch(/level/i);
       // Skills are a section of their own, under a heading, and so are perks and travels.
       const heads = pages.flatMap((p) => (p.heads ?? []).map((i) => p.lines[i]));
       expect(heads[0]).toMatch(/^Skill +Next perk$/);
       expect(heads).toContain('Perks');
       expect(heads).toContain('Travels');
-      expect(pages[1].lines.join('\n')).toMatch(/Foes felled +3/);
-      expect(first.some((l) => /^Blade +\d+ +Riposte at \d+$/.test(l))).toBe(true);
+      expect(pages[2].lines.join('\n')).toMatch(/Foes felled +3/);
+      expect(pages[1].lines.some((l) => /^Blade +\d+ +Riposte at \d+$/.test(l))).toBe(true);
     }
   });
 });
