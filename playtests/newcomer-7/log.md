@@ -820,3 +820,31 @@ In the order I met them.
 15. **The woman.** Kneel is a button; "near enough, now, to say it with her" tells you to use ISKA; the
     coal has a button. Hardly a puzzle, and right not to be.
 Nothing needed the hint book. I never looked anything up. I never hit anybody.
+
+## Against the bar
+(What the owner wants, from the page I was shown: a wow, deep and vast, stories that affect you and
+stay, for anyone, typing optional but richer.)
+
+**Reached it**
+- Stories that affect you: yes. Kneeling and saying the word with her; "the small ones stop, and the
+  large ones go on deeper, as if she was carrying something"; "If I stop, she breathes out"; Marta's
+  "It came back without you. Don't do that again."; Fenn sitting down.
+- Deep: things planted early pay off late, without anyone pointing: the broom, the cup, the coal, the
+  ring, the purple muffler, doors. The key on the grave and the door on the sledge I joined up myself.
+- For anyone: a person who doesn't play games finished it, on a phone, upright, without the hint book and
+  without a fight.
+- Typing worth it: the wood for Asgerd. Best thing I did all game.
+
+**Fell short**
+- Wow to look at: the two big moments are the two the picture fumbles. She's never shown holding him.
+- Vast: it's big, but the bits between are the same paragraph about walking, the same chest and the same
+  boots. After the ending the big country doesn't know anything happened, so it feels like scenery.
+- Middle: the hour after the first ending, with three alike flags, a long topic list and a barrow that
+  says no, is where I'd have drifted off if I hadn't been fond of Tova.
+- For anyone: tappers don't get Asgerd's story, the key, or sometimes a Talk button at all.
+- Lines that try too hard, few: "It is the best noise you have heard in this valley", "Your fingers
+  remember it", "thinking about Fenn, and sixty years", "Is that... You have it. You actually have it."
+
+**The one change that would do most:** hold the picture to the words in the two big scenes, and draw the
+one that's missing: the woman with her boy in her arms and the coal gone orange, for one tap, before the
+empty hollow. And let me see them arrive on Marta's hearth BEFORE it says The End.
