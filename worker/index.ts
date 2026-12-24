@@ -17,6 +17,18 @@ interface Env {
   PLAY?: Dataset;
 }
 
+/**
+ * What the build names after its contents never changes: a browser need not ask for it again. But a
+ * file that is not there is not to be remembered as missing: for a moment while a new build goes
+ * out, a page can ask for a script that has not reached the machine it asks.
+ */
+async function named(request: Request, url: URL, env: Env): Promise<Response> {
+  const res = (await squeezed(request, url, env)) ?? (await env.ASSETS.fetch(request));
+  const out = new Response(res.body, { status: res.status, headers: res.headers, encodeBody: res.headers.has('Content-Encoding') ? 'manual' : 'automatic' } as ResponseInit);
+  out.headers.set('Cache-Control', res.ok || res.status === 304 ? 'public, max-age=31536000, immutable' : 'no-store');
+  return out;
+}
+
 /** The squeezed copy the build left beside a script (vite.config.ts), for a browser that can read one. */
 async function squeezed(request: Request, url: URL, env: Env): Promise<Response | null> {
   // (Cloudflare writes its own Accept-Encoding on the way in; what the browser said is kept here.)
@@ -30,8 +42,6 @@ async function squeezed(request: Request, url: URL, env: Env): Promise<Response 
       'Content-Type': 'text/javascript; charset=utf-8',
       'Content-Encoding': 'br',
       Vary: 'Accept-Encoding',
-      // As public/_headers says of the rest: a script's name changes when it does.
-      'Cache-Control': 'public, max-age=31536000, immutable',
       'X-Content-Type-Options': 'nosniff',
     },
   } as ResponseInit);
@@ -40,7 +50,7 @@ async function squeezed(request: Request, url: URL, env: Env): Promise<Response 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/assets/')) return (await squeezed(request, url, env)) ?? env.ASSETS.fetch(request);
+    if (url.pathname.startsWith('/assets/')) return named(request, url, env);
     if (url.pathname !== '/e') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     const size = Number(request.headers.get('content-length') ?? 0);

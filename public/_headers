@@ -1,3 +1,0 @@
-# What the build names after its contents never changes: a browser need not ask for it again.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
