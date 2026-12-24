@@ -92,3 +92,25 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
   **That's the wow.** (hanging-tree.png) It took what I'd assumed and turned it right over, it did it because I ASKED, and it told me something about the world that frightens me (the dead walk north; they all hang facing the same way). I didn't see it coming; and it's fair: the tents are "as close to it as they can get."
 - "You wonder what it does to a man", in LOOK IN TENTS: cut it. Telling me what to wonder.
 - DOESN'T FIT (noticed): first TALK TO MAN got a stock bandit line, "Put it all down and walk on," while the whole camp is only telling me to go round. Two different scripts in one camp.
+
+### Brekka (1 h 50)
+- Brekka the trapper. Voice of her own; I'd know her without the name. "Snow's a page. Most of what it says is: something was here, and it was hungry." "I take arrows out of my door. We understand each other." Her dog was called Stone, "Six winters he kept that bear off the catch. The seventh, he was slower." On the reavers' tree: "I don't hold with it. I don't say I've a better idea." So two people have two views of the same tree. That's the sort of thing I'm here for.
+- She explains what I'd already half worked out from the prints: old slow prints = people who ran, and what they dropped is in the ice, and "ice gives things back to a fire". I found that by myself first (at the RAFN box). Exactly the right order.
+- TOLD: a bell as big as a hut, slanting in a frozen mere, five ridges east and two south of Brekka's; ice not to be trusted. TOLD: Greyback the bear dens in the crags. TOLD: six wolf pelts = a pack; 3 wolf + a deer hide + 6 silver = a cloak. TOLD: Fog coming.
+- "The dead are walking... All one way, like geese that have got it wrong: north." With the hanged ones all facing one way. I'm hooked on north.
+- UI: her menu too opens on "Buy a red draught (7 silver)". One Enter too many and I'd bought it. That's twice, 11 silver in all, and it's now the difference between having a sword and not. I'm cross. Put the talk above the till, or ask me "sure?".
+- She calls it "one of those words of yours" and there's no way to ask her about WORDS, the WALL, MARTA or the CIRCLE next door. "looks at you the way she would look at a snare with nothing in it" is a good fob-off, the first time. Four times running it's a wall.
+- 1 h 51: the fog came down, as Brekka said it would (TOLD: kept). I actually said 'ha!'. The weather is a system and people know about it.
+
+### The pinewood (1 h 54) — THE moment
+- GO TO HOLLOWMERE typed on a whim: fast travel, "two hours on foot, through country you have seen before". Found by trying. Good.
+- Two wolves in the wood. I'd had my theory about the hunter's bitten hand since the inn, so before swinging at anything I typed LOOK AT WOLVES: "Not a wolf. A grey bitch... with a collar of plaited leather half grown into the fur... as if she were listening for something that is not being said." So I typed CALL ASH.
+  "You say her name. The grey dog stops as if she had walked into a wall." "...the last of the way on her belly, and puts her nose into your hand and leaves it there." (ash-comes.png)
+  My person has a lump in the throat and says a word out loud. **This is the wow, for real.** No button suggested it. I worked it out from what a man wouldn't say, and I typed a name. No other kind of game could have done that to me. Not Skyrim, not a novel.
+- (An honest check on my enthusiasm: the LOOK text nearly gives it away with "something that is not being said". But I only got that text because I looked.)
+- The horror of it is what happens to somebody who just comes in swinging. I bet the game knows.
+- 1 h 57. Brought her home. She pads along beside me on screen, no box about it. Toke "goes down on his heels and holds out the bitten hand, flat... she smells it, the rag and the bite under the rag, for a long time." "I had her clear, and I didn't draw." So THEORY was right (she bit him), and there's a turn I hadn't got: he let her. "I've a dog and no hand. You've a hand and no bow." I got a bow as a consequence of a friendship and not a kill quest. This hour is better than most paid games' whole side content.
+- The lone wolf "stands a while longer under the pines, watching her. Then it turns and goes off up the hill, by itself." They didn't have to write that. They did.
+- DOESN'T FIT (noticed): walking through the square with the missing dog at my heel, Sigga, who notices everything, talks about Runa. 
+- DOESN'T FIT (noticed): when Ash "puts her nose into your hand", she isn't drawn anywhere in the pinewood; she turns up on the next screen.
+- The hatchet by the woodpile in the square was there all along; LOOK in the square never mentioned it. My fault or the game's? Half and half. An hour with bare fists.
