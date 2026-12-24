@@ -45,3 +45,13 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - Halla on "What weather is coming?": "It'll blow itself out by and by." The sky outside is blue with no wind.
 - Journal keeps a "What lives wild" page of what I've learned by watching. I like that a great deal.
 - What I've got: too many things to want. Good problem. No weapon though.
+- 56 min, Gorm's farm. The three coals went out exactly as Halla said (TOLD: kept). Three ewes left, as Gorm said (kept). TAKE HAY: "Two silver, tied in a rag... You look round for Gorm, and then you do not look round for Gorm." Ha. Good joke, tidy.
+- FEED SHEEP, standing next to hay: "You think better of it." Fob-off.
+- A black leafless tree on the skyline seen from two different screens, from the right directions. That's how you do a landmark. Going to it.
+
+### The tarn (1 h 02)
+- Something on a chain frozen in the middle of a lake. LOOK AT ICE warns me the middle is thin. So I SAVED (old habits) and tried every sensible thing: LIE DOWN ON THE ICE ("Find a bed: the inn has one"), CRAWL TO THE GLINT (just redescribes the glint), PUT FIREWOOD ON ICE (reads as me stepping on it: "You try your weight on the ice"). MELT ICE WITH FIRE got a proper joke ("One of them was always going to win, and it was not the spark").
+- Puzzle note: spreading your weight is THE real-world answer to thin ice and the game doesn't hear it. It should at least say why not.
+- THROW SNARE AT GLINT: "There is nowhere here to keep things safe." Wrong verb entirely.
+- Then I walked out and died. "The ice says one word, which is CRACK". A Sierra death. I grinned. ("tidy as a healed wound" is one simile too many after "like being struck".)
+- DOESN'T FIT (picture v words, noticed): "you are through it... The hole freezes over" and I'm drawn lying on top of an unbroken lake (ice-death.png).
