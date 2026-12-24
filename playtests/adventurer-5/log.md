@@ -222,3 +222,11 @@ DOESN'T FIT, and this one costs: I left them in the hollow perhaps an hour ago. 
 **4h44, the barrow, next morning.** (shot: ragna) The cairn is there, drawn, and "the snow round it has been trodden by a great many feet." "An iron door-key hangs on a thong from the top stone." I tried to take the key, to see. "It was left for her. You leave it." So the world does keep it. I stood here a bit. If it had happened in this order, with me at the ford, it'd be perfect.
 "Somebody small is already awake, and has been waiting for you to be." (Sleeping in the hall.) Good.
 Next: Marta's other job, dead men walking at the Pale Stand, 40 silver. Feels like a job board. I'll pass unless I'm near it. Now south, properly.
+
+**5h00, The Lee Croft, building Hild a house in a blizzard.** I bought nails; wood I couldn't, because the pack was full ("buy wood", at Liv's stall: Odd the smith answered, "I sell iron. I don't sell mules". He doesn't sell wood. DOESN'T FIT). Pack weight is a chore, still. Twenty things in a list and a number.
+Built it: "across the way from your own: logs notched at the corners, moss in the gaps". Stacked, hung the meat, lit the fire. And then: "That could be seen from the rise above Hollowmere, if anything could. Nobody will set out in this. Hild will come when it has blown over."
+I laughed out loud. Of course she won't. The weather and the houses and the people know about each other. THAT is what makes a world feel deep, more than any amount of legend.
+DOESN'T FIT: in my hut, blizzard outside, the window shows a flat blue summer sky. (shot: blue-window-in-storm)
+DOESN'T FIT: taking wood from my own pile beside my own hut: "Whoever stacked them is not coming back to count." I live here.
+DOESN'T FIT: just after I built the second hut I asked what the place needs: "There is room by your hut for another, and somebody to live in it." I've built it.
+"put the hides in the chest" fails, "put the deer hides in the chest" works.
