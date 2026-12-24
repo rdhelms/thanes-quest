@@ -374,7 +374,10 @@ export const settlers: Record<string, CharDef> = Object.fromEntries(
     {
       id: 'liv', name: 'Liv', nouns: ['liv', 'woman'], spec: look({ hair: 'ink', hairStyle: 'long', dress: true, tunic: 'green', legs: 'green', collar: 'cream' }),
       look: 'A young woman behind the stall, with a tally-stick on a string round her neck.',
-      talk: '"It all comes down the road," says Liv. "I only stand behind it."',
+      talk: [
+        { if: [{ flag: 'thaw.home' }, { not: { flag: 'liv.thaw' } }], do: [{ set: 'liv.thaw' }], say: '"It\'s mostly mud, now, the road," says Liv. "I\'m not complaining. Mud\'s only snow that\'s given up."' },
+        { say: '"It all comes down the road," says Liv. "I only stand behind it."' },
+      ],
       topics: {
         settling: [{ if: [on('n:4')], say: '"There\'s more every week. I\'ve run out of board."' }, { say: '"Somebody comes back to a house out there, and then there\'s something new on my stall."' }],
         work: '"I sell what they send. They get most of it. I get the draught round my ankles."', name: '"Liv."',

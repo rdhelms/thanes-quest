@@ -21,6 +21,9 @@ import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
+import { asksCheck } from './asks';
+import { timesReport } from './times';
+import { newsCheck } from './news';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
@@ -696,7 +699,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1298,3 +1301,6 @@ if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 
 import { saidCheck } from './said';
 if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'news') newsCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'asks') asksCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'times') timesReport(content, readFileSync('src/game/behaviours.ts', 'utf8'));

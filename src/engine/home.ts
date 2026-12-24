@@ -60,11 +60,12 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
 
   const props: PropDef[] = ([
     { t: 'boxbed', x: 40, y: FL, w: 58, h: 66, ramp: roll() < 0.5 ? 'blue' : 'red' },
-    { t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 },
     { t: 'doorway', x: 278, y: FL },
     { t: 'threshold', x: 278, y: FL + 5, w: 30 },
   ] as PropDef[]).map(at);
   const when: NonNullable<RoomDef['scene']['when']> = [
+    { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 })] },
+    { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24, v: 'night' })] },
     // Three cloaks left on the pegs, until the one worth having is taken.
     { if: [{ not: { flag: 'home.cloak' } }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34 })] },
     { if: [{ flag: 'home.cloak' }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34, v: 'two' })] },

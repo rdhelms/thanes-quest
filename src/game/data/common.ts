@@ -7,12 +7,15 @@ import type { CommonDef, Cond } from '../../engine/types';
 
 const COLD: Cond = { not: { flag: 'hearth.lit' } };
 const THAW: Cond = { flag: 'thaw.home' };
+const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
 const smiths = ['odd'];
 
 export const common: CommonDef = {
   // With a child in her lap and a word to go on saying, Marta does not make conversation.
   hush: { marta: [COLD] },
   full: ['sigga', 'halla', 'gorm', 'fenn', 'tova', 'bram', 'liv', 'girl', 'marta', 'sigrun'],
+  placeSays: ['"That\'s %w. I\'ve not been."', '"%W, isn\'t it? I\'ve never been out there. You\'d know it better than I do."'],
+  strangers: ['asgerd', 'bram'],
   where: {
     hall: 'up at the hall', inn: 'at the inn', village: 'out in the square', hut: 'at the hut on the shore', farm: 'at the farm, east of here',
     tarn: 'down on the shore of the tarn', pinewood: 'in the pinewood, west of here', ford: 'down at the ford', ridge: 'up on the West Ridge', tower: 'at the watchtower', forge: 'at the forge', bakehouse: 'in the bakehouse', barn: 'in the barn, at the farm',
@@ -22,6 +25,11 @@ export const common: CommonDef = {
   whereSays: ['"%n\'s %p."', '"%n? You\'ll find %n %p, this time of day."'],
   wildSays: ['"%n lives out %p."', '"You\'d have to walk for %n. That\'s %p."'],
   facts: [
+    // A name finished under a barrow, told to somebody.
+    { words: 'astrid gudrun helga signy thorkel ragnhild oddvar herdis vermund gerd', if: [{ flag: 'vaults.named', min: 1 }], says: ['You say where the name was, and that it wanted finishing. "Then it\'s as well that somebody went down."', 'You say where the name was, and that it wanted finishing. "Nobody I ever heard of. It\'s as well that somebody went down."'], own: { marta: 'You say where the name was, and that it wanted finishing. Marta sews to the end of the seam. "And no one left to cut it," she says. "You did right."' } },
+    // The woman, and her boy, and the coal that brought them.
+    { words: 'kneeler woman mother boy child', if: CAME, says: ['"Up at the barrow, the pair of them, with everybody else who belongs there."', '"They\'re up at the barrow, the pair of them, with everybody else who belongs there. The whole village went."'], own: { tova: '"I saw the ring first," says Tova. "Before anybody. I\'d know a ring like that."' } },
+    { words: 'ember coal box', if: [...CAME, { not: { has: 'ember' } }], says: ['"It came back without you. Marta has it."', '"It came back without you, with the two of them. Marta has it."'] },
     // The hour, and the weather.
     { words: 'night dark dusk evening', if: [{ not: THAW }], says: ['"It comes down early, and it\'s colder than the day. Be under a roof for it."', '"It\'s colder than the day, and there are things out there that only walk in it. Be indoors by then, or have a fire and stay by it."'] },
     { words: 'night dark dusk evening', says: ['"They\'re getting shorter. I\'d still not be out in one without a light."', '"They\'re drawing out, now. There are still things that only walk in the dark, though, so I\'d take a torch."'] },

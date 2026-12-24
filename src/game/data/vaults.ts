@@ -217,15 +217,28 @@ const floorHall: VaultPiece = {
 };
 
 const named = flag('{here}.named');
+/** Once nothing calls them north, the dead at the end of a place have sat down where they stood. */
+const RESTED = flag('winter.broken');
+const facing = (xs: number[], seed: number, dark: number): NonNullable<VaultPiece['when']> => [
+  { if: [not(RESTED)], props: xs.map((x, k) => ({ t: 'facewall', x, y: FLOOR, seed: seed + k, lit: 0.95 - dark * k })) },
+  { if: [RESTED], props: xs.map((x) => ({ t: 'folk', x, y: FLOOR + 8, seed: 9, v: 'sit-up', lit: 0.85 })) },
+];
+const LET_BE: Rule = { on: ['attack wight', 'push wight', 'pet wight', 'pull wight', 'talk wight', 'ask wight *', 'ask wight', 'call wight', 'shout'], if: [RESTED], do: [{ say: 'They have sat down, and they have earned it. You let them be.' }] };
+const SOL_RESTED: Rule = { on: 'sol', if: [RESTED], do: [{ say: 'SOL. For a moment it is noon down here, on the dead sitting with their hands in their laps. Not one of them looks up.' }] };
 const goods = flag('{here}.goods');
 function keeperRoom(id: string, standing: number[]): VaultPiece {
   const COUNT = ['None', 'One', 'Two', 'Three'];
   const n = standing.length;
   const they = n === 1 ? 'One of the dead stands against the back wall with its face to the stone' : `${COUNT[n]} of the dead stand against the back wall with their faces to the stone`;
+  const satDown = n === 1 ? 'One of the dead has sat down by the back wall, with its face to the stone and its hands in its lap' : `${COUNT[n]} of the dead have sat down by the back wall, with their faces to the stone and their hands in their laps`;
   return {
     id,
     look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. In the back wall is a niche of grave-goods, and a column of names is cut beside the way up. ${they}, as close to it as ${n === 1 ? 'it' : 'they'} can get.`,
-    lookWhen: [{ if: [goods], look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. A column of names is cut beside the way up. ${they}, as close to it as ${n === 1 ? 'it' : 'they'} can get.` }],
+    lookWhen: [
+      { if: [RESTED, goods], look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. A column of names is cut beside the way up. ${satDown}.` },
+      { if: [RESTED], look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. In the back wall is a niche of grave-goods, and a column of names is cut beside the way up. ${satDown}.` },
+      { if: [goods], look: `A round room, the last. On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands. A column of names is cut beside the way up. ${they}, as close to it as ${n === 1 ? 'it' : 'they'} can get.` },
+    ],
     // A round room: the wall curving away, and the roof corbelled in over it.
     layers: [{ t: 'barrowwall', floor: FLOOR, seed: 37, round: 1 }, { t: 'rubblefloor', floor: FLOOR, seed: 40 }],
     props: [
@@ -234,15 +247,14 @@ function keeperRoom(id: string, standing: number[]): VaultPiece {
       { t: 'broom', x: 300, y: 118 },
       { t: 'niche', x: 226, y: 56, w: 30, h: 22 },
       { t: 'floorkeeper', x: 160, y: 146 },
-      ...standing.map((x, k) => ({ t: 'facewall', x, y: FLOOR, seed: k + 1, lit: 0.95 - 0.08 * k })),
     ],
-    when: [{ if: [not(goods)], props: [{ t: 'treasure', x: 241, y: 82, r: 9 }] }],
+    when: [...facing(standing, 1, 0.08), { if: [not(goods)], props: [{ t: 'treasure', x: 241, y: 82, r: 9 }] }],
     things: [
       { id: 'keeper', nouns: ['bones'], x: 160, y: 148, reach: 40, look: 'Somebody lies on the floor here, not on a shelf: wrapped like the others, with a flat stone on the chest like the others, and both their own hands on the stone, holding it there.' + once('barrow', '', ' There was nobody left to lay them on a shelf, or to lay the stone for them.') },
-      { id: 'names', nouns: ['name', 'inscription'], x: 96, y: 110, reach: 400, try: ['read the names'], tryWhen: [{ if: [named], try: [] }, { if: [flag('{room}.read')], try: ['finish the name'] }], look: 'A column of names cut into the wall in letters you can read, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. Under them, the beginning of one more, {kpart}, and then the marks of the chisel stop.', lookWhen: [{ if: [named], look: 'A column of names cut into the wall, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. {kname}. The last is in your hand, and not well cut either.' }] },
+      { id: 'names', nouns: ['name', 'inscription'], x: 96, y: 110, reach: 400, try: ['read the names'], tryWhen: [{ if: [named], try: [] }, { if: [flag('{room}.read')], try: ['finish the name'] }], look: 'A column of names cut into the wall in letters you can read, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. Under them, the beginning of one more, {kpart}, and there the marks of the chisel stop. The rest of it is only scratched in, for the chisel to follow: {kname}.', lookWhen: [{ if: [named], look: 'A column of names cut into the wall, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. {kname}. The last is in your hand, and not well cut either.' }] },
       { id: 'tools', nouns: ['chisel'], x: 92, y: 118, reach: 40, look: 'A mallet and a chisel, laid down side by side under the names' + once('barrow', '.', ', the way somebody lays down tools they mean to pick up again.') },
       { id: 'broom', nouns: ['broom'], x: 300, y: 120, reach: 40, look: 'A broom of birch twigs, worn down to the binding, leaning in the corner.' + once('barrow', '', ' The floor of this room has been swept. A long time ago, but swept.') },
-      { id: 'standing', nouns: ['wight'], x: standing[0] ?? 200, y: 108, reach: 400, look: `${they}, as close as ${n === 1 ? 'it' : 'they'} can get. ${n === 1 ? 'It does' : 'They do'} not turn. The back wall is the north wall.` },
+      { id: 'standing', nouns: ['wight'], x: standing[0] ?? 200, y: 108, reach: 400, look: `${they}, as close as ${n === 1 ? 'it' : 'they'} can get. ${n === 1 ? 'It does' : 'They do'} not turn. The back wall is the north wall.`, lookWhen: [{ if: [RESTED], look: `${satDown}. The back wall is the north wall. Whatever it was that ${n === 1 ? 'it' : 'they'} could hear through it has stopped.` }] },
       { id: 'goods', nouns: ['treasure', 'niche'], x: 241, y: 108, reach: 400, try: ['take the treasure'], look: 'In a niche in the back wall, what the first of them was buried with, before there were any stones: arm-rings, a cup, beads of amber, a heap of old silver gone black.', lookWhen: [{ if: [goods], look: 'The niche where the grave-goods were. You have them.' }], tryWhen: [{ if: [goods], try: [] }] },
     ],
     rules: [
@@ -267,6 +279,8 @@ function keeperRoom(id: string, standing: number[]): VaultPiece {
       { on: ['sweep', 'sweep ground', 'use broom', 'take broom', 'sweep broom'], do: [{ say: 'The broom is in the corner.' }] },
       { on: ['open bones', 'take menhir', 'open menhir', 'take bones', 'push menhir'], do: [{ say: 'Their hands are on it. You leave it where they put it.' }] },
       { on: 'orun', do: [{ say: 'ORUN. The dust gives up what it knows. ' + once('barrow', 'One pair of feet went about this room for a long time, and stopped in the middle of it.', 'The floor of this room is worn in a ring, all the way round, by somebody walking it, round and round, for a long time. Then two marks in the middle, where somebody knelt; and the ring stops.') }] },
+      SOL_RESTED,
+      LET_BE,
       { on: 'sol', do: [{ say: 'SOL. Noon fills the round room. The dead at the back wall turn their faces from it, and stand so until it is gone, and then turn back. The one on the floor does not move at all.' }] },
       { on: ['talk wight', 'ask wight *', 'ask wight', 'call wight', 'shout'], do: [{ say: 'They do not answer. They are listening to the wall.' }] },
       { on: ['attack wight', 'push wight', 'pet wight', 'pull wight'], do: [{ say: 'It does not turn. None of them does. They are as near the north as they can get.' }] },
@@ -556,17 +570,20 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
   return {
     id,
     look: `The working ends here, at a seam of silver followed back into the rock as far as arms could reach. Baskets of ore stand by the face, ready to go up. At the end of the gallery, with their faces to the rock, the dead stand close together.`,
-    lookWhen: [{ if: [deepGoods], look: 'The working ends here, at a seam of silver followed back into the rock as far as arms could reach. Baskets stand by the face, empty now. At the end of the gallery, with their faces to the rock, the dead stand close together.' }],
+    lookWhen: [
+      { if: [RESTED, deepGoods], look: 'The working ends here, at a seam of silver followed back into the rock as far as arms could reach. Baskets stand by the face, empty now. At the end of the gallery the dead have sat down, close together, with their faces to the rock.' },
+      { if: [RESTED], look: 'The working ends here, at a seam of silver followed back into the rock as far as arms could reach. Baskets of ore stand by the face, ready to go up. At the end of the gallery the dead have sat down, close together, with their faces to the rock.' },
+      { if: [deepGoods], look: 'The working ends here, at a seam of silver followed back into the rock as far as arms could reach. Baskets stand by the face, empty now. At the end of the gallery, with their faces to the rock, the dead stand close together.' },
+    ],
     layers: MINE(61, [60]),
     props: [
       { t: 'seam', x: 116, y: FLOOR, w: 96 },
-      ...standing.map((x, k) => ({ t: 'facewall', x, y: FLOOR, seed: k + 3, lit: 0.95 - 0.05 * k })),
     ],
-    when: [{ if: [not(deepGoods)], props: [{ t: 'baskets', x: 112, y: 150, r: 3 }] }],
+    when: [...facing(standing, 3, 0.05), { if: [not(deepGoods)], props: [{ t: 'baskets', x: 112, y: 150, r: 3 }] }],
     things: [
       { id: 'seam', nouns: ['seam', 'ore'], x: 116, y: 108, reach: 400, look: 'A seam of silver in the rock, followed back in a long scoop as far as arms could reach. It is not worked out. They stopped.', try: [], tryWhen: [{ if: [deepGoods, not(flag('{room}.worked'))], try: ['dig the seam'] }] },
       { id: 'baskets', nouns: ['treasure', 'pack', 'ore'], x: 112, y: 152, reach: 400, look: 'Baskets of broken ore set down by the face, ready to go up. Silver glints in the broken rock. Somebody has been through them since and picked out the best, and put it in a bag on top' + once('mine', '.', ', as if for whoever came.'), lookWhen: [{ if: [deepGoods], look: 'Baskets, emptied of the best of what was in them. You have it.' }], try: ['take the treasure'], tryWhen: [{ if: [deepGoods], try: [] }] },
-      { id: 'dead', nouns: ['wight'], x: standing[Math.floor(n / 2)], y: 108, reach: 400, look: `${COUNT[n]} of them, standing close together at the end of the gallery with their faces to the rock, as near to it as they can get.${once('mine', '', ' Their clothes are the clothes of people who lived in the warm.')} They do not turn. The end of the gallery is its north end.` },
+      { id: 'dead', nouns: ['wight'], x: standing[Math.floor(n / 2)], y: 108, reach: 400, look: `${COUNT[n]} of them, standing close together at the end of the gallery with their faces to the rock, as near to it as they can get.${once('mine', '', ' Their clothes are the clothes of people who lived in the warm.')} They do not turn. The end of the gallery is its north end.`, lookWhen: [{ if: [RESTED], look: `${COUNT[n]} of them, sitting close together at the end of the gallery with their hands in their laps and their faces to the rock.` }] },
     ],
     rules: [
       { on: ['take treasure', 'open treasure', 'take work', 'take seam', 'take ore', 'take pack', 'open pack'], if: [deepGoods], do: [{ say: 'You have had the best of it. There is the seam, if you have two hours.' }] },
@@ -581,9 +598,11 @@ function deepRoom(id: string, standing: number[]): VaultPiece {
       { on: ['take treasure', 'open treasure'], do: [{ say: 'You are not close enough.' }] },
       { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [flag('{room}.worked')], do: [{ say: 'You have had what two hours will get out of it. It goes on into the rock, further than anybody will follow it now.' }] },
       { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [BUSY], do: [{ say: 'Not with that about.' }] },
-      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [near('seam', 70)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.worked' }, { gold: 0.3 }, { sound: 'take' }, { say: 'There is a pick by the baskets. You work the seam the way they did, by the light you brought, while the dead stand at the end of the gallery and do not turn. It is two hours, and what comes out of it is {p30} silver, and an ache in both arms.' }] },
+      { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam', 'dig'], if: [near('seam', 70)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.worked' }, { gold: 0.3 }, { sound: 'take' }, { say: 'There is a pick by the baskets. You work the seam the way they did, by the light you brought, with the dead at the end of the gallery, who do not turn. It is two hours, and what comes out of it is {p30} silver, and an ache in both arms.' }] },
       { on: ['dig seam', 'dig ore', 'chop seam', 'attack seam'], do: [{ say: 'You are not close enough.' }] },
       { on: 'orun', do: [{ say: 'ORUN. The dust of the floor gives up their prints: ' + once('mine', 'each pair coming straight here from the way up, and stopping at the rock.', 'one pair at a time, over years, each coming straight here from the way up, and stopping at the rock. None going back.') }] },
+      SOL_RESTED,
+      LET_BE,
       { on: 'sol', do: [{ say: 'SOL. For a moment it is noon at the end of the working, and the dead turn their faces from it, every one, and stand so with their eyes shut until it is gone. Then they turn back to the rock.' }] },
       { on: ['talk wight', 'ask wight *', 'ask wight', 'call wight', 'shout'], do: [{ say: 'They do not answer. One of them is no taller than your belt.' }] },
       { on: ['attack wight', 'push wight', 'pet wight', 'pull wight'], do: [{ say: 'It does not turn. None of them does. They are as near the north as they can get.' }] },

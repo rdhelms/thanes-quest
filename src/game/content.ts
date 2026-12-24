@@ -12,6 +12,8 @@ import { matter } from './data/matter';
 import { spellMatter, spellwork } from './data/spellwork';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
+import { dawn, since } from './data/days';
+import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
@@ -498,7 +500,7 @@ enemies.treechief = {
     { say: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."' },
   ],
   topics: {
-    ragna: [{ if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
+    ragna: [{ if: RAGNA_HOME, say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
     wight: [{ if: [{ flag: 'winter.broken' }], say: '"Every one of them was pulling at the rope, night and day, to get north. Then they weren\'t." He looks at you. "I don\'t ask what did it."' }],
   },
   truce: [{ flag: 'winter.broken' }],
@@ -632,7 +634,7 @@ const quests: Record<string, QuestDef> = {
       4: 'The dead of the gate have gone back into their towers. The road north is open, and there is no track on it.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north. So do you.",
       6: 'She kneels in a hollow in the snow with her hands on the drift, saying one word, without a breath between. There is a brass ring on her hand.',
-      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. Hollowmere is a very long way south.',
+      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.',
       8: 'The winter has broken.',
     },
   },
@@ -715,7 +717,7 @@ const rules: Rule[] = [
   ...coldRules,
   // Toke will not ask for a draught, but he will take one, wherever he is.
   {
-    on: ['give potion toke', 'give toke potion', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
+    on: ['give potion toke', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
     do: [{ lose: 'potion' }, { set: 'toke.mended' }, { run: 'practise', arg: 'archery=90' }, { sound: 'take' }, { say: 'Toke looks at the flask, and at you, and then pulls the stopper with his teeth and drinks it off. He unwinds the rag. The bite has closed to a pink seam. He opens and shuts the hand, slowly. "Well," he says. "Stand there. No, there. Feet apart. Now draw with your back, not your arm." It is the longest speech you have had from him, and it lasts most of an hour.' }, { note: 'You shoot a good deal better than you did.' }],
   },
   { on: ['price', 'price *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. Nails, {price:odd.nails} a bag. The steel is sixty. Tempering starts at forty and climbs, because iron does not get easier to improve," says Odd.' }] },
@@ -730,7 +732,7 @@ const rules: Rule[] = [
   ...brewRules,
   ...settleShop,
   // Whoever keeps a camp or a roof out there will leave it for silver; wolves will leave a kill to go after meat.
-  { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'give bandit work', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
+  { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
   { on: ['ask bandit work', 'ask bandit toll', 'ask bandit hut', 'ask bandit camp', 'ask bandit tent', 'ask bandit roof', 'ask bandit settling', 'talk bandit', 'ask bandit'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff', arg: 'ask' }] },
   { on: ['feed wolf', 'feed', ...['food', 'venison', 'char', 'hare', 'ptarmigan', 'smokedmeat'].flatMap((n) => [`feed ${n} wolf`, `feed wolf ${n}`, `give ${n} wolf`, `give wolf ${n}`, `drop ${n} wolf`])], if: [{ leaves: 'meat' }], do: [{ run: 'lure' }] },
   { on: ['brew', 'brew *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
@@ -750,16 +752,17 @@ const rules: Rule[] = [
   { enter: true, if: [{ has: 'coals' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. The three coals from Halla's fire are black and cold, all three, as she said they would be. You tip them out into the snow." }] },
   { on: ['blow', 'blow *'], do: [{ say: 'You breathe out. Your breath hangs in the air a moment, and drifts off.' }] },
   { on: ['temper', 'temper *'], do: [{ say: 'That is smith\'s work, and the only smith is Odd, in Hollowmere.' }] },
+  { on: ['give sheep *'], if: [{ has: 'ewe' }, { not: { near: 'gorm' } }], do: [{ say: 'She has Gorm\'s notch in her ear, and there is nobody for a day in any direction who does not know it. She goes home to Gorm.' }] },
   // Trade at the lone steadings.
   ...folkRules(['buy potion', 'buy'], 'buy', [{ gold: 'folk.potion' }], [{ gold: '-folk.potion' }, { give: 'potion' }, { sound: 'take' }]),
   ...folkRules(['buy potion', 'buy'], 'poor'),
   // What somebody out here asked to be brought them, handed over in any words.
-  { on: ['give herb runa', 'give runa herb', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
-  { on: ['give pelt brekka', 'give brekka pelt', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
+  { on: ['give herb runa', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
+  { on: ['give pelt brekka', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
   // Toke's dog, or her collar, brought back to him: wherever he is, it is the same as talking to him.
   { on: ['give dog', 'give dog toke', 'give toke dog', 'call dog', 'call ash'], if: [{ near: 'toke', d: 400 }, { has: 'dog' }], do: [{ cmd: 'talk to toke' }] },
-  { on: ['give collar', 'give collar toke', 'give toke collar'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
-  { on: ['give glove', 'give glove ivar', 'give ivar glove', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
+  { on: ['give collar', 'give collar toke'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
+  { on: ['give glove', 'give glove ivar', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
   ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 'sold' }, { sound: 'take' }]),
   ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 'sold' }, { sound: 'take' }]),
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 'sold' }, { sound: 'take' }]),
@@ -772,7 +775,7 @@ const rules: Rule[] = [
   ...makeRules,
   { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison', 'sell hare', 'sell char', 'sell ptarmigan', 'sell foxpelt'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
-  { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
+  { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, in Hollowmere.' }] },
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
   ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 'sold' }, { sound: 'take' }]),
   { on: ['sell venison'], do: [{ say: 'Nobody here is buying. Halla at the inn would pay for fresh meat.' }] },
@@ -799,6 +802,12 @@ const rules: Rule[] = [
   { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. For a bed, the inn has one.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
   // "Wait for night", "wait till morning": waiting is waiting.
+  // "Wait until dawn", "sleep till morning", "wait for nightfall".
+  { on: ['sleep daybreak', 'sleep nightfall'], do: [{ cmd: 'sleep' }] },
+  { on: ['wait|sit|watch|camp daybreak'], if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }], do: [{ cmd: 'sleep' }] },
+  { on: ['wait|sit|watch|camp daybreak'], if: [{ calm: true }], do: [{ run: 'pass', arg: 'light' }, { say: 'You wait, and stamp your feet, and wait. In the end it gets light.' }] },
+  { on: ['wait|sit|watch|camp nightfall'], if: [{ calm: true }, { night: true }], do: [{ say: 'It is dark already.' }] },
+  { on: ['wait|sit|watch|camp nightfall'], if: [{ calm: true }], do: [{ run: 'pass', arg: 'dusk' }, { say: 'You wait, and the light goes.' }] },
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
   { on: 'wait', if: [{ calm: false }], do: [{ say: 'Not with that about.' }] },
   { on: 'wait', if: [{ thaw: 1 }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
@@ -984,7 +993,10 @@ export const content: Content = {
   title: "Thane's Quest",
   tagline: 'A typing adventure in the north',
   saveVersion: 2,
+  dawn,
   mend: [
+    // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
+    { if: [{ flag: 'bier.buried' }, { not: { flag: 'dawned' } }], set: { 'bier.told': true } },
     // Once, the gate stayed marked on the map after the winter was broken.
     { if: [{ flag: 'winter.broken' }, { flag: 'goal.gate' }], set: { 'goal.gate': false } },
     // VETH, once known, is no longer hinted at.
@@ -1035,7 +1047,7 @@ export const content: Content = {
   matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
   spellwork,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars: { ...chars, ...crossingFolk, ...settlers },
+  chars: { ...chars, ...crossingFolk, ...ragnaFolk, ...settlers },
   items,
   enemies,
   quests,
@@ -1074,7 +1086,7 @@ export const content: Content = {
   deeds,
   wonder,
   common,
-  related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'] },
+  related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
   intro,
 };

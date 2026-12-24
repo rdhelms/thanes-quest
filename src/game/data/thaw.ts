@@ -83,7 +83,7 @@ export const thaw: ThawDef = {
     ['as if somebody lived in a drift', 'as if somebody lived in the ground'],
     ['Smoke comes up out of the snow at the foot of it', 'Smoke comes up out of the ground at the foot of it'],
     // --- Water
-    ['A pond, frozen to the bottom.', 'A pond, with water standing on the ice.'],
+    ['A pond, frozen over.', 'A pond, with water standing on the ice.'],
     ['A pond lies frozen in a dip of the ground.', 'A pond lies in a dip of the ground, with water standing on the ice of it.'],
     ['A frozen pond in the middle of the valley', 'A pond in the middle of the valley, half ice and half water'],
     ['goes round a frozen pond', 'goes round a pond with water standing on its ice'],
@@ -164,7 +164,7 @@ export const thaw: ThawDef = {
     ['You break the frozen hasp.', 'You break the rusted hasp.'],
     ['A small chest, wedged in under a lip of snow, out of the wind.', 'A small chest, wedged in under a bank, out of the wet.'],
     ['with the snow kicked off it', 'with the lid wiped dry'],
-    ['is lying about for the snow to cover', 'is lying about in the mud'],
+    ['is there for the snow to cover', 'is there in the mud'],
     ['Bits of a box lie about in the snow at the foot of a drift.', 'Bits of a box lie about in the slush at the foot of a drift.'],
     ['The box stands open in a puddle that is already freezing again.', 'The box stands open in a puddle.'],
     ['Then it is winter again, and the puddle is freezing round your boots.', 'Then the light goes, and you are standing in a puddle.'],

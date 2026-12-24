@@ -975,7 +975,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         // Under every such tower is the vault it was built to guard.
         things.push({ id: 'ruin', nouns: ['tower', 'door', 'arch'], x: tower.x, y: tower.y + 4, reach: 400, look: `${f.text.tower} ${f.text.stair}` });
         doors.push({ x0: tower.x - 6, y0: tower.y + 3, x1: tower.x + 6, y1: tower.y + 5, to: cryptId(X, Y), x: 60, y: 126, dir: 'right' });
-        rules.push({ on: ['enter tower', 'enter door', 'open door', 'enter arch', 'climb tower', 'enter', 'climb', 'enter crag'], do: [{ say: f.text.stairWalk }] });
+        rules.push({ on: ['climb tower', 'climb', 'enter crag'], do: [{ say: f.text.stairWalk }] });
       }
       else {
         const a = place('stone', 116, 122, 8, { h: 40 + Math.floor(roll() * 16), v: pick(['a', 'b', 'c']) });
@@ -1024,6 +1024,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         { on: ['pray', 'pray *', 'pet shrine', 'pet menhir', 'pet rune', 'read rune', 'read menhir', 'read shrine'], if: [{ near: 'shrine', d: 54 }], do: [{ run: 'bless', arg: id }] },
         { on: ['pray', 'pray *'], do: [{ say: f.text.shrineFar }] },
         { on: ['take shrine', 'take work', 'take treasure', 'take cairn'], do: [{ say: f.text.shrineTake }] },
+        { on: ['leave', 'drop', 'use', 'give'].flatMap((v) => [`${v} work`, `${v} work *`]), if: [{ near: 'shrine', d: 54 }, { gold: 1 }], do: [{ gold: -1 }, { sound: 'take' }, { say: f.text.shrineGive }] },
       );
       pines(2 + Math.floor(roll() * 3));
     } else if (biome === 'pass') {
@@ -1270,7 +1271,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // What they take instead of silver, handed over in any words: "give the wood to her", "put the wood on the fire".
       for (const g of toll.goods ?? []) {
         const ns = (c.items[g]?.nouns ?? [g]).join('|');
-        rules.push({ on: [`give ${ns}`, `give ${ns} *`, `give * ${ns}`, `drop ${ns}`, `drop ${ns} hearth`, `use ${ns} hearth`, `use ${ns} *`, `light hearth ${ns}`], if: [shut, { quiet: false }, { has: g }], do: [{ run: 'payToll', arg: id }] });
+        rules.push({ on: [`give ${ns}`, `give ${ns} *`, `give * ${ns}`, `drop ${ns}`, `drop ${ns} hearth`, `use ${ns} hearth`, `use ${ns} *`, `light hearth ${ns}`], if: [shut, { quiet: false }, { has: g }], do: [{ run: 'payToll', arg: `${id}:goods` }] });
       }
       // What they will say to anything else put to them, and the one thing that gets anybody through for nothing.
       for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [shut, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.do ?? []), ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
@@ -1356,7 +1357,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     things.push({ id: 'walldead', nouns: f.text.wallDead.nouns, x: 160, y: top + 2, reach: 400, look: f.text.wallDead.look, ...(rest.length ? { lookWhen: [{ if: rest, look: f.text.wallDead.rested }] } : {}) });
     const w = f.text.wallDead;
     rules.push(
-      ...(rest.length ? [{ on: w.word, if: rest, do: [{ say: w.saidRested }] }, { on: w.on, if: rest, do: [{ say: w.restedTry }] }] : []),
+      ...(rest.length ? [{ on: w.word, if: rest, do: [{ say: w.saidRested }] }, { on: [...w.on, 'bury', 'bury *'], if: rest, do: [{ say: w.restedTry }] }] : []),
       { on: w.word, do: [{ say: w.said }] },
       { on: w.on, do: [{ say: w.tried }] },
       { enter: true, do: [{ set: 'seen.walldead' }] },
@@ -1530,6 +1531,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     when.push({ if: c.rest!, props: [sat] });
     things.push({ id: 'atrest', nouns: f.text.deadRestNouns ?? ['bones'], x: walker.x, y: walker.y, reach: 400, hidden: true, look: f.text.deadRest! });
     rules.push({ enter: true, if: c.rest, do: [{ show: 'atrest' }] });
+    if (f.text.wallDead) rules.push({ on: [...f.text.wallDead.on, 'bury', 'bury *'], if: c.rest, do: [{ say: f.text.wallDead.restedTry }] });
   }
 
   // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
@@ -1565,11 +1567,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     return {
       toward: toward ? ' ' + toward.replace('%s', along) : '',
       flag: keeper ? `pass.${wildId(t.at[0], t.at[1])}` : '',
-      opened: keeper && f.text.scarpWay ? ' ' + f.text.scarpWay.replace('%s', along) : '',
+      // (A gap in this very wall has been told already.)
+      opened: keeper && t.far && f.text.scarpWay ? ' ' + f.text.scarpWay.replace('%s', along) : '',
     };
   });
   // The ways told, as things stand: those in `open` have been opened.
-  const wayText = (open: string[] = []): string => tells.map((t) => (t.flag && open.includes(t.flag) ? t.opened || t.toward : t.toward)).join('');
+  const wayText = (open: string[] = []): string => tells.map((t) => (t.flag && open.includes(t.flag) ? t.opened : t.toward)).join('');
   // Every combination of the ways told having been opened, the most first.
   const flags = tells.map((t) => t.flag).filter(Boolean);
   const openings = flags.length === 2 ? [flags, [flags[0]], [flags[1]]] : flags.length ? [flags] : [];
@@ -1849,6 +1852,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       ...(trap && f.text.cryptTrapSeen ? [{ on: 'orun', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}.seen` }, { say: f.text.cryptTrapSeen }] } as Rule] : []),
       ...(f.text.cryptOrun ? [{ on: 'orun', do: [{ say: f.text.cryptOrun }] } as Rule] : []),
       // The dead in the coffins keep what was buried with them, unless somebody throws the lid off.
+      { on: ['push', 'open', 'take'].flatMap((v) => [`${v} sarcophagus`, `${v} chest`]), do: [{ say: f.text.cryptHeavy }] },
       ...(f.text.cryptLid && kinds.length
         ? [
             { on: 'veth', if: [{ flag: `lid.${id}` }, { quiet: true }], do: [{ say: f.text.cryptLidDone ?? '' }] },

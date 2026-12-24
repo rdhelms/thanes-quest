@@ -241,10 +241,21 @@ export interface Rule {
 
 /**
  * What a person does when a verb is done to them that nothing else here answers: given something
- * they do not want (`give`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
+ * they do not want (`give`; or, for one thing or kind of thing, `give sheep`, `give food`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
  * taken), and so on, by verb. Said in their own voice, at whatever point of the story it is.
  */
 export type Does = Partial<Record<string, Topic>>;
+
+/**
+ * What each first light does, whether it is waited for, slept to or walked into. Whichever of
+ * `marks` are set by then (a flag, or `flag=2` for one that has got so far) have been through a
+ * night, and are kept as `dawned.<mark>`: what was done today is not yet what somebody did this
+ * morning. Then the `events` whose conditions hold are done, wherever the player is.
+ */
+export interface DawnDef {
+  marks: Iterable<string>;
+  events: { if: Cond[]; do: Effect[] }[];
+}
 
 /**
  * What a place says, in its own voice, to anything tried there that would otherwise get one of the
@@ -1335,6 +1346,10 @@ export interface FrontierDef {
     stairBelow: string;
     waymarkStone: string;
     shrineTake: string;
+    /** Silver left there. */
+    shrineGive: string;
+    /** A coffin tried by hand. */
+    cryptHeavy: string;
     /** Shown once, on first walking out into generated country. */
     firstStep: string;
     stair: string;
@@ -1632,6 +1647,8 @@ export interface Content {
    * spawn) is up again, if they had been killed.
    */
   mend?: { if: Cond[]; set?: Record<string, Value>; gone?: string; back?: [room: string, spawn: string] }[];
+  /** What each new morning brings (see DawnDef). */
+  dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
   offers?: { label: string; say: string; if?: Cond[] }[];
   /** World flags as they stand before anything has happened. */
@@ -2278,6 +2295,10 @@ export interface CommonDef {
   full: string[];
   /** When somebody has something better to do than say what anybody knows. */
   hush?: Record<string, Cond[]>;
+  /** Of a place out in the country, asked for by its whole name, by somebody with nothing to say of it. "%w" is the way. */
+  placeSays: [string, string];
+  /** People from nowhere near, who know neither what anybody in the valley would know nor who is where in it. */
+  strangers: string[];
   /** Something only mentioned: said by character, or `*`. "%t" is the thing ("the shirt"), "%T" the same to begin with. */
   passing: Record<string, string[]>;
   /** Where somebody is: "at the inn", by room. */

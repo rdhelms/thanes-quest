@@ -251,7 +251,7 @@ export const wildlife: WildlifeDef = {
     hare: 'a hare\'s fours, round and round, all over the night\'s snow',
     ptarmigan: 'the stitching of birds\' feet, and hollows dug in the snow where they slept under it',
     fox: 'a fox\'s line, as straight as a thread, crossing the rest',
-    raven: 'ravens\' feet all round the carcass, and the brush of their wings',
+    raven: 'ravens\' feet, and the brush of their wings',
   },
   journal: {
     deer: 'Red deer: feed in the open by day, lie up among the pines at night, and keep the same way between.',

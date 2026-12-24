@@ -2,6 +2,9 @@ import type { VocabDef } from '../../engine/types';
 
 // Word groups. The key is the canonical word that rules and rooms refer to; the list is every
 // other way of saying it. Multi-word phrases are allowed.
+/** An hour to wait for, however it is put: "until dawn", "for first light". */
+const until = (hours: string): string[] => ['until', 'till', 'for'].flatMap((w) => hours.split('|').map((h) => `${w} ${h}`));
+
 export const vocab: VocabDef = {
   verbs: {
     look: ['l', 'examine', 'x', 'inspect', 'study', 'search', 'look at', 'look in', 'look inside', 'look around', 'loot', 'rob'],
@@ -133,6 +136,8 @@ export const vocab: VocabDef = {
     sol: [],
   },
   nouns: {
+    daybreak: until('morning|the morning|dawn|daybreak|first light|sunrise|daylight|it is light|it gets light|tomorrow'),
+    nightfall: until('night|dark|dusk|nightfall|evening|sunset|it is dark|it gets dark'),
     self: ['me', 'myself', 'yourself', 'hero', 'wanderer', 'my foot', 'my feet', 'my boot', 'my boots', 'my hand'],
     north: ['n'],
     south: ['s'],
@@ -161,7 +166,7 @@ export const vocab: VocabDef = {
     smoke: ['chimney', 'thread of smoke', 'grey thread', 'smoke from one roof'],
     deadtree: ['dead tree', 'great dead tree', 'dead oak', 'great tree', 'huge tree', 'big tree', 'tree on the horizon', 'tree in the north', 'far tree'],
     lastwall: ['last wall', 'far wall', 'square towers', 'two towers', 'two square towers', 'great wall', 'wall in the north', 'wall to the north', 'north wall'],
-    sky: ['clouds', 'cloud', 'sun', 'view', 'valley', 'stars', 'star', 'moon', 'aurora', 'night', 'dark', 'darkness', 'nightfall', 'dusk', 'sunset', 'evening', 'dawn', 'sunrise', 'morning', 'day'],
+    sky: ['clouds', 'cloud', 'sun', 'view', 'valley', 'stars', 'star', 'moon', 'aurora', 'night', 'dark', 'darkness', 'dusk', 'sunset', 'evening', 'dawn', 'sunrise', 'morning', 'day'],
     roof: ['thatch', 'eaves', 'eave', 'icicles', 'icicle'],
     fence: ['rail', 'rails', 'post', 'posts', 'pen'],
     boulder: ['rock', 'rocks', 'boulders', 'rubble'],
@@ -247,7 +252,7 @@ export const vocab: VocabDef = {
     girl: ['child', 'children', 'kid', 'kids', 'lass'],
     tova: ['odds girl', 'daughter'],
     boy: ['lad', 'son'],
-    snowman: ['snow figure', 'figure', 'snow man', 'snow elder'],
+    snowman: ['man of snow', 'snow figure', 'figure', 'snow man', 'snow elder'],
     elder: ['marta', 'coldhand'],
     odd: ['smith', 'blacksmith'],
     halla: ['innkeeper', 'keeper', 'landlady'],

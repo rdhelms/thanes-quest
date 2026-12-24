@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chart, edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
 import { drift } from '../src/engine/cold';
 import { journeyBar, journeyTime } from '../src/engine/journey';
-import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settling, windowNear } from '../src/engine/settle';
+import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settleSleep, settling, windowNear } from '../src/engine/settle';
 import type { Sim } from '../src/engine/sim';
 import { validate } from '../src/engine/validate';
 import { content } from '../src/game/content';
@@ -522,6 +522,11 @@ describe('the country coming back', () => {
     bringBack(sim, CROFT);
     const day = Math.floor(sim.state.tick / DAY);
     expect(type(sim, 'sleep').join(' ')).toContain('by the fire you lit');
+    // Above the snow line it is still cold out, and a night by a fire sees to that.
+    Object.assign(sim.state.flags, { gentle: false, 'winter.broken': false });
+    sim.p.warm = 20;
+    settleSleep(sim);
+    expect(sim.p.warm).toBe(100);
     expect(sim.daylight()).toBe(1);
     expect(sim.state.tick).toBeGreaterThan(day * DAY);
   });

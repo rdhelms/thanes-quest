@@ -104,7 +104,7 @@ export const behaviours: Record<string, Behaviour> = {
 
   /**
    * The toll at a pass held for one: what they take is named the first time it is asked about, and
-   * taken the second time, and they let the traveller by. What is said of what the traveller has is
+   * taken the second time (or at once, when the goods they take instead of silver are held out), and they let the traveller by. What is said of what the traveller has is
    * what the traveller has. Somebody with nothing they would take is told so, and whatever else they
    * will settle for is done.
    */
@@ -115,7 +115,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (!toll || !sim.rs.actors.some((a) => a.id.startsWith(`${id}:hold`) && hostile(sim, a))) return;
     const f = sim.state.flags;
     const p = sim.p;
-    if (only === 'free') return letBy(sim, id), gainSkill(sim, 'speech', 20);
+    if (only === 'free') return (f[`free.${id}`] = true), letBy(sim, id), gainSkill(sim, 'speech', 20);
     // What they would take: the goods they deal in, every one carried, and the silver, unless the goods are taken instead of it.
     const goods = (toll.goods ?? []).map((g) => [g, spare(sim, g)] as const).filter(([, n]) => n > 0);
     const coin = toll.instead && goods.length ? 0 : toll.price ? (p.gold >= toll.price ? toll.price : 0) : p.gold;
@@ -126,7 +126,8 @@ export const behaviours: Record<string, Behaviour> = {
       if (toll.brokeDo) run(sim, toll.brokeDo);
       return;
     }
-    if (!f[`toll.${id}`] || only === 'ask') {
+    // Goods that are taken instead of silver, and held out, need no asking for.
+    if ((!f[`toll.${id}`] && !(only === 'goods' && toll.instead)) || only === 'ask') {
       f[`toll.${id}`] = true;
       return void sim.say(fill(goods.length && toll.askGoods ? toll.askGoods : toll.ask));
     }
@@ -138,6 +139,12 @@ export const behaviours: Record<string, Behaviour> = {
     letBy(sim, id);
     sim.say(said);
     gainSkill(sim, 'speech', 20);
+  },
+
+  /** What was just held out to somebody is taken. */
+  handOver: (sim) => {
+    const id = Object.keys(sim.p.inv).find((i) => sim.p.inv[i] > 0 && sim.it.some((n) => sim.content.items[i]?.nouns.includes(n)));
+    if (id) sim.lose(id);
   },
 
   /** Whoever keeps this ground paid to leave it (`ask`: only what they would want), or led off it with meat. */
@@ -285,12 +292,12 @@ export const behaviours: Record<string, Behaviour> = {
 
   /**
    * Time passes: `arg` ticks of it, or with `dusk`, until the stars are out, or with `dawn`, until
-   * the next morning has begun. Whatever has a
+   * the next morning has begun, or with `light`, until the first of the light. Whatever has a
    * deadline (a boon, a cooldown, a lit torch) has it all the same.
    */
   pass: (sim, arg) => {
     const phase = ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
-    const until = arg === 'dusk' ? 0.66 : arg === 'dawn' ? 0.01 : null;
+    const until = arg === 'dusk' ? 0.66 : arg === 'dawn' ? 0.01 : arg === 'light' ? 0.95 : null;
     const ticks = until !== null ? Math.round((((until - phase + 1) % 1) || 1) * DAY_LENGTH) : Number(arg ?? 0);
     // Wounds mend and breath comes back, as they would have standing still that long.
     sim.passTime(ticks);
@@ -518,10 +525,10 @@ export const behaviours: Record<string, Behaviour> = {
     const no = (text: string): void => void (cast || sim.say(text));
     if (sim.rs.actors.some((a) => threat(sim, a))) return no('Not with that about.');
     if (fireNear(sim)) {
-      const mine = camp(sim);
-      if (!cast && mine?.room === sim.state.room && (p.inv[c.fuel] ?? 0) > 0) {
+      if (!cast && (p.inv[c.fuel] ?? 0) > 0) {
         sim.lose(c.fuel);
-        feed(sim, sim.state.tick + burns(sim));
+        // Anybody's fire takes wood; only one's own is reckoned up.
+        if (camp(sim)?.room === sim.state.room) feed(sim, sim.state.tick + burns(sim));
         return sim.say('You put the wood on a stick at a time, the way Halla does, so as not to smother it. It will burn a good while yet.');
       }
       return no('There is a fire burning here already. Sit by it.');
@@ -884,7 +891,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (f['bounty.room'] === sim.state.room && !f['bounty.done']) {
       f['bounty.done'] = true;
       sim.setQuest('bounty', 2);
-      sim.note("That is the Elder's work done. She will want to hear of it.");
+      sim.note('The Elder will be at the ford at first light. So could you be.');
     }
   },
 
@@ -942,9 +949,10 @@ export const behaviours: Record<string, Behaviour> = {
   bountyPay: (sim, arg) => {
     const f = sim.state.flags;
     const n = Number(f['bounty.n'] ?? 0);
-    // The reavers' mother is buried, one way or the other, once the Elder has heard of it.
-    const bier = f['bier.buried'] ? '' : f['bier.gone'] ? 'bier.pay' : f['bier.named'] ? 'bier.payFought' : '';
-    if (bier) f['bier.buried'] = true;
+    // The reavers' mother, one way or the other: she was buried this morning, or will be in the morning now that the Elder has heard of her.
+    const bier = f['bier.told'] ? '' : f['bier.gone'] ? (f['bier.seen'] ? 'bier.paySeen' : 'bier.pay') : f['bier.named'] ? 'bier.payFought' : '';
+    if (bier) f['bier.told'] = true;
+    if (bier === 'bier.payFought') f['bier.sent'] = true;
     sim.say(sim.fill(sim.text(bier || 'bounty.pay')), String(arg ?? ''));
     sim.p.gold += Number(f['bounty.pay'] ?? 0);
     sim.award(`bounty.${n}`, 5);

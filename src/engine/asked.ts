@@ -46,6 +46,8 @@ function whereabouts(sim: Sim, id: string): string | null {
   const c = sim.content;
   const common = c.common!;
   const name = c.chars[id].name.replace(/ the .*$/, '');
+  // Nobody is told where to find "The boy".
+  if (/^(the|a) /i.test(name)) return null;
   const says = (all: [string, string], p: string): string => all[tally(id) % 2].replaceAll('%n', name).replace('%p', p);
   // Asked for in the same room, they are pointed at.
   if (sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.hereSays, '');
@@ -92,7 +94,7 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
   const common = sim.content.common;
   if (!common) return false;
   const hush = common.hush?.[def.id];
-  const ours = !(hush && all(sim, hush) && !mentioned(sim, w)) && (!!common.passing[def.id] || !!settlerShrugs(sim, def.id, null));
+  const ours = !(hush && all(sim, hush) && !mentioned(sim, w)) && !common.strangers.includes(def.id) && (!!common.passing[def.id] || !!settlerShrugs(sim, def.id, null));
   if (ours) {
     const person = Object.values(sim.content.chars).filter((ch) => ch.id !== def.id && ch.nouns[0] === (sim.parser.nounOf(w) ?? w) && ch.name.toLowerCase().includes(ch.nouns[0]));
     const at = person.length === 1 ? whereabouts(sim, person[0].id) : null;

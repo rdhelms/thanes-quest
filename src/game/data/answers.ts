@@ -34,8 +34,8 @@ const CAMPFIRE: Cond = { flag: 'camp.fire' };
 
 export const charDoes: Record<string, Does> = {
   marta: {
+    'give food': [{ if: [TFEAST], say: `"Put it on the table with the rest," says Marta. "Somebody will eat it."`, do: [{ run: 'handOver' }] }],
     give: [
-      { if: [TFEAST], say: `"Put it on the table with the rest," says Marta. "Somebody will eat it."` },
       { if: [COLD], say: `Marta does not take it. "Not with this hand," she says, "and I've only the one free." The other stays flat on the furs.` },
       { say: `"Keep it," says Marta, without looking up from her mending. "A Thane with empty pockets is a Thane who'll be back asking."` },
     ],
@@ -149,6 +149,7 @@ export const charDoes: Record<string, Does> = {
   },
 
   halla: {
+    'give firewood': [{ say: `"That burns," says Halla, and it is on before you have let go of it.`, do: [{ run: 'handOver' }] }],
     give: [
       { if: [COLD], say: `"What do I want with that?" says Halla, without turning round. "Bring me something that burns."` },
       { say: `"If it's not silver and it's not meat, I've no use for it," says Halla.` },
@@ -178,7 +179,8 @@ export const charDoes: Record<string, Does> = {
   },
 
   toke: {
-    give: [{ if: [{ not: { flag: 'toke.mended' } }], say: `"Keep it," says Toke. "I can't hold anything in this hand anyway."` }, { say: `"Keep it," says Toke. "You'll want it more than me."` }],
+    'give bow': [{ if: [THAW], say: `"No," says Toke. "Keep her."` }],
+    give: [{ if: [{ not: { flag: 'toke.mended' } }, { not: THAW }], say: `"Keep it," says Toke. "I can't hold anything in this hand anyway."` }, { say: `"Keep it," says Toke. "You'll want it more than me."` }],
     thank: [{ say: `"Hm," says Toke.` }],
     pet: [
       { if: [{ not: { flag: 'toke.mended' } }], say: `"Not that one," says Toke, moving the bitten hand out of reach. He gives you the other.` },
@@ -227,13 +229,17 @@ export const charDoes: Record<string, Does> = {
   },
 
   brekka: {
-    give: [{ say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Six. You know what I want."` }],
+    give: [
+      { if: [{ has: 'trappack' }], say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Or something I can eat."` },
+      { say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Six. You know what I want."` },
+    ],
     thank: [{ say: `Brekka nods, once. It costs her something.` }],
     pet: [{ say: `Brekka looks at your hand until it goes away.` }],
     else: [{ say: `Brekka looks at you the way she would look at a snare with nothing in it.` }],
   },
 
   ivar: {
+    'give mittens': [{ say: `"One of them's no use to me," says Ivar, "and you'd miss the other."` }],
     give: [{ say: `"I've no use for it," says Ivar. "I've no use for most things, now. It's restful."` }],
     thank: [{ say: `"Don't," says Ivar. "I'm too old to be thanked. It goes to my knees."` }],
     pet: [{ say: `Ivar takes your hand in his good one. It is like being held by a tree root.` }],
@@ -282,7 +288,7 @@ export const charDoes: Record<string, Does> = {
   // People at the crossings, once they have let the Thane by.
   asgerd: {
     give: [{ if: [{ flag: 'winter.broken' }], say: `"Keep it," says Asgerd. "We've beams enough for what's left of this."` }, { say: `"Wood," says Asgerd, "I'll take, any day. Anything else, keep."` }],
-    thank: [{ say: `"You paid," says Asgerd. "Nobody thanks a toll."` }],
+    thank: [{ if: [{ any: [{ flag: 'eldmark.wood' }, { flag: 'eldmark.watched' }] }], say: `"No," says Asgerd. "That's the wrong way round."` }, { say: `"Nobody thanks a toll," says Asgerd.` }],
     pet: [{ say: `Asgerd looks at your hand on her shoulder. "Sit down, if you're stopping," she says. "Don't stand over me."` }],
     sit: [{ say: `You sit by the fire with Asgerd. She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door.` }],
     else: [{ say: `"Go on, if you're going," says Asgerd. "They come up the nick after dark."` }],
@@ -437,7 +443,7 @@ export const asides: Record<string, Aside[]> = {
     { if: [{ quiet: false }], say: [`The woman with the bow follows you with the arrow. You leave it be.`, `"From there," says the big man, without getting up. You leave it.`] },
     { say: [`Whoever camped here has gone. You leave it be.`] },
   ],
-  tarn: [{ say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
+  tarn: [{ if: [{ flag: 'tarn.frozen' }, { not: { flag: 'winter.broken' } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
   dolmen: [{ say: [`The stones stand as they have always stood. Nothing you do here will hurry them.`, `You leave it. Whatever this place is for, it is not that.`] }],
   hangtree: [{ if: [{ flag: 'winter.broken' }, { calm: true }, { quiet: false }], say: [`The ropes creak in the tree, and one of the reavers looks round at you and away again. You leave it be.`] }, { if: [{ quiet: true }], say: [`The ropes creak in the tree. You leave it be.`] }, { say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
   northgate: [{ if: [{ not: { flag: 'gate.open' } }], say: [`The dead at their posts do not move, and do not take their eyes off the road.`, `Nothing in the gap moves but your breath.`] }, { say: [`The gate stands open, and the wind comes through it. You leave it be.`] }],

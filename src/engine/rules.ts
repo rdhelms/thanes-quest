@@ -163,6 +163,7 @@ function refuse(sim: Sim, effects: Effect[]): true {
   const what = effects.find((e): e is Extract<Effect, { give: string }> => 'give' in e)!;
   const seller = sim.rs.actors
     .filter((a) => a.kind === 'npc' && sim.content.chars[a.ref]?.full && sim.within(a.x, a.y, 60))
+    .sort((a, b) => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) - Math.hypot(b.x - sim.p.x, (b.y - sim.p.y) * 2))
     .map((a) => sim.content.chars[a.ref])[0];
   const name = sim.named(what.give, what.n ?? 1, true);
   if (seller) sim.say(seller.full!.replace('%s', name), seller.name);

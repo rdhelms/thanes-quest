@@ -351,7 +351,7 @@ export const hanging: RoomDef = {
 /** "The woman" here can only mean one person, and rules for her answer to it as well as to her own name. */
 const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.includes('kneeler') ? [p, p.replace('kneeler', 'woman')] : [p]));
 
-const GIVE = her(['give ember', 'give ember kneeler', 'give kneeler ember', 'use ember kneeler', 'drop ember', 'give ember boy']);
+const GIVE = her(['give ember', 'give ember kneeler', 'use ember kneeler', 'drop ember', 'give ember boy']);
 const TAKE = ['take boy', 'pull boy', 'open boy', 'pet boy', 'take boy ember', 'use ember boy'];
 
 /**
@@ -408,7 +408,7 @@ export const hollow: RoomDef = {
   npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
-      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
+      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
       lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.

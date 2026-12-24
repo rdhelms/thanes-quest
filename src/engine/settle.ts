@@ -14,7 +14,7 @@
 //   road.<room>   the sides its road goes out by ("ns")
 //   back.n, back.trade.<trade>   how many places are lived in, and how many by each trade
 
-import { treesHere } from './cold';
+import { treesHere, warm } from './cold';
 import { plural } from './combat';
 import { gainSkill, sparing } from './growth';
 import { parseHome } from './home';
@@ -748,6 +748,7 @@ export function settleSleep(sim: Sim): void {
   const phase = ((sim.state.tick + DAY * 0.12) % DAY) / DAY;
   sim.passTime(Math.round((((0.01 - phase + 1) % 1) || 1) * DAY));
   [p.hp, p.mp, p.sp] = [p.maxHp, p.maxMp, p.maxSp];
+  warm(sim, 100);
   sim.say(settled(sim, sim.state.room) || sim.state.flags['home.at'] === sim.state.room ? w.slept : w.sleptAlone);
 }
 

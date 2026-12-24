@@ -108,6 +108,12 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     return q ? say('toll.lived', { n: nameOf(sim, q.who) }) : say('toll');
   };
 
+  // Whoever sat the winter out has that to say first, the first time they are spoken to with it over.
+  if (!word && s.winter?.who.includes(who) && !wintry(sim) && !sim.state.flags[`thawed.${who}`]) {
+    sim.state.flags[`thawed.${who}`] = true;
+    return say('winter.off');
+  }
+
   if (waits) {
     // The barrow is a hill, to anybody who has not got one with a wheel.
     if (word === 'barrow') return null;

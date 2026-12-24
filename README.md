@@ -329,7 +329,7 @@ the game:
   clear night, and amber only by a mere after a wind or a storm; iron-stone lies in the old mines.
   The recipes are in `src/game/data/make.ts`, and the working of them in `src/engine/make.ts`.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by (`wait until dawn`, or `until dark`, lets go as many as it takes), and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
@@ -428,6 +428,8 @@ src/game/            the game itself, as data
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
+  data/days.ts       what a new day brings, and `since`: a line that waits until a morning has broken since something
+  data/ragna.ts      Ragna Toft's burial at the ford, at first light
   data/matter.ts     what each kind of thing (wood, stone, cloth, ice...) says to each verb and word,
                      what can be broken up, and what is somebody's
   data/spellwork.ts  the uses of each spell, and what each kind of thing says to one
@@ -609,11 +611,14 @@ npm run qa -- tries      # every command a thing offers, and LOOK at every thing
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these four:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these six:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
+npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
+npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
+npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true
 npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is

@@ -2511,7 +2511,7 @@ describe('marks on the map', () => {
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(true);
     sim.drain();
     sim.enterRoom('bellmere', 60, 156);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you had marked'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place marked on your map'))).toBe(true);
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(false);
     // A task's mark stays until the task is done.
     sim.state.flags['goal.gate'] = 'northgate';
@@ -3148,7 +3148,7 @@ describe('what to do next, as the story goes', () => {
     next('The road north is open', { 'quest:north': 4 });
     next('They go north. So do you.', { 'quest:north': 5 });
     next('She kneels in a hollow in the snow', { 'quest:north': 6 });
-    next('Hollowmere is a very long way south', { 'quest:north': 7, 'winter.broken': true, 'sol.said': true });
+    next('They will be waiting for you in Hollowmere', { 'quest:north': 7, 'winter.broken': true, 'sol.said': true });
     next('The winter has broken. The Elder always has work', { 'quest:north': 8, 'marta.thaw': true });
     next('a place for you at the end of the bench nearest the door', { 'home.cup': true });
     expect(new Set(seen).size).toBe(seen.length);

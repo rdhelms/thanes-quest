@@ -12,6 +12,7 @@
 //
 // None has an exit to another; each opens onto the roads round it through its gates.
 
+import { ragnaFord, WAITING } from '../ragna';
 import type { Cond, Effect, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
 import { STALL, stallRules, stallScene, stallThing } from '../settle';
 import { fennRules } from './inside';
@@ -52,6 +53,7 @@ export const ford: RoomDef = {
   name: 'The River Ford',
   look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the one thread of smoke. A signpost leans beside the path.',
   lookWhen: [
+    { if: WAITING, look: 'A plank bridge leads north over black water, toward the smoke of eleven roofs. On this side of it three reavers stand by a sledge, and do not cross.' },
     { if: [THAW], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
     { if: [LIT], look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
   ],
@@ -74,7 +76,9 @@ export const ford: RoomDef = {
       { t: 'pine', x: 26, y: 184, h: 92, seed: 75 },
       { t: 'pine', x: 296, y: 186, h: 98, seed: 76 },
     ],
+    when: ragnaFord.when,
   },
+  npcs: ragnaFord.npcs,
   things: [
     { id: 'river', nouns: ['river', 'water'], x: 160, y: 126, reach: 400, look: 'Fast, black and loud. Plates of ice ride it like cargo.' },
     { id: 'bridge', nouns: ['bridge'], x: 160, y: 126, reach: 400, look: 'Split logs laid over two trunks. Whoever built it did not trust it either: there are handrails.' },
@@ -85,9 +89,11 @@ export const ford: RoomDef = {
       id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'Smoke over the trees to the north, from a good many roofs, and bending: there is a wind.' }, { if: [{ flag: 'hearth.lit' }], look: 'Smoke over the trees to the north, from every roof in Hollowmere, going straight up.' }],
     },
+    ...ragnaFord.things,
     ...scenery('The snow on the bank is crusted hard. Your boots break through at every step.', 'The mountains north of here have a look of unfinished business.'),
   ],
   rules: [
+    ...ragnaFord.rules,
     {
       enter: true, if: [{ has: 'bottle' }, { not: { flag: 'ford.wolves' } }],
       do: [{ set: 'ford.wolves' }, { say: 'Wolves found you on the way back. They came out of the trees in a loose grey line and followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and sit down in the snow, and watch you go on without them.' }],
@@ -213,7 +219,7 @@ export const village: RoomDef = {
     { id: 'door', nouns: ['door'], x: 69, y: 120, reach: 400, look: 'Two doors face the square: the hall to the west, the inn to the east. Neither is locked. Nobody here has anything left to steal.' },
     { id: 'shield', nouns: ['shield'], x: 36, y: 120, reach: 50, look: 'A painted shield hangs on the hall wall, red and white in quarters. The paint is old, and gone grey.' },
     { id: 'woodpile', nouns: ['woodpile'], x: 146, y: 120, reach: 34, try: ['take wood'], tryWhen: [{ if: [LIT], try: [] }, { if: [{ has: 'log' }], try: [] }], look: 'Split pine, stacked with care, and a chopping block. The snow lies on it unbroken. Nobody has taken a log from it in days.', lookWhen: [{ if: [LIT], look: 'Split pine, stacked with the care of someone expecting a long winter. It is going down fast, now, and nobody minds.' }] },
-    { id: 'hatchet', nouns: ['hatchet'], x: 172, y: 122, reach: 30, icon: 'hatchet', take: 'hatchet', takeSay: 'You work the hatchet out of the frozen snow. Nobody is watching. It is yours now, in the way things become yours.', look: 'A hatchet left lying by the woodpile, half buried.' },
+    { id: 'hatchet', nouns: ['hatchet'], x: 172, y: 122, reach: 30, icon: 'hatchet', take: 'hatchet', takeSay: 'You work the hatchet out of the frozen snow. It is yours now, in the way things become yours.', look: 'A hatchet left lying by the woodpile, half buried.' },
     {
       id: 'anvil', nouns: ['anvil', 'barrel', 'hearth', 'ash'], x: 104, y: 154, reach: 34, look: "A smith's anvil, set on a stump in the open, with a quenching barrel beside it frozen solid. Nobody is at either. There is nothing on the anvil, and the snow on it is old.",
       lookWhen: [{ if: [{ flag: 'hearth.lit' }], look: "The smith's anvil, ringing. The forge beside it is lit and has not been allowed to cool since. Odd feeds it like a man making up for lost time." }],
@@ -255,7 +261,7 @@ export const village: RoomDef = {
     { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [LIT], do: [{ say: 'There is a fire on every hearth in Hollowmere, and somebody whose job it is to feed each one. They would be offended.' }] },
     { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [{ flag: 'hall.laid' }], do: [{ say: 'The fire is laid. It does not want more wood. It wants letting live.' }] },
     // The hatchet by the pile (if it is still lying there) goes with whoever splits kindling with it: nobody else is going to.
-    { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [{ not: { has: 'log' } }, { near: 'woodpile' }, { near: 'hatchet', d: 400 }], do: [{ hide: 'hatchet' }, { give: 'hatchet' }, { give: 'log' }, { sound: 'take' }, { say: 'There is a hatchet lying by the pile, half buried. You work it out of the frozen snow, go through the pile until you find a log that is dry all through, and split kindling off it on the block.\n\nNobody is watching. You keep the hatchet. It is yours now, in the way things become yours.' }, { score: 1, id: 'log' }] },
+    { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [{ not: { has: 'log' } }, { near: 'woodpile' }, { near: 'hatchet', d: 400 }], do: [{ hide: 'hatchet' }, { give: 'hatchet' }, { give: 'log' }, { sound: 'take' }, { say: 'There is a hatchet lying by the pile, half buried. You work it out of the frozen snow, go through the pile until you find a log that is dry all through, and split kindling off it on the block.\n\nYou keep the hatchet. It is yours now, in the way things become yours.' }, { score: 1, id: 'log' }] },
     { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [{ not: { has: 'log' } }, { near: 'woodpile' }], do: [{ give: 'log' }, { sound: 'take' }, { say: 'You go through the pile until you find a log that is dry all through, and you split kindling off it with the hatchet, on the block.' }, { score: 1, id: 'log' }] },
     { on: ['take woodpile', 'take log'], if: [{ has: 'log' }], do: [{ say: 'One dry log, and the kindling off it. It is enough to lay a fire with.' }] },
     { on: ['take woodpile', 'take log'], do: [{ say: 'You are not close enough.' }] },
@@ -273,7 +279,7 @@ export const village: RoomDef = {
     { enter: true, if: [THAW], do: [{ show: 'snowman' }] },
     // A horse found on a sledge a long way out, for somebody the right size for it.
     {
-      on: ['give horse boy', 'give boy horse', 'give horse', 'give horse girl', 'give girl horse'], if: [{ has: 'toyhorse' }, { near: 'boy', d: 60 }],
+      on: ['give horse boy', 'give horse', 'give horse girl'], if: [{ has: 'toyhorse' }, { near: 'boy', d: 60 }],
       do: [{ lose: 'toyhorse' }, { set: 'boy.horse' }, { sound: 'take' }, { say: 'The boy takes the horse in both hands and examines the chewed ear with professional interest. "Somebody loved this," he says. He puts it inside his tunic, where it will be warm, and goes back to the eyes with one hand.' }],
     },
     { on: ['attack snowman', 'push snowman'], do: [{ say: 'You are Thane of Hollowmere. You find, slightly to your surprise, that this means you cannot.' }] },
@@ -293,15 +299,15 @@ export const village: RoomDef = {
     { on: ['buy mail'], if: [{ near: 'odd' }, { gold: 45 }], do: [{ gold: -45 }, { give: 'mail' }, { sound: 'take' }, { say: 'Forty-five silver buys a mail shirt that has plainly belonged to somebody else. "He did not die in it," says Odd. "He died out of it. Let that be a lesson."' }] },
     { on: ['buy mail'], if: [{ near: 'odd' }], do: [{ say: '"Forty-five silver for the mail."' }] },
     // "Bring me a blade and silver": a blade or mail brought to him, with the forge lit, is for tempering, not selling.
-    { on: ['give mail odd', 'give odd mail', 'give bearcloak odd', 'use mail anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper mail' }] },
-    { on: ['give sword odd', 'give odd sword', 'give longsword odd', 'give odd longsword', 'give spear odd', 'give hatchet odd', 'use sword anvil', 'use longsword anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper' }] },
+    { on: ['give mail odd', 'give bearcloak odd', 'use mail anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper mail' }] },
+    { on: ['give sword odd', 'give longsword odd', 'give spear odd', 'give hatchet odd', 'use sword anvil', 'use longsword anvil'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ cmd: 'temper' }] },
     // "Leave the silver on the anvil": the silver is for what he has put by.
-    { on: ['use work anvil', 'drop work anvil', 'give work odd', 'give odd work', 'give work', 'buy odd'], if: [{ near: 'odd' }, { not: { flag: 'hearth.lit' } }], do: [{ cmd: 'buy' }] },
+    { on: ['use work anvil', 'drop work anvil', 'give work odd', 'give work', 'buy odd'], if: [{ near: 'odd' }, { not: { flag: 'hearth.lit' } }], do: [{ cmd: 'buy' }] },
     { on: ['temper mail', 'temper bearcloak'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ run: 'temper', arg: 'armor' }] },
     { on: ['temper', 'temper *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ run: 'temper', arg: 'weapon' }] },
     { on: ['temper', 'temper *'], if: [{ near: 'odd' }], do: [{ say: '"With what fire?" says Odd. "You can\'t work it cold. You only break things."' }] },
     {
-      on: ['give pelt sigga', 'give sigga pelt', 'give pelt'], if: [{ near: 'sigga' }, { has: 'pelt' }, { not: { flag: 'sigga.mittens' } }],
+      on: ['give pelt sigga', 'give pelt'], if: [{ near: 'sigga' }, { has: 'pelt' }, { not: { flag: 'sigga.mittens' } }],
       do: [{ lose: 'pelt' }, { set: 'sigga.mittens' }, { run: 'mittens' }, { sound: 'take' }, { say: 'Sigga takes the pelt, turns it over, and looks at your hands, which are the colour of raw beef. "Come back before dark," she says. You do. She has made you a pair of mittens, fur inward, with the thumbs set so that you can still grip a hilt. "Do not thank me. I cannot stand to look at chilblains."' }, { note: 'Warm hands: you tire a little less quickly.' }],
     },
     { on: ['sell pelt', 'give pelt', 'give pelt odd'], if: [{ near: 'odd' }, { has: 'foxpelt' }, { not: { has: 'pelt' } }], do: [{ cmd: 'sell foxpelt' }] },
@@ -482,10 +488,10 @@ export const farm: RoomDef = {
     firstVisit('farm'),
     { on: ['pet sheep', 'kiss sheep', 'take sheep'], do: [{ say: 'The nearest ewe leans on you with her whole weight, sighs, and goes back to staring at the snow.' }] },
     { on: ['attack sheep'], do: [{ say: 'Gorm has little enough left. You leave his sheep alone.' }] },
-    { on: ['give sheep', 'give sheep gorm', 'give gorm sheep', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
+    { on: ['give sheep', 'give sheep gorm', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
     // Handing the sack over is the same as coming up and saying so.
-    { on: ['give grain', 'give grain gorm', 'give gorm grain', 'use grain', 'use grain gorm', 'drop grain'], if: [{ has: 'grain' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
-    { on: ['give grain', 'give grain gorm', 'give gorm grain', 'use grain', 'use grain gorm'], if: [{ has: 'grain' }], do: [{ say: 'You are not close enough.' }] },
+    { on: ['give grain', 'give grain gorm', 'use grain', 'use grain gorm', 'drop grain'], if: [{ has: 'grain' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
+    { on: ['give grain', 'give grain gorm', 'use grain', 'use grain gorm'], if: [{ has: 'grain' }], do: [{ say: 'You are not close enough.' }] },
     { on: 'orun', do: [{ say: 'ORUN. For a moment you can see through the snow as if it were glass: the furrows of the east field, a lost ploughshare, and, three paces from the corner of the house, a crock with a lid on it. Gorm\'s savings, such as they are. You look somewhere else, quite hard, until the word wears off.' }] },
     {
       on: ['give herb sheep', 'give sheep herb', 'use herb sheep', 'give herb'], if: [{ near: 'sheep', d: 70 }, { has: 'herb' }, { not: { flag: 'farm.ewe' } }],
@@ -593,7 +599,7 @@ export const camp: RoomDef = {
   lookWhen: [
     { if: [{ flag: 'camp.fire' }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a fire in a hollow among the pines, burning, with three people as close round it as they can get without being in it. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ flag: 'hearth.lit' }, { not: { flag: 'camp.fire' } }, { not: { flag: 'thieves.farm' } }, { quiet: false }], look: 'Two hide tents and a dead fire in a hollow among the pines, and three people keeping close round the fire as if it were lit. The sticks in it have been laid and relaid until they are half charcoal; whatever they struck sparks with is gone, and they have stopped trying. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
-    { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and taken nothing with them but themselves. The path climbs north to the pinewood and runs east to the ford.' },
+    { if: [{ flag: 'thieves.farm' }], look: 'Two hide tents, left standing, and a dead fire in a hollow among the pines. Whoever camped here has gone, and left what was not theirs. The path climbs north to the pinewood and runs east to the ford.' },
     { if: [{ quiet: true }], look: 'Two hide tents and a dead fire in a hollow among the pines. Sacks and barrels are piled by a chest, most of them stamped with other people\'s marks. The path climbs north to the pinewood and runs east to the ford.' },
   ],
   scene: {

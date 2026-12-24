@@ -44,6 +44,9 @@ export const TICKS_PER_SECOND = 20;
 /** Ticks in a full day and night: eight minutes. */
 export const DAY_LENGTH = 9600;
 
+/** How many times it has begun to get light, by this tick: the end of the night, and a little before full day. */
+const daybreaks = (tick: number): number => Math.floor(tick / DAY_LENGTH + 0.18);
+
 export type Behaviour = (sim: Sim, arg?: Value) => void;
 
 /** The stamina every player starts with: what can be carried grows with stamina beyond this. */
@@ -125,7 +128,7 @@ export class Sim {
       const seed = opts.seed ?? 1;
       this.state = {
         v: 1, seed, rng: seed | 0, tick: 0, room: content.start.room, player: newPlayer(content),
-        rooms: {}, flags: { ...content.flags }, scored: [], score: 0, won: false,
+        rooms: {}, flags: { ...content.flags, dawned: true }, scored: [], score: 0, won: false,
       };
       this.enterRoom(content.start.room, content.start.x, content.start.y, content.start.dir);
     }
@@ -158,6 +161,8 @@ export class Sim {
       this.enterRoom(standIn(this.content, room), PW / 2, 140);
       this.say(this.text('placeGone', this.room.name));
     }
+    // Whatever was done before the game kept count of mornings was done long enough ago.
+    if (!this.state.flags['dawned']) this.sleptOn();
     for (const { if: when, set, gone, back } of this.content.mend ?? []) {
       if (!all(this, when)) continue;
       Object.assign(this.state.flags, set);
@@ -165,6 +170,7 @@ export class Sim {
       const rs = back && this.state.rooms[back[0]];
       if (rs) rs.dead = rs.dead.filter((id) => id !== back[1]);
     }
+    this.state.flags['dawned'] = true;
     this.settle(this.scene());
     adoptGrowth(this);
     // A game saved before packs had limits may be carrying more than a pack holds now. It can
@@ -679,10 +685,27 @@ export class Sim {
   passTime(ticks: number): void {
     const p = this.p;
     this.state.tick += ticks;
+    if (daybreaks(this.state.tick) > daybreaks(this.state.tick - ticks)) this.dawn();
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
     mend(this, ticks);
     p.sp = p.maxSp;
     passCold(this, ticks);
+  }
+
+  /** First light: what was done before it has been slept on, and what waited for it happens (see DawnDef). */
+  private dawn(): void {
+    const d = this.content.dawn;
+    if (!d) return;
+    this.sleptOn();
+    for (const e of d.events) if (all(this, e.if)) run(this, e.do);
+  }
+
+  private sleptOn(): void {
+    const f = this.state.flags;
+    for (const mark of this.content.dawn?.marks ?? []) {
+      const [flag, n] = mark.split('=');
+      if (n ? Number(f[flag] ?? 0) >= Number(n) : f[flag]) f[`dawned.${mark}`] = true;
+    }
   }
 
   within(x: number, y: number, d: number): boolean {
@@ -997,6 +1020,7 @@ export class Sim {
       this.settle(this.scene());
     }
     this.state.tick++;
+    if (daybreaks(this.state.tick) > daybreaks(this.state.tick - 1)) this.dawn();
     // Out of doors, the day's turning is worth a word.
     if (this.room.scene.kind === 'outdoor') {
       const phase = (t: number): number => ((t + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;

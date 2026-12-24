@@ -1,6 +1,8 @@
 // The country beyond the map. These are the settings and the wording the engine's generator
 // draws on; the screens themselves are made as the player walks into them.
 
+import { since } from './days';
+import { RAGNA_HOME, WAITING } from './ragna';
 import { home } from './home';
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
@@ -171,7 +173,7 @@ const sights: SightDef[] = [
     untrodden: true,
     prop: { t: 'hall', w: 60, v: 'drifted' },
     thing: {
-      nouns: ['hall', 'door'], reach: 60, try: ['open door', 'sleep'],
+      nouns: ['hall', 'door', 'man'], reach: 60, try: ['open door', 'sleep'],
       look: 'A turf-roofed house of logs, drifted to the eaves. The door is frozen into its frame: a skin of ice runs right round it, like the seal on a jar. No smoke, and no tracks but yours.',
       lookWhen: [{ if: [{ flag: 'sight.shuthouse' }], look: 'A turf-roofed house of logs, drifted to the eaves, with its door standing a hand open. Inside: one room, a cold hearth, a chair, and the man in the chair. His boots are side by side by the door.' }],
     },
@@ -182,6 +184,8 @@ const sights: SightDef[] = [
         on: 'veth', if: [near('shuthouse'), { not: { flag: 'sight.shuthouse' } }],
         do: [{ set: 'sight.shuthouse' }, { sound: 'door' }, { say: 'VETH. The ice round the door lets go all at once, like a held breath, and the door swings in.\n\nInside there is one room, a cold hearth, and a man in a chair in front of it, with his boots off and set side by side by the door, as a man sets them who has come in for the night. He has been dead a long time. Of all the dead you have met out here, he is the only one who has stayed where he sat down.' }],
       },
+      { on: ['bury', 'bury *'], if: [{ flag: 'sight.shuthouse' }], do: [{ say: 'He is by his own hearth, in his own house. You leave him there.' }] },
+      { on: ['sit', 'sit *'], if: [{ flag: 'sight.shuthouse' }, near('shuthouse')], do: [{ say: 'You sit on the floor for a while, across the hearth from him. He does not seem to mind the company.' }] },
       // Weighed before it is said, so that it costs nothing: from out here, the house would not hear it.
       { on: 'say veth', if: [{ not: { flag: 'sight.shuthouse' } }, { not: near('shuthouse') }], do: [{ say: 'You have the word ready, and stop. From out here the house would not hear it. You would need to be nearer the door.' }] },
       {
@@ -462,7 +466,7 @@ export const frontier: FrontierDef = {
       nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
     },
     {
-      at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.',
+      at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, two square towers.',
       nouns: ['lastwall'], seen: 'The wall is a grey line drawn across the north from one side of the world to the other, and the towers are two notches in it, {way}. Nothing moves along it that you can see. Nothing would be big enough, at this distance.',
     },
     {
@@ -696,8 +700,9 @@ export const frontier: FrontierDef = {
           // Talked to rather than paid. Only one thing gets anybody through for nothing: having
           // carried one of their own home.
           answers: [
-            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
-            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.fought' }], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: RAGNA_HOME, free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: WAITING, free: true, say: 'At the name the hand that was out for your purse goes down. "They\'re taking her home?" Nobody says anything for a while. Then the big one jerks his head at the gap. "Go on through. Keep your silver." They take up their things and go off along the foot of the wall.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [since('bier.fought')], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
             { on: ['ask reaver ragna', 'ask bandit ragna'], say: '"Never heard of her." The hand stays where it is.' },
             { on: ['ask reaver key', 'ask bandit key', 'ask reaver eldmark', 'ask bandit eldmark', 'ask reaver door', 'ask bandit door'], say: 'His hand goes to the iron key on the thong at his neck, the way a tongue goes to a sore tooth. "Eldmark," he says. "It still turns. There\'s nothing on the other side of it worth the walk." The hand comes out again, palm up. "All of it."' },
             { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain'], if: [{ flag: 'thieves.farm' }], say: '"The farmer took them in? For halves?" He looks at the others, and something goes across his face and is put away again. "Then he\'s a fool, and they\'re lucky. We had a field. The cold came and sat down in it." The hand comes out again. "All of it."' },
@@ -1001,7 +1006,7 @@ export const frontier: FrontierDef = {
       'The hills are further apart on this side of the wall.',
       'Nobody comes to this side of the wall for firewood.',
     ],
-    pond: 'A pond, frozen to the bottom.',
+    pond: 'A pond, frozen over.',
     boulders: 'Boulders under caps of snow, where the ice left them.',
     trodden: 'A path trodden into the snow.' + once('path.made', '', ' Whoever made it comes this way more than once.'),
     woodpile: 'Split logs, stacked against the wall.',
@@ -1021,7 +1026,7 @@ export const frontier: FrontierDef = {
       nothing: 'There is nothing here to throw meat to.',
       noMeat: 'You have no meat to throw.',
     },
-    campQuiet: 'A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took from other people is lying about for the snow to cover.',
+    campQuiet: 'A camp with nobody in it. The fire is burning down, the tents hang open, and what was left lying about is there for the snow to cover.',
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
     crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),
     deadtrees: 'Dead, every one. The bark comes away in your hand like wet paper, and there is frost under it.',
@@ -1053,8 +1058,8 @@ export const frontier: FrontierDef = {
       'It takes a while to get open. Somebody packed it carefully: %s silver, in a stocking with the toe knotted.',
     )],
     chestKept: [once('chest.kept', 'Their chest: iron-bound, with the snow kicked off it.',
-      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening. They keep it where they can see it.',
-      'A small chest, with the snow kicked off it. Whatever they take off travellers that is worth keeping goes in there.',
+      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening.',
+      'A small chest, put where whoever has the camp can see it, with the snow kicked off it.',
     )],
     chestKeptOpen: [once('chest.kept.in', 'You break the hasp. Inside: %s silver.',
       'You break the hasp. Inside, %s silver in a purse that somebody else made, and somebody else again filled.',
@@ -1105,6 +1110,7 @@ export const frontier: FrontierDef = {
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',
     stairBelow: 'The stair is behind you, under the arch. That is the only way out, and it goes up.',
     waymarkStone: 'You find a flat stone and set it on top, as others have.',
+    shrineGive: 'You put one silver down on the cairn with the rest of it. It looks at home there.',
     shrineTake: 'You leave the offerings where they lie. Some debts are not worth taking on.',
     firstStep: 'You are off the edge of every map but your own. MAP shows it.',
     stair: 'In the doorway a stair goes down under it, into the dark.',
@@ -1118,7 +1124,8 @@ export const frontier: FrontierDef = {
     cryptRune: 'A rune cut into the wall, giving a faint green light. It is not one of the great words. It is a name, perhaps, or a warning.',
     cryptRead: 'You trace the rune, and it gives up a little of what it knows: not a word of power, only a glimpse of how such words are made. You understand the old tongue a shade better than you did.',
     cryptReadAgain: 'It has nothing more to tell you.',
-    cryptCoffins: 'Stone coffins and burial niches.' + once('crypt', '', ' You have learned not to lift lids.'),
+    cryptHeavy: 'The lid weighs more than you do.',
+    cryptCoffins: 'Stone coffins and burial niches.',
     cryptWayOut: 'The stair back up to the snow.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',

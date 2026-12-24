@@ -1291,6 +1291,8 @@ function hutwindow(sc: Scene, p: P): void {
       const ridge = ly < h * 0.42 + 3 * vnoise(px * 0.2, 1, 351);
       let ramp = sky ? R.sky : ridge ? R.snow : R.ice;
       let s = sky ? 0.75 + 0.2 * (ly / h) : ridge ? 0.6 : 0.62 + 0.2 * vnoise(px * 0.3, py * 0.5, 352);
+      // After dark the same three things, with hardly any light on them.
+      if (p.v === 'night') [ramp, s] = [sky ? R.water : R.blue, s * (sky ? 0.2 : 0.75)];
       // Frost creeping in from the corners of each pane.
       const pw = w / 2;
       const ph = h / 2;
@@ -1298,7 +1300,7 @@ function hutwindow(sc: Scene, p: P): void {
       const cyp = Math.min(ly % ph, ph - 1 - (ly % ph));
       if (cxp + cyp + 3 * hash2(px, py, 353) < 4.2) {
         ramp = R.white;
-        s = 0.85 + 0.15 * hash2(px, py, 354);
+        s = (0.85 + 0.15 * hash2(px, py, 354)) * (p.v === 'night' ? 0.5 : 1);
       }
       sc.put(px, py, ramp, s, 96);
     }
@@ -1397,11 +1399,15 @@ function folk(sc: Scene, p: P): void {
   const sp = charSprite(spec, dir === 'left' || dir === 'right' ? 'side' : dir === 'down' ? 'down' : 'up', act, 0);
   const flip = dir === 'left';
   const bx = x - (flip ? sp.w - 1 - sp.ox : sp.ox);
-  const by = y - sp.oy;
+  // One of the dead, sat down on the ground and seen from behind, is all back: the coat spread round them, and no legs.
+  const down = f.spec && act === 'sit' && dir === 'up' ? 6 : 0;
+  const by = y - sp.oy + down;
+  if (down)
+    for (let py = y - 4; py <= y; py++) for (let px = x - 8; px <= x + 8; px++) if (Math.hypot((px - x) / 8, (py - y) / 5) < 1) sc.put(px, py, spec.cloak ? R[spec.cloak] : R.grey, (px < x ? 0.45 : 0.25) * dim, y);
   for (let j = 0; j < sp.h; j++)
     for (let i = 0; i < sp.w; i++) {
       const c = sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
-      if (!c) continue;
+      if (!c || by + j > y) continue;
       const ramp = (c - 1) >> 2;
       const n = rampSize(ramp) - 1;
       // The tone a sprite would show, as the one shade of the ramp that gives it, so that it is not dithered.

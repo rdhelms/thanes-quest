@@ -321,7 +321,8 @@ dead sat down in one night, and she slept, and that they will not be burning the
 Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling, and not
 one of them wants to be the first with a knife. If the Thane cuts, they take the weight of each as it
 comes. The ground takes a spade now, and the dead who are lying there can be buried, with the
-reavers' help or without it, a grave under every name.
+reavers' help or without it, a grave under every name. Ropes cut and nothing more done, the reavers
+have seen to it by morning.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
 before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up
@@ -450,14 +451,15 @@ Ragna. Marta knows it: Ragna Toft, two roofs from the well, who went over the pa
 when Marta was small, and whose father burned everything she left behind in the square. The Toft
 house is Sigga's bakehouse now. Marta did not know there were reavers who would sit in the snow
 sooner than walk in without asking. They may come to the ford at first light with their spears left
-on the far side; the barrow stone will not move for her, because there is not enough of the village
+on the far side, and until then they stand on the far bank with her, where the hero can wait with
+them. The barrow stone will not move for her, because there is not enough of the village
 that remembers her kindly, but there is room under the Toft stone by the barrow door. The old reaver
 had never heard the name Toft. Outside the door, he says, she would have liked better: she never
 would sit where she was told. Half the village came out to watch, and stayed to carry stones, and he
 hung his door-key on the cairn before he went, though Marta supposes he has no door to go with it. A hero who fights them instead
 finds an old woman under the hide, with her hair combed and a door-key round her neck, and RAGNA,
 HOLLOWMERE cut into the crossbar. Told of it, Marta says her name, and that they were bringing her
-home, and sends Odd with a sled: she goes under the Toft stone all the same.
+home, and sends Odd with a sled: by the next morning she is under the Toft stone all the same.
 
 **The stray.** One of Gorm's lost ewes, Bryn, went through the fence the night the grain was taken.
 She is still alive, out in the wild, and has been trying to walk home in circles. A hero who finds
@@ -801,7 +803,8 @@ further out a line of small dark shapes lies evenly spaced, as people are who cr
 together.
 
 **The Hanging Tree**, far to the north, on the way to the gate. ORUN finds the reavers' buried chest
-between its roots.
+between its roots. After the thaw its owners are standing there: a Thane who opens it in front of
+them can still leave it, and one who takes it can put it back.
 
 **The Giant's Table**, far to the south, beyond the first wall. Two stones the height of a house
 stand on a bare rise, with a third laid across them. Nothing living keeps the country round it. By night the dead

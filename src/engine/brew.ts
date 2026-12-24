@@ -567,7 +567,7 @@ export function brewEnter(sim: Sim): void {
 /** The effects a typed draught noun stands for, for the parser: "draught of warmth". */
 export function brewNouns(b: BrewDef): Record<string, string[]> {
   const out: Record<string, string[]> = { brew: ['brews', 'brewed draught', 'brewed draughts', 'my brew', 'my draught', 'brewing', 'alchemy'] };
-  for (const [id, e] of Object.entries(b.effects)) out[`brew${id}`] = [`draught of ${e.name}`, `draughts of ${e.name}`];
+  for (const [id, e] of Object.entries(b.effects)) out[`brew${id}`] = [`draught of ${e.name}`, `draughts of ${e.name}`, `${e.name} draught`, `${e.name} draughts`];
   // Each draught by its whole name, too: "the draught of wind and hush".
   for (const it of Object.values(draughtItems(b))) {
     const own = it.nouns[0];

@@ -86,7 +86,7 @@ export const spellMatter: Record<string, Lines> = {
   },
   firewood: { 'cast flame': 'It smokes, and glows, and goes out. It wants laying somewhere a fire could be let burn.', 'cast mend': 'Two sticks of it try to be a branch again, and give it up.' },
   house: { 'cast flame': 'You have the word half out before you think what you are doing. There are few enough roofs out here.', 'cast light': 'The light finds every gap between the boards of %s, and there are not many.', 'cast mend': 'Something in %s creaks and settles straighter. It was sound already.' },
-  door: { 'cast flame': 'It is thick, and it is oak. The flame warms it, and it stays as it was.', 'cast frost': 'It is shut a little tighter than it was.', 'cast mend': 'The hinges of %s sit up straight. It is still shut.' },
+  door: { 'cast flame': 'It is thicker than it looks. The flame warms it, and it stays as it was.', 'cast frost': 'It is shut a little tighter than it was.', 'cast mend': 'The hinges of %s sit up straight. It is still shut.' },
   chest: { 'cast mend': 'The lid sits true again. It was only a little out.' },
   plant: { 'cast flame': 'You bring the flame near %s, and it curls, and you take the flame away again.', 'cast frost': 'Every stalk of %s stands up white. It is used to that.', 'cast mend': '%S stands up straighter, and goes on with waiting for spring.' },
   straw: { 'cast flame': 'It would go up like a beacon, and be gone in a minute, and somebody or something meant to eat that. You shut your mouth again.' },

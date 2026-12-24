@@ -1,6 +1,6 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
-import type { Cond, RoomDef } from '../../../engine/types';
+import type { Cond, Effect, RoomDef } from '../../../engine/types';
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -69,6 +69,11 @@ const THAW: Cond = { flag: 'winter.broken' };
 const LET: Cond[] = [THAW, { calm: true }];
 const NOT_LET: Cond = { any: [{ not: THAW }, { calm: false }] };
 const CUT: Cond = { flag: 'tree.cut' };
+const OPEN = ['open chest', 'take chest', 'look chest', 'take work', 'take work *', 'take torc'];
+const PUT_BACK = ['use work', 'use work *', 'drop work', 'give work', 'give work *', 'use torc', 'use torc *', 'drop torc', 'give torc', 'give torc *'];
+const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }];
+/** Its owners are standing there, and mean no harm. */
+const WATCHED: Cond[] = [{ quiet: false }, ...LET];
 
 export const hangtree: RoomDef = {
   id: 'hangtree',
@@ -136,8 +141,8 @@ export const hangtree: RoomDef = {
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
-    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ flag: 'tree.looted' }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
-    { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.' },
+    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ any: [{ flag: 'tree.looted' }, { flag: 'tree.returned' }] }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
+    { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.', lookWhen: [{ if: [CUT], look: 'Crows, a great many, going round and round the top of the tree. There is nothing in it for them now.' }] },
   ],
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.hangtree' } }], do: [{ set: 'seen.hangtree' }, { score: 5, id: 'seen.hangtree' }] },
@@ -179,8 +184,15 @@ export const hangtree: RoomDef = {
     { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
-    { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tree.looted' }], do: [{ say: 'Empty. The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny.' }] },
-    { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tree.cache' }, { near: 'hoard' }], do: [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }, { say: 'Seventy silver in a wet leather bag, two red draughts, and an iron torc with somebody else\'s hair still caught in the twist. You take all of it. You wash the torc in snow first.' }] },
+    // Taken in front of the people it belongs to: they see it done, and it can be put back.
+    { on: PUT_BACK, if: [...WATCHED, { flag: 'tree.looted' }, { has: 'torc' }, { gold: 70 }], do: [{ gold: -70 }, { lose: 'torc' }, { set: 'tree.looted', to: false }, { set: 'tree.returned' }, { sound: 'take' }, { say: 'You put it back, the leather bag and the torc, and lay the lid over it. The big man in the fur cloak has watched your hands the whole time. "Hm," he says.' }] },
+    { on: PUT_BACK, if: [...WATCHED, { flag: 'tree.looted' }], do: [{ say: 'You have not got all of it to put back.' }] },
+    { on: OPEN, if: [{ flag: 'tree.returned' }], do: [{ say: 'It is all there, where you put it back. You leave it.' }] },
+    { on: OPEN, if: [{ flag: 'tree.looted' }, THAW], do: [{ say: 'Empty. You emptied it.' }] },
+    { on: OPEN, if: [{ flag: 'tree.looted' }], do: [{ say: 'Empty. The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }, ...WATCHED, { not: { flag: 'tree.asked' } }], do: [{ set: 'tree.asked' }, { say: 'There is silver in it, seventy or so in a wet leather bag, and two red draughts, and an iron torc. Two steps away, the reavers have stopped talking. You have not taken anything yet.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }, ...WATCHED], do: [...HOARD, { say: 'You take the silver, and the draughts, and the torc, with their owners looking on. Nobody lifts a hand. The big man in the fur cloak turns his back, and goes and stands by the fire.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }], do: [...HOARD, { say: 'Seventy silver in a wet leather bag, two red draughts, and an iron torc with somebody else\'s hair still caught in the twist. You take all of it. You wash the torc in snow first.' }] },
   ],
 };
 
