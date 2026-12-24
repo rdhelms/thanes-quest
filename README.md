@@ -137,8 +137,7 @@ snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
 raise your guard while it shows and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
-foe first, if one is within reach and you are not facing it. You, and anything hostile, are
-outlined where a tree or a wall stands in front of you (nobody can walk where the near face of a wall is drawn). In a fight, once you are hurt, the first
+foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
 perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing

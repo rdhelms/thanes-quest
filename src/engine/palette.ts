@@ -83,13 +83,10 @@ export const UI = {
   mana: PALETTE.push([52, 96, 200]) - 1,
   stamina: PALETTE.push([56, 150, 70]) - 1,
   gold: PALETTE.push([220, 174, 52]) - 1,
-  /** The outlines of the hero and of a foe, where something stands in front of them. */
-  self: PALETTE.push([250, 250, 240]) - 1,
-  foe: PALETTE.push([255, 92, 72]) - 1,
 };
-// Those outlines are there to be seen, so night does not dim them; nor the marks of a fight (the
-// warning of a blow, how much life a foe has left, the burst where a blow lands).
-for (const c of [UI.self, UI.foe, UI.gold, UI.health, UI.white, UI.grey]) GLOWING.add(c);
+// Night does not dim the marks of a fight (the warning of a blow, how much life a foe has left, the
+// burst where a blow lands).
+for (const c of [UI.gold, UI.health, UI.white, UI.grey]) GLOWING.add(c);
 
 /** Ramps so pale that by night they are lost against the snow: drawn in moonlight instead, from this
  * far into the night (0 to 1). */
