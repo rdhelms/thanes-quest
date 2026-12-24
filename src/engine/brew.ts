@@ -5,6 +5,7 @@
 // What has been found out is kept in the journal. Nothing here is ever fatal: a bad draught costs
 // breath, a little health or a little warmth, and is said to.
 
+import { plantShows } from './weather';
 import { warm } from './cold';
 import { due, scentName } from './wildlife';
 import { parseWild, roomOf } from './frontier';
@@ -408,9 +409,21 @@ export function brewJournal(sim: Sim): string[] {
   return lines.length ? [b.words.journal, ...lines, ''] : [];
 }
 
+/** A plant that was here a while ago and is not to be had now: picked, or lost under new snow or a clouded sky. */
+export function plantMissing(sim: Sim, noun: string | undefined): string {
+  const plant = noun && def(sim) ? plantNamed(sim, noun) : undefined;
+  const t = plant && (sim.room.things ?? []).find((x) => x.take === plant);
+  if (!t) return '';
+  return (plantShows(sim, plant) ? def(sim)!.words.had : def(sim)!.words.covered).replace('%s', name(sim, plant));
+}
+
 /** Lines rewritten to be about brewing: "what does the resin do", "what can I brew". */
 export function brewLine(sim: Sim, line: string): string {
   if (!def(sim)) return line;
+  // "Drink hush": a brewed draught by what it does.
+  const sip = /^\s*(?:drink|quaff|sip|swallow)\s+(?:the\s+|a\s+|my\s+|some\s+)?(.+?)\s*$/i.exec(line);
+  const fx = sip && Object.keys(def(sim)!.effects).find((e) => def(sim)!.effects[e].name === sip[1].toLowerCase());
+  if (fx) return `drink draught of ${def(sim)!.effects[fx].name}`;
   const what = /^\s*what(?:'s| is| are)?\s+(?:does|do|would|will|can|could)?\s*(?:the\s+|a\s+|an\s+|my\s+|this\s+|these\s+|that\s+)?(.+?)\s+(?:do|good for|for|used for|do for you|do to you)\s*\??\s*$/i.exec(line);
   if (what) {
     const ns = sim.parser.nounsIn(what[1]);

@@ -11,8 +11,10 @@ const COLD: Cond = { not: LIT };
 const FEAST: Cond = { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] };
 const NOFEAST: Cond = { not: FEAST };
 
-const LAY = ['use log', 'use log hearth', 'use hearth', 'give log hearth', 'drop log hearth', 'use log pallet'];
-const STRIKE = ['light hearth', 'light', 'light log', 'use flint', 'use flint hearth', 'use flint log', 'light hearth flint', 'attack flint', 'light flint'];
+/** Any dry wood will do: the log out of the square, or an armful carried in from anywhere. */
+const LAY = ['use hearth', ...['log', 'woodpile'].flatMap((w) => [`use ${w}`, `use ${w} hearth`, `use hearth ${w}`, `give ${w} hearth`, `drop ${w} hearth`, `drop ${w}`, `use ${w} pallet`])];
+const WOOD: Cond = { any: [{ has: 'log' }, { has: 'firewood' }] };
+const STRIKE = ['light hearth', 'light', 'light log', 'light woodpile', 'light hearth woodpile', 'light woodpile hearth', 'use flint woodpile', 'use flint', 'use flint hearth', 'use flint log', 'light hearth flint', 'attack flint', 'light flint'];
 const OFFER = ['give flint elder', 'give elder flint', 'give flint', 'use flint elder', 'equip flint elder', 'equip flint'];
 const SIT = ['sit', 'sit bench', 'sit table', 'sit cup', 'use bench', 'sit door'];
 /** Runa's bottle, set down where Marta can reach it without lifting her hand from the girl. */
@@ -217,10 +219,14 @@ export const hall: RoomDef = {
 
     // --- The hearth. A fire is laid; it will not take while she is holding the child still; she has to be asked to stop.
     {
+      on: LAY, if: [COLD, { has: 'firewood' }, { not: { has: 'log' } }, { not: { flag: 'hall.laid' } }, { near: 'hearth', d: 70 }],
+      do: [{ lose: 'firewood' }, { set: 'hall.laid' }, { set: 'hero.pose', to: 'kneel' }, { sound: 'take' }, { say: 'You kneel down at the cold hearth beside the pallet, and untie the wood you carried here, and lay a fire, carefully, the way it should be laid: the small stuff, and the split wood across it.\n\nMarta watches you do it.\n\n"It won\'t take," she says.' }],
+    },
+    {
       on: LAY, if: [COLD, { has: 'log' }, { not: { flag: 'hall.laid' } }, { near: 'hearth', d: 70 }],
       do: [{ lose: 'log' }, { set: 'hall.laid' }, { set: 'hero.pose', to: 'kneel' }, { sound: 'take' }, { say: 'You kneel down at the cold hearth beside the pallet, and lay a fire, carefully, the way it should be laid: the kindling you split, and the dry log across it.\n\nMarta watches you do it.\n\n"It won\'t take," she says.' }],
     },
-    { on: LAY, if: [COLD, { has: 'log' }, { not: { flag: 'hall.laid' } }], do: [{ say: 'You are not close enough to the hearth.' }] },
+    { on: LAY, if: [COLD, WOOD, { not: { flag: 'hall.laid' } }], do: [{ say: 'You are not close enough to the hearth.' }] },
     { on: LAY, if: [COLD, { flag: 'hall.laid' }], do: [{ say: 'It is laid, and laid properly. It wants a spark.' }] },
     { on: LAY, if: [COLD], do: [{ say: 'The hall wood is damp through, and white with frost. There is a pile of split pine out in the square, and a hatchet by it.' }] },
     {
@@ -237,7 +243,7 @@ export const hall: RoomDef = {
       on: STRIKE, if: [COLD, { flag: 'hall.laid' }, { has: 'flint' }],
       do: [{ set: 'hall.tried' }, { say: 'You strike the steel. The spark falls into the tinder, and catches; and then the little flame lies down flat, as if a wind were pressing on it, and goes out without smoking.\n\n"It won\'t take," says Marta, "while I—" and does not finish.\n\nThe hall is very quiet.' }],
     },
-    { on: STRIKE, if: [COLD, { has: 'flint' }, { has: 'log' }], do: [{ say: 'There is nothing on the hearth yet but ash nine days cold. The log and the kindling want laying on it first.' }] },
+    { on: STRIKE, if: [COLD, { has: 'flint' }, WOOD], do: [{ say: 'There is nothing on the hearth yet but ash nine days cold. The wood you brought wants laying on it first.' }] },
     { on: STRIKE, if: [COLD, { has: 'flint' }], do: [{ say: 'There is nothing on the hearth but ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square.' }] },
     { on: STRIKE, if: [COLD], do: [{ say: 'You have nothing to strike a light with. Halla has a flint. She has had it round her neck for nine days.' }] },
     { on: STRIKE, do: [{ say: 'It is burning beautifully. Leave it be.' }] },

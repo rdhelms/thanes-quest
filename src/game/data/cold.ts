@@ -37,6 +37,7 @@ export const cold: ColdDef = {
     camp: 'Your fire: a ring of stones on ground kicked clear of snow, sticks laid crosswise, and a flame standing up out of them that does not lie down. Out here a fire still takes.',
     ashes: 'A ring of stones round grey ash, with the snow coming back over it. You made this fire. You were here.',
     gather: 'You knock the snow off a few dead boughs, break them to length and tie them up: an armful, for somewhere with no trees.',
+    gatherPile: 'You knock the ice off the top of the pile and work an armful of split logs loose. Whoever stacked them is not coming back to count. You tie it up to carry.',
     deadfall: [
       [
         'Dead wood at the foot of the trees',

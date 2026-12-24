@@ -1,7 +1,7 @@
 // What lives wild and is nobody's foe, and what can be done about it: watched, followed, read in
 // the snow, hunted, snared, fished for under the ice, and sold (see engine/wildlife.ts).
 
-import type { Cond, EnemyDef, HabitDef, ItemDef, Rule, WildlifeDef } from '../../engine/types';
+import type { CharDef, Cond, EnemyDef, HabitDef, ItemDef, Rule, WildlifeDef } from '../../engine/types';
 
 // The hours of the day, from first light: day runs to 0.58, dusk to 0.68, night to 0.92, then dawn.
 const DAY: [number, number] = [0.97, 0.6];
@@ -182,6 +182,7 @@ export const wildlife: WildlifeDef = {
     herdAge: 'New over old: the top prints were made since the last snow, and under them are other days\', and other days\' under those. They come this way every day.',
     whereLook: 'You could watch them, and find out. Their trodden way says they go somewhere at their own hours.',
     whereUnknown: 'You do not know yet. You would have to watch them a while.',
+    whereAfar: 'You cannot see it from here.',
     whereHerd: 'The deer that feed on %f (%w) lie up at night in %s.',
     catchLoose: 'Not while it can move. It will not wait for you.',
     catchNo: 'You could. But it would wake up in your arms, and it would not thank you.',
@@ -190,7 +191,9 @@ export const wildlife: WildlifeDef = {
     'catch.fox': 'You could. But a fox held still is still a fox, and it would wake up in your arms.',
     'catch.deer': 'You put a hand on its neck. Under the frost its coat is warm, and you can feel its heart going. When the word lets go of it, it will be gone before it knows you were there.',
     'catch.raven': 'You leave it hanging there. Nobody eats raven, and nobody who has met one would care to.',
-    snareNone: 'You have no snare. Brekka makes them.',
+    aboutRun: 'A narrow way is trodden into the snow here from bush to bush, no wider than a hand. Something small goes by it every night.',
+    aboutFish: 'Where the wind has swept the ice clear, something long and dark goes by underneath, slowly, and is gone.',
+    snareNone: 'You have no snare. A hunter would: Toke, in Hollowmere, or Brekka, who makes them.',
     snareSet: 'You find a hare\'s run, a narrow way trodden into the snow from cover to cover, and set the snare across it on its peg, a fist above the snow. It wants leaving through a night.',
     snareNoRun: 'You set the snare, but you have seen no sign of hares here. You may be setting it for nothing.',
     snareMost: 'You have snares out in %n places already, and that is as many as anybody can walk round in a day. See to one of those first.',
@@ -212,7 +215,7 @@ export const wildlife: WildlifeDef = {
     cutAgain: 'You knock the skin of new ice off the hole. Black water again.',
     fishNoIce: 'There is no ice here to fish through.',
     fishNoHole: 'You would have to get through the ice first.',
-    fishNoLine: 'You have no hook and line. Brekka sells them.',
+    fishNoLine: 'You have no hook and line. Halla keeps one at the inn in Hollowmere, and Brekka sells them.',
     fishCatch: 'You sit by the hole and work the line for an hour, and your hands go numb. Then the line goes heavy: a char, fat and speckled red, out onto the ice, where it stiffens almost at once.',
     fishNone: 'You sit by the hole for an hour and work the line. Nothing. The cold gets into you instead.',
     cookNoFire: 'You would want a fire for that.',
@@ -297,6 +300,10 @@ export const wildRules: Rule[] = [
   { on: ['buy trap', 'buy trap *'], if: [folk('brekka')], do: [{ say: '"Two silver. I make them; I don\'t give them away."' }] },
   { on: ['buy tackle', 'buy inscription', 'buy herring', 'buy tackle *'], if: [folk('brekka'), { gold: 3 }], do: [{ gold: -3 }, { give: 'tackle' }, { sound: 'take' }, { say: 'Brekka finds you a bone hook and a hank of gut line, wound on a stick. "Three silver. Cut a hole on a mere, drop it down, and sit. Most of fishing is sitting. Most of it is cold."' }] },
   { on: ['buy tackle', 'buy inscription', 'buy herring', 'buy tackle *'], if: [folk('brekka')], do: [{ say: '"Three silver, for hook and line."' }] },
+  // Nearer home: the hunter has a snare he cannot set with one hand, and the innkeeper a line nobody has wetted this winter.
+  { on: ['buy tackle', 'buy inscription', 'buy herring', 'buy tackle *'], if: [folk('halla'), { flag: 'halla.line' }], do: [{ say: '"I\'d only the one," says Halla. "Brekka makes them, if you\'ve lost it."' }] },
+  { on: ['buy tackle', 'buy inscription', 'buy herring', 'buy tackle *'], if: [folk('halla'), { gold: 3 }], do: [{ gold: -3 }, { give: 'tackle' }, { set: 'halla.line' }, { sound: 'take' }, { say: 'Halla feels along the shelf under the counter and comes up with a hook and a hank of line. "Three silver. The meres are full of char, and nobody\'s been out to one since the cold came. Cut a hole, and sit. I\'ll buy what you catch."' }] },
+  { on: ['buy tackle', 'buy inscription', 'buy herring', 'buy tackle *'], if: [folk('halla')], do: [{ say: '"Three silver," says Halla, "and I\'ll buy back whatever you pull up with it."' }] },
   // Cooking with nothing to cook it on.
   { on: ['cook', 'cook *'], do: [{ say: 'You would want a fire for that, out in the country, and something to cook.' }] },
 ];
@@ -312,6 +319,27 @@ export const brekkaMenu = [
 ];
 export const folkMenu = (who: string): { label: string; say: string; if?: Cond[] }[] =>
   sales.filter((s) => s.who === who && who !== 'brekka').map((s) => ({ label: `Sell ${s.item === 'foxpelt' ? 'a fox pelt' : s.item === 'char' ? 'a char' : `a ${s.item}`} (${s.silver} silver)`, say: `sell ${s.item}`, if: [{ has: s.item }] }));
+
+/** Toke's and Halla's, about the same. */
+export const tokeTopics: CharDef['topics'] = {
+  trap: [
+    { if: [{ flag: 'toke.mended' }, { not: { flag: 'toke.snare' } }], do: [{ give: 'snare' }, { set: 'toke.snare' }], say: '"Have mine. I\'ve gone back to the bow." Toke feels in his coat, and holds out a loop of wire on a peg. "Hares go the same way every night. Find the run, a narrow way trodden in the snow, and set it across. Then leave it a night. If you want more, Brekka makes them."' },
+    { if: [{ not: { flag: 'toke.snare' } }], do: [{ give: 'snare' }, { set: 'toke.snare' }], say: '"It takes two hands to set one." Toke feels in his coat with the good one, and holds out a loop of wire on a peg. "Hares go the same way every night. Find the run, a narrow way trodden in the snow, and set it across. Then leave it a night. If you want more, Brekka makes them."' },
+    { say: '"Across the run, a fist off the snow, and leave it a night. Brekka makes them, if you want more than the one."' },
+  ],
+  hare: [{ say: '', do: [{ cmd: 'ask toke about snare' }] }],
+  brekka: [{ say: '"Brekka traps, up north, a long way past the last of the farms. She makes snares, and hook and line, and she\'ll buy a skin off you." Toke nods at your map. "The Last Steading. There, or near it."', do: [{ run: 'mark', arg: 'brekka' }] }],
+  char: '"Under the ice, on any mere. I\'ve no patience for it. Halla has a line at the inn, if you do."',
+  herring: [{ say: '', do: [{ cmd: 'ask toke about char' }] }],
+  tackle: [{ say: '', do: [{ cmd: 'ask toke about char' }] }],
+};
+export const hallaTopics: CharDef['topics'] = {
+  char: '"There\'s char under every mere out there. I\'ve a hook and line, if you want it: three silver. Bring me what you catch."',
+  herring: [{ say: '', do: [{ cmd: 'ask halla about char' }] }],
+  tackle: [{ say: '', do: [{ cmd: 'ask halla about char' }] }],
+};
+export const tokeMenu = [{ label: 'Snaring hares', say: 'ask toke about snare' }];
+export const hallaMenu: { label: string; say: string; if?: Cond[] }[] = [{ label: 'Buy a hook and line (3 silver)', say: 'buy tackle', if: [{ flag: 'hearth.lit' }, { not: { flag: 'halla.line' } }] }];
 
 export const brekkaTopics: Record<string, string> = {
   hare: '"They go the same way every night, like old men to the inn. Look for the run: a narrow way trodden into the snow from one bit of cover to the next. That\'s where the loop goes." She shows you the height with her hand. "Then go away and leave it be till morning."',

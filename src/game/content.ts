@@ -8,6 +8,7 @@ import { bellmere, dolmen, hangtree } from './data/rooms/far';
 import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north';
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
+import { matter } from './data/matter';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
 import { music } from './data/music';
@@ -17,7 +18,7 @@ import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/co
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
-import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
+import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
 const hero: CharSpec = {
@@ -74,6 +75,11 @@ const items: Record<string, ItemDef> = {
   },
   glove: { id: 'glove', weight: 0, keep: 'It was made for somebody, and you are only carrying it to him.', name: 'grey glove', nouns: ['glove'], kind: 'misc', look: "A man's glove of good grey wool, the left. Somebody knitted it with care a long time ago, and it has never been worn.", don: [{ say: 'It was knitted for one hand in particular, forty years ago, and yours is not the hand. You fold it away again.' }] },
   spear: { id: 'spear', weight: 10, name: 'boar-spear', nouns: ['spear'], kind: 'weapon', power: 12, look: "Ivar's boar-spear: an ash shaft as thick as your wrist, and a blade like a willow leaf. It has stopped things a good deal bigger than you." },
+  oldcloak: {
+    id: 'oldcloak', weight: 3, icon: 'pelt', name: 'grey wool cloak', nouns: ['bearcloak'], kind: 'wrap', warm: 20, wear: { cloak: 'grey' },
+    look: 'An old grey cloak off the pegs of an empty hut, thick wool, and stiff with smoke. It keeps out a good part of the wind.',
+    don: [{ say: 'You put the grey cloak on over everything else and pull it close. The wind has to work for it now.' }],
+  },
   bearcloak: { id: 'bearcloak', weight: 10, name: 'greyback cloak', nouns: ['bearcloak'], kind: 'armor', power: 35, warm: 45, wear: { cloak: 'fur', collar: 'fur' }, look: "A cloak of the Greyback's hide, grey fur outward, stitched by Brekka with sinew. It turns a blade nearly as well as mail and weighs half as much, and it is the warmest thing you have ever had on your back. It still smells faintly of bear." },
   tonic: {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
@@ -298,6 +304,7 @@ const enemies: Record<string, EnemyDef> = {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
     spec: { body: 'deer', size: 1.4, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     look: 'A hart as white as the drifts, and half as tall again as any deer has a right to be. It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something.',
+    about: ['A white hart is standing in the snow, half as tall again as any deer, looking at you.', '%s are standing in the snow, looking at you.'],
     kills: '',
     death: [{ give: 'antlers' }, { give: 'venison', n: 2 }, { set: 'hart.killed' }, { say: 'The white hart runs a dozen strides with your arrows in it, and then, quite slowly, kneels. You stand over it for a long time before you take out your knife. Hunters in this country go their whole lives without seeing one.' }],
   },
@@ -682,7 +689,7 @@ const rules: Rule[] = [
   { on: ['skin', 'skin *'], do: [{ say: 'When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you.' }] },
   { on: ['light camp', 'light hearth'], if: [{ not: { has: 'flint' } }], do: [{ say: 'You have nothing to light a fire with.' }] },
   { on: ['sleep camp'], do: [{ say: 'Lie down in the snow out here and you may not get up again. Find a roof.' }] },
-  { on: ['light snow', 'take snow', 'drop snow', 'attack snow'], do: [{ say: 'You pack a snowball, look round for somebody to throw it at, and think better of it.' }] },
+  { on: ['drop snow'], do: [{ say: 'You pack a snowball, look round for somebody to throw it at, and think better of it.' }] },
   { on: ['enter village', 'enter hall'], do: [{ say: 'It is a long walk, and nobody is going to do it for you. The map shows the way.' }] },
   { on: ['blow ember', 'pet ember', 'light ember', 'warm ember', 'open ember'], if: [{ has: 'ember' }], do: [{ run: 'emberHome' }] },
   // The thaw comes south behind whoever ended the winter.
@@ -715,7 +722,7 @@ const rules: Rule[] = [
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
   ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 4 }, { sound: 'take' }]),
   { on: ['sell venison'], do: [{ say: 'Nobody here is buying. Halla at the inn would pay for fresh meat.' }] },
-  { on: ['pet stag', 'take stag', 'talk stag', 'kiss stag'], do: [{ say: 'You take one step toward it. It takes thirty away from you.' }] },
+  { on: ['pet stag', 'take stag', 'talk stag', 'kiss stag'], if: [{ life: '*' }], do: [{ say: 'You take one step toward it. It takes thirty away from you.' }] },
   { on: ['light torch', 'use torch'], if: [{ has: 'torch' }], do: [{ run: 'lightTorch' }] },
   { on: ['light torch', 'use torch'], do: [{ say: 'You have no torch. Halla sells them at the inn.' }] },
   // Fire, anywhere nothing in particular is waiting to be lit.
@@ -745,6 +752,7 @@ const rules: Rule[] = [
   { on: ['listen', 'listen *'], do: [{ say: 'Wind, and under it the creak of snow settling.' }] },
   { on: ['smell', 'smell *'], do: [{ say: 'Snow, and pine. Cold has a smell of its own, you are finding.' }] },
   { on: ['sit', 'sit *'], do: [{ say: 'You sit down in the snow for a moment. The cold comes up through you, and you stand again.' }] },
+  { on: 'knock', do: [{ say: 'There is no door here to knock on.' }] },
   { on: 'xyzzy', do: [{ say: 'A hollow voice says nothing at all. Wrong saga.' }] },
   { on: ['sell', 'sell *'], do: [{ say: 'Nobody here is buying.' }] },
   { on: ['chop', 'chop *'], do: [{ say: 'It does not need chopping, and would not thank you.' }] },
@@ -774,7 +782,7 @@ const rules: Rule[] = [
   { on: ['buy', 'buy *'], do: [{ say: 'Nobody here is selling that.' }] },
   { on: ['give *', 'give * *'], do: [{ say: 'Nobody here wants it.' }] },
   { on: ['open *', 'close *', 'push *', 'pull *', 'climb *', 'enter *', 'knock *', 'dig', 'dig *'], do: [{ say: 'You try. Nothing comes of it but cold hands.' }] },
-  { on: ['eat snow', 'eat *'], do: [{ say: 'You are hungry, but not that hungry. Not yet.' }] },
+  { on: ['eat *'], do: [{ say: 'You are hungry, but not that hungry. Not yet.' }] },
   { on: ['swim', 'swim *'], do: [{ say: 'There is nothing here to swim in, for which you should be grateful.' }] },
   { on: ['read *', 'read'], do: [{ say: 'There is nothing written on it that you can make out.' }] },
 ];
@@ -863,14 +871,15 @@ for (const [id, topics] of Object.entries(brewTopics)) {
 }
 
 // The trapper sells snares and hook and line, and knows the animals; everybody out there buys what the country gives.
-for (const id of ['brekka', 'ivar', 'runa', 'odd', 'halla']) {
+for (const id of ['brekka', 'ivar', 'runa', 'odd', 'halla', 'toke']) {
   const ch = chars[id];
   if (!ch) continue;
-  const rows = id === 'brekka' ? brekkaMenu : folkMenu(id);
+  const rows = id === 'brekka' ? brekkaMenu : id === 'toke' ? tokeMenu : [...folkMenu(id), ...(id === 'halla' ? hallaMenu : [])];
   const menu = ch.menu ?? [];
   const at = menu.findIndex((m) => m.say.startsWith('ask '));
   ch.menu = at < 0 ? [...menu, ...rows] : [...menu.slice(0, at), ...rows, ...menu.slice(at)];
-  if (id === 'brekka') ch.topics = { ...ch.topics, ...brekkaTopics };
+  const own = id === 'brekka' ? brekkaTopics : id === 'toke' ? tokeTopics : id === 'halla' ? hallaTopics : {};
+  ch.topics = { ...ch.topics, ...own };
 }
 
 // Everybody has something to say about keeping warm, in their own way; those who live out in it say so unasked.
@@ -921,6 +930,7 @@ export const content: Content = {
   },
   wildlife,
   drawn,
+  matter,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars: { ...chars, ...crossingFolk },
   items,

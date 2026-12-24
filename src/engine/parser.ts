@@ -37,6 +37,11 @@ export class Parser {
     this.nouns.set(phrase, this.nouns.get(id) ?? id);
   }
 
+  /** The thing a whole phrase is a name for, if it is one ("dead tree"), its plain plural included. */
+  nounOf(phrase: string): string | undefined {
+    return this.nouns.get(phrase) ?? (phrase.includes(' ') || this.ignore.has(phrase) || this.verbs.has(phrase) ? undefined : this.nouns.get(phrase.replace(/s$/, '')) ?? this.nouns.get(phrase.replace(/es$/, '')));
+  }
+
   /** Is this one of the little words passed over in a line ("the", "at", "great")? */
   ignored(word: string): boolean {
     return this.ignore.has(word);

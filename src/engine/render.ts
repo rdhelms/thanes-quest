@@ -7,7 +7,7 @@ import { drawText, wrap } from './font';
 import { chart, depthOf, edgeOf, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
-import { EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
+import { PALE, EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, threat } from './combat';
 import { ravensNear } from './wildlife';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
@@ -80,6 +80,8 @@ const INK: Record<string, [number, number]> = {
 
 /** The most that fog or driven snow hides of anything standing within reach: a ghost of it always shows. */
 const THING_VEIL = 0.8;
+/** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
+const FOE_VEIL = 0.62;
 export class Renderer {
   readonly fb = new Uint8Array(SW * SH);
   private pics = new Map<string, Uint8Array>();
@@ -264,7 +266,7 @@ export class Renderer {
    * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
    * be followed behind a tree or a wall.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0, veil = 0): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0, veil = 0, night = 0): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -292,8 +294,10 @@ export class Renderer {
         }
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
-        const tone = ((c - 1) & 3) - (ramp === R.glow ? 0 : dark);
-        this.fb[(y + PIC_Y) * SW + x] = solid >= 0 ? solid : spriteColour(ramp, tone < 0 ? 0 : tone);
+        // A pale coat goes grey against the snow as the light goes, and then the moon takes it.
+        const moon = night > 0.1 ? PALE.get(ramp) ?? 9 : 9;
+        const tone = ((c - 1) & 3) - (ramp === R.glow ? 0 : dark) - (moon < 9 && night <= moon ? 1 : 0);
+        this.fb[(y + PIC_Y) * SW + x] = solid >= 0 ? solid : spriteColour(night > moon ? R.moon : ramp, tone < 0 ? 0 : tone);
       }
     }
   }
@@ -969,7 +973,9 @@ export class Renderer {
     else fb.set(this.pic(sim.sceneKey(), sc, !!sky?.cloud).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
 
     const outdoors = sim.room.scene.kind === 'outdoor';
-    this.night = outdoors ? 1 - sim.daylight() : 0;
+    // The sun's word makes a noon of any hour, for a moment, and lets it go again.
+    const noon = Math.min(1, Math.max(0, Number(sim.state.flags['sol.noon'] ?? 0) - sim.state.tick) / 15);
+    this.night = outdoors ? (1 - sim.daylight()) * (1 - noon) : 0;
     // Under cloud there are no stars, no moon and no lights in the sky.
     if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
     if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick);
@@ -983,7 +989,7 @@ export class Renderer {
       const l = sc.light[Math.max(0, Math.min(PH - 1, Math.round(y))) * PW + Math.max(0, Math.min(PW - 1, Math.round(x)))];
       return l < 0.3 ? 2 : l < 0.7 ? 1 : 0;
     };
-    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number; ai?: Record<string, number> }, flash: boolean, ghost = -1, white = false): void => {
+    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number; ai?: Record<string, number> }, flash: boolean, ghost = -1, white = false, wild = false): void => {
       const lift = a.ai?.alt ?? 0;
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
@@ -995,9 +1001,9 @@ export class Renderer {
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
-          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, THING_VEIL);
+          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, ghost === UI.foe ? FOE_VEIL : THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, veil > 0.5 ? -1 : ghost, white && !dark ? UI.white : -1, lift, veil);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, veil > 0.5 ? -1 : ghost, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0);
         },
       });
     };
@@ -1006,7 +1012,7 @@ export class Renderer {
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
       // Whatever is out to hurt the player can be followed behind things, in red.
-      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1, a.ai.flash >= 4);
+      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1, a.ai.flash >= 4, a.kind === 'enemy');
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.

@@ -60,12 +60,14 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
 
   const props: PropDef[] = ([
     { t: 'boxbed', x: 40, y: FL, w: 58, h: 66, ramp: roll() < 0.5 ? 'blue' : 'red' },
-    { t: 'pegs', x: 96, y: 46, w: 34 },
     { t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 },
     { t: 'doorway', x: 278, y: FL },
     { t: 'threshold', x: 278, y: FL + 5, w: 30 },
   ] as PropDef[]).map(at);
   const when: NonNullable<RoomDef['scene']['when']> = [
+    // Three cloaks left on the pegs, until the one worth having is taken.
+    { if: [{ not: { flag: 'home.cloak' } }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34 })] },
+    { if: [{ flag: 'home.cloak' }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34, v: 'two' })] },
     { if: [cold], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: -1 }), at({ t: 'rime', x: 0, y: 1, w: FL, h: 22 })] },
     { if: [lit], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: 2 })], lights: [{ x: fx(160), y: 100, r: 100, i: 1.2, kind: 'warm' }] },
     // The wood stacked by the hearth, more of it the more there is.
@@ -83,6 +85,7 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     { id: 'bed', nouns: ['bed'], x: fx(40), y: FL + 10, reach: 40, try: ['sleep'], look: t.bed },
     { id: 'chest', nouns: ['chest'], x: fx(76), y: FL + 18, reach: 30, icon: 'chest', store: true, try: ['open chest'], look: t.chest },
     { id: 'woodstack', nouns: ['woodpile'], x: fx(196), y: FL + 12, reach: 400, look: t.stackNone, lookWhen: [{ if: [{ flag: 'home.wood', min: 2 }], look: t.stackMany }, { if: [{ flag: 'home.wood', min: 1 }], look: t.stackOne }] },
+    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(96), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: [{ not: { flag: 'home.cloak' } }], try: ['take a cloak'] }], look: t.cloaks, lookWhen: [{ if: [{ flag: 'home.cloak' }], look: t.cloaksLeft }] },
     { id: 'window', nouns: ['window'], x: fx(232), y: 72, reach: 400, look: t.window },
     { id: 'door', nouns: ['door'], x: door, y: FL + 8, reach: 400, look: t.door },
     { id: 'roof', nouns: ['roof'], x: 160, y: 20, reach: 400, look: t.roof, lookWhen: [{ if: [done('roof')], look: t.roofDone }] },
@@ -110,6 +113,11 @@ export function homeRoom(c: Content, X: number, Y: number, outside: string, out:
     { on: ['drop woodpile', 'store woodpile', 'drop woodpile hearth', 'use woodpile woodpile', 'drop woodpile woodpile'], if: [{ has: 'firewood' }], do: [{ run: 'homeStack' }] },
     { on: ['take woodpile'], if: [{ flag: 'home.wood', min: 1 }], do: [{ add: 'home.wood', n: -1 }, { give: 'firewood' }, { sound: 'take' }, { say: t.stackTake }] },
     { on: ['take woodpile'], do: [{ say: t.stackNone }] },
+    // The word that throws snow clears a drift as well as a broom does.
+    ...(h.works.some((w) => w.id === 'sweep') && t.sweepVeth ? [{ on: 'veth', if: [{ not: done('sweep') }], do: [{ set: 'home.done.sweep' }, { score: 2, id: 'home.done.sweep' }, { say: t.sweepVeth }] } as Rule] : []),
+    // The cloaks left on the pegs: one of them is worth having.
+    { on: ['take bearcloak', 'equip bearcloak', 'use bearcloak', 'take pegs'], if: [{ not: { flag: 'home.cloak' } }, { not: { has: 'bearcloak' } }], do: [{ set: 'home.cloak' }, { give: 'oldcloak' }, { sound: 'take' }, { say: t.cloakTake }] },
+    { on: ['take bearcloak', 'take pegs'], if: [{ flag: 'home.cloak' }], do: [{ say: t.cloaksLeft }] },
     // A night in the bed.
     { on: ['sleep', 'sleep *', 'use bed', 'enter bed', 'wait', 'wait *'], do: [{ run: 'homeSleep' }] },
     { on: ['sit', 'sit *', 'warm', 'warm *'], if: [lit], do: [{ set: 'hero.pose', to: 'sit' }, { say: t.sit }] },

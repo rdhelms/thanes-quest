@@ -129,6 +129,8 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       }
     }
     sim.state.flags.light = Math.max(Number(sim.state.flags.light ?? 0), sim.state.tick + 500);
+    // And seen to be: the picture is lit as at noon for a couple of seconds.
+    sim.state.flags['sol.noon'] = sim.state.tick + 45;
     // For a moment it is noon, whatever the hour: and noon is warm, for a moment.
     warm(sim, 25);
   } else {

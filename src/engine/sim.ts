@@ -5,6 +5,7 @@ import { buildScene } from './build';
 import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
+import { brokenKey, brokenThings, unbroken } from './matter';
 import { brewEnter, brewLook } from './brew';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
@@ -84,7 +85,9 @@ export class Sim {
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
 
-  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour> } = {}) {
+  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour>; scenes?: Map<string, Scene> } = {}) {
+    // Pictures already built by another game of the same content (they depend on nothing else): for tools that make a great many.
+    if (opts.scenes) this.scenes = opts.scenes;
     if (opts.behaviours) this.behaviours = opts.behaviours;
     // The wild's own: VETH breaking the ice on a mere (see wildlife.ts).
     this.behaviours = { wildHole: (sim) => void cutHole(sim, 'veth'), skySweep: (sim) => sweep(sim), ...this.behaviours };
@@ -145,7 +148,7 @@ export class Sim {
       const def = roomOf(this.content, id)!.scene;
       // The player's own fire, or its ashes, is part of the picture where it was made.
       const fire = campProps(this, id);
-      this.scenes.set(key, (sc = buildScene(def, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : [])])));
+      this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : [])])));
     }
     return sc;
   }
@@ -153,7 +156,7 @@ export class Sim {
   /** Identifies the room's picture as it stands now, including which conditional parts are showing. */
   sceneKey(id = this.state.room): string {
     const when = roomOf(this.content, id)!.scene.when;
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id);
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id);
   }
 
   /** Seeded random number in [0, 1). */
@@ -208,7 +211,11 @@ export class Sim {
   /** `who` names the speaker, when somebody is speaking. */
   say(text: string, who?: string): void {
     this.out.push({ t: 'say', text, who });
+    // What has just been told can be asked after: "look at the frost", when frost was what was told of.
+    if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
   }
+  /** The last things told here, in the game's own voice. */
+  heard: string[] = [];
   /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
   sayWhenIdle(text: string): void {
     // Inside a rule's effects, after whatever the rule tells (a perk learned while reading a rune
@@ -503,7 +510,7 @@ export class Sim {
     const shows = (t: ThingDef): boolean => (!t.take || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
     const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
-    here.push(...drawnThings(this.content, this.room));
+    here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
     here.push(...coldThings(this));
     // Whatever has been put down here is a thing like any other, to be looked at and taken up again.
@@ -638,7 +645,7 @@ export class Sim {
     const p = this.p;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
-    if (this.state.room !== id) (this.talking = null), (this.it = []);
+    if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []);
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];
@@ -1129,21 +1136,21 @@ const drawnCache = new WeakMap<RoomDef, ThingDef[]>();
  * Things for whatever a room draws that none of its own things answers to: the boulder in the
  * corner, the fence along the back, the raven. Looked at from anywhere, and never in the way.
  */
-export function drawnThings(c: Content, room: RoomDef): ThingDef[] {
-  const kept = drawnCache.get(room);
+export function drawnThings(c: Content, room: RoomDef, broken?: string[]): ThingDef[] {
+  const kept = broken?.length ? undefined : drawnCache.get(room);
   if (kept) return kept;
   const out: ThingDef[] = [];
   const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
   for (const p of room.scene.props ?? []) {
     const d = c.drawn?.[p.t];
-    if (!d) continue;
+    if (!d || broken?.includes(`${p.t}:${p.x},${p.y}`)) continue;
     // Whatever of it the place already answers for is left to the place; the rest (the rag on a
     // waymark the place tells of) is told as the place tells the whole.
     const left = d.nouns.filter((n) => !answers(n));
     if (!left.length) continue;
     const whole = (room.things ?? []).find((t) => t.nouns.includes(d.nouns[0]));
-    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
+    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(d.of ? { of: d.of } : {}), ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
   }
-  drawnCache.set(room, out);
+  if (!broken?.length) drawnCache.set(room, out);
   return out;
 }

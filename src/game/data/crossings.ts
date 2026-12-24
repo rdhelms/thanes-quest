@@ -134,7 +134,7 @@ const TOLLHOUSE = '3,6';
 const tollhouse: CrossingDef = {
   name: 'The Toll-House',
   hold: 'reavers',
-  opening: 'A toll-house stands at the mouth of the gap: four stone walls and no roof. Two posts stand across the road from it with a chain slung between them, and a board is nailed up on the wall beside the door.',
+  opening: 'A toll-house stands at the mouth of the gap: four stone walls, roofless, with smoke going up from inside them. Two posts stand across the road from it with a chain slung between them, and a board is nailed up on the wall beside the door.',
   look: 'Reavers have the toll-house. They keep a fire going inside the walls, and one of them sits on the chain. Whoever goes %s goes under that chain.',
   let: 'The chain is down in the snow, and the way %s is open. The toll-house is empty again.',
   beaten: 'The toll-house is empty, and the chain is down in the snow. The way %s is open.',

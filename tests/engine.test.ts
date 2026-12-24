@@ -590,7 +590,7 @@ describe('things found in QA', () => {
     expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north')]);
     const exits = type(sim, 'exits')[0];
     expect(exits).toContain(`North: ${road('wild_0_1')}, the road to Hollowmere.`);
-    expect(exits).toContain(`West: ${road('wild_-1_2')}, the road to the bandit camp.`);
+    expect(exits).toContain(`West: ${road('wild_-1_2')}, the road to the hollow.`);
     // South is out of the valley: no road of Hollowmere's, and nothing said of where it leads.
     expect(exits).toContain(`South: ${road('wild_0_3')}.`);
     // Outside, leaving is a matter of which way; under a roof, it is the door.
@@ -1084,7 +1084,7 @@ describe('words the scenery uses', () => {
     const sim = game();
     // Looked at, a thing the place's words name is answered with the words that name it.
     expect(type(sim, 'look at the handrails')[0]).toBe('Whoever built it did not trust it either: there are handrails.');
-    expect(type(sim, 'take plates')[0]).toBe('The plates are only part of the scenery. Leave it be.');
+    expect(type(sim, 'take plates')[0]).toContain('You pick up the plates');
     expect(type(sim, 'look at the gazebo')[0]).toContain('does not know the word');
   });
 
@@ -1637,7 +1637,7 @@ describe('a world that notices', () => {
     for (const item of ['flint', 'torch', 'coals']) sim.give(item);
     expect(sim.afield()).toBe(false);
     expect(type(sim, 'light')[0]).toContain('lies down flat');
-    expect(type(sim, 'light the snow')[0]).toContain('snowball');
+    expect(type(sim, 'light the snow')[0]).toContain('hisses');
     expect(type(sim, 'light torch')[0]).toContain('Nothing burns in this valley just now');
     expect(sim.state.flags.light ?? 0).toBe(0);
     // Indoors counts as wherever the door leads out; and three coals from Halla's fire keep as far as the square.

@@ -264,6 +264,8 @@ export const brew: BrewDef = {
     journal: 'What grows wild, and what it does',
     nothingOf: '%s: nothing in common.',
     recipes: 'Of what you carry, by what you know so far:',
+    had: 'You look about for more %s, and find none. You have had what was here.',
+    covered: 'You look about for %s, and find none: not in this weather.',
     noRecipes: 'Nothing you carry has anything in common with anything else, by what you know so far. Taste things, smell them, ask Runa, and brew them, to find out more.',
     firstBrew: 'Tip: what two things have in common is what the draught does, and brewing shows you which. The journal keeps what you have found out.',
     knownLine: 'Known: %s.',

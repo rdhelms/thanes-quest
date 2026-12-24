@@ -9,6 +9,8 @@ import type { ActorState, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { HOURS, foes, seenIn, skies, type Seen } from './seen';
+import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
 // Words: anything a description mentions should at least be understood.
@@ -724,7 +726,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['way', 'nouns', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes'];
+const MODES = ['way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1073,7 +1075,11 @@ if (mode === 'way') way();
 // home, by day: each thing named in what LOOK says there and in what its things look like, and
 // each prop drawn that a player would point at, is looked at, as a player would type it. What gets
 // "You see nothing like that here", "nothing special", or "does not know the word" is listed.
-//   npm run qa -- nouns            (RING=8; VERBOSE=1 lists every one; ALL=1 also lists the answers)
+// Then the grid (tools/grid.ts): each of those things, within GRID screens of home, tried with every
+// plain verb and every runeword, and what gets only a stock refusal counted.
+//   npm run qa -- nouns            (RING=8; GRID=4, 0 for none; VERBOSE=1 lists every one; ALL=1 also lists
+//                                   the answers; LINES=1 every line of the grid; ONLY=<rooms>;
+//                                   PART=1/4 a quarter of the places)
 
 /** Determiners after which a thing is named. */
 const DET = new Set('the a an two three four five six seven eight nine ten eleven twelve some its his her their your every each one this that these those another no several old'.split(' '));
@@ -1081,6 +1087,7 @@ const DET = new Set('the a an two three four five six seven eight nine ten eleve
 const ABSTRACT = new Set(('inside outside way ways time times moment moments while end ends side sides rest top bottom foot half kind sort thing things something nothing anything everything place places part parts world country edge edges middle front back length height width size distance ' +
   'day days night nights morning evening summer winter spring autumn year years week weeks hour hours minute minutes second breath breaths look sound sounds noise smell taste ' +
   'north south east west left right sun moon idea point same other others first last next lot lots deal matter fact case reason sense word words name names story stories ' +
+  'ago climbs cross crosses hangs deep comes goes leans stands lies runs thump cut half more less none both all any much many lot rows bit bits piece pieces row ' +
   'one ones two three dark light air cold warmth heat quiet silence wind weather shape shapes colour color line lines mark number trouble use step steps pace paces yard yards mile miles inch foot feet hand hands head heads eye eyes mouth face back knees heart life death').split(' '));
 const SIMILE = /\b(like|as if|as though|the way|as)\s+$/;
 
@@ -1121,6 +1128,18 @@ const DRAWN: Record<string, string> = {
 };
 const FAR: Record<string, string> = { oak: 'dead tree', gate: 'towers', dolmen: 'stone table', smoke: 'smoke', smokes: 'smoke' };
 
+/** How well each foe stands out from the snow at its worst: any hour, any weather, near and further off (ROOMS=wild_5_2,...). */
+function seenCheck(): void {
+  const rooms = (process.env.ROOMS ?? 'wild_-2_6,wild_5_2').split(',');
+  const all: Seen[] = [];
+  for (const room of rooms) for (const hour of HOURS) for (const sky of skies()) all.push(...seenIn(room, hour, sky, [50, 110, 160]));
+  console.log(`Foes against the snow in ${rooms.join(', ')}: ${all.length} looks. The worst for each (share of it that stands out, pixels):`);
+  for (const id of foes()) {
+    const worst = all.filter((s) => s.foe === id).sort((a, b) => a.share - b.share)[0];
+    console.log(`  ${id.padEnd(12)} ${String(Math.round(worst.share * 100)).padStart(3)}% ${String(worst.px).padStart(4)}  at ${worst.at}, hour ${worst.hour}, ${worst.sky}`);
+  }
+}
+
 function nounsCheck(): void {
   const ring = Number(process.env.RING ?? 8);
   const ids: string[] = Object.keys(content.rooms);
@@ -1144,9 +1163,19 @@ function nounsCheck(): void {
   const bad = new Map<string, string[]>();
   const quoted = new Map<string, string[]>();
   const answers: string[] = [];
-  for (const id of ids) {
+  // The grid (every verb and word on each thing) is tried a little less far out: it is a great many lines.
+  const grid = newGrid();
+  const gridRing = Number(process.env.GRID ?? 4);
+  const near = new Set(ids.filter((id) => { const m = /_(-?\d+)_(-?\d+)/.exec(id); return !m || Math.max(Math.abs(Number(m[1])), Math.abs(Number(m[2]))) <= gridRing; }));
+  // PART=1/4 does a quarter of the places, for running the parts side by side.
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  for (const [k, id] of ids.entries()) {
+    if (k % parts !== part - 1) continue;
+    // Pictures already left behind are not wanted again.
+    pictures.clear();
+    if (process.env.ONLY && !process.env.ONLY.split(',').includes(id)) continue;
     const def = roomOf(content, id)!;
-    const sim = new Sim(content, { behaviours });
+    const sim = new Sim(content, { behaviours, scenes: pictures });
     sim.state.flags.light = 1e9;
     sim.enterRoom(id, 160, 140);
     sim.drain();
@@ -1163,8 +1192,9 @@ function nounsCheck(): void {
       else if (typedFor(p.t)) phrases.add(typedFor(p.t)!);
     }
     for (const l of def.scene.layers ?? []) if (DRAWN[l.t]) phrases.add(DRAWN[l.t]);
+    if (gridRing && near.has(id)) tryGrid(content, behaviours, sim, phrases, grid, process.env.LINES ? (l) => console.log(l) : undefined);
     for (const phrase of phrases) {
-      const s = new Sim(content, { saved: JSON.parse(JSON.stringify(sim.state)), behaviours });
+      const s = new Sim(content, { saved: JSON.parse(JSON.stringify(sim.state)), behaviours, scenes: pictures });
       s.enterRoom(id, sim.p.x, sim.p.y);
       for (const a of s.rs.actors) a.ai.calm = 1e6;
       s.drain();
@@ -1186,8 +1216,10 @@ function nounsCheck(): void {
   if (process.env.QUOTED) for (const [phrase, where] of [...quoted].sort((a, b) => b[1].length - a[1].length).slice(0, 40)) console.log(`  (quoted) ${phrase.padEnd(22)} ${where.length}  ${[...new Set(where)].slice(0, 4).join(', ')}`);
   for (const [phrase, where] of rows.slice(0, process.env.VERBOSE ? 1000 : 60)) console.log(`  ${phrase.padEnd(22)} ${where.length}  ${[...new Set(where)].slice(0, 4).join(', ')}`);
   if (process.env.ALL) console.log(answers.join('\n'));
+  if (gridRing) gridReport(grid, process.env.VERBOSE ? 1000 : 40);
 }
 if (mode === 'nouns') nounsCheck();
+if (mode === 'seen') seenCheck();
 
 // ---------------------------------------------------------------------------------------------
 // Says: what a place says of itself that the same place, or the next one, gives the lie to. For

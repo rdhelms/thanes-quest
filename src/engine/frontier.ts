@@ -1449,7 +1449,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const other = found.find((t) => found[0] && t.way !== found[0].way && t.far <= found[0].far + 3 && !t.gate && !found[0].gate);
     return found.length ? (other ? [found[0], other] : [found[0]]) : [];
   })();
-  const tells = throughs.map((t) => {
+  const tells = [...throughs, ...(hold ? [] : gaps.map((w) => ({ way: w, far: 0, at: [X + STEP[w][0], Y + STEP[w][1]] as [number, number], gate: false })))].map((t) => {
     const along = `${t.far === 1 ? 'close by ' : t.far >= 4 ? 'a long way ' : ''}to the ${WAY[t.way]}`;
     const keeper = t.gate ? null : holdAt(c, t.at[0], t.at[1]);
     const toward = t.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';

@@ -1,19 +1,20 @@
 // What happens to a typed line. Order: the room's own rules, then the standard behaviour of
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
-import { castCold, stage as coldStage } from './cold';
-import { brewAbout, brewable, brewCommand, brewJournal, brewLine, isPlant } from './brew';
+import { castCold, stage as coldStage, treesHere } from './cold';
+import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant } from './brew';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
+import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
-import { reachable } from './walk';
+import { nearestGround, reachable } from './walk';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
 
 type Target =
@@ -455,6 +456,118 @@ const USE_VERBS: Record<string, ItemDef['kind'][]> = {
  * Standard behaviour for common verbs. Returns false if the verb means nothing here. `afoot` is
  * the line as typed, when whoever sent it will walk the player over to what it names.
  */
+/** What a noun was last typed as ("dead tree"), so that "it" is called what it was called. */
+const calledNow = new Map<string, string>();
+
+/** A noun as it was typed: the longest phrase of the line that is a name for it. */
+function called(sim: Sim, noun: string): string {
+  for (let n = Math.min(6, typedNow.length); n >= 1; n--)
+    for (let i = typedNow.length - n; i >= 0; i--) {
+      const phrase = typedNow.slice(i, i + n).join(' ');
+      if (sim.parser.nounOf(phrase) !== noun) continue;
+      calledNow.set(noun, phrase);
+      return phrase;
+    }
+  return calledNow.get(noun) ?? sim.content.vocab.nouns[noun]?.find((w) => w.replace(/ /g, '') === noun) ?? noun;
+}
+
+/**
+ * What a line is about, for the sake of what it is made of (see matter.ts): a thing here, a thing
+ * carried, or only something the words of the place speak of. Nobody, and nothing with teeth.
+ */
+function subject(sim: Sim, noun: string, foes = false): Subject | null {
+  if (sim.isDark()) return null;
+  const word = called(sim, noun);
+  const t = find(sim, noun);
+  if (t?.k === 'char') return null;
+  if (t?.k === 'enemy') return t.def.ai === 'prey' ? { word, noun, alive: true } : foes ? { word, noun, alive: true, foe: true } : null;
+  if (t?.k === 'thing') return { word, noun, def: t.def };
+  if (t?.k === 'item') return t.def.follows ? null : { word, noun };
+  // Wherever there are trees, there are sticks.
+  if (treesHere(sim) && kindOf(sim, { word }) === 'firewood' && !/pile|stack/.test(word)) return { word, noun };
+  const always = sim.content.matter?.always[sim.room.scene.kind === 'outdoor' ? 'open' : 'roofed'] ?? [];
+  if (noun === 'self' || always.includes(noun) || always.includes(word) || described(sim, [word.split(' ').pop()!])) return { word, noun };
+  return null;
+}
+
+/** What a line is about, of the things it names: the first of them, unless the words run on ("the dead limbs"), when it is the last. */
+function named(sim: Sim, nouns: string[], foes = false): Subject | null {
+  if (nouns.length > 1) {
+    const last = subject(sim, nouns[nouns.length - 1], foes);
+    if (last && nouns.slice(0, -1).every((n, i) => typedNow.join(' ').includes(`${called(sim, n)} ${called(sim, nouns[i + 1])}`))) return last;
+  }
+  return nouns.map((n) => subject(sim, n, foes)).find(Boolean) ?? null;
+}
+
+/** Nouns that are asked for where there are none: a fire is lit by saying so. */
+const ABOUT_FIRE = ['hearth', 'camp', 'woodpile', 'heather', 'torch', 'lamp', 'self'];
+
+/** Kinds of thing that are answered from where one stands: nobody walks over to the sky. */
+const FAR_OFF = ['sky', 'far', 'air', 'beast', 'folk', 'body', 'ground', 'snow'];
+
+/** Walk over to something named, before anything is done to it. True if the line is waiting on that. */
+function goTo(sim: Sim, s: Subject, line: string | null): boolean {
+  if (!line || !s.def || FAR_OFF.includes(kindOf(sim, s))) return false;
+  const d = s.def;
+  const near = (d.reach ?? 30) < 200 ? d.reach ?? 30 : 40;
+  if (sim.within(d.x, d.y, near)) return false;
+  const [x, y] = nearestGround(sim.scene(), d.x, d.y + 4, 12);
+  if (sim.within(x, y, 24)) return false;
+  sim.approach({ x, y, d: 22 }, line);
+  return true;
+}
+
+/**
+ * What the words of the place say is written on a thing, when it is read: whatever here has a rule
+ * for reading it, if that is what they speak of, or else the sentence that says so.
+ */
+function writingOn(sim: Sim, s: Subject, line: string | null): boolean {
+  const writing = new RegExp(`\\b(${sim.content.matter!.writing.join('|')})\\b`, 'i');
+  const head = s.word.split(' ').pop()!.replace(/s$/, '');
+  const said = seenHere(sim).find((t) => writing.test(t) && new RegExp(`\\b${head}`, 'i').test(t));
+  if (!said) return false;
+  // "Nothing is cut on either": that is an answer to it, and all there is.
+  for (const t of sim.things()) if (writing.test(sim.lookOf(t))) for (const n of t.nouns) {
+    const at = line ? reach(sim, sim.room.rules, 'read', [n]) : null;
+    if (at) return sim.approach(at, line!), true;
+    if (fire(sim, sim.room.rules, 'read', [n])) return true;
+  }
+  sim.say(said);
+  return true;
+}
+
+/** Answered by what the thing is made of, where nothing else has an answer (Content.matter). */
+function byNature(sim: Sim, verb: string, nouns: string[], line: string | null, spoken?: Subject, foes = false): boolean {
+  const m = sim.content.matter;
+  if (!m || (!nouns.length && !spoken)) return false;
+  let s: Subject | null = spoken ?? null;
+  // "Use the flint on the tree", "hit the ice with the hammer": the one carried is what it is done with.
+  const tool = nouns.length + (spoken ? 1 : 0) > 1 ? nouns.map((n) => carriedItem(sim, n)).find((t) => t?.k === 'item') : undefined;
+  const with_ = tool?.k === 'item' ? tool.def : undefined;
+  s ??= named(sim, nouns.filter((n) => !with_?.nouns.includes(n)), foes);
+  if (!s) return false;
+  if (with_ && verb === 'use') verb = m.tools[with_.id] ?? m.tools[with_.kind] ?? 'use';
+  // Something lying there to be had is picked up before it is put on, or opened, or drunk.
+  if (s.def?.take && ['equip', 'use', 'drink', 'eat', 'read'].includes(verb) && kindOf(sim, s) !== 'firewood') return void sim.say(sim.text('pickFirst')), true;
+  if (verb === 'read' && writingOn(sim, s, line)) return true;
+  if (goTo(sim, s, line)) return true;
+  return matter(sim, verb, s, (noun) => goIn(sim, noun));
+}
+
+/** Is this rule the last word on a line: does every pattern of it that fits, fit anything ("give * *")? */
+function lastWord(r: Rule, verb: string, nouns: string[]): boolean {
+  const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
+  return on.length > 0 && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
+}
+
+/** The game's own rules for this in particular, and then what the thing is made of. */
+function natural(sim: Sim, verb: string, nouns: string[], line: string | null): boolean {
+  const specific = sim.content.rules.filter((x) => !lastWord(x, verb, nouns));
+  const at = line ? reach(sim, specific, verb, nouns) : null;
+  if (at) return sim.approach(at, line!), true;
+  return fire(sim, specific, verb, nouns) || byNature(sim, verb, nouns, line);
+}
+
 function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, qty: Qty = 1): boolean {
   const p = sim.p;
   // "Put the pelts in the chest" is keeping them there.
@@ -477,7 +590,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
+      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), brokenAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
       else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
       // Out in the weather, the sky (and the wind, the fog, the storm) is the weather, and what it says is coming.
@@ -485,8 +598,14 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // After dark the sky is a different thing to look at.
       else if (nouns[0] === 'sky' && outside && sim.daylight() < 0.4) sim.say(sim.text('nightSky'));
       else if (!target && fallen(sim, nouns[0])) sim.say(fallen(sim, nouns[0])!);
-      else if (!target) sim.say(described(sim) ?? sim.text('notHere'));
-      else if (target.k === 'enemy') {
+      else if (!target && nouns[0] === 'self') return false;
+      else if (!target) {
+        const said = described(sim);
+        if (said) sim.say(said);
+        // Under a roof, the hut is what one is standing in.
+        else if (!outside && ['hut', 'hall', 'inn'].includes(nouns[0])) sim.say(placeLook(sim));
+        else if (!byNature(sim, 'look', nouns, null)) sim.say(plantMissing(sim, nouns[0]) || sim.text('notHere'));
+      } else if (target.k === 'enemy') {
         // A creature grown tougher than its kind looks it: fair warning, far from home.
         const lv = target.def.alone ? 0 : target.actor.ai.lv ?? 0;
         const size = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
@@ -508,12 +627,15 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         if (!kept) sim.say(sim.text('notStored'));
         else if (needNear(store.x, store.y, store.reach ?? 30)) takeFromStore(sim, kept, qty);
       } else if (!nouns.length) sim.say(sim.text('takeWhat'));
-      else if (!target) sim.say(sim.text('notHere'));
-      else if (target.k === 'item') sim.say(sim.text('haveIt'));
+      else if (!target) {
+        if (!natural(sim, 'take', nouns, afoot)) sim.say(plantMissing(sim, nouns[0]) || sim.text('notHere'));
+      } else if (target.k === 'item') sim.say(plantMissing(sim, nouns[0]) || sim.text('haveIt'));
       else if (target.k !== 'thing') {
-        if (!personal(sim, 'take', nouns)) sim.say(sim.text('takePerson'));
+        if (!personal(sim, 'take', nouns) && !byNature(sim, 'take', nouns, null, undefined, true)) sim.say(sim.text('takePerson'));
       }
-      else if (!target.def.take) sim.say(sim.text('cantTake'));
+      else if (!target.def.take) {
+        if (!natural(sim, 'take', nouns, afoot)) sim.say(sim.text('cantTake'));
+      }
       else if (needNear(target.def.x, target.def.y, target.def.reach ?? 30)) {
         const item = target.def.take;
         const want = target.def.pile ? (qty === 'all' ? target.def.pile : Math.min(qty, target.def.pile)) : 1;
@@ -634,7 +756,13 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'read':
     case 'eat': {
       if (!nouns.length) sim.say(sim.text('useWhat'));
-      else if (!target) sim.say(sim.text('notHere'));
+      else if (!target) {
+        // "Use the flint on the tree", with no flint.
+        if (verb === 'use' && nouns.length === 2 && !subject(sim, nouns[0])) sim.say(sim.text('notCarried'));
+        else if (!natural(sim, verb, nouns, afoot)) sim.say(sim.text('notHere'));
+      }
+      // Something carried, used on something here: "use the flint on the tree".
+      else if (verb === 'use' && target.k === 'item' && nouns.length === 2 && !carriedItem(sim, nouns[1]) && natural(sim, verb, nouns, afoot)) return true;
       // Reading a stone, or drinking from a well, is the room's to answer, or the game's.
       else if (target.k !== 'item') return false;
       else if (!target.def.use || !USE_VERBS[verb].includes(target.def.kind)) sim.say(sim.text('cantUse'));
@@ -649,7 +777,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       return true;
     }
     case 'equip': {
-      if (!target || target.k !== 'item') sim.say(sim.text(nouns.length ? 'notCarried' : 'useWhat'));
+      if (!target || target.k !== 'item') {
+        if (!natural(sim, 'equip', nouns, afoot) && !byNature(sim, 'equip', nouns, null, undefined, true)) sim.say(sim.text(nouns.length ? 'notCarried' : 'useWhat'));
+      }
       else if (target.def.kind === 'weapon' || target.def.kind === 'bow') {
         if (p.weapon && p.weapon !== target.def.id) p.other = p.weapon;
         p.weapon = target.def.id;
@@ -768,6 +898,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'attack':
       // Typing it works too, though Ctrl is quicker.
       if (!sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead')) return false;
+      // "Break the barrel", with nothing about but a hare: it is the barrel that is meant.
+      if (nouns.length && target?.k !== 'enemy' && !sim.rs.actors.some((a) => hostile(sim, a) && !keeping(sim, a) && sim.within(a.x, a.y, 50))) return false;
       playerAttack(sim);
       return true;
     default:
@@ -827,7 +959,7 @@ let typedNow: string[] = [];
  */
 function seenHere(sim: Sim): string[] {
   if (sim.isDark()) return [];
-  const texts = [sim.lookOf(sim.room), ...whatIsAbout(sim), ...sim.things().map((t) => sim.lookOf(t))];
+  const texts = [sim.lookOf(sim.room), ...whatIsAbout(sim), ...sim.things().map((t) => sim.lookOf(t)), ...sim.heard];
   return texts.flatMap((t) => t.split(/(?<=[.!?]["”]?)\s+/)).map((s) => s.trim()).filter(Boolean);
 }
 
@@ -870,7 +1002,7 @@ const isAre = (word: string): string => (/[^s]s$/.test(word) || /(ies|es)$/.test
 function mentioned(sim: Sim, word: string): boolean {
   if (word.length < 3 || sim.isDark()) return false;
   const stem = word.replace(/(es|s)$/, '');
-  const texts = [sim.lookOf(sim.room), sim.room.name, ...sim.things().map((t) => sim.lookOf(t))].join(' ').toLowerCase();
+  const texts = [sim.room.name, ...seenHere(sim)].join(' ').toLowerCase();
   return new RegExp(`\\b${stem}(s|es)?\\b`).test(texts);
 }
 
@@ -1457,6 +1589,22 @@ function aside(sim: Sim, line: string): string | undefined {
   return a.say[h % a.say.length];
 }
 
+/** Is this rule for something other than what a word was said to: does it want the player beside some other thing? */
+function elsewhere(sim: Sim, r: Rule, to: Subject): boolean {
+  const wants = (r.if ?? []).flatMap((c) => ('near' in c ? [c.near] : []));
+  if (!wants.length) return false;
+  const things = sim.room.things ?? [];
+  return !wants.some((id) => id === to.def?.id || (to.noun && things.find((t) => t.id === id)?.nouns.includes(to.noun)) || !things.some((t) => t.id === id));
+}
+
+/** Is this rule only what the place always says to a word, with no mention of what it was said to? */
+function passing(sim: Sim, r: Rule, to: Subject): boolean {
+  if (!r.do.every((e) => 'say' in e) || !(r.if ?? []).every((c) => 'quiet' in c || 'life' in c)) return false;
+  const text = r.do.map((e) => ('say' in e ? e.say : '')).join(' ').toLowerCase();
+  if (to.noun && sim.parser.nounsIn(text).includes(to.noun)) return false;
+  return !new RegExp(`\\b${to.word.split(' ').pop()!.replace(/(es|s)$/, '')}`).test(text);
+}
+
 let depth = 0;
 
 /**
@@ -1536,6 +1684,25 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
       qty = Math.max(1, /^\d+$/.test(typed[count]) ? Number(typed[count]) : NUMBERS.indexOf(typed[count]) + 1);
     }
   } else if (r.ok && COUNTED.includes(r.verb) && typed.some((w) => ALL.includes(w) || sim.parser.plural(w))) qty = 'all';
+  // A word only the place's own words use ("the joists", "the old hook"): one that says which is
+  // passed over, and one that says what is what the line is about, though nothing here is made of it.
+  let spoken: Subject | undefined;
+  if (!r.ok && r.why === 'unknown' && !looking(sim, line)) {
+    const odd: string[] = [];
+    let q = r as ReturnType<typeof sim.parser.parse>;
+    let words = typedNow;
+    while (!q.ok && q.why === 'unknown') {
+      const { word } = q;
+      odd.push(word);
+      words = words.filter((w) => w !== word);
+      q = sim.parser.parse(words.join(' '));
+    }
+    if (q.ok && odd.every((w) => mentioned(sim, w))) {
+      const head = [...typedNow].reverse().find((w) => !sim.parser.ignored(w))!;
+      if (odd.includes(head)) spoken = { word: head };
+      r = q;
+    }
+  }
   if (!r.ok) {
     if (r.why === 'unknown') {
       const seen = looking(sim, line) ? described(sim) : null;
@@ -1560,7 +1727,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   };
   // (Asking somebody about themselves names them twice, and means to.)
   let nouns = r.nouns.filter((n, i) => i === 0 || r.verb === 'ask' || r.verb === 'tell' || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
-  if (!nouns.length && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
+  if (!nouns.length && !spoken && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
   else if (nouns.length) sim.it = nouns.filter((n) => !DIRS[n]);
   let { verb } = r;
   // "Help Halla" is lending her a hand; "help" alone is how to play.
@@ -1589,22 +1756,41 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     // What saying it here would mean can be weighed before it is said: a room may answer the
     // thought of it ("say sol"), and then the word stays unspoken and costs nothing.
     // In a fight a word is for the foe: whatever is lying about (a box in the ice) is passed over.
-    const rules = fighting(sim) ? (sim.room.rules ?? []).filter((x) => !x.find) : sim.room.rules;
+    let rules = fighting(sim) ? (sim.room.rules ?? []).filter((x) => !x.find) : sim.room.rules;
+    // Said to something: "say veth to the door". It is that which answers, and not whatever else is near.
+    const to = fighting(sim) && word.kind !== 'reveal' ? null : spoken ?? named(sim, nouns.filter((n) => n !== word.verb));
+    const known = sim.p.words.includes(word.id) && !((sim.p.cd[word.id] ?? 0) > 0);
+    if (to) {
+      rules = rules?.filter((x) => !elsewhere(sim, x, to));
+      // What the word would do to it is done from beside it.
+      const at = afoot && known ? reach(sim, rules, 'say', [word.verb]) ?? reach(sim, rules, word.verb, []) : null;
+      if (at) return sim.approach(at, line);
+      if (known && goTo(sim, to, afoot ? line : null)) return;
+    }
     if (sim.p.words.includes(word.id) && fire(sim, rules, 'say', [word.verb])) return;
     // Where the room has nothing to say to it, what the word did is said: in a box when nothing
     // is about to be held or struck by it, and in passing when something is.
-    const spoken = invoke(sim, word);
+    const spokenNow = invoke(sim, word);
+    // What the place always says to the word gives way to what the thing it was said to makes of it.
+    if (to) rules = rules?.filter((x) => !passing(sim, x, to));
     // Whatever the place says to it, what the word did to whatever is about is seen, and said.
-    const said = spoken && fire(sim, rules, word.verb, []);
+    const calm = !sim.rs.actors.some((a) => hostile(sim, a)) && !sim.rs.shots.some((s) => s.held);
+    const said = spokenNow && (fire(sim, rules, word.verb, []) || (!!to && matter(sim, word.verb, to)));
     if (said && touched && word.struck) sim.note(word.struck);
-    if (spoken && !said) {
-      const calm = !sim.rs.actors.some((a) => hostile(sim, a)) && !sim.rs.shots.some((s) => s.held);
+    if (spokenNow && !said) {
       // An arrow on its way, stopped in the air, is said to have been.
       const arrow = sim.rs.shots.some((s) => s.held && s.from === 'enemy' && s.kind === 'arrow');
       if (calm && word.bare) sim.say(word.bare);
-      else sim.note(`${word.struck ?? `${word.verb.toUpperCase()}!`}${arrow ? ` ${sim.text('arrowHeld')}` : ''}`);
+      // Nothing near enough for it to touch is not said to have been touched.
+      else sim.note(`${(touched || arrow ? word.struck : word.bare) ?? word.struck ?? `${word.verb.toUpperCase()}!`}${arrow ? ` ${sim.text('arrowHeld')}` : ''}`);
     }
     return;
+  }
+  // Something the place only speaks of has no rules of its own: what it is made of answers, or the game's last word on the verb.
+  if (spoken) {
+    if (byNature(sim, verb, nouns, null, spoken)) return;
+    if (fire(sim, sim.content.rules.filter((x) => lastWord(x, verb, [spoken!.word])), verb, [spoken.word])) return;
+    return void sim.say(sim.text('scenery', isAre(spoken.word)));
   }
   const walk = afoot && verb !== 'look';
   const nearer = (rules: typeof sim.room.rules): boolean => {
@@ -1623,6 +1809,11 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     if (cast(sim, spell) && !fire(sim, rules, 'cast', [spell])) castCold(sim, spell);
     return;
   }
+  // KNOCK, with a door here to knock on.
+  if (verb === 'knock' && !nouns.length) {
+    const at = sim.things().find((t) => t.nouns.includes('door') || t.nouns.includes('hut'));
+    if (at) nouns = [at.nouns.includes('door') ? 'door' : 'hut'];
+  }
   // Tasting, smelling and brewing what grows wild (Content.brew): the same wherever it is done.
   if (brewCommand(sim, verb, nouns, walk ? line : null)) return;
   if (nearer(sim.room.rules) || fire(sim, sim.room.rules, verb, nouns)) return;
@@ -1632,13 +1823,13 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // The game's own rules for this, then what the person it is done to makes of it, and only then
   // the game's last word on the verb ("Nobody here wants it.").
   // A rule is the last word on this line where every pattern of it that fits the line fits anything ("give * *").
-  const last = (r: Rule): boolean => {
-    const on = (typeof r.on === 'string' ? [r.on] : r.on ?? []).filter((p) => matches(p, verb, nouns));
-    return on.length > 0 && on.every((p) => p.split(' ').slice(1).every((w) => w === '*'));
-  };
-  const specific = sim.content.rules.filter((x) => !last(x));
-  if (nearer(specific) || fire(sim, specific, verb, nouns)) return;
+  // Between the two comes what the thing is made of.
+  const last = (r: Rule): boolean => lastWord(r, verb, nouns);
+  if (natural(sim, verb, nouns, walk ? line : null)) return;
   if (personal(sim, verb, nouns)) return;
+  if (byNature(sim, verb, nouns, null, undefined, true)) return;
+  // Something to be done to a thing that is not here at all.
+  if (nouns.length && sim.content.matter?.kinds.thing.says[verb] && !ABOUT_FIRE.includes(nouns[0]) && !nouns.some((n) => find(sim, n))) return void sim.say(sim.text('notHere'));
   if (fire(sim, sim.content.rules.filter(last), verb, nouns)) return;
   const fb = sim.content.fallbacks;
   sim.say(fb[Math.floor(sim.rand() * fb.length)] ?? '...');

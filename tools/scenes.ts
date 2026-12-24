@@ -7,12 +7,16 @@
 //   STATES=<dir> npm test          keeps the game at points along the story, in <dir>
 //   npm run qa -- scenes <dir>     every scene: lines tried, and how many got a stock refusal
 //   VERBOSE=1 ... ONLY=<scene>     ...and each refused line, with what it got
+//
+// Every thing in each scene is also put through the grid: every plain verb, and every runeword (grid.ts).
+// PART=1/4 does a quarter of the scenes, to run four at once; LINES=1 shows every pair of the grid.
 
 import { readFileSync } from 'node:fs';
 import { Sim } from '../src/engine/sim';
 import type { GameState, Rule } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { gridReport, newGrid, tryGrid } from './grid';
 
 export type Scene = {
   id: string;
@@ -127,10 +131,13 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
   const asides = new Set([...Object.values(content.rooms), ...Object.values(content.frontier?.marches?.crossings ?? {})].flatMap((r) => (r.asides ?? []).flatMap((a) => a.say)));
   let aside = 0;
   const only = process.env.ONLY?.split(',');
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  const grid = newGrid();
   let tried = 0;
   let refused = 0;
   let silent = 0;
-  for (const s of scenes) {
+  for (const [k, s] of scenes.entries()) {
+    if (k % parts !== part - 1) continue;
     if (only && !only.includes(s.id)) continue;
     const state = prepare(s, dir);
     const bad: string[] = [];
@@ -153,9 +160,11 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
     silent += quiet;
     console.log(`${s.id.padEnd(22)} ${String(bad.length).padStart(3)} of ${String(lines.length).padStart(3)} refused${quiet ? `, ${quiet} said nothing` : ''}`);
     if (process.env.VERBOSE) for (const b of bad) console.log(b);
+    if (s.things?.length) tryGrid(content, behaviours, new Sim(content, { saved: structuredClone(state), behaviours }), s.things, grid, process.env.LINES ? (l) => console.log(l) : undefined);
   }
   console.log(`\n${refused} of ${tried} lines got a stock refusal${silent ? `; ${silent} got no answer at all` : ''}.`);
   console.log(`${aside} more were answered only by the place's own aside (in its voice, but not to the line itself).`);
+  gridReport(grid);
 }
 
 // ---------------------------------------------------------------------------------------------
