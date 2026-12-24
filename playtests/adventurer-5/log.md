@@ -256,3 +256,27 @@ DOESN'T FIT: I stepped one screen west to fetch my things and came straight back
 TOLD: the toll-house: "Four stone walls, sound as the day they were built, and no roof on them. With a roof, somebody could live there." And Brekka wants a cart kept here. OK, that's a plan for later.
 DOESN'T FIT: standing in front of it, "go in the toll-house": "It is a long walk, and nobody is going to do it for you. The map shows the way." It's twenty paces off.
 DOESN'T FIT: south of the gap: "A gap goes through it to the north. There is a gap through it to the north." Same sentence twice.
+
+**5h28, following footprints.** South of the gap there were boot prints, one pair, going west. "Here they stop, and stand a long time, and go on; and now it is the right foot that goes in deeper. The stride has got short, and slow." I followed. They come to a drift "and go round and round the drift, the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They do not look back any more."
+And there's a block of ice with straight sides. Flame. A box: "rolled in a good wool shirt with somebody's mother's stitching on it: 36 silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that."
+A whole short story, told by feet. No dialogue, no quest. If a mainstream game did this people would write essays about it. (TOLD: RAFN. I want to meet that name again.)
+Money still feels like nothing. 86 silver and the thing worth having came from a name.
+DOESN'T FIT (tiny): "a rag tied on, gone grey". It's drawn bright red.
+
+**5h31, the Giant's Table.** (shot: giants-table) "wait until dark" worked: "You sit out of the wind, on rock worn smooth by everybody who has waited here before you." That clause! All those people. Then: "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
+Good. The last bit is almost too pretty; "tastes like summer" is a line I've met before, and the clause after it saves it.
+DOESN'T FIT, and it's the big picture of the south: the rune is meant to be carved on the UNDERSIDE of the capstone ("on the bare face under the capstone, something has begun to glow"). The drawing has it hanging in mid-air between the two legs like a neon sign in a doorway. Looks like a mistake. In red, too.
+Said SOL, standing there in the dark. "For a moment it is noon here, whatever the hour." And the WHOLE PICTURE went to noon, blue sky and white snow, behind the box, and then night came back. Three words and one trick with the palette. Grin like an idiot. And "Under the capstone... a rune has lit: dull red, like a coal seen through a hand." That's the best simile in the game.
+So now I've got STILL, OPEN and SUN. Three words. I think I know what the ending's sentence is.
+THEORY: SOL on the low mound that faces the sun, north of the Shut House. SOL on the row of dead at the gate. And at the end somebody who's been saying ISKA for a very long time, and SOL's not what they need: it's VETH. Let go.
+The strip told me something about "The gate in the" and stopped. Again. The one line that says where to go next.
+
+**5h37, further south.** Slept out by a fire at the Table: "Something comes to the edge of the light once, and looks, and goes away again." Said SOL in the crags in fog: "every shadow you thought might have something in it has nothing in it. Then the shadows come back, and you are less sure." The words answer to where you are. I'm going to miss them when I play something else.
+Two more screens and there's ANOTHER wall, with a den in one gap, "a long way to the east", and somebody's fire at another, "a long way to the west". So the land goes on in bands, wall after wall. Does it feel vast? In idea, yes. In the legs, partly: between the good places it's pine, rock, moor, pine, rock, moor, and the same sentences ("the snow is smoking", "somebody were rubbing them out") come round. The good places are getting closer together than I'd feared though.
+Turning back. The story's north. The coal should be warm again.
+
+**5h39, home.** Marta on Ragna, now: "She's under the Toft stone. I go past her on the way up to sweep. I didn't like her, you know. I was too small to like anybody that loud." This woman is the best character in the game. On SOL: "Don't say it in here. Don't say anything of that kind in here, ever." On the gate: "Ask Fenn. He's wanted to go up that road since before I was born, and he'll be glad of somebody to be angry with about it."
+Tova by the hearth with purple wool: "It is Marta's own muffler, unravelled." The coat-of-arms of this game is things like that.
+(RAFN means nothing to Marta: "You have the look of someone with idle hands.")
+Tova gives me the muffler, now a sort of tube: "It's got a hole for your head. That was a mistake, but it works." She ties it on, "tucks the end in, hard." "Marta says it's a long way north. I don't know how far a long way is." ...I've got something in my eye. Seven-year-olds are hard to write and this one's right.
+DOESN'T FIT (small): "ask tova about ragna": "I don't know. I've been asleep." Days ago, love.
