@@ -441,3 +441,12 @@ Won. And the two wolves JUST WATCHED. Then a button: "Throw them some meat". So 
 There was a pack by the pond. "Inside, under a loaf gone hard as stone: 34 silver in a stocking. **The boot you leave where it is.**" and "a red draught, **in a pocket the bear did not find**". OH NO. That's so dark. That's the best joke in the game and it isn't even a joke.
 "Break the ice" then "Grab the box". 61 SILVER. "**a sealed letter with a name on it you do not know. You take the silver. The letter you put back.**"
 ...I put it BACK? I want to take the letter to whoever it is!! That's a whole quest!
+6h52-7h01. "take letter" says "You close it, and leave it where whoever wants it next will look." and "read letter" says "**You turn a page or two. You have had what there is to have out of it.**" DOESN'T FIT (words): I never read it! It's one sealed letter not a book. That's the thing I most wanted to know all night.
+Everything over here has something in it. Every screen. "Something square is fast in a hummock of ice, and the ice is weeping". "melt ice" with my flame: box, steaming, in a puddle, 49 silver. (typing "cast flame at ice" one screen over just makes a campfire.) I've got 222 SILVER. I had like 30 the whole story. What do I even spend it on.
+Prints next to the box: "come in from the west to the foot of the drift, and go off again, **lighter**." oh that's good.
+Tried brewing for the first time. Seven hours in. A button came up by the campfire. Frostcap + crowberries = "grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common." OK so you match things that have something in common. That's a puzzle I'd do. If I had more plants.
+Red moss: "The stone under it is pale, like skin under a bandage." ew. nice.
+A stone with a rune: "None of them is a word you know." ooh so there's more words??? TOLD.
+Fang Gap. Bones, wolves, a bear "asleep", "a heap of snow". DOESN'T FIT (drawn): bear is standing up with its eyes open.
+Two wolves came and I parried and killed BOTH in about four seconds. RIPOSTE RIPOSTE. I'm so much better than I was. Blade 18.
+Walked past the bear and it did this: "The bear's paw comes round like a door in a gale." Dead in two hits, from full. ok. ok. one more go.
