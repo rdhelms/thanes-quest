@@ -714,3 +714,35 @@ In the order I met them.
 | The Broken Marker | Marta | **Didn't.** | **No** | Telling her nobody's there |
 
 What they have in common when they're good: a word means one thing and works on everything it ought to. What they have in common when they're bad: I say the right thing from three steps too far away, or in the wrong noun, and the game does something else without telling me.
+
+## Against the bar
+
+**"Deep and vast."** Deep: yes, really. It's one idea (nothing can be let go of) seen from twenty doorsteps, and each doorstep has its own answer. The magic is part of it: the word that ends the winter is the word that made it, and I learned what it does by putting out a stranger's fire. Vast: about two-thirds. Landmarks that slide and shrink behind you as you walk (the oak, the wall, the Table, the two towers) are the best trick here, and the walk north to the gate felt enormous. But the hand-made places sit in a filler country made of about six kinds of find, and by 4 h 45 I could tell which sort I was in from the first line. It feels like one real valley and the hard country round it. It doesn't feel like a continent.
+
+**"Typing is optional and richer."** Best I've ever met when it works: CALL ASH, SHOOT CORD, ORUN on a set of tracks, ASK SIGGA ABOUT TOFT. When it misses, it misses on the noun the person has just said, and that hurts more *because* the rest is so good. I can't judge what the game is like by buttons alone. I noticed buttons did most of the everyday things, and none of the four above.
+
+**"Stories that stay with you."** Reached, and by a distance, by the Hollow, Marta, Ragna, Asgerd, the man in the chair, the bell and Bryn. Falls short in the job-board work (The Pale Stand, The Broken Marker), which reads like another game.
+
+**Prose, with a hard eye.** The dialogue is far better than the genre. The narration has habits. Everyone is quiet "for a long time" before a good line. Similes come in twos and threes where one would do. Now and then it tells me what I've just felt ("You wonder what it does to a man"; "It is the best noise you have heard in this valley"). And nearly everybody is dry, wry and speaks in short sentences that end on the turn. Halla, Brekka, Runa and Sigga could swap some lines and I wouldn't notice. Gorm, Tova and Asgerd couldn't. A few people who talk too much, or aren't funny, would help.
+
+**Fighting.** Fine. Scary with an axe and a shield early on; later it's bow plus ISKA from the edge of the screen, safe and dull. Nobody would buy it for this.
+
+### The systems: which I found, and which hang together
+Nobody explained these to me first, or I'd found them before anyone did:
+- **The words** (standing stones). They hang together better than any magic system I've played. VETH opens a door, a crowd, a fog, and the snow over old tracks. ISKA stops snow, ice, men, campfires, a girl's breath. ORUN sees into ice, tracks, a barrow. Keep all of it.
+- **Tracks.** Found at minute 6 by LOOK. Hangs together, and gets better with VETH and ORUN.
+- **Animals, ravens, foxes.** Found by watching. They get on with things without me. Hangs together.
+- **Weather you can read in the sky.** Found over a few hours. Amber after a wind is the best of it.
+- **Alchemy.** Found by eating things. The same rules as Skyrim. It hangs together inside itself, but I needed it once, for the scent on the wind. Half bolted on.
+- **Skills that grow by use, and levels.** The skills are fine. The levels are bolted on: a menu in the middle of fights, and I couldn't tell you what mine did.
+- **Things to make by a fire.** Found by standing near one. Useful for torches; I forgot about it.
+- **Silver, chests, shops.** The weakest. It pays you in something you don't need, and it's what most finds contain.
+- **People remembering what you did.** The robbers on the farm, the camper whose fire I put out, the ewe. This is what makes the rest matter.
+- **Empty houses.** Marta told me after the end. The best system in the game after the words. It touches food, wood, roads, the map, the smith's prices, the market. It's the one I'd **keep playing for** once the story's over, along with ORUN: going back to old places to see what's under them.
+
+### The one change
+**Bring the empty houses in at about hour two, and give every person who comes something real to say.**
+
+I should be fair here. There was a "Claim the hut" button on a hut in the wild at minute 8, with a wolf by it. I think it was the same Lee Croft. I didn't have a weapon, I walked off, and nobody mentioned it for nine hours. So the system was there. What's missing is somebody *wanting* it. The robbers want ground. Asgerd wants a roof. I spent the middle of the game asking whether I could take those people somewhere, and nothing answered, and all the while there were empty houses on my map with no label. If Toke or Halla said "there were steadings all over that country" on day one, and the people who came were people I'd met, or came from places I'd seen burn, the big country between the good places would have a point, the silver would have a use, and the thaw would land on houses I'd lit myself. And let me ask Una what's on the cart.
+
+If that's too big for one go: make people answer to the last noun they said, everywhere. That's the cheapest trust you can buy.
