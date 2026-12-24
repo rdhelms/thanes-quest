@@ -302,3 +302,32 @@ The door: "That's Eldmark. The door of the moot-hall. Every name in the town is 
 Oh, man. They're not raiders, they're a town. They're eating their own town to stay warm.
 And because I'd be a fool not to: "Ragna of Thorn Dell," says the woman, slowly. "We heard. Half the village carried stones." She sits down again. "Go on up. Keep your silver."
 Second time that name's opened a gate and it's still good, because the news travelled and it's a different sentence.
+The door: "Names, cut into the oak with knives: hundreds of them, small and close, up to the height a child could reach and over the top of the lintel-rail... At the bottom, newest, smallest: ASGERD, and under it, ASGERD'S MOTHER, as if the one who cut it had not known her name." The woman's called Asgerd. I had to put the book down, so to speak.
+"We were a village too. Villages don't take in villages. They take in people, one at a time, and the people stop being what they were." THAT's writing. That's a thought. It isn't what a fantasy game says.
+
+DOESN'T FIT. THE WORST ONE IN THE GAME. She's asked me for wood. I HAVE WOOD. It's in my bag: "armful of firewood". Of course I want to give it to her, that's the only thing in the world I want to do.
+- "give wood to the reaver": "The door on the sledge is cut all over with names. You leave it be."
+- "give firewood to asgerd": "'Wood,' says Asgerd, 'I'll take, any day. Anything else, keep.'" IT IS WOOD.
+- "give armful of firewood to asgerd": the same.
+- "put the firewood on the fire": "There is a fire burning here already. Sit by it."
+- "stack the firewood on the sledge": "There is nowhere here to keep things safe... leave it in the chest at the inn."
+- "give the armful of firewood": "The door on the sledge is cut all over with names."
+In the end I dropped it on the snow and walked off. I suspect that because I'd used the name, the game had "paid" me and shut the till. I wasn't paying. I was being kind. Six tries. The best-written person outside Hollowmere, and the game made us both look stupid. I'm genuinely angry, because it had me completely.
+
+**6h10, past the first north wall.** "A broad trail has been trodden through the snow here by a great many people walking one behind another. It goes north, and nobody has come back down it." The dead go by on both sides of me and I stand still and let them, and then I'm walking the same way they are. Two black towers stand over the skyline now. (shot: towers) That's a proper approach. It's been on the horizon for three hours, a couple of white pixels, and now it's THERE. That's the first thing in this game that gives me what a mountain in a big open-world game gives me.
+SOL works on them up close: "The dead flinch from it as from a blow, and turn their" (cut off). TOLD, held. I felt bad doing it. They're only walking.
+DOESN'T FIT: the towers fill the sky and the words still say "very small, two square towers".
+
+**6h13, the last wall.** (shot: dead-at-wall) "At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round." And closer: "Men and women, old and young, in the clothes they died in, with frost in their hair... You walk the length of them. Not one of them turns its head. Whatever they came here for, they are nearer to it than they are to you."
+The hair on my arms. And it's DRAWN, eleven of them, backs to me, and me in my purple muffler. This is the picture I'd put on the box.
+(One thing: "men and women, old and young, in the clothes they died in", and they're eleven copies of one bald man in black.)
+VETH: "Up on a ledge a little snow lets go... you watch to see whether the rest of the ledge will follow. It does not." Even here it's got something to say.
+TOLD: there's a second cairn with an arrow, south-west this time, "a little helmet. Or a kettle. Whoever cut it was cold." Two arrows, crossing. I like that very much. Not now.
+
+**6h16, the Gate.** (shot: the-gate) "Dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved." You can't write that sentence in front of an old adventure player and expect them to draw a sword.
+"show the ring to the guards": "The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits. When nothing comes he steps back into his place and lifts his spear."
+"relieve the guards" (IT KNEW): "You hold up the ring and tell them they are relieved. The nearest looks at it a long while. His jaw works, and a sound comes out of him like ice settling: the start of a word, as if he were waiting for you to say the rest of it."
+There's a watchword. "like ice settling". Is... Isk... I think it's ISKA. I'm going to try it. My heart's going.
+("say you are relieved": "The game does not know the word 'relieved'." Eight words later it knows it perfectly well.)
+ISKA: "They stop where they stand; but they were not going anywhere." Ha! VETH: "It throws the nearest of them back a spear's length. They get up, without hurry, and walk back to their places in the row." Oh, that's funny and awful. SOL: "They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open."
+So SOL does it. I'm a little let down, honestly: SOL drives them off like vermin, and what I wanted was the rest of that word. He was waiting for me to finish it. TOLD, and I'm holding the game to it: there's a watchword, and somebody knows it.
