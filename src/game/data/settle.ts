@@ -3,6 +3,7 @@
 // who come are named and described, and no more: what there is to them is the place they live in, the
 // trade they keep, and what they are short of.
 
+import { workSounds } from './sounds';
 import { settleTalkDef } from './settletalk';
 import type { CharDef, CharSpec, Cond, ItemDef, Rule, SettleDef, SettleTrade, Topic } from '../../engine/types';
 
@@ -330,6 +331,7 @@ const buying = (s: Sale, silver = s.silver): NonNullable<CharDef['menu']>[number
 function settler(id: string, name: string, nouns: string[], trade: string, spec: CharSpec, lookAt: string, talk: string): CharDef {
   return {
     id, name: `${name} the ${trades[trade].name}`, nouns: [id, ...nouns], spec, look: lookAt, talk: [{ if: [HERE, on('kind:home'), { not: { flag: `met.${id}` } }], say: '', do: [{ set: `met.${id}` }, { run: 'settle', arg: 'talk' }] }, ...(greet(id, talk) as Exclude<Topic, string>)],
+    ...(workSounds[trade] ? { hears: workSounds[trade] } : {}),
     // Anything else they are asked about is answered from how things stand (settletalk.ts).
     topics: { work: WORK[trade], name: `"${name}."` },
     menu: [...(trades[trade].sells ?? []).map((s) => ({ ...buying(s), if: [HERE] })), ...waiting(id), ...country(id), { label: 'Ask for a bed for the night', say: 'sleep', if: [HERE, { night: true }] }],

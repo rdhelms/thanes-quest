@@ -79,6 +79,8 @@ export const fennRules: Rule[] = [
 export const hall: RoomDef = {
   id: 'hall',
   music: 'hearth',
+  // Until the word over the girl stops there is only the word.
+  tuneless: [COLD, { not: { flag: 'marta.stopped' } }],
   name: "The Elder's Hall",
   look: "The Elder's hall is colder inside than the square was. Frost has grown on the inside of the walls in long white feathers, and the feathers all lean one way, the way grass leans in a stream: toward the hearth at the far end. There is no fire on it. In front of it is a pallet, and a woman on a stool beside the pallet. The long table is bare except for one cup, set at the end nearest the door.",
   lookWhen: [

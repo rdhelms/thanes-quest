@@ -109,7 +109,7 @@ export function skyHere(sim: Sim): SkyKind | null {
 /** For a moment, said SOL: the cloud broken, or the fog lifted. Said VETH in a fog: torn open. */
 const broken = (sim: Sim): boolean => Number(sim.state.flags['sky.sol'] ?? 0) > sim.state.tick;
 const gusted = (sim: Sim): boolean => Number(sim.state.flags['sky.gust'] ?? 0) > sim.state.tick;
-const stilled = (sim: Sim): boolean => Number(sim.state.flags.stilled ?? 0) > sim.state.tick;
+export const stilled = (sim: Sim): boolean => Number(sim.state.flags.stilled ?? 0) > sim.state.tick;
 
 /** How open a place is to the wind: more the further out from home. */
 function exposure(sim: Sim): number {
@@ -127,6 +127,9 @@ export function windHere(sim: Sim): number {
   const k = skyOn(sim) ? skyNow(sim) : 'clear';
   return Math.min(3, defOf(sim, k).wind * exposure(sim));
 }
+
+/** The wind over a roof out beyond the valley, as it blows on whoever is not under it; none over a roof at home. */
+export const windOver = (sim: Sim): number => (outThere(sim) && !stilled(sim) ? Math.min(3, defOf(sim, skyNow(sim)).wind * exposure(sim)) : 0);
 
 /** The cold's bite here, against a clear day, by day and by night: cloud keeps the night's cold in. */
 export function skyBite(sim: Sim): { bite: number; night: number } {

@@ -4,6 +4,7 @@ import { noticeIn } from './weather';
 import { thawAt } from './thaw';
 import { gainSkill, hasPerk } from './growth';
 import { coldBlow, coldBreath } from './cold';
+import { placed } from './heard';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
@@ -115,7 +116,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
       knock(sim, a, kx, ky);
     } else knock(sim, a, kx * 0.3, ky * 0.3);
   }
-  sim.sound('hit');
+  sim.sound(`hit.${def.undead ? 'bone' : def.spec.body && def.spec.body !== 'human' ? 'hide' : 'cloth'}`, placed(sim, a.x, a.y, 200));
   felt(sim, a.hp > 0 ? 'hit' : 'kill');
   // What a blow teaches depends on what it was struck at, not on how hard it landed: there is
   // more to learn from something dangerous.
@@ -123,6 +124,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (a.hp > 0) return;
   a.act = 'dead';
   a.t = 0;
+  sim.sound('fall', { ...placed(sim, a.x, a.y, 200), k: 1 / Math.sqrt(def.spec.size ?? 1) });
   // Brought down out of the air, it comes down.
   a.ai.alt = 0;
   sim.state.flags.kills = Number(sim.state.flags.kills ?? 0) + 1;
@@ -269,7 +271,7 @@ export function playerAttack(sim: Sim, at?: string): void {
       if (!p.nock) sim.note(sim.content.make?.words.nockLast.replace('%s', name) ?? '');
     } else if (target) aimAt(sim, target, 'arrow', dmg);
     else shoot(sim, 'arrow', dmg);
-    sim.sound('swing');
+    sim.sound('loose');
     return;
   }
   turnToFoe(sim, 'swing');
@@ -682,7 +684,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       const d = a.dir === 'left' ? -5 : 5;
       const kind = def.throws ?? 'arrow';
       sim.rs.shots.push({ x: a.x + d * 2, y: a.y, dx: d, dy: 0, from: 'enemy', kind, dmg: def.dmg * might(a) * (def.ai === 'archer' ? 1 : 0.7), life: 70, by: a.ref });
-      sim.sound(kind === 'arrow' ? 'swing' : 'cast');
+      sim.sound(kind === 'arrow' ? 'loose' : `cast.${kind}`, placed(sim, a.x, a.y, 200));
     }
     return;
   }

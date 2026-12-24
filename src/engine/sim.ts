@@ -10,6 +10,7 @@ import { toldAt } from './glimpse';
 import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
+import { howls } from './heard';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
@@ -341,8 +342,9 @@ export class Sim {
     this.notes++;
     this.out.push({ t: 'note', text: this.told(text) });
   }
-  sound(id: string): void {
-    this.out.push({ t: 'sound', id });
+  /** Something heard, and if it matters, how loud, from which side and how high. */
+  sound(id: string, how: { vol?: number; pan?: number; k?: number } = {}): void {
+    this.out.push({ t: 'sound', id, ...how });
   }
   /** A blow, to be felt: the browser shakes the picture, holds it for a moment, and on a phone buzzes. */
   impact(k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void {
@@ -1008,6 +1010,7 @@ export class Sim {
     this.updateActors();
     wildTick(this);
     settleTick(this);
+    howls(this);
     updateCombat(this);
     if (p.dead) return;
     this.checkTriggers();

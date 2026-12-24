@@ -47,11 +47,11 @@ export const bellmere: RoomDef = {
     { on: ['cast frost'], if: [{ knows: 'frost' }, { not: { flag: 'bell.frozen' } }], do: [{ set: 'bell.frozen' }, { score: 3, id: 'bell.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore.' }] },
     { on: ['read bell', 'read inscription', 'look inscription'], if: [{ near: 'bell' }], do: [{ say: 'Cast into the rim, in letters a hand high: I CALLED THEM IN. I CALLED THEM HOME. I WAS NOT ANSWERED.' }] },
     { on: ['read bell', 'read inscription'], do: [{ say: 'There are letters on the rim, but you cannot make them out from the shore.' }] },
-    { on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }, { flag: 'bell.rung' }], do: [{ sound: 'word' }, { say: 'It rings again, lower and shorter. It has said what it had to say.' }] },
+    { on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }, { flag: 'bell.rung' }], do: [{ sound: 'bell.low' }, { say: 'It rings again, lower and shorter. It has said what it had to say.' }] },
     {
       on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }],
       do: [
-        { set: 'bell.rung' }, { sound: 'word' }, { run: 'attune' }, { score: 10, id: 'bell.rung' },
+        { set: 'bell.rung' }, { sound: 'bell' }, { run: 'attune' }, { score: 10, id: 'bell.rung' },
         { say: 'You strike the bell. For a moment nothing happens, and you feel foolish. Then it speaks: one note, so deep that you feel it in the ice under your boots before you hear it. It goes out across the mere and the shore and the hills beyond, and it does not stop. Somewhere it is still going.\n\nPart of it stays. You can feel it settled behind your breastbone, where the words live, making room.' },
         { note: 'Your mana runs deeper than it did.' },
       ],

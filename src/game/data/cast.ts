@@ -326,6 +326,8 @@ export const chars: Record<string, CharDef> = {
   marta: {
     id: 'marta',
     name: 'Elder Marta',
+    // The one word, over and over, with no space between: to be heard from close by.
+    hears: [{ s: 'whisper', every: [15, 15], vol: 0.5, half: 46, if: [{ at: ['hall'] }, COLD, { not: { flag: 'marta.stopped' } }] }],
     nouns: ['elder', 'woman'],
     spec: { skin: 'skin', hair: 'white', hairStyle: 'long', tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, collar: 'purple' },
     specWhen: [{ if: [{ any: [{ flag: 'marta.unwound' }, THAW] }], spec: { collar: undefined } }],
@@ -603,6 +605,8 @@ export const chars: Record<string, CharDef> = {
   odd: {
     id: 'odd',
     name: 'Odd the smith',
+    // At his anvil, by day, now that there is a fire to work by: a few blows, and a wait for the iron.
+    hears: [{ s: 'anvil', every: [70, 240], vol: 0.36, if: [{ at: ['village'] }, LIT, { night: false }] }],
     nouns: ['odd', 'man'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', apron: 'leather' },
     look: 'A broad, bald man in a leather apron, sitting on the step of the hall with his hands hanging between his knees. A smith, by the forearms. He is not looking at anything.',

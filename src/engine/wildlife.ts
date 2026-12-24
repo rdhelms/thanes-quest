@@ -13,6 +13,7 @@ import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
 import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
+import { placed } from './heard';
 import { mix, stream } from './noise';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -424,7 +425,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
         ai.mode = M.fly;
         ai.vx = (side === 'w' ? -1 : 1) * (2 + sim.rand() * 0.8);
       }
-      sim.sound('swing');
+      sim.sound('wings', placed(sim, a.x, a.y));
       return;
     }
     ai.mode = M.flee;
@@ -823,7 +824,7 @@ export function cutHole(sim: Sim, how: 'blade' | 'veth', afoot: string | null = 
   if (how === 'blade' && afoot && !sim.within(t.x, t.y, (t.reach ?? 30) + 4)) return void sim.approach({ x: t.x, y: t.y, d: 24 }, afoot), true;
   sim.state.flags[key] = sim.state.tick + w.fish.open;
   sim.setThing('hole', true);
-  sim.sound(how === 'veth' ? 'word' : 'hit');
+  sim.sound('break.ice');
   sim.say(skinned ? w.words.cutAgain : how === 'veth' ? w.words.cutVeth : w.words.cutBlade);
   return true;
 }

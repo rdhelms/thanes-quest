@@ -3,6 +3,7 @@
 
 import { hostile, mend, threat } from '../engine/combat';
 import { gainSkill, hasPerk } from '../engine/growth';
+import { listen } from '../engine/heard';
 import { lure, payOff } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
@@ -80,6 +81,7 @@ function letBy(sim: Sim, arg: string): void {
 }
 
 export const behaviours: Record<string, Behaviour> = {
+  listen,
   /**
    * The first time the stranger has been fed at the inn, the Elder comes down to look at them:
    * unless they have been up to her hall already.

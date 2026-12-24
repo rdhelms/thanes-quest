@@ -194,7 +194,7 @@ function breakUp(sim: Sim, s: Subject, verb: string): boolean {
   const how = m.breaks[p.t];
   (rs.broken ??= []).push(key(p));
   if ((sim.room.things ?? []).some((t) => t.id === d.id)) rs.gone.push(d.id);
-  sim.sound(verb === 'veth' ? 'word' : 'hit');
+  sim.sound('break');
   sim.say(`${verb === 'attack' ? '' : `${verb.toUpperCase()}. `}${fillIn(verb === 'attack' ? how.say : how.word, s.word)}`);
   if (how.give) {
     const [x, y] = nearestGround(sim.scene(), p.x, p.y + 6, 12);

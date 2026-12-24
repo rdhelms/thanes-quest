@@ -17,7 +17,7 @@ export function cast(sim: Sim, noun: string | undefined): boolean {
   const cost = spell.cost * (hasPerk(sim, 'thrift') ? 0.75 : 1);
   if (p.mp < cost) return sim.say(sim.text('noMana')), false;
   p.mp -= cost;
-  sim.sound('cast');
+  sim.sound(`cast.${spell.kind === 'bolt' ? spell.shot ?? 'flame' : spell.kind}`);
   const sorcery = 1 + p.skills.sorcery.lv / 40;
   const mending = 1 + p.skills.mending.lv / 40;
   if (spell.kind === 'bolt') {
@@ -59,7 +59,7 @@ export function invoke(sim: Sim, word: WordDef): boolean {
   }
   // Lore shortens the wait.
   p.cd[word.id] = Math.round(word.cooldown * (1 - Math.min(0.5, p.skills.lore.lv * 0.005)) * (hasPerk(sim, 'oldtongue') ? 0.6 : 1) * (1 - worn(sim, 'words') / 100));
-  sim.sound('word');
+  sim.sound(`word.${word.kind}`);
   gainSkill(sim, 'lore', 8);
   sim.state.flags.spoke = sim.state.tick;
   if (hasPerk(sim, 'echo')) p.mp = Math.min(p.maxMp, p.mp + 8);

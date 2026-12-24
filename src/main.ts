@@ -7,9 +7,9 @@ import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
 import { behaviours } from './game/behaviours';
 import { content } from './game/content';
-import { Music, measure } from './music';
+import { Music } from './music';
 import { everyFrame, startFrames } from './frames';
-import { playSound, restSound, unlockSound } from './sound';
+import { hear, restSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
 import { outbox, report, sendFeedback, startSentry, startStats } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
@@ -64,7 +64,7 @@ shell.showTitle();
 const renderer = new Renderer();
 const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
-const wake = (): void => music.attach(unlockSound());
+const wake = (): void => music.attach(unlockSound().music);
 
 const bar = document.getElementById('bar')!;
 /**
@@ -205,6 +205,8 @@ window.addEventListener('pointerdown', wake);
 
 // Nothing is heard from a page that is not being looked at, and nothing is spent on it.
 document.addEventListener('visibilitychange', () => restSound(document.hidden));
+window.addEventListener('blur', () => restSound(true));
+window.addEventListener('focus', () => restSound(false));
 
 /**
  * The game moves twenty times a second, and a screen is refreshed sixty times or more: a picture is
@@ -232,7 +234,7 @@ let last = performance.now();
 function frame(now: number): void {
   shell.advance(now - last);
   last = now;
-  if (shell.sounds.length) for (const id of shell.sounds.splice(0)) playSound(id);
+  hear(shell, now);
   // The map covers the window: there is no call to draw the place under it.
   if (chart.update()) return void (drawn.length = 0);
   if (!news(now)) return;
@@ -241,6 +243,8 @@ function frame(now: number): void {
   const buzz = Math.max(0, ...shell.buzz.splice(0));
   if (buzz && touch && shell.settings.sound && 'vibrate' in navigator) navigator.vibrate(buzz);
   music.setEnabled(shell.settings.music);
+  // With the rest of what can be heard switched off, a tune that stopped would only leave a silence.
+  music.rests = shell.settings.sound;
   music.cue(shell.musicCue());
   // While a blow is coming that a guard would turn, the Guard button lights up.
   if (touch) guardBtn?.classList.toggle('now', shell.guardNow());
@@ -280,5 +284,5 @@ startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 if (hosted) startStats(shell, touch);
 setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
 
-if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure, outbox } });
+if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, outbox } });
 

@@ -5,6 +5,7 @@
 import { hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
+import { hangs, type Cue } from './heard';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
@@ -144,7 +145,7 @@ export class Shell {
   /** Open boxes, front first. The simulation waits while any is open. */
   modals: Modal[] = [];
   /** Sounds to play, drained by the browser layer. */
-  sounds: string[] = [];
+  sounds: Cue[] = [];
   /** Buzzes for a phone to give, in milliseconds, drained by the browser layer. */
   buzz: number[] = [];
   /**
@@ -895,7 +896,7 @@ export class Shell {
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
-      else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push(e.id)));
+      else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push({ s: e.id, vol: e.vol ?? 1, pan: e.pan ?? 0, k: e.k ?? 1 })));
       else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'placed') this.bound = this.errand = null;
       else if (e.t === 'room') {
@@ -1354,8 +1355,11 @@ export class Shell {
     // A fight is on while something hostile is close or mid-swing; the music lingers a little after.
     if (this.pressed()) this.fightUntil = this.uiTick + 70;
     if (this.uiTick < this.fightUntil) return cues.boss && sim.rs.actors.some((a) => hostile(sim, a) && this.content.enemies[a.ref]?.ai === 'boss') ? cues.boss : cues.battle;
+    // Where the snow hangs in the air there is nothing at all to be heard, music or anything else.
+    if (hangs(sim)) return '';
     // Out of doors after dark, the night has its own music.
     if (cues.night && sim.room.scene.kind === 'outdoor' && sim.daylight() < 0.3) return cues.night;
+    if (sim.room.tuneless && all(sim, sim.room.tuneless)) return '';
     return sim.room.music ?? cues.fallback;
   }
 

@@ -100,6 +100,7 @@ export function kindle(sim: Sim, x: number, y: number): void {
   f['camp.x'] = Math.round(x);
   f['camp.y'] = Math.round(y);
   f['camp.out'] = sim.state.tick + burns(sim);
+  sim.sound('kindle');
   practiseOnce(sim, `fire.${sim.state.room}`, 'craft', 5);
 }
 
