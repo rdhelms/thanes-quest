@@ -495,7 +495,7 @@ Walked three countries east for a bell and never found it. "A long way east" is 
 
 Would I open it tomorrow without anybody reminding me? **No.** Honestly. Maybe at the weekend, if I'm bored, to look for the bell or do the Lee Hut one. If somebody had marked the bell on my map, or if one of my three people had turned up wanting something, yes. The houses gave me the most and there wasn't a next one I knew how to do.
 
-TOLD: bell under the ice, far east. Not kept (not found, after about 25 minutes of looking).
+TOLD: bell under the ice, far east. Not kept (not found, after about an hour in the far east over two evenings).
 TOLD: "none of them is a word you know" on the stones. Not checked, nobody offered another word.
 
 # When I finished
@@ -543,7 +543,7 @@ Most costly first. Kind in brackets.
 5. **Petting Ash** (words). Straight after calling her by name, "pet ash" answers about the fire, "pet the dog" says "nobody in the room looks up". Everybody will type this. `pet-dog-in-inn`
 6. **Plain words it doesn't know**: "sorry" (typed after killing one of the tree people), "hello", "bury", "dismissed" (at the guards), "green" (my "small green tome"; "drop grey tome" dropped the green one), and words it had just said itself: "lamb", "singed", "biscuit" (my own name).
 7. **Hitting air** (controls). Bear pressed up against me, "Your blow finds only air", because I was facing the wrong way and tapping the walk pad lightly didn't turn me. Tapping the bear does. Happened in every big fight from the lake on. (Tester: my short key presses may be harsher than a thumb, so check on a real phone.)
-8. **The bell** (words). Marta, Halla and Bram the ferryman all say, word for word, "They say there's one under the ice, out on a mere to the east, and that it was never brought up. I've not been to look." Nothing marks it on the map. About 25 minutes looking, not found, and it's where I stopped playing.
+8. **The bell** (words). Marta, Halla and Bram the ferryman all say, word for word, "They say there's one under the ice, out on a mere to the east, and that it was never brought up. I've not been to look." Nothing marks it on the map. About an hour in the far east over two evenings, not found, and it's where I stopped playing.
 9. **The far east repeats itself** (words). "The tracks on this side of the wall are bigger" four times. "One of the dead has sat down here... does not get up as you pass" three times, and I never saw one drawn there. Two snow bears and two wolves twice in a few screens. `same-gang-again`
 10. **The sealed letter from the lake** (words). It makes me put it back. "read letter": "You turn a page or two. You have had what there is to have out of it." I hadn't opened it.
 
