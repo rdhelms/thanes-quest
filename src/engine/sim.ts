@@ -508,7 +508,7 @@ export class Sim {
     const name = def?.one ?? def?.name ?? item;
     if (n !== 1) return `${n} ${def?.plural ?? `${name}s`}`;
     // "Gorm's cheese" is already particular.
-    if (/^[A-Z]|'s /.test(name)) return name;
+    if (/^[A-Z]/.test(name)) return name;
     return the ? `the ${name}` : `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
   }
 

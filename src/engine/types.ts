@@ -1449,7 +1449,7 @@ export interface BrewPlant {
 
 export interface BrewWords {
   noFire: string;
-  /** %d: a draught with a name of its own, the first time it is brewed; %e what more it does. */
+  /** The first time a draught with a name of its own is brewed: %e, what more it does. */
   blended: string;
   /** %n of %m of them found. */
   blends: string;

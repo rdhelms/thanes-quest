@@ -19,7 +19,7 @@ import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { answerFor } from './asked';
-import { castAtThing, chooseAim, glow, harden, learnUse, pay, spellLine, spellPage } from './spellwork';
+import { aimsOf, castAtThing, chooseAim, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
@@ -329,7 +329,7 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   lines.push(...(perks.length ? perks.map((k) => `  ${k.name}: ${k.text}`) : ['  None yet: practice earns them.']), '');
   if (p.spells.length) {
     head('Spells');
-    lines.push('  ' + p.spells.map((id) => sim.content.spells[id]?.name ?? id).join(', '), '');
+    lines.push(...(sim.content.spellwork ? spellNotes(sim) : p.spells.map((id) => sim.content.spells[id]?.name ?? id)).map((t) => `  ${t}`), '');
   }
   if (p.words.length) {
     head('Runewords');
@@ -1590,12 +1590,7 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
     if (other) who = { k: 'enemy', def: other.def, actor: other.a };
   }
   // Somebody named who is not here ("give the dog to Toke", at Runa's) is not whoever is nearest.
-  const absent = !who && nouns.find((n) => !find(sim, n) && Object.values(sim.content.chars).some((ch) => ch.nouns[0] === n));
-  if (absent) {
-    const named = Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === absent);
-    sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
-    return true;
-  }
+  if (!who && absentee(sim, nouns)) return true;
   if (!who && (TO_NEAREST.includes(verb) || (verb === 'pet' && !nouns.length))) {
     // Whoever is nearest, of the people here or anything else with something to say to it (a dog).
     const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
@@ -1615,6 +1610,15 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
   // Their own answer to the verb, or to its kin, or to anything, whichever has something to say as things stand.
   for (const entry of [d[verb], KIN[verb] ? d[KIN[verb]] : undefined, d.else]) if (entry && speak(sim, entry, who.def.name)) return true;
   return false;
+}
+
+/** Is somebody named who is not here? Says so, if they are. */
+function absentee(sim: Sim, nouns: string[]): boolean {
+  const absent = nouns.find((n) => !find(sim, n) && Object.values(sim.content.chars).some((ch) => ch.nouns[0] === n));
+  if (!absent) return false;
+  const named = Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === absent);
+  sim.say(named.length === 1 && sim.content.text.personGone ? sim.text('personGone', named[0].name) : sim.text('personAway'));
+  return true;
 }
 
 /** A game-wide rule that answers a verb whatever it is done to ("give * *", "sit *"): the last word on it. */
@@ -1672,6 +1676,11 @@ function passing(sim: Sim, r: Rule, to: Subject): boolean {
   return !new RegExp(`\\b${to.word.split(' ').pop()!.replace(/(es|s)$/, '')}`).test(text);
 }
 
+/** Something here that a spell has a use at, though it is not a thing that can be looked at: a fog, say. */
+function aimNamed(sim: Sim, spell: string, noun: string): Subject | null {
+  return aimsOf(sim, spell).some((a) => a.nouns.includes(noun)) ? { word: called(sim, noun), noun } : null;
+}
+
 /**
  * A spell said at something: a creature, a person, or a thing here. False only where it is said at
  * oneself in the way it would be said at nothing ("cast mend on me").
@@ -1693,10 +1702,12 @@ function castNamed(sim: Sim, spell: string, nouns: string[], spoken: Subject | u
     if (kind === 'light') return false;
     return sim.say(kind === 'heal' ? sim.text('healOther') : kind === 'ward' ? sim.text('wardOther') : w.words.person), true;
   }
+  if (absentee(sim, nouns)) return true;
   if (nouns[0] === 'self' && kind !== 'bolt') return false;
   // In the dark there is nothing to be seen to say it at, but the dark.
-  const s = spoken ?? named(sim, nouns) ?? (sim.isDark() ? { word: 'dark', noun: nouns[0] } : null);
-  if (!s) return sim.say(sim.text('notHere')), true;
+  const s = spoken ?? named(sim, nouns) ?? aimNamed(sim, spell, nouns[0]) ?? (sim.isDark() ? { word: 'dark', noun: nouns[0] } : null);
+  // (Meat that has just been eaten was spoken of, and is not here.)
+  if (!s || (!s.def && s.noun && !find(sim, s.noun) && Object.values(sim.content.items).some((i) => i.kind === 'food' && i.nouns.includes(s.noun!)))) return sim.say(sim.text('notHere')), true;
   if (castAtThing(sim, spell, s, fighting(sim) ? null : line)) return true;
   // No use for it there: it is said all the same, and what the thing is made of answers.
   if (line && goTo(sim, s, line)) return true;
@@ -1778,7 +1789,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = spellLine(sim, line);
   const which = /^\s*(?:cast|use|say)\s+(?:the\s+)?(\w+)(?:\s+spell)?\s+(?:at|on|over|to)\s*$/i.exec(line)?.[1].toLowerCase();
   if (which && sim.p.spells.includes(which)) return chooseAim(sim, which);
-  if (/^\s*(?:my |list |show |what are my |what )?(?:spells?|magic|do my spells do|can my spells do|spell ?book)[.?! ]*$/i.test(line) && sim.p.spells.length) return void sim.say(spellPage(sim));
+  if (/^\s*(?:(?:my |list |show |show me |what are my |what )?(?:my )?(?:spells?|magic|spell ?book)|what (?:do|does|can|will) (?:my |the )?(?:spells?|flame|frost|light|mend|ward)(?: spells?)? do)[.?! ]*$/i.test(line) && sim.p.spells.length) return void sim.say(spellPage(sim));
   // "Will it snow?", "what's the weather doing?", "wait out the storm": about the weather.
   line = skyLine(sim, line);
   if (placeAsked(sim, line)) return;
@@ -1844,7 +1855,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     return !!x && !!y && x.k === 'thing' && y.k === 'thing' && x.def === y.def;
   };
   // (Asking somebody about themselves names them twice, and means to.)
-  let nouns = r.nouns.filter((n, i) => i === 0 || r.verb === 'ask' || r.verb === 'tell' || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
+  let nouns = r.nouns.filter((n, i) => i === 0 || r.verb === 'ask' || r.verb === 'tell' || (r.verb === 'cast' && i === 1) || (n !== r.nouns[i - 1] && !same(n, r.nouns[i - 1])));
   if (!nouns.length && !spoken && sim.it.length && typed.some((w) => w === 'it' || w === 'them')) nouns = sim.it;
   else if (nouns.length) sim.it = nouns.filter((n) => !DIRS[n]);
   let { verb } = r;

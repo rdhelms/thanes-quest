@@ -70,10 +70,12 @@ const words = (sim: Sim, use: string): string => sim.content.spellwork?.uses[use
 export function learnUse(sim: Sim, use: string): void {
   const def = sim.content.spellwork?.uses[use];
   if (!def || sim.state.flags[`cast.${use}`]) return;
+  const first = !Object.keys(sim.content.spellwork!.uses).some((k) => sim.state.flags[`cast.${k}`]);
   sim.state.flags[`cast.${use}`] = true;
   const spell = use.split('.')[0];
   practiseOnce(sim, `cast.${use}`, school(sim, spell), 10);
   sim.note(sim.content.spellwork!.words.learned.replace('%s', sim.content.spells[spell]?.name ?? spell).replace('%d', def.does));
+  if (first) sim.note(sim.content.spellwork!.words.first);
 }
 
 /** What is known of what a spell does, and how much more there is to find. */
@@ -216,7 +218,7 @@ function lightAims(sim: Sim): Aim[] {
   if (sim.isDark()) out.push({ use: 'dark', label: 'see in the dark', word: 'dark', nouns: ['ground', 'dark', 'cave', 'night', 'air'], offer: true, do: bare });
   if (snowed(sim) === 'snow' && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks')) && test(sim, { sky: 'filled' }))
     out.push({ use: 'tracks', label: 'show the tracks', word: 'tracks', nouns: ['tracks', 'snow', 'ground', 'path'], kinds: ['tracks', 'snow', 'ground'], offer: true, do: bare });
-  if (sightHere(sim) > 0 && !until(sim, 'clear')) out.push({ use: 'fog', label: skyHere(sim) === 'fog' ? 'see through the fog' : 'see through the snow', word: skyHere(sim) === 'fog' ? 'fog' : 'storm', nouns: ['fog', 'weather', 'wind', 'air', 'sky'], kinds: ['air', 'sky'], offer: true, do: bare });
+  if (sightHere(sim) > 0 && !until(sim, 'clear')) out.push({ use: 'fog', label: skyHere(sim) === 'fog' ? 'see through the fog' : 'see through the snow', word: skyHere(sim) === 'fog' ? 'fog' : 'storm', nouns: ['fog', 'storm', 'weather', 'wind', 'air', 'sky'], kinds: ['air', 'sky'], offer: true, do: bare });
   const hole = (sim.room.things ?? []).find((t) => t.id === 'hole');
   if (hole && wildTest(sim, 'hole'))
     out.push({
@@ -289,7 +291,7 @@ function wardAims(sim: Sim): Aim[] {
       },
     });
   // The air round the player: worth a button in a storm on open ground, which it takes the wind out of.
-  if (skyHere(sim) && !until(sim, 'ward')) out.push({ use: 'wind', label: 'still the wind', word: 'wind', nouns: ['weather', 'wind', 'air', 'sky'], kinds: ['air', 'sky'], offer: false, do: () => harden(sim) });
+  if (skyHere(sim) && !until(sim, 'ward')) out.push({ use: 'wind', label: 'still the wind', word: 'wind', nouns: ['weather', 'storm', 'wind', 'air', 'sky'], kinds: ['air', 'sky'], offer: false, do: () => harden(sim) });
   return out;
 }
 
@@ -371,6 +373,7 @@ export function chooseAim(sim: Sim, id: string): void {
   const cap = (t: string): string => t[0].toUpperCase() + t.slice(1);
   const rows: ChoiceRow[] = aimsOf(sim, id).filter((a) => a.offer).map((a) => ({ label: cap(a.label), line: `cast ${id} at ${a.word}` }));
   rows.push({ label: w[`bare.${id}`] ?? w.bare, line: `cast ${id}` });
+  rows.push({ label: w.page, line: 'spells' });
   sim.emit({ t: 'choose', title: w.pick.replace('%s', spell.name), rows });
 }
 
@@ -381,7 +384,7 @@ export function chooseAim(sim: Sim, id: string): void {
 export function castAtThing(sim: Sim, id: string, s: Subject, line: string | null): boolean {
   const w = sim.content.spellwork;
   if (!w) return false;
-  const tooFar = (at?: Spot): true => (at && line ? sim.approach(at, line) : sim.say(w.words.tooFar.replace('%s', s.word)), true);
+  const tooFar = (at?: Spot): true => (at && line ? sim.approach(at, line) : sim.say(w.words.tooFar), true);
   // What this place has for it, if it is this that it is for.
   const rules = spellRules(sim, id).filter((r) => meant(sim, r, s));
   if (answers(sim, rules, 'cast', [id])) {
@@ -412,6 +415,14 @@ export function castAtThing(sim: Sim, id: string, s: Subject, line: string | nul
 // ---------------------------------------------------------------------------------------------
 // In the player's own words
 
+/** Other names for the spells, after "cast". */
+const BY_NAME: Record<string, string> = { fire: 'flame', ice: 'frost', cold: 'frost', freeze: 'frost', shield: 'ward', protection: 'ward', repair: 'mend', mending: 'mend' };
+/** What would be the player's own, said of a spell: it is themselves that is meant. */
+const OWN = /^(?:me|myself|(?:my |own )*(?:body|skin|hands?|feet|clothes|clothing|coat|gear|wounds?|cuts?|hurts?|injur(?:y|ies)|bruises?))$/i;
+/** How a thing is, said of it by somebody about to put that right: it is the thing that is meant. */
+const STATE = /^(?:the\s+)?(?:frozen|icy|iced|wet|damp|broken|smashed|burst|ruined|snowy|dark)\s+(?=\w)/i;
+/** Words that mean nothing else than the spell, to whoever has it. */
+const ONLY: Record<string, string[]> = { flame: ['melt', 'thaw', 'scorch'], frost: ['freeze', 'chill', 'rime'], light: ['light up', 'illuminate', 'shine on', 'shine a light on'], mend: [], ward: ['ward', 'shield'] };
 /** What a spell is, when what it does is what is typed: "melt the ice", "freeze the pond". */
 const BY_DOING: Record<string, string[]> = {
   flame: ['flame', 'melt', 'thaw', 'burn', 'torch', 'scorch', 'heat', 'dry', 'boil', 'cook', 'roast'],
@@ -428,17 +439,25 @@ const BY_DOING: Record<string, string[]> = {
  */
 export function spellLine(sim: Sim, line: string): string {
   if (!sim.content.spellwork) return line;
+  // "Cast fire at the box", "cast mend on my wounds".
+  const cast = /^\s*cast\s+(?:a\s+|the\s+)?(\w+)(?:\s+spell)?(?:\s+(?:at|on|over|to|upon|into|onto)\s+(.+?))?[.!]*\s*$/i.exec(line);
+  if (cast) {
+    const id = BY_NAME[cast[1].toLowerCase()] ?? cast[1].toLowerCase();
+    if (!sim.p.spells.includes(id)) return line;
+    return cast[2] ? `cast ${id} at ${OWN.test(cast[2]) ? 'myself' : cast[2].replace(STATE, '')}` : id === cast[1].toLowerCase() ? line : `cast ${id}`;
+  }
   const said = /^\s*(?:please\s+|try to\s+|i\s+)?([a-z ]+?)\s+(?:the|a|an|my|this|that|some|up the)\s+(.+?)[.!]*\s*$/i.exec(line) ?? /^\s*(\w+)\s+(.+?)[.!]*\s*$/i.exec(line);
   if (!said) return line;
   const verb = said[1].toLowerCase();
   const by = /^(.*?)\s+(?:with|using|by)\s+(?:the\s+|my\s+)?(\w+)(?:\s+spell)?$/i.exec(said[2]);
-  const what = by ? by[1] : said[2];
+  const plain = (by ? by[1] : said[2]).replace(STATE, '');
+  const what = OWN.test(plain) ? 'myself' : plain;
   for (const [id, verbs] of Object.entries(BY_DOING)) {
     if (!sim.p.spells.includes(id)) continue;
     // "Melt the ice with flame" says which.
     if (by && by[2].toLowerCase() === id) return `cast ${id} at ${what}`;
     if (by || !verbs.includes(verb)) continue;
-    if (verb === id && id !== 'light') return `cast ${id} at ${what}`;
+    if ((verb === id && id !== 'light') || ONLY[id].includes(verb)) return `cast ${id} at ${what}`;
     const nouns = sim.parser.nounsIn(what);
     const word = what.toLowerCase().split(' ').pop()!;
     // Fire is already lit, and food cooked, by saying so, where there is a fire to do it at.
@@ -451,13 +470,16 @@ export function spellLine(sim: Sim, line: string): string {
 
 /** What the player has found out their spells do, for SPELLS and the skills sheet. */
 export function spellPage(sim: Sim): string {
+  return spellNotes(sim).join('\n\n');
+}
+
+/** The same, a spell to a line. */
+export function spellNotes(sim: Sim): string[] {
   const w = sim.content.spellwork!.words;
-  return sim.p.spells
-    .map((id) => {
-      const s = sim.content.spells[id];
-      const { known, left } = usesOf(sim, id);
-      const more = left ? w.left.replace('%n', String(left)) : '';
-      return `${s.name} (${Math.round(costOf(sim, s) * 10) / 10} mana): ${[known.join('; ') || w.none, more].filter(Boolean).join('; ')}.`;
-    })
-    .join('\n\n');
+  return sim.p.spells.map((id) => {
+    const s = sim.content.spells[id];
+    const { known, left } = usesOf(sim, id);
+    const more = left ? w.left.replace('%n', String(left)) : '';
+    return `${s.name} (${Math.round(costOf(sim, s) * 10) / 10} mana): ${[known.join('; ') || w.none, more].filter(Boolean).join('; ')}.`;
+  });
 }

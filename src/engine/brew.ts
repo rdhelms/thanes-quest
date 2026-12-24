@@ -71,8 +71,11 @@ const listed = (parts: string[]): string => (parts.length < 2 ? parts.join('') :
 
 /** The name of a draught of these effects. */
 export function draughtName(b: BrewDef, effects: string[]): string {
-  return blendOf(b, effects)?.name ?? `draught of ${listed(Object.keys(b.effects).filter((e) => effects.includes(e)).map((e) => b.effects[e].name))}`;
+  return blendOf(b, effects)?.name ?? plainName(b, effects);
 }
+
+/** What it is called by what is in it, whether or not it has a name of its own. */
+const plainName = (b: BrewDef, effects: string[]): string => `draught of ${listed(Object.keys(b.effects).filter((e) => effects.includes(e)).map((e) => b.effects[e].name))}`;
 
 /**
  * Every draught that can be brewed, as items: one for each set of effects that some two or three
@@ -335,12 +338,12 @@ function brew(sim: Sim, plants: string[]): void {
   sim.give(item, flasks);
   sim.state.flags['brew.made'] = Number(sim.state.flags['brew.made'] ?? 0) + 1;
   const bad = poured.filter((e) => b.effects[e].bad);
-  let said = w.made.replace('%s', listed(plants.map((id) => name(sim, id)))).replace('%d', flasks > 1 ? sim.named(item, flasks) : `a ${name(sim, item)}`);
+  let said = w.made.replace('%s', listed(plants.map((id) => name(sim, id)))).replace('%d', flasks > 1 ? sim.named(item, flasks) : sim.named(item, 1));
   if (found.length) said += ' ' + w.found.replace('%s', found.join('; '));
   const blend = blendOf(b, poured);
   if (blend && !sim.state.flags[`brew.blend.${key(poured)}`]) {
     sim.state.flags[`brew.blend.${key(poured)}`] = true;
-    said += ' ' + w.blended.replace('%d', blend.name).replace('%e', blend.does);
+    said += ' ' + w.blended.replace('%e', blend.does);
   }
   if (bad.length) said += ' ' + w.badMade;
   sim.say(at(said));
@@ -568,8 +571,10 @@ export function brewNouns(b: BrewDef): Record<string, string[]> {
   // Each draught by its whole name, too: "the draught of wind and hush".
   for (const it of Object.values(draughtItems(b))) {
     const own = it.nouns[0];
-    const said = it.name.replace(/,/g, '');
-    out[own] = [...new Set([...(out[own] ?? []), said, said.replace(/^draught /, 'draughts ')])];
+    const fx = it.use!.flatMap((e) => ('brewed' in e ? e.brewed : []));
+    const said = plainName(b, fx).replace(/,/g, '');
+    const named = blendOf(b, fx)?.name;
+    out[own] = [...new Set([...(out[own] ?? []), said, said.replace(/^draught /, 'draughts '), ...(named ? [named, named.replace("'s ", ' '), named.replace("'s ", 's ')] : [])])];
   }
   return out;
 }

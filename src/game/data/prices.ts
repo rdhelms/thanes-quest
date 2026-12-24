@@ -51,4 +51,5 @@ export const prices: Record<string, PriceDef> = {
   // What a settler is short of, sent for: more in the winter, when it has to come over the snow.
   'settle.share': { base: 8, by: [{ if: [THAW], add: -2 }] },
   'runa.recipe': { base: 3 },
+  'runa.mend': { base: 12 },
 };
