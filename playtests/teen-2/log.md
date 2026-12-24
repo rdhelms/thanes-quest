@@ -341,3 +341,12 @@ Shots feast, sit-at-the-bench.
 DOESN'T FIT (picture vs words): Marta "from the far end of the table" is standing by the fire off to the right the whole time, she doesn't walk over to you or sit down when it says she comes the whole length of the hall. This is THE scene. Make her walk!
 DOESN'T FIT: after the thaw the map's still all white snow, and walking home says "with nothing in it that you have not [seen]" when literally everything changed.
 What sort of didn't land: rushing. The fourteen-day walk happened while my thumb was on the stick and I shot straight through the village out the other side.
+4h29. Went round the feast talking to everybody. "People aren't. I've been thinking about that. It is, for Odd, a toast." Tova: "You came back the long way. The box came back the short way. I told them you would. Nobody listens to me." Gorm: "I've a ewe leaning on my leg in a field gone soft and I left her to come and eat with you. Don't tell her." Everyone has a new line, love them.
+Asked Marta about the cup: "Yours. It has been for longer than either of us has been alive. Don't ask me how that works. I only see it filled."
+DOESN'T FIT (story): FENN ISN'T AT THE FEAST. He's the whole reason I went. Nobody mentions it.
+DOESN'T FIT (story): Marta still wants the dead dealt with at the Pale Stand, "It won't see to itself", but the dead all sat down for good. It literally did see to itself.
+DOESN'T FIT (words): "ask marta about the woman" and "about her" -> she talks about herself. "The boy" works.
+Would I stop here? A normal person would, the end screen is a proper ending. But I want to know: 1. is she in the barrow. 2. Asgerd and the door!! it's warm now, do they still have to burn it?? 3. the hanging tree people. If the dead don't walk any more they can come DOWN. I NEED to see if the game thought of that. So yes I'm carrying on, not because of points.
+4h38. The barrow. Mud where the whole village stood. Can't open it: "It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands." Tried VETH: "It was set there by a whole village leaning on it together, and it wants the same again before it will move. **That is rather the point of it.**" OK. Respect. Didn't mind the no.
+(waited out the VETH cooldown twice for that. The cooldown is boring when nothing's chasing you.)
+Now the hanging tree.
