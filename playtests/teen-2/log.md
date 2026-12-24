@@ -200,7 +200,7 @@ Theory: whatever's up north calls the dead / or wants them / or they're just goi
 Nobody will talk about the snowman. Everyone I ask brushes me off. It's now a personal quest.
 Going to the hanging oak. Rich reavers + I've got a fireball I haven't used.
 
-**2h43 (15:30).** THE HANGING TREE. OK this picture. Giant dead oak, bodies in it, stars, tents, big guy in a red cloak. "That's far enough... Go round." One of them came at me, I blocked twice and cut him down (Block 6 now), took his 3 silver. The chief and the archer **just stood there** while I killed their friend a metre away. DOESN'T FIT: said vs happens. Chief still says the same "They're ours, up there. Go round." with his man dead on the floor. Cost: broke belief a bit. Shot hanging-tree / hanging-names.
+**2h43.** THE HANGING TREE. OK this picture. Giant dead oak, bodies in it, stars, tents, big guy in a red cloak. "That's far enough... Go round." One of them came at me, I blocked twice and cut him down (Block 6 now), took his 3 silver. The chief and the archer **just stood there** while I killed their friend a metre away. DOESN'T FIT: said vs happens. Chief still says the same "They're ours, up there. Go round." with his man dead on the floor. Cost: broke belief a bit. Shot hanging-tree / hanging-names.
 
 Then I typed "look at tree" and got this: "Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL'S BOY. MOTHER... every one of them hangs facing the same way: north."
 
@@ -216,7 +216,7 @@ Next place back: the Kept Circle, five rune stones. Prayed (there's a button). "
 DOESN'T FIT (words): asked Brekka (lives one screen south of it) about the "hanging tree", its name on the map, and she told me about ravens and wolves. Same generic answer thing as before.
 Map moan: tapping the bottom row of the map jumped me to the Giant's Table marker. And there's no "home" button for the village, you have to know the red house is it.
 
-**3h04 (15:36).** South now for the sun's name. Marta has another job (dead at the Pale Stand, 40 silver, "put them down"). After the tree I don't really want to put them down? Later.
+**3h04.** South now for the sun's name. Marta has another job (dead at the Pale Stand, 40 silver, "put them down"). After the tree I don't really want to put them down? Later.
 Marta when I asked about the tree: "I've heard what hangs in that tree." Marta's needle stops. "I don't want it told me in my own hall." YES. That's a proper answer.
 
 DROVERS' NOTCH. Fog, three wolves lying across a gap "chins on their paws, the way dogs wait at a gate". Two old fire rings with wood laid ready. "The drovers kept a fire at each side of the notch, and brought their beasts through between them." So you light the fires. Cool, I got it straight away from one look, felt smart. Reward text was gorgeous: "one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers' mothers, when there were still droves to wait for."
@@ -232,7 +232,7 @@ DOESN'T FIT (words): "The tracks in the snow on this side of the wall are bigger
 3h11. "Something square is frozen into a hummock of ice." I HAVE A FIRE SPELL. Cast flame at ice (this time it hit the thing I said) and it melted and there was a chest: 36 silver, "rolled in a good wool shirt with somebody's mother's stitching on it... The name on the lid is RAFN. It means nothing to you, and you are sorry about that." That's the loop I play open world games for, see thing, use power, get loot. MORE of this. 72 silver, richest I've been.
 Old boot prints lead away from it. There's a Follow the tracks button. Obviously yes.
 
-**3h16 (15:42).** THE TOLL-HOUSE. Reavers with a chain over the road. "All of it. That's 72 silver and a red draught. There's a man at the Ferry who buys skins. Then the chain comes down." HAHA he counted my actual money. FINALLY some real baddies with no sad mum. 1 v 3. ISKA, then swinging, my health was down to a tiny sliver, chugged the red draught, last guy parried and dropped him. Best fight so far, heart going a bit. Blade went 6->10 in one fight, Block 7. That feels great, numbers going up in the middle of the fight.
+**3h16.** THE TOLL-HOUSE. Reavers with a chain over the road. "All of it. That's 72 silver and a red draught. There's a man at the Ferry who buys skins. Then the chain comes down." HAHA he counted my actual money. FINALLY some real baddies with no sad mum. 1 v 3. ISKA, then swinging, my health was down to a tiny sliver, chugged the red draught, last guy parried and dropped him. Best fight so far, heart going a bit. Blade went 6->10 in one fight, Block 7. That feels great, numbers going up in the middle of the fight.
 Shot tollhouse.
 DOESN'T FIT (said vs happens): I came up from the SOUTH side, "whoever goes south goes under that chain". They still want a toll to go south. Nobody said "how did you get back there?" Only noticed.
 DOESN'T FIT (words vs picture): "one of them sits on the chain". All three standing in a row.
@@ -252,7 +252,7 @@ Then the Cold Hut with another dead one going past "at the pace of somebody with
 3h25. Try again gave me FULL health lol. So obviously I set the bear on fire. "The snow bear yelps at the fire and bolts from it." Then: "The bear's paw comes round like a door in a gale." Then: "The bear does not hurry, because it does not have to. Afterwards it goes back to sleep." HAHAHA. Best death message. I'd screenshot that and send it. Shot bear-death. It took like 1/5 of its health. OK so there IS stuff here way above me. Good, that's how you know a world is big. Coming back when I'm stronger.
 Dying is actually better than resting, you come back full. Bit cheap.
 
-**3h30 (15:52).** THE GIANT'S TABLE. You can see it sitting on the mountains from two screens away, then you walk there and it's huge. Two of the dead are just standing in front of a glowing red rune with their faces to it. "have not turned for you." They're just... looking at the only warm thing. That's so sad and so cool. Shot giants-table.
+**3h30.** THE GIANT'S TABLE. You can see it sitting on the mountains from two screens away, then you walk there and it's huge. Two of the dead are just standing in front of a glowing red rune with their faces to it. "have not turned for you." They're just... looking at the only warm thing. That's so sad and so cool. Shot giants-table.
 Lay down and put my hand on it: "It is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had." GREAT line. +10 score, more health, new word on a button. TOLD, held: shows only at night, one south of the wall, marked place was right.
 Used it on them. "The dead flinch from it as from a blow, and turn their faces away." and it hurt them. I feel like a bully.
 DOESN'T FIT (story): Fenn says the dead can't stand the sun's name. These two came to stand next to it and look at it. Actually maybe that's the point, they can't feel it? Not sure if clever or a mistake.
@@ -269,7 +269,7 @@ Going on to the gate. I've got a scarf, a longsword, 3 draughts and three words.
 Another box: 19 silver. 33 now. Boxes are just lying about round here, it's nice.
 Something howling to the west, black smoke "the way painted wood burns" to the east. Going east, it's on the way.
 
-**3h50 (16:06).** ELDMARK NICK. OK. STOP. This is the best one.
+**3h50.** ELDMARK NICK. OK. STOP. This is the best one.
 Reavers round a fire, burning a house plank by plank. On their sledge "a door, studded with iron... cut all over with names, every one in a different hand." "They feed it one beam at a time, and the door on the sledge they do not touch."
 Asked about the door (typed): **"That's Eldmark," she says. "The door of the moot-hall. Every name in the town is on it." She puts a beam on the fire. "When the last beam's gone, we burn the door. Then there's no Eldmark."**
 That actually got me. The whole town is a door.
@@ -284,3 +284,19 @@ Tried giving silver: "Wood I'll take, any day. Anything else, keep."
 ...wow. Actual wow. I put my phone down for a sec. That's a better scene than most of the side quests in the big games I play and it's three pixel people and a fire.
 Then I walk through into fog, one of the dead comes at me, I yell SOL and **THE FOG LIFTS**, "as if the sun had looked through it, and you can see a long way", and the whole last wall is there across the horizon. Didn't know it did that!!! Best use of a power yet. I said "no way" out loud. Shot sol-lifts-fog.
 I stopped fighting him. Could be her mum. Letting him go.
+
+**4h00.** THE DEAD ARE LINED UP AT THE WALL. "At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round." And they're DRAWN, about ten of them, backs to me, snow falling, wall going up. Shot dead-face-the-wall. This is the best picture in the game. This is the bit I'd show my friends. I am a bit scared.
+Also got a new move in the middle of a fight: "Riposte: The blow you strike just after turning an attack aside lands twice as hard." and I'd JUST been doing that. Then it pops up Riposte! when you do it. Combat's actually good now, it was button mashing at the start. Blade 13.
+
+(Tester's note: the times in this stretch are the tool's play clock. I had put wall-clock times beside six of them from guesswork, not from `date`, and have taken those out. From `date`: 15:28 at 2h41, 15:31 at 2h55, 15:47 at 4h01, 24 Dec, UTC.)
+
+**4h03.** THE GATE. Two towers, four dead guards in old mail standing in the gap at night, dead people all along the wall either side. Shot the-gate. Looks like the cover of a fantasy book.
+"He has the look of a man waiting to be **relieved**." Hmm. HMM. I'm a Thane. I typed "relieve the guards" -> "You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same." IT KNEW. So I typed "show ring to guards" -> "Every head in the row turns to it. The nearest... bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, **and then at your mouth, and waits**. When nothing comes he steps back into his place."
+THERE'S A PASSWORD!!!! I found a secret. Nobody told me any of this. THIS is what typing is for. Goosebumps, actually.
+Tried saying VETH ("throws the nearest back a spear's length. They get up, without hurry"), ISKA ("They stop where they stand; but they were not going anywhere" lol), thane, hollowmere, dismissed (not a word). Then SOL. "They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open." +10. The whole picture went from night to day. TOLD, held: the dead can't stand the sun's name and it opens the gate.
+Good, but I feel like I did the rude way and there was a polite way with the ring and something to SAY. He looked at my mouth. Now they're gone and I'll never know. DOESN'T FIT? (or a secret I didn't solve): what was I meant to say.
+DOESN'T FIT (words): "SOL! The dead flinch from it... and turn their faces away" printed right after "the dead still stand with their faces to the rock".
+Also wait: the road is open now. So why don't the ones at the wall come through? There's literally a hole next to them.
+4h10. Through the gate. "**The wind has stopped.** Here and there a flake of snow hangs in the air at the height of your face, fixed, so that you have to go round it." And a dead town on the horizon, "no smoke over any of it". Shot wind-stops. OK this is a dream. Typed "touch snowflake": "It is like taking hold of a nail driven into the air. It does not come." YES.
+There are footprints going north, only going. "They are nearer the top of the snow here. Less has fallen on them." = whoever walked here is still... in the moment? It's the last Thane. I called it. The missing one from the barrow.
+Not bored at all now. Not checking my phone (it's on my phone).
