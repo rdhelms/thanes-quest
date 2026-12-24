@@ -631,3 +631,67 @@ hearthstone, in the middle of supper." Second: "the small ones stop, and the lar
 Furthest from it: steering a little man round a fire to get in at a door, four times. And the first
 hour after the first ending, when I was lost with three identical flags.
 What will stay: the small footprints. Marta's broom. "It came back without you. Don't do that again."
+
+## Sitting three (a short one, the next evening)
+Reloaded, title menu, Continue: "The Elder's Hall, score 315". (The clock jumped 48 minutes on that
+one tap, 3 h 43 to 4 h 31. Nobody played those. I take off the lot: real time now is about 88 minutes
+less than the clock.) The title still says "A typing adventure in the north", which would have put me
+off if my friend hadn't sent it.
+Clock 4 h 36 (really about 3 h 8). Went straight to Fenn. He SITS DOWN. "You have not seen him do that
+before." "Of course it was. Sixty years, and everywhere a man can walk, and the one road I never went
+up, for the sake of a row of dead men with spears. I said I should be annoyed. I find I am mostly old."
+And "I know a little about not being able to leave a thing where it lies." That's his wife, in the ice.
+TOLD: he'd be annoyed, and that I should come and tell him: HELD, and better than I'd made up myself.
+Worth coming back for. It also tells me what I didn't know: three hundred winters. Marta did nine days.
+DOESN'T FIT: The thaw's only in the village. Two hours up the road the tarn's solid ice, snow all
+over the roof and the ground, the same picture as before, and it's called The Frozen Tarn. "through
+country you have seen before, with nothing in it that you have not", when the whole point of what I
+did is that the country's melting. (shots/tarn-after-thaw)
+DOESN'T FIT: I tapped Ask something else to stay with him a minute, straight after "I should not care to do it
+for three hundred", and got YOU HAVE GROWN STRONGER: LEVEL 4. WHAT WILL YOU RAISE? Second time that box
+has trodden on the best line in the room. (shots/level-on-fenn)
+Clock 4 h 46 (really about 3 h 18). Went looking for the dog. Nothing in the journal about him, no
+flag, Toke only says "You walked it. I can see by the leather" (good line) and hasn't got a dog topic
+at the feast. Asked Brekka, typed: "Stone. Ugly as a boot, and worth two of me on a trap-line... Six
+winters he kept that bear off the catch. The seventh, he was slower." Wrong dog. Lovely, and wrong dog.
+TOLD: there's a lost dog called Ash. NEVER FOUND, and I don't know who to ask. I gave up.
+DOESN'T FIT: Brekka, first words after I've ended three hundred years of winter: "You're still alive,
+then. Out here that's most of the news there is." No it isn't! It rained on me while she said it.
+DOESN'T FIT: the Talk button. I stood nose to nose with Brekka and it wasn't there. Same with Asgerd.
+Had to type "talk to brekka", "talk to asgerd". If I only tapped I'd think they'd nothing to say.
+Then back to the nick, because I had to know about the door. It's called Eldmark Nick on the map now
+and she's Asgerd. She's still sitting there by the fire and the door's still on the sledge. I typed
+"tell asgerd about the key". "Our door." She closes her hand round it. "It's on the sledge. I could
+open it. There's nothing on the other side."
+I WAS RIGHT. It's the same door. Oh, that's bleak. That's wonderful. Nobody'll find that.
+DOESN'T FIT: "closes her hand round it". Round what? I left the key on the grave where it belongs.
+DOESN'T FIT: the winter's over. She needn't burn it now! "When the last beam's gone, we burn it."
+Nobody's told her, and I can't. That's the one conversation I'd have paid extra for.
+
+## Stopped
+Third sitting, clock 4 h 46, really about 3 h 18 altogether, this one about 17 minutes. Stopped because
+I'd done what I came for (Fenn), couldn't find the dog, and nobody outside the village seems to have
+noticed what I did. Would I open it tomorrow without being reminded? No. Not because I've gone off it.
+It's finished, and it ended well, and I'd sooner leave Marta saying shut the door than wander about
+looking at people who don't know it's spring. If somebody told me where the dog was I'd go.
+
+## From memory
+(Written before reading anything above.)
+I'm nobody, off a bridge, with nothing. One roof with smoke. An inn with a woman called Halla, a smith
+called Odd who never looks up, Sigga who does the bread and wants to know your business. The Elder,
+Marta, sends you for medicine for Tova, seven, who's ill. The herb woman, Runa. You learn a word off a
+stone, ISKA, it stops things. It turns out Marta's been saying it over the girl for nine days and it's
+stopped the girl dying and it's stopped every fire in the place. You get her to let go, you light the
+fire, the girl breathes out. She calls you Biscuit, then Door. You're the Thane. There's a ring.
+Fenn's a hermit on a frozen lake, his wife went through the ice, you get her amulet back. He's looked
+sixty years for a stone. He gives you a sum: to get to where the wind stops you need the sun's name,
+for the dead at the gate. VETH pushes, SOL is the sun, ORUN shows hidden things. I forget how I got the
+sun one except you wait at a big stone table until dark.
+Wolves in a gap, you light a fire. A hut that's mine, I did it up, and then never went back.
+Ragna. The old man and his mother. The key.
+Asgerd burning Eldmark. The door with the names on.
+SOL and run, SOL and run. The dead facing the wall. The four at the gate.
+The footprints. The snow hanging. The woman. Saying it with her. Giving her the coal.
+Fourteen days. Mud. "Shut the door." The cup. "It came back without you." The barrow was swept.
+What I can't remember: what any plant does, what the levels did, what the white book was for, who
+Ivar One-Glove was, what "Lore" is.
