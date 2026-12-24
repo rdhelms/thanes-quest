@@ -9,6 +9,18 @@ import type { LightDef } from './types';
 export const PW = 320;
 export const PH = 168;
 
+/**
+ * How many rows of ground under the picture can be walked on as well. None, but on a phone held
+ * upright, where the ground is drawn on down the screen (see beyond.ts): there the way out over the
+ * foot of the picture is lower by this much, near the foot of what is seen of it.
+ */
+export let deep = 0;
+export function setDeep(rows: number): void {
+  deep = rows;
+}
+/** The foot of the ground that can be walked on: the picture's own, and whatever is under it. */
+export const footOf = (): number => PH + deep;
+
 export interface Flame {
   x: number;
   y: number;
@@ -87,8 +99,49 @@ export class Scene {
   blocked(x: number, y: number): boolean {
     x = Math.round(x);
     y = Math.round(y);
-    if (x < 0 || x >= PW || y < this.walkTop || y >= PH) return true;
+    if (x < 0 || x >= PW || y < this.walkTop || y >= PH + deep) return true;
+    if (y >= PH) return this.shutBelow(x, y);
     return this.ctl[y * PW + x] === 1;
+  }
+
+  private runs: { bare: Int16Array; slim: Uint8Array } | null = null;
+  /**
+   * What the foot of the picture is made of, column by column: the nearest bare ground to each, and
+   * whether what stands there is only a tree or the like, with open ground close by on both sides.
+   */
+  private get foot(): { bare: Int16Array; slim: Uint8Array } {
+    if (this.runs) return this.runs;
+    const last = (PH - 1) * PW;
+    const bare = new Int16Array(PW);
+    const slim = new Uint8Array(PW);
+    for (let x = 0; x < PW; x++) {
+      let k = 0;
+      while (k < PW && !((x - k >= 0 && !this.pri[last + x - k]) || (x + k < PW && !this.pri[last + x + k]))) k++;
+      bare[x] = x - k >= 0 && !this.pri[last + x - k] ? x - k : Math.min(PW - 1, x + k);
+    }
+    for (let x = 0; x < PW; x++) {
+      if (!this.ctl[last + x]) continue;
+      let end = x;
+      let stands = true;
+      for (; end < PW && this.ctl[last + end]; end++) stands &&= this.pri[last + end] > 0;
+      if (stands && end - x <= 30 && x > 0 && end < PW) slim.fill(1, x, end);
+      x = end;
+    }
+    return (this.runs = { bare, slim });
+  }
+
+  /** The column of the picture's last row whose ground runs on to this point under it: a way that goes off the foot of the picture wanders a little. */
+  under(x: number, y: number): number {
+    const d = y - PH;
+    const drift = (vnoise(1.5, d * 0.03, 47) - 0.5) * 26 * clamp(d / 30);
+    return this.foot.bare[Math.max(0, Math.min(PW - 1, Math.round(x - drift)))];
+  }
+
+  /** Ground under the picture is as open as the foot of the picture over it; but a tree there can be gone round. */
+  private shutBelow(x: number, y: number): boolean {
+    const last = (PH - 1) * PW;
+    if (this.ctl[last + x] && (!this.foot.slim[x] || y <= Math.max(PH + 2, this.pri[last + x]))) return true;
+    return this.ctl[last + this.under(x, y)] === 1;
   }
 }
 

@@ -5,6 +5,7 @@
 
 import { chart, roomOf } from './engine/frontier';
 import type { Renderer } from './engine/render';
+import { deep, footOf } from './engine/scene';
 import type { Modal, Shell } from './engine/shell';
 
 const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
@@ -509,6 +510,8 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     let [x, y] = [fx, fy - 8];
     // The sky drawn on over the picture is still the sky: the way on, over the skyline.
     if (renderer.extra.up && y < 0) y = 0;
+    // And the ground just past where it can be walked on is the way out over the foot of it.
+    if (deep && y >= footOf() && y < footOf() + 16) y = footOf() - 1;
     // Over a narrower view (a phone held upright), a tap at its very edge means on that way, out
     // of the picture: the edge of what is shown is not yet the edge of the place.
     const { x: vx, w: vw } = renderer.view;
@@ -516,7 +519,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     const drags = renderer.extra.up + renderer.extra.down > 0;
     if (vw < 320 && x <= vx + 5 && (!drags || vx < 2)) x = 0;
     else if (vw < 320 && x >= vx + vw - 6 && (!drags || vx + vw > 318)) x = 319;
-    return y >= 0 && y < 168 ? [Math.round(x), Math.round(y)] : null;
+    return y >= 0 && y < footOf() ? [Math.round(x), Math.round(y)] : null;
   };
   // A mouse shows a hand over anybody or anything that a click would do more than walk to.
   canvas.addEventListener('pointermove', (e) => {

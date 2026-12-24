@@ -17,7 +17,7 @@ import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
-import { PH, PW, type Scene } from './scene';
+import { PW, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
@@ -828,7 +828,7 @@ export class Sim {
     wildEnter(this);
 
     p.x = Math.max(EDGE + 1, Math.min(PW - EDGE - 2, x));
-    p.y = Math.max(sc.walkTop + 1, Math.min(PH - 3, y));
+    p.y = Math.max(sc.walkTop + 1, Math.min(footOf() - 3, y));
     if (dir) p.dir = dir;
     p.inside = [];
     this.settle(sc);
@@ -848,7 +848,7 @@ export class Sim {
       const d = Math.hypot(ux, uy);
       if (d >= room) continue;
       const [dx, dy] = d > 0.5 ? [ux / d, uy / d] : [p.x < PW / 2 ? 1 : -1, 0];
-      const [nx, ny] = nearestGround(sc, Math.max(24, Math.min(PW - 25, p.x + dx * room)), Math.max(sc.walkTop + 4, Math.min(PH - 6, p.y + (dy * room) / 2)), 12);
+      const [nx, ny] = nearestGround(sc, Math.max(24, Math.min(PW - 25, p.x + dx * room)), Math.max(sc.walkTop + 4, Math.min(footOf() - 6, p.y + (dy * room) / 2)), 12);
       [a.x, a.y] = [a.x + nx - a.ai.px, a.y + ny - a.ai.py];
       [a.ai.px, a.ai.py] = [nx, ny];
       [a.x, a.y] = nearestGround(sc, a.x, a.y, 12);
@@ -1043,7 +1043,7 @@ export class Sim {
       for (let d = 1; d <= 10; d++)
         for (const s of [-1, 1]) {
           const y = p.y + s * d;
-          if (y <= sc.walkTop || y >= PH - 2 || this.footBlocked(sc, p.x + mdx * 2, y) || !clearTo(0, s, d, 1)) continue;
+          if (y <= sc.walkTop || y >= footOf() - 2 || this.footBlocked(sc, p.x + mdx * 2, y) || !clearTo(0, s, d, 1)) continue;
           return this.tryStep(0, s);
         }
     } else if (mdy && !mdx) {
@@ -1095,8 +1095,8 @@ export class Sim {
     };
     if (nx < EDGE) return leave('w', ex.w, PW - EDGE - 2, p.y, 'left');
     if (nx > PW - 1 - EDGE) return leave('e', ex.e, EDGE + 1, p.y, 'right');
-    if (ny <= sc.walkTop) return leave('n', ex.n, p.x, PH - 4, 'up');
-    if (ny >= PH - 2) return ex.s ? leave('s', ex.s, p.x, this.scene(ex.s).walkTop + 2, 'down') : false;
+    if (ny <= sc.walkTop) return leave('n', ex.n, p.x, footOf() - 4, 'up');
+    if (ny >= footOf() - 2) return ex.s ? leave('s', ex.s, p.x, this.scene(ex.s).walkTop + 2, 'down') : false;
     if (this.footBlocked(sc, nx, ny)) return false;
     p.x = nx;
     p.y = ny;
@@ -1158,8 +1158,8 @@ export class Sim {
       const behind = Math.hypot(a.x - fromX, (a.y - fromY) * 2);
       const [ox, oy] = [a.x - fromX, a.y - fromY];
       const [x, y] =
-        side === 'e' ? [EDGE + 4, p.y + oy] : side === 'w' ? [PW - EDGE - 5, p.y + oy] : side === 'n' ? [p.x + ox, PH - 5] : [p.x + ox, sc.walkTop + 3];
-      const [gx, gy] = nearestGround(sc, Math.max(EDGE + 4, Math.min(PW - EDGE - 5, x)), Math.max(sc.walkTop + 3, Math.min(PH - 5, y)), 10);
+        side === 'e' ? [EDGE + 4, p.y + oy] : side === 'w' ? [PW - EDGE - 5, p.y + oy] : side === 'n' ? [p.x + ox, footOf() - 5] : [p.x + ox, sc.walkTop + 3];
+      const [gx, gy] = nearestGround(sc, Math.max(EDGE + 4, Math.min(PW - EDGE - 5, x)), Math.max(sc.walkTop + 3, Math.min(footOf() - 5, y)), 10);
       const b = this.makeActor(`dyn:${this.state.tick}:after${k}`, 'enemy', a.ref, gx, gy, a.dir, a.hp);
       b.ai = { lv: a.ai.lv ?? 0, max: a.ai.max ?? a.hp, chase: (a.ai.chase ?? 0) + 1, seen: 1, lag: Math.round((a.ai.lag ?? 0) + behind / Math.max(0.3, def.run ?? def.speed)) + 2 };
       this.rs.actors.push(b);

@@ -9,7 +9,7 @@ import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
 import { all, questKey } from './rules';
-import { PH, PW } from './scene';
+import { PH, PW, footOf } from './scene';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { routeTo, type Pace } from './walk';
@@ -473,7 +473,7 @@ export class Shell {
     const sc = this.sim.scene();
     if (x < 12) return 'w';
     if (x > PW - 13) return 'e';
-    if (y >= PH - 7) return 's';
+    if (y >= footOf() - 7) return 's';
     if (y > sc.walkTop + 3) return null;
     const foot = sc.pri[Math.max(0, Math.min(PH - 1, y)) * PW + Math.max(0, Math.min(PW - 1, x))];
     return foot === 0 || foot <= sc.walkTop + 6 ? 'n' : null;
@@ -697,7 +697,7 @@ export class Shell {
       // Going round keeps off the very top and foot of the picture too, unless that is the way it
       // is going: a step too far there is a step into the next screen.
       const [goN, goS] = [b.on?.[1] === -1, b.on?.[1] === 1];
-      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > PH - 8) || (!goN && y < sc.walkTop + 4) || wary.some((z) => z.has(x, y)));
+      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > footOf() - 8) || (!goN && y < sc.walkTop + 4) || wary.some((z) => z.has(x, y)));
       const end = round[round.length - 1] ?? { x: p.x, y: p.y };
       const last = plain[plain.length - 1] ?? { x: p.x, y: p.y };
       // Round it is a way there, or as near as the plain way gets (off an edge, that is the edge).

@@ -12,7 +12,7 @@ import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
 import { all, fire, questKey, reach, run, speak, test } from './rules';
-import { PH, PW } from './scene';
+import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { roadSays, settleJournal, settleLine } from './settle';
@@ -361,8 +361,8 @@ function goWay(sim: Sim, dir: string): boolean {
     if (!seen[y * PW + x]) return;
     if (!best || Math.hypot(x - p.x, (y - p.y) * 2) < Math.hypot(best[0] - p.x, (best[1] - p.y) * 2)) best = [x, y];
   };
-  if (side === 'n' || side === 's') for (let x = 7; x < PW - 7; x++) consider(x, side === 'n' ? sc.walkTop + 1 : PH - 3);
-  else for (let y = sc.walkTop + 1; y < PH - 2; y++) consider(side === 'w' ? 7 : PW - 8, y);
+  if (side === 'n' || side === 's') for (let x = 7; x < PW - 7; x++) consider(x, side === 'n' ? sc.walkTop + 1 : footOf() - 3);
+  else for (let y = sc.walkTop + 1; y < footOf() - 2; y++) consider(side === 'w' ? 7 : PW - 8, y);
   const found = best as [number, number] | null;
   if (!found) {
     sim.say(sim.text('wayTo', dir).replace('%r', wayName(sim, sim.room.exits[side]!, side)));

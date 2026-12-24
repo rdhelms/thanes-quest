@@ -10,7 +10,7 @@ import { playSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
 import { outbox, sendFeedback, startSentry, startStats } from './stats';
 import { setupPhone, type Phone } from './phone';
-import { PH } from './engine/scene';
+import { PH, footOf, setDeep } from './engine/scene';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -79,23 +79,33 @@ const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
 const steady = { w: 0, h: 0, view: 0 };
 /**
  * A phone held upright: how many columns of the picture fill the width of it; the most rows of sky
- * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side.
+ * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side. The
+ * ground under it can be walked on as far down as the top of the thumbstick (`sticks`), or for so
+ * many rows (`walk`), whichever is less: a longer way than that is only longer.
  */
-const TALL = { cols: 200, sky: 96, hands: 232 };
+const TALL = { cols: 200, sky: 128, hands: 232, sticks: 176, walk: 28 };
 const tall = { scale: 1 };
-function lay(vw: number, vh: number): { up: number; down: number; scale: number; cols: number } {
+function lay(vw: number, vh: number): { up: number; down: number; walk: number; scale: number; cols: number } {
   const room = vh - TALL.hands - probe.offsetHeight;
   // A screen too short for that shows more of the picture's width, and so less of its height in all.
   const cols = Math.min(SW, Math.max(TALL.cols, Math.ceil((PH * vw) / Math.max(120, room))));
   const scale = vw / cols;
   const up = Math.max(0, Math.min(TALL.sky, Math.floor(room / scale) - PH));
   // (As much again is drawn past the foot of the screen, for when the picture is lifted.)
-  return { up, down: Math.max(0, Math.ceil(vh / scale) - PH), scale, cols };
+  // The way out over the foot of the place is down near the controls, not halfway up the ground over them.
+  const walk = Math.max(0, Math.min(TALL.walk, Math.floor((vh - TALL.sticks - probe.offsetHeight) / scale) - up - PH));
+  return { up, down: Math.max(0, Math.ceil(vh / scale) - PH), walk, scale, cols };
 }
 /** As tall as the strip at the foot of the screen that belongs to the phone itself. */
 const probe = document.getElementById('safe')!;
 const box = { w: SW, h: SH };
 const frameEl = document.getElementById('view')!;
+/** How far under the picture can be walked. If it comes to less than it was (the phone is turned on its side), nobody is left standing past it. */
+function ground(rows: number): void {
+  setDeep(rows);
+  if (!shell.sim) return;
+  for (const a of [shell.sim.p, ...shell.sim.rs.actors]) a.y = Math.min(a.y, footOf() - 3);
+}
 function fit(): void {
   const dpr = window.devicePixelRatio || 1;
   const vw = window.innerWidth;
@@ -125,7 +135,8 @@ function fit(): void {
     } else {
       // Upright, the place fills the screen: the picture across it, with more sky over it, and the
       // ground running on under it to the foot of the screen, where the controls are (src/phone.ts).
-      const { up, down, scale, cols } = lay(steady.w, steady.h);
+      const { up, down, walk, scale, cols } = lay(steady.w, steady.h);
+      ground(walk);
       renderer.zoomW = cols;
       renderer.panel = true;
       renderer.extra = { up, down };
@@ -139,6 +150,7 @@ function fit(): void {
     }
   }
   renderer.extra = { up: 0, down: 0 };
+  ground(0);
   renderer.zoomW = SW;
   renderer.panel = false;
   // With a keyboard, snap to whole device pixels for even lettering. On a phone, size matters more:

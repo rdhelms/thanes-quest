@@ -7,7 +7,7 @@ import { coldBlow, coldBreath } from './cold';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
-import { PH, PW } from './scene';
+import { PW, footOf } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { beastAI } from './wildlife';
@@ -117,7 +117,7 @@ const might = (a: ActorState): number => 1 + 0.25 * (a.ai.lv ?? 0);
 function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
   const sc = sim.scene();
   const nx = Math.max(8, Math.min(PW - 9, a.x + dx));
-  const ny = Math.max(sc.walkTop + 1, Math.min(PH - 3, a.y + dy));
+  const ny = Math.max(sc.walkTop + 1, Math.min(footOf() - 3, a.y + dy));
   if (!sc.blocked(nx, ny)) {
     a.x = nx;
     a.y = ny;
@@ -476,7 +476,7 @@ export function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, spee
   const sx = Math.max(-speed, Math.min(speed, dx));
   const sy = Math.max(-speed * 0.5, Math.min(speed * 0.5, dy));
   const free = (x: number, y: number): boolean =>
-    x > 6 && x < PW - 7 && y > sc.walkTop && y < PH - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
+    x > 6 && x < PW - 7 && y > sc.walkTop && y < footOf() - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
   let moved = false;
   // Caught fast in something (pressed into it while edging round): out the way it was going.
   a.ai.fast = free(a.x, a.y) ? 0 : (a.ai.fast ?? 0) + 1;
@@ -555,7 +555,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     ai.shove--;
     const sc = sim.scene();
     const [nx, ny] = [a.x + ai.shx, a.y + ai.shy];
-    if (nx > 8 && nx < PW - 9 && ny > sc.walkTop && ny < PH - 3 && !sc.blocked(nx, ny)) [a.x, a.y] = [nx, ny];
+    if (nx > 8 && nx < PW - 9 && ny > sc.walkTop && ny < footOf() - 3 && !sc.blocked(nx, ny)) [a.x, a.y] = [nx, ny];
     else ai.shove = 0;
     ai.shx *= 0.82;
     ai.shy *= 0.82;
@@ -840,7 +840,7 @@ function updateShots(sim: Sim): void {
     if (s.drop !== undefined) return ++s.drop < 8;
     s.x += s.dx;
     s.y += s.dy;
-    if (--s.life <= 0 || s.x < 0 || s.x >= PW || s.y < sim.scene().walkTop - 6 || s.y >= PH) {
+    if (--s.life <= 0 || s.x < 0 || s.x >= PW || s.y < sim.scene().walkTop - 6 || s.y >= footOf()) {
       missed(sim, s);
       return false;
     }
@@ -925,7 +925,7 @@ export function updateCombat(sim: Sim): void {
       // One standing its ground at a post is gone by, not shouldered aside, nor shouldering.
       if (a === b || Math.abs(a.x - b.x) > 16 || Math.abs(a.y - b.y) > 5 || a.ai.post > 0 || b.ai.post > 0) continue;
       const ny = a.y + (a.y > b.y || (a.y === b.y && a.id > b.id) ? 0.7 : -0.7);
-      if (ny > sc.walkTop + 1 && ny < PH - 3 && !sc.blocked(a.x, ny)) a.y = ny;
+      if (ny > sc.walkTop + 1 && ny < footOf() - 3 && !sc.blocked(a.x, ny)) a.y = ny;
     }
   rs.actors = rs.actors.filter((a) => !(a.kind === 'enemy' && ((a.act === 'dead' && a.t > 100) || a.ai.gone)));
   updateShots(sim);

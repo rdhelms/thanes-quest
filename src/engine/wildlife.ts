@@ -14,7 +14,7 @@ import { warm } from './cold';
 import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
 import { mix, stream } from './noise';
 import { all, run } from './rules';
-import { PH, PW } from './scene';
+import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
 import { tamed } from './settle';
@@ -296,11 +296,11 @@ const live = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead' 
 /** Out of the picture by the nearest side, or the side given. */
 function offEdge(sim: Sim, a: ActorState, side: Side, speed: number, beast = true): void {
   const sc = sim.scene();
-  const [tx, ty] = side === 'e' ? [PW + 20, a.y] : side === 'w' ? [-20, a.y] : side === 'n' ? [a.x, sc.walkTop - 10] : [a.x, PH + 10];
+  const [tx, ty] = side === 'e' ? [PW + 20, a.y] : side === 'w' ? [-20, a.y] : side === 'n' ? [a.x, sc.walkTop - 10] : [a.x, footOf() + 10];
   const [x0, y0] = [a.x, a.y];
   moveToward(sim, a, tx, ty, speed, beast);
   // At the edge, or stuck short of it: away.
-  if (a.x < 10 || a.x > PW - 11 || a.y <= sc.walkTop + 2 || a.y >= PH - 4 || (Math.abs(a.x - x0) + Math.abs(a.y - y0) < 0.01 && (a.ai.stuck = (a.ai.stuck ?? 0) + 1) > 30)) a.ai.gone = 1;
+  if (a.x < 10 || a.x > PW - 11 || a.y <= sc.walkTop + 2 || a.y >= footOf() - 4 || (Math.abs(a.x - x0) + Math.abs(a.y - y0) < 0.01 && (a.ai.stuck = (a.ai.stuck ?? 0) + 1) > 30)) a.ai.gone = 1;
 }
 
 /** Whoever came in by a side goes out by it; anything else, by whichever side is furthest from the player. */
@@ -545,7 +545,7 @@ export function wildTick(sim: Sim): void {
     const def = sim.content.enemies[s.kind];
     const by = s.by ?? 'w';
     const sc = sim.scene();
-    const [x, y] = by === 'e' ? [PW - 12, s.y] : by === 'w' ? [12, s.y] : by === 'n' ? [s.x, sc.walkTop + 3] : [s.x, PH - 5];
+    const [x, y] = by === 'e' ? [PW - 12, s.y] : by === 'w' ? [12, s.y] : by === 'n' ? [s.x, sc.walkTop + 3] : [s.x, footOf() - 5];
     const a = sim.placeSpawn(s, x, y);
     if (!a) continue;
     a.ai.mode = M.arrive;

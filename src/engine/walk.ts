@@ -1,22 +1,22 @@
 // Working out where the player can walk in a picture: used to check hand-made rooms, and to make
 // sure generated ones can be crossed.
 
-import { PH, PW, type Scene } from './scene';
+import { PH, PW, footOf, type Scene } from './scene';
 
 /** Mark every ground pixel the player could stand on, starting from one point. */
 export function reachable(sc: Scene, sx: number, sy: number, shut: (x: number, y: number) => boolean = () => false): Uint8Array {
-  const seen = new Uint8Array(PW * PH);
+  const seen = new Uint8Array(PW * footOf());
   // Exactly where the player's feet may be: below the top of the ground and above the foot of the
   // picture (stepping past either is leaving the room), and clear to either side. `shut` marks
   // ground that is not to be crossed.
-  const free = (x: number, y: number): boolean => y > sc.walkTop && y < PH - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut(x, y);
+  const free = (x: number, y: number): boolean => y > sc.walkTop && y < footOf() - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut(x, y);
   const stack: number[] = [];
   // Start from the nearest free spot, as arriving players are nudged the same way.
   for (let r = 0; r < 60 && !stack.length; r += 2)
     for (let k = 0; k < 16 && !stack.length; k++) {
       const x = Math.round(sx + Math.cos((k / 16) * Math.PI * 2) * r);
       const y = Math.round(sy + Math.sin((k / 16) * Math.PI * 2) * r * 0.5);
-      if (x >= 0 && x < PW && y >= 0 && y < PH && free(x, y)) stack.push(y * PW + x);
+      if (x >= 0 && x < PW && y >= 0 && y < footOf() && free(x, y)) stack.push(y * PW + x);
     }
   while (stack.length) {
     const i = stack.pop()!;
@@ -27,7 +27,7 @@ export function reachable(sc: Scene, sx: number, sy: number, shut: (x: number, y
     for (const [dx, dy] of [[2, 0], [-2, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx;
       const ny = y + dy;
-      if (nx >= 0 && nx < PW && ny >= 0 && ny < PH && !seen[ny * PW + nx] && free(nx, ny)) stack.push(ny * PW + nx);
+      if (nx >= 0 && nx < PW && ny >= 0 && ny < footOf() && !seen[ny * PW + nx] && free(nx, ny)) stack.push(ny * PW + nx);
     }
   }
   return seen;
@@ -42,7 +42,7 @@ const mains = new WeakMap<Scene, Uint8Array>();
  */
 export function mainGround(sc: Scene): Uint8Array {
   let seen = mains.get(sc);
-  if (!seen) {
+  if (!seen || seen.length !== PW * footOf()) {
     seen = reachable(sc, PW / 2, Math.round((sc.walkTop + PH) / 2));
     for (const [x, y] of sc.grounds) {
       const more = reachable(sc, x, y);
@@ -59,9 +59,9 @@ export function mainGround(sc: Scene): Uint8Array {
  */
 export function nearestGround(sc: Scene, x: number, y: number, margin = 7): [number, number] {
   const ground = mainGround(sc);
-  const good = (px: number, py: number): boolean => px >= margin && px < PW - margin && py > sc.walkTop && py < PH - 2 && ground[py * PW + px] === 1;
+  const good = (px: number, py: number): boolean => px >= margin && px < PW - margin && py > sc.walkTop && py < footOf() - 2 && ground[py * PW + px] === 1;
   const [rx, ry] = [Math.round(x), Math.round(y)];
-  if (rx >= 0 && rx < PW && ry >= 0 && ry < PH && ground[ry * PW + rx] === 1) return [x, y];
+  if (rx >= 0 && rx < PW && ry >= 0 && ry < footOf() && ground[ry * PW + rx] === 1) return [x, y];
   for (let r = 2; r < 220; r += 2)
     for (let k = 0; k < 24; k++) {
       const a = (k / 24) * Math.PI * 2;
@@ -79,7 +79,7 @@ export function showing(sc: Scene, x: number, y: number): number {
   for (let py = Math.max(0, y - 32); py <= y; py++)
     for (let px = Math.max(0, x - 4); px <= Math.min(PW - 1, x + 4); px++) {
       all++;
-      if (sc.pri[py * PW + px] <= y) seen++;
+      if (!(sc.pri[py * PW + px] > y)) seen++;
     }
   return seen / all;
 }
@@ -99,14 +99,14 @@ export function inSight(sc: Scene, x: number, y: number): [number, number] {
     for (let dy = -44; dy <= 44; dy += 4) {
       const [px, py] = [rx + dx * inward, ry + dy];
       const cost = dx + Math.abs(dy) * 1.5;
-      if (cost < least && py > sc.walkTop && py < PH - 2 && ground[py * PW + px] === 1 && showing(sc, px, py) >= 0.6) [best, least] = [[px, py], cost];
+      if (cost < least && py > sc.walkTop && py < footOf() - 2 && ground[py * PW + px] === 1 && showing(sc, px, py) >= 0.6) [best, least] = [[px, py], cost];
     }
   return best;
 }
 
 /** Could the player get within reach of a point? */
 export function canReach(seen: Uint8Array, x: number, y: number, d: number): boolean {
-  for (let py = Math.max(0, Math.floor(y - d / 2)); py <= Math.min(PH - 1, y + d / 2); py++)
+  for (let py = Math.max(0, Math.floor(y - d / 2)); py <= Math.min(footOf() - 1, y + d / 2); py++)
     for (let px = Math.max(0, Math.floor(x - d)); px <= Math.min(PW - 1, x + d); px++)
       if (seen[py * PW + px] && Math.hypot(px - x, (py - y) * 2) <= d) return true;
   return false;
@@ -116,14 +116,14 @@ export function canReach(seen: Uint8Array, x: number, y: number, d: number): boo
 /** Which of a room's edges cannot be walked to from the ground reachable in `seen`. */
 export function blockedEdges(seen: Uint8Array, walkTop: number, sides: string): string[] {
   const col = (x: number): boolean => {
-    for (let y = walkTop; y < PH; y++) if (seen[y * PW + x]) return true;
+    for (let y = walkTop; y < footOf(); y++) if (seen[y * PW + x]) return true;
     return false;
   };
   const row = (y: number): boolean => {
     for (let x = 0; x < PW; x++) if (seen[y * PW + x]) return true;
     return false;
   };
-  const open: Record<string, boolean> = { w: col(7), e: col(PW - 8), n: row(walkTop + 1), s: row(PH - 3) };
+  const open: Record<string, boolean> = { w: col(7), e: col(PW - 8), n: row(walkTop + 1), s: row(footOf() - 3) };
   return [...sides].filter((side) => !open[side]);
 }
 
@@ -143,11 +143,11 @@ export interface Pace {
  */
 export function routeTo(sc: Scene, sx: number, sy: number, tx: number, ty: number, shut: (x: number, y: number) => boolean = () => false, side = 6): Pace[] {
   const free = (x: number, y: number): boolean =>
-    x >= side && x <= PW - 1 - side && y > sc.walkTop && y < PH - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut(x, y);
+    x >= side && x <= PW - 1 - side && y > sc.walkTop && y < footOf() - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut(x, y);
   const [x0, y0] = [Math.round(sx), Math.round(sy)];
   // Where each point was reached from, and by which of the eight directions (0 is unvisited).
-  const from = new Int32Array(PW * PH).fill(-1);
-  const how = new Uint8Array(PW * PH);
+  const from = new Int32Array(PW * footOf()).fill(-1);
+  const how = new Uint8Array(PW * footOf());
   const DIRS: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   const start = y0 * PW + x0;
   from[start] = start;

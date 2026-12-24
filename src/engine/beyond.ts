@@ -1,6 +1,7 @@
 // What lies over and under the picture. The picture is wider than it is tall; a phone held upright
 // is the other way about, and shows the same place with more of its sky (or its roof) above and the
-// ground running on toward the eye below. None of it can be walked on: it is only drawn.
+// ground running on toward the eye below. The first few rows of that ground can be walked on (see
+// `deep` in scene.ts); the rest is only drawn.
 
 import { bayer4, clamp, fbm, hash2, vnoise } from './noise';
 import { R, blendThreshold, sceneColour } from './palette';
@@ -94,15 +95,6 @@ export function below(sc: Scene, def: SceneDef, rows: number): Uint8Array {
   const out = new Uint8Array(rows * PW);
   const last = (PH - 1) * PW;
   const indoors = def.kind === 'indoor';
-  // Which bare ground lies at the foot of each column: the nearest of it to either side, where something stands there.
-  const ground = new Int16Array(PW);
-  for (let x = 0; x < PW; x++) {
-    let k = 0;
-    while (k < PW && !((x - k >= 0 && !sc.pri[last + x - k]) || (x + k < PW && !sc.pri[last + x + k]))) k++;
-    ground[x] = x - k >= 0 && !sc.pri[last + x - k] ? x - k : Math.min(PW - 1, x + k);
-  }
-  // A way that runs off the foot of the picture goes on, wandering a little.
-  const drift = (y: number): number => (vnoise(1.5, y * 0.03, 47) - 0.5) * 26 * clamp(y / 30);
   const floor = def.layers.find((l) => l.t === 'interior' || l.t === 'flagstones')?.floor;
   const fl = typeof floor === 'number' ? floor : 96;
   for (let y = 0; y < rows; y++)
@@ -115,7 +107,7 @@ export function below(sc: Scene, def: SceneDef, rows: number): Uint8Array {
         continue;
       }
       const lit = Math.min(1.3, sc.light ? sc.light[last + x] : 1);
-      const gx = ground[Math.max(0, Math.min(PW - 1, Math.round(x - drift(y))))];
+      const gx = sc.under(x, Y);
       const ramp = sc.ramp[last + gx];
       if (indoors && (ramp === R.wood || ramp === R.stone)) {
         // The same boards or flags as the floor's, wider as they come nearer.

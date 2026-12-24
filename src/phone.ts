@@ -11,6 +11,7 @@ import { drawText } from './engine/font';
 import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
 import type { Renderer } from './engine/render';
+import { footOf } from './engine/scene';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { ItemDef } from './engine/types';
 import { chart, roomOf } from './engine/frontier';
@@ -617,8 +618,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     const canvas = at('screen') as HTMLCanvasElement;
     const row = canvas.clientHeight / canvas.height;
     let up = 0;
-    if (root.classList.contains('typing')) up = ground - (visible - 112);
-    if (shell.modal && kind.startsWith('talk') && box.clientHeight) up = Math.max(up, ground - (168 - Math.min(168, shell.view.p.y + 9)) * row - (box.offsetTop - 6));
+    if (root.classList.contains('typing')) up = Math.max(ground, ground + (shell.view.p.y + 9 - 168) * row) - (visible - 112);
+    if (shell.modal && kind.startsWith('talk') && box.clientHeight) up = Math.max(up, ground - (168 - Math.min(footOf(), shell.view.p.y + 9)) * row - (box.offsetTop - 6));
     up = kind === 'chart' ? -96 : Math.round(Math.max(0, Math.min(ground - 200, up)));
     if (up === lifted) return;
     lifted = up;
@@ -656,6 +657,14 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       sp.classList.toggle('low', tired);
       hit.classList.toggle('tired', tired);
       text(boons, renderer.boons(shell.view).join(', '));
+      // Walking behind the buttons over the thumbs, the hero shows through them.
+      const canvas = at('screen') as HTMLCanvasElement;
+      const row = canvas.clientHeight / canvas.height;
+      const [hx, hy] = [(p.x - renderer.view.x) * row, size.ground + (p.y - 168) * row];
+      for (const e of [deeds, write]) {
+        const over = p.act === 'walk' && !m && hx + 14 > e.offsetLeft && hx - 14 < e.offsetLeft + e.offsetWidth && hy > e.offsetTop && hy - 34 * row < e.offsetTop + e.offsetHeight;
+        e.classList.toggle('behind', over);
+      }
       const jolt = shell.uiTick < shell.jolt.until && shell.jolt.hurt;
       stage.classList.toggle('hurt', jolt);
       stage.style.setProperty('--cold', String(Math.max(0, Math.min(1, (64 - warmth(shell.view)) / 60))));

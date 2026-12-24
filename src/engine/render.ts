@@ -14,7 +14,7 @@ import { hostile, threat } from './combat';
 import { ravensNear } from './wildlife';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
-import { PH, PW, flameAt, type Flame, type Scene } from './scene';
+import { PH, PW, deep, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { Act, CharSpec, Dir, SceneDef, Shot } from './types';
@@ -22,6 +22,8 @@ import type { Act, CharSpec, Dir, SceneDef, Shot } from './types';
 export const SW = 320;
 export const SH = 200;
 const PIC_Y = 8;
+/** Rows kept to draw on under the picture, for whoever is walking on the ground there. */
+const ROOM = 32;
 
 const facingOf = (d: Dir): Facing => (d === 'left' || d === 'right' ? 'side' : d);
 const beast = (spec: CharSpec): boolean => !!spec.body && spec.body !== 'human';
@@ -87,7 +89,7 @@ const THING_VEIL = 0.8;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
 const FOE_VEIL = 0.62;
 export class Renderer {
-  fb = new Uint8Array(SW * SH);
+  fb = new Uint8Array(SW * (PIC_Y + PH + ROOM));
   private pics = new Map<string, Uint8Array>();
   private sprites = new Map<string, Sprite>();
   /** How dark the picture should be shown, 0 (day) to 1 (night). Indoors it is always 0. */
@@ -115,6 +117,10 @@ export class Renderer {
    * the page also shows for itself what is otherwise written over the picture (see `bare`).
    */
   extra = { up: 0, down: 0 };
+  /** How many of the rows under the picture anybody may be drawn on: those that can be walked on, and a little over. */
+  private get low(): number {
+    return this.bare ? Math.min(deep + 3, this.extra.down, ROOM) : 0;
+  }
   /** What is drawn on those rows just now, `extra.up` rows and `extra.down` rows of indexed colour. */
   top = new Uint8Array(0);
   foot = new Uint8Array(0);
@@ -330,7 +336,7 @@ export class Renderer {
     const by = fy - sp.oy - Math.round(lift);
     for (let j = 0; j < sp.h; j++) {
       const y = by + j;
-      if (y < 0 || y >= PH) continue;
+      if (y < 0 || y >= PH + this.low) continue;
       for (let i = 0; i < sp.w; i++) {
         const c = sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
         if (!c) continue;
@@ -338,7 +344,7 @@ export class Renderer {
         if (x < 0 || x >= PW) continue;
         // Far off in a fog or a storm, a figure is only a shape in it, or nothing.
         if (veil > 0 && veil > bayer4(x, y) * 0.94 + 0.03) {
-          if (sc.pri[y * PW + x] <= fy) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
+          if (!(sc.pri[y * PW + x] > fy)) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
           continue;
         }
         if (sc.pri[y * PW + x] > fy) continue;
@@ -360,8 +366,8 @@ export class Renderer {
         if ((dx / rx) ** 2 + ((dy + 0.5) / 2.2) ** 2 > 1) continue;
         const x = fx + dx;
         const y = fy + dy;
-        if (x < 0 || x >= PW || y < 0 || y >= PH) continue;
-        const i = y * PW + x;
+        if (x < 0 || x >= PW || y < 0 || y >= PH + this.low) continue;
+        const i = Math.min(y, PH - 1) * PW + (y < PH ? x : sc.under(x, y));
         if (sc.pri[i] === 0) this.fb[(y + PIC_Y) * SW + x] = this.ground(sc, i, x, y, 0.66);
       }
   }
@@ -492,7 +498,7 @@ export class Renderer {
         const c = icon.px[j * icon.w + i];
         const x = bx + i;
         const y = by + j;
-        if (!c || x < 0 || x >= PW || y < 0 || y >= PH || sc.pri[y * PW + x] > ay) continue;
+        if (!c || x < 0 || x >= PW || y < 0 || y >= PH + this.low || sc.pri[y * PW + x] > ay) continue;
         this.fb[(y + PIC_Y) * SW + x] = spriteColour(c[0], c[1]);
       }
   }
@@ -504,7 +510,7 @@ export class Renderer {
     const fall = s.drop === undefined ? 0 : Math.min(15, Math.round(s.drop * s.drop * 0.25));
     const cy = Math.round(s.y) - 15 + fall;
     const put = (x: number, y: number, c: number): void => {
-      if (x >= 0 && x < PW && y >= 0 && y < PH && sc.pri[y * PW + x] <= s.y) this.fb[(y + PIC_Y) * SW + x] = c;
+      if (x >= 0 && x < PW && y >= 0 && y < PH + this.low && !(sc.pri[y * PW + x] > s.y)) this.fb[(y + PIC_Y) * SW + x] = c;
     };
     // Held by a word, it is rimed over, and glints now and then, so that it reads as stopped.
     const held = (s.held ?? 0) > 0;
@@ -1238,7 +1244,11 @@ export class Renderer {
       if (sky) sc.flames.forEach((f, k) => items.push({ y: f.y - 0.5, draw: () => this.smoke(sc, f, stilled ? this.snowT : shell.uiTick, k, lean) }));
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick, !!(s.tip && sim.content.items[s.tip]?.arrow?.burns)) });
     }
+    // Whoever walks on the ground under the picture is drawn on it there with everything else, and it is then put back where it belongs.
+    const under = fb.subarray((PIC_Y + PH) * SW, (PIC_Y + PH + this.low) * SW);
+    under.set(this.foot.subarray(0, under.length));
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+    this.foot.set(under);
     // Come to a place with a name of its own: the name, large, across the top of the picture.
     const ban = shell.banner;
     if (ban && shell.uiTick < ban.until && !shell.modal) {

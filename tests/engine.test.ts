@@ -3135,7 +3135,7 @@ describe('what to do next, as the story goes', () => {
       expect(said).not.toBe(content.text.noHint);
       seen.push(said);
     };
-    next('smoke from one roof');
+    next('has a fire going');
     next('wants you up at her hall', { 'marta.met': true, 'quest:hearth': 1 });
     // Runa's steading is named by where it really lies.
     sim.behaviours.home(sim, 'runa');
