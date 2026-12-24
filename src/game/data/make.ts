@@ -68,6 +68,7 @@ export const make: MakeDef = {
       id: 'nails', label: 'A bag of nails', names: ['nails', 'bag of nails', 'iron nails'], of: { ore: 1 },
       by: { who: 'odd', silver: 1, if: [FORGE], not: '"With what fire?" says Odd.', short: '"A silver for the charcoal," says Odd.' },
       why: 'A hut wants a bag of them to build.',
+      or: 'Or Odd has them ready made, at {price:odd.nails} silver the bag.',
       done: 'Odd breaks the stone, runs it, and draws it out into rod, and cuts and heads the nails off the end of it one after another while he talks about something else.',
     },
     {

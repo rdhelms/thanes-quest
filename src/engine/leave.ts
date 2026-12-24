@@ -81,5 +81,7 @@ export function leaveLine(sim: Sim, line: string): boolean {
   if (/^(?:pay|bribe|buy off|pay off)\s+(?:the |these |those )?(?:them|him|her|it|men|man|reavers?|bandits?|robbers?|camp|both|all)?(?:\s+(?:off|to\s+.*|silver|money|\w+ silver))?$/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim), true;
   if (/^(?:ask|tell|get|make)\s+(?:the |these |those )?(?:them|him|her|men|man|reavers?|bandits?|robbers?)\s+(?:to\s+)?(?:leave|go|move|clear off|be off)\b/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim, 'ask'), true;
   if (/^(?:throw|toss|give|feed|chuck|leave|drop|offer)\s+(?:(?:them|it|the wol(?:f|ves)|wol(?:f|ves))\s+)?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?:\s+(?:to|at|for|past|near|by)\s+.*)?$/.test(l) && wouldLeave(sim, 'meat')) return lure(sim), true;
+  // Nobody here, or not in a mood for it.
+  if (/^(?:pay|bribe)\b.*\bto (?:leave|go|move|clear off|be off|go away)$/.test(l) && !sim.parser.parse(line).ok) return sim.say(sim.content.frontier!.text.leave.nobody), true;
   return false;
 }

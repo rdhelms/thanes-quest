@@ -141,7 +141,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
   const short = wanting(sim, r);
   if (short.length) {
     const from = short.map(([id]) => w.from[id]).filter(Boolean)[0] ?? '';
-    return said(sim, `It takes ${parts(sim, r)}${r.by ? `, and ${who(sim, r)} to make it` : ''}. ${w.want.replace('%s', listed(short.map(([id, n]) => sim.named(id, n))))}${from ? ` ${from}` : ''}`);
+    return said(sim, `It takes ${parts(sim, r)}${r.by ? `, and ${who(sim, r)} to make it` : ''}. ${w.want.replace('%s', listed(short.map(([id, n]) => sim.named(id, n))))}${from ? ` ${from}` : ''}${r.or ? ` ${r.or}` : ''}`);
   }
   if (r.by) {
     const by = r.by;

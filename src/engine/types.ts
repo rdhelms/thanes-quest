@@ -1913,6 +1913,8 @@ export interface MakeRecipe {
   by?: { who: string; silver: number; if?: Cond[]; not?: string; /** What they say to somebody short of it. */ short: string };
   /** What it does for whoever has it, in a sentence. */
   why: string;
+  /** Another way to come by one, told to whoever has not got what it takes. */
+  or?: string;
   done: string;
 }
 
