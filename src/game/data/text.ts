@@ -41,6 +41,7 @@ export const text: Record<string, string> = {
   emptyHanded: 'Nothing but the clothes you stand in.',
   noQuests: 'Nobody has asked anything of you yet.',
   useWhat: 'With what?',
+  pickFirst: 'You would have to pick it up first.',
   notCarried: 'You are not carrying that.',
   cantUse: 'You turn it over twice and learn nothing.',
   equipped: 'You ready the %s.',

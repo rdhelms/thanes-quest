@@ -40,6 +40,7 @@ export const drawn: Record<string, DrawnDef> = {
   longtable: { nouns: ['table'], look: 'A long table of scrubbed boards, with benches either side.' },
   bench: { nouns: ['bench'], look: 'A bench, worn smooth by a great many sitters.' },
   stool: { nouns: ['stool'], look: 'A three-legged stool.' },
+  pegs: { nouns: ['bearcloak', 'pegs'], of: 'cloth', look: 'A row of pegs, with cloaks hung up on them to dry.' },
   shield: { nouns: ['shield'], look: 'A round shield hung on the wall, its paint gone dull, with an iron boss.' },
   raven: { nouns: ['raven'], look: 'A raven. It has the look of a bird that knows something.' },
   // The ways through the first wall.

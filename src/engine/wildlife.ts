@@ -17,7 +17,7 @@ import { all, run } from './rules';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
-import { flyLow, lyingUp, sheltering, shyIn } from './weather';
+import { filled, flyLow, lyingUp, sheltering, shyIn } from './weather';
 import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
@@ -695,7 +695,7 @@ function watch(sim: Sim, w: WildlifeDef, noun?: string): boolean {
 /** "Where do the deer sleep?": answered from what has been watched, or found out. */
 function whereabouts(sim: Sim, w: WildlifeDef, noun: string): boolean {
   const kind = kindNamed(sim, noun);
-  if (!kind) return false;
+  if (!kind) return sim.content.frontier?.afar?.some((x) => x.nouns?.includes(noun)) ? (sim.say(w.words.whereAfar), true) : false;
   if (kind === w.herd.kind) {
     // Here, if they keep this place; else from the herds watched.
     const here = (sim.room.spawns ?? []).find((s) => s.herd && s.kind === kind);
@@ -937,6 +937,8 @@ export function wildLine(sim: Sim, line: string): string {
   if (where2) {
     const n = sim.parser.nounsIn(where2[1])[0];
     if (n && kindNamed(sim, n) && !animals(sim, n).length) return `whereabouts ${where2[1]}`;
+    // Something standing far off is where it can be seen to be.
+    if (n && sim.content.frontier?.afar?.some((a) => a.nouns?.includes(n))) return `${sim.things().some((t) => t.id.startsWith('far.') && t.nouns.includes(n)) ? 'look' : 'whereabouts'} ${where2[1]}`;
   }
   // A bird is whichever bird is about: "shoot the bird" where there are ptarmigan and no ravens.
   if (/\bbirds?\b/i.test(line) && lifeHere(sim, 'ptarmigan') && !lifeHere(sim, 'raven')) line = line.replace(/\bbirds?\b/gi, 'ptarmigan');
@@ -959,6 +961,10 @@ export function wildAbout(sim: Sim): string {
   const out: string[] = [];
   const st = sim.state.flags[`snare.${sim.state.room}`] ? snareState(sim) : 'none';
   if (st !== 'none') out.push(st === 'hare' ? w.words.aboutSnareHare : w.words.aboutSnare);
+  // Signs of what is not to be seen just now: a hare's run, until new snow lies on it, and fish going by under the ice.
+  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(w.words.aboutRun);
+  const ice = (sim.room.things ?? []).some((t) => t.id === 'hole') && !wildTest(sim, 'hole');
+  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(w.words.aboutFish);
   const ravens = ravensNear(sim);
   if (ravens.length) out.push(w.words.ravensAfar.replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
   return out.join(' ');

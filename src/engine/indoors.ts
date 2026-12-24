@@ -968,7 +968,7 @@ function pegs(sc: Scene, p: P): void {
     [0.52, R.blue, 30],
     [0.82, R.grey, 36],
   ];
-  for (const [u, ramp, len] of cloaks) {
+  for (const [u, ramp, len] of p.v === 'two' ? cloaks.slice(0, 2) : cloaks) {
     const cx = Math.round(x0 + u * w);
     sc.put(cx, y - 1, R.wood, 0.6, 96);
     for (let k = 0; k < len; k++) {

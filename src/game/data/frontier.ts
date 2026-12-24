@@ -451,7 +451,7 @@ export const frontier: FrontierDef = {
       at: 'hangtree', v: 'oak', reach: 5,
       look: [
         'Far off, {way}, a great dead tree stands up out of the country, dark against the snow.',
-        'On the skyline, {way}, there is a tree with no leaves on it, bigger than any tree has a right to be.',
+        'On the skyline, {way}, there is a tree with no leaves on it, and nothing near it half as tall.',
         'A long way off, {way}, one black tree stands up out of the snow with nothing else near it.',
       ],
       near: 'Not far off, {way}, a great dead oak stands over the country, black and bare. There is something in its branches.',
@@ -486,7 +486,7 @@ export const frontier: FrontierDef = {
     quiet: 1,
     called: {
       village: 'Hollowmere', barrow: 'the barrow', tarn: 'the tarn', ridge: 'the ridge', pinewood: 'the pinewood',
-      farm: "Gorm's farm", camp: 'the bandit camp', ford: 'the ford',
+      farm: "Gorm's farm", camp: 'the hollow', ford: 'the ford',
     },
     // Every road in the valley is somewhere in particular, to the people who walk it every day.
     roads: {
@@ -498,7 +498,7 @@ export const frontier: FrontierDef = {
       '0,-1': {
         look: 'The path climbs gently from the village toward the barrow. It is kept wide, wider than a path needs to be, and two old stones stand one each side of it, the way people stand either side of a door.',
         things: [{ nouns: ['menhir'], look: 'Two grey stones, shoulder high, leaning a little toward each other across the path. Nothing is cut on either. Everybody who carries anybody up to the barrow goes between them.' }],
-        props: [{ t: 'stone', x: 124, y: 114, h: 26, v: 'b', seed: 41 }, { t: 'stone', x: 196, y: 114, h: 24, v: 'c', seed: 42 }],
+        props: [{ t: 'stone', x: 124, y: 114, h: 26, v: 'plain', seed: 41 }, { t: 'stone', x: 196, y: 114, h: 24, v: 'plain', seed: 42 }],
       },
       '-1,0': {
         look: 'Open grazing west of the village, under the snow. The boulders beside the path are rubbed smooth at the height of a sheep, and a hurdle fence runs along below it, to keep the flock off the road in some summer when there was a flock.',
@@ -821,7 +821,7 @@ export const frontier: FrontierDef = {
       first: ['The Dead', 'The Drowned', 'The Ashen', 'The Bone', 'The Hanging', 'The Pale', 'The Grey', 'The Burnt', 'The Whispering', 'The Widow'],
       second: ['Wood', 'Stand', 'Copse', 'Trees', 'Thicket', 'Grove', 'Holt'],
       look: [
-        'Every tree here is dead: bare trunks, bare limbs, bark gone grey. There are no birds.',
+        'Every tree here is dead: bare trunks, bare limbs, bark gone grey. Nothing sings in them.',
         'A wood that died standing. The snow lies on the branches in thin lines, like chalk on a slate.',
         'Dead trees, and no sound in them at all.',
         'Dead trees, stripped of their bark by the wind and worn smooth, like wood the sea has had.',

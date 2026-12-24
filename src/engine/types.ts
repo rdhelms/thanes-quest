@@ -228,6 +228,8 @@ export interface ThingDef {
   /** How close the player must be to touch it. */
   reach?: number;
   look: string;
+  /** What it is made of, where its nouns do not say (a kind in Content.matter). */
+  of?: string;
   /** Other descriptions, used instead while their conditions hold. The first that fits wins. */
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
@@ -1301,6 +1303,9 @@ export interface BrewWords {
   nothingOf: string;
   recipes: string;
   noRecipes: string;
+  /** Gone looking for a plant that was here: picked already, or not showing in this weather. `%s` is the plant. */
+  had: string;
+  covered: string;
   /** Said once, the first time a draught is made. */
   firstBrew: string;
   /** %s: the effects of a plant known so far. */
@@ -1358,10 +1363,65 @@ export interface ColdDef {
     deadfall: [string[], string[]];
     /** Said on gathering an armful of the dead wood. */
     gather: string;
+    /** Said when it is taken off a stack nobody owns. */
+    gatherPile?: string;
   };
 }
 
+/**
+ * What things are made of (see matter.ts). A line typed at something that has no answer of its own
+ * is answered by the kind of thing it is; a kind with nothing to say leaves it to the one it is `of`.
+ */
+export interface MatterDef {
+  /** What a fire can be lit with, and what is said with none of it. */
+  spark: Cond;
+  noSpark: string;
+  /** Words for what is always there, out of doors and under a roof. */
+  always: { open: string[]; roofed: string[] };
+  /** Verbs answered as another is, where a kind has nothing to say for them. */
+  kin: Record<string, string>;
+  /** What it is to use a thing carried on something, by its id or its kind: "use flint on tree". */
+  tools: Record<string, string>;
+  /** Kinds that are somebody's where somebody lives, and what is said on trying to take them. */
+  owned: { kinds: string[]; say: string; other: string };
+  /** Words that say there is something to be read. */
+  writing: string[];
+  /** Drawn things that can be broken up, out in the wild where nobody owns them, by type of prop. */
+  breaks: Record<string, { into: string; give?: string; say: string; word: string }>;
+  /** The verbs and words that break them. */
+  breakers: string[];
+  /** What is left of them: a prop to draw, and what it answers to. */
+  broken: Record<string, DrawnDef & { kind: string }>;
+  /** Said of it in the look of the place. */
+  brokenAbout: string;
+  /** Firewood got out of it. */
+  gatherBits: string;
+  kinds: Record<string, MatterKind>;
+  /** Kinds by the game's own noun, for words no kind claims. */
+  nouns: Record<string, string>;
+}
+export interface MatterKind {
+  of?: string;
+  words: string[];
+  says: Record<string, string | MatterLine[]>;
+}
+export interface MatterLine {
+  if?: Cond[];
+  /** Only where a fire is burning at it. */
+  lit?: boolean;
+  /** Only under a roof with a fire in, where nothing is frozen. */
+  snug?: boolean;
+  /** Only where it is here to be seen, and not only spoken of. */
+  here?: boolean;
+  say?: string;
+  /** Warmth gained, or lost. */
+  warm?: number;
+  /** Something done, that says what it did, or does nothing and leaves it to the next line. */
+  act?: 'gather' | 'kindle' | 'enter';
+}
 export interface DrawnDef {
+  /** What it is made of, where its nouns do not say (a kind in Content.matter). */
+  of?: string;
   nouns: string[];
   look: string;
 }
@@ -1369,6 +1429,8 @@ export interface DrawnDef {
 export interface Content {
   /** Props drawn, by type: what they answer to and look like, where nothing in the room does. */
   drawn?: Record<string, DrawnDef>;
+  /** What things are made of, and what each kind of stuff answers to a verb or a runeword. */
+  matter?: MatterDef;
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;
@@ -1477,6 +1539,8 @@ export interface RoomState {
   stored?: Record<string, number>;
   /** When each thing that grows back was taken. */
   goneAt?: Record<string, number>;
+  /** Drawn things broken up here: "type:x,y". */
+  broken?: string[];
 }
 
 export interface Pile {

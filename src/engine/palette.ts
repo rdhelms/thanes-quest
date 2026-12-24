@@ -42,6 +42,8 @@ const RAMPS = {
   star: ['#aab4d8', '#fff6d6'],
   /** Whatever a fire lights, out of doors at night: lit from within, so night does not dim it. */
   ember: ['#3a2420', '#6a3c2c', '#985a38', '#c4824c', '#e8b070'],
+  /** A pale coat by moonlight, against blue snow: night does not dim it, or a white bear would be lost on it. */
+  moon: ['#59678c', '#aebcd8', '#d3deee', '#f4f8fd'],
 } as const;
 
 export type RampName = keyof typeof RAMPS;
@@ -57,7 +59,7 @@ export const PALETTE: RGB[] = [[0, 0, 0]];
 const rampIdx: number[][] = RAMP_NAMES.map((n) => RAMPS[n].map((c) => PALETTE.push(hex(c)) - 1));
 
 /** Colours that give their own light (flame, rune-glow): night does not dim them. */
-export const GLOWING = new Set<number>([...rampIdx[R.fire], ...rampIdx[R.glow], ...rampIdx[R.star], ...rampIdx[R.ember]]);
+export const GLOWING = new Set<number>([...rampIdx[R.fire], ...rampIdx[R.glow], ...rampIdx[R.star], ...rampIdx[R.ember], ...rampIdx[R.moon]]);
 
 /**
  * For each colour, the ember tone it takes in firelight at night: [at the edge of the light, close
@@ -85,8 +87,13 @@ export const UI = {
   self: PALETTE.push([250, 250, 240]) - 1,
   foe: PALETTE.push([255, 92, 72]) - 1,
 };
-// Those outlines are there to be seen, so night does not dim them.
-GLOWING.add(UI.self).add(UI.foe);
+// Those outlines are there to be seen, so night does not dim them; nor the marks of a fight (the
+// warning of a blow, how much life a foe has left, the burst where a blow lands).
+for (const c of [UI.self, UI.foe, UI.gold, UI.health, UI.white, UI.grey]) GLOWING.add(c);
+
+/** Ramps so pale that by night they are lost against the snow: drawn in moonlight instead, from this
+ * far into the night (0 to 1). */
+export const PALE = new Map<number, number>([[R.cream, 0.5], [R.white, 0.5], [R.snow, 0.72], [R.ice, 0.85]]);
 
 /** Background colour for a material at a brightness (0..1): neighbouring steps blend by ordered dither. */
 export function sceneColour(ramp: number, shade: number, x: number, y: number): number {

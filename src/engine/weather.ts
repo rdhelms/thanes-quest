@@ -405,7 +405,7 @@ export function skyLook(sim: Sim, ravens: boolean): string {
   const d = defOf(sim, k);
   const night = sim.daylight() < 0.35;
   const w = sim.content.weather!.words;
-  const now = broken(sim) && (d.cloud || d.sight) ? String(k === 'fog' ? w.solFogLook : w.solLook) : stilled(sim) && d.fall ? String(w.stillLook) : pick(night && d.lookNight ? d.lookNight : d.look, sim);
+  const now = broken(sim) && (d.cloud || d.sight) ? String(k === 'fog' ? w.solFogLook : night ? w.solNightLook : w.solLook) : stilled(sim) && d.fall ? String(w.stillLook) : pick(night && d.lookNight ? d.lookNight : d.look, sim);
   return [now, ...signs(sim, ravens)].join(' ');
 }
 
@@ -432,7 +432,10 @@ export function weatherTick(sim: Sim): void {
   const w = sim.content.weather;
   if (!w || sim.state.tick % w.slot || !skyOn(sim)) return;
   const [was, now] = [skyAt(sim, sim.state.tick - 1), skyAt(sim, sim.state.tick)];
-  if (was !== now) sim.note(pick(defOf(sim, now).comes, sim));
+  if (was === now) return;
+  // Prints on the ground are the first thing it takes: said while they can still be followed.
+  const prints = STORMY.includes(now) && skyBites(sim) && !filled(sim) && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks'));
+  sim.note(pick(defOf(sim, now).comes, sim) + (prints ? ` ${w.words.filling}` : ''));
 }
 
 /** A runeword said out in the weather: SOL breaks the cloud for a moment, VETH tears a fog, ISKA holds the falling snow and the wind. */
@@ -444,7 +447,7 @@ export function wordOnSky(sim: Sim, kind: string, long: number): void {
   const t = sim.state.tick;
   if (kind === 'smite' && (d.cloud || d.sight)) {
     sim.state.flags['sky.sol'] = t + Math.round(400 * long);
-    sim.note(String(k === 'fog' ? w.solFog : k === 'blizzard' ? w.solStorm : w.solBreak));
+    sim.note(String(k === 'fog' ? w.solFog : k === 'blizzard' ? w.solStorm : sim.daylight() < 0.35 ? w.solNight : w.solBreak));
   } else if (kind === 'push' && k === 'fog') {
     sim.state.flags['sky.gust'] = t + Math.round(300 * long);
     sim.note(String(w.vethFog));

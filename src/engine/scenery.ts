@@ -36,7 +36,7 @@ function stone(sc: Scene, p: P): void {
       else sc.put(px, py, R.rock, 0.56 - 0.3 * nx + (fbm(px * 0.3, py * 0.2, seed, 3) - 0.5) * 0.3 - (py > y - 3 ? 0.1 : 0), y);
     }
   }
-  glyph(sc, Math.round(x + h * 0.035), Math.round(y - h * 0.5), p.v, h / 22, lit ? R.glow : R.rock, lit ? 0.95 : 0.12, y);
+  if (p.v !== 'plain') glyph(sc, Math.round(x + h * 0.035), Math.round(y - h * 0.5), p.v, h / 22, lit ? R.glow : R.rock, lit ? 0.95 : 0.12, y);
   sc.blockEllipse(x, y - 1, h * 0.2, 3);
 }
 
@@ -574,6 +574,29 @@ function barrel(sc: Scene, p: P): void {
     }
   }
   sc.blockEllipse(x, y - 1, 8, 2.5);
+}
+
+/** Something wooden, broken up: staves and rails lying every way. */
+function splinters(sc: Scene, p: P): void {
+  const { x, y } = p;
+  for (const [dx, dy, ex, ey, s] of [[-9, -1, 5, -4, 0.5], [-5, 1, 9, 0, 0.66], [-2, -5, 6, 1, 0.42], [-8, -4, -1, 1, 0.6], [2, -3, 11, -5, 0.5]] as const) line(sc, x + dx, y + dy, x + ex, y + ey, R.wood, s, y, 1.8);
+}
+
+/** Crockery, trodden small. */
+function sherds(sc: Scene, p: P): void {
+  const { x, y } = p;
+  for (let k = 0; k < 16; k++) {
+    const px = Math.round(x - 11 + 22 * hash2(k, 3, 611));
+    const py = Math.round(y - 4 + 6 * hash2(k, 5, 612));
+    sc.put(px, py, R.leather, 0.45 + 0.3 * hash2(k, 7, 613), y);
+    if (k % 3) sc.put(px + 1, py, R.leather, 0.35, y);
+  }
+}
+
+/** A heap of snow that was something. */
+function heap(sc: Scene, p: P): void {
+  const { x, y } = p;
+  for (let py = y - 6; py < y; py++) for (let px = x - 9; px <= x + 9; px++) if (((px - x) / 9) ** 2 + ((y - py) / 6) ** 2 < 0.8 + 0.4 * hash2(px, py, 614)) sc.put(px, py, R.snow, 0.9 - 0.02 * (px - x), y);
 }
 
 /** An anvil on its block. `w` makes a bigger one; `ramp` makes it of something other than iron. */
@@ -1302,6 +1325,9 @@ Object.assign(PROPS, {
   barrel: shaded(barrel, 4, 10, 2.5),
   anvil: shaded(anvil, 4, 11, 2.5),
   signpost: shaded(signpost, 5, 8, 2),
+  splinters: draw(splinters),
+  sherds: draw(sherds),
+  heap: draw(heap),
   bridge: draw(bridge),
   hearth: draw(hearth),
   table: draw(table),
