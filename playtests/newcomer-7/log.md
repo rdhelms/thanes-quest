@@ -874,3 +874,41 @@ except that I cried twice and laughed at a seven year old who called me Door. Yo
 I never did. Talk to everybody, and do type to the people at the pass.
 Marked down for: getting lost in the middle, the map being vague, a chest with the same sad thing in it
 as another chest, and the picture telling you the ending before the words do. Stay at the feast.
+
+## Paying
+Yes, $5, and I'd have paid it at the end of the first hour (I said so then, before I knew the rest). I'd
+not feel done. It's a film ticket's worth of evening for less than a coffee and cake. I wouldn't pay $5
+for more of the wandering about; I would for another story as good as Ragna's or Asgerd's.
+Tell a friend: yes, two of them by name. "It's a bit like reading a really good short book where you're in
+it. It looks like 1988. Get to the bit with the footprints and ring me."
+Would I come back tomorrow: after the first night yes, after the second yes (to tell Fenn), after the
+third no, it's finished. If I heard there was a new story in it I'd open it that evening.
+
+## Anything else
+**The systems, as she met them**
+- **Cold**: noticed (frost in the corners of the picture, a line now and then). Never in danger. It
+  mattered once, choosing between the cloak and the muffler, and that annoyed me.
+- **Weather**: noticed, liked. Snow thickening and tracks filling is lovely. The sun coming through when I
+  said SOL was the best use of it. The words and the picture don't always agree.
+- **Animals**: delighted. The hare, the wolf that growls "this is mine" and means it, ravens over a kill.
+  They're not just things to hit, and you learn how to pass them.
+- **Plants**: noticed, picked four, used none. Confusing: names, no use I could see without a pot.
+- **Making things**: the hut, yes, delighted. Brewing, skins, tempering, no: long lists I skipped.
+- **A home**: the cosiest half hour in it, and then no reason to go back.
+- **Level, Lore, Mana, load**: meant nothing to me. Picked Health each time to make the box go away.
+
+**About this test, so nobody leans on it too hard**
+- The tester is an AI playing a person. "I cried", my sister, my mum, my kids are what this person would
+  say, not evidence that somebody did. Weigh the exact words quoted, where I got lost, what I nearly missed
+  and what broke, over how pleased I sound. I guessed the ending an hour early, and I'm told to be harsh on
+  a story I like: the middle hour and the world after the ending are the honest weak spots.
+- Before starting I'd been shown the owner's vision and some project notes (top of the log). A real
+  newcomer wouldn't have. Between sittings I was also working from my own notes rather than fresh memory,
+  so "From memory" is kinder than a real person's would be.
+- **The clock.** It says 4 h 46. It leaps on Continue after a reload (18 minutes, then 48), and a little on
+  Sleep, Wait and leaving the feast. The 48 is about the length of the whole saved game, so it looks as if
+  the play tool counts a loaded game's time over again. My own reckoning is about 3 h 18.
+- One of my calls ran without my tester name set, so the tool wrote a folder called playtests/tester. I took it
+  off the branch again. It may still be in the branch's older commits. Nothing in the game was changed.
+- Some buttons only failed for the tool (a tap while a message was open, or a list still sliding). I've left
+  those out of the list above, apart from the bed for a night, which a real thumb could do too.
