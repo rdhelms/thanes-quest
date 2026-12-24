@@ -138,3 +138,29 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
   Did I see it coming? Yes, from the hall. Did it make sense looking back? Perfectly. The pleasure isn't surprise, it's proof.
 - (Prose: "like seed in a jar", "as fixed as nails", "on a thread": three similes in five sentences. One's enough. The jar.)
 - DOESN'T FIT (noticed): the tower "on a hill"; Gorm said "a morning down the south road" and it's two screens past the ford. LOOK tells me twice that the man is watching me ("The camper is on his feet with a bow..." "The man by the fire keeps to it, with an arrow on the string...").
+
+### Runa (2 h 40)
+- "And she's breathing?" / You think about it. You cannot remember having seen her breathe. / Runa stops pouring for a moment, and then goes on. — Hairs on my arm. 
+- The stone by the tower: "I traced it, and it tasted of nothing. Marta traced it and went white... and that night the milk froze in her mother's pail... You've had your hand on it. I can see that much. Then go and look at that hall again." She *knows I learned the word*. 
+- Runa has her own voice: dry, a bit vain ("They're mine, whatever she tells you"), a grudge against Halla ("she'll give you a different reason every time, and they're all true").
+- TOLD: the great stone table, three ridges south & one east; the way through the wall is a gap two ridges west, one south; "Something always lives in a gap." TOLD: red moss is what makes the draughts mend. TOLD: the bottle will mend her "if she can swallow it".
+- Alchemy: it's Skyrim's rules (taste for one effect, two things sharing an effect). At least it's told by a person in two sentences.
+- World is walled in by rock to the south, I've seen it. "the wall, as it has been for miles".
+
+### The hall again (2 h 47)
+- Coming back in: "You stand inside the door and watch her lips move, and this time you hear what they say. You know that word. Your fingers remember it."
+- I asked her outright. ASK MARTA ABOUT ISKA: "I don't know what you mean," says Marta, and **her lips are still for exactly as long as it takes her to say it.** — That is as good a sentence as I've met in any game. 
+- TAKE MARTA'S HAND: "Whatever she is doing, she is doing it with that one." Everything I try has been thought about.
+- "If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by... And if it doesn't catch?" 
+- "When I stop. Not before." Then she stops, a breath comes out "in a long thin thread of white, and goes on coming", and the game *waits for me to type LIGHT FIRE.* My hands actually hurried. I typed it. It didn't lie down.
+- "The girl's chest does not move. Marta's hand is on it." [Enter] "Then it moves."
+- Then the ring: "Thane of Hollowmere," she says. And the whole village in blankets in a hall gone from blue to gold. (hall-fire.png) 
+- **This is now the wow.** 2 h 47, and the climax was one verb I'd typed twenty times. Better than a boss fight. My person rang his brother.
+- Editor: "It is the best noise you have heard in this valley." Cut. I know it is. / "She looks at you for a long time." The drum again. / Marta tells me the whole mechanism ("If I stop, she breathes out"), but by then I'd earned it.
+- DOESN'T FIT (small): "She keeps both her hands on the girl", one line after I'd TAKEN her free hand, which wasn't on the girl. 
+- PUZZLE: fair. Rule learnt at the stone, told by Runa, wood needed (I had one armful left over from the hut in the wild), and "It won't take, while I—".  The one bump: she says "Put it on the table" and then nothing. I'd tried asking her about ISKA; for a minute I didn't know what the game wanted.
+- 2 h 53. The feast is people not saying things: Odd "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. ... For once he has nothing to say about iron." Halla "with no fire left to feed, is asleep on her feet". Each one pays off the first thing I heard from them. Best writing yet, and none of it is needed.
+- DOESN'T FIT (noticed): TALK TO SIGRUN: "Sigrun is not here", though "All of Hollowmere has come in." Where did I put my three robbers?
+- "I've swept it forty years." So those were Marta's boot prints at the barrow (TOLD, the swept step: answered). A place in the barrow swept clean for nobody, a cup poured for nobody, a bench nobody may sit on, three Elders who don't know why. "You can have the ring. I'll keep the broom."
+- THEORY (2 h 53): what Marta did to the valley, somebody did to the whole north. A Thane, long ago, went north and said ISKA to hold something, and is still holding it. That's why Eldmark "got too cold to keep", why the dead walk north, why it all leans that way. The cup and the swept place are his. And the ending will be the hall again, at the size of the world: somebody will have to talk him into stopping. If I'm right I'll be proud and a bit sad to have got it before going anywhere. We'll see if there's a turn I haven't seen.
+- The magic coal: "Breathe on that and it'll bring you back... One, and what you can carry in your arms." Fetch-home spell, with a promise in "in your arms". 
