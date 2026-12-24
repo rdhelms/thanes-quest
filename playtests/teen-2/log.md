@@ -133,3 +133,30 @@ The guy with the bow standing 2 metres away watched me stop the snow in mid-air 
 I TAKE IT BACK. Talked to him: "Whatever it was you did to my fire, don't do it again... It got up. I'd like to know why it lay down." LOL. This game remembers everything.
 DOESN'T FIT: hang on, the word is actually still holding when he says that (the log says "Everything near you stops where it is, and stays stopped for as long as you stand still", and the fire's drawn flat). So he's frozen, and telling me the fire "got up". shots/camper-talks-while-stopped.png. Cost: nothing really, noticed it after laughing.
 01:47. Said ISKA in front of Marta. "Marta's head comes round as if you had called her by her name... 'Don't,' says Marta. 'Please. Not in here.'" She's never said please. GOOSEBUMPS. The game let me confront her with magic instead of a dialogue option.
+Typed "let go" at Marta: "If I stop, she breathes out. And there is nothing in this hall to breathe in by." OHH. So she needs a warm room: lay the fire, get her to stop at the exact second. Typed "word": "I don't know what you mean," says Marta, and her lips are still for exactly as long as it takes her to say it. BRILLIANT. It answers actual sentences I thought of.
+01:53. OH MY GOD. "She stops." and you see Tova's breath go up as a white thread and you have to light the fire RIGHT THEN and the whole hall turns gold. Shots: she-stops.png, hall-lit.png. "The girl's chest does not move. Marta's hand is on it. / Then it moves." I was holding my breath, not even joking.
+And then the entire village sneaks in in their blankets to see if it took. And I'm "Thane of Hollowmere"!! She gives me a ring!
+That's the biggest wow. It beats the dog. I figured out what was going on MYSELF, from the word, and then I got to do it with my own hands: put the bottle down, lay the log (that I'd chopped an hour ago for no reason!), strike the flint.
+"It is the best noise you have heard in this valley." - that line tells me what to feel a bit. Could cut it.
+Did they give me too many buttons? "Lay the log on the hearth" and "Put the bottle on the table" pretty much told me what to do. But I'd already guessed.
+Went round talking to everyone. Halla "with no fire left to feed, is asleep on her feet at the back of the hall. Nobody wakes her. You do not either." <- perfect ending for her. Odd holding his daughter's foot "the way you would hold a tool you had thought was lost". OK.
+Typed "sit on throne": "Marta looks at you. You discover you were only admiring the carving." LMAO.
+Bench: STILL "Not there." and the cup "is for whoever it's for". So there's more. I want to know. 
+"all of them" came in but Fenn, Eyvind, Sigrun "is not here". A bit sad the robbers weren't there, they'd only just moved in.
+01:58. A coal in a horn box that teleports me home to the hall ("A coal knows its own hearth"). And Marta: someone's kept a clean-swept empty place in the barrow for forty years and nobody knows who for. "You can have the ring. I'll keep the broom." So there's a grave swept for me?? Or for a king who's coming back? THEORY: the cup, the bench, the swept place are all the same person: somebody buried up there who's going to come back and sit down for a drink.
+"There is frost on the inside of the shutters, all the same." - so the cold's not only Marta. OK sequel hook. I'm staying.
+02:01. TOVA NAMED ME BISCUIT. "You tell her you have not. She accepts this at once, as a thing that can be mended. 'Then you're Biscuit,' she says." I am Thane Biscuit. I will not be changing it. (There's an option to "tell her a name", no thank you.)
+Marta: "I could count, Thane. I knew what it was costing, by the second day. I could not stop." Oof.
+"He'll tell you it's my fault. He'll be half right."
+New stuff: go to Fenn at the tarn (main), mend empty houses for the people sleeping on Halla's floor (OK so that's the settlers thing, I know from the file list there's one, but anyone would get it from this), reavers with a sledge at Thorn Dell (25 silver).
+
+## Stopped (first evening), 02:01 by the clock
+
+It's late, I've finished the first story, somebody would be telling me to go to bed. Would I open it tomorrow without being reminded? YES. Reasons: 1) I want to know who the cup and the bench and the swept grave are for, 2) my house, 3) I'm called Biscuit now. I'd be thinking about it at school.
+
+## Retelling
+
+OK so the fires went out because the old lady had this magic word that stops things, and the little girl was dying, and she stopped her. Mid-breath. For nine days she sat there saying the word and it was stopping every fire in the valley too, and she KNEW, and she couldn't let go. And you find the same word on a rock and you go back and you hear what she's whispering. Then you have to build the fire, talk her into letting go, and light it in the one second before the girl runs out of breath. And the whole village comes in in their blankets. The girl calls you Biscuit. Also I've got a house. You can make mittens.
+
+**Against the bar.** Nearest to wow: "She stops." and the fire. Furthest: the first half hour being nothing but talking, and Ash not being pettable. What'd stay with me: that she knew what it was costing by the second day and couldn't stop. That's a real thing people do. It's a better twist than most of the fantasy I read, because nobody's evil.
+
