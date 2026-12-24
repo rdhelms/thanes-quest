@@ -727,3 +727,14 @@ The bar as I was given it: does it make people say "wow". I said it out loud, by
 **Lines I'd cut, being the hard editor:** Odd's "That's the trouble with it" (the first sentence had done it). Marta's "I knew what it was costing, by the second day. I could not stop" (we know). "It tastes like summer." "Felled 6 foes, and walked away from each." Every third "she puts a stick on". The crows, once and for all.
 
 **The one change that would do most:** make the world *keep up with what you've done*, and give those things their moment. Every one of my worst entries is the same fault: the game wrote the scene and then didn't let it land in its own time. Let Ragna be buried at first light, with me there. Let Asgerd take the wood. Let the feast answer about the boy. Let the reavers bury their dead by the next morning. Let me tell Marta. I'd do that before adding a single new place.
+
+## Against the alternatives
+The question is where I'd put it for what I got from the time, best first.
+1. **A novel (a very good one).** Still first. A great novel would have done all of this without once telling me "An old man is not here", and it wouldn't have the pines in it. But I couldn't have typed her name into a novel. For the last two hours this ran it close.
+2. **This game.** It gave me more moments I'll keep than anything I've played in some years, and more small embarrassments too. It's above the next one because of what happens when you type.
+3. **A recent narrative indie, the good kind.** More polished, better looking, no clangers, and shorter. In most of those I watch somebody sad and walk to the next conversation. Here I did it. If I were in a mood to be let down by nothing at all, I'd pick the indie.
+4. **The best Sierra adventure I remember** (Quest for Glory, for me). Honestly beaten, on writing and on fairness. What that still has over this is a town I could draw from memory, jokes I shared with my brother, and pictures of the inside of every place. Here the Shut House is a paragraph over a picture of its outside.
+5. **A tabletop D&D session.** Different thing. A good table would have taken the firewood. That's its whole argument, and it's a strong one: a person would have *said yes*. But a table with my friends has never made me sit still like the Hollow did.
+6. **A big open-world RPG.** Last, for this weekend. It'd win on vast, easily, and on things to do with your hands. But I've put a hundred hours into those and can't tell you what a single person in them wanted.
+
+With an ordinary weeknight and no brain left, 6 goes to the top. This one wants you awake.
