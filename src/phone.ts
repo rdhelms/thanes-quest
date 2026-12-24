@@ -584,8 +584,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
         moreButton.replaceChildren(glyph(all ? 'down' : 'more'));
         moreButton.setAttribute('aria-label', all ? 'Fewer things to do' : `${here.length - room} more things to do here`);
       }
-      // The rest of them are a tap away, by the last that shows.
-      deeds.replaceChildren(...buttons.slice(0, -1), el('div', 'last', ...(extra ? [moreButton] : []), ...buttons.slice(-1)));
+      // The rest of them are a tap away, by the shortest that shows; and all of them together are a list, that scrolls if it must.
+      const open = extra && all;
+      deeds.classList.toggle('all', open);
+      const least = shown.reduce((b, o, i) => (o.label.length < shown[b].label.length ? i : b), 0);
+      if (open) deeds.replaceChildren(...buttons, el('div', 'last', moreButton)), (deeds.scrollTop = 0);
+      else deeds.replaceChildren(...buttons.map((b, i) => (extra && i === least ? el('div', 'last', moreButton, b) : b)));
     }
     // With the keyboard up, the same things over it: they are also a lesson in what can be typed.
     if (shell.writing) {
