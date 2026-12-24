@@ -425,3 +425,26 @@ Said ORUN in the village because it hasn't had much use: it shows you a bundle o
 DOESN'T FIT: Sigga and Odd are at the feast, and Sigga and Odd are out in the square, both in the same minute. I walked out of the door past the people I'd just been sitting with. And the snow figure "in the square stands... there is nobody about" is now being built again. Small, but it's the kind of thing that turns a room back into a menu.
 DOESN'T FIT (words/picture): "The Village is thawing, brown and wet": fine, but River Ford one screen on is nearly bare and Hollowmere is still white. OK, patchy. I'll allow it.
 Going to the barrow to see where they put them.
+
+**7h15, the barrow, after.** (shot: barrow-after) "The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet." And that's drawn: a big trampled brown patch at the door. That's how you do it.
+Then I said ORUN at the door:
+> "The place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning."
+TOVA GAVE THEM HER BLANKET. That's it, I'm done, that got me. Nothing told me to come here. No arrow, no marker. That's the true last page of the book and it's behind a word you have to think to say at a door you have to think to walk back to. That is worth more than any achievement. +5 points, which I'd rather it hadn't given me.
+Tried to leave Tova's muffler: "Tova would know. Somehow, from the other end of the valley, she would know." Tried to leave the ring: "It does not come off as easily as it went on." OK!! Both written for.
+Ragna's cairn's still there with the door-key.
+I'd call this the moment nearest to wow in the whole game with the reaver at the toll-house.
+
+Now I want to find what else ORUN and SOL do. The long mound that looked south with no way in. My theory was SOL.
+
+DOESN'T FIT (the map): place names sit halfway between two drawings, so you read them against the wrong one. "The Shut House" is printed under the barrow-looking mound (which is "The Burnt Grove" when you put the cursor on it) and the actual Shut House is the cairn BELOW the label. Same with the Last Steading, printed under the stone circle. It's a beautiful map and I misread it three times.
+
+**7h29, the long way round, in spring.** OK this is what the game after the game is: ORUN, "see what's really there". I'm walking back through every place I've been and saying it.
+- The Cold Camp: "The wet ground gives up its footprints: one pair of boots, round and round the fire, and round again. Then one line of them goes straight off into the trees, long in the stride. None come back." (One pair. Alone. Then he heard it. Two plus two.)
+- The Shut House: "Under the hearthstone there is a crock, and in the crock, as dry as the day it was put there, a double handful of seed corn. And on the lintel, inside, cut small with a knife: a tally, in fives. It stops at thirty-one." HE KEPT THE SEED CORN. He starved, or froze, next to it, for thirty-one days, and didn't eat it. God almighty. That's a novel in two sentences. 
+- And: the house in the picture has bare ground and green round it, and the drift's still on the walls. (shot: shut-house-spring)
+- DOESN'T FIT: I'd love to TAKE the corn to Gorm (I carried seed grain home once already, this is the exact same shape!) or bury him now the ground's soft. "bury the old man" still says "An old man is not here." To his face. Twice now.
+- **The mound** at the Burnt Grove. My theory was SOL. WRONG: it's ORUN. "The snow on the mound goes clear as meltwater, and under it, at the south end, are three great stones, two on end and one across them, and a slab set in between: a door. The snow had kept it a long time." And it's DRAWN: a doorway appears in the hill. "It took a village to put it there."
+- "One of the dead is sitting here with its hands in its lap and its face to the north." "It has the look of somebody who walked a long way to hear a thing, and has heard it." 
+- DOESN'T FIT (picture): he's drawn standing bolt upright. The text is so good about him sitting that it's a real shame. Also "sit with him": "An old man is not here." (I didn't say old man.)
+- It's raining, out of a blue sky, while the words say the cloud's torn open and the sun's on the ground. Fine, April.
+There's a button that says "Push the slab". Here we go. Going down into a thing!
