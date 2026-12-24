@@ -373,6 +373,7 @@ export const vocab: VocabDef = {
     cage: ['birdcage', 'canary', 'finch'],
   },
   ignore: [
+    'inside', 'indoors',
     'the', 'a', 'an', 'at', 'to', 'of', 'with', 'on', 'in', 'into', 'about', 'from', 'my', 'some', 'for', 'please', 'and',
     'his', 'her', 'its', 'that', 'this', 'those', 'these', 'your', 'up', 'down', 'out', 'over', 'under', 'through', 'is', 'are',
     'onto', 'off', 'by', 'near', 'around', 'round', 'against', 'then', 'now', 'again', 'one', 'big', 'great', 'grey', 'small', 'smaller',

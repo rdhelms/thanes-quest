@@ -269,6 +269,7 @@ export class Sim {
     this.tell(e);
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
+    if (text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   private told(text: string): string {
@@ -276,6 +277,8 @@ export class Sim {
   }
   /** The last things told here, in the game's own voice. */
   heard: string[] = [];
+  /** The last things anybody has said here, for whatever they mentioned to be asked about. Not saved. */
+  spoken: string[] = [];
   /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
   sayWhenIdle(text: string): void {
     text = this.told(text);
@@ -793,7 +796,7 @@ export class Sim {
     const p = this.p;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
-    if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []);
+    if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []), (this.spoken = []);
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];

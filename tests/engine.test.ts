@@ -125,7 +125,7 @@ describe('simulation', () => {
     expect(type(sim, 'talk to woman')[0]).toContain('Still out here?');
     expect(type(sim, 'ask sigga about the barrow')[0]).toContain('the mound up north');
     expect(type(sim, 'ask sigga about snow')[0]).toContain('Every winter\'s colder');
-    expect(type(sim, 'ask sigga about stag')[0]).toContain('Nobody\'s said a word about that');
+    expect(type(sim, 'ask sigga about shield')[0]).toContain('Nobody\'s said a word about that');
   });
 
   it('cannot cross the river except by the bridge', () => {
@@ -1461,7 +1461,7 @@ describe('the people of the steadings', () => {
     const lived: Record<string, number> = {};
     for (let y = -10; y <= 10; y++)
       for (let x = -10; x <= 10; x++)
-        if (kindAt(content, x, y) === 'steading') for (const n of (roomOf(content, `wild_${x}_${y}`)!.npcs ?? []).filter((p) => !p.if?.some((i) => 'flag' in i && i.flag === 'thaw.home') && p.char !== 'snorri')) lived[n.char] = (lived[n.char] ?? 0) + 1;
+        if (kindAt(content, x, y) === 'steading') for (const n of (roomOf(content, `wild_${x}_${y}`)!.npcs ?? []).filter((p) => !p.if?.some((i) => 'flag' in i && i.flag.startsWith('back.')) && p.char !== 'snorri')) lived[n.char] = (lived[n.char] ?? 0) + 1;
     expect(lived).toEqual({ brekka: 1, ivar: 1, runa: 1 });
     for (const [who, [x, y]] of Object.entries(at)) expect(roomOf(content, `wild_${x}_${y}`)!.npcs![0].char).toBe(who);
   });
@@ -1634,7 +1634,8 @@ describe('a world that notices', () => {
     expect(type(cold, 'look')[0]).toContain('gone where there is a fire');
 
     const lit = thane('ford');
-    expect(folk(lit, 'inn')).toEqual(['halla']);
+    // And the three with no home to be sent to (data/settle.ts).
+    expect(folk(lit, 'inn')).toEqual(['dagny', 'halla', 'hild', 'torunn']);
     expect(folk(lit, 'hall')).toEqual(['marta', 'tova']);
     expect(folk(lit, 'village')).toEqual(['odd', 'sigga']);
     expect(folk(lit, 'pinewood')).toEqual(['toke']);
@@ -2140,7 +2141,7 @@ describe('places with names of their own', () => {
     sim = game('bellmere', 160, 158);
     sim.rs.actors = [];
     sim.teach('word:iska');
-    expect(type(sim, 'ring the bell')[0]).toContain('a long way out');
+    expect(type(sim, 'ring the bell')[0]).toContain('It is thin all round the bell');
     type(sim, 'iska');
     walk(sim, 0, -1, 14);
     expect(sim.p.dead).toBe(false);
@@ -2513,7 +2514,7 @@ describe('marks on the map', () => {
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(true);
     sim.drain();
     sim.enterRoom('bellmere', 60, 156);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you were sent to'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you had marked'))).toBe(true);
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(false);
     // A task's mark stays until the task is done.
     sim.state.flags['goal.gate'] = 'northgate';
@@ -3902,7 +3903,7 @@ describe('found by playing on past the cold hearth', () => {
     sim.state.flags['hearth.lit'] = true;
     expect(type(sim, 'ask elder about sheep')[0]).toContain('I count them');
     expect(type(sim, 'ask elder about snow')[0]).toContain('colder every day');
-    expect(type(sim, 'ask elder about stag')[0]).toContain('wish you had not asked');
+    expect(type(sim, 'ask elder about shield')[0]).toContain('wish you had not asked');
     // Ivar says she sang once. She says otherwise.
     expect(type(sim, 'ask elder about the rhyme')[0]).toContain("I don't sing");
   });

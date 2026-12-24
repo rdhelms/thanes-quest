@@ -3,7 +3,8 @@
 
 import { gainSkill, hostile, mend, threat } from '../engine/combat';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
-import { run } from '../engine/rules';
+import { toldAt } from '../engine/glimpse';
+import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
@@ -704,11 +705,20 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** Odd improves what the player carries. `arg` is "weapon" or "armor". Each step costs more than the last. */
+  /** What a find turned out to hold ("silver*14 ore*2"): the words of it are settled where it stands, as its telling is. */
+  spoils: (sim, arg) => {
+    for (const part of toldAt(String(arg ?? ''), sim.state.room, sim.state.flags).split(' ').filter(Boolean)) {
+      const [what, n] = part.split('*');
+      if (what === 'silver') sim.p.gold += Number(n ?? 1);
+      else sim.give(what, Number(n ?? 1));
+    }
+  },
+
   /** The country coming back (see engine/settle.ts): `arg` is what is done, or said. */
   settle: (sim, arg) => {
     const [what, of] = String(arg).split(':');
     if (what === 'give') settleGive(sim, of as Want);
-    else if (what === 'talk') settleTalk(sim, of);
+    else if (what === 'talk') settleTalk(sim);
     else if (what === 'carrier') carrierSays(sim);
     else if (what === 'mark') settleMark(sim);
     else if (what === 'sleep') settleSleep(sim);
@@ -836,11 +846,11 @@ export const behaviours: Record<string, Behaviour> = {
     }
     const n = Number(f['bounty.n'] ?? 0);
     // Each task lies further out than the last, and is somewhere still in need of it.
-    // Somewhere with something living in it by day, that nobody has been at yet.
+    // Somewhere with something living in it by day, that is there as things stand, and that nobody has been at yet.
     const fresh = (x: number, y: number): boolean =>
       !sim.state.rooms[wildId(x, y)]?.dead.length &&
       !tamed(sim, wildId(x, y)) &&
-      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => s.when !== 'night' && sim.content.enemies[s.kind]?.ai !== 'prey');
+      !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
     // Further out each time at first, starting just beyond the valley; after that, anywhere in the
     // far country that still wants it.
     const edge = sim.content.frontier?.valley?.reach ?? 1;
@@ -855,6 +865,8 @@ export const behaviours: Record<string, Behaviour> = {
       return;
     }
     f['bounty.room'] = def.id;
+    // What was news of the last of them is not news of this one.
+    delete f['bounty.news'];
     f['bounty.name'] = def.name;
     f['bounty.way'] = wayTo(found.x, found.y);
     f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
@@ -876,6 +888,22 @@ export const behaviours: Record<string, Behaviour> = {
     sim.note("That is the Elder's work done. She will want to hear of it.");
   },
 
+  /**
+   * Come by day to the place the Elder named, and whatever she wanted gone from there is gone: moved on
+   * with the thaw, or by itself. That is what she wanted to know, and it is done.
+   */
+  bountyGone: (sim) => {
+    const f = sim.state.flags;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || sim.daylight() < 1) return;
+    // The reavers with the sledge have business of their own, and that is not done by their being elsewhere.
+    if (sights(sim.content).get(sim.state.room)?.id === 'bier') return;
+    if (sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai !== 'prey')) return;
+    f['bounty.done'] = true;
+    f['bounty.news'] = ` ${sim.text('bounty.goneNews')}`;
+    sim.setQuest('bounty', 2);
+    sim.say(sim.text('bounty.gone'));
+  },
+
   /** The Elder pays for finished work. */
   bountyPay: (sim, arg) => {
     const f = sim.state.flags;
@@ -888,7 +916,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.award(`bounty.${n}`, 5);
     sim.sound('quest');
     f['bounty.n'] = n + 1;
-    for (const k of ['bounty.room', 'bounty.done', 'goal']) delete f[k];
+    for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'goal']) delete f[k];
     f['quest:bounty'] = 0;
   },
 

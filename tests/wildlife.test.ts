@@ -72,8 +72,7 @@ describe('herds', () => {
     // The trodden way leads after them.
     if (roomOf(content, feed)!.things!.some((t) => t.id === 'herdway')) {
       expect(type(sim, 'look at the tracks').join(' ')).toMatch(/trodden way/);
-      sim.step([{ t: 'say', line: 'follow the tracks' }]);
-      for (let i = 0; i < 600 && sim.state.room === feed; i++) sim.step();
+      played(sim, 'follow the tracks', () => sim.state.room !== feed);
       expect(sim.state.room).toBe(wildId(...h!.lie));
     }
   });

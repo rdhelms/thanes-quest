@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chart, edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
+import { drift } from '../src/engine/cold';
 import { journeyBar, journeyTime } from '../src/engine/journey';
 import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settling } from '../src/engine/settle';
 import type { Sim } from '../src/engine/sim';
@@ -43,7 +44,7 @@ function arrive(sim: Sim, room: string): void {
 function bringBack(sim: Sim, room: string): void {
   arrive(sim, room);
   Object.assign(sim.p.inv, { firewood: 5, char: 1 });
-  type(sim, 'mend the roof');
+  type(sim, sim.state.flags['home.at'] === room ? 'build a second hut' : 'mend the roof');
   type(sim, 'stack wood');
   type(sim, 'hang the char');
   type(sim, 'light the fire in the hut');
@@ -66,8 +67,181 @@ const settle = (sim: Sim, ...rooms: string[]): void => {
   sim.drain();
 };
 
+/** A game after the first story, with the winter still on and the sky as it is said to be. */
+function winter(sky = 'overcast', room = CROFT): Sim {
+  const sim = game();
+  sim.state.flags['hearth.lit'] = true;
+  sim.state.flags['sky.is'] = sky;
+  sim.p.inv.flint = 1;
+  arrive(sim, room);
+  return sim;
+}
+const WAITING = content.settle!.winter!.who;
+/** Beside somebody who is here, with nobody nearer. */
+function beside(sim: Sim, who: string): void {
+  const a = sim.rs.actors.find((b) => b.ref === who)!;
+  [sim.p.x, sim.p.y] = [a.x + 10, a.y + 2];
+}
+
+describe('houses in the long winter', () => {
+  it('has a few people waiting at the inn, who say which house they want and what is in the way of it', () => {
+    const sim = winter('overcast', 'village');
+    sim.enterRoom('inn', 160, 130);
+    expect(says(sim.drain()).join()).toMatch(/three on my floor/);
+    for (const who of WAITING) {
+      expect(sim.rs.actors.some((a) => a.ref === who), who).toBe(true);
+      const p = places(sim).find((q) => q.who === who)!;
+      beside(sim, who);
+      expect(offered(sim), who).not.toContain('buy cheese');
+      const name = roomOf(content, p.id)!.name.replace(/^The /, '');
+      const said = type(sim, `ask ${who} about the house`).join();
+      expect(said, who).toContain(name);
+      if (sim.kept(p.id)) expect(said, who).toMatch(/wol[fv]|bandit|reaver/i);
+    }
+    arrive(sim, CROFT);
+    sim.enterRoom('inn', 160, 130);
+    beside(sim, 'hild');
+    expect(type(sim, 'ask hild about the house').join()).toMatch(/Lee Croft.*roof mended/);
+  });
+
+  it('lets one of them come to a house near in, for more wood than it would take after the thaw', () => {
+    const sim = winter();
+    for (let i = 0; i < 40; i++) sim.step();
+    expect(offered(sim)).toContain('what does this place need');
+    expect(type(sim, 'what does this place need').join()).toMatch(/three armfuls of wood stacked/);
+    Object.assign(sim.p.inv, { firewood: 4, char: 1 });
+    for (const line of ['mend the roof', 'stack wood', 'hang food']) type(sim, line);
+    expect(sim.p.inv.firewood ?? 0).toBe(0);
+    expect(type(sim, 'light the fire in the hut').join()).toMatch(/Hild/);
+    pass(sim, DAY);
+    expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
+    expect(roadSides(sim.state.flags, CROFT).length).toBeGreaterThan(0);
+    sim.enterRoom('inn', 160, 130);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(false);
+    expect(sim.rs.actors.some((a) => a.ref === 'torunn')).toBe(true);
+    // Nobody else joins them until it is over.
+    sim.state.flags[`back.${CROFT}.laid.wood`] = 3;
+    pass(sim, 3 * DAY);
+    expect(sim.state.flags[`back.${CROFT}.grown`]).toBeUndefined();
+    sim.state.flags['thaw.home'] = sim.state.flags['winter.broken'] = true;
+    pass(sim, 2 * DAY);
+    expect(sim.state.flags[`back.${CROFT}.grown`]).toBeTruthy();
+  });
+
+  it('has whoever has set out off the floor at the inn at once, with the player there to see', () => {
+    const sim = winter();
+    bringBack(sim, CROFT);
+    sim.enterRoom('inn', 160, 130);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
+    pass(sim, DAY);
+    expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').map((a) => a.ref).sort()).toEqual(['dagny', 'halla', 'torunn']);
+  });
+
+  it('is told apart, inside, as it was found, mended, and with a fire in it', () => {
+    const sim = winter();
+    Object.assign(sim.p.inv, { firewood: 5, char: 1 });
+    expect(type(sim, 'light a fire in the hut').join()).toMatch(/hole in it/);
+    expect(type(sim, 'light a fire in the house').join()).toMatch(/hole in it/);
+    expect(type(sim, 'fix the hole in the roof').join()).toMatch(/across the hole/);
+    expect(type(sim, 'go inside').join()).toMatch(/dry inside.*cold/);
+    for (const line of ['stack wood', 'hang food', 'light a fire inside']) type(sim, line);
+    expect(sim.state.flags[`back.${CROFT}.lit`]).toBeTruthy();
+    sim.p.warm = 20;
+    expect(type(sim, 'knock on the door').join()).toMatch(/the fire you lit/);
+    expect(sim.p.warm).toBeGreaterThan(80);
+  });
+
+  it('sends nobody out in a storm, and says so', () => {
+    const sim = winter('blizzard');
+    sim.state.flags.gentle = true;
+    Object.assign(sim.state.flags, { [`back.${CROFT}.roof`]: 1, [`back.${CROFT}.wood`]: 3, [`back.${CROFT}.food`]: 1, [`back.${CROFT}.lit`]: 1 });
+    expect(type(sim, 'what does this place need').join()).toMatch(/Nobody will set out in this weather/);
+    pass(sim, DAY);
+    expect(lived(sim)).toEqual([]);
+    sim.state.flags['sky.is'] = 'clear';
+    pass(sim, DAY);
+    expect(lived(sim).map((p) => p.who)).toEqual(['hild']);
+  });
+
+  it('offers nothing further out, or beside the player\'s own hut, and says why', () => {
+    const sim = winter('overcast', DELL);
+    expect(offered(sim)).not.toContain('what does this place need');
+    sim.p.inv.firewood = 5;
+    expect(type(sim, 'what does this place need').join()).toMatch(/not before the winter is over.*inn/);
+    type(sim, 'build a hut');
+    expect(sim.p.inv.firewood).toBe(5);
+    arrive(sim, CROFT);
+    type(sim, 'claim the hut');
+    expect(type(sim, 'build a second hut').join()).toMatch(/until the winter is over/);
+    expect(sim.p.inv.firewood).toBe(5);
+    // And whoever wanted that one is not left asking for it.
+    sim.enterRoom('inn', 160, 130);
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(false);
+  });
+
+  it('keeps the cold off, where somebody lives', () => {
+    const sim = winter();
+    sim.state.flags['warm'] = 40;
+    const out = drift(sim);
+    Object.assign(sim.state.flags, { [`back.${CROFT}.roof`]: 1, [`back.${CROFT}.lit`]: 1, [`back.${CROFT}.come`]: 1 });
+    expect(out).toBeLessThan(0);
+    expect(drift(sim)).toBeGreaterThan(0);
+  });
+
+  it('mends the player\'s own roof, and nobody else\'s, when that is where they are', () => {
+    const sim = winter();
+    type(sim, 'claim the hut');
+    type(sim, 'go in');
+    sim.p.inv.firewood = 2;
+    const hp = (sim.p.hp = 10);
+    sim.p.spells.push('mend');
+    type(sim, 'mend roof');
+    expect(sim.state.flags['home.done.roof']).toBe(true);
+    expect(sim.p.hp).toBeLessThan(hp + 5);
+  });
+});
+
+describe('what the people out there say', () => {
+  it('is so: what they are short of, what was brought, who lives near, and what keeps the ground', () => {
+    const sim = thawed();
+    settle(sim, CROFT);
+    sim.enterRoom(CROFT, 160, 150);
+    beside(sim, 'hild');
+    expect(type(sim, 'ask hild about wood').join()).toMatch(/short/);
+    expect(type(sim, 'ask hild about her neighbours').join()).toMatch(/Nobody yet/);
+    sim.p.inv.firewood = 3;
+    type(sim, 'give wood');
+    expect(type(sim, 'ask hild about wood').join()).toMatch(/you brought/);
+    settle(sim, DELL);
+    sim.enterRoom(CROFT, 160, 150);
+    beside(sim, 'hild');
+    expect(type(sim, 'ask hild about bersi').join()).toMatch(/Ash Dell/);
+    sim.state.flags['sky.is'] = 'rain';
+    expect(type(sim, 'ask hild about the weather').join()).toMatch(/It's wet/);
+  });
+
+  it('is not the same thing over and over, only talked to', () => {
+    const sim = thawed();
+    settle(sim, CROFT);
+    sim.enterRoom(CROFT, 160, 150);
+    beside(sim, 'hild');
+    const heard = Array.from({ length: 6 }, () => (beside(sim, 'hild'), type(sim, 'talk to hild').join()));
+    expect(heard[0]).toMatch(/mended this roof/);
+    expect(new Set(heard).size).toBeGreaterThanOrEqual(5);
+  });
+
+  it('has every way of talking say everything there is to say', () => {
+    const { says: ways, manner } = content.settle!.talk;
+    const keys = Object.keys(ways.warm).filter((k) => !k.startsWith('wait.')).sort();
+    for (const [id, way] of Object.entries(ways)) expect(Object.keys(way).filter((k) => !k.startsWith('wait.')).sort(), id).toEqual(keys);
+    for (const p of [...Object.values(content.settle!.sites), content.settle!.home]) for (const who of [p.who, p.kin]) expect(ways[manner[who]], who).toBeTruthy();
+    for (const who of WAITING) expect(ways[manner[who]]['wait.house'], who).toBeTruthy();
+  });
+});
+
 describe('the country coming back', () => {
-  it('begins only once the winter is over and the hero is home, and offers nothing before that', () => {
+  it('begins once the first story is done, and offers nothing before that', () => {
     const sim = game();
     sim.p.inv.firewood = 5;
     arrive(sim, CROFT);
@@ -76,6 +250,8 @@ describe('the country coming back', () => {
     expect(says(sim.drain())).toEqual([]);
     type(sim, 'mend the roof');
     expect(sim.state.flags[`back.${CROFT}.roof`]).toBeUndefined();
+    sim.enterRoom('inn', 160, 130);
+    expect(sim.rs.actors.some((a) => WAITING.includes(a.ref))).toBe(false);
   });
 
   it('brings an empty hut back with nothing but the buttons', () => {

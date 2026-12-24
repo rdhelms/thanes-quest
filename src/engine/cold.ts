@@ -8,6 +8,7 @@ import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { mix } from './noise';
 import type { Sim } from './sim';
+import { settled } from './settle';
 import { thawing } from './thaw';
 import { skyBite, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
@@ -190,6 +191,8 @@ export function drift(sim: Sim): number {
   if (sim.room.scene.kind !== 'outdoor') return c.roof;
   if (!sim.afield()) return c.home;
   if (c.warmAt?.includes(sim.state.room)) return c.roof;
+  // Where somebody lives there is a fire, and a door that opens.
+  if (settled(sim, sim.state.room)) return c.home;
   // Warmed through by something drunk, it stays put back for a while.
   if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return 0;
   return -bite(sim);

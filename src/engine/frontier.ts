@@ -946,9 +946,13 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       pines(2 + Math.floor(roll() * 3));
       boulders(1 + Math.floor(roll() * 3));
     } else if (biome === 'camp') {
-      const tent = place('tent', 116, 122, 26, { w: 44 });
+      // A camp is its tents: where the dice find no room for one, it stands to one side.
+      const second = { t: 'tent', x: 160 + side * 88, y: 119, seed: mix(X, Y, 4111) % 900, w: 44 };
+      const tent = place('tent', 116, 122, 26, { w: 44 }) ?? (props.push(second), second);
       place('tent', 114, 122, 22, { w: 38 });
-      place('campfire', 154, 160, 12);
+      const fire = place('campfire', 154, 160, 12);
+      // Under a wall to the south the foreground is rock: the fire is on this side of it, before the tents.
+      if (fire && walls.includes('s')) [fire.x, fire.y] = [Math.round(tent.x + (tent.x < 160 ? 40 : -40)), 126];
       if (tent) things.push({ id: 'tents', nouns: ['tent', 'hearth', 'ash'], x: tent.x, y: tent.y + 4, reach: 400, look: f.text.tents });
       pines(2 + Math.floor(roll() * 3));
       boulders(1 + Math.floor(roll() * 2));
@@ -1343,15 +1347,20 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const silver = 6 + level * 4 + Math.floor(roll() * 6);
         // Where somebody keeps their own ground it is their chest; anywhere else, one left behind.
         // Of the ways each can be told, the place's own.
-        const theirs = spawns.some((s) => s.post) && f.text.chestKept?.length && f.text.chestKeptOpen?.length;
+        const theirs = spawns.some((s) => s.post) && !!f.text.chestKept?.length && !!f.text.chestKeptOpen?.length;
         const one = (v: string | string[]): string => (Array.isArray(v) ? v[mix(X, Y, f.seed, 4501) % v.length] : v);
         const [chestLook, chestOpen] = theirs ? [one(f.text.chestKept!), one(f.text.chestKeptOpen!)] : [one(f.text.chest), one(f.text.chestOpen)];
-        if (!boxed) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
-        if (!boxed) rules.push(
+        // One left behind is a rare thing; and what is in either is as often something to use as silver.
+        const lies = !boxed && (theirs || (ends && leg!.trail.by === 'folk') || mix(X, Y, f.seed, 4531) % 100 < 45);
+        const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 65 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
+        const coins = goods ? Math.ceil(silver / 3) : silver;
+        const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
+        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
+        if (lies) rules.push(
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
             on: ['open chest', 'take chest'], if: [{ near: 'cache' }],
-            do: [{ set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: chestOpen.replaceAll('%s', String(silver)) }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
+            do: [{ set: `loot.${id}` }, { gold: coins }, ...(goods?.give ?? []).map(([item, n]): Effect => ({ give: item, n })), { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: opens }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
           },
           { on: ['open chest', 'take chest'], do: [{ say: 'You are not close enough.' }] },
         );
@@ -1656,7 +1665,7 @@ function placeFind(
   if (def.variants?.length) roll();
   const trinket = f.trinkets?.length ? f.trinkets[Math.floor(roll() * f.trinkets.length)] : '';
   const words: Record<string, string> = {
-    ...dealt(def.id, def.variants, def.spare), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
+    ...dealt(def.id, def.variants, def.spares?.length ? { ...def.spare, ...def.spares[mix(...parseWild(id)!, 4549) % def.spares.length] } : def.spare), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
     ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
   };
   // A variant's words may themselves hold words to fill in ("{purse} silver"): one more pass does them.
