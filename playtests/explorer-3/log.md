@@ -19,3 +19,29 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - TOLD: a snare on a hare's run will take it. TOLD: a blade would take two hours to cut the box out. TOLD: the cairn arrow points north to something with a kettle/helmet.
 - DOESN'T FIT: (kind: said against happens) the chest had silver "folded into somebody's good cloak". TAKE CLOAK: "You pull at the cloak. Stiff as a board, and frozen fast to whatever is underneath." One minute earlier TAKE RAG on the cairn gave the very same sentence. In a game about cold, I want that cloak, and a cloak packed inside a shut chest isn't frozen to anything. Now I've seen the seam: it's a stock refusal. Cost: a moment's belief.
 - There's a "Claim the hut" button on a hut in the wild at minute 8. Housing? Already? "Not while something else thinks it is theirs." OK, I need a weapon.
+- Walked right past the wolf and stole firewood from behind it; ENTER HUT is just a description, not a place. Bit of a let-down. The wolf let me ("Keep your distance, and they will keep..."), which is lovely.
+- DOESN'T FIT (minor, noticed): the sky south of the river was "cloud from one edge of the sky to the other", drawn grey; one step north it's bright blue.
+- Hollowmere. Eleven roofs, eleven frozen loaves "one for each roof", "In case." Sigga: "The fire had lain down... like a dog that's been told to." That is a proper image. Odd the smith about his girl: "She was going to say something. She had her mouth open for it." I stopped for a second there. Would an editor cut it? No.
+- TOLD (kept): the "kettle, or possibly a helmet" on the cairn is the inn, the Kettle and Helm.
+- DOESN'T FIT (words against pictures): "a board of dough", eleven loaves on it; the board is drawn bare. The words made me want to see that row of loaves. Also "a woman in three shawls" is in a blue dress and apron with no shawl. Only noticed.
+
+### The hall (26 min by the clock)
+- I sat down without meaning to at the end of the bench by the door: "Not there," says the woman at the far end. A cup is set there for nobody, and three Elders have filled it without knowing who for. *That* is a hook, a real one, and nobody told me it was a hook.
+- "Who would miss you?" / You have no answer to that. / "Good," she says. — Best quest-giver line I've met in years. Compare "Ah, adventurer!". And "There's nobody in Hollowmere I can spare. You, I can spare."
+- THEORY (26 min): the frost leans toward the girl, not the hearth. Marta's lips move and the frost grows. Tova is "no worse than she was", mouth open as if interrupted. Marta is a witch, she's holding the child at the moment before death, and the heat for it is coming out of every fire in the village. If I'm right this is the best kind of mystery (a kind villain); the risk is I've got it at 26 minutes, before I've left the village. The LOOK AT HEARTH text ("or toward what is lying in front of it") gives me four where two and two would do.
+- Bookcase: nine books, three about sheep, I open two, both about sheep. Laughed. GIVE DRAUGHT TO GIRL is answered. ASK ABOUT HER LIPS isn't, quite. LIGHT FIRE is answered with a pointer to Halla's flint. This parser is listening to me.
+- TOLD: Runa, down the south road past the old watchtower, there and back in a day. Halla will give me a flint.
+
+### The Kettle and Helm (52 min)
+- The picture stopped me: the whole village on the floor, backs to me, turned to one small fire (inn-first-sight.png). Best screen so far. A room full of people and the fire is the main character.
+- Halla: "Nine days is a long time not to be worse." Good, she's done the sum as well. "One stick every quarter hour." She gives me her flint without turning round and coals in a horn that "will be dead before you're over the bridge; they always are".
+- PUT WOOD ON FIRE: she moves her stool an inch between me and it. TALK TO CHILDREN: "They are asleep, in the one coat. Let them be." The game has thought of what I'd do. That's what I came for.
+- TAKE CLOAK here gets a real answer, not the stock one.
+- "Look at people" gave me Gorm. Meh.
+- Toke is a tutorial with a good hat on: snares, deer, tracks, fire arrows. But he's got a dog he can't talk about ("I had a dog," looking at the door), so I sit still for it. THEORY: the dog's alive or she's what bit him. "One of them had this before I could draw." A hunter who won't say what bit him? She bit him.
+- TOLD: two wolves in the pinewood, west of the square. TOLD: three robbers, SW, below the pinewood, one has a bow. TOLD: seed sack marked with G in a ring. TOLD: Runa is five ridges south. TOLD: Brekka traps past the valley's edge and knows "one of your words" (what words? I have no words) that brings up old prints.
+- DOESN'T FIT (noticed): Toke says "one of your words". Nobody has said anything about words to me yet.
+- Halla's menu opens on "A horn of ale" and Enter buys it. I bought four ales by fumbling (partly the tool). Half my money. A person mashing Enter through her speech would do this too. Annoying.
+- Halla on "What weather is coming?": "It'll blow itself out by and by." The sky outside is blue with no wind.
+- Journal keeps a "What lives wild" page of what I've learned by watching. I like that a great deal.
+- What I've got: too many things to want. Good problem. No weapon though.
