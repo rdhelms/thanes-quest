@@ -32,9 +32,9 @@ export type Modal = { at?: GameState; cues?: (() => void)[] } & (
   | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[] }
   /**
    * The map, with a cursor that can be moved about it: dx, dy are its offset from where the player
-   * stands. vx, vy are where the middle of the view is, the same way; the picture keeps them.
+   * stands. The page draws it (src/chart.ts), and keeps for itself how much of it is in view.
    */
-  | { k: 'map'; dx: number; dy: number; vx?: number; vy?: number }
+  | { k: 'map'; dx: number; dy: number }
   /**
    * A menu. `lead`: the first line of the title is a heading (the name of the thing shown).
    * `top`: the first row in view, when there are more rows than fit; the picture keeps it.
@@ -1092,9 +1092,7 @@ export class Shell {
         this.modals.unshift({ k: 'msg', text: this.mapBar()! });
       } else if (m.k === 'map' && key.startsWith('Arrow')) {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
-        const [x0, y0, x1, y1] = this.mapBounds();
-        m.dx = Math.max(x0, Math.min(x1, m.dx + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0)));
-        m.dy = Math.max(y0, Math.min(y1, m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0)));
+        this.pointMap(m.dx + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0), m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0));
       } else if (key === 'Enter' || key === 'Escape' || (key === ' ' && !typed) || (m.k === 'msg' && m.any)) {
         this.modals.shift();
         // Esc puts the whole of a page away, not just the sheet of it showing.
@@ -1559,7 +1557,7 @@ export class Shell {
   }
 
   /** Why the place under the open map's cursor cannot be walked to from here, if it cannot. */
-  private mapBar(): string | null {
+  mapBar(): string | null {
     const m = this.modal;
     const at = cellOf(this.content, this.sim.state.room);
     if (m?.k !== 'map' || !(m.dx || m.dy) || !at) return null;
@@ -1576,6 +1574,15 @@ export class Shell {
       if (i === 0) (this.after = []), this.queue.push({ t: 'journey', to: id });
       else if (m) this.modals.unshift(m);
     });
+  }
+
+  /** Point the open map's cursor at a place, or as near to it as the map goes. */
+  pointMap(dx: number, dy: number): void {
+    const m = this.modal;
+    if (m?.k !== 'map') return;
+    const [x0, y0, x1, y1] = this.mapBounds();
+    m.dx = Math.max(x0, Math.min(x1, dx));
+    m.dy = Math.max(y0, Math.min(y1, dy));
   }
 
   /** How far the map's cursor may go, as offsets from where the player stands: the country known so far, and a step beyond. */
