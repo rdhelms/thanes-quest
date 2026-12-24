@@ -244,5 +244,5 @@ export const fallbacks: string[] = [
 ];
 
 export const intro =
-  'You have been walking north for a long time, with nothing to your name.\n\nAt the top of the pass, a whole valley opens out below you: snow, a frozen lake, and a village of eleven houses. Only one of them has a fire going. You start down toward it.';
+  'You have been walking north for a long time.\n\nAt the top of the pass, a whole valley opens out below you: snow, a frozen lake, and a village of eleven houses. Only one of them has a fire going. You start down toward it.';
 
