@@ -555,3 +555,79 @@ DOESN'T FIT: when the snow all came down and the storm ended there's no movement
 a different still picture.
 DOESN'T FIT: I still don't know whose ring it was or why I've got one. I think it's Marta's family?
 I'm all right not knowing tonight. I'd want it before the end.
+14:16 (clock 3 h 34, really about 2 h 53). Fourteen days home in one sentence, and "the dead are
+sitting at the side of the way, facing north, and not one of them gets up". Then the village has MUD
+in it! The snow's sliding off the thatch, there are puddles and a snowman in a purple scarf
+(shots/thaw). I've been looking at white and blue for three hours and I'm that pleased to see mud.
+And I open the hall door after all that, tears still on my face, and Marta: "Shut the door." Hahaha.
+Oh I love her. The hall is FULL of people (shots/shut-the-door). That's the ending. The first thing
+Marta ever said to me was about the door as well, wasn't it?
+DOESN'T FIT: the map wouldn't let me walk home from there and didn't say why (it says tap to walk).
+It turned out walking off the bottom WAS the way home. Fine in the end, felt broken for a minute.
+"It came back without you," says Marta Coldhand. "Don't do that again." She went back to her place.
+That's her saying she loves me. She'd thought I was dead. For fourteen days. I've gone again.
+And the cup by the door, that's filled for whoever comes in out of the cold, and I'm the one it's for.
+14:21 (clock 3 h 38, really about 2 h 57). THE END, on the screen, and I'd no idea it was going to be
+tonight. "Then Halla fills it again." Then a list of what I did, and it's got the old reaver's mother
+in it: "his mother came home to Hollowmere, where she was born", and "gave away the way home". It's
+MY list. That's a nice thing to do. (shots/the-end)
+DOESN'T FIT: "Task complete: Where the Wind Stops." right after I drank the cup. TASK. Ugh.
+DOESN'T FIT: "Did the Elder's work in the wild. Jobs done so far: 1." next to "his mother came home".
+Same thing twice, once like a time sheet.
+DOESN'T FIT: "gave Fenn back what the ice kept" yes, but it says I "Laid a fire ... and struck the
+spark, when she stopped; and was named Thane" fine. Nothing wrong there, I'm looking for things now.
+I'll stay at the feast. I want to talk to them all.
+14:26 (clock 3 h 40, really about 2 h 59). I stayed and went to Marta.
+"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw
+the ring before I did. We took them up to the barrow the next morning, all of us, and the place was
+swept. I'd seen to that much, at least, without knowing."
+OH. The coal folds you up and takes you HOME. That's what I gave her. I'd used it twice to save my
+legs and never thought. And Marta's been sweeping that tomb for forty years with nobody in it knowing
+why, and I moaned about it in here, and it was for THEM. And it takes the whole village to move the
+stone and the whole village did. Every single thing I put down as a niggle was going somewhere.
+WOW. This is better than the kneeling. It's the two together.
+DOESN'T FIT: and it's AFTER "The end." I could have pressed the X, or Start again, or just put the
+phone down, and I'd never have known they got home. I nearly did. The best thing in the story is
+behind a button that says "Stay at the feast".
+Marta on the ring: "The Elder before me gave me that ring and a broom. You can have the ring." On the
+cup: "Yours. It has been for longer than either of us has been alive. Don't ask me how that works. I
+only see it filled." So that woman was the last Thane. She was the last one, she walked off with her
+boy and never came back, and they've kept her cup filled ever since. Right. RIGHT. Ring sorted.
+Then Marta again: "Eat. There'll be work tomorrow. There always is."
+Tova, mouth full: "You came back the long way. The box came back the short way. I told them you would.
+Nobody listens to me." I had to type "talk to tova": the button would only ever offer me Marta, even
+with my nose against the two old fellows by the chair. Three tries.
+DOESN'T FIT: "Everybody in Hollowmere is at the long table" but "Old Fenn is not here". He's the one
+who looked for that stone sixty years, he told me the whole sum, and I've got ORUN in my pocket to
+tell him. He should be at the table! (Unless I'm meant to go and tell him. I do want to.)
+
+## Stopped
+14:33. Clock 3 h 42 (really about 3 h 1; this sitting about an hour and three quarters, much longer
+than I ever play anything). I stopped because it said The End and it was past midnight. I'd have
+stopped an hour before that if it had been anything less.
+Would I open it tomorrow without being reminded? Yes, but only for ONE thing: to find Fenn and tell him
+I read his stone. And the dog, Toke's dog, I feel bad about the dog. After that, honestly, no, I think
+it's finished and I'd rather leave it finished.
+
+## Retelling
+What I'd tell my friend who sent it. "You turn up in this frozen village with nothing and there's a
+girl dying in the hall, and the old woman's holding her with a word, a magic word that stops things,
+and it's put every fire out for miles and she won't let go. And you talk her into letting go. And the
+girl BREATHES. You think that's it. Then there's an old boy, Fenn, who says the winter's coming from
+somewhere, where the wind stops, and you've got to learn the words off old stones to get there, and you
+do, and there's these reavers you're told to throw out, and it's a man bringing his mother home to be
+buried, and there's another lot burning their own town to keep warm, one beam at a time. And then you
+get past all the dead and there's footprints. A woman's and a little one's. And the little ones stop.
+And it's the same thing. It's the same thing as the old woman, only nobody came. She's been kneeling
+there holding him for hundreds of years, and you kneel down and hold him with her so that she can let go.
+And you've got this coal that takes you home, and you give it to her. And you have to walk home. And
+when you get in, Marta says Shut the door."
+I didn't need to look anything up for that. What I've left out because I'd forgotten it: the hut, the
+bears, the plants, everything with numbers on.
+
+### Against the bar
+Nearest to wow: kneeling and saying the word with her, and then Marta: "She came by the coal, onto my
+hearthstone, in the middle of supper." Second: "the small ones stop, and the large ones go on deeper".
+Furthest from it: steering a little man round a fire to get in at a door, four times. And the first
+hour after the first ending, when I was lost with three identical flags.
+What will stay: the small footprints. Marta's broom. "It came back without you. Don't do that again."
