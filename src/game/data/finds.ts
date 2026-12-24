@@ -5,9 +5,10 @@
 // are the runewords and spells; the slow ones need only patience, and a tool, and time.
 //
 // {here}, {purse}, {half}, {trinket} and {trinketName} are filled in where each one stands, and
-// any other {word} from one of its variants: see FindDef.
+// any other {word} from one of its variants, never the same one twice in a playthrough: see FindDef.
 
-import type { Cond, FindDef } from '../../engine/types';
+import { once } from '../../engine/glimpse';
+import type { Cond, FindDef, Rule } from '../../engine/types';
 
 const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
 const flag = (f: string): Cond => ({ flag: f });
@@ -138,8 +139,10 @@ const icebox: FindDef = {
     { on: 'iska', if: [not(freed), near('icebox', 140)], do: [{ say: 'ISKA. The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
     { on: 'cast frost', if: [not(freed), near('icebox', 140)], do: [{ say: 'The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
     // What is left in it, once it is open.
-    { on: ['take {left}', 'look {left}', 'use {left}', 'equip {left}', 'open {left}', 'read {left}', 'drop {left}', 'leave {left}'], if: [opened], do: [{ say: '{leftSay}' }] },
-    { on: ['take {left}', 'look {left}', 'open {left}', 'read {left}'], if: [not(opened), not(burst)], do: [{ say: 'Whatever is in the box, the ice has it, and the lid is shut on it.' }] },
+    ...['boots', 'letter', 'shirt'].map((left): Rule => ({
+      on: ['take', 'look', 'use', 'equip', 'open', 'read', 'drop', 'leave'].map((verb) => `${verb} ${left}`), if: [opened], do: [{ say: `{${left}}` }],
+    })),
+    { on: ['boots', 'letter', 'shirt'].flatMap((left) => ['take', 'look', 'open', 'read'].map((verb) => `${verb} ${left}`)), if: [not(opened), not(burst)], do: [{ say: 'Whatever is in the box, the ice has it, and the lid is shut on it.' }] },
     { on: 'orun', if: [not(opened), not(burst)], do: [{ say: 'ORUN. The ice goes clear as water, and the box with it. Inside: {orun}' }] },
     { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more. The box has told you all it had.' }] },
   ],
@@ -148,24 +151,29 @@ const icebox: FindDef = {
       look: 'A strongbox bound with iron, frozen into a hummock of grey ice. Meltwater ran over it in some thaw and set again, and now you can see the lid through a hand\'s depth of ice, and the lock, and that nobody has opened it.',
       inside: 'Packed in straw gone black: {purse} silver in a cloth bag, and under it a pair of children\'s boots, good ones, hardly worn. You take the silver. You leave the boots.',
       orun: 'a cloth bag, heavy at the bottom, and a pair of small boots.',
-      left: 'boots',
-      leftSay: 'You lift one of the boots out of the straw and turn it over. Somebody\'s child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for. They would fit nobody you know. You put it back beside the other one, and close the lid on them.',
+      boots: 'You lift one of the boots out of the straw and turn it over. Somebody\'s child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for. They would fit nobody you know. You put it back beside the other one, and close the lid on them.',
     },
     {
       look: 'A box the size of a lamb, roped round and frozen solid into a lump of old ice. Somebody set it down here in a thaw, meaning to come back for it before the frost. The frost came first.',
       inside: 'Inside: {purse} silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now.',
       orun: 'silver, a whetstone, and a folded letter. ORUN cannot read it for you.',
-      left: 'letter',
-      leftSay: 'You unfold the letter as far as it will go, which is not far. The ink has run into the paper and frozen there, and whatever it said, it says it to nobody now. You fold it again and put it back in the box.',
+      letter: 'You unfold the letter as far as it will go, which is not far. The ink has run into the paper and frozen there, and whatever it said, it says it to nobody now. You fold it again and put it back in the box.',
     },
     {
       look: 'A travelling chest of the kind that rides on a sledge, sunk to its hasp in a hummock of ice. There is a name burned into the lid. Through the ice it cannot be read.',
       inside: 'Inside, rolled in a good wool shirt with somebody\'s mother\'s stitching on it: {purse} silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that.',
       orun: 'a shirt, rolled tight round something heavy. The name on the lid is RAFN.',
-      left: 'shirt',
-      leftSay: 'You hold the shirt up. Somebody\'s mother made it for somebody called Rafn, and stitched it well, and it was meant to be worn. You fold it back into the box along the creases it already has.',
+      shirt: 'You hold the shirt up. Somebody\'s mother made it for somebody called Rafn, and stitched it well, and it was meant to be worn. You fold it back into the box along the creases it already has.',
     },
   ],
+  spare: {
+    look: 'A wooden box, frozen into a hummock of grey ice. The lid is shut.',
+    inside: 'Inside, under a wad of straw: {purse} silver.',
+    orun: 'silver, and straw.',
+    boots: 'There is nothing of the kind in the box.',
+    letter: 'There is nothing of the kind in the box.',
+    shirt: 'There is nothing of the kind in the box.',
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -257,6 +265,11 @@ const bundle: FindDef = {
       orun: 'Under the snow at the foot of the tree, a pair of snowshoes stand propped together. Whoever left them did not go far without them.',
     },
   ],
+  spare: {
+    look: 'A bundle hangs from a high bough here on a cord, twice your height above the snow.',
+    inside: 'In it: a haunch of venison, frozen hard, and {purse} silver.',
+    orun: '',
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -366,6 +379,11 @@ const sunk: FindDef = {
       orun: 'Whoever was in the traces got out, or did not.',
     },
   ],
+  spare: {
+    look: 'There is a sledge under the ice here, lying on the bottom with a box lashed to it.',
+    inside: 'Inside: {purse} silver, wet and very cold.',
+    orun: '',
+  },
 };
 
 export const finds: FindDef[] = [icebox, bundle, sunk];
@@ -375,30 +393,30 @@ export const finds: FindDef[] = [icebox, bundle, sunk];
 export const wordSays: Record<string, Record<string, string[]>> = {
   pines: {
     veth: [
-      'VETH. Every pine in front of you lets go of its snow at once, with a sound like a long breath out, and stands there green and surprised.',
-      'VETH. The word goes in among the pines and knocks the snow off a dozen boughs. Somewhere further in, something that was asleep is not any more.',
+      'VETH. Every pine in front of you lets go of its snow at once' + once('word.jokes.pines', '.', ', with a sound like a long breath out, and stands there green and surprised.'),
+      'VETH. The word goes in among the pines and knocks the snow off a dozen boughs.' + once('word.jokes.pines', '', ' Somewhere further in, something that was asleep is not any more.'),
     ],
     iska: [
-      'ISKA. Frost runs up the trunks as fast as a squirrel, and stops at the first bough, as if it had thought better of it.',
+      'ISKA. Frost runs up the trunks as fast as a squirrel, and stops at the first bough' + once('word.jokes.pines', '.', ', as if it had thought better of it.'),
       'ISKA. A pine that was letting go of its snow holds it, halfway down, in a little hanging cloud. Then lets it go.',
     ],
     sol: ['SOL. For a moment it is noon under the pines, and the snow on every bough goes soft and slides. It is a long, wet minute before the wood stops dripping on you.'],
   },
   open: {
     veth: [
-      'VETH. The snow jumps away from you in a ring, and the wind, glad of something to do, takes it the rest of the way.',
+      'VETH. The snow jumps away from you in a ring, and the wind' + once('word.jokes.open', '', ', glad of something to do,') + ' takes it the rest of the way.',
       'VETH. The word goes out over the open snow and finds nothing to push but the wind, which pushes back.',
     ],
-    iska: ['ISKA. Frost runs out over the snow in a ring and crusts it, so that the next few steps you take sound like somebody eating an apple.'],
+    iska: ['ISKA. Frost runs out over the snow in a ring and crusts it' + once('word.jokes.open', '.', ', so that the next few steps you take sound like somebody eating an apple.')],
     sol: ['SOL. Noon, for a breath, over the whole fell: your shadow drops black and hard at your feet, and every crust of snow shines. Then it is winter again, and your eyes take a while to agree.'],
   },
   mere: {
-    veth: ['VETH. The word skips out across the ice like a flat stone, and the whole mere booms under it, a long way down. It holds. Probably it holds.'],
-    iska: ['ISKA. Out on the mere the ice groans, and goes whiter, and thicker. It was frozen already, but it seems to appreciate the thought.'],
-    sol: ['SOL. For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down. Something down there turns away from the light.'],
+    veth: ['VETH. The word skips out across the ice like a flat stone, and the whole mere booms under it, a long way down.' + once('word.jokes.mere', ' It holds.', ' It holds. Probably it holds.')],
+    iska: ['ISKA. Out on the mere the ice groans, and goes whiter, and thicker. It was frozen already' + once('word.jokes.mere', '.', ', but it seems to appreciate the thought.')],
+    sol: ['SOL. For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down.' + once('word.jokes.mere', '', ' Something down there turns away from the light.')],
   },
   ruin: {
-    veth: ['VETH. A stone that has been thinking about falling off the old wall for a hundred years makes up its mind.'],
+    veth: ['VETH. ' + once('word.jokes.ruin', 'A loose stone comes down off the old wall.', 'A stone that has been thinking about falling off the old wall for a hundred years makes up its mind.')],
     iska: ['ISKA. Frost fills the old cut letters on every stone, white, so that for a moment you can see how much was written here. Then it fades, and you cannot.'],
     sol: ['SOL. For a breath it is noon in the ruin, and the shadows of walls that are no longer there lie across the snow, as sharp as the ones that are.'],
   },
@@ -409,10 +427,10 @@ export const wordSays: Record<string, Record<string, string[]>> = {
   },
   crags: {
     veth: [
-      'VETH. The word hits the rock and comes back at you from three directions, a little smaller each time, like a dog that has been told off.',
+      'VETH. The word hits the rock and comes back at you from three directions, a little smaller each time' + once('word.jokes.crags', '.', ', like a dog that has been told off.'),
       'VETH. Up on a ledge a little snow lets go, and then a little more, and for a long moment you watch to see whether the rest of the ledge will follow. It does not.',
     ],
-    iska: ['ISKA. The trickles down the rock, which were ice already, go white. Somewhere on a ledge, something small stops chewing.'],
+    iska: ['ISKA. The trickles down the rock, which were ice already, go white.' + once('word.jokes.crags', '', ' Somewhere on a ledge, something small stops chewing.')],
     sol: ['SOL. For a breath it is noon among the crags, and every shadow you thought might have something in it has nothing in it. Then the shadows come back, and you are less sure.'],
   },
   deadwood: {
@@ -429,8 +447,8 @@ export const wordSays: Record<string, Record<string, string[]>> = {
     sol: ['SOL. For a breath it is noon, and the stones of the ring throw their shadows inward, every one of them, to the cairn in the middle.'],
   },
   steading: {
-    veth: ['VETH. The snow slides off the hut roof in one long piece and lands with a flump. If anybody is in there, they know you are here now.'],
-    iska: ['ISKA. The water-barrel by the hut, which was ice already, gives a sharp crack, like a knuckle.'],
+    veth: ['VETH. The snow slides off the hut roof in one long piece and lands with a flump.' + once('word.jokes.steading', '', ' If anybody is in there, they know you are here now.')],
+    iska: ['ISKA. The water-barrel by the hut, which was ice already, gives a sharp crack' + once('word.jokes.steading', '.', ', like a knuckle.')],
     sol: ['SOL. For a breath it is noon at the steading, and every icicle along the eaves drips at once.'],
   },
 };

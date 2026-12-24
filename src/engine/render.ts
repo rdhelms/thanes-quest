@@ -520,7 +520,7 @@ export class Renderer {
    */
   private statusLine(shell: Shell): void {
     const { fb } = this;
-    const sim = shell.sim;
+    const sim = shell.view;
     const p = sim.p;
     const { x: vx, w: vw } = this.view;
     const narrow = vw < 300;
@@ -565,7 +565,7 @@ export class Renderer {
       this.cam.room = '';
       return;
     }
-    const sim = shell.sim;
+    const sim = shell.view;
     const p = sim.p;
     let focus = p.x;
     const foes = sim.rs.actors.filter((a) => threat(sim, a) && Math.abs(a.x - p.x) < w);
@@ -713,7 +713,7 @@ export class Renderer {
    */
   private drawMap(shell: Shell, m: Extract<NonNullable<Shell['modal']>, { k: 'map' }>): void {
     const { fb } = this;
-    const sim = shell.sim;
+    const sim = shell.view;
     const cells = chart(sim.content, sim.state.flags, sim.state.room);
     const here = cells.find((c) => c.here);
     const { cw: CW, ch: CH, cols: COLS, rows: ROWS } = MAP;
@@ -951,7 +951,7 @@ export class Renderer {
 
   draw(shell: Shell): Uint8Array {
     const { fb } = this;
-    const sim = shell.sim;
+    const sim = shell.view;
     const st = sim.state;
     const p = st.player;
     const sc = sim.scene();
@@ -1009,10 +1009,13 @@ export class Renderer {
       });
     };
     for (const a of sim.rs.actors) {
-      const spec = a.kind === 'npc' ? sim.content.chars[a.ref]?.spec : sim.content.enemies[a.ref]?.spec;
+      const char = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
+      // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
+      const now = char?.specWhen?.findIndex((w) => all(sim, w.if)) ?? -1;
+      const spec = now >= 0 ? { ...char!.spec, ...char!.specWhen![now].spec } : char ? char.spec : sim.content.enemies[a.ref]?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
-      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
+      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.
@@ -1142,7 +1145,9 @@ export class Renderer {
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;
       // Once the weather has broken, the wind is gone, and at home there is hardly a flake.
       const still = !!sim.content.calm && all(sim, sim.content.calm);
-      const wind = still ? 0 : Math.min(2.4, far * 0.4);
+      // Where all of it hung, all of it comes down when the word that held it ends.
+      const loosed = still && !!sim.room.hung;
+      const wind = loosed ? 0.9 : still ? 0 : Math.min(2.4, far * 0.4);
       // In some places the snow does not fall at all: it hangs where it was, until the weather breaks.
       const hung = !still ? sim.room.hung : undefined;
       // Out in the country, once it has broken, the weather comes as rain; where the snow hung, the last of it falls.
@@ -1159,9 +1164,9 @@ export class Renderer {
           }
         }
       } else
-      for (let i = 0, n = hung ?? (still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {
+      for (let i = 0, n = hung ?? (loosed ? 320 : still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {
         const near = i % 3 === 0;
-        const speed = hung ? 0 : (near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5;
+        const speed = hung ? 0 : ((near ? 1.5 : 0.8) + hash2(i, 3, 7) * 0.5) * (loosed ? 1.8 : 1);
         const x = hung ? Math.floor(hash2(i, 1, 7) * PW) : Math.floor(hash2(i, 1, 7) * PW + Math.sin((t + i * 37) * 0.04) * 5 + t * ((hash2(i, 4, 7) - 0.5) * 0.4 - wind * (near ? 1 : 0.6)));
         const y = Math.floor(hash2(i, 2, 7) * PH + t * speed);
         // Hanging flakes are a little blue, so that they show against the snow behind them; the
@@ -1169,7 +1174,9 @@ export class Renderer {
         // by ISKA looks the same.
         const held = hung || stilled;
         const [fx, fy] = [((x % PW) + PW) % PW, ((y % PH) + PH) % PH];
-        fb[(PIC_Y + fy) * SW + fx] = spriteColour(held && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        fb[(PIC_Y + fy) * SW + fx] = spriteColour((held || loosed) && i % 2 ? R.ice : R.snow, near ? 3 : 2);
+        // Coming down all at once, it comes in streaks.
+        if (loosed && i % 2) for (let k = 1; k < (near ? 5 : 3) && fy - k >= 0; k++) fb[(PIC_Y + fy - k) * SW + ((fx + (k >> 1)) % PW)] = spriteColour(R.ice, near ? 1 : 2);
         if (held && near && i % 2 === 0)
           for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
             const [cx, cy] = [fx + dx, fy + dy];

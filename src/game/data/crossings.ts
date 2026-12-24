@@ -219,8 +219,9 @@ const eldmark: CrossingDef = {
     { on: ['look door', 'read door', 'read inscription', 'look sledge', 'read name', 'look name', 'read name door', 'look name door'], if: [near('timbers')], do: [{ say: 'Names, cut into the oak with knives: hundreds of them, small and close, up to the height a child could reach and over the top of the lintel-rail. Some are cut deep and some are only scratched. At the bottom, newest, smallest: ASGERD, and under it, ASGERD\'S MOTHER, as if the one who cut it had not known her name.' }] },
     { on: ['take door', 'push door', 'pull door', 'take sledge', 'push sledge'], do: [{ say: 'It is the last thing of Eldmark that is not ash, and they are sitting round it.' }] },
     { on: ['watch', 'watch *'], if: [shut(ELDMARK), { flag: 'eldmark.watch' }], do: [
+      { say: 'You sit up with the fire. They are asleep before you have your hands out to it, all of them, sitting up, the way people sleep who have not lain down in a month.\n\nTwice in the night the dead come up out of the dark below the nick: slow, one behind another, not looking at the fire, or at you, going north. You do not wake anybody. You feed the fire, a beam at a time.' },
       { run: 'pass', arg: 'dawn' }, { run: 'letBy', arg: wild(ELDMARK) }, { warm: 60 }, { set: 'eldmark.watched' },
-      { say: 'You sit up with the fire. They are asleep before you have your hands out to it, all of them, sitting up, the way people sleep who have not lain down in a month.\n\nTwice in the night the dead come up out of the dark below the nick: slow, one behind another, not looking at the fire, or at you, going north. You do not wake anybody. You feed the fire, a beam at a time.\n\nAt first light the woman wakes, and looks at the fire, still burning, and at the door, still on the sledge, and at you. "Go on, then," she says. "Mind them up there."' },
+      { say: 'At first light the woman wakes, and looks at the fire, still burning, and at the door, still on the sledge, and at you. "Go on, then," she says. "Mind them up there."' },
     ] },
     { on: ['watch', 'watch *'], if: [shut(ELDMARK)], do: [{ say: 'Nobody has asked you to.' }] },
     { on: ['watch', 'watch *'], do: [{ say: 'You have done your night\'s watch here.' }] },
@@ -281,8 +282,9 @@ const stag: CrossingDef = {
     {
       on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], if: [shut(STAG), near('spring')],
       do: [
+        { say: 'You go at the ice with your heels and with whatever you have, and it is a long hour\'s work, with the wolves watching every stroke. At last it gives with a crack like a branch, and the stag tips forward out of it onto the snow.' },
         { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(STAG) },
-        { say: 'You go at the ice with your heels and with whatever you have, and it is a long hour\'s work, with the wolves watching every stroke. At last it gives with a crack like a branch, and the stag tips forward out of it onto the snow.\n\nYou are a long way back from it before the first wolf comes down. Then they all come. They do not look at you at all. They drag it off up into the rocks between them, and the gap is empty.' },
+        { say: 'You are a long way back from it before the first wolf comes down. Then they all come. They do not look at you at all. They drag it off up into the rocks between them, and the gap is empty.' },
       ],
     },
     { on: ['attack tarn', 'attack stag', 'chop tarn', 'melt tarn', 'take stag', 'pull stag'], if: [shut(STAG)], do: [{ say: 'You would have to be standing on the ice to get at it.' }] },
@@ -351,8 +353,9 @@ const ferry: CrossingDef = {
   ],
   rules: [
     { on: ['dig', 'dig *'], if: [shut(FERRY), { flag: 'ferry.work' }], do: [
+      { say: 'They give you a shovel that was an oar once, cut down, and you bank the snow up round the tent where the wind gets under it, and pack it, and wet it from their kettle so that it freezes hard. It takes an hour, and it is a good bank when it is done. The ferryman walks round it, and kicks it, and nods.' },
       { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(FERRY) },
-      { say: 'They give you a shovel that was an oar once, cut down, and you bank the snow up round the tent where the wind gets under it, and pack it, and wet it from their kettle so that it freezes hard. It takes an hour, and it is a good bank when it is done. The ferryman walks round it, and kicks it, and nods.\n\n"Passage worked," he says, and steps out of your way. "Mind the step."' },
+      { say: '"Passage worked," he says, and steps out of your way. "Mind the step."' },
     ] },
     { on: 'orun', do: [{ say: 'ORUN. Under the landing, a long way down, there is nothing but rock. But the footprints on it go up and down the steps, and stand, and go back, every day, as if somebody were watching for a boat.' }] },
   ],

@@ -239,7 +239,8 @@ function rime(sc: Scene, p: P): void {
 
 /**
  * A great hearth of river-stone: a hood rising into the roof, an oak lintel, and an opening an ox
- * would fit in, with firedogs and a spit. Lit, three fires burn across it.
+ * would fit in, with firedogs and a spit. Lit, three fires burn across it. Unlit, `v` 'ash' has
+ * nothing on it but old ash, and 'laid' a fire laid ready: kindling, and one log across it.
  */
 function greatHearth(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -308,9 +309,15 @@ function greatHearth(sc: Scene, p: P): void {
     line(sc, x0, y0 - 1.5, x1, y1 - 1.5, R.wood, lit ? s * 0.5 : s + 0.22, y, 1);
     if (lit) for (let k = 0; k < 6; k++) sc.put(Math.round(x0 + ((x1 - x0) * (k + 0.5)) / 6), Math.round(y0 + ((y1 - y0) * (k + 0.5)) / 6) + 1, R.fire, 0.6, y);
   };
-  log(x - 22, y - 9, x + 20, y - 11, 0.34);
-  log(x - 18, y - 13, x + 22, y - 15, 0.42);
-  log(x - 14, y - 17, x + 12, y - 19, 0.5);
+  if (p.v === 'laid') {
+    // A fire laid and not lit: split kindling leaned together, and one log across it.
+    for (const [x0, x1] of [[-11, -3], [-6, 0], [6, -1], [12, 3]]) line(sc, x + x0, y - 6, x + x1, y - 15, R.wood, 0.72, y, 1);
+    log(x - 15, y - 10, x + 15, y - 12, 0.42);
+  } else if (p.v !== 'ash') {
+    log(x - 22, y - 9, x + 20, y - 11, 0.34);
+    log(x - 18, y - 13, x + 22, y - 15, 0.42);
+    log(x - 14, y - 17, x + 12, y - 19, 0.5);
+  }
   for (const dx of [-20, 20]) {
     for (let k = 0; k < 16; k++) sc.put(x + dx, y - 3 - k, R.metal, 0.3, y);
     for (let k = 0; k < 16; k++) sc.put(x + dx + 1, y - 3 - k, R.metal, 0.14, y);
@@ -473,8 +480,9 @@ function bench(sc: Scene, p: P): void {
 
 /**
  * A long trestle table, in the same view as `table`: a thick top leaning away and three trestles.
- * Plain, it carries one candle and one mug. With v: 'feast', everything the village could find,
- * and at the far end a clear space round something dark.
+ * Plain, it carries one candle and one mug; as 'cup', one cup set by itself at the near end, and a
+ * candle; as 'cold', the cup and nothing else. With v: 'feast', everything the village could find,
+ * and at the near end a clear space round the cup.
  */
 function longTable(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -534,6 +542,10 @@ function longTable(sc: Scene, p: P): void {
   };
   if (p.v === 'bare') {
     // Nothing: whatever is on it is set out separately.
+  } else if (p.v === 'cup' || p.v === 'cold') {
+    // One cup, at the end nearest the door; and a candle, where anything will burn.
+    mug(...at(0.18, 0.5), R.cream);
+    if (p.v === 'cup') candle(...at(0.62, 0.6), true);
   } else if (p.v !== 'feast') {
     const [mx, my] = at(0.36, 0.4);
     mug(mx, my, R.metal);
@@ -587,7 +599,7 @@ function longTable(sc: Scene, p: P): void {
     sc.put(kx - 7, ky - 3, R.metal, 0.6, y);
     sc.put(kx - 8, ky - 3, R.metal, 0.4, y);
     // At the far end, with a clear space round it: one cup, set apart from the rest.
-    mug(...at(0.08, 0.5), R.leather);
+    mug(...at(0.18, 0.5), R.cream);
   }
   sc.blockRect(x - hw - 1, y - 6, x + hw + 6, y + 1);
 }

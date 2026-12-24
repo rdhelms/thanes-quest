@@ -6,6 +6,7 @@ import { ENTER_CALM, hasPerk, hostile, keeping, mend, playerAttack, raiseGuard, 
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
+import { toldAt } from './glimpse';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
@@ -18,7 +19,7 @@ import { PH, PW, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
-  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
+  ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
 
 /** How close to a side edge the player gets before stepping into the next room. */
@@ -210,20 +211,74 @@ export class Sim {
   // -------------------------------------------------------------------------------------------
   // Things the rule language can do
 
+  /**
+   * How things stood as each box was said. A rule tells what happens a step at a time, and does it a
+   * step at a time, all in one tick; the boxes are read afterwards, at the player's own pace. So
+   * that the picture never runs ahead of the words, each box keeps the moment it was said at, and
+   * the picture shows that moment for as long as the box is up (see Shell.view).
+   */
+  private moments = new WeakMap<SimEvent, GameState>();
+  /** The boxes whose moment is the one they were said at, whatever is done after them. */
+  private held = new WeakSet<SimEvent>();
+  /** The moment a box was said at. */
+  momentOf(e: SimEvent): GameState | undefined {
+    return this.moments.get(e);
+  }
+  /** The game as it stood at a moment, to be looked at and drawn, never played on. */
+  asOf(at: GameState): Sim {
+    return Object.create(this, { state: { value: at, writable: true } }) as Sim;
+  }
+
+  /** Something to be read, with the moment it is said at. */
+  private tell(e: SimEvent): void {
+    this.moments.set(e, this.moment());
+    this.out.push(e);
+  }
+
+  /** As much of how things stand as the picture is drawn from. */
+  private moment(): GameState {
+    const s = this.state;
+    this.posed();
+    return { ...s, player: structuredClone(s.player), flags: { ...s.flags }, rooms: Object.assign(Object.create(s.rooms) as GameState['rooms'], { [s.room]: structuredClone(s.rooms[s.room]) }) };
+  }
+
+  /**
+   * Carry out one thing (a rule, an answer, a command): its last words show how it leaves things,
+   * whatever order it was written in. Words said before the player was taken somewhere else keep
+   * to the place they were said in, and so do any that are marked to (see Effect).
+   */
+  telling<T>(carry: () => T): T {
+    const from = this.out.length;
+    try {
+      return carry();
+    } finally {
+      const last = this.out.slice(from).reverse().find((e) => this.moments.has(e));
+      if (last && !this.held.has(last) && this.moments.get(last)!.room === this.state.room) this.moments.set(last, this.moment());
+    }
+  }
+
   /** `who` names the speaker, when somebody is speaking. */
-  say(text: string, who?: string): void {
-    this.out.push({ t: 'say', text, who });
+  say(text: string, who?: string, held?: boolean): void {
+    text = this.told(text);
+    const e: SimEvent = { t: 'say', text, who };
+    if (held) this.held.add(e);
+    this.tell(e);
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
+  }
+  /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
+  private told(text: string): string {
+    return toldAt(text, this.state.room, this.state.flags);
   }
   /** The last things told here, in the game's own voice. */
   heard: string[] = [];
   /** News that keeps: told at once in a quiet moment, and otherwise when the fight is over. */
   sayWhenIdle(text: string): void {
+    text = this.told(text);
     // Inside a rule's effects, after whatever the rule tells (a perk learned while reading a rune
     // comes after the rune).
     if (this.questNews) this.idleNews.push(text);
-    else this.out.push({ t: 'say', text, idle: true });
+    else this.tell({ t: 'say', text, idle: true });
   }
   /** What a rule's effects would say when idle, kept until the rule has told its own story. */
   idleNews: string[] = [];
@@ -244,7 +299,7 @@ export class Sim {
 
   note(text: string): void {
     this.notes++;
-    this.out.push({ t: 'note', text });
+    this.out.push({ t: 'note', text: this.told(text) });
   }
   sound(id: string): void {
     this.out.push({ t: 'sound', id });
@@ -255,7 +310,7 @@ export class Sim {
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
   page(title: string, lines: string[], heads?: number[]): void {
-    this.out.push(heads?.length ? { t: 'page', title, lines, heads } : { t: 'page', title, lines });
+    this.tell(heads?.length ? { t: 'page', title, lines, heads } : { t: 'page', title, lines });
   }
   showMap(): void {
     this.out.push({ t: 'map' });
@@ -452,7 +507,7 @@ export class Sim {
     if (!q) return;
     const news = now === 0 ? this.text('questStart', q.name) : stage >= q.done ? this.text('questDone', q.name) : '';
     if (news && this.questNews) this.questNews.push(news);
-    else if (news) this.say(news);
+    else if (news) this.note(news);
     this.sound('quest');
   }
 
@@ -481,13 +536,13 @@ export class Sim {
     this.p.act = 'dead';
     this.p.mdx = this.p.mdy = 0;
     this.sound('death');
-    this.out.push({ t: 'died', text });
+    this.tell({ t: 'died', text: this.told(text) });
   }
 
   win(text: string, end = false): void {
     this.state.won = true;
     this.sound('win');
-    this.out.push({ t: 'won', text, end });
+    this.tell({ t: 'won', text, end });
   }
 
   /** Hide or show a thing. "room/thing" reaches into another room. */
@@ -643,9 +698,45 @@ export class Sim {
   muster(): void {
     const rs = this.rs;
     const due = (this.room.npcs ?? []).filter((n) => all(this, n.if));
-    rs.actors = rs.actors.filter((a) => a.kind !== 'npc' || due.some((n) => a.id === `npc:${n.char}`));
+    rs.actors = rs.actors.filter((a) => a.kind !== 'npc' || (!(a.ai.placed > 0) && due.some((n) => a.id === `npc:${n.char}`)));
     for (const n of due)
       if (!rs.actors.some((a) => a.id === `npc:${n.char}`)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
+  }
+
+  /** Whoever sits or kneels, by a rule or by their place in the room, does so at once. */
+  private posed(): void {
+    const p = this.p;
+    const pose = this.state.flags['hero.pose'];
+    if ((pose === 'sit' || pose === 'kneel') && !p.dead) p.act = pose;
+    for (const a of this.rs?.actors ?? []) {
+      const def = a.kind === 'npc' ? this.placeOf(a.ref) : undefined;
+      if (def?.pose && !(a.ai.placed > 0)) [a.act, a.dir] = [def.pose, def.dir ?? 'down'];
+    }
+  }
+
+  /** The one of somebody's places in this room that holds as things stand (they may be in it in more than one way). */
+  private placeOf(char: string): NpcDef | undefined {
+    const places = (this.room.npcs ?? []).filter((n) => n.char === char);
+    return places.find((n) => all(this, n.if)) ?? places[0];
+  }
+
+  /**
+   * Stand somebody somewhere in the room for as long as what is being told has them there: Marta come
+   * the whole length of her hall, or in at the door of the inn. With no spot, back to their own place;
+   * and whoever has none here, as things stand, is gone. Nobody is left out of place: the next muster
+   * puts them back.
+   */
+  place(char: string, at?: { x: number; y: number; dir?: Dir; pose?: 'sit' | 'kneel' }): void {
+    const rs = this.rs;
+    const id = `npc:${char}`;
+    const due = (this.room.npcs ?? []).find((n) => n.char === char && all(this, n.if));
+    const to = at ?? due;
+    rs.actors = rs.actors.filter((a) => a.id !== id);
+    if (!to) return;
+    const a = this.makeActor(id, 'npc', char, to.x, to.y, to.dir ?? 'down', 1);
+    if (at) a.ai.placed = 1;
+    if (at?.pose) a.act = at.pose;
+    rs.actors.push(a);
   }
 
   /** Put whatever a spawn of the room puts here into the picture, at a spot: on arriving, or coming in while the player is here. */
@@ -663,7 +754,8 @@ export class Sim {
     return a;
   }
 
-  enterRoom(id: string, x: number, y: number, dir?: Dir): void {
+  /** Into a room. `said`: what is told of arriving there, before anything the place itself has to say. */
+  enterRoom(id: string, x: number, y: number, dir?: Dir, said?: string): void {
     const def = roomOf(this.content, id);
     if (!def) return;
     const p = this.p;
@@ -736,6 +828,7 @@ export class Sim {
     const sent = Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id);
     const place = sent || named(this, id);
     this.out.push({ t: 'room', id, ...(place ? { place: def.name, halt: first || sent } : {}) });
+    if (said) this.say(said);
     // Arriving somewhere one was sent is worth saying.
     if (sent) this.note(this.text('atGoal', def.name));
     // A place that was only pointed out (marked under its own name) is no longer a mark once found.
@@ -799,7 +892,7 @@ export class Sim {
         }
         p.blocking = it.on;
       }
-      else if (it.t === 'say') command(this, it.line, !!it.afoot);
+      else if (it.t === 'say') this.telling(() => command(this, it.line, !!it.afoot));
       else if (it.t === 'ease') this.state.flags.gentle = it.gentle;
       else if (it.t === 'through') this.through(it.door);
       else if (it.t === 'journey') journey(this, it.to);
@@ -1050,8 +1143,10 @@ export class Sim {
     for (const a of this.rs.actors) {
       if (a.kind !== 'npc') continue;
       // The one of their places that holds as things stand now (somebody may be in a room in more than one way).
-      const def = (this.room.npcs ?? []).find((n) => n.char === a.ref && all(this, n.if)) ?? (this.room.npcs ?? []).find((n) => n.char === a.ref);
+      const def = this.placeOf(a.ref);
       const box = def?.wander;
+      // Stood somewhere by what is being told: there they stay (see place).
+      if (a.ai.placed > 0) continue;
       // Whoever sits or kneels stays as they are, and does not turn round for anybody.
       if (def?.pose) {
         a.act = def.pose;

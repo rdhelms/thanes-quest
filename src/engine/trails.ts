@@ -156,6 +156,7 @@ export function fillTrail(w: TrailWords, leg: Leg, count: number): (s: string) =
   return (s: string) =>
     s
       .replace(/\{way\}/g, way)
+      .replace(/\{goal\}/g, leg.goal)
       .replace(/\{from\}/g, from)
       .replace(/\{count\}/g, n)
       .replace(/\{Count\}/g, n.charAt(0).toUpperCase() + n.slice(1))

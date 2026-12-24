@@ -5,6 +5,7 @@
 
 import { depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
+import { dealt } from './glimpse';
 import { plantLook } from './brew';
 import { lieUnder } from './make';
 import type { Cond, Content, DoorDef, Effect, LayerDef, PropDef, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
@@ -106,12 +107,12 @@ export function planOf(c: Content, X: number, Y: number): VaultPlan | null {
     const first = pick(def.first);
     const second = pick(def.second);
     const purse = Math.round(def.purse * (1 + level / 3) + roll() * 6);
-    const variant = def.variants?.length ? pick(def.variants) : {};
+    if (def.variants?.length) pick(def.variants);
     const trinket = f.trinkets?.length ? pick(f.trinkets) : '';
     const id = vaultId(X, Y);
     const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
     const words: Record<string, string> = {
-      ...variant, here: id, rooms: COUNT[rooms.length] ?? String(rooms.length), purse: String(purse), half: String(Math.floor(purse / 2)), level: String(level),
+      ...dealt(def.id, def.variants, def.spare), here: id, rooms: COUNT[rooms.length] ?? String(rooms.length), purse: String(purse), half: String(Math.floor(purse / 2)), level: String(level),
       ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
     };
     const fill = <T>(v: T, more: Record<string, string> = {}): T => {

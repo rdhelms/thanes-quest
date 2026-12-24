@@ -5,6 +5,7 @@
 
 import { buildScene } from './build';
 import { mix, stream } from './noise';
+import { dealt } from './glimpse';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, ThingDef, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
@@ -1291,7 +1292,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         props.push({ t: 'cairn', x: at[0], y: at[1], v: 'pole', seed: Math.floor(roll() * 900) });
-        const says = byPlace(f.text.waymark, mix(X, Y, f.seed, 4503)).replace('%s', COMPASS(-X, -Y));
+        const says = byPlace(f.text.waymark, mix(X, Y, f.seed, 4503)).replaceAll('%s', COMPASS(-X, -Y));
         things.push({ id: 'waymark', nouns: ['cairn'], x: at[0], y: at[1] + 3, reach: 34, try: ['look cairn'], look: says });
         rules.push(
           { on: ['look bow', 'look inn', 'read cairn', 'follow cairn', 'follow bow', 'follow'], do: [{ say: says }] },
@@ -1313,7 +1314,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
             on: ['open chest', 'take chest'], if: [{ near: 'cache' }],
-            do: [{ set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: chestOpen.replace('%s', String(silver)) }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
+            do: [{ set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: chestOpen.replaceAll('%s', String(silver)) }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
           },
           { on: ['open chest', 'take chest'], do: [{ say: 'You are not close enough.' }] },
         );
@@ -1332,7 +1333,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           { on: ['look bones', 'take bones', 'open bones', 'pet bones'], if: [{ flag: `bones.${id}` }], do: [{ say: f.text.bonesEmpty }] },
           {
             on: ['look bones', 'take bones', 'open bones', 'pet bones'], if: [{ near: 'bones' }],
-            do: [{ set: `bones.${id}` }, { gold: silver }, { sound: 'take' }, { score: 2, id: `bones.${id}` }, { say: f.text.bonesSearch.replace('%s', String(silver)) }, { chance: 0.25, do: [{ give: 'potion', took: 'And a red draught, frozen but whole.' }] }],
+            do: [{ set: `bones.${id}` }, { gold: silver }, { sound: 'take' }, { score: 2, id: `bones.${id}` }, { say: f.text.bonesSearch.replaceAll('%s', String(silver)) }, { chance: 0.25, do: [{ give: 'potion', took: 'And a red draught, frozen but whole.' }] }],
           },
         );
       }
@@ -1614,10 +1615,10 @@ function placeFind(
   }
   if (!at) return null;
   const purse = Math.round((def.purse ?? 0) * (1 + level / 3) + roll() * 4);
-  const variant = def.variants?.length ? def.variants[Math.floor(roll() * def.variants.length)] : {};
+  if (def.variants?.length) roll();
   const trinket = f.trinkets?.length ? f.trinkets[Math.floor(roll() * f.trinkets.length)] : '';
   const words: Record<string, string> = {
-    ...variant, here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
+    ...dealt(def.id, def.variants, def.spare), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
     ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
   };
   // A variant's words may themselves hold words to fill in ("{purse} silver"): one more pass does them.
@@ -1733,7 +1734,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       {
         on: ['take treasure', 'open treasure'], if: [{ near: 'hoard' }],
         do: [
-          { set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 4, id: `loot.${id}` }, { say: f.text.cryptTake.replace('%s', String(silver)) },
+          { set: `loot.${id}` }, { gold: silver }, { sound: 'take' }, { score: 4, id: `loot.${id}` }, { say: f.text.cryptTake.replaceAll('%s', String(silver)) },
           ...(trinket ? [{ give: trinket }, { say: f.text.cryptTrinket.replace('%s', withArticle(c.items[trinket]?.name ?? trinket)) }] : []),
           ...waking,
           { chance: 0.5, do: [{ give: 'potion', took: 'And a red draught, left as an offering.' }] },
@@ -1755,7 +1756,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
             { on: 'veth', if: [{ flag: `lid.${id}` }, { quiet: true }], do: [{ say: f.text.cryptLidDone ?? '' }] },
             {
               on: 'veth', if: [{ not: { flag: `lid.${id}` } }, { quiet: true }],
-              do: [{ set: `lid.${id}` }, { gold: lid }, { sound: 'take' }, { say: f.text.cryptLid.replace('%s', String(lid)) }, { spawn: kinds[0], x: coffin.x + 22, y: 164, level }],
+              do: [{ set: `lid.${id}` }, { gold: lid }, { sound: 'take' }, { say: f.text.cryptLid.replaceAll('%s', String(lid)) }, { spawn: kinds[0], x: coffin.x + 22, y: 164, level }],
             },
           ] as Rule[]
         : []),

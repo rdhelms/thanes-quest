@@ -12,7 +12,7 @@
 //
 // None has an exit to another; each opens onto the roads round it through its gates.
 
-import type { Cond, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
+import type { Cond, Effect, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
 import { fennRules } from './inside';
 
 const LIT: Cond = { flag: 'hearth.lit' };
@@ -484,6 +484,10 @@ export const farm: RoomDef = {
 
 // ---------------------------------------------------------------------------------------------
 
+/** The snow stopped in the air, for as long as it is told of; and let go again. */
+const STOPPED: Effect = { set: 'stilled', to: 1e12 };
+const FALLING: Effect = { set: 'stilled', to: 0 };
+
 export const tower: RoomDef = {
   id: 'tower',
   mark: 'tower',
@@ -545,11 +549,11 @@ export const tower: RoomDef = {
     { on: ['light hearth', 'light heather', 'light camp'], do: [{ say: 'You have nothing to strike a light with. But somebody has: there is a fire in the lee of the tower wall, burning as fires are supposed to.' }] },
     {
       on: 'iska', if: [{ flag: 'tower.fire' }],
-      do: [{ set: 'tower.fire', to: false }, { set: 'tower.still' }, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Your fire lies down flat and goes out without smoking, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.\n\nThen the snow begins to fall again.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
+      do: [{ set: 'tower.still' }, STOPPED, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails.' }, { set: 'tower.fire', to: false }, { say: 'Your fire lies down flat and goes out without smoking, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.' }, FALLING, { say: 'Then the snow begins to fall again.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
     },
     {
       on: 'iska',
-      do: [{ set: 'tower.still' }, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.\n\nThen the snow begins to fall again, and the campfire picks itself up.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
+      do: [{ set: 'tower.still' }, STOPPED, { say: 'ISKA.\n\nThe falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar. You put out a hand, and the flakes do not move aside for it. They are as fixed as nails. Over by the tower wall the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread.' }, FALLING, { say: 'Then the snow begins to fall again, and the campfire picks itself up.\n\nYou try to say the word again, and it will not come. Your tongue is slow and thick with it. You will have to wait.' }],
     },
     { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to the fire. It is the first time since you came over the pass that you have been warm on one side.' }] },
     { on: ['enter tower', 'enter door', 'climb tower', 'open door'], do: [{ say: 'The stair fell in a hundred years ago. There is nothing inside but snow, bird bones and a great deal of sky.' }] },

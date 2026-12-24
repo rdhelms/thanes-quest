@@ -200,12 +200,12 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(sim.state.room).toBe('hall');
   expect(said()).toContain('You turn round');
   bot.walkTo(160, 112, 10);
-  expect(bot.say('strike the flint')).toContain('The Cold Hearth');
+  expect(bot.say('strike the flint')).toContain('It is the best noise you have heard');
   expect(sim.state.won).toBe(true);
   expect(has('ring')).toBe(true);
   expect(has('bottle')).toBe(false);
-  // The village has come in to see whether it would take. The night ends at the door.
-  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
+  // The village has come in to see whether it would take, and Tova is asleep. The night ends at the door.
+  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(6);
   expect(has('ember')).toBe(false);
   makeForTheDoor(bot);
   expect(said()).toContain("I'll keep the broom");

@@ -53,9 +53,15 @@ export const behaviours: Record<string, Behaviour> = {
     const f = sim.state.flags;
     if (f['marta.met']) return;
     f['marta.met'] = true;
+    sim.place('marta', { x: 160, y: 112, dir: 'down' });
     sim.say(
-      `The door opens and lets the cold in, and the room goes quiet. The woman who comes in is tall and thin and very straight in the back, with a purple muffler, the only colour about her. Somebody says "Elder," and gets up off a stool for her. She does not sit. She looks at you, and only at you, for long enough that you start to feel the cold again.\n\n"Who would miss you?" she says.\n\nYou have no answer to that${f['sigga.met'] ? ' either' : ''}.\n\n"Good," she says. "Finish your bowl, and then come up to the hall. It's the long one across the square."`,
+      `The door opens and lets the cold in, and the room goes quiet. The woman who comes in is tall and thin and very straight in the back, with a purple muffler, the only colour about her. Somebody says "Elder," and gets up off a stool for her. She does not sit. She looks at you, and only at you, for long enough that you start to feel the cold again.`,
     );
+    sim.say(
+      `"Who would miss you?" she says.\n\nYou have no answer to that${f['sigga.met'] ? ' either' : ''}.\n\n"Good," she says. "Finish your bowl, and then come up to the hall. It's the long one across the square."`,
+      undefined, true,
+    );
+    sim.place('marta');
     sim.setQuest('hearth', 1);
   },
 
@@ -340,14 +346,12 @@ export const behaviours: Record<string, Behaviour> = {
       return;
     }
     f['ember.ready'] = sim.state.tick + DAY_LENGTH / 2;
+    const late = f['sol.said'] && !f['thaw.home'];
+    sim.say(`You breathe on the coal. It flares; the snow, the ${late ? 'wind' : 'cold'} and the long way back all fold up like a letter.`);
     sim.sound('word');
-    // Said before the hall is entered, so that whatever is said there on arrival comes after it.
-    sim.say(
-      f['sol.said'] && !f['thaw.home']
-        ? 'You breathe on the coal. It flares; the snow, the wind and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. There is frost on the inside of the shutters, as there was when you left.'
-        : 'You breathe on the coal. It flares; the snow, the cold and the long way back all fold up like a letter, and when you can see again you are standing on the Elder\'s hearthstone, with smoke and broth in your nose. The coal has gone grey. It will want a while by its own fire before it does that again.',
-    );
-    sim.enterRoom('hall', 160, 124, 'down');
+    sim.enterRoom('hall', 160, 124, 'down', late
+      ? 'When you can see again you are standing on the Elder\'s hearthstone, with broth in your nose. There is frost on the inside of the shutters, as there was when you left.'
+      : 'When you can see again you are standing on the Elder\'s hearthstone, with smoke and broth in your nose. The coal has gone grey. It will want a while by its own fire before it does that again.');
   },
 
   /** The bell's note stays with whoever rang it: more mana, for good. */
@@ -644,15 +648,16 @@ export const behaviours: Record<string, Behaviour> = {
   /** A night slept by a fire out in the country: built up, and fed in snatches till morning. */
   sleepOut: (sim) => {
     feed(sim, sim.state.tick + DAY_LENGTH);
+    sim.state.flags['hero.pose'] = 'sit';
+    sim.say('You build the fire up, lie down with your back to it, and sleep in snatches, waking to feed it. Something comes to the edge of the light once, and looks, and goes away again.');
     behaviours.pass(sim, 'dawn');
     behaviours.rest(sim);
     warm(sim, 100);
     // By morning it is down to embers.
     sim.state.flags['camp.out'] = sim.state.tick + 300;
-    sim.state.flags['hero.pose'] = 'sit';
     const first = !sim.state.flags['slept.out'];
     sim.state.flags['slept.out'] = true;
-    sim.say(`You build the fire up, lie down with your back to it, and sleep in snatches, waking to feed it. Something comes to the edge of the light once, and looks, and goes away again.\n\nIn the grey of the morning it is down to embers, and you are whole, and warm through.${first ? ' It is the first night you have slept out in this country and woken up.' : ''}`);
+    sim.say(`In the grey of the morning it is down to embers, and you are whole, and warm through.${first ? ' It is the first night you have slept out in this country and woken up.' : ''}`);
   },
 
   /** Rubbing hands, stamping feet, hunkering down: it helps a little, for a while. */
@@ -735,17 +740,19 @@ export const behaviours: Record<string, Behaviour> = {
    */
   ashComes: (sim) => {
     const f = sim.state.flags;
+    const gone = (ref: string): void => void (sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && a.ref === ref && a.act !== 'dead')));
     const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead');
-    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && (a.ref === 'ash' || a.ref === 'wolf') && a.act !== 'dead'));
+    sim.say('You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you.');
+    gone('ash');
     f['ash.called'] = true;
     f['ash.named'] = true;
     f['pinewood.clear'] = true;
     f['wolves.news'] = ' Ash is at your heel. Toke will want to see her.';
     sim.give('dog');
     sim.sound('quest');
-    sim.say(
-      `You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you. Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there.${wolf ? '\n\nThe wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself.' : ''}`,
-    );
+    sim.say('Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there.');
+    gone('wolf');
+    if (wolf) sim.say('The wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself.');
   },
 
   /**
@@ -754,17 +761,23 @@ export const behaviours: Record<string, Behaviour> = {
    */
   thievesGo: (sim) => {
     const f = sim.state.flags;
-    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)));
+    sim.say(
+      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire that is not burning, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week.\n\n"Halves," he says. "He'll be robbed."`,
+    );
     sim.setThing('sack', false);
-    f['thieves.farm'] = true;
     f['stores.news'] = ' They have given the sack back, for you to carry to Gorm, and gone to him with everything they own.';
     sim.give('grain');
+    sim.say(
+      `The woman with the bow takes the arrow off the string. She picks the sack up off the chest herself and puts it into your arms. "You carry it in," she says. "He'll want to see it come back over his own doorstep. Not in our hands."`,
+    );
+    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)));
+    f['thieves.farm'] = true;
     // The youngest of them had been keeping something back from the other two.
     if (!f['orun.camp']) sim.p.gold += 12;
     f['orun.camp'] = true;
     sim.sound('quest');
     sim.say(
-      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire that is not burning, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week.\n\n"Halves," he says. "He'll be robbed."\n\nThe woman with the bow takes the arrow off the string. She picks the sack up off the chest herself and puts it into your arms. "You carry it in," she says. "He'll want to see it come back over his own doorstep. Not in our hands."\n\nThey go up out of the hollow with everything they own on their backs, which is not much. The youngest comes back at a run and pushes a sock into your hand, heavy with silver. "I was keeping it," she says. "Don't tell the others." Then she runs after them.`,
+      `They go up out of the hollow with everything they own on their backs, which is not much. The youngest comes back at a run and pushes a sock into your hand, heavy with silver. "I was keeping it," she says. "Don't tell the others." Then she runs after them.`,
     );
   },
 
@@ -774,12 +787,15 @@ export const behaviours: Record<string, Behaviour> = {
    */
   bierGo: (sim) => {
     const f = sim.state.flags;
+    sim.say(
+      `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."`,
+    );
     sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['mourner', 'bearer'].includes(a.ref)));
     f['bier.gone'] = true;
     f['bounty.news'] = ' They have taken her to the ford, to be at Hollowmere at first light.';
     sim.sound('quest');
     sim.say(
-      `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."\n\nThe two younger reavers put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
+      `The two younger reavers put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
     );
     if (f['bounty.room'] === sim.state.room && !f['bounty.done']) {
       f['bounty.done'] = true;

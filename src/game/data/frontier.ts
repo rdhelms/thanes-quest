@@ -6,6 +6,7 @@ import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
 import { finds, wordSays } from './finds';
 import { trails } from './trails';
+import { once } from '../../engine/glimpse';
 import { vaults } from './vaults';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
@@ -726,12 +727,12 @@ export const frontier: FrontierDef = {
     ],
     deadTrack: [
       'Boots, and feet bound up in rags, and bare feet: a great many of them, and some of them small. Every one is going north. Not one comes back.',
-      'You follow the tracks north a while. They do not turn aside for anything, not for a drift or a rock or a fallen tree; they go over it, or through it, and on.',
+      'You follow the tracks north a while.' + once('deadtrack', ' They do not turn aside for anything.', ' They do not turn aside for anything, not for a drift or a rock or a fallen tree; they go over it, or through it, and on.'),
     ],
     wallDead: {
       seen: 'At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round.',
       restedSeen: 'At the foot of the wall the dead have sat down where they stood, with their faces to the rock, like people at the end of a long wait who have been told they need not wait any more.',
-      look: 'Men and women, old and young, in the clothes they died in, with frost in their hair. Every one of them stands with its face to the wall, as near to it as it can get, as if the rock were a door. You walk the length of them. Not one of them turns its head. Whatever they came here for, they are nearer to it than they are to you.',
+      look: 'Men and women, old and young, in the clothes they died in, with frost in their hair. Every one of them stands with its face to the wall, as near to it as it can get, as if the rock were a door.' + once('walldead', '', ' You walk the length of them. Not one of them turns its head.') + ' Whatever they came here for, they are nearer to it than they are to you.',
       rested: 'They have sat down at the foot of the wall where they stood, with their faces to the rock and their hands in their laps. The frost is going out of their hair. They do not look as if they mean to get up again.',
       nouns: ['wight'],
       seed: 9,
@@ -744,7 +745,7 @@ export const frontier: FrontierDef = {
       restedTry: 'They have sat down, and they have earned it. You let them be.',
     },
     deadRestSeen: 'One of the dead has sat down here, at the side of the way, facing north, and does not get up as you pass.',
-    deadRest: 'One of the dead, sitting where it stopped, with its back against a drift and its face to the north: the way it was going. It does not get up. It has the look of somebody who walked a long way to hear a thing, and has heard it.',
+    deadRest: 'One of the dead, sitting where it stopped, with its back against a drift and its face to the north: the way it was going. It does not get up.' + once('deadrest', '', ' It has the look of somebody who walked a long way to hear a thing, and has heard it.'),
     deadRestNouns: ['wight'],
     pines: {
       first: ['The Hollow', 'The Crowding', 'The Silent', 'The Leaning', 'The Black', 'The Winter', 'The Listening', 'The Wolf', 'The Hare', 'The Owl', 'The Deep', 'The Fox', 'The Raven', 'The Snow-Bent', 'The Long'],
@@ -757,7 +758,7 @@ export const frontier: FrontierDef = {
         'Tall pines, standing well apart. The wind gets in among them, and the whole wood creaks.',
         'A wood of young firs, all of a height, with black stumps among them.',
         'Old firs, hung with long grey lichen.',
-        'Pines, with the husks of their cones scattered over the snow under them, and small tracks running from trunk to trunk. A squirrel has been busy here.',
+        'Pines' + once('squirrel', ', with the husks of their cones scattered over the snow under them.', ', with the husks of their cones scattered over the snow under them, and small tracks running from trunk to trunk. A squirrel has been busy here.'),
       ],
     },
     open: {
@@ -782,14 +783,14 @@ export const frontier: FrontierDef = {
         'A small frozen water, drifted over at the edges. It creaks to itself now and then.',
         'A mere frozen clear. Bubbles hang in the ice a hand down, like beads.',
         'A pool in a hollow of the land. The ice booms once as you come near, deep down, and then is quiet.',
-        'A mere, frozen hard and swept bare by the wind. Something has scratched long curving lines across it, going round and round.',
+        'A mere, frozen hard and swept bare by the wind.' + once('mere.lines', '', ' Something has scratched long curving lines across it, going round and round.'),
       ],
     },
     ruin: {
       first: ['The Broken', 'The Old', 'The Leaning', 'The Forgotten', 'The Crow-Kept', 'The Last', 'The Fallen', 'The Grey'],
       second: ['Watch', 'Stones', 'Ward', 'Marker', 'Teeth', 'Vigil'],
       look: [
-        'Dressed stone, squared and fitted, sticking up out of the snow. Whoever cut it took a great deal of trouble.',
+        'Dressed stone, squared and fitted, sticking up out of the snow.' + once('ruin.cut', '', ' Whoever cut it took a great deal of trouble.'),
         'Something was built here once. What is left of it stands knee-deep in the snow.',
         'Fallen stonework, half under the snow. Whoever built here meant to stay.',
         'A ruin. The frost has been taking it apart a stone at a time, and has most of the way still to go.',
@@ -800,7 +801,7 @@ export const frontier: FrontierDef = {
       second: ['Hollow', 'Camp', 'Rest', 'Fire', 'Dell'],
       look: [
         'A camp in a fold of the ground: hide tents, a fire, and the smell of people who have not washed in a long while.',
-        'Tents, a fire pit, gnawed bones. Whoever lives here does not grow what they eat.',
+        'Tents, a fire pit, gnawed bones.' + once('camp.eat', '', ' Whoever lives here does not grow what they eat.'),
         'A rough camp. Its owners heard you coming a long way off.',
         'Tents pitched in the lee of the ground, with the fire between them kept high.',
       ],
@@ -812,7 +813,7 @@ export const frontier: FrontierDef = {
         'Bare rock breaks out of the snow here in grey teeth, taller than a house. The wind has scoured the ground between them.',
         'Crags. Their ledges hold a little snow and a great many shadows, any one of which might have something in it.',
         'The ground rises into split and tumbled rock, and something has made a den in it: you can smell it.',
-        'Rocks stand up out of the snow like the knuckles of a buried fist.',
+        'Rocks stand up out of the snow' + once('crag.fist', ' in a row.', ' like the knuckles of a buried fist.'),
         'A tumble of grey rock, split by the frost into blocks as square as if they had been cut. Ice hangs in the cracks.',
         'Crags, and the wind going through the gaps between them in two notes, one high and one low.',
       ],
@@ -834,7 +835,7 @@ export const frontier: FrontierDef = {
       look: [
         'A ring of low stones stands here with a cairn in its midst. The snow inside the ring is unmarked. Nothing has crossed it but you.',
         'Standing stones in a rough circle. The wind drops as you come near, the way talk stops in a room.',
-        'Somebody raised these stones and heaped that cairn, and somebody still comes: there is a sprig of pine laid on top, fresh.',
+        'Somebody raised these stones and heaped that cairn' + once('shrine.sprig', '.', ', and somebody still comes: there is a sprig of pine laid on top, fresh.'),
         'A ring of stones on a rise, each about the height of a sitting man, with a cairn in the middle. People leave things here.',
       ],
     },
@@ -843,7 +844,7 @@ export const frontier: FrontierDef = {
       second: ['Steading', 'Croft', 'Hut', 'Hold', 'Garth'],
       look: [
         'A single hut of logs stands here, a long way from any other roof, with a woodpile against its wall.',
-        'One hut, one woodpile, one barrel: all that somebody thought worth building, this far out.',
+        'One hut, one woodpile, one barrel' + once('hut.built', ', and nothing else for a long way.', ': all that somebody thought worth building, this far out.'),
         'A steading, small and stubborn, where the path gives out.',
       ],
     },
@@ -900,8 +901,8 @@ export const frontier: FrontierDef = {
       second: ['Vault', 'Crypt', 'Undercroft', 'Cellar', 'Hollow'],
       look: [
         'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light.',
-        'The stair ends in a low chamber of coffins and dust. Whoever built the tower built it on top of this, and knew what they were sitting on.',
-        'A burial vault. The air has not moved in a long time, and resents being asked to. Grave-goods glint at the far end, under a rune that glows like rot.',
+        'The stair ends in a low chamber of coffins and dust.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
+        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot.',
       ],
     },
     snow: [
@@ -922,17 +923,17 @@ export const frontier: FrontierDef = {
     deep: 'The tracks in the snow on this side of the wall are bigger.',
     pond: 'A pond, frozen to the bottom.',
     boulders: 'Boulders under caps of snow, where the ice left them.',
-    trodden: 'A path trodden into the snow. Whoever made it comes this way more than once.',
+    trodden: 'A path trodden into the snow.' + once('path.made', '', ' Whoever made it comes this way more than once.'),
     woodpile: 'Split logs, stacked against the wall.',
-    woodpileLeft: 'Split logs, stacked against the wall by somebody who did not stay to burn them.',
+    woodpileLeft: 'Split logs, stacked against the wall' + once('woodpile.left', '.', ' by somebody who did not stay to burn them.'),
     barrel: 'A water barrel, frozen solid.',
-    tower: 'A tower with its top broken off. Whoever it guarded against has long since stopped coming, or arrived.',
-    stones: 'Old stones, set upright by someone with a reason, and a rune cut in each. None of them is a word you know.',
+    tower: 'A tower with its top broken off.' + once('tower.guarded', '', ' Whoever it guarded against has long since stopped coming, or arrived.'),
+    stones: 'Old stones' + once('stones.reason', ', set upright, with a rune cut in each.', ', set upright by someone with a reason, and a rune cut in each.') + ' None of them is a word you know.',
     campQuiet: 'A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took from other people is lying about for the snow to cover.',
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
-    crag: 'Grey rock, split by frost into blocks and blades. High up, a ledge is littered with small bones.',
+    crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),
     deadtrees: 'Dead, every one. The bark comes away in your hand like wet paper, and there is frost under it.',
-    shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it over the years: a bead, a bent coin, a twist of wool.',
+    shrineLook: 'A ring of weathered stones around a cairn. Small things have been left on it' + once('shrine.left', ' over the years.', ' over the years: a bead, a bent coin, a twist of wool.'),
     shrineFar: 'You say a few words. From here the stones do not seem to hear them.',
     hutLived: 'A hut, low and tight, with smoke at the roof-hole.',
     hutEmpty: [
@@ -941,32 +942,32 @@ export const frontier: FrontierDef = {
       'An empty hut, shut up against the cold. The woodpile by its wall has not been touched since the first snow.',
     ],
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
-    hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow. Whoever lived here took what they could carry.',
-    waymark: [
+    hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow.' + once('hut.in', '', ' Whoever lived here took what they could carry.'),
+    waymark: [once('waymark', 'A waymark: flat stones piled chest-high, with an arrow scratched on the top one, pointing %s.',
       'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
       'A waymark: a cairn of flat stones as high as your chest, and a stick in the top of it with a rag tied on, gone grey. On the top stone an arrow is scratched, pointing %s, and beside it what might be a kettle, or a helmet.',
       'Somebody has piled flat stones into a waymark here, chest-high, and stuck a stick in it with a strip of rag the wind has nearly had. The top stone has an arrow cut in it, pointing %s, and under the arrow a little helmet. Or a kettle. Whoever cut it was cold.',
-    ],
-    chest: [
+    )],
+    chest: [once('chest', 'A small iron-bound chest, half drifted over.',
       'A small chest, half drifted over. Somebody meant to come back for it.',
       'A small iron-bound chest, sunk to its lid in the snow. Whoever left it here left it in a hurry, or meant it to look that way.',
       'A chest with its hasp frozen shut, under a skin of old snow. It has been here a winter at least.',
       'A small chest, wedged in under a lip of snow, out of the wind. Somebody took that much trouble over it, and then no more.',
-    ],
-    chestOpen: [
+    )],
+    chestOpen: [once('chest.in', 'You break the frozen hasp. Inside: %s silver.',
       'You break the frozen hasp. Inside, %s silver in a rotted purse.',
       'The hasp gives at the second blow. Inside, wrapped in a scrap of oilcloth: %s silver.',
       'You lever the lid up. Inside there is %s silver, loose, and a smell of old leather.',
       'It takes a while to get open. Somebody packed it carefully: %s silver, in a stocking with the toe knotted.',
-    ],
-    chestKept: [
+    )],
+    chestKept: [once('chest.kept', 'Their chest: iron-bound, with the snow kicked off it.',
       'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening. They keep it where they can see it.',
       'A small chest, with the snow kicked off it. Whatever they take off travellers that is worth keeping goes in there.',
-    ],
-    chestKeptOpen: [
+    )],
+    chestKeptOpen: [once('chest.kept.in', 'You break the hasp. Inside: %s silver.',
       'You break the hasp. Inside, %s silver in a purse that somebody else made, and somebody else again filled.',
       'Inside, folded into somebody\'s good cloak: %s silver. Nobody here came by any of it honestly.',
-    ],
+    )],
     chestEmpty: 'Empty. You saw to that.',
     herb: [
       'Frostcaps: small pale mushrooms pushing up through the snow where the ground is sheltered. Halla puts them in her stew, when she can get them.',
@@ -974,12 +975,12 @@ export const frontier: FrontierDef = {
       'Frostcaps, three or four of them, small and pale, keeping close to the ground where it is sheltered. They would not look like much in a bowl, but Halla swears by them.',
     ],
     herbTake: 'You pick the frostcaps and fold them into a rag. They smell of cold earth.',
-    bones: [
+    bones: [once('bones', 'Old bones, in what is left of a coat, with a pack beside them.',
       'Somebody sat down here to rest and never got up. The snow has kept them tidy. A pack lies under one arm.',
       'Bones, in what is left of a coat, with their back to a drift as if it were a wall. Whoever it was stopped for a breath and is still taking it. Their pack is beside them, strap and all.',
       'Somebody lay down here on their side, knees up, the way you lie down by a fire. There was no fire. Their pack is still under their head.',
-    ],
-    bonesSearch: 'You ease the pack free, with an apology. Inside: %s silver, a flint, and a letter the damp has made unreadable. You leave the flint and the letter.',
+    )],
+    bonesSearch: 'You ease the pack free, with an apology. Inside: %s silver, ' + once('bones.pack', 'and nothing else worth having.', 'a flint, and a letter the damp has made unreadable. You leave the flint and the letter.'),
     bonesEmpty: 'You have taken what there was. Let them rest.',
     hold: [
       '%s stands in the throat of the gap, and does not come out of it to meet you. It does not need to.',
@@ -989,11 +990,13 @@ export const frontier: FrontierDef = {
     // Small things' prints, which go nowhere in particular. Whatever else crosses the snow is on a trail (see trails.ts).
     prints: {
       hare: [
-        'A hare\'s prints, in fours, a long bound apart: something going somewhere in a hurry, and in no doubt about where.',
-        'Hare tracks, looping back on themselves twice, the way a hare does when it thinks it is being followed. Perhaps it was.',
+        once('hare', 'A hare\'s prints, in fours, a long bound apart.',
+          'A hare\'s prints, in fours, a long bound apart: something going somewhere in a hurry, and in no doubt about where.',
+          'Hare tracks, looping back on themselves twice, the way a hare does when it thinks it is being followed. Perhaps it was.',
+        ),
       ],
       owl: [
-        'A hare\'s prints, in fours, a long bound apart, going hard across the open snow. In the middle of it they stop. Either side of the last print the snow is brushed in two long fans, like the strokes of a broom. Nothing goes on from there.',
+        'A hare\'s prints, in fours, a long bound apart, going hard across the open snow.' + once('owl', ' In the middle of it they stop, and the snow either side is brushed smooth.', ' In the middle of it they stop. Either side of the last print the snow is brushed in two long fans, like the strokes of a broom. Nothing goes on from there.'),
       ],
     },
     denKeeps: ['%s keeps to its own ground, and watches you.', '%s keep to their own ground together, and watch you. Nothing has come at you yet.'],
@@ -1001,10 +1004,10 @@ export const frontier: FrontierDef = {
     killTake: 'You go down on one knee by the carcass and work fast, with one ear on the trees, and come away with a haunch: frozen hard, and whole, and nobody else\'s now.',
     killTaken: 'There is nothing left on it worth taking. You saw to that.',
     killBusy: 'Not with them at your back.',
-    den: 'Bones, dragged in under the overhang and cracked: deer, mostly. Among them a traveller\'s pack, with the strap still buckled, and a boot.',
-    denSearch: 'You work the pack free of the bones, quickly. Inside, under a loaf frozen to stone: {purse} silver in a stocking. The boot you leave where it is.',
-    denEmpty: 'Bones, and an empty pack, and a boot. Leave them.',
-    wall: 'A length of wall, mortared once, now held up mostly by habit. The courses are dressed and close. Whoever laid them did not mean it to be a ruin.',
+    den: 'Bones, dragged in under the overhang and cracked: deer, mostly. Among them a traveller\'s pack' + once('den', '.', ', with the strap still buckled, and a boot.'),
+    denSearch: 'You work the pack free of the bones, quickly. Inside' + once('den', ': {purse} silver.', ', under a loaf frozen to stone: {purse} silver in a stocking. The boot you leave where it is.'),
+    denEmpty: 'Bones, and an empty pack.' + once('den', '', ' And a boot.') + ' Leave them.',
+    wall: 'A length of wall, mortared once, now held up mostly by habit. The courses are dressed and close.' + once('wall.laid', '', ' Whoever laid them did not mean it to be a ruin.'),
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',
     stairBelow: 'The stair is behind you, under the arch. That is the only way out, and it goes up.',
     waymarkStone: 'You find a flat stone and set it on top, as others have.',
@@ -1016,12 +1019,12 @@ export const frontier: FrontierDef = {
     cryptTake: 'You take what will carry: %s silver in old coin and hack-silver. It is very cold to the touch.',
     cryptTrinket: 'Among the coin your fingers close on something that is not coin: %s.',
     cryptWake: 'The last coin is hardly in your pack when stone grinds on stone behind you. The lids are moving.',
-    cryptTrap: 'A flagstone sinks a finger\'s width under your boot, and something old and sharp comes out of the wall at knee height. It has been waiting a very long time to do that, and it has lost none of its enthusiasm.',
+    cryptTrap: 'A flagstone sinks a finger\'s width under your boot, and something old and sharp comes out of the wall at knee height.' + once('crypt', '', ' It has been waiting a very long time to do that, and it has lost none of its enthusiasm.'),
     cryptTaken: 'You have had the best of it. The rest is too heavy, or too closely watched.',
     cryptRune: 'A rune cut into the wall, giving a faint green light. It is not one of the great words. It is a name, perhaps, or a warning.',
     cryptRead: 'You trace the rune, and it gives up a little of what it knows: not a word of power, only a glimpse of how such words are made. You understand the old tongue a shade better than you did.',
     cryptReadAgain: 'It has nothing more to tell you.',
-    cryptCoffins: 'Stone coffins and burial niches. You have learned not to lift lids.',
+    cryptCoffins: 'Stone coffins and burial niches.' + once('crypt', '', ' You have learned not to lift lids.'),
     cryptWayOut: 'The stair back up to the snow.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',

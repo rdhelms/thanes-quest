@@ -1,6 +1,7 @@
 // QA tool: measurements a person would otherwise have to play for hours to get.
 //
 //   npm run qa -- words      words used in descriptions that the parser does not know
+//   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
 
 import { Sim } from '../src/engine/sim';
@@ -9,6 +10,7 @@ import type { ActorState, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -43,6 +45,19 @@ function words(): void {
   unknown.sort((a, b) => b[1].length - a[1].length);
   console.log(`${seen.size} distinct words in descriptions; ${unknown.length} unknown to the parser.`);
   console.log(unknown.map(([w, where]) => `${w} (${[...new Set(where)].slice(0, 3).join(', ')})`).join('\n'));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Glimpses: a playthrough that sees and reads everything there is within so many rings of the
+// valley. No glimpse of anybody's life may be told of in two places; and what else is said word for
+// word in several, and speaks of people, is listed, for somebody to judge whether it is one.
+
+function glimpsesReport(rings: number): void {
+  const { places, told, twice, common } = glimpses(content, rings);
+  console.log(`${places} places in ${rings} rings: ${told} glimpses told, ${twice.length} of them in more than one place.`);
+  for (const [text, where] of twice) console.log(`  TWICE  ${where.join(', ')}  ${text.slice(0, 200)}`);
+  console.log(`\n${common.length} sentences about people said in more than one place, not marked as glimpses:`);
+  for (const [text, n] of common) console.log(`${String(n).padStart(5)}  ${text}`);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1317,4 +1332,5 @@ if (mode === 'says') saysCheck();
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
 import { scenes, scenesCheck } from './scenes';
+if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
