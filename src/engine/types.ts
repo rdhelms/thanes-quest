@@ -668,6 +668,8 @@ export interface BiomeText {
   first: string[];
   second: string[];
   look: string[];
+  /** Others, that open the description only out past the first march. */
+  lookFar?: string[];
   /** How its snow, sky and trees look, where they differ from the wild's. */
   snow?: string[];
   sky?: string[];
@@ -826,7 +828,7 @@ export interface FindDef {
    */
   at?: 'spot' | 'ice' | 'tree';
   /** A sentence for the place's description, so that it is noticed; and others used instead while their conditions hold, the first that fits. */
-  seen: string;
+  seen: Told;
   seenWhen?: { if: Cond[]; seen: string }[];
   prop?: PropKind;
   when?: { if: Cond[]; prop: PropKind }[];
@@ -952,7 +954,7 @@ export interface TrailWords {
   /** How they are drawn: one `prints` layer for each kind named, side by side. */
   prints: string[];
   /** A sentence for the place's description, where the prints cross it. */
-  seen: string;
+  seen: Told;
   /** What LOOK makes of them: one for each screen along the way, the first where they begin. */
   read: string[];
   /** How old they are, while whatever made them is still about, and once nothing is. Absent: `old` always. */
@@ -966,7 +968,7 @@ export interface TrailWords {
   /** Where they begin: one of these, by place. */
   start?: string | string[];
   /** At the end: a sentence for the place's description, and what is made of them there. */
-  endSeen: string;
+  endSeen: Told;
   end: string;
   /** At the end, where what they lead to could not be put down: they give out. */
   lost?: string;
@@ -1040,6 +1042,8 @@ export interface FrontierDef {
   };
   /** What is met in each kind of country: lists to draw from, the later ones further from home. */
   life: Record<string, string[][]>;
+  /** Past the marches that keep things tame (`marches.within`), other companies as bad as the last of `life`, one or another by the place: no more of them than are listed. */
+  lifeToo?: Record<string, string[][]>;
   /** Characters who live at lone steadings: one each, at the steadings nearest home, in this order. */
   folk: string[];
   /**
@@ -1202,7 +1206,7 @@ export interface FrontierDef {
      */
     wallDead?: { seen: string; restedSeen: string; look: string; rested: string; nouns: string[]; seed: number; on: string[]; tried: string; restedTry: string; word: string; said: string; saidRested: string };
     /** Where the dead walked, once they walk no longer (Content.rest): what is seen there, and how it looks. */
-    deadRestSeen?: string;
+    deadRestSeen?: Told;
     deadRest?: string;
     deadRestNouns?: string[];
     /** The vaults under ruined towers. */
@@ -1217,7 +1221,7 @@ export interface FrontierDef {
     sky: string[];
     trees: string[];
     /** Added to the description of the first place through a pass, where the country gets harder. */
-    deep: string;
+    deep: Told;
     /** How a description ends: when every side can be walked out of, and when not all can. */
     // Descriptions of the things generated country can hold. %s is filled in where it appears.
     pond: string;

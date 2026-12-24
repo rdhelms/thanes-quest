@@ -153,7 +153,7 @@ describe('the valley', () => {
         const near = new Set([...(f.life[kind]?.[0] ?? []), ...(f.life.night?.[0] ?? [])]);
         for (const s of def.spawns ?? []) if (hostile(s.kind) && !haunt.has(s.kind)) expect(near.has(s.kind), `${def.id} ${s.kind}`).toBe(true);
         expect((def.spawns ?? []).filter((s) => hostile(s.kind) && !haunt.has(s.kind) && s.when !== 'night').length, def.id).toBeLessThanOrEqual(2);
-        expect(def.look, def.id).not.toContain(f.text.deep);
+        for (const deep of [f.text.deep].flat()) expect(def.look, def.id).not.toContain(deep);
       }
     // Every sight stands at least as far beyond the valley as it asks to.
     for (const [id, s] of sights(content)) {

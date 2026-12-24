@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
 import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { tellings } from '../src/engine/glimpse';
 import { setJob, wantsDoing, wayTo } from '../src/game/behaviours';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
@@ -267,7 +268,7 @@ describe('the marches', () => {
     [sim.p.x, sim.p.y] = [runa.x + 14, runa.y];
     sim.state.flags['runa.met'] = true;
     const said = type(sim, 'ask runa about work').join(' ');
-    expect(said).toContain('stone table');
+    expect(said).toContain('three great stones');
     // The pass she names is one, and is the way to go.
     const pass = passBetween(content, at, f.grid.dolmen)!;
     expect(isPass(content, pass[0], pass[1])).toBe(true);
@@ -381,5 +382,32 @@ describe('quiet country', () => {
       sim.enterRoom(wildId(at.x, at.y), 160, 150);
       expect(sim.state.flags['bounty.done']).toBe(true);
     }
+  });
+});
+
+describe('the country further out', () => {
+  /** The places of these rings: what opens and fills their descriptions, and what lives in them by day and night. */
+  const country = (from: number, to: number) => {
+    const at = new Map<string, { said: Set<string>; lives: string }>();
+    for (let y = -to; y <= to; y++)
+      for (let x = -to; x <= to; x++) {
+        const room = Math.max(Math.abs(x), Math.abs(y)) < from ? undefined : roomOf(content, wildId(x, y));
+        if (room) at.set(`${x},${y}`, { said: new Set(tellings(room.look).pop()!.split(/(?<=[.!?]"?)\s+/)), lives: (room.spawns ?? []).map((s) => s.kind).sort().join() });
+      }
+    let read = 0, again = 0, met = 0, same = 0;
+    for (const [k, one] of at) {
+      const [x, y] = k.split(',').map(Number);
+      const near = [-1, 0, 1].flatMap((i) => [-1, 0, 1].flatMap((j) => (i || j ? [at.get(`${x + i},${y + j}`)!] : []))).filter(Boolean);
+      for (const s of one.said) read++, (again += Number(near.some((n) => n.said.has(s))));
+      if (one.lives) met++, (same += Number(near.some((n) => n.lives === one.lives)));
+    }
+    return { again: again / read, same: same / met };
+  };
+
+  it('is told in as many ways as the near country, and has as many different things living in it', () => {
+    const near = country(1, 5);
+    const far = country(11, 14);
+    expect(far.again).toBeLessThan(near.again);
+    expect(far.same).toBeLessThan(near.same + 0.05);
   });
 });

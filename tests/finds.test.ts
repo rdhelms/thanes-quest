@@ -56,7 +56,7 @@ describe('finds out in the country', () => {
         const [x, y] = parseWild(room)!;
         expect(finds.find((f) => f.id === id)!.biomes, room).toContain(kindAt(content, x, y));
         // And the place says in its description that something is there.
-        expect(roomOf(content, room)!.look, room).toContain(finds.find((f) => f.id === id)!.seen);
+        expect([finds.find((f) => f.id === id)!.seen].flat().filter((s) => roomOf(content, room)!.look.includes(s)).length, room).toBe(1);
         // With nothing left over to fill in.
         expect(JSON.stringify(roomOf(content, room)), room).not.toMatch(/\{(here|purse|half|look|inside|orun|trinket|trinketName)\}/);
       }

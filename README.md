@@ -324,7 +324,8 @@ the game:
   have cleared, or paid them to leave, and the toll-house can be brought back. `what does this place need` says what is wanted
   (a roof, wood, food, a fire; each has a button), and a day or so later, if the weather lets them,
   somebody comes to live there. While the winter lasts there are only three who would, sleeping on the
-  floor of the inn: ask them which house they want, and it goes on the map. After the thaw anybody may
+  floor of the inn: ask them which house they want, and it goes on the map. The first of them asks you
+  herself, in the square on the first morning after the fires are lit, and moves in within minutes of hers. After the thaw anybody may
   come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and
   walking is quicker, and what each trade makes turns up on a stall in the village and with the others.
   The map shows the lit roofs and the roads; `how is the country doing` and the journal say who lives
@@ -557,6 +558,9 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
+npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
+npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
+npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
 STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these four:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
