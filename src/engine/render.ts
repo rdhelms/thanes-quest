@@ -264,10 +264,8 @@ export class Renderer {
 
   /**
    * Sprite with its foot point at (ax, ay) in picture coordinates, hidden behind nearer props.
-   * Given a `ghost` colour, what is hidden is outlined in it, so that a figure that matters can
-   * be followed behind a tree or a wall.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, ghost = -1, solid = -1, lift = 0, veil = 0, night = 0): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, solid = -1, lift = 0, veil = 0, night = 0): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -286,13 +284,7 @@ export class Renderer {
           if (sc.pri[y * PW + x] <= fy) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
           continue;
         }
-        if (sc.pri[y * PW + x] > fy) {
-          if (ghost < 0) continue;
-          const at = (u: number, v: number): number => (u < 0 || u >= sp.w || v < 0 || v >= sp.h ? 0 : sp.cells[v * sp.w + (flip ? sp.w - 1 - u : u)]);
-          if (at(i - 1, j) && at(i + 1, j) && at(i, j - 1) && at(i, j + 1)) continue;
-          this.fb[(y + PIC_Y) * SW + x] = ghost;
-          continue;
-        }
+        if (sc.pri[y * PW + x] > fy) continue;
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
         // A pale coat goes grey against the snow as the light goes, and then the moon takes it.
@@ -998,7 +990,7 @@ export class Renderer {
       const l = sc.light[Math.max(0, Math.min(PH - 1, Math.round(y))) * PW + Math.max(0, Math.min(PW - 1, Math.round(x)))];
       return l < 0.3 ? 2 : l < 0.7 ? 1 : 0;
     };
-    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number; ai?: Record<string, number> }, flash: boolean, ghost = -1, white = false, wild = false): void => {
+    const person = (key: string, spec: CharSpec, a: { x: number; y: number; dir: Dir; act: Act; frame: number; ai?: Record<string, number> }, flash: boolean, foe = false, white = false, wild = false): void => {
       const lift = a.ai?.alt ?? 0;
       items.push({
         // The hero stands in front of whatever shares his patch of ground, so big things do not hide him.
@@ -1010,9 +1002,9 @@ export class Renderer {
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
-          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, ghost === UI.foe ? FOE_VEIL : THING_VEIL);
+          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, veil > 0.5 ? -1 : ghost, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0);
         },
       });
     };
@@ -1020,8 +1012,7 @@ export class Renderer {
       const spec = a.kind === 'npc' ? sim.content.chars[a.ref]?.spec : sim.content.enemies[a.ref]?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
-      // Whatever is out to hurt the player can be followed behind things, in red.
-      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a) ? UI.foe : -1, a.ai.flash >= 4, a.kind === 'enemy');
+      person(a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to strike says so: this is the moment to guard or step aside.
@@ -1105,7 +1096,7 @@ export class Renderer {
       // Cold through, the hero shakes where he stands: now and then when cold, and all the time when numb.
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
-      person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2), UI.self);
+      person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
