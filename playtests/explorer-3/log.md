@@ -318,3 +318,22 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - DOESN'T FIT: CAST FLAME AT PIT: doesn't know "pit"; at fire-stones, a wolf got it instead and the fight started.
 - The Sleeper's Hollow: a long hump of snow with a breathing hole. LISTEN: "Something very large is breathing in there, slowly, about four times a minute. It sounds contented. You would like to keep it that way." HA. LISTEN works! Loved it. Left it alone.
 - So the hand-made places (Toll-House, Table, Notch, Lookout, Sleeper) are superb, and the filler between them is a rota. I can tell which I'm in within one line.
+
+11:14 (5 h 30). Home. Spent money (longsword 60, "Do not chop wood with it"; tempering 40 and 40, "'Better,' he says... From Odd, that is a poem").
+- The village keeps moving on: Tova is by the fire learning to knit from Marta "badly", with Marta's own muffler unravelled. Then: "It was Marta's muffler. Now it's yours. It's got a hole for your head. That was a mistake, but it works." She tucks the end in, hard. "Marta says it's a long way north. I don't know how far a long way is." I had to put the laptop down for a second. That's the best line in the game so far and a child says it about nothing.
+- Marta on the cup: "It was the last Elder's to see filled, and the one's before her. I asked her once who for. She didn't know. She saw it filled all the same... So do I." The custom outliving its reason. Same idea as the wolves at the notch. THIS GAME IS ABOUT THINGS PEOPLE KEEP DOING AFTER THEY'VE FORGOTTEN WHY. And the man in the north is the largest of them. Worked that out myself, just now, and I'm pleased.
+- Marta on SOL: looks at the fire. "Don't say anything of that kind in here, ever." Of course she'd say that.
+- Marta on Fenn: "I was quicker than she was." "It sounds like something she has had cause to be sorry for."
+- Sigga on Eldmark: "Forty roofs, they had. It got too cold to keep forty. Some of them came through here going south, the year I was married, and didn't stop." Glimpse of history done right.
+- DOESN'T FIT: Odd mentions "the old silver diggings", and asked about them says "I sell what I make. I don't hire." He raised it two lines ago.
+- Odd, told the bellows have been named: "I'm not to tell you what."
+
+11:17 (5 h 42). **The Elder's Work: Ragna.** The best side story in the game. No contest.
+- I'd put this off for hours because it read like a radiant quest: "reavers at Thorn Dell, 25 silver". It wasn't. An old reaver with his hand on a sledge: "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours." So the Hanging Tree I found on day one is their GRAVEYARD. That rearranged it in my head.
+- "We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far." "We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit." Two sentences and it's a whole war.
+- Marta: "Ragna Toft. Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch. It's Sigga's bakehouse now, the Toft house." "The barrow stone won't move for her: it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly. But the Toft stone is by the barrow door, and there's room under it. Odd and I will carry the stones."
+- The old man: "'Toft,' he says. 'She never told us that.'" "Outside the door. She'd have liked that better. She never would sit where she was told." Then the sledge goes, "with his hand on the load." I had tears. Ten lines each and every one doing work. My part was carrying a name between two people who couldn't cross the ground themselves. THAT is a Thane's work, and the game never says so.
+- THEORY: the barrow stone will move for one person before this is over: him. The whole village leaning.
+- No choice in it beyond going. I'd have liked to be able to get it wrong.
+- DOESN'T FIT: at ASK OLD REAVER ABOUT OAK, after he'd just mentioned the oak: nothing at all came back. Blank.
+- DOESN'T FIT: when I first typed GO TO HALL from the Dell I got directions but didn't walk, GO TO HOLLOWMERE does. Two commands for one wish.
