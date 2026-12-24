@@ -394,3 +394,15 @@ And then I killed a bear.
 - What'd stay with me: "You look at your own hand." and "That's why somebody sits up now."
 
 # Sitting 3 (third evening), starts 16:04 UTC, 5h17
+5h26. My hut first. Can't see a neighbour but there's a button "What does this place need?" -> room for ANOTHER hut "and somebody to live in it. Three armfuls of wood and a bag of nails, two armfuls stacked by the wall, something to eat hung under the eaves and a fire lit in it." OK I'm in, that's my kind of thing. Walked back to Odd for nails (should be told that BEFORE I leave the village).
+Kids are out in the square building the snowman: "It's the Elder. She doesn't know yet. You're not to tell her." So I went straight in and told her. "Ask me at supper. I'll have forgotten I didn't mean to answer." generic. DOESN'T FIT (words): you can't tell me not to tell her and then not have it work!!
+The boy: "Are you the Thane? Sigga says you made the fires go. Did it hurt?" aw
+"hug snowman" -> I hugged SIGGA. "Well!" says Sigga, and is pleased about it for the rest of the day, and tells everybody. LMAO wrong but I'll take it. "cast flame at snowman" -> nothing at all, no message.
+5h31. I BUILT A HOUSE. "You spend half a day putting up another hut, across the way from your own: logs notched at the corners, moss in the gaps." And it's there! On the screen! next to mine! With food hanging on it! Then two armfuls stacked, then a fire: "That can be seen a long way off, and there are people looking for a roof. Somebody will come, in the next day or so." Proper cosy game stuff. TOLD: somebody will come in a day or so.
+But the doing it on a phone:
+DOESN'T FIT (UI, bad): standing by the woodpile I had 17 buttons and they COVERED the whole text box. Shot second-hut-buttons-cover-text. "You spend half a day putting up another hut" - I couldn't read it!! I only know because (tester: the tool prints it).
+DOESN'T FIT (words): I've got a "small green tome". "drop green tome" -> doesn't know the word "green". "drop grey tome" -> drops the green one. 
+Too much bag shuffling, wood is 3 each and I had to put my spell books on the floor in the rain.
+Going to see the snowman while I wait. It's been raining for days. Is he ok.
+5h33. The snowman: "A man of snow stands alone here, facing the valley, **a good deal thinner than he was**." NOOO. Tried to save him: Frost ("cast frost at snowman": the spell just goes, no words back), Mend him ("What do you want to do with it?"), give him my scarf ("Nobody here wants it"), ISKA ("The rain stops in the air all round you, every drop". Gorgeous, and he's still dripping). DOESN'T FIT (said vs happens): I have a freeze spell, a mend spell and a STOP TIME word and a melting snowman. This was built for me. Nothing.
+"a strip of grey blanket at his neck". Facing the valley = facing Hollowmere. = Runa built him and won't admit it, she misses Marta. Going to look for a cut up blanket at her house.
