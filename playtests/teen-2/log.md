@@ -188,3 +188,14 @@ The buttons are taking over. Ten buttons and the text box is down to four lines.
 02:29. The Barrow. Same squiggle on the door as the VETH stone (the pictures match, nice), so I said VETH: "It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it." OK good answer. So it'll open at the end when everyone pushes. Calling it.
 From four steps back the same word gave "The word goes out across the snow and is lost." which made me think it was the wrong word for a second.
 The Look says trodden "by one pair of boots, going up and coming back" = Marta and her broom.
+02:31. Reavers at Thorn Dell. They've got their old mum on the sledge. She was born in Hollowmere and she's "going home to be put with her own people". "We go in with those (spears), they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit." That's so good. And the barrow door needs a whole village to open it, so THAT'S what'll open it. It all fits.
+It's the third "bad guys aren't bad" in a row though (dog, robbers, now these). I still love it but I'm starting to expect it. I'd like one real baddie. 
+DOESN'T FIT-ish: went back over West Ridge and there's another wolf there doing the exact same line, "It is keeping what it has. Stay on the path, and it will let you." I killed that wolf.
+02:35. "Outside the door. She'd have liked that better. She never would sit where she was told." Aw. Quick, good. Marta said the stone won't open for her because not enough people remember her kindly, so my prediction was WRONG, in a good way.
+Map now has a "Walk to X" button for places I've been, and everything people tell me about gets a flag. Great map.
+Marta still says reavers "took Gorm's seed grain" though those ones live with Gorm now.
+Heading east to The Last Steading (flag) to see what that is.
+02:40. Brekka the trapper. "You're the first thing on two legs I've seen since the leaves fell that wasn't dead or trying to rob me." "Hare for your hands, fox for your head, deer for your feet" - good, that's like a crafting rhyme. The dead are all walking NORTH. "like geese that have got it wrong". Creepy.
+Theory: whatever's up north calls the dead / or wants them / or they're just going to the cold.
+Nobody will talk about the snowman. Everyone I ask brushes me off. It's now a personal quest.
+Going to the hanging oak. Rich reavers + I've got a fireball I haven't used.
