@@ -113,7 +113,9 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     if (word === 'barrow') return null;
     const held = sim.kept(waits.id) ? roomOf(sim.content, waits.id)!.spawns!.filter((x) => x.post) : [];
     const put = { p: calledIn(sim, waits), d: wayTo(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
-    const house = (): string => say(num(sim, waits.id, 'lit') ? 'wait.lit' : held.length ? 'wait.held' : 'wait.house', put);
+    // Whoever holds it might be got to go without a fight, and so it is said.
+    const go = held.length ? sim.content.enemies[held[0].kind].leaves : undefined;
+    const house = (): string => say(num(sim, waits.id, 'lit') ? 'wait.lit' : held.length ? 'wait.held' : 'wait.house', { ...put, g: go ? say(`wait.${go}`) : '' });
     if (!word) return say(num(sim, waits.id, 'lit') ? 'wait.lit' : 'wait.hello', put);
     const about = subjectOf(sim, waits, word);
     if (about?.startsWith('person:')) return about.slice(7) === who ? say('wait.hello') : person(about.slice(7));

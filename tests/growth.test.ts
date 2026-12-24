@@ -204,6 +204,21 @@ describe('a draught worth paying for', () => {
   });
 });
 
+describe('a draught carried', () => {
+  it('is offered when it is just what is wanted, and not once it is drunk', () => {
+    const sim = game(wildId(-2, 3), 160, 160);
+    sim.p.inv['brew:warm'] = 2;
+    const drink = (): string | undefined => offered(sim).find((l) => /^drink/.test(l));
+    expect(drink()).toBeUndefined();
+    sim.p.warm = 40;
+    sim.step();
+    expect(drink()).toBeTruthy();
+    type(sim, drink()!);
+    expect(sim.p.inv['brew:warm']).toBe(1);
+    expect(drink()).toBeUndefined();
+  });
+});
+
 describe('small things put right', () => {
   it('has Halla talked to over her counter', () => {
     const sim = game('village');

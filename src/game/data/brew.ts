@@ -21,11 +21,13 @@ export const brew: BrewDef = {
     },
     warm: {
       name: 'warmth', warm: 35, hold: 4800, taste: 0.1, does: 'keeps the cold out of you',
+      wanted: [{ cold: 1 }, { due: 'warm.until' }],
       felt: 'Warmth spreads out from the middle of you into your hands and feet, and stays there.',
       smelt: 'Under that, faintly, it smells of a hearth you have been sitting by.',
     },
     wind: {
       name: 'wind', breath: 1, boon: 'wind', ticks: 4800, taste: 0.12, does: 'brings your breath back twice as fast, and takes you through drifts and storms without slowing',
+      wanted: [{ sky: 'now:blizzard' }, { open: true }, { due: 'wind' }],
       felt: 'Your chest opens, and your breath comes deep and easy, and keeps coming.',
       smelt: 'Breathing it in, your chest goes wider than it was.',
     },
@@ -36,6 +38,7 @@ export const brew: BrewDef = {
     },
     hush: {
       name: 'hush', boon: 'hush', ticks: 4800, taste: 0.12, does: 'lets you pass close to beasts, reavers and whatever keeps a place without being heard',
+      wanted: [{ quiet: false }, { calm: true }, { due: 'hush' }],
       felt: 'Your own steps go quiet in your ears, as if the snow were deeper than it is. Nothing will hear you coming until you are close.',
       smelt: 'Under that it smells of nothing at all, so much so that you find you are holding your breath to listen.',
     },
@@ -46,6 +49,7 @@ export const brew: BrewDef = {
     },
     light: {
       name: 'sight', boon: 'light', also: 'clear', ticks: 4800, taste: 0.12, does: 'shows you the way in the dark under the ground, and through fog',
+      wanted: [{ lit: false }],
       felt: 'Everything goes grey at the edges, and then clear, as if your eyes had been rinsed. The dark under the ground will be no darker than dusk, and a fog no thicker than breath.',
       smelt: 'It has a faint glimmer to its smell, if a smell can glimmer.',
     },
@@ -266,7 +270,7 @@ export const brew: BrewDef = {
     recipes: 'Of what you carry, by what you know so far:',
     needs: { cold: 'warm', winter: 'warm', frost: 'warm', snow: 'wind', storm: 'wind', drifts: 'wind', walking: 'wind', breath: 'wind', 'long walk': 'wind', road: 'wind', dark: 'light', night: 'light', fog: 'light', wounds: 'mend', hurts: 'mend', quiet: 'hush', keepers: 'hush', wolves: 'hush', silence: 'hush' },
     noneFor: 'You do not know yet of any two things that make a draught of %e. Taste and smell what you pick, or ask Runa.',
-    doesLine: 'Drunk, it %s.',
+    doesLine: 'It %s.',
     lasts: 'It will last %s.',
     known: 'What goes together',
     had: 'You look about for more %s, and find none. You have had what was here.',
@@ -377,7 +381,9 @@ export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; s
 export const brewMenus: Record<string, { label: string; say: string; if?: Cond[] }[]> = {
   runa: [
     { label: 'Buy a little pot (4 silver)', say: 'buy pot', if: [{ not: { has: 'brewpot' } }] },
-    ...RECIPES.map((r, k) => ({ label: `Recipe ${r.label} ({cost:${costs(k)}} silver)`, say: 'buy recipe', if: next(k) })),
+    // The first has a pot in the price, for whoever has none.
+    { label: 'Pot and recipe for cold ({cost:runa.first} silver)', say: 'buy recipe', if: [...next(0), { not: { has: 'brewpot' } }] },
+    ...RECIPES.map((r, k) => ({ label: `Recipe ${r.label} ({cost:${costs(k)}} silver)`, say: 'buy recipe', if: [...next(k), ...(k ? [] : [{ has: 'brewpot' }])] })),
     { label: 'How brewing is done', say: 'ask runa about brew' },
     { label: "What she makes of what you picked", say: 'ask runa about plant', if: [{ any: [...PLANTS, 'herb'].map((id) => ({ has: id })) }] },
     { label: 'Sell your pickings ({cost:runa.plant} silver)', say: 'sell plant', if: [{ any: PLANTS.map((id) => ({ has: id })) }] },

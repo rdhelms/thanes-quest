@@ -292,12 +292,12 @@ export function settlePay(sim: Sim): void {
   const what = lacking(sim, p.id)[0];
   if (!what) return sim.say(w['enough.silver'], who);
   const cost = priceOf(sim, def(sim)!.share);
-  if (sim.p.gold < cost) return sim.say(w['short.silver'].replace('%d', inWords(cost)), who);
+  if (sim.p.gold < cost) return sim.say(w['short.silver'].replace('%d', cap(inWords(cost))), who);
   sim.p.gold -= cost;
   sim.state.flags[flag(p.id, `laid.${what}`)] = def(sim)!.laid[what];
   gainSkill(sim, 'speech', 8);
   sim.sound('take');
-  sim.say(w['gave.silver'].replace('%d', inWords(cost)).replace('%g', w[`of.${what}`]).replace('%w', nameOf(sim, p.who)), who);
+  sim.say(w['gave.silver'].replace('%d', cap(inWords(cost))).replaceAll('%g', w[`of.${what}`]).replace('%w', nameOf(sim, p.who)), who);
 }
 
 /** A pane of glass set in the wall of a house that is lived in, for a light to stand behind. */
@@ -842,6 +842,11 @@ export function settleLine(sim: Sim, line: string): boolean {
   }
   const p = placeOn(sim, sim.state.room);
   if (!p) return false;
+  // "Pay Hild for what they need": silver sent for it.
+  if (settled(sim, p.id) && /^(?:pay|buy|give silver)\b.*\b(?:need|needs|lack|lacks|want|wants|short of|missing)$/.test(l)) {
+    settlePay(sim);
+    return true;
+  }
   if (/^what(?:'s|s| is| does| do| would| else)?\b.*\b(?:need|needs|needed|want|wants|wanted|wanting|missing|lack|lacks|left to do|to be done|to do)\b/.test(l) || /^(?:who (?:lives|is living|could live|would live) here|can anybody live here|could anybody live here)$/.test(l)) {
     needs(sim);
     return true;

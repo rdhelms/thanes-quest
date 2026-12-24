@@ -1360,6 +1360,8 @@ export interface BrewEffect {
   also?: string;
   /** What it does, plainly, to be planned with: "keeps the cold off you". How long is said after it, if it lasts. */
   does: string;
+  /** When it is just what is wanted: whoever carries a draught of it is offered it then. */
+  wanted?: Cond[];
   ticks?: number;
   /** A bad one: brewing a draught with it is a risk. */
   bad?: boolean;

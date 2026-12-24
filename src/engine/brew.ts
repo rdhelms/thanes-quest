@@ -86,10 +86,12 @@ export function draughtItems(b: BrewDef): Record<string, ItemDef> {
     const id = draughtOf(b, fx);
     if (!fx.length || out[id] || b.known?.[key(fx)]) return;
     const names = fx.map((e) => b.effects[e].name);
+    const wanted = fx.map((e) => b.effects[e]).find((e) => e.wanted);
     out[id] = {
       id, weight: 1, name: draughtName(b, fx), short: `draught: ${Object.keys(b.effects).filter((e) => fx.includes(e)).map((e) => b.effects[e].name).join(', ')}`, nouns: [...new Set([ownNoun(b, fx), 'brew', ...fx.map((e) => `brew${e}`)])], kind: 'potion', consumed: true, icon: 'flask',
       look: `A stoppered flask of something you brewed yourself, for ${listed(names)}.`,
       use: [{ brewed: fx }],
+      ...(wanted ? { offer: { label: `Drink the ${wanted.name} draught`, say: `drink ${ownNoun(b, fx)}`, if: wanted.wanted! } } : {}),
     };
   };
   for (let i = 0; i < plants.length; i++)
@@ -445,7 +447,7 @@ export function brewLook(sim: Sim, id: string): string {
   if (b && made.length) {
     const long = lasting(sim, made);
     const [spans, once] = [made.filter((e) => b.effects[e].hold ?? b.effects[e].ticks), made.filter((e) => !(b.effects[e].hold ?? b.effects[e].ticks))].map((list) => list.map((e) => b.effects[e].does));
-    return b.words.doesLine.replace('%s', listed([...once, ...(spans.length ? [`for ${long} ${listed(spans)}`] : [])]));
+    return b.words.doesLine.replace('%s', [...(once.length ? [listed(once)] : []), ...(spans.length ? [`${listed(spans)}, for ${long}`] : [])].join('; and it '));
   }
   if (!b || !p) return '';
   const k = knownOf(sim, id);
