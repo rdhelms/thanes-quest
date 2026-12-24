@@ -272,3 +272,30 @@ butter, if there were butter." Tidy little loop, that. TOLD (she'd buy my char):
 Read the white book Fenn gave me: "When you look up, a little of it comes with you." Pretty.
 Halla about Toke's lost dog, Ash. A LOST DOG. I want to find that dog more than the magic word.
 The journal's clear, short. Good.
+10:20 (clock 1 h 43, really about 1 h 14). Went to see Tova just because. "Biscuit was wrong. I
+thought about it. You're Door. Because you came in by it." I grinned. Better than Biscuit. This
+child is the reason I'm playing.
+Marta gave me a job: reavers camped at Thorn Dell taking turns to sit by a sledge "as if there were
+somebody ill on it". That's a nice reason to go and see, not just "kill ten wolves". 25 silver. She
+handed it to me the moment I pressed Done, no yes or no, but I'd have said yes.
+In the bag, numbers beside things: "slim white tome 2", "frostcap 1". I thought I had two books.
+It's the weight. Not labelled.
+10:40 (clock 1 h 48, really about 1 h 19). Map lies a bit: "tap a place you have been to a second time
+to walk there". I'd been to Shepherd's Bottom, tapped it twice, it just shut the map. (DOESN'T FIT,
+shots/map-wont-walk; cost a minute.) Seems only the named-in-gold places count.
+Walking west I kept sticking on little rocks and trees at the edge of the picture. Three times.
+Tapping the edge works better than the pad.
+West Ridge: a wolf on a kill. "It is keeping what it has. Stay on the path, and it will let you."
+Walked past it with my heart going a bit and it DID let me. TOLD: held. Night came down while I was
+walking, moon and all. Really lovely, tense, and no fight. That's how to do a wolf for someone like me.
+Learned VETH: "Open. Away. Make room." Now I want the barrow. I want to see who it's been swept for.
+So night does actually fall in the game. Makes the tower/Runa's hut flip-flop odder, not less.
+10:52 (clock 1 h 51, really about 1 h 22). Said VETH at the barrow. The same squiggle's on the door.
+"The great stone rocks a finger's breadth... It was set there by a whole village leaning on it
+together, and it wants the same again before it will move. That is rather the point of it."
+DOESN'T FIT, and this one matters: so how has Marta been going in on her own to sweep for forty
+years? With her knees? She told me twice she sweeps "one place in it". And the snow has one pair of
+boot prints going up and back. I came here special, half an hour of my evening on this door because of
+that broom, and got a no and a bit of cheek ("rather the point of it"). (shots/barrow-no)
+THEORY: the whole village opens it at the end. For me? For whoever's up north?
+Now what. The Giant's Table, miles south, at night. Off we go.
