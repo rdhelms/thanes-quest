@@ -243,3 +243,22 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - DOESN'T FIT: the rune is "cut under the capstone, on the smooth face"; the drawing hangs it in mid-air in the gap between the two legs, over the snow. Cost small-medium, since this is the picture the chapter is for.
 - I said SOL to see. "The dead flinch from it as from a blow." They hadn't done anything to me. I felt like a lout. Did it know I would?
 - FENN said "a word the dead can't stand". But they were standing there gazing at it. THEORY: the dead aren't hostile, they are all going north because HE calls or holds them; the sun's name is a mercy, not a weapon.
+
+10:59 (4 h 11). South beyond the Table, off the path, because nobody told me to.
+- One screen south, THE TABLE IS ON THE HORIZON BEHIND ME (shots/table-on-the-horizon.png). Next screen south, smaller (shots/table-smaller-now.png). One west, it has slid to the right (shots/dead-at-the-camp.png). Skyrim's trick with High Hrothgar, done in 160x100 pixels. Very real wow. It makes the country ONE country. I stood and looked.
+- "the wind going through the gaps between them in two notes, one high and one low." Lovely.
+- Found a chest nobody mentioned: 35 silver in oilcloth. "Whoever left it here left it in a hurry, or meant it to look that way." Good; money though, not a story.
+- LOOK gives me my choice of things to go and see: ravens over a den a long way east, a fire at the foot of a second wall a long way west. This is how a big world should pull.
+- A dead man walking through an abandoned camp, "at the pace of somebody with a long way still to go. It has not turned for you." "It walks as if the ground were sloping up in front of it and had been for years." I had already queued my fire before I read it properly. I killed a thing that was only walking past. That's on me and I minded.
+- DOESN'T FIT: second empty reaver camp, word for word the same ("A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took..."). The campfire is drawn half behind the foreground cliff in both, so all you see is a spark. The heap of things isn't there. LOOK IN TENT gives the camp line. Cost: medium. This is where the flat country shows its stamp.
+- Fight: "Parried!" with the timing. Better fight this time, sword and shield, dawn coming up while we did it, the sky actually lightening. Good.
+- Level-up again as a menu mid-swing.
+
+11:00 (4 h 17). The Whispering Thicket, the Snow-Bent Boughs.
+- Three dead men walking north in daylight; the game stopped me of its own accord: "A dead walker is close by, going north, and has not seen you. You stand still." They passed. Eerie, and the game saved me from a stupid fight. Good.
+- PUZZLE: "High on a bough of one of the pines, something hangs on a cord." LOOK AT BUNDLE: "the sack turns a little in the wind, as if it were looking for whoever tied it." I typed SHOOT CORD with the bow in hand and it knew: "You nock, and draw, and wait for the bundle to stop turning. The arrow takes the cord a hand's width above the knot, and the bundle drops into the snow like a shot hare." Venison and 29 silver "where a thief would not look". Perfect little thing. This is why I type. Nobody signposted it; it's worth the detour on its own.
+- (LOOK AT POT described my own pot. I'd have liked it to know I meant the thing in the tree. Small.)
+
+11:01 (4 h 21).
+- DOESN'T FIT, the worst so far: one screen west of the boughs LOOK says "A camp in a fold of the ground: hide tents, a fire, and the smell of people who have not washed in a long while." The screen is EMPTY. No tents, no fire, no people, no smell. Looked twice; LOOK AT TENTS repeats it. shots/camp-that-isnt-there.png. In a game whose whole deal is that you can look at anything, this is the one that makes me stop believing LOOK. Cost: trust, high.
+- Next screen, a fox took a hare in front of me: "The fox comes down on the hare before it can get going, and that is that." And off it trots with it. I had nothing to do with it. The country goes on without me. Wow-adjacent; a real grin.
