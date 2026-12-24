@@ -863,3 +863,14 @@ Best first, for an evening once the kids are down.
    gave me more of a glow than a week of word puzzles.
 5. **Scrolling my phone.** What I'd really have done with those three evenings. Not one thing off it I
    remember.
+
+## Public review
+**Recommended.** 3.3 hours (the counter in the test says 4.8, but it counts sleeping and loading).
+
+Don't be put off by "typing adventure" or the old-fashioned pictures. You can tap the whole thing, on a
+phone, in bed. I don't play games and I finished this. You come into a frozen village with nothing and an
+old woman sends you out in the snow because you're the one person she can spare, and I won't say more
+except that I cried twice and laughed at a seven year old who called me Door. You hardly have to fight:
+I never did. Talk to everybody, and do type to the people at the pass.
+Marked down for: getting lost in the middle, the map being vague, a chest with the same sad thing in it
+as another chest, and the picture telling you the ending before the words do. Stay at the feast.
