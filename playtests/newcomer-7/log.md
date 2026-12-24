@@ -427,3 +427,31 @@ coat and the thing a seven year old made me! Who can't wear a scarf with a coat?
 back on, of course, cold or not. The bag says "Marta's muffler in every stitch. It is warmer than it
 looks", which is lovely, and there's no Drop button on it, which is lovelier. But that description is
 in SMALL GOLD CAPITALS like a warning on a packet, all the bag ones are.
+13:08 (clock 2 h 55, really about 2 h 14). There's a cairn by the barrow door that wasn't there
+before! "the snow round it has been trodden by a great many feet." There was no button for it, so I
+TYPED "look at the cairn", because I wanted to see the key. "long enough for somebody lying down,
+outside the door. An iron door-key hangs on a thong from the top stone." Worth it. Second time I've
+typed. That's the first time a game has made me go and visit a grave.
+DOESN'T FIT: drawn it's a little heap like a cake, not long enough for a cat lying down, and no key.
+And a tapper who doesn't type never gets the key at all: needs a button when you stand by it.
+13:16 (clock 3 h 3, really about 2 h 22). The Hanging Tree. Big black oak, ropes, "Some of the loops
+are not empty", three men with weapons and a very good picture (shots/hanging-tree). "That's far
+enough. Go round." So I went round, as told, thank you. I tapped Talk first: "Everything you're
+carrying, and then we'll see." I'd just buried a reaver's mother and I couldn't say so. That would
+have been the moment. DOESN'T FIT: I did the Ragna story five minutes ago and none of them know or
+care, and Ragna's son told me what this tree IS.
+Round the side: a wolf on a kill with ravens round it. "It means: this is mine. It does not mean:
+come here." Good, I left it alone and it left me alone. And a box frozen in ice! I said ISKA because
+I'd forgotten which was which and the box went further IN: "That was the wrong way." Ha. So SOL: "For
+a moment it is noon, and noon in high summer", the ice runs off and the clouds actually opened and
+the sun came out on the picture (shots/sol-noon). That's magic that feels like magic. I worked it out
+and it cost me a laugh to get it wrong.
+In the box: silver "and under it a pair of children's boots, good ones, hardly worn. You take the
+silver. You leave the boots." Oof. As a mum: oof.
+DOESN'T FIT: when I came in from the west my man was standing inside a fir tree and I couldn't find
+him. And "Echo." on the ISKA box: I don't know what that word was for.
+DOESN'T FIT, and it's a nasty one: hang on, I've READ that. The very first chest, in my first hour,
+had 17 silver "and under it a pair of children's boots, good ones, hardly worn. You take the silver.
+You leave the boots." Word for word. It was the first thing in this game that got me, and it's a
+stock line that comes with the silver. So there was no family, there was never anybody. I felt a bit
+of a fool. It makes me wonder what else is a stock line. Costs more than a bug would.
