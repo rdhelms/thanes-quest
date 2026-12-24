@@ -326,3 +326,18 @@ I am actually crying a bit on my bed, don't tell anyone. That's a proper WOW. No
 Shots say-it-with-her, sun-comes-up.
 Fair? Yes. Every bit of it was something I'd already used. I never felt lost.
 Only moan: the picture stays tiny and blue, two little blue people in the dark, I'd want to see her face. The big moment (all the snow falling at once) isn't on the picture, it's just text and then it's day.
+4h21. IT'S SPRING. "Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road... the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water."
+And then it drops me at the village and I was still holding the walk button so I walked straight out the other side lol, and THE WHOLE MAP IS BROWN AND GREEN AND WET. Every tile. Raining. The hares are brown now. "Only the black tips of their ears give them away." I changed the entire game. Shot thaw. That's a wow, a big one. That's like the end of a proper big game.
+"There is a noise coming from the hall." Going back.
+
+**4h27. THE END (it says so).** The hall. "Shut the door," says Marta without looking up. EVERYONE is there, drawn, at the table. There's a snowman in the square with purple wool that's meant to be Marta.
+I sat down. You sit at the end of the bench by the door. The empty place. Halla goes to move the cup. **"Leave it," says Marta.**
+The cup nobody drinks from is for whoever comes in from the cold. It was for HER. and now it's for me. I had to go back and read it twice. And then "She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper... We took them up to the barrow the next morning, all of us, and the place was swept." THE SWEPT PLACE. Everything I noticed in the first hour. EVERYTHING pays off. "Don't do that again." (she means don't not come back) (she got worried) (Marta!!!)
+119 silver and the coal back.
+Drank the cup. "Then Halla fills it again." THAT'S the line. For the next one. Oh man.
+Then a list of what I did, like a saga: "Called a grey dog by her name", "Froze the tarn with a word, and gave Fenn back what the ice kept", "Said the sun's name at the north gate, to dead men **still waiting to be relieved**" (SO I DID MISS IT, there's a nicer way!!), "Held a whole sky on one word, for the space of a breath; and gave away the way home."
+Shots feast, sit-at-the-bench.
+379 points out of...? Doesn't say. I want to know what I missed.
+DOESN'T FIT (picture vs words): Marta "from the far end of the table" is standing by the fire off to the right the whole time, she doesn't walk over to you or sit down when it says she comes the whole length of the hall. This is THE scene. Make her walk!
+DOESN'T FIT: after the thaw the map's still all white snow, and walking home says "with nothing in it that you have not [seen]" when literally everything changed.
+What sort of didn't land: rushing. The fourteen-day walk happened while my thumb was on the stick and I shot straight through the village out the other side.
