@@ -284,8 +284,8 @@ the game:
   feed in the open by day and lie up in the pines next door at night, walking a trodden way between.
   All of them bolt from somebody walking near (less from somebody standing still) and none of them
   fights. Watch the deer (`watch the fox`, `where do the deer sleep`) to learn their habits, which
-  go in the journal; follow their tracks. A bow, or ISKA and a hand, takes them. Brekka sells a
-  snare (set it on a hare's run, see to it after a night) and a hook and line (cut a hole in a
+  go in the journal; follow their tracks. A bow, or ISKA and a hand, takes them. Ask Toke for a
+  snare or buy one from Brekka (set it on a hare's run, see to it after a night) and buy a hook and line from Halla or Brekka (cut a hole in a
   mere's ice with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
   fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
@@ -338,6 +338,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
+  matter.ts          how things answer the plain verbs and the runewords by what they are made of
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
@@ -354,6 +355,8 @@ src/game/            the game itself, as data
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
+  data/matter.ts     what each kind of thing (wood, stone, cloth, ice...) says to each verb and word,
+                     what can be broken up, and what is somebody's
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
@@ -434,7 +437,8 @@ A rule that pays silver for an item is refused when it will not fit, in the sell
 2. Add it to `roomList` in `src/game/content.ts` and link it with `exits` (both directions) or `doors`.
    An outdoor place goes on the map instead: a cell in `grid`, and the sides that open onto the
    country round it in `gates`, both in `src/game/data/frontier.ts`.
-3. Add any new nouns to `src/game/data/vocab.ts`.
+3. Add any new nouns to `src/game/data/vocab.ts`. A thing with no rule of its own for a verb answers
+   by its kind (`data/matter.ts`), found from what it is called; `of` on the thing names another.
 4. Run `npm test`. The validator will say what is unreachable, misspelled or missing.
 5. If a story happens there, write what it says to the plain verbs (give, take, hold, sit, cover,
    wake, thank) in its rules, and what each person there makes of them in their `does`
@@ -499,14 +503,16 @@ npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- words      # words used in descriptions that the parser does not know
-npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1)
+npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
+                         # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)
+npm run qa -- seen       # how well each foe stands out from the snow at its worst, by hour and weather
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
 STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these three:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
-npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1)
+npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass

@@ -718,7 +718,8 @@ next screen they can be seen going round over it. Anything wild minds somebody w
 somebody standing still; a fire, a blow or what hunts it sends it off, and ISKA holds it like
 anything else, long enough to take up a hare or a bird by hand, which breaks the word for the rest.
 
-Brekka sells snares and a hook and line, and tells how deer keep two places and where to set a snare.
+Toke has one snare, which he cannot set with a bitten hand, and gives it to whoever asks; Halla has a
+hook and line behind her counter, for three silver. Brekka makes and sells both, and tells how deer keep two places and where to set a snare.
 A snare set on a run and left through a night mostly takes a hare, unless a fox gets there first.
 A hole cut in the ice of a mere with a hatchet, or broken with VETH, can be fished through an hour at
 a time for char, fewer the more are taken in a day; ISKA shuts the hole again. Hares, ptarmigan and

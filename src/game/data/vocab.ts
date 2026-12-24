@@ -205,7 +205,7 @@ export const vocab: VocabDef = {
     muffler: ['scarf', 'wool', 'purple wool', 'knitting', 'needles'],
     broom: ['besom', 'birch broom'],
     dough: ['loaves', 'trestle'],
-    heather: ['tinder', 'kindling', 'stick', 'sticks', 'twig', 'twigs'],
+    heather: ['bush', 'bushes', 'tinder', 'kindling', 'stick', 'sticks', 'twig', 'twigs'],
     raven: ['bird', 'crow'],
     guard: ['guards', 'spearman', 'spearmen', 'sentry', 'sentries', 'watch', 'dead guard', 'dead guards', 'gate guard', 'gate guards', 'dead men in mail'],
     kneeler: ['kneeling woman', 'frozen woman'],

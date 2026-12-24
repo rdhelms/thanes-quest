@@ -106,6 +106,8 @@ export const coldRules: Rule[] = [
   { on: ['rub', 'rub *', 'stamp', 'stamp *', 'blow self'], do: [{ say: 'You rub your hands and stamp your feet. They were warm enough already, but it is a hard habit to break this winter.' }] },
   { on: ['huddle', 'huddle *'], if: OUT, do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You hunker down in the lee of whatever is nearest, with your back to the wind. The cold gets in more slowly, as long as you stay put.' }] },
   { on: ['huddle', 'huddle *'], do: [{ say: 'There is no wind in here to get out of.' }] },
+  // Steel on flint is lighting a fire, however it is said.
+  { on: ['attack flint'], do: [{ cmd: 'light fire' }] },
   { on: ['howcold', 'howcold *', 'look self'], do: [{ run: 'feelCold' }] },
 ];
 
