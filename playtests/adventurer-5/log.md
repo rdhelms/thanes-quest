@@ -383,3 +383,45 @@ And it cost me something real, the free ride home, and it said so: "it is a very
 I overshot the village because I wanted to look at it: THE GROUND IS GREEN. (shot: thaw) Six and a half hours of white and then brown and green and mud and blue water and the ford running loud under the bridge. A black river "with whole plates of it going down on the flood". "A hare sits tight in its form, brown on brown." They re-drew the WORLD. I actually put both hands on my head.
 "The town is still a long way off... Wherever she was taking him, it was there. She got this far." (That was before I left the hollow. God.)
 Going to the hall. Noise and a feast. I still don't know about the boy.
+
+**6h50, the feast.** (shot: feast) "You open the door, and the cold goes in ahead of you. 'Shut the door,' says Marta, from the far end of the table, without looking up. You shut it." Yes, ma'am. First thing she ever said to me.
+"The door has been opened and shut so often that the latch is warm." Everybody's here, drawn, a dozen of them, crowded at the table, with Ash the dog mentioned under the bench. A snow figure outside "with two stones for eyes, a very straight back, and a scrap of purple wool at its neck. It is the Elder." Hah.
+Tova: "You came back the long way. The box came back the short way. I told them you would. Nobody listens to me."
+Sigga: "Well, I know where you're from now. Sit down before you fall down."
+But I only have one question, and it's DID HE LIVE:
+DOESN'T FIT, and it matters more than almost any other: "talk to the boy": "There is nobody of that name here." "ask tova about the boy": "'I don't know,' says Tova. 'I've been asleep.'" That's her canned line for anything she hasn't got. I know that. For half a second I believed it and thought he was dead and they hadn't told her. "ask marta about the woman": she tells me about her own nickname. Every person in this room must have an answer to this. It is the only question.
+
+"sit down": "the end of the bench nearest the door, where somebody coming in out of the cold would sit down first. In front of you is the cup, filled to the brim. Halla... her hand goes out to the cup, to move it. 'Leave it,' says Marta."
+"She gets to her feet and comes the whole length of the hall, with the whole of Hollowmere watching her do it." A purse, "lumpy, as if a good many people had each put something different into it". And the horn box. "It came back without you."
+"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did... We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing. Don't do that again."
+
+So he didn't live. Of course he didn't. "The boy's breath finishes going out of him." He'd been dead since before the first snow and she wouldn't let the breath finish. And it wasn't Tova again, because Tova could be saved, and this one could only be let go. And the swept place in the barrow, that I'd looked at in hour two and wondered about, was theirs. And it took the whole village to move the stone.
+Surprising and inevitable. I guessed the mother. I guessed the word. I did not guess that saving him meant this.
+It's the best ending I've had in an adventure game. I'm going to drink from the cup now. I know whose it is.
+
+"You pick up the cup that nobody drinks, and you drink it, all of it. Then Halla fills it again." END. (score 423)
+"Then Halla fills it again." Because somebody else might come in. That's the whole game in five words. Don't touch that line.
+Then a scroll of what I did, as sentences: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." "Read ORUN from the stone an old man looked sixty years for, on the far side of a gate he turned back from." "Held a whole sky on one word, for the space of a breath; and gave away the way home." "Drank the cup that nobody drinks."
+Best "statistics screen" I've seen. Two clunkers: "Did the Elder's work in the wild, a job at a time: 1 of them." and "Felled 6 foes, and walked away from each" (one of those was a man whose word I then carried home; the count sits badly beside him).
+And "Task complete: Where the Wind Stops." in gold underneath, all through it, like a receipt.
+
+(Housekeeping, for honesty: partway through this test some of the project's memory notes were put in front of me again without my asking: a general one on what direction the owner wants for the game, one on how sessions are run, and an index. I didn't go looking and haven't used them; what I say here is from playing.)
+
+**7h05, still at the feast** ("Stay at the feast / Start again / What did you think?" Stay, obviously.)
+AFTER the cup, they know. "ask marta about the boy" now gives the answer. Before you sit down it's "nobody of that name". So the order I did it in (ask first, sit second, which is what anybody who CARES does) is the wrong order. Fixable in one line: "'Sit down,' says Marta" would've been perfect for every question in the room.
+Halla on the cup: "I'd filled it again before you'd put it down. My hand did it. Thirty years I've moved that cup out of people's way, and I never thought to fill it twice in a night." Ohh.
+Marta on ISKA: "She said it for three hundred winters, Fenn says. I managed nine days. I've stopped being proud of the nine days."
+Sigga on Marta: "She slept a day and a night in her chair, after. Nobody said so. Don't you say so either."
+Odd: "Iron's the same, hot. People aren't. I've been thinking about that." It is, for Odd, a toast.
+Gorm: "I've a ewe leaning on my leg in a field gone soft and I left her to come and eat with you. Don't tell her."
+Toke: "I can see by the leather."
+Nobody sounds like anybody else. Every one of these got written for this room.
+DOESN'T FIT (small): "Everybody in Hollowmere is at the long table", but Fenn, Runa, Liv and Hild are "not here", and Hild, Liv & Fenn are the ones I'd look for. There are figures drawn I can't put names to.
+A thing I'd have paid extra for: Ragna's son at the end of the bench. The Kept man. Asgerd from Eldmark. "Everybody" is only everybody from act one.
+
+**7h10, the square after the end** (shot: after-end-village, map-end). Two children building Marta in snow. "It's the Elder," says the girl. "She doesn't know yet. You're not to tell her."
+Sigga: "They're saying the winter broke because of you. I said: nonsense, winters break by themselves." Hands me a loaf, still warm. "And then I baked you this, so you can see how much I believe it."
+Said ORUN in the village because it hasn't had much use: it shows you a bundle of rowan twigs with red thread under the hall gable, one over the inn, "and one, very small and very new, tied to the well-rope. Somebody here still believes. You find you are glad of it." So the word I got last has something to say about places I've been. That's a reason to walk the whole country again. The map's gone green too.
+DOESN'T FIT: Sigga and Odd are at the feast, and Sigga and Odd are out in the square, both in the same minute. I walked out of the door past the people I'd just been sitting with. And the snow figure "in the square stands... there is nobody about" is now being built again. Small, but it's the kind of thing that turns a room back into a menu.
+DOESN'T FIT (words/picture): "The Village is thawing, brown and wet": fine, but River Ford one screen on is nearly bare and Hollowmere is still white. OK, patchy. I'll allow it.
+Going to the barrow to see where they put them.
