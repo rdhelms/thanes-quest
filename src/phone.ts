@@ -651,9 +651,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       width(spFill, p.sp, p.maxSp);
       width(mpFill, p.mp, p.maxMp);
       hp.classList.toggle('low', p.hp < p.maxHp * 0.3 && !p.dead);
-      // Wind and mana show themselves while there is less than all of them, and are out of the way otherwise.
-      sp.classList.toggle('idle', p.sp >= p.maxSp - 0.5);
-      mp.classList.toggle('idle', p.mp >= p.maxMp - 0.5);
+      // Too tired to strike with any weight (see combat.ts): the bar says so, and so does the sword.
+      const tired = p.sp < 5 && !p.dead;
+      sp.classList.toggle('low', tired);
+      hit.classList.toggle('tired', tired);
       text(boons, renderer.boons(shell.view).join(', '));
       const jolt = shell.uiTick < shell.jolt.until && shell.jolt.hurt;
       stage.classList.toggle('hurt', jolt);

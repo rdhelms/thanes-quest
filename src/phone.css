@@ -32,11 +32,11 @@
 #phone .vitals { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; }
 #phone .gauge { position: relative; width: 132px; height: 12px; border-radius: 6px; background: rgba(8, 10, 20, 0.62); box-shadow: 0 0 0 1.5px rgba(8, 10, 20, 0.5); overflow: hidden; transition: opacity 0.4s; }
 #phone .gauge i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(#ee6257, #c42f2c); transform-origin: left; transition: transform 0.15s; }
-#phone .sp, #phone .mp { width: 100px; height: 7px; }
+#phone .sp, #phone .mp { width: 112px; height: 9px; }
 #phone .sp i { background: linear-gradient(#8fd06b, #58a03f); }
 #phone .mp i { background: linear-gradient(#77a6f5, #3f6ad0); }
-#phone .idle { opacity: 0; }
-#phone .hp.low { animation: low 0.7s infinite alternate; }
+#phone .arms .hit.tired svg { opacity: 0.4; }
+#phone .gauge.low { animation: low 0.7s infinite alternate; }
 @keyframes low { to { box-shadow: 0 0 0 3px #ff9c8f; } }
 #phone .boons { font-size: 13px; line-height: 1.3; font-weight: 600; text-shadow: 0 1px 3px #000; }
 #phone .tools { display: flex; gap: 8px; pointer-events: auto; }
