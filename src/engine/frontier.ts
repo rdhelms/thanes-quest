@@ -208,6 +208,18 @@ function handAt(c: Content, x: number, y: number): string | undefined {
 /** The room that stands on a cell of the map: the hand-made one, or the generated one. */
 export const placeAt = (c: Content, x: number, y: number): string => handAt(c, x, y) ?? wildId(x, y);
 
+/** Whether there is such a place. (Out in the country there always is, and it need not be made to know it.) */
+export function stands(c: Content, id: string): boolean {
+  const at = parseWild(id);
+  return at && c.frontier ? !handAt(c, at[0], at[1]) : !!roomOf(c, id);
+}
+
+/** Where to be instead of a place that is no more: over it, if it was under the ground, or else where the game begins. */
+export function standIn(c: Content, id: string): string {
+  const at = parseCrypt(id) ?? parseVaultRoom(id) ?? parseHome(id) ?? parseWild(id);
+  return at ? placeAt(c, at[0], at[1]) : c.start.room;
+}
+
 /** Whether this place has been made already, so that asking for it costs nothing. */
 export const made = (c: Content, id: string): boolean => !!cache.get(c)?.has(id);
 

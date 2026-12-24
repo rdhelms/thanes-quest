@@ -17,6 +17,7 @@ import { routeTo, type Pace } from './walk';
 
 export interface Store {
   get(key: string): string | null;
+  /** Throws if it cannot be kept. */
   set(key: string, value: string): void;
 }
 
@@ -70,6 +71,15 @@ interface SaveFile {
   label: string;
   state: GameState;
 }
+
+/**
+ * A saved game that cannot be taken up: from before the game's story was written anew, from a later
+ * build than this one, or not to be made sense of. The words said of each are the content's.
+ */
+type Unfit = 'oldSave' | 'newerSave' | 'brokenSave';
+
+/** The most silver brought over from a game that cannot be taken up: a few days' bread, and no more. */
+const PURSE = 40;
 
 const SLOTS = ['Slot 1', 'Slot 2', 'Slot 3'];
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
@@ -261,13 +271,49 @@ export class Shell {
   /** The opening screen: the game's name over the first room, and a choice of how to start. */
   showTitle(): void {
     // A save from before the first step is no game at all (older builds wrote one on opening).
-    const saved = this.read('auto');
+    // Should the latest not be fit to take up, the next best is offered in its place.
+    const unfit = this.unfit('auto');
+    const slot = unfit ? (['safe', ...SLOTS].find((id) => this.read(id)) ?? 'auto') : 'auto';
+    const saved = this.read(slot);
     const auto = saved && saved.state.tick > 0 ? saved : null;
-    const items = auto ? ['Begin a new saga', `Continue: ${auto.label}`] : ['Begin a new saga'];
+    const items = ['Begin a new saga', ...(auto ? [`Continue: ${auto.label}`] : unfit ? [this.sim.text(`${unfit}Row`)] : [])];
     this.modals.unshift({
-      k: 'list', title: this.content.tagline, items, sel: auto ? 1 : 0, cancel: false, banner: this.content.title.toUpperCase(), front: true,
-      pick: (i) => void (i === 1 ? this.restore('auto') && this.beats.push({ e: 'continue' }) : this.beats.push({ e: 'start' })),
+      k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
+      pick: (i) => {
+        if (i === 0) this.beats.push({ e: 'start' });
+        else if (auto && this.restore(slot)) this.beats.push({ e: 'continue' });
+        else this.afresh(slot);
+      },
     });
+  }
+
+  /**
+   * A saved game that cannot be taken up: say so, and why, and offer a new start with what can be
+   * brought over from it. The old one is kept (see `put`).
+   */
+  private afresh(slot: string): void {
+    const had = this.purse(slot);
+    const rows = [had ? this.sim.text('beginWith').replace('%d', String(had)) : 'Begin a new saga', 'Back'];
+    this.list(this.sim.text('beginAgain'), rows, (i) => {
+      if (i) return this.showTitle();
+      this.restart();
+      this.sim.p.gold += had;
+    }, false);
+    // What was up already (how a new saga begins) stays behind it, for whoever goes back.
+    const behind = this.modals;
+    this.modals = [];
+    this.message(this.sim.text(this.unfit(slot) ?? 'brokenSave'));
+    this.modals.push(...behind);
+  }
+
+  /** The silver in the purse of a saved game that cannot be taken up, as much of it as a new hero may start with. */
+  private purse(slot: string): number {
+    try {
+      const gold = Number(JSON.parse(this.store.get(`thanes-quest:save:${slot}`) ?? 'null')?.state?.player?.gold);
+      return Math.max(0, Math.min(PURSE, Math.floor(gold))) || 0;
+    } catch {
+      return 0;
+    }
   }
 
   get modal(): Modal | undefined {
@@ -899,8 +945,8 @@ export class Shell {
         this.beats.push({ e: 'died', d: this.sim.state.room });
         // "Continue" on the title page must not bring back the fight that was just lost: from now
         // on it takes up the game where "Try again" would, at the last safe place.
-        const safe = this.store.get('thanes-quest:save:safe');
-        if (safe) this.store.set('thanes-quest:save:auto', safe);
+        const safe = this.read('safe') && this.store.get('thanes-quest:save:safe');
+        if (safe) this.put('auto', safe);
         this.talkingTo = null;
         this.bound = this.errand = null;
         this.after = [];
@@ -1073,7 +1119,7 @@ export class Shell {
     else if (key === 'F2') {
       const on = !(this.settings.music || this.settings.sound);
       this.settings.music = this.settings.sound = on;
-      this.store.set('thanes-quest:settings', JSON.stringify(this.settings));
+      this.keepSettings();
       this.noteText = on ? 'Sound on.' : 'Sound off.';
       this.noteUntil = this.uiTick + 50;
     } else if (key === 'F3') this.input = this.last.slice(0, MAX_INPUT);
@@ -1546,7 +1592,7 @@ export class Shell {
     const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats') => (i: number): void => {
       s[k] = !s[k];
       this.tapDir = [0, 0];
-      this.store.set('thanes-quest:settings', JSON.stringify(s));
+      this.keepSettings();
       // Back to the same row, so a setting can be flipped to and fro.
       this.settingsMenu(i);
     };
@@ -1574,14 +1620,72 @@ export class Shell {
     if (m.k === 'list') m.sel = sel;
   }
 
+  /** Saved games that turned out, when tried, not to load. */
+  private failed = new Set<string>();
+
+  /** The game in a slot, if there is one and it can be taken up. A place that is no more is no bar to that: see Sim.adopt. */
   private read(slot: string): SaveFile | null {
     try {
       const f = JSON.parse(this.store.get(`thanes-quest:save:${slot}`) ?? 'null') as SaveFile | null;
-      // Saves from an incompatible build, or pointing at a room that no longer exists, count as empty.
-      const ok = f && f.v === 1 && f.state?.v === 1 && f.content === this.content.saveVersion && !!roomOf(this.content, f.state.room);
-      return ok ? f : null;
+      return f && f.v === 1 && f.state?.v === 1 && f.content === this.content.saveVersion && !this.failed.has(slot) ? f : null;
     } catch {
       return null;
+    }
+  }
+
+  /** Why the game in a slot cannot be taken up; null if it can, or if there is none. */
+  private unfit(slot: string): Unfit | null {
+    const raw = this.store.get(`thanes-quest:save:${slot}`);
+    if (!raw || this.read(slot)) return null;
+    try {
+      const { content } = JSON.parse(raw) as SaveFile;
+      if (content < this.content.saveVersion) return 'oldSave';
+      if (content > this.content.saveVersion) return 'newerSave';
+    } catch {
+      // Not to be read at all.
+    }
+    return 'brokenSave';
+  }
+
+  /** Told of whatever goes wrong with saved games, for whoever makes the game to hear of it. */
+  trouble: (what: 'save' | 'restore', error: unknown) => void = () => {};
+  /** The player has been told that this browser is not keeping the game. */
+  private unkept = false;
+
+  /**
+   * Put a game in a slot. If the browser will not have it (its storage is full, or shut, as in some
+   * private windows) the player is told, once: nobody should find out by losing an evening's play.
+   */
+  private put(slot: string, file: string): boolean {
+    const key = `thanes-quest:save:${slot}`;
+    try {
+      // A game that cannot be taken up is not written over: it is set aside under a name of its own.
+      const there = this.unfit(slot) && this.store.get(key);
+      if (there) {
+        try {
+          this.store.set(`thanes-quest:old:${slot}`, there);
+        } catch {
+          // No room for both: the game being played comes first.
+        }
+      }
+      this.store.set(key, file);
+      this.failed.delete(slot);
+      return true;
+    } catch (e) {
+      if (!this.unkept) {
+        this.unkept = true;
+        this.trouble('save', e);
+        this.message(this.sim.text('unkept'));
+      }
+      return false;
+    }
+  }
+
+  private keepSettings(): void {
+    try {
+      this.store.set('thanes-quest:settings', JSON.stringify(this.settings));
+    } catch {
+      // They hold until the page is closed. If games cannot be kept either, the player is told that.
     }
   }
 
@@ -1604,8 +1708,10 @@ export class Shell {
     const st = this.sim.state;
     if (st.player.dead) return;
     const label = `${this.sim.room.name}, score ${st.score}`;
-    this.store.set(`thanes-quest:save:${slot}`, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st } satisfies SaveFile));
-    if (!quiet) this.message(this.sim.text('saved'));
+    const told = this.unkept;
+    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st } satisfies SaveFile));
+    // Whoever asks for a save is told how it went every time.
+    if (!quiet && (kept || told)) this.message(this.sim.text(kept ? 'saved' : 'unkept'));
   }
 
   restore(slot: string): boolean {
@@ -1614,7 +1720,14 @@ export class Shell {
     // How fights go is the player's setting, not the saved game's: a game taken up again from
     // before it was changed goes on as it was last set.
     const gentle = this.sim.state.flags.gentle;
-    this.fresh(f.state);
+    try {
+      this.fresh(f.state);
+    } catch (e) {
+      // It was not to be: the game that was being played, if any, goes on.
+      this.failed.add(slot);
+      this.trouble('restore', e);
+      return false;
+    }
     if (gentle !== undefined) this.sim.state.flags.gentle = gentle;
     return true;
   }
@@ -1622,7 +1735,7 @@ export class Shell {
   private slotLabels(withAuto: boolean): { ids: string[]; labels: string[] } {
     const ids = withAuto ? ['auto', 'safe', ...SLOTS] : SLOTS;
     const names: Record<string, string> = { auto: 'Latest', safe: 'Last safe place' };
-    const labels = ids.map((id) => `${names[id] ?? id}: ${this.read(id)?.label ?? 'empty'}`);
+    const labels = ids.map((id) => `${names[id] ?? id}: ${this.read(id)?.label ?? this.sim.text(`${this.unfit(id) ?? 'emptySlot'}Label`)}`);
     return { ids, labels };
   }
 
@@ -1665,7 +1778,7 @@ export class Shell {
     };
     this.list('Restore which game?', [...labels, 'Back'], (i) => {
       if (i >= ids.length || !this.restore(ids[i])) {
-        if (i < ids.length) this.message(this.sim.text('emptySlot'));
+        if (i < ids.length) this.message(this.sim.text(this.unfit(ids[i]) ?? 'emptySlot'));
         back();
       } else this.beats.push({ e: 'restore' });
     }, !afterDeath);

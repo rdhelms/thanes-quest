@@ -21,7 +21,7 @@ describe('speed', () => {
       const whole = buildScene(def);
       const ground = buildGround(def);
       expect(ground.walkTop, id).toBe(whole.walkTop);
-      expect(Buffer.compare(ground.ctl, whole.ctl), id).toBe(0);
+      expect(ground.ctl.every((v, i) => v === whole.ctl[i]), id).toBe(true);
     }
   });
 

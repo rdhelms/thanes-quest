@@ -349,7 +349,9 @@ you, at once when you earn anything, and when the page is put away: "Continue" o
 takes up that game ("Latest" in the restore menu). It keeps a second save from the last place
 nothing was hunting you ("Last safe place"), which is the first thing offered when you die ("Try again"
 brings you back there whole), and
-has three manual slots. You can die. It is usually funny, and always your own fault.
+has three manual slots. A game saved before the story was written anew (version 1, November 2026)
+cannot be gone on with: the title says so, and offers a new one that begins with some of its silver.
+If the browser will not keep a saved game, the player is told. You can die. It is usually funny, and always your own fault.
 
 ### Debug commands (development server only)
 
@@ -363,6 +365,9 @@ dependency is Sentry's browser SDK, for crash reports.
 
 ```
 src/main.ts          browser boot: canvas, keyboard, sound, frame loop
+src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
+                     there is something new in it
+src/ahead.ts         makes the places next door ready while nothing much is happening
 src/sound.ts         square-wave jingles
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
@@ -414,7 +419,8 @@ tools/               QA scripts: screenshots without a browser, and measurements
 public/              the web app manifest, home-screen icons and link-preview picture (card.png,
                      drawn by `npm run shot -- public/card.png card village --night`), copied as they are
 art-test/            the original three-style art comparison (reference only, not shipped)
-worker/              the Cloudflare Worker in front of the files, which takes in play statistics
+worker/              the Cloudflare Worker in front of the files, which takes in play statistics, and
+                     sends the script as the build squeezed it (vite.config.ts leaves a .br beside it)
 ```
 
 ## Play statistics and feedback
@@ -438,7 +444,10 @@ crash reports or Sentry sessions).
   for example `SELECT blob2, count(DISTINCT index1) FROM thanes_quest_play WHERE blob1 = 'score'
   GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
 - **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
-  without IP addresses or other personal data. Source maps are published with the build
+  without IP addresses or other personal data. A game that could not be saved or loaded is reported
+  too, tagged `trouble`. An error whose words begin "Test error" is put in the environment `test`, to
+  see that errors arrive without taking them for a player's; anything from a browser driven by a
+  program is tagged `driven`. Source maps are published with the build
   (`vite.config.ts`), so the reports show the game's own code. Each build is tagged with its
   commit as the release.
 - **Feedback** is only what a player writes and chooses to send. It goes to the same Sentry
@@ -462,6 +471,15 @@ Four rules shape the code, so that a larger, shared, growing world stays possibl
    exits, doors, things, characters, enemies, and rules of the form "when the player types this,
    if these hold, do these". `validate.ts` checks every record (words exist, exits lead somewhere
    and back, everything can actually be walked to) before it is played.
+
+### Changing what a saved game holds
+
+Nobody's saved game may be lost. `Sim.adopt` takes up a game saved by an older build: fill in there
+whatever a new system expects to find (as `adoptGrowth` does), and put right a flag whose meaning has
+changed with an entry in `mend` (`src/game/content.ts`). Do not rename or take away an item, a quest
+or a stage of one. `tests/saves/` holds games saved on past days, and `tests/saves.test.ts` takes up
+each of them; when the shape of a saved game changes, add one from before the change (`STATES=<dir>
+npm test` keeps the game along the walkthrough). Raising `saveVersion` turns every older game away.
 
 ### Adding an item
 
@@ -522,9 +540,9 @@ nothing but the buttons.
 
 ## QA tools
 
-Six scripts stand in for hours of play. (Five are bundled with the esbuild that Vite brings. The
-sixth drives a real browser on the development server, and needs Playwright and a Chromium, which
-are not dependencies of the game.)
+Seven scripts stand in for hours of play. (Most are bundled with the esbuild that Vite brings.
+`perf` and `tools/browser.cjs` drive a real browser, the one on the build and the other on the
+development server, and need Playwright and a Chromium, which are not dependencies of the game.)
 
 ```
 npm run shot -- out.png sheet village inn wild_2_1 --night   # screens as a PNG, no browser
@@ -541,6 +559,8 @@ node tools/browser.cjs serve &                                     # play in a r
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)
 TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a play tester, seeing only the screen
 
+npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
+                         # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage

@@ -13,7 +13,7 @@ import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
-import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands } from './frontier';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -141,7 +141,23 @@ export class Sim {
     const rs = this.rs;
     if (rs) rs.actors = rs.actors.filter((a) => (a.kind === 'npc' ? this.content.chars[a.ref] : this.content.enemies[a.ref]));
     // Things the content no longer knows are no longer anywhere.
+    const { inv } = this.state.player;
+    for (const item of Object.keys(inv)) if (!this.content.items[item]) delete inv[item];
     for (const r of Object.values(this.state.rooms)) if (r.ground) r.ground = r.ground.filter((g) => this.content.items[g.item]);
+    // A place that is no more (a cellar the country no longer has): what was put down there lies
+    // where it was, above ground, and so does the hero, if that is where the game was left.
+    const { room } = this.state;
+    for (const [id, r] of Object.entries(this.state.rooms)) {
+      if (!r.ground?.length || stands(this.content, id)) continue;
+      const over = this.roomState(standIn(this.content, id));
+      over.ground = [...(over.ground ?? []), ...r.ground.splice(0)];
+    }
+    if (!stands(this.content, room)) {
+      delete this.state.rooms[room];
+      this.enterRoom(standIn(this.content, room), PW / 2, 140);
+      this.say(this.text('placeGone', this.room.name));
+    }
+    for (const m of this.content.mend ?? []) if (all(this, m.if)) Object.assign(this.state.flags, m.set);
     this.settle(this.scene());
     adoptGrowth(this);
     // A game saved before packs had limits may be carrying more than a pack holds now. It can

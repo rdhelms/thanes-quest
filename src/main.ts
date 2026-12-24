@@ -10,7 +10,7 @@ import { Music, measure } from './music';
 import { everyFrame, startFrames } from './frames';
 import { playSound, restSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
-import { outbox, sendFeedback, startSentry, startStats } from './stats';
+import { outbox, report, sendFeedback, startSentry, startStats } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -46,23 +46,25 @@ const store = {
       return null;
     }
   },
-  set: (k: string, v: string): void => {
-    try {
-      localStorage.setItem(k, v);
-    } catch {
-      // Storage may be full or disabled; the game still runs, it just cannot save.
-    }
-  },
+  // Storage may be full or disabled, and this then throws: the shell tells the player.
+  set: (k: string, v: string): void => localStorage.setItem(k, v),
 };
 
-const shell = new Shell(content, store, import.meta.env.DEV, behaviours);
+// Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
+// locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
+const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+const touch = isTouchDevice();
+let up: Shell | undefined;
+startSentry(() => up, touch, !hosted);
+
+const shell = (up = new Shell(content, store, import.meta.env.DEV, behaviours));
+shell.trouble = report;
 shell.showTitle();
 const renderer = new Renderer();
 const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
 const wake = (): void => music.attach(unlockSound());
 
-const touch = isTouchDevice();
 const bar = document.getElementById('bar')!;
 /**
  * The buttons that offer what can be done, where there is a keyboard: how tall one is, the gap
@@ -270,10 +272,6 @@ everyFrame(() => document.getElementById('coming')?.remove());
 lookAhead(shell);
 startFrames(() => shell.due);
 
-// Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
-// locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
-const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
-startSentry(shell, touch, !hosted);
 if (hosted) startStats(shell, touch);
 setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
 
