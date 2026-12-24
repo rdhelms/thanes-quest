@@ -272,3 +272,24 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - Frost creeping in round the edges of the picture as I get colder. Beautiful, and clearer than any meter.
 - Second cairn with the arrow and "a little helmet. Or a kettle. Whoever cut it was cold." This one points north-east, the first pointed north-west. TWO BEARINGS CROSS. Somebody wants me to do geometry. I LOVE this. WANT TO.
 - DOESN'T FIT: SIT BY FIRE, twice, "You look at the fire, and decide to stay on your feet", while a button right there says "Sit by the fire an hour".
+
+11:05 (4 h 42). Beyond the second wall.
+- Followed bear prints south through the pines and walked into THREE SNOW BEARS at their den (shots/three-bears.png). "Three snow bears keep to their own ground together, and watch you. Nothing has come at you yet." The prints said north-to-den and there they were. I backed out the way I came. The game let me. That's how wild animals should be in a game. WOW, a held-breath one.
+- Third box frozen in ice, thawed with Flame: "The flame strikes the hummock and spreads over it like water... and lets go; and there is the box, steaming, in a puddle." 56 silver, a whetstone and a letter "that has been wet and frozen so many times that it is only a letter now." READ LETTER: "whatever it said, it says it to nobody now." Good. DOESN'T FIT: the whetstone isn't in my bag, and SHARPEN SWORD says it's smith's work. Cost: small.
+- Herbs. Tasting: "cold earth and old pennies". Frostcap mending, wolf's-beard scent, resin warmth. Brewed starwort with crowberries and got scent, and learned that both have it. DISCOVERED MYSELF: taste gives one property, brewing two that share one gives a draught and teaches you both. It's Skyrim's alchemy, near enough exactly, with better prose. It hangs together: resin warmed me when I ate it, wolf's-beard made my nose "come awake". I haven't yet NEEDED any of it.
+- Silver: 183. Money comes faster than anything to spend it on. Every chest is a purse. I'd trade five chests of silver for one THING.
+
+11:07 (4 h 47). Going back a new way, cutting the corner on purpose along the line of the second cairn's arrow.
+- Wolf's-beard paid off: a line came up on its own, "On the wind: men and woodsmoke and reaver to the north; hare to the west." shots/scent-on-the-wind.png. My nose tells me what is in the next country. THAT is what an alchemy system should do: it changes how I explore. Real delight, found by eating lichen. ("men and reaver" is a clumsy join.)
+- DOESN'T FIT: rime-walkers "walking north" walk up the sheer face of the wall, through the rock, and slide along to the corner and tread water there, with a gap right next to them. "Too steep to hold snow", but not dead men. And while one is stuck there, every GO NORTH is cancelled with "close by... You stand still". I had to click past it. Cost: medium-high. They're the main image of the game and this makes them clockwork.
+- DOESN'T FIT, silly: a hare sat on top of the cairn's flagpole all afternoon.
+- Went back through Thieves' Nick at a run from behind. Nobody stopped me. I expected them to be waiting, after what I did. "what they shout after you". They forgot. The tower camper had not. Missed chance.
+- Fourth box in ice: 45 silver. Same three sentences in the same order. The first was a delight. The fourth is a cash machine. DOESN'T FIT: they all say "the lid comes up stiffly".
+- Moon Mere in heavy snow: two wolves and a snow bear at a carcass (shots/wolves-and-bear.png). Gorgeous. But "Two wolves and a snow bear keep to their own ground together". Together? No they don't. DOESN'T FIT: a wolf and a bear at a kill are the start of a story, not flatmates. Cost: small, a missed scene.
+- "something long and dark goes by underneath, slowly, and is gone." I want a line and a hook now. WANT.
+
+11:07 (4 h 51). Greywater Pool, a blizzard, dusk.
+- "Something yellow lies on the scoured shore." AMBER. Halla told me hours ago that it comes ashore after a big wind, and there has been a big wind all afternoon. Nobody put a marker on it. TOLD: kept. That's a promise kept across four hours. Very satisfied. (shots/amber-after-storm.png)
+- It "could go into an amber bead". I typed PUT AMBER UNDER MY TONGUE, because Halla said it kept a woman's tongue warm: 'The game does not know the word "tongue".' Honest, at least.
+- VETH in fresh snow: "The word goes over the ground like a broom: the new snow lifts off it in a sheet and blows away, and the old crust is bare again, with whatever marks it has." IT UNCOVERS TRACKS. So VETH opens a door, a fog, a crowd, and the snow itself. That's one word meaning one thing everywhere. It's the best magic system I've met since Ged. I'd play on for this alone.
+- Second sack in a tree, same shot, same words up to the contents. The first one was a story; this one is a slot machine with a nice handle. Chest, box, sack: all silver. 278 silver and nothing to want.
