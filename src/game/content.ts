@@ -990,6 +990,21 @@ export const content: Content = {
   title: "Thane's Quest",
   tagline: 'A typing adventure in the north',
   saveVersion: 2,
+  mend: [
+    // Once, the gate stayed marked on the map after the winter was broken.
+    { if: [{ flag: 'winter.broken' }, { flag: 'goal.gate' }], set: { 'goal.gate': false } },
+    // VETH, once known, is no longer hinted at.
+    { if: [{ knows: 'word:veth' }], set: { 'veth.where': '' } },
+    // The second wolf in the pinewood is Toke's dog now. Where the wood was cleared for him before
+    // she was, it is clear; where it was cleared and he had not heard, she is there to be found, or
+    // nothing could be brought back to him.
+    { if: [{ quest: 'wolves', is: 2 }, { not: { flag: 'pinewood.clear' } }], set: { 'pinewood.clear': true } },
+    { if: [{ quest: 'wolves', max: 1 }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], back: ['pinewood', 'wolf2'] },
+    // Gorm's sack was in the robbers' chest, and not on it, when it was taken from there.
+    { if: [{ flag: 'camp.looted' }], gone: 'camp/sack' },
+    // Marta's muffler has been unpicked since before the game kept note of it.
+    { if: [{ knows: 'word:sol' }, { flag: 'hall.wiped' }, { not: { flag: 'marta.unwound' } }, { not: { flag: 'winter.broken' } }], set: { 'marta.unwound': true } },
+  ],
   // Hurt out in the wild with nothing about, a Thane can sit down out of the wind for an hour.
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },

@@ -13,14 +13,14 @@ import { makeGiven, makeLook } from './make';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
-import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands } from './frontier';
 import { adoptGoals, goalsTick } from './goals';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { priced } from './price';
-import { PW, footOf, type Scene } from './scene';
+import { PW, Recent, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
@@ -69,6 +69,14 @@ function newPlayer(c: Content): PlayerState {
   };
 }
 
+/**
+ * How many pictures are kept once made: the places round about, so that going back and forth is
+ * quick, and no more, since each is over half a megabyte and a long game sees hundreds.
+ */
+const SCENES = 24;
+/** Pictures by what they are of: a few, or (for tools that go everywhere) all there are. */
+type Pictures = Pick<Map<string, Scene>, 'get' | 'has'> & { set(key: string, sc: Scene): unknown };
+
 export class Sim {
   state: GameState;
   /** Events since the last drain(). */
@@ -91,14 +99,14 @@ export class Sim {
   /** Enables debug commands (tp, give, set). */
   dev = false;
   /** Pictures already built, to be shared with a copy of this game. */
-  get shared(): Map<string, Scene> {
+  get shared(): Pictures {
     return this.scenes;
   }
-  private scenes = new Map<string, Scene>();
+  private scenes: Pictures = new Recent<Scene>(SCENES);
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
 
-  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour>; scenes?: Map<string, Scene> } = {}) {
+  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour>; scenes?: Pictures } = {}) {
     // Pictures already built by another game of the same content (they depend on nothing else): for tools that make a great many.
     if (opts.scenes) this.scenes = opts.scenes;
     if (opts.behaviours) this.behaviours = opts.behaviours;
@@ -134,7 +142,29 @@ export class Sim {
     const rs = this.rs;
     if (rs) rs.actors = rs.actors.filter((a) => (a.kind === 'npc' ? this.content.chars[a.ref] : this.content.enemies[a.ref]));
     // Things the content no longer knows are no longer anywhere.
+    const { inv } = this.state.player;
+    for (const item of Object.keys(inv)) if (!this.content.items[item]) delete inv[item];
     for (const r of Object.values(this.state.rooms)) if (r.ground) r.ground = r.ground.filter((g) => this.content.items[g.item]);
+    // A place that is no more (a cellar the country no longer has): what was put down there lies
+    // where it was, above ground, and so does the hero, if that is where the game was left.
+    const { room } = this.state;
+    for (const [id, r] of Object.entries(this.state.rooms)) {
+      if (!r.ground?.length || stands(this.content, id)) continue;
+      const over = this.roomState(standIn(this.content, id));
+      over.ground = [...(over.ground ?? []), ...r.ground.splice(0)];
+    }
+    if (!stands(this.content, room)) {
+      delete this.state.rooms[room];
+      this.enterRoom(standIn(this.content, room), PW / 2, 140);
+      this.say(this.text('placeGone', this.room.name));
+    }
+    for (const { if: when, set, gone, back } of this.content.mend ?? []) {
+      if (!all(this, when)) continue;
+      Object.assign(this.state.flags, set);
+      if (gone) this.setThing(gone, false);
+      const rs = back && this.state.rooms[back[0]];
+      if (rs) rs.dead = rs.dead.filter((id) => id !== back[1]);
+    }
     this.settle(this.scene());
     adoptGrowth(this);
     adoptGoals(this);

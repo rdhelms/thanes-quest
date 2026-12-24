@@ -15,7 +15,7 @@ import { footOf } from './engine/scene';
 import { REWARD, feats, fresh, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { ItemDef } from './engine/types';
-import { chart, roomOf } from './engine/frontier';
+import { everySoOften } from './frames';
 import { glyph, type Glyph } from './glyphs';
 import { steering, unwrap } from './touch';
 import './phone.css';
@@ -171,7 +171,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     badge(toMap, fresh(sim, 'map').length, 'Map');
     badge(toMenu, fresh(sim, 'character').length, 'Menu');
   };
-  setInterval(() => root.classList.contains('upright') && !shell.modal && badges(), 250);
+  everySoOften(250, () => root.classList.contains('upright') && !shell.modal && badges());
   const boss = el('div', 'boss', el('b'), el('div', 'gauge hp', el('i')));
   const place = el('div', 'place');
   const toast = el('div', 'toast');
@@ -420,29 +420,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     ];
   };
 
-  const buildMap = (m: Extract<Modal, { k: 'map' }>): Node[] => {
-    const cells = chart(shell.sim.content, shell.sim.state.flags, shell.sim.state.room);
-    const here = cells.find((g) => g.here);
-    const goals = cells.filter((g) => g.goal && !g.here && here).slice(0, 3).map((g) => {
-      const b = button('row', () => {
-        if (shell.modal === m) [m.dx, m.dy] = [g.x - here!.x, g.y - here!.y];
-      }, el('span', '', g.name || 'Where you were sent'), el('em', '', 'Show'));
-      return b;
-    });
-    const go = button('act main', () => shell.modal === m && shell.mapTarget() && shell.press(), '');
-    const spot = el('p', 'spot');
-    const hint = el('p', 'hint', 'Drag to look about. Tap a place to name it.');
-    each = (): void => {
-      const to = shell.modal === m ? shell.mapTarget() : null;
-      const words = to ? `Walk to ${roomOf(shell.sim.content, to)?.name ?? to}` : '';
-      if (spot.textContent !== renderer.charted) spot.textContent = renderer.charted;
-      go.hidden = !to;
-      hint.hidden = !!to;
-      if (go.textContent !== words) go.textContent = words;
-    };
-    return [head('Map', '', m), el('div', 'gap'), el('div', 'foot', spot, ...goals, hint, go)];
-  };
-
   const bar = (n: number, of: number): HTMLDivElement => {
     const fill = el('i');
     fill.style.width = `${Math.round((100 * Math.max(0, Math.min(n, of))) / Math.max(1, of))}%`;
@@ -522,16 +499,14 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     shell.banner = null;
   };
 
-  /** What the open box needs done with every frame. */
-  let each: (() => void) | null = null;
   let seen: Modal | undefined;
   let kind = '';
 
   const build = (m: Modal | undefined): void => {
-    each = null;
     const was = kind;
     kind = '';
-    if (!m || m.k === 'feedback') return void box.replaceChildren();
+    // (The feedback box and the map are laid over all of this: src/feedback.ts, src/chart.ts.)
+    if (!m || m.k === 'feedback' || m.k === 'map') return void box.replaceChildren();
     if (m.k === 'msg') {
       kind = 'talk';
       const words = el('div', 'words', el('p', '', unwrap(m.text, 32)));
@@ -550,9 +525,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
         return p;
       }));
       box.replaceChildren(head(m.title, '', m), body, ...(m.more ? [el('div', 'acts', button('act main', answer, 'Next page'))] : []));
-    } else if (m.k === 'map') {
-      kind = 'chart';
-      box.replaceChildren(...buildMap(m));
     } else if (m.banner) {
       // The title, over the place itself: the way on first, and largest.
       kind = 'title';
@@ -706,7 +678,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       }
     }
   };
-  setInterval(() => root.classList.contains('upright') && offers(), 100);
+  everySoOften(100, () => root.classList.contains('upright') && offers());
 
   const width = (e: HTMLElement, v: number, max: number): void => void (e.style.transform = `scaleX(${Math.max(0, Math.min(1, v / Math.max(1, max)))})`);
   const text = (e: HTMLElement, t: string): void => void (e.textContent !== t && (e.textContent = t));
@@ -727,7 +699,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     let up = 0;
     if (root.classList.contains('typing')) up = Math.max(ground, ground + (shell.view.p.y + 9 - 168) * row) - (visible - 112);
     if (shell.modal && kind.startsWith('talk') && box.clientHeight) up = Math.max(up, ground - (168 - Math.min(footOf(), shell.view.p.y + 9)) * row - (box.offsetTop - 6));
-    up = kind === 'chart' ? -96 : Math.round(Math.max(0, Math.min(ground - 200, up)));
+    up = Math.round(Math.max(0, Math.min(ground - 200, up)));
     if (up === lifted) return;
     lifted = up;
     at('view').style.transform = up ? `translateY(${-up}px)` : '';
@@ -750,7 +722,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
         build(m);
         requestAnimationFrame(edge);
       }
-      each?.();
       stage.classList.toggle('open', !!m);
       stage.dataset.kind = m ? kind.split(' ')[0] : '';
       if (m !== lay) (lay = m), lift();

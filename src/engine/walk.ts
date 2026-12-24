@@ -4,31 +4,41 @@
 import { PH, PW, footOf, type Scene } from './scene';
 
 /** Mark every ground pixel the player could stand on, starting from one point. */
-export function reachable(sc: Scene, sx: number, sy: number, shut: (x: number, y: number) => boolean = () => false): Uint8Array {
-  const seen = new Uint8Array(PW * footOf());
+export function reachable(sc: Scene, sx: number, sy: number, shut?: (x: number, y: number) => boolean): Uint8Array {
+  const foot = footOf();
+  const seen = new Uint8Array(PW * foot);
   // Exactly where the player's feet may be: below the top of the ground and above the foot of the
   // picture (stepping past either is leaving the room), and clear to either side. `shut` marks
   // ground that is not to be crossed.
-  const free = (x: number, y: number): boolean => y > sc.walkTop && y < footOf() - 2 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut(x, y);
-  const stack: number[] = [];
-  // Start from the nearest free spot, as arriving players are nudged the same way.
-  for (let r = 0; r < 60 && !stack.length; r += 2)
-    for (let k = 0; k < 16 && !stack.length; k++) {
-      const x = Math.round(sx + Math.cos((k / 16) * Math.PI * 2) * r);
-      const y = Math.round(sy + Math.sin((k / 16) * Math.PI * 2) * r * 0.5);
-      if (x >= 0 && x < PW && y >= 0 && y < footOf() && free(x, y)) stack.push(y * PW + x);
-    }
-  while (stack.length) {
-    const i = stack.pop()!;
-    if (seen[i]) continue;
+  const { ctl } = sc;
+  const free = (x: number, y: number): boolean => {
+    if (y <= sc.walkTop || y >= foot - 2 || x < 4 || x >= PW - 4) return false;
+    if (y >= PH) return !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y) && !shut?.(x, y);
+    const i = y * PW + x;
+    return !ctl[i] && !ctl[i - 4] && !ctl[i + 4] && !shut?.(x, y);
+  };
+  // Every point goes on the pile once at most, marked as it does.
+  const pile = new Int32Array(PW * foot);
+  let n = 0;
+  const add = (x: number, y: number): void => {
+    const i = y * PW + x;
+    if (seen[i] || !free(x, y)) return;
     seen[i] = 1;
+    pile[n++] = i;
+  };
+  // Start from the nearest free spot, as arriving players are nudged the same way.
+  for (let r = 0; r < 60 && !n; r += 2)
+    for (let k = 0; k < 16 && !n; k++) add(Math.round(sx + Math.cos((k / 16) * Math.PI * 2) * r), Math.round(sy + Math.sin((k / 16) * Math.PI * 2) * r * 0.5));
+  while (n) {
+    const i = pile[--n];
     const x = i % PW;
     const y = (i / PW) | 0;
-    for (const [dx, dy] of [[2, 0], [-2, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx;
-      const ny = y + dy;
-      if (nx >= 0 && nx < PW && ny >= 0 && ny < footOf() && !seen[ny * PW + nx] && free(nx, ny)) stack.push(ny * PW + nx);
-    }
+    add(x + 2, y);
+    add(x - 2, y);
+    add(x + 1, y);
+    add(x - 1, y);
+    add(x, y + 1);
+    add(x, y - 1);
   }
   return seen;
 }

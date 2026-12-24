@@ -2,6 +2,7 @@
 // sheet, the map, and the line across the top.
 
 import { describe, expect, it } from 'vitest';
+import { atlas, middle, onScreen, placeName, pointer, under, within, type Atlas } from '../src/engine/atlas';
 import { inventoryPage, itemActions, weighed } from '../src/engine/commands';
 import { Renderer } from '../src/engine/render';
 import { asksFeedback, type Offer, Shell, type Modal } from '../src/engine/shell';
@@ -356,50 +357,65 @@ describe('the character sheet', () => {
 });
 
 describe('the map', () => {
-  it('scrolls with the cursor across country bigger than the sheet, and a tap names what is under it', { timeout: 30000 }, () => {
-    const shell = playing('wild_2_1');
-    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 9; x++) shell.sim.state.flags[`seen.wild_${x}_${y}`] = true;
+  const opened = (room: string, flags: Record<string, unknown> = {}): { shell: Shell; m: { dx: number; dy: number }; a: Atlas } => {
+    const shell = playing(room);
+    Object.assign(shell.sim.state.flags, flags);
     shell.keyDown('F4');
     shell.tick();
     const m = shell.modal;
     if (m?.k !== 'map') throw new Error('expected the map');
-    const r = new Renderer();
-    r.draw(shell);
+    return { shell, m, a: atlas(shell.sim) };
+  };
+  const edge = { top: 60, right: 40, bottom: 120, left: 40 };
+
+  it('is looked over as far as a step beyond what is known, and a tap finds the place it is on', { timeout: 30000 }, () => {
+    const seen: Record<string, unknown> = {};
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 9; x++) seen[`seen.wild_${x}_${y}`] = true;
+    const { shell, m, a } = opened('wild_2_1', seen);
     for (let i = 0; i < 6; i++) shell.keyDown('ArrowRight');
-    r.draw(shell);
     expect(m.dx).toBe(6);
-    // The view has followed the cursor east.
-    expect(m.vx).toBeGreaterThan(0);
-    // A tap on any tile in view names it as an offset from the player, scrolled or not.
-    const at = (r as unknown as { mapAt: { x: number; y: number; cw: number; ch: number; x0: number; y0: number } }).mapAt;
-    const hit = r.hitMap(at.x + (m.dx - at.x0) * at.cw + 3, at.y + (m.dy - at.y0) * at.ch + 3);
-    expect(hit).toEqual([m.dx, m.dy]);
-    // No further than a step beyond what is known: walked to 9 east of the valley, known of to 10,
-    // seen from 2 east.
+    // Walked to 9 east of the valley, known of to 10, seen from 2 east.
     for (let i = 0; i < 30; i++) shell.keyDown('ArrowRight');
     expect(m.dx).toBe(10 - 2 + 1);
+    // Whatever the view, the place drawn at a point of the screen is the place a tap there points at.
+    for (const z of [0.4, 1, 1.7])
+      for (const [x, y] of [[-2, -2], [2, 1], [9, 0]]) {
+        const v = within({ x: x * 100, y: y * 76, z, w: 390, h: 700 }, a, edge);
+        expect(under(v, ...onScreen(v, ...middle(x, y)))).toEqual([x, y]);
+      }
   });
 
-  it('points to anywhere you have been sent that is out of view, and a tap on the arrow goes there', () => {
-    const shell = playing('tarn');
+  it('can bring any place it knows of clear of the words round it', () => {
+    const { a } = opened('village', { 'goal.dolmen': 'dolmen' });
+    for (const [w, h] of [[390, 760], [1280, 800], [844, 390]])
+      for (const s of a.spots) {
+        const [x, y] = middle(s.x, s.y);
+        expect(pointer(within({ x, y, z: 1.7, w, h }, a, edge), s.x, s.y, edge), `${s.x},${s.y}`).toBeNull();
+      }
+  });
+
+  it('points to anywhere you have been sent that is out of view', () => {
     // Fenn sends you to the Giant's Table, far to the south, beyond the first wall.
-    shell.sim.state.flags['goal.dolmen'] = 'dolmen';
-    shell.keyDown('F4');
-    shell.tick();
-    const m = shell.modal;
-    if (m?.k !== 'map') throw new Error('expected the map');
-    const r = new Renderer();
-    r.draw(shell);
-    const arrows = (r as unknown as { mapArrows: { x: number; y: number; dx: number; dy: number }[] }).mapArrows;
-    expect(arrows).toHaveLength(1);
-    const [dx, dy] = r.hitMap(arrows[0].x, arrows[0].y)!;
-    expect(dy).toBeGreaterThan(6);
-    [m.dx, m.dy] = [dx, dy];
-    r.draw(shell);
-    // The view has gone there; now a red arrow points back to where you stand.
-    expect(arrows).not.toBe((r as unknown as { mapArrows: unknown[] }).mapArrows);
-    const back = (r as unknown as { mapArrows: { x: number; y: number; dx: number; dy: number }[] }).mapArrows;
-    expect(back.map((a) => [a.dx, a.dy])).toEqual([[0, 0]]);
+    const { shell, m, a } = opened('tarn', { 'goal.dolmen': 'dolmen' });
+    const table = a.spots.find((s) => s.goal && !s.here)!;
+    const [x, y] = middle(a.x, a.y);
+    const v = { x, y, z: 1, w: 390, h: 700 };
+    const p = pointer(v, table.x, table.y, edge)!;
+    // It stands at the foot of what can be seen, and points down.
+    expect(p.y).toBeCloseTo(700 - edge.bottom);
+    expect(Math.sin(p.turn)).toBeGreaterThan(0.9);
+    // The page takes the map there; and where you stand is then what is out of view.
+    shell.pointMap(table.x - a.x, table.y - a.y);
+    expect(placeName(shell.sim, a, m.dx, m.dy).name).toBe("The Giant's Table");
+    const [tx, ty] = middle(table.x, table.y);
+    expect(Math.sin(pointer({ ...v, x: tx, y: ty }, a.x, a.y, edge)!.turn)).toBeLessThan(-0.9);
+  });
+
+  it('draws a wall once from both sides of it, and the paths of the valley only where they have been walked', () => {
+    const { a } = opened('village', { 'seen.wild_6_0': true, 'seen.wild_7_0': true, 'seen.wild_1_0': true, 'seen.farm': true });
+    expect(a.walls.filter((w) => w.x === 7 && w.y === 0 && w.way === 'down')).toHaveLength(1);
+    const ways = a.paths.map((p) => `${p.x},${p.y}:${[...p.sides].sort().join('')}`).sort();
+    expect(ways).toEqual(['0,0:e', '1,0:ew', '2,0:w']);
   });
 
   it('marks places with names of their own', async () => {

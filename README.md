@@ -82,7 +82,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **F1** is help, **F2** turns sound on and off, **F3** brings back your last line to edit, **F4**
   is the map.
 - **The mouse** also answers a message (click it), picks a row from a menu, and looks about the
-  map: a click on a place names it, and a click off the map closes it.
+  map: drag it, scroll (or **+** and **-**) to go nearer or further off, and click a place to name it.
 - **Looking away pauses the game.** When the window or tab loses focus the world stops; any key,
   click or tap goes on.
 
@@ -117,7 +117,7 @@ On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu bu
 field that uses the device's keyboard, and a row of buttons offering what can be done where you
 stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the
 picture is shown larger, as a window three quarters of its width or more that follows the hero
-(and any foe near), with nothing drawn over it; the map is always shown whole, and dragged to look about it. The space between
+(and any foe near), with nothing drawn over it. The map fills the screen, and is dragged and pinched. The space between
 the picture and the controls shows the game's words in large type: the open message or page (tap
 it to go on), the open menu as rows to tap (in two columns, or tighter, when there are many), and
 with nothing open, the last few things said. In a talk, a reply offers Ask something else and
@@ -249,10 +249,10 @@ through; they go on holding it. The first march's eight passes are each a place 
 neither fight nor pay: lighting the drovers' fires, breaking the ice off a stag, sitting up with a
 fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
 tougher. On its north side the second is the last: it runs on east and west without end, and has
-no passes, only a gate. `map` shows everywhere you have been, as one sheet of country with the places that have
-names of their own drawn large, where you stand framed in red, anywhere you have been sent marked
-with a gold pennant, and the walls of the marches with the gaps where passes go through; the
-arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
+no passes, only a gate. `map` shows everywhere you have been, drawn in ink and wash on a sheet of vellum over the
+whole window: the places that have names of their own by name, a red pin where you stand, a gold pennant
+anywhere you have been sent, the walls of the marches as mountains with the gaps where passes go
+through, and the snow going from it as the thaw does its work. The arrow keys look about it. A gold arrow at its edge points to anywhere you have been sent that is out
 of view, and a click or tap on it looks there; a red one points back to where you stand. A place
 with a name of its own that you have stood in can be walked to from the map (tap it twice, or Enter,
 or `go to <place>`): the hours pass and you are there. Not with anything hostile about, not from the
@@ -354,7 +354,9 @@ you, at once when you earn anything, and when the page is put away: "Continue" o
 takes up that game ("Latest" in the restore menu). It keeps a second save from the last place
 nothing was hunting you ("Last safe place"), which is the first thing offered when you die ("Try again"
 brings you back there whole), and
-has three manual slots. You can die. It is usually funny, and always your own fault.
+has three manual slots. A game saved before the story was written anew (version 1, November 2026)
+cannot be gone on with: the title says so, and offers a new one that begins with some of its silver.
+If the browser will not keep a saved game, the player is told. You can die. It is usually funny, and always your own fault.
 
 ### Debug commands (development server only)
 
@@ -368,6 +370,11 @@ dependency is Sentry's browser SDK, for crash reports.
 
 ```
 src/main.ts          browser boot: canvas, keyboard, sound, frame loop
+src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
+                     there is something new in it
+src/ahead.ts         makes the places next door ready while nothing much is happening
+src/chart.ts         the map: a sheet over the whole window, dragged and pinched (its styles in src/chart.css)
+src/inks.ts          how everything on the map is drawn, at the screen's own resolution
 src/sound.ts         square-wave jingles
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
@@ -383,6 +390,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   render.ts          draws a frame from simulation + shell state
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
+  atlas.ts           what the map has on it, and the reckoning of its view
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
@@ -419,7 +427,8 @@ tools/               QA scripts: screenshots without a browser, and measurements
 public/              the web app manifest, home-screen icons and link-preview picture (card.png,
                      drawn by `npm run shot -- public/card.png card village --night`), copied as they are
 art-test/            the original three-style art comparison (reference only, not shipped)
-worker/              the Cloudflare Worker in front of the files, which takes in play statistics
+worker/              the Cloudflare Worker in front of the files, which takes in play statistics, and
+                     sends the script as the build squeezed it (vite.config.ts leaves a .br beside it)
 ```
 
 ## Play statistics and feedback
@@ -443,7 +452,10 @@ crash reports or Sentry sessions).
   for example `SELECT blob2, count(DISTINCT index1) FROM thanes_quest_play WHERE blob1 = 'score'
   GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
 - **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
-  without IP addresses or other personal data. Source maps are published with the build
+  without IP addresses or other personal data. A game that could not be saved or loaded is reported
+  too, tagged `trouble`. An error whose words begin "Test error" is put in the environment `test`, to
+  see that errors arrive without taking them for a player's; anything from a browser driven by a
+  program is tagged `driven`. Source maps are published with the build
   (`vite.config.ts`), so the reports show the game's own code. Each build is tagged with its
   commit as the release.
 - **Feedback** is only what a player writes and chooses to send. It goes to the same Sentry
@@ -467,6 +479,15 @@ Four rules shape the code, so that a larger, shared, growing world stays possibl
    exits, doors, things, characters, enemies, and rules of the form "when the player types this,
    if these hold, do these". `validate.ts` checks every record (words exist, exits lead somewhere
    and back, everything can actually be walked to) before it is played.
+
+### Changing what a saved game holds
+
+Nobody's saved game may be lost. `Sim.adopt` takes up a game saved by an older build: fill in there
+whatever a new system expects to find (as `adoptGrowth` does), and put right a flag whose meaning has
+changed with an entry in `mend` (`src/game/content.ts`). Do not rename or take away an item, a quest
+or a stage of one. `tests/saves/` holds games saved on past days, and `tests/saves.test.ts` takes up
+each of them; when the shape of a saved game changes, add one from before the change (`STATES=<dir>
+npm test` keeps the game along the walkthrough). Raising `saveVersion` turns every older game away.
 
 ### Adding an item
 
@@ -527,9 +548,9 @@ nothing but the buttons.
 
 ## QA tools
 
-Six scripts stand in for hours of play. (Five are bundled with the esbuild that Vite brings. The
-sixth drives a real browser on the development server, and needs Playwright and a Chromium, which
-are not dependencies of the game.)
+Seven scripts stand in for hours of play. (Most are bundled with the esbuild that Vite brings.
+`perf` and `tools/browser.cjs` drive a real browser, the one on the build and the other on the
+development server, and need Playwright and a Chromium, which are not dependencies of the game.)
 
 ```
 npm run shot -- out.png sheet village inn wild_2_1 --night   # screens as a PNG, no browser
@@ -546,6 +567,8 @@ node tools/browser.cjs serve &                                     # play in a r
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)
 TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a play tester, seeing only the screen
 
+npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
+                         # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage

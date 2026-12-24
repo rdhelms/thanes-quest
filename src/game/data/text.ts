@@ -24,7 +24,7 @@ export const text: Record<string, string> = {
   // Walking somewhere already walked to, by the way already known.
   journeyed: 'You know the way to %s now, and you walk it without stopping and without hurrying: %h on foot, through country you have seen before, with nothing in it that you have not.',
   journeyUnknown: 'You would have to find the way there first, on foot, a screen at a time.',
-  journeyUnnamed: 'You have crossed that ground, but there is nothing on it to steer by. You can walk straight to the places drawn large on the map.',
+  journeyUnnamed: 'You have crossed that ground, but there is nothing on it to steer by. You can walk straight to the places named on the map.',
   journeyHere: 'You are as near there as walking will get you.',
   journeyRoad: 'From here there is only the road, and it is walked a step at a time.',
   journeyFight: 'Not with something so close that means you harm. Get clear of it first: the next screen along will do.',
@@ -226,6 +226,22 @@ export const text: Record<string, string> = {
   notHurt: 'You are not hurt. You put the stopper back in, for later.',
   saved: 'Saved.',
   emptySlot: 'There is nothing saved there.',
+  emptySlotLabel: 'empty',
+  // A saved game that cannot be taken up. (Each has the row it is on the title screen, what it is
+  // called in a list of saved games, and what is said of it.)
+  oldSaveRow: 'Your earlier saga',
+  oldSaveLabel: 'an earlier saga',
+  oldSave: 'That saga is from before the valley\'s story was written anew. The people and places it tells of are no longer here, so it cannot be gone on with. It has not been thrown away.',
+  newerSaveRow: 'Your saga',
+  newerSaveLabel: 'from a newer game',
+  newerSave: 'That saga was saved by a newer version of the game than the one on this page. Close the page and open it again, and it should be there to go on with.',
+  brokenSaveRow: 'Your saga, damaged',
+  brokenSaveLabel: 'damaged',
+  brokenSave: 'That saga was damaged when it was saved, and cannot be read. We are sorry. It has not been thrown away.',
+  beginAgain: 'Begin again?',
+  beginWith: 'Begin a new saga, with %d of your silver',
+  unkept: 'This browser is not letting the game be saved. Its storage may be full, or this may be a private window. You can play on, but your saga will be gone when the page is closed.',
+  placeGone: 'The place where you left off is not there any more. You are at %s, with all that was yours.',
   deathPrompt: 'Your saga ends here. For now.',
   // The end of the story: the deeds done, under the name they were done by, and then the last card.
   endDeeds: 'Thane of Hollowmere',
@@ -256,7 +272,7 @@ export const text: Record<string, string> = {
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the picture as it does. Make a fire (a button offers it, where there is wood), or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
-    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it); your quests and achievements, and the rewards they earn; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
+    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it, pinch it to go nearer); your quests and achievements, and the rewards they earn; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Typing, in the box above the pad, does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 

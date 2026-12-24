@@ -1,16 +1,35 @@
 // Backdrop layers. Each takes loosely-typed parameters from a LayerDef.
 
 import { R, rampSize } from './palette';
-import { PH, PW, Scene, distSeg } from './scene';
-import { clamp, fbm, hash2, vnoise } from './noise';
+import { PH, PW, type Scene } from './scene';
+import { Near, NearFbm, clamp, fbm, hash2, vnoise } from './noise';
 import type { LayerDef, SceneDef } from './types';
 
+const fields = new Map<string, Float64Array>();
+
+/** Noise that every picture has the same of, worked out for the whole of it the first time it is wanted and kept. */
+function field(name: string, make: () => (x: number, y: number) => number): Float64Array {
+  let f = fields.get(name);
+  if (!f) {
+    fields.set(name, (f = new Float64Array(PW * PH)));
+    const at = make();
+    for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) f[y * PW + x] = at(x, y);
+  }
+  return f;
+}
+
+const fractal = (seed: number, octaves: number, at: (n: NearFbm, x: number, y: number) => number) => (): ((x: number, y: number) => number) => {
+  const n = new NearFbm(seed, octaves);
+  return (x, y) => at(n, x, y);
+};
+
 function sky(sc: Scene, hz: number): void {
+  const clouds = field('clouds', fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3, y * 0.08 + 1.7)));
   for (let y = 0; y < hz + 8; y++) {
     const t = clamp(y / hz);
+    const s = 0.1 + 0.84 * Math.pow(t, 1.2);
     for (let x = 0; x < PW; x++) {
-      const s = 0.1 + 0.84 * Math.pow(t, 1.2);
-      const c = fbm(x * 0.015 + 7.3, y * 0.08 + 1.7, 11, 4);
+      const c = clouds[y * PW + x];
       const cl = c - (0.6 - 0.07 * t);
       if (cl > 0) sc.put(x, y, R.snow, 0.7 + clamp(cl * 3.4, 0, 0.3));
       else sc.put(x, y, R.sky, s + clamp(cl + 0.05, 0, 0.05) * 2.4);
@@ -25,25 +44,31 @@ function whiteout(sc: Scene, hz: number): void {
 }
 
 function mountains(sc: Scene, o: { base: number; height: number; seed: number; far: boolean }): void {
-  const ridge = (x: number): number => {
-    const a = 1 - Math.abs(2 * vnoise(x * 0.011, 0.5, o.seed) - 1);
-    const b = 1 - Math.abs(2 * vnoise(x * 0.034, 3.5, o.seed + 1) - 1);
-    const c = vnoise(x * 0.12, 7.5, o.seed + 2);
-    return Math.pow(a, 1.5) * 0.62 + b * 0.28 + c * 0.1;
+  // The skyline here, and a little to either side of a point on the slope: each keeps its own noise.
+  const skyline = (): ((x: number) => number) => {
+    const [na, nb, nc] = [new Near(o.seed), new Near(o.seed + 1), new Near(o.seed + 2)];
+    return (x) => {
+      const a = 1 - Math.abs(2 * na.at(x * 0.011, 0.5) - 1);
+      const b = 1 - Math.abs(2 * nb.at(x * 0.034, 3.5) - 1);
+      const c = nc.at(x * 0.12, 7.5);
+      return o.base - o.height * (0.16 + 0.84 * (a * Math.sqrt(a) * 0.62 + b * 0.28 + c * 0.1));
+    };
   };
-  const topAt = (x: number): number => o.base - o.height * (0.16 + 0.84 * ridge(x));
+  const [topAt, right, left] = [skyline(), skyline(), skyline()];
+  const [sway, grain, streaks] = [new Near(o.seed + 5), new Near(o.seed + 6), new Near(o.seed + 8)];
   for (let x = 0; x < PW; x++) {
     const ty = topAt(x);
+    const line = 5 + 15 * vnoise(x * 0.05, 2, o.seed + 7);
     for (let y = Math.floor(ty); y < o.base; y++) {
       const d = y - ty;
-      const xs = x + d * 0.6 + (vnoise(x * 0.06, y * 0.08, o.seed + 5) - 0.5) * 18;
-      const lit = topAt(xs + 2.5) - topAt(xs - 2.5) < 0;
-      const n = vnoise(x * 0.3, y * 0.3, o.seed + 6);
+      const xs = x + d * 0.6 + (sway.at(x * 0.06, y * 0.08) - 0.5) * 18;
+      const lit = right(xs + 2.5) - left(xs - 2.5) < 0;
+      const n = grain.at(x * 0.3, y * 0.3);
       if (o.far) {
         sc.put(x, y, R.snow, (lit ? 0.7 : 0.34) + 0.1 * n + 0.08 * clamp(d / o.height));
       } else {
-        const snowLine = 5 + 15 * vnoise(x * 0.05, 2, o.seed + 7) + (lit ? 6 : 0);
-        const streak = vnoise(x * 0.35 - y * 0.25, y * 0.07, o.seed + 8);
+        const snowLine = line + (lit ? 6 : 0);
+        const streak = streaks.at(x * 0.35 - y * 0.25, y * 0.07);
         if (d < snowLine - 4 * n) sc.put(x, y, R.snow, lit ? 0.9 + 0.1 * n : 0.48 + 0.12 * n);
         else if (lit && streak > 0.68) sc.put(x, y, R.snow, 0.78);
         else sc.put(x, y, R.rock, lit ? 0.5 + 0.2 * n : 0.2 + 0.16 * n);
@@ -72,11 +97,13 @@ function treeline(sc: Scene, y0: number, seed: number, base: number, hmin: numbe
 }
 
 function snowfield(sc: Scene, hz: number): void {
+  const rise = field('snow', fractal(31, 3, (n, x, y) => n.at(x * 0.013, y * 0.05)));
+  const drifts = field('drifts', fractal(77, 1, (n, x, y) => n.at(x * 0.022 + y * 0.012, y * 0.12)));
   for (let y = hz; y < PH; y++) {
     const t = (y - hz) / (PH - hz);
     for (let x = 0; x < PW; x++) {
-      let s = 0.8 + 0.12 * fbm(x * 0.013, y * 0.05, 31, 3) + 0.05 * t;
-      const d = vnoise(x * 0.022 + y * 0.012, y * 0.12, 77);
+      let s = 0.8 + 0.12 * rise[y * PW + x] + 0.05 * t;
+      const d = drifts[y * PW + x];
       if (d > 0.6) s -= (d - 0.6) * 0.8;
       if (hash2(x, y, 5) > 0.993) s = 1;
       sc.put(x, y, R.snow, s);
@@ -85,17 +112,35 @@ function snowfield(sc: Scene, hz: number): void {
 }
 
 function path(sc: Scene, hz: number, pts: [number, number][], w0: number): void {
+  const edge = field('path edge', fractal(5, 3, (n, x, y) => n.at(x * 0.11, y * 0.2)));
+  const earth = field('path earth', fractal(9, 3, (n, x, y) => n.at(x * 0.16, y * 0.32)));
+  // Each stretch of it, as distSeg has it: from where, how far, and one over its length squared.
+  const legs = pts.slice(1).map(([bx, by], i) => {
+    const [vx, vy] = [bx - pts[i][0], (by - pts[i][1]) * 2.4];
+    return { ax: pts[i][0], ay: pts[i][1], vx, vy, len: vx * vx + vy * vy || 1 };
+  });
   for (let y = hz + 4; y < PH; y++) {
     const t = (y - hz) / (PH - hz);
     const w = w0 * (0.3 + 0.7 * t);
+    // No further from it than this, however its edge wanders, is any of it drawn.
+    const most = Math.max(1, w * 1.56) ** 2;
     for (let x = 0; x < PW; x++) {
-      let d = Infinity;
-      for (let i = 0; i < pts.length - 1; i++)
-        d = Math.min(d, distSeg(x, y, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 2.4));
-      const n = (fbm(x * 0.11, y * 0.2, 5, 3) - 0.5) * w * 1.1;
+      let dd = Infinity;
+      for (const l of legs) {
+        const wx = x - l.ax;
+        const wy = (y - l.ay) * 2.4;
+        const k = clamp((wx * l.vx + wy * l.vy) / l.len);
+        const ex = wx - l.vx * k;
+        const ey = wy - l.vy * k;
+        const e = ex * ex + ey * ey;
+        if (e < dd) dd = e;
+      }
+      if (dd > most) continue;
+      const d = Math.sqrt(dd);
+      const n = (edge[y * PW + x] - 0.5) * w * 1.1;
       const e = d / Math.max(1, w + n);
       if (e >= 1) continue;
-      const m = fbm(x * 0.16, y * 0.32, 9, 3);
+      const m = earth[y * PW + x];
       if (e > 0.76) sc.put(x, y, R.snow, 0.5 + 0.22 * m);
       else if (m > 0.64) sc.put(x, y, R.snow, 0.64 + 0.24 * m);
       else sc.put(x, y, R.earth, 0.36 + 0.55 * m - 0.1 * e);

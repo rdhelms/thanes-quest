@@ -29,7 +29,35 @@ export interface Flame {
   flat?: number;
 }
 
+/** What a scene with no light in it has for a second material: nothing, the same nothing for all of them. */
+const NONE = { ramp2: new Uint8Array(PW * PH), shade2: new Float32Array(PW * PH), mix: new Float32Array(PW * PH) };
+
+/** The things last used, and no more than so many of them: the one longest unused goes first. */
+export class Recent<T> {
+  private kept = new Map<string, T>();
+  constructor(readonly most: number) {}
+  get size(): number {
+    return this.kept.size;
+  }
+  get(key: string): T | undefined {
+    const v = this.kept.get(key);
+    if (v !== undefined) this.kept.delete(key), this.kept.set(key, v);
+    return v;
+  }
+  has(key: string): boolean {
+    return this.kept.has(key);
+  }
+  set(key: string, v: T): this {
+    this.kept.delete(key);
+    this.kept.set(key, v);
+    if (this.kept.size > this.most) this.kept.delete(this.kept.keys().next().value!);
+    return this;
+  }
+}
+
 export class Scene {
+  /** Only the ground is wanted (where can be walked), not the picture: nothing is painted. */
+  constructor(readonly bare = false) {}
   ramp = new Uint8Array(PW * PH);
   shade = new Float32Array(PW * PH);
   /** Foot line (y) of the prop that owns the pixel; 0 for ground and backdrop. */
@@ -38,11 +66,12 @@ export class Scene {
   ctl = new Uint8Array(PW * PH);
   /**
    * Optional second material per pixel and how strongly it applies (0..1). Lighting uses this to
-   * tint stone warm near fire; each style picks its own way of blending the two.
+   * tint stone warm near fire; each style picks its own way of blending the two. Written only by
+   * `lightPass`, which comes last: until then there is none.
    */
-  ramp2 = new Uint8Array(PW * PH);
-  shade2 = new Float32Array(PW * PH);
-  mix = new Float32Array(PW * PH);
+  ramp2 = NONE.ramp2;
+  shade2 = NONE.shade2;
+  mix = NONE.mix;
   /** Light level per pixel, when the scene is lit. Used to darken sprites. */
   light: Float32Array | null = null;
   walkTop = 0;
@@ -52,6 +81,7 @@ export class Scene {
   flames: Flame[] = [];
 
   put(x: number, y: number, ramp: number, shade: number, base = 0): void {
+    if (this.bare) return;
     x = Math.floor(x);
     y = Math.floor(y);
     if (x < 0 || x >= PW || y < 0 || y >= PH) return;
@@ -59,7 +89,6 @@ export class Scene {
     this.ramp[i] = ramp;
     this.shade[i] = shade < 0 ? 0 : shade > 1 ? 1 : shade;
     this.pri[i] = base > 255 ? 255 : base;
-    this.mix[i] = 0;
   }
 
   /** Darken ground pixels (never props). */
@@ -163,6 +192,9 @@ export function line(sc: Scene, x0: number, y0: number, x1: number, y1: number, 
 
 export function lightPass(sc: Scene, lights: LightDef[], ambient: number): void {
   const L = (sc.light = new Float32Array(PW * PH));
+  sc.ramp2 = new Uint8Array(PW * PH);
+  sc.shade2 = new Float32Array(PW * PH);
+  sc.mix = new Float32Array(PW * PH);
   for (let y = 0; y < PH; y++)
     for (let x = 0; x < PW; x++) {
       let tot = ambient;

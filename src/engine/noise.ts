@@ -60,6 +60,59 @@ export function fbm(x: number, y: number, seed = 0, octaves = 4): number {
   return sum / norm;
 }
 
+/**
+ * The same smooth noise as `vnoise`, for looking up one point after another near the last: it keeps
+ * the four corners of the cell it is in, which is most of the work. One is made for each place in
+ * a painter that looks noise up, so that they do not turn each other out.
+ */
+export class Near {
+  private xi = NaN;
+  private yi = NaN;
+  private a = 0;
+  private b = 0;
+  private c = 0;
+  private d = 0;
+  constructor(private seed = 0) {}
+  at(x: number, y: number): number {
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    if (xi !== this.xi || yi !== this.yi) this.enter(xi, yi);
+    const xf = x - xi;
+    const yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf);
+    const v = yf * yf * (3 - 2 * yf);
+    return this.a + this.b * u + this.c * v + this.d * u * v;
+  }
+  private enter(xi: number, yi: number): void {
+    const a = hash2(xi, yi, this.seed);
+    const b = hash2(xi + 1, yi, this.seed);
+    const c = hash2(xi, yi + 1, this.seed);
+    const d = hash2(xi + 1, yi + 1, this.seed);
+    [this.xi, this.yi, this.a, this.b, this.c, this.d] = [xi, yi, a, b - a, c - a, a - b - c + d];
+  }
+}
+
+/** The same fractal noise as `fbm`, for one point after another near the last (see Near). */
+export class NearFbm {
+  private octaves: Near[];
+  constructor(seed = 0, octaves = 4) {
+    this.octaves = Array.from({ length: octaves }, (_, i) => new Near(seed + i * 17));
+  }
+  at(x: number, y: number): number {
+    let sum = 0;
+    let amp = 0.5;
+    let freq = 1;
+    let norm = 0;
+    for (const o of this.octaves) {
+      sum += amp * o.at(x * freq, y * freq);
+      norm += amp;
+      amp *= 0.5;
+      freq *= 2;
+    }
+    return sum / norm;
+  }
+}
+
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 /** Ordered-dither threshold in (0, 1), 16 levels. */
 export const bayer4 = (x: number, y: number): number => (BAYER4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
