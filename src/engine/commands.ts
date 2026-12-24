@@ -19,7 +19,7 @@ import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef } from './types';
 import { answerFor } from './asked';
-import { aimsOf, castAtThing, chooseAim, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
+import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
@@ -1789,6 +1789,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = spellLine(sim, line);
   const which = /^\s*(?:cast|use|say)\s+(?:the\s+)?(\w+)(?:\s+spell)?\s+(?:at|on|over|to)\s*$/i.exec(line)?.[1].toLowerCase();
   if (which && sim.p.spells.includes(which)) return chooseAim(sim, which);
+  if (/^\s*cast(?:\s+(?:a\s+)?(?:spell|magic))?[.!]*\s*$/i.test(line) && sim.p.spells.length && sim.content.spellwork) return chooseSpell(sim);
   if (/^\s*(?:(?:my |list |show |show me |what are my |what )?(?:my )?(?:spells?|magic|spell ?book)|what (?:do|does|can|will) (?:my |the )?(?:spells?|flame|frost|light|mend|ward)(?: spells?)? do)[.?! ]*$/i.test(line) && sim.p.spells.length) return void sim.say(spellPage(sim));
   // "Will it snow?", "what's the weather doing?", "wait out the storm": about the weather.
   line = skyLine(sim, line);

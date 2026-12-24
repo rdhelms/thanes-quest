@@ -562,6 +562,10 @@ export const tower: RoomDef = {
       on: ['light hearth', 'light heather', 'light', 'use flint', 'use flint heather', 'light camp'], if: [{ has: 'flint' }],
       do: [{ set: 'tower.fire' }, { heal: 10 }, { sound: 'take' }, { say: 'You strike a spark into a handful of dead heather, and it catches as if it had been waiting all its life to. You hold your hands over it.' }],
     },
+    {
+      on: 'cast flame', aim: { at: 'light the dead heather', use: 'fire', nouns: ['hearth', 'camp'] }, if: [{ not: { flag: 'tower.fire' } }],
+      do: [{ set: 'tower.fire' }, { heal: 10 }, { say: 'You say the spell into a handful of dead heather, and it catches as if it had been waiting all its life to. You hold your hands over it.' }],
+    },
     { on: ['light hearth', 'light heather', 'light camp'], do: [{ say: 'You have nothing to strike a light with. But somebody has: there is a fire in the lee of the tower wall, burning as fires are supposed to.' }] },
     {
       on: 'iska', if: [{ flag: 'tower.fire' }],
@@ -656,6 +660,13 @@ export const camp: RoomDef = {
       do: [
         { set: 'camp.fire' },
         { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and strike Halla\'s steel. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
+      ],
+    },
+    {
+      on: 'cast flame', aim: { at: 'light their fire', use: 'fire', nouns: ['hearth', 'camp', 'ash'] }, if: [{ flag: 'hearth.lit' }, { quiet: false }, { not: { flag: 'camp.fire' } }, { not: { flag: 'thieves.farm' } }],
+      do: [
+        { set: 'camp.fire' },
+        { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and say the spell into it, very quietly. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
       ],
     },
     { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },

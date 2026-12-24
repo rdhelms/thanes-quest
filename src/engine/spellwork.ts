@@ -366,6 +366,29 @@ export function offerOf(sim: Sim, id: string, busy: boolean): { label: string; l
   return { label: `${name}: ${aims[0].label}`, line: `cast ${id} at ${aims[0].word}` };
 }
 
+/** How many spells with nothing to do here have buttons to themselves. */
+const IDLE = 2;
+
+/**
+ * The buttons for every spell known. In a fight each has its own, to be got at in a hurry; at
+ * other times, more than a couple with nothing in particular to do here share one between them.
+ * `at`: which spell, by its place in the list, each stands for.
+ */
+export function spellOffers(sim: Sim, busy: boolean): { label: string; line: string; at: number }[] {
+  const all = sim.p.spells.map((id, at) => ({ id, at, ...offerOf(sim, id, busy) }));
+  const idle = all.filter((o) => o.line === `cast ${o.id}` && !(o.id === 'mend' && sim.p.hp < sim.p.maxHp));
+  const kept = busy || idle.length <= IDLE || !sim.content.spellwork ? all : all.filter((o) => !idle.includes(o));
+  const out = kept.map(({ label, line, at }) => ({ label, line, at }));
+  return kept === all ? out : [...out, { label: sim.content.spellwork!.words.any, line: 'cast', at: idle[0].at }];
+}
+
+/** "Cast": cast which? A row for each spell known, said as its button would say it. */
+export function chooseSpell(sim: Sim): void {
+  const w = sim.content.spellwork!.words;
+  const rows: ChoiceRow[] = sim.p.spells.map((id) => offerOf(sim, id, false)).map(({ label, line }) => ({ label, line }));
+  sim.emit({ t: 'choose', title: w.which, rows: [...rows, { label: w.page, line: 'spells' }] });
+}
+
 /** "Cast flame at": what at? */
 export function chooseAim(sim: Sim, id: string): void {
   const w = sim.content.spellwork!.words;

@@ -34,7 +34,8 @@ const hero: CharSpec = {
 
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
-  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it.` }],
+  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it, by itself or AT something: a spell does what the thing lets it.` }],
+  offer: { label: `Read the book of ${spell[0].toUpperCase()}${spell.slice(1)}`, say: `read ${spell}`, if: [{ not: { knows: spell } }] },
 });
 
 const items: Record<string, ItemDef> = {
@@ -817,7 +818,7 @@ const rules: Rule[] = [
   { on: ['bye', 'bye *'], do: [{ say: 'You nod. Nods are free.' }] },
   { on: ['yes', 'no'], do: [{ say: 'Nobody has asked you anything.' }] },
   { on: ['curse', 'curse *'], do: [{ say: 'You swear at the cold. It does not mind.' }] },
-  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Runewords are learned by reading the standing stones that hold them.' }] },
+  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Somebody in Hollowmere will know who has any. Runewords are learned by reading the standing stones that hold them.' }] },
   { on: ['melt', 'melt *', 'melt * *'], if: [{ thaw: 1 }], do: [{ say: 'Give it a week. Everything else is.' }] },
   { on: ['melt', 'melt *', 'melt * *'], do: [{ say: 'You breathe on it until your lips are numb. It does not notice. Nothing you carry is hot enough to argue with a winter like this one.' }] },
   { on: ['freeze', 'freeze *'], do: [{ say: 'It is frozen enough already. Everything here is.' }] },

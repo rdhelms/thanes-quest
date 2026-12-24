@@ -131,6 +131,19 @@ describe('with buttons alone', () => {
     expect(list && list.t === 'choose' && list.rows.slice(-1)[0].line).toBe('spells');
   });
 
+  it('spells with nothing to do here share a button, until there is a fight or a hurt to mend', () => {
+    const sim = mage('hut');
+    expect(offered(sim).filter((l) => l.startsWith('cast'))).toEqual(['cast']);
+    const rows = events(sim, 'cast').find((e) => e.t === 'choose');
+    expect(rows && rows.t === 'choose' && rows.rows.map((r) => r.line)).toEqual([...SPELLS.map((s) => `cast ${s}`), 'spells']);
+    sim.p.hp = 20;
+    expect(offered(sim)).toContain('cast mend');
+    const wild = mage(wildId(4, 4));
+    wild.spawn('wolf', 200, 150);
+    for (let i = 0; i < 40; i++) wild.step();
+    expect(offered(wild)).toEqual(expect.arrayContaining(['cast flame', 'cast frost', 'cast ward']));
+  });
+
   it('every use offered anywhere does something when it is pressed', () => {
     const seen = new Set<string>();
     for (const sky of ['fair', 'blizzard', 'fog'])
@@ -232,6 +245,7 @@ describe('finding the first spell', () => {
     expect(sim.p.gold).toBe(18);
     type(sim, 'buy mend');
     expect(sim.p.gold).toBe(18);
+    expect(offered(sim)).toContain('read mend');
     type(sim, 'read the small green book');
     expect(sim.p.spells).toEqual(['mend']);
   });

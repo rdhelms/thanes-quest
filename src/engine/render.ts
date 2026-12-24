@@ -7,7 +7,7 @@ import { drawText, wrap } from './font';
 import { depthOf, made, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
-import { PALE, EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
+import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, keeping, postOf, threat } from './combat';
 import { scents } from './brew';
 import { ravensNear } from './wildlife';
@@ -325,10 +325,13 @@ export class Renderer {
    * Out of doors at night, a fire lights the snow round it: a pool of warm light, brightest at its
    * foot and breaking up at the edge, that breathes a little as the flames do.
    */
-  private firelight(sc: Scene, tick: number, more: Flame[] = []): void {
+  private firelight(sc: Scene, tick: number, more: Flame[] = [], low = false): void {
     const strength = Math.min(1, (this.night - 0.3) / 0.4);
     for (const [k, f] of [...sc.flames, ...more].entries()) {
-      const r = 60 * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
+      // Anything but a fire (`more`) gives a paler light: the Light spell, round whoever said it.
+      const tone = k < sc.flames.length ? EMBER_OF : MOON_OF;
+      // (A fire laid low by the Frost spell lights less of the ground.)
+      const r = (low && k < sc.flames.length ? 34 : 60) * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
       const ry = r * 0.5;
       const cy = f.y - f.up * 0.5;
       // The light falls off as (1 - d) ** 1.8, and a point is lit if there is more of it there than its
@@ -346,7 +349,7 @@ export class Renderer {
           // Not the sky, and not the face of anything standing between the fire and the eye.
           if (d >= lit[k] || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
           const i = (y + PIC_Y) * SW + x;
-          this.fb[i] = EMBER_OF[d < bright[k] ? 1 : 0][this.fb[i]] ?? this.fb[i];
+          this.fb[i] = tone[d < bright[k] ? 1 : 0][this.fb[i]] ?? this.fb[i];
         }
       }
     }
@@ -498,6 +501,31 @@ export class Renderer {
         const d = Math.hypot(dx, dy * 1.2) + ((dx * 7 + dy * 13 + tick * 5) & 3) * 0.5;
         if (d < 4.2) put(cx + dx, cy + dy, sceneColour(ramp, 1 - d / 5.5, cx + dx, cy + dy));
       }
+  }
+
+  /**
+   * What is lending its help just now, or taking it away, and how much of its time is left (1 for
+   * what has no end to be waited for): a ward, borrowed strength, a carried light, what a draught
+   * is doing, and what the cold has done. A draught with a name of its own stands for all of what is in it.
+   */
+  private boons(sim: Sim): [string, number][] {
+    const f = sim.state.flags;
+    const until = (k: string): boolean => Number(f[k] ?? 0) > sim.state.tick;
+    // And whatever the cold has done: it is said here too, for as long as it lasts.
+    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
+    // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind; a
+    // draught with a name of its own stands for all of what is in it. Under each, how much of it is left.
+    const left = (k: string): number => Number(f[k] ?? 0) - sim.state.tick;
+    const own = BLENDS.filter(([, k]) => until(k));
+    const part = (k: string): boolean => until(k) && !own.some(([, , parts]) => parts.includes(k));
+    return [
+      ...(until('ward') ? [['Ward', left('ward') / 240]] : []), ...(until('might') ? [['Might', 1]] : []), ...(until('rimed') ? [['Rime', left('rimed') / 500]] : []), ...(until('arrow.lit') ? [['Lit', left('arrow.lit') / 400]] : []),
+      ...(until('glow') || (until('light') && sim.room.dark) ? [['Light', left(until('glow') ? 'glow' : 'light') / (until('glow') ? 1800 : LASTS)]] : []),
+      ...own.map(([label, k]) => [label, left(k) / LASTS]),
+      ...(until('warm.until') && coldOn(sim) && !own.some(([, , parts]) => parts.includes('warm')) ? [['Warmed', left('warm.until') / LASTS]] : []),
+      ...[['Hush', 'hush'], ['Keen', 'keen'], ['Still', 'still'], ['Wind', 'wind'], ...(until('glow') ? [] : [['Sight', 'clear']])].filter(([, k]) => part(k)).map(([label, k]) => [label, left(k) / LASTS]),
+      ...(until('rested') ? [['Rested', 1]] : []), ...(chill ? [[chill, 1]] : []),
+    ] as [string, number][];
   }
 
   /** What a keen nose makes out on each side, as marks: worked out once a second, for it asks after every place round about. */
@@ -818,7 +846,7 @@ export class Renderer {
     this.night = outdoors ? (1 - sim.daylight()) * (1 - noon) * (Number(st.flags.owl ?? 0) > st.tick ? 0.5 : 1) : 0;
     // Under cloud there are no stars, no moon and no lights in the sky.
     if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
-    if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick, Number(st.flags.glow ?? 0) > st.tick ? [{ x: p.x, y: p.y, up: 0, size: 0.9 }] : []);
+    if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick, Number(st.flags.glow ?? 0) > st.tick ? [{ x: p.x, y: p.y, up: 0, size: 0.9 }] : [], fireLow(sim));
     // A fog, or falling snow thick enough to hide things: whatever is far from the hero is lost in it.
     if (sky) this.veil(sc, shell.uiTick);
 
@@ -1078,29 +1106,20 @@ export class Renderer {
     const tips = p.nock && sim.content.items[p.weapon ?? '']?.kind === 'bow' ? p.nock : null;
     const held = [...[p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id), ...(tips ? [`${p.inv[tips]} ${sim.content.items[tips].name}${p.inv[tips] === 1 ? '' : 's'}`] : [])];
     const hands = held.length ? `[${held.join(' + ')}]` : '';
-    // Whatever is lending its help just now, at the right-hand end: a ward, borrowed strength, a carried light.
-    const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
-    // And whatever the cold has done: it is said here too, for as long as it lasts.
-    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
-    // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind; a
-    // draught with a name of its own stands for all of what is in it. Under each, how much of it is left.
-    const left = (k: string): number => Number(st.flags[k] ?? 0) - st.tick;
-    const own = BLENDS.filter(([, k]) => until(k));
-    const part = (k: string): boolean => until(k) && !own.some(([, , parts]) => parts.includes(k));
-    const boons: [string, number][] = [
-      ...(until('ward') ? [['Ward', left('ward') / 240]] : []), ...(until('might') ? [['Might', 1]] : []), ...(until('rimed') ? [['Rime', left('rimed') / 500]] : []), ...(until('arrow.lit') ? [['Lit', left('arrow.lit') / 400]] : []),
-      ...(until('glow') || (until('light') && sim.room.dark) ? [['Light', left(until('glow') ? 'glow' : 'light') / (until('glow') ? 1800 : LASTS)]] : []),
-      ...own.map(([label, k]) => [label, left(k) / LASTS]),
-      ...(until('warm.until') && coldOn(sim) && !own.some(([, , parts]) => parts.includes('warm')) ? [['Warmed', left('warm.until') / LASTS]] : []),
-      ...[['Hush', 'hush'], ['Keen', 'keen'], ['Still', 'still'], ['Wind', 'wind'], ...(until('glow') ? [] : [['Sight', 'clear']])].filter(([, k]) => part(k)).map(([label, k]) => [label, left(k) / LASTS]),
-      ...(until('rested') ? [['Rested', 1]] : []), ...(chill ? [[chill, 1]] : []),
-    ] as [string, number][];
+    // Whatever is lending its help just now, at the right-hand end; on a phone held upright, which
+    // has no such line, over the top of the picture. Under each, how much of it is left.
+    const boons = this.boons(sim);
     const width = boons.reduce((n, [t]) => n + t.length + 1, -1);
-    let bx = SW - width * 8;
+    let [bx, by] = this.panel ? [this.view.x + 3, PIC_Y + 3] : [SW - width * 8, PIC_Y + PH + 16];
     for (const [t, of] of boons) {
-      drawText(fb, SW, bx, PIC_Y + PH + 16, t, UI.gold);
-      if (of < 1) this.fill(bx, SH - 1, Math.max(1, Math.round((t.length * 8 - 1) * of)), 1, UI.gold);
-      bx += (t.length + 1) * 8;
+      const w = t.length * 8;
+      if (this.panel) {
+        if (bx + w > this.view.x + this.view.w) [bx, by] = [this.view.x + 3, by + 12];
+        this.fill(bx - 2, by - 2, w + 3, 11, UI.black);
+      }
+      drawText(fb, SW, bx, by, t, UI.gold);
+      if (of < 1) this.fill(bx, this.panel ? by + 7 : SH - 1, Math.max(1, Math.round((w - 1) * of)), 1, UI.gold);
+      bx += w + 8;
     }
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.

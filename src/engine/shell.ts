@@ -12,7 +12,7 @@ import { ICONS } from './icons';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { PH, PW } from './scene';
-import { offerOf } from './spellwork';
+import { spellOffers } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { routeTo, type Pace } from './walk';
@@ -1261,7 +1261,11 @@ export class Shell {
       belt.push(left > 0 ? { label: w.verb.toUpperCase(), line: w.verb, wait: Math.ceil(left / 20) } : { label: w.verb.toUpperCase(), line: w.verb });
     }
     const busy = this.pressed();
-    for (const id of p.spells) belt.push(offerOf(sim, id, busy));
+    // Each spell keeps its place among the numbers, whether or not it has a button of its own just now.
+    const slot = new Map<string, number>();
+    const first = belt.length;
+    for (const { at, ...o } of spellOffers(sim, busy)) slot.set(o.line, first + at), belt.push(o);
+    const unused = first + p.spells.length - belt.length;
     const draughts = p.inv.potion ?? 0;
     const drink: Offer = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
     if (draughts > 0) belt.push(drink);
@@ -1320,13 +1324,16 @@ export class Shell {
     const fixed = once(belt);
     const free = once(here);
     // The numbers: the belt's first, in its own order; then what is here, in the order shown.
-    [...fixed, ...free].slice(0, 10).forEach((o, i) => (o.key = String((i + 1) % 10)));
+    [...fixed, ...free].forEach((o, i) => {
+      const n = slot.get(o.line) ?? (i < first ? i : i + unused);
+      if (n < 10) o.key = String((n + 1) % 10);
+    });
     const flask = fixed.find((o) => o.line === drink.line);
     const front = flask && p.hp < p.maxHp && this.pressed() ? [flask] : [];
     const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
     if (shown.length <= OFFERS) return shown;
     // Too many: spells are dropped from the end before anything else.
-    const isSpell = (line: string): boolean => p.spells.some((id) => line === `cast ${id}` || line.startsWith(`cast ${id} at`));
+    const isSpell = (line: string): boolean => line === 'cast' || p.spells.some((id) => line === `cast ${id}` || line.startsWith(`cast ${id} at`));
     let over = shown.length - OFFERS;
     const out = [...shown];
     for (let i = out.length - 1; i >= 0 && over > 0; i--) if (isSpell(out[i].line)) out.splice(i, 1), over--;

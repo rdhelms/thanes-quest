@@ -46,7 +46,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
   the runewords and spells you know, the map, and indoors the way out. Click one, or press its
-  number on an empty typing line (1 to 9, then 0). The runewords, the spells and the draughts hold
+  number on an empty typing line (1 to 9, then 0). Out of a fight, spells with nothing to do where
+  you stand share one button, Cast a spell. The runewords, the spells and the draughts hold
   the first numbers, in the order they were learned, and keep them wherever you are; a word not
   ready yet stays in its place, dimmed, with the seconds left on it. What belongs to the spot comes
   first in the row, numbered after them: Look around and Map (or Go out) always first and in the
@@ -146,16 +147,27 @@ perk at three levels (the character sheet, `skills`, lists what you have earned)
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
 Light, Warmed, Hush, Keen, Still, Wind, Rested), and how cold you are (Chilled, Cold, Numb).
 
+**Spells.** Five, learned from books: Flame (free, on the table in Fenn's hut), Mend, Frost and Ward
+(Fenn sells them, Runa sells Mend for less, and a hunter's store may hold one), and Light (for a
+kindness). Cast by itself a spell goes ahead of you, or at whatever is fighting you. Said at a thing
+(`cast flame at the box`, `freeze the water`, `mend the roof`, `light the floor`) it does what the
+thing lets it: Flame thaws, lights, burns, dries and cooks; Frost holds water, snow and a blade and
+lays a fire low; Light shows tracks, floors and a way through fog; Mend puts broken things and roofs
+back, for a little wood; Ward keeps off wind and storm as well as blows. A spell's button names the
+one thing it would do here, or opens a list. Each costs mana and has a reach, and both what it does
+and how far grow with practice. `spells` lists what you have found out so far.
+
 Eight things grow wild, each in its own country (frostcaps, red moss, pine resin, wolf's-beard,
 crowberries, reed root, starwort only at night, glowcaps only under the ground); a tap or `take`
 picks one, LOOK says what grows about, and it grows back in two days. Each does three things: Taste
 (`eat`) shows the first, Smell the second, and Runa tells what she knows. With a little pot (Runa
-or Halla, 4 silver) and a fire (your own, a hearth, or Runa's), Brew something (`brew resin and
+or Halla, 4 silver) and a fire (your own, a hearth, or Runa's, or the Flame spell and no fire at all), Brew something (`brew resin and
 lichen`, `mix X with Y`) makes a draught of whatever two or three of them have in common, and shows
 which brought what. Draughts mend, warm, give wind, steady a word (ISKA holds longer), hush your
 steps (what keeps its ground gives you more room), sharpen your nose (what is in the screens around
-is said as you come in) or let you see in the dark; bile and chill are the bad ones, never deadly.
-A draught lasts half a day, says what it is good for, and says when it is wearing off. Runa sells
+is said as you come in, and marked at the edges of the picture) or let you see in the dark; bile and chill are the bad ones, never deadly.
+A few that go together well have a name of their own and do something more. A draught lasts half a
+day, says what it is good for, and shows how much of its time is left. Runa sells
 four recipes, the first of them for the cold, with the makings and a pot in the price. The journal keeps what is known; `what does the resin do`, `what goes with moss`, `what can i
 brew` and `brew something against the cold` are typed. Runa buys what you pick and Halla buys what you brew.
 
@@ -397,6 +409,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
+  spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   thaw.ts            how far the thaw has come at each place, once the winter has broken
   heard.ts           what can be heard, and from where; the howling of real wolves; LISTEN
@@ -417,6 +430,7 @@ src/game/            the game itself, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
   data/matter.ts     what each kind of thing (wood, stone, cloth, ice...) says to each verb and word,
                      what can be broken up, and what is somebody's
+  data/spellwork.ts  the uses of each spell, and what each kind of thing says to one
   data/prices.ts     what everything costs, and what moves it
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
@@ -539,7 +553,9 @@ Things met again and again (a box frozen into ice, say) are "finds": the `finds`
 for silver that grows with distance from home, and variants so that no two read alike (see
 `FindDef` in `src/engine/types.ts`). `tests/finds.test.ts` plays each one every way it can be done.
 A spell is cast before a room's rules hear it (`cast flame`), as a runeword is spoken before they
-hear it (`veth`), so a rule for either costs what the spell or the word costs.
+hear it (`veth`), so a rule for either costs what the spell or the word costs. Give a
+`cast` rule an `aim` (what it does, as a button would say it) and it is offered, answers to the thing
+by name, and is remembered as a use of the spell.
 
 The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see `VaultDef` and
 `VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
