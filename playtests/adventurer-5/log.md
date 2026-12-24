@@ -603,3 +603,18 @@ Then the good part that nobody told me about: Tova's blanket. Cutting them down.
 What I don't remember: most fights. How much anything cost. What half the potions did. Any of the pine woods. Where I got the mail shirt.
 
 **What I still wonder about:** What the rest of the word at the gate was. Who RAFN was. Who put helmets and kettles on the cairns with arrows, and where they point. Whether the small child who went north past Asgerd's fire was hers. Whose the mother-and-child footprints pass on other road stones, and whether it says something different at every one. What the first people in the mound had to do with the sun. Whether a different me could have left ISKA unsaid and let the winter go on. And whether anyone in that village ever finds out what's cut on that wall: Steinar, Runa, Egil, Ragnhild.
+
+## A last retelling
+(The one I'd actually give, across a table.)
+
+There's a village in the snow where all the fires have lain down. The old woman who runs it is sitting by a little girl who's got her mouth half open, and nobody'll tell you what's wrong. You work it out: the woman knows a word that means *hold still*, and the girl was dying, and she's been saying it for nine days. That's the first two hours. You light a fire, she stops, the girl breathes out. You have to type "light fire" yourself while it's happening.
+
+Then somebody makes you do a sum. One child, one word, one room, nine days, and every fire in a valley went out. So what's been making every winter colder than the last one?
+
+You go north and find out. It's the same thing. It's a mother with a boy, and she's been saying it for three hundred years. You find his footprints first, under the snow, next to hers, wandering about like kids do. Then his stop and hers get deeper.
+
+You say the word with her so she can put it down. That's all. You can't save him. You give her your way home so she can take him somewhere warm, and you walk back, and it's spring.
+
+The bit I'd really want to tell you is what's round the edges. There are bandits who hang people in a tree, and it turns out it's their own dead, so they won't walk off. There's a man bringing his mother home. If you're nice about his mother, then a hundred miles away when a different lot want to rob you, you can just say her name. I typed it for the hell of it and they let the chain down. And after the end, if you go back to the tree, you can cut them down, because you can dig a grave now.
+
+I thought the first time that it was about magic words. Then I thought it was about grief. It's about when to stop holding on, and about somebody keeping a place for you in case you turn up.
