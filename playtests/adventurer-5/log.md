@@ -166,3 +166,27 @@ TOLD: a grey bear with a scar, the Greyback, dens in the crags; she'll make some
 TOLD: the dead oak is "two ridges north of here", reavers hold it, "a use for its branches I won't describe before I've eaten".
 TOLD: "If anybody kept a cart at the toll-house, down at the south gap, I could sell my furs... There's only the roof wants doing."
 DOESN'T FIT (small): Brekka says only the roof wants doing at the toll-house. Everyone else has told me it is full of reavers. She'd know.
+
+**3h58, one screen past the steading.** The Kept Circle: a ring of stones with offerings. "You leave the offerings where they lie. Some debts are not worth taking on." Good. I wanted to *leave* something and "leave silver" gave me the list of exits (it heard "leave" as going away); "leave a coin on the cairn" said "You can see nobody here who would take it." It's a pile of offerings! That is exactly the thing a typing player tries. DOESN'T FIT.
+
+**4h00, The Shut House.** The best thing I've found by just wandering. A house, frozen shut, "like the seal on a jar". Shoulder no good: "It wants opening by something stronger than a shoulder." And I have a word that means open. Said VETH. "The ice round the door lets go all at once, like a held breath." Inside, a dead man in his chair with his boots set side by side by the door. Then: "Of all the dead you have met out here, he is the only one who has stayed where he sat down."
+That got me. And then if you sleep there: "He does not seem to mind the company... You set his boots straight, which they were already, and shut the door behind you as well as it will shut." *Which they were already.* That is a novelist's clause. Nobody told me this house existed, the tool was already in my hand, and it was worth it. More of this and I'd wander all day.
+Two gripes. "Go in" put me straight to sleep; I wanted to stand in the room first. And a picture of that room (chair, hearth, boots) would have been worth fifty pines. I got a box of text over a picture of the outside.
+DOESN'T FIT: before that, from the far right-hand edge of the picture: "You put your shoulder to it, and then your boot." The door is across the whole field from me; I hadn't moved.
+THEORY: the shut house stayed shut, so whatever is calling the dead north couldn't get him out, or he didn't hear it because he died of plain cold and not of... something.
+I tried to light his hearth. "There is wood laid on his hearth, and you have a flint. You leave it. It is his fire, and he let it go out." Somebody thought of the exact thing I'd type and had the better idea ready. That is the typing being worth it. Best small place in the game so far.
+DOESN'T FIT: then "bury the man" and it says "An old man is not here." He's right there in the chair. (shot: shut-house)
+
+**4h10, north of the Shut House.** Two dead men crossing the field. The strip says one "is close by, going north, and has not seen you. You stand still" and I did, and they walked by. "It has the walk of somebody who has been going to the same place for a long time and is no nearer." Oh, that's good. That is the difference between this and a zombie.
+There's a long low mound with no way in: "One end is higher than the other, and it is the south end, as if it were meant to face the sun." THEORY: this wants the sun's name, which I haven't got yet. A lock I can see before I have the key: old Sierra trick, always works on me.
+While I stood there freezing fog came down (it had told me: "The far tops have gone soft and grey, as if somebody were rubbing them out" ten minutes before; the weather keeps its promises here). I said VETH at the mound, and the mound didn't open, but the FOG did: "The word goes out across the snow, and the fog goes with it, torn open for a" ...and the strip cuts it off there. I sat up. Open means open. A word that is a verb and not a spell. The second-best thing in the game after the hearth, and I found it by accident.
+DOESN'T FIT: the best line in the scene is the one that runs off the end of the strip.
+"Black smoke goes up from the foot of it, to the east, the way painted wood burns." Good.
+A chest just lying in the snow with 19 silver in it. Eh. Video-game chest. Whose? No one says.
+
+**4h13, The Hanging Tree.** (shot: hanging-tree) Best picture in the game. A black tree that runs off the top of the frame, tents, a fire, ropes. I expected bandits who hang travellers, because that's what Brekka half-said and what every game does. Then I looked at the tree:
+"Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL'S BOY. MOTHER... every one of them hangs facing the same way: north."
+And the chief says "They're ours, up there. Go round."
+They hang their OWN dead. So they can't walk. I worked that out standing at the edge of the snow and it went right through me. Nobody explained it. Two and two. MOTHER. This is the real wow, I think, more than the hearth, because the hearth I was told to do. And it changes the reavers for me, all of them, back to the burnt steadings.
+Second look at what I'd been told: Brekka said "They hang their dead in a tree. I don't hold with it. I don't say I've a better idea." Their dead. She *told* me, and I heard "their victims". Beautiful.
+DOESN'T FIT (small): the strip says "This is the place you had marked." I never marked it.
