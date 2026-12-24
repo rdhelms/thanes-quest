@@ -12,6 +12,22 @@ import './steads';
 import { Scene, lightPass } from './scene';
 import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 
+/** Layers that only paint: they have no say in where can be walked. */
+const PAINT = new Set(['sky', 'whiteout', 'mountains', 'treeline', 'snow', 'path', 'tufts', 'prints', 'ice']);
+
+/**
+ * Just the ground of a scene, to find out where can be walked: the same `ctl` and `walkTop` as
+ * `buildScene` gives, with nothing painted, which takes a small part of the time.
+ */
+export function buildGround(def: SceneDef): Scene {
+  const sc = new Scene(true);
+  sc.walkTop = def.walkTop;
+  sc.grounds = def.grounds ?? [];
+  for (const l of def.layers) if (!PAINT.has(l.t)) LAYERS[l.t]?.(sc, l, def);
+  for (const p of [...def.props].sort((a, b) => (a.z ?? a.y) - (b.z ?? b.y))) PROPS[p.t]?.draw(sc, p, def);
+  return sc;
+}
+
 /** `extra` is whatever conditional props and lights are active right now. */
 export function buildScene(def: SceneDef, extra: { props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[] = []): Scene {
   const sc = new Scene();

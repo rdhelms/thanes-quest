@@ -657,8 +657,10 @@ describe('things found in QA', () => {
     const file = JSON.parse(store.get('thanes-quest:save:Slot 1')!);
     store.set('thanes-quest:save:Slot 1', JSON.stringify({ ...file, content: 0 }));
     expect(shell.restore('Slot 1')).toBe(false);
+    // (A place that is no more is no reason to turn one away: see saves.test.ts.)
     store.set('thanes-quest:save:Slot 1', JSON.stringify({ ...file, state: { ...file.state, room: 'atlantis' } }));
-    expect(shell.restore('Slot 1')).toBe(false);
+    expect(shell.restore('Slot 1')).toBe(true);
+    expect(shell.sim.state.room).toBe(content.start.room);
   });
 });
 

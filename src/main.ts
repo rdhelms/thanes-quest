@@ -1,14 +1,16 @@
 // Browser boot: a canvas, the keyboard, sound and a frame loop. Everything else is headless.
 
+import { lookAhead } from './ahead';
 import { GLOWING, PALETTE } from './engine/palette';
 import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
 import { behaviours } from './game/behaviours';
 import { content } from './game/content';
 import { Music, measure } from './music';
-import { playSound, unlockSound } from './sound';
+import { everyFrame, startFrames } from './frames';
+import { playSound, restSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
-import { outbox, sendFeedback, startSentry, startStats } from './stats';
+import { outbox, report, sendFeedback, startSentry, startStats } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -44,23 +46,25 @@ const store = {
       return null;
     }
   },
-  set: (k: string, v: string): void => {
-    try {
-      localStorage.setItem(k, v);
-    } catch {
-      // Storage may be full or disabled; the game still runs, it just cannot save.
-    }
-  },
+  // Storage may be full or disabled, and this then throws: the shell tells the player.
+  set: (k: string, v: string): void => localStorage.setItem(k, v),
 };
 
-const shell = new Shell(content, store, import.meta.env.DEV, behaviours);
+// Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
+// locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
+const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+const touch = isTouchDevice();
+let up: Shell | undefined;
+startSentry(() => up, touch, !hosted);
+
+const shell = (up = new Shell(content, store, import.meta.env.DEV, behaviours));
+shell.trouble = report;
 shell.showTitle();
 const renderer = new Renderer();
 const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
 const wake = (): void => music.attach(unlockSound());
 
-const touch = isTouchDevice();
 const bar = document.getElementById('bar')!;
 /**
  * The buttons that offer what can be done, where there is a keyboard: how tall one is, the gap
@@ -197,12 +201,37 @@ document.addEventListener('visibilitychange', () => document.hidden && (shell.ke
 window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
 
+// Nothing is heard from a page that is not being looked at, and nothing is spent on it.
+document.addEventListener('visibilitychange', () => restSound(document.hidden));
+
+/**
+ * The game moves twenty times a second, and a screen is refreshed sixty times or more: a picture is
+ * drawn only when there is something new to show. That is each of the shell's ticks, and at once
+ * whatever the player does to a menu, the map, the typing line or the window. Once a box has been
+ * left open and nothing touched for some while, whoever was playing has put the game down: the
+ * snow behind the box then moves once a second, to spare the battery.
+ */
+const drawn: unknown[] = [];
+const ASLEEP_MS = 120000;
+let touched = performance.now();
+for (const type of ['keydown', 'pointerdown', 'pointermove', 'focus'] as const) window.addEventListener(type, () => (touched = performance.now()), { capture: true, passive: true });
+function news(now: number): boolean {
+  const m = shell.modal;
+  const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : m?.k === 'map' ? [m.dx, m.dy, `${m.vx},${m.vy}`] : [0, 0, 0];
+  const tick = m && now - touched > ASLEEP_MS ? Math.floor(shell.uiTick / 20) : shell.uiTick;
+  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.panel, canvas.width];
+  if (is.every((v, i) => v === drawn[i])) return false;
+  drawn.splice(0, drawn.length, ...is);
+  return true;
+}
+
 const guardBtn = document.querySelector<HTMLButtonElement>('#acts .guard');
 let last = performance.now();
 function frame(now: number): void {
   shell.advance(now - last);
   last = now;
-  for (const id of shell.sounds.splice(0)) playSound(id);
+  if (shell.sounds.length) for (const id of shell.sounds.splice(0)) playSound(id);
+  if (!news(now)) return;
   // A blow is felt in the hand, on a phone that allows it (and only while sound effects are on: the
   // same switch turns both off). Several in one frame are felt as the hardest of them.
   const buzz = Math.max(0, ...shell.buzz.splice(0));
@@ -228,20 +257,21 @@ function frame(now: number): void {
   const over = renderer.overlay;
   for (let y = 0, i = 0; y < rows; y++) {
     const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
-    for (let x = vx, j = y * SW + vx; x < vx + vw; x++, i++, j++) {
-      const plain = !inPic || (over && x >= over.x && x < over.x + over.w && y >= over.y && y < over.y + over.h);
-      rgba[i] = (plain ? pal32 : dusk)[fb[j]];
-    }
+    const pal = inPic ? dusk : pal32;
+    const end = y * SW + vx + vw;
+    for (let j = end - vw; j < end; j++) rgba[i++] = pal[fb[j]];
+    // A box over the picture is not in the dusk.
+    if (inPic && over && y >= over.y && y < over.y + over.h)
+      for (let x = Math.max(vx, over.x); x < Math.min(vx + vw, over.x + over.w); x++) rgba[y * vw + x - vx] = pal32[fb[y * SW + x]];
   }
   ctx.putImageData(image, 0, 0);
-  requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+everyFrame(frame);
+// The first picture is up: the page's word that the game is loading has done its work.
+everyFrame(() => document.getElementById('coming')?.remove());
+lookAhead(shell);
+startFrames(() => shell.due);
 
-// Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
-// locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
-const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
-startSentry(shell, touch, !hosted);
 if (hosted) startStats(shell, touch);
 setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
 

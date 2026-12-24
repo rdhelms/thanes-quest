@@ -219,6 +219,22 @@ export const text: Record<string, string> = {
   notHurt: 'You are not hurt. You put the stopper back in, for later.',
   saved: 'Saved.',
   emptySlot: 'There is nothing saved there.',
+  emptySlotLabel: 'empty',
+  // A saved game that cannot be taken up. (Each has the row it is on the title screen, what it is
+  // called in a list of saved games, and what is said of it.)
+  oldSaveRow: 'Your earlier saga',
+  oldSaveLabel: 'an earlier saga',
+  oldSave: 'That saga is from before the valley\'s story was written anew. The people and places it tells of are no longer here, so it cannot be gone on with. It has not been thrown away.',
+  newerSaveRow: 'Your saga',
+  newerSaveLabel: 'from a newer game',
+  newerSave: 'That saga was saved by a newer version of the game than the one on this page. Close the page and open it again, and it should be there to go on with.',
+  brokenSaveRow: 'Your saga, damaged',
+  brokenSaveLabel: 'damaged',
+  brokenSave: 'That saga was damaged when it was saved, and cannot be read. We are sorry. It has not been thrown away.',
+  beginAgain: 'Begin again?',
+  beginWith: 'Begin a new saga, with %d of your silver',
+  unkept: 'This browser is not letting the game be saved. Its storage may be full, or this may be a private window. You can play on, but your saga will be gone when the page is closed.',
+  placeGone: 'The place where you left off is not there any more. You are at %s, with all that was yours.',
   deathPrompt: 'Your saga ends here. For now.',
   // The end of the story: the deeds done, under the name they were done by, and then the last card.
   endDeeds: 'Thane of Hollowmere',

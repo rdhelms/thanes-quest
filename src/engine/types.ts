@@ -1561,8 +1561,17 @@ export interface Content {
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;
-  /** Raise this when a change would make older saved games unsafe to load. */
+  /**
+   * Raise this only when no older saved game could be made sense of: every one of them is then
+   * turned away, and its player told so. A change that asks for less goes in `mend`.
+   */
   saveVersion: number;
+  /**
+   * What to put right in a game saved before the content was as it is: where `if` holds, the flags
+   * are set, a thing named (`room/thing`) is gone from its place, and whoever is named (by room and
+   * spawn) is up again, if they had been killed.
+   */
+  mend?: { if: Cond[]; set?: Record<string, Value>; gone?: string; back?: [room: string, spawn: string] }[];
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
   offers?: { label: string; say: string; if?: Cond[] }[];
   /** World flags as they stand before anything has happened. */

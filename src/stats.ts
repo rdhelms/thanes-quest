@@ -11,6 +11,7 @@
 // sent; but nothing else goes with it.
 
 import * as Sentry from '@sentry/browser';
+import { everyFrame } from './frames';
 import { TICK_MS, type Shell } from './engine/shell';
 import type { Batch, Beat } from '../worker/play';
 
@@ -23,10 +24,30 @@ const FLUSH_MS = 15000;
 const PULSE_MIN = 2;
 
 /** Has the player, or their browser, said no to statistics and crash reports? */
-function declined(shell: Shell): boolean {
+function declined(shell?: Shell): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return nav.doNotTrack === '1' || nav.globalPrivacyControl === true || !shell.settings.stats;
+  return nav.doNotTrack === '1' || nav.globalPrivacyControl === true || !(shell ? shell.settings.stats : askedFor());
 }
+
+/** The setting as it was last kept, for when the game itself did not come up. */
+function askedFor(): boolean {
+  try {
+    return (JSON.parse(localStorage.getItem('thanes-quest:settings') ?? '{}') as { stats?: boolean }).stats !== false;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Something that went wrong and was got over (a game that could not be saved, say): the player
+ * plays on, and it is reported all the same.
+ */
+export function report(what: string, error: unknown): void {
+  Sentry.captureException(error, { tags: { trouble: what } });
+}
+
+/** An error made on purpose, to see that errors arrive, begins with these words (after its kind, if that is given); it is kept apart from the players' own. */
+const TEST = /(^|: )Test error\b/;
 
 /**
  * What would have gone to Sentry from a copy run locally, which sends nothing: each envelope, as
@@ -35,10 +56,11 @@ function declined(shell: Shell): boolean {
 export const outbox: unknown[][] = [];
 
 /**
- * Sentry, for crash reports and for feedback. With `keep`, nothing leaves the page: what would
+ * Sentry, for crash reports and for feedback. It is started before the game is, so that a game that
+ * does not come up at all is heard of too: `of` gives the game once there is one. With `keep`, nothing leaves the page: what would
  * have been sent is kept in `outbox` instead, and shown in the console.
  */
-export function startSentry(shell: Shell, touch: boolean, keep = false): void {
+export function startSentry(of: () => Shell | undefined, touch: boolean, keep = false): void {
   Sentry.init({
     dsn: DSN,
     release: `thanes-quest@${VERSION}`,
@@ -47,7 +69,7 @@ export function startSentry(shell: Shell, touch: boolean, keep = false): void {
     // Counts of what was not sent are themselves sent, unless told not to.
     sendClientReports: false,
     // A session is counted as the page opens, whatever beforeSend says: not for anyone who has said no.
-    integrations: (all) => all.filter((i) => i.name !== 'BrowserSession' || !declined(shell)),
+    integrations: (all) => all.filter((i) => i.name !== 'BrowserSession' || !declined(of())),
     ...(keep
       ? {
           transport: (options: Parameters<typeof Sentry.createTransport>[0]) =>
@@ -61,8 +83,12 @@ export function startSentry(shell: Shell, touch: boolean, keep = false): void {
         }
       : {}),
     beforeSend: (event) => {
+      const shell = of();
       if (declined(shell)) return null;
-      event.tags = { ...event.tags, room: shell.sim.state.room, controls: touch ? 'touch' : 'keys' };
+      event.tags = { ...event.tags, room: shell?.sim.state.room ?? 'none', controls: touch ? 'touch' : 'keys' };
+      // A browser driven by a program is a tester, or a crawler: marked, so as not to be taken for a player.
+      if (navigator.webdriver) event.tags.driven = 'yes';
+      if (event.exception?.values?.some((e) => TEST.test(e.value ?? ''))) event.environment = 'test';
       return event;
     },
   });
@@ -142,9 +168,8 @@ export function startStats(shell: Shell, touch: boolean): void {
       pulses = Math.floor(m / PULSE_MIN);
       queue.push(beat('pulse'));
     }
-    requestAnimationFrame(take);
   };
-  requestAnimationFrame(take);
+  everyFrame(take);
   setInterval(() => queue.length && send(), FLUSH_MS);
   const away = (): void => {
     if (minutes() > 0) queue.push(beat('pulse'));

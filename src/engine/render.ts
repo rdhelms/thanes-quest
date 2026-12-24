@@ -4,7 +4,7 @@
 import { coldOn, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
-import { chart, depthOf, edgeOf, parseWild } from './frontier';
+import { chart, depthOf, edgeOf, made, parseWild } from './frontier';
 import { chartRoads } from './settle';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
@@ -13,7 +13,7 @@ import { hostile, threat } from './combat';
 import { ravensNear } from './wildlife';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
-import { PH, PW, flameAt, type Flame, type Scene } from './scene';
+import { PH, PW, Recent, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { Act, CharSpec, Dir, Shot } from './types';
@@ -81,13 +81,15 @@ const INK: Record<string, [number, number]> = {
 };
 
 
+/** How far above the top of the picture the sky's furthest point is reckoned to stand, in rows (see Renderer.feetOf). */
+const FAR = 512;
 /** The most that fog or driven snow hides of anything standing within reach: a ghost of it always shows. */
 const THING_VEIL = 0.8;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
 const FOE_VEIL = 0.62;
 export class Renderer {
   readonly fb = new Uint8Array(SW * SH);
-  private pics = new Map<string, Uint8Array>();
+  private pics = new Recent<Uint8Array>(24);
   private sprites = new Map<string, Sprite>();
   /** How dark the picture should be shown, 0 (day) to 1 (night). Indoors it is always 0. */
   night = 0;
@@ -104,7 +106,7 @@ export class Renderer {
   /** The columns of the framebuffer being shown just now: the line across the top is drawn inside them. */
   view = { x: 0, w: SW };
   /** Where the view is, unrounded, and the room it was in: it glides, except into a new room. */
-  private cam = { x: 0, room: '' };
+  private cam = { x: 0, room: '', at: 0 };
   /** The game's words are shown beside the picture (a phone held upright): no box is drawn over it. */
   panel = false;
   /** The falling snow's own clock: it stands still while ISKA holds it. */
@@ -221,20 +223,86 @@ export class Renderer {
     return sceneColour(R.snow, this.sky?.kind === 'fog' ? 0.86 : 0.74 + 0.08 * (y / PH), x, y);
   }
 
-  /** Lay the fog or the falling snow over the picture as it stands, by how far off each point of the ground is. */
+  /** The fog or the snow by itself, a whole picture of it: the fog's, and a storm's. */
+  private static veils = [true, false].map((fog) => {
+    const px = new Uint8Array(PW * PH);
+    for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) px[y * PW + x] = sceneColour(R.snow, fog ? 0.86 : 0.74 + 0.08 * (y / PH), x, y);
+    return px;
+  });
+  /**
+   * Where on the ground each point of a picture stands, as a row (from FAR above the top of it): what
+   * is drawn there stands at its own foot; the sky is beyond the skyline. With 1024 added for what
+   * stands on ground that can be walked to: that keeps a ghost of its shape, to be found by.
+   */
+  private feet = new WeakMap<Scene, Int16Array>();
+  private feetOf(sc: Scene): Int16Array {
+    let feet = this.feet.get(sc);
+    if (!feet) {
+      this.feet.set(sc, (feet = new Int16Array(PW * PH)));
+      const edge = this.skyHz + 6;
+      for (let y = 0; y < PH; y++)
+        for (let x = 0; x < PW; x++) {
+          const i = y * PW + x;
+          const gy = sc.pri[i] > 0 ? sc.pri[i] : y >= edge ? y : Math.round(y - (edge - y) * 3);
+          feet[i] = gy + FAR + (sc.pri[i] > 0 && gy >= sc.walkTop ? 1024 : 0);
+        }
+    }
+    return feet;
+  }
+  /** How far off across the picture, and up and down it, squared: tables, filled for where the hero stands. */
+  private across = new Float64Array(PW);
+  private along = new Float64Array(1024);
+  private gusts = new Float64Array(PW);
+
+  /**
+   * Lay the fog or the falling snow over the picture as it stands, by how far off each point of the
+   * ground is. It is `veilAt` for every point, turned about so that there is next to nothing to do
+   * for each: how far off a point must be for the snow to take it depends only on its place in the
+   * dither (and on the gust it is in), so the distances are compared squared, out of tables.
+   */
   private veil(sc: Scene, tick: number): void {
     const v = this.sky;
     if (!v || !v.sight) return;
-    for (let y = 0; y < PH; y++)
-      for (let x = 0; x < PW; x++) {
-        const i = y * PW + x;
-        // Where on the ground this point stands: what is drawn there stands at its own foot; the sky is beyond the skyline.
-        const edge = this.skyHz + 6;
-        const gy = sc.pri[i] > 0 ? sc.pri[i] : y >= edge ? y : y - (edge - y) * 3;
-        // Whatever stands on the ground that can be walked to keeps a ghost of its shape, to be found by.
-        const a = this.veilAt(x, gy, x, y, tick, sc.pri[i] > 0 && gy >= sc.walkTop ? THING_VEIL : 0.97);
-        if (a > bayer4(x, y) * 0.94 + 0.03) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
+    const { fb, across, along } = this;
+    const feet = this.feetOf(sc);
+    const pale = Renderer.veils[v.kind === 'fog' ? 0 : 1];
+    const span = v.sight < 120 ? 50 : 110;
+    for (let x = 0; x < PW; x++) across[x] = sightDist(x - this.hero.x, 0) ** 2;
+    for (let i = 0; i < along.length; i++) along[i] = sightDist(0, i - FAR - this.hero.y) ** 2;
+    // For each place in the dither, how far off is far enough: for the ground, and for what stands on it.
+    const cap = v.sight <= 100 ? 0.97 : v.sight <= 160 ? 0.85 : 0.5;
+    const enough = [0.97, THING_VEIL].map((most) =>
+      Float64Array.from({ length: 16 }, (_, k) => {
+        const share = (bayer4(k & 3, k >> 2) * 0.94 + 0.03) / Math.min(most, cap);
+        return share < 1 ? v.sight - 20 + span * share : Infinity;
+      }),
+    );
+    // In a wind the snow comes in gusts: the veil thickens and thins, and runs with it.
+    const drift = Math.round(tick * v.wind * 0.7 * v.way);
+    const [from, to] = [this.view.x, this.view.x + this.view.w];
+    const [open, thing] = enough;
+    if (v.wind <= 1) {
+      const squared = Float64Array.from([...open, ...thing], (d) => (d > 0 ? d * d : -1));
+      for (let y = 0; y < PH; y++) {
+        const k = (y & 3) * 4;
+        for (let x = from, i = y * PW + from; x < to; x++, i++) {
+          const foot = feet[i];
+          if (across[x] + along[foot & 1023] > squared[((foot >> 10) << 4) + k + (x & 3)]) fb[i + PIC_Y * SW] = pale[i];
+        }
       }
+      return;
+    }
+    const { gusts } = this;
+    for (let y = 0; y < PH; y++) {
+      const k = (y & 3) * 4;
+      const row = ((y >> 2) & 31) * 64;
+      if (!k) for (let x = from; x < to; x++) gusts[x] = (Renderer.gustNoise[row + (((x - drift) >> 2) & 63)] - 0.5) * 0.5 * span;
+      for (let x = from, i = y * PW + from; x < to; x++, i++) {
+        const foot = feet[i];
+        const far = (foot > 1023 ? thing : open)[k + (x & 3)] - gusts[x];
+        if (far <= 0 || across[x] + along[foot & 1023] > far * far) fb[i + PIC_Y * SW] = pale[i];
+      }
+    }
   }
 
   private ground(sc: Scene, i: number, x: number, y: number, dim: number): number {
@@ -322,18 +390,24 @@ export class Renderer {
       const r = 60 * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
       const ry = r * 0.5;
       const cy = f.y - f.up * 0.5;
-      for (let y = Math.max(0, Math.floor(cy - ry - f.up)); y < Math.min(PH, Math.ceil(cy + ry)); y++)
-        for (let x = Math.max(0, Math.floor(f.x - r)); x < Math.min(PW, Math.ceil(f.x + r)); x++) {
-          // Above the foot of the fire the pool reaches up the walls and trunks behind it, less far.
-          const dy = y < cy ? (cy - y) / (ry + f.up) : (y - cy) / ry;
-          const d = Math.hypot((x - f.x) / r, dy);
+      // The light falls off as (1 - d) ** 1.8, and a point is lit if there is more of it there than its
+      // place in the dither asks. So how near the fire is near enough depends on that place alone.
+      const within = (light: number): number => Math.max(0, 1 - (light / (2 * strength)) ** (1 / 1.8)) ** 2;
+      const lit = Float64Array.from({ length: 16 }, (_, k) => within(bayer4(k & 3, k >> 2)));
+      const bright = Float64Array.from({ length: 16 }, (_, k) => Math.min(0.45 ** 2, within(0.8 + bayer4((k & 3) + 2, (k >> 2) + 1) * 0.6)));
+      const [from, to] = [Math.max(this.view.x, Math.floor(f.x - r)), Math.min(this.view.x + this.view.w, Math.ceil(f.x + r))];
+      for (let y = Math.max(0, Math.floor(cy - ry - f.up)); y < Math.min(PH, Math.ceil(cy + ry)); y++) {
+        // Above the foot of the fire the pool reaches up the walls and trunks behind it, less far.
+        const dy = (y < cy ? (cy - y) / (ry + f.up) : (y - cy) / ry) ** 2;
+        for (let x = from; x < to; x++) {
+          const d = ((x - f.x) / r) ** 2 + dy;
+          const k = (y & 3) * 4 + (x & 3);
           // Not the sky, and not the face of anything standing between the fire and the eye.
-          if (d >= 1 || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
-          const lit = (1 - d) ** 1.8 * 2 * strength;
-          if (lit <= bayer4(x, y)) continue;
+          if (d >= lit[k] || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
           const i = (y + PIC_Y) * SW + x;
-          this.fb[i] = EMBER_OF[d < 0.45 && lit - 0.8 > bayer4(x + 2, y + 1) * 0.6 ? 1 : 0][this.fb[i]] ?? this.fb[i];
+          this.fb[i] = EMBER_OF[d < bright[k] ? 1 : 0][this.fb[i]] ?? this.fb[i];
         }
+      }
     }
   }
 
@@ -598,8 +672,10 @@ export class Renderer {
     const slack = foes.length ? 0 : w * 0.14;
     const want = focus > centre + slack ? focus - slack : focus < centre - slack ? focus + slack : centre;
     const target = Math.max(lo, Math.min(hi, want - w / 2));
-    if (fresh) this.cam = { x: Math.max(lo, Math.min(hi, focus - w / 2)), room: sim.state.room };
-    else this.cam.x += (target - this.cam.x) * 0.12;
+    // As far in each of the shell's ticks, however often the picture is drawn.
+    const ticks = Math.min(20, shell.uiTick - this.cam.at);
+    if (fresh) this.cam = { x: Math.max(lo, Math.min(hi, focus - w / 2)), room: sim.state.room, at: shell.uiTick };
+    else (this.cam.x += (target - this.cam.x) * (1 - 0.68 ** ticks)), (this.cam.at = shell.uiTick);
     this.view = { x: Math.max(lo, Math.min(hi, Math.round(this.cam.x))), w };
   }
 
@@ -1097,9 +1173,11 @@ export class Renderer {
     if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite(...this.heroLook(sim), p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
     if (!dark) {
       // Ravens going round over a kill in the next place over, small against the sky that way.
-      if (outdoors)
-        for (const side of ravensNear(sim)) {
-          if (side === 's') continue;
+      if (outdoors) {
+        // (To know, the next place has to be made: one at a time, a frame apart, not all at once.)
+        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s]);
+        const slow = next.filter((s) => !made(sim.content, sim.room.exits![s]!));
+        for (const side of ravensNear(sim, next.filter((s) => !slow.includes(s) || s === slow[0]))) {
           const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
           // Before a storm they fly low.
           const cy = Math.max(12, sc.walkTop - (flyLow(sim) ? 22 : 52));
@@ -1116,6 +1194,7 @@ export class Renderer {
             },
           });
         }
+      }
       for (const t of sim.things()) {
         const icon = t.icon && ICONS[t.icon];
         if (icon) items.push({ y: t.y, draw: () => this.drawIcon(sc, icon, t.x, t.y, t.lift ?? 0) });

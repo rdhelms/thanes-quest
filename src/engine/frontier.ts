@@ -3,7 +3,7 @@
 // frontier settings and the cell's position, so the same cell is the same place for everyone,
 // every time, without being stored.
 
-import { buildScene } from './build';
+import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
@@ -207,6 +207,21 @@ function handAt(c: Content, x: number, y: number): string | undefined {
 
 /** The room that stands on a cell of the map: the hand-made one, or the generated one. */
 export const placeAt = (c: Content, x: number, y: number): string => handAt(c, x, y) ?? wildId(x, y);
+
+/** Whether there is such a place. (Out in the country there always is, and it need not be made to know it.) */
+export function stands(c: Content, id: string): boolean {
+  const at = parseWild(id);
+  return at && c.frontier ? !handAt(c, at[0], at[1]) : !!roomOf(c, id);
+}
+
+/** Where to be instead of a place that is no more: over it, if it was under the ground, or else where the game begins. */
+export function standIn(c: Content, id: string): string {
+  const at = parseCrypt(id) ?? parseVaultRoom(id) ?? parseHome(id) ?? parseWild(id);
+  return at ? placeAt(c, at[0], at[1]) : c.start.room;
+}
+
+/** Whether this place has been made already, so that asking for it costs nothing. */
+export const made = (c: Content, id: string): boolean => !!cache.get(c)?.has(id);
 
 /**
  * Any room by id: hand-made, or generated if the id names a cell of the frontier. Hand-made
@@ -514,6 +529,17 @@ export function passBetween(c: Content, from: [number, number], to: [number, num
 
 /** The biome a cell of the frontier will be, without building it. Cheap enough to scan with. */
 export function kindAt(c: Content, X: number, Y: number): string | null {
+  // Asked many times a second of the place the player is in, and it never changes.
+  let mine = kindCache.get(c);
+  if (!mine) kindCache.set(c, (mine = new Map()));
+  const cell = X * 65536 + Y;
+  let kind = mine.get(cell);
+  if (kind === undefined) mine.set(cell, (kind = rollKind(c, X, Y)));
+  return kind;
+}
+const kindCache = new WeakMap<Content, Map<number, string | null>>();
+
+function rollKind(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;
   if (!f || handAt(c, X, Y)) return null;
   // Between the places of the valley there is only the valley's own country: roads.
@@ -651,7 +677,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
   // never generate a dead end.
   for (let attempt = 0; attempt < 7; attempt++) {
     const def = compose(c, X, Y, attempt, attempt >= 5);
-    const sc = buildScene(def.scene);
+    const sc = buildGround(def.scene);
     const seen = reachable(sc, 160, 137);
     const sides = Object.keys(def.exits ?? {}).join('');
     const things = (def.things ?? []).every((t) => canReach(seen, t.x, t.y, t.reach ?? 30));
