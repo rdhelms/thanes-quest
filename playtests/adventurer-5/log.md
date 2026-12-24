@@ -707,3 +707,23 @@ In the order I met them. I never looked anything up. I used THINK twice at most.
 | 20 | The Tree in the thaw | nothing tells you | "cut them down" | Yes, for a person who goes back | "dig" |
 
 What they have in common is that nearly all of them are solved by listening to somebody. That's rare and it's the game's best idea.
+
+## Against the bar
+The bar as I was given it: does it make people say "wow". I said it out loud, by my own notes, at: calling Ash; Marta stopping; "ask the reaver about ragna"; the dead at the last wall; the small footprints stopping; the breath "halfway out of him, not finished"; Tova's blanket; "cut them down". Eight in nearly nine hours. I'd distrust my own keenness a bit, as I was playing it to look for things and I read every word. I'd stand by four of them with a stranger: the toll-house, the Hollow, the Tree, the Hearth.
+
+**Where it reached it**
+- *Typing being the richer way.* Three of the best moments (Ash, the toll-house, the Tree) had no button when I got to them, and came from me thinking "surely not" and typing it.
+- *Stories that stay.* Two and two, nearly every time. Ragna never appears and never speaks, and six people each hand you a bit of her.
+- *Rules for its magic.* Four words. Each is a verb, each has a cost, and the plot is just what happens when one's used too long.
+- *Depth.* Depth comes from everything being the same story told by different people, and from people having heard about what you did.
+
+**Where it fell short**
+- *Vast.* About half. The towers on the skyline for three hours, then over my head: vast. The thaw: vast. The pine, moor, rock, pine between, with the same sentences coming round: not. The country's wide the way a list is long.
+- *Trust.* It earns trust by answering odd things, so when it doesn't answer the obvious one (wood to the woman who wants wood) it falls further than an ordinary game would.
+- *One author's voice.* Dry sentence, dry sentence, short sting. Marta, Halla, Gorm, Toke, Odd, the narrator, and Asgerd too. Fenn, Tova, Brekka, Runa and Sigrun are themselves.
+- *Fighting.* Forgettable, mercifully rare.
+- *Stuff.* Silver never mattered. I finished with 212 and nothing I wanted. Pack weight was a chore all the way.
+
+**Lines I'd cut, being the hard editor:** Odd's "That's the trouble with it" (the first sentence had done it). Marta's "I knew what it was costing, by the second day. I could not stop" (we know). "It tastes like summer." "Felled 6 foes, and walked away from each." Every third "she puts a stick on". The crows, once and for all.
+
+**The one change that would do most:** make the world *keep up with what you've done*, and give those things their moment. Every one of my worst entries is the same fault: the game wrote the scene and then didn't let it land in its own time. Let Ragna be buried at first light, with me there. Let Asgerd take the wood. Let the feast answer about the boy. Let the reavers bury their dead by the next morning. Let me tell Marta. I'd do that before adding a single new place.
