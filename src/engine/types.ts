@@ -2138,6 +2138,11 @@ export interface SettleDef {
    * put by, nobody sets out in a storm, and nobody else comes to join them until it is over.
    */
   winter?: { until: Cond[]; who: string[]; wood: number };
+  /**
+   * Whoever is next of those few comes out into the square by day to say so (`asks:` condition): what the
+   * first brings, for their house. `comes`: ticks until the first of all is there, once their fire is lit.
+   */
+  first: { who: string; brings: string[]; beside: string[]; comes: number };
   /** The places that can be lived in again, by cell ("1,3"), and who comes to each. */
   sites: Record<string, SettleSite>;
   /** Who comes to a second hut beside the player's own. */

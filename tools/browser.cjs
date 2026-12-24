@@ -20,6 +20,7 @@
 //   :wait <ms>          :settle (read whatever boxes are up)          :status
 //   :tap <words>        tap the on-screen button or text with these words (touch layout)
 //   :tapat <x> <y> [ms] tap the picture at a point of it (320x200), then wait
+//   :buttons            list the on-screen buttons                    :clock   minutes played
 //   :view <W>x<H>       resize the window (e.g. turn a phone sideways: 844x390)
 //   BOXES=<name>        (in the environment) a picture of every box before it is answered: <name>-1, <name>-2...
 //   :new                start a new game                             :load <file>   continue a saved game from a file
@@ -92,7 +93,7 @@ const serve = async () => {
         // A button of that name first: words in the story pane can hold the same letters.
         const button = page.getByRole('button', { name: a.tapText, exact: true }).filter({ visible: true }).first();
         const el = (await button.count()) ? button : page.getByText(a.tapText, { exact: !!a.exact }).filter({ visible: true }).first();
-        await el.tap();
+        await el.tap({ timeout: 3000 });
       }
       else if (a.shot) { const f = path.join(CACHE, a.shot + '.png'); await page.screenshot({ path: f }); out.push(f); }
       else if (a.eval) { out.push(await page.evaluate(a.eval)); }
@@ -118,7 +119,9 @@ const serve = async () => {
 
 const post = async (acts) => {
   const r = await fetch(`http://127.0.0.1:${PORT}/`, { method: 'POST', body: JSON.stringify(acts) });
-  const j = JSON.parse(await r.text());
+  const text = await r.text();
+  if (!r.ok) { console.log('(that could not be done) ' + text.split('\n')[0]); return []; }
+  const j = JSON.parse(text);
   // What the page logs is passed on, except the development server's own chatter.
   for (const l of j.logs) if (!l.includes('[vite]')) console.log('LOG', l);
   return j.out;
@@ -305,6 +308,8 @@ const play = async (cmds) => {
     }
     else if (op === 'warp') { await post([{ eval: `(game.shell.sim.enterRoom('${a[0]}', ${Number(a[1] ?? 160)}, ${Number(a[2] ?? 150)}, 'up'), game.shell.sim.drain(), game.shell.save('qa', true), game.shell.restore('qa'))` }, { wait: 400 }]); await settle(); }
     else if (op === 'new') { await post([{ goto: URL0 }, { wait: 1200 }, { press: 'ArrowUp' }, { press: 'Enter' }, { wait: 500 }]); await settle(); }
+    else if (op === 'buttons') { console.log((await post([{ eval: `JSON.stringify([...document.querySelectorAll('button')].filter((b) => b.offsetParent && b.innerText.trim()).map((b) => b.innerText.trim().replace(/\\s+/g, ' ')))` }]))[0]); }
+    else if (op === 'clock') { console.log((await post([{ eval: `(() => { const m = game.shell.whereabouts(); return m.minutes + ' min played, day ' + m.day; })()` }]))[0]); }
     else if (op === 'status') { /* printed below */ }
     else console.log('unknown ' + op);
   }

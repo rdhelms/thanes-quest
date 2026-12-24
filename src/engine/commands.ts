@@ -741,6 +741,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (needNear(who.actor.x, who.actor.y, 48, sim.across(who.actor))) {
         const busy = verb === 'ask' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
         if (busy) { sim.say(busy.say, who.def.name); return true; }
+        // Whoever is spoken to is who answers, with others standing nearer or not.
+        if (sim.talking !== who.def.id && sim.content.settle?.talk.manner[who.def.id]) sim.talking = who.def.id;
         const topic = verb === 'ask' ? topicOf(sim, who.def, nouns.slice(target?.k === 'char' || anyone ? 1 : 0)) : undefined;
         const entry = topic ? who.def.topics?.[topic] : who.def.talk;
         const said = entry ? speak(sim, entry, who.def.name) : false;

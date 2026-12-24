@@ -15,7 +15,7 @@ import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home'
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
-import { settlePass } from './settle';
+import { beside, settlePass } from './settle';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -298,7 +298,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     const at = lit && v ? parseWild(lit[1]) : null;
     const cell = at && cells.get(key(at[0], at[1]));
     if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
-    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' ? c.settle?.home : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
+    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' && c.settle ? beside(c.settle, c.settle.sites[at.join(',')]) : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
   }
   if (at) {
     const here = cells.get(key(at[0], at[1]));

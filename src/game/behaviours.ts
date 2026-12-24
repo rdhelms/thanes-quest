@@ -11,7 +11,7 @@ import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { burns, camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, needs, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
+import { carrierSays, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { noFireHere, stormLeft } from '../engine/weather';
@@ -742,6 +742,7 @@ export const behaviours: Record<string, Behaviour> = {
     else if (what === 'talk') settleTalk(sim);
     else if (what === 'carrier') carrierSays(sim);
     else if (what === 'mark') settleMark(sim);
+    else if (what === 'ask') settleAsk(sim);
     else if (what === 'sleep') settleSleep(sim);
     else if (what === 'keep') settleKeep(sim);
     else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, sim.state.room) ? 'theirs' : 'taken']);
