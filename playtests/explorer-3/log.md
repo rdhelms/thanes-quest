@@ -465,3 +465,12 @@ If my wife asked: it's a country where the wind has stopped letting go. Somethin
 I got up and made tea and stood in the kitchen. My wife asked what was wrong.
 
 New thing on Marta's list: **The empty houses out there.** "Mend a roof, put by some wood and something to eat, and leave a fire lit. Somebody will see it. Somebody always did." ASGERD. Right. I'm not done.
+
+11:37 (7 h 57). **After the end.** Everybody at the feast has one new line, and I could've named each of them blind. Gorm: "I've a ewe leaning on my leg in a field gone soft, and I left her to come and eat with you. Don't tell her." Toke: "You walked it. All of it. I can see by the leather." Sigga: "Well, I know where you're from now. Sit down before you fall down." (hour one she wouldn't stop asking where I was from!) Marta: "Eat. There'll be work tomorrow. There always is."
+- The girl at the snowman: "It's the Elder. She doesn't know yet. You're not to tell her." `children-and-snowman`
+- Barrow. The mud is DRAWN, trodden by the whole village, and there's a new cairn at the left-hand stone with an iron key hanging on it. `barrow-after`. I said ORUN at the door, because it shows what's hidden and I hadn't been given any reason to:
+  "The place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning."
+  That's Tova's blanket. Nobody told me Tova gave it, or Marta did. This is the best use of a detect-secrets spell I've ever met. WOW. If I hadn't typed it I'd never have known it was there.
+- And how old she was... "more of them than you can count" of winters. The place was swept every year for somebody nobody remembered, the cup filled for somebody nobody remembered. That's the whole game: people keeping a place for someone after they've forgotten who.
+- DOESN'T FIT: PRAY at the barrow, in the sun and the slush: "The cold does not let up, but you feel a little better."
+- DOESN'T FIT: Tova's thing she was going to say at midwinter is still gone, after the word's ended. Maybe that's right. I'd have given a lot for her to remember it was something stupid.
