@@ -588,3 +588,18 @@ I'm going to leave it there, on that. I could go and find the next stone and see
 **What kept me after the end:** ORUN, entirely. A word that says "now go round again and look". And the thaw: the world being repainted, and wanting to see what each place had turned into. Not the score, not the silver (212, nothing to spend it on), not the flags.
 **Would I open it again tomorrow without being asked?** No; I'm finished, the way you're finished with a novel. I'd open it in a year. And I'd be watching for whatever these people make next.
 
+---
+# When you finish
+
+## From memory
+(Written before reading back. What I'd still have on Monday morning. One caution: this was a long test and my working notes were condensed partway through, so for the first two-thirds "memory" means what survived that, and it leans on the big scenes.)
+
+A village called Hollowmere, two or three houses, a well, a forge. You arrive with nothing and no name. The Elder is Marta Coldhand, who's always sewing and never looks up, and who says "Shut the door" the first time you meet her and the last. A little girl, Tova, asleep. Marta knows a word, ISKA, hold, and she's been saying it over Tova for nine days, and every fire in the valley's gone out because of it. You get a bottle from Runa, who's her... friend, sister, I'm honestly not sure now, they learned to read together from the hermit; and Runa put her hand on the stone and felt nothing, and Marta did. They hadn't talked in years. You lay the fire and light it, and Marta stops.
+Halla at the inn, who moves a full cup out of people's way every day. Odd the smith, Tova's father. Gorm, the farmer, whose ewe leans on his leg. Toke the hunter whose dog went off with a wolf, and you call her name and she comes: Ash. Sigga, who gossips. Fenn up at the tarn with all the books, rude, whose wife Asa went through the ice forty years ago, and I froze it and got her necklace back and he put it in his pocket. I built myself a hut. I built a second one for a woman called Hild in a snowstorm.
+The dead get up and walk north. Up there: the house that was shut, with the man in the chair with his boots straight. The Hanging Tree. Ragna on the sledge with her sons, going home. The toll-house, and the reaver I asked about her. The Giant's Table, that only shows its word in the dark. Asgerd with the door. The gate with the dead guards who are waiting for somebody to say the rest of the password. The hollow where the snow's hanging in the air, and her, and the boy, and breathing.
+The cup. "Then Halla fills it again."
+Then the good part that nobody told me about: Tova's blanket. Cutting them down. "It's staying a door." The people in the mound with stones on their chests, and the last one, who had to hold her own. Even.
+
+What I don't remember: most fights. How much anything cost. What half the potions did. Any of the pine woods. Where I got the mail shirt.
+
+**What I still wonder about:** What the rest of the word at the gate was. Who RAFN was. Who put helmets and kettles on the cairns with arrows, and where they point. Whether the small child who went north past Asgerd's fire was hers. Whose the mother-and-child footprints pass on other road stones, and whether it says something different at every one. What the first people in the mound had to do with the sun. Whether a different me could have left ISKA unsaid and let the winter go on. And whether anyone in that village ever finds out what's cut on that wall: Steinar, Runa, Egil, Ragnhild.
