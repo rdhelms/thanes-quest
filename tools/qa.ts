@@ -1153,7 +1153,7 @@ function nounsCheck(): void {
     for (const a of sim.rs.actors) a.ai.calm = 1e6;
     sim.step([{ t: 'say', line: 'look' }]);
     const lookText = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
-    const texts = [lookText, ...sim.things().map((th) => sim.lookOf(th))];
+    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))];
     const phrases = new Set(texts.flatMap(namedIn));
     // What is drawn, by the name a player would give it: the first word that maps to what it answers.
     const typedFor = (t: string): string | undefined => DRAWN[t] ?? (content.drawn?.[t] ? content.drawn[t].nouns[0] : undefined);
@@ -1244,7 +1244,7 @@ function saysCheck(): void {
       }
       const kept = sim.rs.actors.some((a) => a.kind === 'enemy' && (a.ai.post ?? 0) > 0);
       if (kept) {
-        const things = sim.things().map((t) => sim.lookOf(t)).join(' ');
+        const things = sim.things().map((t) => sim.wouldTell(sim.lookOf(t))).join(' ');
         if (/meant to come back for it|nobody has been back/i.test(things)) problems.left.push(`${where}`);
       }
       if (!night) {

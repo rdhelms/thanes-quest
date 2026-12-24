@@ -1136,7 +1136,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const all = beasts ? (den ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
     // A warning that speaks of a bow is given only where one of them has one.
     const bow = dwellers.some((sp) => c.enemies[sp.kind]?.ai === 'archer');
-    const ways = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
+    const fit = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
+    // Nor is one that speaks of several, by one alone.
+    const alone = fit.filter((w) => !/^Wolves|\bone of them\b/.test(w));
+    const ways = dwellers.length > 1 || !alone.length ? fit : alone;
     const warn = ways[Math.floor(kr() * ways.length)];
     dwellers.forEach((sp, k) => {
       sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));

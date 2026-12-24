@@ -501,7 +501,12 @@ enemies.treechief = {
   truce: [{ flag: 'winter.broken' }],
   rests: ['One of the reavers is standing about under the tree, and does not tell you to go round.', 'The reavers are standing about under the tree, and nobody tells you to go round.'],
 };
-for (const id of ['treebandit', 'treearcher'] as const) enemies[id] = { ...enemies[id === 'treebandit' ? 'bandit' : 'archer'], id, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
+for (const id of ['treebandit', 'treearcher'] as const) {
+  const { hail, ...as } = enemies[id === 'treebandit' ? 'bandit' : 'archer'];
+  // Once there is nothing to fight over, whichever of them is spoken to, it is he who answers.
+  const his = (enemies.treechief.hail as { if?: Cond[]; say: string }[]).filter((h) => h.if);
+  enemies[id] = { ...as, id, hail: [...his, ...(typeof hail === 'string' ? [{ say: hail }] : hail ?? [])], topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
+}
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;

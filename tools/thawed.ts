@@ -23,7 +23,7 @@ const STILL: RegExp[] = [
   // Standing water keeps its ice, and it still bears.
   /^(?!.*\b(snow|frost|drifts?|winter)\b).*\b(ice|frostcaps?)\b/i,
   // What is true of any winter, or of the thaw itself.
-  /a winter at least|before the frost|which\w* way the snow left it|has melted|frost has split|into slush|weeping|frozen into the surface|LESS SNOW|first snow|snow has lasted|expecting a long winter|not worried about winter/,
+  /a winter at least|before the frost|which\w* way the snow left it|has melted|frost has split|into slush|weeping|frozen into the surface|LESS SNOW|here this winter|pocked with drips|first snow|snow has lasted|expecting a long winter|not worried about winter/,
   /\b(old|last|wet|soft|melting|grey|sinking|rotten|dirty|patch\w*|heaps?|what is left|remains?|sliding|slid|letting go|lets go|gone|going|goes|came|coming up|out of|no|without|from under|was|were|had|used to|white mountains|far|high|hills?|heights|summits?|peaks?|mountains?)\b/i,
 ];
 /** Out past the gate it goes on snowing: that is what the breaking of this winter was. */

@@ -31,6 +31,8 @@ export const thaw: ThawDef = {
     ['Boulders under caps of snow, where the ice left them.', 'Boulders, wet and black, with the snow sliding off them.', 'Boulders, bare and drying, where the ice left them.'],
     ['A path trodden into the snow.', 'A trodden path, gone to slush.', 'A trodden path, all mud.'],
     ['Clean snow, and small tracks across it going about their own affairs.', 'Soft wet snow, going to holes, with small tracks across it.', 'Wet earth and flat yellow grass, and what is left of the snow lying in the hollows.'],
+    ['A snow bear is standing in the snow ahead, the colour of the drifts,', 'A snow bear is standing in the slush ahead,', 'A snow bear is standing ahead, white against the wet ground,'],
+    ['one of them calls across the snow,', 'one of them calls across to you,'],
     ['A white hart is standing in the snow,', 'A white hart is standing in the slush,', 'A white hart is standing in the wet grass,'],
     ['the frost is broken all round its edge,', 'the wet earth is broken all round its edge,'],
     ['and then sitting down in the snow at the edge for a long time', 'and then sitting down at the edge for a long time'],
