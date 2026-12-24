@@ -203,6 +203,20 @@ export function reach(sim: Sim, rules: Rule[] | undefined, verb: string, nouns: 
   return nearer.own ?? nearer.passed ?? null;
 }
 
+/** Would any of these rules answer this, as things stand? */
+export const answers = (sim: Sim, rules: Rule[] | undefined, verb: string, nouns: string[]): boolean => answering(rules, verb, nouns).some((r) => all(sim, r.if));
+
+/** Would this rule hold, if everything here were within reach? */
+export function might(sim: Sim, rule: Rule): boolean {
+  const was = sim.probe;
+  sim.probe = { assume: true, hits: 0, misses: [] };
+  try {
+    return all(sim, rule.if);
+  } finally {
+    sim.probe = was;
+  }
+}
+
 /** Say whichever branch of a topic applies. Returns false if none did, and 'brief' if it was only said in passing. */
 export function speak(sim: Sim, topic: Topic, who?: string): boolean | 'brief' {
   if (typeof topic === 'string') {

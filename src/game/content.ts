@@ -9,6 +9,7 @@ import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
 import { matter } from './data/matter';
+import { spellMatter, spellwork } from './data/spellwork';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
 import { music } from './data/music';
@@ -33,7 +34,8 @@ const hero: CharSpec = {
 
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
-  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it.` }],
+  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it, by itself or AT something.` }],
+  offer: { label: `Read the book of ${spell[0].toUpperCase()}${spell.slice(1)}`, say: `read ${spell}`, if: [{ not: { knows: spell } }] },
 });
 
 const items: Record<string, ItemDef> = {
@@ -816,7 +818,7 @@ const rules: Rule[] = [
   { on: ['bye', 'bye *'], do: [{ say: 'You nod. Nods are free.' }] },
   { on: ['yes', 'no'], do: [{ say: 'Nobody has asked you anything.' }] },
   { on: ['curse', 'curse *'], do: [{ say: 'You swear at the cold. It does not mind.' }] },
-  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Runewords are learned by reading the standing stones that hold them.' }] },
+  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Somebody in Hollowmere will know who has any. Runewords are learned by reading the standing stones that hold them.' }] },
   { on: ['melt', 'melt *', 'melt * *'], if: [{ thaw: 1 }], do: [{ say: 'Give it a week. Everything else is.' }] },
   { on: ['melt', 'melt *', 'melt * *'], do: [{ say: 'You breathe on it until your lips are numb. It does not notice. Nothing you carry is hot enough to argue with a winter like this one.' }] },
   { on: ['freeze', 'freeze *'], do: [{ say: 'It is frozen enough already. Everything here is.' }] },
@@ -1029,7 +1031,9 @@ export const content: Content = {
   },
   wildlife,
   drawn,
-  matter,
+  // What a thing is made of answers a spell as it does a runeword.
+  matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
+  spellwork,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
   chars: { ...chars, ...crossingFolk, ...settlers },
   items,

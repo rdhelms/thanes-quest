@@ -5,40 +5,30 @@ import { warm } from './cold';
 import { castAt, hitEnemy, worn } from './combat';
 import { gainSkill, hasPerk } from './growth';
 import type { Sim } from './sim';
-import type { WordDef } from './types';
+import { drawn, glow, harden, learnUse, pay } from './spellwork';
+import type { ActorState, WordDef } from './types';
 import { wordOnSky } from './weather';
 
-/** Cast a spell. Returns false (having said why) if it could not be cast. */
-export function cast(sim: Sim, noun: string | undefined): boolean {
+/**
+ * Cast a spell at nothing in particular, or (`at`) a bolt at one creature. Returns false (having
+ * said why) if it could not be cast. What it does to a thing that is named is in spellwork.ts.
+ */
+export function cast(sim: Sim, noun: string | undefined, at?: ActorState): boolean {
   const p = sim.p;
   if (!noun) return sim.say(sim.text('castWhat')), false;
   const spell = sim.content.spells[noun];
   if (!spell || !p.spells.includes(spell.id)) return sim.say(sim.text('noSpell')), false;
-  const cost = spell.cost * (hasPerk(sim, 'thrift') ? 0.75 : 1);
-  if (p.mp < cost) return sim.say(sim.text('noMana')), false;
-  p.mp -= cost;
-  sim.sound(`cast.${spell.kind === 'bolt' ? spell.shot ?? 'flame' : spell.kind}`);
-  const sorcery = 1 + p.skills.sorcery.lv / 40;
-  const mending = 1 + p.skills.mending.lv / 40;
-  if (spell.kind === 'bolt') {
-    castAt(sim, spell.shot ?? 'flame', spell.power * sorcery);
-    gainSkill(sim, 'sorcery', 2);
-  } else if (spell.kind === 'heal') {
-    p.hp = Math.min(p.maxHp, p.hp + spell.power * mending * (hasPerk(sim, 'hale') ? 1.5 : 1));
+  if (!pay(sim, spell.id)) return false;
+  if (spell.kind === 'bolt') castAt(sim, spell.shot ?? 'flame', spell.power * drawn(sim, spell.id), at);
+  else if (spell.kind === 'heal') {
+    p.hp = Math.min(p.maxHp, p.hp + spell.power * drawn(sim, spell.id) * (hasPerk(sim, 'hale') ? 1.5 : 1));
     if (hasPerk(sim, 'secondwind')) p.sp = p.maxSp;
-    gainSkill(sim, 'mending', 6);
     // As it says: it is warmth, and some of it stays.
     warm(sim, 15);
     sim.note('Warmth knits you back together.');
-  } else if (spell.kind === 'light') {
-    sim.state.flags.light = sim.state.tick + spell.power;
-    gainSkill(sim, 'sorcery', 4);
-    sim.note('A pale light gathers around you.');
-  } else {
-    sim.state.flags.ward = sim.state.tick + spell.power;
-    gainSkill(sim, 'mending', 5);
-    sim.note('The air hardens around you.');
-  }
+    learnUse(sim, `${spell.id}.self`);
+  } else if (spell.kind === 'light') glow(sim);
+  else harden(sim);
   return true;
 }
 

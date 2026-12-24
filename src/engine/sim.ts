@@ -13,7 +13,7 @@ import { makeGiven, makeLook } from './make';
 import { howls } from './heard';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
-import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
+import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands } from './frontier';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
@@ -22,7 +22,7 @@ import { all, questKey, run } from './rules';
 import { priced } from './price';
 import { PH, PW, Recent, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
-import type {
+import type { LayerDef,
   GearSlot, Kept,
   ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
@@ -193,7 +193,10 @@ export class Sim {
       const def = roomOf(this.content, id)!.scene;
       // The player's own fire, or its ashes, is part of the picture where it was made.
       const fire = campProps(this, id);
-      this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
+      // Prints stand out to eyes made clear by a draught, or by the Light spell.
+      const plain = sharpEyed(this);
+      const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
+      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
       thawScene(sc, thawDrawn(this, id, def.kind), [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
@@ -203,7 +206,7 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id, kind);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (thaw ? `*${thaw}` : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -505,7 +508,7 @@ export class Sim {
     const name = def?.one ?? def?.name ?? item;
     if (n !== 1) return `${n} ${def?.plural ?? `${name}s`}`;
     // "Gorm's cheese" is already particular.
-    if (/^[A-Z]|'s /.test(name)) return name;
+    if (/^[A-Z]/.test(name)) return name;
     return the ? `the ${name}` : `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
   }
 
@@ -1343,7 +1346,7 @@ export function drawnThings(c: Content, room: RoomDef, broken?: string[]): Thing
   const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
   for (const p of room.scene.props ?? []) {
     const d = c.drawn?.[p.t];
-    if (!d || broken?.includes(`${p.t}:${p.x},${p.y}`)) continue;
+    if (!d || broken?.some((k) => k.replace('*', '') === `${p.t}:${p.x},${p.y}`)) continue;
     // Whatever of it the place already answers for is left to the place; the rest (the rag on a
     // waymark the place tells of) is told as the place tells the whole.
     const left = d.nouns.filter((n) => !answers(n));

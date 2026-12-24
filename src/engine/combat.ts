@@ -1,6 +1,7 @@
 // Real-time fighting: swings, blocking and parrying, arrows and bolts, and enemy behaviour.
 
-import { noticeIn } from './weather';
+import { learnUse } from './spellwork';
+import { noticeIn, spelt } from './weather';
 import { thawAt } from './thaw';
 import { gainSkill, hasPerk } from './growth';
 import { coldBlow, coldBreath } from './cold';
@@ -50,7 +51,11 @@ export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some(
  */
 export function postOf(sim: Sim, a: ActorState): number {
   if (atPeace(sim, a)) return -1;
-  const light = hasPerk(sim, 'lightfoot') ? 0.8 : 1;
+  // Somebody carrying a light at night is seen from further off; and a fire laid low by the Frost spell shows its keepers less.
+  const glow = sim.daylight() < 0.35 && Number(sim.state.flags.glow ?? 0) > sim.state.tick ? 1.25 : 1;
+  const gloom = sim.daylight() < 0.35 && spelt(sim, 'fire.low') ? 0.65 : 1;
+  const kin = sim.content.enemies[a.ref]?.spec.body === 'wolf' && Number(sim.state.flags.pack ?? 0) > sim.state.tick ? 0.6 : 1;
+  const light = (hasPerk(sim, 'lightfoot') ? 0.8 : 1) * glow * gloom * kin;
   return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 * light : a.ai.post * (a.id.includes(':hold') ? 1 : light);
 }
 
@@ -232,7 +237,7 @@ export function swingHit(sim: Sim): void {
     const k = p.dir === 'right' ? [8, 0] : p.dir === 'left' ? [-8, 0] : p.dir === 'down' ? [0, 4] : [0, -4];
     hitEnemy(sim, a, dmg, 'blade', k[0], k[1]);
     // An edge with rime worked into it slows whatever it cuts, as the cold would.
-    if (p.temper?.rime && w?.kind === 'weapon' && alive(a)) {
+    if ((p.temper?.rime || Number(sim.state.flags.rimed ?? 0) > sim.state.tick) && w?.kind === 'weapon' && alive(a)) {
       if (!(a.ai.slow > 0)) sim.note(sim.text('frosted', (sim.content.enemies[a.ref]?.name ?? 'foe').replace(/^the /, '')));
       a.ai.slow = Math.max(a.ai.slow ?? 0, 60);
     }
@@ -263,8 +268,13 @@ export function playerAttack(sim: Sim, at?: string): void {
     // or straight on the way the player faces.
     const target = sim.rs.actors.find((a) => a.id === at && alive(a) && !coming(a)) ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a))) ?? nearest(sim, sim.rs.actors.filter((a) => alive(a) && !coming(a) && ahead(p.dir, a.x - p.x, a.y - p.y)));
     // The arrows readied are spent one to a shot, and only on a foe; the plain ones never run out.
-    const tip = target && hostile(sim, target) && p.nock && (p.inv[p.nock] ?? 0) > 0 ? p.nock : undefined;
-    if (target && tip) {
+    // One lit with the Flame spell goes first, and is not one of those.
+    const lit = target && hostile(sim, target) && Number(sim.state.flags['arrow.lit'] ?? 0) > sim.state.tick ? Object.values(sim.content.items).find((it) => it.arrow?.burns) : undefined;
+    const tip = !lit && target && hostile(sim, target) && p.nock && (p.inv[p.nock] ?? 0) > 0 ? p.nock : undefined;
+    if (target && lit) {
+      sim.state.flags['arrow.lit'] = 0;
+      aimAt(sim, target, 'arrow', dmg * (lit.arrow?.power ?? 1), lit.id);
+    } else if (target && tip) {
       aimAt(sim, target, 'arrow', dmg * (sim.content.items[tip].arrow?.power ?? 1), tip);
       const name = sim.content.items[tip].name;
       sim.lose(tip);
@@ -285,8 +295,8 @@ export function playerAttack(sim: Sim, at?: string): void {
  * A spell is sent at whatever is there to be fought: the nearest foe, wherever it stands, the
  * player turning to it. With nothing about it goes the way they face, as an arrow does.
  */
-export function castAt(sim: Sim, kind: Shot['kind'], dmg: number): void {
-  const near = nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
+export function castAt(sim: Sim, kind: Shot['kind'], dmg: number, at?: ActorState): void {
+  const near = at ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
   if (!near) return shoot(sim, kind, dmg);
   aimAt(sim, near, kind, dmg);
 }
@@ -833,6 +843,7 @@ function updateShots(sim: Sim): void {
         if (s.kind === 'frost') {
           if (!(a.ai.slow > 0) && a === hit) sim.note(sim.text('frosted', what));
           a.ai.slow = 100;
+          learnUse(sim, 'frost.slow');
         }
         // Fire, a beast will not stand: it bolts, and comes back when it has thought better of it.
         const burns = s.kind === 'flame' || (!!s.tip && !!sim.content.items[s.tip]?.arrow?.burns);
@@ -840,6 +851,7 @@ function updateShots(sim: Sim): void {
           if (!(a.ai.scared > 0) && a === hit) sim.note(sim.text('scorched', what));
           a.ai.scared = 50;
           a.ai.atk = 0;
+          if (s.kind === 'flame') learnUse(sim, 'flame.beast');
         }
         const push = !spell && hasPerk(sim, 'heavyshot') ? 14 : 4;
         hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6), spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
@@ -860,7 +872,7 @@ function updateShots(sim: Sim): void {
  */
 export function mend(sim: Sim, ticks: number, fighting = false): void {
   const p = sim.p;
-  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
+  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
   if (!fighting) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.02);
   else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
   // Health per hundred seconds, from whatever is worn.

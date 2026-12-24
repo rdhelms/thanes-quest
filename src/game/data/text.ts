@@ -210,6 +210,7 @@ export const text: Record<string, string> = {
   questDone: 'Task complete: %s.',
   castWhat: 'Cast what? You have to name the spell.',
   healOther: 'MEND puts back whoever says it. There is no saying it for somebody else, and you keep your breath.',
+  wardOther: 'WARD guards whoever says it, or a thing that stays where it is put. You keep your breath.',
   noSpell: 'You know no spell by that name.',
   noMana: 'You reach for the power and find the well dry. Give it a moment.',
   wordUnknown: 'The word sits in your mouth like a pebble. You do not yet know how to mean it.',

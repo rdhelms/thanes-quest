@@ -562,6 +562,10 @@ export const tower: RoomDef = {
       on: ['light hearth', 'light heather', 'light', 'use flint', 'use flint heather', 'light camp'], if: [{ has: 'flint' }],
       do: [{ set: 'tower.fire' }, { heal: 10 }, { sound: 'take' }, { say: 'You strike a spark into a handful of dead heather, and it catches as if it had been waiting all its life to. You hold your hands over it.' }],
     },
+    {
+      on: 'cast flame', aim: { at: 'light the dead heather', use: 'fire', nouns: ['hearth', 'camp'] }, if: [{ not: { flag: 'tower.fire' } }],
+      do: [{ set: 'tower.fire' }, { heal: 10 }, { say: 'You say the spell into a handful of dead heather, and it catches as if it had been waiting all its life to. You hold your hands over it.' }],
+    },
     { on: ['light hearth', 'light heather', 'light camp'], do: [{ say: 'You have nothing to strike a light with. But somebody has: there is a fire in the lee of the tower wall, burning as fires are supposed to.' }] },
     {
       on: 'iska', if: [{ flag: 'tower.fire' }],
@@ -656,6 +660,13 @@ export const camp: RoomDef = {
       do: [
         { set: 'camp.fire' },
         { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and strike Halla\'s steel. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
+      ],
+    },
+    {
+      on: 'cast flame', aim: { at: 'light their fire', use: 'fire', nouns: ['hearth', 'camp', 'ash'] }, if: [{ flag: 'hearth.lit' }, { quiet: false }, { not: { flag: 'camp.fire' } }, { not: { flag: 'thieves.farm' } }],
+      do: [
+        { set: 'camp.fire' },
+        { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and say the spell into it, very quietly. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
       ],
     },
     { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },
@@ -875,7 +886,7 @@ export const tarn: RoomDef = {
     { on: 'take amulet', if: [{ not: { flag: 'tarn.frozen' } }], do: [{ say: 'It is out in the middle, where the ice is clear as glass and nearly as thin. You can see the water moving under it.' }] },
     { on: 'iska', if: [{ flag: 'tarn.frozen' }], do: [{ say: 'The tarn is already frozen as hard as it can freeze. It creaks at you reproachfully.' }] },
     { on: 'iska', do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'ISKA. The word leaves your mouth as frost. Out on the tarn the ice groans, whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse now.' }] },
-    { on: ['cast frost', 'cast tarn'], if: [{ knows: 'frost' }, { not: { flag: 'tarn.frozen' } }], do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore. It would bear a horse now.' }] },
+    { on: ['cast frost', 'cast tarn'], aim: { at: 'thicken the ice', use: 'water', nouns: ['tarn', 'ground'] }, if: [{ knows: 'frost' }, { not: { flag: 'tarn.frozen' } }], do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore. It would bear a horse now.' }] },
     { on: ['take woodpile', 'take log'], if: [LIT], do: [{ say: '"I counted those," says Fenn, from wherever he is. You leave the pile alone.' }] },
     { on: ['take woodpile', 'take log'], do: [{ say: 'Birch, and frozen into one piece. It is somebody else\'s winter, stacked. You leave it.' }] },
     ...fennRules,

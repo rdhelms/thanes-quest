@@ -215,6 +215,7 @@ export const wildlife: WildlifeDef = {
     cutNoTool: 'The ice is thick here. You would want a hatchet to it, or the word that breaks things.',
     cutBlade: 'You chop a hole in the ice, a hand\'s breadth at a time, until the black water wells up into it.',
     cutVeth: 'VETH. The ice cracks across with a sound like a tree going over, and a round plate of it lifts and tips aside. Black water underneath.',
+    cutFlame: 'You hold the flame down to the ice until it runs, and then sinks, and then falls through. Black water wells up in the hole and steams.',
     cutAgain: 'You knock the skin of new ice off the hole. Black water again.',
     fishNoIce: 'There is no ice here to fish through.',
     fishNoHole: 'You would have to get through the ice first.',

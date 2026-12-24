@@ -27,9 +27,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. The snow gives up its footprints: one pair of boots, round and round the fire, and round again. Then one line of them goes straight off into the trees, long in the stride. None come back.' }] },
-      { on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'It is burning. Let it burn down by itself. Somebody may yet see the smoke.' }] },
+      { on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], aim: { at: 'light the fire', use: '', quiet: true }, if: [{ flag: 'sight.kettle' }], do: [{ say: 'It is burning. Let it burn down by itself. Somebody may yet see the smoke.' }] },
       {
-        on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [near('kettle')],
+        on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], aim: { at: 'light the fire', use: 'hearth' }, if: [near('kettle')],
         do: [{ set: 'sight.kettle' }, { heal: 20 }, { warm: 40 }, { sound: 'take' }, { say: 'The sticks catch at the first spark. You sit on your heels and wait, and after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it.' }],
       },
       { on: ['drink inn', 'open inn', 'drink'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'Empty. You saw to that.' }] },
@@ -97,12 +97,15 @@ const sights: SightDef[] = [
     prop: { t: 'snowman', ramp: 'grey' },
     thing: {
       nouns: ['snowman'], try: ['look snowman'],
+      lookWhen: [{ if: [{ flag: 'watcher.hard' }], look: 'A man of snow, frozen as clear and hard as a bottle, with a strip of grey blanket at his neck. He is facing the valley. The weather can do what it likes.' }],
       look: 'A man of snow, built with care and built to last: packed hard, glazed with water, and mended more than once. He wears a strip of grey blanket at his neck, and he is facing the valley.',
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. At his feet, under the snow, five flat stones are laid in a row, each with a name scratched on it and none with a date. The ground under them is frozen hard, and has never been dug.' }] },
       { on: ['talk snowman', 'thank snowman'], do: [{ say: 'You say good day to him. It seems the least you can do. He goes on watching the valley.' }] },
       { on: ['attack snowman', 'push snowman', 'take snowman', 'pull snowman'], do: [{ say: 'You find you would as soon knock down a gravestone, without quite knowing why.' }] },
+      { on: ['iska', 'cast frost'], aim: { at: 'freeze the man of snow', use: 'hold', nouns: ['snowman', 'snow'] }, if: [{ near: 'watcher', d: 120 }, { not: { flag: 'watcher.hard' } }], do: [{ set: 'watcher.hard' }, { say: 'The cold goes into him to the middle, and he creaks, and is clear and hard as a bottle. Whatever the weather does, he will be the last thing on this hill to go.' }] },
+      { on: ['cast flame'], aim: { at: 'melt the man of snow', use: '', nouns: ['snowman'], quiet: true }, if: [{ near: 'watcher', d: 120 }], do: [{ say: 'You get as far as opening your mouth, and he goes on looking down at the valley, and you shut it again.' }] },
       { on: ['pet snowman', 'use snowman'], if: [near('watcher')], do: [{ say: 'There is a soft place at the shoulder where the last storm got at him. You pack it hard again, and wet it, and let it freeze. He will stand a while longer.' }] },
     ],
   },
@@ -220,9 +223,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. The grey bark goes thin as paper, and under it, running up the trunk, is a line of old nail-holes, each a hand above the one before. The lowest is at the height of your knee. The highest is the one the lantern hangs from now.' }] },
-      { on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], if: [{ flag: 'sight.lamp' }], do: [{ say: 'It is burning. Leave it be. Whoever it was for, it can be seen a long way off again.' }] },
+      { on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], aim: { at: 'light the lamp', use: '', quiet: true }, if: [{ flag: 'sight.lamp' }], do: [{ say: 'It is burning. Leave it be. Whoever it was for, it can be seen a long way off again.' }] },
       {
-        on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], if: [near('lamp')],
+        on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], aim: { at: 'light the lamp', use: 'hearth' }, if: [near('lamp')],
         do: [{ set: 'sight.lamp' }, { sound: 'take' }, { say: 'You go up the trunk, which allows it under protest, and get the lantern open with one hand and a spark into it with the other. The stub catches. You climb down and stand back to look. It is not much of a light, but then it was never meant for you.' }],
       },
       { on: ['climb tree', 'climb lamp', 'climb light', 'climb'], if: [near('lamp')], do: [{ say: 'You go up as far as the lantern and look out over the drifts, the way it does. Nobody is coming. You climb down again.' }] },
@@ -302,9 +305,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: "ORUN. The snow goes to glass. Under it lie the floors of a dozen houses, set round the oven in a ring, every door facing it, and from every doorstep a path is worn into the stone, straight to the oven's mouth." }] },
-      { on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], if: [{ flag: 'sight.oven' }], do: [{ say: 'It is lit. Stand by it a while. That is what it is for.' }] },
+      { on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], aim: { at: 'light the oven', use: '', quiet: true }, if: [{ flag: 'sight.oven' }], do: [{ say: 'It is lit. Stand by it a while. That is what it is for.' }] },
       {
-        on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], if: [near('oven')],
+        on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], aim: { at: 'light the oven', use: 'hearth' }, if: [near('oven')],
         do: [{ set: 'sight.oven' }, { heal: 15 }, { sound: 'take' }, { say: 'The kindling was laid a very long time ago and is as dry as paper. It catches at the first spark, the oven draws the way it was built to, and after a while warmth comes out of its mouth like a slow breath. You stand in front of it with your hands out, and are warm. You leave the loaf where it is.' }],
       },
       { on: ['warm', 'warm oven', 'sit oven'], if: [{ flag: 'sight.oven' }, near('oven')], do: [{ say: 'You stand by the oven until your fingers remember what they are for.' }] },

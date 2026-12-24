@@ -212,7 +212,13 @@ function waiting(sim: Sim, p: Place): string {
 }
 
 /** Do one of the things a place needs, here. `arg`: which. */
-export function settleDo(sim: Sim, step: Step): void {
+/** Would the Mend spell put this roof right: with an armful less than by hand, no nails, and no time gone? */
+export function mendable(sim: Sim): boolean {
+  const p = placeOn(sim, sim.state.room);
+  return !!p && wood(sim) >= Math.max(1, poles(sim, p) - 1);
+}
+
+export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
   const s = def(sim)!;
   const w = s.words;
   const p = placeOn(sim, sim.state.room);
@@ -225,22 +231,24 @@ export function settleDo(sim: Sim, step: Step): void {
   const f = sim.state.flags;
   const fuel = sim.content.cold?.fuel ?? 'firewood';
   if (step === 'roof') {
-    const n = poles(sim, p);
-    const iron = nails(sim, p);
-    if (wood(sim) < n || !nailed(sim, p)) {
+    const spell = by === 'mend';
+    const n = spell ? Math.max(1, poles(sim, p) - 1) : poles(sim, p);
+    const iron = spell ? null : nails(sim, p);
+    if (spell && wood(sim) < n) return sim.say(sim.content.spellwork!.words.roofWood.replace('%s', armfuls(n)));
+    if (!spell && (wood(sim) < n || !nailed(sim, p))) {
       const has = [...(wood(sim) ? [armfuls(wood(sim))] : []), ...(iron && nailed(sim, p) ? [sim.named(iron, 1)] : [])];
       return sim.say(`${w[`short.${p.kind}`].replace('%s', timber(sim, p))}${has.length ? ` ${w.have.replace('%s', listed(has))}` : ''}${nailed(sim, p) ? '' : ` ${w.nailsFrom}`}`);
     }
     sim.lose(fuel, n);
     if (iron) sim.lose(iron);
-    gainSkill(sim, 'craft', p.kind === 'hut' ? 12 : 24);
-    sim.passTime(p.kind === 'hut' ? s.mends : s.builds);
+    if (!spell) gainSkill(sim, 'craft', p.kind === 'hut' ? 12 : 24);
+    if (!spell) sim.passTime(p.kind === 'hut' ? s.mends : s.builds);
     f[flag(p.id, 'roof')] = sim.state.tick;
     // Whatever had come to a kill lying here goes when it is cleared.
     const off = new Set((sim.room.spawns ?? []).filter((sp) => sp.if && !all(sim, sp.if)).map((sp) => sp.id));
     sim.rs.actors = sim.rs.actors.filter((a) => !off.has(a.id));
     sim.sound('take');
-    return sim.say(w[`did.${p.kind}`]);
+    return sim.say(spell ? sim.content.spellwork!.uses['mend.roof'].say! : w[`did.${p.kind}`]);
   }
   if (!done(sim, p, 'roof')) return sim.say(w[`noroof.${p.kind}`]);
   if (step === 'wood') {
@@ -261,7 +269,7 @@ export function settleDo(sim: Sim, step: Step): void {
     return sim.say(w['did.food'].replace('%s', sim.named(id, 1, true)));
   }
   if (!done(sim, p, 'wood') || !done(sim, p, 'food')) return sim.say(w.notYet.replace('%s', listed(wants(sim, p).slice(0, -1))));
-  const how = spark(sim);
+  const how = by === 'flame' ? 'spell' : spark(sim);
   if (!how) return sim.say(w.noSpark);
   if (how === 'torch') sim.lose('torch');
   if (how === 'spell') sim.p.mp -= sim.content.spells.flame?.cost ?? 6;

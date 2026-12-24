@@ -415,7 +415,7 @@ all their lives. They can carry yours."
 **What is carried.** A Thane's pack holds only so much. Odd buys back what he made, for less than he
 sold it, and will not buy what he did not. Once his forge is lit he counts the price of a sword back
 into the Thane's hand. Fenn takes back the books the hero has read and finds each a gap on his
-shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
+shelf. The singed book of Flame on his table is anybody's: he never liked it. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 
 **Runa's tonic.** For three frostcaps Runa brews a thumb-sized bottle of the black stuff for the
 hero's own use, which warms whoever drinks it all through and keeps the cold out half a day. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
@@ -429,7 +429,8 @@ silver she will tell four more things that go together, the first of them for th
 rest the hero finds by tasting, smelling and brewing. Runa buys whatever is picked, because her
 knees would rather somebody else picked it. Halla will not have brewing in her kitchen, buys what is
 brewed for three silver and sells it on for six, and says the pot Runa sold is one of hers that Runa
-never paid for.
+never paid for. Under one leg of the pot-stand Runa keeps Fenn's own book of Mend, which he lent her,
+and she will sell it.
 
 **The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for
 it slowly: reavers camped too near, the dead walking, a beast denned too near Gorm's last ewes, and
@@ -615,7 +616,8 @@ letter gone to pulp; a shirt with RAFN burned on the lid of its chest; a mended 
 
 **A box frozen into the ice.** Meltwater ran over it in some thaw and set again. Flame, or SOL's
 noon, thaws it out; so does a fire lit against it with a flint, in an hour; so does a blade, in two.
-VETH bursts it, and half the silver goes into the drift. ISKA only freezes it in further.
+VETH bursts it, and half the silver goes into the drift. ISKA only freezes it in further, and so does Frost. A box that VETH has burst can be put back
+together with Mend, and some of what blew away is found.
 
 **A bundle hung high in a pine.** A hunter's, hung out of the reach of wolves, and never taken
 down. VETH shakes it out of the tree. An arrow can cut the cord, once the hand is steady enough. A

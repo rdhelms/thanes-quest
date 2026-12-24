@@ -62,6 +62,7 @@ const icebox: FindDef = {
     lookWhen: [
       { if: [opened], look: 'The box stands open in a puddle that is already freezing again. You have had what was in it.' },
       { if: [thawed], look: 'The box, thawed out of its ice and standing in a puddle, steaming a little. The lid is free.' },
+      { if: [flag('{here}.whole')], look: 'A box, put together again out of its own staves, and empty.' },
       { if: [burst], look: 'Staves, a lid and a band of iron, scattered over the snow with the ice they were frozen in. It was a box.' },
       { if: [THAW], look: '{look} The ice round it has gone soft and grey, and is running at the edges.' },
     ],
@@ -74,6 +75,7 @@ const icebox: FindDef = {
   },
   rules: [
     // Opening it.
+    { on: OPEN, if: [flag('{here}.whole')], do: [{ say: 'Empty. You have had what came back.' }] },
     { on: OPEN, if: [burst], do: [{ say: 'There is nothing left in it to take. There is not a great deal left of it.' }] },
     { on: OPEN, if: [opened], do: [{ say: 'Empty. You saw to that.' }] },
     {
@@ -96,7 +98,7 @@ const icebox: FindDef = {
 
     // Fire, and noon.
     {
-      on: 'cast flame', if: [not(freed), near('icebox', 120)],
+      on: 'cast flame', aim: { at: 'thaw the box', use: 'thaw', nouns: ['chest', 'tarn'] }, if: [not(freed), near('icebox', 120)],
       do: [{ set: '{here}.thawed' }, { say: 'The flame strikes the hummock and spreads over it like water. The ice slumps, and runs, and lets go; and there is the box, steaming, in a puddle.' }],
     },
     {
@@ -142,7 +144,14 @@ const icebox: FindDef = {
     },
     { on: 'veth', if: [not(freed), QUIET], do: [{ say: 'VETH. The snow jumps away from you in a ring. Over by the drift, the ice round the box hums like a struck bowl, and is still. The word was spent before it got there.' }] },
     { on: 'iska', if: [not(freed), near('icebox', 140)], do: [{ say: 'ISKA. The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
-    { on: 'cast frost', if: [not(freed), near('icebox', 140)], do: [{ say: 'The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
+    {
+      on: 'cast mend', aim: { at: 'put the box together', use: 'box', nouns: ['chest'] }, if: [burst, not(flag('{here}.whole')), near('icebox', 120)],
+      do: [
+        { set: '{here}.whole' }, { run: 'spoils', arg: '{takeRest}' }, { sound: 'take' },
+        { say: 'The staves get up out of the snow and find each other, and the iron goes round them. It is a box again, with a good deal of snow in it, and in the snow {rest_}.' },
+      ],
+    },
+    { on: 'cast frost', aim: { at: 'freeze the box', use: '', nouns: ['chest', 'tarn'], quiet: true }, if: [not(freed), near('icebox', 140)], do: [{ say: 'The hummock creaks and whitens, and the box goes a little further into it. That was the wrong way.' }] },
     // What is left in it, once it is open.
     ...['boots', 'letter', 'shirt'].map((left): Rule => ({
       on: ['take', 'look', 'use', 'equip', 'open', 'read', 'drop', 'leave'].map((verb) => `${verb} ${left}`), if: [opened], do: [{ say: `{${left}}` }],
@@ -178,32 +187,32 @@ const icebox: FindDef = {
   spares: [
     {
       look: 'A wooden crate, frozen into a hummock of grey ice. It is a small one, but it has sunk a long way into the ice under its own weight.',
-      take: 'ore*2 silver*4', takeHalf: 'ore', half_: 'a lump of iron-stone',
+      take: 'ore*2 silver*4', takeRest: 'ore', rest_: 'the other lump of iron-stone', takeHalf: 'ore', half_: 'a lump of iron-stone',
       inside: 'Two lumps of iron-stone, packed in straw, and 4 silver.', orun: 'iron-stone, two lumps, in straw.',
     },
     {
       look: 'A long flat box, frozen into a hummock of grey ice. A corner of hide has been shut in the lid.',
-      take: 'deerhide feather', takeHalf: 'feather', half_: 'a bunch of feathers',
+      take: 'deerhide feather', takeRest: 'deerhide', rest_: 'a deer hide', takeHalf: 'feather', half_: 'a bunch of feathers',
       inside: 'A deer hide, rolled up hair in, and a bunch of white feathers pushed down the middle of the roll.', orun: 'a hide, rolled, with feathers in the roll.',
     },
     {
       look: 'A fish box, frozen into a hummock of grey ice. You can smell what it was for, a little, even so.',
-      take: 'char*3', takeHalf: 'char', half_: 'a char',
+      take: 'char*3', takeRest: 'char', rest_: 'another char', takeHalf: 'char', half_: 'a char',
       inside: 'Three char, gutted and packed in salt. They are as good as the day they went in.', orun: 'fish, three of them, in salt.',
     },
     {
       look: 'A little box with a lid that slides, frozen into a hummock of grey ice.',
-      take: 'crowberry*2 reed*2', takeHalf: 'reed', half_: 'a reed root',
+      take: 'crowberry*2 reed*2', takeRest: 'reed', rest_: 'the other reed root', takeHalf: 'reed', half_: 'a reed root',
       inside: 'Two twists of dried crowberries, and two reed roots tied together with a thread.', orun: 'dried berries, and roots tied with a thread.',
     },
     {
       look: 'A tool box, frozen into a hummock of grey ice. The handle is worn thin in the middle.',
-      take: 'snare*2 tackle resin', takeHalf: 'snare', half_: 'a snare',
+      take: 'snare*2 tackle resin', takeRest: 'tackle', rest_: 'a hook and line', takeHalf: 'snare', half_: 'a snare',
       inside: 'Two snares, a hook and line wound on a stick, and a lump of pine resin.', orun: 'wire, a hook, and a lump of something yellow.',
     },
   ],
   spare: {
-    take: 'silver*{purse}', takeHalf: 'silver*{half}', half_: '{half} silver',
+    take: 'silver*{purse}', takeRest: 'silver*{half}', rest_: 'the other {half} silver', takeHalf: 'silver*{half}', half_: '{half} silver',
     look: 'A wooden box, frozen into a hummock of grey ice. The lid is shut.',
     inside: 'Inside, under a wad of straw: {purse} silver.',
     orun: 'silver, and straw.',
@@ -421,7 +430,7 @@ const sunk: FindDef = {
       do: [{ set: '{here}.held' }, { say: 'ISKA. The black water goes white, and stops. The plates freeze where they float, and the box with them, its lid clear of the new ice like a loaf in a pan. It is not going anywhere now.' }],
     },
     {
-      on: 'cast frost', if: [not(held), up, near('sunk', 140)],
+      on: 'cast frost', aim: { at: 'freeze the water round the box', use: 'water', nouns: ['tarn', 'chest'] }, if: [not(held), up, near('sunk', 140)],
       do: [{ set: '{here}.held' }, { say: 'You pour cold into the black water, and it goes white, and stops. The plates freeze where they float, and the box with them, its lid clear of the new ice like a loaf in a pan. It is not going anywhere now.' }],
     },
     { on: FREEZE, if: [not(held), near('sunk', 140), knows('word:iska')], do: [{ cmd: 'iska' }] },
@@ -503,6 +512,11 @@ const store: FindDef = {
     { on: 'iska', if: [not(lifted), near('store', 90)], do: [{ say: 'ISKA. Frost runs into the cracks between the stones and creaks there. They will come apart no easier for that.' }] },
     { on: 'orun', if: [not(lifted)], do: [{ say: 'ORUN. The stones go clear as water. Under them: {holds}.' }] },
     { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more.' }] },
+  ],
+  // The first of them met are somebody's books, put by out of the wet.
+  variants: [
+    { take: 'tomeFrost', takeHalf: 'tomeFrost', half_: 'a book, with a corner gone', holds: 'something square, wrapped in oiled cloth', inside: 'Under them, wrapped in oiled cloth, a book bound in pale hide, as cold as the stones.' },
+    { take: 'tomeWard', takeHalf: 'tomeWard', half_: 'a book, with a dent in it', holds: 'something square, wrapped in a sheepskin', inside: 'Under them, rolled in a sheepskin that has seen better days, a book bound in grey iron-cloth.' },
   ],
   spares: [
     { take: 'hareskin*2 hare', takeHalf: 'hareskin', half_: 'a hareskin', holds: 'two skins and a hare', inside: 'Under them, two hareskins and a hare, frozen.' },

@@ -592,7 +592,7 @@ export const hut: RoomDef = {
   // He is at home only once he has stopped going down to the shore.
   npcs: [{ char: 'fenn', x: 196, y: 124, wander: [150, 120, 230, 132], if: [LIT, { quest: 'errand', is: 2 }] }],
   things: [
-    { id: 'tome', nouns: ['tome'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
+    { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
     {
       id: 'hearth', nouns: ['hearth', 'ash'], x: 176, y: 106, reach: 40, look: 'A dead hearth, swept, with the ash in a bucket. Whoever lives here went out the same night as everybody else\'s fire did, and was tidy about it.',
       lookWhen: [{ if: [LIT], look: 'A proper fire, steady and hot, in a hearth that has plainly been told what is expected of it.' }],
@@ -605,6 +605,7 @@ export const hut: RoomDef = {
   rules: [
     firstVisit('hut'),
     { on: ['warm', 'warm *'], if: [LIT], do: [{ say: 'You warm yourself at the hermit\'s fire. It is a very good fire.' }] },
+    { on: 'cast flame', aim: { at: 'light the hearth', use: '', nouns: ['ash'] }, if: [COLD, { near: 'hearth', d: 110 }, { not: { flag: 'hut.tried' } }], do: [{ set: 'hut.tried' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You say the spell into it, and it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with the spell.' }] },
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ say: 'There is kindling in the basket, laid ready by somebody methodical. You strike a spark into it. The flame comes up, and lies down flat, and goes out.' }] },
     ...fennRules,
     { on: ['buy', 'buy *', 'learn'], if: [{ not: { near: 'fenn', d: 400 } }], do: [{ say: 'There is nobody here to sell you anything. The books look at you from the shelves.' }] },

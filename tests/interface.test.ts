@@ -499,10 +499,11 @@ describe('playing without typing', () => {
 
   it('runs the offer showing a digit from that key, on an empty line with nothing open', () => {
     const offers = learned().suggest();
-    expect(offers.length).toBeGreaterThanOrEqual(10);
-    const keys = offers.map((o) => o.key).filter(Boolean);
-    expect(new Set(keys).size).toBe(10);
-    for (const key of ['1', '4', '9', '0']) {
+    const keys = offers.map((o) => o.key).filter(Boolean) as string[];
+    // Spells that share a button leave the numbers they have in a fight unused, for the rest to keep theirs.
+    expect(keys.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const key of keys) {
       const s = learned();
       s.keyDown(key);
       expect(s.input, key).toBe('');
@@ -590,7 +591,8 @@ describe('playing without typing', () => {
     const lines = offers.map((s) => s.line);
     const at = (line: string): number => lines.indexOf(line);
     const words = Object.values(content.words).map((w) => w.verb);
-    const spells = Object.keys(content.spells).map((id) => `cast ${id}`);
+    // Hurt, the spell that mends has a button of its own; the rest share one.
+    const spells = ['cast mend', 'cast'];
     // Looking about and the map never move from the front; what is here comes straight after them.
     expect(lines.slice(0, 3)).toEqual(['look', 'map', `talk to ${content.chars[who.ref].nouns[0]}`]);
     expect(at('take cheese')).toBeGreaterThan(2);
@@ -611,6 +613,8 @@ describe('playing without typing', () => {
     shell.modals = [];
     for (const id of Object.keys(many)) shell.sim.teach(id);
     for (const w of Object.values(content.words)) shell.sim.teach(w.id);
+    // In a fight, when each of them has a button.
+    shell.sim.spawn('wolf', 200, 150);
     const offers = shell.suggest();
     expect(offers.length).toBe(16);
     const lines = offers.map((s) => s.line);
