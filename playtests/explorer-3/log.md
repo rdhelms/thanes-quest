@@ -387,3 +387,28 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - And look how it adds up: Brekka "you can't get a spade in it", Ragna's son "not hung up on the oak", the man in the chair. One fact (nothing can be let go of) and every place is a different answer to it. That's what I mean by a world that hangs together.
 - DOESN'T FIT: TELL CHIEF ABOUT RAGNA. I'd just taken a reaver's mother home to be buried with a village carrying stones. His own mother's up there. That is THE thing to say to this man, and he gives the same speech to Ragna, oak, dead and gate, word for word, four times. Cost: high. It would have been the moment of the game.
 - DOESN'T FIT: he says "Go round". There's no round that I can see; I typed GO NORTH and walked straight through his camp and got an axe swung at me. My own fault, but no word was said before the swing. I did a step out and in, and we're friends again.
+
+11:27 (6 h 48). **Eldmark Nick.** "Black smoke goes up from the foot of it, close by to the east, the way painted wood burns." I went because of that line. It's the pass through the first wall. `eldmark-nick-storm`, `asgerd-fire`
+- Reavers in the gap round "a fire of somebody's house. They feed it one beam at a time, and the door on the sledge they do not touch." I'd braced for a toll. I had 376 silver, a button said Pay the toll, and: "Is that wood? Put it down here, and keep your silver. Silver doesn't burn." I'd been carrying an armful of firewood since hour two for no reason. HA. One joke at the expense of my whole purse.
+- Then it stops being funny. Asgerd: "Three days east, it was. Then the cold came, and the wood went, and we burned the houses one at a time, the empty ones first. Then we came here, with what was left." That's ELDMARK. The big town. Forty roofs. Everybody at home talks about Eldmark like it's the place you go when you've grown up. I had it down for this weekend. It's on the sledge.
+- The door: "Every name in Eldmark is cut in it, and some that aren't in Eldmark any more. When the last beam's gone, we burn it." READ DOOR: "At the bottom, newest, smallest: ASGERD, and under it, ASGERD'S MOTHER, as if the one who cut it had not known her name." God. She was a kid.
+- ASK ABOUT HOLLOWMERE: "We were a village too. Villages don't take in villages. They take in people, one at a time, and the people stop being what they were." Best line in the game. No fantasy game I've played has written that line.
+- "Mind the dead. They come up the nick after dark, and they don't stop for anybody." Her mother "went up it, the first winter, while we were asleep. That's why somebody sits up now."
+- So: reavers aren't a faction. They're the next village over, one winter further on. I've been killing them since hour one for six silver each. I feel that. Good.
+- DOESN'T FIT: the premise is that the wood went. I typed CHOP WOOD standing at her elbow and got an armful of "dead boughs", and there's a pinewood one screen west. In the middle of the best scene in the game I wondered why they don't walk fifty yards. Cost: high, because it's THE thing the scene stands on.
+- DOESN'T FIT: I gave her that second armful and she said "Wood I'll take, any day. Anything else, keep." and didn't take it.
+- DOESN'T FIT: CARVE NAME ON DOOR: "That is more than you know how to make." Took it for crafting.
+- I WANT to do something for them: the empty places in Hollowmere, the Toft house, the Shut House, and nothing I ask seems to open that. If the ending pays this off I'll cheer. If it doesn't I'll be cross.
+
+- I sat down with her. "She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door." And the picture has me sitting there, across the fire from her, in the morning. `sitting-with-asgerd`. I stayed the night, because somebody sits up.
+
+## Retelling (6 h 50, by a fire at Eldmark Nick)
+
+If my wife asked: it's a country where the wind has stopped letting go. Something, a long way north, is holding its breath (somebody is: a wizard called Fenn worked that out, and I think he's an old lord of ours who went up there and never came home) and so nothing can finish. The dead get up and walk to him. The ground won't take a spade. And I've been wandering about in it for a week finding out how everyone copes. The reavers hang their dead in an oak so they'll stay where they can be seen. An old man sat a fortnight in a hollow with his mother on a sledge because he couldn't think how to ask a village for anything, and I carried a name back and forth until they buried her. A trapper had me kill the bear that killed her dog, and it turned out the dog had won, six years ago, and that's why the bear was starving. A man went home, took his boots off, laid a fire and didn't light it. And a whole town burned itself for warmth one house at a time, and what's left of it is sitting in a pass with a door.
+
+### Against the bar
+- Nearest to "wow": the man in the chair ("It is his fire, and he let it go out"), then Asgerd, then Ragna. All in the last seventy minutes. If the first three hours had been like this one I'd have rung somebody.
+- Furthest: chests of 12 silver, two dead men in a wood for 40 silver, seven red draughts I don't need, and people who go deaf when I ask about the word they just said.
+- What would stay with me if I stopped now: the boots. The door. The kettle.
+- What I'm hoping: that the gate is where all of these get answered at once, and Asgerd's lot get a roof. What I'm dreading: a boss.
+- Deep? Yes, and I didn't think that at hour three. It's deep because it's one idea looked at from twenty doorsteps. Vast? It feels about as big as a real valley. The in-between screens still repeat (trees, box, sack, box).
