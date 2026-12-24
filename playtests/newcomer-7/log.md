@@ -695,3 +695,17 @@ The footprints. The snow hanging. The woman. Saying it with her. Giving her the 
 Fourteen days. Mud. "Shut the door." The cup. "It came back without you." The barrow was swept.
 What I can't remember: what any plant does, what the levels did, what the white book was for, who
 Ivar One-Glove was, what "Lore" is.
+
+## Last retelling
+(As told to the friend who sent the link, the week after.)
+"I finished it! I FINISHED one! It's about letting go of somebody. You think you're fetching medicine.
+There's an old woman holding a little girl at the last second before she dies, with a word, and
+she can't stop saying it, and it's freezing the whole valley. And you get her to stop, and it's all
+right, the girl breathes. And then the rest of it is finding out that hundreds of years ago somebody
+did exactly the same for her little boy and nobody ever came to tell HER to stop, and that's what
+winter is. And you find her by following the footprints, and the small ones stop because she picked him
+up. You can't save him. You hold him for a second so she can let go. And you give her your way home, and
+you've to walk. The old woman's been sweeping a grave for forty years not knowing who for, and it was
+for them. And she's called me Door, the little girl, because I came in by it."
+Three hours and a bit, across three nights. I'd tell them to talk to everybody and to type at the
+people at the pass.
