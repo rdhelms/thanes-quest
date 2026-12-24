@@ -789,3 +789,34 @@ Most costly first. "Cost" is what it did to me.
 - Runa's pine resin, warmth and hush: never tried.
 Everything else I was told came true, and that's rare: the wolf that lets you by, the fire past the
 valley, the dead and the sun, the box that brings you home, Fenn being annoyed.
+
+## Puzzles
+In the order I met them.
+1. **Box in the ice (first).** Learned by a button appearing. Hatchet from the woodpile. Fair, easy.
+2. **Why's Marta's mouth moving.** Runa: go and touch the stone, then look at the hall again. Fair, and I
+   got there half a minute early, which is the best place to be.
+3. **Lighting the hearth.** Told no flint, Halla's got one; told no wood, woodpile. A bit fetch-and-carry,
+   but "It won't take, while I—" and having to turn round and talk to HER is a real idea. Tried first:
+   lighting it off the candle that's drawn on the table. Should have had an answer.
+4. **Fenn's wife's amulet.** Freeze the lake with ISKA. Fair, hinted once. Giving it is hidden under "Ask
+   something else".
+5. **Barrow stone.** Tried VETH; told no, a village. Fair no, but see above.
+6. **The wolves in the gap.** The tally stone and the two burnt rings. Fair, and the most pleased I was
+   with myself. Solved without being told.
+7. **The Lookout.** Third rock I tried. Fair enough. Pegs are too small to see on a phone.
+8. **The hut roof.** Fair in words, unfair to thumbs: no button on the woodpile.
+9. **Night at the Giant's Table.** "Wait" button. Fair. My bed only gives you morning, which I tried first
+   in my head.
+10. **The reavers at Thorn Dell.** Talk. Fair, if you keep off his toes. Tried: going to look at the
+    sledge. Should have been taken as decent, not as a threat.
+11. **The box in the ice (second).** ISKA made it worse, in words, which was funny; SOL melted it. Fair,
+    and it taught me both words.
+12. **Eldmark's toll.** Pay, or bring wood. "Silver doesn't burn" is the hint and I missed it; I got it
+    from "Wood or silver", which I only saw by typing. Fair for a typer. For a tapper it's only pay (or
+    fight). Taking a bundle of wood from the Dead Wood should have a button.
+13. **The dead on the road, and the Gate.** SOL. Fair, told by Fenn, practised on the way. Waiting for
+    the number to run down while they come at you is just the right amount of frightening.
+14. **The hanging snow.** Which word? VETH, thought out. Fair. Best use of the words.
+15. **The woman.** Kneel is a button; "near enough, now, to say it with her" tells you to use ISKA; the
+    coal has a button. Hardly a puzzle, and right not to be.
+Nothing needed the hint book. I never looked anything up. I never hit anybody.
