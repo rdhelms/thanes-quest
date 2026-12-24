@@ -515,3 +515,17 @@ Best bits in order that come to me: the kneeling. "It's staying a door" (the chi
 People: Marta (never sits, says no by not saying it), Odd (smith, mumbles, soft), Halla (inn, talks), Sigga (bread), Asgerd (chief, scary, I like her), Fenn (magic guy in a hut, weird), Dagny, Torunn, Una, Bram the ferryman with no river, Oda who names worms, Tova who sells coats. Brekka up a tower. That's a lot of names to still know. I couldn't tell you Marta's story apart from the empty cup.
 
 What I felt: scared at the tree. Sad at the kneeling but in a good way. Proud about the houses. Annoyed at the buttons covering the words, pretty much all the time.
+
+(Added after I'd looked back at the log, so not strictly from memory.) What I still wonder: what you were meant to SAY to the gate guards when they look at your mouth. Who built the Watcher snowman. Whose letter that was. What makes the bigger tracks. Where the bell is.
+
+## Retelling (the last one)
+
+There's a village where all the fires went out in one night and a little girl who's stopped breathing halfway through. The old lady there did it. She knows a word that makes things hold still, and the kid was dying, so she said it and couldn't stop saying it for nine days. You work that out by learning the word yourself, and then you make her let go and light the fire in the one second you've got. The girl calls you Biscuit.
+
+Then it's still winter, and it turns out somebody's done the same thing miles north, the last Thane, with her own little boy, only for lifetimes. The dead can't finish being dead because of her, so they all get up and walk to her, and everyone in between has had to do something horrible about it. One lot tie their mums in a tree. One lot burned their whole town for heat except the door. You get to her and you don't fight, you kneel down and say it with her, and she stops, and he dies properly, and she takes him home with the only thing you had to get home with. So you walk. And it's spring when you get there, and the empty chair was for whoever came in.
+
+And then it doesn't stop. You do up empty huts and people come and live in them, and there's a road, and a market, and your sword gets cheaper because the woman you put in the hut makes charcoal. I shot a bag out of a tree. I fought a bear for a box in a lake. There's a ferryman with no river.
+
+It looks like a game from before my parents were born. Give it an hour.
+
+**Against the bar.** Nearest to wow: kneeling with her, and the thaw over the whole map after. Furthest: the chief at the Hanging Tree saying "They've stopped pulling" and then the game not knowing the word "bury". What stays: the two sets of footprints, and the small ones stopping.
