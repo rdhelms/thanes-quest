@@ -375,3 +375,15 @@ Depth: yes, already. Vast: it *looks* vast (the oak and the wall on the skyline)
 - DOESN'T FIT: BURY THE MAN just describes the room again. A sensible thing to try, and I'd have liked a "no" as good as the hearth one.
 - I'd have loved one drawn picture of that room. The door is a flat brown door the whole time.
 - Cairn number four: south-east.
+
+11:24 (6 h 31). The Pale Stand. "Trees that died all at once, by the look of them, and are still standing." Two dead, big ones. "It has the walk of somebody who has been going to the same place for a long time and is no nearer." Lovely line for a monster. I shot them from the trees while ISKA held them. They never got near me. "It goes down and lies still. For now." And that WAS the whole job: 40 silver, a chest with 12 silver in it.
+- So the second Elder job is the radiant quest I'd been afraid of. After Ragna, a let-down. What happened to the trapper who "hasn't been right since"?
+- SOL: first time I've used it in the open. No line of its own that I saw, but "The last of the cloud goes, and the sky is clear and hard." If I did that, tell me I did that! A word that calls the sun, and I had to guess.
+- Combat verdict so far: bow plus ISKA from the edge of the screen beats everything. It's safe and it's dull. The early axe-and-shield fights were scarier and better.
+- Money: 355 silver and nothing I want.
+
+11:26 (6 h 38). **The Hanging Tree, second visit.** Reavers camped under it now, who shouted "That's far enough" instead of charging. Then this from the chief: "My mother's up there. And Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see them again. Up there they stay where we can see them. Go round." `reavers-under-the-tree`
+- I had that tree down as a gallows for eight days of game. It's how they keep their dead from walking. The most horrible picture in the country turned into the tenderest one, and the place didn't change, I did. THAT'S a reversal. WOW again. Four in an hour, all on foot, all to one side of the main road.
+- And look how it adds up: Brekka "you can't get a spade in it", Ragna's son "not hung up on the oak", the man in the chair. One fact (nothing can be let go of) and every place is a different answer to it. That's what I mean by a world that hangs together.
+- DOESN'T FIT: TELL CHIEF ABOUT RAGNA. I'd just taken a reaver's mother home to be buried with a village carrying stones. His own mother's up there. That is THE thing to say to this man, and he gives the same speech to Ragna, oak, dead and gate, word for word, four times. Cost: high. It would have been the moment of the game.
+- DOESN'T FIT: he says "Go round". There's no round that I can see; I typed GO NORTH and walked straight through his camp and got an axe swung at me. My own fault, but no word was said before the swing. I did a step out and in, and we're friends again.
