@@ -562,3 +562,29 @@ What I'm hazy on: who the guards at the gate were actually guarding against (tur
 ---
 # Sitting 3 (Sunday, coffee). From 8h33.
 Title screen: "Continue: Your Hut, score 458". Going west and north for the flag at the Pale Stand (40 silver, whatever), saying ORUN wherever I haven't.
+**8h40, Thorn Dell & the Pale Stand.** ORUN at Ragna's empty camp: "a fire, sat round for a long time, and a sledge, and three sets of boots going away beside it, south, slowly, as if nobody wanted to be the first to get there." Lovely. (But LOOK there still says "whatever these people took from other people is lying about in the mud", about the same three men.)
+Pale Stand: Marta's job. It's in thick fog, I say VETH and the fog tears open, for real, on screen (shot: fog-torn). Always good. The things she wanted gone have sat down: "Whatever the Elder wanted gone from here has gone already. That is as good as done, and she will want to hear it." OK, that's honest and it fits the story. But there's nothing here. Dead trees, a chest, 4 silver and feathers. A flag on the map for a non-place.
+DOESN'T FIT: the seated dead are drawn standing here too. They all are. The single most important change in the world after the ending ("not one of them gets up") and there's no picture of it.
+Going on a bit into country I've not walked.
+
+**8h50, west of the Pale Stand, country I never walked in the winter.** (shot: stag-spring)
+- **Stag Spring.** I arrived and read: "The ice has let go of the stag, and the wolves have had it. Water is running where they lay waiting." So there was something here all winter: a stag frozen into a spring, and wolves going round it, waiting. I missed it. It went on without me and ended without me. I love that it doesn't say "you missed something". That's what makes a world feel like it's there when you're not.
+ - DOESN'T FIT: say ORUN there and it's still winter: "The ice goes clear. Under the stag the spring is still running, a finger's width, where nothing can drink from it. Round the ice the mud is trodden..." The stag's gone! It just told me! (words vs words)
+ - DOESN'T FIT: a small black doorway drawn in the rock where the water comes out. "look at the hole": "You see nothing like that here." "go in the cave": "Water runs over the stones at the mouth of the gap. You leave it be." I'll go into ANYTHING now. Don't draw me a door.
+ - "follow the trail" (the one it said goes up into the rocks): "The trail crosses another, and that one a third, and all of them turn out to be yours." Funny; also a no.
+ - Next screen north, again: "A gap goes through it to the south. There is a gap through it to the south."
+- **A squared stone** one south of that. "It is no rune, and it teaches you nothing. It only points along itself: south, toward the smoke of Hollowmere, and north, where nobody goes." I said ORUN at it, for the sake of it:
+> "The wet snow goes to glass, and under it is a road: flagged, straight as a rule, running north. And on it, many winters down, footprints: a woman's, long in the stride, and a child's beside them. Here the small ones are still keeping up. You know where they stop."
+...
+I've got to stop reading this at a kitchen table.
+"Here the small ones are still keeping up." In a random field, at a random stone, off the main path, off the *side* path, after the end of the game, behind a word I had to choose to say. If you want to know what I'd tell people, it's that sentence.
+
+I'm going to leave it there, on that. I could go and find the next stone and see whether they're still keeping up. I don't want to. I know where they stop.
+
+## Stopped, 8h50 (for good)
+**Time by the clock:** 8 h 50 min, in three sittings. The story ended at about 6h55; I played on nearly two hours after that.
+**What I was doing:** standing at Stag Spring having walked back north from a road stone.
+**Why I stopped:** not boredom, and that surprises me. I stopped because I'd had the best last line I was going to get and wanted to go out on it. If I'm honest there's a second reason: what's left on my list is a bear to kill (I don't want to), a bandit at a farm (I've had one of those), and a lot of pines, and I'd have hit the pines within ten minutes. The last sitting was four good things in seventeen minutes and two of the walks between them were nothing.
+**What kept me after the end:** ORUN, entirely. A word that says "now go round again and look". And the thaw: the world being repainted, and wanting to see what each place had turned into. Not the score, not the silver (212, nothing to spend it on), not the flags.
+**Would I open it again tomorrow without being asked?** No; I'm finished, the way you're finished with a novel. I'd open it in a year. And I'd be watching for whatever these people make next.
+
