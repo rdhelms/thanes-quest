@@ -114,3 +114,27 @@ CLAUDE.md (the owner's vision) was also loaded. No story content beyond those na
 - DOESN'T FIT (noticed): walking through the square with the missing dog at my heel, Sigga, who notices everything, talks about Runa. 
 - DOESN'T FIT (noticed): when Ash "puts her nose into your hand", she isn't drawn anywhere in the pinewood; she turns up on the next screen.
 - The hatchet by the woodpile in the square was there all along; LOOK in the square never mentioned it. My fault or the game's? Half and half. An hour with bare fists.
+
+### The robbers (2 h 09)
+- Three bandits round a dead fire. A "Talk to" button on them. "Say it from there," says the big man. "He has not got up, and you are not sure he can." They haven't eaten the grain: "It's seed. You don't eat seed." "And tell him we're sorry Sigrun laughed... She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow. — Laughed. Three people in four lines.
+- Tried everything: OFFER SILVER ("It's ground we want. Silver won't grow."), LIGHT THEIR FIRE ("Every night," says the big man, not unkindly.), GIVE FIREWOOD, TELL THEM ABOUT GORM'S FIELD. Everything answered. I had the right idea (Gorm's field) and *couldn't* force it by typing it to them; I had to take their words to Gorm first. Then he does the sum himself, aloud: "What does a man who's got no field want with seed grain? He wants a field." And: "tell the one with the bow I'd just got out of bed. A man doesn't look his best."
+- "Halves," he says. "He'll be robbed." Best line in the game so far.
+- I've been two hours in and I've killed two wolves and no people. D&D players talk the bandits down all the time; no computer game lets you do it with *this* much sense. 
+- Editor's note: "He is quiet for a long time" / "for a long time" / "for a long moment" / "for a while". Everybody in this valley pauses for a long time before their good line. I've started to hear the drum.
+- DOESN'T FIT (noticed): GO TO THE BANDIT CAMP is "two hours on foot" and so was Brekka's, with the very same sentence; I'd just walked this one in three screens.
+- 2 h 19. The grain is home. "There's three more to feed now, so you'll not get the cheese." The three robbers are now in the inn, drawn and talkable. Eyvind on the seed: "I said if we ate it, we'd be what they say we are. We were that already. We just hadn't eaten it." Halla "put us by the door, so we can be got rid of quickly." The world keeps score of what I did. That's what Skyrim never does.
+- DOESN'T FIT (noticed, twice): LOOK in the inn doesn't mention the three new people nor the dog. TALK TO ODA (the young one, standing in the middle of the floor) gives "They are asleep, in the one coat": the two sleeping children. TALK TO ROBBERS gives me Gorm.
+- Found crafting: a "Make something" button by a fire lists what my bag could become. I'd picked up resin only because it was there; now I've a torch, and fire arrows want feathers. Discovered by walking near a fire with stuff. Good; hangs together with Toke's hint.
+- TOLD: Odd can put a "rime edge" on a blade with the rime-ice I broke off a rock.
+- 2 h 23. The first frozen box, the one whose tracks I read at minute 6. Children's boots, hardly worn. "You take the silver. You leave the boots." (I'd been told they went off "lighter, and quicker. They do not look back any more." Oh.) Two hours apart and it still landed. 
+- DOESN'T FIT: CAST FLAME AT BOX, words I'd used on another box with success, built a campfire this time because I was standing too far off. The game silently did something else (and cost mana). It should say "from here you'd only warm the air."
+
+### The watchtower (2 h 25)
+- TOLD (kept): Gorm's light at the tower. watchtower.png: a lovely, lonely screen.
+- The stone: "You do not learn the word so much as find it already in your mouth. It is ISKA: stillness. Said, it holds whatever is near you, **for as long as you hold still yourself**." 
+  I sat back. Marta. On that stool for nine days, her hand not moving on the furs, her lips moving once, a cold going through the hall. She's saying ISKA. She can't get up. She can't sleep. I had half the sum in the hall and the magic system has just handed me the other half, as a rule and not as a speech. This is the best use of a magic system in a story I've seen in a game. If that's right, then curing the girl means Marta letting go.
+- And the fires "lay down" that night: she stilled the valley.
+- Said it. "The falling snow stops. It does not land: each flake stops where it is, and hangs in the air like seed in a jar." And then: "**the campfire lies down flat on its sticks**, and the warmth goes out of your fingers as if somebody had drawn it out on a thread." The exact words the whole village has been using. So there it is: I did it with my own mouth, and I know what was done to Hollowmere and who did it. No cutscene. The game trusted me with it.
+  Did I see it coming? Yes, from the hall. Did it make sense looking back? Perfectly. The pleasure isn't surprise, it's proof.
+- (Prose: "like seed in a jar", "as fixed as nails", "on a thread": three similes in five sentences. One's enough. The jar.)
+- DOESN'T FIT (noticed): the tower "on a hill"; Gorm said "a morning down the south road" and it's two screens past the ford. LOOK tells me twice that the man is watching me ("The camper is on his feet with a bow..." "The man by the fire keeps to it, with an arrow on the string...").
