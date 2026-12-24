@@ -27,7 +27,12 @@ export const trails: TrailsDef = {
   kinds: {
     wolf: {
       prints: ['paws'],
-      seen: 'A line of wolf prints crosses the snow, going {way}.',
+      seen: [
+        'A line of wolf prints crosses the snow, going {way}.',
+        'There are wolf prints here, strung out in a line to the {way}.',
+        '{A wolf has|Wolves have} gone through here, and the prints head {way}.',
+        'A wolf track runs through here, {way}, as straight as if it had been ruled.',
+      ],
       read: [
         'Wolf prints, going {way} at an easy trot: {count} {wolf|wolves}, {by itself|single file, each set down in the last one\'s steps}. The prints are deep and lazy. {It has|They have} eaten well, and {is|are} going back to something.',
         'The wolf prints go on {way}. Here {it|one of them} stopped, and sat, and scratched, and went on.',
@@ -37,7 +42,11 @@ export const trails: TrailsDef = {
       old: 'They are old, though: rounded at the edges and half full of snow. Nothing has come back along them for a day or two.',
       start: BEHIND,
       near: 'They are not going much further. Whatever {it is|they are} going back to lies over the next rise, {way}.',
-      endSeen: 'Wolf prints come in over the snow from the {from}, to the kill.',
+      endSeen: [
+        'Wolf prints come in over the snow from the {from}, to the kill.',
+        'Wolf prints from the {from} come as far as the kill, and stop.',
+        'A wolf track comes in from the {from}, and ends at the kill.',
+      ],
       end: 'The wolf prints come in from the {from} and go no further than the kill. This is what {it|they} kept coming back to.',
       follow: 'You follow the wolf prints {way}.',
       back: 'You follow the wolf prints back the way they came, {from}.',
@@ -50,7 +59,13 @@ export const trails: TrailsDef = {
     },
     bear: {
       prints: ['bear'],
-      seen: 'A bear\'s prints cross the snow here, broad and far apart, going {way}.',
+      seen: [
+        'A bear\'s prints cross the snow here, broad and far apart, going {way}.',
+        'There are bear prints here, each as wide as a plate, going {way}.',
+        'A bear\'s track goes through here, {way}, at a walk.',
+        'Something heavy went by here, going {way}. The prints have claws.',
+        'Bear prints go across from one side to the other here, {way}, and nothing else has walked near them.',
+      ],
       read: [
         'Prints as broad as a platter, the hind foot set down in the fore, going {way} without hurry: {a bear|bears}. Every so often the snow is scraped flat where something was dragged, and set down, and taken up again.',
         'The bear prints go on {way}. Here {it|one of them} stood up on its hind legs to look about, and the prints of the hind feet are as deep as buckets.',
@@ -61,7 +76,12 @@ export const trails: TrailsDef = {
       start: BEHIND,
       company: 'Wolves have gone with it, in its prints and either side of them. A bear that eats well is worth following, if you are a wolf.',
       near: 'Home is not far: over the next rise, {way}.',
-      endSeen: 'Broad bear prints come in from the {from}, to the den.',
+      endSeen: [
+        'Broad bear prints come in from the {from}, to the den.',
+        'Bear prints come in from the {from}, old ones under new ones, and all of them end at the den.',
+        'From the {from} a bear\'s track comes straight in to the den.',
+        'There is a track worn in to the den from the {from}, as wide as a bear.',
+      ],
       end: 'The bear prints come in from the {from}, and everything that was dragged went the same way: in to where {it lies|they lie} up, among the bones of whatever was dragged home before.',
       follow: 'You follow the bear prints {way}, keeping well wide of them.',
       back: 'You follow the bear prints back the way they came, {from}.',
@@ -73,7 +93,12 @@ export const trails: TrailsDef = {
     },
     band: {
       prints: ['boots', 'boots', 'boots'],
-      seen: 'Boot prints cross the snow here, going {way}: {one pair, heavy|{count} pairs, together}.',
+      seen: [
+        'Boot prints cross the snow here, going {way}: {one pair, heavy|{count} pairs, together}.',
+        'There is a track of boot prints here, going {way}, {made by one person|trodden by several people}.',
+        '{Somebody|A band of people} in heavy boots went through here. The prints go {way}.',
+        'Heavy boot prints go through here, {way}, {all of one size|of several sizes}.',
+      ],
       read: [
         'Boots: {one pair, heavy, walking as if the country were his|{count} pairs, heavy, walking together and not caring who sees}, going {way}.' + once('band', '', ' Things have been dropped and left: a crust, a strap, a bone gnawed white.'),
         'The boot prints go on {way}, trodden into a path. Beside them runs a smooth furrow, where a sack was dragged. Whatever was taken, it is going home with them.',
@@ -83,7 +108,11 @@ export const trails: TrailsDef = {
       old: 'The heel-marks are full of snow and glazed over, though. Nobody has come back along them for a day or two.',
       start: BEHIND,
       near: 'Wherever {he keeps|they keep} what {he takes|they take} is close: over the next rise, {way}. You could go round.',
-      endSeen: 'Heavy boot prints come in from the {from}, trodden into a path.',
+      endSeen: [
+        'Heavy boot prints come in from the {from}, trodden into a path.',
+        'A path of boot prints comes in from the {from}.',
+        'Boot prints come in from the {from}, a great many, going both ways.',
+      ],
       end: 'The boot prints come in from the {from}, trodden into a path, to where {he keeps|they keep} what {he takes|they take}. Whatever was in the sack is here somewhere.',
       follow: 'You follow the boot prints {way}, keeping off the path they trod.',
       back: 'You follow the boot prints back the way they came, {from}.',

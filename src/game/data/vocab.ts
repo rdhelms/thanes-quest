@@ -61,6 +61,7 @@ export const vocab: VocabDef = {
     haggle: ['bargain', 'negotiate', 'haggle with', 'bargain with', 'beat down', 'offer half', 'offer less', 'pay half', 'pay less', 'half', 'haggle over'],
     light: ['ignite', 'kindle', 'burn', 'make', 'build', 'start'],
     dig: ['shovel'],
+    bury: ['inter', 'lay to rest', 'dig a grave for', 'dig graves for', 'dig a grave', 'dig graves'],
     swim: ['wade', 'dive'],
     listen: ['hear'],
     smell: ['sniff'],

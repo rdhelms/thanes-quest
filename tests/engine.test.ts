@@ -1629,10 +1629,10 @@ describe('a world that notices', () => {
     expect(type(cold, 'look')[0]).toContain('gone where there is a fire');
 
     const lit = thane('ford');
-    // And the three with no home to be sent to (data/settle.ts).
-    expect(folk(lit, 'inn')).toEqual(['dagny', 'halla', 'hild', 'torunn']);
+    // And two of the three with no home to be sent to (data/settle.ts): the first is out in the square, asking.
+    expect(folk(lit, 'inn')).toEqual(['dagny', 'halla', 'torunn']);
     expect(folk(lit, 'hall')).toEqual(['marta', 'tova']);
-    expect(folk(lit, 'village')).toEqual(['odd', 'sigga']);
+    expect(folk(lit, 'village')).toEqual(['hild', 'odd', 'sigga']);
     expect(folk(lit, 'pinewood')).toEqual(['toke']);
     expect(folk(lit, 'farm')).toEqual(['gorm']);
     // Fenn is down on the shore every morning, until he has back what he goes there to look at.
@@ -2163,7 +2163,7 @@ describe('places with names of their own', () => {
     sim.p.y = runa.y;
     type(sim, 'talk to runa');
     const said = type(sim, 'ask runa about news').join(' ');
-    expect(said).toMatch(/bell|dead oak|wall of ice|stone table/);
+    expect(said).toMatch(/bell|dead oak|gate|stone/);
     expect(Object.keys(sim.state.flags).some((k) => k.startsWith('goal.'))).toBe(true);
   });
 });
@@ -3642,7 +3642,8 @@ describe('the night the hearth is lit', () => {
     shell.keyDown('Escape');
     typed(shell, 'leave');
     expect(shell.sim.state.room).toBe('village');
-    expect(folk(shell)).toEqual(['odd', 'sigga']);
+    // And Hild, who has been waiting for somebody to ask.
+    expect(folk(shell)).toEqual(['hild', 'odd', 'sigga']);
   });
 });
 
@@ -3952,13 +3953,13 @@ describe('the thaw, where it can be seen', () => {
     expect(type(winter, 'look at snowman')[0]).toBe(content.text.notHere);
 
     // Lit hearths are not enough to let them out: it is still the coldest winter anyone can remember.
-    expect(thane('village').rs.actors.map((a) => a.ref).sort()).toEqual(['odd', 'sigga']);
+    expect(thane('village').rs.actors.map((a) => a.ref).sort()).toEqual(['hild', 'odd', 'sigga']);
 
     const sim = thane('ford');
     Object.assign(sim.state.flags, { 'winter.broken': true, 'thaw.home': true });
     sim.enterRoom('village', 250, 160);
     sim.drain();
-    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'odd', 'sigga']);
+    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'hild', 'odd', 'sigga']);
     sim.step([{ t: 'say', line: 'talk to the girl' }]);
     const ev = sim.drain();
     expect(says(ev)[0]).toContain("It's the Elder");
@@ -3984,7 +3985,7 @@ describe('the thaw, where it can be seen', () => {
     expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
     sim.state.flags['hall.thaw'] = false;
     sim.enterRoom('village', 160, 150);
-    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'odd', 'sigga']);
+    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'hild', 'odd', 'sigga']);
   });
 
   it('comes south behind whoever ended the winter: at once if they walk, half a day late if a coal carried them', async () => {
@@ -4415,7 +4416,10 @@ describe('the hollow', () => {
     expect(sim.rs.actors.filter((a) => a.kind === 'enemy').length).toBe(2);
     // Where they walked, they have sat down, facing the way they were going.
     sim.enterRoom(wood, 160, 150);
-    expect(type(sim, 'look')[0]).toContain(content.frontier!.text.deadRestSeen!);
+    const said = type(sim, 'look')[0];
+    expect([content.frontier!.text.deadRestSeen!].flat().some((s) => said.includes(s))).toBe(true);
+    // And there it is in the picture, sitting, seen from behind.
+    expect((sim.room.scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []).filter((p) => p.v === 'sit-up').length).toBe(1);
     expect(type(sim, 'look at the dead')[0]).toContain('It does not get up');
     sim.enterRoom('northgate', 160, 150);
     expect(type(sim, 'look')[0]).toContain('like men at the end of a long watch');
@@ -4424,7 +4428,7 @@ describe('the hollow', () => {
     sim.state.flags['tree.cut'] = true;
     sim.enterRoom('hangtree', 160, 160);
     sim.rs.actors = [];
-    expect(type(sim, 'look')[0]).toContain('as if into a bed');
+    expect(type(sim, 'look')[0]).toContain('as if in a bed');
     // And the people out there have noticed.
     sim.enterRoom(wildId(...homes(content).brekka), 160, 140);
     stand(sim, 'brekka', 14);
@@ -4521,7 +4525,7 @@ describe('the reavers\' dead', () => {
     sim.rs.actors = [];
     expect(type(sim, 'look')[0]).toContain('goes away north');
     sim.state.flags['winter.broken'] = true;
-    expect(type(sim, 'look')[0]).toContain('before they went');
+    expect(type(sim, 'look')[0]).toContain('They went north');
     const late = thane('hangtree', 174, 150);
     late.state.flags['winter.broken'] = true;
     late.rs.actors = [];

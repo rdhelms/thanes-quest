@@ -73,6 +73,7 @@ export const settle: SettleDef = {
   if: [{ flag: 'hearth.lit' }],
   // Before the thaw: those who came in out of the country when the fires went, and are on the floor of the inn.
   winter: { until: [{ flag: 'thaw.home' }], who: ['hild', 'torunn', 'dagny'], wood: 3 },
+  first: { who: 'hild', brings: ['smokedmeat'], beside: ['nails', 'smokedmeat'], comes: 400 },
   talk: settleTalkDef,
   sites: {
     '1,3': { who: 'hild', kin: 'settlerlad', trade: 'herder' },
@@ -133,7 +134,17 @@ export const settle: SettleDef = {
     unfit: 'Somebody could live here, but not before the winter is over. Nobody would come out this far in it, and what you did would be under the snow by then. There are people at the inn in Hollowmere who would take a house nearer in.',
     unfitHome: 'There is room by your hut for another. But nobody will be coming up from the south to live in one until the winter is over.',
     mendInside: 'The hole is over the far end. You would mend it from inside.',
+    // Whoever is next to want a roof, come out into the square to say so.
+    asks: '"You\'re the one with the ring." A broad woman with a crook comes across the square to you, with all she owns in a bundle. "I\'m Hild. I\'ve been on Halla\'s floor since the fires went. There\'s a house standing empty at %p, %d of here, and it only wants its roof mended.',
+    'asks.kept': ' And there\'s %k on the doorstep.',
+    'asks.after': '"\n\nShe puts something wrapped in cloth into your hands. "That\'s meat, to hang under the eaves, so it looks lived in. Get a fire lit there, and I\'ll see the smoke."',
+    'asks.beside': '"You\'re the one with the ring." A broad woman with a crook comes across the square to you, with all she owns in a bundle. "I\'m Hild. I\'ve been on Halla\'s floor since the fires went. I had a house picked out, and now I hear it\'s yours." She does not sound put out. "There\'s room beside %p for another."\n\nShe puts a bag of nails into your hands, and something wrapped in cloth on top of it. "And that\'s meat, to hang under the eaves. Get a fire lit there, and I\'ll see the smoke."',
+    'asks.torunn': '"There\'s one off that floor," says Torunn. "I\'m next."',
+    'asks.dagny': '"I\'ve the whole of Halla\'s floor to myself now," says Dagny. "I find I don\'t want it."',
+    asked: '%w would live here. ',
+    unbegun: 'It wants %s.',
     begun: 'You have begun on it. It still wants %s.',
+    'first.asked': 'This is the house %w spoke of. It wants %s.',
     'first.hut': 'Nobody lives here now, but somebody could.',
     'first.hut.winter': 'Nobody lives here now, but somebody could. There are people at the inn who would.',
     'first.camp.winter': 'There is good ground here for a hut, now that nobody else wants it. There are people at the inn who would live in one.',
@@ -171,6 +182,10 @@ export const settle: SettleDef = {
     notYet: 'A fire is the last thing. It still wants %s.',
     soon: 'That can be seen a long way off, and there are people looking for a roof. Somebody will come, in the next day or so.',
     soonWinter: 'That can be seen from the rise above Hollowmere, and %w has been watching for it. Expect somebody here by daylight, in the next day or so, if the weather allows.',
+    soonFirst: 'That can be seen from the rise above Hollowmere, and %w has been watching for it. It is not far. If you wait a little, you will see %w come.',
+    soonNight: 'That can be seen from the rise above Hollowmere, and %w has been watching for it. Expect %w at first light.',
+    waitingFirst: 'The fire is lit and there is smoke at the roof. %w is on the way.',
+    waitingNight: 'The fire is lit and there is smoke at the roof. %w will come at first light.',
     soonFoul: 'That could be seen from the rise above Hollowmere, if anything could. Nobody will set out in this. %w will come when it has blown over.',
     waitingWinter: 'The fire is lit and there is smoke at the roof. %w will come by daylight, in the next day or so.',
     waitingFoul: 'The fire is lit and there is smoke at the roof. Nobody will set out in this weather. %w will come when it has blown over.',
@@ -183,6 +198,7 @@ export const settle: SettleDef = {
     // Somebody comes.
     arrives: '%s has come to live at %p. There is a road there now, and it is on your map.',
     arrivesHere: 'Somebody is coming up the road with a pack: %s. They have seen the smoke.',
+    arrivesFirst: 'Hild is coming up the road, with her crook and her bundle. She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle.',
     grewHere: 'Somebody else has come up the road to live here too.',
     sleptAlone: 'You bar the door, and sleep on the floor by the fire you lit. It is light when you wake, and you are whole.',
     slept: 'They make you up a bed by the fire, and ask for nothing. You sleep until it is light, and wake whole.',
@@ -313,7 +329,7 @@ const buying = (s: Sale, silver = s.silver): NonNullable<CharDef['menu']>[number
 
 function settler(id: string, name: string, nouns: string[], trade: string, spec: CharSpec, lookAt: string, talk: string): CharDef {
   return {
-    id, name: `${name} the ${trades[trade].name}`, nouns: [id, ...nouns], spec, look: lookAt, talk: greet(id, talk),
+    id, name: `${name} the ${trades[trade].name}`, nouns: [id, ...nouns], spec, look: lookAt, talk: [{ if: [HERE, on('kind:home'), { not: { flag: `met.${id}` } }], say: '', do: [{ set: `met.${id}` }, { run: 'settle', arg: 'talk' }] }, ...(greet(id, talk) as Exclude<Topic, string>)],
     // Anything else they are asked about is answered from how things stand (settletalk.ts).
     topics: { work: WORK[trade], name: `"${name}."` },
     menu: [...(trades[trade].sells ?? []).map((s) => ({ ...buying(s), if: [HERE] })), ...waiting(id), ...country(id), { label: 'Ask for a bed for the night', say: 'sleep', if: [HERE, { night: true }] }],

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { crossingAt, edgeOf, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
-import { wayTo } from '../src/game/behaviours';
-import type { Sim } from '../src/engine/sim';
+import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { tellings } from '../src/engine/glimpse';
+import { setJob, wantsDoing, wayTo } from '../src/game/behaviours';
+import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { game, type, walk } from './helpers';
 
@@ -267,7 +268,7 @@ describe('the marches', () => {
     [sim.p.x, sim.p.y] = [runa.x + 14, runa.y];
     sim.state.flags['runa.met'] = true;
     const said = type(sim, 'ask runa about work').join(' ');
-    expect(said).toContain('stone table');
+    expect(said).toContain('three great stones');
     // The pass she names is one, and is the way to go.
     const pass = passBetween(content, at, f.grid.dolmen)!;
     expect(isPass(content, pass[0], pass[1])).toBe(true);
@@ -351,5 +352,62 @@ describe('quiet country', () => {
     sim.behaviours.bountyOffer?.(sim, 'Marta');
     const room = String(sim.state.flags['bounty.room']);
     expect(lived(room)).toBe(true);
+  });
+
+  it('keeps the dead where the Elder sent somebody to put them down, however long they are watched first', () => {
+    const at = findNear(content, 0, 0, ['deadwood'], 20, 3, (x, y) => wantsDoing(game(), x, y))!;
+    const room = wildId(at.x, at.y);
+    const dead = (sim: Sim): number => sim.rs.actors.filter((a) => a.kind === 'enemy' && content.enemies[a.ref].undead).length;
+    const watch = (sent: boolean): Sim => {
+      const sim = game();
+      if (sent) setJob(sim, at, 'Marta');
+      sim.enterRoom(room, 10, 190);
+      for (let i = 0; i < 3000; i++) sim.step();
+      return sim;
+    };
+    expect(dead(watch(false))).toBe(0);
+    const sim = watch(true);
+    expect(dead(sim)).toBeGreaterThan(0);
+    for (const a of [...sim.rs.actors]) if (a.kind === 'enemy') hitEnemy(sim, a, 999, 'blade');
+    expect(sim.state.flags['bounty.done']).toBe(true);
+  });
+
+  it('counts a job done, by day or by night, where whatever she wanted gone has gone already', () => {
+    const at = findNear(content, 0, 0, ['deadwood'], 20, 3, (x, y) => wantsDoing(game(), x, y))!;
+    for (const hour of [0.2, 0.7]) {
+      const sim = game();
+      setJob(sim, at, 'Marta');
+      sim.state.flags['winter.broken'] = sim.state.flags['thaw.home'] = true;
+      sim.state.tick = Math.round((3 + hour) * DAY_LENGTH);
+      sim.enterRoom(wildId(at.x, at.y), 160, 150);
+      expect(sim.state.flags['bounty.done']).toBe(true);
+    }
+  });
+});
+
+describe('the country further out', () => {
+  /** The places of these rings: what opens and fills their descriptions, and what lives in them by day and night. */
+  const country = (from: number, to: number) => {
+    const at = new Map<string, { said: Set<string>; lives: string }>();
+    for (let y = -to; y <= to; y++)
+      for (let x = -to; x <= to; x++) {
+        const room = Math.max(Math.abs(x), Math.abs(y)) < from ? undefined : roomOf(content, wildId(x, y));
+        if (room) at.set(`${x},${y}`, { said: new Set(tellings(room.look).pop()!.split(/(?<=[.!?]"?)\s+/)), lives: (room.spawns ?? []).map((s) => s.kind).sort().join() });
+      }
+    let read = 0, again = 0, met = 0, same = 0;
+    for (const [k, one] of at) {
+      const [x, y] = k.split(',').map(Number);
+      const near = [-1, 0, 1].flatMap((i) => [-1, 0, 1].flatMap((j) => (i || j ? [at.get(`${x + i},${y + j}`)!] : []))).filter(Boolean);
+      for (const s of one.said) read++, (again += Number(near.some((n) => n.said.has(s))));
+      if (one.lives) met++, (same += Number(near.some((n) => n.lives === one.lives)));
+    }
+    return { again: again / read, same: same / met };
+  };
+
+  it('is told in as many ways as the near country, and has as many different things living in it', () => {
+    const near = country(1, 5);
+    const far = country(11, 14);
+    expect(far.again).toBeLessThan(near.again);
+    expect(far.same).toBeLessThan(near.same + 0.05);
   });
 });

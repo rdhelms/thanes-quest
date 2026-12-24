@@ -39,7 +39,12 @@ const icebox: FindDef = {
   biomes: ['pines', 'open', 'deadwood', 'crags', 'ruin', 'camp', 'mere'],
   odds: 0.08,
   purse: 14,
-  seen: 'Something square is frozen into a hummock of ice at the foot of a drift.',
+  seen: [
+    'Something square is frozen into a hummock of ice at the foot of a drift.',
+    'A lump of dirty ice lies here, as big as a barrel, with something square inside it.',
+    'There is a hump of ice here with corners showing through it: a box, by the shape.',
+    'Something has been frozen into a block of ice here, and it has straight sides.',
+  ],
   seenWhen: [
     { if: [opened, thawed], seen: 'A box stands open in a puddle of ice at the foot of a drift.' },
     { if: [thawed], seen: 'A box stands in a puddle of ice at the foot of a drift, thawed out.' },
@@ -222,7 +227,12 @@ const bundle: FindDef = {
   at: 'tree',
   odds: 0.08,
   purse: 8,
-  seen: 'High on a bough of one of the pines, something hangs on a cord.',
+  seen: [
+    'High on a bough of one of the pines, something hangs on a cord.',
+    'Something on a cord is hanging in one of the pines, higher than you can reach.',
+    'A bundle hangs from a bough of one of the pines, well up, turning on its cord.',
+    'There is something tied up in one of the pines here, on a long cord.',
+  ],
   seenWhen: [
     { if: [felled], seen: 'One of the pines lies along the snow beside its stump.' },
     { if: [down], seen: 'A cut cord hangs from a high bough of one of the pines.' },
@@ -346,7 +356,12 @@ const sunk: FindDef = {
   at: 'ice',
   odds: 0.3,
   purse: 22,
-  seen: 'Out on the ice, something dark lies under it.',
+  seen: [
+    'Out on the ice, something dark lies under it.',
+    'There is a dark shape under the ice, some way out.',
+    'Something is lying on the bottom, dark, under the ice.',
+    'Under the ice, out from the shore, is something that is not a rock.',
+  ],
   seenWhen: [
     { if: [taken], seen: 'Out on the mere is a patch of new white ice, the shape of a hole.' },
     { if: [held], seen: 'Out on the mere, a box sits frozen into a patch of new white ice.' },
@@ -455,13 +470,18 @@ const sunk: FindDef = {
 // A hunter's store under a heap of stones.
 
 const lifted = flag('{here}.lifted');
-const LIFT = ['open cairn', 'take cairn', 'dig cairn', 'dig', 'push cairn', 'pull cairn', 'open chest', 'take menhir', 'pull menhir', 'dig menhir'];
+const LIFT = ['open cairn', 'take cairn', 'dig cairn', 'dig', 'push cairn', 'pull cairn', 'open chest', 'open menhir', 'take menhir', 'push menhir', 'pull menhir', 'dig menhir'];
 
 const store: FindDef = {
   id: 'store',
   biomes: ['open', 'crags', 'ruin', 'pines'],
   odds: 0.16,
-  seen: 'Somebody has heaped stones over something here, too carefully for it to be a grave.',
+  seen: [
+    'Somebody has heaped stones over something here, too carefully for it to be a grave.',
+    'There is a heap of stones here, fitted together with some care.',
+    'A low mound of stones stands here, a little too tidy to have fallen that way.',
+    'Stones have been piled over something here, with small ones pushed into the gaps between the big ones.',
+  ],
   seenWhen: [{ if: [lifted], seen: 'A heap of stones has been pulled apart here.' }],
   when: [
     { if: [not(lifted)], prop: { t: 'cairn' } },

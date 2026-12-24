@@ -655,7 +655,7 @@ describe('a Thane', () => {
     expect(bot.say('ask the elder about the cup')).toContain('Yours');
     bot.door('village');
     expect(bot.say('look')).toContain('a drip at every eave');
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(4);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(5);
     expect(bot.say('deeds')).toBe('');
 
     keep('n-feast', bot);
@@ -668,7 +668,7 @@ describe('a Thane', () => {
     bot.travel('northgate');
     expect(bot.say('look')).toContain('like men at the end of a long watch');
     bot.travel('hangtree');
-    expect(bot.say('look')).toContain('before they went');
+    expect(bot.say('look')).toContain('They went north');
     bot.waitFor('word:orun');
     expect(bot.say('orun')).toContain('a lid');
     bot.walkTo(204, 140, 12);

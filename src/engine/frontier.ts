@@ -6,7 +6,7 @@
 import { buildScene } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, TollDef, TrailWords } from './types';
+import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
@@ -15,7 +15,7 @@ import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home'
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
-import { settlePass } from './settle';
+import { beside, settlePass } from './settle';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
@@ -74,6 +74,19 @@ function namesFor(c: Content, X: number, Y: number): string[] {
 
 /** Of the ways a thing can be told, the one this place has. */
 const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ? v[k % v.length] : v);
+/** One of several, by the cell, so that no place has the same one as any that touches it (of four or more). */
+const spread = (X: number, Y: number, n: number): number => (((X + 2 * Y) % n) + n) % n;
+const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
+/** Out past the first march, and past the last of those that keep what is inside them tame. */
+const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
+const untamed = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[(c.frontier!.marches.within?.length ?? 0) - 1] ?? Infinity);
+/** What lives in a kind of country at its worst, out where that is all there is: one of several companies, by the cell. */
+function company(c: Content, biome: string, X: number, Y: number, kinds: string[], top: boolean): { kinds: string[]; most: number } {
+  const others = top && untamed(c, X, Y) ? c.frontier!.lifeToo?.[biome] : undefined;
+  if (!others?.length) return { kinds, most: Infinity };
+  const k = spread(X, Y, others.length + 1);
+  return k ? { kinds: others[k - 1], most: others[k - 1].length } : { kinds, most: Infinity };
+}
 export function nameAt(c: Content, X: number, Y: number): string {
   const f = c.frontier!;
   let n = nameCache.get(c);
@@ -145,7 +158,8 @@ export function openingAt(c: Content, X: number, Y: number): string {
     for (const [x, y] of r ? ring : [[0, 0] as [number, number]]) {
       const biome = kindAt(c, x, y);
       if (!biome || biome === 'valley') continue;
-      const all = (f.text[biome as Biome] ?? f.text.crags).look;
+      const here = f.text[biome as Biome] ?? f.text.crags;
+      const all = [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
       const start = mix(x, y, f.seed, 47) % all.length;
       const nearby = (line: string): number => (o!.used.get(line) ?? []).filter(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART).length;
       let line = all[start];
@@ -298,7 +312,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     const at = lit && v ? parseWild(lit[1]) : null;
     const cell = at && cells.get(key(at[0], at[1]));
     if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
-    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' ? c.settle?.home : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
+    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' && c.settle ? beside(c.settle, c.settle.sites[at.join(',')]) : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
   }
   if (at) {
     const here = cells.get(key(at[0], at[1]));
@@ -532,7 +546,8 @@ export function keeperAt(c: Content, X: number, Y: number): string | null {
   const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
   const tiers = f.life[biome] ?? [[]];
-  const kinds = tiers[Math.min(tiers.length - 1, Math.ceil(level / 2), cap)];
+  const tier = Math.min(tiers.length - 1, Math.ceil(level / 2), cap);
+  const { kinds } = company(c, biome, X, Y, tiers[tier], tier === tiers.length - 1);
   if (!kinds.length || crowd < 1) return null;
   const q = f.quiet;
   const still = stream(mix(X, Y, f.seed, 211));
@@ -1075,7 +1090,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Under the last wall the dead stand at the foot of it, as far as they can go, and nothing else is there.
   const atWall = !!deadRoad && f.northWall !== undefined && deadRoad.side === 'n' && Y === -f.northWall && walls.includes('n');
   const tiers = deadRoad ? deadRoad.life : f.life[biome] ?? [[]];
-  const kinds = tiers[tier(tiers.length)];
+  const { kinds, most } = deadRoad ? { kinds: tiers[tier(tiers.length)], most: Infinity } : company(c, biome, X, Y, tiers[tier(tiers.length)], tier(tiers.length) === tiers.length - 1);
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
   // The roads straight into the middle of the valley are kept clear altogether.
   const quiet = valley && Math.abs(X) + Math.abs(Y) <= (valley.quiet ?? 0);
@@ -1090,7 +1105,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // How many would live here: drawn even where none do, so the rest of the place comes out the same.
   const might = peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
-  const count = empty || hold ? 0 : Math.min(might, crowd, deadRoad?.most ?? Infinity);
+  const count = empty || hold ? 0 : Math.min(might, crowd, most, deadRoad?.most ?? Infinity);
   const spawns: SpawnDef[] = [];
   for (let k = 0; k < might; k++) {
     const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, ...(valley ? { when: 'day' as const } : {}) };
@@ -1121,7 +1136,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const all = beasts ? (den ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
     // A warning that speaks of a bow is given only where one of them has one.
     const bow = dwellers.some((sp) => c.enemies[sp.kind]?.ai === 'archer');
-    const ways = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
+    const fit = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
+    // Nor is one that speaks of several, by one alone.
+    const alone = fit.filter((w) => !/^Wolves|\bone of them\b/.test(w));
+    const ways = dwellers.length > 1 || !alone.length ? fit : alone;
     const warn = ways[Math.floor(kr() * ways.length)];
     dwellers.forEach((sp, k) => {
       sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));
@@ -1405,8 +1423,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (leg && trailTold) {
     const { fill, count, company } = trailTold;
     // Of the ways the same thing can be told, this place's own.
-    const told = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[mix(X, Y, f.seed, 9213) % v.length] : v);
-    const w = { ...trailTold.w, old: told(trailTold.w.old)!, start: told(trailTold.w.start) };
+    const one = (v: Told | undefined): string | undefined => (Array.isArray(v) ? v[mix(X, Y, f.seed, 9213) % v.length] : v);
+    const w = { ...trailTold.w, old: one(trailTold.w.old)!, start: one(trailTold.w.start), seen: saidAt(trailTold.w.seen, X, Y), endSeen: saidAt(trailTold.w.endSeen, X, Y) };
     const tr = stream(mix(X, Y, f.seed, 9203));
     const last = leg.trail.cells.length - 1;
     const by = leg.trail.by;
@@ -1480,14 +1498,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Where the dead walked by day, they are still to be seen once they walk no longer.
   const walker = spawns.find((sp) => sp.when !== 'night' && c.enemies[sp.kind]?.undead);
   const rested = !!(walker && c.rest && f.text.deadRest);
+  const deadRestSeen = f.text.deadRestSeen && saidAt(f.text.deadRestSeen, X, Y);
   if (walker && rested) {
+    const sat = { t: 'folk', x: walker.x, y: walker.y, seed: f.text.wallDead?.seed ?? 9, v: 'sit-up' };
+    when.push({ if: c.rest!, props: [sat] });
     things.push({ id: 'atrest', nouns: f.text.deadRestNouns ?? ['bones'], x: walker.x, y: walker.y, reach: 400, hidden: true, look: f.text.deadRest! });
     rules.push({ enter: true, if: c.rest, do: [{ show: 'atrest' }] });
   }
 
   // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
   const homeward = (w: Side): boolean => (w === 'n' ? Y > 0 : w === 's' ? Y < 0 : w === 'e' ? X < 0 : X > 0);
-  const far = level >= 3 && !inside && walls.some((w) => homeward(w) && edgeOf(c, X, Y, w) === 'pass') ? ' ' + f.text.deep : '';
+  const far = level >= 3 && !inside && walls.some((w) => homeward(w) && edgeOf(c, X, Y, w) === 'pass') ? ' ' + saidAt(f.text.deep, X, Y) : '';
   // The walls, as the country round them describes them.
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
@@ -1564,8 +1585,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const isSet = (fl: string[]): Cond[] => fl.map((flag) => ({ flag }));
   const lookWhen: LookWhen[] = [
     ...(atWall && f.text.wallDead && c.rest?.length ? [{ if: c.rest, look: describe(wayText(), false, ' ' + f.text.wallDead.restedSeen) }] : []),
-    ...(rested && f.text.deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${f.text.deadRestSeen}` })) : []),
-    ...(rested && f.text.deadRestSeen ? [{ if: c.rest!, look: `${look} ${f.text.deadRestSeen}` }] : []),
+    ...(rested && deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${deadRestSeen}` })) : []),
+    ...(rested && deadRestSeen ? [{ if: c.rest!, look: `${look} ${deadRestSeen}` }] : []),
     ...(left && biome === 'camp' && !bare ? [{ if: [...f.gone!.if, { quiet: true } as Cond], look: f.gone!.look }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
     ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
@@ -1580,7 +1601,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // What has been found here is part of how the place looks, as it now stands.
   if (found) {
     const { def, fill } = found;
-    const seen = fill(def.seen);
+    const seen = fill(saidAt(def.seen, X, Y));
     const states = (def.seenWhen ?? []).map((w) => ({ if: fill(w.if), seen: fill(w.seen) }));
     const plain = lookWhen.splice(0);
     for (const st of states) {
@@ -1601,7 +1622,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(valley || peaceful ? { haven: true } : {}),
     ...(hold && out && !hold.cross?.kept ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
     // The prints, last: at the end of a trail they come to whatever was found there.
-    look: `${found ? `${look} ${found.fill(found.def.seen)}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
+    look: `${found ? `${look} ${found.fill(saidAt(found.def.seen, X, Y))}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
     ...(lookWhen.length ? { lookWhen: trailSeen ? lookWhen.map((e) => ({ ...e, look: `${e.look} ${trailSeen}` })) : lookWhen } : {}),
     scene: { kind: 'outdoor', horizon: hz, walkTop, layers, props, ...(when.length ? { when } : {}) },
     ...(afar ? { afar } : {}),

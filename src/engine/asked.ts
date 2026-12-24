@@ -3,7 +3,7 @@
 // here would know (the night, the ford, where Odd is); something else they would say themselves that
 // touches on it; and, failing that, that it was only something to say.
 
-import { parseWild, homes, roomOf, wayTo } from './frontier';
+import { cellOf, parseWild, homes, roomOf, wayTo } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
 import { settlerSays, settlerShrugs, skyWords } from './settletalk';
@@ -62,6 +62,21 @@ function wantedName(sim: Sim, who: string): string {
   return p ? calledIn(sim, p).replace(/^the /, '') : '\n';
 }
 
+/** The way to a place from here, as somebody would say it. */
+function wayThere(sim: Sim, id: string): string {
+  const from = cellOf(sim.content, sim.state.room);
+  const to = cellOf(sim.content, id);
+  return from && to ? wayTo(to[0] - from[0], to[1] - from[1]) : '';
+}
+
+/** Somebody has said where a place is: it is marked on the map until it has been found. */
+export function pointOut(sim: Sim, id: string): void {
+  const f = sim.state.flags;
+  if (f[`seen.${id}`] || f[`goal.${id}`]) return;
+  f[`goal.${id}`] = id;
+  sim.note('The place is marked on your map.');
+}
+
 /** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
 export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
   const say = (text: string): true => (sim.say(text, def.name), true);
@@ -83,7 +98,9 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
     const at = person.length === 1 ? whereabouts(sim, person[0].id) : null;
     const fits = (f: CommonFact): boolean => f.words.split(' ').some((x) => same(x, w)) && !f.not?.includes(def.id) && all(sim, f.if);
     const fact = common.facts.find(fits);
-    const told = fact && fact.says[common.full.includes(def.id) ? 1 : 0].replace('%sky', skyWords(sim).now);
+    const way = fact?.place ? wayThere(sim, fact.place) : '';
+    const told = fact && (fact.own?.[def.id] ?? fact.says[common.full.includes(def.id) ? 1 : 0]).replace('%sky', skyWords(sim).now).replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase()));
+    if (told && fact.place) return say(told), pointOut(sim, fact.place), true;
     const also = mentioned(sim, w) || fact ? alsoSays(sim, def, w) : null;
     if (also && (!told || fact.after)) return say(also);
     if (told) return say(told);

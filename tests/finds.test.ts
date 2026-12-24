@@ -56,7 +56,7 @@ describe('finds out in the country', () => {
         const [x, y] = parseWild(room)!;
         expect(finds.find((f) => f.id === id)!.biomes, room).toContain(kindAt(content, x, y));
         // And the place says in its description that something is there.
-        expect(roomOf(content, room)!.look, room).toContain(finds.find((f) => f.id === id)!.seen);
+        expect([finds.find((f) => f.id === id)!.seen].flat().filter((s) => roomOf(content, room)!.look.includes(s)).length, room).toBe(1);
         // With nothing left over to fill in.
         expect(JSON.stringify(roomOf(content, room)), room).not.toMatch(/\{(here|purse|half|look|inside|orun|trinket|trinketName)\}/);
       }
@@ -221,6 +221,13 @@ describe('a sledge under the ice of a mere', () => {
     const hp = sim.p.hp;
     expect(type(sim, 'grab the box')[0]).toContain('The cold takes your arm');
     expect(sim.p.hp).toBeLessThan(hp);
+  });
+});
+
+describe('a hunter\'s store', () => {
+  it('has its stones lifted off by the button that says so, and by any plain way of saying it', () => {
+    expect(offered(beside('store'))).toContain('lift the stones off');
+    for (const line of ['lift the stones off', 'move the stones', 'dig under the stones', 'open the cairn']) expect(type(beside('store'), line)[0], line).toContain('You lift the stones off');
   });
 });
 
