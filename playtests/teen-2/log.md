@@ -392,3 +392,5 @@ And then I killed a bear.
 - Nearest to wow: kneeling with her, and "The boy's breath finishes going out of him", then the coal. Then: the whole map turning brown and wet. Then Asgerd: "It's staying a door." Then the row of dead facing the wall. That's FOUR, last time I had one and a half.
 - Furthest: the Hanging Tree after the thaw. He says "They've stopped pulling" and then the game doesn't know the word bury. Also "hello" and "sorry" not being words.
 - What'd stay with me: "You look at your own hand." and "That's why somebody sits up now."
+
+# Sitting 3 (third evening), starts 16:04 UTC, 5h17
