@@ -230,3 +230,29 @@ DOESN'T FIT: in my hut, blizzard outside, the window shows a flat blue summer sk
 DOESN'T FIT: taking wood from my own pile beside my own hut: "Whoever stacked them is not coming back to count." I live here.
 DOESN'T FIT: just after I built the second hut I asked what the place needs: "There is room by your hut for another, and somebody to live in it." I've built it.
 "put the hides in the chest" fails, "put the deer hides in the chest" works.
+
+**5h01, the words.** In the blizzard I said VETH: "The word goes over the ground like a broom: the new snow lifts off it in a sheet and blows away, and the old crust is bare again, with whatever marks it has." So it uncovers TRACKS. And ISKA: "The water-barrel by the hut, which was ice already, gives a sharp crack, like a knuckle." I'm playing with these two words like a kid with a magnet. They're the best toy in the game: two verbs, and I keep finding what they do by thinking about what they mean.
+The two huts together, with the meat drawn hanging from hers. (shot: two-huts) Slept: "for a moment you do not know where you are; and then you do." Yes. Everyone knows that feeling. Hild still not come, still snowing.
+
+**5h07, going south.** A man at the watchtower fire: "Whatever it was you did to my fire, don't do it again. It got up. I'd like to know why it lay down." Heh.
+DOESN'T FIT: he says "The road's yours, and the stone." I type "south", down the road, and he attacks me. "A camper is coming for you." My feet picked a path past his fire; not my doing. And typing south again got me nowhere; I had to hold the arrow key.
+DOESN'T FIT: at the Lee Croft it was morning. One screen on, at the watchtower, it was dark blue night with the fire lighting the snow. One screen on again, at Runa's, broad day and snowing. Three minutes in all.
+Asked Runa about Ragna on a whim: "She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof. I'd not thought of her in fifty years." Unbelievable. That's four people now who each had a piece of a dead woman I never met. This is how you do it.
+DOESN'T FIT (small): Runa on "the shut house": "The Elder's. Go in, and wipe your feet." On "the hanging tree": "Anywhere there are trees, there's wood on the ground." It hears one word and grabs. After an answer as good as the Ragna one, these are a cold bath.
+
+**5h14, the south wall.** "An old road goes into a notch in it, to the west, and grey shapes lie across the mouth of the notch. There is a roofless house at the foot of it, to the east, with smoke going up from inside the walls." So I went east and got two hide tents, a fire and nobody (shot: tollhouse-no-house). The map calls it Bone Hollow. Presumably the house is one further on. "East" when it's next door and "east" when it's two along are the same word here.
+"whatever these people took from other people is lying about": same paragraph as Thorn Dell, word for word. And I can't pick any of it up: "a heap of other people's things", full stop.
+Hild has come. "There is a road there now, and it is on your map. There is ewes' cheese on the stall in Hollowmere." I grinned. Then I remembered: "I've a crook and no ewes." So whose milk is that, twenty minutes later? DOESN'T FIT, but I'm smiling.
+
+**5h20, The Toll-House. OK. WOW.**
+The board: "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING. And over all of it, in chalk, in letters a hand high: ALL OF IT." I laughed. "All of it. That's 50 silver and 2 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down."
+My first idea was to go next door, bury my money in the snow, and come back with nothing for them to take all of. I was pleased with that. But before I left I thought: they're reavers. And I typed, on a hunch, "ask the reaver about ragna".
+"The hand that was out goes down. 'Toft's mother,' says somebody, from inside the walls. The man on the chain gets off it, and lets it down. 'Go on,' he says. 'Nothing, for you.'"
+I actually said it out loud. WOW. I got through a gate because I'd been decent about somebody's mother, three hours' walk away, and because I thought to say her name. No quest marker told me to. No button said it. The game HEARD me. This is the thing I've wanted from a typing game since I was nine years old, and I don't think one ever did it to me quite like that.
+It's also what the story is *about*, as far as I can tell: names, and who gets remembered. And it fits: a word that opens. VETH, and Ragna.
+This is the wow. Not nearest to. It.
+(For fairness: if I'd not been to Thorn Dell I'd have paid, or fought, and never known what I'd missed. I hope the game tells people somehow that typing can do this.)
+DOESN'T FIT: I stepped one screen west to fetch my things and came straight back: "The toll-house is empty again." All three gone, fire and all, in about a minute. I'd wanted to talk to whoever said "Toft's mother". Also in one paragraph: "Two posts stand across the road from it with a chain slung between them... The chain is down in the snow."
+TOLD: the toll-house: "Four stone walls, sound as the day they were built, and no roof on them. With a roof, somebody could live there." And Brekka wants a cart kept here. OK, that's a plan for later.
+DOESN'T FIT: standing in front of it, "go in the toll-house": "It is a long walk, and nobody is going to do it for you. The map shows the way." It's twenty paces off.
+DOESN'T FIT: south of the gap: "A gap goes through it to the north. There is a gap through it to the north." Same sentence twice.
