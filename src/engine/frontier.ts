@@ -19,7 +19,7 @@ import { beside, settlePass } from './settle';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
-type Side = 'n' | 's' | 'e' | 'w';
+export type Side = 'n' | 's' | 'e' | 'w';
 const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const BACK: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
 

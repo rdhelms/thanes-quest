@@ -259,6 +259,12 @@ or `go to <place>`): the hours pass and you are there. Not with anything hostile
 road beyond the gate, and not through a wall by a pass you have not opened. There is a day and a night, it snows, and there is music (Esc opens the menu to
 switch music or sound effects off).
 
+The country can be heard, and what is heard is so: the wind blows as hard as the weather does, a fire
+is louder the nearer it is, feet sound of what they are on, and a wolf that howls at night is a wolf,
+that way and about that far off. A blow or a bow being drawn is heard before it lands. Out in the
+country the music stops now and then to let all this be heard. LISTEN says it in words, and what is
+in the places next door as well, unless the wind is too high.
+
 The first story, The Cold Hearth, ends with a fire lit and a ring given. That does not finish
 the game:
 
@@ -368,7 +374,9 @@ src/main.ts          browser boot: canvas, keyboard, sound, frame loop
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
 src/ahead.ts         makes the places next door ready while nothing much is happening
-src/sound.ts         square-wave jingles
+src/sound.ts         switches the sound on, puts it to sleep, and passes on what can be heard
+src/soundscape.ts    plays it: the wind, fires and water that go on all the while, and everything heard once
+src/voices.ts        makes every sound but the music, out of noise and arithmetic (voices.worker.ts does it out of the game's way)
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
 src/music.ts         synthesiser and sequencer that plays the tunes
@@ -388,6 +396,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   thaw.ts            how far the thaw has come at each place, once the winter has broken
+  heard.ts           what can be heard, and from where; the howling of real wolves; LISTEN
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
   noise.ts           seeded noise and hashing, for pictures and for generated country
@@ -586,6 +595,7 @@ npm run qa -- talk dir   # what every person says to every topic at each point: 
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
+npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass

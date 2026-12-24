@@ -19,6 +19,8 @@ export interface TuneDef {
   /** Beats in a bar. */
   beats: number;
   bars: number;
+  /** Played through, it stops for this many seconds before it is heard again, so that the country can be. None if absent. */
+  rest?: number;
   parts: PartDef[];
 }
 

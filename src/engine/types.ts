@@ -394,6 +394,10 @@ export interface RoomDef {
   bright?: Cond[];
   /** Which tune plays here. */
   music?: string;
+  /** No tune while these hold: the place is told in what can be heard in it. */
+  tuneless?: Cond[];
+  /** What can be heard here now and then, besides what everything here makes for itself (see heard.ts). */
+  hears?: SoundDef[];
   /** What to draw for this place on the map: wood, open, mere, water, village, farm, camp, tower, stone, barrow. */
   mark?: string;
   /** Nothing hunting the player follows them in here. */
@@ -458,6 +462,35 @@ export interface CharDef {
   full?: string;
   /** What they do when a verb is done to them that nothing else answers (see Does). */
   does?: Does;
+  /** What can be heard of them now and then, where they are: a smith at his anvil. */
+  hears?: SoundDef[];
+}
+
+/**
+ * Something heard now and then: which sound (see voices.ts), between how many ticks apart, how loud
+ * (0.4 if absent), and how far off it is down to half that (90 if absent). In a room, where it
+ * comes from, or everywhere.
+ */
+export interface SoundDef {
+  s: string;
+  every: [number, number];
+  if?: Cond[];
+  vol?: number;
+  half?: number;
+  x?: number;
+  y?: number;
+}
+
+/** What can be heard in the country (see heard.ts). */
+export interface SoundsDef {
+  /** The kind of creature that howls at night. */
+  howls: string;
+  /** Things drawn that make a sound of their own, by type of prop. */
+  props: Record<string, SoundDef>;
+  /** What is heard now and then in any place under the ground. */
+  under?: SoundDef[];
+  /** What LISTEN says. `next.<kind>` is what is heard of a creature in the place next door, `here.<kind>` in this one. */
+  words: Record<string, string>;
 }
 
 /** Where on the body a piece of gear is worn: the hands, the head, the neck (under any cloak), the feet, and under the feet. */
@@ -1623,6 +1656,8 @@ export interface Content {
   wildlife?: WildlifeDef;
   /** The weather out in the country, which changes on its own and which everything answers to (see weather.ts). None if absent. */
   weather?: WeatherDef;
+  /** What can be heard out in the country, and what LISTEN says of it (see heard.ts). None if absent. */
+  sounds?: SoundsDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1833,7 +1868,8 @@ export type SimEvent =
   | { t: 'talk'; char: string }
   /** A passing remark that does not stop play. */
   | { t: 'note'; text: string }
-  | { t: 'sound'; id: string }
+  /** Something heard: which sound, how loud (1 if absent), from which side (-1 to 1), and how high (1). */
+  | { t: 'sound'; id: string; vol?: number; pan?: number; k?: number }
   /** A blow landed or taken, to be felt as well as heard: `hit` a foe struck, `kill` one struck down, `hurt` the player struck, `block` a blow taken on the guard, `parry` one turned aside. */
   | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
   /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */

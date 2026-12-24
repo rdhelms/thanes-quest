@@ -106,7 +106,7 @@ export const northgate: RoomDef = {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }],
       do: [
         { say: 'You say the sun\'s name.' },
-        { set: 'gate.open' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'door' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
+        { set: 'gate.open' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'gate' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
         { say: 'They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
       ],
     },
@@ -260,7 +260,7 @@ export const windend: RoomDef = {
     { zone: 'curtain', if: [HELD, { not: { flag: 'still.path1' } }], do: [{ goto: 'windend', x: 160, y: 112, dir: 'up' }, { say: 'Here the snow hangs as thick as a wall: a whole sky of it, stopped in the middle of falling. You put your shoulder to it. It does not give. Each flake is as fixed as a nail, and will not be gone round, and will not move aside.' }, { note: 'It wants pushing aside by something stronger than a shoulder.' }] },
     {
       on: 'veth', if: [HELD, { not: { flag: 'still.path1' } }],
-      do: [{ set: 'still.path1' }, { sound: 'door' }, { score: 3, id: 'still.path1' }, { say: 'You say VETH, and it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed. You can walk down it.' }],
+      do: [{ set: 'still.path1' }, { sound: 'part' }, { score: 3, id: 'still.path1' }, { say: 'You say VETH, and it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed. You can walk down it.' }],
     },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The path is open already. The word goes down it, and you do not hear it come to anything.' }] },
     { on: 'iska', if: [HELD], do: [{ say: 'ISKA. You say it, and nothing changes. It is like pouring a cup of water into a lake. The warmth goes out of your hands just the same.' }] },
@@ -275,6 +275,8 @@ export const hanging: RoomDef = {
   id: 'hanging',
   mark: 'open',
   music: 'barrow',
+  // Her word, from the north, once there is a way through to it.
+  hears: [{ s: 'whisper', x: 160, y: 40, every: [14, 14], vol: 0.3, half: 120, if: [HELD, { flag: 'still.path2' }] }],
   name: 'The Hanging Snow',
   hung: 420,
   look: 'It is all of it now: a whole sky of snow, stopped in the middle of falling, so thick that you cannot see your own feet. A raven hangs above you with its wings half open, at the top of a beat. The footprints go on. You are walking in a path as wide as you are, and it ends just ahead.',
@@ -333,7 +335,7 @@ export const hanging: RoomDef = {
     { zone: 'curtain', if: [HELD, { not: { flag: 'still.path2' } }], do: [{ goto: 'hanging', x: 160, y: 112, dir: 'up' }, { say: 'The path your word made ends here, in a wall of hanging snow. It does not give. When your tongue is ready, you will have to say it again.' }] },
     {
       on: 'veth', if: [HELD, { not: { flag: 'still.path2' } }],
-      do: [{ set: 'still.path2' }, { sound: 'door' }, { score: 3, id: 'still.path2' }, { say: 'VETH. The snow goes aside, and stays aside, and the path runs on north.\n\nThen you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next.' }],
+      do: [{ set: 'still.path2' }, { sound: 'part' }, { score: 3, id: 'still.path2' }, { say: 'VETH. The snow goes aside, and stays aside, and the path runs on north.\n\nThen you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next.' }],
     },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The path is open. Up it, the small dry sound does not miss a beat.' }] },
     { on: 'iska', if: [HELD], do: [{ say: 'ISKA. Yours goes into the word that is already being said here, and is lost in it. The raven does not so much as settle a feather.' }] },
@@ -363,6 +365,7 @@ export const hollow: RoomDef = {
   id: 'hollow',
   mark: 'open',
   music: 'barrow',
+  hears: [{ s: 'whisper', x: 136, y: 126, every: [14, 14], vol: 0.4, half: 70, if: [HELD, { not: { flag: 'hollow.joined' } }] }],
   name: 'The Hollow',
   hung: 420,
   look: 'She is kneeling in a hollow in the snow. Frost has grown over her shoulders like a fur. Her hands are spread flat on the drift in front of her, and her lips are moving. All round, as far up as you can look, the snow hangs.',
@@ -455,7 +458,7 @@ export const hollow: RoomDef = {
         { say: 'You say the sun\'s name.' },
         { set: 'hollow.now', to: 'leaves' }, { place: 'kneeler', x: 176, y: 106, dir: 'up' },
         { say: 'She cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.' },
-        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
+        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'snowfall' },
         { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
@@ -484,7 +487,7 @@ export const hollow: RoomDef = {
       do: [
         { lose: 'ember' }, { set: 'hollow.now', to: 'box' },
         { say: 'You put the box into her hands.\n\nThe word ends.' },
-        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'door' },
+        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'snowfall' },
         { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.' },
         { set: 'hollow.now', to: 'wakes' },
         { say: 'In her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.' },

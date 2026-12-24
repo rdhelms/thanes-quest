@@ -21,6 +21,7 @@ import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { common } from './data/common';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
+import { sounds } from './data/sounds';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
@@ -801,8 +802,8 @@ const rules: Rule[] = [
   { on: 'wait', if: [{ thaw: 1 }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
   { on: 'wait', do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. It is still cold.' }] },
   { on: ['shout', 'shout *'], do: [{ say: 'Your voice rolls off toward the mountains. Something up there may have heard it.' }] },
-  { on: ['listen', 'listen *'], if: [{ thaw: 1 }], do: [{ say: 'Wind, and under it water: dripping, running, talking to itself under the ice.' }] },
-  { on: ['listen', 'listen *'], do: [{ say: 'Wind, and under it the creak of snow settling.' }] },
+  // Whatever there is to be heard, here and in the places about (heard.ts).
+  { on: ['listen', 'listen *'], do: [{ run: 'listen' }] },
   { on: ['smell', 'smell *'], do: [{ say: 'Snow, and pine. Cold has a smell of its own, you are finding.' }] },
   { on: ['sit', 'sit *'], do: [{ say: 'You sit down in the snow for a moment. The cold comes up through you, and you stand again.' }] },
   { on: 'knock', do: [{ say: 'There is no door here to knock on.' }] },
@@ -1053,6 +1054,7 @@ export const content: Content = {
   brew,
   make,
   settle,
+  sounds,
   text,
   hints: [
     { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },
