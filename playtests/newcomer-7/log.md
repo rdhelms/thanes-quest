@@ -115,3 +115,59 @@ thinking I could light the hearth from it. The answer: "A long table, bare excep
 end nearest the door, and Runa's bottle". No candle. (shots/candle-lit). Sent me the wrong way for a
 minute, and it's the exact room where the no-fire thing matters most.
 Frost creeping in the corners of the picture because I'm cold. Nice touch, didn't get it at first.
+07:38 (0 h 29). DOESN'T FIT: stepping out of the hall it says "Warm through, or near enough." The
+hall is "colder than the square", frost all over it, and all I'd done is stand there. Noticed, odd.
+Halla gave me her flint and steel and three coals in a cow's horn, without turning round. She's
+great. "Out past the valley, though, they say a fire will still take." So the robber's fire was
+right! TOLD: held up. But she talks as if I haven't gone yet ("where the Elder sent you", "before
+you're over the bridge") when I've been and come back. Only noticed.
+Back to hall, tried to light it. DOESN'T FIT: "There is nothing on the hearth but ash nine days
+cold", and there's a whole stack of logs drawn on the grate (shots/logs-on-hearth). I'd looked at
+that picture and thought, ready to go. Cost me a trip out to the woodpile I thought was silly.
+Back and forth hall, inn, hall, woodpile, hall. Getting a bit errandy but it's quick.
+07:50 (0 h 33). OH WELL THAT WAS GOOD.
+Laid the fire. "It won't take," says Marta, "while I—" and does not finish. (shots/while-I). I
+turned to her. "If I stop, she breathes out. She has been breathing out since midwinter. And there
+is no fire in here to breathe in by." (shots/breathing-out) I actually stopped with my thumb in the
+air. That is the best line in it so far and it's a mother's nightmare. Then "She stops." and I had
+to press Light fire, and I pressed it FAST. The button-pressing meant something.
+DOESN'T FIT, and this one HURT: I press it, the words say "The girl's chest does not move. Marta's
+hand is on it. [Tap for more]", and at that exact moment the picture jumps to the hall blazing
+bright with the fire roaring, everybody crowded in, and the girl SITTING UP in bed next to her dad.
+(shots/picture-spoils-it) So I knew she was fine before the words let me worry. The single best
+second in the game and the picture gave it away one tap early. It should have stayed dark till
+"Then it moves."
+"cries, thin and furious. It is the best noise you have heard in this valley" - second half tells me
+what to feel; "thin and furious" was enough.
+Then Marta gives me the ring: "Thane of Hollowmere." Ah, the title. So that's why she needed someone
+she could spare? Or... it feels a bit quick for being made boss of the village. But fine. I'm smiling.
+THEORY confirmed: she was holding the child. I saw it coming, and it still worked.
+07:58 (0 h 36). Feast. "The door is there when you have had enough", so I went round everyone. WANT
+to, not have to. Tova asleep "with her mouth shut" (it was open all those nine days!). Odd "with his
+daughter's foot in his hand, the way you would hold a tool you had thought was lost. For once he has
+nothing to say about iron." Halla asleep on her feet. "Nobody wakes her. You do not either." I had a
+little lump. These are short and kind and every one's different.
+DOESN'T FIT: Tova's "properly asleep, fists up by her face", drawn sitting bolt upright, eyes open,
+black hair (shots/picture-spoils-it). Only noticed.
+08:07 (0 h 50; the clock jumped 11 minutes in one tap when I left the feast, I don't know why, call
+it 40). Marta gives me a coal in a box that brings me home. "As far as you know, nothing has ever
+been made to bring you back anywhere." Oof. And there's a clean-swept empty grave the Elders have
+kept for forty years and nobody knows who for; and the cup kept filled; and the seat I'm not to sit
+in. THEORY: it's for me. I think I might be dead, or very old. "Who would miss you?"
+"You can have the ring. I'll keep the broom." Ha, good.
+"There is smoke from every roof", like the very first line but fixed. I noticed that and liked it.
+"There is frost on the inside of the shutters, all the same." So it isn't over.
+08:14 (0 h 52). Tova: "Have you got a name?" ... "Then you're Biscuit." I laughed out loud. That's
+exactly how a seven year old talks. I could have typed another name; no way, I'm Biscuit. "What she
+was going to say": she's forgotten it. Aw. I bet that comes back.
+Marta: "Next winter will be colder than this one. She'll be eight." No speech. Good.
+TOLD: go up past Gorm's to the tarn at the top of the valley and ask Fenn why it's cold. "He'll tell
+you it's my fault. He'll be half right."
+08:24 (0 h 55). Village is different now: windows lit, smoke, Odd standing at a fire. Seeing it
+change because of me is the nicest reward so far. Sigga on Tova: "telling everybody what things are
+called. She's renamed my oven." Ha.
+Tried to tap Sigga at the edge of the screen and walked clean out of the village instead. Annoying.
+DOESN'T FIT: Sigga: "There's bread again, and you're having some. Don't argue." I looked in my bag.
+No bread. I wanted the bread!! Only noticed, but I did go and look.
+DOESN'T FIT / loose: Halla's three coals in a horn: "gone out... You tip them out". What were they
+for? I never got to do anything with them.
