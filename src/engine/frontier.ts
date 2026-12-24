@@ -3,7 +3,7 @@
 // frontier settings and the cell's position, so the same cell is the same place for everyone,
 // every time, without being stored.
 
-import { buildScene } from './build';
+import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
@@ -514,6 +514,17 @@ export function passBetween(c: Content, from: [number, number], to: [number, num
 
 /** The biome a cell of the frontier will be, without building it. Cheap enough to scan with. */
 export function kindAt(c: Content, X: number, Y: number): string | null {
+  // Asked many times a second of the place the player is in, and it never changes.
+  let mine = kindCache.get(c);
+  if (!mine) kindCache.set(c, (mine = new Map()));
+  const cell = X * 65536 + Y;
+  let kind = mine.get(cell);
+  if (kind === undefined) mine.set(cell, (kind = rollKind(c, X, Y)));
+  return kind;
+}
+const kindCache = new WeakMap<Content, Map<number, string | null>>();
+
+function rollKind(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;
   if (!f || handAt(c, X, Y)) return null;
   // Between the places of the valley there is only the valley's own country: roads.
@@ -651,7 +662,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
   // never generate a dead end.
   for (let attempt = 0; attempt < 7; attempt++) {
     const def = compose(c, X, Y, attempt, attempt >= 5);
-    const sc = buildScene(def.scene);
+    const sc = buildGround(def.scene);
     const seen = reachable(sc, 160, 137);
     const sides = Object.keys(def.exits ?? {}).join('');
     const things = (def.things ?? []).every((t) => canReach(seen, t.x, t.y, t.reach ?? 30));

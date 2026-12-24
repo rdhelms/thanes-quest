@@ -11,6 +11,7 @@
 // sent; but nothing else goes with it.
 
 import * as Sentry from '@sentry/browser';
+import { everyFrame } from './frames';
 import { TICK_MS, type Shell } from './engine/shell';
 import type { Batch, Beat } from '../worker/play';
 
@@ -142,9 +143,8 @@ export function startStats(shell: Shell, touch: boolean): void {
       pulses = Math.floor(m / PULSE_MIN);
       queue.push(beat('pulse'));
     }
-    requestAnimationFrame(take);
   };
-  requestAnimationFrame(take);
+  everyFrame(take);
   setInterval(() => queue.length && send(), FLUSH_MS);
   const away = (): void => {
     if (minutes() > 0) queue.push(beat('pulse'));

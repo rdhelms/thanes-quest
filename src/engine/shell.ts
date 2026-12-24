@@ -369,6 +369,11 @@ export class Shell {
     }
   }
 
+  /** How long until the next tick, in real milliseconds. */
+  get due(): number {
+    return this.stillFor + TICK_MS - this.acc;
+  }
+
   tick(): void {
     this.uiTick++;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
@@ -1235,11 +1240,12 @@ export class Shell {
     // Somebody hostile who has words and is keeping to their own ground can be spoken to, rather than fought.
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
     if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
-    const close = sim.things().filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
+    const things = sim.things();
+    const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
     const lacking = (line: string): boolean => {
       const r = sim.parser.parse(line);
-      return r.ok && r.nouns.some((n) => !sim.things().some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
+      return r.ok && r.nouns.some((n) => !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
     // In the dark there is nothing to be seen to try, only the light to make.
     for (const t of sim.isDark() ? [] : close) {

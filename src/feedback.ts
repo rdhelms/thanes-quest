@@ -3,6 +3,7 @@
 // the menu, the end card, or by typing FEEDBACK or BUG) and the world waits while it is open; this
 // draws it over the picture, in the look of the game's own boxes, and takes every key while it is.
 
+import { everyFrame } from './frames';
 import type { Shell } from './engine/shell';
 
 /** Sends the words; resolves true once they are taken, false if they could not be sent. */
@@ -128,7 +129,6 @@ export function setupFeedback(shell: Shell, touch: boolean, deliver: Deliver): v
         text.focus({ preventScroll: true });
       } else if (root.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
     }
-    requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  everyFrame(frame);
 }

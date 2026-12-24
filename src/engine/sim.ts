@@ -19,7 +19,7 @@ import { journey, named } from './journey';
 import { Parser } from './parser';
 import { all, questKey, run } from './rules';
 import { priced } from './price';
-import { PH, PW, type Scene } from './scene';
+import { PH, PW, Recent, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import type {
   GearSlot, Kept,
@@ -68,6 +68,14 @@ function newPlayer(c: Content): PlayerState {
   };
 }
 
+/**
+ * How many pictures are kept once made: the places round about, so that going back and forth is
+ * quick, and no more, since each is over half a megabyte and a long game sees hundreds.
+ */
+const SCENES = 24;
+/** Pictures by what they are of: a few, or (for tools that go everywhere) all there are. */
+type Pictures = Pick<Map<string, Scene>, 'get' | 'has'> & { set(key: string, sc: Scene): unknown };
+
 export class Sim {
   state: GameState;
   /** Events since the last drain(). */
@@ -90,14 +98,14 @@ export class Sim {
   /** Enables debug commands (tp, give, set). */
   dev = false;
   /** Pictures already built, to be shared with a copy of this game. */
-  get shared(): Map<string, Scene> {
+  get shared(): Pictures {
     return this.scenes;
   }
-  private scenes = new Map<string, Scene>();
+  private scenes: Pictures = new Recent<Scene>(SCENES);
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
 
-  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour>; scenes?: Map<string, Scene> } = {}) {
+  constructor(readonly content: Content, opts: { seed?: number; saved?: GameState; behaviours?: Record<string, Behaviour>; scenes?: Pictures } = {}) {
     // Pictures already built by another game of the same content (they depend on nothing else): for tools that make a great many.
     if (opts.scenes) this.scenes = opts.scenes;
     if (opts.behaviours) this.behaviours = opts.behaviours;

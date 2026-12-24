@@ -6,6 +6,7 @@
 import { chart, roomOf } from './engine/frontier';
 import type { Renderer } from './engine/render';
 import type { Modal, Shell } from './engine/shell';
+import { everyFrame, everySoOften } from './frames';
 
 const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
 
@@ -145,7 +146,7 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
 function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
   const made = new Map<string, HTMLButtonElement>();
   let order = '';
-  setInterval(() => {
+  everySoOften(100, () => {
     const list = shell.suggest();
     const buttons = list.map((s) => {
       let b = made.get(s.line);
@@ -185,7 +186,7 @@ function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
     row.scrollTop = 0;
     row.scrollLeft = 0;
-  }, 100);
+  });
 }
 
 /**
@@ -204,7 +205,7 @@ export function setupBar(shell: Shell): void {
     more.hidden = row.scrollHeight <= row.clientHeight + 1;
     bar.classList.toggle('over', !atEnd());
   };
-  setInterval(mark, 250);
+  everySoOften(250, mark);
   more.addEventListener('click', () => {
     // The gap between rows of buttons is the stylesheet's.
     row.scrollTop = atEnd() ? 0 : row.scrollTop + row.clientHeight + 6;
@@ -462,9 +463,8 @@ function setupPanel(shell: Shell): void {
       rows[sel]?.classList.add('sel');
       rows[sel]?.scrollIntoView({ block: 'nearest' });
     }
-    requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  everyFrame(frame);
 }
 
 /**

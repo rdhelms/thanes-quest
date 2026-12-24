@@ -29,6 +29,12 @@ export function unlockSound(): AudioContext {
   return ctx;
 }
 
+/** Silent and at rest while the page is hidden; as it was when it is looked at again. */
+export function restSound(hidden: boolean): void {
+  if (!ctx) return;
+  void (hidden ? ctx.suspend() : ctx.resume());
+}
+
 export function playSound(id: string): void {
   const tune = TUNES[id];
   if (!ctx || !tune) return;
