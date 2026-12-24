@@ -709,3 +709,83 @@ you've to walk. The old woman's been sweeping a grave for forty years not knowin
 for them. And she's called me Door, the little girl, because I came in by it."
 Three hours and a bit, across three nights. I'd tell them to talk to everybody and to type at the
 people at the pass.
+
+## What didn't fit
+Most costly first. "Cost" is what it did to me.
+
+1. **The picture gives the ending away, both times.** The two best moments in the game.
+   Where: lighting the hearth, and giving the woman the coal. Words on screen: "The girl's chest does
+   not move" while the picture already shows the hall blazing and Tova sitting up; and "The word ends."
+   while the picture already shows morning, an empty hollow and nobody there, three boxes before "she
+   gathers him up". Kind: picture ahead of words. Cost: took the fear out of the first and the goodbye
+   out of the second. shots/picture-spoils-it, shots/she-is-gone.
+2. **The end of the story is after "The end."** Marta's "She came by the coal, onto my hearthstone,
+   with the boy in her arms" and "the place was swept" is what makes the whole thing land, and it only
+   comes if you press Stay at the feast and then happen to walk up to Marta. Kind: hidden payoff.
+   Cost: none to me, by luck. Anyone who shuts the phone at The End never knows they got home.
+   shots/the-end, shots/marta-coal.
+3. **The same sad find twice.** "a pair of children's boots, good ones, hardly worn. You take the
+   silver. You leave the boots." Word for word in two chests miles apart. Kind: stock line. Cost: it had
+   been my first real pang in the game, and the second one took it back. shots/boots.
+4. **Nobody outside the village knows the winter's over.** Brekka: "You're still alive, then. Out here
+   that's most of the news there is." Asgerd: "When the last beam's gone, we burn it." The Frozen Tarn
+   still frozen, same snow on the roof; and "through country you have seen before, with nothing in it
+   that you have not". Kind: world doesn't answer. Cost: why I won't be back a fourth night.
+   shots/tarn-after-thaw, shots/eldmark-after.
+5. **The old reaver swings at me straight after our talk**, because I went to look at the sledge. Then
+   "Ask her. We'll be here." Kind: the fighting doesn't know about the talking. Cost: broke the best side
+   story for a couple of minutes and made me spend 85 silver on armour I never needed.
+   shots/ragna-attacked.
+6. **The best story is behind typing.** Asgerd's town, the names on the door, the wood, the key on the
+   grave. A tapper gets "Your silver. All of it" and a Pay button. Also no Talk button though I was
+   standing against Brekka, against Asgerd, and against the old men at the feast. Kind: taps can't reach.
+   Cost: nothing to me because I typed, but I nearly didn't. shots/the-door-on-the-sledge.
+7. **The barrow**: "wants a whole village" to open, and Marta sweeps in there alone for forty years.
+   Kind: contradiction, never explained even at the end when it pays off. Cost: half an evening's trip and
+   a cross face. shots/barrow-no.
+8. **YOU HAVE GROWN STRONGER** over the first sight of the row of the dead, and again over Fenn's "I
+   should not care to do it for three hundred." Kind: the game interrupting itself. Cost: two moods.
+   shots/dead-in-a-row, shots/level-on-fenn.
+9. **The muffler and the cloak throw each other off and nobody says.** "You put the grey cloak on over
+   everything else", and Tova's muffler has gone. Kind: rule that makes no sense. Cost: cross, and cold.
+   shots/muffler-off. With it: Marta still drawn wearing the purple she'd unravelled. shots/muffler.
+10. **Three flags all alike.** "This is the place you were sent to" at a place I wasn't. Cost: 6 minutes
+    lost and the nearest I came to feeling stupid.
+11. **The map won't walk you and won't say why**: Shepherd's Bottom, beside the reavers, from the
+    Hollow. "tap a place you have been to a second time to walk there." shots/map-wont-walk. Cost: a
+    minute each, thought it was broken.
+12. **The hut's woodpile**: no button, no words, when the village one has a button. Cost: 2 minutes, and
+    my first typing. shots/woodpile-no-wood.
+13. **"nothing on the hearth but ash"** with logs drawn on it, and a lit candle on a table that's "bare
+    except for one cup" in the room where no flame will burn. Cost: a wrong idea and an extra trip.
+    shots/logs-on-hearth, shots/candle-lit.
+14. **The hall door has a fire in front of it.** Steering round it four or five times. Cost: small, every
+    single time. "Go out" is a button; there's no "Go in".
+15. **"Task complete: Where the Wind Stops."** the second after I drink the cup nobody drinks. And "Jobs
+    done so far: 1" in the lovely list. Cost: a wince at the ending.
+16. **The sun word and the stillness word are the same letter**, and the sun one's drawn in mid-air when I'm
+    meant to be on my back touching rock. shots/sun-rune. Cost: a frown.
+17. **Day and night flip** at the tower and at the gate; "at first light" for something I arranged at
+    midday; "the sky is white" when it's dark blue. shots/high-garth-daylight, shots/tower-night-again.
+    Cost: a frown each, and I stopped trusting nightfall.
+18. **Nobody new comes in when the Elder comes in**, and her purple muffler, "the only colour about her",
+    isn't drawn that first time. shots/elder-not-drawn. Cost: small; bigger once I knew what the purple was for.
+19. **The recap tells you VETH** before anybody has. Cost: a bit of finding-out.
+20. **The cairn** "long enough for somebody lying down" drawn as a cake, with no key. Cost: small.
+21. **Asgerd "closes her hand round it"**, the key, which I'd left on the grave. Cost: small.
+22. **"with nothing in it that you have not"**, the same walking paragraph about a dozen times.
+23. **"do not move"** while the gate guards stroll about. Bear and two wolves standing together
+    (shots/bear-and-wolves). Bread that Sigga gives you and you don't get. Stew "two silver" that costs one.
+    Weights in the bag with no label. Descriptions in gold capitals. "Echo." when I said ISKA. My man
+    inside a fir tree, and in a fire. Only noticed.
+
+**TOLD, and false or never checked**
+- There's a dog called Ash who's lost: never found, not in the journal, nobody to ask. False for me.
+- "Find Ivar One-Glove if you mean to walk far": never found out who that is. (The Lee Hut flag, I think.)
+- What Tova was going to say, before: she's forgotten it. I waited for it to come back; it didn't. I
+  don't mind, but I was waiting.
+- "It holds whatever is near you, for as long as you hold still yourself": I walked about on the ice.
+- Somebody else at the pass sells wood "at the Ferry": never saw it.
+- Runa's pine resin, warmth and hush: never tried.
+Everything else I was told came true, and that's rare: the wolf that lets you by, the fire past the
+valley, the dead and the sun, the box that brings you home, Fenn being annoyed.
