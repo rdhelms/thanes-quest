@@ -618,3 +618,64 @@ You say the word with her so she can put it down. That's all. You can't save him
 The bit I'd really want to tell you is what's round the edges. There are bandits who hang people in a tree, and it turns out it's their own dead, so they won't walk off. There's a man bringing his mother home. If you're nice about his mother, then a hundred miles away when a different lot want to rob you, you can just say her name. I typed it for the hell of it and they let the chain down. And after the end, if you go back to the tree, you can cut them down, because you can dig a grave now.
 
 I thought the first time that it was about magic words. Then I thought it was about grief. It's about when to stop holding on, and about somebody keeping a place for you in case you turn up.
+
+## What didn't fit
+Most costly first. Kind in brackets. "Shot" is a file in shots/. Where I took no picture, I say so.
+
+**A. These cost the game something it had earned**
+1. **Eldmark Nick: she asks for wood and won't take wood.** [said vs happens; sensible action refused] Asgerd: "Is that wood?... Put it down here." With "armful of firewood" in my bag: "give firewood to asgerd" -> "Wood, says Asgerd, I'll take, any day. Anything else, keep." Six phrasings failed ("There is a fire burning here already. Sit by it"; "The door on the sledge is cut all over with names. You leave it be"). It looks as if giving Ragna's name had already "paid". Cost: the angriest I was; best new character made to look stupid. (shot: eldmark-nick)
+2. **Ragna's burial happened before it could have.** [said vs happens; time] Terms were "the ford, first light". An hour later, same evening, Marta: "They were at the ford at first light, the three of them and the sledge... Half the village came out to watch." No first light had come, and I'd just walked past the barrow with no cairn there. Cost: the scene I'd have paid to stand in was told to me from a chair. (shot: ragna is the cairn next morning)
+3. **The Hanging Tree chest, after the thaw.** [words vs story] Thirty seconds after cutting down the dead with the reavers: "open the lid" -> "You take all of it. You wash the torc in a puddle first... you have robbed the reavers. The crows think this is very funny." They're standing two steps away. I never chose to take it; "put the silver back" -> "You can see nobody here who would take it." (shot: tree-cut-down is the scene it spoils)
+4. **The feast: nobody can hear the only question.** [who knows what] Before sitting down: "talk to the boy" -> "There is nobody of that name here." "ask tova about the boy" -> "I don't know. I've been asleep." "ask marta about the woman" -> her own nickname. After sitting, Marta answers. Later still, Tova: "The boy? You'll find The boy out in the square, this time of day." Cost: the wrong half-second of belief at the end of the story. (shot: feast)
+5. **RAGNHILD.** [who knows what] Laid Mound: the wall says RAG and stops; "finish the name" -> "finish the name: RAGNHILD." Nothing told me that. Cost: took a discovery away at the bottom of the best side place. And nobody at home will hear about it: "ask marta about ragnhild" -> "You have the look of someone with idle hands." (shot: last-room)
+6. **The long dark thing under the ice.** [repeated line] "something long and dark goes by underneath, slowly, and is gone": the pond west of the tarn, then word for word at a second pool far to the north. Cost: a four-hour mystery died. And the first pond: "A pond, frozen to the bottom", against the swimmer, "the black water wells up", SOL lighting it to the depths, and a hole drawn in it. (no shot)
+7. **Signpost lines in the wrong mouths.** [who knows what] Asgerd, who has never been to Hollowmere, asked about her daughter: "Tova? You'll find Tova up at the hall, back in the valley." About the child: "The girl? You'll find The girl out in the square." (no shot)
+8. **The Hollow's buttons give the ending away.** [telling] [Kneel beside her] [Give the coal to her] on arrival, before I'd thought of either. (shot: the-hollow)
+9. **The amulet has two endings.** [words vs words] Fenn: "In my pocket. Where I can't see it and can have it... I find I prefer it." Next day: "on its nail by the window, where the light gets at it." (It's also drawn by the window.) Cost: unsays one of the best lines.
+
+**B. Broke belief for a moment**
+10. **"Afterwards" lines that fire at once.** [time] Halla, "He came in for a bone for her, and paid for it, and smiled at me", with Toke still in his seat; Toke, "She took a hare this morning", that same night; Gorm, "It's in the barn", thirty seconds after I handed it over; Sigga, "Marta told me at the well", when I'd come straight from Marta's chair. Hild's ewes' cheese on the stall while she had "a crook and no ewes" (put right later: by the thaw the ewes are there).
+11. **After the thaw, people and words that missed the news.** Hild and Liv say nothing about the winter ending; Marta still says "I've heard what hangs in that tree" after I'd cut them down; Fenn, told where the last Thane was and having sat down over it, next breath: "nobody wrote down where. I have looked"; ORUN at Stag Spring describes the stag still in the ice; the two dead in the Laid Mound still press to the north wall after the call has stopped; the reavers' dead still lie in the grass next morning.
+12. **The seated dead are drawn standing**, everywhere, after the thaw: "One of the dead is sitting here with its hands in its lap." (shot: mound)
+13. **"An old man is not here"** for the dead man in the chair ("bury the man", twice), for the dead man at the mound ("sit with him"), for Runa's man of snow. (shot: shut-house)
+14. **The empty-camp paragraph** calls Ragna's family thieves: "whatever these people took from other people is lying about". Same paragraph at Bone Hollow. By Hild's sheep pen: "Whatever they take off travellers that is worth keeping goes in there."
+15. **The barrow door**: a stone slab, then "It is thick, and it is oak." (no shot)
+16. **"It would bear a horse now"**, then "walk on ice" -> "The ice of the tarn creaks... You leave it be."
+17. **The game's own words, typed, fail.** "drink the warmth draught" (a button) -> "You see nothing like that here", in two places; "ask runa about the winter fenn taught her", "ask hild which house would you want" (menu lines); "cast frost at man of snow"; "talk to ash" (button).
+18. **One-word grabbing.** "the shut house" -> Marta's hall, "wipe your feet"; "the hanging tree" -> "there's wood on the ground".
+19. **The wolf on its kill** on the West Ridge: attack, walk up, give meat: silence, "Not here, at any rate", "Nobody here wants it." (shot: wolf-not-here)
+20. **The Giant's Table rune** is carved under the capstone and drawn hanging in mid-air between the legs. (shot: giants-table)
+21. **Windows**: blue summer sky in my hut during a blizzard, and in Fenn's hut under an aurora; "look at window" -> "You see nothing like that here." (shot: blue-window-in-storm)
+22. **Night in the middle of a morning**: the watchtower between two daylight screens, about three minutes.
+23. **"The road's yours, and the stone"**, says the camper; then he attacks me for walking down the road.
+24. **The toll-house emptied** in about a minute while I stepped next door; one paragraph says the chain is "slung between them" and "down in the snow".
+25. **The robbers' camp**: the big man "has not got up, and you are not sure he can", drawn standing; they leave "with everything they own on their backs", then "taken nothing with them but themselves"; his sword laid in the snow can't be seen.
+26. **Clicking the ruined tower's doorway** walked me off the top of the screen, twice, after "go in" told me to walk in.
+27. **The cold**: slept by my own fire, "you are whole", woke at NUMB.
+28. **Sigga and Odd are at the feast and in the square** in the same minute; "Everybody in Hollowmere is at the long table", with Hild, Liv, Runa and Fenn not there.
+29. **THINK read me the solution** at the hearth: "LAY THE LOG ON THE HEARTH, LIGHT FIRE". (I asked.)
+
+**C. Only noticed**
+30. Gold strip: runs messages together and cuts off the best ones ("torn open for a", "turn their", "The gate in the", "last half as"). It happens so often it's nearly in B.
+31. Offerings at the Kept Circle can't be added to. "help dig" at the Tree: "does not know the word 'dig'".
+32. A black doorway drawn at Stag Spring that isn't there; ORUN at my croft shows ravens round a carcass that isn't there. (shot: stag-spring)
+33. Map: names sit between two drawings and read against the wrong one. (shot: map-end)
+34. "very small, two square towers" with the towers filling the sky (shot: towers); the road "that nobody has trodden" drawn trodden; the rag "gone grey" drawn red; eleven of the dead at the wall, "old and young", are one man copied (shot: dead-at-wall); "Birch Path" with firs; Sigga's loaves not on the trestle.
+35. "A gap goes through it to the south. There is a gap through it to the south." At every wall.
+36. Odd answers for Liv's stall: "I sell iron"; "Odd the smith takes skins, back in Hollowmere", in Hollowmere; "Whoever stacked them is not coming back to count", about my own woodpile; "room by your hut for another" after I'd built it; "This is the place you had marked" (I hadn't).
+37. Crypt: "bigger than any of its kind you saw", "You have learned not to lift lids": it was my first of both. Toke mentions "your words" before I had any. "Nobody is watching", then "Sigga is watching you with great interest".
+38. "go in the toll-house", from in front of it: "It is a long walk." Gorm's door: "That does nothing here that you can see." "say my name is even": "does not know the word 'even'."
+39. Tova, days after waking: "I don't know. I've been asleep."
+40. VETH underground in the round room: "The snow in front of you jumps away."
+
+**TOLD, false or never settled**
+- **The gate's watchword.** The guard waits "for you to say the rest of it". I tried ISKA, VETH and SOL; SOL drives them off. Nobody I met knew the word. Never settled, and it's the one that bothers me.
+- **RAFN**, the name on the frozen box: never met again. Marta: idle hands. Fine if it's meant. I'd have liked one person.
+- **The two crossing arrows** on the kettle and helmet cairns: not followed.
+- **Greyback**, the bear: not looked for. I didn't want to kill it.
+- **The Pale Stand**: checked after the end. The dead had sat down; "as good as done". Fair. I didn't go back for the 40 silver.
+- **The Cold Steading**, the toll-house roof and Brekka's cart, the den and the fire at the far southern wall, the Ferry, the white deer: never checked.
+- **The barrow "wants the same again"**, a whole village leaning: held, and offstage. I'd have liked to lean.
+- **SOL, "a word the dead can't stand"**: held close to, did nothing from further off.
+- **The mound facing the sun**: my theory, half held. ORUN finds the door, SOL shows the wheel.
+- **Fenn is "half right"**, "nothing has ever been made to bring you back", "mend a house, light a fire, people will come": all held. So did nearly everything else I was told in the first act.
