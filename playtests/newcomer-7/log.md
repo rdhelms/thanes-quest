@@ -207,3 +207,54 @@ Brekka: "All one way, like geese that have got it wrong: north." Nice. Then a li
 ask or buy. Too many; I picked two. "The country round about" got me "I walk a long way for my
 skins, and I see what there is to see." which is no answer at all.
 She wants somebody to sort out reavers at a hanging tree. No thank you. Not at this hour.
+09:20 (1 h 09). Walked into a reaver camp: "Go round. Or come on, and we'll see what you've got." So
+I went round! Good, thank you, I didn't have to fight. More of that.
+Then a frozen pond and a button "Cut a hole in the ice". FISHING. Did it because I wanted to. First
+hour nothing, then two char. The picture shows the hole. Nice. But it's one tap and a sentence, the
+same sentence twice; in my farming game there's a little tug to it. Still, I like that it's here.
+Picked frostcaps next to it (Runa wants three).
+09:32 (1 h 12). Found the tarn. Fenn: "it has less history than a snowflake. I taught Marta Coldhand
+her letters. I should have taught her sums." Funny old misery. Then: one child, one word, every fire
+out. "Every winter of my life has been colder than the one before it... Do the sum." You do it. "He
+watches you do it." Yes! Somebody up north has been holding something much bigger, for longer than
+"anybody could who has to stop for breath". So: somebody DEAD, holding on, like Marta did. I got a
+shiver. I did the sum myself. "None of the songs has the Thane come home." THEORY: the old Thane is
+up there, or the person who loved him is. And I'm the one who came home.
+It's a lot of words though, four boxes on the trot; I'd have skimmed if it wasn't the best bit.
+TOLD: a word the dead can't stand, under the Giant's Table, south, only shows at night. The gate is
+north and the guards are dead.
+"The tarn": his wife went through the ice forty years ago, her amulet's frozen in the middle and
+"I've looked at it every day since. Nine days I have not, sitting in that inn." I want to get that
+for him. WANT to. "a word for that, as this valley has cause to know" = ISKA. Easy hint, good.
+09:44 (1 h 14). Said ISKA by the button, "thickens from shore to shore with a sound like a slow door
+closing", walked out, picked up the amulet, took it back. "Forty years I've looked at this from the
+shore, every morning. I'd forgotten it was so small." Perfect. And "does not look back at the ice",
+and he's gone from the picture too. That one's going in the memory bank.
+One hitch: "He holds out a hand", and there's no Give button; I pressed Done, went back in, and it's
+under "Ask something else". 30 seconds lost, right at the good bit.
+"Is that... You have it. You actually have it." is a bit film-trailer. The rest wasn't.
+DOESN'T FIT: Fenn's never been able to cross ("nothing heavier than a hare") while he and I are both
+sitting on the ice in the picture. And the ice "whitens" and doesn't look any different. Only noticed.
+Small: the frost word is supposed to hold "for as long as you hold still yourself", and I said it and
+walked about. Nobody minded. Noticed, didn't cost me.
+
+Real life: quarter past, I've been at it over an hour, that's a natural end. Saving and going to bed.
+
+## Stopped
+At 1 h 14 min by the clock, straight after giving Fenn his wife's amulet. Not fed up: it's late and
+that was a lovely place to stop. Would I open it tomorrow without being reminded? Yes. I want to know
+who's up north holding on, and whether I'm the dead Thane, and what Tova was going to say.
+
+## Retelling
+You're nobody, you walk into this frozen village where all the fires have gone out except one, and the
+old lady in charge sends you out to fetch medicine for a sick little girl because you're the only one
+she can spare. She says so. And it turns out the girl's not breathing, because the old lady's been
+sitting there nine days saying a magic word that holds her, just before she dies, and it's THAT
+that's put all the fires out. So you've got to get her to let go and light the fire in the same
+moment. I nearly cried, in a phone game. And the kid calls you Biscuit. Now it turns out
+somebody up north has been doing the same thing to something huge for hundreds of years and that's
+why winters are getting worse. Oh and you can fish. It's all tapping, you don't have to type.
+
+Against the bar. Nearest to wow: "If I stop, she breathes out. She has been breathing out since
+midwinter." Furthest: getting lost by the barrow, bumping the invisible wall, following the wrong flag.
+What stays: Fenn, "I'd forgotten it was so small", and the loaf.
