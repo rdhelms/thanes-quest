@@ -258,3 +258,17 @@ why winters are getting worse. Oh and you can fish. It's all tapping, you don't 
 Against the bar. Nearest to wow: "If I stop, she breathes out. She has been breathing out since
 midwinter." Furthest: getting lost by the barrow, bumping the invisible wall, following the wrong flag.
 What stays: Fenn, "I'd forgotten it was so small", and the loaf.
+
+## Sitting two (the next evening)
+09:52 (clock says 1 h 33). The clock went from 1 h 15 to 1 h 33 on one tap of "Continue"; like the
+11-minute jump after the feast. I did nothing in between. So real playing time is about 29 minutes
+less than the clock from here on. I'll give both.
+Tapped Continue and it told me where I was and what I was doing. THANK YOU. No app does that well.
+DOESN'T FIT: it also says "(The word VETH, which opens and pushes, is cut in the stone on the west
+ridge.)" Nobody has told me about any VETH. Helpful, but it's the game whispering the answer. I
+reckon that opens the barrow. (That may be how Marta gets in? No, she'd need the word. Hm.)
+10:06 (clock 1 h 39, really about 1 h 10). Sold my two fish to Halla, 2 silver each. "Fried, with
+butter, if there were butter." Tidy little loop, that. TOLD (she'd buy my char): held.
+Read the white book Fenn gave me: "When you look up, a little of it comes with you." Pretty.
+Halla about Toke's lost dog, Ash. A LOST DOG. I want to find that dog more than the magic word.
+The journal's clear, short. Good.
