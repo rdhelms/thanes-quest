@@ -126,3 +126,13 @@ Toke: "She didn't know me... I had her clear, and I didn't draw." "I've a dog an
 I'd guessed right and it still got me. It could have stopped at "Then she puts her head against his knee". No: I'd keep nearly all of it. That's a complete short story in ten minutes and it's better than most RPG companions' whole arcs.
 Ask him about her now: "She's thin. She'll fill out." He puts his hand down, and she is there.  Yes.
 Now I've a bow that never runs out ("My father's. I've never once got to the bottom of it, and I stopped looking").
+(15:03, clock 1h52) The robbers. Went in ready to talk and it worked: "It's seed. You don't eat seed." They're refugees, they're keeping it to sow, "Tell him we're sorry Sigrun laughed... She laughs when she's frightened." "I wasn't frightened," says the woman with the bow. 
+Gorm's memory was "They laughed." So that's the same moment from the other side. Very good. And now I have a proper dilemma and nobody's put a dialogue wheel on it. 
+I tried to give them cheese: "We've had enough of other people's things." Tried lighting their fire: "Every night the same."
+"ask for half the grain" and "invite robbers to the inn" weren't understood (the second gave me "Snow has filled the kettle over it.", because of the word IN I suppose). Those are the two things a decent person would say, so it stung.
+DOESN'T FIT: "He has not got up, and you are not sure he can" / "says without getting up": drawn standing up, tallest person on the screen. shots/robbers.png. Three times the words lean on him not being able to stand. Took the edge off.
+DOESN'T FIT: sledge tracks drawn and described, "follow the sledge tracks" -> "That does nothing here that you can see." Second time tracks were put in front of me and following them was a shrug.
+(15:04, clock 1h56) South of the ford, a mound "too straight along the top for anything the wind made". No button for it. I typed "dig the mound" and it took me an hour of game time and there's a DOOR, a stone lintel, and it's drawn on the hill now. shots/dug-out-door.png 
+THAT is the feeling. Nobody told me, I read it, I typed it, the world changed. A fox has come to see what I'm up to. This beats the map for wow.
+Dead traveller in the snow: "Whoever it was stopped for a breath and is still taking it." Good line, dark.
+DOESN'T FIT: waymark "a rag tied on, gone grey": it's a bright red pennant. Trivial.
