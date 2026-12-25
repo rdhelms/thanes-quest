@@ -1328,6 +1328,10 @@ export const chars: Record<string, CharDef> = {
     nouns: ['brekka', 'woman'],
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', tunic: 'leather', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A weathered woman in a coat made of several animals, none of them recently alive. She has a skinning knife in one hand and seems to have forgotten it is there.',
+    lookParts: [
+      { if: [{ quest: 'greyback', is: 3 }], look: 'Through the door behind her you can see a dog\'s collar on a peg, with a broken yellow tooth threaded on it.' },
+      { if: [{ not: { quest: 'greyback', is: 3 } }], look: 'Through the door behind her you can see a dog\'s collar, hanging on a peg.' },
+    ],
     talk: [
       { if: [{ not: { flag: 'brekka.met' } }], say: `"Well, here's a face." She looks you over the way she might look over a pelt. "I'm Brekka. I trap, and I skin what I trap, and I keep to myself. You're the first thing on two legs I've seen since the leaves fell that wasn't dead or trying to rob me." She waits. "You're not trying to rob me. Good. Then we can trade."`, do: [{ set: 'brekka.met' }, { run: 'home', arg: 'brekka' }] },
       {

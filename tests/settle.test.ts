@@ -590,6 +590,8 @@ describe('the country coming back', () => {
         [sim.p.x, sim.p.y] = [a.x + 12, a.y];
         sim.p.gold = 50;
         if (row.say === 'sleep') continue;
+        // (What there is to tell somebody is a list to pick from, and tests/tidings.test.ts goes down it.)
+        if (/ the news$/.test(row.say)) continue;
         expect(type(sim, row.say).join(), `${p.who}: ${row.say}`).toMatch(/.{12}/);
       }
     }

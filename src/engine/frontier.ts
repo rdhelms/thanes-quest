@@ -77,7 +77,8 @@ function namesFor(c: Content, X: number, Y: number): string[] {
 /** Of the ways a thing can be told, the one this place has. */
 const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ? v[k % v.length] : v);
 /** One of several, by the cell, so that no place has the same one as any that touches it (of four or more). */
-const spread = (X: number, Y: number, n: number): number => (((X + 2 * Y) % n) + n) % n;
+// (A long list is gone through in longer steps from row to row, so that what comes round again is well away.)
+const spread = (X: number, Y: number, n: number): number => (((X + (n < 30 ? 2 : Math.round(n * 0.45)) * Y) % n) + n) % n;
 export const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
 /** Out past the first march, and past the last of those that keep what is inside them tame. */
 const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
@@ -1070,7 +1071,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           try: ['claim the hut'], tryWhen: [{ if: [mine(id)], try: ['go inside'] }, { if: [{ flag: 'home.at' }], try: [] }],
         } : {}),
       });
-      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : f.text.hutDoorEmpty }] });
+      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : saidAt(f.text.hutDoorEmpty, X, Y) }] });
       pines(2 + Math.floor(roll() * 3));
     }
   }

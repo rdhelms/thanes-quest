@@ -363,6 +363,12 @@ the game:
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
+- **What people know.** What you have seen and done is news to somebody. `tell halla about the gate`,
+  `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
+  would care about and has not been told. They say something to it once, and answer out of knowing it
+  from then on. Word also goes by itself, quicker along a road, and may have changed on the way. Now and
+  then somebody asks you to pass on a word to a neighbour. The news, and each way of talking, are in
+  `src/game/data/tidings.ts`; who knows what is worked out in `src/engine/tidings.ts`.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
@@ -612,7 +618,8 @@ npm run qa -- flee       # something has seen a new Thane, who turns and runs: i
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- phrases    # plausible things to type that got no proper answer
-npm run qa -- repeats    # how often walking straight on shows the same sentences or picture again, against targets (VERBOSE=1)
+npm run qa -- repeats    # how often walking straight on shows the same sentences, picture or hut again, and how many lines two people share,
+                         # against targets (VERBOSE=1)
 npm run qa -- words      # words used in descriptions that the parser does not know
 npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
                          # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)
@@ -624,11 +631,13 @@ npm run qa -- tries      # every command a thing offers, and LOOK at every thing
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these six:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these eight:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
+npm run qa -- told dir   # every piece of news told to everybody who would care, twice: a true answer each time, and none that treats it as new again
+npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
 npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true

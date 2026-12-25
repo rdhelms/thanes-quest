@@ -5,6 +5,8 @@ export const text: Record<string, string> = {
   noVerb: 'What do you want to do with it?',
   notHere: 'You see nothing like that here.',
   deadFoe: 'It is dead. There is nothing more on it worth the taking.',
+  theirFire: 'It is somebody else\'s fire, and they are sitting at it with their weapons across their knees. You stay where you are.',
+  ontheirs: 'It is not yours, and whoever\'s it is is standing there looking at you. You keep your hands to yourself.',
   notClose: 'You are not close enough.',
   takeWhat: 'Take what, exactly?',
   haveIt: 'You already have it.',

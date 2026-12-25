@@ -25,6 +25,10 @@ export interface Subject {
   alive?: boolean;
   /** One that means harm. */
   foe?: boolean;
+  /** Something somebody here has on them. */
+  theirs?: boolean;
+  /** The kind of creature it was, if it lies dead here. */
+  body?: string;
 }
 
 /** Plural as spoken of: "the boughs", "the people", but not "the moss" or "the grass". */
@@ -47,6 +51,7 @@ export function kindOf(sim: Sim, s: Subject): string {
   const by = (w: string): string | undefined => words.get(w) ?? words.get(w.replace(/s$/, '')) ?? words.get(w.replace(/es$/, ''));
   if (s.def?.of) return s.def.of;
   if (s.foe && m.kinds.foe) return 'foe';
+  if (s.body) return ['human', undefined].includes(sim.content.enemies[s.body].spec.body) ? 'dead' : 'flesh';
   const parts = s.word.split(' ');
   // "Stone table", "last wall": a name the game has for one thing is that thing, whatever its last word is.
   if (parts.length > 1 && s.noun && m.nouns[s.noun]) return m.nouns[s.noun];
@@ -127,6 +132,13 @@ const lived = (sim: Sim): boolean => sim.rs.actors.some((a) => a.kind === 'npc')
 function act(sim: Sim, what: NonNullable<MatterLine['act']>, s: Subject, enter?: (noun?: string) => boolean): boolean {
   const c = sim.content.cold;
   if (what === 'enter') return !!enter?.(s.noun);
+  // Whoever of them lies nearest, under the ground and out of the picture.
+  if (what === 'bury') {
+    const lie = sim.rs.actors.filter((a) => a.ref === s.body && a.act === 'dead').sort((a, b) => Math.hypot(a.x - sim.p.x, a.y - sim.p.y) - Math.hypot(b.x - sim.p.x, b.y - sim.p.y))[0];
+    if (!lie) return false;
+    sim.rs.actors = sim.rs.actors.filter((a) => a !== lie);
+    return true;
+  }
   if (!c) return false;
   if (what === 'kindle') {
     if (!sim.afield() || sim.room.scene.kind !== 'outdoor') return false;

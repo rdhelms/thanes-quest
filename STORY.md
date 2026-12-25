@@ -792,6 +792,16 @@ leaves again, and nothing that is mended falls down.
 
 Nobody has to do any of this, and neither story waits on it.
 
+## Word gets about
+
+What the hero has seen and done is news to somebody, and the hero can be the one who tells them. People
+say what they make of it once, and know it from then on. Word goes from house to house without the hero
+too, over days, quicker by road, and by the time it is a long way off it can have changed: that Gorm
+robbed three reavers, and made them plough. Whoever has it wrong can be put right. Now and then
+somebody asks the hero to say to a neighbour that they are well, and is glad to hear it was done. The
+three by the robbers' fire, once it has been lit for them, let whoever lit it sit there, and the dead
+can be buried where they lie when the ground has thawed.
+
 ## Far places
 
 **The Sunken Bell**, far to the east. Anybody asked about the bell says which way it lies, and what they

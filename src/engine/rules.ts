@@ -11,6 +11,7 @@ import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
 import { settleTest } from './settle';
+import { newsFor } from './tidings';
 import { thawAt } from './thaw';
 import { skyTest } from './weather';
 import { matches } from './parser';
@@ -35,6 +36,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('thaw' in c) return thawAt(sim) >= c.thaw;
   if ('make' in c) return makeTest(sim, c.make);
   if ('settle' in c) return settleTest(sim, c.settle);
+  if ('tidings' in c) return newsFor(sim, c.tidings);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
     const pre = c.has.slice(0, -1);

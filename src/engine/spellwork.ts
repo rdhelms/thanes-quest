@@ -441,7 +441,7 @@ export function castAtThing(sim: Sim, id: string, s: Subject, line: string | nul
 /** Other names for the spells, after "cast". */
 const BY_NAME: Record<string, string> = { fire: 'flame', ice: 'frost', cold: 'frost', freeze: 'frost', shield: 'ward', protection: 'ward', repair: 'mend', mending: 'mend' };
 /** What would be the player's own, said of a spell: it is themselves that is meant. */
-const OWN = /^(?:me|myself|(?:my |own )*(?:body|skin|hands?|feet|clothes|clothing|coat|gear|wounds?|cuts?|hurts?|injur(?:y|ies)|bruises?))$/i;
+const OWN = /^(?:me|myself|my (?:own )?body|(?:my |own )*(?:skin|hands?|feet|clothes|clothing|coat|gear|wounds?|cuts?|hurts?|injur(?:y|ies)|bruises?))$/i;
 /** How a thing is, said of it by somebody about to put that right: it is the thing that is meant. */
 const STATE = /^(?:the\s+)?(?:frozen|icy|iced|wet|damp|broken|smashed|burst|ruined|snowy|dark)\s+(?=\w)/i;
 /** Words that mean nothing else than the spell, to whoever has it. */

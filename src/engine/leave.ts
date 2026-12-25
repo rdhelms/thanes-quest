@@ -5,7 +5,7 @@
 // are back, or as good as never.
 
 import { threat } from './combat';
-import { parseWild } from './frontier';
+import { parseWild, saidAt } from './frontier';
 import { gainSkill, hasPerk } from './growth';
 import { inWords, priceOf } from './price';
 import { DAY_LENGTH, type Sim } from './sim';
@@ -45,20 +45,27 @@ export function payOff(sim: Sim, only?: string): boolean {
   const list = keepers(sim, 'silver');
   const f = sim.state.flags;
   const words = sim.content.frontier!.text.leave;
+  const said = (key: 'ask' | 'askOne' | 'paid' | 'paidOne'): string => fill(saidAt(words[key], ...parseWild(sim.state.room)!));
   if (!list.length) return sim.say(words.nobody), false;
   const cost = asked(sim, list.length);
   const fill = (text: string): string => text.replace('%d', inWords(cost)).replace('%D', inWords(cost).replace(/^./, (c) => c.toUpperCase()));
   if (!f[`asked.${sim.state.room}`] || only === 'ask') {
     f[`asked.${sim.state.room}`] = true;
-    return sim.say(fill(list.length > 1 ? words.ask : words.askOne)), false;
+    return sim.say(said(list.length > 1 ? 'ask' : 'askOne')), false;
   }
   if (sim.p.gold < cost) return sim.say(fill(words.short)), false;
   sim.p.gold -= cost;
   gone(sim, list, Number.MAX_SAFE_INTEGER);
   sim.sound('quest');
-  sim.say(fill(list.length > 1 ? words.paid : words.paidOne));
+  sim.say(said(list.length > 1 ? 'paid' : 'paidOne'));
   gainSkill(sim, 'speech', 20);
   return true;
+}
+
+/** Reavers who have heard there is somewhere to go back to. */
+export function goHome(sim: Sim): void {
+  gone(sim, keepers(sim, 'silver'), Number.MAX_SAFE_INTEGER);
+  sim.sound('quest');
 }
 
 /** Meat thrown out for wolves to follow. */

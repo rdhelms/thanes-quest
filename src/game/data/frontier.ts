@@ -8,7 +8,7 @@ import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
 import { finds, stores, wordSays } from './finds';
 import { trails } from './trails';
-import { once } from '../../engine/glimpse';
+import { once, parts } from '../../engine/glimpse';
 import { vaults } from './vaults';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
@@ -1036,11 +1036,27 @@ export const frontier: FrontierDef = {
     tower: 'A tower with its top broken off.' + once('tower.guarded', '', ' Whoever it guarded against has long since stopped coming, or arrived.'),
     stones: 'Old stones' + once('stones.reason', ', set upright, with a rune cut in each.', ', set upright by someone with a reason, and a rune cut in each.') + ' None of them is a word you know.',
     leave: {
-      ask: '"To go?" They look at each other. "%D silver, and it\'s yours. One snowdrift\'s much like another."',
-      askOne: '"To go?" He thinks about it. "%D silver, and it\'s yours. One snowdrift\'s much like another."',
+      ask: parts(
+        ['"To go?" They look at each other. ', '"Go? What, from here?" Nobody gets up. ', 'They talk it over among themselves, not very quietly. ', '"Is that all you came for?" Somebody laughs. ', 'Nobody speaks for a while. Then one of them shrugs. '],
+        ['"%D silver, and it\'s yours.', '"Make it %d silver, and you can have it.', '"%D. Silver, and counted out.', '"For %d silver, we were never here.'],
+        [' One snowdrift\'s much like another."', ' It was only ever somewhere to sit down."', ' There\'s nobody left round here to rob, anyway."', ' We don\'t get attached."', ' It lets the wind in on three sides."', ' You\'ll be sorry you asked, when you\'ve slept here."', ' The mice go with it."'],
+      ),
+      askOne: parts(
+        ['"To go?" He thinks about it. ', '"Go? What, from here?" He looks about him. ', 'He rubs his chin for some time. ', '"Is that all you came for?" He nearly laughs. ', 'He says nothing for a while. Then he shrugs. '],
+        ['"%D silver, and it\'s yours.', '"Make it %d silver, and you can have it.', '"%D. Silver, and counted out.', '"For %d silver, I was never here.'],
+        [' One snowdrift\'s much like another."', ' It was only ever somewhere to sit down."', ' There\'s nobody left round here to rob, anyway."', ' I don\'t get attached."', ' It lets the wind in on three sides."', ' You\'ll be sorry you asked, when you\'ve slept here."', ' The mice go with it."'],
+      ),
       short: '"%D silver," you are told again, "and you\'ve not got it."',
-      paid: 'You put down %d silver where they can see it, and stand back. It is counted twice. Then they pick up what they can carry and go off over the snow, and do not look round.',
-      paidOne: 'You put down %d silver where he can see it, and stand back. He counts it twice. Then he picks up what he can carry and goes off over the snow, and does not look round.',
+      paid: parts(
+        ['You put down %d silver where they can see it, and stand back. '],
+        ['It is counted twice. ', 'One of them bites a coin, out of habit. ', 'It is shared out on the spot, with some argument. '],
+        ['Then they pick up what they can carry and go off over the snow, and do not look round.', 'They have done this before: they are packed before you have put your purse away, and gone.', 'Then they are gone, and they have left the pot.', 'They go off a few at a time, and the last of them lifts a hand, not very high.'],
+      ),
+      paidOne: parts(
+        ['You put down %d silver where he can see it, and stand back. '],
+        ['He counts it twice. ', 'He bites a coin, out of habit. ', 'He puts it away in three different places. '],
+        ['Then he picks up what he can carry and goes off over the snow, and does not look round.', 'He has done this before: he is packed before you have put your purse away, and gone.', 'Then he is gone, and he has left the pot.', 'He goes off, and a good way out he lifts a hand, not very high.'],
+      ),
       nobody: 'There is nobody here who would take silver to go.',
       lured: 'You throw %s out as far as you can, past them. One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow.',
       luredOne: 'You throw %s out as far as you can. The wolf looks at it, and at you, and goes after it, and keeps going with it. It will be back, but not before tomorrow.',
@@ -1068,7 +1084,12 @@ export const frontier: FrontierDef = {
       'An empty hut, shut up against the cold. The woodpile by its wall has not been touched since the first snow.',
     ],
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
-    hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow.' + once('hut.in', '', ' Whoever lived here took what they could carry.'),
+    hutDoorEmpty: parts(
+      ['Inside there is a cold hearth, '],
+      ['a broken stool', 'half a table', 'a row of empty pegs', 'a shelf with one cup on it', 'a bench on three legs'],
+      [' and a drift of snow.', ' and a sill of snow under the roof-hole.', ' and snow blown in as far as the ash.', ' and a heap of snow where the roof has let it in.'],
+      [once('hut.in', '', ' Whoever lived here took what they could carry.'), ' Mice have had the rest.', ' The floor was swept before it was left.', '', ' There is a paler patch on the wall where something used to hang.', ' It smells of old smoke, and of nobody.', ' The peg that barred the door is lying behind it.'],
+    ),
     waymark: [once('waymark', 'A waymark: flat stones piled chest-high, with an arrow scratched on the top one, pointing %s.',
       'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
       'A waymark: a cairn of flat stones as high as your chest, and a stick in the top of it with a rag tied on, gone grey. On the top stone an arrow is scratched, pointing %s, and beside it what might be a kettle, or a helmet.',

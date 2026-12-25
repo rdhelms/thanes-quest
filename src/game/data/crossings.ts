@@ -296,6 +296,11 @@ const stag: CrossingDef = {
       lookWhen: [{ if: [let_(STAG)], look: 'The spring\'s ice lies broken in shards where the stag was. There is a trail across the snow from it, up into the rocks.' }],
       tryWhen: [{ if: [let_(STAG)], try: [] }],
     },
+    {
+      id: 'cleft', nouns: ['crag', 'hole'], x: 122, y: 106, reach: 60,
+      look: 'A black cleft in the rock, as tall as you are, with icicles over it like teeth: it is where the spring comes out. It goes back about the length of an arm, and after that there is only room in it for ice.',
+      lookWhen: [{ if: [{ thaw: 1 }], look: 'A black cleft in the rock, as tall as you are, with the spring running out of it. It goes back about the length of an arm, and after that there is only room in it for water.' }],
+    },
   ],
   rules: [
     {
@@ -308,6 +313,7 @@ const stag: CrossingDef = {
     },
     { on: ['attack tarn', 'attack stag', 'chop tarn', 'melt tarn', 'take stag', 'pull stag'], if: [shut(STAG)], do: [{ say: 'You would have to be standing on the ice to get at it.' }] },
     { on: ['give venison wolf', 'drop venison', 'give venison'], if: [shut(STAG), { has: 'venison' }], do: [{ lose: 'venison' }, { say: 'You throw the meat up into the gap. It is gone before it lands, and the wolf that has it is gone with it, with two others after it. The rest look at you, and then down at the stag in the ice. One meal does not go far among so many.' }] },
+    { on: ['enter crag', 'enter hole', 'climb crag', 'enter'], do: [{ say: 'You get your head and one shoulder into the cleft, and that is all of you that is going. It is as dark as a boot in there, and it smells of stone.' }] },
     { on: 'orun', if: [let_(STAG)], do: [{ say: 'ORUN. The spring is running, and there is nothing in it but water. Wolves have been down to drink.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The ice goes clear. Under the stag the spring is still running, a finger\'s width, where nothing can drink from it. Round the ice the snow is trodden into a ring by wolves walking round and round it.' }] },
   ],

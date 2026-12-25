@@ -4,6 +4,7 @@
 // is fed, a stack of wood that grows and shrinks, snow swept out, a roof patched, a shield on the
 // wall. Nothing about it is told; it is all there to be seen.
 
+import { saidAt } from './frontier';
 import { mix, stream } from './noise';
 import type { Cond, Content, HomeDef, PropDef, RoomDef, Rule, ThingDef } from './types';
 
@@ -231,7 +232,7 @@ export function homeOutside(c: Content, X: number, Y: number, wild: string, hut:
     },
     { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: [{ flag: 'home.at' }], do: [{ run: 'homeElsewhere' }] },
     { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: [{ quiet: false }], do: [{ say: t.claimBusy }] },
-    { on: ['claim', 'claim hut', 'claim hall', 'claim *'], do: [{ set: 'home.at', to: wild }, { score: 5, id: 'home.claimed' }, { sound: 'quest' }, { say: t.claim }, { note: t.claimNote }] },
+    { on: ['claim', 'claim hut', 'claim hall', 'claim *'], do: [{ set: 'home.at', to: wild }, { score: 5, id: 'home.claimed' }, { sound: 'quest' }, { say: t.claim.replace('%i', saidAt(c.frontier!.text.hutDoorEmpty, X, Y)) }, { note: t.claimNote }] },
   ];
   return { rules, door: { x0: dx - 7, y0: hut.y + 3, x1: dx + 7, y1: hut.y + 5, to: room, x: inside[0], y: inside[1], dir: 'up', if: [here] }, at: [dx, hut.y + 12] };
 }

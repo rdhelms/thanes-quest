@@ -18,7 +18,7 @@ import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 
 /** What each measure may be at most, in the hundred. */
-export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6 };
+export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1 };
 /** Two pictures nearer than this, in the mean over their blocks, are the same picture to a glance. */
 const SAME = 0.07;
 /** The blocks a picture is glanced at in: this many across it, and as many down. */
@@ -117,8 +117,67 @@ const walled = (id: string, s: string): boolean => {
   return (['n', 's', 'e', 'w'] as const).some((w) => edgeOf(content, x, y, w) !== 'open') && /\bwall\b|\bfoot of it\b|\bgap in it\b/.test(s);
 };
 
-export function repeatsReport(): void {
-  const next = Number(process.env.NEXT ?? 12);
+/**
+ * What is met by going up to things: how often the inside of an empty hut, or what whoever keeps a
+ * place says to being asked to leave it, is word for word what one of the last few was.
+ */
+export function calls(far = 14, last = 8): { huts: number; hut: number; camps: number; leave: number; twins: string[] } {
+  const twins: string[] = [];
+  const share = (all: [string, string][]): number => {
+    let same = 0;
+    all.forEach(([id, t], i) => {
+      const at = all.slice(Math.max(0, i - last), i).find(([, u]) => u === t);
+      if (at) same++, twins.push(`${at[0]} ${id}: ${t}`);
+    });
+    return (100 * same) / Math.max(1, all.length);
+  };
+  const huts: [string, string][] = [];
+  const camps: [string, string][] = [];
+  // Out from home, ring by ring, which is how they are come upon.
+  const cells = Array.from({ length: (2 * far + 1) ** 2 }, (_, i): [number, number] => [(i % (2 * far + 1)) - far, Math.floor(i / (2 * far + 1)) - far]).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+  for (const [x, y] of cells) {
+    const id = wildId(x, y);
+    const room = roomOf(content, id);
+    if (!room || room.id !== id || !parseWild(id)) continue;
+    const kept = (room.spawns ?? []).some((s) => s.post && content.enemies[s.kind]?.leaves === 'silver');
+    const empty = (room.rules ?? []).some((r) => JSON.stringify(r.on ?? '').includes('claim'));
+    if (!kept && !empty) continue;
+    const sim = new Sim(content, { behaviours });
+    sim.enterRoom(id, 160, 140);
+    // (As it is told, with any name or number in it left out.)
+    const asked = kept ? told(sim, 'pay them to leave') : '';
+    if (asked && asked !== content.frontier!.text.leave.nobody) camps.push([id, asked.replace(/\b(?:\w+(?:ty|teen)(?:-\w+)?|ten|eleven|twelve)\b(?= silver|\. Silver)/gi, 'N')]);
+    sim.rs.actors = [];
+    if (empty) huts.push([id, told(sim, 'open door')]);
+  }
+  return { huts: huts.length, hut: share(huts), camps: camps.length, leave: share(camps), twins };
+}
+
+/** Lines written once for each of two people, or twice for one: whoever hears the second has heard it before. */
+export function sameLines(): { lines: number; same: string[] } {
+  const by = new Map<string, Set<string>>();
+  let lines = 0;
+  const add = (who: string, t: unknown): void => {
+    if (typeof t === 'string') {
+      const said = t.trim();
+      // (Short ones are how anybody talks.)
+      if (said.length < 30) return;
+      lines++;
+      (by.get(said) ?? by.set(said, new Set()).get(said)!).add(who);
+    } else if (Array.isArray(t)) t.forEach((b) => add(who, b));
+    else if (t && typeof t === 'object' && 'say' in t) add(who, (t as { say: unknown }).say);
+  };
+  for (const c of Object.values(content.chars)) {
+    for (const [k, t] of Object.entries(c.topics ?? {})) add(`${c.id}, of ${k}`, t);
+    add(`${c.id}, talked to`, c.talk);
+    add(`${c.id}, busy`, c.busy);
+    for (const [k, t] of Object.entries(c.does ?? {})) add(`${c.id}, on ${k}`, t);
+  }
+  const people = (ways: Set<string>): number => new Set([...ways].map((w) => w.split(',')[0])).size;
+  return { lines, same: [...by].filter(([, ways]) => people(ways) > 1 || [...ways].filter((w) => /, of|talked to/.test(w)).length > 2).map(([t, ways]) => `${[...ways].join('; ')}: ${t}`) };
+}
+
+export function repeatsReport(next: number, verbose: boolean): void {
   const r = repeats(next);
   console.log(`${r.places} places walked through. Met again within ${next} screens:`);
   const row = (what: string, v: number, most?: number): void => console.log(`  ${what.padEnd(34)}${v.toFixed(1).padStart(6)}%${most === undefined ? '' : `  (at most ${most}%)${v > most ? '  OVER' : ''}`}`);
@@ -127,7 +186,13 @@ export function repeatsReport(): void {
   row('of a look at the trees', r.trees, TARGET.trees);
   row('of a look at the snow', r.snow, TARGET.snow);
   row('a picture', r.picture, TARGET.picture);
+  const c = calls();
+  row(`inside one of ${c.huts} empty huts`, c.hut, TARGET.hut);
+  row(`asked to go, at one of ${c.camps} camps`, c.leave, TARGET.leave);
+  const l = sameLines();
+  row(`one of ${l.lines} lines of somebody's`, (100 * l.same.length) / l.lines, TARGET.lines);
   row('what is heard', r.sound);
   console.log(`  The nearest of the last ${next} pictures is ${(100 * r.nearest).toFixed(1)}% different, on the whole (under ${(100 * SAME).toFixed(0)}% is the same to a glance).`);
-  if (process.env.VERBOSE) console.log([...r.worst.slice(0, 60).map(([s, n]) => `${String(n).padStart(4)}  ${s}`), ...r.twins.sort().slice(0, 40)].join('\n'));
+  if (verbose) console.log([...c.twins, ...l.same].join('\n'));
+  if (verbose) console.log([...r.worst.slice(0, 60).map(([s, n]) => `${String(n).padStart(4)}  ${s}`), ...r.twins.sort().slice(0, 40)].join('\n'));
 }

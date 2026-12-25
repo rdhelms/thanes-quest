@@ -160,6 +160,8 @@ export type Cond =
    * (somebody of it has come back somewhere), 'n:<how many places>'.
    */
   | { settle: string }
+  /** True while there is something the player could tell whoever is being spoken to (or, with 'camp', whoever keeps the ground here) that would matter to them (see tidings.ts). */
+  | { tidings: 'person' | 'camp' }
   /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). */
   | { leaves: 'silver' | 'meat' }
   | { not: Cond }
@@ -466,6 +468,8 @@ export interface CharDef {
   specWhen?: { if: Cond[]; spec: Partial<CharSpec> }[];
   look: string;
   lookWhen?: LookWhen[];
+  /** Said after it, while each holds: what can be seen of theirs. */
+  lookParts?: { if?: Cond[]; look: string }[];
   talk: Topic;
   /** Answers to "ask <character> about <noun>", by canonical noun. */
   topics?: Record<string, Topic>;
@@ -613,6 +617,8 @@ export interface EnemyDef {
   keeps?: [string, string];
   /** What is different about how it is drawn while something holds: a hare's brown coat, once the snow is going. */
   specWhen?: { if: Cond[]; spec: Partial<CharSpec> }[];
+  /** ...or while something holds. */
+  lookWhen?: LookWhen[];
   /** How it looks once it is dead and still lying there. */
   dead?: string;
   spec: CharSpec;
@@ -1297,7 +1303,7 @@ export interface FrontierDef {
     /** How a camp looks once nobody is left in it. */
     campQuiet: string | string[];
     /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
-    leave: Record<'ask' | 'askOne' | 'short' | 'paid' | 'paidOne' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string>;
+    leave: Record<'short' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
     crag: string;
     deadtrees: string;
     shrineLook: string;
@@ -1306,7 +1312,7 @@ export interface FrontierDef {
     /** One of these, by cell. */
     hutEmpty: string | string[];
     hutDoorLived: string;
-    hutDoorEmpty: string;
+    hutDoorEmpty: Told;
     /** A waymark: one of these, by place (`%s` the way its arrow points). */
     waymark: string | string[];
     /** A chest left out in the wild, and what is in it (`%s` the silver): one of these, by place. */
@@ -1617,7 +1623,7 @@ export interface MatterLine {
   /** Warmth gained, or lost. */
   warm?: number;
   /** Something done, that says what it did, or does nothing and leaves it to the next line. */
-  act?: 'gather' | 'kindle' | 'enter';
+  act?: 'gather' | 'kindle' | 'enter' | 'bury';
 }
 export interface DrawnDef {
   /** What it is made of, where its nouns do not say (a kind in Content.matter). */
@@ -1646,6 +1652,7 @@ export interface Content {
    * are set, a thing named (`room/thing`) is gone from its place, and whoever is named (by room and
    * spawn) is up again, if they had been killed.
    */
+  tidings?: TidingsDef;
   mend?: { if: Cond[]; set?: Record<string, Value>; gone?: string; back?: [room: string, spawn: string] }[];
   /** What each new morning brings (see DawnDef). */
   dawn?: DawnDef;
@@ -1890,6 +1897,51 @@ export type Intent =
   | { t: 'journey'; to: string }
   /** How hard the world hits: gentle takes two fifths off every blow the player takes. */
   | { t: 'ease'; gentle: boolean };
+
+/** How a piece of news is taken by somebody with no words of their own for it. */
+export type Feel = 'good' | 'sad' | 'fear' | 'wonder' | 'use';
+
+/** Something the player may come to know, and tell (see tidings.ts). Lists of people are ids, or groups of them (`#village`), with spaces between. */
+export interface Tiding {
+  id: string;
+  /** What the TELL menu calls it. It can be typed as it stands. */
+  row: string;
+  /** The words it is known by when it is typed. */
+  words: string;
+  /** When the player knows it: from the first moment this holds, and for good. */
+  if: Cond[];
+  /** Once this holds it is no longer so, or no longer news, and is not told. */
+  over?: Cond[];
+  /** What is told, to follow "that": "the gate in the north stands open". */
+  is: string;
+  /** The same, as it comes to somebody a long way off by way of a good many others. */
+  bent?: string;
+  feel: Feel;
+  /** Who it matters to. */
+  cares: string;
+  /** Who knew it already, without being told. */
+  knew?: string;
+}
+
+/** What people know, how they hear of it, and what they say to it (see tidings.ts). */
+export interface TidingsDef {
+  facts: Tiding[];
+  groups: Record<string, string>;
+  /** Which way of talking each person has. */
+  manner: Record<string, string>;
+  /**
+   * What each way of talking has to say, by what is happening. %f is what is told, %r the same in
+   * short, and %b what it had become on the way; %w who is speaking, %n somebody else, %m a message.
+   */
+  says: Record<string, Record<string, string[]>>;
+  /** Words of their own for a piece of news, by person. */
+  own: Record<string, Record<string, Topic>>;
+  /** Who sends word to whom, of those with a house already. */
+  sends: Record<string, string>;
+  /** Somebody who stands a traveller something for good news, once a day. */
+  treat: { who: string; say: string; do: Effect[] };
+  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
+}
 
 /** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
 /** What a thing costs, or, with `fetches`, what somebody gives the hero for it (less, for a while, the more of it they have been sold). */

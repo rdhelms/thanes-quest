@@ -1,7 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
-import type { CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
+import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
@@ -24,6 +24,7 @@ import { forecastAsked, forecastTopics, weather, weatherRules } from './data/wea
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { common } from './data/common';
+import { tidings } from './data/tidings';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
 import { sounds } from './data/sounds';
 import { prices } from './data/prices';
@@ -315,6 +316,17 @@ const enemies: Record<string, EnemyDef> = {
   },
   whitehart: {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
+    does: {
+      bow: [{ say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
+      talk: [{ say: 'You say good day to it, there being nobody about to hear. One ear comes round to you, and stays.' }],
+      pray: [{ say: 'You go down on one knee. When you look up it has come a step nearer, or the light has changed.' }],
+      give: [{ say: 'You hold it out on the flat of your hand. The white hart looks at it, and at you, very kindly, and stays where it is.' }],
+      follow: [{ say: 'You take a step after it. It takes one away, no faster. It could keep this up all day, and you could not.' }],
+      thank: [{ say: 'You thank it. It seems the thing to do. The hart breathes out, and the breath hangs there after it has turned its head.' }],
+      sing: [{ say: 'You sing it the one verse you know. It hears you out, which is more than most have.' }],
+      pet: [{ say: 'You put a hand out. There is a good deal of ground between you, and it means to keep all of it.' }],
+      else: [{ say: 'The white hart stands and looks at you, without fear, and waits to see what you will do.' }],
+    },
     spec: { body: 'deer', size: 1.4, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     look: 'A hart as white as the drifts, and half as tall again as any deer has a right to be. It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something.',
     about: ['A white hart is standing in the snow, half as tall again as any deer, looking at you.', '%s are standing in the snow, looking at you.'],
@@ -393,11 +405,13 @@ enemies.eyvind = {
   hp: 26,
   spec: { ...enemies.bandit.spec!, hair: 'blond', size: 1.12 },
   look: 'A big man, thinner than a man that size ought to be, sitting on a pack by a fire that is not lit, with a sword across his knees. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
+  lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A big man, thinner than a man that size ought to be, sitting on a pack as near the fire as he can get, with a sword on the ground behind him. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.' }],
+  truce: [{ flag: 'camp.fire' }],
   warn: '"That\'s near enough," says a big man by the cold fire. He does not get up. "We\'ve nothing you\'d want, and nothing to spare. Stand there, if you\'ve something to say."',
-  hail: '"Say it from there," says the big man.',
+  hail: [{ if: [{ flag: 'camp.fire' }], say: '"Say it, then," says the big man, to the fire.' }, { say: '"Say it from there," says the big man.' }],
   notice: 'The big man by the fire is on his feet, with the sword.',
   strikes: 'The big man\'s sword.',
-  dead: 'A big man, dead by a fire that never caught, thinner than a man that size ought to be. Round his neck, on a thong, is an iron door-key, worn bright.',
+  dead: 'A big man, dead by the fire, thinner than a man that size ought to be. Round his neck, on a thong, is an iron door-key, worn bright.',
   kills: 'The big man looks at you for a while after, as if he had expected something else of the day.',
   death: thieves,
 };
@@ -409,8 +423,10 @@ enemies.sigrun = {
   nouns: ['sigrun', 'bandit', 'woman'],
   spec: { ...enemies.archer.spec!, hair: 'blond', hairStyle: 'long' },
   look: 'A woman with a short bow, an arrow on the string, and the same wide face as the big man. She is shaking, and the arrow is not.',
-  hail: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.',
+  lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A woman with the same wide face as the big man. Her bow is across her knees, and she has both hands out to the fire. She is not shaking.' }],
+  hail: [{ if: [{ flag: 'camp.fire' }], say: '"Talk to him," says the woman with the bow, and nods at the big man. "I\'m busy." She is getting warm.' }, { say: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.' }],
   notice: 'The woman with the bow has drawn on you.',
+  truce: [{ flag: 'camp.fire' }],
   strikes: 'An arrow, from the woman by the tents.',
   dead: 'A woman with a short bow, dead in the trodden snow, with the same wide face as the big man.',
   kills: 'The woman with the bow lowers it, at last.',
@@ -428,6 +444,7 @@ enemies.oda = {
   look: 'The youngest of them, all elbows, in a coat made for somebody bigger, with a knife held the way you would hold a knife for bread.',
   hail: 'The youngest of them looks at the big man before saying anything, and then says nothing.',
   notice: 'The youngest of them has a knife out, and is coming, because the others are.',
+  truce: [{ flag: 'camp.fire' }],
   strikes: 'The young one\'s knife.',
   dead: 'The youngest of them, dead, in a coat made for somebody bigger.',
   kills: 'The youngest of them stands over you with the knife, and does not seem to know what to do next.',
@@ -990,6 +1007,16 @@ for (const [id, topics] of Object.entries(settleTopics)) {
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
+/** Everybody who can be talked to can be told something, when there is something they would want to know. It comes after what they sell, and before what they can be asked. */
+const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
+  Object.fromEntries(Object.entries(all).map(([id, ch]) => {
+    if (id === 'ash' || id === 'kneeler') return [id, ch];
+    const menu = [...(ch.menu ?? [])];
+    const at = menu.findIndex((m) => m.say.startsWith('ask '));
+    menu.splice(at < 0 ? menu.length : at, 0, { label: tidings.text.row, say: `tell ${ch.nouns[0]} the news`, if: [{ tidings: 'person' }] });
+    return [id, { ...ch, menu }];
+  }));
+
 export const content: Content = {
   title: "Thane's Quest",
   tagline: 'A typing adventure in the north',
@@ -1027,6 +1054,7 @@ export const content: Content = {
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
     { label: 'Pay them to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Tell them the news', say: 'tell them the news', if: [{ tidings: 'camp' }] },
     { label: 'Throw them some meat', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
     ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
@@ -1048,7 +1076,7 @@ export const content: Content = {
   matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
   spellwork,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars: { ...chars, ...crossingFolk, ...ragnaFolk, ...settlers },
+  chars: telling({ ...chars, ...crossingFolk, ...ragnaFolk, ...settlers }),
   items,
   enemies,
   quests,
@@ -1072,6 +1100,7 @@ export const content: Content = {
   brew,
   make,
   settle,
+  tidings,
   sounds,
   text,
   hints: [

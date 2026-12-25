@@ -4,7 +4,7 @@
 import { hostile, mend, threat } from '../engine/combat';
 import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
-import { lure, payOff } from '../engine/leave';
+import { goHome, lure, payOff } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
@@ -146,6 +146,9 @@ export const behaviours: Record<string, Behaviour> = {
     const id = Object.keys(sim.p.inv).find((i) => sim.p.inv[i] > 0 && sim.it.some((n) => sim.content.items[i]?.nouns.includes(n)));
     if (id) sim.lose(id);
   },
+
+  /** Whoever keeps this ground gets up and goes back where they came from. */
+  goHome,
 
   /** Whoever keeps this ground paid to leave it (`ask`: only what they would want), or led off it with meat. */
   payOff: (sim, arg) => {
@@ -853,7 +856,7 @@ export const behaviours: Record<string, Behaviour> = {
   thievesGo: (sim) => {
     const f = sim.state.flags;
     sim.say(
-      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire that is not burning, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week.\n\n"Halves," he says. "He'll be robbed."`,
+      `You tell them what Gorm said: the east field, and the roof, and the harvest at halves.\n\nNobody says anything. The youngest looks at the big man, and the big man looks at the fire${f['camp.fire'] ? '' : ' that is not burning'}, for a long time. Then he lays the sword down in the snow and gets up, slowly, the way a man gets up who has sat in the cold for a week.\n\n"Halves," he says. "He'll be robbed."`,
     );
     sim.setThing('sack', false);
     f['stores.news'] = ' They have given the sack back, for you to carry to Gorm, and gone to him with everything they own.';
