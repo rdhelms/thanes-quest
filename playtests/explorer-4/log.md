@@ -378,3 +378,30 @@ DOESN'T FIT (this one hurt): the box opens "The gate is where Fenn said it would
 following the dead, the proudest I've been in a game this year, and the game told me I'd been sent. It took the discovery off me at the exact moment it should've handed it over.
 Only Brekka said anything ("dead men on it"). Cost: real; it popped the bubble at the biggest reveal so far.
 THEORY: "like men waiting to be relieved". Relieved by whom? Whoever the cup's for.
+
+(2h55) Tried to walk through the gate. "They close the way, shoulder to shoulder." VETH throws them back, "They get up, without hurry, and walk back to their places in the row."
+I typed RELIEVE GUARDS: "You tell them they are relieved. They come on all the same." IT UNDERSTOOD ME. So it's the right idea and the wrong man, or the wrong day. Wonderful, wonderful.
+Went home the long way in a BLIZZARD (shots/blizzard.png): a ragged hole of visibility with my own Light in it, the dead coming past out of the white. Gorgeous. ISKA in it: "The
+falling snow stands still in the air all round you, every flake, and the wind is holding its breath."  
+Back at the nick only Asgerd's by the fire. SIT BY FIRE: "She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door." That's a scene in a
+novel. I typed four words.
+
+### Asgerd's fire again, 2h56 to 2h59
+
+Back out of the blizzard to the nick. "Warm again. You had forgotten what it was like." I had, too. That one is earned, because I'd just spent five minutes going white at the edges.
+
+I tried to tell Asgerd I had been to the Gate and seen the dead there. The game would only let me say it as TELL ASGERD ABOUT MOTHER, and it had her answer the question she'd answered already: "Ask the door," says Asgerd. "It knows more names than I do." Lovely line. But I have walked up there and stood among them, and she is a woman carrying the door of her dead mother's house, and I can't tell her what I saw. That's the biggest conversation in the north and it isn't there.
+
+WAIT OUT THE STORM: "You keep the fire fed and your back to the wind, and wait. It is hours before the storm blows itself out, and the fire sees you through it." Full health after. Plain and right. I like that weather is a thing you can lose half a day to.
+
+- DOESN'T FIT: the button says "Sit and rest an hour". Type SIT AND REST AN HOUR: "The game does not know the word 'rest'." At the fire the button says "Sit by the fire an hour"; type that and you get "You look at the hour, and decide to stay on your feet." The game's own words, refused by the game, in a smart voice. Small cost each time, but it teaches me the parser can't be trusted with what's printed in front of me.
+
+## Retelling (at 3 hours)
+
+I went out of my village because every fire in the valley went out on midwinter night and won't take again. The Elder, Marta, sent me to fetch black stuff from a woman called Runa a day to the south. I didn't go. I went and looked at things instead. I found out that Marta is the reason: there's a girl of seven, Tova, dying of her lungs, and Marta is saying a word of holding over her without stopping, day and night, and the holding has got into every hearth in the country. Nobody has said that to me in so many words. I got it from the word itself, because I found the same word cut on a stone, and when I say it my own fire stops too.
+
+Then the dead. The barrow door's been open since that night, and they come out, and they don't want me, they want to go north. So I went north after them. Past a tree hung with things people left for those who had no grave, past a pass where a woman's sitting on her family's house, taken to bits on a sledge, over a wall of mountains, and at the end there's a gate with the dead standing facing it, waiting to be relieved of guard. I walked in among them and they let me. Then a blizzard came down and I nearly died getting back.
+
+On the way I've claimed a ruined hut and put a roof on it, killed a wolf and given a man his bow and his dog back, cut a hole in a tarn, frozen a hare solid with a word and skinned it. I still haven't been to Runa's.
+
+**Against the bar.** Nearest to wow: coming up out of the snow at the wall and seeing the backs of them, all facing the one way. No box told me what to feel. Second: working out from the *mechanics* (my own fire going still when I say ISKA) what Marta is doing. I have never had a Sierra game do that to me. Third, climbing the crags and watching the map fill in. Furthest from it: people who have one superb reaction in them and then go back to their first line; the gate telling me Fenn said something Fenn didn't; and a robber who stood there while I beat him to death. What would stay with me tomorrow is the wall, and "My mother's up there" at the tree.
