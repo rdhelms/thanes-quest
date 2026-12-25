@@ -172,7 +172,8 @@ function put(sim: Sim, who: Listener, key: string, fill: Record<string, string> 
   sim.state.flags[`word.n.${who.key}`] = n + 1;
   const lines = putting(sim.content, who.id, key, fill);
   const fresh = lines.filter((t) => !sim.spoken.some((s) => s.includes(t)));
-  const from = fresh.length ? fresh : lines;
+  const other = lines.filter((t) => !sim.spoken[0]?.includes(t));
+  const from = fresh.length ? fresh : other.length ? other : lines;
   return from[(mix(tally(who.id), tally(key), 3) + n) % from.length];
 }
 function said(sim: Sim, who: Listener, fact: Tiding): Record<string, string> {
@@ -182,6 +183,13 @@ function said(sim: Sim, who: Listener, fact: Tiding): Record<string, string> {
 
 /** The flags a piece of news turns on: an answer that waits on one of them is an answer to the news. */
 const turns = (fact: Tiding): string[] => [...JSON.stringify(fact.if).matchAll(/"(?:flag|quest|knows)":"([^"]+)"/g)].map((m) => m[1]);
+
+/** What they would say if they were asked about a thing, by way of whatever other thing they would answer it as. */
+function answerOf(sim: Sim, who: Listener, noun: string, deep = 0): Exclude<Topic, string>[number] | undefined {
+  const b = live(sim, who.topics[noun]);
+  const as = b && !b.say && deep < 3 ? b.do?.flatMap((e) => ('cmd' in e ? (/^ask \S+ about (\S+)$/.exec(e.cmd)?.[1] ?? []) : []))[0] : undefined;
+  return as ? answerOf(sim, who, sim.parser.nounOf(as) ?? as, deep + 1) ?? b : b;
+}
 
 /** Has that been said here in the last little while? */
 const justSaid = (sim: Sim, say: string): boolean => !!say && sim.spoken.some((t) => t.includes(sim.fill(say)));
@@ -379,6 +387,12 @@ export function askedNews(sim: Sim, def: CharDef, what: string, actor?: ActorSta
   return true;
 }
 
+/** Is there something they have been waiting to say, that moves a story on and has not been said? */
+export function hasToSay(sim: Sim, def: CharDef): boolean {
+  const b = live(sim, def.talk);
+  return !!b?.do && Math.abs(num(sim, `word.s.${def.id}`)) !== tally(b.say) && !justSaid(sim, b.say);
+}
+
 /** Somebody told something they have nothing to say to: they have heard it, all the same. */
 export function takenIn(sim: Sim, def: CharDef): boolean {
   if (!sim.content.tidings || sim.stated !== def.id) return false;
@@ -475,7 +489,7 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
   const fact = form === 'about' && /^(?:say|report|mention)/.test(l) ? null : meant(sim, who, what, form);
   // They are told it, and have heard it, whether or not they have anything to say to it.
   if (form === 'that' && !who.foe && /^(?:tell|inform|warn|let)/.test(l)) sim.stated = who.id;
-  const owns = sim.parser.nounsIn(what).flatMap((n) => live(sim, who.topics[n]) ?? []);
+  const owns = sim.parser.nounsIn(what).flatMap((n) => answerOf(sim, who, n) ?? []);
   const just = owns.some((b) => justSaid(sim, b.say));
   // Their own doings are no news to them, and they are not asked who they are instead.
   const own = !fact && form === 'that' && !who.foe && d.facts.find((t) => sim.state.flags[`word.f.${t.id}`] && !(t.over && all(sim, t.over)) && theirOwn(sim, who, t) && fits(d, t, what!, form) > 0);

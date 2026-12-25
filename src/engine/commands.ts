@@ -26,7 +26,7 @@ import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
 import { landAbout, landLine, landLook, landWay } from './outlook';
-import { askedNews, greeted, tellLine, takenIn } from './tidings';
+import { askedNews, greeted, tellLine, hasToSay, takenIn } from './tidings';
 import { putting, ways } from './voice';
 import { auroraUp, rareAbout, rareLine } from './rare';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
@@ -785,11 +785,16 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         if (verb === 'talk' && greeted(sim, who.def)) return sim.talked(who.def.id), true;
         const about = nouns.slice(target?.k === 'char' || anyone ? 1 : 0);
         // Asked about something that it is the hero who has seen, they are told of it.
-        if (verb === 'ask' && !sim.stated && about.length && !about.some((n) => answers(sim, who.def, n)) && askedNews(sim, who.def, askedOf || (typedNow.includes('about') ? typedNow.slice(typedNow.lastIndexOf('about') + 1) : about).join(' '), who.actor)) return sim.talked(who.def.id), true;
+        // (Unless it was meant for somebody who is not here, and is not for them to hear.)
+        const meantFor = sim.parser.nounOf(/^\s*(?:please\s+)?tell\s+(?:old\s+|elder\s+)?(\S+)/i.exec(sim.typed)?.[1].toLowerCase() ?? '');
+        const astray = !!meantFor && !who.def.nouns.includes(meantFor) && Object.values(sim.content.chars).some((c) => c.nouns.includes(meantFor));
+        if (verb === 'ask' && !sim.stated && !astray && about.length && !about.some((n) => answers(sim, who.def, n)) && askedNews(sim, who.def, askedOf || (typedNow.includes('about') ? typedNow.slice(typedNow.lastIndexOf('about') + 1) : about).join(' '), who.actor)) return sim.talked(who.def.id), true;
         const topic = verb === 'ask' ? topicOf(sim, who.def, about) : undefined;
         const entry = topic ? who.def.topics?.[topic] : who.def.talk;
         // Asked about something nobody has a word for, they have nothing to say to it, and not what they say to being talked to.
-        const lost = verb === 'ask' && !topic && (!!askedOf || /\babout ./.test(typedNow.join(' ')));
+        // (Told something that means nothing to them, they have heard it, unless there is something they were waiting to say.)
+        const waiting = sim.stated === who.def.id && hasToSay(sim, who.def);
+        const lost = verb === 'ask' && !topic && (!!askedOf || /\babout ./.test(typedNow.join(' ')) || (sim.stated === who.def.id && !waiting));
         if (verb === 'ask' && saysOfPlace(sim, who.def, entry)) return sim.talked(who.def.id), true;
         const said = entry && !lost ? speak(sim, entry, who.def.name) : false;
         // Something they have only just mentioned, or that anybody knows, gets an answer whether or not one was written for it.
@@ -1578,7 +1583,8 @@ function row(sim: Sim, say: string, afoot: boolean): true {
  */
 function toldAbout(sim: Sim, line: string, afoot: boolean): boolean {
   if (!/^\s*(?:please\s+)?(?:ask|tell|question)\b/i.test(line)) return false;
-  const nouns = sim.parser.nounsIn(line.replace(/^\s*(?:please\s+)?(?:ask|tell|question)\b/i, ' '));
+  // (Ale that is dead flat has nothing to do with the dead.)
+  const nouns = sim.parser.nounsIn(line.replace(/^\s*(?:please\s+)?(?:ask|tell|question)\b/i, ' ').replace(/\bdead(?= (?:flat|tired|drunk|slow|easy|calm|quiet|sure|certain|right|wrong|serious|cold|asleep|good|on|ahead|set|weight|end)\b)/gi, ' '));
   // To a beast at heel, whatever is asked or told is only being spoken to.
   const heel = !/^\s*(?:please\s+)?\w+\s+about\b/i.test(line) && Object.keys(sim.p.inv).some((id) => sim.p.inv[id] > 0 && sim.content.items[id]?.follows && sim.content.items[id].nouns.includes(nouns[0]));
   if (heel) return command(sim, `talk to ${nouns[0]}`, afoot), true;

@@ -26,7 +26,7 @@ const FOUR = Array.from({ length: 4 }, () => 'deerhide');
 
 export const signals: Signal[] = [
   // The gate.
-  { id: 'gate, the ring shown', says: 'waiting to be relieved', from: 'i-sol', room: 'northgate', before: ['show ring to guard'], ways: ['sol', 'say sol', 'give them the word sol', 'tell the guard sol', 'say sol to the guards'], want: /They cannot bear it, and they stand there and bear it/ },
+  { id: 'gate, the ring shown', says: 'waiting to be relieved', from: 'i-sol', room: 'northgate', before: ['show ring to guard'], ways: ['sol', 'say sol', 'give them the word sol', 'tell the guard sol', 'say sol to the guards', "say the sun's name", 'speak the name of the sun', "tell them the sun's name", 'say the word sol', 'hold up the ring and say sol', "show them the ring and say the sun's name", 'say sol and show the ring'], want: /They cannot bear it, and they stand there and bear it/ },
   { id: 'gate, the word first', says: 'waiting to be relieved', from: 'i-sol', room: 'northgate', before: ['sol'], ways: ['relieve them', 'tell them they are relieved', 'you are relieved', 'thank them'], want: /it was enough/ },
   { id: 'gate, the ring alone', says: 'waiting to be relieved', from: 'g-sum', room: 'northgate', ways: ['show ring', 'hold up the ring', 'show the guards the ring', 'i am the thane'], want: /ring/ },
   // Things asked for by somebody.

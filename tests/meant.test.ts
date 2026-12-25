@@ -31,6 +31,17 @@ describe('a typed sentence', () => {
     for (const line of ['tell halla the ale is dead flat', 'tell halla i am dead tired', 'tell halla good night']) expect(one(at('inn', 'halla', GATE), line), line).not.toMatch(/gate|Gate/);
     expect(one(sim, 'tell halla about the gate')).toMatch(/gate/i);
   });
+  it('that means nothing to somebody is heard, and not talked past, nor taken for the dead', () => {
+    const sim = at('inn', 'halla', MORNING);
+    one(sim, 'talk to halla');
+    const plain = one(sim, 'talk to halla');
+    const said = ['tell halla i am dead tired', 'tell halla the sea is salty', 'tell halla i like your hair'].map((line) => one(sim, line));
+    for (const [i, line] of said.entries()) {
+      expect(line).not.toBe(plain);
+      if (i) expect(line).not.toBe(said[i - 1]);
+    }
+    expect(one(at('inn', 'gorm', MORNING), 'tell gorm the ale is dead flat')).not.toMatch(/ dead/);
+  });
   it('is not carried out in another place than it was typed in', () => {
     const sim = at('village', null);
     sim.step([{ t: 'say', line: 'enter the hall', from: 'inn' }]);
@@ -61,6 +72,10 @@ describe('the same news', () => {
     expect(said[0]).toMatch(/Up, and eating/);
     for (const [i, line] of said.entries()) if (i) expect(line).not.toBe(said[i - 1]);
     expect(said.slice(1).join(' ')).not.toMatch(/Up, and eating/);
+  });
+  it('is not told to somebody else for want of the one it was meant for', () => {
+    const sim = at('inn', 'halla', MORNING);
+    expect(one(sim, 'tell gorm tova is up and about')).not.toMatch(/You tell/);
   });
   it('is not asked who they are, told to whoever it is about', () => {
     const sim = at('village', 'odd', MORNING);

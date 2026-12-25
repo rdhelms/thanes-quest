@@ -326,7 +326,7 @@ export class Sim {
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
     if (who) this.lastBy = who;
-    if (text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
+    if (who || text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {

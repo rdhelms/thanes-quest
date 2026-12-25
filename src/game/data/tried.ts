@@ -26,6 +26,11 @@ const said: PlainLine[] = [
   { like: /^(?:say )?(?:good ?bye|farewell|bye)(?: to)? (.+)$/, as: 'bye $1' },
   { like: /^say (?:that )?(my name (?:is|'s) .+)$/, as: '$1' },
   { like: /^say friend$/, if: [at('barrow')], say: 'You say it to the door, in as friendly a way as you can. It is not that sort of door.' },
+  // An old word by another name for it, and one said with something held up.
+  { like: /^((?!.*\babout\b)(?:.* and (?:then )?)?(?:say|speak|shout|whisper|call|tell)\b.*?)\b(?:the )?(?:sun'?s (?:own )?(?:name|word)|(?:name|word) of the sun)\b(.*)$/, if: [{ knows: 'word:sol' }], as: '$1sol$2' },
+  { like: /^(.* and (?:then )?)?(?:say|speak|shout|whisper|call)(?: out)? (?:the )?(?:old )?(?:word )?(veth|iska|sol|orun)\b(.*)$/, as: '$1say $2$3' },
+  { like: /^(?:show|hold|raise|lift|put|give) .*\bring\b.* and (?:then )?say (sol|veth|iska|orun)\b.*$/, if: [{ has: 'ring' }], as: 'say $1' },
+  { like: /^say (sol|veth|iska|orun)\b.* (?:and|while|with) .*\bring\b.*$/, if: [{ has: 'ring' }], as: 'say $1' },
   // The gate: standing the guards down, whoever says it and however.
   { like: /^(?:say )?(?:(?:you(?: are|'re| may| can)?|they are|be|go) )?(?:relieved|dismissed|at ease|stand down|rest|go home|at rest)(?: now)?$/, if: [at('northgate')], as: 'relieve guard' },
   { like: /^(?:relieve|dismiss|thank) (?:them|him|everybody|all of them)$/, if: [at('northgate'), { flag: 'gate.relieved' }], say: 'They have been told, and it was enough. One of them lifts a hand off his knee, a little way, and puts it back.' },
