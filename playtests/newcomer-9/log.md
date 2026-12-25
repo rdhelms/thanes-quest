@@ -598,3 +598,25 @@ I'd tell someone it's a game about a village that won't say it loves anybody.
 
 What I still wonder: what the boy was called. Whether the sick girl gets better, or whether nobody's telling. Who the seat was for in the first place, and whether it was always for whoever comes in. What was down inside the
 barrow, because the door never opened for me. What the three robbers wanted. What wolf winter was. What happened at the ford at first light, because I was told I could be there and then it had already happened.
+
+*Now I have read back. What I had wrong or invented from memory: nobody dies in the hall, it is Marta who stops saying the word and TOVA who takes the breath. It is Marta, not the cold, who asks "Who would miss you?"
+I have no line in my notes for "the Thanes before me went north, one by one"; I think I made that up. Hild's croft, the salve man, Ragna and SOL opening the sky didn't come to mind at all until I read them
+again, and I'd have sworn the salve man would.*
+
+*Also: the four "evenings" were all played one after the other. When I say she came back the next night, that is my guess about her, not something that happened.*
+
+## Retelling
+
+(the whole thing)
+
+An old woman is holding a dying girl's last breath in with a magic word, and it has put out every fire in the valley. You get her to stop, and light the fire fast, and the girl lives. Then you find out somebody has been
+doing the same thing up north for hundreds of years, a mother with her little boy, and that's why the winter never ends. You go all that way expecting a monster and it's just a mum in the snow. And you've got one
+magic coal that takes you home, that you've been given because you get lost. And you give it to her. So she gets home and you have to walk. And when you get back they've kept a seat for you, the one they told you off for
+sitting in on the first day.
+
+You could tell that to anybody in a kitchen and they'd get it. That's a proper story.
+
+Against the bar:
+- Nearest to "wow": giving her the coal. Then the dead men at the gate standing their spears against the tower. Then "She stops", and hurrying to light the fire.
+- Furthest from it: "They were at the ford at first light, the three of them and the sledge", a minute after I'd been told I could be there. Then the coal going off under my thumb.
+- What would stay with me: the coal; "I had salve"; the seat; Biscuit, then Door.
