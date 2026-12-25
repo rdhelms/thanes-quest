@@ -133,3 +133,16 @@ At Fenn's tarn, just been given the next big job. Stopped because the first stor
 - (I "hung the meat under the eaves" from the far side of the field, without taking a step. Noticed.)
 - DOESN'T FIT: I'm standing on the doorstep of a house whose fire I have just lit, smoke going up, at nightfall, and I'm "Chilled": "The wind is finding the gaps in your clothes". There's no way in through the door and the fire doesn't warm me. shots/cold-on-the-step.png. Cost: annoyed. I made a warm house and I'm not let in it.
 - The weather messages pile up: "It thins, and stops, and the country comes back a piece at a time. The country lies open to the north..." That's the second time in the same words. Nobody's voice. Skipping those now.
+- Waited about a minute and a half, nothing. Then a "Sleep in the hut" button. Slept. Morning: "She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle." OH that's nice. That's all it needed. I did a good thing and there's a new path trodden to the door and ewes' pens. shots/hild-home.png. Best bit of this sitting, and it isn't a fight. WANTED to do this. 
+- DOESN'T FIT: "Come in under it," says Hild, and I can't go in.
+- PHONE: Hild has eight questions already, the same sort as everyone.
+- Map now has a little road drawn from the village to Hild's house. The world draws in what I've done. Smile.
+- Bone Hollow: tents, a fire burning, not a soul. "The camp is yours, for what it is worth." DOESN'T FIT: who lit the fire? Why's it mine? I never did anything here. And a grey wall of rock right across the bottom, with the place I want on the other side.
+- The way through the wall: three robbers and a chain. I could fight, or Pay the toll. "All of it. That's 5 silver and 2 red draughts." Paid. "Mind the step," he says. Ha! And the chain's down in the snow in the picture. No fight. Yes please.
+- DOESN'T FIT (small): tapped the great grey rock wall across the bottom of the picture at Bone Hollow; the game had nothing to say about it at all. Nor any hint which way the gap was; I guessed east and got lucky. Cost: a minute of wondering.
+- Told the reaver the hearths are lit: "It's not much, but it's something." OK. Didn't change anything I could see.
+- Another strongbox in ice: a shirt "with somebody's mother's stitching on it", RAFN on the lid. "It means nothing to you, and you are sorry about that." Second half tells me what to feel; the stitching did the job. First box (the child's boots) was better. The hacking words are exactly the same as last time.
+- "Light a fire" and "Make a fire" both as buttons at once by the box. Which? Confusing.
+- Picked resin, and got a lecture on tasting things and brewing. Not now, thanks. I'm on my way somewhere.
+- "Look around" there calls it "A ruin". There's a carved stone figure standing in the middle of the picture; tapped it twice, nothing at all, and the words don't mention it. DOESN'T FIT. shots/silent-statue.png. Cost: I thought my tap had missed.
+- Made my own fire, sat down, and there's "Make something": snowshoes out of the deer hide I'd found. Faster walking! Cosy, clear, just what I want in the evening. shots/my-fire.png
