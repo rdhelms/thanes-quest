@@ -579,3 +579,47 @@ DOESN'T FIT, and I mind these because of where they are:
 - Greyed-out "What did you think?" on the end card. I left it alone; it looked like it would send something somewhere.
 
 **Clock at the end of the story: 7h11.** Two sittings. 
+
+### 7h11 to 7h29: after the end. I didn't stop.
+
+I stayed because of three things it had made me care about and not settled: where the two of them are, whether the men at the gate got to stand down, and MOTHER.
+
+Two minutes at the feast first. Gorm: "I've a ewe leaning on my leg in a field gone soft, and I left her to come and eat with you. Don't tell her." Odd's toast: "Iron's the same, hot. People aren't. I've been thinking about that."
+DOESN'T FIT: Fenn. "Go and see where they stop. Then come and tell me that too." I came to tell him. Greeting: "There's a story going about that the reavers hang their dead in an oak... I thought of you at once." `tell fenn where the footprints stop`: a lecture on ISKA. The right row in the menu ("Where the footprints stopped"): "You've been to the end of it." He puts the book down. "Sit. Tell me." ... and then it's over, and he's back to "I came for the bread." TOLD: he'd hear it out. He asked. Sixty years. I wanted that scene more than the credits.
+And whoever I say farewell to at the feast, Fenn answers. Odd, Sigga, Gorm, Tova: all of them. "Same number of fingers", three times running.
+Tova still "It's gone." TOLD: what she was going to say. Still not held.
+
+**The barrow.** Slush, "a great many feet". I said ORUN at the stone:
+
+> A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning.
+
+Tova's blanket. *Tova gave them her blanket.* Nobody in the hall said a word about it. That's now fighting with the kneeling for the top of my list. And you only see it if you think to say a word at a stone after the game's over. That's what "typing is for people who look" ought to mean.
+
+**The Gate.** (shots/gate-after.png) "sitting with their backs against the stones, all in a row, like men at the end of a long watch." `relieve the guards`: "Nobody needs to tell them anything now." OK. It's an answer. It isn't the one I'd earned (what was the word?), but it's an answer.
+
+**The Hanging Tree**, in the thaw. (shots/hanging-tree-after.png) "They've stopped pulling. Somebody ought to have them down." "Not one of us wants to be the first with a knife." So I typed `help them cut the dead down`:
+
+> You cut, and they take the weight of each one as it comes, and lay it straight under its name. It takes a long time. When it comes to MOTHER, he puts the others aside, and carries her down by himself.
+
+... I got up and made a cup of tea.
+
+If this had been a quest with a marker it'd have been nothing. It's the best epilogue I've played, and I've no idea how many people will ever find it.
+
+### 7h29 to 7h45: more of the thaw, and Thorn Dell
+
+`bury them` at the tree: "The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name." "That's her seen to," says the big man. And the cairns are drawn there. (shots/graves-under-the-tree.png)
+Asgerd: "The moot-hall door... It's staying a door." The best six words any minor character got.
+
+**Thorn Dell.** I'd put this off for two days because it looked like Marta's have-to: find out what the reavers with a sledge are waiting for. "A sledge, and on it one long shape under a hide... It is the length of a person. The old reaver keeps a hand on it."
+
+> "We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit."
+
+His mother, Ragna. Born in Hollowmere. Marta: "She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch." She picks the mending up again, and does not sew. "The barrow stone won't move for her: it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly." So under the Toft stone, outside the door. "Outside the door. She'd have liked that better. She never would sit where she was told."
+
+And at the ford: "Marta in the middle of the bridge, as if she owned it." He won't bring her over without me. Marta carries a stone, and Odd two at a time, "and then doors open, and half the village is carrying them. Nobody asked it to."
+
+Oh, that is so good. That's a whole short story, with a beginning, three people who want different things, a law that's crueller than anybody in it, and a way round. It's better than most of the main quest, it had been sitting on my map since hour two with a yellow flag and the summary "Find out what they want, and see to it", and I'd very nearly skipped it for being an errand. That blurb undersells it by a mile.
+
+DOESN'T FIT: they'd "sat a fortnight in the snow", and "stick their spears in the snow", in the mud, three weeks into a thaw; my fault for coming late, but the game knew it was spring everywhere else. And from Thorn Dell the tree still had "something in its branches" after I'd cut everyone down.
+
+The mothers: MOTHER in the tree, Asgerd's mother, Ragna, the last Thane. By the fourth I stopped thinking the writer had only one idea and started thinking that was the idea.
