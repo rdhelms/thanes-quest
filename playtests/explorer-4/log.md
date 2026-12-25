@@ -920,3 +920,36 @@ And the guards: "They went in, you say. All together, and shut nothing behind th
 - "Eleven roofs, nine of them wanting a thatcher, all of them wanting an education" when I asked about the town in the north. Wrong town, good joke.
 
 So what's left? Halla's last lodger, Dagny. Runa. Asgerd at the nick with her mother's door. And the gate: I want to see the dead sitting down.
+
+## 9h31 to 9h53. Dagny's roof, Asgerd, the Gate with the guard stood down
+
+The map's gone GREEN (shot: map-turned-green). The whole hand-drawn map, white for nine hours, and every tree and field on it's come up green and buff. I just looked at it. I did that. 
+
+Mended the Cold Steading for Dagny, a hut with a hole in the roof this time, not a build, among puddles and grass. No bandit there now, and I'd been told there would be. (THEORY: the thaw sent them off. Would've been nice to have a word about it.) 
+- The pack weight made a mess of a ten-second job. BREAK SOME WOOD: "Your pack will not take the armful of firewood as well." The wood's for the roof I'm standing under! It isn't going in my pack. Dropped mail shirt, sword, cloak. And the shirt got put back on without my saying so. DOESN'T FIT, moderately annoying: it's the one place the weight rule and the building rule disagree.
+
+Asgerd: "The sledge wants dry ground. Then we go home, and see what there is of it." "The moot-hall door. Every name in Eldmark is cut in it. It's staying a door." and, about the dead: "They sat down." She puts a beam on. "My mother went up there, the first winter. I'll go and find where, when the others have slept."
+
+THERE it is. The thing I couldn't tell her at hour three, that I'd stood among them: she knows, and she's going. I forgive it. Mostly. ASK ABOUT MOTHER still says "Ask the door", with that line one topic along; ABOUT HOME says "The home. I've told you, and I've told the door. That's everybody" which is the machine talking.
+
+The Gate (shot: gate-after). "Inside, the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. Along the foot of the wall the rest of the dead have sat down where they stood. There is a thin rain." They're drawn sitting. RELIEVE THE GUARD, one more time: "They are sitting down, with their spears across their knees. Nobody needs to tell them anything now." ENTER TOWER: "one of them has let his head go back against the stone. You do not go in." 
+
+That was my thread and it was finished after all. For anybody who bothers to walk back up. "They have earned it" (TALK TO DEAD) is the game leaning on me; cut.
+- The ground's still thick white snow at the gate, with rain on it. It's further north. All right.
+
+I sat there a bit, honestly. Then the coal home.
+
+(Tester's note, out of character: a little project memory was shown to me here without my asking. It named no game content: it said that the owner prefers systems over story-writing, that sessions are chained, and that points and quest-finding are on their mind. I had not seen it before 10h03 on the game clock, and I'll try to keep it out of my judgement.)
+
+## 9h53 to 10h03. The hall, then the far west
+
+North of the gate: "The old road runs north from the gate, under snow that is going grey and soft, with the flags showing through in places." Coal: "the snow, the cold and the long way back all fold up like a letter." I like that line every time.
+
+Tova: "You kept it on. Marta says it's the worst knitting that ever went north of the gate and came back... She said it like it was good." Marta on the empty houses: "There are two lights out there, at night, where there was one. I go to the door to look. I tell Tova I am seeing to the latch." See, THAT'S how you do it. My house-building, seen by the woman who'd never say thank you.
+Marta on the words: "I traced it, and that night the milk froze in the pail... I was nine." Lovely. Paid 55 silver for the Broken Marker.
+- DOESN'T FIT: Marta "looks up from her mending, and reads the answer in how you are standing" then offers me the next: "The dead are walking at The Grey Copse... Put them down, and there's 70 silver in it." I've just come from the wall where every dead man in the north SAT DOWN. The whole ending is that they've stopped. Same day, same woman, and the dead are walking at 70 silver a time. That's the bounty system not having read the story. COST: it's the loudest wrong note since the end. Fenn's told me the cold's gone, the map's green, and the job board is still handing out draugr.
+
+Map quirk: "You would have to find the way there first, on foot, a screen at a time", fine.
+
+West past the Road Stone, new country. A mere: "Somebody has driven a stake into the bank of the mere and hung a pair of skates on it." Now the ice is going. Who do they belong to? Two plus two. Good.
+The Deep Grove: old firs with grey lichen, a cairn, "and a white hart is standing in the wet grass, half as tall again as any deer, looking at you." TOLD: Torunn/the inn said a white deer was seen far out. HELD.
