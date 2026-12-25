@@ -300,3 +300,23 @@ picture (shots/23-croft-lit.png). Best twenty minutes since the girl. My hut. We
 without the bundle." That's all, and it's enough, my favourite kind. There's a fence and sheep and a path
 now. "There is ewes' cheese on the stall in Hollowmere now, and better stew at the inn." I WANT to do more of these.
 Her list, though: "How are you getting on?", "Who lives near?", "What will the weather do?"... it sounds like a form.
+On the map there's now a road drawn from the village to Hild's house (shots/24-map-road.png). I made a road! That's a great touch.
+(My clumsy tapping walked me two screens south again when her list closed: the tool's fault, not the game's.)
+
+20:19. "Bone Hollow", tents and a fire and "a bad smell", nobody home. Tapped the tent: nothing at all, he just stands in front of it.
+DOESN'T FIT: big tent in the middle, game has nothing to say. Cost: a shrug.
+The Giant's Table is one flag straight below me, and there's a cliff all along the bottom of the screen. Tapped it, pushed the
+stick at it, nothing: no word like "too steep". The list said "beyond the first wall" but not how you get over. Following the road along.
+(Clock note: opening the quest list twice costs 2 to 5 minutes each on the tool's clock, for reading a list I never scroll through. Real time is
+about 10 minutes less than it says.)
+Well Known, another +5. Still nothing about how to get over the wall. Going to walk along it.
+
+20:20. The Toll-House: a gap in the wall, three rough men on a chain. "All of it. That's 20 silver." I had exactly 20. He
+took it: "Mind the step," he says. "Come on. Nobody else today." Funny, and no fight, bless them. Broke now.
+Got a trophy and "Fair Dealing: However much of a thing you bring to sell, nobody gives you less for the last of it." No idea what that means.
+"Your feet have stopped telling you about the snow." Nice way to say cold.
+
+20:21. Through the gap: a big stag drinking at a frozen river, right there (shots/25-stag.png). Lovely, better than any words. Then I had to go
+in the "..." list to find "Watch the deer" under five other things. The text says "one of them always has its head up"; there's one deer.
+Waymark: arrow north-west and "what might be a kettle, or a helmet". The Kettle and Helm! The inn! Got it, chuffed.
+DOESN'T FIT: "a rag tied on, gone grey". It's a bright red flag, the reddest thing on the screen (shots/26-greyrag.png). Noticed only.
