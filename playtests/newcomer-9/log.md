@@ -504,3 +504,12 @@ Two place names were printed on top of each other as I walked in, couldn't read 
 sledge, that will not have to go on tonight." They were going to burn a DOOR. It's somebody's front door. Oh. (And the reaver hung his door-key on the cairn. "I don't suppose he has a door to go
 with it." Two and two! I felt that click.) (shots/45-nick.png) That's the best writing in the wild parts.
 "Stand still and most of them go by": good, somebody finally says it out loud. I'd worked it out.
+
+20:50. Beyond the wall, night, blizzard, dead people walking past me in the snow in ones and twos (shots/46-dead-in-snow.png). Proper creepy, in a good way, the first two times. "A dead walker is close by... You stand still
+and let it go by." Then again. And again. Every screen, same sentence. Slow now.
+I can't see my own man, he's under the buttons half the time.
+DOESN'T FIT: made a fire to sit the night out, closed the box, and he WALKED OFF from it into the next bit, by himself (finishing a walk I'd asked for before the dead man interrupted). It did the same
+the other night at the croft. So I've no fire, two more of them in front of me, and because the buttons had changed I've put my sword away and got a hatchet out.
+
+20:51. Got my fire, the storm lifted, and behind it on the horizon a long black wall and a tower that I hadn't been able to see (shots/47-gate-ahead.png). Shiver. That's how to show me something.
+(He walked off from the fire by himself AGAIN and I had to call him back.) "Sleep by the fire": "Something comes to the edge of the light once, and looks, and goes away again." Lovely.
