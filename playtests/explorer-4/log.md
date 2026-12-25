@@ -953,3 +953,35 @@ Map quirk: "You would have to find the way there first, on foot, a screen at a t
 
 West past the Road Stone, new country. A mere: "Somebody has driven a stake into the bank of the mere and hung a pair of skates on it." Now the ice is going. Who do they belong to? Two plus two. Good.
 The Deep Grove: old firs with grey lichen, a cairn, "and a white hart is standing in the wet grass, half as tall again as any deer, looking at you." TOLD: Torunn/the inn said a white deer was seen far out. HELD.
+
+## 10h03 to 10h20. The hart, the tome, the last roof
+
+LOOK AT HART: "It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something." So I BOWED. What else would you do? "You think better of it." 
+- DOESN'T FIT: the text sets up the one obvious thing and the game shrugs at it. TALK TO HART: "It does not answer. Things rarely do." GIVE CROWBERRIES TO HART: "Nobody here wants it." FOLLOW HART: "all of them turn out to be yours" (my own tracks, with the animal standing in front of me). KNEEL: "You offer a few words to whoever is listening." COST: high. This is the rarest animal in the country, I'd heard rumours of it for eight hours, and it only knows how to be shot, I suppose. TOUCH HART did get "It looks at the hand, and at you, and moves off a little", which is right and lovely. Then I walked at it and it was gone. That line is the whole encounter.
+
+ORUN on the cairn: "The stones go clear as water. Under them: something square, wrapped in a sheepskin." A book: a new spell, WARD, ten hours in and after the credits. "You feel the air around you consider hardening, and wait to be asked." Ha. It's good to still be finding spells. What I'd want it FOR now I couldn't tell you.
+
+The Black Pines at night. Two deer lying up. There's a button, "Watch the deer". WATCH: "They lie up here in the lee of the trees through the dark, out of the wind; and at first light they get up and go east, on their own trodden way, to feed on The Hungry Fell." 
+Stop. The deer have a HOME and a commute, and it has a name on my map. I had no idea, in ten hours, that you could do that. That's the deepest single thing I've found in the machinery. It was behind a button I'd been ignoring. If I'd known at hour two I'd have hunted entirely differently.
+
+Then a hut right under the wall. "A steading, small and stubborn, where the path gives out." And I did it again, didn't I: roof, wood, cheese under the eaves, fire. Did it in the rain at night by choice after the story was over. That's the answer to "what would keep you".
+- DOESN'T FIT: GO IN: "Not here, at any rate." There's a door in front of me. OPEN THE DOOR works: "a cold hearth, a broken stool and a puddle". A puddle! Good.
+- DOESN'T FIT: BREAK SOME WOOD here: "You work an armful of split logs loose." Off the woodpile against the wall. Then STACK WOOD: "You stack the wood by the wall." So I took the wood off the pile and put it on the pile and was told it now had enough. (The pile does grow in the picture, which is nice.)
+- DOESN'T FIT, small: "there is smoke going up from the roof" and "That can be seen a long way off", but no smoke and no lit window drawn (shot: last-roof-before-wall, and after).
+- "Somebody will come, in the next day or so" word for word as at the Cold Steading and both the others. Fourth time round I'd skip it.
+
+## 10h20 to 10h34. The Grey Copse, and the old man with the book
+
+I take it back about the bounty. Mostly. Grey Copse, where Marta's dead "are walking": "A dead walker has stopped here and sat down, and is not going to walk any further." LOOK: "It has the look of somebody who walked a long way to hear a thing, and has heard it." And the job's done: "Whatever the Elder wanted gone from here has gone already." (shot: grey-copse-sat-down) So the ending reaches all the way out here, to a copse nobody has to visit. That's the game keeping faith. The only thing wrong is Marta still offering it in those words after the feast ("Put them down, and there's 70 silver in it"). If SHE had said "they say one of them's stopped, go and look", perfect.
+- ISKA on him: "Nothing here has moved for a long time. The word goes looking for something to hold, and comes back empty." Good. COVER WALKER WITH STONES: "You try it. Nothing comes of it." I keep wanting to bury them. The game keeps not letting me.
+
+South: TALLY GAP. (shot: tally-gap) A whole place I'd never heard of. A tent in a gap, a sledge for a table, "a great book lies open, with a stone on each page to keep the wind from turning them", an old man writing.
+"Go through. The reeve has gone to see what the road home is like. Nobody is paying." He dips the pen. "I have written that down too."
+Everyone's gone home and he's still writing. I laughed and then I didn't.
+"Eldmark's register. Births, marriages, deaths, and who went where. A hundred and six of us went out of the town. I know where every one of them is." He dips the pen. "Nearly."
+"NEARLY." That's as good as anything in the game. ASK HIM HIS NAME: "That's for you to say," and holds out the pen. SHOW him something: "I don't take. I write down. The reeve takes."
+And you can WRITE A NAME IN THE BOOK. You type it. That's a typing game being a typing game. I thought at once of Ragna Toft, and Rafn whose name's on the box, and all the ones up at the wall. 
+- DOESN'T FIT: I typed WRITE RAGNA. The book then says "you find yourself, in your own hand: Even", and for Ragna, Rafn, Asgerd, Tova: "You're in. Once is enough. It's a register, not a copybook." It takes ONE name, and it seems it's always yours. (I can't swear to how the first one went in, I pressed Enter twice.) But "Everybody has a name, for the book" and a pen held out, and I've got a dead man's name off a box, and I can't give it to him. COST: heartbreaking near miss. This should've been the place where all the names I've picked up go.
+- DOESN'T FIT, worse: ASK OLD MAN ABOUT ASGERD: "I only know what's written down." He wrote down all hundred and six of them. She's one. She's camped a day east of him with the moot-hall door! And she's looking for where her mother went, and he's the man who knows "who went where". ASK ABOUT ASGERD'S MOTHER, same line. TELL HIM ASGERD IS AT ELDMARK NICK gives me his speech about forty years. The two ends of a story are in the game and they don't touch. I wanted to carry that word more than I've wanted to do anything since the coal.
+- ASK ABOUT REEVE: "The reeve? I only mentioned it. There's no more to it than I said." IT.
+- LOOK UP RAFN: 'The game does not know the word "rafn".' It's written on a box in my bag.
