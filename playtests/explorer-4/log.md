@@ -755,3 +755,13 @@ Between those: Gorm. "I went out to them in my shirt, and they laughed at me." S
 "Halves," he says. "He'll be robbed." AHAHA. Then Sigrun makes ME carry the sack in: "He'll want to see it come back over his own doorstep. Not in our hands." And the youngest running back with a sock of silver, "I was keeping it. Don't tell the others." And Gorm pays every coin in the house: "There's three more to feed now, so you'll not get the cheese." The three of them are drawn standing in his yard. This was never a bandit quest. I'd have killed them in any other game, and I did kill that lad at the watchtower, who had a heap of slit packs and a fire. I've been thinking about him since.
 
 Gorm knows about Hild's cheese: "Is it good? No. Don't tell me." The two halves of the game talk to each other.
+
+## 7h42 to 7h52. South: the Drovers' Notch and the Lookout
+
+(shot: drovers-notch) "Wolves lie across the throat of the notch, chins on their paws, the way dogs wait at a gate." A counting stone: "A row of strokes for every drove... Each one is shorter than the one above it. The last row has nine strokes in it, and below that the stone is clean." A whole way of life ending, on a rock, in four lines. Tolkien's trick, properly done.
+
+And Fenn had told me "between two fires", so I lit one. "The wolves get up. They look at the fire, not at you, and one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers' mothers, when there were still droves to wait for." OH that's good. I'd brought a sword, mail, a bow and a killing frame of mind and it's a dog-gate. PUZZLE: learned from Fenn's one phrase plus two rings of blackened stones. Fair, elegant. Only needed one fire. "Between two fires" and two rings drawn; I wanted to need both. DOESN'T FIT, small.
+
+Iron pegs up a crag, "like the rungs of a ladder". Went up in the dark. "...at the far end of it, so small you nearly miss it, is Hollowmere, with smoke going straight up from all eleven of its roofs. It is a fine thing to see from a long way off. You sit and look at it for a while before you climb down." I lit those. Cut "It is a fine thing to see from a long way off." The rest I'd frame.
+
+Picked starwort by moonlight ("they have closed, like fists") and rime-ice off the rock, exactly as Runa and Ivar said I'd find them. TOLD: starwort at night, rime-ice on clear nights on bare rock. BOTH HELD. The herb lore is information people gave me and it's true: that's how you make a country.
