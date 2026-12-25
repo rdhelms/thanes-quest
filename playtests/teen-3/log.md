@@ -65,3 +65,15 @@ Running back.
 This whole thing took maybe 10 minutes and it's a better side quest than 90% of the ones in big open-world games. My theory about the bite was right.
 DOESN'T FIT (pictures): the text says he kneels and she goes to him; on screen he just stands there and the dog stays by me till afterwards. Noticed, no cost.
 Bit sad: she stays with him. I wanted a dog companion. (TOLD earlier: "clear that wood, and you can have her [the bow]" - kept.)
+(clock 0:44) DOESN'T FIT: after Ash goes back to Toke and is drawn right next to me in the inn, "pet ash" gives the crowd/stealing line "none of them has the strength to mind what you do. You leave it be." Let me pet the dog!!
+Bare ridge: big stone with a glowing rune. Touched it: "a word is standing in your mind as if it had always been there: VETH. Open. Away. Make room." It's basically a dragon shout. Hell yes. Rune lights up green. There's a wolf over a kill just standing there. You know what I'm about to do.
+Shouted VETH at the wolf: too far, just made a ring in the snow. "Lore is now 7" ok so skills level up by using them, like the big open-world ones. Then it went dark, "the dead walk further in the dark". Moon came up. The snow turns blue. Pretty.
+Shot the wolf 3 times with the bow. "The wolf has had enough. It goes, and looks back once." Wolves run off instead of dying; kind of nice.
+DOESN'T FIT: "a wolf stands over a kill" but there's no kill, only a rock, and "take meat" = "You see nothing like that here."
+There's a "great mound" east. It's night and the dead walk. Obviously going.
+(clock 0:49) The barrow. Moon over it, glowing rune on the door, looks sick (shot barrow-night). One pair of boots went up and came back. Same rune as my word so I said VETH, "The great stone rocks a finger's breadth in its bed, and settles back. One word is not a village." Aww. Fair no, and it DID something. Coming back here later for sure.
+TOLD: north goes round by ridge or tarn. Barrow opens spring and autumn / when someone is dead. (so... do I need someone dead?)
+Going to the tarn for the free singed book.
+(clock 0:51) Frozen Tarn. Amulet visible in the ice.
+DOESN'T FIT (proper one): Fenn: "Nothing heavier than a hare can cross there." Message: "It is out in the middle, where the ice is clear as glass and nearly as thin." But I walked ONTO the ice, right up to the amulet, stood on it, walked past it to the other side. Nothing happened. And "take amulet" while standing on top of it says "It is out in the middle". I AM in the middle. (shot standing-on-amulet). Cost: a couple of minutes trying to grab it, and it made the puzzle feel fake: invisible-wall stuff.
+THEN I typed "break the ice" and died: "The ice bears you for three glorious heartbeats". Funny, but it's silly that the words kill me on ice I've just strolled across. Death #3.
