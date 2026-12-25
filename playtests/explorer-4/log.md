@@ -53,3 +53,42 @@ you." I briefly thought there were two men. Noticed only.
 
 Said ISKA. Snow hangs "in the air like seed in a jar"... "as fixed as nails". And in the picture the fire
 dies down. Neat.
+
+(0h13) ISKA has a text payoff: "the campfire lies down flat on its sticks". I tried TAKE PACKS from his camp:
+"Stiff as a board, and frozen fast to whatever is underneath." I thought: brilliant, ISKA has frozen them!
+Then ISKA ended and it said the same thing. So it's just a refusal. Pity. And they're beside a burning fire.
+TAKE BOW: "It is fast where it is, and the iron takes a little skin." He is HOLDING it. An iron bow?
+DOESN'T FIT: that. A stock refusal that doesn't know the bow is in a man's hands. Broke belief briefly.
+
+Walked up to his fire anyway. Gold "!" over his head, he came at me with a knife. I guarded, then he
+backed into the tree at the right edge and just STOOD there while I hit him eight times. No bow shot, no
+blow. First kill of the game, and he never fought. (May be partly the tool: the world went by about 14
+seconds in my guard, but he had every chance and did nothing.) "You take 3 silver from the body."
+I've killed a man for standing by a fire. It didn't blink. Let's see if anybody minds.
+
+(0h18) The dead man "with the short bow still in one hand". TAKE BOW: still "fast where it is, and the iron
+takes a little skin." I killed him for that bow and it's right there. In Skyrim I'd have his boots off.
+DOESN'T FIT: the body holds a bow, the game says so, and won't let me have it or say why.
+
+Went EAST from the watchtower, off the road, nothing told me to. And there's a place: THE LAST WARD. Ruined tower,
+hares in the snow, birches. "a log hut by itself to the north, and over the top of it a crown of crags,
+seven ridges off". Seven ridges! So there's a real country out there. That sat me up.
+
+Opened the map: it's a proper inked parchment, "The country so far", with paper going white where I
+haven't been. Beautiful, like the flyleaf of a novel. Little watchtower drawn on it. I want to fill it in. (Want.)
+
+Went into the tower. "It is pitch dark. Something nearby is breathing, and you hope it is you." Ha. A nod
+to grues. No light. I'll need one. TOLD (by the game): dark needs light.
+
+(0h21) LISTEN in the dark: "Here, slow feet, and no breath." Oh, nice. The dark thing's a dead thing. Backed out.
+(LOOK said "something nearby is breathing, and you hope it is you", LISTEN says no breath. It WAS me. Good.)
+
+North: THE LEE CROFT. An empty hut, a wolf on a kill, three ravens squabbling, tracks in the snow, and a
+button: CLAIM THE HUT. Wait, really? I can have a house? Nobody told me about any of this. WATCH THE RAVENS: "By day,
+wherever ravens are going round, there is a kill under them, and whatever made it is not far off." So the ravens
+I saw to the north from the Last Ward WERE this. A rule of the world I can use. This is the best thing so far.
+Claim: "Not while something else thinks it is theirs." Fair.
+
+TOLD: ravens circling = kill underneath, killer near. (Held: I'd seen them "to the north" and here it is.)
+TOLD: deer hide can be made into something by a fire.
+Chest just sitting in the snow, though: hide and 3 silver. Videogamey but I'm not complaining.
