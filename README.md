@@ -376,11 +376,21 @@ the game:
   come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and
   walking is quicker, and what each trade makes turns up on a stall in the village and with the others.
   The map shows the lit roofs and the roads; `how is the country doing` and the journal say who lives
-  where and what they are short of. Nothing is ever lost by leaving it alone. The places, people and
+  where and what they are short of. The places, people and
   words are in `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`. What the
   people out there say is made from how things stand (the weather, what keeps the ground near by, who
   their neighbours are, what they are short of, what was brought): the ways of putting it are in
   `src/game/data/settletalk.ts`, and what is so is worked out in `src/engine/settletalk.ts`.
+- **The year goes round.** Once the story is over the seasons turn, five days to each, and what
+  people out there need comes of how things are: the wind, the snow, what keeps the ground near by,
+  what was put by. Nothing is on a list. Whoever you speak to has heard, the thing can be seen
+  where it is, and a button or a typed line (tools, a spell, a runeword) sees to it. Left alone it
+  goes on without you: a neighbour helps, or it costs them something, and a house may stand shut
+  until the spring. A game taken up again on another day is a morning later. It is a part of the
+  game fetched by itself (`src/game/after.ts`): the working in `src/engine/country.ts`, the words
+  in `src/game/data/country.ts` and `seasons.ts`. `npm run qa -- year` plays a year of it, idle and
+  busy, and checks that it is all so; `SEASON=summer npm run qa -- thaw` reads every place in a
+  season.
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
@@ -422,7 +432,8 @@ dependency is Sentry's browser SDK, for crash reports.
 
 **It is fetched in parts.** The first is the engine with the title and the first words
 (`src/game/front.ts`). The whole of the game (`src/whole.ts`) and what is under the ground
-(`src/game/under.ts`) follow at once, while those are read; then the map and the crash reports.
+(`src/game/under.ts`), and what goes on once the story is over (`src/game/after.ts`), follow at
+once, while those are read; then the map and the crash reports.
 All of them come within the first seconds, wanted or not, so an open page plays on with the line
 lost. Nothing in the world moves while a part it needs is missing: the player is told, and it is asked
 for again until it comes (`src/parts.ts`; `wanting` in `src/engine/shell.ts`). What each part may weigh

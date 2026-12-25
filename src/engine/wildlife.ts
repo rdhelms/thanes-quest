@@ -21,7 +21,8 @@ import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
 import { tamed } from './settle';
 import { filled, flyLow, lyingUp, sheltering, shyIn, spelt } from './weather';
-import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
+import { thawAt } from './thaw';
+import type { ActorState, Cond, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
 const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -253,16 +254,17 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   return { ...def, spawns, things, rules, scene: { ...def.scene, layers, when } };
 }
 
+const ICED: Cond = { not: { thaw: 3 } };
 /** Where a hole could be cut in the ice of a mere or a river, and fished through: the thing, the hole as drawn, and what the words do to it. */
 export function iceHole(w: WildlifeDef, id: string, x: number, y: number): { thing: ThingDef; when: NonNullable<RoomDef['scene']['when']>; rules: Rule[] } {
   const hole = `hole.${id}`;
   return {
     thing: { id: 'hole', nouns: ['hole'], x, y, reach: 30, hidden: true, look: w.words.holeLook, lookWhen: [{ if: [{ due: hole }], look: w.words.holeSkinned }] },
-    when: [{ if: [{ flag: hole }, { not: { due: hole } }], props: [{ t: 'icehole', x, y, v: 'cut' }] }, { if: [{ flag: hole }, { due: hole }], props: [{ t: 'icehole', x, y, v: 'skin' }] }],
+    when: [{ if: [{ flag: hole }, ICED, { not: { due: hole } }], props: [{ t: 'icehole', x, y, v: 'cut' }] }, { if: [{ flag: hole }, ICED, { due: hole }], props: [{ t: 'icehole', x, y, v: 'skin' }] }],
     // ISKA over an open hole closes it again: water stills, and is ice.
     // VETH breaks it open. Both before what the mere has to say to either word.
     rules: [
-      { on: 'iska', if: [{ flag: hole }, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
+      { on: 'iska', if: [{ flag: hole }, ICED, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
       { on: 'veth', if: [{ wild: 'atHole' }], do: [{ run: 'wildHole' }] },
     ],
   };
@@ -615,13 +617,17 @@ export function wildEnter(sim: Sim): void {
   sim.state.flags[`snare.${id}.got`] = st === 'none' || st === 'wait' ? false : st;
 }
 
+/** Summer and autumn: no ice on anything. */
+const open = (sim: Sim): boolean => thawAt(sim) > 2;
+
 /** The wild's own questions, for Cond { wild } (see types.ts). */
 export function wildTest(sim: Sim, q: string): boolean {
   const w = sim.content.wildlife;
   if (!w) return false;
   const id = sim.state.room;
   const here = (t: string): boolean => (sim.room.things ?? []).some((x) => x.id === t);
-  const holeOpen = !!sim.state.flags[`hole.${id}`] && Number(sim.state.flags[`hole.${id}`]) > sim.state.tick;
+  const water = open(sim);
+  const holeOpen = !water && !!sim.state.flags[`hole.${id}`] && Number(sim.state.flags[`hole.${id}`]) > sim.state.tick;
   switch (q) {
     case 'snared':
       return !!sim.state.flags[`snare.${id}`];
@@ -630,15 +636,15 @@ export function wildTest(sim: Sim, q: string): boolean {
     case 'hole':
       return here('hole') && holeOpen;
     case 'canChop':
-      return here('hole') && !holeOpen && w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0);
+      return here('hole') && !holeOpen && !water && w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0);
     case 'canVeth':
-      return here('hole') && !holeOpen && !w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0) && sim.p.words.includes('word:veth');
+      return here('hole') && !holeOpen && !water && !w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0) && sim.p.words.includes('word:veth');
     case 'atHole': {
       const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
-      return !!t && !holeOpen && sim.within(t.x, t.y, (t.reach ?? 30) + 10);
+      return !!t && !holeOpen && !water && sim.within(t.x, t.y, (t.reach ?? 30) + 10);
     }
     case 'canFish':
-      return here('hole') && holeOpen && (sim.p.inv[w.fish.line] ?? 0) > 0;
+      return here('hole') && (holeOpen || water) && (sim.p.inv[w.fish.line] ?? 0) > 0;
     case 'meat':
       return Object.keys(sim.p.inv).some((k) => (sim.p.inv[k] ?? 0) > 0 && sim.content.items[k]?.kind === 'food' && !!w.words[`cook.${k}`]);
   }
@@ -828,6 +834,7 @@ export function cutHole(sim: Sim, how: 'blade' | 'veth' | 'flame', afoot: string
   const w = sim.content.wildlife;
   const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
   if (!w || !t) return false;
+  if (open(sim)) return void sim.say(w.words.cutNoIce), true;
   const key = `hole.${sim.state.room}`;
   if (Number(sim.state.flags[key] ?? 0) > sim.state.tick) return void sim.say(w.words.holeOpen), true;
   const skinned = !!sim.state.flags[key];
@@ -844,9 +851,10 @@ export function cutHole(sim: Sim, how: 'blade' | 'veth' | 'flame', afoot: string
 /** An hour sat at a hole in the ice with a line down it. */
 function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
   const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
-  if (!t) return void sim.say(w.words.fishNoIce), true;
+  if (!t) return void sim.say(open(sim) ? w.words.fishNoWater : w.words.fishNoIce), true;
   const key = `hole.${sim.state.room}`;
-  if (!(Number(sim.state.flags[key] ?? 0) > sim.state.tick)) return void sim.say(w.words.fishNoHole), true;
+  const water = open(sim);
+  if (!water && !(Number(sim.state.flags[key] ?? 0) > sim.state.tick)) return void sim.say(w.words.fishNoHole), true;
   if (!((sim.p.inv[w.fish.line] ?? 0) > 0)) return void sim.say(w.words.fishNoLine), true;
   if (!sim.within(t.x, t.y, (t.reach ?? 30) + 4)) {
     if (afoot) return void sim.approach({ x: t.x, y: t.y, d: 24 }, afoot), true;
@@ -856,7 +864,7 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
   sim.passTime(w.fish.hour);
   sim.state.flags['hero.pose'] = 'sit';
   // The hole stays open as long as somebody keeps the ice off it.
-  sim.state.flags[key] = Math.max(Number(sim.state.flags[key]), sim.state.tick + w.fish.open / 2);
+  if (!water) sim.state.flags[key] = Math.max(Number(sim.state.flags[key]), sim.state.tick + w.fish.open / 2);
   // They come to a light held over it (the Light spell), as they do not by day or in the dark.
   // Every fish taken from a hole leaves fewer that day to come to it.
   const day = Math.floor(sim.state.tick / DAY_LENGTH);
@@ -869,8 +877,8 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
     sim.sound('take');
     sim.award('wild.fished', 2);
     gainSkill(sim, 'tracking', 8);
-    sim.say(w.words.fishCatch);
-  } else sim.say(w.words.fishNone);
+    sim.say(water ? w.words.fishCatchOpen : w.words.fishCatch);
+  } else sim.say(water ? w.words.fishNoneOpen : w.words.fishNone);
   return true;
 }
 

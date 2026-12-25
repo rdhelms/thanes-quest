@@ -102,6 +102,26 @@ describe('the first part of the game', () => {
     expect(shell.sim.state.tick).toBeGreaterThan(0);
   });
 
+  it('waits at the end of the story for what comes after it, and only there', () => {
+    const { year, country, ...before } = content;
+    const shell = opened(before);
+    for (let i = 0; i < 30; i++) shell.modal && shell.keyDown('Enter'), shell.tick();
+    expect(shell.modal).toBeUndefined();
+    const flags = shell.sim.state.flags;
+    Object.assign(flags, { 'hearth.lit': true, 'winter.broken': true, 'thaw.home': true, 'home.done': true, 'hall.thaw': true });
+    shell.tick();
+    expect(shell.modal, 'the feast goes on').toBeUndefined();
+    flags['hall.thaw'] = false;
+    const at = shell.sim.state.tick;
+    for (let i = 0; i < 5; i++) shell.tick();
+    expect(words(shell.modal)).toBe(content.text.partComing);
+    expect(shell.sim.state.tick).toBeLessThanOrEqual(at + 1);
+    Object.assign(before, { year, country });
+    for (let i = 0; i < 25; i++) shell.tick();
+    expect(words(shell.modal)).not.toBe(content.text.partComing);
+    expect(flags['year.tick']).toBeDefined();
+  });
+
   it('takes up a saved game chosen before there is a game to take it up in', () => {
     const store = memory();
     const before = opened(content, store);

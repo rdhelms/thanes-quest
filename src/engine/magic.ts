@@ -4,6 +4,7 @@
 import { warm } from './cold';
 import { castAt, hitEnemy, worn } from './combat';
 import { gainSkill, hasPerk } from './growth';
+import { inWords } from './price';
 import type { Sim } from './sim';
 import { drawn, glow, harden, learnUse, pay } from './spellwork';
 import type { ActorState, WordDef } from './types';
@@ -44,7 +45,9 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     return false;
   }
   if ((p.cd[word.id] ?? 0) > 0) {
-    sim.say(sim.text('wordTired'));
+    // A breath is three seconds, near enough.
+    const breaths = Math.ceil(p.cd[word.id] / 60);
+    sim.say(sim.text('wordTired', breaths < 3 ? sim.text('wordSoon') : sim.text('wordLater', inWords(breaths))));
     return false;
   }
   // Lore shortens the wait.

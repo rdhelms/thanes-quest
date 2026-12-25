@@ -8,6 +8,10 @@
 //   2  more ground than snow, and water running everywhere
 //
 // It climbs: high ground is always a stage behind the low, and that is the snow line.
+//
+// Once the story is over the year goes on turning (Content.year), and the same number says how far
+// round it has got: 3 is summer and 4 is autumn, everywhere; then it is 0 again, and snows, in the
+// valley too; and the spring after that climbs as the first one did.
 
 import { all } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
@@ -15,7 +19,7 @@ import { clamp, fbm, hash2 } from './noise';
 import { R } from './palette';
 import { PH, PW, type Scene } from './scene';
 import type { Sim } from './sim';
-import type { ThawDef } from './types';
+import type { ThawDef, YearDef } from './types';
 
 /** Has the winter broken at all? */
 export function thawing(sim: Sim): boolean {
@@ -26,10 +30,37 @@ export function thawing(sim: Sim): boolean {
 /** The tick the winter broke at. */
 export const thawedSince = (sim: Sim): number => Number(sim.state.flags[sim.content.thaw!.since] ?? 0);
 
-/** How far the thaw has got in a place: 0 not at all, 1 begun, 2 well on. */
+export const SEASONS = ['spring', 'summer', 'autumn', 'winter'] as const;
+export type Season = (typeof SEASONS)[number];
+const DAY = 9600;
+
+/** Where the year has got to since it began to turn: how many seasons have gone, which this is, and how many ticks of it. Null until it does. */
+export function yearNow(sim: Sim, tick = sim.state.tick): { n: number; season: Season; into: number } | null {
+  const y = sim.content.year;
+  const from = y && sim.state.flags[y.from];
+  if (typeof from !== 'number') return null;
+  const long = y!.days * DAY;
+  const past = Math.max(0, tick - from);
+  const n = Math.floor(past / long);
+  return { n, season: SEASONS[n % 4], into: past - n * long };
+}
+
+/** Is it a winter that has come round again, after the one the story ended? */
+export const wintersAgain = (sim: Sim): boolean => yearNow(sim)?.season === 'winter';
+
+/** How far the thaw has got in a place: 0 not at all, 1 begun, 2 well on; 3 in summer, and 4 in autumn. */
 export function thawAt(sim: Sim, id = sim.state.room): number {
   const t = sim.content.thaw;
   if (!t || !thawing(sim)) return 0;
+  const y = yearNow(sim);
+  // (As far north as the winter came from, it is never more than spring.)
+  if (y && y.season !== 'spring') return y.season === 'winter' ? 0 : t.told.includes(id) ? 2 : y.season === 'summer' ? 3 : 4;
+  // A spring that has come round again starts in the valley, and is as long climbing as the first was.
+  if (y?.n) {
+    const c = parseWild(id) ?? cellOf(sim.content, id);
+    const low = y.into >= t.climbs ? 3 : y.into >= t.runs ? 2 : 1;
+    return Math.min(2, c && t.heights.includes(kindAt(sim.content, c[0], c[1]) ?? '') ? low - 1 : low);
+  }
   const home = all(sim, t.home);
   const at = parseWild(id) ?? cellOf(sim.content, id);
   // The valley waits for the thaw to reach it; the country between is already running.
@@ -43,7 +74,9 @@ export function thawAt(sim: Sim, id = sim.state.room): number {
 /** The stage a place's picture is drawn at: none indoors, or where a place has its own picture of the thaw. */
 export function thawDrawn(sim: Sim, id: string, kind: string): number {
   const t = sim.content.thaw;
-  return !t || kind !== 'outdoor' || t.own.includes(id) ? 0 : thawAt(sim, id);
+  if (!t || kind !== 'outdoor') return 0;
+  const at = thawAt(sim, id);
+  return t.own.includes(id) && at < 3 ? 0 : at;
 }
 
 /**
@@ -53,8 +86,26 @@ export function thawDrawn(sim: Sim, id: string, kind: string): number {
 export function thawed(sim: Sim, text: string): string {
   const t = sim.content.thaw;
   if (!t || !thawing(sim)) return text;
+  const stage = thawAt(sim);
   // In a place whose words were written for the thaw, only the common scenery has to be turned.
-  return turned(t, thawAt(sim), text, t.told.includes(sim.state.room) ? t.plain : undefined);
+  const spring = turned(t, Math.min(2, stage), text, t.told.includes(sim.state.room) ? t.plain : undefined);
+  const y = yearNow(sim);
+  return y && !t.told.includes(sim.state.room) ? seasoned(sim.content.year!.turns, y.season, spring) : spring;
+}
+
+/** The words of the thaw as they are said in the seasons after it: what is not so is said another way, or left out. */
+export function seasoned(turns: YearDef['turns'], season: Season, text: string): string {
+  const k = SEASONS.indexOf(season);
+  if (!k) return text;
+  for (const row of turns) {
+    const now = row[k] as string | null | undefined;
+    if (now === null || now === undefined) continue;
+    const [was] = row;
+    if (typeof was === 'string') {
+      if (text.includes(was)) text = text.split(was).join(now);
+    } else text = text.replace(was, now);
+  }
+  return text.replace(/  +/g, ' ').replace(/^ | $/g, '');
 }
 
 /** A winter text as it is said at a stage of the thaw. */
@@ -76,6 +127,8 @@ export function turned(t: ThawDef, stage: number, text: string, turns = [...t.pl
  */
 export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60): void {
   if (!stage) return;
+  // Summer and autumn: no snow anywhere but on the far hills, open water, and grass, green or gone over.
+  const late = stage > 2;
   const most = stage > 1 ? 0.6 : 0.43;
   const { ramp, shade, pri } = sc;
   // Snow lying on something (a bough, a roof, a rock) goes, and what is under it shows: the
@@ -103,7 +156,11 @@ export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60):
     }
   for (const [i, j] of off)
     if (j >= 0) [ramp[i], shade[i]] = [was[j], clamp(lit[j] * (0.92 + 0.2 * hash2(i % PW, (i / PW) | 0, seed)))];
+    // A heap of snow with nothing under it was a bank of turf all along.
+    else if (late && pri[i] > 60) [ramp[i], shade[i]] = [was[i] === R.ice ? R.water : stage > 3 ? R.thatch : R.green, clamp(lit[i] * (stage > 3 ? 0.62 : 0.8))];
     else shade[i] *= 0.88;
+  // Birches come into leaf, and turn.
+  if (late) for (const i of sc.twigs) if (ramp[i] === R.earth) [ramp[i], shade[i]] = stage > 3 ? [R.gold, clamp(shade[i] * 0.95)] : [R.green, clamp(0.45 + shade[i])];
   // Beyond the ground that can be walked on, the country goes on to the foot of the hills: the same
   // patches there, flatter and fewer the further off they are.
   const land = sc.far;
@@ -115,11 +172,28 @@ export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60):
       if (pri[i]) continue;
       // Where the country itself is drawn, it is known how far off each part of it is, and how high.
       const off = land ? land[i] : 0;
-      if (land && y < sc.walkTop && (!off || off > 127)) continue;
+      if (land && y < sc.walkTop && (!off || off > (late ? 118 : 127))) continue;
       const far = off ? Math.min(1, off / 110) : back;
       const flat = 1 + 1.6 * far;
       const cover = most - 0.2 * far * far;
       const m = fbm(x * 0.21, y * 0.4, seed + 7, 3);
+      if (late) {
+        if (ramp[i] === R.ice) [ramp[i], shade[i]] = [R.water, clamp(0.5 + 0.34 * m + 0.18 * shade[i])];
+        else if (ramp[i] === R.snow || ramp[i] === R.earth || ramp[i] === R.thatch || ramp[i] === R.green) {
+          // Paths keep their earth: what was trodden bare in the thaw stays trodden.
+          if (ramp[i] === R.earth && !pri[i] && shade[i] < 0.62 && fbm(x * 0.05, y * 0.13, seed + 11, 2) < 0.5) continue;
+          const l = clamp(shade[i] / 0.86, 0.55, 1);
+          const g = fbm(x * 0.045, y * 0.13 * flat, seed + 11, 3);
+          const tuft = hash2(x, y, seed + 31) > 0.93 ? 0.16 : 0;
+          if (stage < 4) {
+            if (g < 0.3) [ramp[i], shade[i]] = [R.thatch, (0.24 + 0.4 * m) * l];
+            else [ramp[i], shade[i]] = [R.green, clamp((0.42 + 0.44 * m + tuft - 0.1 * far) * l)];
+          } else if (g < 0.32) [ramp[i], shade[i]] = [R.stoneW, clamp((0.44 + 0.3 * m) * l)];
+          else if (g > 0.68) [ramp[i], shade[i]] = [R.green, clamp((0.36 + 0.3 * m) * l)];
+          else [ramp[i], shade[i]] = [R.thatch, clamp((0.2 + 0.46 * m + tuft - 0.08 * far) * l)];
+        }
+        continue;
+      }
       if (ramp[i] === R.ice) {
         // Water on the ice, in long shallow pools.
         if (fbm(x * 0.035, y * 0.16, seed + 23, 3) < 0.4 + 0.04 * stage) [ramp[i], shade[i]] = [R.water, clamp(0.68 + 0.3 * m)];

@@ -1092,6 +1092,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           try: ['claim the hut'], tryWhen: [{ if: [mine(id)], try: ['go inside'] }, { if: [{ flag: 'home.at' }], try: [] }],
         } : {}),
       });
+      if (!who) rules.push({ on: ['knock door', 'knock hut', 'knock hall', 'knock'], do: [{ say: f.text.hutKnock }] });
       rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : saidAt(f.text.hutDoorEmpty, X, Y) }] });
       pines(2 + Math.floor(roll() * 3));
     }

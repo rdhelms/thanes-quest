@@ -1086,6 +1086,7 @@ export const frontier: FrontierDef = {
       'An empty hut, shut up against the cold. The woodpile by its wall has not been touched since the first snow.',
     ],
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
+    hutKnock: 'You knock, and stand and listen. Nobody comes. The door moves a little under your knuckles: it is not fast.',
     hutDoorEmpty: parts(
       ['Inside there is a cold hearth, '],
       ['a broken stool', 'half a table', 'a row of empty pegs', 'a shelf with one cup on it', 'a bench on three legs'],

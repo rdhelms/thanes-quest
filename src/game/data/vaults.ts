@@ -207,16 +207,19 @@ const mine: VaultDef = {
 
 const bared = flag('{here}.found');
 const hatchOpen = flag('{here}.open');
+/** In the summer there is no snow to hide it under, and no ice to hold it shut. */
+const dry: Cond = { thaw: 3 };
 const cellarWay: VaultDef['way'] = {
   at: 'spot', r: 30, door: [-8, -5, 8, -2], open: [hatchOpen],
   seen: 'Among the footings of a fallen house, the snow lies flatter and squarer in one place than anywhere else.',
   seenWhen: [
     { if: [hatchOpen], seen: 'Among the footings of a fallen house a hatch lies thrown back on the snow, and steps go down into the dark.' },
+    { if: [dry], seen: 'Among the footings of a fallen house is a hatch of boards with an iron ring.' },
     { if: [bared], seen: 'Among the footings of a fallen house is a hatch of boards with an iron ring, frozen shut.' },
   ],
   when: [
-    { if: [not(bared)], prop: { t: 'hatch', v: 'snow' } },
-    { if: [bared, not(hatchOpen)], prop: { t: 'hatch', v: 'bare' } },
+    { if: [not(bared), not(dry)], prop: { t: 'hatch', v: 'snow' } },
+    { if: [{ any: [bared, dry] }, not(hatchOpen)], prop: { t: 'hatch', v: 'bare' } },
     { if: [hatchOpen], prop: { t: 'hatch', v: 'open' } },
   ],
   thing: {
@@ -224,17 +227,20 @@ const cellarWay: VaultDef['way'] = {
     look: 'A square of snow among the footings of a house, flatter than the snow round it, the way snow lies on boards.',
     lookWhen: [
       { if: [hatchOpen], look: 'A hatch, thrown back, and stone steps going down under where the house stood, into the dark.' },
+      { if: [dry], look: 'A hatch of boards in the floor of the fallen house, with an iron ring in it, and grass in every crack.' },
       { if: [bared], look: 'A hatch of boards in the floor of the fallen house, with an iron ring in it, and ice in every crack. It is frozen into its frame.' },
     ],
     try: ['dig into the snow'],
     tryWhen: [
       { if: [hatchOpen], try: ['go through the hatch'] },
+      { if: [dry], try: ['open the hatch'] },
       { if: [bared, has('torch')], try: ['melt the hatch with the torch', 'chop the hatch'] },
       { if: [bared, has('flint')], try: ['light a fire', 'chop the hatch'] },
       { if: [bared], try: ['open the hatch', 'chop the hatch'] },
     ],
   },
   rules: [
+    { on: ['open hatch', 'pull hatch', 'take hatch', 'enter hatch', 'dig hatch', 'dig', 'chop hatch', 'attack hatch'], if: [dry, not(hatchOpen), near('cellar', 60)], do: [{ set: '{here}.found' }, { set: '{here}.open' }, { sound: 'take' }, { say: 'You pull the grass out of the cracks, take the ring in both hands, and lean back. The hatch comes up with a groan, and steps go down into the dark.' }] },
     {
       on: ['dig hatch', 'dig snow', 'dig', 'dig ground', 'knock hatch', 'knock ground', 'knock', 'jump', 'jump hatch', 'take snow'], if: [not(bared), near('cellar', 60)],
       do: [{ set: '{here}.found' }, { say: 'The snow rings hollow under your boot: boards. You scrape them bare: a hatch in the floor of what was a house, with an iron ring in it, and ice in every crack.' }],

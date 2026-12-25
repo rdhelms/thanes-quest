@@ -421,7 +421,7 @@ describe('magic', () => {
     for (let i = 0; i < 12; i++) sim.step();
     expect(foe.x).toBeGreaterThan(x + 30);
     expect(sim.p.cd['word:veth']).toBeGreaterThan(200);
-    expect(type(sim, 'veth')).toEqual([content.text.wordTired]);
+    expect(type(sim, 'veth')[0]).toMatch(/^A word once said is gone from you for a while\. This one will come back in (a breath or two|about \w+ breaths)\.$/);
   });
 
   it('needs light in dark places', () => {
@@ -471,7 +471,7 @@ describe("the cup at the end of the Elder's table", () => {
 
   it('is drunk once, by whoever sits down tired at the end of the bench nearest the door', () => {
     const sim = hall(...FEAST);
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
     const gold = sim.p.gold;
     // Sitting down comes first, and is where Marta says what she has to say.
     const sat = type(sim, 'sit down').join(' ');
@@ -1855,7 +1855,7 @@ describe('where the wind stops', () => {
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
     expect(notes(sim)).toContain('you will have to say it again');
-    expect(type(sim, 'veth')).toEqual([content.text.wordTired]);
+    expect(type(sim, 'veth')[0]).toMatch(/^A word once said is gone from you for a while\. This one will come back in (a breath or two|about \w+ breaths)\.$/);
     sim.p.cd = {};
     expect(type(sim, 'veth')[0]).toContain('a small dry sound');
     walk(sim, 0, -1, 80);
@@ -3614,7 +3614,7 @@ describe('the night the hearth is lit', () => {
     expect(shell.sim.p.inv.ring).toBe(1);
     expect(shell.sim.p.inv.bottle).toBeUndefined();
     // (Tova is there too, asleep under the furs by the hearth.)
-    expect(folk(shell)).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke']);
+    expect(folk(shell)).toEqual(['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke']);
     expect(typed(shell, 'look')[0]).toContain('The hall is full, and warm, and loud');
 
     for (const [who, word] of [['odd', 'nothing to say about iron'], ['halla', 'asleep on her feet'], ['sigga', 'Take both'], ['gorm', 'That will do'], ['toke', "Don't give them one"], ['elder', 'Let them shout'], ['tova', 'properly asleep']]) {
@@ -3804,7 +3804,7 @@ describe('found by playing on past the cold hearth', () => {
     const p = new Parser(content.vocab);
     expect(p.parse('look at the rings')).toEqual({ ok: true, verb: 'look', nouns: ['ring'] });
     expect(p.parse('look at the ravens')).toEqual({ ok: true, verb: 'look', nouns: ['raven'] });
-    expect(p.parse('look at the grass')).toMatchObject({ ok: false });
+    expect(p.parse('look at the cutlass')).toMatchObject({ ok: false });
   });
 
   it('lets the dead of the gate be named, looked at and spoken to, and answers for the woman in the hollow', () => {
@@ -3991,7 +3991,7 @@ describe('the thaw, where it can be seen', () => {
       expect(sim.rs.actors.filter((a) => a.kind === 'npc'), room).toEqual([]);
     }
     sim.enterRoom('hall', 160, 130);
-    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
+    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
     sim.state.flags['hall.thaw'] = false;
     sim.enterRoom('village', 160, 150);
     expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'hild', 'odd', 'sigga']);
@@ -4038,7 +4038,7 @@ describe('the thaw, where it can be seen', () => {
       sim.enterRoom(room, 160, 140);
       expect(sim.state.flags['hall.thaw']).toBe(true);
       const here = sim.rs.actors.filter((a) => a.kind === 'npc').map((a) => a.ref).sort();
-      expect.soft(here, `in the ${room}, as the thaw comes`).toEqual(room === 'village' ? [] : ['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
+      expect.soft(here, `in the ${room}, as the thaw comes`).toEqual(room === 'village' ? [] : ['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
     }
   });
 

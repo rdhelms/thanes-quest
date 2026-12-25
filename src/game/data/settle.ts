@@ -203,6 +203,8 @@ export const settle: SettleDef = {
     taken: 'There are people on their way here, looking for that smoke. It is theirs.',
     // Somebody comes.
     arrives: '%s has come to live at %p. There is a road there now, and it is on your map.',
+    home: '%s is home again at %p. They saw the smoke.',
+    homeHere: '%s is coming up the road with a bundle, and home again. They have seen the smoke.',
     arrivesHere: 'Somebody is coming up the road with a pack: %s. They have seen the smoke.',
     arrivesFirst: 'Hild is coming up the road, with her crook and her bundle. She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle.',
     grewHere: 'Somebody else has come up the road to live here too.',
@@ -217,12 +219,12 @@ export const settle: SettleDef = {
     woodby: 'Wood, stacked and dry, for whoever comes.',
     putby: 'Wood, stacked and dry, and something to eat hung up over it.',
     // Giving.
-    'gave.wood': 'You stack the wood with the rest. "That\'s us right for wood," says %w, "from now on."',
-    'gave.woodSome': 'You stack the wood with the rest. "%s more, and we\'d be right for good."',
-    'gave.food': '"That\'s us right for food," says %w, "from now on."',
-    'gave.foodSome': 'It is taken with thanks, and hung up. "%s would see us right for good."',
+    'gave.wood': 'You stack the wood with the rest. "That\'s us right for wood," says %w.',
+    'gave.woodSome': 'You stack the wood with the rest. "%s more, and we\'d be right."',
+    'gave.food': '"That\'s us right for food," says %w.',
+    'gave.foodSome': 'It is taken with thanks, and hung up. "%s would see us right."',
     oneMeal: 'One more like it',
-    'gave.silver': '"%d silver will have a load of %g sent up from the village," says %w, and counts it. "That\'s us right for %g, from now on."',
+    'gave.silver': '"%d silver will have a load of %g sent up from the village," says %w, and counts it. "That\'s us right for %g."',
     'short.silver': '"%d silver would do it, and you\'ve not got it on you."',
     'enough.silver': '"We want for nothing you could buy. Keep it."',
     // A window.

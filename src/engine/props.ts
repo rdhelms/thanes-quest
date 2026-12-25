@@ -85,7 +85,10 @@ function pole(sc: Scene, x: number, y: number, h: number, seed: number, birch: b
       for (let j = 0; j < len * 1.6; j++) {
         const [t1, t2] = [0.35 + 0.75 * hash2(j, k, seed), hash2(j, k + 40, seed)];
         const [tx, ty] = [bx + (ex - bx) * t1 + (t2 - 0.5) * 5, by + (ey - by) * t1];
-        for (let d = 0; d < 2 + 5 * t2; d++) sc.put(tx + (way * d) / 3, ty + d - 2, R.earth, 0.3 + 0.4 * hash2(j, d, seed), y);
+        for (let d = 0; d < 2 + 5 * t2; d++) {
+          sc.put(tx + (way * d) / 3, ty + d - 2, R.earth, 0.3 + 0.4 * hash2(j, d, seed), y);
+          sc.twigs.push(Math.round(ty + d - 2) * PW + Math.round(tx + (way * d) / 3));
+        }
         if (j % 5 === 0) sc.put(tx, ty - 3, R.snow, 0.86, y);
       }
     } else {

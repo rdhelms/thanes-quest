@@ -29,6 +29,7 @@ import { landAbout, landLine, landLook, landWay } from './outlook';
 import { greeted, tellLine } from './tidings';
 import { auroraUp, rareAbout, rareLine } from './rare';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
+import { countryOf } from './works';
 
 type Target =
   | { k: 'thing'; def: ThingDef }
@@ -1102,7 +1103,7 @@ function placeLook(sim: Sim): string {
   if (sim.room.afar && skylineLost(sim)) look = look.replace(sim.room.afar, '');
   // Prints the new snow has filled are not there to be told of.
   if (sim.room.printsSeen && filled(sim)) look = look.replace(sim.room.printsSeen, '');
-  return `${look} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
+  return `${look} ${countryOf(sim)?.look(sim) ?? ''} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
 }
 
 /** Are there ravens about here, to be seen flying low? */
@@ -1340,6 +1341,12 @@ function enemyAnswers(sim: Sim, def: EnemyDef, nouns: string[]): void {
 /** What one of the folk of the road says to being spoken to, as things stand. */
 function hailOf(sim: Sim, def: EnemyDef): string {
   const h = def.hail ?? '';
+  if (typeof h === 'string' && def.hailMore) {
+    const key = `hailed.${def.id}`;
+    const n = Number(sim.state.flags[key] ?? 0);
+    sim.state.flags[key] = n + 1;
+    return n ? def.hailMore[(n - 1) % def.hailMore.length] : h;
+  }
   return typeof h === 'string' ? h : h.find((b) => !b.if || all(sim, b.if))?.say ?? '';
 }
 
@@ -1877,7 +1884,7 @@ export function command(sim: Sim, line: string, afoot = false): void {
     const re = stock(sim);
     const own = said.length === 1 && re.some((r) => r.test(said[0].text.trim())) ? aside(sim, line) : undefined;
     if (own) {
-      said[0].text = own;
+      said[0].text = sim.told(own);
       delete said[0].who;
     }
   }
@@ -1942,6 +1949,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // "Buy two draughts", "sell all the pelts".
   if (tradeLine(sim, line, afoot)) return;
   // "How is the country doing?", "what does this place need?", "mend the roof", "follow the road".
+  if (countryOf(sim)?.line(sim, line)) return;
   if (settleLine(sim, line)) return;
   // "Make mittens", "what can I make from the hide?": made of what the country gives.
   if (makeLine(sim, line, afoot)) return;

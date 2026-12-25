@@ -21,6 +21,7 @@ import { all, run } from './rules';
 import { byRoad, calledIn, lived, nameOf, placeOn, settled } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, ChoiceRow, EnemyDef, Tiding, TidingsDef, Topic } from './types';
+import { countryOf } from './works';
 
 /** Somebody who can be told things. */
 interface Listener {
@@ -294,6 +295,9 @@ export function greeted(sim: Sim, def: CharDef): boolean {
   if (fresh && b.do?.some((e) => !('run' in e))) return (f[`word.s.${def.id}`] = last), false;
   const who = person(sim, def);
   const say = (text: string): true => (sim.say(text, def.name), true);
+  // What has been going on out in the country is the first thing anybody has to say, unless they have business.
+  const word = b.do?.some((e) => 'run' in e && e.run !== 'settle') ? null : countryOf(sim)?.greet(sim, def);
+  if (word) return say(word);
   const back = Object.entries(f).find(([k, v]) => v === 2 && k.startsWith(`word.m.${who.key}|`))?.[0];
   if (back) {
     f[back] = 3;

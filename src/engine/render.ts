@@ -13,6 +13,7 @@ import { scents } from './brew';
 import { known, moveOf } from './foes';
 import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
+import { thawAt, yearNow } from './thaw';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
 import { PH, PW, Recent, flameAt, type Flame, type Scene } from './scene';
@@ -1099,16 +1100,21 @@ export class Renderer {
       const at = parseWild(st.room);
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;
       // Once the weather has broken, the wind is gone, and at home there is hardly a flake.
-      const still = !!sim.content.calm && all(sim, sim.content.calm);
+      const y = yearNow(sim)?.season;
+      const mild = thawAt(sim) > 2;
+      const broke = !!sim.content.calm && all(sim, sim.content.calm);
+      const still = broke && y !== 'winter';
       // Where all of it hung, all of it comes down when the word that held it ends.
       const loosed = still && !!sim.room.hung;
       const wind = loosed ? 0.9 : still ? 0 : Math.min(2.4, far * 0.4);
       // In some places the snow does not fall at all: it hangs where it was, until the weather breaks.
-      const hung = !still ? sim.room.hung : undefined;
+      const hung = !broke ? sim.room.hung : undefined;
       // Out in the country, once it has broken, the weather comes as rain; where the snow hung, the last of it falls.
       // That holds for the places made by hand out there too (the gate, the Hanging Tree), not only the generated country.
       const cell = at ?? sim.content.frontier?.grid[st.room] ?? null;
-      if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
+      if (mild) {
+        // No snow in the air, nor any rain here: the weather has its own way of saying so.
+      } else if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
         this.rain(70 + Math.min(80, far * 10), -0.6, stilled);
       } else
       for (let i = 0, n = hung ?? (loosed ? 320 : still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {

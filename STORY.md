@@ -812,10 +812,27 @@ waymarks, and nothing hostile keeps to it. What they make goes down it to a stal
 which Liv minds, and to each other: cheese and wood and smoked meat from one place to the next,
 carried by Snorri. Halla sells window glass, and a light behind it can be seen through a fog. After
 the thaw, a place that wants for nothing for a day has more people in it. Beside the hero's own hut a
-second can be built, and Una comes to live in it, and keeps the hero's fire in. Nobody who comes
-leaves again, and nothing that is mended falls down.
+second can be built, and Una comes to live in it, and keeps the hero's fire in.
 
 Nobody has to do any of this, and neither story waits on it.
+
+## The year goes round
+
+When the feast for the thaw is over the year begins to turn, five days to a season: grass and open
+water, then bracken and rain, then snow, and it is only a winter. The people the hero met by the
+robbers' fire go home in the summer. Gorm's barley comes up, and he brings the hero half of the
+first loaf, as he said he would.
+
+The country gets on with it, and not everything goes well. A wind takes part of a roof. A ewe gets
+out. Hay lies cut, and rain is coming. A house has no wood put by. Snow shuts a door. Wolves come
+down after dark from the ground they keep near by. Whoever is spoken to has heard of the oldest of
+it, and says where. The hero can see to any of it, by hand or with the old words or a spell, and is
+thanked, and as a rule given something. Left alone, a neighbour comes with a ladder, or the ewe
+walks home; or the hay spoils, and nobody gets cheese that winter. A house with nothing to burn in
+the winter falls ill, and then is shut up, and its people are gone until the spring, when they come
+back to it. Marta gives no more work, because it finds itself. People go along the roads with what
+they send each other, new ones take empty houses in the summer, there are lambs in the spring, and
+Tova grows out of her boots.
 
 ## Word gets about
 

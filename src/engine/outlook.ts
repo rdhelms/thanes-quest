@@ -131,7 +131,7 @@ function snowText(sim: Sim, X: number, Y: number): string {
   const c = sim.content;
   const w = c.land!.words;
   const thaw = thawAt(sim);
-  if (thaw) return one(w.thawed[thaw - 1], X, Y);
+  if (thaw) return one(thaw > 2 ? c.year!.ground[thaw > 3 ? 'autumn' : 'summer'] : w.thawed[thaw - 1], X, Y);
   const h = heightAt(c, X, Y);
   return `${one(w.ground[groundOf(c, X, Y)], X, Y)} ${one(w.deep[h > 1.4 ? 'high' : h < -1 ? 'low' : 'mid'], X, Y)}`;
 }

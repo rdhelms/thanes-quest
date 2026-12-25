@@ -113,6 +113,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"Every winter's colder than the one before. My mother said so, and I thought it was only what mothers say. Then I was a mother."` },
       ],
       work: [
+        { if: [{ country: 'word' }], say: '', do: [{ run: 'gossip', arg: 'sigga' }] },
+        { if: [{ country: 'on' }], say: `"Marta's stopped giving it out. She says it finds itself." Sigga looks round, and puts her head nearer. "She stands at the door and looks out for it, when she thinks we're busy."` },
         { if: [LIT], say: `"Marta has work for a Thane; she has work for everybody. And there are people out past the valley who'd pay for a strong arm, Halla says."` },
         { if: [{ quest: 'hearth', min: 2 }], say: `"She found you something, then. She finds everybody something."` },
         { say: `"Work? There's no work. There's keeping warm." She considers you. "Marta will find you something. She finds everybody something."` },
@@ -392,6 +394,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'north', is: 1 }, { not: { flag: 'bounty.room' } }], say: `"I sent you to the tarn to ask Fenn why. It's up past Gorm's." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane. Ask."` },
       { if: [{ quest: 'north', is: 2 }, { not: { flag: 'bounty.room' } }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. If you want work meanwhile, ask."` },
       { if: [{ quest: 'north', min: 3, max: 6 }, { not: { flag: 'bounty.room' } }], say: `"North, then." Marta does not look up from her mending. "Nobody has ever come back down that road. Be the first, Thane. Until you're ready, there's work here, if you ask for it."` },
+      { if: [{ country: 'on' }, { not: { flag: 'bounty.room' } }], say: `"Thane." Marta does not look up from her mending. "You've the look of somebody with nothing to do. I had it myself for a while. It passes off."` },
       { say: `"Thane." Marta does not look up from her mending. "You have the look of someone with idle hands."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
     ],
     topics: {
@@ -454,6 +457,8 @@ export const chars: Record<string, CharDef> = {
       ],
       work: [
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
+        // Once the year goes round, there is only what people truly want.
+        { if: [{ country: 'on' }, { not: { flag: 'bounty.room' } }], say: '', do: [{ run: 'country', arg: 'Elder Marta' }] },
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
         { if: [{ quest: 'hearth', min: 3 }], say: `"When she's breathing," says Marta, "ask me again."` },
         { say: `"You have your work already: a bottle, from down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
@@ -823,10 +828,12 @@ export const chars: Record<string, CharDef> = {
         { say: `"Odd's Tova. Marta's had her up at the hall since midwinter, under every fur in the village. Mine too. Nobody's seen her. Marta says she's not worse." She puts a stick on. "Nine days is a long time not to be worse."` },
       ],
       work: [
+        // Told that once, there is what people have heard since the year began to go round.
+        { if: [{ country: 'word' }, { flag: 'halla.rain' }], say: '', do: [{ run: 'gossip', arg: 'halla' }] },
         {
           if: [THAW],
           say: `"They say there's rain, up north. Rain! And trappers coming in with pelts and all their fingers. Brekka sent word that she's alive, which from Brekka is a love letter." Halla leans on the counter. "And there's talk of a bell stuck in a frozen mere, a long way east. I only pour the ale. I don't vouch for it."`,
-          do: [{ run: 'point', arg: 'bellmere' }, { run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
+          do: [{ set: 'halla.rain' }, { run: 'point', arg: 'bellmere' }, { run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
         },
         {
           if: [LIT],
@@ -980,10 +987,13 @@ export const chars: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'white', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, cloak: 'grey' },
     look: 'The oldest person you have ever seen, in a grey robe, with a white beard to his belt and ink on every finger. He looks at you as if you were a footnote.',
     lookWhen: [
+      { if: [{ any: [FEAST, { flag: 'hall.thaw' }] }], look: 'The oldest person you have ever seen, in the warm, with a book open and one hand flat on the page to keep the bread off it.' },
       { if: [COLD], look: 'The oldest person you have ever seen, in the corner of the inn furthest from the door, with a sack of books for a seat and one open on his knee. He looks at you as if you were a footnote.' },
       { if: [{ quest: 'errand', max: 1 }], look: 'The oldest person you have ever seen, on his knees on the shore in the snow, looking out at something in the ice. He has ink on every finger. He does not explain.' },
     ],
     talk: [
+      { if: [FEAST], brief: true, say: `"I can see the print," says Fenn. He is holding a book out at arm's length to the light of the hearth. "That is what a fire is for. The shouting is a side effect."` },
+      { if: [{ flag: 'hall.thaw' }], brief: true, say: `"I came for the bread," says Fenn. There is a book open beside it, and he has not turned the page since you came in. "The company is incidental."` },
       {
         if: [{ not: { flag: 'fenn.met' } }, COLD],
         say: `"You're in my light," says the old man in the corner, though what light there is comes from behind him. "Fenn. Yes, the hermit. I am here for the fire and not for the company; do not confuse the two. Nine days I've had with nothing to do but think, and I've thought of nothing I like." He turns a page. "If you can read, I brought the books worth saving, and they cost silver. There's a singed one on my table at the tarn, if the damp hasn't had it. Take it. I never liked it."`,
@@ -1143,6 +1153,7 @@ export const chars: Record<string, CharDef> = {
       wolf: `"Wolves follow the deer, and the deer follow the grass, and the grass is under three feet of a winter that ought to be over. Everything in this valley is following something."`,
       ember: [{ if: CAME, say: '', do: [{ cmd: 'ask fenn about kneeler' }] }, { say: `"A coal that knows its own hearth. Old magic, and the kind I approve of: it only does one thing."` }],
       kneeler: [
+        { if: [{ flag: 'hall.thaw' }, ...CAME, { not: { flag: 'home.sat' } }], say: `"Sit down and tell it once, to everybody," says Fenn. "I have no use for a story in instalments."` },
         { if: CAME, say: `"Three hundred winters, if I have the snow right." He does not open his book. "I'd have liked to ask her what it was like, at the start. Nobody will, now. That's as it should be, I expect."` },
         { if: [{ flag: 'sol.said' }], say: `"Into the snow, you say, with her face covered." He shakes his head slowly. "She'll sit down somewhere. They all have."` },
       ],
@@ -1165,9 +1176,9 @@ export const chars: Record<string, CharDef> = {
       { label: 'Where the footprints stopped', say: 'ask fenn about orun', if: [{ flag: 'fenn.stone' }, { flag: 'winter.broken' }, { not: { flag: 'fenn.told' } }] },
       ask('fenn', 'The tarn', 'tarn'),
       ask('fenn', 'His books', 'tome'),
-      { label: 'Buy the book of Mend (15 silver)', say: 'buy mend', if: [{ not: { has: 'tomeMend' } }] },
-      { label: 'Buy the book of Frost (20 silver)', say: 'buy frost', if: [{ not: { has: 'tomeFrost' } }] },
-      { label: 'Buy the book of Ward (25 silver)', say: 'buy ward', if: [{ not: { has: 'tomeWard' } }] },
+      { label: 'Buy the book of Mend (15 silver)', say: 'buy mend', if: [{ not: { has: 'tomeMend' } }, { not: { knows: 'mend' } }] },
+      { label: 'Buy the book of Frost (20 silver)', say: 'buy frost', if: [{ not: { has: 'tomeFrost' } }, { not: { knows: 'frost' } }] },
+      { label: 'Buy the book of Ward (25 silver)', say: 'buy ward', if: [{ not: { has: 'tomeWard' } }, { not: { knows: 'ward' } }] },
       ask('fenn', 'His fire', 'hearth'),
     ],
   },
@@ -1257,7 +1268,7 @@ export const chars: Record<string, CharDef> = {
       menhir: `"It's up on the bare ridge, west and north. I don't go near it. My dog wouldn't either."`,
       tracks: [{ say: `"Look at the edges first. Sharp, and they were made since the last snow. Rounded, and full, and whatever made them is a day off, or dead." He holds up the bitten hand. "Wolves go single file, each in the last one's steps. Count the pads where they bunch up at a drift, not along the line, or you'll count one and meet four." He goes back to watching the door. "Deep and lazy, they've eaten, and they're going home. Follow them the way they're going and you'll find where they lie up. That's worth knowing, whether you mean to go in or go round."\n\nAfter a while he adds: "Brekka says one of your words will make old snow give up every print that was ever in it." He makes a face. "I'd sooner use my eyes. They don't run out. She traps out past the edge of the valley, if you want to ask her." He tells you the way, as trappers tell it: by which side of which trees.`, do: [{ run: 'mark', arg: 'brekka' }, { note: 'Brekka\'s steading is marked on your map.' }] }],
       tree: [{ if: [THAW], say: `"I've hunted that wood thirty years. It's never been this loud."` }, { say: `"I've hunted that wood thirty years. It's never been this quiet, or this cold."` }],
-      work: [{ if: [{ quest: 'wolves', is: 2 }], say: `"I've none to give. Ask Marta; she has work for everybody."` }, { say: `"Clear that wood, and the bow's yours. That's all the work I have."` }],
+      work: [{ if: [{ quest: 'wolves', is: 2 }, { country: 'on' }], say: `"I've none to give. Ask at the inn. It comes in there with the draught, and sits down."` }, { if: [{ quest: 'wolves', is: 2 }], say: `"I've none to give. Ask Marta; she has work for everybody."` }, { say: `"Clear that wood, and the bow's yours. That's all the work I have."` }],
       elder: [
         { if: [LIT], say: `"She told me I couldn't draw my bow. She was right." Toke flexes the hand. "She told you that you could be spared. I'd not have liked to be told that. You went anyway."` },
         { say: `"She says I can't draw my bow. She's right. She said it as if she'd counted my fingers."` },
@@ -1680,6 +1691,12 @@ export const chars: Record<string, CharDef> = {
       },
       { if: [{ quest: 'stores', is: 1 }, { flag: 'stores.offer' }], say: `"Tell them halves," says Gorm. "And a roof. And I'd just got out of bed."` },
       { if: [{ quest: 'stores', is: 1 }], say: `"They're south-west, in the hollow below the pinewood. Mind yourself; one of them has a bow."` },
+      // What he said he would do in the spring, when it comes to it.
+      {
+        if: [{ country: 'season:autumn' }, { quest: 'stores', is: 2 }, { not: { flag: 'gorm.loaf' } }],
+        say: `Gorm has something under his jerkin, and has clearly had it there for some time. It is a loaf, and it is still warm, though that may be Gorm. "South field," he says. "First one. I said." He breaks it across, and holds out the bigger half, and does not start on his own until you have.`,
+        do: [{ set: 'gorm.loaf' }, { heal: 60 }],
+      },
       { if: [THAW, { flag: 'thieves.farm' }], say: `"The snow on the south field has gone soft. Soft! I put my hand in it." Gorm holds the hand up, as if it might still be wet. "Eyvind's cut the first furrow already, the great lump, and Oda's walking behind him giving the worms names. I'll be sowing in a month. You'll have the first loaf, Thane, and the second."` },
       { if: [THAW], say: `"The snow on the south field has gone soft. Soft! I put my hand in it." Gorm holds the hand up, as if it might still be wet. "I'll be sowing in a month. You'll have the first loaf, Thane, and the second."` },
       { if: [COLD], say: `"There'll be a spring now, thanks to you. If there's a spring." Gorm looks at Halla's little fire. "I'd give the grain back to see that stand up straight."` },

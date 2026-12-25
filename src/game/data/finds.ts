@@ -21,7 +21,8 @@ const THAW: Cond = { flag: 'winter.broken' };
 // ---------------------------------------------------------------------------------------------
 // A box frozen into ice.
 
-const thawed = flag('{here}.thawed');
+/** Got out of its ice by somebody, or by the summer. */
+const thawed: Cond = { any: [flag('{here}.thawed'), { thaw: 3 }] };
 const burst = flag('{here}.burst');
 const freed: Cond = { any: [thawed, burst] };
 const opened = flag('{here}.box');

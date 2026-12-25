@@ -131,6 +131,8 @@ export function asksCheck(content: Content, behaviours: Record<string, Behaviour
           const fit = items.filter((i) => i.nouns.includes(noun));
           for (const item of fit) {
             if (FINE[`${p.ref}|${item.id}`]) continue;
+            // Nobody has a strayed ewe on a rope before the year goes round.
+            if (item.id === content.country?.ewe.item && !frozen.includes('"year.tick"')) continue;
             asks++;
             if (process.env.VERBOSE) console.log(`  ${p.ref} (${at}, ${room}) wants ${noun}: ${line.slice(0, 140)}`);
             const plain = item.name.replace(/^(pair|armful|bunch|sack|piece|haunch|strip|bag|lump) of /, '');

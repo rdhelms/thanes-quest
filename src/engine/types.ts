@@ -1,6 +1,8 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { CountryDef } from './country';
+import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
 
@@ -162,6 +164,12 @@ export type Cond =
    * (somebody of it has come back somewhere), 'n:<how many places>'.
    */
   | { settle: string }
+  /**
+   * One of the country's questions once the year goes round (see country.ts): 'on', 'season:<season>',
+   * 'need' or 'need:<what>' (something is wanted here), 'do:<what>:<how>' (that can be seen to here now,
+   * that way), 'short' (of the wood for it, with trees about), 'out:<who>' (away along a road just now).
+   */
+  | { country: string }
   /** True while there is something the player could tell whoever is being spoken to (or, with 'camp', whoever keeps the ground here) that would matter to them (see tidings.ts). */
   | { tidings: 'person' | 'camp' }
   /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). 'fire': beasts led off from here, whom one would keep away for good. */
@@ -635,6 +643,8 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: Topic;
+  /** And to being spoken to again, by turns: nobody says the same thing twice running. */
+  hailMore?: string[];
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
   /** How it carries itself in a fight (FightDef.tempers), if not as its kind does. */
@@ -1456,6 +1466,8 @@ export interface FrontierDef {
     /** One of these, by cell. */
     hutEmpty: string | string[];
     hutDoorLived: string;
+    /** Knocking at one that nobody lives in. */
+    hutKnock: string;
     hutDoorEmpty: Told;
     /** A waymark: one of these, by place (`%s` the way its arrow points). */
     waymark: string | string[];
@@ -1848,6 +1860,12 @@ export interface Content {
   calm?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
+  /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */
+  year?: YearDef;
+  /** When that part is wanted, and the year begins. */
+  later?: Cond[];
+  /** What goes on out there while it does, in words; it comes with the year (see country.ts, and works.ts). */
+  country?: CountryDef;
   /** The lie of the land between places (see land.ts). */
   land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
@@ -2448,6 +2466,61 @@ export interface ThawDef {
   plain: [string | RegExp, string, string?][];
   /** Sentences the thaw makes untrue, each with what is said instead once it has begun there, and once it is well on (if different). */
   turns: [string | RegExp, string, string?][];
+}
+
+/**
+ * The year once the story is over (see thaw.ts and after.ts): it goes on turning, and what people
+ * need, and do, comes of that. It is a part of the game of its own, fetched last (src/game/after.ts).
+ */
+export interface CountryWorks {
+  /** Every second or so. */
+  tick(sim: Sim): void;
+  /** What somebody spoken to has to say of it before anything else, or null. */
+  greet(sim: Sim, def: CharDef): string | null;
+  /** What is to be seen of it here, for LOOK; and in the picture, with a key for which picture that is. */
+  look(sim: Sim): string;
+  parts(sim: Sim, id: string): { props?: PropDef[]; layers?: LayerDef[] }[];
+  key(sim: Sim, id: string): string;
+  /** What stands here because of it, to be looked at and used; and how something that is always here is drawn, or null for not at all. */
+  things(sim: Sim, id: string): ThingDef[];
+  drawn(sim: Sim, id: string, p: PropDef): PropDef | null;
+  /** Whoever is going by along the road here. */
+  passing(sim: Sim, id: string): NpcDef[];
+  test(sim: Sim, what: string): boolean;
+  /** Something typed about it. True if it is answered. */
+  line(sim: Sim, line: string): boolean;
+  /** The Elder, asked what there is to do. */
+  marta(sim: Sim, who: string): void;
+  /** What people are saying, asked of somebody who hears it all. */
+  gossip(sim: Sim, who: string): void;
+  /** What is the matter at a place, as they would say it and as it looks; or null. */
+  ails(sim: Sim, id: string): { own: string; look: string } | null;
+  /** What somebody says of the time of year. */
+  season(sim: Sim, who: string): string | null;
+  /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */
+  back(sim: Sim, night: boolean): string | null;
+  /** The old steadings that want something, for the page about the country. */
+  journal(sim: Sim): string[];
+}
+
+export interface YearDef {
+  /** The flag that holds the tick it began to turn at: with the spring. */
+  from: string;
+  /** What has to be over first. */
+  if: Cond[];
+  /** Days in a season. */
+  days: number;
+  /**
+   * What is told in the words of the thaw, as it is told in summer, in autumn and in a winter that has
+   * come round again: null where it is as true then as it was, and '' where there is nothing to say.
+   */
+  turns: [string | RegExp, string | null, string | null, (string | null)?][];
+  /** Things in a picture that were made of snow, and are not there in the summer. */
+  gone: string[];
+  /** What is underfoot out in the country, looked at. */
+  ground: Record<'summer' | 'autumn', string[]>;
+  /** The weather of each season but the spring, which keeps the thaw's own. */
+  weather: Record<'summer' | 'autumn' | 'winter', { first: SkyKind[]; next?: Partial<Record<SkyKind, [SkyKind, number][]>>; kinds?: Partial<Record<SkyKind, Partial<SkyDef>>> }>;
 }
 
 /** The wild's animals: who lives where, herds, ravens at kills, snares and fishing, and the words for all of it (see wildlife.ts). */

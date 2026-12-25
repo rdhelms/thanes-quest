@@ -445,7 +445,7 @@ export const asides: Record<string, Aside[]> = {
     { if: [{ quiet: false }], say: [`The woman with the bow follows you with the arrow. You leave it be.`, `"From there," says the big man, without getting up. You leave it.`] },
     { say: [`Whoever camped here has gone. You leave it be.`] },
   ],
-  tarn: [{ if: [{ flag: 'tarn.frozen' }, { not: { flag: 'winter.broken' } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
+  tarn: [{ if: [{ thaw: 3 }], say: [`Something jumps, out in the tarn, and the rings go all the way to the shore. You leave it be.`] }, { if: [{ flag: 'tarn.frozen' }, { not: { thaw: 1 } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
   dolmen: [{ say: [`The stones stand as they have always stood. Nothing you do here will hurry them.`, `You leave it. Whatever this place is for, it is not that.`] }],
   hangtree: [{ if: [{ flag: 'winter.broken' }, { calm: true }, { quiet: false }], say: [`The ropes creak in the tree, and one of the reavers looks round at you and away again. You leave it be.`] }, { if: [{ quiet: true }], say: [`The ropes creak in the tree. You leave it be.`] }, { say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
   northgate: [{ if: [{ not: { flag: 'gate.open' } }], say: [`The dead at their posts do not move, and do not take their eyes off the road.`, `Nothing in the gap moves but your breath.`] }, { say: [`The gate stands open, and the wind comes through it. You leave it be.`] }],
@@ -627,6 +627,7 @@ export const innRules: Rule[] = [
   { on: ['cover girl', 'cover boy', 'cover girl *', 'cover boy *', 'give bearcloak girl', 'give bearcloak boy'], if: [COLD], do: [{ say: `You start to take off your cloak to put over the two of them. A woman on the bench stops your hand. "They're warm enough between them," she says. "You'll want that, out there."` }] },
   { on: ['sit', 'sit *'], if: [COLD], do: [{ say: `You find a space on the floor at the back, and sit with your knees up, like everybody else. The fire is a long way off. From here you can hear it, a small sound, like somebody breathing in their sleep.` }] },
   { on: ['pet crowd', 'clasp crowd', 'comfort crowd', 'comfort', 'kiss crowd'], if: [COLD], do: [{ say: `You put a hand on the nearest shoulder. Whoever it is puts a hand up over yours for a moment, without turning round, and then back into a sleeve.` }] },
+  { on: ['sit', 'sit *'], if: [{ not: { fire: true } }], do: [{ say: 'You sit down on the end of the bench for a moment. Nobody minds, and nobody moves up.' }] },
 ];
 
 /** The square, while the valley is cold. */
