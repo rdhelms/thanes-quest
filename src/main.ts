@@ -1,17 +1,17 @@
 // Browser boot: a canvas, the keyboard, sound and a frame loop. Everything else is headless.
 
 import { lookAhead } from './ahead';
-import { setupChart } from './chart';
+import type { Chart } from './chart';
 import { GLOWING, PALETTE } from './engine/palette';
 import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
 import { behaviours } from './game/behaviours';
 import { content } from './game/content';
 import { Music } from './music';
-import { everyFrame, startFrames } from './frames';
+import { everyFrame, soon, startFrames } from './frames';
 import { hear, restSound, unlockSound } from './sound';
 import { setupFeedback } from './feedback';
-import { outbox, report, sendFeedback, startSentry, startStats } from './stats';
+import { listenOn, outbox, report, sendFeedback, startStats, watchCrashes } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
@@ -56,7 +56,7 @@ const store = {
 const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
 const touch = isTouchDevice();
 let up: Shell | undefined;
-startSentry(() => up, touch, !hosted);
+watchCrashes(() => up, touch, !hosted);
 
 const shell = (up = new Shell(content, store, import.meta.env.DEV, behaviours));
 shell.trouble = report;
@@ -182,8 +182,16 @@ if (touch) {
 }
 else setupBar(shell);
 setupPointer(shell, renderer, canvas);
-const chart = setupChart(shell, touch);
-window.addEventListener('resize', () => (fit(), chart.fit()));
+// The map is no part of the first download: it is fetched once the game is up, or when it is first
+// opened, if that is sooner. Where it cannot be had, it is asked for again.
+let chart: Chart | undefined;
+let unrolling = false;
+function unroll(): void {
+  if (chart || unrolling) return;
+  unrolling = true;
+  import('./chart').then((c) => ((chart = c.setupChart(shell, touch)), soon()), () => setTimeout(() => (unrolling = false), 2000));
+}
+window.addEventListener('resize', () => (fit(), chart?.fit()));
 fit();
 
 window.addEventListener('keydown', (e) => {
@@ -236,7 +244,8 @@ function frame(now: number): void {
   last = now;
   hear(shell, now);
   // The map covers the window: there is no call to draw the place under it.
-  if (chart.update()) return void (drawn.length = 0);
+  if (shell.modal?.k === 'map') unroll();
+  if (chart?.update()) return void (drawn.length = 0);
   if (!news(now)) return;
   // A blow is felt in the hand, on a phone that allows it (and only while sound effects are on: the
   // same switch turns both off). Several in one frame are felt as the hardest of them.
@@ -278,6 +287,8 @@ everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
 everyFrame(() => document.getElementById('coming')?.remove());
 lookAhead(shell);
+// And the title can be read: whatever else a visit may want is fetched while it is.
+setTimeout(() => (unroll(), listenOn()), 2500);
 // Under the open map nothing stirs, and the map wakes for itself when it is touched.
 startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 
