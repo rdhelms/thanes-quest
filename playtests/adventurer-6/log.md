@@ -538,3 +538,44 @@ Did I see it coming? The woman and the boy, yes, from the footprints; and the pa
 Drawn: she's supposed to be kneeling with frost like a fur; the sprite stands bolt upright with grey hair behind a small bump. DOESN'T FIT: the one picture in the game that mattered most is the one that doesn't match. I minded less than I'd have expected, but if there was ever a place for a big close drawing, it's this.
 
 (6h57, honesty note: I clicked through the walk home too fast, two pages of it went by unread and I ended up two screens south of the village in a BROWN COUNTRY. I'm going back to my save in the Hollow, partly to read it properly, and partly because I'm the sort of person who has to know what happens if you take the boy.)
+
+### 6h57 to 7h11: the other choice, the walk home, the cup
+
+I reloaded to see what happens if you take the boy. You can't, and what it says instead of "you can't" is:
+
+> He is not yours to carry. She is looking at you. Her hands are empty, and yours have a box in them.
+
+`breathe on the coal`, i.e. save yourself: "It is the way back to the Elder's hearth, and the bed beside it, and a child who keeps trying to give you a name. It takes one, and what one can carry. You look at her hands."
+`sol`: "You have the sun's name on your tongue, and nobody left to say it to."
+
+So it isn't a choice, it's three ways of being told what you already know. I thought I'd feel cheated finding that out. I felt the opposite.
+
+**The walk.** "Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up."
+
+**The village.** Snow sliding off roofs, mud, a snowman with "a very straight back and a scrap of purple wool at its neck. It is the Elder." (shots/hollowmere-thaw.png)
+"Shut the door," says Marta, without looking up. You shut it. (shots/the-feast.png)
+
+I went round everyone looking for the woman and the boy. I asked Toke `where is the boy`. "Up at the barrow, the pair of them, with everybody else who belongs there."
+
+... I'd thought I'd saved them. "The boy's breath *finishes* going out of him." I read that sentence and heard what I wanted. She didn't get him home alive. She got him home. That's the turn, and it's in one offhand line from Toke, and it's what the swept place was. Surprising, inevitable. I had every piece. I'd have been furious if anyone had explained it.
+
+`ask marta about the woman`: "Sit down first. I'll not tell it to somebody who's standing up." (!!)
+
+So I sat, "the end of the bench nearest the door, where somebody coming in out of the cold would sit down first", and it's the cup's place, and Halla goes to move it and Marta says "Leave it." Horn box, warm. "It came back without you." "Tova saw the ring before I did." "the place was swept. I'd seen to that much, at least, without knowing." "Don't do that again."
+
+> You pick up the cup that nobody drinks, and you drink it, all of it.
+> Then Halla fills it again.
+
+THE END. That last line. I actually clapped, once, by myself, in the kitchen.
+
+What does it mean? They'll keep it filled for the next one who's late. It's a five-word ending and it's better than most novels manage. Would a hard editor cut it? They'd cut everything else to keep it.
+
+DOESN'T FIT, and I mind these because of where they are:
+- (7h07) At the feast, `talk to the woman` got Marta saying "I have been turning it over. That Hild is living at the Lee Croft now. I've decided I mind it less than I expected to." The news machine, in the middle of the best scene in the game. Then her seventeen-hour-old menu with "The cup on the table" and "Work for a Thane" in it.
+- (7h06) Fenn: "Do try to come back with the same number of fingers." He's quoting her AT THE SAME PARTY.
+- The credits roll of deeds is a lovely idea, but "Had a pack made by Brekka, out of four deer hides and no wolves" sits level with "Held a whole sky on one word". And "Felled 4 foes, and walked away from each". Who? When?
+- "Said the sun's name at the north gate, to dead men *still waiting to be relieved*." So the game does know! They weren't relieved! There IS a proper way. I'm going back.
+- "Task complete: Where the Wind Stops." in yellow under THE END. No.
+- Greyed-out "What did you think?" on the end card. I left it alone; it looked like it would send something somewhere.
+
+**Clock at the end of the story: 7h11.** Two sittings. 
