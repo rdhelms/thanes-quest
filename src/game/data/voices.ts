@@ -28,6 +28,8 @@
 //   full more                  given all the wood or food they wanted, and some of it
 //   thanked                    being thanked, where there is nothing they have been thanked for before
 //   in.*                       what they say of their own trouble, where they have more to say than that it is so
+//   hurt laden                 what they say first, seeing the player badly hurt, or bent under a pack
+//   handy.<skill>              and once each time the player has come on at something they have an eye for
 //   wait.*                     of the house they are waiting for (the three who come before the thaw)
 
 import type { VoicesDef } from '../../engine/types';
@@ -71,6 +73,13 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Halla. "Fed, as far as I know." | "You'll want to try %p for %n," says Halla. "Say there's stew."
       there: "%n's behind you, love," says Halla. "I've only the one room."
       unbeen: "That's %w, that is," says Halla. "I've poured for people who'd been. I've not."
+      hurt: "Sit," says Halla. "You're dripping on my floor, and it's not snow. Sit down before you do anything."
+      laden: "You look like a pedlar's horse, love," says Halla. "There's a chest by the wall there. Nobody's touched it but me, and I only dusted it."
+      handy.speech: "You've got better at asking for things," says Halla. "You used to just stand there." | "They come in and say the Thane said this, the Thane said that," says Halla. "Nobody used to know what you'd said." | "I'd put you behind this bar," says Halla. "You'd have the rings off their fingers, and they'd thank you."
+      handy.hardiness: "You've stopped stamping your feet when you come in," says Halla. "I noticed that." | "Shut the door! Oh. You'd forgotten it was cold," says Halla. "So would I like to."
+      thanks: "That's supper, and the next supper," says Halla, with her sleeves already up. "And nobody has to know what was going to be in it." | "You've no idea what I was about to do with a turnip," says Halla.
+      woe: "I can make a stew out of most things. I can't make it out of nothing."
+      in.larder: "I've nothing to put in the pot, love," says Halla. "Three haunches, that's all I'd want. Or hares. I'd not be proud about hares."
     `),
   },
   sigga: {
@@ -102,6 +111,12 @@ export const voices: VoicesDef = {
       where: "%n? %p! At least, unless it's moved on since I looked," says Sigga. "People do." | "You've come the wrong way for %n," says Sigga. "Try %p. Take a bun."
       there: "%n's there! Right there!" says Sigga, and points with a spoon.
       unbeen: "%w, isn't it?" says Sigga. "Is it nice? You'll have to tell me. I've never been past the ford."
+      hurt: "You're BLEEDING," says Sigga. "You are, there, and there. Oh, don't look at it. I'll look at it. No, I won't."
+      laden: "Are you moving house?" says Sigga. "What's all that on your back? Is any of it for me?"
+      handy.craft: "You made that? With those hands?" says Sigga. "I can't make a shelf. I've tried. It's more of a slope." | "They ought to have you do my oven door," says Sigga. "It hangs. You could just look at it, and it might be frightened."
+      thanks: "Oh, you've got it! You've really got it!" says Sigga, and claps, and there is a cloud. | "I'm not going to cry," says Sigga, crying. "It's the flour."
+      woe: "I can't be in two places, and I've been in three since breakfast!"
+      in.chill: "It's the little ones," says Sigga. "They went through the ice on the trough, both of them, up to here! I've had them in blankets by the oven since, and their teeth won't stop. Have you got anything hot in a bottle?"
     `),
   },
   marta: {
@@ -133,6 +148,9 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Marta. "I make it my business to know." | "You will find %n %p," says Marta, "if you do not stand about."
       there: "%n is standing in this room," says Marta. "I should ask while that is so."
       unbeen: "It is %w," says Marta. "I have never been, and I have never been asked to."
+      hurt: "You are holding your side," says Marta. "I am not going to ask. I am going to look at you until you go and see to it."
+      laden: "You have brought the whole country in with you," says Marta. "Some of it might have been left where it was."
+      handy.speech: "You speak better than you did," says Marta. "I had been prepared to go on making allowances." | "I had words ready for that quarrel at the well," says Marta, "and I am told you had been by, and it was over. I was quite put out."
     `),
   },
   odd: {
@@ -164,6 +182,14 @@ export const voices: VoicesDef = {
       where: "%n? %p," says Odd, and hits something. | Odd jerks his head at the door. "%p. That's where %n is."
       there: Odd points at %n with the tongs.
       unbeen: "%w," says Odd. "No iron in it that I've heard of. So I've not been."
+      hurt: "You're dented," says Odd.
+      laden: Odd takes hold of your pack by the strap and lifts it an inch. "Hm," he says. "I've shod lighter."
+      handy.blade: Odd looks at your blade, and then at the wrist behind it. "You've stopped hitting things with the flat," he says. | "Edge is wearing even," says Odd. "That's you, that is. That's not me." | "I used to sharpen that," says Odd. "Now I just look at it."
+      handy.craft: "You've grown handy with that hatchet," says Odd. "You cut with the grain now." | "Show me your hands," says Odd. He turns them over. "Hm." He turns them back. "Hm." | Odd moves along the bench, without a word, so that there is room at it for two.
+      handy.block: "Rim's cut, and the boss is clean," says Odd, of your guard. "Good. That's the right way round." | "Whatever hit that, it hurt itself," says Odd.
+      thanks: "That's iron," says Odd, and has it in the fire before you have let go of it. | Odd weighs it in his hand. "Hm," he says. Then he says it again.
+      woe: "Fire's lit. Nothing to put in it."
+      in.iron: "No iron," says Odd. "Been beating a hinge into a different hinge. Two lumps would do it. Or any nails you've got spare."
     `),
   },
   fenn: {
@@ -195,6 +221,10 @@ export const voices: VoicesDef = {
       where: "%n is to be found %p," says Fenn, "if what one wants is conversation." | "My last observation of %n was %p," says Fenn. "I do not keep a table."
       there: "%n is over there," says Fenn, "and has been listening for some time."
       unbeen: "It lies %w," says Fenn. "I have read of it. I have not been. The two are more alike than people think."
+      hurt: "You are bleeding on the seventh chapter," says Fenn. "No, sit. SIT. The book will dry. You may not."
+      laden: "Is that all of it books?" says Fenn, looking at your pack with sudden hope. "No. No, I suppose not."
+      handy.sorcery: "You no longer close your eyes when you say them," says Fenn. "It took me eleven years to stop." | "That candle leaned toward you as you came in," says Fenn. "You did not see it? I did. I shall write it down." | "I had meant to correct your vowels," says Fenn. "I find I have been taking notes on them instead."
+      handy.lore: "You are saying the old words from the chest now," says Fenn, "and not from the teeth. It makes ALL the difference." | "There were three people living who could say that word properly," says Fenn. "I shall have to alter the page."
     `),
   },
   toke: {
@@ -221,11 +251,15 @@ export const voices: VoicesDef = {
       bye: "Go well," says Toke. By the time you have got your gloves on, there is a nod to go with it. | "Walk on the hard edge," says Toke. "It's quieter." That was goodbye.
       ack: Toke nods. He goes on nodding for a while after you have stopped. | "Aye," says Toke. "I'd have said the same, if I'd said it."
       news: "There was something," says Toke, and thinks. "%F. That was it."
-      need: "There's somebody wants a hand," says Toke. "%F. %d. You'd be there before me."
+      need: "There's somebody could do with you," says Toke. "%F. %d. You'd be there before me."
       plain: "%f," says Toke. He thinks about whether there is any more. There is not. | Toke looks at his boots. "%f. That's all I know. About that." | "%f." It is the most he has said since breakfast, and he stops there.
       where: "%n was %p," says Toke. "By the tracks." | "Try %p," says Toke. "For %n. I'd go up slowly."
       there: Toke looks at %n, and then at you, and then at the floor.
       unbeen: "That's %w." Toke shakes his head. "I've seen the smoke of the weather over it. That's all."
+      hurt: "Sit down," says Toke. "You're leaving a trail."
+      laden: "I heard you," says Toke. "From the ford. It's the pack. It creaks."
+      handy.archery: "You let go of it, now," says Toke. "You used to throw it." | "I found one of yours, in a stump," says Toke. "Couldn't get it out. I left it. People should see it." | Toke has been looking at the way you stand. After a bit he goes and stands like it.
+      handy.tracking: "You came in on the hard edge of the path," says Toke. "You'd not have, once." | "I crossed your tracks," says Toke. "Nearly missed them." It is the best thing he knows how to say.
     `),
   },
   gorm: {
@@ -251,7 +285,7 @@ export const voices: VoicesDef = {
       sorry: "Oh, no, it'll have been my fault," says Gorm.
       bye: "Right you are," says Gorm. "Look in on us. We're generally here. It's a farm." | Gorm walks you as far as he can without leaving what he is doing.
       ack: "I wouldn't know about that," says Gorm. "But you say it very well." | "Is that so?" says Gorm, and you can see him putting it by to ask somebody.
-      news: "I may have this wrong," says Gorm, "but %F."
+      news: "I may have this wrong," says Gorm. "%F."
       need: "I'd go myself if it wasn't for the sheep," says Gorm. "%F. It's %d."
       thanks: "You never did that for us," says Gorm. You did. "You never." | "I'd have got to it by harvest," says Gorm. "Next harvest. Thank you."
       woe: "I expect it's something I did."
@@ -261,6 +295,9 @@ export const voices: VoicesDef = {
       where: "%n'll be %p, I should think," says Gorm. "I'm often wrong." | "I'd have said %p," says Gorm. "For %n. But you go by yourself."
       there: "Isn't that %n there?" says Gorm. "It looks like %n."
       unbeen: "They tell me it's %w," says Gorm. "I've never been further than the gate. There's a lot to see at the gate."
+      hurt: "Is that all yours?" says Gorm. "The red? I'd sit down, if I had that much of it on the outside."
+      laden: "I had an ox stood like that," says Gorm. "Just before."
+      handy.craft: "I put my hand on that fence post of yours," says Gorm, "and it didn't move. I thought I'd done something wrong."
     `),
   },
   tova: {
@@ -292,6 +329,9 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Tova. "I know where everybody is. I count." | "I saw %n go," says Tova. "To be %p. It takes nine hundred steps."
       there: "That's %n," says Tova. "There. With the face."
       unbeen: "It's %w," says Tova. "I'm not allowed. You could go, and I could be told."
+      hurt: "Your blood is coming out," says Tova. "You need it in. I had a splinter once, and I needed it out. So it's the opposite of that."
+      laden: "If you fell over," says Tova, "you'd be like a beetle. Would you wave your legs? You should practise."
+      handy.blade: "I've been watching how you hold it," says Tova, "and I've been doing it with a spoon, and nobody has beaten me yet."
     `),
   },
   girl: {
@@ -449,6 +489,8 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Eyvind. "I'd walk over with you, but I've a post half in." | Eyvind thinks it through. "%p. I'd say %n was there. I wouldn't swear."
       there: "That's %n," says Eyvind, and moves over, so that you can see.
       unbeen: "%w," says Eyvind. "We came past to one side of it. We weren't looking at things, then."
+      hurt: "Lean on that," says Eyvind, and it is his arm. "It's stood up to worse than you."
+      laden: "Give me the one strap," says Eyvind. "Just while you're stood there."
     `),
   },
   sigrun: {
@@ -550,6 +592,11 @@ export const voices: VoicesDef = {
       where: "%n? %p," says Brekka. "Shut in, with the stove going, I shouldn't wonder. Soft." | "You want %n," says Brekka. "%p. Tell %n I'm not dead."
       there: "Are you blind?" says Brekka. "%n's there. Good thick coat on, too."
       unbeen: "%w," says Brekka. "No fur on it. I've had no reason."
+      hurt: "Who's been at your hide?" says Brekka. "You'd not get two silver for that. Sit down, before it's worth less."
+      laden: "I've seen a mule lie down under less than that, and it was a good mule," says Brekka.
+      handy.tracking: "You came up my side of the hill, and I never heard you till the last bit," says Brekka. "I was cross. Then I was pleased. Then I was cross again." | "Go on, then," says Brekka. "What went by here, and how long since? ... Ha! And it was limping. I was going to tell YOU that."
+      handy.archery: "One hole," says Brekka, "and it's behind the ear. I've bought skins off men that looked like sieves."
+      handy.hardiness: "Look at you, with your coat open," says Brekka. "You'll be living up here next. You won't. It's my hill."
     `),
   },
   ivar: {
@@ -584,6 +631,10 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Ivar. "Or that was some other winter. No. It was this one." | "I'd wave you the way to %n," says Ivar, "only I've lost the hand for it. %p."
       there: "Isn't that %n?" says Ivar. "Or have I been talking to a coat?"
       unbeen: "%w." Ivar shuts his eyes. "I meant to go. I meant to go to a lot of places. I went to this chair."
+      hurt: "Count them," says Ivar. "Your fingers. I always say, count them first, and then see what else is the matter."
+      laden: "You'd want a third hand for all that," says Ivar. "I'd settle for the usual."
+      handy.blade: "You didn't look at it when you put it away," says Ivar. "The sword. It's when they stop looking that you know." | Ivar throws you an apple core, for no reason, and you have knocked it out of the air before you know it. "Mm," says Ivar, and goes back to what he was saying.
+      handy.hardiness: "It's gone in as far as it's going to, with you," says Ivar. "The cold. It gets in, and has a look round, and then you both live there."
     `),
   },
   runa: {
@@ -618,6 +669,10 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Runa, "and not dressed for it, I dare say." | "Somebody saw %n %p," says Runa. "Coughing."
       there: "%n is there," says Runa, "and a bad colour. Ask while you can."
       unbeen: "It's %w," says Runa. "Nothing grows on it that I need. I'd have been."
+      hurt: "Don't tell me. You fell on it," says Runa. "All right. Whatever you fell on, sit down, and hold that shut, and don't talk."
+      laden: "Your back will want seeing to," says Runa. "Not today. When you're fifty. You'll remember I said."
+      handy.brewing: "You smelled it before you put it in," says Runa. "Nobody taught you that. I know, because it was me that didn't." | "Somebody brought me one of yours, to ask was it safe," says Runa. "I drank it." She looks into the pot. "I'd have used less root. I'd have been wrong." | "There's a pot of mine on the end there that's not come right," says Runa. "You might look at it. If you were passing."
+      handy.mending: "That's closed clean," says Runa, who has hold of your arm. "Whose work's that? ... Well. Don't stand there looking pleased. Wash it."
     `),
   },
   // ---------------------------------------------------------------------------------------------
@@ -1221,6 +1276,8 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Hild, "and I hope with a scarf on." | "You'll find %n %p," says Hild. "They always go back to the same corner. Sheep do, too."
       there: "There's %n, look," says Hild. "Go on. Nobody bites here. Only the ram."
       unbeen: "%w," says Hild. "I never had an ewe stray that far, so I've not been."
+      hurt: "Oh, you've been let get into a state," says Hild. "In you come. Mind the goat. Don't mind the goat, she's seen blood."
+      laden: "Put it down a minute," says Hild. "It'll still be there. They always are, burdens."
     `),
   },
   frode: {
@@ -1289,6 +1346,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Frode. "That's one less to worry about." | "Everybody's somewhere," says Frode. "%n is %p. I go through them at night."
       there: "%n is there," says Frode. "That makes three of us, with you."
       unbeen: "It's %w," says Frode. "I know how far it is. I don't know what it is. I don't care for that."
+      hurt: "There's a lot of you coming off on the snow," says Frode. "I've been counting. That's eleven drops since the gate."
     `),
   },
   thora: {
@@ -1356,6 +1414,7 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Thora, "and don't ask me who with." | "%p," says Thora. "That's where %n is. I could tell you why, too, but my hands are wet."
       there: "There's %n," says Thora, not lowering her voice at all. "Been standing there with those ears."
       unbeen: "%w!" says Thora. "I've heard things about that place. I've not been. I've heard, though."
+      hurt: "Look at the STATE of you!" says Thora, delighted. "I've gutted things that looked better. Who did it? Was it anybody I know?"
     `),
   },
   torunn: {
@@ -1436,6 +1495,8 @@ export const voices: VoicesDef = {
       where: "%n. %p," says Torunn. | "%p," says Torunn, and points with the axe. "%n."
       there: Torunn points the axe at %n. %n moves.
       unbeen: "%w. Never been," says Torunn. "No trees."
+      hurt: "You're leaking," says Torunn. "Moss, on it, tight. Then you can tell me who won."
+      laden: "Badly stacked, that," says Torunn, of your pack. "Heavy goes at the top."
     `),
   },
   signy: {
@@ -1503,6 +1564,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Signy. "I heard the door." | "Gone by a while since," says Signy. "%n. You'll come up on them %p."
       there: "Behind you," says Signy, hardly moving her mouth. "%n. Since you began talking."
       unbeen: "%w," says Signy. "I've heard it, when the wind's right. I've not gone to see what it was."
+      hurt: "You're favouring the left," says Signy, very low. "Since the gate. You'd rather I hadn't seen."
     `),
   },
   egil: {
@@ -1570,6 +1632,7 @@ export const voices: VoicesDef = {
       where: "Evens says %n's %p," says Egil. "I'd not go higher." | "%n? %p," says Egil. "If I'm wrong I owe you a hare. I owe everybody a hare."
       there: "I'll bet you can't find %n," says Egil. %n is standing next to you. "Best of three?"
       unbeen: "%w," says Egil. "I had a bet I'd go. I paid up. It was cheaper."
+      hurt: "I'd have had silver on you," says Egil. "I did have silver on you. Who won?"
     `),
   },
   yrsa: {
@@ -1638,6 +1701,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Yrsa. "Add an hour if you're loaded." | "I'd try %p for %n," says Yrsa. "It's no distance, with an empty cart."
       there: "%n's there," says Yrsa. "Delivered. Sign for it."
       unbeen: "%w," says Yrsa. "No road to it that'd take a wheel, so it's nothing to me."
+      hurt: "You're down by a pint," says Yrsa. "Two, if that's all yours. I'd not send you up a hill in that condition, and I've sent worse."
     `),
   },
   dagny: {
@@ -1718,6 +1782,8 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Dagny, "being clean, I expect." | "I have people reporting to me hourly," says Dagny. "%n is %p. It was my turn to look."
       there: "%n is there," says Dagny. "The one with a face you can see."
       unbeen: "%w," says Dagny. "I'm told it's a treat. I'm saving it."
+      hurt: "I shall not say anything," says Dagny. "I shall only mention that there is a chair."
+      laden: "I once saw a wardrobe carried up those stairs by one man," says Dagny. "He had very much your expression."
     `),
   },
   leif: {
@@ -1786,6 +1852,7 @@ export const voices: VoicesDef = {
       where: "%n was %p," says Leif, "while the ice held." | "%p," says Leif. "Or under it. I'd look for %n on top first."
       there: "That's %n there," says Leif. "Still with us. So far."
       unbeen: "%w," says Leif. "I'd only fall in something. So I've stopped away."
+      hurt: "That'll go bad," says Leif, looking at it. "They do. Mine did. It got better, but I'd not count on it."
     `),
   },
   gudrun: {
@@ -1854,6 +1921,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Gudrun. "Set there, by now." | "%p," says Gudrun, after a look at the light. "%n won't have shifted."
       there: "%n. There," says Gudrun. "Leaning. Tell them to stand up straight."
       unbeen: "%w," says Gudrun. "I've had a piece of it in my hand. It was poor stuff. I left it at that."
+      hurt: Gudrun taps you on the breastbone, twice, and listens. "Cracked," says Gudrun. "It'll hold if it's let alone."
     `),
   },
   knut: {
@@ -1922,6 +1990,7 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Knut. "I'd come too. Is there food?" | "%p, for %n," says Knut. "It's a short walk for you. It's two walks for me."
       there: "%n's just there," says Knut. "I may be in front. I'm in front of most things."
       unbeen: "%w," says Knut. "It'd be a long way to be hungry in. So no."
+      hurt: "I fell off a sledge once and looked like that," says Knut. "I was stood still at the time. So was the sledge."
     `),
   },
   bersi: {
@@ -1990,6 +2059,7 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Bersi. "I think. There was a coat, and it." | "You could try %p," says Bersi. "For %n. If you don't mind. Going."
       there: "That's %n," says Bersi. "There. By the."
       unbeen: "It's %w," says Bersi. "I did set out, once. And then there was this elm."
+      hurt: "Oh," says Bersi. "You want to sit, and have somebody..." He looks round for somebody. He fetches you a log to sit on. It is a good one.
     `),
   },
   sten: {
@@ -2059,6 +2129,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Sten. "I see all the lights go out. I know who's where." | "I dreamt %n was %p," says Sten. "Or I saw it. It's got to be the same thing."
       there: "%n is there," says Sten. "You can see them as well? Good."
       unbeen: "%w," says Sten. "There's a glow over it, some nights. I've never gone. You don't walk off from a heap."
+      hurt: "That's the colour the heap goes," says Sten, looking at your sleeve, "just before it takes. You want to put a turf on it."
     `),
   },
   steinar: {
@@ -2127,6 +2198,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Steinar, "for the present. People come and go. Mostly go." | "%p," says Steinar. "%n. I looked up, and there they were, and I looked up again, and it was winter."
       there: "%n is there," says Steinar, "and has hardly been there any time."
       unbeen: "%w," says Steinar. "It'll come nearer. They all do. The ground moves. You've to wait."
+      hurt: "That will close," says Steinar. "Everything closes, given time. You might sit down for the first few hundred years of it."
     `),
   },
   ingrid: {
@@ -2194,6 +2266,7 @@ export const voices: VoicesDef = {
       where: "%n's %p," says Ingrid. "We waved. I did its foot for it." | "Who's %p? Who is?" says Ingrid, into her coat. "%n is!"
       there: "Look, there's %n," says Ingrid. You are not certain which of you is being told.
       unbeen: "It's %w," says Ingrid. "We're too little to go there. One of us is."
+      hurt: "Don't look," says Ingrid, and puts a hand over the lamb's eyes. "It's all right. They're only leaking a bit. Aren't you? Say you are."
     `),
   },
   una: {
@@ -2261,6 +2334,7 @@ export const voices: VoicesDef = {
       where: "%n is %p," says Una. "Go now, before dinner, and wipe your boots at both ends." | "You go %p," says Una, "and say to %n that I sent you, and that it's no good hiding."
       there: "%n is there," says Una. "Speak up, and don't mumble."
       unbeen: "It's %w," says Una. "I've not been, so I dare say it's a disgrace."
+      hurt: "Sit," says Una. "Sleeve up. Look at the wall. This is going to sting, and you're going to thank me."
     `),
   },
   settlerlad: {
@@ -2329,6 +2403,7 @@ export const voices: VoicesDef = {
       there: "%n's there," says the lad. "Were you watching just now, when I lifted that?"
       unbeen: "That's %w!" says the lad. "I'd go. I'd have gone already, only there's all this to shift."
       thanked: "It was heavy, too," says the lad, very red. "You might tell them that. At home."
+      hurt: "Is that real?" says the lad, of the blood, and has gone nearly as white as you have.
     `),
   },
   settlerlass: {
@@ -2397,6 +2472,7 @@ export const voices: VoicesDef = {
       there: "%n's there," says the lass. "Doing nothing. You've come at the right time."
       unbeen: "%w," says the lass. "When would I have gone? Between which buckets?"
       thanked: "Is that all you wanted?" says the lass. She puts one bucket down, to be civil. "You're welcome, then."
+      hurt: The young woman puts down a bucket and holds out the other. "Cold water," she says. "Put whatever it is in that."
     `),
   },
   settlerold: {
@@ -2465,6 +2541,7 @@ export const voices: VoicesDef = {
       there: "%n's there," says the old man. "I thought it was my cousin. My cousin's dead, mind."
       unbeen: "%w," says the old man. "I knew a man who went. Tall. He never said a word about it, and he said a word about everything."
       thanked: "I haven't done anything," says the old man. "I've been careful about it."
+      hurt: "Have the bucket," says the old man, and gets up off it. "Go on. You need it more than I do. For now."
     `),
   },
 };

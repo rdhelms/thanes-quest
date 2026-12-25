@@ -86,6 +86,8 @@ describe('the country after the end', () => {
     moveIn(sim, wildId(-2, 4));
     const was = lived(sim).map((p) => p.id).sort();
     days(sim, 0.1);
+    // (And nobody who cuts wood comes to live near by, either.)
+    sim.state.flags['year.came'] = 99;
     const start = Number(sim.state.flags['year.tick']);
     days(sim, (start + 19.9 * DAY_LENGTH - sim.state.tick) / DAY_LENGTH);
     const shut = was.filter((id) => !settled(sim, id));

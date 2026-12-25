@@ -13,6 +13,7 @@ import { all, run } from './rules';
 import { PH, PW } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
+import { countryOf } from './works';
 import { beastAI } from './wildlife';
 import { beaten, beatenAI, begins, chases, bereft, between, cleared, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows } from './foes';
 import type { ActorState, Dir, EnemyDef, MoveDef, Shot } from './types';
@@ -174,6 +175,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     sim.dropAt = null;
   }
   if (sim.p.gold > silver && sim.notes === said) sim.note(sim.text('foundSilver', String(sim.p.gold - silver)));
+  if (def.ai === 'prey') countryOf(sim)?.felled(sim, a);
   if (def.ai === 'prey' || !fought) return;
   bereft(sim, a);
   cleared(sim);
@@ -259,9 +261,7 @@ export function swingHit(sim: Sim): void {
       continue;
     }
     landed = true;
-    // Those who have learned to finish things hit the half-beaten harder.
-    const finish = hasPerk(sim, 'executioner') && a.hp < (a.ai.max ?? sim.content.enemies[a.ref]?.hp ?? 0) / 2 ? 1.25 : 1;
-    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish * (a.ai.open > 0 ? OPEN : 1);
+    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * (a.ai.open > 0 ? OPEN : 1);
     const k = p.dir === 'right' ? [8, 0] : p.dir === 'left' ? [-8, 0] : p.dir === 'down' ? [0, 4] : [0, -4];
     hitEnemy(sim, a, dmg, 'blade', k[0], k[1]);
     // An edge with rime worked into it slows whatever it cuts, as the cold would.
@@ -291,7 +291,7 @@ export function playerAttack(sim: Sim, at?: string): void {
     letGo(sim);
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
-    const dmg = (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'hawkeye') ? 1.25 : 1);
+    const dmg = (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'heavyshot') ? 1.25 : 1);
     // An arrow is loosed at whatever is there to be fought, wherever it stands, the player
     // turning to it, as a spell is. With nothing hostile about, it goes at game standing ahead,
     // or straight on the way the player faces.
@@ -988,7 +988,7 @@ function updateShots(sim: Sim): void {
  */
 export function mend(sim: Sim, ticks: number, fighting = false): void {
   const p = sim.p;
-  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick || auroraUp(sim) ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
+  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'thrift') ? 1.5 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick || auroraUp(sim) ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
   if (!fighting) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.02);
   else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
   // Health per hundred seconds, from whatever is worn.

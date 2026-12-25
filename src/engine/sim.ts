@@ -418,7 +418,7 @@ export class Sim {
         p.trinket = item;
         this.note(this.text('wearing', def!.name));
       } else if (def?.kind === 'tome') this.note(this.text(def.use?.some((e) => 'teach' in e && p.spells.includes(e.teach)) ? 'tomeKnown' : 'tomeHint'));
-      if (def?.carry) this.note(this.text('canCarry', String(this.limit())));
+      if ((def?.carry ?? 0) > 0) this.note(this.text('canCarry', String(this.limit())));
     }
     if (fit < n) {
       const at = this.dropAt ?? { x: p.x + (p.dir === 'left' ? -14 : 14), y: p.y + 1 };

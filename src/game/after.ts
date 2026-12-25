@@ -6,10 +6,11 @@ import type { Content } from '../engine/types';
 import { works } from '../engine/country';
 import { setWorks } from '../engine/works';
 import { country } from './data/country';
+import { stores } from './data/stores';
 import { year } from './data/year';
 
 export function turn(content: Content): void {
   content.year = { ...year, if: content.later! };
   content.country = country;
-  setWorks(works(content, country));
+  setWorks(works(content, country, stores));
 }

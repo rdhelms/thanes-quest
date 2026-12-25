@@ -15,16 +15,17 @@ import { command } from '../src/engine/commands';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { yearNow } from '../src/engine/thaw';
 import { countryOf } from '../src/engine/works';
+import type { Need } from '../src/engine/country';
 import type { SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import '../src/game/all';
 import { finished } from './finished';
 
-const said = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text.replace(/\s+/g, ' ')] : []));
+export const said = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text.replace(/\s+/g, ' ')] : []));
 
 /** Let time go by as it does in play: the clock run on, and then looked at. */
-function pass(sim: Sim, ticks: number): void {
+export function pass(sim: Sim, ticks: number): void {
   for (let left = ticks; left > 0; left -= 400) {
     sim.passTime(Math.min(400, left));
     sim.state.tick -= sim.state.tick % 20;
@@ -32,6 +33,13 @@ function pass(sim: Sim, ticks: number): void {
     sim.step();
   }
 }
+
+/** What is wanted for each of the things that can be wanted. */
+export const FOR = (need: string): Record<string, number> => {
+  const def = content.country!.needs[need as Need];
+  const goods = Object.keys(def.goods ?? {})[0];
+  return def.brew ? { [`brew:${[def.brew].flat()[0]}`]: 1 } : goods ? { [goods]: 3 } : { potion: 1, smokedmeat: 3 };
+};
 
 /** Those who are about in the valley, and where. */
 const VILLAGE = ['marta', 'halla', 'sigga', 'toke', 'gorm', 'odd', 'fenn', 'tova'];
@@ -89,25 +97,27 @@ export function yearReport(days = 21): number {
       if (busy)
         for (const [k, need] of needs) {
           const id = k.slice(5);
-          if (need === 'stray') {
+          if (need === 'stray' || need === 'late') {
             sim.enterRoom(String(f[`${k}.den`]), 160, 150);
+            // (With room on the back for it.)
+            for (const x of Object.keys(sim.p.inv)) delete sim.p.inv[x];
             shell.modals = [];
-            const to = shell.suggest().find((o) => o.line === 'lead the ewe home');
+            const to = shell.suggest().find((o) => o.line === content.country!.needs[need].say);
             if (!to) {
-              bad(`day ${day}: no ewe to be led home to ${id}`);
+              bad(`day ${day}: no ${need} to be brought home to ${id}`);
               continue;
             }
             command(sim, to.line);
             sim.enterRoom(id, 160, 150);
             pass(sim, 20);
             lines.push(`> ${to.line}: ${said(sim.drain()).join(' ')}`);
-            if (f[k]) bad(`day ${day}: the ewe is still not home at ${id}`);
+            if (f[k]) bad(`day ${day}: ${need} is still not home at ${id}`);
             else tally('seen to');
             continue;
           }
           sim.enterRoom(id, 160, 150);
           pass(sim, 20);
-          Object.assign(sim.p.inv, { firewood: 6, flint: 1, potion: 1, smokedmeat: 3 });
+          Object.assign(sim.p.inv, { firewood: 6, flint: 1, ...FOR(need) });
           sim.drain();
           shell.modals = [];
           const offer = shell.suggest().find((o) => sim.content.offers!.some((x) => x.say === o.line && JSON.stringify(x.if).includes(`do:${need}`)));

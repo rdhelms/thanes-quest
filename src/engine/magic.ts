@@ -23,7 +23,6 @@ export function cast(sim: Sim, noun: string | undefined, at?: ActorState): boole
   if (spell.kind === 'bolt') castAt(sim, spell.shot ?? 'flame', spell.power * drawn(sim, spell.id), at);
   else if (spell.kind === 'heal') {
     p.hp = Math.min(p.maxHp, p.hp + spell.power * drawn(sim, spell.id) * (hasPerk(sim, 'hale') ? 1.5 : 1));
-    if (hasPerk(sim, 'secondwind')) p.sp = p.maxSp;
     // As it says: it is warmth, and some of it stays.
     warm(sim, 15);
     sim.note('Warmth knits you back together.');

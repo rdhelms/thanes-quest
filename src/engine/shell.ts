@@ -16,6 +16,7 @@ import { howMany } from './price';
 import { type Flame, PH, PW } from './scene';
 import { spellOffers } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
+import { goodbye } from './tidings';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
@@ -1760,7 +1761,12 @@ export class Shell {
       k: 'list', title: def.name, items: [...options.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at < 0 ? options.length : at, cancel: true, onCancel: leave,
       pick: (i) => {
         this.talkLast = options[i]?.label ?? null;
-        if (i >= options.length) leave();
+        if (i >= options.length) {
+          leave();
+          // Said in passing: there is nothing to answer, or to tap away.
+          const bye = goodbye(this.sim, id);
+          if (bye) this.sim.note(bye);
+        }
         else {
           // Standing near enough to talk is not always near enough to trade: the row walks the last step itself.
           this.tries = 0;

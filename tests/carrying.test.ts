@@ -376,7 +376,7 @@ describe('carrying more', () => {
     expect(sim.limit()).toBe(before);
     toughen(sim, 'sp');
     expect(sim.limit()).toBe(before + 5);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes(`carry ${before + 5}`))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text === content.text.strongerBack)).toBe(true);
   });
 
   it("comes of a pedlar's frame, a long way out, left for whoever has further to go", () => {

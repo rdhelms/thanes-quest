@@ -158,8 +158,10 @@ beasts downwind smell you sooner. Running is a bad plan. The buttons offer all o
 A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
-hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
-perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
+hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants
+two or three perks as it rises (the character sheet, `skills`, lists what you have earned, and is the only
+place that gives numbers: people out in the world say how you have come on, and ask what happened to
+you when you are badly hurt). A full pack shows on your back, and breath shows in the cold, quicker the less of it is left. The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
 Light, Warmed, Hush, Keen, Still, Wind, Rested), and how cold you are (Chilled, Cold, Numb).
 
@@ -186,11 +188,16 @@ A few that go together well have a name of their own and do something more. A dr
 day, says what it is good for, and shows how much of its time is left. Runa sells
 four recipes, the first of them for the cold, with the makings and a pot in the price. The journal keeps what is known; `what does the resin do`, `what goes with moss`, `what can i
 brew` and `brew something against the cold` are typed. Runa buys what you pick and Halla buys what you brew.
+People need them too: a chill, a cut, a lost night's sleep, game that has gone wary. Whoever tells you
+of it says what they have heard goes into the pot for it, and once you have brewed it for somebody,
+people brew it for each other.
 
 **Silver.** `buy two draughts`, `sell all the pelts` and the like trade several at once; tapped, a
 row asks how many. A buyer gives less for more of the same until some of it has been used, skins and
 meat fetch more in the winter, and people who come back to the country bring the price of what they
-make down (`src/game/data/prices.ts`). Building anything takes a bag of nails from Odd's forge
+make down (`src/game/data/prices.ts`). Hollowmere has only so much meat, hide, iron, wood, light and
+draughts by it: what comes down the roads and what you sell adds to it, a winter and a bad night take
+from it, and prices, the shelves and what people say go by what is left (`src/engine/stores.ts`). Building anything takes a bag of nails from Odd's forge
 (bought, or made from iron-stone); Halla sells window glass, to set in a house that is lived in: its
 light can be seen, from there and the next screen, through fog and storm. What a settler is short
 of can be paid for. Reavers who keep a camp or a roof will leave it for silver (`pay them to
@@ -336,7 +343,7 @@ the game:
   All of them bolt from somebody walking near (less from somebody standing still) and none of them
   fights. Watch the deer (`watch the fox`, `where do the deer sleep`) to learn their habits, which
   go in the journal; follow their tracks. A bow (tap an animal to shoot at it, or `shoot the deer`),
-  or ISKA and a hand, takes them. Ask Toke for a
+  or ISKA and a hand, takes them. Three taken off one piece of ground in a few days leave nothing on it for five more. Ask Toke for a
   snare or buy one from Brekka (set it on a hare's run, see to it after a night) and buy a hook and line from Halla or Brekka (cut a hole in a
   mere's ice, or a river's, with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
   fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
@@ -386,10 +393,13 @@ the game:
   what was put by. Nothing is on a list. Whoever you speak to has heard, the thing can be seen
   where it is, and a button or a typed line (tools, a spell, a runeword) sees to it. Left alone it
   goes on without you: a neighbour helps, or it costs them something, and a house may stand shut
-  until the spring. A game taken up again on another day is a morning later. It is a part of the
+  until the spring. Some of it comes before the end as well, once there are houses lived in: chills and
+  cuts, a larder or a forge with nothing in it, a door with no hide to hang on it, and loads that stand
+  waiting on the weather until somebody carries them over. A game taken up again on another day is a morning later. It is a part of the
   game fetched by itself (`src/game/after.ts`): the working in `src/engine/country.ts`, the words
   in `src/game/data/country.ts` and `seasons.ts`. `npm run qa -- year` plays a year of it, idle and
-  busy, and checks that it is all so; `SEASON=summer npm run qa -- thaw` reads every place in a
+  busy, and checks that it is all so; `npm run qa -- trade` runs what there is of things for a year, and
+  says what ran short, who saw to it, and what never mattered; `SEASON=summer npm run qa -- thaw` reads every place in a
   season.
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in

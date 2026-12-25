@@ -91,6 +91,8 @@ export interface CharSpec {
   apron?: RampName;
   eyes?: RampName;
   hunch?: boolean;
+  /** A pack on the back, by how full it is: 1 to 3. */
+  pack?: number;
   armed?: boolean;
   /** Shift every clothing tone (negative = darker). */
   bias?: number;
@@ -2525,6 +2527,13 @@ export interface CountryWorks {
   season(sim: Sim, who: string): string | null;
   /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */
   back(sim: Sim, night: boolean): string | null;
+  /** Something sold in the village, and something killed for the pot. */
+  sold(sim: Sim, item: string): void;
+  felled(sim: Sim, a: ActorState): void;
+  /** Has all the game been hunted out of a place? */
+  thin(sim: Sim, room: string): boolean;
+  /** Is somebody here shaking with cold, to look at? */
+  shakes(sim: Sim, who: string): boolean;
   /** The old steadings that want something, for the page about the country. */
   journal(sim: Sim): string[];
 }

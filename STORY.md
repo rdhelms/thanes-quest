@@ -832,9 +832,19 @@ it, and says where. The hero can see to any of it, by hand or with the old words
 thanked, and as a rule given something. Left alone, a neighbour comes with a ladder, or the ewe
 walks home; or the hay spoils, and nobody gets cheese that winter. A house with nothing to burn in
 the winter falls ill, and then is shut up, and its people are gone until the spring, when they come
-back to it. Marta gives no more work, because it finds itself. People go along the roads with what
-they send each other, new ones take empty houses in the summer, there are lambs in the spring, and
-Tova grows out of her boots.
+back to it.
+
+People go short of smaller things too, and did before the winter broke. Somebody cannot get warm, or
+cannot sleep; an axe slips, or breaks, and there is no iron; a hunter comes home with nothing; a load
+stands under the eaves of the house it was to leave, because of the weather. A draught, a haunch, a
+hide or a strong back sees to it. What the hero brews for one of them the rest of them learn, and
+brew for each other after that. The hooks over Halla's bar are full or bare by what has come down the
+roads, and she pays by what is on them. Ground that has been hunted too hard lies empty for some days,
+and people have noticed.
+
+Marta gives no more work, because it finds itself. People go along the roads with what they send each
+other, new ones take empty houses in the summer, there are lambs in the spring, and Tova grows out of
+her boots.
 
 ## Word gets about
 

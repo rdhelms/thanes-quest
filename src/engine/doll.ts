@@ -121,6 +121,7 @@ interface HumanSpec {
   apron?: number;
   eyes?: [number, number];
   hunch?: boolean;
+  pack?: number;
   /** Always carries a drawn blade. */
   armed?: boolean;
   /** Shift every clothing tone (negative = darker). */
@@ -235,6 +236,15 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.seg(CX - 3, 17 + b, CX - 4.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 3.6, sp.cloak, 1);
       P.seg(CX - 3.6, 17 + b, CX - 5.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 1.4, sp.cloak, 0);
     }
+    // On the back, over whatever is worn there; it rides higher the fuller it is.
+    if (sp.pack) {
+      P.bias = 0;
+      const [w, h] = [2.2 + sp.pack * 1.1, 3 + sp.pack * 1.3];
+      P.ell(CX - 3 - w * 0.7, 20 - sp.pack * 0.4 + b, w, h, R.leather, 1);
+      P.rect(CX - 3 - w * 1.5, 19 - sp.pack * 0.4 + b, CX - 3, 20 - sp.pack * 0.4 + b, R.leather, 0);
+      if (sp.pack > 2) P.rect(CX - 7.5, 12 + b, CX - 2, 14.5 + b, R.cream, 1, 1);
+      P.bias = bias;
+    }
     // torso
     P.rect(CX - 3, 15 + b, CX + 2, 25 + b, sp.tunic, 2, 1);
     if (!sp.dress) P.rect(CX - 3, 25 + b, CX + 3, 28 + b - (sit || kneel ? 2 : 0), sp.tunic, 1);
@@ -311,6 +321,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     const aL = walk ? [-1, 0, 1, 0][f] : 0;
     const aR = -aL;
     P.bias = bias;
+    // From in front, a full pack stands up behind the shoulders.
+    if (sp.pack && sp.pack > 1 && front) P.rect(CX - 3.5 - sp.pack * 0.8, 15.5 - sp.pack * 1.2 + b, CX + 3.5 + sp.pack * 0.8, 24 + b, R.leather, 0, 1);
     if (sp.cloak !== undefined && front) P.rect(CX - 5, 16 + b, CX + 5, (sit || kneel ? 27 : 29) + b, sp.cloak, 0);
     if (sit && sp.dress) {
       // The skirt over the knees, and the boots under its hem.
@@ -368,6 +380,17 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     if (sp.cloak !== undefined && !front) {
       P.rect(CX - 5, 15 + b, CX + 5, 30 + b, sp.cloak, 1, 2);
       P.rect(CX - 0.5, 19 + b, CX + 0.5, 30 + b, sp.cloak, 0);
+    }
+    if (sp.pack) {
+      P.bias = 0;
+      const w = 2.4 + sp.pack * 0.9;
+      if (front) for (const x of [-2.5, 2]) P.rect(CX + x, 15 + b, CX + x + 1, 21 + b, R.leather, 1);
+      else {
+        P.rect(CX - w, 17 - sp.pack + b, CX + w, 22 + sp.pack + b, R.leather, 1, 1);
+        P.rect(CX - w, 19 - sp.pack + b, CX + w, 20 - sp.pack + b, R.leather, 0);
+        if (sp.pack > 2) P.rect(CX - w - 0.5, 12 + b, CX + w + 0.5, 14.5 + b, R.cream, 1, 1);
+      }
+      P.bias = bias;
     }
     // arms
     const swingArm = swing;
@@ -770,6 +793,7 @@ function resolve(c: CharSpec): HumanSpec {
     apron: c.apron && R[c.apron],
     eyes: c.eyes && [R[c.eyes], 3],
     hunch: c.hunch,
+    pack: c.pack,
     armed: c.armed,
     bias: c.bias,
     outline: c.outline && [R[c.outline], 1],

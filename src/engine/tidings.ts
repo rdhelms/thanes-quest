@@ -410,6 +410,12 @@ function named(sim: Sim, phrase: string | undefined): Listener | undefined {
   return here.find((l) => nouns.some((n) => l.id === n || l.noun === n)) ?? here.find((l) => nouns.some((n) => (l.foe ? sim.content.enemies[l.id] : sim.content.chars[l.id]).nouns?.includes(n)));
 }
 
+/** What somebody says as the player takes their leave of them. */
+export function goodbye(sim: Sim, id: string): string {
+  const def = sim.content.chars[id];
+  return def.busy?.find((b) => all(sim, b.if))?.say ?? (sim.content.voices?.[id] ? put(sim, person(sim, def), 'bye') : '');
+}
+
 /**
  * A line that tells somebody something, or gives them somebody's word. Returns null if it was, and is
  * answered; otherwise the line to carry out: itself, or the question it comes to.

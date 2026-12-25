@@ -24,7 +24,8 @@ export const freshSkills = (): PlayerState['skills'] => Object.fromEntries(Objec
 const skillNeed = (lv: number): number => 8 + lv * 2 + Math.floor(Math.max(0, lv - 10) ** 2 * 0.06);
 export const levelNeed = (level: number): number => 6 + level * 4;
 
-const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
+/** The steps at which somebody notices that they have come on at a thing, where there is no perk to say so. */
+const TOLD = [7, 30, 50, 70, 90];
 
 /** Has the player earned a perk? Perks are data; what each one does lives where it applies. */
 export function hasPerk(sim: Sim, id: string): boolean {
@@ -48,7 +49,9 @@ export function gainSkill(sim: Sim, id: string, amount: number): void {
     p.bent[pool]++;
     const perk = sim.content.perks.find((k) => k.skill === id && k.lv === s.lv);
     if (perk) sim.sound('level');
-    sim.note(`${cap(id)} is now ${s.lv}.${perk ? ` ${perk.name}: ${perk.text}` : ''}`);
+    // What it comes to is told, and not how much of it there is: that is on the character sheet.
+    if (perk) sim.note(`${perk.name}: ${perk.text}`);
+    else if (TOLD.includes(s.lv)) sim.note(sim.text(`grown.${id}`));
   }
   while (p.xp >= levelNeed(p.level)) {
     p.xp -= levelNeed(p.level);
@@ -73,9 +76,9 @@ export function toughen(sim: Sim, pool?: Pool): void {
     else p.sp = p.maxSp += STEP;
   }
   sim.sound('level');
-  sim.note(sim.text(`stronger.${into}`, String({ hp: p.maxHp, mp: p.maxMp, sp: p.maxSp }[into])));
+  sim.note(sim.text(`stronger.${into}`));
   // A deeper wind makes a broader back.
-  if (sim.limit() > could) sim.note(sim.text('strongerBack', String(sim.limit())));
+  if (sim.limit() > could) sim.note(sim.text('strongerBack'));
 }
 
 /** A game saved before a skill was there to practise starts it now; a level it was still owed is paid. */
