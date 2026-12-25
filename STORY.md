@@ -100,7 +100,9 @@ again. There are four:
 - **VETH** opens and pushes. Its stone stands on the west ridge, which is the bare ridge that can be
   seen climbing to the west of the barrow, with the stone on the top of it. Whoever comes up against the
   stopped snow at the wind's end without the word is told where its stone is, and it is marked on
-  their map.
+  their map. It does not move the stone of Hollowmere's own barrow: one word is not a village. Whoever
+  tries that door, with the word or a shoulder, is told of an older mound south of the valley that no
+  village keeps shut, and it is marked on their map.
 - **SOL** is the sun's own name, which the dead cannot stand. Its rune is under the Giant's Table,
   far to the south beyond the first wall, and shows only at night. It is the only warm stone in the
   country.
@@ -285,8 +287,9 @@ him her blanket and Marta gives him the swept place, and goes on sweeping the re
 a day behind anybody who comes home that way. At the feast for it, Halla moves the cup out of the
 Thane's way, as she always does. Marta hears about the ring, and knows a little more than she did
 about a broom; or, if the boy came home, she has heard it already, and says only that they took him
-up to the barrow that morning, all of them. A Thane who is in Hollowmere at that first light carries
-him in, with every back there is to the great stone.
+up to the barrow that morning, all of them. They will not do it without the Thane: whenever whoever
+brought him home is next in Hollowmere they are waiting, and the Thane carries him in, with every back
+there is to the great stone.
 
 **Her word, said with her.** The Thane kneels beside her and says ISKA with her. For the space of
 one word two people are holding him, and her lips stop. Now the whole sky hangs on the Thane's one

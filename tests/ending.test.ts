@@ -48,6 +48,28 @@ describe('an ending', () => {
       }
     }, 60_000);
 
+  it('is offered first at the ford, wherever the player stands, while they wait there with her', () => {
+    for (const [x, y] of [[160, 100], [60, 130], [200, 120], [250, 175], [300, 150]] as const) {
+      const shell = at('ford', x, y, { 'hearth.lit': true, 'quest:hearth': 5, 'bier.asked': true, 'bier.yes': true, 'bier.gone': true });
+      const first = atHand(shell).here[0];
+      expect(first, `${x},${y}`).toMatchObject({ line: 'wait for first light', wanted: true });
+      expect(shell.suggest().filter((o) => o.line === first.line)).toHaveLength(1);
+      shell.submit(first.line, 'offered');
+      read(shell);
+      expect(shell.sim.state.flags['bier.buried'], `${x},${y}`).toBe(true);
+      expect(shell.wanted).toBeUndefined();
+    }
+  });
+
+  it('is offered from the square, when the fire is laid and the player has gone out again', () => {
+    const shell = at('village', 120, 150, COLD);
+    const first = atHand(shell).here[0];
+    expect(first).toMatchObject({ label: 'Go back in to the hearth', wanted: true });
+    shell.submit(first.line, 'offered');
+    read(shell, 200);
+    expect(shell.sim.state.room).toBe('hall');
+  });
+
   it('is marked from outside too, and the quest says where', () => {
     for (const flags of [COAL, SOL]) {
       const shell = at('village', 250, 165, flags);

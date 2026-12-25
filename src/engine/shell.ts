@@ -376,7 +376,7 @@ export class Shell {
     this.noteUntil = this.uiTick + 60;
     // A game taken up again, perhaps a day later: one line of where the story had got to.
     const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
-    if (story) this.showNote(`${sim.room.name}. ${story.name}: ${sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])])}`);
+    if (story) this.showNote(`${sim.room.name}. ${story.name}: ${sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])])}`, 440);
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -541,7 +541,7 @@ export class Shell {
   private asking = { at: -99, who: new Set<string>() };
   /** Everybody with something to ask of the player that they have not heard yet, reckoned now and then. */
   get askers(): Set<string> {
-    if (Math.abs(this.uiTick - this.asking.at) >= 20) this.asking = { at: this.uiTick, who: askers(this.sim) };
+    if (Math.abs(this.uiTick - this.asking.at) >= 20) this.asking = { at: this.uiTick, who: this.wanted ? new Set() : askers(this.sim) };
     return this.asking.who;
   }
 
@@ -1175,6 +1175,8 @@ export class Shell {
   private absorb(): void {
     let ended = false;
     const events = this.sim.drain();
+    // What was being read when a big scene began does not come back up over the end of it.
+    if (events.some((e) => e.t === 'big')) this.noteUntil = Math.min(this.noteUntil, this.uiTick);
     // Two remarks made at the same moment are both shown, one after the other, not the second over the first.
     let noted = false;
     let signed = false;

@@ -1165,7 +1165,7 @@ export const frontier: FrontierDef = {
     waymarkStone: 'You find a flat stone and set it on top, as others have.',
     shrineGive: 'You put one silver down on the cairn with the rest of it. It looks at home there.',
     shrineTake: 'You leave the offerings where they lie. Some debts are not worth taking on.',
-    firstStep: 'You are off the edge of every map but your own. MAP shows it.',
+    firstStep: 'You are off the edge of every map but your own, which fills in as you go.',
     stair: 'In the doorway a stair goes down under it, into the dark.',
     stairWalk: 'The stair goes down into the dark under the tower. Walk in at the doorway, if you are going, and take a light.',
     cryptTreasure: 'Grave-goods, heaped where they were left: arm-rings, a cup, coin gone green with age.',

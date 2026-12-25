@@ -1597,11 +1597,11 @@ describe('ways back', () => {
     walk(sim, 1, 0, 12);
     // Off the edge of the valley, that is: its own roads are on everybody's map.
     expect(sim.state.room).toBe('wild_3_0');
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('MAP'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('off the edge of every map'))).toBe(true);
     // Once is enough.
     walk(sim, 1, 0, 200);
     expect(sim.state.room).toBe('wild_4_0');
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('MAP'))).toBe(false);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('off the edge of every map'))).toBe(false);
   });
 });
 

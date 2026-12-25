@@ -20,9 +20,11 @@ export const big: Content['big'] = [
 /** What the quest says once the feast for the thaw is laid, after the thaw has reached Hollowmere (`north.news`). */
 export const FEASTING = " There is a feast in the Elder's hall, and nobody has sat down in the place by the door.";
 
-/** The last thing each part of the main story waits for the player to do: it is always the first thing offered. */
+/** The last thing a story waits for the player to do: it is always the first thing offered. */
 export const wanted: Content['wanted'] = [
   { if: [{ at: ['hall'] }, { not: { flag: 'hearth.lit' } }, { flag: 'marta.stopped' }], label: 'Strike the flint', line: 'light hearth', x: 160, y: 82 },
+  { if: [{ at: ['village'] }, { not: { flag: 'hearth.lit' } }, { flag: 'marta.stopped' }], label: 'Go back in to the hearth', line: 'enter hall', x: 69, y: 74 },
+  { if: [{ at: ['ford'] }, { flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }], label: 'Wait for first light', line: 'wait for first light', x: 256, y: 134 },
   { if: [{ at: ['village'] }, { flag: 'hall.thaw' }, { not: { flag: 'home.done' } }], label: 'Go in to the feast', line: 'enter hall', x: 69, y: 74 },
   { if: [{ at: ['hall'] }, { flag: 'hall.thaw' }, { not: { flag: 'home.done' } }, { not: { flag: 'home.sat' } }], label: 'Sit down at the table', line: 'sit down', x: 64, y: 134 },
   { if: [{ at: ['hall'] }, { flag: 'hall.thaw' }, { not: { flag: 'home.done' } }, { flag: 'home.sat' }], label: 'Drink from the cup', line: 'drink from the cup', x: 60, y: 130 },

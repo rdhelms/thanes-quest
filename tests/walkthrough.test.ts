@@ -647,7 +647,7 @@ describe('a Thane', () => {
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(9);
-    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
+    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['sit down', 'look', 'leave', 'drink from the cup']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
     const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);

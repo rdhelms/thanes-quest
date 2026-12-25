@@ -146,7 +146,7 @@ export function judge(a: Pick<Answer, 'line' | 'room' | 'got' | 'how'>): string 
   const got = a.got.trim();
   for (const [why, l, g, room] of WRONG) if (l.test(line) && g.test(got) && (!room || room.test(a.room))) return why;
   // A walk, a blow, a guard and a shot are answered by being seen.
-  if (!got) return a.how || /^(?:go|walk|run|shoot|cast|attack|strike|hit|guard|block|fire|n|s|e|w)\b/.test(line) ? '' : 'nothing at all';
+  if (!got) return a.how || /^(?:go|walk|run|shoot|cast|attack|strike|hit|guard|raise (?:my |your |the )?(?:guard|shield)|block|fire|n|s|e|w)\b/.test(line) ? '' : 'nothing at all';
   // (What came up in passing, in brackets, is not the answer.)
   const said = got.split(' / ').filter((t) => !/^\(.*\)$/.test(t));
   const no = said.find((t) => refusals().some((re) => re.test(t.trim())));
