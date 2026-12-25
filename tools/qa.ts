@@ -24,6 +24,8 @@ import { thawReport } from './thawed';
 import { asksCheck } from './asks';
 import { timesReport } from './times';
 import { newsCheck } from './news';
+import { toldCheck } from './told';
+import { waitsCheck } from './waits';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -600,7 +602,7 @@ function menus(): void {
         // Only rows that would be on offer in this state.
         if (m.if && !m.if.every((c) => ruleTest(sim, c))) continue;
         sim.step([{ t: 'say', line: m.say }]);
-        const said = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : []));
+        const said = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : e.t === 'choose' ? [e.rows.map((r) => r.label).join(' / ')] : []));
         tried++;
         const first = said[0] ?? '(nothing)';
         if (stock.has(first) || first === '(nothing)' || first.startsWith('The saga has no use') || first === (ch.shrug ?? '')) bad.push(`${ch.name} / "${m.label}" (${m.say})${lit ? ' after the saga' : ''} -> ${first.slice(0, 60)}`);
@@ -700,7 +702,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1294,7 +1296,7 @@ import { scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
-if (mode === 'repeats') repeatsReport();
+if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 
@@ -1303,6 +1305,8 @@ if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 
 import { saidCheck } from './said';
 if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'waits') waitsCheck(content, behaviours, scenes, process.argv[3] ?? '.');
+if (mode === 'told') toldCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'news') newsCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'asks') asksCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'times') timesReport(content, readFileSync('src/game/behaviours.ts', 'utf8'));

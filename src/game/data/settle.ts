@@ -283,16 +283,38 @@ export const settle: SettleDef = {
 
 const look = (skinned: Partial<CharSpec>): CharSpec => ({ skin: 'skin', hair: 'brown', hairStyle: 'short', tunic: 'grey', legs: 'leather', boots: 'fur', ...skinned });
 
-/** What each trade says of its own work. */
-const WORK: Record<string, string> = {
-  herder: '"Ewes. Milk, and then cheese, and lambs when they feel like it. What we don\'t eat goes down the road."',
-  hunter: '"Deer, mostly, and hare. The meat keeps, once it\'s smoked, and there\'s always somebody wants some."',
-  fisher: '"Char, out of the meres. I split them and the wind does the rest. They go down the road by the stringful."',
-  woodcutter: '"I cut, and it goes down the road to whoever\'s cold."',
-  burner: '"You stack it, you turf it over, and then you sit up with it for three nights so that it doesn\'t catch. Odd takes all the charcoal I can make."',
-  stonecutter: '"Stone. For hearths, mostly. Everybody wants a hearth this year. There\'s iron in some of it, and that\'s worth more."',
-  carter: '"Whatever wants to be somewhere else. Runa\'s draughts, Brekka\'s furs. I take them through the gap and bring back what they\'re short of."',
+/** What each trade says of its own work: a way of putting it for each of those who follow it. */
+const WORK: Record<string, string[]> = {
+  herder: [
+    '"Ewes. Milk, and then cheese, and lambs when they feel like it. What we don\'t eat goes down the road."',
+    '"I get up when they do. They get up early. The cheese is what I have to show for it."',
+    '"It\'s sheep, for my sins. You count them out and you count them in, and in between there\'s cheese."',
+  ],
+  hunter: [
+    '"Deer, mostly, and hare. The meat keeps, once it\'s smoked, and there\'s always somebody wants some."',
+    '"I sit very still for a very long time. Then there\'s meat, or there isn\'t. What there is goes in the smoke."',
+  ],
+  fisher: [
+    '"Char, out of the meres. I split them and the wind does the rest. They go down the road by the stringful."',
+    '"A line, a hole, and nobody talking. You\'d be surprised what people will give for a dried fish in spring."',
+  ],
+  woodcutter: [
+    '"I cut, and it goes down the road to whoever\'s cold."',
+    '"Trees come down, logs go out. Somebody\'s always got a gap in a wall."',
+    '"You\'re looking at it. If it\'s standing up, I\'ve not got to it yet."',
+  ],
+  burner: [
+    '"You stack it, you turf it over, and then you sit up with it for three nights so that it doesn\'t catch. Odd takes all the charcoal I can make."',
+    '"Charcoal. It\'s wood with the patience cooked into it. Three nights to a stack, and no sleep, and it all goes to Odd."',
+  ],
+  stonecutter: [
+    '"Stone. For hearths, mostly. Everybody wants a hearth this year. There\'s iron in some of it, and that\'s worth more."',
+    '"I hit it until it\'s square. If it goes red where I hit it there\'s iron in it, and that goes down to Odd by itself."',
+  ],
+  carter: ['"Whatever wants to be somewhere else. Runa\'s draughts, Brekka\'s furs. I take them through the gap and bring back what they\'re short of."'],
 };
+const said: Record<string, number> = {};
+const workOf = (trade: string): string => WORK[trade][(said[trade] = (said[trade] ?? -1) + 1) % WORK[trade].length];
 
 const HERE = on('settled');
 /** What can be asked of somebody who lives out there: what they need, and what they know. */
@@ -333,7 +355,7 @@ function settler(id: string, name: string, nouns: string[], trade: string, spec:
     id, name: `${name} the ${trades[trade].name}`, nouns: [id, ...nouns], spec, look: lookAt, talk: [{ if: [HERE, on('kind:home'), { not: { flag: `met.${id}` } }], say: '', do: [{ set: `met.${id}` }, { run: 'settle', arg: 'talk' }] }, ...(greet(id, talk) as Exclude<Topic, string>)],
     ...(workSounds[trade] ? { hears: workSounds[trade] } : {}),
     // Anything else they are asked about is answered from how things stand (settletalk.ts).
-    topics: { work: WORK[trade], name: `"${name}."` },
+    topics: { work: workOf(trade), name: `"${name}."` },
     menu: [...(trades[trade].sells ?? []).map((s) => ({ ...buying(s), if: [HERE] })), ...waiting(id), ...country(id), { label: 'Ask for a bed for the night', say: 'sleep', if: [HERE, { night: true }] }],
     full: '"You\'ve no room for it."',
   };

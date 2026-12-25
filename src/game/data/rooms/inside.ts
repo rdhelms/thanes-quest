@@ -24,7 +24,7 @@ const NOFEAST: Cond = { not: FEAST };
 /** Any dry wood will do: the log out of the square, or an armful carried in from anywhere. */
 const LAY = ['use hearth', ...['log', 'woodpile'].flatMap((w) => [`use ${w}`, `use ${w} hearth`, `use hearth ${w}`, `give ${w} hearth`, `drop ${w} hearth`, `drop ${w}`, `use ${w} pallet`])];
 const WOOD: Cond = { any: [{ has: 'log' }, { has: 'firewood' }] };
-const STRIKE = ['light hearth', 'light', 'light log', 'light woodpile', 'light hearth woodpile', 'light woodpile hearth', 'use flint woodpile', 'use flint', 'use flint hearth', 'use flint log', 'light hearth flint', 'attack flint', 'light flint'];
+const STRIKE = ['use steel', 'use steel hearth', 'use steel log', 'use steel woodpile', 'light hearth', 'light', 'light log', 'light woodpile', 'light hearth woodpile', 'light woodpile hearth', 'use flint woodpile', 'use flint', 'use flint hearth', 'use flint log', 'light hearth flint', 'attack flint', 'light flint', 'light flint flint', 'light flint hearth', 'use hearth flint'];
 const OFFER = ['give flint elder', 'give flint', 'use flint elder', 'equip flint elder', 'equip flint'];
 const SIT = ['sit', 'sit bench', 'sit table', 'sit cup', 'use bench', 'sit door'];
 /** Runa's bottle, set down where Marta can reach it without lifting her hand from the girl. */

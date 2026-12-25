@@ -7,6 +7,7 @@ import { cellOf, parseWild, homes, roomOf, wayTo } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
 import { settlerSays, settlerShrugs, skyWords } from './settletalk';
+import { sendWord } from './tidings';
 import type { Sim } from './sim';
 import type { CharDef, CommonFact, Topic } from './types';
 
@@ -87,6 +88,8 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
   const theirs = settlerSays(sim, def.id, w) ?? settlerSays(sim, def.id, sim.parser.nounOf(w) ?? w);
   if (theirs) {
     say(theirs);
+    // "Give my regards, if you go": then that is word to carry.
+    if (/\bmy regards\b/.test(theirs)) sendWord(sim, def.id, sim.parser.nounOf(w) ?? w);
     // Whoever has said which house they want has it put on the map.
     if (theirs.includes(wantedName(sim, def.id))) settleWants(sim, def.id);
     return true;

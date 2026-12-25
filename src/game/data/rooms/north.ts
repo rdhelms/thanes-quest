@@ -90,6 +90,10 @@ export const northgate: RoomDef = {
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.northgate' } }], do: [{ set: 'seen.northgate' }, { score: 5, id: 'seen.northgate' }] },
     {
+      enter: true, if: [{ not: { flag: 'gate.open' } }, { not: { flag: 'gate.met' } }, { not: { flag: 'goal.gate' } }],
+      do: [{ set: 'gate.met' }, { say: 'There is a gate at the end of the road: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
+    },
+    {
       enter: true, if: [{ not: { flag: 'gate.open' } }, { not: { flag: 'gate.met' } }],
       do: [{ set: 'gate.met' }, { say: 'The gate is where Fenn said it would be: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
     },

@@ -23,6 +23,14 @@ const ANY = new RegExp(`${OPEN}([^${OPEN}${SHUT}]*)${SHUT}`);
 export const once = (key: string, plain: string, ...glimpses: string[]): string => OPEN + [key, ...glimpses, plain].join(BAR) + SHUT;
 
 /**
+ * Sentences made up of parts, one of each: every part changes from each of them to the next, and
+ * where the lists are of lengths with nothing in common, all the ways of putting them together come
+ * round before any does again. (Neighbouring places are told from different lines of a list like this.)
+ */
+export const parts = (...lists: string[][]): string[] =>
+  Array.from({ length: lists.reduce((n, l) => n * l.length, 1) }, (_, i) => lists.map((l) => l[i % l.length]).join(''));
+
+/**
  * What fills in the words of a pattern that comes in several variants: every variant's, told as one
  * thing (see `once`), so that no two places are the same one.
  */

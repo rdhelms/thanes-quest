@@ -1,6 +1,7 @@
 // The simulation. Headless and deterministic: no DOM, no clock, no Math.random. It takes intent
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
+import { notice } from './tidings';
 import { buildScene } from './build';
 import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
@@ -913,6 +914,7 @@ export class Sim {
     // Walking in from the side of the picture, nobody arrives where a tree hides them from whoever is playing.
     if (def.scene.kind === 'outdoor' && (p.x < 24 || p.x > PW - 25)) [p.x, p.y] = inSight(sc, p.x, p.y);
     this.sceneWas = this.sceneKey(id);
+    notice(this);
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
     // Whatever keeps ground out here is never come upon inside it: walking in over an edge, the
