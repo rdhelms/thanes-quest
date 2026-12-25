@@ -280,3 +280,35 @@ eye. That's a side quest worth any I've done in a big RPG and it took ten minute
 sense of "every time that door opens he looks up". That's how you do it.
 Hard editor: "I've a dog and no hand. You've a hand and no bow." Too neat. Cut. Quiver he's "never once got to the bottom of": funny
 way to say infinite arrows.
+Fenn and the amulet: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." Good line, earned. On the barrow:
+"Marta sweeps it. Ask her what for and she'll tell you: the floor." So I read the broom right. THEORY: she knows what's in there.
+DOESN'T FIT (tiny): Halla: "He's got his dog back, they say. I've put a bone by." The dog's in the room, four feet from her.
+
+(1h54) ASK MARTA ABOUT BROOM: "It's birch. I've worn out eleven of them." HA. Perfect answer; that's forty winters of a person in ten words. And on
+VETH: "The one on the ridge. I never put my hand on that stone. One was enough." She's as good as told me. So the parser goes DEEP on people.
+I'm going to try the barrow now even though she said no. The dead tree is due north now with a column of smoke by it.
+
+(1h57) VETH from across the snow: "goes out across the snow and is lost." Walked up and said it at the door: "The great stone rocks a finger's breadth in its bed,
+and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is
+rather the point of it." I was wrong and I'm delighted to be wrong. The key's a village, not a word. ("That is rather the point of it" is the
+narrator elbowing me; I'd cut it.) 
+Now, instead of the main road south, I'm going north to that dead tree. Because it's been on the skyline for an hour. (Want.)
+
+(2h00) THE GREY CRAGS. (shots/grey-crags-view.png) Oh, look at that. The tree's bigger, "There is something in its branches". On the horizon a wall of rock and
+"a gate in it: two towers, and a dark place between", and they're drawn there, tiny, white. Ravens wheeling to the north. That's the Skyrim "see that
+mountain" feeling in 320x200. This is the wow for the world.
+A cairn waymark, "an arrow... pointing south-west, and beside it what might be a kettle, or a helmet." It's the INN. Lovely. DOESN'T FIT (noticed):
+the rag's "gone grey"; it's drawn bright red.
+CLIMB TO THE TOP: puts what I can see on my map. Yes! A Ubisoft tower done with manners.
+Opened the map after climbing (shots/map-from-the-crags.png). WOW. Actual, unforced wow. The paper's filled in for ten ridges each way: stone
+circles, lakes, huts I've never seen, a wall of mountains along the top. Two hours in and I'd thought this was a village and six screens. This
+is the moment I'd tell somebody about. I've no idea what's in any of it and I want to go to all of it. The Last Steading's one ridge west.
+
+(2h12) BREKKA THE TRAPPER at the Last Steading. She's got a voice of her own. "Snow's a page. Most of what it says is: something was here, and it was
+hungry." On the dead: "They don't come for the traps; they go by. All one way, like geese that have got it wrong: north." Superb. On the wide
+world: "Wood, fell, water, wood again, and then a wall of rock right round the lot, with reavers sat in every gap. And past that, more of it, and another
+wall." So there's MORE past the edge of that map. Good grief.
+TOLD: Greyback, a scarred bear, dens in the crags, ate her dog, reward from his hide. Six wolf pelts = a pack (and I've sold two pelts to Odd for 7 silver.
+Nobody warned me. Grr). Hare=hands, fox=head, deer=feet. Things people dropped are in the ice; fire or a word gets them out, "not the one that throws things".
+Reavers' tracks lead to loot. She gives you jobs as a living, not as a quest list.
+DOESN'T FIT: she SELLS a hook and line. ASK about HOOK: "Iron's Odd's business. Ask him." And typing BUY HOOK did nothing I could see.
