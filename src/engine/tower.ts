@@ -243,6 +243,25 @@ function bars(sc: Scene, p: P): void {
   }
 }
 
+/** An oak box with iron straps. `v: 'open'`: the lid up, and the dark inside. */
+function strongbox(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const w = p.w ?? 28;
+  const h = Math.round(w * 0.42);
+  const x0 = Math.round(x - w / 2);
+  const strap = (px: number): boolean => px - x0 < 2 || x0 + w - 1 - px < 2 || Math.abs(px - x) < 2;
+  for (let py = y - h; py <= y; py++)
+    for (let px = x0; px < x0 + w; px++) sc.put(px, py, strap(px) ? R.metal : R.wood, py === y ? 0.12 : (strap(px) ? 0.5 : 0.42) - 0.012 * (py - y + h) * 2 + 0.07 * hash2(px, py >> 1, 248), y);
+  const open = p.v === 'open';
+  const lid = Math.round(w * (open ? 0.34 : 0.2));
+  for (let k = 1; k <= lid; k++) {
+    const inset = open ? 0 : Math.round((k / lid) * 2);
+    for (let px = x0 + inset; px < x0 + w - inset; px++) sc.put(px, y - h - k, open && k < 3 ? R.ink : strap(px) ? R.metal : R.wood, open ? (k < 3 ? 0.04 : 0.26) : 0.5 + (0.24 * k) / lid, y);
+  }
+  // The hasp.
+  if (!open) for (let py = y - h - 1; py < y - h + 3; py++) sc.put(Math.round(x), py, R.gold, 0.62, y);
+}
+
 /** Bunks two high against the wall, boards and posts. `v: 'half'`: the end one broken up; `v: 'gone'`: all of them, and the marks on the wall. */
 function bunks(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -277,5 +296,6 @@ Object.assign(PROPS, {
   bedding: draw(bedding),
   icefall: draw(iceFall),
   bars: draw(bars),
+  strongbox: draw(strongbox),
   bunks: draw(bunks),
 });

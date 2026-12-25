@@ -164,6 +164,8 @@ const den: VaultPiece = {
     { if: [not(OPENED)], props: [{ t: 'breach', x: 166, y: FLOOR }] },
     { if: [OUT, not(SPRING)], props: [{ t: 'breach', x: 166, y: FLOOR, v: 'open' }] },
     { if: [SPRING], props: [{ t: 'breach', x: 166, y: FLOOR, v: 'bare' }] },
+    { if: [not(boxed)], props: [{ t: 'strongbox', x: 253, y: 148, w: 22 }] },
+    { if: [boxed], props: [{ t: 'strongbox', x: 253, y: 148, w: 22, v: 'open' }] },
     { if: [{ night: false }], lights: [{ x: 166, y: 78, r: 96, i: 0.55, kind: 'glow' }] },
   ],
   hums: [
@@ -185,7 +187,7 @@ const den: VaultPiece = {
       try: ['dig through the snow'], tryWhen: [{ if: [OPENED], try: ['crawl through the hole'] }],
     },
     {
-      id: 'box', nouns: ['chest'], x: 250, y: 150, reach: 40, icon: 'chest',
+      id: 'box', nouns: ['chest'], x: 252, y: 150, reach: 40,
       look: 'An iron-bound box, on its side. One corner has been worn bright by an ear.',
       lookWhen: [{ if: [boxed], look: 'The box, open, and nothing in it.' }],
       try: ['open the box'], tryWhen: [{ if: [boxed], try: [] }],
@@ -407,10 +409,12 @@ function strongroom(n: number): VaultPiece {
       { if: [none, purse], look: 'The strongroom, and the bottom of everything: two sleepers of oak, bare, and an empty chest. In the back wall water has come down and frozen, from the roof to the floor, over an alcove; there is something on a shelf in there, behind the ice.' },
     ],
     layers: WALL(67),
-    props: [{ t: 'box', x: 98, y: 142 }],
+    props: [],
     when: [
       { if: [not(SPRING)], props: [{ t: 'icefall', x: 160, y: FLOOR }] },
       { if: [SPRING], props: [{ t: 'icefall', x: 160, y: FLOOR, v: 'gone' }] },
+      { if: [not(purse)], props: [{ t: 'strongbox', x: 98, y: 138, w: 34 }] },
+      { if: [purse], props: [{ t: 'strongbox', x: 98, y: 138, w: 34, v: 'open' }] },
       { if: [SPRING, not(alcove)], props: [{ t: 'treasure', x: 160, y: 80, r: 6 }] },
       ...Array.from({ length: n + 1 }, (_, took) => ({ if: [...(took ? [{ flag: '{here}.bars', min: took } as Cond] : []), ...(took < n ? left(took + 1) : [])], props: [{ t: 'bars', x: 236, y: 134, r: n - took }] })),
     ],
@@ -421,7 +425,7 @@ function strongroom(n: number): VaultPiece {
         lookWhen: [{ if: [none], look: 'Two sleepers of oak, with the marks on them where the bars lay.' }],
         try: ['take a bar'], tryWhen: [{ if: [none], try: [] }],
       },
-      { id: 'coin', nouns: ['treasure', 'chest'], x: 98, y: 142, reach: 180, icon: 'chest', look: 'An oak chest with the lid down. It is not locked. By the time anybody was standing here, there were no more locks to try.', lookWhen: [{ if: [purse], look: 'The chest, empty.' }], try: ['open the chest'], tryWhen: [{ if: [purse], try: [] }] },
+      { id: 'coin', nouns: ['treasure', 'chest'], x: 98, y: 142, reach: 180, look: 'An oak chest with the lid down. It is not locked. By the time anybody was standing here, there were no more locks to try.', lookWhen: [{ if: [purse], look: 'The chest, empty.' }], try: ['open the chest'], tryWhen: [{ if: [purse], try: [] }] },
       {
         id: 'ice', nouns: ['tarn', 'shelf', 'niche'], x: 160, y: 108, reach: 110,
         look: 'Ice, from the roof to the floor, as thick as your arm is long. It is clear enough to see that there is an alcove behind it, and a shelf, and on the shelf something small that shines. It took years to get like that. It would take a spring to undo it.',
@@ -432,7 +436,7 @@ function strongroom(n: number): VaultPiece {
     rules: [
       { on: TAKE_BAR, if: [none], do: [{ say: 'You have had them all.' }] },
       { on: TAKE_BAR, if: [near('bars', 50), not({ fits: 'bar' })], do: [{ say: 'You get your arms under one, and lift, and think about the stairs, and put it back. Something else would have to stay behind to make room for that.' }] },
-      { on: TAKE_BAR, if: [near('bars', 50)], do: [{ add: '{here}.bars', n: 1 }, { sound: 'take' }, { give: 'bar', took: 'You get a bar of old silver up into your arms, and from there into your pack. Your knees notice.' }] },
+      { on: TAKE_BAR, if: [near('bars', 50)], do: [{ add: '{here}.bars', n: 1 }, { sound: 'take' }, { give: 'bar', took: 'You get a bar up into your arms, and into your pack. Your knees notice.' }] },
       { on: TAKE_COIN, if: [purse], do: [{ say: 'Empty. You saw to that.' }] },
       { on: TAKE_COIN, if: [near('coin', 50)], do: [{ set: '{here}.goods' }, { gold: 1 }, { sound: 'take' }, { score: 5, id: '{here}.goods' }, { say: '{purse} silver, in coin nobody has been the head on for a long time.' }, { give: 'potion', took: 'And a red draught, put by.' }] },
       { on: [...TAKE_SHELF, ...CHOP, ...MELT], if: [SPRING, alcove], do: [{ say: 'The shelf is bare. You have what was on it.' }] },
