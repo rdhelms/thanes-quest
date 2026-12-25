@@ -869,3 +869,39 @@ In the order I met them. "Fair" means I could have worked it out from what I'd b
 27. **The glove.** Learned by carrying messages. The only true decision: whether to tell him. Fair, and I don't know what the other answer does. I don't want to.
 
 **In general:** I never needed the hint book, and I was never properly stuck. When I was held up it was by the parser or by walking, not by a puzzle. The puzzles that worked were made of things I already had. The ones that didn't had somebody standing by reading me the answer: Fenn three times, the status line once, a button once. I'd like to be trusted more. I'd have liked to be stuck once, honestly, overnight.
+
+## Against the bar
+
+The bar is "wow": awe in quality, scale, depth, story, feel and fun. I'm suspicious of my own enthusiasm here. I'm exactly who this was written for, I read every word, and I wanted it to be good from the first sign. So I've tried to count only what I did, not what I felt: I played for an hour and a half after the end, walked six hours of game time to tell a door something, and sat through two fetch-and-carry evenings I'd have quit in another game.
+
+**Story: reaches it.** Not "good for a game". The magic has one rule, you learn it in the first three hours, and both endings come out of it. The kneeling scene is surprising and couldn't have gone any other way. The side stories are as good: the Door, the glove, Thorn Dell, the tree, Herdis. Nobody explains them.
+
+**Depth: reaches it, in the words.** ORUN is the proof. One late word makes every earlier place worth going back to, and there's something true under each: the shallow rings under the cup, the ring worn into Herdis's floor, the knees in Fenn's ice. That is what knowing more than you show looks like.
+
+**Scale: reaches it, on foot.** A map that unrolls when you climb. A tree and two towers on the skyline for hours that are really there and get bigger as you walk. Walking off the edge of what I thought was the map in the company of the dead. It felt vast because it was mostly quiet and because the far things were real.
+
+**Where it falls short of vast:** when the machine shows. Two mounds with one paragraph. A chest nobody left. Wolves and a bear out for a stroll. Empty houses that each want one fight, one roof, three wood. Lost ewes for ever.
+
+**Feel: close, often broken.** Weather, night and fire are superb, and the pictures at their best (the tree, the fog, the hall roaring) do more than most big games manage. But the parser, the thing it asks you to trust, lets you down worst when you say something heartfelt. I had better luck being silly than being kind: "warm yourself on the smith" got a lovely answer, and "the dead will rest when the winter ends" got gossip.
+
+**Fun: mostly.** Lots of real laughs (the pike in the boot, I AM NOT FUSSY, "Then you're Biscuit"). The fighting is fine and I'm glad there was little of it. Carrying weight, logs and nails isn't fun, and the 17-line shop-and-chat lists make people into counters.
+
+**Systems**, since the game has a lot of them:
+- *Part of the world:* the words; weather, night and fire; tracks and animals; travelling on foot; passing on news, when it works. That last one is the most original thing here. "Did they look cold?" "How big?" Marta fetching the glove. No other game has let me carry things between people that way.
+- *Half in:* houses and settlers. I was glad to see Hild stop and look at her roof. The second house looked like a form to fill in. Making things: the torch mattered, the pack was an afternoon's shopping.
+- *Bolted on:* brewing (pleasant, and I drank two), buying and selling, the numbers ("Speech is now 13"). Hunting I barely touched. I had Toke's bow for seven hours, shot at one hare, and heard nothing of whether I'd missed.
+
+**The one change that would do most:** make people answer what I actually said, in their own voice. If I mention the dead, or a name, in a sentence to somebody, don't hand me the nearest item of gossip. If the game doesn't follow, let that person not follow, their way. And give each of the twenty or so people their own goodbye and their own way of taking news. It's one fault, and it's behind the first five things on my list. Fix it and the best scenes stop being at risk from the player taking part in them.
+
+After that, in order: let the guards be relieved; draw the woman kneeling, large; take the lists and numbers off the screen while someone is dying; stop reading out answers.
+
+## Against the alternatives
+
+What I'd weigh it against for a weekend, best first:
+
+1. **A novel, the good kind.** Still first, narrowly. Sentence for sentence this holds up more often than I'd have believed ("the small ones stop, and the large ones go on deeper"). But a novel never answers my grief with a line it's just used on someone else, and never tells me my Speech went up. What it can't do is have me be the one who kneels.
+2. **This game.** I got more out of it than out of the last few story games I bought, because the best things in it were things I did, unprompted. If its people always spoke as themselves I'd put it level with the novel.
+3. **A recent narrative indie, a well-reviewed one.** Better made in every visible way: no misheard sentences, no sprite standing when it should kneel, music I assume, every moment placed. Usually over in five hours, and I've usually been walked down a corridor. This has rougher edges and far more room.
+4. **The best of the Sierra adventures I grew up with.** It beats them on writing, fairness and kindness, and it isn't close. It loses to them in one way: those games had an answer for the rude or stupid thing I typed at the *screen*, the rug, the window, the kettle, and somebody had drawn every room by hand. And I remember them being hard. I was never stuck here.
+5. **A tabletop evening with a good dungeon master.** On its night it's better than anything on this list, and it's five people's diaries, so it isn't on offer most weekends. What it has that this doesn't is a person who understands what I meant. The Hanging Tree with a human being running it would have been unforgettable for the right reason. The game came nearer to that feeling than any other computer game I've played, which is why it hurts when it drops it.
+6. **A big open-world RPG.** Fifty times the content, and I'd have to be paid to go back to most of it. This made me care about one doorpost. I put it last for this weekend and this person. Someone who wants to hit things, collect things and live in a place for a hundred hours would turn my list upside down, and wouldn't be wrong.
