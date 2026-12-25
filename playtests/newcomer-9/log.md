@@ -400,3 +400,13 @@ Everything is forty.
 20:30. Chain's still down, good (TOLD "nobody else today" but it's a new day; I was dreading paying again).
 Another dead walker in the trees. Stood still, let it go north to the cliff, crept past below. And there are the DEER from yesterday, bedded in the Winter Holt at night, just like
 it told me when I watched them ("they walk off west... into The Winter Holt"). TOLD held! (shots/32-deer-night.png) I'm impressed by that. That's not nothing.
+
+20:31. CORRECTION: the marked stones were a different place (The Grey Ward). The Table is the one next to my hut. I still walked through it last night without
+noticing, by day, three taps at a time. So: my hurry, mostly. It would help if something stopped me when I reach the place I was SENT to.
+"Look around" at the ruin: seven sentences, two boxes, before I know where the exits are. Skimmed.
+
+20:32. Got into my hut Numb and had to go back out for wood (there's a pile by the door, my fault). Lit it: the room goes brown and gold, "The cold lets go of you."
+(shots/33-hut-fire.png). That's what I play these games for. You have to walk right up to the hearth before "Light the fire" shows, and till then the biggest
+button in my own house is "Breathe on the coal". I'm scared of that button now.
+"Make something": made hide boots from the hide in the chest and the hareskin, one tap, "the cold cannot slow your legs in them". So stuff I'd picked up for no
+reason was useful. DELIGHT, small. It asks "Make it (an hour) / Not now". So THAT asks if I'm sure, and the coal doesn't!
