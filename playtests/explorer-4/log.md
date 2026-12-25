@@ -1021,3 +1021,27 @@ Deeds, read to the end: still no houses, no Dagny, no Torunn, no Hild, not the b
 I was standing in Torunn's yard having failed to pass on somebody's regards. I stopped because it was a good place to stop, and because I'd begun to see round the back of it: the same puddle, the same "somebody will come, in the next day or so", people who say one good thing and then repeat it. What kept me after the end was, in order: seeing whether the dead had sat down; the houses; and "what's behind the wall". What ended it was that nobody I met had anything for me to carry that anyone would take.
 
 Would I open it again? Once, probably, next weekend, to go further west and to put somebody in the Cold Croft. Not for the bounties. So: finished, honestly, apart from a wander.
+
+# When you finish
+
+## From memory
+
+(Written before reading back.)
+
+I came north on foot to a hut with a hole in the roof and one village with smoke at it. It's a winter that hasn't ended. There's an Elder, Marta, who's hard and sews, and a girl, Tova, who is cold and always there, and it took me far too long to see that Tova was already dead: that Marta had said one of the old words, ISKA, over her at midwinter when she was dying and has been holding her in that one breath ever since. The winter's what it costs. Runa, who was Marta's sister or near enough and lives away on her own, gave me the bottle that told me. Then I had to go into that hall, lay a fire, and tell an old woman to stop. And she did stop. "She stops." The girl didn't die: she woke up, and she knitted me a muffler, and it's bad knitting. And they hung Thane on me for it.
+
+Then Fenn, the old scholar with ink on him who's looked sixty years for a word, wouldn't tell me the sum, he made me do it: one breath held for one girl made a winter, and there's been a bigger winter up north for three hundred years, so who's holding that? The gate with the dead standing guard, waiting to be relieved, who stood back for the word for the sun. The hanging snow, where the wind stops. And a woman, the last Thane, sitting there with a small boy she'd been holding half a breath for three hundred years. I said the same word with her so that she could let go, and then I gave her the coal, which was the only way home I had. Fourteen days' walk back, all of it melting. A feast with two people not at the table. Laid them in the barrow in the place somebody'd kept swept. Marta: "Don't do that again." A cup that's always been poured for somebody and I drank it, and the innkeeper filled it again.
+
+People: Halla at the inn. Odd the smith. Gorm the farmer whose seed was stolen by three people who were hungry, and I carried the seed back and he gave them a field. Toke's dog, called by her name. Ivar with one glove, and Marta's secret about why the other was never given, which I wasn't supposed to tell and did. Brekka the trapper and the wolf's tooth. Ragna, a robber, whose word home got her mother home and got her a grave with her own door key on it. That one I think about. Asgerd, going south with eighteen people and a moot-hall door with everybody's name cut in it. The old man at the gap with the book, who knows where all hundred and six of them are, "nearly". Hild and Torunn and Dagny, who came and lived in houses because I mended the roofs. Snorri, on the road with a sack.
+
+Magic: four words, and they mean the same thing wherever you say them. ISKA holds. SOL, sun. VETH, wind. ORUN shows what's hidden. Holding things has a price and the whole story is that price. That's rare.
+
+What I still wonder: who the skates on the stake belonged to. Whether Asgerd finds her mother. What RAFN did. What the white hart wanted. Who the woman was, I never got her name, and whether the boy was hers. What's further west behind the wall. What the letter said. Whether anybody will ever bury those men.
+
+What I notice I don't remember: a single fight, apart from the bear. A single thing I bought.
+
+## A last retelling
+
+You come to this valley where the winter hasn't stopped, and it turns out the winter is an old woman refusing to let a child die. She knows one word that can hold a thing still, and she's holding the girl on it, and everything for miles round is paying for it in snow. You have to be the one to say stop. And then you work out that it isn't the first time. Way up north, behind a wall, there's been somebody doing the same for three hundred years, and there are dead men still on guard for her because nobody ever told them they could go. So you walk up there with one live coal that'll take you home, once, and you give it to her.
+
+And then you go home the long way, and it's spring. And here's what I'd tell you in the pub: the story ends and you go back out, and the dead have all sat down. All of them, everywhere, in woods nobody sent you to. And there's an old boy in a tent still writing down who goes past because somebody has to know. And I met a man on a road carrying dinner from the first house I ever mended to the last one, and he said, "It goes where people live. That's how you get a road."
