@@ -149,3 +149,23 @@ UI: TWELVE buttons, seven rows, and the message box is squashed to half a line I
 (clock 1:50) OK this is GREAT. Dug out a hidden barrow (door drawn appearing in the hill), shouted VETH and "The slab goes back into the barrow as if kicked, and falls flat inside, and the noise of it goes away down into the ground for a long time." And the shout accidentally killed a hare behind me: "A hare, for the pot, and its skin." HAHAHA. Meanwhile a fox was chasing another hare around while I dug. Nobody sent me here. This is the open-world-game feeling, properly.
 (Again "Go in" AND "Go into the barrow".)
 (clock 1:52) "It is pitch dark. Something nearby is breathing, and you hope it is you." I laughed. And I HAVE LIGHT because of Fenn, he said "You'll want it, in the dark places". TOLD kept, felt so clever. A dungeon!! Roots hanging, moonbeam in the roof.
+Hall of the dead: stones on their chests "as much as a grown person can lift"... "One shelf is bare, with its stone lying on the floor in front of it." Oh no. ONE GOT UP. The stones are to hold them down. I got chills off a box of text, two plus two.
+(clock 1:56) The third room has one flagstone nobody's ever stepped on = trap. Light shows it: "every flag throws a little shadow where feet have worn it. One, pale and sharp, throws none. Feet went round it." SMART.
+BUG / DOESN'T FIT: the game then OFFERED me a button "Frost: freeze the pale flagstone fast", I pressed it, and it said: The game does not know the word "fast". IT'S YOUR OWN BUTTON. (kept: frost-fast-bug if the shot worked). Killed a really clever moment dead.
+Then I just pressed "Go deeper" and walked through with no trap at all. So the trap didn't matter either way. Anticlimax.
+(clock 1:59) Ate a glowing mushroom because of course: night vision, "It tastes of a cellar."
+LAST ROOM (shot last-room). Names cut in the wall SKULI. YRSA. FINN. then "HER, and there the marks of the chisel stop... only scratched in, for the chisel to follow: HERDIS." And a body on the FLOOR: "both their own hands on the stone, holding it there. There was nobody left to lay them on a shelf, or to lay the stone for them." 
+So: the last one of the family. She wrapped herself up, scratched her own name, lay down and held her own stone. Jesus. Nobody explained it. That's going to stay with me. And one dead guy stood face to the wall with hands on it: "They do not answer. They are listening to the wall." WHAT'S IN THE WALL.
+(picture: he's drawn hands on the wall but his face looks at me, a bit. Small.)
+I want to finish her name.
+(clock 2:00) IT LET ME. "carve the name" was refused with a dumb crafting line ("That is more than you know how to make"), I tried once more with "finish the name" and: "You take up the mallet and the chisel and finish the name: HERDIS. It takes a while, and it is not good cutting either. You lay the tools down again side by side, the way you found them."
+I'm not crying you're crying. There was NO button for this. Nobody would ever know. WOW #1 now. Kept shot herdis.
+Took 43 silver and a moon-silver brooch from the grave. Feel a bit bad. I finished her name, we're even.
+DOESN'T FIT: VETH in the bottom room of a sealed barrow: "The snow in front of you jumps away from the word in a ring". There's no snow down here. Also the dead man right in front of me didn't react to being shouted at. Small.
+The three empty "someone's got up" shelves never paid off with a fight - only one dead guy and he's busy listening to a wall. I kept expecting a scare. I kind of love that, but someone who came for fights would be let down.
+On the way out: pressed the Frost button again, same "does not know the word fast" (shot frost-fast-bug). Walking past, "You step round the flagstone nobody wore." because I'd lit the floor. So Light DID count, it's just never told me the first time. OK fair.
+(clock 2:07) Runa. She's the OTHER little girl. "Fenn taught the two of us our letters, Marta and me... She was always quicker." "Marta Coldhand" ooh. "You cannot remember having seen her breathe." Then "If," you say. "If," says Runa. 
+Of course: a frozen kid can't swallow. So Marta has to LET GO first, and if she lets go the kid dies... unless we're fast. Now I know what the ending is about and I'm nervous. That's a proper dilemma.
+TOLD: three frostcaps and a long night make the medicine. "It puts back what the cold takes out." 
+DOESN'T FIT (small): Runa must be nearly 70 (Fenn said sixty years) and she's drawn with long black hair like she's 25. Marta's grey.
+TOLD: "Runa's five ridges south" - the map/walk was about 5. ok.
