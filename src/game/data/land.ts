@@ -210,7 +210,7 @@ export const land: LandDef = {
       unknown: 'You do not know of one. A high place would be the place to look from.',
       mere: 'a mere',
       hills: 'somewhere in the hills',
-      nearest: 'The nearest you know of is {near}, {off}.',
+      nearest: 'The nearest you know of is {off}.', nearestAs: 'The nearest you know of is {off}: {near}.',
     },
   },
 };

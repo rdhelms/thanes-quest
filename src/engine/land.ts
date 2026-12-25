@@ -165,37 +165,52 @@ export function prospect(c: Content, X: number, Y: number): Prospect {
   const seed = c.frontier!.seed;
   const here = heightAt(c, X, Y);
   const folk = Object.values(homes(c));
+  // The country is asked about a great many times for one picture of it, and a cell at a time.
+  const each = <T>(ask: (x: number, y: number) => T): ((x: number, y: number) => T) => {
+    const known: (T | undefined)[] = [];
+    return (x, y) => {
+      const i = (y + 4) * 64 + x + 32;
+      const had = known[i];
+      return had !== undefined ? had : (known[i] = ask(x, y));
+    };
+  };
+  const high = each((x, y) => heightAt(c, X + x, Y - y));
+  const edges = { n: each((x, y) => edgeOf(c, X + x, Y - y, 'n')), s: each((x, y) => edgeOf(c, X + x, Y - y, 's')), e: each((x, y) => edgeOf(c, X + x, Y - y, 'e')), w: each((x, y) => edgeOf(c, X + x, Y - y, 'w')) };
   // A wall stands along the line between two cells, but for a gap in the middle where there is a pass.
   const along = (x: number, y: number, s: Side, t: number): boolean => {
-    const e = edgeOf(c, x, y, s);
+    const e = edges[s](x, y);
     return e === 'wall' || (e === 'pass' && Math.abs(t) > 0.15);
   };
   const wall = (u: number, v: number): number => {
-    const [x, y] = [Math.round(u), Math.round(v)];
-    const [du, dv] = [u - x, v - y];
+    const x = Math.round(u);
+    const y = Math.round(v);
+    const du = u - x;
+    const dv = v - y;
     let w = 0;
     // The walls of the place itself are drawn as part of it, standing close to; these are the rest, going on from them.
     if (Math.abs(u) < 0.72 && v < 1.2) return 0;
-    const [ns, ew] = [0.5 - Math.abs(dv), 0.5 - Math.abs(du)];
-    if (ns < 0.17 && along(X + x, Y - y, dv > 0 ? 'n' : 's', du)) w = 1 - ns / 0.17;
-    if (ew < 0.17 && along(X + x, Y - y, du > 0 ? 'e' : 'w', dv)) w = Math.max(w, 1 - ew / 0.17);
+    const ns = 0.5 - Math.abs(dv);
+    const ew = 0.5 - Math.abs(du);
+    if (ns < 0.17 && along(x, y, dv > 0 ? 'n' : 's', du)) w = 1 - ns / 0.17;
+    if (ew < 0.17 && along(x, y, du > 0 ? 'e' : 'w', dv)) w = Math.max(w, 1 - ew / 0.17);
     return w;
   };
   return {
     X, Y, seed, wall,
     height(u, v) {
-      const [x, y] = [Math.floor(u), Math.floor(v)];
-      const [a, b] = [ease(u - x), ease(v - y)];
-      const at = (i: number, j: number): number => heightAt(c, X + x + i, Y - y - j);
-      const low = at(0, 0) * (1 - a) + at(1, 0) * a;
-      const top = at(0, 1) * (1 - a) + at(1, 1) * a;
+      const x = Math.floor(u);
+      const y = Math.floor(v);
+      const a = ease(u - x);
+      const b = ease(v - y);
+      const low = high(x, y) * (1 - a) + high(x + 1, y) * a;
+      const top = high(x, y + 1) * (1 - a) + high(x + 1, y + 1) * a;
       const rough = (vnoise((X + u) * 2.3 + 90, (Y - v) * 2.3 + 90, seed + 71) - 0.5) * 0.9 + (vnoise((X + u) * 6 + 90, (Y - v) * 6 + 90, seed + 72) - 0.5) * 0.3;
       // The ground the picture itself stands on is as level as it is walked on.
       const off = Math.max(0, Math.min(1, (Math.hypot(u * 0.6, v) - 0.55) / 0.5));
       return here + (low * (1 - b) + top * b + rough - here) * off;
     },
-    kind: (x, y) => lies_(c, X + x, Y - y),
-    river: (x, y) => riverAt(c, X + x, Y - y),
+    kind: each((x, y) => lies_(c, X + x, Y - y)),
+    river: each((x, y) => riverAt(c, X + x, Y - y)),
     ford: (x, y, s) => fordAt(c, X + x, Y - y, s),
     lived: (x, y) => folk.some(([a, b]) => a === X + x && b === Y - y),
   };

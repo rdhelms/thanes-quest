@@ -66,7 +66,7 @@ export function lieOf(sim: Sim, X: number, Y: number, side: Side): string {
   // The furthest thing that is something else again, and not only the brow of the same hill.
   const kind = lies_(c, X + dx, Y + dy);
   const past = seen.filter((k) => k > 1 && lies_(c, X + dx * k, Y + dy * k) !== kind).at(-1);
-  if (wall && wall <= SIGHT && (!past || wall - past > 2)) return fill(first + one(w.wall, X, Y, turn), '', `${COUNT[wall - 1]} off`) + '.';
+  if (wall && wall <= SIGHT && how !== 'steep' && (!past || wall - past > 2)) return fill(first + one(w.wall, X, Y, turn), '', `${COUNT[wall - 1]} off`) + '.';
   if (past) return first + fill(one(w.past, X, Y, turn), seenAs(sim, X + dx * past, Y + dy * past, past), `${COUNT[past]} off`) + '.';
   return first + (how === 'steep' || how === 'up' ? one(w.shut, X, Y, turn) : '.');
 }
@@ -237,13 +237,13 @@ function climb(sim: Sim, X: number, Y: number): void {
 const overable = (c: Content, X: number, Y: number, x: number, y: number): boolean => overlook(c, x, y).some(([a, b]) => a === X && b === Y);
 
 /** The nearest of something that has been seen already: "where is the nearest mere?" */
-function nearestKnown(sim: Sim, X: number, Y: number, ok: (kind: string, x: number, y: number) => boolean): string {
+function nearestKnown(sim: Sim, X: number, Y: number, ok: (kind: string, x: number, y: number) => boolean, named: boolean): string {
   const c = sim.content;
   const w = c.land!.words;
   const known = new Set<string>();
   for (const k of Object.keys(sim.state.flags)) if (k.startsWith('spy.') && sim.state.flags[k]) for (const [x, y] of overlook(c, ...inLand(c, k.slice(4))!)) known.add(`${x},${y}`);
   const at = nearest(X, Y, 12, (x, y) => (known.has(`${x},${y}`) || !!sim.state.flags[`seen.${wildId(x, y)}`]) && ok(kindAt(c, x, y) ?? '', x, y));
-  return at ? w.say.nearest.replace('{near}', seenAs(sim, X + at[0], Y + at[1], 0)).replace('{off}', wayTo(...at)) : w.say.unknown;
+  return at ? w.say[named ? 'nearestAs' : 'nearest'].replace('{near}', seenAs(sim, X + at[0], Y + at[1], 0)).replace('{off}', wayTo(...at)) : w.say.unknown;
 }
 
 /** Into the hot spring, and out again: warm right through. */
@@ -282,13 +282,14 @@ export function landLine(sim: Sim, line: string): string | null {
   if (asked) return `look ${asked[1]}`;
   const where = /^(?:where(?:'s| is| are)?|find)\s+(?:the\s+|a\s+|an\s+)?(?:nearest|closest|any)\s+(.+)$/.exec(said)?.[1];
   if (where) {
-    const kinds: [RegExp, (kind: string, x: number, y: number) => boolean][] = [
-      [/mere|lake|pond|tarn|ice|water/, (k) => k === 'mere'], [/river|stream/, (_, x, y) => !!riverAt(c, x, y)], [/wood|tree|forest|pine|fir/, (k) => k === 'pines'],
-      [/hill|ridge|high|height|summit/, (_, x, y) => isTop(c, x, y)], [/crag|rock/, (k) => k === 'crags'], [/ruin|tower/, (k) => k === 'ruin'], [/shrine|stones|circle/, (k) => k === 'shrine'], [/hut|house|roof|steading/, (k) => k === 'steading'],
-      [/hot spring|waterfall/, (_, x, y) => { const r = riverAt(c, x, y); return !!r && r.up === 0 && sourceOf(c, r) === (/water/.test(where) ? 'fall' : 'hot'); }],
+    // What a cell is known by is worth saying, but not for a river that only goes through it.
+    const kinds: [RegExp, (kind: string, x: number, y: number) => boolean, true?][] = [
+      [/mere|lake|pond|tarn|ice|water/, (k) => k === 'mere'], [/river|stream/, (_, x, y) => !!riverAt(c, x, y), true], [/wood|tree|forest|pine|fir/, (k) => k === 'pines'],
+      [/hill|ridge|high|height|summit/, (_, x, y) => isTop(c, x, y), true], [/crag|rock/, (k) => k === 'crags'], [/ruin|tower/, (k) => k === 'ruin'], [/shrine|stones|circle/, (k) => k === 'shrine'], [/hut|house|roof|steading/, (k) => k === 'steading'],
+      [/hot spring|waterfall/, (_, x, y) => { const r = riverAt(c, x, y); return !!r && r.up === 0 && sourceOf(c, r) === (/water/.test(where) ? 'fall' : 'hot'); }, true],
     ];
-    const ok = [...kinds].reverse().find(([re]) => re.test(where))?.[1];
-    if (ok) return sim.say(nearestKnown(sim, ...at, ok)), null;
+    const asked = [...kinds].reverse().find(([re]) => re.test(where));
+    if (asked) return sim.say(nearestKnown(sim, ...at, asked[1], !asked[2])), null;
   }
   const spring = riverAt(c, ...at);
   if (spring && partOf(c, spring) === 'hot' && BATHE.test(said)) return bathe(sim), null;

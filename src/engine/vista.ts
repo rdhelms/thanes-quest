@@ -58,15 +58,20 @@ function land(sc: Scene, p: Prospect, hz: number): void {
     x = Math.floor(x);
     y = Math.floor(y);
     if (x < 0 || x >= PW || y < 0 || y > sc.walkTop + 3) return;
-    sc.put(x, y, ramp, shade);
-    far[y * PW + x] = Math.min(127, Math.max(1, Math.round(v * 15))) + (h > 2.4 ? HIGH : 0);
+    const i = y * PW + x;
+    sc.ramp[i] = ramp;
+    sc.shade[i] = clamp(shade);
+    sc.pri[i] = 0;
+    far[i] = Math.min(127, Math.max(1, Math.round(v * 15))) + (h > 2.4 ? HIGH : 0);
   };
   const stands = standing(p);
   let next = 0;
   // Is this point on the water? Rivers run from the middle of one side of a cell, by its middle, to another.
   const wet = (u: number, v: number): boolean => {
-    const [x, y] = [Math.round(u), Math.round(v)];
-    const [a, b] = [u - x, v - y];
+    const x = Math.round(u);
+    const y = Math.round(v);
+    const a = u - x;
+    const b = v - y;
     if (p.kind(x, y) === 'mere' && (a / 0.36) ** 2 + (b / 0.3) ** 2 < 1) return true;
     const r = p.river(x, y);
     if (!r) return false;
@@ -80,25 +85,43 @@ function land(sc: Scene, p: Prospect, hz: number): void {
   };
   const rows: number[] = [];
   for (let v = SIGHT; v > 0.56; v *= 0.955) rows.push(v);
-  let above: Float64Array | null = null;
-  const at = (v: number): Float64Array => Float64Array.from({ length: PW + 1 }, (_, x) => p.height(((x - PW / 2) / FOCAL) * v, v));
+  // How high the ground is all along one row: asked at every few points, closer together the further off, and even between them.
+  const at = (v: number): Float64Array => {
+    const out = new Float64Array(PW + 1);
+    const step = v > 3 ? 2 : 4;
+    for (let x = 0; x <= PW; x += step) {
+      out[x] = p.height(((x - PW / 2) / FOCAL) * v, v);
+      for (let k = 1; x && k < step; k++) out[x - k] = out[x] + ((out[x - step] - out[x]) * k) / step;
+    }
+    return out;
+  };
   const [grain, ledge, split] = [new NearFbm(p.seed + 95, 2), new Near(p.seed + 96), new Near(p.seed + 97)];
-  let now = at(rows[0]);
+  const highs = rows.map(at);
+  // Where each row comes to up the picture, walls and all; and where all the rows nearer than it do, past which none of it shows.
+  const walls = rows.map(() => new Float32Array(PW));
+  const tops = rows.map(() => new Float64Array(PW));
+  for (let i = 0; i < rows.length; i++)
+    for (let x = 0; x < PW; x++) {
+      walls[i][x] = p.wall(((x - PW / 2) / FOCAL) * rows[i], rows[i]);
+      tops[i][x] = row(highs[i][x] + walls[i][x] * WALL, rows[i]);
+    }
+  const hides = rows.map(() => new Int16Array(PW));
+  for (let i = rows.length - 1; i >= 0; i--) for (let x = 0; x < PW; x++) hides[i][x] = i + 1 < rows.length ? Math.min(hides[i + 1][x], Math.floor(tops[i + 1][x])) : sc.walkTop + 2;
   /** Where the row beyond came to, up the picture: a crest is where the next comes higher. */
   const beyond = new Float64Array(PW).fill(PH);
   for (let i = 0; i < rows.length; i++) {
     const v = rows[i];
     const nearer = i + 1 < rows.length ? rows[i + 1] : 0.5;
-    const then = at(nearer);
+    const [now, above] = [highs[i], i ? highs[i - 1] : null];
     // The further off, the paler, and the less there is between light and dark.
     const air = clamp((v - 1) / SIGHT) ** 0.8;
     const wide = (v / FOCAL) * 1.6;
     for (let x = 0; x < PW; x++) {
       const u = ((x - PW / 2) / FOCAL) * v;
-      const rock = p.wall(u, v);
+      const rock = walls[i][x];
       const h = now[x] + rock * WALL;
-      const y0 = Math.floor(row(h, v));
-      const y1 = i + 1 < rows.length ? row(then[x] + p.wall((u * nearer) / v, nearer) * WALL, nearer) : sc.walkTop + 1;
+      const y0 = Math.floor(tops[i][x]);
+      const y1 = Math.min(i + 1 < rows.length ? tops[i + 1][x] : sc.walkTop + 1, hides[i][x]);
       const crest = y0 < beyond[x];
       beyond[x] = y0;
       if (y1 < y0) continue;
@@ -122,10 +145,13 @@ function land(sc: Scene, p: Prospect, hz: number): void {
       const it = stands[next++];
       const x = PW / 2 + (it.u / it.v) * FOCAL;
       const h = p.height(it.u, it.v);
+      // Whatever stands behind a nearer hill, all of it, is not drawn only to be drawn over.
+      const [c, r] = [Math.round(x), Math.ceil(DROP / it.v)];
+      let low = 0;
+      for (const k of [c - r, c, c + r]) low = Math.max(low, hides[i][Math.max(0, Math.min(PW - 1, k))]);
+      if (c < -r || c > PW + r || row(h, it.v) - 2 * r - 12 * +(it.t === 'home') > low + 2) continue;
       tree(it, x, row(h, it.v) + 1, h, air);
     }
-    above = now;
-    now = then;
   }
 
   function tree(it: Item, x: number, y: number, h: number, air: number): void {
