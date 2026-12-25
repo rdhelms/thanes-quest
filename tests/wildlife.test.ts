@@ -207,7 +207,7 @@ describe('snares', () => {
 });
 
 describe('fishing', () => {
-  const mere = cells().map(([x, y]) => wildId(x, y)).find((id) => roomOf(content, id)!.things?.some((t) => t.id === 'hole'))!;
+  const mere = cells().filter(([x, y]) => kindAt(content, x, y) === 'mere').map(([x, y]) => wildId(x, y)).find((id) => roomOf(content, id)!.things?.some((t) => t.id === 'hole'))!;
 
   it('wants a hole cut in the ice, a hook and line, and an hour at a time; fewer bite the more are taken', () => {
     const sim = when(0.2, mere, 160, 150);

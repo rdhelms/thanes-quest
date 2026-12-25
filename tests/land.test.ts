@@ -11,7 +11,7 @@ import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { behaviours } from '../src/game/behaviours';
 import { seenIn } from '../tools/seen';
-import { game, says, type } from './helpers';
+import { game, offered, says, type } from './helpers';
 
 const RING = 9;
 const cells: [number, number][] = [];
@@ -196,6 +196,8 @@ describe('what is to be had for looking', () => {
     sim.teach('word:veth');
     expect(said(sim, 'veth')).toContain(content.wildlife!.words.cutVeth);
     expect(said(sim, 'fish')).toBe(content.wildlife!.words.fishNoLine);
+    sim.give('tackle');
+    expect(offered(sim)).toContain('fish');
   });
 
   it('knows the lines its own buttons say', () => {
