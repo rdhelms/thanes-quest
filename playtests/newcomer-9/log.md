@@ -217,3 +217,22 @@ Marta: "Next winter will be colder than this one. She'll be eight." That's how y
 TOLD: up past Gorm's to the tarn at the top of the valley, ask Fenn.
 (Tova "is pretending to be asleep", but in the picture she's sitting up in bed. DOESN'T FIT, only noticed.)
 WANT: go and ask him.
+
+20:07. Outside it's day, forge lit, light in the window, smoke. The village looks happier and I did that. A woman, Hild, wants an
+empty house mended so she can move in: hang meat, light a fire, she'll see the smoke. THAT is my kind of
+thing (farm game brain). There's a wolf on the doorstep though.
+TOLD: Lee Croft, 3 south, 1 east; wants its roof mended; wolf.
+Odd paid me 25 silver "for the sword, if you bought it. If you didn't, buy it." Good, I bought it.
+His list of nine things: "Temper my blade", "Iron-stone, and what it is for". No thank you.
+Five red things on the quest button, dots on the bag, map and menu. It's getting like my email.
+
+20:09. Barrow on the way: sealed, "trodden by one pair of boots, going up and coming back" (Marta and her broom, two and two).
+Picked frostcaps off a frozen pool, just by tapping. Farm-game itch scratched a little.
+"Ready the hatchet" is the top button everywhere now that I own a sword. Why would I want the hatchet?? In the way.
+Fenn: "it has less history than a snowflake." Funny old man, though he goes on for four boxes. I skimmed the middle. "One child, one
+word, one room, and every fire in a valley out in a night... Do the sum." So someone up north has been
+doing what Marta did, but bigger, for hundreds of years. Oh that's GOOD. THEORY: it's the last Thane, and the cup and
+the swept place and the seat are theirs.
+TOLD: a word the dead can't stand, under the Giant's Table, only shows at night, in the south.
+"which is the wrong way entirely. These things are always arranged like that." Ha, it knows.
+But: dead men on a gate. I smell fighting.
