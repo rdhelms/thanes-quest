@@ -266,7 +266,7 @@ export class Bot {
 
   private foes(): ActorState[] {
     // Game that only runs away is not worth the chase.
-    return this.sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && this.sim.content.enemies[a.ref]?.ai !== 'prey' && !this.truce.has(a.ref));
+    return this.sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && !(a.ai.bolt > 0) && !(a.ai.yield > 0) && this.sim.content.enemies[a.ref]?.ai !== 'prey' && !this.truce.has(a.ref));
   }
 
   /** Fight until nothing in the room is left standing. */

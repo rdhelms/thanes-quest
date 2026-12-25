@@ -1,7 +1,7 @@
 # Thane's Quest
 
 An open-world action RPG inside an early typing-adventure shell. You walk a small frozen valley,
-fight in real time, and do everything else by clicking, tapping or pressing a number. Or by
+fight foes who wait for your move, and do everything by clicking, tapping or pressing a number. Or by
 typing, which does all of that and a good deal more.
 
 Everything in it is original: the world, names, characters, art, sound and text. It is free to use,
@@ -63,7 +63,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, journal, character, deeds, save, restore, settings, how to
   play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
-  and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
+  wait for you, whether they and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
@@ -99,7 +99,7 @@ will not fit stays where it fell, and sellers will not sell what will not fit. E
 back what he made; Fenn takes back books you have read), `drop` things (they stay where they are
 put, to be taken again), or keep them in the chest at the inn (`put pelts in chest`, `take sword
 from chest`). `weigh` tells what something weighs. Three things let you carry more: a pack Brekka
-the trapper makes from six wolf pelts, the wind that comes of long practice at walking, tracking and making (Stamina), and something found far out
+the trapper makes from six wolf pelts or four deer hides, the wind that comes of long practice at walking, tracking and making (Stamina), and something found far out
 in the wild.
 
 There are eleven skills, and they rise only by use: Blade, Block, Archery, Sorcery and Mending in
@@ -138,8 +138,23 @@ furthest is: long enough to walk to it and past it. Standing still where you sai
 blow) keeps it holding, up to thirty seconds. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
-and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
-raise your guard while it shows and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
+and add half to every blow you land, and nothing follows you out of the screen you walk off.
+
+A fight waits for you: nothing moves until you do (a setting turns that off, for whoever would rather
+fight in real time). Before a foe does anything it shows a `!`, and a line says what its body is
+doing. A quick blow is met with a guard. A heavy one (a leap, a charge, an overhead swing, the hands
+of the dead) goes through a guard, so step aside. A bear that rears and roars is bluffing: stand.
+Answered right, a foe is left OPEN and the next blow counts for more; once you have learned a move,
+its mark is red if it is heavy, and the button that meets it lights up. Each foe has only so much
+nerve. Wounds, wasted blows, fire, noise, a light at night and seeing its fellows go all take from it.
+Then beasts run and people yield, and you `let them go`, `take their purse` or `strike them down`;
+which you did gets about, and changes how others meet you. Some never break. Other ends: `throw it
+some meat`, `yield` (half your silver), `back away` from an unhurt beast. The ground counts: trees and
+rocks stop arrows and charges, and guard your back; ice, or ground frozen with Frost, takes the feet
+from whatever charges; a pack over two-thirds full makes stepping aside dearer (`drop my pack`);
+beasts downwind smell you sooner. Running is a bad plan. The buttons offer all of this, with its cost.
+
+A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a

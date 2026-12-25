@@ -97,7 +97,6 @@ export const text: Record<string, string> = {
   arrowHeld: 'An arrow on its way to you stops in the air, and hangs there.',
   quiver: 'Toke\'s quiver rides at your hip. However many you take out of it, it is never empty.',
   missed: 'Your blow finds only air. A blow lands only on what is within arm\'s reach, in front of you: go to it first (a tap or a click on it does).',
-  parryHint: 'A gold ! means a blow is coming. Guard (Shift) as it shows, to turn it aside.',
   firstDusk: 'Night is falling. Out past the valley, the dead walk further in the dark.',
   dusk: 'The light is going. Night is falling.',
   dawn: 'The sky is paling in the east. Day is coming.',
@@ -259,7 +258,7 @@ export const text: Record<string, string> = {
   help:
     'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
     'Nothing has to be typed. The numbered buttons by the picture offer what can be done here: click one, or press its number on an empty typing line. Your runewords, spells and draughts keep the same numbers wherever you are.\n\n' +
-    'Hold Shift to guard. Raise it when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
+    'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing: Shift raises your guard, which turns a quick blow and leaves them open; STEP ASIDE from a heavy one, which would go through it. Trees, fire, ice, meat, noise and silver end fights too. BACK AWAY, SHOUT, THROW IT SOME MEAT, YIELD.\n\n' +
     'Tab opens your bag: what each thing weighs, and how full your pack is. Choose a thing to drink, eat, read, use, ready, wear, drop or store it; a full pack takes nothing more. Esc opens the menu; its Settings can make fights and the cold gentler, or stop the anonymous play statistics the game sends. Whatever the menu opens goes back to it when closed.\n\n' +
     'Typing does all of that and more: LOOK, LOOK AT SIGN, TAKE HATCHET, TALK TO WOMAN, ASK ELDER ABOUT BARROW, READ TOME, CAST FLAME, BUY SWORD, WEAR TORC. Name something across the picture and you walk over to it first; an arrow key stops you. SWAP changes between your last two weapons. The world waits while you type.\n\n' +
     'MAP shows where you have been, and the arrow keys look about it. JOURNAL lists your tasks, SKILLS shows your character (health, skills, perks, spells), and DEEDS what you have done. EXITS lists the ways out. THINK reminds you what to do next, and what is within reach. SAVE and RESTORE do what they say. FEEDBACK (or BUG) sends a word to whoever makes the game.\n\n' +
@@ -268,7 +267,7 @@ export const text: Record<string, string> = {
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
   helpTouch:
     'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
-    'When a foe shows a gold !, the Guard button lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
+    'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing: Guard turns a quick blow and leaves them open; step aside from a heavy one, which would go through it. The buttons above the pad say what else can be done, and what it costs. Many fights can be ended without a blow.\n\n' +
     'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the picture as it does. Make a fire (a button offers it, where there is wood), or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
     'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +

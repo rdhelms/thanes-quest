@@ -14,6 +14,7 @@ import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
 import { all, fire, questKey, might, reach, run, speak, test } from './rules';
 import { leaveLine } from './leave';
+import { fightLine } from './foes';
 import { tradeLine } from './price';
 import { PH, PW } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
@@ -1112,6 +1113,13 @@ function whatIsAbout(sim: Sim): string[] {
     if (!seenFrom(sim, a.x, a.y)) continue;
     // Gone up out of sight is not about.
     if ((a.ai.alt ?? 0) >= 70) continue;
+    // Whoever has had enough is told of as they are now.
+    const done = a.ai.yield > 0 ? 'yields' : a.ai.bolt > 0 ? 'bolts' : a.ai.cow > 0 ? 'cowed' : '';
+    if (done) {
+      const text = sim.content.fight!.words.look[done].replace('%a', foes(def.name, 1).replace(/^An? /, 'The '));
+      groups.set(`${a.id}:${done}`, { def, n: 1, how: 'about', keeps: [text, text], kinds: new Map([[def.name, 1]]) });
+      continue;
+    }
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
     const sp = (sim.room.spawns ?? []).find((x) => x.id === a.id);
     // An animal living its own life is told of at whatever it is doing.
@@ -1868,6 +1876,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   });
   // "Pay them to leave", "throw the wolf some meat".
   if (leaveLine(sim, line)) return;
+  // "Step aside", "shout at it", "let him go": a fight, by other ways than blows.
+  if (fightLine(sim, line)) return;
   // "Tell Asgerd about the register", "say Ragna is buried", "give Dagny's regards to Hild".
   const told = tellLine(sim, line, afoot);
   if (told === null) return;

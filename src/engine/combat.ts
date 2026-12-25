@@ -4,7 +4,7 @@ import { learnUse } from './spellwork';
 import { noticeIn, spelt } from './weather';
 import { thawAt } from './thaw';
 import { gainSkill, hasPerk } from './growth';
-import { coldBlow, coldBreath } from './cold';
+import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
 import { auroraUp } from './rare';
 import { keepStill } from './magic';
@@ -14,7 +14,8 @@ import { PH, PW } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { beastAI } from './wildlife';
-import type { ActorState, Dir, EnemyDef, Shot } from './types';
+import { beaten, beatenAI, begins, chases, bereft, between, cleared, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows } from './foes';
+import type { ActorState, Dir, EnemyDef, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
 const tame = (sim: Sim, a: ActorState): number => (sim.content.enemies[a.ref]?.spec.body && thawAt(sim) > 0 ? 0.6 : 1);
@@ -24,8 +25,8 @@ const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead'
 /** Still on its way in after the player, out of sight: it cannot be struck, and strikes nothing. */
 export const coming = (a: ActorState): boolean => (a.ai.lag ?? 0) > 0;
 
-/** Alive, and meaning harm: game that only grazes and runs does not count. */
-export const hostile = (sim: Sim, a: ActorState): boolean => alive(a) && sim.content.enemies[a.ref]?.ai !== 'prey';
+/** Alive, and meaning harm: game that only grazes and runs does not count, nor whoever has had enough. */
+export const hostile = (sim: Sim, a: ActorState): boolean => alive(a) && !beaten(a) && sim.content.enemies[a.ref]?.ai !== 'prey';
 
 /**
  * Keeping its own ground: holding a post, unhurt, with nothing wound up or drawn, and nobody yet
@@ -34,7 +35,7 @@ export const hostile = (sim: Sim, a: ActorState): boolean => alive(a) && sim.con
 export function keeping(sim: Sim, a: ActorState): boolean {
   const def = sim.content.enemies[a.ref];
   const p = sim.p;
-  return !!def && alive(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > postOf(sim, a);
+  return !!def && alive(a) && !beaten(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > postOf(sim, a);
 }
 
 /** How near the side of the picture somebody with a bow will back. */
@@ -56,7 +57,7 @@ export function postOf(sim: Sim, a: ActorState): number {
   const glow = sim.daylight() < 0.35 && Number(sim.state.flags.glow ?? 0) > sim.state.tick ? 1.25 : 1;
   const gloom = sim.daylight() < 0.35 && spelt(sim, 'fire.low') ? 0.65 : 1;
   const kin = sim.content.enemies[a.ref]?.spec.body === 'wolf' && Number(sim.state.flags.pack ?? 0) > sim.state.tick ? 0.6 : 1;
-  const light = (hasPerk(sim, 'lightfoot') ? 0.8 : 1) * glow * gloom * kin;
+  const light = (hasPerk(sim, 'lightfoot') ? 0.8 : 1) * glow * gloom * kin * scent(sim, a);
   return a.ai.post > 0 && (hushed(sim) || passing(sim, a)) && !a.id.includes(':hold') ? a.ai.post * 0.6 * light : a.ai.post * (a.id.includes(':hold') ? 1 : light);
 }
 
@@ -103,6 +104,8 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
   if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
+  const was = a.hp;
+  const fought = hostile(sim, a);
   a.hp -= dmg;
   a.ai.flash = 6;
   a.ai.averted = 0;
@@ -115,7 +118,9 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     a.ai.stun = Math.max(a.ai.stun ?? 0, 2);
     knock(sim, a, kx * 0.4, ky * 0.4);
   } else if (def.ai !== 'boss') {
-    if (!(a.ai.poise > 0)) {
+    // Some blows, once begun, are not to be stopped by a cut: it comes on through it.
+    const through = a.ai.atk > 0 && moveOf(sim, a, def)?.through;
+    if (!(a.ai.poise > 0) && !through) {
       a.ai.stun = Math.max(a.ai.stun ?? 0, 6);
       a.ai.atk = 0;
       a.ai.poise = 26;
@@ -127,7 +132,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   // What a blow teaches depends on what it was struck at, not on how hard it landed: there is
   // more to learn from something dangerous.
   gainSkill(sim, skill, 3 + Math.min(4, dmg * 0.3) + (a.ai.lv ?? 0) * 0.5);
-  if (a.hp > 0) return;
+  if (a.hp > 0) return wounded(sim, a, was);
   a.act = 'dead';
   a.t = 0;
   sim.sound('fall', { ...placed(sim, a.x, a.y, 200), k: 1 / Math.sqrt(def.spec.size ?? 1) });
@@ -135,7 +140,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   a.ai.alt = 0;
   sim.state.flags.kills = Number(sim.state.flags.kills ?? 0) + 1;
   if (!a.id.startsWith('dyn:')) {
-    sim.rs.dead.push(a.id);
+    if (!sim.rs.dead.includes(a.id)) sim.rs.dead.push(a.id);
     (sim.rs.deadAt ??= {})[a.id] = sim.state.tick;
   }
   // Said, as it is seen: a fight is not over until somebody says so. Game has words of its own,
@@ -156,9 +161,13 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     sim.dropAt = null;
   }
   if (sim.p.gold > silver && sim.notes === said) sim.note(sim.text('foundSilver', String(sim.p.gold - silver)));
-  // The last one down: the room, and the game, may have something to say about that.
-  if (def.ai !== 'prey' && !sim.rs.actors.some((k) => hostile(sim, k))) for (const r of [...(sim.room.rules ?? []), ...sim.content.rules]) if (r.cleared && all(sim, r.if) && !sim.p.dead) run(sim, r.do);
+  if (def.ai === 'prey' || !fought) return;
+  bereft(sim, a);
+  cleared(sim);
 }
+
+/** What a blow counts for on something left open. */
+const OPEN = 1.5;
 
 const swingReach = (sim: Sim): number => (hasPerk(sim, 'reach') ? 34 : 28);
 
@@ -231,10 +240,15 @@ export function swingHit(sim: Sim): void {
   for (const a of sim.rs.actors) {
     if (!alive(a) || coming(a)) continue;
     if (!inArc(p.dir, a.x - p.x, a.y - p.y, reach)) continue;
+    // Nobody with both hands up is struck by accident.
+    if (a.ai.yield > 0 || a.ai.bolt > 0) {
+      if (a.ai.yield > 0 && !landed) handsUp(sim, a), (landed = true);
+      continue;
+    }
     landed = true;
     // Those who have learned to finish things hit the half-beaten harder.
     const finish = hasPerk(sim, 'executioner') && a.hp < (a.ai.max ?? sim.content.enemies[a.ref]?.hp ?? 0) / 2 ? 1.25 : 1;
-    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish;
+    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * finish * (a.ai.open > 0 ? OPEN : 1);
     const k = p.dir === 'right' ? [8, 0] : p.dir === 'left' ? [-8, 0] : p.dir === 'down' ? [0, 4] : [0, -4];
     hitEnemy(sim, a, dmg, 'blade', k[0], k[1]);
     // An edge with rime worked into it slows whatever it cuts, as the cold would.
@@ -350,15 +364,27 @@ export function plural(name: string, n: number): string {
 /** What the gentle setting does: to the blows the player takes, and to the ones they strike. */
 export const GENTLE = { taken: 0.35, dealt: 1.5 };
 
-/** `by` is whoever struck the blow, if it was struck by hand; `from`, the kind of whatever loosed it from afar. */
-export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, why: string, by?: ActorState, from?: string): void {
+/**
+ * `by` is whoever struck the blow, if it was struck by hand; `from`, the kind of whatever loosed it
+ * from afar; and `move`, what sort of blow it was: some go through a guard.
+ */
+export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, why: string, by?: ActorState, from?: string, move?: MoveDef): void {
   const p = sim.p;
   if (p.hurtT > 0 || p.dead) return;
   const dx = fromX - p.x;
   const dy = fromY - p.y;
   const facing =
     p.dir === 'right' ? dx > 0 : p.dir === 'left' ? dx < 0 : p.dir === 'down' ? dy >= 0 : dy <= 0;
-  if (p.blocking && p.sp > 0 && facing) {
+  // Through a guard, or round it: what a shield does for somebody who has read the blow wrongly.
+  const broken = p.blocking && p.sp > 0 && facing && !!move?.breaks;
+  if (broken) {
+    const firm = hasPerk(sim, 'steady');
+    dmg *= firm ? 0.4 : 0.8;
+    p.sp = Math.max(0, p.sp - (firm ? 5 : 12));
+    if (!firm) p.blocking = false;
+    sim.sound('block');
+    felt(sim, 'hurt');
+  } else if (p.blocking && p.sp > 0 && facing) {
     const since = by?.ai.t0 ?? sim.state.tick - PARRY_WINDOW;
     if ((p.guardT ?? -99) >= since) {
       // A guard raised at the last moment: the blow slides off and the attacker is left open.
@@ -366,15 +392,22 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
         by.ai.stun = Math.round((sim.content.enemies[by.ref]?.ai === 'boss' ? 12 : 26) * (hasPerk(sim, 'ironarm') ? 1.5 : 1));
         by.ai.atk = 0;
         by.ai.poise = 0;
+        by.ai.open = by.ai.stun;
       }
       p.cd.riposte = 40;
       gainSkill(sim, 'block', 9);
       sim.sound('parry');
       felt(sim, 'parry');
       sim.note('Parried!');
+      if (by) {
+        opened(sim, sim.content.enemies[by.ref]);
+        if (move) read(sim, move);
+        shake(sim, by, 1);
+      }
       return;
     }
-    const shield = p.shield ? 0.15 : 0;
+    const shield = (p.shield ? 0.15 : 0) - (between(sim) ? 0.35 : 0);
+    if (between(sim)) hemmed(sim);
     const bulwark = hasPerk(sim, 'bulwark');
     dmg *= 1 - Math.min(0.92, 0.6 + p.skills.block.lv * 0.003 + shield + (bulwark ? 0.1 : 0));
     p.sp = Math.max(0, p.sp - (bulwark ? 2 : 5));
@@ -384,10 +417,12 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
   } else (sim.sound('hurt'), felt(sim, 'hurt'));
   // Whoever is hurt is told what by, now and then: often enough to know, not so often as to drown the rest.
   const foe = by ? sim.content.enemies[by.ref] : from ? sim.content.enemies[from] : undefined;
-  if (foe && sim.state.tick - Number(sim.state.flags['told.hurt'] ?? -999) > 60) {
+  if (foe && sim.state.tick - Number(sim.state.flags['told.hurt'] ?? -999) > (move ? 24 : 60)) {
     sim.state.flags['told.hurt'] = sim.state.tick;
     sim.note(foe.strikes ?? sim.text('foeStrikes', plural(foe.name, 1).replace(/^An? /, 'The ')));
   }
+  if (by) shake(sim, by, -0.5);
+  if (move && (move.answer !== 'guard' || p.cd.asided > 0)) taught(sim, move);
   if (Number(sim.state.flags.ward ?? 0) > sim.state.tick) dmg *= 0.5;
   // For those who came for the adventure rather than the fighting: a blow that would have hurt now
   // only stings, and what the player strikes goes down sooner.
@@ -529,6 +564,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     a.act = 'idle';
     return;
   }
+  if (beaten(a)) return beatenAI(sim, a, def, (x, y, pace) => moveToward(sim, a, x, y, pace, beast));
   // Just come upon (the player new in the picture, or it new in the player's): a moment's grace
   // before it notices anybody, or strikes, or looses anything. Nobody should be bitten before they
   // have seen what by.
@@ -547,6 +583,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   if (ai.flash > 0) ai.flash--;
   if (ai.poise > 0) ai.poise--;
+  if (ai.open > 0) ai.open--;
   ai.wind = 0;
   if ((ai.frozen ?? 0) > 0) {
     ai.frozen--;
@@ -594,9 +631,14 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (!(ai.averted > 0) && ((dist < notice && !calm && !rapt && toward) || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
       for (const b of sim.rs.actors)
-        if (b === a || (b.ref === a.ref && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) (b.ai.seen = 1), pack++;
+        if (b === a || ((b.ref === a.ref || (def.ai === 'wolf' && sim.content.enemies[b.ref]?.ai === 'wolf' && !beaten(b))) && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) {
+          b.ai.seen = 1;
+          // (It leaves off whatever it was standing about for.)
+          b.ai.cool = 0;
+          if (b.ref === a.ref) pack++;
+        }
       // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
-      if (!(ai.post > 0) && !(ai.chase ?? 0)) sim.note(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
+      if (!(ai.post > 0) && !(ai.chase ?? 0)) (ai.sign = sim.state.tick), sim.sign(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
     } else if (rapt) {
       // Up to the edge of it, and there they stand, with their faces to it.
       const w = warded(sim, a)!;
@@ -683,6 +725,15 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
 
+  if (leftAlone(sim, a, def) || letsGo(sim, a, def, dist)) return;
+  if (fled && !(ai.atk > 0)) chases(sim, a, def);
+  // Whoever wants something says what, before taking it.
+  if (!calm && demands(sim, a, def, dist)) {
+    a.act = 'idle';
+    face();
+    return;
+  }
+
   // Drawing back to loose or hurl something takes a moment, and shows.
   if (ai.draw > 0) {
     ai.draw--;
@@ -737,6 +788,9 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (!calm && Math.abs(dy) <= 3 && dist > 44 && !(ai.cool > 0)) {
       a.dir = dx >= 0 ? 'right' : 'left';
       ai.draw = k.windup;
+      ai.mv = 0;
+      const m = moveOf(sim, a, def);
+      if (m) shows(sim, a, def, m);
     } else if (ai.cool > k.rest - 6) a.act = 'swing';
     else {
       // A bowman keeps their distance, but gives ground walking backwards, watching, slower than
@@ -755,6 +809,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if ((ai.scared ?? 0) > 0) ai.scared--;
     else if (!(ai.toldFire > 0)) (ai.toldFire = 1), sim.note(sim.text('fireKept', def.name.replace(/^the /, '')));
     ai.atk = 0;
+    keptOff(sim, a);
+    if (beaten(a)) return;
     const away = Math.sign(-dx || 1);
     moveToward(sim, a, a.x + away * 40, a.y + (ai.slide || 1) * 4, (ai.scared ?? 0) > 0 && def.run ? def.run : speed, beast);
     return;
@@ -762,15 +818,38 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Mid-attack: wind up (plainly, so it can be answered), strike, recover. Somebody who has
   // turned their back and run is followed through the wind-up: stepping back from a blow, facing
   // it, still takes a body out of reach; running from it does not.
+  const move = temperOf(sim, def) && ai.atk > 0 ? moveOf(sim, a, def) : undefined;
   if (ai.atk > 0) {
     ai.atk++;
-    if (fled && ai.atk < k.windup) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
+    const windup = move?.wind ?? k.windup;
+    if (fled && ai.atk < windup && !move?.dash && !move?.bluff) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
     a.act = 'swing';
-    a.frame = ai.atk < k.windup ? 0 : ai.atk < k.windup + 2 ? 1 : 2;
-    if (ai.atk < k.windup) ai.wind = 1;
-    if (ai.atk === k.windup && dist <= reach + 6 && Math.abs(dy) <= 9)
-      hurtPlayer(sim, def.dmg * might(a) * (0.85 + sim.rand() * 0.3), a.x, a.y, def.kills, a);
-    if (ai.atk >= k.windup + 5) {
+    a.frame = ai.atk < windup ? 0 : ai.atk < windup + 2 ? 1 : 2;
+    if (ai.atk < windup) {
+      ai.wind = 1;
+      return;
+    }
+    const strike = (): void => {
+      hurtPlayer(sim, def.dmg * might(a) * (move?.dmg ?? 1) * (0.85 + sim.rand() * 0.3), a.x, a.y, def.kills, a, undefined, move);
+      if (move?.chill && !p.dead) warm(sim, -move.chill), (p.sp = Math.max(0, p.sp - 6));
+    };
+    if (move?.bluff) return shown(sim, a, def, move);
+    if (move?.dash) {
+      if (dashes(sim, a, def, move, () => {
+        strike();
+        ai.atk = 0;
+        ai.cool = k.rest;
+      })) return;
+      delete ai.plan;
+      return;
+    }
+    if (ai.atk === windup) {
+      // A quick blow turns with whoever it is meant for; a heavy one comes down where they were.
+      const quick = move && move.answer === 'guard';
+      if (dist <= reach + (quick ? 14 : 6) && Math.abs(dy) <= (quick ? 13 : 9)) strike();
+      else if (move) return wasted(sim, a, def, move);
+    }
+    if (ai.atk >= windup + 5) {
       ai.atk = 0;
       ai.cool = k.rest;
       a.act = 'idle';
@@ -778,21 +857,30 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
   const sheltered = (w: ReturnType<typeof warded>): boolean => !!w && onWard(w, p.x, p.y);
-  if (!calm && dist <= reach && Math.abs(dy) <= 6 && !(ai.cool > 0) && !sheltered(warded(sim, a))) {
-    face();
-    ai.atk = 1;
-    ai.t0 = sim.state.tick;
-    // The first time anything winds up at the player, say what the warning means.
-    if (!sim.state.flags['hint.parry']) {
-      sim.state.flags['hint.parry'] = true;
-      sim.note(sim.text('parryHint'));
+  if (!calm && !(ai.cool > 0) && !sheltered(warded(sim, a))) {
+    if (temperOf(sim, def)) {
+      if (begins(sim, a, def, reach, dist, dy)) return face();
+    } else if (dist <= reach && Math.abs(dy) <= 6) {
+      face();
+      ai.atk = 1;
+      ai.t0 = sim.state.tick;
+      return;
     }
-    return;
   }
-  // Wolves dart back after a bite from anyone facing them; anyone running, they stay on. Everything else presses in.
+  // Wolves dart back after a bite from anyone facing them; anyone running, they stay on. Everything else presses in,
+  // as near as it wants to be for what it means to do next.
+  const round = flank(sim, a);
+  const stand = standsOff(sim, a, def, reach);
   if (def.ai === 'wolf' && ai.cool > 8 && !fled) moveToward(sim, a, a.x - Math.sign(dx || 1) * 30, a.y + (ai.slide || 1) * 6, speed, true);
+  // One holds the player's eye, and the other goes round behind.
+  else if (round && Math.sign(a.x - p.x) !== round && !fled) {
+    const x = a.x;
+    moveToward(sim, a, p.x + round * stand, p.y + (a.y >= p.y ? 20 : -20), def.run ?? speed, beast);
+    // Something in the way of that: it comes straight on instead.
+    if (Math.abs(a.x - x) < 0.3) ai.barred = (ai.barred ?? 0) + 1;
+  }
   // At a distance it comes on as fast as it can; close to, it fights at its own pace.
-  else moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, (dist > reach + 30 || fled) && def.run ? speed * (def.run / def.speed) : speed, beast);
+  else moveToward(sim, a, p.x - Math.sign(dx || 1) * stand, p.y, def.run && (fled || (dist > reach + 30 && dist > stand + 12)) ? speed * (def.run / def.speed) : speed, beast);
 
   // A great foe calls the dead as he weakens.
   if (def.ai === 'boss') {
@@ -832,6 +920,14 @@ function updateShots(sim: Sim): void {
     if (--s.life <= 0 || s.x < 0 || s.x >= PW || s.y < sim.scene().walkTop - 6 || s.y >= PH) {
       missed(sim, s);
       return false;
+    }
+    // A tree stops an arrow, whoever loosed it.
+    if (solid(sim, s.x, s.y)) {
+      s.drop = 0;
+      const mark = s.aim ? rs.actors.find((a) => a.id === s.aim) : undefined;
+      if (mark && (mark.x - s.x) * s.dx < 0) missed(sim, s);
+      else stopped(sim, s);
+      return true;
     }
     if (s.from === 'player') {
       const hit = rs.actors.find((a) => alive(a) && !coming(a) && Math.abs(a.x - s.x) < 9 && Math.abs(a.y - s.y) < 6);

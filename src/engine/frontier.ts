@@ -1316,7 +1316,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     else if (hold.mark === 'bones') things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
     rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${way}: walk on through it, if they let you.` }] });
-    rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });
+    rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { run: 'passWon', arg: hold.open }] });
   }
 
   // By day there may be game, for anyone with a bow and the patience to use it.

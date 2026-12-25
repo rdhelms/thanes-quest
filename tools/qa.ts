@@ -18,7 +18,7 @@ import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
-import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
+import { DECENT, NOVICE, READER, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
@@ -111,8 +111,8 @@ function fights(): void {
   const rooms = named.length ? named : ['pinewood', 'ridge', 'tower', 'camp', 'hangtree', 'dolmen', 'northgate', 'wild_2_1', 'wild_1_-2', 'wild_3_1', 'wild_3_0', 'wild_4_1', 'wild_-4_2', 'wild_1_-5', 'wild_6_2', 'wild_-6_-3', 'wild_9_0', 'wild_0_9'];
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
-  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT] : [NOVICE, DECENT]) {
-    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, READER] : [NOVICE, DECENT, READER]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
     row(['room', ...(process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS).map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
@@ -736,7 +736,7 @@ function runner(ticks: number): void {
       };
       for (; t < ticks && !p.dead; t++) {
         const sc = sim.scene();
-        const foes = sim.rs.actors.filter((a) => alive(a) && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
+        const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
         const near = Math.min(999, ...foes.map((a) => Math.hypot(a.x - p.x, (a.y - p.y) * 2)));
         const ex = sim.room.exits ?? {};
         const edge = (side: string): [number, number] => (side === 'e' ? [PWx - 7, p.y] : side === 'w' ? [6, p.y] : side === 'n' ? [p.x, sc.walkTop + 1] : [p.x, 198]);

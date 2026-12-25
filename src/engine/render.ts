@@ -10,6 +10,7 @@ import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, keeping, postOf, threat } from './combat';
 import { scents } from './brew';
+import { known, moveOf } from './foes';
 import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
@@ -320,6 +321,17 @@ export class Renderer {
         if (x < 0 || x >= PW || y < 0 || y >= PH) continue;
         const i = y * PW + x;
         if (sc.pri[i] === 0) this.fb[(y + PIC_Y) * SW + x] = this.ground(sc, i, x, y, 0.66);
+      }
+  }
+
+  /** Ground the Frost spell has turned to ice: blue, with cracks of light across it, breaking up at the edge. */
+  private glaze(sc: Scene, cx: number, cy: number): void {
+    for (let y = Math.max(0, cy - 20); y <= Math.min(PH - 1, cy + 20); y++)
+      for (let x = Math.max(0, cx - 40); x <= Math.min(PW - 1, cx + 40); x++) {
+        const d = Math.hypot(x - cx, (y - cy) * 2) / 40;
+        const i = y * PW + x;
+        if (sc.pri[i] !== 0 || y <= sc.walkTop || 1 - d < bayer4(x, y) * 0.35) continue;
+        this.fb[(y + PIC_Y) * SW + x] = sceneColour(R.ice, (x + y * 3) % 23 < 2 ? 0.95 : 0.45 + 0.25 * vnoise(x / 9, y / 4, 7), x, y);
       }
   }
 
@@ -878,6 +890,7 @@ export class Renderer {
     // Under cloud there are no stars, no moon and no lights in the sky.
     if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
     if (outdoors && !dark) this.herd(sim, sc);
+    if (!dark && String(st.flags.slick ?? '').split('|')[0] === st.room && Number(String(st.flags.slick).split('|')[1]) > st.tick) this.glaze(sc, Number(st.flags['slick.x']), Number(st.flags['slick.y']));
     if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick, Number(st.flags.glow ?? 0) > st.tick ? [{ x: p.x, y: p.y, up: 0, size: 0.9 }] : [], fireLow(sim));
     // A fog, or falling snow thick enough to hide things: whatever is far from the hero is lost in it.
     if (sky) this.veil(sc, shell.uiTick);
@@ -918,12 +931,18 @@ export class Renderer {
       person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
-      // A foe about to strike says so: this is the moment to guard or step aside.
-      // Large and boxed, so that it reads on a phone: it shows exactly while a guard would parry.
-      if (!dark && a.ai.wind > 0 && a.act !== 'dead') {
-        const wx = Math.round(a.x) - 6;
-        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 18 + PIC_Y);
-        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, 15, 18, UI.gold), this.fill(wx - 1, wy - 1, 13, 16, UI.black), drawText(fb, SW, wx, wy, '!', UI.gold, -1, 2)) });
+      // A foe about to do something says so: this is the moment to answer it. Large and boxed, so
+      // that it reads on a phone. Red, for a heavy blow, once the player knows it for one; and one
+      // left open says that too.
+      const cue = a.act === 'dead' || dark ? '' : a.ai.wind > 0 ? '!' : a.ai.open > 0 && hostile(sim, a) ? 'OPEN' : '';
+      if (cue) {
+        const m = a.kind === 'enemy' ? moveOf(sim, a, sim.content.enemies[a.ref]) : undefined;
+        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, m) ? UI.health : UI.gold) : UI.white;
+        const big = cue === '!' ? 2 : 1;
+        const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
+        const wx = Math.max(3, Math.min(PW - w - 3, Math.round(a.x) - (w >> 1)));
+        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2 - 8 * big + PIC_Y);
+        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, w + 4, 8 * big + 2, ink), this.fill(wx - 1, wy - 1, w + 2, 8 * big, UI.black), drawText(fb, SW, wx, wy, cue, ink, -1, big)) });
       }
       if (!dark && a.act !== 'dead' && a.hp < full) {
         const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2;
@@ -1050,6 +1069,15 @@ export class Renderer {
           SCENTS[id].forEach((row, dy) => [...row].forEach((c, dx) => c === '#' && this.fill(x + dx, y + PIC_Y + dy, 1, 1, UI.gold)));
         });
       }
+    // In a fight that is waiting for the player, that it is.
+    if (shell.yourMove && !shell.modal && sim.content.fight) {
+      const said = sim.content.fight.words.yours;
+      const w = said.length * 8 + 6;
+      const x = this.view.x + ((this.view.w - w) >> 1);
+      this.fill(x, PIC_Y + 3, w, 12, UI.gold);
+      this.fill(x + 1, PIC_Y + 4, w - 2, 10, UI.black);
+      drawText(fb, SW, x + 3, PIC_Y + 5, said, UI.gold, -1);
+    }
     // The cold creeps in from the edges of the picture as it gets into the hero, and goes as it goes.
     if (!dark) this.frost(warmth(sim));
     // Struck, the edges of the picture go red for a moment: on a small screen, a blow taken must not be missed.

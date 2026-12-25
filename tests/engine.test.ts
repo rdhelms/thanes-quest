@@ -1050,11 +1050,11 @@ describe('answering a blow', () => {
     expect(foe.ai.stun).toBeGreaterThan(10);
   });
 
-  it('explains the warning the first time one is given', () => {
+  it('shows in words what is coming, each time anything begins', () => {
     const { sim, foe } = duel();
     sim.drain();
     while (!(foe.ai.wind > 0)) sim.step();
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('gold !'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.sign)).toBe(true);
   });
 });
 
@@ -1336,7 +1336,7 @@ describe('once the hearth is lit', () => {
 
 describe('housekeeping', () => {
   it('keeps every standing hint short enough to show whole', () => {
-    for (const key of ['parryHint', 'shieldHint', 'tomeHint']) expect(content.text[key].length, key).toBeLessThanOrEqual(80);
+    for (const key of ['shieldHint', 'tomeHint']) expect(content.text[key].length, key).toBeLessThanOrEqual(80);
   });
 
   it('forgets who was in a room once it is left, so saves stay small', () => {
@@ -2444,6 +2444,8 @@ describe('shrines of different kinds', () => {
 describe('fighting from the keyboard', () => {
   it('parries when Shift goes down as the warning shows, all the way through the key handling', () => {
     const shell = new Shell(content, memoryStore(), false, behaviours);
+    // (With fights set not to wait.)
+    shell.settings.waits = false;
     shell.modals = [];
     const sim = shell.sim;
     sim.enterRoom('camp', 200, 150);
@@ -2461,6 +2463,8 @@ describe('fighting from the keyboard', () => {
     shell.modals = [];
     let parried = false;
     for (let i = 0; i < 80 && !parried; i++) {
+      // A quick cut, which a guard turns.
+      if (!(foe.ai.atk > 0)) foe.ai.plan = 0;
       // The moment a player would see the "!" and react.
       if (foe.ai.wind > 0 && !sim.p.blocking) shell.keyDown('Shift');
       shell.tick();
