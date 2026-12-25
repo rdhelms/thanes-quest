@@ -92,3 +92,54 @@ Claim: "Not while something else thinks it is theirs." Fair.
 TOLD: ravens circling = kill underneath, killer near. (Held: I'd seen them "to the north" and here it is.)
 TOLD: deer hide can be made into something by a fire.
 Chest just sitting in the snow, though: hide and 3 silver. Videogamey but I'm not complaining.
+
+(0h25) Took wood from under the wolf's nose: "It is not hunting: it is keeping what it has. Go round, and it..." Animal
+behaviour with a reason. Excellent. Said ISKA: the ravens stop in the air "like rags on a line", and in the picture two ravens really hang
+there, wings out, over the trees. Night came down as I stood there, moon up. That's the first real "ooh".
+
+Killed the wolf with... what? The bag said "nothing but the clothes you stand in", but I'm swinging a blade in the
+picture and it says "Blade is now 7".
+DOESN'T FIT: no weapon in the bag, a blade in my hand. Cost: I'd held off fighting for five minutes thinking
+I was unarmed. ("ATTACK WOLF" typed just swung at air; the help says naming a thing walks you to it. I had to click.)
+
+"SKIN WOLF": "You have learned not to be sentimental about what tried to eat you." It didn't try to eat me. The game
+JUST told me it wasn't hunting, it was keeping what it had. I started it. So that line's false.
+
+And: CLAIM THE HUT. "It will do. It is yours now: nobody else is going to come for it." I have a house. I have
+been in this game 25 minutes, haven't met a soul but a robber, and I have a house. That is the
+Skyrim/Morrowind feeling and I found it by ignoring the only sign. (Theory: the big systems are all out here.)
+Two buttons side by side: "Go in" and "Go inside". Sloppy.
+
+(0h29) MY HUT. (shots/my-hut-first-night.png) Hole in the thatch with moonlit sky in it and snow coming through, frost on the logs.
+FIX ROOF works! "It is not handsome. The sky stops coming in." SWEEP SNOW works. FIX STOOL works ("It wobbles. It will do
+to sit on by the fire"). TAKE CLOAK: two fall apart, the third is good grey wool. I'm typing these purely to see if it'll answer and it
+answers every one. This is what I wanted from every Sierra game and never got. Happiest I've been with a
+parser in years. (Want.) Can't light the fire: no flint. So: the village, for a flint. The game never
+told me that; it fell out of the house. Good.
+LOOK UNDER BED did nothing at all, not even a line.
+
+DOESN'T FIT: SKILLS says "Foes felled 4". I've killed two things: the bowman and the wolf. Noticed only.
+DOESN'T FIT: a place called "Birch Path", described "among the pines", drawn with nothing but pines. Noticed only.
+
+(0h32) OK. WOW. There's a hare in the picture. I thought: my word holds things still... said ISKA, typed CATCH HARE:
+"You walk up to the hare and lift it, like a cup off a shelf. It never knew." I actually said "no way" out loud. I
+invented that, and the game had it ready. That's the D&D moment. And the map now says YOUR HUT in
+red with a little flag. Nearest to wow so far, by a distance.
+
+DOESN'T FIT: picked mushrooms and the box told me "Runa buys anything that grows... Runa and Halla both sell a little pot".
+Who are Runa and Halla? I've met nobody. Cost: noticed; a tutorial voice in a game that has been good at not having one.
+
+(0h39) HOLLOWMERE, by moonlight. Lit window, smoke, a baker who shapes frozen dough every morning "In case." Good
+character in two words. Odd the smith on the step: "She's seven... She was going to say something. She had her mouth
+open for it." That's the first line that got me. It says nothing and I can see her.
+
+And Sigga on midwinter night: "The fire had lain down. That's the only way I can say it: lain down, like a dog that's been
+told to." HANG ON. When I said ISKA at the tower the campfire "lies down flat on its sticks". And the girl's stopped
+with her mouth open. THEORY (0h39): somebody said ISKA over this whole valley on midwinter night, and is still standing
+still. I got that because I'd gone the wrong way first and read a stone. That's superb. Two plus two. I felt clever.
+
+Voices: Sigga and Odd do sound different, but both speak in neat little aphorisms ("Iron's no good to
+anybody cold", "You can't hammer a word"). "That's the trade" said twice is the writer nudging me.
+
+Also it's night, late, and the baker's in the square with her dough "every morning" and an old man's sitting on a step at frost.
+DOESN'T FIT: nobody in Hollowmere goes to bed. Noticed.
