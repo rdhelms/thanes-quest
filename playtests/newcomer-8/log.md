@@ -74,3 +74,35 @@ folder too (names like "Sigga", "Halla", "barrow", "toll house", "wolves", "thaw
 - Odd holding his daughter's foot "the way you would hold a tool you had thought was lost... nothing to say about iron". Beautiful, keep it. (He's drawn standing up, not sitting on the bed.)
 - DOESN'T FIT (small): Sigga "has a loaf in each hand", baked, minutes after the first fire in nine days took. When?
 - Everybody crammed in with the fire is a lovely picture. shots/hall-fire.png
+- "You can have the ring," says Marta. "I'll keep the broom." Love her. And a place in a barrow "swept clean with nobody in it... She didn't know who for" for forty years. That's the hook for the next bit. Shiver.
+- "There is smoke from every roof." The first line of the game, answered. I noticed. Lovely.
+- Tova: "Then you're Biscuit." Laughed out loud. "I remember it was a very long breath." OK this kid.
+- "Tell her a name..." opened the typing box with "my name is" in it. That's how to make me type: I only have to finish a sentence. First time I typed. My first two goes went wrong: she said "Tova. Everybody knows that. It's you that hasn't got one", and "The game does not know the word 'biscuit'". TOOL NOTE: the play tool may have sent the "my name is" before my word; I can't tell which. Not counted against the game.
+- DOESN'T FIT: I told her my name is Biscuit, the name she just gave me: "'Biscuit.' ... 'That's your old one... But here you're Biscuit.'" It didn't notice it's the same name. Accidentally funny. Anybody would type that. Cost: noticed; a missed joke.
+- Marta: "Next winter will be colder than this one. She'll be eight." Does it in nine words. OK I'm still in. 
+- TOLD: go up past Gorm's to the tarn at the top of the valley, ask Fenn why. "He'll tell you it's my fault. He'll be half right."
+- Outside: fires lit, smoke, daylight. The village has changed. Nice. Hild wants an empty house made liveable, "three ridges south and one ridge east", wolf on the doorstep. Fixing up a cottage sounds like my farming game, I'd like that; the wolf I'd not. It's marked on the map. Two jobs in opposite directions within a minute.
+- Odd counts out 25 silver: "That's for the sword, if you bought it. If you didn't, buy it." That's how you say thank you for a daughter. Bought it.
+- Gorm's farm, sheep, haystacks: pretty. Robbers took his seed grain. "A farm can lose a winter. It can't lose a spring." Good line. TOLD: robbers "camped south-west, in the trees below the pinewood"; 25 silver to get it back. THEORY: the rude man at the watchtower is one of them ("Everything in this camp was somebody else's once").
+- That's three jobs in ten minutes (Fenn, Hild's house and wolf, Gorm's robbers), two of them fights. The last hour had one thing to do and I always knew what. I'm going to stick to Marta's.
+- 57 min. Fenn: "So you're the Thane... it has less history than a snowflake. I taught Marta Coldhand her letters. I should have taught her sums." Ha. Grumpy old man, a bit stock, but funny. Then FIVE boxes in a row of him. I skimmed. What stuck: something much bigger than Marta is holding the whole winter still, past a gate in the north guarded by dead men; I need a word that's under the Giant's Table, in the south, at night. "in the south, which is the wrong way entirely. These things are always arranged like that." made me smile.
+- "Do the sum." I did do it: same thing Marta did, only huge. Good, that makes the small story the key to the big one.
+- TOLD: Giant's Table, south, a word that only shows itself at night. The dead can't stand it.
+- Looked at the Journal in the Menu so I'd remember tomorrow. Useful. But pages cut off mid sentence.
+
+It's an hour, it's late. Good place to stop: one story finished, the next one set up.
+
+## Retelling (58 minutes)
+
+OK so you know I don't play games. This one's on my phone, you're a nobody walking into a village in the snow and every fire in the place went out on the same night. There's a landlady who hasn't slept for nine days because hers is the last one. And there's this hard old woman, the Elder, sitting by a little girl's bed in a freezing hall, and she says "Who'd miss you?" and when you say nobody she goes "Good" and sends you out for medicine. And the thing is... I won't tell you. You find out what she's doing with her hand on that girl by doing it yourself. Then you've got to light a fire at exactly the moment she lets go. I nearly cried at a cartoon. Then the kid calls you Biscuit. Now I'm the Thane, whatever that is, and there's a whole winter like that girl, up north, with dead men on the gate.
+
+### Against the bar
+- Nearest to wow: Tova's long breath going up, and me pressing Light fire. And saying ISKA and the campfire lying down.
+- Furthest from it: "Wolves found you on the way back" with no wolves. And day/night flipping at the watchtower.
+- What stays: "Nine days is a long time not to be worse." The hand on the furs.
+
+### The first hour
+Would I pay $5 now? Yes. It was like one very good episode of something. If it ended here I'd still not ask for it back. What nearly lost me was the first screen ("A typing adventure", tiny picture, big black hole underneath): in a shop I'd not have got past that.
+
+## Stopped (58 minutes)
+At Fenn's tarn, just been given the next big job. Stopped because the first story ended and it's bedtime, not because I was annoyed. Would I open it tomorrow without anybody reminding me? Yes: I want to know what's holding the winter, and who the swept place in the barrow is for. A bit less keen because what's next sounds like a longer walk and more fighting than what's behind.
