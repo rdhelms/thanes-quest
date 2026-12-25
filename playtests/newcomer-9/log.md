@@ -736,3 +736,29 @@ count it. Eleven" came two minutes apart and could be swapped. And everything is
 5. **Scrolling my phone.** Last. It's what I'd do if this weren't there, and I never feel better after it.
 
 I am less sure of 1 over 2 than it looks. I've just finished it, and that flatters it.
+
+## A public review
+
+**Recommended.** About 3 and a quarter hours, both stories finished.
+
+*I don't play games. A friend sent me this and I finished it.*
+
+You turn up in a frozen village with one fire left and a little girl who isn't well. I won't say more. I didn't have to fight anybody, I never got properly lost, and I cried twice. The people are wonderful, especially the
+little girl and the old lady. You can do up a house.
+
+Four stars, not five. The buttons jump about, one of them whisked me right across the map when I didn't mean it, and it will keep handing you prizes in the middle of the sad bits. And I missed a funeral I'd been invited to, and I'm
+still cross.
+
+## Paying
+
+Would I pay $5? Yes. I'd have paid after the first hour, and at the end I'd think it was cheap. I would not have paid from the title and the achievements list, which looks like a game about bears and a hundred fights.
+
+Would I tell a friend? Yes, two of them by name. "It's a story really. You just tap. It's about an old woman who won't let a little girl go. Don't look anything up. And don't press the coal."
+
+## Anything else
+
+- Would she come back tomorrow? Now it's over, for a bit: her hut, Ash Rest, the seed grain, and to hear what Tova calls her next. Not for the achievements.
+- Side stories done: Fenn's amulet (right there, and I had the word), Hild's croft (it's a farm game), my own hut, Ragna Toft. Not done: the stolen grain (three robbers; the hint that you can ask them came late), Wolf Winter (never
+  asked Toke), Greyback, Brekka's arm (didn't know what to do), Ash Rest (nails).
+- Typing: once, because I had a question there was no button for, and it understood me. It was a treat. I never felt I had to.
+- The long lists of things to ask people (fourteen, sixteen) mix "The girl" with shopping. I only ever wanted two of them.
