@@ -705,7 +705,7 @@ strength back to your spells"; "That's a prime one, that. Not a mark on it" abou
 Do people sound alike? Marta, Tova, Odd and Fenn don't, I'd know them with the names off. But a lot of the rest share one dry, clipped, sad-funny voice: the camper's "Eleven. I've counted them every night" and Runa's "I went up on the roof to
 count it. Eleven" came two minutes apart and could be swapped. And everything is forty: forty years' sweeping, forty years since Fenn's wife, forty winters on the pedlar's frame.
 
-**For anyone?** For me, yes. No fight in the whole game that I couldn't pay, talk to, feed or stand still for. I never touched the sword.
+**For anyone?** For me, yes. No fight in the whole game that I couldn't pay, talk to, feed or stand still for. I never swung the sword I bought.
 
 **What I noticed of the workings**
 - *The cold:* makes a fire feel wonderful. Nags you to light one before you've got a flint.
