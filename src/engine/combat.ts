@@ -7,7 +7,7 @@ import { gainSkill, hasPerk } from './growth';
 import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
 import { auroraUp } from './rare';
-import { keepStill } from './magic';
+import { keepStill, letGo } from './magic';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
 import { PH, PW } from './scene';
@@ -100,6 +100,9 @@ function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
   }
 }
 
+/** How long something struck out of the freezing word's hold takes to come to itself. */
+const LOOSED = 10;
+
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
@@ -109,6 +112,13 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   a.hp -= dmg;
   a.ai.flash = 6;
   a.ai.averted = 0;
+  // A thing held by the freezing word is held for as long as it is let be: struck, it comes loose,
+  // a breath later. The rest of them stay as they are.
+  const loosed = (a.ai.frozen ?? 0) > 0;
+  if (loosed) {
+    a.ai.frozen = 0;
+    a.ai.stun = Math.max(a.ai.stun ?? 0, LOOSED);
+  }
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
@@ -132,7 +142,10 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   // What a blow teaches depends on what it was struck at, not on how hard it landed: there is
   // more to learn from something dangerous.
   gainSkill(sim, skill, 3 + Math.min(4, dmg * 0.3) + (a.ai.lv ?? 0) * 0.5);
-  if (a.hp > 0) return wounded(sim, a, was);
+  if (a.hp > 0) {
+    if (loosed && skill !== 'lore' && def.ai !== 'prey') sim.note(sim.text('loosed', plural(def.name, 1).replace(/^An? /, 'The ')));
+    return wounded(sim, a, was);
+  }
   a.act = 'dead';
   a.t = 0;
   sim.sound('fall', { ...placed(sim, a.x, a.y, 200), k: 1 / Math.sqrt(def.spec.size ?? 1) });
@@ -275,6 +288,7 @@ export function playerAttack(sim: Sim, at?: string): void {
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   if (w?.kind === 'bow') {
     if ((p.cd.bow ?? 0) > 0) return;
+    letGo(sim);
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
     const dmg = (w.power ?? 4) * edge(sim) * (1 + p.skills.archery.lv / 40) * (hasPerk(sim, 'hawkeye') ? 1.25 : 1);
@@ -311,6 +325,7 @@ export function playerAttack(sim: Sim, at?: string): void {
  * player turning to it. With nothing about it goes the way they face, as an arrow does.
  */
 export function castAt(sim: Sim, kind: Shot['kind'], dmg: number, at?: ActorState): void {
+  letGo(sim);
   const near = at ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
   if (!near) return shoot(sim, kind, dmg);
   aimAt(sim, near, kind, dmg);

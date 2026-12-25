@@ -43,7 +43,7 @@ function alsoSays(sim: Sim, def: CharDef, word: string): string | null {
 }
 
 /** Where somebody is just now, by the rooms people are to be found in: "at the inn", "at the Lee Croft, two ridges south". */
-function whereabouts(sim: Sim, id: string): string | null {
+export function whereabouts(sim: Sim, id: string): string | null {
   const c = sim.content;
   const common = c.common!;
   const name = c.chars[id].name.replace(/ the .*$/, '');
@@ -57,6 +57,17 @@ function whereabouts(sim: Sim, id: string): string | null {
   const home = homes(c)[id];
   if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.wildSays, `at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
   return null;
+}
+
+/** Where somebody the hero has met is to be found just now, as the hero would think of it ("at the inn"); null where that is not known, or they are here. */
+export function whereIs(sim: Sim, id: string): string | null {
+  const c = sim.content;
+  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return null;
+  for (const [room, where] of Object.entries(c.common.where))
+    if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return where.replace(/, .*$/, '');
+  const home = homes(c)[id];
+  if (!home || !roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return null;
+  return `at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}`;
 }
 
 /** The name of the house somebody waits for, as they would say it. */

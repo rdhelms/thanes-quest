@@ -134,8 +134,9 @@ white, the picture stops for a moment and shakes, harder and edged in red when y
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left, and one struck down is said to fall. ISKA holds every creature in the
 screen, whatever it was doing, even one still on its way in, and for longer the further off the
-furthest is: long enough to walk to it and past it. Standing still where you said it (no step, no
-blow) keeps it holding, up to thirty seconds. VETH throws whatever is near back across the
+furthest is: long enough to walk to it and past it. Standing still where you said it (no step, blow,
+spell or arrow) keeps it holding, up to thirty seconds. Whatever you strike comes loose, though
+VETH throws a thing as it stands. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off.
@@ -383,6 +384,10 @@ the game:
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
+- **Said another way.** A line the parser has no words for, or would take for something else, is put
+  in words it knows, or answered on the spot, by a list in `src/game/data/tried.ts`
+  (`src/engine/plainly.ts` reads it). Every line a play tester ever typed is kept in `tests/corpus`, with
+  the saved game it was typed in, and `npm run qa -- corpus` types them all again.
 - **What people know.** What you have seen and done is news to somebody. `tell halla about the gate`,
   `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
   would care about and has not been told. They say something to it once, and answer out of knowing it
@@ -645,7 +650,7 @@ TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a p
 
 npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
                          # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
-npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
+npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- way        # a tap-only walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met
@@ -653,6 +658,8 @@ npm run qa -- run        # a new Thane who never fights runs for it each way: ho
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
+npm run qa -- corpus     # every line any play tester ever typed, typed again where it was typed: none may get a refusal it does not deserve
+                         # (tests/corpus, made by tools/playtest/harvest.cjs; PART=1/4, TESTER=name, ALL=1 shows the fair refusals)
 npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- repeats    # how often walking straight on shows the same sentences, picture or hut again, and how many lines two people share,
                          # against targets (VERBOSE=1)
@@ -679,6 +686,7 @@ npm run qa -- told dir   # every piece of news told to everybody who would care,
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
+npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them
 npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true
 npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune

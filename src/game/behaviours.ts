@@ -33,7 +33,7 @@ export const BOUNTY_KINDS = ['camp', 'deadwood', 'crags', 'ruin'];
 export const wantsDoing = (sim: Sim, x: number, y: number): boolean =>
   !sim.state.rooms[wildId(x, y)]?.dead.length &&
   !tamed(sim, wildId(x, y)) &&
-  !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+  !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && !(sim.content.enemies[s.kind]?.undead && sim.atRest()) && all(sim, s.if));
 /** Can whatever keeps a place be got to go without coming to blows: all of it for silver, or all for meat, or by the sun's name? */
 export function peaceable(sim: Sim, id: string): boolean {
   const kinds = (roomOf(sim.content, id)?.spawns ?? []).filter((s) => !s.when && all(sim, s.if)).map((s) => sim.content.enemies[s.kind]).filter((e) => e && e.ai !== 'prey' && !e.habit);
@@ -948,7 +948,10 @@ export const behaviours: Record<string, Behaviour> = {
     const f = sim.state.flags;
     const who = String(arg ?? '');
     if (f['bounty.room']) {
-      sim.say(sim.fill(sim.text(f['bounty.done'] ? 'bounty.remindDone' : 'bounty.remind')), who);
+      // Sent before the thaw to a place that only the dead kept: it has seen to itself, and she wants to be told so.
+      const at = roomOf(sim.content, String(f['bounty.room']));
+      const rested = sim.atRest() && !!at?.spawns?.length && at.spawns.every((s) => s.when || sim.content.enemies[s.kind]?.undead || sim.content.enemies[s.kind]?.habit || sim.content.enemies[s.kind]?.ai === 'prey') && at.spawns.some((s) => sim.content.enemies[s.kind]?.undead);
+      sim.say(sim.fill(sim.text(f['bounty.done'] ? 'bounty.remindDone' : rested ? 'bounty.remindRest' : 'bounty.remind')), who);
       return;
     }
     const n = Number(f['bounty.n'] ?? 0);

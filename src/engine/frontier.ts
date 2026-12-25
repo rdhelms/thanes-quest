@@ -1279,7 +1279,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const let_ = { flag: `let.${id}` };
     things.push({
       id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way),
-      lookWhen: [...(cross?.let ? [{ if: [let_], look: cross.let.replace('%s', way) }] : []), { if: [open], look: hold.beaten.replace('%s', way) }],
+      lookWhen: [...(cross?.left ? [{ if: cross.left.if, look: cross.left.look.replace('%s', way) }] : []), ...(cross?.let ? [{ if: [let_], look: cross.let.replace('%s', way) }] : []), { if: [open], look: hold.beaten.replace('%s', way) }],
       ...(toll ? { try: [toll.offer], tryWhen: [{ if: [open], try: [] }] } : {}),
     });
     // A crossing made by hand: what is to be seen there, who is there, and its own rules, first.
@@ -1649,6 +1649,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(left && biome === 'camp' && !bare ? [{ if: [...f.gone!.if, { quiet: true } as Cond], look: f.gone!.look }] : []),
     ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: saidAt(f.text.campQuiet, X, Y) }] : []),
     ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
+    ...(hold?.cross?.left ? [{ if: hold.cross.left.if, look: describe('', hold.cross.left.look) }] : []),
     ...(hold?.cross?.let ? [{ if: [{ flag: `let.${id}` }], look: describe('', hold.cross.let) }] : []),
     ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),
   ];

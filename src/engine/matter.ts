@@ -70,6 +70,7 @@ function lit(sim: Sim, s: Subject): boolean {
 function fillIn(text: string, word: string): string {
   const them = many(word) ? 'them' : 'it';
   const cap = (t: string): string => t[0].toUpperCase() + t.slice(1);
+  word = word.replace(/^the /, '');
   const out = text.replace(/%s/g, `the ${word}`).replace(/%S/g, `The ${word}`).replace(/%i/g, them).replace(/%I/g, cap(them === 'it' ? 'it' : 'they'));
   return many(word) ? agree(out, word) : out;
 }

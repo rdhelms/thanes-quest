@@ -65,7 +65,8 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('night' in c) return sim.daylight() < 0.35 === c.night;
   if ('quiet' in c) return !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet;
   if ('calm' in c) return !sim.rs.actors.some((a) => threat(sim, a)) === c.calm;
-  if ('at' in c) return c.at.includes(s.room);
+  if ('at' in c) return c.at.some((id) => id === s.room || (id.endsWith('*') && s.room.startsWith(id.slice(0, -1))));
+  if ('thing' in c) return sim.things().some((t) => t.nouns.includes(c.thing)) || sim.rs.actors.some((a) => (a.kind === 'npc' ? sim.content.chars : sim.content.enemies)[a.ref]?.nouns.includes(c.thing));
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
   if ('lit' in c) return !sim.isDark() === c.lit;

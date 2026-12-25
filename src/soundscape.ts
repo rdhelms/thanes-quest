@@ -42,11 +42,13 @@ class Bed {
   set(vol: number, pan: number, t: number, slow: number): void {
     if (vol > 0.0004) {
       if (!this.src) {
+        const loop = this.scape.looped(this.buf, t);
+        if (!loop) return;
         this.src = this.scape.ctx.createBufferSource();
-        this.src.buffer = this.scape.looped(this.buf);
+        this.src.buffer = loop;
         this.src.loop = true;
         this.src.connect(this.filters[0] ?? this.gain);
-        this.src.start(t, (this.src.buffer.duration * 0.37) % 1);
+        this.src.start(t, (loop.duration * 0.37) % 1);
       }
       this.quietAt = Infinity;
     } else if (this.src) {
@@ -139,10 +141,17 @@ export class Soundscape {
     }
     return b;
   }
-  looped = (id: string): AudioBuffer => this.keep(`~${id}`, () => loop(id));
-  private voice = (id: string, k: number): AudioBuffer => this.keep(`${id}/${k}`, () => render(id, k));
+  /**
+   * Until when a sound that is not here yet is on its way from somewhere else (voices.worker.ts), and
+   * goes unheard until it comes: making it here as well would hold up the picture, just as the game
+   * begins. After that, or with nobody making them, one that is wanted is made there and then.
+   */
+  coming = 0;
+  looped = (id: string, t: number): AudioBuffer | null => this.whenMade(`~${id}`, t, () => loop(id));
+  private voice = (id: string, k: number, t: number): AudioBuffer | null => this.whenMade(`${id}/${k}`, t, () => render(id, k));
+  private whenMade = (id: string, t: number, make: () => Float32Array): AudioBuffer | null => (t < this.coming && !this.made.has(id) ? null : this.keep(id, make));
 
-  /** A sound made somewhere else (voices.worker.ts), to be kept for when it is wanted. Whatever is wanted before it comes is made there and then. */
+  /** A sound made somewhere else, to be kept for when it is wanted. */
   take(id: string, d: Float32Array): void {
     this.keep(id, () => d);
   }
@@ -234,8 +243,10 @@ export class Soundscape {
     let k = Math.floor(this.roll() * n);
     if (n > 1 && k === this.last.get(id)) k = (k + 1) % n;
     this.last.set(id, k);
+    const made = this.voice(id, k, t);
+    if (!made) return;
     const src = this.ctx.createBufferSource();
-    src.buffer = this.voice(id, k);
+    src.buffer = made;
     src.playbackRate.value = cue.k;
     const g = this.fader(cue.vol);
     const pan = cue.pan ? panner(this.ctx, cue.pan) : null;

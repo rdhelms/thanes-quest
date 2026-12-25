@@ -2090,7 +2090,8 @@ describe('a Thane at home', () => {
     sim.p.hp = 3;
     expect(type(sim, 'sleep')[0]).toContain('Lie down in this hall and you would not get up');
     expect(sim.p.hp).toBeLessThan(4);
-    expect(type(sim, 'look at the bed')).toEqual([content.text.notHere]);
+    // (The only bed there is Tova's.)
+    expect(type(sim, 'look at the bed')[0]).toContain('girl of about seven');
     sim.state.flags['hearth.lit'] = true;
     sim.enterRoom('hall', 160, 120);
     expect(type(sim, 'look at the bed')[0]).toContain("A bed made up for you beside the Elder's hearth");

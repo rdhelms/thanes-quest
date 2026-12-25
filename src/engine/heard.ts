@@ -282,7 +282,7 @@ export class Ear {
     for (const a of sim.rs.actors) if (a.kind === 'npc') (sim.content.chars[a.ref]?.hears ?? []).forEach((d, k) => each(`${a.id}/${k}`, d, a.x, a.y));
     // Ravens over a kill one place off are heard from here on a still day, as they are seen.
     if (tick % 40 === 0 && this.roll() < 0.12 && windHere(sim) < 1.5 && !flyLow(sim)) {
-      const sides = ravensNear(sim);
+      const sides = ravensNear(sim, (['n', 'e', 's', 'w'] as const).filter((s) => made(sim.content, sim.room.exits?.[s] ?? '')));
       const side = sides[Math.floor(this.roll() * sides.length)];
       if (side) say('raven.far', 0.3, { vol: 1, pan: side === 'e' ? 0.7 : side === 'w' ? -0.7 : 0 });
     }

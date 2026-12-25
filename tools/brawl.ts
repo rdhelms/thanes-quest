@@ -4,7 +4,7 @@ import { beaten, moveOf } from '../src/engine/foes';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, Intent } from '../src/engine/types';
 
-export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean }
+export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; says?: boolean }
 export const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 export const DECENT: Skill = { react: 6, guards: true, drinks: true };
 /** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
@@ -12,6 +12,8 @@ export const TAPPER: Skill = { react: 16, guards: false, drinks: false };
 
 /** Somebody whose fights wait for them, and who has learned what each sign means: answers every one, and strikes what is left open. */
 export const READER: Skill = { react: 2, guards: false, drinks: true, reads: true };
+
+/** `says`: and says ISKA, if they know it, as often as it can be said, once anything means them harm. */
 
 /** Still to be fought: not dead, nor running, nor on its knees. */
 const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead' && !beaten(a);
@@ -48,6 +50,10 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
     if (who.drinks && p.hp < p.maxHp * 0.35 && p.inv.potion && wait <= 0) {
       it.push({ t: 'say', line: 'drink potion' });
       wait = 14;
+    }
+    if (who.says && p.words.includes('word:iska') && !(p.cd['word:iska'] > 0) && foes.some((f) => f.ai.seen > 0)) {
+      send([...it, { t: 'move', dx: 0, dy: 0 }, { t: 'say', line: 'iska' }]);
+      continue;
     }
     // Guarding: notice a wind-up, and get the shield up a reaction time later.
     const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60);

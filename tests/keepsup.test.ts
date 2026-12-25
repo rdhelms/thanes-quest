@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { Sim } from '../src/engine/sim';
 import type { Value } from '../src/engine/types';
 import behaviours from '../src/game/behaviours.ts?raw';
+import { behaviours as acts } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { promises } from '../tools/promised';
 import { untimely } from '../tools/times';
 import { game, offered, says, type } from './helpers';
 
@@ -68,6 +70,10 @@ describe('first light', () => {
     expect(unused).toEqual([]);
   });
 
+  it('does nothing behind the back of whoever was told of it', () => {
+    expect(promises(content, acts)).toEqual([]);
+  });
+
   it('is when Ragna Toft is buried, and can be waited for at the ford', () => {
     const sim = at('ford', RAGNA, 230, 150);
     expect(sim.rs.actors.some((a) => a.ref === 'mournerman')).toBe(true);
@@ -80,11 +86,36 @@ describe('first light', () => {
     expect(sim.rs.actors.some((a) => a.ref === 'mournerman')).toBe(false);
   });
 
-  it('comes to the ford without the player, too', () => {
+  it('is stood through at the ford, for whoever asked for her to come', () => {
     const sim = at('oldroad', RAGNA);
-    until(sim, () => !!sim.state.flags['bier.buried']);
+    until(sim, () => !!sim.state.flags['bier.light']);
+    expect(sim.state.flags['bier.buried']).toBeFalsy();
+    until(sim, () => sim.daylight() > 0.5);
+    sim.enterRoom('ford', 230, 150);
+    expect(sim.drain().map((e) => ('text' in e ? e.text : '')).join()).toContain("won't bring her over without you");
     expect(sim.state.flags['bier.buried']).toBe(true);
-    expect(sim.state.flags['bier.seen']).toBeFalsy();
+    expect(sim.state.flags['bier.seen']).toBe(true);
+  });
+
+  it('is when the boy is given his place, with whoever carried him home there', () => {
+    const sim = at('hall', { ...LIT, 'winter.broken': true, 'winter.tick': 1, 'sol.said': true, 'boy.home': true });
+    expect(until(sim, () => !!sim.state.flags['boy.laid'])).toContain('You carry him in');
+    expect(type(sim, 'ask marta about the boy').join()).toContain('He has the place');
+  });
+});
+
+describe('Eldmark', () => {
+  it('goes home when the ground is dry, and not before somebody has come up to be told', () => {
+    const sim = at('wild_1_-6', { ...LIT, 'winter.broken': true, 'winter.tick': 1, 'dawned.winter.broken': true, 'thaw.home': true, 'pass.wild_1_-6': true, 'let.wild_1_-6': true }, 236, 150);
+    sim.state.tick = 200_000;
+    sim.enterRoom('wild_1_-6', 236, 150);
+    sim.drain();
+    expect(one(sim, 'look at sledge')).toContain('House-timbers');
+    expect(one(sim, 'talk to asgerd')).toContain('away east');
+    sim.step();
+    expect(sim.rs.actors.some((a) => a.ref === 'asgerd')).toBe(false);
+    expect(one(sim, 'look at tracks')).toContain('Two ruts');
+    expect(one(sim, 'look')).toContain('nobody sits by it');
   });
 });
 

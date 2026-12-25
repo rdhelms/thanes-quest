@@ -978,10 +978,9 @@ export class Renderer {
     if (!dark) {
       // Ravens going round over a kill in the next place over, small against the sky that way.
       if (outdoors) {
-        // (To know, the next place has to be made: one at a time, a frame apart, not all at once.)
-        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s]);
-        const slow = next.filter((s) => !made(sim.content, sim.room.exits![s]!));
-        for (const side of ravensNear(sim, next.filter((s) => !slow.includes(s) || s === slow[0]))) {
+        // (To know, the next place has to be made: that is done a little at a time, see ahead.ts.)
+        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s] && made(sim.content, sim.room.exits[s]));
+        for (const side of ravensNear(sim, next)) {
           const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
           // Before a storm they fly low.
           const cy = Math.max(12, sc.walkTop - (flyLow(sim) ? 22 : 52));

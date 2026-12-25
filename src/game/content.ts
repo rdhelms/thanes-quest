@@ -29,6 +29,7 @@ import { common } from './data/common';
 import { tidings } from './data/tidings';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
 import { sounds } from './data/sounds';
+import { tried } from './data/tried';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
@@ -588,7 +589,7 @@ const spells: Record<string, SpellDef> = {
 
 const words: Record<string, WordDef> = {
   veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.', struck: 'VETH! What is near you is thrown back.' },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and keep the word.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and let it be. Strike one of them, and that one comes loose.' },
   orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
   sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow, and turn their faces away.' },
 };
@@ -1093,6 +1094,7 @@ export const content: Content = {
   wildlife,
   drawn,
   // What a thing is made of answers a spell as it does a runeword.
+  plain: tried,
   matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
   spellwork,
   fight,

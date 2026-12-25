@@ -385,6 +385,29 @@ describe('quiet country', () => {
   });
 });
 
+describe("the Elder's work after the thaw", () => {
+  it('is never to put down the dead, who have sat down; and sent before it, she asks only to be told that they have', () => {
+    const thawed = (): Sim => {
+      const sim = game('hall', 160, 140);
+      sim.state.flags['winter.broken'] = sim.state.flags['thaw.home'] = true;
+      return sim;
+    };
+    for (let n = 1; n < 14; n++) {
+      const sim = thawed();
+      sim.state.flags['bounty.n'] = n;
+      sim.behaviours.bountyOffer?.(sim, 'Marta');
+      const room = roomOf(content, String(sim.state.flags['bounty.room']))!;
+      expect((room.spawns ?? []).some((s) => !content.enemies[s.kind].undead && content.enemies[s.kind].ai !== 'prey'), room.name).toBe(true);
+    }
+    const at = findNear(content, 0, 0, ['deadwood'], 20, 3, (x, y) => wantsDoing(game(), x, y))!;
+    const sim = thawed();
+    setJob(sim, at, 'Marta');
+    sim.drain();
+    sim.behaviours.bountyOffer?.(sim, 'Marta');
+    expect(sim.drain().map((e) => (e.t === 'say' ? e.text : '')).join(' ')).toContain('Go and see that they have there');
+  });
+});
+
 describe('the country further out', () => {
   /** The places of these rings: what opens and fills their descriptions, and what lives in them by day and night. */
   const country = (from: number, to: number) => {

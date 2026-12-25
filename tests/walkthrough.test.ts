@@ -386,10 +386,13 @@ describe('a Thane', () => {
     expect(bot.say('talk to elder')).toContain('First light');
     bot.door('village');
     expect(sim.state.flags['bier.buried']).toBeFalsy();
+    // A first light the Thane did not come to is stood through, and she is brought over when he does.
     bot.say('wait until dawn');
-    expect(sim.state.flags['bier.buried']).toBeTruthy();
+    expect(sim.state.flags['bier.buried']).toBeFalsy();
+    bot.travel('ford');
+    expect(sim.state.flags['bier.seen']).toBeTruthy();
     elder();
-    expect(bot.say('talk to elder')).toContain('the ford at first light');
+    expect(bot.say('talk to elder')).toContain('stone');
     bot.door('village');
     bot.meet('odd');
     sellAll(bot, 'pelt');

@@ -126,6 +126,30 @@ describe('ISKA', () => {
     expect(sim.p.hp).toBe(hp0);
   });
 
+  it('lets go of whatever is struck, and is not kept by somebody who goes on shooting', () => {
+    const { sim } = archer(60, 140, 200, 140);
+    const him = sim.rs.actors.find((a) => a.kind === 'enemy')!;
+    const other = { ...him, id: 'other', x: 230, y: 160, ai: { ...him.ai } };
+    sim.rs.actors.push(other);
+    him.hp = other.hp = 200;
+    sim.teach('word:iska');
+    sim.give('bow');
+    sim.p.weapon = 'bow';
+    type(sim, 'iska');
+    for (let i = 0; i < 150; i++) sim.step();
+    expect(him.ai.frozen).toBeGreaterThan(0);
+    sim.drain();
+    sim.step([{ t: 'attack' }]);
+    for (let i = 0; i < 40 && him.hp === 200; i++) sim.step();
+    expect(him.hp).toBeLessThan(200);
+    expect(him.ai.frozen).toBe(0);
+    expect(notes(sim).join(' ')).toContain('comes loose of the word');
+    // The other is held yet, but the word runs down.
+    expect(other.ai.frozen).toBeGreaterThan(0);
+    for (let i = 0; i < 210; i++) sim.step();
+    expect(other.ai.frozen).toBe(0);
+  });
+
   it('says that the arrow stopped', () => {
     const { sim } = archer(60, 140, 200, 140);
     sim.p.words.push('word:iska');
