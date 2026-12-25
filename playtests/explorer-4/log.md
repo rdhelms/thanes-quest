@@ -985,3 +985,39 @@ And you can WRITE A NAME IN THE BOOK. You type it. That's a typing game being a 
 - DOESN'T FIT, worse: ASK OLD MAN ABOUT ASGERD: "I only know what's written down." He wrote down all hundred and six of them. She's one. She's camped a day east of him with the moot-hall door! And she's looking for where her mother went, and he's the man who knows "who went where". ASK ABOUT ASGERD'S MOTHER, same line. TELL HIM ASGERD IS AT ELDMARK NICK gives me his speech about forty years. The two ends of a story are in the game and they don't touch. I wanted to carry that word more than I've wanted to do anything since the coal.
 - ASK ABOUT REEVE: "The reeve? I only mentioned it. There's no more to it than I said." IT.
 - LOOK UP RAFN: 'The game does not know the word "rafn".' It's written on a box in my bag.
+
+## 10h34 to 11h03. The other side of the wall, a robbery in the fog, and a man on my road
+
+West through Tally Gap and there's more country BEHIND the wall. "The hills are further apart on this side." The Wolf Wood, the Lone Steading, the Kept Moot ("The ground inside the ring is unmarked. Nothing has crossed it but you"), the Drowned Thicket, Smoke Camp, the Widow Grove. Eleven hours in and it's still opening. That's vast. I'd believed the map's edge was the edge.
+
+The Lone Steading: chest in wet grass, "Somebody meant to come back for it." Good. The hut: "Inside there is a cold hearth, a broken stool and a puddle." That's the same stool and the same puddle as the last hut, under a roof with no hole in it.
+- DOESN'T FIT: identical interior line at two huts, half an hour apart, and this one's roof is drawn whole, so where's the puddle from? COST: the second time I read it the place turned into a list. And no "What does this place need?" here, no word why this hut isn't one I can fix.
+
+The Drowned Thicket (shot: fox-hare-dead-man). A dead man sitting in the middle of a dead wood, and in front of him "A fox is creeping up on a hare with its belly to the ground, a step at a time." I pressed Watch the fox: "It hunts by ear: head cocked, quite still, and then a high leap." And while I stood there it caught the hare. By itself. In front of the man who'd sat down. Nobody wrote that. The place made it. That's the thing Skyrim promises you and mostly doesn't do. NEAR WOW.
+Then the note at the bottom, "Light Foot: Beasts, and whatever keeps a place, let you a", cut off by its own box. 
+
+Smoke Camp: three men, "Go round." TALK TO BANDIT: "Toll. It's whatever you've got. Today that's all of it." Then he doesn't come and take it. I stood there several minutes, swinging a spear at nothing, and three men who'd demanded everything watched me.
+- DOESN'T FIT: the demand and the standing still. Also TELL CHIEF THE WINTER IS OVER: the same toll line. Tally Gap's reeve went home. Nobody's told these.
+- ATTACK CHIEF: "You are not close enough." It won't walk me there, though it walks me to boxes.
+Then THE MIST CAME DOWN. The tents went to dots, the men went to dots (shot: camp-in-the-mist). So I walked to their frozen box and opened it under their noses: 44 silver, a whetstone, "a letter that has been wet and frozen so many times that it is only a letter now." And walked away. I don't know if the game even thinks the fog hid me. It felt like it did. Best heist in years.
+- SNEAK first gave: "There is nowhere to hide that a wolf's nose would not find... with snow down your neck." In fog so thick I couldn't see the trees, with no wolf, and no snow. DOESN'T FIT. I still did it.
+
+Coal home, out along the road to the Cold Steading. Dagny's come. (shot: dagny-came) A charcoal mound smoking in the yard, red window, a road that wasn't there. "Sit upwind. You'll thank me." On the winter: "It's over, they say. I've kept my hood." On the house: "The patch in the roof is yours. It's the straightest thing in the house." On Torunn next door: "Give my regards, if you go. I won't." Every line a person. 
+
+Then on the road between, a man I'd never seen walking the other way. "Something to eat," says Snorri, and shifts the pack. "From your Hut, for the Cold Steading." (shot: somebody-on-my-road)
+From MY hut. The first hut, the one I fixed the first night. Food's going from there, up a road that only exists because I lit a fire at Ash Rest, to a woman who's there because I patched her roof, past a dead man who's sat down because of what I did at the end. And I asked him about the road: "It goes where people live. That's how you get a road." 
+I put my cup down. That is the closest the game's machinery has come to its writing, and it's the best thing in it after the ending. It should be in the first three hours.
+- Small: "From your Hut" with a capital H is a form letter showing. "From your place" would do.
+
+Ash Rest. "Torunn the woodcutter lives here, and not alone." TELL TORUNN DAGNY SENDS HER REGARDS: "Dagny? The Cold Steading. One ridge east and one ridge north."
+- DOESN'T FIT: Dagny asked me to give her regards. It's the only errand anyone's given me all evening and it can't be run. That's twice today (Asgerd and the old man) that somebody handed me something for somebody and there was nobody at the other end.
+- "An old man" by the woodpile, resting: "I'm resting. I walked here." ASK ABOUT NAME: "'I don't know,' and then, in case you were in any doubt, 'no.'" That joke-line's come up for three different people.
+Deeds, read to the end: still no houses, no Dagny, no Torunn, no Hild, not the book, not the white hart. "Felled 16 foes, and walked away from each." The best thing I did for this valley isn't a deed. 
+
+## Stopped
+
+02:58 by the clock on the wall (about 1 h 40 min since I sat down at 01:16; 11 h 03 min on the game's own clock, which is what I'll count as hours played). About 1 h 50 on that clock after the end page.
+
+I was standing in Torunn's yard having failed to pass on somebody's regards. I stopped because it was a good place to stop, and because I'd begun to see round the back of it: the same puddle, the same "somebody will come, in the next day or so", people who say one good thing and then repeat it. What kept me after the end was, in order: seeing whether the dead had sat down; the houses; and "what's behind the wall". What ended it was that nobody I met had anything for me to carry that anyone would take.
+
+Would I open it again? Once, probably, next weekend, to go further west and to put somebody in the Cold Croft. Not for the bounties. So: finished, honestly, apart from a wander.
