@@ -158,3 +158,20 @@ At Fenn's tarn, just been given the next big job. Stopped because the first stor
 - I take it back about SOL. Said it again at my fire and the whole picture went from midnight to noon. "For a moment it is noon here, whatever the hour." shots/sol-noon.png. WOW. Why didn't it do that the first time, under the Table, when I was looking for it? That should have been the moment.
 - DOESN'T FIT: I'd just hit a dead man in the face with the sun ("The dead flinch from it as from a blow"), he's got half a health bar over his head, and the game says: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." North is a cliff; he shuffled off left. And I was tapping Hit at the time, not standing still. shots/has-not-seen-you.png. Cost: laughed, stopped being scared of them.
 - Want to go home with the coal, but the button hides whenever one of these is about, without saying why.
+- Home. "Wipe your feet," she says. And Tova learning to knit with purple wool: "It is Marta's own muffler, unravelled." And the purple's gone from Marta's neck in the picture. Oh, that's gorgeous. The only colour she had. Nobody explained it. shots/muffler.png. I'd come home for these two every time.
+- DOESN'T FIT (tiny): Tova's "sitting by the hearth" knitting; she's drawn in bed as before, no wool.
+- Tova: "It was Marta's muffler. Now it's yours. It's got a hole for your head. That was a mistake, but it works." And then "Marta says it's a long way north. I don't know how far a long way is." I'd cry if I wasn't laughing. And he's WEARING PURPLE now, in the picture. That is the nicest thing a game has ever given me.
+- Marta: "Nobody has ever come back down that road. Be the first, Thane." Fine; a bit film-trailer.
+- Told Marta about Hild: "Hild has moved in at the Lee Croft. I'd not have put money on it. I'm glad I hadn't any." It parrots my sentence back, then a joke that could be anyone's. The telling-news thing feels like a machine next to Tova.
+
+## Stopped (1 h 41)
+In the hall, with the muffler on. Kids' packed lunches to do. Stopped because it was a lovely place to stop. Would I open it tomorrow? Yes, without being told. I want to go north in my muffler. The middle of tonight (white fields, waiting for Hild, waiting for night) nearly had me on my phone's other apps, twice; the hall pulled me back.
+
+## Retelling (1 h 41)
+
+So I'm the Thane now and basically I'm a handyman. This woman had been sleeping on the pub floor so I fixed the roof of an empty cottage, and there was a wolf on the step and you can just give it some ham. Then she walks up the road and looks at the roof, and goes in with her bundle and comes out without it. That's all. I was so pleased. Then I had to get a magic word off a giant stone table and it only shows at night, and you say it and midnight turns into noon. And when I got home the little girl had unravelled the old lady's purple scarf and knitted me a thing with a hole in it. There's a gate up north with dead people on it. I'm going up there in my scarf.
+
+### Against the bar
+- Nearest to wow this time: the muffler. Then midnight to noon.
+- Furthest: standing "Chilled" on the step of the house I'd just heated, waiting for somebody to turn up; "has not seen you" from a man I'd just set the sun on.
+- What stays: "I don't know how far a long way is."
