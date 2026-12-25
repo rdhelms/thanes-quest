@@ -141,3 +141,20 @@ Cost: the best scene in the game goes flat for a minute, and I'm tapping about f
 a fire myself. The bottle and the log then show in the picture. I like that. "It won't take," she says.
 "It wants a spark; and it wants the spark to be let live." So: a flint, and then get her to let go.
 "Halla... has a flint on a string round her neck." Clear. Off to the inn.
+
+20:01. Halla gives me the flint, and a horn with three coals in. "Out past the valley, though, they say a fire will
+still take." So that explains the campfire, TOLD held. DOESN'T FIT: she says it as if I'm about to set out,
+"Take them, for all the good they'll do. They never last past the bridge", and I've BEEN, and come back. I went without
+asking her, because the note about the flint only showed after I'd left. Cost: noticed only, and I froze on the way home.
+Lit a pinch of straw and it lay down and went out. Nice to see it for myself.
+
+20:02. Struck the flint, flame lay down. "It won't take," says Marta, "while I—". Talked to her. "If I stop,
+she breathes out. She has been breathing out since midwinter." !!! That is such a good idea. "And if it doesn't catch?"
+Then: "She stops." And there is actually a little line of white breath going up in the picture (shots/10-breath.png),
+and I had to press Light fire MYSELF. I hurried. On my sofa, for a pixel girl.
+It caught. "Then it moves... cries, thin and furious." The dark hall went gold and the whole village had come in
+behind me, Odd first (shots/11-hall-lit.png). THIS IS THE WOW. Only that a line spoils a bit: "It is the best noise you
+have heard in this valley." I know. You don't have to say it. And a trophy box "As Good as Your Word +5" plopped on
+top of it a second later, with a 6 in a red dot. Like someone clapping in the middle of the last note.
+Puzzle was fair: dead hearth, flint, word, all shown before.
+DOESN'T FIT, small: she makes me Thane. After one day? I fetched a bottle. OK, it's the title of the game.
