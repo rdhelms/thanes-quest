@@ -77,3 +77,39 @@ Fishing hole: hauled the line. A boot, with a pike living in it "which regards y
 "You feel you have been paid to go away." Laughed out loud. This is the funniest thing in the game so far and it was nowhere near the path.
 Picked frostcaps; brewing gets explained in a pop-up. Bit gamey but ok. 
 Ravens circling to the east. Of course I'm going to look.
+(14:56, clock 1h07) East of the hole: two wolves on a kill, ravens. "A wolf looks up from a kill and lowers its head at you". SHOUT did nothing I could see to the wolves but the ravens went up.
+Took them on with a hatchet. Fight is turn-taking: caption tells you what's coming ("teeth first" / "goes flat to the snow, its weight all behind"), yellow ! quick -> guard,
+red ! heavy -> step aside, then OPEN -> strike. I get it and I like it: it's reading, not reflexes. Ran out of breath halfway and it got tense; the hurt wolf ran off. 
+I had a third of my health left. About five minutes. One of these is good. I would not want fifty.
+Haunch off the wolves' kill ("nobody else's now"), fire, cooked it, back to full health. And the fire STAYED UP. After an hour of people telling me fires lie down, that was a small
+relief I actually felt. So whatever it is, it's a circle round the village. THEORY 1 confirmed for me: it's drawn in to that hearth. shots/fire-by-the-kill.png
+Then dusk, stars, an owl, the fire lighting a patch of snow: shots/night-fire.png. Lovely. "Something comes to the edge of the light once, and looks, and goes away again."
+"sleep by the fire" the first time only sat for an hour (not dark enough?) without telling me why. Meh.
+DOESN'T FIT: (tiny) morning text: fire "is down to embers"; picture has it blazing the same as last night.
+Frostcap eaten: "It tastes of cold earth and old pennies". Healing.
+This is a survival-ish open world bolted to a Sierra parser and I did not expect that and I'm quite happy.
+
+## Retelling (clock 1h13)
+"OK so you walk into a frozen valley and every fire in the village has gone out on the same night, except one at the inn and this woman hasn't slept in nine days feeding it 
+sticks. The village elder's got a sick girl in the freezing hall and she asks 'who would miss you?' and when you can't answer she says 'Good.' You're the disposable one. 
+And I'm fairly sure the elder is what's wrong. I was supposed to go south for medicine and instead I climbed a rock and saw the whole map and went the other way, and I hauled up 
+a fishing line and there was a boot with a pike living in it. You type stuff. It mostly understands. I tried to warm myself on the blacksmith and he told me why he's sat outside."
+
+### Against the bar
+Nearest wow: the map unrolling after climbing. Second: "They won't let me sit with her. I make a noise."
+Furthest: three different people saying the exact same goodbye joke.
+What would stay: the eleven loaves with one small one.
+
+## The first hour
+Would I pay $20 now, or ask for it back? Keep it. The village is better written than most things I bought this year, and there's clearly a lot of country. Worry: is the country full of things, or full of trees?
+(14:58, clock 1h20) "The Stray": Gorm's lost ewe! He told me "She'll be bones by now." G in a ring on the fleece. "She is looking at you as if you were late." "It appears that you now have a sheep." 
+Delighted. I put it together from the G-in-a-ring he mentioned in passing. TOLD (she's bones): false, in the best way.
+Tasting wild herbs teaches what they do, and wolf's-beard makes you "Keen": little icons at the edge of the picture smelling what's next door (skull north). Clever little system.
+DOESN'T FIT: having got the sheep, she isn't in the picture. "where is the sheep": "Just behind you, where she has been the whole way, looking as if it were your idea." Lovely line, but there's nothing behind me. 
+And "take sheep" straight after: "It takes rather more than one the other way", as if I hadn't got her. "call the sheep": "Not here, at any rate." So I had a sheep, she ran, she's not here, and she's behind me. Deflating, because I'd really wanted to see her trot after me.
+Fingerpost: "ELDMARK, THREE DAYS. Under that somebody has cut, later and smaller: NOT ANY MORE." Good dry line, and it matches what Sigga said.
+The tarn. Amulet glints in the middle, really drawn. Skipping a stone on the ice: "It skips twice and runs on over the ice, singing". I've heard ice do that. Good.
+Fenn's hut: free book of Flame, "The letters crawl, then settle. You understand, suddenly, how fire is spoken to. It is mostly a matter of tone." Fun. Bed: "It looks read in." Shelves: "One has teeth marks, from the inside."
+DOESN'T FIT: "look at rug" -> "Bare boards, worn pale between the table and the shelves, and swept." There's a huge bright round rag rug in the middle of the floor. shots/hermits-hut-rug.png. Of course I tried to look under it: it's an adventure game! It cost me the belief that the picture means anything in here.
+DOESN'T FIT: "look at window" -> "You see nothing like that here." Big window with sky in it. "look at herbs" (two bunches hanging) described the mushroom in my bag. "read a book from the shelf" re-read me the Flame book.
+DOESN'T FIT: "go to hut" -> "You see nothing like that here." and then I was in the hut.
