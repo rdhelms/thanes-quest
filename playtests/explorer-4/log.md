@@ -427,3 +427,31 @@ Fought the dead man. Parry on the gold mark, three cuts, parry. It takes about s
 Then I tried to do right by him, which is what a tabletop player does:
 - BURY DEAD MAN: "Water runs over the stones at the mouth of the gap. You leave it be." PRAY FOR DEAD MAN: the same. BURN BODY: "You say it very quietly, at your own coat. It steams."
 - DOESN'T FIT: three sensible things to do with a body in a game about the dead not resting, and the game talks about water and my coat. This costs more than the cave. The whole story is the unburied dead and I'm not allowed to try burying one.
+
+## 3h13 to 3h34. Behind the wall again: the Last Hold, the trodden road, the Far Mile
+
+Slept by my own fire at Stag Spring: "Something comes to the edge of the light once, and looks, and goes away again." Good. North through the gap.
+
+The Deep Boughs: "Rag, and frozen leather, and a button: they have been walking north through here for a long time." The button is the whole sentence. An editor would cut "frozen leather" and leave the button.
+
+A hut with three robbers in the yard. "This roof's ours," one calls, "and we're not sharing." I offered them work and got the price instead: "Fifteen silver, and it's yours. One snowdrift's much like another." Paid it. "It is counted twice. Then they pick up what they can carry and go off over the snow, and do not look round." That's a tabletop moment. I could have fought or shot or bought, and I bought, and the men had a shrug in them. I took 11 silver and a draught from their chest after, so it cost me next to nothing, which is a bit silly of them.
+
+- DOESN'T FIT: they've been living under "our roof", and KNOCK ON DOOR says "Inside there is a cold hearth, a broken stool and a drift of snow." No bed, no ash, no bones from supper. Three men were holding this place and there's no trace of three men.
+- DOESN'T FIT: standing at the step, GO IN: "Nothing happens, though you were quite sure about it." ENTER HUT: nothing at all, not a word. Smug or silent, in front of a door.
+- DOESN'T FIT: talking to the bandits, ASK ABOUT THE DEAD and TELL BANDITS THE DEAD ARE COMING got no reply of any kind.
+
+North of there: "A broad trail has been trodden through the snow here by a great many people walking one behind another. It goes north, and nobody has come back down it." I stopped and read that twice. Then I went up it, obviously.
+
+(shot: dead-against-the-cliff) The Bare Shoulder. The trail runs straight at a cliff and stops, and they're standing at the foot of it with their noses to the rock. "...the way people wait at a door that has not been opened yet. None of them turns round." There is no door here. The Gate's five ridges east. They've come up the shortest way north and hit rock, and stood. I worked that out from the map. Nobody told me. This is as good as anything I've had in a game this year.
+
+TALK TO DEAD: "You take the nearest of them by the shoulder and try to turn it round. It is like trying to turn a post. When you let go, it is facing the rock again, as near to it as it can get." Better still, because it does what I'd have done.
+
+And a skeleton facing the other way about it: "Somebody lay down here on their side, knees up, the way you lie down by a fire. There was no fire. Their pack is still under their head." Hard editor keeps every word. And BURY BONES, at last, gets the true answer: "The ground is as hard as iron. Nothing will go into it, or come out of it, until the winter ends." So that's why nobody's buried! Why couldn't it say that over the man I'd killed?
+
+- DOESN'T FIT: "Their pack is still under their head." SEARCH PACK: "Their pack is still under their head." SEARCH BONES: the whole description again. Don't put a pack under a dead man's head if I can't open it.
+- TELL THE DEAD THE GATE IS EAST: "You have no answer to that yourself, and there is nobody here to ask." I know something they need and there's no way to say it. That's a hole right at the most interesting place in the game. COUNT THE DEAD: "You try. The snow goes on being snow." That's a stock joke in front of sixteen corpses. Wrong room for it.
+- DOESN'T FIT: at the Far Mile the button says CLIMB TO THE TOP. I get a view east, south and west and not a word about north, where the dead are looking and I'm looking. Then CLIMB OVER THE WALL: "You get a hand on the rock, and then a foot, and then the ice decides the matter for you. You sit in the snow at the bottom of it and think kindly of passes." (Funny.) So have I been to the top of this thing or not?
+
+THEORY: nobody's letting them through because the gate wants relieving and nobody has come. The Thane's cup on Marta's table is for whoever will. If Marta's word holds one girl from going, it's holding the whole queue.
+
+Was it worth it? Yes, easily. This is off every road, no quest sent me, and it was the best twenty minutes since the wall.
