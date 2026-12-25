@@ -541,3 +541,11 @@ when she gave it to me. "Don't sneeze." OH MY GOD. It's for the CHILD.
 20:55. Said it WITH her. "For the space of one word there are two people holding it. Her lips stop." I took the weight off her. That's any mother's dream, that is, somebody coming in and saying
 I've got it for a minute. I'm properly crying. Marta was "Who would miss you? Good" and now I know why it had to be me.
 "You are now known as RENOWNED. Choose your reward in Quests." Oh go AWAY.
+
+20:55. I gave it to her. The coal. "One, and what you can carry in your arms." The snow comes down all at once, "the wind gets up", the raven "catches itself, and flaps away north, complaining". "the smell of a
+hall with a fire at one end and a door at the other." And she gathers him up "and bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake." And
+there's just two knee prints, and me. (shots/55-knees.png)
+"You did not say the sun's name. It comes up anyway."
+I'm in bits. The thing I pressed by accident and shouted at for half an hour is what the whole game was about. That's the best ending of any game I've ever played, which isn't many, and better than most
+telly this year. THE wow. I guessed it one minute early, the coal, and that was exactly the right amount.
+Hard editor: "Stiffly at first, and then not stiffly" fine. I'd cut nothing, for once.
