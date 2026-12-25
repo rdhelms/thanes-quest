@@ -1107,3 +1107,68 @@ Most costly first. Kinds: PARSER (sensible words refused or misread), FORGETS (s
 18. **The kettle, Rafn's box, the coffin, the box in the fog.** Little ones nobody sets you. All fair, all better than any chest.
 19. **Making houses.** A list, not a puzzle, and still what I'd go back for.
 
+## Against the bar
+
+**Where it got there.** "Someone who plays it should say wow": I did, without wanting to, at the map after the Grey Crags; the dead with their faces to the rock where there's no gate; "She stops"; the drift going clear over the boy; GIVE COAL TO HER; and the two of them in the barrow under Tova's blanket, which nobody sends you to see. "Stories that stay": the main one is one idea (holding someone costs everyone) told twice at two sizes, and the magic, the weather, the fires and the dead are all that same idea. I didn't know a game this size could do that. Typing is the richer way to play, truly: the dog's name, the hare, lighting the robbers' fire, VETH at the child's bed, none of those would I have found on a button.
+
+**Deep and vast?** Vast: yes, more than it's any right to be. It earns it with things you can see before you get to: the oak on the skyline for an hour, the towers, the howl "to the west" and then "close by to the west", feet all going one way, and another country behind the wall at hour ten. Deep: in people and in the past, yes, very. Marta's drawer with one glove in it is deeper than most games' whole histories. In the ground, no: one room under the tower, and the hole at Stag Spring is painted on. And the lived-in feeling is in two layers that don't always meet. There's a natural layer (deer with a bedding wood and a feeding fell, foxes that catch hares, ravens that mean a kill, food moving down my road) that works whether I look or not. And there's a layer of set lines printed over the top of it that keeps getting caught out.
+
+**Do the systems hang together?** What I found, how, and whether I'd keep it:
+- Runewords: a stone I tripped over by going the wrong way. Same rule everywhere, in every fight, on weather, fire, light, animals, people. The best magic system I've played with. 
+- Houses and neighbours: claimed a wreck by accident at 25 minutes; Marta makes it a purpose at five hours. Roads, a stall, shorter walks, Snorri with a sack. The one I'd keep playing for. It needs different houses and different people, and it needs somebody to notice.
+- Animals: from the pictures; "Watch the deer" at ten hours. Superb and hidden. 
+- Cold, fire, weather: from being cold. Hangs together, and matters less and less once you've a draught in your belt.
+- Climbing to fill the map: from a button on a hill. Perfect as it is.
+- Herbs, brewing, crafting: by eating the wrong berry, and MAKE at a fire. Hangs together. I stopped needing it.
+- Walking by the map; the coal home: given. Good. The coal is the only fast-travel I've ever seen turned into the end of a story.
+- Offerings and prayer: typed on a whim. Small, right.
+- Skills and their perks: a line at the bottom of the screen. I never once chose anything because of them.
+- Weight: a chore. It picked a fight with the house-building.
+- Fighting: guard on the mark, cut, repeat; then too easy. Good only against the bear, and as a place to use the words.
+- Bounties on the dead, chests with feathers and nine silver, paying camps off: bolted on. The bounties are worse than that, they argue with the story.
+
+**Where it fell short.** All one fault, really. It gives you one wonderful answer and then doesn't write it down. The robbers' fire, the man I killed, the gate I'd walked to, the regards I was asked to carry, the hundred-and-sixth person. And close behind, it says a good thing twice. In a game with this much good writing the repeats do more harm than bad writing would.
+
+**The one change:** let me carry news. Make everything I've seen or done a thing I can TELL people, and let them hear it once, properly, and be different after. I've been to the gate. Asgerd's at the nick. Dagny sends her regards. The winter's over, go home. That's what a stranger walking round a snowed-in country with no phones IS, he's the news. The story's already about it (a glove forty years late, a sorry about Sigrun laughing, a kettle and helm scratched on a stone), it's what all the best side stories are made of, it'd tie the houses to each other, and it'd have me playing long after the end.
+
+## Against the alternatives
+
+For my evening, best first:
+
+1. **A tabletop D&D session, a good one, with my people.** Still the top. If I say "I sit down by their fire", nobody stabs me, and if I bow to the stag my DM goes quiet and thinks. But this is the first computer game that's made me think of it more than once a night: the hare, the cloak on the coffin lid, the light going out because I'd stopped everything.
+2. **This.** Above the Sierra game, and I don't say that lightly.
+3. **A novel.** The best of this (Marta, Ivar's knees, "Then Halla fills it again") would stand up in one. A good novel's got fewer sentences that admire themselves, and never says the same one twice. But no novel ever made me hand over the coal.
+4. **The best Sierra adventure I remember (Quest for Glory, the first one).** That one's got more jokes, a proper town that keeps hours, a fight system I cared about and a hero who's a somebody. This has better puzzles, fairer ones, and a story I'd tell a grown-up. Nostalgia's a thumb on the scale and it still comes second.
+5. **A recent narrative indie.** Tighter, no stamped lines, voices polished to a shine, over in five hours and never opened again. Its best scene and this one's best scene are level. This let me find mine.
+6. **A big open-world RPG.** A hundred times the size, real combat, real caves, things to want for my bag. I'd sink more hours into it. I'd remember fewer people. Skyrim's never once had somebody look at a roof I'd made. If what I wanted tonight was to switch my head off and clear a dungeon, it'd be first and this would be last.
+
+## A public review
+
+**Recommended. 11.1 hours played.**
+
+A snowed-in valley, one word that makes things hold still, and an old woman who won't stop saying it. It looks like a game from 1989 and you can type at it like one, except it listens. I caught a hare with a magic word because I wondered if I could. I built a woman a house and somebody else's dinner started going past my door. I solved the last puzzle by giving away the only thing that could get me home, and I had to go and stand in the kitchen.
+
+Go the wrong way first. Follow anything that looks like it's going somewhere. Climb the hills.
+
+Grumbles: the sword-fighting's nothing much. There's one room under the ruins where there should be ten. People will say something that floors you and then ask if you want stew, bandits all have the same patter, and sometimes you type the obvious thing and get a wisecrack. None of that's going to be what you remember. Ask the old man at the gap how many of them there are.
+
+## Paying
+
+Yes, twenty dollars, and I'd not have asked for it back at any point after about the forty-fifth minute ("Please. Not in here"). It stopped being a question of hours. If you told me it was forty I'd have hesitated, because of the repeats, the fights and the one-room dungeons.
+
+I'd tell two friends: the one I play D&D with and the one who still has the King's Quest boxes. I'd say: "It's a little pixel adventure thing, you type. Don't look anything up. Don't go to the village first. When you've finished it, go up to the barrow and use the word that shows you things. And then ring me."
+
+I wouldn't tell the friend who plays for the combat.
+
+## Anything else
+
+- What kept me after the end, 1 h 50 of it: to see whether the dead had sat down (they had, everywhere, and that's the best after-credits idea I've met); two roofs; and a gap in the wall. What stopped me: identical huts, and nobody to tell anything to.
+- The order I found things in did a lot of work. South first, ISKA before the village. A person who does as they're told and walks north will meet that word through Marta's lips instead of through their own campfire. I think mine's the better game. A nudge toward the tower wouldn't hurt.
+- The hidden wonders are very hidden. "Watch the deer", ORUN at the barrow, the kettle, Rafn's tracks. I'd not signpost them. I would let one of them happen early, with a witness.
+- The two best things in the machinery, the deer with a commute and Snorri with a sack, came at 10h12 and 10h55. Most people won't be there.
+- Hard-editor cuts, all the same habit, a true line followed by one explaining it: "It is the best noise you have heard in this valley", "It is a fine thing to see from a long way off", "From Odd, that is a poem"'s neighbourhood, "That is rather the point of it", "For once he has nothing to say about iron", "It is less a spell than a kindness with rules", "They have earned it". Also a tic: people being warm "which you had forgotten was possible", three times. And too many people talk in perfect little proverbs. Torunn and Dagny don't, and they're a relief.
+- Generic? Hardly ever, and I was looking. "The silence afterward is larger than any you have ever heard." Bandit tolls. Glowing runes under ruined towers. Word-stones are Skyrim's by the look of them, but nothing you do with them is.
+- For thirteen-year-olds: the hanging tree, the dead child. Both handled with more care than most things they'll have seen. I'd want a grown-up to know.
+- What I can't judge: the sound (I had none), how the fighting feels in real hands (I was working it by timed key presses, so please discount my view of its difficulty somewhat), touch screens, and how long this really takes a person, since my hours are the game clock's estimate; by the wall it was about an hour and forty.
+- Not all my misses were the game's. A stray key of mine answered the stag scene, an over-eager one fired in the hall, and repeated Enters walked me past the ford.
+- Things I saw that a player wouldn't: some project memory before I started and again at 10h03, and the design notes that load with the project. I knew there'd be a thaw. I knew the owner cares more for systems than story, and I've tried not to lean either way because of it.
