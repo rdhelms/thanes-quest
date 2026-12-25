@@ -175,7 +175,7 @@ export const wildlife: WildlifeDef = {
       'Under the nearest bush there is a round hollow, the size of a hat, where a hare lies up, and a run going off from it.',
       'A thread of a path goes from one tussock to the next. Nothing bigger than a hare made it.',
       'Tufts of white fur are caught on a thorn, beside a run a hand wide.',
-      'There is a run here, hare-wide, and it has been used since yesterday.',
+      'There is a run here, hare-wide, and a good deal used.',
       'Two hare runs meet here, and go off together under the scrub.',
       'The hares have a crossing here, bush to bush, by the shortest way.',
     ],

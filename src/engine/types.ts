@@ -1,7 +1,6 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
-import type { Prospect } from './land';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
 
@@ -14,9 +13,7 @@ export type Value = number | string | boolean;
 export interface LayerDef {
   t: string;
   pts?: number[][];
-  /** The country to be seen, for the layer that draws it: asked for only when it is drawn. */
-  of?: () => Prospect;
-  [k: string]: Value | number[][] | (() => Prospect) | undefined;
+  [k: string]: Value | number[][] | undefined;
 }
 
 export interface PropDef {

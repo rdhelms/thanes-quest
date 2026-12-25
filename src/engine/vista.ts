@@ -1,7 +1,7 @@
 // The country as it is seen (land.ts says how it lies): hills and hollows, woods, water and walls,
 // near ones in front of far, drawn looking north from the middle of a place.
 
-import { DROP, FOCAL, SIGHT, type Prospect } from './land';
+import { DROP, FOCAL, SIGHT, type Prospect, viewFrom } from './land';
 import { LAYERS } from './layers';
 import { Near, NearFbm, clamp, fbm, hash2, vnoise } from './noise';
 import { R } from './palette';
@@ -186,7 +186,7 @@ function ground(sc: Scene, v: string, seed: number): void {
   const [tilt, tone] = [(hash2(seed, 1, 3) - 0.5) * 0.26, (hash2(seed, 2, 3) - 0.6) * 0.2];
   const broad = new NearFbm(seed + 1, 2);
   each((x, y, i) => {
-    sc.shade[i] = clamp(sc.shade[i] + tone + (tilt * (x - 160)) / 160 + (broad.at(x * 0.012, y * 0.05) - 0.5) * 0.34, 0.3);
+    sc.shade[i] = clamp(sc.shade[i] + tone + (tilt * (x - 160)) / 160 + (broad.at(x * 0.012, y * 0.05) - 0.5) * 0.34, 0.8);
   });
   if (v === 'ribbed') {
     // Cut into ribs by the wind, all lying one way.
@@ -291,7 +291,10 @@ function stream(sc: Scene, pts: [number, number][], seed: number): void {
 }
 
 Object.assign(LAYERS, {
-  land: (sc, l, def) => l.of && land(sc, l.of(), def.horizon ?? 60),
+  land: (sc, l, def) => {
+    const view = viewFrom(String(l.from));
+    if (view) land(sc, view, def.horizon ?? 60);
+  },
   ground: (sc, l) => ground(sc, String(l.v), Number(l.seed)),
   stream: (sc, l) => stream(sc, (l.pts ?? []) as [number, number][], Number(l.seed)),
 } satisfies typeof LAYERS);

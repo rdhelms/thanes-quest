@@ -221,6 +221,10 @@ export function standOf(c: Content, X: number, Y: number): Stand {
   return g > 0.6 && kind !== 'valley' ? 'birch' : 'firs';
 }
 
+/** The country to be seen from each place made so far, for the layer that draws it to ask for by name: a picture is only data, and this is not. */
+const views = new Map<string, () => Prospect>();
+export const viewFrom = (name: string): Prospect | undefined => views.get(name)?.();
+
 /** The country as it is, in place of a skyline made up for each place by itself: the last of what is done to a place made. */
 export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDef {
   if (!c.land || def.scene.kind !== 'outdoor') return def;
@@ -234,7 +238,9 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
   const crag = def.scene.props.filter((p) => p.t === 'crag').sort((a, b) => (b.h ?? 0) - (a.h ?? 0))[0];
   // Where it begins: at the foot of a crag it falls down, or in the open, in a pool.
   const start: [number, number] | undefined = part === 'fall' && crag ? [crag.x, crag.y + 3] : part === 'fall' || part === 'hot' || part === 'spring' ? [150 + (seed % 21), def.scene.walkTop + 22] : undefined;
-  const view: LayerDef[] = [{ t: 'land', of: () => prospect(c, X, Y) }];
+  const from = `${c.frontier!.seed} ${X},${Y}`;
+  views.set(from, () => prospect(c, X, Y));
+  const view: LayerDef[] = [{ t: 'land', from }];
   const own: LayerDef[] = [{ t: 'ground', v: ground, seed: seed % 900, wood: kind === 'pines' || kind === 'deadwood' }];
   if (river) own.push({ t: 'stream', seed: seed % 900, pts: courseOf(c, X, Y, river, def.scene.walkTop, start) });
   const layers: LayerDef[] = [];

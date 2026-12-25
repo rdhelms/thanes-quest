@@ -99,7 +99,8 @@ describe('the wild shows what can be hunted in it', () => {
   it('shows the run and the fish, and says who has a snare and a line', () => {
     const sim = out('wild_2_2');
     sim.rs.actors = [];
-    expect(go(sim, 'look')).toContain('no wider than a hand');
+    const look = go(sim, 'look');
+    expect(content.wildlife!.signs.run.some((s) => look.includes(s))).toBe(true);
     expect(go(sim, 'set a snare')).toContain('Toke');
     expect(go(sim, 'break the ice') + go(sim, 'fish')).toMatch(/ice|line/);
   });

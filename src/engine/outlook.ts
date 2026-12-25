@@ -258,6 +258,12 @@ function bathe(sim: Sim): void {
 
 const HILL = '(?:(?:nearest |high |highest |tall |big |steep |next )?(?:ridge|hills?|hilltop|hillside|rise|slope|brow|fell|high ground|height|heights|summit|skyline|horizon|landscape|scenery|countryside|country|lie of the land|land|valley|hollow))';
 
+const CLIMB = new RegExp(`^(?:climb|go|get|walk|head|scramble|hike)\\s+(?:right\\s+)?(?:up\\s+)?(?:on\\s*to\\s+|to\\s+|onto\\s+)?(?:the\\s+)?(?:very\\s+)?(?:(?:top|brow|crest|summit)(?:\\s+of\\s+(?:the|this)\\s+${HILL})?|${HILL})$`);
+const climbs = (said: string): boolean => CLIMB.test(said) && /climb|scramble|hike|\bup\b|top|brow|crest|summit/.test(said);
+const BATHE = /^(?:bathe|wash|swim|soak|paddle|dip|warm|bath|get|sit|step|climb|take)\b.*\b(?:spring|pool|water|bath|tarn)$|^(?:bathe|swim|soak|wash|paddle|have a bath|take a bath)$/;
+/** Does a line a menu offers mean something here, that the parser alone would not know? */
+export const landHears = (line: string): boolean => climbs(line) || BATHE.test(line);
+
 /**
  * Lines about the country itself, however they are put: "look at the ridge", "climb the hill",
  * "follow the river down", "what lies to the east", "where is the nearest mere". The way to go is
@@ -271,7 +277,7 @@ export function landLine(sim: Sim, line: string): string | null {
   const said = line.toLowerCase().replace(/[.!?]+\s*$/, '').trim();
   const things = (n: string): boolean => sim.things().some((t) => t.nouns.includes(n));
   if (new RegExp(`^(?:look|gaze|stare|peer|x|examine|study|view|watch|see|scan|survey)\\s+(?:out\\s+)?(?:at|over|across|to|toward|towards|along|round|around|up at|down at|down on|up to)?\\s*(?:the\\s+)?${HILL}(?:\\s+(?:round|about|around here|in the distance|ahead|beyond))?$`).test(said) && !(/\bhill$/.test(said) && things('barrow'))) return sim.say(hillsText(sim, ...at)), null;
-  if (new RegExp(`^(?:climb|go|get|walk|head|scramble|hike)\\s+(?:right\\s+)?(?:up\\s+)?(?:on\\s*to\\s+|to\\s+|onto\\s+)?(?:the\\s+)?(?:very\\s+)?(?:(?:top|brow|crest|summit)(?:\\s+of\\s+(?:the|this)\\s+${HILL})?|${HILL})$`).test(said) && /climb|scramble|hike|\bup\b|top|brow|crest|summit/.test(said) && !(/\bhill$/.test(said) && things('barrow'))) return climb(sim, ...at), null;
+  if (climbs(said) && !(/\bhill$/.test(said) && things('barrow'))) return climb(sim, ...at), null;
   const asked = /^(?:what(?:'s| is| lies)?|whats)\s+(?:there\s+)?(?:lies\s+)?(?:to|over|in|up|down|out)?\s*(?:the\s+)?(north|south|east|west)$/.exec(said);
   if (asked) return `look ${asked[1]}`;
   const where = /^(?:where(?:'s| is| are)?|find)\s+(?:the\s+|a\s+|an\s+)?(?:nearest|closest|any)\s+(.+)$/.exec(said)?.[1];
@@ -285,7 +291,7 @@ export function landLine(sim: Sim, line: string): string | null {
     if (ok) return sim.say(nearestKnown(sim, ...at, ok)), null;
   }
   const spring = riverAt(c, ...at);
-  if (spring && partOf(c, spring) === 'hot' && /^(?:bathe|wash|swim|soak|paddle|dip|warm|bath|get|sit|step|climb|take)\b.*\b(?:spring|pool|water|bath|tarn)$|^(?:bathe|swim|soak|wash|paddle|have a bath|take a bath)$/.test(said)) return bathe(sim), null;
+  if (spring && partOf(c, spring) === 'hot' && BATHE.test(said)) return bathe(sim), null;
   const follow = /^(?:(?:follow|go along|walk along|track|trace|go|walk|skate|head)\s+)(?:on\s+)?(up|down)?\s*(?:along\s+|on\s+)?(?:the\s+)?(?:frozen\s+)?(river|stream|water|ice|upstream|downstream|upriver|downriver|brook|beck)(?:\s+(.+))?$/.exec(said);
   if (follow && !(follow[2] === 'ice' && !riverAt(c, ...at))) {
     const r = riverAt(c, ...at);
