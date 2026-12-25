@@ -256,6 +256,19 @@ function bathe(sim: Sim): void {
   sim.say(w.bathe);
 }
 
+/** In behind the fall: out of the wind, and to what the water has washed out of the rock, once. */
+function behind(sim: Sim, line: string): void {
+  const w = sim.content.land!.words.say;
+  const fall = sim.things().find((t) => t.id === 'waterfall')!;
+  if (!sim.within(fall.x, fall.y, 40)) return sim.approach({ x: fall.x, y: fall.y + 6, d: 30 }, line);
+  const key = `fall.${sim.state.room}`;
+  const first = !sim.state.flags[key] && !!sim.content.items.ore;
+  sim.state.flags[key] = true;
+  sim.say([thawAt(sim) ? w.behindWater : w.behindIce, first ? w.behindOre : w.behindNothing].join(' '));
+  if (first) sim.give('ore');
+  practiseOnce(sim, key, 'tracking', 8);
+}
+
 const HILL = '(?:(?:nearest |high |highest |tall |big |steep |next )?(?:ridge|hills?|hilltop|hillside|rise|slope|brow|fell|high ground|height|heights|summit|skyline|horizon|landscape|scenery|countryside|country|lie of the land|land|valley|hollow))';
 
 const CLIMB = new RegExp(`^(?:climb|go|get|walk|head|scramble|hike)\\s+(?:right\\s+)?(?:up\\s+)?(?:on\\s*to\\s+|to\\s+|onto\\s+)?(?:the\\s+)?(?:very\\s+)?(?:(?:top|brow|crest|summit)(?:\\s+of\\s+(?:the|this)\\s+${HILL})?|${HILL})$`);
@@ -293,6 +306,7 @@ export function landLine(sim: Sim, line: string): string | null {
   }
   const spring = riverAt(c, ...at);
   if (spring && partOf(c, spring) === 'hot' && BATHE.test(said)) return bathe(sim), null;
+  if (spring && partOf(c, spring) === 'fall' && /^(?:go|look|get|squeeze|step|walk|climb|crawl|slip|search|hide|peer|see|what(?:'s| is))\s+(?:in\s+|up\s+)?(?:behind|under|through|into|inside|in)\s+(?:the\s+)?(?:frozen\s+)?(?:water|waterfall|falls?|icefall|curtain|ice)$/.test(said)) return behind(sim, line), null;
   const follow = /^(?:(?:follow|go along|walk along|track|trace|go|walk|skate|head)\s+)(?:on\s+)?(up|down)?\s*(?:along\s+|on\s+)?(?:the\s+)?(?:frozen\s+)?(river|stream|water|ice|upstream|downstream|upriver|downriver|brook|beck)(?:\s+(.+))?$/.exec(said);
   if (follow && !(follow[2] === 'ice' && !riverAt(c, ...at))) {
     const r = riverAt(c, ...at);

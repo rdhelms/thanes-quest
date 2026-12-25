@@ -9,6 +9,7 @@
 // is drawn a good deal steeper than it would be, as country in pictures is.
 
 import { depthOf, edgeOf, homes, kindAt, onDeadRoad, openingAt, wildId, type Side } from './frontier';
+import { iceHole } from './wildlife';
 import { hash2, mix, vnoise } from './noise';
 import type { Content, LayerDef, PropDef, RoomDef } from './types';
 
@@ -273,6 +274,15 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
   const when = [...(def.scene.when ?? [])];
   const w = c.land.words;
   if (river) things.push({ id: 'stream', nouns: ['river'], x: 160, y: 138, reach: 400, look: w.say.river, try: ['follow the river'] });
+  const rules = [...(def.rules ?? [])];
+  // Water enough to fish, where it is on its way through: a hole can be cut in the ice of a river as in a mere's.
+  if (part === 'through' && c.wildlife && !things.some((t) => t.id === 'hole')) {
+    const [x, y] = midOf(X, Y);
+    const hole = iceHole(c.wildlife, def.id, x, y);
+    things.push(hole.thing);
+    when.push(...hole.when);
+    rules.unshift(...hole.rules);
+  }
   if (part === 'hot' && start) {
     props.push({ t: 'hotspring', x: start[0], y: start[1], seed: seed % 900 });
     const moss = c.brew?.plants.moss && c.items.moss;
@@ -287,8 +297,11 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
     if (rime && !things.some((t) => t.id === 'fall.rimeice')) things.push({ id: 'fall.rimeice', nouns: rime.nouns, x: crag.x + 12, y: crag.y + 4, reach: 34, icon: 'icicles', take: 'rimeice', takeSay: w.say.tookRime, look: w.say.rime, regrow: 9600, if: [{ not: { thaw: 1 } }] });
   }
   if (isTop(c, X, Y)) things.push({ id: 'rise', nouns: ['height'], x: 160, y: def.scene.walkTop + 2, reach: 400, look: w.rise[(((X + 2 * Y) % w.rise.length) + w.rise.length) % w.rise.length], try: ['climb to the top'] });
-  return { ...def, things, scene: { ...def.scene, layers, props, ...(when.length ? { when } : {}) } };
+  return { ...def, things, ...(rules.length ? { rules } : {}), scene: { ...def.scene, layers, props, ...(when.length ? { when } : {}) } };
 }
+
+/** Where in a place a river has its middle. */
+const midOf = (X: number, Y: number): [number, number] => [160 + ((mix(X, Y, 6133) % 21) - 10), 137 + ((mix(X, Y, 6143) % 9) - 4)];
 
 /** The river's way across the picture of a cell, from the side it comes in by to the one it goes out by. */
 function courseOf(c: Content, X: number, Y: number, r: River, top: number, start?: [number, number]): number[][] {
@@ -296,7 +309,7 @@ function courseOf(c: Content, X: number, Y: number, r: River, top: number, start
     const f = fordAt(c, X, Y, s);
     return s === 'n' ? [160 + f * 200, top - 2] : s === 's' ? [160 + f * 200, 176] : [s === 'e' ? 328 : -8, 137 + f * 60];
   };
-  const mid = start ?? [160 + ((mix(X, Y, 6133) % 21) - 10), 137 + ((mix(X, Y, 6143) % 9) - 4)];
+  const mid = start ?? midOf(X, Y);
   return [...(r.from ? [at(r.from)] : []), mid, ...(r.to ? [at(r.to)] : [])];
 }
 

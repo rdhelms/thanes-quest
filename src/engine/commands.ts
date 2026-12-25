@@ -24,7 +24,7 @@ import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
 import { landAbout, landLine, landLook, landWay } from './outlook';
-import { rareAbout } from './rare';
+import { auroraUp, rareAbout, rareLine } from './rare';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
 
 type Target =
@@ -619,7 +619,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       // The hills, the trees, the ground, a river: the country's own, as it lies here.
       else if ((!target || (target.k === 'thing' && ['snow', 'sky', 'trees', 'stream'].includes(target.def.id))) && landLook(sim, nouns[0])) sim.say(landLook(sim, nouns[0]));
       // Out in the weather, the sky (and the wind, the fog, the storm) is the weather, and what it says is coming.
-      else if (['sky', 'weather', 'fog', 'storm', 'forecast'].includes(nouns[0]) && skyRead(sim)) sim.say(skyRead(sim)!);
+      else if (['sky', 'weather', 'fog', 'storm', 'forecast'].includes(nouns[0]) && skyRead(sim)) sim.say([nouns[0] === 'sky' && auroraUp(sim) ? rareAbout(sim) : '', auroraUp(sim) ? skyRead(sim)!.replace(sim.content.land!.words.say.auroraSome, '') : skyRead(sim)!].filter(Boolean).join(' '));
       // After dark the sky is a different thing to look at.
       else if (nouns[0] === 'sky' && outside && sim.daylight() < 0.4) sim.say(sim.text('nightSky'));
       else if (!target && fallen(sim, nouns[0])) sim.say(fallen(sim, nouns[0])!);
@@ -1860,6 +1860,10 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   if (makeLine(sim, line, afoot)) return;
   // "What does the resin do?", "what goes with frostcaps?": asked of what the hero knows.
   line = brewLine(sim, line);
+  // "Watch the herd", where one is going by a ridge off.
+  const far = rareLine(sim, line);
+  if (far === null) return;
+  line = far;
   // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.
   line = wildLine(sim, line);
   // "Look at the ridge", "climb the hill", "follow the river down", "where is the nearest mere?"

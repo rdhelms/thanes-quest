@@ -13,7 +13,7 @@ import { thawAt } from './thaw';
 import { skyHere, skylineLost } from './weather';
 
 /** Is this one of the nights when the sky is lit? About one in five. */
-export const auroraNight = (day: number): boolean => mix(day, 77) / 4294967296 < 0.21;
+export const auroraNight = (day: number): boolean => mix(day, 190) / 4294967296 < 0.21;
 export const dayOf = (tick: number): number => Math.floor((tick + DAY_LENGTH * 0.12) / DAY_LENGTH);
 
 /** Is the light up over this place now: a clear night, and one of those nights? */
@@ -55,6 +55,17 @@ export function rareAbout(sim: Sim): string {
   const w = sim.content.land?.words.say;
   if (!w || !inLand(sim.content, sim.state.room)) return '';
   return [auroraUp(sim) ? (thawAt(sim) ? w.auroraThaw : w.aurora) : '', herdSeen(sim) ? w.herd : ''].filter(Boolean).join(' ');
+}
+
+/** What is typed about a herd going by a ridge off, where there is no deer nearer to be meant by it. */
+export function rareLine(sim: Sim, line: string): string | null {
+  const w = sim.content.land?.words.say;
+  const said = /^(\w+)\b.*\b(?:herd|deer|stags?|hinds?|reindeer)\b/i.exec(line.trim());
+  if (!w || !said || !herdSeen(sim) || sim.rs.actors.some((a) => a.ref === 'deer')) return line;
+  if (/^(?:look|watch|see|gaze|stare|x|examine|study|count|listen|admire)$/i.test(said[1])) sim.say(w.herdLook);
+  else if (/^(?:follow|chase|go|walk|run|shoot|hunt|kill|attack|catch|track|stalk|approach|fire|aim)$/i.test(said[1])) sim.say(w.herdFar);
+  else return line;
+  return null;
 }
 
 /** Each tick, out in the country: the first sight of any of it is said in passing. */

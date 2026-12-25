@@ -175,6 +175,29 @@ describe('what is to be had for looking', () => {
     expect(rime()).toBe(false);
   });
 
+  it('lets a frozen fall be gone in behind, and has something there the first time', () => {
+    const at = where(part('fall'));
+    const sim = out(at);
+    const fall = sim.things().find((t) => t.id === 'waterfall')!;
+    [sim.p.x, sim.p.y] = [fall.x, fall.y + 8];
+    const w = content.land!.words.say;
+    expect(said(sim, 'go behind the waterfall')).toBe(`${w.behindIce} ${w.behindOre}`);
+    expect(sim.p.inv.ore).toBe(1);
+    expect(said(sim, 'look behind the ice')).toBe(`${w.behindIce} ${w.behindNothing}`);
+    expect(sim.p.inv.ore).toBe(1);
+  });
+
+  it('can be fished in a river, through a hole cut in the ice of it', () => {
+    const sim = out(where(river));
+    const hole = sim.room.things!.find((t) => t.id === 'hole')!;
+    [sim.p.x, sim.p.y] = [hole.x, hole.y + 6];
+    expect(said(sim, 'fish')).toBe(content.wildlife!.words.fishNoHole);
+    expect(said(sim, 'cut a hole in the ice')).toBe(content.wildlife!.words.cutNoTool);
+    sim.teach('word:veth');
+    expect(said(sim, 'veth')).toContain(content.wildlife!.words.cutVeth);
+    expect(said(sim, 'fish')).toBe(content.wildlife!.words.fishNoLine);
+  });
+
   it('knows the lines its own buttons say', () => {
     for (const line of ['climb to the top', 'bathe in the spring']) expect(landHears(line)).toBe(true);
     expect(landHears('dance on the table')).toBe(false);
@@ -190,6 +213,9 @@ describe('what is not to be seen every day', () => {
     sim.state.tick = Math.round(DAY_LENGTH * (nights[0] + 0.7));
     expect(auroraUp(sim)).toBe(true);
     expect(said(sim, 'look')).toContain(content.land!.words.say.aurora);
+    const sky = said(sim, 'look at the sky');
+    expect(sky).toContain(content.land!.words.say.aurora);
+    expect(sky).not.toContain('On some nights');
     sim.state.flags['sky.is'] = 'overcast';
     expect(auroraUp(sim)).toBe(false);
     sim.state.flags['sky.is'] = 'clear';
@@ -207,6 +233,7 @@ describe('what is not to be seen every day', () => {
         if (!herdPassing(sim)) continue;
         seen++;
         expect(['open', 'mere', 'deadwood']).toContain(kindAt(content, at[0], at[1] - 1));
+        if (said(sim, 'look').includes(content.land!.words.say.herd)) for (const line of ['look at the herd', 'watch the deer']) expect(said(sim, line)).toBe(content.land!.words.say.herdLook);
         sim.state.tick += Math.round(DAY_LENGTH * 0.4);
         expect(herdPassing(sim)).toBeNull();
       }
