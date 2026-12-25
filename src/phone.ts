@@ -11,7 +11,7 @@ import { drawText } from './engine/font';
 import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
 import type { Renderer } from './engine/render';
-import { footOf } from './engine/scene';
+import { PH, footOf } from './engine/scene';
 import { REWARD, feats, fresh, inText, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { ItemDef, PlayerState } from './engine/types';
@@ -364,7 +364,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     else if (m.k !== 'map') answer();
   });
 
-  stage.append(el('div', 'dusk'), el('div', 'rime'), el('div', 'blood'), stick, plus, top, write, deeds, arms, veil, box, desk);
+  const rime = el('div', 'rime');
+  stage.append(el('div', 'dusk'), rime, el('div', 'blood'), stick, plus, top, write, deeds, arms, veil, box, desk);
   stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /** Go on from a message or a page: the rest of it first, if it runs on past the foot of the box. */
@@ -598,6 +599,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   // --- what can be done here
   const made = new Map<string, HTMLButtonElement>();
   let order = '';
+  /** What is in the row, to the letter. */
+  let inRow = '';
   let all = false;
   let where = '';
   /** Which offer stands in which place over the sword, top to bottom. */
@@ -676,7 +679,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (boxed) (boxed = false), (slots = []), steady.answered(performance.now(), { left: 0, top: 0, right: 1e5, bottom: 1e5 });
     if (pressing !== null) return;
     if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false), (slots = []);
-    const { here, magic, asks } = atHand(shell);
+    const { here, magic, asks } = sim.holding(() => atHand(shell));
     const danger = shell.danger;
     const armed = !!p.weapon || danger;
     const bow = sim.content.items[p.weapon ?? '']?.kind === 'bow';
@@ -685,7 +688,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const face: Glyph = bow ? 'bow' : p.weapon ? 'sword' : 'fist';
     if (hit.dataset.face !== face) hit.dataset.face = face, hit.replaceChildren(glyph(face));
     flask.hidden = !p.inv.potion;
-    count.textContent = String(p.inv.potion ?? '');
+    text(count, String(p.inv.potion ?? ''));
     flask.classList.toggle('now', danger && p.hp < p.maxHp * 0.5);
     runes.hidden = !magic.length;
     runes.classList.toggle('open', runesOpen);
@@ -714,6 +717,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       // What would answer the blow that is coming, once that has been learned.
       buttons[i].classList.toggle('now', (o.line === 'step aside' && shell.answers('aside')) || (o.line === 'stand your ground' && shell.answers('stand')));
     });
+    inRow = now + buttons.map((b) => b.dataset.look).join();
     for (const l of [...made.keys()]) if (![...here, ...magic].some((s) => s.line === l)) made.delete(l);
     if (now !== order) {
       order = now;
@@ -750,8 +754,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   const width = (e: HTMLElement, v: number, max: number): void => void (e.style.transform = `scaleX(${Math.max(0, Math.min(1, v / Math.max(1, max)))})`);
   const text = (e: HTMLElement, t: string): void => void (e.textContent !== t && (e.textContent = t));
   let game = shell.sim;
-  let size = { visible: 0, ground: 0 };
+  let size = { visible: 0, ground: 0, width: 0 };
+  /** Where the row of offers and the button to type with were when last measured, and how the page stood then. */
+  let areas: { left: number; top: number; right: number; bottom: number }[] = [];
+  let stood = '';
   let lifted = 0;
+  let settling = 0;
   let prizeTill = 0;
   let prizeShown = 0;
   let lay: Modal | undefined;
@@ -767,6 +775,11 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (root.classList.contains('typing')) up = Math.max(ground, ground + (shell.view.p.y + 9 - 168) * row) - (visible - 112);
     if (shell.modal && kind.startsWith('talk') && box.clientHeight) up = Math.max(up, ground - (168 - Math.min(footOf(), shell.view.p.y + 9)) * row - (box.offsetTop - 6));
     up = Math.round(Math.max(0, Math.min(ground - 200, up)));
+    // Only what can be seen of the ground is drawn: more of it from the moment the picture starts to rise, and less once it has come down.
+    const rows = Math.ceil((visible + up) / (ground / (renderer.extra.up + PH))) - renderer.extra.up - PH + 1;
+    clearTimeout(settling);
+    if (rows >= renderer.shown || renderer.shown === Infinity) renderer.shown = rows;
+    else settling = window.setTimeout(() => (renderer.shown = rows), 300);
     if (up === lifted) return;
     lifted = up;
     at('view').style.transform = up ? `translateY(${-up}px)` : '';
@@ -777,7 +790,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       stage.style.setProperty('--ground', `${ground}px`);
       stage.style.height = `${visible}px`;
       // With the keyboard up the picture is drawn up behind it, so that the hero stands over the line.
-      size = { visible, ground };
+      size = { visible, ground, width: window.innerWidth };
       lift();
     },
     frame() {
@@ -803,17 +816,22 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       sp.classList.toggle('low', tired);
       hit.classList.toggle('tired', tired);
       text(boons, renderer.boons(shell.view).map(([t]) => t).join(', '));
-      // Walking behind the buttons over the thumbs, the hero shows through them.
-      const canvas = at('screen') as HTMLCanvasElement;
-      const row = canvas.clientHeight / canvas.height;
-      const [hx, hy] = [at('view').offsetLeft + (p.x - renderer.view.x) * row, size.ground + (p.y - 168) * row];
-      for (const e of [deeds, write]) {
-        const over = p.act === 'walk' && !m && hx + 14 > e.offsetLeft && hx - 14 < e.offsetLeft + e.offsetWidth && hy > e.offsetTop && hy - 34 * row < e.offsetTop + e.offsetHeight;
-        e.classList.toggle('behind', over);
-      }
+      // Walking behind the buttons over the thumbs, the hero shows through them. (Where they are is
+      // measured only when it can have changed: to measure is to have the page laid out again.)
+      const walks = p.act === 'walk' && !m;
+      const stands = `${root.className}/${stage.className}/${size.visible}/${size.ground}/${inRow}`;
+      if (walks && stands !== stood) (stood = stands), (areas = [deeds, write].map((e) => ({ left: e.offsetLeft, top: e.offsetTop, right: e.offsetLeft + e.offsetWidth, bottom: e.offsetTop + e.offsetHeight })));
+      const point = size.ground / (renderer.extra.up + PH);
+      const [hx, hy] = [(size.width - renderer.view.w * point) / 2 + (p.x - renderer.view.x) * point, size.ground + (p.y - PH) * point];
+      [deeds, write].forEach((e, i) => {
+        const a = areas[i];
+        e.classList.toggle('behind', walks && hx + 14 > a.left && hx - 14 < a.right && hy > a.top && hy - 34 * point < a.bottom);
+      });
       const jolt = shell.uiTick < shell.jolt.until && shell.jolt.hurt;
       stage.classList.toggle('hurt', jolt);
-      stage.style.setProperty('--cold', String(Math.max(0, Math.min(1, (64 - warmth(shell.view)) / 60))));
+      // (In hundredths, so that the page has something to do only when there is something to see.)
+      const cold = String(Math.round(100 * Math.max(0, Math.min(1, (64 - warmth(shell.view)) / 60))) / 100);
+      if (rime.style.opacity !== cold) rime.style.opacity = cold;
       guard.classList.toggle('now', shell.guardNow());
       hit.classList.toggle('now', shell.hitNow());
       turn.hidden = !shell.yourMove || !!m;

@@ -23,12 +23,14 @@ const fractal = (seed: number, octaves: number, at: (n: NearFbm, x: number, y: n
   return (x, y) => at(n, x, y);
 };
 
-function sky(sc: Scene, hz: number, over: number): void {
+function* sky(sc: Scene, hz: number, over: number): Generator<void> {
   // The common clouds, or those over a place of its own.
   const cloud = fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3 + over, y * 0.08 + 1.7));
   const own = over ? cloud() : null;
   const clouds = own ? null : field('clouds', cloud);
+  yield;
   for (let y = 0; y < hz + 8; y++) {
+    if (own && y % 16 === 15) yield;
     const t = clamp(y / hz);
     const s = 0.1 + 0.84 * Math.pow(t, 1.2);
     for (let x = 0; x < PW; x++) {
@@ -46,7 +48,7 @@ function whiteout(sc: Scene, hz: number): void {
     for (let x = 0; x < PW; x++) sc.put(x, y, R.snow, 0.5 + 0.34 * clamp(y / hz) + (fbm(x * 0.02 + 3.1, y * 0.05, 23, 2) - 0.5) * 0.08);
 }
 
-function mountains(sc: Scene, o: { base: number; height: number; seed: number; far: boolean; slide?: number }): void {
+function* mountains(sc: Scene, o: { base: number; height: number; seed: number; far: boolean; slide?: number }): Generator<void> {
   // How far along the range the picture is, for one that goes by as the country is crossed.
   const slide = o.slide ?? 0;
   // The skyline here, and a little to either side of a point on the slope: each keeps its own noise.
@@ -63,6 +65,7 @@ function mountains(sc: Scene, o: { base: number; height: number; seed: number; f
   const [topAt, right, left] = [skyline(), skyline(), skyline()];
   const [sway, grain, streaks] = [new Near(o.seed + 5), new Near(o.seed + 6), new Near(o.seed + 8)];
   for (let x = 0; x < PW; x++) {
+    if (x % 64 === 63) yield;
     const ty = topAt(x);
     const line = 5 + 15 * vnoise((x + slide) * 0.05, 2, o.seed + 7);
     for (let y = Math.floor(ty); y < o.base; y++) {
@@ -102,9 +105,11 @@ function treeline(sc: Scene, y0: number, seed: number, base: number, hmin: numbe
   }
 }
 
-function snowfield(sc: Scene, hz: number): void {
+function* snowfield(sc: Scene, hz: number): Generator<void> {
   const rise = field('snow', fractal(31, 3, (n, x, y) => n.at(x * 0.013, y * 0.05)));
+  yield;
   const drifts = field('drifts', fractal(77, 1, (n, x, y) => n.at(x * 0.022 + y * 0.012, y * 0.12)));
+  yield;
   for (let y = hz; y < PH; y++) {
     const t = (y - hz) / (PH - hz);
     for (let x = 0; x < PW; x++) {
@@ -117,15 +122,18 @@ function snowfield(sc: Scene, hz: number): void {
   }
 }
 
-function path(sc: Scene, hz: number, pts: [number, number][], w0: number): void {
+function* path(sc: Scene, hz: number, pts: [number, number][], w0: number): Generator<void> {
   const edge = field('path edge', fractal(5, 3, (n, x, y) => n.at(x * 0.11, y * 0.2)));
+  yield;
   const earth = field('path earth', fractal(9, 3, (n, x, y) => n.at(x * 0.16, y * 0.32)));
+  yield;
   // Each stretch of it, as distSeg has it: from where, how far, and one over its length squared.
   const legs = pts.slice(1).map(([bx, by], i) => {
     const [vx, vy] = [bx - pts[i][0], (by - pts[i][1]) * 2.4];
     return { ax: pts[i][0], ay: pts[i][1], vx, vy, len: vx * vx + vy * vy || 1 };
   });
   for (let y = hz + 4; y < PH; y++) {
+    if (y % 32 === 31) yield;
     const t = (y - hz) / (PH - hz);
     const w = w0 * (0.3 + 0.7 * t);
     // No further from it than this, however its edge wanders, is any of it drawn.
@@ -358,8 +366,8 @@ function interior(sc: Scene, fl: number, wall: string): void {
 const num = (l: LayerDef, k: string, d: number): number => (typeof l[k] === 'number' ? (l[k] as number) : d);
 const hz = (def: SceneDef): number => def.horizon ?? 70;
 
-/** Layer painters by type name. A room's data picks from these. */
-export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => void> = {
+/** Layer painters by type name. A room's data picks from these. One that takes long about it stops now and then, for whatever else there is to do. */
+export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => void | Generator<void>> = {
   sky: (sc, l, def) => sky(sc, num(l, 'horizon', hz(def)), num(l, 'over', 0)),
   whiteout: (sc, l, def) => whiteout(sc, num(l, 'horizon', hz(def))),
   mountains: (sc, l, def) =>

@@ -47,6 +47,9 @@ export class Recent<T> {
   has(key: string): boolean {
     return this.kept.has(key);
   }
+  delete(key: string): void {
+    this.kept.delete(key);
+  }
   set(key: string, v: T): this {
     this.kept.delete(key);
     this.kept.set(key, v);
@@ -164,10 +167,13 @@ export class Scene {
   }
 
   /** The column of the picture's last row whose ground runs on to this point under it: a way that goes off the foot of the picture wanders a little. */
-  under(x: number, y: number): number {
-    const d = y - PH;
-    const drift = (vnoise(1.5, d * 0.03, 47) - 0.5) * 26 * clamp(d / 30);
+  under(x: number, y: number, drift = this.drift(y)): number {
     return this.foot.bare[Math.max(0, Math.min(PW - 1, Math.round(x - drift)))];
+  }
+  /** How far aside whatever runs on under the picture has gone by a row of it. */
+  drift(y: number): number {
+    const d = y - PH;
+    return (vnoise(1.5, d * 0.03, 47) - 0.5) * 26 * clamp(d / 30);
   }
 
   /** Ground under the picture is as open as the foot of the picture over it; but a tree there can be gone round. */

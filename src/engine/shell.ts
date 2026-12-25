@@ -282,7 +282,7 @@ export class Shell {
 
   /** A world, new or saved, of as much of the game as is here. */
   private world(saved?: GameState): Sim {
-    const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours });
+    const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours, scenes: saved && this.waits?.sim?.shared });
     sim.dev = this.dev;
     return sim;
   }
@@ -365,6 +365,7 @@ export class Shell {
     this.banner = null;
     this.stillFor = 0;
     this.sim = sim;
+    this.waits = null;
     this.gains = [];
     this.waitingTurn = [];
     this.big = null;
@@ -390,6 +391,7 @@ export class Shell {
     const slot = unfit ? (['safe', ...SLOTS].find((id) => this.read(id)) ?? 'auto') : 'auto';
     const saved = this.read(slot);
     const auto = saved && saved.state.tick > 0 ? saved : null;
+    this.waits = auto ? { slot } : null;
     const items = ['Begin a new saga', ...(auto ? [`Continue: ${auto.label}`] : unfit ? [this.sim.text(`${unfit}Row`)] : [])];
     this.modals.unshift({
       k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
@@ -405,6 +407,22 @@ export class Shell {
         this.settle();
       },
     });
+  }
+
+  private waits: { slot: string; sim?: Sim | null } | null = null;
+  /** The game that waits to be taken up while the title is showing, if there is one: so that its picture can be made ready (src/ahead.ts). */
+  get awaited(): Sim | null {
+    const w = this.waits;
+    const m = this.modal;
+    if (!w || m?.k !== 'list' || !m.front) return null;
+    if (w.sim === undefined)
+      try {
+        w.sim = null;
+        w.sim = new Sim(this.content, { seed: 1, saved: this.read(w.slot)?.state, behaviours: this.behaviours });
+      } catch {
+        // (What is wrong with it is said when it is taken up.)
+      }
+    return w.sim ?? null;
   }
 
   /**

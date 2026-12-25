@@ -5,7 +5,7 @@ import { above, below, type Beyond } from './beyond';
 import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
-import { depthOf, made, parseWild } from './frontier';
+import { depthOf, made, parseWild, roomOf } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
@@ -15,11 +15,12 @@ import { known, moveOf } from './foes';
 import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { thawAt, yearNow } from './thaw';
-import { flyLow, sightDist, skyView, type SkyView } from './weather';
+import { flyLow, sightDist, skyView, squareAcross, squareAlong, type SkyView } from './weather';
 import { all } from './rules';
 import { PH, PW, Recent, deep, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
+import { mainGround } from './walk';
 import { countryOf } from './works';
 import type { Act, CharSpec, Dir, EnemyDef, SceneDef, Shot } from './types';
 
@@ -54,6 +55,40 @@ const scentOf = (def: EnemyDef | undefined): string => (!def ? 'paw' : def.undea
 const THING_VEIL = 0.8;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
 const FOE_VEIL = 0.62;
+
+/** Further off than anything can be. */
+const NEVER = 5000;
+/** A horizontal noise, for the gusts in a storm. */
+const gustNoise = (() => {
+  const n = new Float32Array(64 * 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) n[y * 64 + x] = vnoise(x * 0.18, y * 0.3, 77);
+  return n;
+})();
+
+// The loops that every point of the picture goes through in a storm or a fog. They stand by
+// themselves, with all they need handed to them, because a browser makes far quicker work of a
+// small plain function than of the same loop inside a large one: some four times quicker, here.
+
+/** How much further off a gust lets a point be seen, or how much less, along four rows of the picture. */
+function gustRow(gusts: Float64Array, from: number, to: number, noise: Float32Array, row: number, drift: number, most: number): void {
+  for (let x = from; x < to; x++) gusts[x] = (noise[row + (((x - drift) >> 2) & 63)] - 0.5) * most;
+}
+/** Lose a row in the pale wherever it is too far off: all of it stands at the one distance up and down the picture. (What is less than nothing far is kept so when squared.) */
+function loseRow(sheet: Uint8Array, i: number, x: number, to: number, pale: Uint8Array, p: number, gusts: Float64Array, enough: Float64Array, k: number, across: Float64Array, own: number): void {
+  for (; x < to; i++, x++, p++) {
+    const far = enough[k + (x & 3)] - gusts[x];
+    if (across[x] + own > far * Math.abs(far)) sheet[i] = pale[p];
+  }
+}
+/** The same for a row of the picture, where each point stands on ground of its own. */
+function losePoints(fb: Uint8Array, top: number, i: number, x: number, to: number, pale: Uint8Array, gusts: Float64Array, enough: Float64Array, k: number, across: Float64Array, feet: Int16Array, along: Float64Array): void {
+  for (; x < to; i++, x++) {
+    const foot = feet[i];
+    const far = enough[(foot >> 10) * 16 + k + (x & 3)] - gusts[x];
+    if (across[x] + along[foot & 1023] > far * Math.abs(far)) fb[i + top] = pale[i];
+  }
+}
+
 export class Renderer {
   readonly fb = new Uint8Array(SW * (PIC_Y + PH + ROOM));
   private pics = new Recent<Uint8Array>(24);
@@ -83,6 +118,11 @@ export class Renderer {
   /** How many of the rows under the picture anybody may be drawn on: those that can be walked on, and a little over. */
   private get low(): number {
     return this.bare ? Math.min(deep + 3, this.extra.down, ROOM) : 0;
+  }
+  /** How many of the rows under the picture are in sight: the rest of them are past the foot of the screen, until the picture is lifted, and are not kept up with. */
+  shown = Infinity;
+  get under(): number {
+    return Math.min(this.extra.down, Math.max(this.low, this.shown));
   }
   /** What is drawn on those rows just now, `extra.up` rows and `extra.down` rows of indexed colour. */
   top = new Uint8Array(0);
@@ -157,15 +197,10 @@ export class Renderer {
     return pic;
   }
 
-  /** The weather here as it was last drawn (or null for none), and a horizontal noise for gusts. */
+  /** The weather here as it was last drawn (or null for none). */
   private sky: SkyView | null = null;
   private skyHz = 60;
   private hero = { x: 0, y: 0 };
-  private static gustNoise = (() => {
-    const n = new Float32Array(64 * 32);
-    for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) n[y * 64 + x] = vnoise(x * 0.18, y * 0.3, 77);
-    return n;
-  })();
 
   /**
    * How far into the fog or the snow a point on the ground is, 0 (clear) to 1 (lost): measured from
@@ -179,7 +214,7 @@ export class Renderer {
     let a = (d - v.sight + 20) / span;
     // In a wind the snow comes in gusts: the veil thickens and thins, and runs with it.
     if (v.wind > 1) {
-      const n = Renderer.gustNoise[((y >> 2) & 31) * 64 + ((((x - Math.round(tick * v.wind * 0.7 * v.way)) >> 2) % 64) + 64) % 64];
+      const n = gustNoise[((y >> 2) & 31) * 64 + ((((x - Math.round(tick * v.wind * 0.7 * v.way)) >> 2) % 64) + 64) % 64];
       a += (n - 0.5) * 0.5;
     }
     return clamp(a) * Math.min(most, v.sight <= 100 ? 0.97 : v.sight <= 160 ? 0.85 : 0.5);
@@ -202,11 +237,11 @@ export class Renderer {
    * stands on ground that can be walked to: that keeps a ghost of its shape, to be found by.
    */
   private feet = new WeakMap<Scene, Int16Array>();
-  private feetOf(sc: Scene): Int16Array {
+  private feetOf(sc: Scene, hz = this.skyHz): Int16Array {
     let feet = this.feet.get(sc);
     if (!feet) {
       this.feet.set(sc, (feet = new Int16Array(PW * PH)));
-      const edge = this.skyHz + 6;
+      const edge = hz + 6;
       for (let y = 0; y < PH; y++)
         for (let x = 0; x < PW; x++) {
           const i = y * PW + x;
@@ -235,79 +270,132 @@ export class Renderer {
     const feet = this.feetOf(sc);
     const pale = Renderer.veils[v.kind === 'fog' ? 0 : 1];
     const span = v.sight < 120 ? 50 : 110;
-    for (let x = 0; x < PW; x++) across[x] = sightDist(x - this.hero.x, 0) ** 2;
-    for (let i = 0; i < along.length; i++) along[i] = sightDist(0, i - FAR - this.hero.y) ** 2;
+    for (let x = 0; x < PW; x++) across[x] = squareAcross(x - this.hero.x);
+    for (let i = 0; i < along.length; i++) along[i] = squareAlong(i - FAR - this.hero.y);
     // For each place in the dither, how far off is far enough: for the ground, and for what stands on it.
     const cap = v.sight <= 100 ? 0.97 : v.sight <= 160 ? 0.85 : 0.5;
-    const enough = [0.97, THING_VEIL].map((most) =>
-      Float64Array.from({ length: 16 }, (_, k) => {
-        const share = (bayer4(k & 3, k >> 2) * 0.94 + 0.03) / Math.min(most, cap);
-        return share < 1 ? v.sight - 20 + span * share : Infinity;
-      }),
-    );
+    const enough = Float64Array.from({ length: 32 }, (_, k) => {
+      const share = (bayer4(k & 3, (k >> 2) & 3) * 0.94 + 0.03) / Math.min(k < 16 ? 0.97 : THING_VEIL, cap);
+      // (Never lost: further than anything is.)
+      return share < 1 ? v.sight - 20 + span * share : NEVER;
+    });
     // In a wind the snow comes in gusts: the veil thickens and thins, and runs with it.
     const drift = Math.round(tick * v.wind * 0.7 * v.way);
-    const [from, to] = [this.view.x, this.view.x + this.view.w];
-    const [open, thing] = enough;
+    const { x: from, w } = this.view;
+    const to = from + w;
     const { gusts } = this;
-    const gust = (y: number): void => {
-      const row = ((y >> 2) & 31) * 64;
-      for (let x = from; x < to; x++) gusts[x] = (Renderer.gustNoise[row + (((x - drift) >> 2) & 63)] - 0.5) * 0.5 * span;
-    };
+    const windy = v.wind > 1;
+    const gust = (y: number): void => gustRow(gusts, from, to, gustNoise, ((y >> 2) & 31) * 64, drift, 0.5 * span);
+    if (!windy) gusts.fill(0);
     // Over and under the picture a whole row stands at the one distance: the sky's, beyond everything, or its own.
-    const { up, down } = this.extra;
-    const beyond = (sheet: Uint8Array, rows: number, dither: number, ground: (y: number) => number): void => {
+    const { up } = this.extra;
+    const widest = Math.max(across[from], across[to - 1]);
+    const ground = [...enough.subarray(0, 16)].filter((d) => d < NEVER);
+    const [least, most] = [Math.max(0, Math.min(...ground) - span / 4) ** 2, (Math.max(0, ...ground) + span / 4) ** 2];
+    const beyond = (sheet: Uint8Array, rows: number, turn: number, own: (y: number) => number): void => {
+      let blown = -1;
       for (let y = 0; y < rows; y++) {
-        const k = ((y + dither) & 3) * 4;
-        const own = along[ground(y) + FAR];
-        const shade = (dither || y >= PH ? (y + dither) & 3 : y) * PW;
-        if (v.wind > 1 && !(y & 3)) gust(y);
-        for (let x = from, i = y * PW + from; x < to; x++, i++) {
-          const far = open[k + (x & 3)] - (v.wind > 1 ? gusts[x] : 0);
-          if (far <= 0 || across[x] + own > far * far) sheet[i] = pale[shade + x];
+        const k = (y + turn) & 3;
+        const off = along[own(y) + FAR];
+        const [i, p] = [y * PW + from, (turn || y >= PH ? k : y) * PW + from];
+        // Near by, nothing in the row can be lost; and far enough off, all of it is that ever is.
+        if (widest + off < least) continue;
+        if (off > most) {
+          for (let c = 0; c < 4; c++) if (enough[k * 4 + ((from + c) & 3)] < NEVER) for (let n = c; n < w; n += 4) sheet[i + n] = pale[p + n];
+          continue;
         }
+        if (windy && blown !== y >> 2) gust(y), (blown = y >> 2);
+        loseRow(sheet, i, from, to, pale, p, gusts, enough, k * 4, across, off);
       }
     };
-    beyond(this.top, up, 4 - (up & 3), () => -400);
-    beyond(this.foot, down, 0, (y) => Math.min(PH + y, FAR - 1));
-    if (v.wind <= 1) {
-      const squared = Float64Array.from([...open, ...thing], (d) => (d > 0 ? d * d : -1));
-      for (let y = 0; y < PH; y++) {
-        const k = (y & 3) * 4;
-        for (let x = from, i = y * PW + from; x < to; x++, i++) {
-          const foot = feet[i];
-          if (across[x] + along[foot & 1023] > squared[((foot >> 10) << 4) + k + (x & 3)]) fb[i + PIC_Y * SW] = pale[i];
-        }
-      }
-      return;
+    if (!this.lost) beyond(this.top, up, 4 - (up & 3), () => -400);
+    else if (!this.lost.done) {
+      // (All the width of it, and not only what is in view: it is kept.)
+      const { top } = this.lost;
+      for (let y = 0, k = -up & 3; y < up; y++, k = (k + 1) & 3) for (let x = 0; x < PW; x++) if (enough[k * 4 + (x & 3)] < NEVER) top[y * PW + x] = pale[k * PW + x];
+      this.top.set(top);
+      this.lost.done = true;
     }
+    beyond(this.foot, this.under, 0, (y) => Math.min(PH + y, FAR - 1));
     for (let y = 0; y < PH; y++) {
-      const k = (y & 3) * 4;
-      if (!k) gust(y);
-      for (let x = from, i = y * PW + from; x < to; x++, i++) {
-        const foot = feet[i];
-        const far = (foot > 1023 ? thing : open)[k + (x & 3)] - gusts[x];
-        if (far <= 0 || across[x] + along[foot & 1023] > far * far) fb[i + PIC_Y * SW] = pale[i];
-      }
+      if (windy && !(y & 3)) gust(y);
+      losePoints(fb, PIC_Y * SW, y * PW + from, from, to, pale, gusts, enough, (y & 3) * 4, across, feet, along);
     }
   }
 
-  private around = new Map<string, Beyond>();
-  /** Lay out what lies over and under the picture, as the place itself goes on there. */
-  private beyond(id: string, def: SceneDef, sc: Scene, dark: boolean, grey: boolean): void {
+  private clear = new Uint8Array(PW * PH);
+  /** The sky over the picture as it is with the weather down on it, where that is always the same. */
+  private lost: Beyond['lost'] | null = null;
+  private around = new Recent<Beyond>(12);
+  /** What lies over and under a place's picture, as the place itself goes on there: as much of it as has been drawn so far. */
+  private aroundOf(key: string, def: SceneDef, sc: Scene, grey: boolean): Beyond {
+    const { up, down } = this.extra;
+    const k = `${key}|${grey}|${up}|${down}`;
+    let b = this.around.get(k);
+    if (!b) {
+      const top = new Uint8Array(up * PW);
+      this.around.set(k, (b = { top, sky: above(sc, def, top, grey), foot: new Uint8Array(down * PW), rows: 0 }));
+    }
+    return b;
+  }
+  /** The same with all of it there that is asked for. */
+  private aroundNow(key: string, def: SceneDef, sc: Scene, grey: boolean, rows: number): Beyond {
+    const b = this.aroundOf(key, def, sc, grey);
+    while (b.sky && !b.sky.next().done);
+    b.sky = undefined;
+    if (b.rows < rows) below(sc, def, b.foot, b.rows, rows), (b.rows = rows);
+    return b;
+  }
+  /** Lay it out for this frame. */
+  private beyond(key: string, def: SceneDef, sc: Scene, dark: boolean, grey: boolean): void {
     const { up, down } = this.extra;
     if (this.top.length !== up * PW) this.top = new Uint8Array(up * PW);
     if (this.foot.length !== down * PW) this.foot = new Uint8Array(down * PW);
     if (dark) return void (this.top.fill(UI.black), this.foot.fill(UI.black));
-    const key = `${id}|${grey}|${up}|${down}`;
-    let b = this.around.get(key);
-    if (!b) {
-      // A few places' worth, and no more: a long walk goes through hundreds of them.
-      if (this.around.size > 12) this.around.clear();
-      this.around.set(key, (b = { top: above(sc, def, up, grey), foot: below(sc, def, down) }));
+    const b = this.aroundNow(key, def, sc, grey, this.under);
+    // (Under cloud, in a fog or a storm, all of the sky up there is lost in it, and always looks the same.)
+    const v = this.sky;
+    const pall = v?.cloud && v.sight ? `${v.kind}|${v.sight}` : '';
+    if (pall && b.lost?.in !== pall) {
+      this.top.set(b.top);
+      b.lost = { in: pall, top: this.top.slice(), done: false };
     }
-    this.top.set(b.top);
-    this.foot.set(b.foot);
+    this.lost = pall ? b.lost! : null;
+    this.top.set(this.lost?.done ? this.lost.top : b.top);
+    this.foot.set(b.foot.subarray(0, this.under * PW));
+  }
+  /**
+   * Make a place's picture ready before it is come to (src/ahead.ts), a little at a time, so that
+   * nothing is held up on the way in; and of the place the hero is in, the ground that will be seen
+   * if the picture is lifted.
+   */
+  *ready(sim: Sim, id: string): Generator<void> {
+    const def = roomOf(sim.content, id)?.scene;
+    yield;
+    if (!def) return;
+    const key = sim.sceneKey(id);
+    yield* sim.sceneSoon(id, key);
+    const sc = sim.scene(id, key);
+    yield;
+    mainGround(sc);
+    yield;
+    // (The sky is the same one there, if it is out of doors.)
+    const sky = def.kind === 'outdoor' ? skyView(sim) : null;
+    const grey = !!sky?.cloud;
+    this.pic(key, sc, grey);
+    yield;
+    if (sky?.sight) this.feetOf(sc, def.horizon ?? 60), yield;
+    if (!this.bare) return;
+    const b = this.aroundOf(key, def, sc, grey);
+    const rows = id === sim.state.room ? this.extra.down : this.under;
+    while (b.sky && !b.sky.next().done) yield;
+    b.sky = undefined;
+    while (b.rows < rows) {
+      const to = Math.min(rows, b.rows + 8);
+      below(sc, def, b.foot, b.rows, to);
+      b.rows = to;
+      yield;
+    }
   }
 
   private ground(sc: Scene, i: number, x: number, y: number, dim: number): number {
@@ -520,7 +608,7 @@ export class Renderer {
       const rad = 1.4 + up * 0.09;
       for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
         for (let px = Math.floor(cx - rad); px <= cx + rad; px++) {
-          if (px < 0 || px >= PW || py < 0 || py >= PH || Math.hypot(px - cx, py - cy) >= rad) continue;
+          if (px < 0 || px >= PW || py < 0 || py >= PH || (px - cx) ** 2 + (py - cy) ** 2 >= rad * rad) continue;
           if (hash2(px + (tick >> 3), py, 52 + seed) < 0.35 + k * 0.024 || sc.pri[py * PW + px] > f.y) continue;
           this.fb[(py + PIC_Y) * SW + px] = sceneColour(R.rock, 0.62 + 0.25 * hash2(px, py, 53), px, py);
         }
@@ -846,7 +934,7 @@ export class Renderer {
   private aurora(sc: Scene, day: number, tick: number, depth: number): void {
     if (!auroraNight(day)) return;
     const t = tick * 0.02;
-    for (let x = 0; x < PW; x++) {
+    for (let x = this.view.x; x < this.view.x + this.view.w; x++) {
       const strength = clamp((vnoise(x * 0.012, t * 0.2 + day, 8) - 0.18) * 2.6) * depth;
       if (strength <= 0) continue;
       // With more sky over the picture the curtains hang in that, and are the longer for it.
@@ -859,8 +947,12 @@ export class Renderer {
         if (y < -up || y >= PH) continue;
         const i = y * PW + x;
         if (y >= 0 && (sc.ramp[i] !== R.sky || sc.pri[i] !== 0)) continue;
-        const s = strength * ray * (1 - k / len) ** 0.8;
-        if (s < 0.04 + 0.62 * bayer4(x, y & 3)) continue;
+        const least = 0.04 + 0.62 * bayer4(x, y & 3);
+        // (A power is dear, and most points are too faint to need it: it is never more than the line that touches it at 1.)
+        const left = 1 - k / len;
+        if (strength * ray * (0.2001 + 0.8 * left) < least) continue;
+        const s = strength * ray * left ** 0.8;
+        if (s < least) continue;
         if (y < 0) {
           this.top[(y + up) * PW + x] = sceneColour(R.glow, 0.45 + 0.55 * s, x, y & 3);
           continue;
@@ -940,7 +1032,8 @@ export class Renderer {
     const sim = shell.view;
     const st = sim.state;
     const p = st.player;
-    const sc = sim.scene();
+    const key = sim.sceneKey();
+    const sc = sim.scene(st.room, key);
     const dark = sim.isDark();
     this.aim(shell);
     // Said ISKA: for as long as the word holds, the snow stops in the air and the fires lie down.
@@ -957,8 +1050,8 @@ export class Renderer {
     this.hero = { x: p.x, y: p.y };
     const sky = this.sky;
     if (dark) fb.fill(UI.black, PIC_Y * SW, (PIC_Y + PH) * SW);
-    else fb.set(this.pic(sim.sceneKey(), sc, !!sky?.cloud).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
-    if (this.bare) this.beyond(sim.sceneKey(), sim.room.scene, sc, dark, !!sky?.cloud);
+    else fb.set(this.pic(key, sc, !!sky?.cloud).subarray(0, (PH - jy) * PW), (PIC_Y + jy) * SW + jx);
+    if (this.bare) this.beyond(key, sim.room.scene, sc, dark, !!sky?.cloud);
 
     const outdoors = sim.room.scene.kind === 'outdoor';
     // The sun's word makes a noon of any hour, for a moment, and lets it go again.
@@ -1194,7 +1287,8 @@ export class Renderer {
 
     // Whatever falls over the picture falls over the rest of the page too: the same flakes, on into
     // the rows above and below, where they were or will be.
-    const clear = this.bare && outdoors ? fb.slice(PIC_Y * SW, (PIC_Y + PH) * SW) : null;
+    const clear = this.bare && outdoors ? this.clear : null;
+    clear?.set(fb.subarray(PIC_Y * SW, (PIC_Y + PH) * SW));
     // Out in the weather: the snow falls as the weather has it, and a wind drives it, and lifts
     // what lies on the ground and runs it along in streaks.
     if (outdoors && sky) this.weatherSnow(sc, sky, stilled);
@@ -1244,13 +1338,20 @@ export class Renderer {
     }
 
     if (clear) {
-      const { up, down } = this.extra;
+      const { extra: { up }, under: down } = this;
+      const [x0, x1] = [this.view.x, this.view.x + this.view.w];
+      const [now, was] = [new Int32Array(fb.buffer, PIC_Y * SW, clear.length >> 2), new Int32Array(clear.buffer)];
       for (let y = 0; y < PH; y++)
-        for (let x = this.view.x, i = y * PW + x; x < this.view.x + this.view.w; x++, i++) {
-          const c = fb[PIC_Y * SW + i];
-          if (c === clear[i]) continue;
-          if (y - PH + up >= 0) this.top[(y - PH + up) * PW + x] = c;
-          if (y < down) this.foot[y * PW + x] = c;
+        for (let b = (y * PW + (x0 & ~3)) >> 2, end = (y * PW + x1 + 3) >> 2; b < end; b++) {
+          // (Four points at a time: hardly any of them has a flake in it.)
+          if (now[b] === was[b]) continue;
+          for (let i = b * 4, stop = i + 4; i < stop; i++) {
+            const c = fb[PIC_Y * SW + i];
+            if (c === clear[i]) continue;
+            const x = i - y * PW;
+            if (y - PH + up >= 0) this.top[(y - PH + up) * PW + x] = c;
+            if (y < down) this.foot[i] = c;
+          }
         }
     }
 

@@ -88,7 +88,12 @@ export class Near {
     const b = hash2(xi + 1, yi, this.seed);
     const c = hash2(xi, yi + 1, this.seed);
     const d = hash2(xi + 1, yi + 1, this.seed);
-    [this.xi, this.yi, this.a, this.b, this.c, this.d] = [xi, yi, a, b - a, c - a, a - b - c + d];
+    this.xi = xi;
+    this.yi = yi;
+    this.a = a;
+    this.b = b - a;
+    this.c = c - a;
+    this.d = a - b - c + d;
   }
 }
 
@@ -103,8 +108,8 @@ export class NearFbm {
     let amp = 0.5;
     let freq = 1;
     let norm = 0;
-    for (const o of this.octaves) {
-      sum += amp * o.at(x * freq, y * freq);
+    for (let i = 0; i < this.octaves.length; i++) {
+      sum += amp * this.octaves[i].at(x * freq, y * freq);
       norm += amp;
       amp *= 0.5;
       freq *= 2;

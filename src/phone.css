@@ -24,7 +24,7 @@
 /* The ground goes into shade toward the foot of the screen, so that the controls stand out on it. */
 #phone .dusk, #phone .rime, #phone .blood { position: absolute; inset: 0; pointer-events: none; }
 #phone .dusk { background: linear-gradient(to bottom, rgba(8, 11, 24, 0.5), transparent 92px), linear-gradient(to bottom, transparent calc(var(--ground) - 30px), rgba(16, 27, 66, 0.6) calc(var(--ground) + 80px), rgba(9, 14, 34, 0.9) 100%); }
-#phone .rime { opacity: var(--cold, 0); background: radial-gradient(130% 78% at 50% 46%, transparent 52%, rgba(196, 226, 250, 0.5) 78%, rgba(232, 244, 255, 0.92)); }
+#phone .rime { opacity: 0; background: radial-gradient(130% 78% at 50% 46%, transparent 52%, rgba(196, 226, 250, 0.5) 78%, rgba(232, 244, 255, 0.92)); }
 #phone .blood { opacity: 0; box-shadow: inset 0 0 70px 14px #d0241f; transition: opacity 0.25s; }
 #phone.hurt .blood { opacity: 1; transition: none; }
 

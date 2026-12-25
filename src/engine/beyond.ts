@@ -3,14 +3,20 @@
 // ground running on toward the eye below. The first few rows of that ground can be walked on (see
 // `deep` in scene.ts); the rest is only drawn.
 
-import { bayer4, clamp, fbm, hash2, vnoise } from './noise';
+import { Near, NearFbm, bayer4, clamp, fbm, hash2, vnoise } from './noise';
 import { R, blendThreshold, sceneColour } from './palette';
 import { PH, PW, type Scene } from './scene';
 import type { SceneDef } from './types';
 
 export interface Beyond {
   top: Uint8Array;
+  /** What is left to draw of that. */
+  sky?: Generator<void>;
   foot: Uint8Array;
+  /** How many rows of the ground have been drawn so far. */
+  rows: number;
+  /** The rows over it again, as they look lost in some fog or storm. */
+  lost?: { in: string; top: Uint8Array; done: boolean };
 }
 
 /** The scene's own pixel, blended as the picture blends it, its brightness times `dim`. */
@@ -26,9 +32,9 @@ const BEAM = [0.2, 0.34, 0.46, 0.54, 0.6, 0.62, 0.6, 0.54, 0.44, 0.3, 0.14];
 /** Rows folded back and forth over the first `n` of the picture, so that they run on from it without a seam. */
 const fold = (d: number, n: number): number => (Math.floor(d / n) & 1 ? n - 1 - (d % n) : d % n);
 
-/** `rows` rows over the picture: the sky going on up, or a roof lost in its own dark. */
-export function above(sc: Scene, def: SceneDef, rows: number, grey: boolean): Uint8Array {
-  const out = new Uint8Array(rows * PW);
+/** All of `out` over the picture, a few rows at a time: the sky going on up, or a roof lost in its own dark. */
+export function* above(sc: Scene, def: SceneDef, out: Uint8Array, grey: boolean): Generator<void> {
+  const rows = out.length / PW;
   const outdoors = def.kind === 'outdoor';
   const hz = def.horizon ?? 70;
   const white = def.layers.some((l) => l.t === 'whiteout');
@@ -45,26 +51,28 @@ export function above(sc: Scene, def: SceneDef, rows: number, grey: boolean): Ui
   for (let x = 0; x < PW; x++) if (!sc.pri[x]) (sum += sc.shade[x]), n++;
   const pale = n ? sum / n : 0.5;
   const stone = def.layers.some((l) => l.t === 'stonewall' || (l.t === 'interior' && l.wall === 'stone'));
+  const [cloud, haze, bough] = [new NearFbm(11, 4), new NearFbm(23, 2), new Near(3)];
   for (let r = 0; r < rows; r++) {
+    if (r % 8 === 7) yield;
     const y = r - rows;
     const d = -1 - y;
+    // The same sky, deeper the higher it goes, with the same clouds drifting in it.
+    const t = y / hz;
+    const deep = clamp(0.1 + t * 0.07);
     for (let x = 0; x < PW; x++) {
       const i = r * PW + x;
       const by = y & 3;
       if (outdoors) {
         // A crag comes to a point, and so in the end does a bough.
-        if (inside[x] && d < inside[x] * (sc.ramp[x] === R.wood ? 5 : 2.6) + 6 * vnoise(x * 0.3, 1, 3) - 2) {
+        if (inside[x] && d < inside[x] * (sc.ramp[x] === R.wood ? 5 : 2.6) + 6 * bough.at(x * 0.3, 1) - 2) {
           out[i] = pixel(sc, fold(d, 14) * PW + x, x, by);
           continue;
         }
-        const t = y / hz;
         if (white) {
-          out[i] = sceneColour(R.snow, pale + (fbm(x * 0.02 + 3.1, y * 0.05 + 40, 23, 2) - 0.5) * 0.08 + 0.02 * t, x, by);
+          out[i] = sceneColour(R.snow, pale + (haze.at(x * 0.02 + 3.1, y * 0.05 + 40) - 0.5) * 0.08 + 0.02 * t, x, by);
           continue;
         }
-        // The same sky, deeper the higher it goes, with the same clouds drifting in it.
-        const cl = fbm(x * 0.015 + 7.3, y * 0.08 + 1.7, 11, 4) - (0.6 - 0.07 * t);
-        const deep = clamp(0.1 + t * 0.07);
+        const cl = cloud.at(x * 0.015 + 7.3, y * 0.08 + 1.7) - (0.6 - 0.07 * t);
         if (cl > 0) out[i] = sceneColour(R.snow, 0.7 + clamp(cl * 3.4, 0, 0.3), x, by);
         else out[i] = grey ? sceneColour(R.snow, 0.5 + 0.32 * (deep + clamp(cl + 0.05, 0, 0.05) * 2.4), x, by) : sceneColour(R.sky, deep + clamp(cl + 0.05, 0, 0.05) * 2.4, x, by);
         continue;
@@ -87,27 +95,27 @@ export function above(sc: Scene, def: SceneDef, rows: number, grey: boolean): Ui
       out[i] = sceneColour(stone ? R.stone : R.wood, clamp(k * (0.3 + 0.7 * lit) * (d < 11 ? 1 : near * near * (d < 15 ? 0.45 : 0.75))), x, by);
     }
   }
-  return out;
 }
 
-/** `rows` rows under the picture: the ground at its foot, running on. */
-export function below(sc: Scene, def: SceneDef, rows: number): Uint8Array {
-  const out = new Uint8Array(rows * PW);
+/** The rows from `from` up to `to` under the picture: the ground at its foot, running on. */
+export function below(sc: Scene, def: SceneDef, out: Uint8Array, from: number, to: number): void {
   const last = (PH - 1) * PW;
   const indoors = def.kind === 'indoor';
   const floor = def.layers.find((l) => l.t === 'interior' || l.t === 'flagstones')?.floor;
   const fl = typeof floor === 'number' ? floor : 96;
-  for (let y = 0; y < rows; y++)
+  const [rise, drifts, clods] = [new NearFbm(31, 3), new Near(77), new NearFbm(9, 3)];
+  for (let y = from; y < to; y++) {
+    const Y = PH + y;
+    const drift = sc.drift(Y);
     for (let x = 0; x < PW; x++) {
       const i = y * PW + x;
-      const Y = PH + y;
       // The skirts of a tree cut off by the foot of the picture, down to where it stands.
       if (sc.pri[last + x] > Y && y < 8) {
         out[i] = pixel(sc, last + x, x, Y);
         continue;
       }
       const lit = Math.min(1.3, sc.light ? sc.light[last + x] : 1);
-      const gx = sc.under(x, Y);
+      const gx = sc.under(x, Y, drift);
       const ramp = sc.ramp[last + gx];
       if (indoors && (ramp === R.wood || ramp === R.stone)) {
         // The same boards or flags as the floor's, wider as they come nearer.
@@ -123,17 +131,17 @@ export function below(sc: Scene, def: SceneDef, rows: number): Uint8Array {
         if (fu < 0.08 / (0.4 + t) || lx < 0.02) s = 0.14;
         out[i] = sceneColour(ramp, clamp(s * lit), x, Y);
       } else if (ramp === R.snow) {
-        let s = 0.85 + 0.12 * fbm(x * 0.013, Y * 0.05, 31, 3);
-        const d = vnoise(x * 0.022 + Y * 0.012, Y * 0.12, 77);
+        let s = 0.85 + 0.12 * rise.at(x * 0.013, Y * 0.05);
+        const d = drifts.at(x * 0.022 + Y * 0.012, Y * 0.12);
         if (d > 0.6) s -= (d - 0.6) * 0.8;
         if (hash2(x, Y, 5) > 0.993) s = 1;
         out[i] = sceneColour(R.snow, clamp(s * lit), x, Y);
       } else {
         // Trodden earth, and whatever else lies there: broken up as the path in the picture is.
-        const m = fbm(x * 0.16, Y * 0.32, 9, 3);
+        const m = clods.at(x * 0.16, Y * 0.32);
         const base = sc.shade[last + gx];
         out[i] = ramp === R.earth && !indoors ? (m > 0.64 ? sceneColour(R.snow, (0.64 + 0.24 * m) * lit, x, Y) : sceneColour(R.earth, (0.34 + 0.55 * m) * lit, x, Y)) : sceneColour(ramp, clamp(base * (0.8 + 0.4 * m) * (0.96 + 0.08 * bayer4(x, Y))), x, Y);
       }
     }
-  return out;
+  }
 }

@@ -247,7 +247,7 @@ export function between(sim: Sim): boolean {
 }
 /** What that does to a guard, the first time. */
 export const hemmed = (sim: Sim): void => once(sim, 'hint.between', words(sim).between);
-export const covered = (sim: Sim): boolean => solid(sim, sim.p.x - 12, sim.p.y) || solid(sim, sim.p.x + 12, sim.p.y);
+export const covered = (sim: Sim, sc = sim.scene()): boolean => solid(sim, sim.p.x - 12, sim.p.y, sc) || solid(sim, sim.p.x + 12, sim.p.y, sc);
 
 /** The side of the player that a second wolf goes round to, while the first holds their eye; 0 if it need not. */
 export function flank(sim: Sim, a: ActorState): number {

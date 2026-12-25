@@ -66,7 +66,7 @@ bring(() => import('./whole'), (w) => {
   whole = w;
   music = new w.Music(w.content.music);
   arrived(() => shell.take(w.content, w.behaviours));
-  w.lookAhead(shell);
+  w.lookAhead(shell, renderer);
   w.setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
   bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
   bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
@@ -260,10 +260,77 @@ function news(now: number): boolean {
   const m = shell.modal;
   const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : [0, 0, 0];
   const tick = m && now - touched > ASLEEP_MS ? Math.floor(shell.uiTick / 20) : shell.uiTick;
-  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.peek, canvas.width];
+  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.under, renderer.peek, canvas.width];
   if (is.every((v, i) => v === drawn[i])) return false;
   drawn.splice(0, drawn.length, ...is);
   return true;
+}
+
+/**
+ * Put a row of the picture on the page, in the colours of the hour: only the points that are not
+ * what they were (`was`), four at a time, for from one picture to the next most of them are the
+ * same. By itself, because a browser makes quicker work of a small plain loop.
+ */
+function ink(to: Uint32Array, was: Int32Array, at: number, now: Int32Array, from: number, n: number, sheet: Uint8Array, pal: Uint32Array): void {
+  for (const end = from + n; from < end; from++, at++) {
+    if (now[from] === was[at]) continue;
+    was[at] = now[from];
+    const i = at * 4;
+    const j = from * 4;
+    to[i] = pal[sheet[j]];
+    to[i + 1] = pal[sheet[j + 1]];
+    to[i + 2] = pal[sheet[j + 2]];
+    to[i + 3] = pal[sheet[j + 3]];
+  }
+}
+/** The points of the picture as they were last put on the page, and in which colours. */
+let was = new Int32Array(0);
+let inked: Uint32Array | null = null;
+/** How many rows under the picture were drawn last. */
+let laid = 0;
+function paint(fb: Uint8Array): void {
+  // Only the columns in view are put on the canvas; and on a phone, only the place, without the
+  // lines over and under it (the page shows what they would say).
+  const { x: vx, w: vw } = renderer.view;
+  const { up, down } = renderer.extra;
+  const rows = touch ? up + PH + down : SH;
+  if (canvas.width !== vw || canvas.height !== rows) {
+    canvas.width = vw;
+    canvas.height = rows;
+    sizeCanvas();
+  }
+  // (The whole width is kept, though only some of it is shown, so that nothing has to be done again as the view moves along it.)
+  if (image.height !== rows || !inked) {
+    image = ctx.createImageData(SW, rows);
+    rgba = new Uint32Array(image.data.buffer);
+    was = new Int32Array((SW * rows) >> 2);
+    inked = null;
+  }
+  // The picture takes on the hour; the status line, typing line and any message box do not.
+  const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
+  if (touch) {
+    if (inked !== dusk) was.fill(-1), (inked = dusk);
+    // Three sheets one over another: the sky, the picture, and as much of the ground as is in sight.
+    laid = renderer.under;
+    const [first, n] = [vx >> 2, ((vx + vw + 3) >> 2) - (vx >> 2)];
+    let at = first;
+    for (const [sheet, from, many] of [[renderer.top, 0, up], [fb, PIC_TOP, PH], [renderer.foot, 0, laid]] as const) {
+      const now = new Int32Array(sheet.buffer);
+      for (let y = from; y < from + many; y++, at += SW >> 2) ink(rgba, was, at, now, y * (SW >> 2) + first, n, sheet, dusk);
+    }
+    return ctx.putImageData(image, -vx, 0, vx, 0, vw, up + PH + laid);
+  }
+  inked = dusk;
+  const over = renderer.overlay;
+  for (let y = 0; y < rows; y++) {
+    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
+    const pal = inPic ? dusk : pal32;
+    for (let i = y * SW + vx, end = i + vw; i < end; i++) rgba[i] = pal[fb[i]];
+    // A box over the picture is not in the dusk.
+    if (inPic && over && y >= over.y && y < over.y + over.h)
+      for (let x = Math.max(vx, over.x); x < Math.min(vx + vw, over.x + over.w); x++) rgba[y * SW + x] = pal32[fb[y * SW + x]];
+  }
+  ctx.putImageData(image, -vx, 0, vx, 0, vw, rows);
 }
 
 let last = performance.now();
@@ -285,39 +352,10 @@ function frame(now: number): void {
     music.rests = shell.settings.sound;
     music.cue(shell.musicCue());
   }
-  const fb = renderer.draw(shell);
-  // Only the columns in view are put on the canvas; and on a phone, only the place, without the
-  // lines over and under it (the page shows what they would say).
-  const { x: vx, w: vw } = renderer.view;
-  const { up, down } = renderer.extra;
-  const rows = touch ? up + PH + down : SH;
-  if (canvas.width !== vw || canvas.height !== rows) {
-    canvas.width = vw;
-    canvas.height = rows;
-    image = ctx.createImageData(vw, rows);
-    rgba = new Uint32Array(image.data.buffer);
-    sizeCanvas();
-  }
-  // The picture takes on the hour; the status line, typing line and any message box do not.
-  const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
-  const over = renderer.overlay;
-  if (touch) {
-    // Three sheets one over another: the sky, the picture, and the ground.
-    for (let y = 0, i = 0; y < rows; y++) {
-      const [sheet, row] = y < up ? [renderer.top, y] : y < up + PH ? [fb, y - up + PIC_TOP] : [renderer.foot, y - up - PH];
-      for (let x = 0, j = row * SW + vx; x < vw; x++, i++, j++) rgba[i] = dusk[sheet[j]];
-    }
-  } else for (let y = 0, i = 0; y < rows; y++) {
-    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
-    const pal = inPic ? dusk : pal32;
-    const end = y * SW + vx + vw;
-    for (let j = end - vw; j < end; j++) rgba[i++] = pal[fb[j]];
-    // A box over the picture is not in the dusk.
-    if (inPic && over && y >= over.y && y < over.y + over.h)
-      for (let x = Math.max(vx, over.x); x < Math.min(vx + vw, over.x + over.w); x++) rgba[y * vw + x - vx] = pal32[fb[y * SW + x]];
-  }
-  ctx.putImageData(image, 0, 0);
+  paint(renderer.draw(shell));
   phone?.frame();
+  // Something has come up, and the picture been lifted to show over it: there is more of it to be seen than was drawn.
+  if (touch && renderer.under > laid) paint(renderer.draw(shell));
 }
 everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
