@@ -278,3 +278,6 @@ He never brings up Give-back-books or the shelf in the inn, whatever.
 - Shopping with Odd: "That's for the sword, if you bought it. If you didn't, buy it." Mail shirt: "He did not die in it. He died out of it. Let that be a lesson." Sword sharpened: "Better," he says. From Odd, that is a poem. Every shop line's a joke. Finally spent my money: sword 25, mail 45, sharpen 40. TOLD, HELD: 25 silver from Marta for Thorn Dell.
 - DOESN'T FIT: mail shirt doesn't show on my guy. The muffler does. Small.
 - DOESN'T FIT: "buy edge" (his own word) is "Nobody here is selling that." but "sharpen sword" works. Small.
+- 3:53 Brekka, alone in a blizzard at the last hut. "She looks you over the way she might look over a pelt." The dead: "All one way, like geese that have got it wrong: north. And nobody puts them in the ground. You can't get a spade in it." Gate: "I've no skins to sell to dead men." Every single person sounds different. Brekka's only ever talked about skins. TOLD, HELD: Brekka the trapper up here.
+- DOESN'T FIT: asked her about the last thane: "Brekka looks at you the way she would look at a snare with nothing in it." Funny "I don't know", fine, kept.
+- TOLD: reavers at "the dead oak two ridges north", rich. going.
