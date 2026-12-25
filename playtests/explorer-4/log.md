@@ -898,3 +898,25 @@ Did I see it coming? I saw the swept place coming, and the cup. I'd let myself t
 A hard editor: "with the whole of Hollowmere watching her do it" could go. Nothing else.
 
 It's 02:43 by the wall clock and nine and a quarter hours on the game's. I'm not going to bed. The game hasn't rolled any credits; it's let me out of the door.
+
+# After the end (from 9h16 on the game's clock)
+
+The end page is my Deeds, read back to me, last lines: "Held a whole sky on one word, for the space of a breath; and gave away the way home. Drank the cup that nobody drinks." Then "The end. / Stay at the feast / Start again / What did you think?" STAY AT THE FEAST. Obviously. (That's the best "continue" button in games.)
+- DOESN'T FIT: three lines before the end of my own saga: "Hunted your own supper, and brought it down. Slept out in the wild country... Felled 16 foes, and walked away from each." It goes from the gate to supper to a body count and then the sky. The filler sits right on top of the great thing. And still no Hild, no Torunn.
+
+## 9h16 to 9h31. The barrow, and Fenn
+
+Marta: "Eat. There'll be work tomorrow. There always is." On Ivar: "He came down the day the snow went off the road. He'd been told, I gather." She looks at you, and you cannot tell what she thinks of you. "He sits there. I let him." HA. So she knows I told.
+
+Barrow. The stone's been moved: "the wet earth is broken all round its edge, and there are the marks of rollers in the slush." (shot: barrow-after) I tried the seeing word there. ORUN: "The place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning."
+
+TOVA'S BLANKET. Nobody told me to come up here. Nobody told me to say it. That's for whoever thinks of it, and I thought of it, and there it was. I don't know any other game that would have been waiting there for me.
+- TELL/OFFER at the barrow: LEAVE CHEESE AT BARROW: "You stand by the barrow for a while. It seems the least you can do." That line's a general one, I think, and in this spot it was perfect.
+- DOESN'T FIT: the land round it is brown and wet, Hollowmere's square's brown and dripping, and the barrow's mound and field are drawn in deep winter white with sixteen inches on. And the tarn hut's window shows snow.
+
+Fenn at last. "There is the print of two knees in the mud at the edge of the ice" (they've changed it to mud!). "On the far side of the gate." Fenn sits down. You have not seen him do that before. "I said I should be annoyed. I find I am mostly old." Oh, man. "Three hundred winters, by that snow... Without a breath between. Marta managed nine days of it, and it very nearly killed her... I know a little about not being able to leave a thing where it lies."
+And the guards: "They went in, you say. All together, and shut nothing behind them... Nobody ever came to relieve them. I suppose you did." Right. All right. That's an answer. I wish I'd been the one to say it to them.
+- DOESN'T FIT: in the North he said every winter of his life had been colder than the last and he's had eighty-odd, and now three hundred. Fine, it adds up, he's only counting his own. 
+- "Eleven roofs, nine of them wanting a thatcher, all of them wanting an education" when I asked about the town in the north. Wrong town, good joke.
+
+So what's left? Halla's last lodger, Dagny. Runa. Asgerd at the nick with her mother's door. And the gate: I want to see the dead sitting down.
