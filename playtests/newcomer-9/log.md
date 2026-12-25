@@ -447,3 +447,14 @@ Tapping south beside that fire did nothing the first time, he just stood there; 
 20:39. VETH's own mark is cut on the barrow door. Said it. "The great stone rocks a finger's breadth in its bed, and settles back. One word is not a village." Bit
 let down, but it took what I tried, and that's a real reason ("All Hollowmere has to lean on it together"). THEORY: it'll open for Ragna, and later for the last Thane, that's whose place it is.
 (It then tells me "The way north goes round the mound", which I hadn't asked.)
+
+20:41. "Ragna Toft." She says it as if she had not said it in a long time. "Two roofs from the well... her father burned everything she'd left behind, in the square, so
+the whole valley could watch." "It's Sigga's bakehouse now, the Toft house." !!! And "Reavers who'd sit a fortnight in the snow sooner than walk in without asking. I didn't know there were
+any." That is TV drama good. Marta told the barrow won't open because "there's not enough of the village that remembers her kindly". (My theory wrong, and hers is better.)
+But now I have to walk ALL the way back to tell him. That's the third time over the same five screens. Going, for Ragna, but I did sigh.
+(In the hall I tapped by the fireplace and my man walked back out of the door instead.)
+
+20:42. He "takes his hand off the sledge, for the first time since you came, and rubs his face with it. "Toft," he says. "She never told us that."" "Outside the door. She'd have liked that
+better. She never would sit where she was told." OK I'm crying a bit. (shots/39-sledge-gone.png)
+DOESN'T FIT, and it's ugly: standing with him, right under "Talk", the button says "Pay them to leave here". And before that "Ready the hatchet". For THIS man.
+"The Elder will be at the ford at first light. So could you be." I'm going. Coal home, on purpose.
