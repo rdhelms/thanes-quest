@@ -184,7 +184,7 @@ function said(sim: Sim, who: Listener, fact: Tiding): Record<string, string> {
 const turns = (fact: Tiding): string[] => [...JSON.stringify(fact.if).matchAll(/"(?:flag|quest|knows)":"([^"]+)"/g)].map((m) => m[1]);
 
 /** Has that been said here in the last little while? */
-const justSaid = (sim: Sim, say: string): boolean => sim.spoken.some((t) => t.includes(sim.fill(say)));
+const justSaid = (sim: Sim, say: string): boolean => !!say && sim.spoken.some((t) => t.includes(sim.fill(say)));
 
 /** What they are already written to say of it: the word to ask them about, if what they would answer now comes of the news, or moves a story on. */
 function theirs(sim: Sim, who: Listener, fact: Tiding, again: boolean, keep = false): string | null {
