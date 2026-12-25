@@ -356,3 +356,14 @@ DOESN'T FIT (5h14): I told Marta about the gate, and she asked ME a question, th
 **What would stay with me:** MOTHER cut in the bark. The jaw working. "Did they look cold?"
 
 **Pay?** At this point yes, $20, without thinking.
+
+### 5h16 to 5h27: south, through the drovers' notch
+
+I typed `walk to the high garth` on the off chance and it took me: "three hours on foot, through country you have seen before, with nothing in it that you have not." Exactly the right amount of travelling. Nobody told me I could; if I'd known at hour two I'd have saved half an hour.
+
+West of Runa's, on the way: **the Wishing Stones.** `read the cairn`: "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." Laughed out loud. Made my wish (LESS SNOW, "It is what everybody else asked for"). `wish for my sheep back`: "You wish, briefly and hard. Nothing changes, which is the usual arrangement." Then **the Sleeper's Hollow**, a hump of snow with a breathing hole. I typed `listen`: "Something very large is breathing in there, slowly, about four times a minute. It sounds contented. You would like to keep it that way." Neither of these is *for* anything and I'd not swap either for a quest.
+
+DOESN'T FIT (5h21): `read the ones further down` got "People have gone over the further, and beasts, and the wind after them. There are no words in it." It has read "the further" as a thing with tracks on it. Mad-libs. Cost: a wince in a good place.
+
+**Drovers' Notch.** Three wolves "chins on their paws, the way dogs wait at a gate", and two dead fire rings with the wood stacked ready. That's the puzzle and it's fair and I liked it: I'd seen the rings in the picture before the text told me about them. `light the fire ring` and they get up and go "the way their mothers must have taught them to... when there were still droves to wait for." An obstacle solved with a piece of history. This is how you do it.
+(`cast flame on the pits` was "too far off", fine.)
