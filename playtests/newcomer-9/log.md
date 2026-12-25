@@ -59,3 +59,33 @@ something. She is up to something, I don't trust her at all.
 Page broke in the middle of a speech: '"Nine days.' and then you tap for the rest. Clumsy.
 TOLD: come to the hall, the long one across the square. TOLD: any fire you light lies down and dies.
 TOLD: nine days since midwinter night.
+
+19:50. Halla's list has 14 things on it, mostly shopping. Only asked about the girl. "Marta says she's not
+worse... Nine days is a long time not to be worse." Good. So nobody has SEEN her. THEORY: the girl
+is dead or frozen and the Elder is hiding it.
+Quest list: short, plain, tells me where to go ("her hall, on the west side of the square"). That I
+like, it is like a to do list. Three other jobs turned up in it that nobody has told me about yet
+(Gorm, Toke, Fenn). A bit much at once. Renown bar: whatever.
+WANT: to see what the Elder is up to.
+
+19:52. The hall (shots/04-hall.png). Dark, frost, the child in a bed by a dead fire, the Elder beside her.
+And it clicked: Odd is sitting on the step OUTSIDE, because his girl is in here. Nobody said it. That is
+nicely done.
+I sat on the bench and she said "Not there." No reason given. The cup on the table, always kept filled, "I asked her
+once who for. She didn't know." Good little mystery.
+"There's nobody in Hollowmere I can spare. You, I can spare." Best line so far. She keeps moving her lips
+and the frost grows. THEORY: Marta did it. She put the fires out to keep the girl from dying, and she's
+holding it with some words. That is why "not worse".
+A bit heavy: "there is nothing in her face at all", then "Her lips move" twice. OK, I got it.
+TOLD: Runa the herb-wife is down the south road past the old watchtower, there and back in a day, wolves.
+The job itself is go fetch a bottle. I'd do it for the kid though.
+
+19:53. Marta: "The door sticks. It is not personal." Ha. The girl: "mouth a little open, as if she had been
+about to say something and had been interrupted... frost on her eyelashes." So Odd saw it happen. She's
+frozen, not ill, and Marta tells everybody "lung-cold". I feel clever for spotting it.
+Odd again: "Things keep, in the cold. That's the trouble with it." I'd text that line to my friend.
+The map (shots/05-map.png) is beautiful, like the inside of a fantasy novel, a little flag on where to
+go and "5 south". That is exactly what I need, I get lost.
+Bag empty, no money. So the shops were no use to me and nobody said how to earn. Tapped an axe in the
+snow by the woodpile, it is mine now. (Nobody minds?)
+TOLD: The High Garth, 5 south.
