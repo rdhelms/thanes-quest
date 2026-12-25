@@ -175,3 +175,14 @@ So I'm the Thane now and basically I'm a handyman. This woman had been sleeping 
 - Nearest to wow this time: the muffler. Then midnight to noon.
 - Furthest: standing "Chilled" on the step of the house I'd just heated, waiting for somebody to turn up; "has not seen you" from a man I'd just set the sun on.
 - What stays: "I don't know how far a long way is."
+
+## Sitting 3, the evening after (1 h 42)
+
+- "You have the sun's name. The gate is north: past the barrow, past the Hanging Tree, past the first wall..." The recap again. Perfect.
+- Out in the square there's a market stall with a striped awning that wasn't there. "Somebody comes back to a house out there, and then there's something new on my stall." And Torunn: "There's one off that floor. I'm next." Ha! OK, this is my farming game. shots/stall.png. The village is growing because of me. Delighted.
+- DOESN'T FIT: Odd is "the most cheerful you have ever seen him"; buy a shield five seconds later and he "goes back to looking at nothing". That's a line from when his daughter was dying. Cost: dented him.
+- The Barrow, great big frozen mound with a door. This is where the swept place is! "It would take a great many people leaning on it together to move it." Hang on. DOESN'T FIT: Marta told me she's swept inside for forty years. On her own, with a broom. How does she get in? shots/barrow.png. Either she knows a word (the recap said VETH "opens and pushes", on the west ridge) or nobody thought of it. I can't ask her. Cost: a puzzle in my head, not a bad one if it's answered.
+- Two carved stones either side with letters on: tapped, nothing.
+- Really wanted in. Can't. I don't know where "the west ridge" is, it isn't on my map. Going on north.
+- Went west round the mound on a guess and found the stone. "Stay on the path, and it will let you", says the game about a wolf. TOLD. Trying that: path.
+- I keep getting stuck behind trees at the edge of the picture; he just stops and nothing tells me why.
