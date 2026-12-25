@@ -410,3 +410,26 @@ noticing, by day, three taps at a time. So: my hurry, mostly. It would help if s
 button in my own house is "Breathe on the coal". I'm scared of that button now.
 "Make something": made hide boots from the hide in the chest and the hareskin, one tap, "the cold cannot slow your legs in them". So stuff I'd picked up for no
 reason was useful. DELIGHT, small. It asks "Make it (an hour) / Not now". So THAT asks if I'm sure, and the coal doesn't!
+
+20:34. The Giant's Table, and a "Wait for night" button, bless whoever put that there. The rune lights up red (shots/34-table.png). TOLD held: only at night.
+"It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
+Very good, that. Then two boxes landed on top of it: "Tip: SOL is on the buttons now" and "Honoured, choose your reward". Every nice thing here gets a sticker stuck on it.
+DOESN'T FIT: "on the smooth face under the capstone", you "lie on your back" and touch it; in the picture the rune hangs in mid air between the legs with nothing
+behind it, and it's the exact same squiggle as the ISKA stone. Noticed: if I were the kind of person who works out runes, I'd be sent wrong.
+DOESN'T FIT, small: thick fog at my hut, blue sky one step to the right.
+The gate's far north, past the village. That's the whole way back. The coal! Now it's for something: I press it ON PURPOSE.
+
+20:34. Home by coal. "Wipe your feet," she says. LAUGHED. Tova's being taught to knit with "Marta's own muffler, unravelled", and Marta's purple collar IS gone from the picture.
+The only colour she had. She gave it to the girl. Nobody says so. That's the best two lines since the fire (shots/35-muffler.png).
+DOESN'T FIT: Tova "is sitting by the hearth", but she's drawn in bed. Noticed.
+News for Marta, SOL: "Don't say anything of that kind in here, ever." Her work for me isn't "kill ten wolves", it's reavers sitting round a sledge "as if there were somebody ill on it". That
+I'm curious about. TOLD: Thorn Dell, 3 north, 2 west; 25 silver. Everything's north now, so north.
+"You speak better than you did," says Marta. Do I? I've said about six words. No idea what that's about.
+
+20:37. To the Last Steading. It says "This is the place marked on your map" when I get there. So at the Table I must have rushed past that: take that complaint back.
+And at the barrow: "There is no way north from here. You can get round by the west or the east." Useful! (Would have loved that at the big wall.)
+Brekka. TOLD by Fenn: the axe slipped and it isn't closing. I walked two nights for her. DOESN'T FIT: she says hello, "I trap, and I skin what I trap", let's trade, sixteen things to
+buy and ask, NOTHING about being hurt. I had to leave and talk to her again. Then: "Cut. Not closing. "Don't stand there looking sorry. It can smell that."" It? What can smell it? And the
+quote marks are broken. Cost: a minute thinking I'd come to the wrong woman, and no idea what I'm meant to do for her. She looks fine in the picture.
+News of my house: "That's a prime one, that. Not a mark on it." Flat, sounds like she's got one joke about pelts and puts anything in it. After Marta and the salve man it shows.
+"Shut the gate," says Brekka. There is no gate. She thinks this is very funny. OK that's good.
