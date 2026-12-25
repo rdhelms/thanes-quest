@@ -21,6 +21,8 @@ export const text: Record<string, string> = {
   talkThing: 'It does not answer. Things rarely do.',
   talkNoOne: 'There is nobody near enough to hear you.',
   wonderNot: 'You have no answer to that yourself, and there is nobody here to ask. Somebody who has lived here longer than you might know.',
+  moreOffers: 'More...',
+  moreTitle: 'What else?',
   personAway: 'There is nobody like that here.',
   personGone: '%s is not here.',
   personWhere: '%s is not here, but %p, as far as you know.',

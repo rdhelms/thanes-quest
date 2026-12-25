@@ -145,8 +145,12 @@ export function setupTouch(shell: Shell, renderer: Renderer, canvas: HTMLCanvasE
 function offers(shell: Shell, row: HTMLElement, numbered: boolean): void {
   const made = new Map<string, HTMLButtonElement>();
   let order = '';
+  // Held upright, the offers take their room from the game's words: only so many rows of them (see packed.ts).
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  const wide = (label: string): number => ((ctx.font = getComputedStyle(row).font), Math.ceil(ctx.measureText(label).width) + 27);
+  const root = document.documentElement.classList;
   everySoOften(100, () => {
-    const list = shell.suggest();
+    const list = !numbered && root.contains('upright') ? shell.buttons(root.contains('low') ? 3 : 4, row.clientWidth, wide) : shell.suggest();
     const buttons = list.map((s) => {
       let b = made.get(s.line);
       if (!b) {

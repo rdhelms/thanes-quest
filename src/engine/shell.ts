@@ -19,6 +19,7 @@ import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
 import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
+import { packed } from './packed';
 
 export interface Store {
   get(key: string): string | null;
@@ -125,6 +126,8 @@ const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 's
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
+/** The line of the button for the offers there was no room to show: nothing that can be typed. */
+const MORE = '\u2026';
 /** How near somebody must be to be offered a word with (depth counting double): the player goes up to them to say it. */
 const TALK = 84;
 
@@ -1432,6 +1435,7 @@ export class Shell {
   submit(line: string, how: 'typed' | 'offered' = 'typed'): void {
     this.input = '';
     if (!line.trim()) return;
+    if (line === MORE) return this.restOut();
     this.last = line;
     this.remember(`> ${line}`);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
@@ -1597,6 +1601,30 @@ export class Shell {
     const out = [...shown];
     for (let i = out.length - 1; i >= 0 && over > 0; i--) if (isSpell(out[i].line)) out.splice(i, 1), over--;
     return out.slice(0, OFFERS);
+  }
+
+  /**
+   * The offers as a phone held upright shows them: no more than go in so many rows, and one more
+   * button for the rest (see packed.ts). In a fight, what can be done about it stays in sight first,
+   * then the words of power.
+   */
+  buttons(rows: number, width: number, wide: (label: string) => number): Offer[] {
+    const all_ = this.suggest();
+    const fight = new Set(fightOffers(this.sim).map((o) => o.line));
+    const words = new Set(this.sim.p.words.map((id) => this.content.words[id]?.verb ?? Object.values(this.content.words).find((w) => w.id === id)?.verb));
+    const last = new Set(['look', 'map']);
+    const rank = (o: Offer): number => (!fight.size || fight.has(o.line) || (o.line === 'drink potion' && this.sim.p.hp < this.sim.p.maxHp) ? 0 : words.has(o.line) ? 1 : last.has(o.line) || o.line.startsWith('ready ') ? 3 : 2);
+    const more: Offer = { label: this.sim.text('moreOffers'), line: MORE };
+    // (Room is kept for the seconds a word has still to wait, so that nothing moves as they run out.)
+    const { shown, rest } = packed(all_, rank, (o) => wide(o === null ? more.label : words.has(o.line) ? `${o.label} 00` : o.label), rows, width);
+    this.rest = rest;
+    return rest.length ? [...shown, more] : shown;
+  }
+  /** What there was not room to show, when the buttons were last put up. */
+  private rest: Offer[] = [];
+  private restOut(): void {
+    const rows = this.rest;
+    this.modals.push({ k: 'list', title: this.sim.text('moreTitle'), items: rows.map((o) => o.label + (o.wait ? ` (${o.wait})` : '')), sel: 0, cancel: true, pick: (i) => rows[i] && this.submit(rows[i].line, 'offered') });
   }
 
   /** Who "Talk to" was last offered for, so that the offer holds while they are still about. */
