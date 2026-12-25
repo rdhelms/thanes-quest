@@ -179,7 +179,7 @@ export const vocab: VocabDef = {
     bead: ['beads'],
     carcass: ['carrion', 'carcase', 'deer carcass', 'dead deer'],
     bones: ['bone', 'skeleton', 'remains', 'traveller', 'traveler', 'body', 'bodies', 'hanged'],
-    ground: ['floor', 'earth', 'rug', 'rugs', 'carpet', 'mat'],
+    ground: ['floor', 'earth', 'rug', 'rugs', 'carpet', 'mat', 'grass', 'turf', 'bracken'],
     river: ['stream', 'ford', 'bank'],
     waterfall: ['falls', 'frozen waterfall', 'icefall', 'frozen fall', 'cascade'],
     height: ['hilltop', 'high ground', 'brow', 'summit', 'rise', 'hillside'],

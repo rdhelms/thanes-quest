@@ -1149,6 +1149,7 @@ export const chars: Record<string, CharDef> = {
       wolf: `"Wolves follow the deer, and the deer follow the grass, and the grass is under three feet of a winter that ought to be over. Everything in this valley is following something."`,
       ember: [{ if: CAME, say: '', do: [{ cmd: 'ask fenn about kneeler' }] }, { say: `"A coal that knows its own hearth. Old magic, and the kind I approve of: it only does one thing."` }],
       kneeler: [
+        { if: [{ flag: 'hall.thaw' }, ...CAME, { not: { flag: 'home.sat' } }], say: `"Sit down and tell it once, to everybody," says Fenn. "I have no use for a story in instalments."` },
         { if: CAME, say: `"Three hundred winters, if I have the snow right." He does not open his book. "I'd have liked to ask her what it was like, at the start. Nobody will, now. That's as it should be, I expect."` },
         { if: [{ flag: 'sol.said' }], say: `"Into the snow, you say, with her face covered." He shakes his head slowly. "She'll sit down somewhere. They all have."` },
       ],
