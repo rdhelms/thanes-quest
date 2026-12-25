@@ -416,3 +416,40 @@ I'd tell it like this now, one breath: "It's a game where winter is somebody's m
 - **Nearest to wow:** 4:33 to 4:43, the footprints to the sunrise. Second: "She stops." at the end of the first story. Third: the dead all facing the wall.
 - **Furthest from wow:** the last fifteen minutes (jobs), the fights' wall of buttons, the bits where I typed the most important thing I could think of and it didn't get it.
 - **What'd stay with me next week:** the small footprints; the seat and the cup; "It's staying a door."
+
+## What didn't fit, most costly first
+Kinds: PARSER = I typed a sensible thing. WORLD = the game contradicts itself. SCREEN = phone layout. STORY = something missing or in the wrong place.
+
+1. **The buttons squash the words in every fight** (SCREEN). Toll-house 3:12, Hanging Tree 3:56, Thorn Dell 3:31. Up to 8 rows of buttons, and the box that tells you what the enemy is about to do ("The reaver chief steps in, point first") is a slit half a line high. That line is the whole fight. At Thorn Dell it squashed "We're not here for anything of yours", the only thing telling you not to shoot. Cost: every fight, the whole game. eight-rows, thorn-dell, wall-of-buttons.
+2. **Ragna's burial happens without you** (STORY). Told "the ford, at first light", I went to the ford and there was nobody and no sign of anybody. By the barrow it was over. The best side story's last scene is told to you by Marta afterwards. Cost: I felt cheated of it. ragna-cairn.
+3. **"look for asgerd's mother"** at the wall of the dead gets "You see nothing like that here." (PARSER) at 4:17, and again at 5:04 after Asgerd says "Then it can be done". It was my best idea in the game, and I walked back for it. waiting-at-the-wall, the-dead-sat-down.
+4. **"She does not hear you. She is saying the one word."** (WORLD) typed "tell her about tova" straight after she had STOPPED saying it. In the biggest scene in the game. she-stopped-though.
+5. **Reading the board starts a three-on-one fight** (WORLD) at 3:09. "read the board" walked me across their line. No warning, no choice. three-on-one.
+6. **"i am the thane"** opens the bag, mid-fight (PARSER), 3:10. three-on-one.
+7. **"put a stone on the cairn"** gets "You put your back to the stone, out of the wind, and get your breath." and "say goodbye to ragna" doesn't know "goodbye" (PARSER), 3:44. ragna-cairn.
+8. **Marta pays you to put down dead who have sat down** (WORLD), 5:21. In the same minute she says "Sat down, Toke says, where they stood" and "The dead are walking at The Pale Stand... Put them down". When I got there: "gone already", with one sitting in front of me. gone-already.
+9. **"Frost: freeze the pale flagstone fast"**, the game's own button, gets 'The game does not know the word "fast"' (PARSER), 1:5x in the Long Barrow. frost-fast-bug.
+10. **You can walk all over the ice that can't be walked on** (WORLD), 0:50. "Nothing heavier than a hare can cross there", and I stood on the amulet while it said "It is out in the middle". Made me think the puzzle was broken. standing-on-amulet.
+11. **"take down the chain" / "wipe off the chalk"** after beating the toll-house (PARSER). The win had no ending. toll-house-won.
+12. **Fenn isn't at the feast** (STORY), 4:48, when "Everybody in Hollowmere is at the long table", and says "Well?" at 5:06 as if nothing had happened.
+13. **The reward for digging up the cairn is a second copy of Frost** and it isn't said (STORY), 4:05. two-blue-books.
+14. **Ash Rest** (STORY): the last flag on the map is a tent, two bandits, and the same line the reaver chief had, word for word: "Everything you're carrying, and then we'll see." 5:13.
+15. **"wipe feet"** after Marta says to: doesn't know "feet" (PARSER), 3:24. Also "biscuit", when the game named me Biscuit.
+16. **The Far Croft** (WORLD): a hut like the ones I own, "knock" describes the inside through a shut door, "go in" says "Nothing happens". cant-go-in.
+17. **"measure myself" / "carve my name"** at the Door and at Asgerd's door (PARSER). A post of height marks and a door of names, and neither works.
+18. **"The home," says Asgerd.** (WORLD) and she never goes home while you watch (STORY). 5:27.
+19. **The words' cooldowns** in story places (WORLD): 11 seconds stood in front of four guards waiting for SOL, 14 in the hanging snow for VETH.
+20. **Marta's cosy sewing line** in the middle of the crisis (WORLD), 1:3x: '"Good. Everybody should have a door of their own to be cross behind." She sews a stitch.' She's holding a dying child.
+21. **"There is a white hart"** is on my list of news and I never knowingly saw one (WORLD), 5:06.
+22. **Nobody cares you beat the toll-house** (WORLD): "none of it that would be news to Torunn", 3:23.
+23. Small ones: the hero hidden behind Gorm's house (where-am-i); "pet ash" in the inn; Runa drawn at 25 and aged about 70; rune still lit by day; birds with ears; mail shirt not drawn; the path VETH opens not drawn; clear sky and fog together; same "ice slumps, and runs, and lets go" on every box; winter title screen after the thaw.
+
+**TOLD and it wasn't so, or I never found out**
+- "the ford, at first light": true, but I couldn't be there. Felt false.
+- "The dead are walking at The Pale Stand": false by the time she said it.
+- "Then we go home" (Asgerd): never seen.
+- Gorm: 25 silver for the grain, and the lost ewe "bones by now": never went back to ask. My own fault, but nothing reminded me.
+- Someone's been in the old watchtower, a light: never found out who.
+- Brekka's wolfskin cloak: "Nobody here is selling that."
+- "Next winter will be colder": didn't happen, because of me. Good.
+- Everything about the main story (the coal, SOL, the gate, the gap, the medicine) was TRUE, every time.
