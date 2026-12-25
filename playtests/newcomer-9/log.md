@@ -207,3 +207,13 @@ What stays: "Things keep, in the cold. That's the trouble with it." And Biscuit.
 **The first hour: would she pay $5?** Yes. I'd have paid it at the fire. An hour, one whole story with an ending that
 works, no adverts, no fights, never lost. I'd not ask for my money back. My worry is what's
 next: the list has bears and 100 fights in it, and that's not what I came for.
+
+## 20:05 Second evening
+
+Would she open it again tomorrow with nobody reminding her? Yes, for once. She wants to see what the empty place is.
+Came back from the title: big yellow Continue, up in about two seconds. "score 58". What score? I had renown 78.
+Marta: "Next winter will be colder than this one. She'll be eight." That's how you give somebody a reason.
+"Ask Fenn why. He'll tell you it's my fault. He'll be half right." She sounds like nobody else in it.
+TOLD: up past Gorm's to the tarn at the top of the valley, ask Fenn.
+(Tova "is pretending to be asleep", but in the picture she's sitting up in bed. DOESN'T FIT, only noticed.)
+WANT: go and ask him.
