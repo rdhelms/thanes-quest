@@ -169,3 +169,23 @@ Of course: a frozen kid can't swallow. So Marta has to LET GO first, and if she 
 TOLD: three frostcaps and a long night make the medicine. "It puts back what the cold takes out." 
 DOESN'T FIT (small): Runa must be nearly 70 (Fenn said sixty years) and she's drawn with long black hair like she's 25. Marta's grey.
 TOLD: "Runa's five ridges south" - the map/walk was about 5. ok.
+(clock 2:14) Runa is a mood. News list: "The barrow's last name is cut" - THE GAME REMEMBERED. "Well," says Runa. "I shall have to find something else to be gloomy about." lol. And on the amulet: "he'll ... come out here to argue with me instead. Wonderful." I had 4 pieces of news and she had something to say for each. This telling-people-stuff thing is one of my favourite systems, it's like gossip as a mechanic.
+"Marta traced it and went white... and that night the milk froze in her mother's pail." confirms it.
+TOLD: three great stones 3 ridges south 1 east, snow doesn't lie under them; gap in the rock wall 2 west 1 south, "Something always lives in a gap." Side adventure noted!
+Bought Mend (12, cheaper than Fenn, and she was using it to prop up a pot), a pot and a warm recipe. Brewing is a thing. Runa and Fenn sound a bit alike (both dry grumps) but she's funnier.
+Long menu again (13 rows, had to scroll).
+Now RUNNING to Marta.
+Side trip next door, The Wishing Stones. Typed "make a wish" - "You find a flat stone, scratch LESS SNOW on it... It is what everybody else asked for. It seems only right to add your voice." HA.
+Other people's wishes: "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." Laughed out loud, would screenshot. "wish for a dog" -> "Ash is not here." accidental but also sad and funny.
+## (clock 2:22) THE COLD HEARTH, THE END OF IT
+I held my breath. For real.
+"If I stop," says Marta, "she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." HOLY. "And if it doesn't catch?" "You have nothing to say to that... You strike the steel once, so that she can see the spark." "When I stop," she says. "Not before."
+Then "She stops." and it gives you BACK THE CONTROLS and there's a white thread of breath coming out of the kid on the picture and I panicked looking for a Light Fire button and there WASN'T one (it was there earlier today, "Light fire", it only shows if you're near the hearth) so I had to type "light the fire" with my thumbs. That was either genius or a disaster. If I'd been slower at typing I'd have been raging. (couldn't tell whether there's a real time limit.)
+"It does not lie down." Best four-ish words in the game.
+"cries, thin and furious. It is the best noise you have heard in this valley." a teeny bit telling me what to feel, but earned.
+She put the ring on me: "Thane of Hollowmere." Thought she was going to say something mean. Everyone files in in their blankets.
+Did I see it coming: her doing it, yes, since 0:24. The breath thing, NO. It made it a whole different thing, not a villain, a person stuck.
+Shots: if-i-stop, she-stops, it-does-not-lie-down.
+DOESN'T FIT (small): the scene plays like I've only just realised ("this time you hear what they say"), when I'd already said ISKA at her and she begged me not to an hour ago.
+There's a black and white "Chilled" label on while the room's roaring hot.
+WOW ranking: 1 this, 2 finishing Herdis's name, 3 "Don't. Please. Not in here."
