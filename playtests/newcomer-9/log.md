@@ -620,3 +620,45 @@ Against the bar:
 - Nearest to "wow": giving her the coal. Then the dead men at the gate standing their spears against the tower. Then "She stops", and hurrying to light the fire.
 - Furthest from it: "They were at the ford at first light, the three of them and the sledge", a minute after I'd been told I could be there. Then the coal going off under my thumb.
 - What would stay with me: the coal; "I had salve"; the seat; Biscuit, then Door.
+
+## What didn't fit
+
+Most costly first.
+
+1. **The funeral I was promised.** Thorn Dell, then the hall. "The Elder will be at the ford at first light. So could you be." About a minute later, same daylight: "They were at the ford at first light, the three of them and the
+   sledge... Half the village came out to watch, and stayed to carry stones." *Said vs happens.* Cost: the end of the best side story. shots/40-no-first-light.png
+2. **No stones on the barrow after it.** Marta says a cairn and a door-key hung on it. At the barrow: no cairn, no key, and "trodden by one pair of boots, going up and coming back". *Words vs pictures, and said vs happens.*
+   Cost: the walk, and I stopped believing it for a bit. (I went the same day. It may come later.) shots/41-no-cairn.png
+3. **The ending is hidden.** Marta says "Sit down, Thane", but the button only shows right at the end of the bench, down the "..." list, and then "Drink from the cup" is in there too, and nothing says there is more to come. *Puzzles and
+   story.* Cost: two minutes, and somebody who'd forgotten the seat would never see the end. shots/57-table.png
+4. **Knowing the secret and not being able to say so.** First story: the game tells me I know what Marta is doing, and her "The girl" and "The hearth" are the same two speeches as before. *Puzzles and story.* Cost: a minute, at the best
+   moment.
+5. **The camper forgets.** "Tell them I had salve", then ten steps later "Far enough... The fire's mine". *Said vs happens.* Cost: a real moment gone in two seconds. shots/30-salve.png
+6. **Fenn's errand first.** I'm holding his dead wife's amulet and he opens with "Somebody ought to be told, and you have an ear free..." about Brekka. *Puzzles and story.* Cost: took me out of it.
+7. **Brekka isn't hurt.** Fenn says the axe slipped and it isn't closing. She says hello and trades. Only the second time: "Cut. Not closing." and then broken quote marks round "It can smell that". She looks fine in the picture. *Said vs
+   happens, words vs pictures.* Cost: a minute, and I never knew what to do for her.
+8. **"Pay them to leave here"** and "Ready the hatchet" as buttons beside the old man at his mother's sledge. *Puzzles and story.* Cost: ugly.
+9. **The ring and the broom twice.** The same speech and punchline at the feast and again at the farewell, five minutes apart. *Said vs happens.* Cost: her best exit line was used up.
+10. **He walks off from the fire he's just made.** Twice beyond the wall, once at the croft: he finishes a walk that something had interrupted. *Said vs happens.* Cost: a minute or so each time, in the dark with the dead about.
+11. **Ash Rest.** "This is the house Torunn spoke of" is a tent, and it needs a bag of nails nobody had mentioned until I was there. "A bandit" is two men. *Words vs pictures; puzzles and story.* Cost: I never built it.
+12. **The wolf at my elbow.** "Up among the boulders a wolf lifts its head from a kill... Stay on the path." It's beside me on open snow, no kill, no path. *Words vs pictures.* shots/38-wolf-elbow.png
+13. **The bag.** The ring, the meat and the book have the same brown bun for a picture. "Smokedmeat", "TomeLight". *Words vs pictures.* Cost: looks like a cheaper app. shots/16-bag.png
+14. **The grey rag is bright red.** *Words vs pictures.* shots/26-greyrag.png
+15. **The rune at the Giant's Table** floats in the air between the legs instead of being under the stone, and it's the same squiggle as ISKA. *Words vs pictures.* shots/34-table.png
+16. **Things that look important and say nothing** when tapped: the tent at Bone Hollow, the marked stones of the Grey Ward, the footprints at the gate, the cliff I couldn't climb. *Words vs pictures.* Cost: a shrug each, the cliff a few minutes.
+17. **"There is no track on it"** at the gate, and there are two. *Words vs pictures.*
+18. Only noticed: Sigga raps loaves on a bare table; "Everybody's in there" with Odd sitting outside; Tova "by the hearth" and "pretending to be asleep" while sitting up in bed; "one of them always has its head up" with one deer; the tarn
+    "whitens" and doesn't; fog at my hut and blue sky one step on; "go in and get warm" and I'm still outside; Marta still says "lung-cold" after I know; Halla sends me off as if I hadn't been; Hild's job never in the quest list;
+    a score of 58 and a renown of 78; a line in the closing pages, "a job at a time: 1 of them".
+
+**TOLD that was false**
+- First light at the ford. The big one.
+- That any fire lies down and dies: true in the valley, and it turned out to be explained, but I'd passed a big campfire before anyone said so.
+
+**TOLD that I never checked**
+- The robbers' place south-west below the pinewood, three of them, one with a bow. That you can ask them for the grain.
+- "She'll be eight": whether Tova gets well.
+- That the barrow opens when the whole village leans on it.
+
+**TOLD that held:** Runa past the watchtower; fires taking outside the valley; the croft, its wolf and its roof; Fenn at the tarn; a word that only shows at night; the deer going to the Winter Holt; stand still and the dead go by; the gate;
+"One, and what you can carry in your arms."
