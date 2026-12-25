@@ -369,3 +369,18 @@ Continue, two seconds, and it says at the top what I was in the middle of. Usefu
 No hopping, the map only names places. BUT it shows The Giant's Table WITHOUT a flag, right above my hut (little red flag). So the place with the two marked stones
 WAS the Giant's Table! I walked right across it and tapped a stone and nobody told me. DOESN'T FIT / cost: I left the one place I was looking for
 without knowing I'd been. (I took it in a hurry, three taps in one go, so a name may have come up and gone. But the stone I tapped said nothing.)
+Tova: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it." And about my hut: "Has it got room for me? I don't mean now. I mean
+if I get cross." (And Marta's line was a door to be cross behind. They live together, it shows.) I'd play this for Tova alone. DELIGHT.
+
+20:25. Tova as I go out: "Are you coming back? You have to say when." And in the square there's a STALL that wasn't there, because of my
+house (shots/29-stall.png). "Somebody comes back to a house out there, and then there's something new on my stall. So keep on." OK that is exactly
+how you get me. DELIGHT.
+A woodcutter wants the next: Ash Rest, 3 north 2 east. "There's a bandit sitting on it. Clear them off... Or pay them off." I have 0 silver, I spent it
+on the toll. No idea how one earns money here that isn't fighting. TOLD: Ash Rest, bandit.
+Everybody in this village is waiting in line to give me something the second I walk out. Two boxes in a row before I can move.
+Going south to the stones, to be there by night.
+
+20:26. At the watchtower, a button "Tell them the news", and it's that camper with the bow. Told him Tova's well. "There was a child?... Nobody told
+me there was a child. I had salve." He looks at the pot. "Tell them I had salve." OH. That's my favourite thing in the whole game and it was a grumpy man by a fire.
+DOESN'T FIT: I then walk ten steps closer and he calls "Far enough... The fire's mine" with an arrow on the string, as if we'd never spoken.
+Cost: a real moment, gone in two seconds. (shots/30-salve.png)
