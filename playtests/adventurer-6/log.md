@@ -47,3 +47,27 @@ THEORY 1: she isn't dying, she is stopped. Marta is doing it, muttering, and eve
 The parser is really earning it: cup, books (nine, three about sheep; "You open one at random. It is about sheep. So is the next."), chair ("You discover you were only admiring the carving."), lips. "ask marta what she is whispering": "Words are the hermit's trade, not mine. Ask him." There's a hermit.
 DOESN'T FIT: "light the hearth": "You have nothing to strike a light with. Halla has a flint. She has had it round her neck for nine days." I've never met Halla. Handy hint, but it knows what I don't. Only noticed.
 TOLD: Runa the herb-wife, south road past old watchtower, there and back in a day. Black stuff for the cold. Halla has a flint for me.
+## The Kettle and Helm (14:51, clock 0h40)
+
+The picture's the best so far: eleven or twelve people crammed in, all faced to a fire that lies flat. Halla: "Get that down you. It's mostly hot." / "I've slept," says Halla. Nobody answers that. 
+And: "Nine days is a long time not to be worse." That's the third person walking around the girl. Good. Everyone half knows. THEORY 1 firmer.
+Toke: "I'd sooner she went out with somebody than hung on a peg where I can see her." He's talking about the bow and not about the bow. "ask toke about ash": "I had a dog," says Toke. He is looking at the door. Good.
+Fenn: pompous old academic, "You're in my light", taught two little girls their letters off a stone, "sixty years to wonder whether that was wise". THEORY 2: Marta and Runa are the two girls (sisters?). Marta reads one of the old words, "bind/stay/hold".
+Fenn practically gives away the amulet puzzle: freeze the thin ice harder, "there's a word for that". Puzzle and its solution in the same breath. A bit more rope please.
+Toke answers eight topics in a row like a manual (snares, deer, tracks, hides). The voice survives, just. "reading tracks" is really nice stuff.
+DOESN'T FIT: the goodbye lines are shared. Sigga AND Halla both say, word for word: "Mind how you go," says X. "I mean it. I've seen the state of that road." Marta AND Fenn both say "If you must. I had just got used to you." 
+These four are otherwise so carefully drawn, so hearing Fenn say Marta's line ten minutes later was the first time I saw the machine behind them. Halla also hasn't left the fire in nine days, so she's not seen the state of any road.
+TOLD: two wolves in pinewood west of the square; bow if I clear it. Three robbers in the hollow below the pinewood. Stone by watchtower, stone on west ridge. Singed book in Fenn's hut on the tarn, unlocked. Amulet in the thin ice -> Light.
+Gorm: seed grain. "A farm can lose a winter. It can't lose a spring." "I went out to them in my shirt, and they laughed at me." Offers all he has, 25 silver. Good.
+Halla, asked for a flint, hands it out behind her without turning, plus a cow horn with three of her coals. "They never last past the bridge." I love this. That's a puzzle-prop with a person in it. Sleeping children: "One of them has hold of the other's ear." 
+"eat stew": free. "put a stick on the fire": Halla moves her stool an inch. Wonderful. Typing is paying off about one time in one here.
+DOESN'T FIT: Gorm ALSO says "Mind how you go... I mean it. I've seen the state of that road." That's three people out of six. Now I'm skipping goodbyes.
+DOESN'T FIT: "look at the curtain": "You see nothing like that here." There's a big bright red curtain on the box bed, the reddest thing in the room. Only noticed.
+DOESN'T FIT: "examine kettle" described FENN ("The oldest person you have ever seen, in the corner..."). There is a kettle hanging in the fire. Laughed, but not with it.
+## Out of the village (14:52, clock 0h56)
+
+Halla's coals went out one step past the houses, "as she said they would". TOLD and held.
+Rowan Holm: haystack, "Somebody has been pulling hay from the bottom of it a forkful at a time, from the far side, where the village cannot see." A tiny crime, no arrow pointing at it. THIS is what I want from "look".
+"take hay": "more than a handful would be somebody's winter." 
+Walked past Gorm's farm by accident and off the edge: "You are off the edge of every map but your own." Black grouse in the snow; "They trust their colour more than their wings." CLIMB TO THE TOP of the crag: tells me what's in each direction, old stones in a ring five ridges north, a notch between crags east, bare dead trunks south, wall of rock. Now it feels like a country. I want to go to every one of these.
+The tracks filled in with new snow while I was watching the birds. Huh! It started snowing for real.
