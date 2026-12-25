@@ -367,3 +367,26 @@ DOESN'T FIT (5h21): `read the ones further down` got "People have gone over the 
 
 **Drovers' Notch.** Three wolves "chins on their paws, the way dogs wait at a gate", and two dead fire rings with the wood stacked ready. That's the puzzle and it's fair and I liked it: I'd seen the rings in the picture before the text told me about them. `light the fire ring` and they get up and go "the way their mothers must have taught them to... when there were still droves to wait for." An obstacle solved with a piece of history. This is how you do it.
 (`cast flame on the pits` was "too far off", fine.)
+
+### 5h27 to 5h33: the south side of the wall
+
+Tally stone at the notch, rows of strokes for every drove: "Each one is shorter than the one above it. The last row has nine strokes in it, and below that the stone is clean." Two plus two. The end of a way of life in three sentences, and if you didn't read the stone you'd never know. Climbed iron pegs at the Lookout: "at the far end of it, so small you nearly miss it, is Hollowmere, with smoke going straight up from all eleven of its roofs." I lit those. I felt it.
+
+**The Door.** (shots/the-door.png) A door in its frame on an empty moor, no house. I knocked: "Nobody answers, as you knew nobody would, but you notice you were listening all the same." Went through it: "on the other side of nothing. You wipe your boots anyway." And then the notches on the post, children's heights: "EYVIND, SIGRUN, and LITTLE ODA... The last three were cut deeper than the rest, and all on the same day." SIGRUN. Gorm's Sigrun? I have to ask her. That's a story in one object, funny first and then not. If a side quest turns up attached to this I'll be sorry and I'll do it.
+(Also the third door in an hour that people wouldn't burn. Asgerd's door, the gate with no doors, this. Marta "gave" me a door name from Tova too. Somebody is thinking about doors. It works because nobody says so.)
+
+Then two wolves and a *white bear* walking together in the Wolf Pines and I turned round and left. (shots/wolf-pines.png) Two wolves and a bear strolling in company looks like a table rolled them up.
+
+### 5h33 to 5h46: SOL
+
+Leaning Marker: a cairn with "a sprig of pine laid on top, fresh. somebody still comes". Blizzard came down so hard the whole picture went to dots, I lit a fire and sat it out. Weather is one of the best characters in this game.
+DOESN'T FIT (5h35): the text had just said "heaped that cairn" and "a sprig of pine"; `look at the cairn`: "You see nothing like that here." `look at the sprig`: does not know "sprig". I wanted to know who still comes.
+
+A box frozen in a lump of ice. Melted it, opened it: "rolled in a good wool shirt with somebody's mother's stitching on it: 36 silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that." That is how you do loot. Compare the 19 silver on the riverbank. I'm going to ask people about Rafn.
+DOESN'T FIT (5h37 to 5h45): getting to that box. `melt the ice`: "too far off for a spell. You would have to get nearer." Clicked it: a description, no walking. `open the chest`: "You are not close enough." `walk to the chest`: walked me right off the south side of the picture and into the next place. `walk to the ice` from there: the same. So for seven minutes the game told me to get nearer and would not let me. (It walks me over by itself for fire rings and runes; why not this.) And `read the name` on a box with a name burned in the lid: "Nobody has written anything there", before AND after I'd been told it was RAFN.
+
+**The Giant's Table (5h40).** (shots/giants-table.png) Night, clear, the rune red in the dark, "like a coal seen through a hand". Two of the dead at the edge of the light with their faces to it. "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had." "Since you came north"? So I'm from somewhere else. And I've never had a summer. That's been slid past me so quietly.
+The puzzle (come at night) was given to me outright by Fenn, and I happened to arrive at night, so no puzzle. The scratched line IT SHOWS ITSELF WHEN THE SUN IS GONE would have been enough without him.
+DOESN'T FIT: the rune is drawn hanging in the air between the stones, not on the underside of the capstone, where the words put it.
+
+I said SOL out loud to see what it did, and it hurt the two of them who were only standing there looking at the light. Health bars popped up over their heads. I felt like I'd kicked somebody at a graveside, and then the bars made it a video game. I left. (Afterwards `cast flame` with nothing named flew at a walker who was minding its own business.)
