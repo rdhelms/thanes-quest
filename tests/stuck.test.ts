@@ -40,7 +40,7 @@ function where(kind: string, starts: string, bag: Record<string, number> = {}): 
 }
 
 describe('nobody who only taps is stuck', () => {
-  it.each(['waits', 'shut', 'fights', 'daylight', 'menus'])('%s', (check) => {
+  it.each(['waits', 'spent', 'shut', 'fights', 'daylight', 'menus'])('%s', (check) => {
     expect(stuckIn(check)).toEqual([]);
   });
 });

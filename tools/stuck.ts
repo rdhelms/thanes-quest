@@ -6,6 +6,7 @@
 //   waits      what is there only at some hour, or under some sky, can be waited for by a button
 //   costs      a button that uses up something carried, or silver, says so on it
 //   menus      ...and so does a row of somebody's menu
+//   spent      a button that has given all it had to give is gone, and does not only say so
 //   shut       a door, gate, hatch or stone that a word or a push does not move says why, in its own words
 //   fights     whatever stands in the way can be got past by a button, without a blow
 //   daylight   no picture out of doors is lit as a room is
@@ -198,6 +199,54 @@ function menusCheck(): string[] {
   return [...wrong];
 }
 
+// --- Spent -------------------------------------------------------------------------------------
+
+/** What is offered at a thing and gives something up (a box opened, a heap searched) is not offered once it is empty. */
+function spentCheck(): string[] {
+  const wrong = new Set<string>();
+  const kinds = places((r) => (r.things ?? []).filter((t) => t.try?.length || t.tryWhen?.length).map((t) => `${t.id} ${t.try?.join()} ${t.look.length}`).sort().join());
+  const often = new Map<string, number>();
+  let pressed = 0;
+  for (const room of kinds)
+    for (const t of (roomOf(content, room)!.things ?? []).filter((x) => x.try?.length || x.tryWhen?.length)) {
+      const kind = `${t.id} ${t.try?.join()}`;
+      if ((often.get(kind) ?? 0) >= 4) continue;
+      often.set(kind, (often.get(kind) ?? 0) + 1);
+      const set = (): Sim => {
+        const sim = stand(room, { at: t.when === 'night' ? 2.9 : 2.2, bag: { flint: 1, hatchet: 1 }, words: ['orun', 'sol', 'iska', 'veth'] });
+        sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
+        if (t.hidden) press(sim, 'orun');
+        return sim;
+      };
+      const near = (sim: Sim): void => void ([sim.p.x, sim.p.y] = [t.x, Math.min(168, t.y + 8)]);
+      const has = (sim: Sim): number => sim.p.gold + Object.values(sim.p.inv).reduce((a, b) => a + b, 0);
+      const first = set();
+      if (!first.things().some((o) => o.id === t.id)) continue;
+      for (const line of first.triesOf(t)) {
+        const sim = set();
+        near(sim);
+        const before = has(sim);
+        press(sim, line);
+        pressed++;
+        if (has(sim) <= before || sim.state.room !== room) continue;
+        // Again, for as long as it gives: and when it has given out, it is not to be offered.
+        let [had, said, out] = [has(sim), '', false];
+        for (let go = 0; go < 8 && !out; go++) {
+          near(sim);
+          said = press(sim, line);
+          out = has(sim) <= had;
+          had = has(sim);
+        }
+        near(sim);
+        // (An animal can be petted for the sake of it.)
+        if (out && !/^pet /.test(line) && sim.things().some((o) => o.id === t.id) && sim.triesOf(t).includes(line)) wrong.add(`${room}: "${line}" is offered still, and gets "${said.slice(0, 120)}"`);
+        else if (verbose) console.log(`  ${room}, ${t.id}: ${line}`);
+      }
+    }
+  console.log(`spent: ${pressed} things tried in ${kinds.length} places.`);
+  return [...wrong];
+}
+
 // --- Shut --------------------------------------------------------------------------------------
 
 const SHUT = ['door', 'gate', 'hatch', 'boards', 'slab', 'lid', 'lock'];
@@ -279,7 +328,7 @@ function picturesCheck(): string[] {
   return wrong;
 }
 
-const CHECKS: Record<string, () => string[]> = { waits: waitsCheck, costs: costsCheck, menus: menusCheck, shut: shutCheck, fights: fightsCheck, daylight: picturesCheck };
+const CHECKS: Record<string, () => string[]> = { waits: waitsCheck, costs: costsCheck, menus: menusCheck, spent: spentCheck, shut: shutCheck, fights: fightsCheck, daylight: picturesCheck };
 
 /** What one of the checks finds wrong (tests/stuck.test.ts). */
 export const stuckIn = (check: string): string[] => CHECKS[check]();

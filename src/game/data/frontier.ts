@@ -80,7 +80,7 @@ const sights: SightDef[] = [
     seen: 'A loaded sledge stands frozen into a drift, with nobody near it.',
     prop: { t: 'sledge' },
     thing: {
-      nouns: ['sledge'], try: ['open sledge'],
+      nouns: ['sledge'], try: ['open sledge'], tryWhen: [{ if: [{ flag: 'sight.sledge' }], try: [] }],
       look: 'A sledge loaded for a long journey and then left: bedding, a churn, and a cradle lashed on top of all. The traces have been cut, not broken. Whatever pulled it was let go.',
     },
     rules: [
@@ -116,7 +116,7 @@ const sights: SightDef[] = [
     seen: 'Somebody has cut a hole in the ice at the edge of the mere, and left a rod standing in it.',
     prop: { t: 'icehole' },
     thing: {
-      nouns: ['hole'], try: ['pull rod'],
+      nouns: ['hole'], try: ['pull rod'], tryWhen: [{ if: [{ flag: 'sight.fishhole' }], try: [] }],
       look: 'A hole the width of a bucket, cut through ice as thick as your arm is long, with a hazel rod wedged upright beside it and the line still down. It has skinned over. The rod bends a little, now and then, by itself.',
     },
     rules: [
@@ -375,7 +375,7 @@ const sights: SightDef[] = [
     prop: { t: 'cairn', seed: 23 },
     when: [{ if: [{ not: { flag: 'sight.pedlar' } }], prop: { t: 'cairn', seed: 23, v: 'frame' } }],
     thing: {
-      nouns: ['frame'], try: ['read the frame', 'take the frame'],
+      nouns: ['frame'], try: ['read the frame', 'take the frame'], tryWhen: [{ if: [{ flag: 'sight.pedlar' }], try: [] }],
       look: "A pedlar's frame: two uprights of ash, bent and pegged, with a shelf at the foot and straps of plaited hide worn dark by somebody's shoulders. It leans against a cairn of flat stones, waist high. There are words burned into the crossbar.",
       lookWhen: [{ if: [{ flag: 'sight.pedlar' }], look: 'A cairn of flat stones, waist high, with a pale stripe down one side where a frame leaned against it for a long time.' }],
     },

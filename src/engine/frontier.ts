@@ -1431,7 +1431,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
         const coins = goods ? Math.ceil(silver / 3) : silver;
         const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
-        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
+        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], tryWhen: [{ if: [{ flag: `loot.${id}` }], try: [] }], look: chestLook, lookWhen: [{ if: [{ flag: `loot.${id}` }], look: f.text.chestEmpty }] });
         if (lies) rules.push(
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
@@ -1450,7 +1450,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         const silver = 3 + level * 3 + Math.floor(roll() * 5);
-        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], look: byPlace(f.text.bones, mix(X, Y, f.seed, 4507)) });
+        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], tryWhen: [{ if: [{ flag: `bones.${id}` }], try: [] }], look: byPlace(f.text.bones, mix(X, Y, f.seed, 4507)) });
         rules.push(
           { on: ['look bones', 'take bones', 'open bones', 'pet bones'], if: [{ flag: `bones.${id}` }], do: [{ say: f.text.bonesEmpty }] },
           {

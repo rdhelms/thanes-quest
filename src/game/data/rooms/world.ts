@@ -519,7 +519,7 @@ export const tower: RoomDef = {
       lookWhen: [{ if: [{ flag: 'tower.fire' }], look: 'Your fire: a handful of heather and some dead pine, burning as if it had never heard of any difficulty.' }],
     },
     { id: 'camp', nouns: ['camp', 'hearth', 'ash'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, a heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
-    { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.' },
+    { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], tryWhen: [{ if: [{ flag: 'tower.looted' }], try: [] }], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.', lookWhen: [{ if: [{ flag: 'tower.looted' }], look: 'Empty now, apart from the note.' }] },
     { id: 'rubble', nouns: ['boulder'], x: 262, y: 130, reach: 50, look: 'Fallen blocks, each cut square by somebody who expected them to stay up.' },
     { id: 'trees', nouns: ['tree'], x: 30, y: 100, reach: 400, look: 'The pines keep back from the tower. Trees remember things.' },
     ...scenery('Trampled around the tower. Somebody has been living here.', 'The sky to the south is the colour of the road you came by.'),
@@ -616,7 +616,7 @@ export const camp: RoomDef = {
     { id: 'bandit3', kind: 'sigrun', x: 56, y: 140, post: 46, if: [{ not: { flag: 'thieves.farm' } }] },
   ],
   things: [
-    { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
+    { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], tryWhen: [{ if: [{ flag: 'camp.looted' }], try: [] }], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
     { id: 'tents', nouns: ['tent'], x: 80, y: 126, reach: 60, look: 'Hide tents, stinking of smoke and wet dog. Nobody has aired them since autumn.' },
     {
       id: 'fire', nouns: ['hearth', 'ash'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.',

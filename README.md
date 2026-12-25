@@ -649,8 +649,9 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
-npm run qa -- stuck      # every kind of place, by its buttons alone: waits that cannot be waited out, buttons that hide what they cost, shut
-                         # doors that do not say why, company there is no way past but a fight (ONLY=waits,costs,menus,shut,fights,daylight)
+npm run qa -- stuck      # every kind of place, by its buttons alone: waits that cannot be waited out, buttons that hide what they cost
+                         # or have nothing left to give, shut doors that do not say why, company there is no way past but a fight
+                         # (ONLY=waits,costs,menus,spent,shut,fights,daylight)
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
