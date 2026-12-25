@@ -483,3 +483,9 @@ The girl calls me Door now.
 Against the bar: nearest to wow is still the breath and the fire, but the old man rubbing his face is right behind it. Furthest: "They were at the ford at first light." What stays: "I had salve."
 
 20:44, 3 h 04. Off to bed. Tomorrow without being reminded? Yes, just. I want to know who the cup is for. But if it's a row of dead men to fight, I'm done.
+
+
+## 20:44 Fourth evening
+20:45. North by the Grey Crags. "Climb to the top": two boxes of directions in words ("three ridges off", "eight ridges off", skimmed) and the picture didn't change, bit of a cheat, I wanted the VIEW.
+But then the map! Half the country had been inked in, mountains, woods, a stone ring (shots/42-map-climbed.png). THAT was the view. It's huge. Nearly a wow.
+Ash Rest is next door and I've got Marta's 25. I'll pay the man off for the woodcutter, because I like doing up houses.
