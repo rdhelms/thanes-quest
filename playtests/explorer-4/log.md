@@ -655,3 +655,20 @@ Bare Lea, by accident: "There is a corner of worked wood sticking out of the ice
 - TOLD (at the tarn, hour two): the things in ice come out with fire. HELD.
 
 Runa: "She'll be loud for a month... And Marta stopped. I'd not have bet on that... No. For a child, I would." Then "Tell her the stuff is three frostcaps a bottle and she owes me three frostcaps." and Marta said "Tell her so, if you pass. Not from me." These two are the best double act in the game and they never meet.
+
+## 6h05 to 6h25. Ragna's cairn, the Pale Stand, a stag at the Road Stone
+
+(shot: ragna-cairn) The cairn's there, beside the barrow door, drawn, "the snow round it has been trodden by a great many feet." "An iron door-key hangs on a thong from the top stone." I talked to three men by a fire and now there's a grave in the world. That's worth more than any quest log.
+
+Pale Stand, Marta's next job, "Put them down, and there's 40 silver in it." Two dead men, sword and shield now, done in half a minute; nothing to say about it. I'd have liked one line that wondered whether putting them down was the thing to do, since Marta of all people knows what they're walking for. A bounty on the dead sits badly next to Ragna. This one's filler.
+- Feathers and four silver in a chest, again. Chests are dull here; the packs and boxes and kettles are where the life is.
+
+Ruin north of there. SEARCH BONES from across the screen only describes them; walk up and a button appears and it's "You ease the pack free, with an apology. Inside: 13 silver, a flint, and a letter the damp has made unreadable. You leave the flint and the letter."
+- So, correction to my grumble at the Bare Shoulder: I probably could have had that pack. But: DOESN'T FIT, OPEN PACK opened my own bag, TAKE PACK said "Stiff as a board, and frozen fast", from ten yards off and from one. The game never once said "you're too far away". It said no.
+- CAST FLAME AT BONES: "They blacken. It seems a poor thing to have done, and you leave off." Good. Shame on me.
+
+The Road Stone. "It is no rune, and it teaches you nothing. It only points along itself: south, toward the smoke of Hollowmere, and north, where nobody goes."
+
+A stag. Said ISKA, put two arrows in him, took the haunch, ate it half frozen: "It is the best meal you have had since you came north." Pack full, so I sorted it out on the snow, brewed a draught over my own Flame spell because there was no wood, got my breath back, took the hide. Word, bow, food, weather, weight, brewing all touched each other inside three minutes without a quest anywhere near. This is where the systems hang together. That's the game I'd live in.
+- Typo: "You put down 2 pitch torchs."
+- Tried a crowberry: "Your stomach turns over, and goes on turning... (Crowberries: bile. It is in your journal.)" Skyrim's eat-it-and-see. Fine, borrowed.
