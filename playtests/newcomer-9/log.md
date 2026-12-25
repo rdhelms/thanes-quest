@@ -662,3 +662,29 @@ Most costly first.
 
 **TOLD that held:** Runa past the watchtower; fires taking outside the valley; the croft, its wolf and its roof; Fenn at the tarn; a word that only shows at night; the deer going to the Winter Holt; stand still and the dead go by; the gate;
 "One, and what you can carry in your arms."
+
+## Puzzles
+
+1. **Find out what's going on.** From the opening and the list. Went to the smoke. Fair.
+2. **Fetch the bottle.** From Marta, with a flag on the map. Walked. Fair, not a puzzle.
+3. **What is Marta doing?** From the stone at the watchtower and her lips moving. Worked it out before Runa told me. Best kind. The game should have let me SAY it to her.
+4. **Light the fire.** From the cold hearth and "It wants a spark; and it wants the spark to be let live". Log, bottle, Halla's flint, then talk. The buttons more or less did the log for me. Fair.
+5. **What she was going to say.** I typed it, and it understood. No button for it at the time. Lovely extra.
+6. **The amulet in the ice.** From Fenn: "There's a word for that, as this valley has cause to know." ISKA. Fair, quick, made me feel clever.
+7. **The wolf at the croft.** Threw it my meat. Fair, but it was the meat Hild's house needed and I didn't notice.
+8. **Something to eat for the croft.** Froze a hare with ISKA and picked it up. Nobody hinted at it. My favourite puzzle.
+9. **Getting over the southern wall.** No idea how. Tapped the cliff, nothing. Followed the road to the toll. Fair once found; the cliff should say it's too steep.
+10. **The toll.** All my silver. Fair and funny. But I'd no idea how to earn more without fighting.
+11. **Read the Giant's Table at night.** From Fenn. There is a "Wait for night" button. Fair. I'd walked through it by day without knowing.
+12. **The reavers at Thorn Dell.** Talked, carried a name to Marta, carried one back. Fair, moving, a lot of the same five screens.
+13. **The barrow door.** Tried VETH. It refused with a good reason. Fair.
+14. **Brekka's arm.** From Fenn. Not got past: nothing told me what to do.
+15. **Ash Rest.** Paid them off. Not built, for want of nails.
+16. **The Nick.** They want wood, not silver. Fair, and it's all in the talk.
+17. **Dead walkers.** Stood still. The game says so, late.
+18. **The gate.** Said SOL because it was the word I'd been sent for. Fair. I thought it was a weapon and it was a password, which is the whole point.
+19. **The wall of stopped snow.** VETH, "make room". First try. Fair.
+20. **The woman.** Kneel, say ISKA with her, give her the coal. I got the coal from "what you can carry in your arms". The fairest thing in the game: I'd had the answer in my pocket since the first evening. (The button for it is there anyway.)
+21. **The seat.** Remembered "Not there". Fair as a puzzle, badly placed as a button.
+
+I never used the hint book and never needed one.
