@@ -405,3 +405,25 @@ Then the dead. The barrow door's been open since that night, and they come out, 
 On the way I've claimed a ruined hut and put a roof on it, killed a wolf and given a man his bow and his dog back, cut a hole in a tarn, frozen a hare solid with a word and skinned it. I still haven't been to Runa's.
 
 **Against the bar.** Nearest to wow: coming up out of the snow at the wall and seeing the backs of them, all facing the one way. No box told me what to feel. Second: working out from the *mechanics* (my own fire going still when I say ISKA) what Marta is doing. I have never had a Sierra game do that to me. Third, climbing the crags and watching the map fill in. Furthest from it: people who have one superb reaction in them and then go back to their first line; the gate telling me Fenn said something Fenn didn't; and a robber who stood there while I beat him to death. What would stay with me tomorrow is the wall, and "My mother's up there" at the tree.
+
+## 3h00 to 3h13. The foot of the wall, west. A stag, and one of the dead
+
+Went west along the wall, after the howling I had heard from two places. That's good design: "Something howls at the foot of it, to the west, thin and long, and nothing answers." One sentence, repeated screen by screen with "to the west", then "close by to the west". It pulled me three screens off my road without a marker.
+
+A chest by the frozen river, drawn before it was mentioned: "A chest with its hasp frozen shut, under a skin of old snow. It has been here a winter at least." 19 silver. Fine. I'd rather it had been somebody's.
+
+The Wide Waste. "One of the dead is walking north with snow on its shoulders, and has not looked round at you." That's a proper sentence. Two facts and a chill.
+
+- DOESN'T FIT: LOOK AT DEAD MAN gives "Its eyes are on the north, and on nothing nearer." TALK straight after: "It does not answer. It has turned off its way to come at you." And it was drawn walking away from me, west, along the bottom of the cliff, for the next minute. LOOK then says again it "has not looked round at you." Then I bumped it and it hit me.
+- DOESN'T FIT: FOLLOW DEAD MAN printed "dead walker: The dead do not hear you." A label out of the machinery, like a line in a play script.
+
+Stag Spring. The howling is wolves round a stag stood frozen in the ice of a waterfall, in a gap in the wall. I have to be straight about this one: the scene opened on top of a fight and a stray key of mine (my fault, a mistyped wait in the play tool) answered its question before I'd read it. What I got was "it is a long hour's work, with the wolves watching every stroke... You are a long way back from it before the first wolf comes down. Then they all come. They do not look at you at all." Excellent. And that is a thing I'd have wanted to do. But an hour chopping ice while a dead man was swinging an axe at my back? He was still coming when the box closed.
+
+- DOESN'T FIT: a story box opened in the middle of a fight, told me I'd worked an hour, and the fight picked up where it had stopped.
+- DOESN'T FIT: there's a black hole drawn in the rock where the spring comes out, as tall as a man, with icicles over it. LOOK AT CAVE: "You see nothing like that here." ENTER CAVE: "Water runs over the stones at the mouth of the gap. You leave it be." I go down into anything that goes down. This is drawn as a way down.
+
+Fought the dead man. Parry on the gold mark, three cuts, parry. It takes about six rounds and they're all the same round. "It goes down and lies still. For now. There was old silver on it." The FOR NOW is the best thing in the fight.
+
+Then I tried to do right by him, which is what a tabletop player does:
+- BURY DEAD MAN: "Water runs over the stones at the mouth of the gap. You leave it be." PRAY FOR DEAD MAN: the same. BURN BODY: "You say it very quietly, at your own coat. It steams."
+- DOESN'T FIT: three sensible things to do with a body in a game about the dead not resting, and the game talks about water and my coat. This costs more than the cave. The whole story is the unburied dead and I'm not allowed to try burying one.
