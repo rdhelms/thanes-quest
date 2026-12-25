@@ -101,3 +101,15 @@ Would I ask a parent for $5 now? Yeah, I think so. Honest worry: my friends will
 Went to rob the robbers. They're starving people who stole a sack of seed grain and WON'T EAT IT. "It's seed. You don't eat seed... if you're lucky you get a year out of it." "tell him we're sorry Sigrun laughed." "I wasn't frightened," says the woman with the bow. Great, now I can't kill them. Three people with actual voices in four lines.
 (I never talked to Gorm yet though, my guy just knew about the grain. Halla had mentioned it 3 min ago so ok.)
 I have a "Flame: light an arrow" button!! Fire arrows!!
+(clock 1:09) You can carry NEWS between people! Told Gorm "They are sorry Sigrun laughed" -> "I must have been a sight, mind. In my shirt." And then, to nobody, "I'd have laughed." That's so good, I grinned. 
+DOESN'T FIT: telling him "The robbers never touched the grain" got the exact same line as just asking about the grain ("It's seed for the whole east field..."), like he didn't hear me. That's the GOOD news and he ignores it. Cost: thought I'd done it wrong.
+Pets: "Talk to Ash" is a button. "Ash thumps her tail on the ground, once, and does not get up. She is looking at Toke." (she's drawn standing up).
+TOLD: Gorm pays 25 silver for the grain. One ewe went through the fence, "she'll be bones by now" -> bet she isn't. Someone's been in the old watchtower, he's seen a light.
+I don't know how to get the grain without being a jerk. Leaving it for now. Checking my snare.
+Snare worked overnight, exactly as told: a hare "frozen stiff". (another hare sat right next to it the whole time watching. dark.) TOLD kept. Setting it again. Now south, the actual quest.
+(clock 1:12) Old watchtower stone. "a hollow in the turf in front of it, a long time ago, about the size of two children sitting" = Fenn's two little girls. The word: "ISKA: stillness. Said, it holds whatever is near you, for as long as you hold still yourself."
+OH. OH NO. That's what Marta's lips are doing. She's saying ISKA over and over, she hasn't moved in nine days, she's HOLDING the kid. That's why everything's stopped. I GUESSED IT but now I've got the same spell in my hand. That's so cool, the magic system IS the clue. (Saw it coming, made sense, still got chills.) I bet the fires are because... stillness, fires are movement. Yes.
+Now I'm gonna use the holy tragic word to freeze this rude guy and steal his stuff.
+(clock 1:14) !!!!! I used ISKA to be a thief. Snow stops in mid air "like seed in a jar". And then: "Over by the tower wall the campfire lies down flat on its sticks". LIES DOWN FLAT. The exact words everyone's been using. *I* just did the curse. It's on the screen too, the fire goes flat and black. I said out loud NO WAY. That's the wow. They let me do it by accident while being greedy.
+(shot iska is just before)
+Annoying after that: "You will have to wait" so I can't even use it to rob him.
