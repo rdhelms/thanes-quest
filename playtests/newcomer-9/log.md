@@ -121,3 +121,23 @@ me a bit. The bottle was free, no puzzle at all. Fine by me.
 She also sells six things and has a topic "The walking dead", which came out of nowhere.
 (My own fumble: a stray tap closed her list and walked me off south. Tool, not game.)
 WANT: go back and look at that hall.
+19:57. Going back I can see the camper: a man with a bow, and a big campfire burning beside him at the
+tower (shots/08-campfire.png). DOESN'T FIT: Halla: "every hearth in the valley... You can light a fire now, if you like,
+and it lies down and dies while you watch it." This one is burning nicely, two or three screens
+from the village. Maybe it's only the valley, and we're over the edge of it? Nobody has said. Said
+against happens. Cost: made me doubt the big idea of the story for a minute.
+19:57. At the ford: "Something has come after you... Here, at the lip of the valley, it stops." So the ford IS the edge
+of the valley, and the campfire was outside. OK, that fits then, I take it back mostly.
+It is night now, all blue, very pretty. And I'm "Cold", legs stiff, "Make a fire, if there is wood
+about". I have wood in my bag! No button for it. Presumably that flint. It nags me to do a thing I can't.
+Also the buttons on the right now sit on top of my little man when he walks low on the screen.
+
+19:59. Back in the hall: "this time you hear what they say. You know that word." Good, it paid off.
+Give the bottle: "Put it on the table." She won't take her hand off. THEN I ask "The girl" and "The hearth"
+and get exactly the same two speeches as before I left, "lung-cold... nothing more to tell than that".
+DOESN'T FIT: the game has just told me I know what she's doing, and there's no way to say it to her.
+Cost: the best scene in the game goes flat for a minute, and I'm tapping about for the right thing.
+20:00. Aha, the buttons know: "Lay the log on the hearth", "Put the bottle on the table". I'd not have thought to lay
+a fire myself. The bottle and the log then show in the picture. I like that. "It won't take," she says.
+"It wants a spark; and it wants the spark to be let live." So: a flint, and then get her to let go.
+"Halla... has a flint on a string round her neck." Clear. Off to the inn.
