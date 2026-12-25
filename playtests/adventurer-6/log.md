@@ -493,3 +493,48 @@ So I'm going to say ORUN in every place I've ever been. That's a present for peo
 
 DOESN'T FIT (6h35): Fenn said goodbye with "Do try to come back with the same number of fingers", which is Marta's line, and I heard it off Marta twenty minutes ago. That's been on my list since hour two. Two of the best voices in the game, borrowing each other's exit lines.
 Small: `walk to the barrow` and `walk to the west ridge` tell me how far they are and won't walk me, because I haven't been. Fair.
+
+### 6h38 to 6h54: the Hollow
+
+(shots/hanging-snow.png, the-hollow.png, after.png)
+
+The home barrow first, because I had VETH: "One word is not a village. It is opened spring and autumn, and for the dead." So the barrow is for later, with everybody. All right.
+Small DOESN'T FIT (6h41): `walk to where the wind stops`: "Where the Wind Stops lies ten ridges north. There is a wall between" though I'd stood there last night. `walk to the gate` worked.
+
+VETH: "the flakes go aside like a crowd, and stay where they are pushed. You can walk down it." The next screen:
+
+> A raven hangs above you with its wings half open, at the top of a beat.
+> After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something.
+
+I have read a lot of novels. That is as good a sentence as I've read this year, and it's two sets of footprints. Two plus two. I had to stop for a second.
+
+`touch the raven`: "Its eye does not follow you. It is looking at something a long way off, that you cannot see."
+
+Then a sound "with no space at all between one and the next", and her. "Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing." ISKA, ISKA, ISKA. "On one of her hands is a brass ring. You look at your own hand."
+
+I typed the things I'd want to say. All of them were answered:
+- `tell her to let go`: "She cannot stop to answer. If she could stop, there would be no need to tell her anything."
+- `tell her about tova`: "Her eyes move, once, toward your voice. Her lips do not stop for it."
+- `show her my ring`: "She has one already, on her hand, just like it."
+- ORUN: the boy, "and in front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished."
+
+I'd thought I knew the solution, since it's the hall again: tell her to let go. It isn't. You can't talk her out of it, because she can't stop talking. `Kneel beside her`: "You are near enough, now, to say it with her." And I went OH. Out loud. I say it *with* her. I hold him, so she can stop.
+
+> For the space of one word there are two people holding him. Her lips stop. The silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word.
+
+That's **the wow**. New number one, and I don't expect it to be beaten. It's the puzzle and the story and the theme and the magic system in one verb. It uses a word I've had since the first hour, for the one thing I'd been taught never to do with it. Surprising and inevitable, and I'm the one who did it.
+
+And then you've got about a breath to decide who gets the coal. `Give the coal to her` or `Take the boy`. I didn't dither. She takes him home. I'll walk.
+
+> Then there is a hollow in the snow in front of you, and the print of two knees, and you.
+> You did not say the sun's name. It comes up anyway.
+
+I sat back in the chair. I might have been a bit wet about the eyes. The raven "drops out of the air, and catches itself, and flaps away north, complaining", which is what stopped it being too much.
+
+A hard editor's list, since I'm supposed to not trust myself: "The boy's breath finishes going out of him" keep. "Something moves in her face" is the only stock phrase in the scene, cut. "a sound like ice cracking on a pond in spring" fine. The silence "larger than any you have ever heard" is a bit much; cut the comparison, keep the silence.
+
+Did I see it coming? The woman and the boy, yes, from the footprints; and the parallel with Marta from hour five. The *solution*, no, not until I was kneeling. Fair? Completely. Everything needed was in my hands by hour two.
+
+Drawn: she's supposed to be kneeling with frost like a fur; the sprite stands bolt upright with grey hair behind a small bump. DOESN'T FIT: the one picture in the game that mattered most is the one that doesn't match. I minded less than I'd have expected, but if there was ever a place for a big close drawing, it's this.
+
+(6h57, honesty note: I clicked through the walk home too fast, two pages of it went by unread and I ended up two screens south of the village in a BROWN COUNTRY. I'm going back to my save in the Hollow, partly to read it properly, and partly because I'm the sort of person who has to know what happens if you take the boy.)
