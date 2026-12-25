@@ -164,8 +164,16 @@ export type Cond =
   | { settle: string }
   /** True while there is something the player could tell whoever is being spoken to (or, with 'camp', whoever keeps the ground here) that would matter to them (see tidings.ts). */
   | { tidings: 'person' | 'camp' }
-  /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). */
-  | { leaves: 'silver' | 'meat' }
+  /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). 'fire': beasts led off from here, whom one would keep away for good. */
+  | { leaves: 'silver' | 'meat' | 'fire' }
+  /**
+   * What this place wants is something only time brings, and nothing else is in the way (see waiting.ts):
+   * dark, daylight, a clear night sky, or the view from a hilltop. 'fire': that, and it is too cold to
+   * wait for without the fire that could be made here.
+   */
+  | { awaits: 'night' | 'day' | 'sky' | 'view' | 'fire' }
+  /** True where the cold is not getting any further in: by a fire, under a roof, out of its reach (or, with false, where it is). */
+  | { snug: boolean }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -415,6 +423,8 @@ export interface RoomDef {
   rules?: Rule[];
   /** Said in place of a stock answer while its conditions hold (see Aside). */
   asides?: Aside[];
+  /** What is worth waiting for here, while its conditions hold: the hour at which something shows itself. */
+  waits?: { for: 'night' | 'day'; if?: Cond[] }[];
   /** Pitch black unless the player carries light. */
   dark?: boolean;
   /** Lit after all while these hold, dark or not: a fire burning in the room, say. */
@@ -595,6 +605,8 @@ export interface EnemyDef {
   hail?: Topic;
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
+  /** What comes of throwing meat to it, for one that stops for that even when it has come at somebody: it is done with the player. */
+  fed?: Effect[];
   /**
    * While these hold (it has been talked with, say) it lets the player come and go on its ground, and
    * strikes only if it, or one of those with it, is struck.
@@ -1334,7 +1346,7 @@ export interface FrontierDef {
     /** How a camp looks once nobody is left in it. */
     campQuiet: string | string[];
     /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
-    leave: Record<'short' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
+    leave: Record<'short' | 'nobody' | 'lured' | 'luredOne' | 'luredBear' | 'luredWanted' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
     crag: string;
     deadtrees: string;
     shrineLook: string;

@@ -9,6 +9,7 @@ import { hangs, type Cue } from './heard';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
+import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { PH, PW } from './scene';
@@ -857,7 +858,8 @@ export class Shell {
       if (!def || def.ai === 'boss') continue;
       if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, postOf(sim, a) + 10), moving: false, foe: a });
       // The dead held at the edge of warded ground have eyes for nothing else: no berth needed.
-      else if (!a.ai.seen && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
+      // (One that has been struck knows very well who is there.)
+      else if (!a.ai.seen && a.hp >= (a.ai.max ?? def.hp) && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
         // The dead on their road turn only for somebody close, or coming at them (and a walk
         // never steps at them): a short berth does. Anything else has to be kept well clear of.
         const r = def.drift ? 40 : (def.ai === 'archer' ? 170 : 120) + 12;
@@ -1360,14 +1362,18 @@ export class Shell {
     const things = sim.things();
     const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
+    // (Not what is standing there: a dog can be called that is not yet at anybody's heel.)
+    const about = new Set(sim.rs.actors.filter((a) => a.act !== 'dead').flatMap((a) => (c.enemies[a.ref] ?? c.chars[a.ref])?.nouns ?? []));
+    const doing = new Set<string>();
+    const same = (r: ReturnType<typeof sim.parser.parse>): string => (r.ok ? `${r.verb} ${r.nouns.join(' ')}` : '');
     const lacking = (line: string): boolean => {
       const r = sim.parser.parse(line);
-      return r.ok && r.nouns.some((n) => !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
+      return r.ok && r.nouns.some((n) => !about.has(n) && !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
       if (t.take && !t.unoffered) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
+      for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a
@@ -1383,7 +1389,8 @@ export class Shell {
       const it = c.items[id];
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
-    for (const o of c.offers ?? []) if (all(sim, o.if)) here.push({ label: o.label, line: o.say });
+    // (A thing here that is to be lit is the fire: not two buttons for the one.)
+    for (const o of c.offers ?? []) if (all(sim, o.if) && !doing.has(same(sim.parser.parse(o.say)))) here.push({ label: offerLabel(sim, o.label), line: o.say });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));

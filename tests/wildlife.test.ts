@@ -214,7 +214,8 @@ describe('fishing', () => {
     expect(type(sim, 'fish').join(' ')).toMatch(/through the ice first/);
     expect(type(sim, 'cut a hole in the ice').join(' ')).toMatch(/hatchet/);
     sim.give('hatchet');
-    expect(offered(sim)).toContain('cut a hole in the ice');
+    // (Not offered to somebody with no line to put down it, though it can be done.)
+    expect(offered(sim)).not.toContain('cut a hole in the ice');
     played(sim, 'cut a hole in the ice', () => !!sim.state.flags[`hole.${mere}`]);
     expect(Number(sim.state.flags[`hole.${mere}`])).toBeGreaterThan(sim.state.tick);
     expect(type(sim, 'fish').join(' ')).toMatch(/hook and line/);
@@ -239,6 +240,7 @@ describe('fishing', () => {
     expect(type(sim, 'veth').join(' ')).toMatch(/^VETH\./);
     expect(Number(sim.state.flags[`hole.${mere}`] ?? 0)).toBeLessThanOrEqual(sim.state.tick);
     sim.p.cd['word:veth'] = 0;
+    sim.give('tackle');
     expect(offered(sim)).toContain('cut a hole in the ice');
     expect(played(sim, 'cut a hole in the ice', () => !!sim.state.flags[`hole.${mere}`])).toMatch(/Black water/);
     expect(Number(sim.state.flags[`hole.${mere}`])).toBeGreaterThan(sim.state.tick);

@@ -2,12 +2,15 @@
 // somebody else's will go for silver, so much a head, and stay gone; wolves at a kill will follow
 // meat thrown out past them, and be gone for a day. Which of them would is told of the kind
 // (EnemyDef.leaves), and what is kept in it for the place is one flag, `left.<room>`: the tick they
-// are back, or as good as never.
+// are back, or as good as never. Beasts led off do not come back to a fire: one made where they lay,
+// while they are gone, keeps them away for good.
 
 import { threat } from './combat';
-import { parseWild, saidAt } from './frontier';
+import { holdAt, parseWild, saidAt } from './frontier';
 import { gainSkill, hasPerk } from './growth';
 import { inWords, priceOf } from './price';
+import { run } from './rules';
+import { listed } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState } from './types';
 
@@ -17,6 +20,8 @@ type For = 'silver' | 'meat';
 function keepers(sim: Sim, what: For): ActorState[] {
   if (!parseWild(sim.state.room)) return [];
   const here = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai !== 'prey');
+  // One that is only hungry stops for meat whatever it was about.
+  if (what === 'meat' && here.length && here.every((a) => sim.content.enemies[a.ref]?.fed)) return here;
   const would = here.every((a) => (a.ai.post ?? 0) > 0 && !a.id.includes(':hold') && sim.content.enemies[a.ref]?.leaves === what && !threat(sim, a));
   return would ? here : [];
 }
@@ -28,6 +33,56 @@ const asked = (sim: Sim, n: number): number => {
 };
 
 const food = (sim: Sim): string | undefined => sim.content.settle?.food.find((id) => (sim.p.inv[id] ?? 0) > 0 && !sim.content.items[id].nouns.includes('cheese'));
+
+/** All the meat, fish and cheese carried, counted together. */
+const larder = (sim: Sim): number => (sim.content.settle?.food ?? []).reduce((n, id) => n + (sim.p.inv[id] ?? 0), 0);
+
+/** A button's words with who is here and what it will cost put into them: "Throw the wolf your only food", "Pay them 40 silver to leave here" (once they have named it). */
+export function offerLabel(sim: Sim, label: string): string {
+  if (!label.includes('{')) return label;
+  const only = (item?: string): string => (!item ? 'some meat' : larder(sim) === 1 ? 'your only food' : `your ${sim.content.items[item].name}`);
+  const list = keepers(sim, 'meat');
+  const name = (sim.content.enemies[list[0]?.ref]?.name ?? '').replace(/^the /, '').replace(/^snow /, '');
+  const alike = list.every((a) => a.ref === list[0].ref);
+  return label
+    .replace('{beast}', list.length === 1 ? `the ${name}` : !alike ? 'the beasts' : name === 'wolf' ? 'the wolves' : `the ${name}s`)
+    .replace('{meat}', only(food(sim)))
+    .replace('{cooks}', only(Object.keys(sim.p.inv).find((id) => sim.p.inv[id] > 0 && sim.content.wildlife?.words[`cook.${id}`])))
+    .replace('{silver}', sim.state.flags[`asked.${sim.state.room}`] ? `${asked(sim, keepers(sim, 'silver').length)} silver ` : '');
+}
+
+/** How many of a thing are carried and could be handed over: not the one worn or held. */
+export const spare = (sim: Sim, item: string): number => Math.max(0, (sim.p.inv[item] ?? 0) - (sim.onPerson(item) ? 1 : 0));
+
+/** What whoever holds a pass would take as things stand: the goods they deal in, every one carried, and the silver, unless the goods are taken instead of it. */
+export function tollTaken(sim: Sim, id: string): { coin: number; goods: [string, number][]; words: string } {
+  const at = parseWild(id);
+  const toll = at ? holdAt(sim.content, ...at)?.toll : undefined;
+  const goods = (toll?.goods ?? []).map((g): [string, number] => [g, spare(sim, g)]).filter(([, n]) => n > 0);
+  const gold = sim.p.gold;
+  const coin = !toll || (toll.instead && goods.length) ? 0 : toll.price ? (gold >= toll.price ? toll.price : 0) : gold;
+  return { coin, goods, words: listed([...(coin ? [`${coin} silver`] : []), ...goods.map(([g, n]) => sim.named(g, n))]) };
+}
+
+/** The button for something to be tried here: a toll that has been named says what it comes to. */
+export function tryLabel(sim: Sim, line: string): string {
+  const id = sim.state.room;
+  const at = sim.state.flags[`toll.${id}`] ? parseWild(id) : null;
+  const words = at && holdAt(sim.content, ...at)?.toll?.offer === line ? tollTaken(sim, id).words : '';
+  return words ? `Pay ${words}` : line[0].toUpperCase() + line.slice(1);
+}
+
+/** A fire made where beasts had their ground, while they are off after meat: they do not come back to it. */
+export function smokedOut(sim: Sim): boolean {
+  if (!ledOff(sim)) return false;
+  sim.state.flags[`left.${sim.state.room}`] = Number.MAX_SAFE_INTEGER;
+  return true;
+}
+/** Are the beasts that have their ground here off after meat, and due back? */
+export function ledOff(sim: Sim): boolean {
+  const back = Number(sim.state.flags[`left.${sim.state.room}`] ?? 0);
+  return back > sim.state.tick && back < Number.MAX_SAFE_INTEGER && (sim.room.spawns ?? []).some((s) => s.post && sim.content.enemies[s.kind]?.leaves === 'meat');
+}
 
 /** Is there anybody here to be paid to leave, or led off with meat that is carried? */
 export function wouldLeave(sim: Sim, what: For): boolean {
@@ -76,9 +131,17 @@ export function lure(sim: Sim): void {
   if (!list.length) return sim.say(words.nothing);
   if (!meat) return sim.say(words.noMeat);
   sim.lose(meat);
-  gone(sim, list, sim.state.tick + DAY_LENGTH);
   sim.sound('take');
-  sim.say((list.length > 1 ? words.lured : words.luredOne).replace('%s', sim.named(meat, 1, true)));
+  const only = sim.content.enemies[list[0].ref]?.fed;
+  if (only) {
+    sim.rs.actors = sim.rs.actors.filter((a) => !list.includes(a));
+    gainSkill(sim, 'tracking', 12);
+    return run(sim, only);
+  }
+  gone(sim, list, sim.state.tick + DAY_LENGTH);
+  const wanted = sim.state.flags['bounty.room'] === sim.state.room && !sim.state.flags['bounty.done'];
+  const told = list.length > 1 ? words.lured : words[sim.content.enemies[list[0].ref]?.spec.body === 'bear' ? 'luredBear' : 'luredOne'];
+  sim.say(told.replace('%s', sim.named(meat, 1, true)) + (wanted ? ` ${words.luredWanted}` : ''));
   gainSkill(sim, 'tracking', 12);
 }
 

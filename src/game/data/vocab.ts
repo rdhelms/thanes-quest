@@ -138,6 +138,7 @@ export const vocab: VocabDef = {
   nouns: {
     daybreak: until('morning|the morning|dawn|daybreak|first light|sunrise|daylight|it is light|it gets light|tomorrow'),
     nightfall: until('night|dark|dusk|nightfall|evening|sunset|it is dark|it gets dark'),
+    clearsky: until('the sky to clear|a clear sky|clear sky|clear skies|the fog to lift|the fog to clear|the snow to stop|the cloud to clear|the clouds to clear|it to clear|it to lift|it clears|clear weather|better weather'),
     self: ['me', 'myself', 'yourself', 'hero', 'wanderer', 'my foot', 'my feet', 'my boot', 'my boots', 'my hand'],
     north: ['n'],
     south: ['s'],

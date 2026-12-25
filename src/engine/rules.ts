@@ -6,13 +6,14 @@ import { hostile, threat } from './combat';
 import { hasPerk } from './growth';
 import { command } from './commands';
 import { fireNear, stage, warm, woodHere } from './cold';
-import { wouldLeave } from './leave';
+import { ledOff, wouldLeave } from './leave';
 import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
 import { settleTest } from './settle';
 import { newsFor } from './tidings';
 import { thawAt } from './thaw';
+import { awaits, sheltered, wantsFire } from './waiting';
 import { skyTest } from './weather';
 import { matches } from './parser';
 import { pay, silver, soldFor } from './price';
@@ -52,7 +53,9 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.max !== undefined && stage > c.max) return false;
     return true;
   }
-  if ('leaves' in c) return wouldLeave(sim, c.leaves);
+  if ('leaves' in c) return c.leaves === 'fire' ? ledOff(sim) : wouldLeave(sim, c.leaves);
+  if ('awaits' in c) return c.awaits === 'fire' ? wantsFire(sim) : awaits(sim, c.awaits);
+  if ('snug' in c) return sheltered(sim) === c.snug;
   if ('learnt' in c) {
     const [plant, effect] = c.learnt.split(':');
     return knownOf(sim, plant).includes(effect);

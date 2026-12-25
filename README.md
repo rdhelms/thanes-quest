@@ -178,7 +178,8 @@ make down (`src/game/data/prices.ts`). Building anything takes a bag of nails fr
 (bought, or made from iron-stone); Halla sells window glass, to set in a house that is lived in: its
 light can be seen, from there and the next screen, through fog and storm. What a settler is short
 of can be paid for. Reavers who keep a camp or a roof will leave it for silver (`pay them to
-leave`), and wolves will follow meat thrown to them, for a day.
+leave`), and wolves and bears will follow meat thrown to them, for a day, or for good if a fire is
+made where they lay. A button that costs something says what.
 
 Out past the valley the cold gets in. It falls faster in the open, in the wind, the further
 out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
@@ -190,6 +191,8 @@ Make a fire button or `make camp` lights one beside you; beasts keep off it, Sit
 an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloak, a muffler, a
 pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
 it and lays a fire flat while it holds, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
+A house with its fire lit keeps the cold off its step, and a wall or a crag keeps off the wind. Where a
+place wants the night, daylight or a clear sky, and that is all it wants, a button waits for it.
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
 is off on gentle, in a fight it bites half as hard, once the winter has broken it is felt only above the snow line, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
@@ -646,6 +649,9 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
+npm run qa -- stuck      # every kind of place, by its buttons alone: waits that cannot be waited out, buttons that hide what they cost
+                         # or have nothing left to give, shut doors that do not say why, company there is no way past but a fight
+                         # (ONLY=waits,costs,menus,spent,shut,fights,daylight)
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)

@@ -80,7 +80,7 @@ const sights: SightDef[] = [
     seen: 'A loaded sledge stands frozen into a drift, with nobody near it.',
     prop: { t: 'sledge' },
     thing: {
-      nouns: ['sledge'], try: ['open sledge'],
+      nouns: ['sledge'], try: ['open sledge'], tryWhen: [{ if: [{ flag: 'sight.sledge' }], try: [] }],
       look: 'A sledge loaded for a long journey and then left: bedding, a churn, and a cradle lashed on top of all. The traces have been cut, not broken. Whatever pulled it was let go.',
     },
     rules: [
@@ -116,7 +116,7 @@ const sights: SightDef[] = [
     seen: 'Somebody has cut a hole in the ice at the edge of the mere, and left a rod standing in it.',
     prop: { t: 'icehole' },
     thing: {
-      nouns: ['hole'], try: ['pull rod'],
+      nouns: ['hole'], try: ['pull rod'], tryWhen: [{ if: [{ flag: 'sight.fishhole' }], try: [] }],
       look: 'A hole the width of a bucket, cut through ice as thick as your arm is long, with a hazel rod wedged upright beside it and the line still down. It has skinned over. The rod bends a little, now and then, by itself.',
     },
     rules: [
@@ -375,7 +375,7 @@ const sights: SightDef[] = [
     prop: { t: 'cairn', seed: 23 },
     when: [{ if: [{ not: { flag: 'sight.pedlar' } }], prop: { t: 'cairn', seed: 23, v: 'frame' } }],
     thing: {
-      nouns: ['frame'], try: ['read the frame', 'take the frame'],
+      nouns: ['frame'], try: ['read the frame', 'take the frame'], tryWhen: [{ if: [{ flag: 'sight.pedlar' }], try: [] }],
       look: "A pedlar's frame: two uprights of ash, bent and pegged, with a shelf at the foot and straps of plaited hide worn dark by somebody's shoulders. It leans against a cairn of flat stones, waist high. There are words burned into the crossbar.",
       lookWhen: [{ if: [{ flag: 'sight.pedlar' }], look: 'A cairn of flat stones, waist high, with a pale stripe down one side where a frame leaned against it for a long time.' }],
     },
@@ -1060,6 +1060,8 @@ export const frontier: FrontierDef = {
       nobody: 'There is nobody here who would take silver to go.',
       lured: 'You throw %s out as far as you can, past them. One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow.',
       luredOne: 'You throw %s out as far as you can. The wolf looks at it, and at you, and goes after it, and keeps going with it. It will be back, but not before tomorrow.',
+      luredBear: 'You throw %s out as far as you can. The bear looks at it, and at you, and goes after it in its own time, and lies down over it a good way off. It will be back, but not before tomorrow.',
+      luredWanted: 'Unless it comes back to a fire. No beast will lie down where there has been one.',
       nothing: 'There is nothing here to throw meat to.',
       noMeat: 'You have no meat to throw.',
     },
@@ -1070,7 +1072,7 @@ export const frontier: FrontierDef = {
       'There was a camp here, and there still is, but for the people.',
       'Nobody is left in this camp. One tent flap goes on slapping.',
       'A deserted camp: a fire nobody is feeding, a boot with no fellow, and hides hung up to dry for no one.',
-      'The camp is yours, for what it is worth: some tents, a fire, and a bad smell.',
+      'Nobody has stayed to say whose camp this is: some tents, a fire, and a bad smell.',
     ],
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
     crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),

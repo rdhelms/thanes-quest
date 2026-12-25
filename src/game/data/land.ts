@@ -195,7 +195,6 @@ export const land: LandDef = {
       herdLook: 'They go by nose to tail: hinds, and last year\'s calves, and the stags at the back with their heads low. You stop counting at forty. When the wind drops you can hear them go by, and not a call among them, only feet.',
       herdFar: 'They are a ridge off, and they do not stop. By the time you were over there they would be a ridge further on.',
       herd: 'A great herd of deer is crossing the slope to the north, in a line, taking its time.',
-      clears: 'It thins, and stops, and the country comes back a piece at a time.',
       top: 'You go up. It takes a while, and your breath goes on ahead of you.',
       view: 'From the top you can see a long way.',
       night: 'From the top, in the dark, there is mostly the shape of things.',

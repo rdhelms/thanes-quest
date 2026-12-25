@@ -19,7 +19,7 @@ import { content } from '../src/game/content';
 import '../src/game/all';
 
 /** What each measure may be at most, in the hundred. */
-export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1 };
+export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1, sky: 2 };
 /** Two pictures nearer than this, in the mean over their blocks, are the same picture to a glance. */
 const SAME = 0.07;
 /** The blocks a picture is glanced at in: this many across it, and as many down. */
@@ -178,6 +178,29 @@ export function sameLines(): { lines: number; same: string[] } {
   return { lines, same: [...by].filter(([, ways]) => people(ways) > 1 || [...ways].filter((w) => /, of|talked to/.test(w)).length > 2).map(([t, ways]) => `${[...ways].join('; ')}: ${t}`) };
 }
 
+/**
+ * The weather, told over again: somebody walks on through the same weather, by day, and looks about
+ * them on every screen. Of those looks, how many say of the sky what one of the last few said.
+ */
+export function skies(next = 12): number {
+  let [same, looks] = [0, 0];
+  for (const kind of ['clear', 'overcast', 'snow', 'fog'])
+    for (const walk of walks(9).slice(0, 4)) {
+      const sim = new Sim(content, { behaviours });
+      sim.state.flags['sky.is'] = kind;
+      const read: string[][] = [];
+      for (const [x, y] of walk) {
+        sim.state.tick = 2.2 * 9600;
+        sim.enterRoom(wildId(x, y), 160, 140);
+        sim.rs.actors = [];
+        const sky = sentences(told(sim, 'look')).filter((s) => SKY.has(s));
+        if (read.length) looks++, same += Number(read.slice(-next).some((r) => r.some((s) => sky.includes(s))));
+        read.push(sky);
+      }
+    }
+  return (100 * same) / Math.max(1, looks);
+}
+
 export function repeatsReport(next: number, verbose: boolean): void {
   const r = repeats(next);
   console.log(`${r.places} places walked through. Met again within ${next} screens:`);
@@ -190,6 +213,7 @@ export function repeatsReport(next: number, verbose: boolean): void {
   const c = calls();
   row(`inside one of ${c.huts} empty huts`, c.hut, TARGET.hut);
   row(`asked to go, at one of ${c.camps} camps`, c.leave, TARGET.leave);
+  row('looks telling the same weather', skies(next), TARGET.sky);
   const l = sameLines();
   row(`one of ${l.lines} lines of somebody's`, (100 * l.same.length) / l.lines, TARGET.lines);
   row('what is heard', r.sound);

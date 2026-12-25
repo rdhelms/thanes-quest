@@ -65,7 +65,7 @@ export const ford: RoomDef = {
     ...ragnaFord.rules,
     {
       enter: true, if: [{ has: 'bottle' }, { not: { flag: 'ford.wolves' } }],
-      do: [{ set: 'ford.wolves' }, { say: 'Wolves found you on the way back. They came out of the trees in a loose grey line and followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and sit down in the snow, and watch you go on without them.' }],
+      do: [{ set: 'ford.wolves' }, { say: 'Something has come after you on the way back, a good way behind and out of sight, at the distance wolves keep. Here, at the lip of the valley, it stops. When you look round there is nothing to be seen but the trees.' }],
     },
     { on: ['read sign'], if: [{ near: 'sign' }], do: [{ say: 'HOLLOWMERE, north. Below, in a different hand: "Everywhere else: at your own risk."' }, { score: 1, id: 'sign' }] },
     { on: ['read sign'], do: [{ say: 'You cannot make it out from here.' }] },
@@ -259,7 +259,7 @@ export const village: RoomDef = {
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ say: '"You have a sword. Use that one till it breaks," says Odd. "Then come back."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { gold: 25 }], do: [{ gold: -25 }, { give: 'sword' }, { sound: 'take' }, { score: 3, id: 'sword' }, { say: 'Twenty-five silver for an iron sword. "It\'s not pretty," says Odd. "It\'s not meant to be."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }], do: [{ say: '"The sword is twenty-five silver," says Odd, "and you don\'t have twenty-five silver."' }] },
-    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd, and goes back to looking at nothing.' }] },
+    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd.' }] },
     { on: ['buy shield'], if: [{ near: 'odd' }], do: [{ say: '"Fifteen silver for the shield. One to a customer."' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ say: '"You are holding the only one I have made," says Odd.' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { gold: 60 }], do: [{ gold: -60 }, { give: 'longsword' }, { sound: 'take' }, { say: 'Sixty silver. Odd unwraps the longsword from an oiled cloth and holds it out hilt first. For once he looks you in the eye. "Do not chop wood with it."' }] },
@@ -507,7 +507,6 @@ export const tower: RoomDef = {
       // A fire of your own, by the stone, for as long as nobody says the word over it.
       { if: [{ flag: 'tower.fire' }], props: [{ t: 'campfire', x: 126, y: 146, v: 'kettle' }] },
     ],
-    lights: [{ x: 244, y: 140, r: 30, i: 0.6, kind: 'warm' }],
   },
   // He keeps his fire and leaves the road alone: only somebody who comes up to his camp, or goes for him, is shot at.
   spawns: [{ id: 'lookout', kind: 'lookout', x: 270, y: 150, post: 60 }],
@@ -520,7 +519,7 @@ export const tower: RoomDef = {
       lookWhen: [{ if: [{ flag: 'tower.fire' }], look: 'Your fire: a handful of heather and some dead pine, burning as if it had never heard of any difficulty.' }],
     },
     { id: 'camp', nouns: ['camp', 'hearth', 'ash'], x: 244, y: 148, reach: 34, look: "Somebody's camp in the lee of the tower wall: a bedroll, a pot, a heap of other people's packs, slit open and emptied, and a fire of pine knots, burning well. It is the first fire you have seen in this country that was not being begged to live." },
-    { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.' },
+    { id: 'cache', nouns: ['chest'], x: 150, y: 156, reach: 26, try: ['open chest'], tryWhen: [{ if: [{ flag: 'tower.looted' }], try: [] }], icon: 'chest', hidden: true, look: 'A small iron-bound chest that was not there a moment ago. Or was, and you could not see it.', lookWhen: [{ if: [{ flag: 'tower.looted' }], look: 'Empty now, apart from the note.' }] },
     { id: 'rubble', nouns: ['boulder'], x: 262, y: 130, reach: 50, look: 'Fallen blocks, each cut square by somebody who expected them to stay up.' },
     { id: 'trees', nouns: ['tree'], x: 30, y: 100, reach: 400, look: 'The pines keep back from the tower. Trees remember things.' },
     ...scenery('Trampled around the tower. Somebody has been living here.', 'The sky to the south is the colour of the road you came by.'),
@@ -617,7 +616,7 @@ export const camp: RoomDef = {
     { id: 'bandit3', kind: 'sigrun', x: 56, y: 140, post: 46, if: [{ not: { flag: 'thieves.farm' } }] },
   ],
   things: [
-    { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
+    { id: 'chest', nouns: ['chest'], x: 56, y: 158, reach: 30, try: ['open chest'], tryWhen: [{ if: [{ flag: 'camp.looted' }], try: [] }], icon: 'chest', look: 'An iron-bound chest, lid down. Whatever the bandits thought worth locking up is in there.' },
     { id: 'tents', nouns: ['tent'], x: 80, y: 126, reach: 60, look: 'Hide tents, stinking of smoke and wet dog. Nobody has aired them since autumn.' },
     {
       id: 'fire', nouns: ['hearth', 'ash'], x: 104, y: 146, reach: 40, look: 'A ring of stones, and sticks charred black at the ends, lit over and over and never caught. Snow has filled the kettle over it.',
@@ -793,7 +792,7 @@ export const barrow: RoomDef = {
   },
   things: [
     {
-      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it and the frost in the cut shining. It would take a great many people leaning on it together to move it.',
+      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it, like a name, and the frost in the cut shining. All Hollowmere has to lean on it together to move it. They come up and do that spring and autumn, and when there is somebody to carry in.',
       lookWhen: [{ if: CAME, look: 'The great stone has been moved, and set back, not long ago: the frost is broken all round its edge, and there are the marks of rollers in the slush.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     { id: 'mound', nouns: ['barrow'], x: 160, y: 120, reach: 400, look: 'A barrow: a hill somebody built, to put people in. Forty generations of Hollowmere are under it, the Elder says, and room kept for the rest.' },
@@ -818,14 +817,13 @@ export const barrow: RoomDef = {
       on: 'orun', if: [...CAME, { not: { flag: 'barrow.looked' } }],
       do: [{ set: 'barrow.looked' }, { sound: 'quest' }, { score: 5, id: 'barrow.looked' }, { say: 'You stand at the door and say ORUN.\n\nThe place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child\'s blanket you have seen before, on a pallet by the Elder\'s hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning.' }],
     },
-    { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. Somebody has been up since, and swept round them.' }] },
-    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean. A birch broom leans in the corner. It has been used this week.' }] },
-    { on: 'orun', if: [{ flag: 'sol.said' }], do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it. A birch broom leans in the corner. It has been used this week.' }] },
+    { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. The floor has been swept round them.' }] },
+    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
-    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it.' }] },
+    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. One word is not a village. It is opened spring and autumn, and for the dead, and nobody living has any business in there before that. The way north goes round the mound, by the ridge or by the tarn.' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
-    { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands.' }] },
+    { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.' }] },
     { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: THAW }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
   ],

@@ -352,7 +352,7 @@ const DIRS: Record<string, 'n' | 's' | 'e' | 'w'> = { north: 'n', south: 's', ea
 /** What lies one way from here, and a reminder of how to get there. */
 function wayText(sim: Sim, dir: string): string {
   const to = sim.room.exits?.[DIRS[dir]];
-  return to ? sim.text('wayTo', dir).replace('%r', wayName(sim, to, DIRS[dir])) : sim.text('noWay', dir);
+  return to ? sim.text('wayTo', dir).replace('%r', wayName(sim, to, DIRS[dir])) : sim.noWay(DIRS[dir]);
 }
 
 /**
@@ -362,7 +362,7 @@ function wayText(sim: Sim, dir: string): string {
 function goWay(sim: Sim, dir: string): boolean {
   const side = DIRS[dir];
   if (!sim.room.exits?.[side]) {
-    sim.say(sim.text('noWay', dir));
+    sim.say(sim.noWay(side));
     return true;
   }
   const sc = sim.scene();

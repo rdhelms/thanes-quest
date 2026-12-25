@@ -21,7 +21,8 @@ Three things are kept in Hollowmere, and nobody knows who for.
   everybody says a different thing.
 - **The swept place.** In the barrow one place among the dead is kept swept clean, with nobody in
   it. The Elder before Marta gave her a broom and showed it to her. Marta has swept it forty years
-  and worn out eleven brooms.
+  and worn out eleven brooms. All Hollowmere leans on the stone to let her in, spring and autumn. In
+  the winter she sweeps the step.
 - **The ring.** Thane is an old word: whoever the valley sent when a thing had to be gone and seen
   to. There has not been one in Hollowmere since before the hall was built. The Elder keeps a brass
   ring by for when there is.
@@ -406,7 +407,9 @@ slower the seventh. The bear is old, with its ribs showing, and the eye under th
 hero kills it in the crags near her steading. Brekka makes a cloak of its hide: "He kept me cold for
 six winters. He can keep you warm." Skinning it, she found a dog's tooth broken off in the scar.
 Blind on that side, the bear could not hunt, so it followed her lines and ate what she caught. She
-threads the tooth onto Stone's collar on the peg by her door. "Stone did that. Good dog."
+threads the tooth onto Stone's collar on the peg by her door. "Stone did that. Good dog." Or the
+hero throws it meat, and it eats, and goes. Then Brekka gives them a bearskin she has by her, and
+the collar stays on its peg as it was.
 
 **Brekka's pack.** Brekka thinks little of the hero's bag: they carry like somebody who means to
 come back for things, and out in the wild nobody comes back for things. For six sound wolf pelts she

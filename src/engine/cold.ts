@@ -9,7 +9,7 @@ import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { growthTick, hasPerk, practiseOnce } from './growth';
 import { mix } from './noise';
 import type { Sim } from './sim';
-import { settled } from './settle';
+import { num, settled } from './settle';
 import { thawing } from './thaw';
 import { airStill, noFireHere, skyBite, spelt, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
@@ -106,9 +106,9 @@ export function kindle(sim: Sim, x: number, y: number): void {
   practiseOnce(sim, `fire.${sim.state.room}`, 'craft', 5);
 }
 
-/** Keep the player's fire going until this tick at least: fed through the night, say. */
+/** Keep the player's fire going, where they are beside it, until this tick at least: fed through the night, say. */
 export function feed(sim: Sim, until: number): void {
-  if (camp(sim)) sim.state.flags['camp.out'] = Math.max(Number(sim.state.flags['camp.out']), until);
+  if (camp(sim)?.room === sim.state.room) sim.state.flags['camp.out'] = Math.max(Number(sim.state.flags['camp.out']), until);
 }
 
 /** Put the player's fire out: ISKA lays it flat, or it is put out by hand. */
@@ -205,11 +205,37 @@ export function drift(sim: Sim): number {
   if (sim.room.scene.kind !== 'outdoor') return c.roof;
   if (!sim.afield()) return c.home;
   if (c.warmAt?.includes(sim.state.room)) return c.roof;
-  // Where somebody lives there is a fire, and a door that opens.
-  if (settled(sim, sim.state.room)) return c.home;
+  // Where somebody lives there is a fire, and a door that opens; and so there is where one has been lit for whoever will come.
+  if (settled(sim, sim.state.room) || num(sim, sim.state.room, 'lit')) return c.home;
   // Warmed through by something drunk, it goes on warming, slowly, for as long as that lasts: the frost can be seen to go.
   if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return WARMING;
   return -bite(sim);
+}
+
+/** What stands up high enough to keep the wind off whoever is close under it. */
+const WALLS = ['hall', 'tollhouse', 'tower', 'crag'];
+/** What was last found of it, for each game: where it was looked for, and the answer. Asked every tick. */
+const lee = new WeakMap<Sim, { at: string; is: boolean }>();
+/** Is the player close under a wall, out of the worst of the wind? */
+export function inLee(sim: Sim): boolean {
+  if (sim.room.scene.kind !== 'outdoor') return false;
+  const at = `${sim.state.room} ${Math.round(sim.p.x / 3)} ${Math.round(sim.p.y / 3)}`;
+  const was = lee.get(sim);
+  if (was?.at === at) return was.is;
+  const is = underWall(sim);
+  lee.set(sim, { at, is });
+  return is;
+}
+function underWall(sim: Sim): boolean {
+  const { x, y } = sim.p;
+  const { props, when } = sim.room.scene;
+  return [...props, ...(when ?? []).flatMap((w) => (w.props?.some((p) => WALLS.includes(p.t)) && all(sim, w.if) ? w.props : []))].some((p) => {
+    if (!WALLS.includes(p.t) || y < p.y - 2 || y > p.y + 16) return false;
+    // A hall is placed by its left corner, everything else by its middle.
+    const w = p.w ?? 40;
+    const left = p.t === 'hall' ? p.x : p.x - w / 2;
+    return x > left - 6 && x < left + w + 6;
+  });
 }
 
 /** Warmth lost each tick out here, as things stand: the wind, the hour, the country, and what is worn. */
@@ -226,7 +252,7 @@ export function bite(sim: Sim): number {
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
   // A hood keeps half the wind out of it.
   // And while the Ward spell holds the air still, there is none.
-  const wind = airStill(sim) ? 0 : windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
+  const wind = airStill(sim) ? 0 : windAt(sim) * (sim.keeps('wind') ? 0.5 : 1) * (inLee(sim) ? 0.3 : 1);
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
   const mild = thawing(sim) ? 0.5 : 1;
   return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);

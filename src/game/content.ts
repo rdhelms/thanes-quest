@@ -336,7 +336,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'antlers' }, { give: 'venison', n: 2 }, { set: 'hart.killed' }, { say: 'The white hart runs a dozen strides with your arrows in it, and then, quite slowly, kneels. You stand over it for a long time before you take out your knife. Hunters in this country go their whole lives without seeing one.' }],
   },
   bear: {
-    id: 'bear', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1, run: 2.5,
+    id: 'bear', leaves: 'meat', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1, run: 2.5,
     spec: { body: 'bear', size: 1.5, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     dead: 'The bear, dead, like a drift with fur on it.',
     look: 'A bear the colour of the drifts, with a head like an anvil. It was asleep until you came. It would like you to know that.',
@@ -357,6 +357,10 @@ const enemies: Record<string, EnemyDef> = {
     strikes: 'The Greyback hits you.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
     death: [{ quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { say: 'The Greyback goes down like a wall falling. For a moment the crags are very quiet. Then, somewhere, a crow starts telling everyone.' }],
+    fed: [
+      { set: 'greyback.fed' }, { set: 'greyback.news', to: 'The Greyback is old, and blind on one side. You have fed him.' }, { set: 'greyback.end', to: 'Brekka leaves the Greyback what her traps can spare, out by the crags, and he leaves her lines alone.' }, { quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { sound: 'quest' },
+      { say: 'You throw it wide of him, on the side of the white eye. He does not see it fall. He has to go and find it, with his nose down, turning his whole head.\n\nHe eats lying down, with a paw over it, the way an old dog does. When you walk past him he does not get up.' },
+    ],
   },
   rimewalker: {
     id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker', 'wight'], ai: 'wight', undead: true, drift: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
@@ -671,8 +675,8 @@ const quests: Record<string, QuestDef> = {
     id: 'greyback', name: 'The Greyback', done: 3,
     stages: {
       1: "A great grey bear has been robbing Brekka's traps. He dens at {greyback.name}, {greyback.way} of her steading.",
-      2: 'The Greyback is dead. Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
-      3: "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.",
+      2: '{greyback.news} Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
+      3: '{greyback.end}',
     },
   },
   bounty: {
@@ -825,10 +829,6 @@ const rules: Rule[] = [
   // "Wait for night", "wait till morning": waiting is waiting.
   // "Wait until dawn", "sleep till morning", "wait for nightfall".
   { on: ['sleep daybreak', 'sleep nightfall'], do: [{ cmd: 'sleep' }] },
-  { on: ['wait|sit|watch|camp daybreak'], if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }], do: [{ cmd: 'sleep' }] },
-  { on: ['wait|sit|watch|camp daybreak'], if: [{ calm: true }], do: [{ run: 'pass', arg: 'light' }, { say: 'You wait, and stamp your feet, and wait. In the end it gets light.' }] },
-  { on: ['wait|sit|watch|camp nightfall'], if: [{ calm: true }, { night: true }], do: [{ say: 'It is dark already.' }] },
-  { on: ['wait|sit|watch|camp nightfall'], if: [{ calm: true }], do: [{ run: 'pass', arg: 'dusk' }, { say: 'You wait, and the light goes.' }] },
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
   { on: 'wait', if: [{ calm: false }], do: [{ say: 'Not with that about.' }] },
   { on: 'wait', if: [{ thaw: 1 }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
@@ -921,7 +921,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
   { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
   { if: [{ quest: 'message', is: 3 }, { flag: 'ivar.told' }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and told him the one thing she asked you not to.' },
-  { if: [{ quest: 'greyback', min: 2 }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
+  { if: [{ quest: 'greyback', min: 2 }, { not: { flag: 'greyback.fed' } }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
+  { if: [{ flag: 'greyback.fed' }], text: 'Fed the Greyback, who had robbed traps for six winters because he could not hunt.' },
   { if: [{ flag: 'tonic' }], text: "Drank Runa's tonic, and kept it down." },
   { if: [{ has: 'trappack' }], text: 'Carried the hides of six wolves to Brekka, and carried them away again as a pack.' },
   { if: [{ has: 'frame' }], text: "Took up a pedlar's frame where he set it down, having further to go than he did." },
@@ -1020,6 +1021,12 @@ const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
     return [id, { ...ch, menu }];
   }));
 
+/** The waits a button offers, each with what it will cost where there is neither fire nor roof. */
+const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'Wait for daylight', 'wait until daylight'], ['sky', 'Wait for a clear sky', 'wait for a clear sky'], ['view', 'Wait for it to clear', 'wait for it to clear']] as const).flatMap(([awaits, label, say]) => [
+  { label, say, if: [{ awaits }, { snug: true }] },
+  { label: `${label} (it will be cold)`, say, if: [{ awaits }, { snug: false }] },
+]);
+
 export const content: Content = {
   ...opening,
   dawn,
@@ -1044,25 +1051,28 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }, { awaits: 'fire' }, { leaves: 'fire' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
-    // A storm out in the country, by a fire or under a roof: it can be sat out.
-    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },
+    // A storm out in the country can be sat out: by a fire, under a roof, or at a price in the open.
+    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: true }] },
+    { label: 'Wait out the storm (it will be cold)', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: false }] },
+    // Whatever shows itself only at some hour, or under some sky, can be waited for where it is.
+    ...waitOffers,
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
     // A pot, a fire, and two different things gathered: a draught can be brewed.
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
-    { label: 'Pay them to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Pay them {silver}to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
     { label: 'Tell them the news', say: 'tell them the news', if: [{ tidings: 'camp' }] },
-    { label: 'Throw them some meat', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
+    { label: 'Throw {beast} {meat}', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
     ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
-  flags: { 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
+  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,

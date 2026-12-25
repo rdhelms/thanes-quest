@@ -16,7 +16,7 @@ import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
-import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands } from './frontier';
+import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands, waysRound } from './frontier';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
@@ -845,7 +845,15 @@ export class Sim {
     const to = at ?? due;
     rs.actors = rs.actors.filter((a) => a.id !== id);
     if (!to) return;
-    const a = this.makeActor(id, 'npc', char, to.x, to.y, to.dir ?? 'down', 1);
+    // Nobody is stood where the hero already is, or somebody else: they would not be seen. They stand beside them.
+    const taken = (x: number, y: number): boolean => [this.p, ...rs.actors.filter((o) => o.act !== 'dead')].some((o) => Math.abs(o.x - x) < 14 && Math.abs(o.y - y) < 7);
+    let [x, y] = [to.x, to.y];
+    if (at && taken(x, y)) {
+      const sc = this.scene();
+      const spot = [[24, 0], [-24, 0], [24, 8], [-24, 8], [40, 4], [-40, 4]].map(([dx, dy]) => [to.x + dx, to.y + dy]).find(([u, v]) => u > 12 && u < PW - 12 && !sc.blocked(u, v) && !taken(u, v));
+      if (spot) [x, y] = spot;
+    }
+    const a = this.makeActor(id, 'npc', char, x, y, to.dir ?? 'down', 1);
     if (at) a.ai.placed = 1;
     if (at?.pose) a.act = at.pose;
     rs.actors.push(a);
@@ -1141,6 +1149,16 @@ export class Sim {
     return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && (!stormy(this) || this.keeps('drifts')) && !this.rs.actors.some((a) => threat(this, a));
   }
 
+  /** The shut side last walked at, so that it is said once. */
+  private triedShut = '';
+
+  /** That a side of the picture has no way out of it, and which way round there is. */
+  noWay(side: Side): string {
+    const words = { n: 'north', s: 'south', e: 'east', w: 'west' };
+    const round = waysRound(this.content, this.state.room, side);
+    return this.text('noWay', words[side]) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
+  }
+
   /** Move the player if the ground allows, or into the next room at an edge. */
   private tryStep(dx: number, dy: number): boolean {
     const p = this.p;
@@ -1149,7 +1167,14 @@ export class Sim {
     const nx = p.x + dx;
     const ny = p.y + dy;
     const leave = (side: Side, to: string | undefined, x: number, y: number, dir: Dir): boolean => {
-      if (!to) return false;
+      if (!to) {
+        // Once each time in: whoever walks at a shut side is told, and told which way goes round.
+        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side && waysRound(this.content, this.state.room, side).length) {
+          this.triedShut = this.state.room + side;
+          this.note(this.noWay(side));
+        }
+        return false;
+      }
       // A held way is not passed while whoever holds it is still standing (not whatever came in after the player).
       // Stilled where they stand, they hold nothing: whoever walks by them while the word lasts
       // is through, and leaves them holding it still.
@@ -1174,7 +1199,7 @@ export class Sim {
     if (nx < EDGE) return leave('w', ex.w, PW - EDGE - 2, p.y, 'left');
     if (nx > PW - 1 - EDGE) return leave('e', ex.e, EDGE + 1, p.y, 'right');
     if (ny <= sc.walkTop) return leave('n', ex.n, p.x, PH - 4, 'up');
-    if (ny >= PH - 2) return ex.s ? leave('s', ex.s, p.x, this.scene(ex.s).walkTop + 2, 'down') : false;
+    if (ny >= PH - 2) return leave('s', ex.s, p.x, ex.s ? this.scene(ex.s).walkTop + 2 : 0, 'down');
     if (this.footBlocked(sc, nx, ny)) return false;
     p.x = nx;
     p.y = ny;
