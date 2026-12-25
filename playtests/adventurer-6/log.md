@@ -635,3 +635,23 @@ DOESN'T FIT (7h51) and this one hurt: Sigrun, greeting me: "**Their** door is st
 DOESN'T FIT (8h03): Fenn: "Well. I shall have to find something else to be gloomy about." Marta said that to me on Saturday, about Hild.
 DOESN'T FIT (7h56): The Wishing Stones after the thaw still say LESS SNOW, SPRING. ANY SPRING. I'd have bet money there'd be a new stone on top. And at the Sleeper's Hollow the hump is "old snow that is not melting", fine, still asleep; ten out of ten, no notes.
 DOESN'T FIT (7h46): `enter the hall` from the square: "It is a long walk, and nobody is going to do it for you. The map shows the way." The door is six feet away. It let me in anyway, and next command I was talking to Marta.
+
+### 8h03 to 8h15: one more word in the first barrow (16:03)
+
+I had ORUN and an old grudge: that flagstone nobody'd worn, on Saturday, that didn't know a single thing I typed. So I went back down.
+
+- Getting in took me five minutes. DOESN'T FIT (8h05): door wide open in the mound. `go in`: "You consider it, and the moment passes." `enter the mound`: walked me out of the top of the picture into the next place. Had to click on the doorstep and then type `go in`. Same walking bug as the chest in the ice. And it still says "A wide white fell" over a picture that's brown and green.
+- "It is pitch dark. Something nearby is breathing, and you hope it is you." Ha.
+- ORUN in the passage: "one pair of boots, going down heavy and coming back up light, and again, and again, more times than you can count. Somebody carried something down here, a great many times."
+- ORUN at the flagstone: "sits on a beam that runs into the wall, and in the wall at knee height is a slot, and a blade in the slot. Every other flag lies on earth." So I'd been right. (And there's a Frost button, "freeze down the pale flagstone". Good.)
+- ORUN in the last room: "The floor of this room is worn in a ring, all the way round, by somebody walking it, round and round, for a long time. Then two marks in the middle, where somebody knelt; and the ring stops."
+
+Herdis. She carried every one of them down, and then she walked round and round until she could make herself lie down. I'd thought that story was finished; I had finished her name myself. Going back with a new word to a place I thought was done and finding it deeper is the deep feeling I mean. The writing's all restraint.
+
+## Stopped (clock 8h15, Sunday)
+
+Why: I'm full, in a good way. I'd come to settle things and most of them were settled. What's left on the list is a hut to build at Ash Rest (wood, nails, food, fire: chores), a bandit at a croft, a bear and a deer, and I find I want none of it: I don't want to go from Ragna's cairn to counting nails.
+
+An hour and five minutes past "The end." I don't do that. The last game I kept playing after the credits was years ago.
+
+Would I open it tomorrow? Not tomorrow. I'd come back next weekend to see if it's gone green, because the game's told me it's thawing and Gorm says he'll sow in a month.
