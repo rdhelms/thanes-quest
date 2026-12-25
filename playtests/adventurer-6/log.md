@@ -136,3 +136,26 @@ DOESN'T FIT: sledge tracks drawn and described, "follow the sledge tracks" -> "T
 THAT is the feeling. Nobody told me, I read it, I typed it, the world changed. A fox has come to see what I'm up to. This beats the map for wow.
 Dead traveller in the snow: "Whoever it was stopped for a breath and is still taking it." Good line, dark.
 DOESN'T FIT: waymark "a rag tied on, gone grey": it's a bright red pennant. Trivial.
+The Long Barrow (15:05, clock 2h13). Levered the slab with a pole I cut. Pitch dark -> came out, built a fire, made a torch. Felt like proper adventuring.
+"It is the sun, drawn by somebody who expected to see it again." Lovely. The dead lie under field stones "brought down here one at a time from somewhere people lived". One is half a quern. One shelf empty with its stone on the floor. Brr. That's Tolkien's trick, done well.
+One flagstone "that nobody has worn at all": a trap, obviously, and I was pleased to spot it. So I tried to be clever:
+DOESN'T FIT: "step over the flag": "Not here, at any rate." "walk around the flag": "Nothing comes of it." "press flag": "You push the flag aside, and there is nothing behind but more of the same." "throw stone at flag": "It lands a little short, and the SNOW CLOSES OVER IT." I am underground, in a stone tomb. 
+Then I pressed "Go deeper" and nothing happened at all. The one clear puzzle down here had no idea I was solving it. Cost: a couple of minutes and a good chunk of trust.
+DOESN'T FIT: cast flame on the frozen pack outside: "The pack steams, and is dry". take pack: "Stiff as a board, and frozen fast". ("search the traveller" got it.) 
+Second hall of the dead uses the same paragraph as the first, word for word. That's when I started to feel the generator behind it.
+(15:06, clock 2h18) Bottom of the barrow. "somebody lies on their back with a stone on their chest, held there with both hands." Column of names each cut by a different hand, SKULI YRSA FINN, then HER... only scratched in: HERDIS.
+So she was the last one. Nobody left to put the stone on her, or cut her name, so she scratched it for somebody to follow and lay down and held the stone herself. I worked that out from four sentences and I'm a bit wrecked by it. shots/barrow-bottom.png
+"Finish the name" and I did. (A button offered it; I'd like to think I'd have typed it.) No fanfare. Perfect.
+One of the dead stands with its face against the wall. "They do not answer. They are listening to the wall." "The back wall is the north wall." THEORY 3: something in the north calls the dead, and the stones are to keep people from getting up and going. Same as frost leaning at the hearth: everything leans.
+Took the treasure, 43 silver and a brooch, and felt a bit of a heel. Nothing happened. I sort of wanted something to.
+Was it worth going down? YES. Best thing in the game, and it's optional and has no quest marker. I'd tell people about this one.
+Thawed a box out of the ice with Flame: 17 silver "and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." It's the baby-shoes story, and I saw it coming, but "You leave the boots" is right. Boot prints that "go round and round the drift, the way you go round a place you mean to find again... They do not look back any more." OK! There ARE tracks you can follow.
+Bow: "shoot hare" fires an arrow and nothing is said about whether I missed. (clock 2h24)
+(15:08, clock 2h27) Watchtower stone. ISKA: "stillness. Said, it holds whatever is near you, for as long as you hold still yourself."
+Oh. OH. Marta on her stool with one hand flat on the furs and her lips moving, not getting up for anyone. She's saying this. She's been saying it for eleven days and she can't move. THEORY 1 proven, for me, by a game mechanic. I'd guessed the shape; I hadn't guessed that the thing I'd be handed to use on wolves would be the confession.
+Superb. That's a real writer's trick: the rules of the magic ARE the plot.
+Gorm said "somebody has been there lately, I've seen a light. A fire will light, out there." TOLD: true. Though the man there threatens me: "Everything in this camp was somebody else's once, and none of it was ever yours." That's a good line, a bit pleased with itself.
+Said it. The snow stops in the air "like seed in a jar", "as fixed as nails", "and the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread." And it IS drawn: the campfire's flat. shots/iska-fire-lies-down.png
+Sigga's dog simile from two hours ago just closed like a door. THIS is the wow. New number one. And I made it happen myself.
+Even the hostile camper reacts: "It got up. I'd like to know why it lay down."
+So now I'm walking to fetch medicine I know can't be the point, for a woman who told me I can be spared. I really want to talk to Runa.
