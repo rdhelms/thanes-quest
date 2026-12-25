@@ -103,7 +103,7 @@ const barrowWay: VaultDef['way'] = {
     { on: ['push door', 'pull door', 'open door', 'open barrow', 'push barrow'], if: [found, not(opened), near('barrow', 80)], do: [{ say: 'It does not move for pushing. A lever would shift it, in time: a stout pole, and something to cut one with. Or a word that pushes.' }] },
     { on: ['attack door', 'chop door', 'attack barrow'], if: [found, not(opened)], do: [{ say: 'Stone. Anything you hit it with would lose.' }] },
     { on: ['enter barrow', 'enter door', 'climb barrow'], if: [found, not(opened)], do: [{ say: 'The slab fills the door from side to side. It has to be shifted first.' }] },
-    { on: ['enter barrow', 'enter door', 'climb barrow'], if: [not(opened)], do: [{ say: 'There is no way into it that you can see.' }] },
+    { on: ['enter barrow', 'enter door', 'climb barrow', 'open barrow', 'open door', 'push barrow', 'push door'], if: [not(opened)], do: [{ say: 'There is no way into it that you can see, for the snow. If there is a door it is under that, at the high end, to the south. It wants digging for.' }] },
     { on: 'orun', if: [found, not(opened)], do: [{ say: 'ORUN. The slab goes clear as ice. Behind it a passage of stones set on end goes down into the ground, and nothing moves in it.' }] },
     { on: 'orun', if: [opened], do: [{ say: 'ORUN. The mound goes clear as water, and under it, laid out one beyond another like the rooms of a house, are its chambers, going down: {rooms} of them.' }] },
   ],
@@ -242,7 +242,7 @@ const cellarWay: VaultDef['way'] = {
   rules: [
     { on: ['open hatch', 'pull hatch', 'take hatch', 'enter hatch', 'dig hatch', 'dig', 'chop hatch', 'attack hatch'], if: [dry, not(hatchOpen), near('cellar', 60)], do: [{ set: '{here}.found' }, { set: '{here}.open' }, { sound: 'take' }, { say: 'You pull the grass out of the cracks, take the ring in both hands, and lean back. The hatch comes up with a groan, and steps go down into the dark.' }] },
     {
-      on: ['dig hatch', 'dig snow', 'dig', 'dig ground', 'knock hatch', 'knock ground', 'knock', 'jump', 'jump hatch', 'take snow'], if: [not(bared), near('cellar', 60)],
+      on: ['dig hatch', 'dig snow', 'dig', 'dig ground', 'knock hatch', 'knock ground', 'knock', 'jump', 'jump hatch', 'take snow', 'open hatch', 'pull hatch', 'take hatch', 'enter hatch'], if: [not(bared), not(dry), near('cellar', 60)],
       do: [{ set: '{here}.found' }, { say: 'The snow rings hollow under your boot: boards. You scrape them bare: a hatch in the floor of what was a house, with an iron ring in it, and ice in every crack.' }],
     },
     { on: 'orun', if: [not(hatchOpen)], do: [{ set: '{here}.found' }, { say: 'ORUN. The snow goes clear, and under it a hatch of boards with an iron ring; and under the hatch, steps going down, and casks, and the dark.' }] },

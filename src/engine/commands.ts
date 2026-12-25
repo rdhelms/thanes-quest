@@ -743,9 +743,15 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       return true;
     case 'open':
       // A chest for keeping things in shows what is in it.
-      if (target?.k !== 'thing' || !target.def.store) return false;
-      sim.say(storeText(sim));
-      return true;
+      if (target?.k === 'thing' && target.def.store) return sim.say(storeText(sim)), true;
+      // Something with a door in it is opened by its door: whatever that takes is told, or it is gone in at.
+      if (target?.k !== 'thing' || nouns.length !== 1) return false;
+      if (nouns[0] !== 'door' && target.def.nouns.includes('door')) {
+        const at = afoot ? reach(sim, sim.room.rules, 'open', ['door']) : null;
+        if (at) return sim.approach(at, afoot!), true;
+        if (fire(sim, sim.room.rules, 'open', ['door'])) return true;
+      }
+      return goIn(sim, nouns[0]);
     case 'talk':
     case 'ask': {
       // "the man", "someone": whoever is nearest.

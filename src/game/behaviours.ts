@@ -20,6 +20,7 @@ import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
+import { nearestVault } from '../engine/vaults';
 import { countryOf } from '../engine/works';
 
 export { wayTo };
@@ -419,6 +420,18 @@ export const behaviours: Record<string, Behaviour> = {
     sim.state.flags[`${kind}.way`] = wayTo(at[0] - from[0], at[1] - from[1]);
     sim.state.flags[`goal.${kind}`] = wildId(at[0], at[1]);
     sim.note('The place is marked on your map.');
+  },
+
+  /** The barrow in the valley stays shut, and why; and the first time, where the nearest is that can be opened. */
+  mound: (sim, arg) => {
+    const f = sim.state.flags;
+    const at = nearestVault(sim.content, 'barrow');
+    const id = at && wildId(at[0], at[1]);
+    const more = id && !f['mound.told'] && !f[`seen.${id}`] ? `\n\n${sim.text('mound.else', `${wayTo(at[0], at[1])} of Hollowmere`)}` : '';
+    sim.say(sim.text(`mound.${String(arg)}`) + more);
+    if (!more) return;
+    f['mound.told'] = true;
+    pointOut(sim, id!);
   },
 
   /** Somebody says where a place with a name of its own is: it goes on the map until it is found. */

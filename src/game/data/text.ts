@@ -116,6 +116,10 @@ export const text: Record<string, string> = {
   rankUp: 'You are now %s. QUESTS has a reward for you to choose: more health, stamina or mana, for good.',
   rewardOwed: 'You have a reward to choose. Type CLAIM HEALTH (to take more blows), CLAIM STAMINA (to strike and guard for longer) or CLAIM MANA (to cast more spells) for %s more of it, for good.',
   rewarded: 'Your %s goes up to %n.',
+  // The barrow in the valley, which one person does not open, and where there is one that one person can.
+  'mound.veth': 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. One word is not a village. It is opened spring and autumn, and for the dead, and nobody living has any business in there before that.',
+  'mound.push': 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.',
+  'mound.else': 'There are older mounds that no village keeps shut. The nearest is out in the wild country, %s, and whoever finds the door of that one may open it.',
   // Asked before a button does what a finger might not have meant (see sure.ts).
   'sure.away': 'This takes you straight back to %s, however far that is.',
   'sure.food': 'You have nothing else to eat but %s.',

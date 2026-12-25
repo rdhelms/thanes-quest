@@ -6,6 +6,7 @@ import { Shell } from '../src/engine/shell';
 import { tasks } from '../src/engine/goals';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { FEASTING } from '../src/game/data/big';
 
 const COLD = { 'quest:hearth': 4, 'hall.sat': true, 'hall.heard': true, 'hall.laid': true, 'marta.stopped': true };
 const HOME = { 'hearth.lit': true, 'quest:hearth': 5, 'quest:north': 7, 'winter.broken': true, 'thaw.home': true, 'hall.thaw': true, 'hollow.left': true };
@@ -49,8 +50,8 @@ describe('an ending', () => {
 
   it('is marked from outside too, and the quest says where', () => {
     for (const flags of [COAL, SOL]) {
-      const shell = at('village', 250, 165, { ...flags, 'north.news': content.flags['north.news'] });
-      shell.sim.state.flags['north.news'] = ' There is a feast.';
+      const shell = at('village', 250, 165, flags);
+      shell.sim.state.flags['north.news'] = FEASTING;
       expect(tasks(shell.sim).open.find((t) => t.id === 'north')?.text).toContain('feast');
       const first = atHand(shell).here[0];
       expect(first.wanted).toBe(true);
