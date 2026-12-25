@@ -348,3 +348,33 @@ skin off your knuckles", and a book in pale hide, "as cold as the stones". Fenn 
 "freezes before it has gone twenty steps", and there's a button: FOLLOW THE RIVER. Black smoke at the wall to the east, "the way painted wood burns". Something howling to the west.
 That's four reasons to go four ways on one screen. It feels like a real place, and old. The journal's now a field guide: what herbs do, what I can make, what lives wild.
 DOESN'T FIT: from the Circle: "the one way in it is due north, between two towers". I've gone due north to the wall and there's rock. Mild; sent me one screen on.
+
+(2h36) ELDMARK NICK. Three "reavers" round a fire "of somebody's house. They feed it one beam at a time, and the door on the sledge they do not touch." Toll's wood or silver.
+"Put it down here, and keep your silver. Silver doesn't burn." READ DOOR: hundreds of names in different hands. "At the bottom, newest, smallest: ASGERD,
+and under it, ASGERD'S MOTHER, as if the one who cut it had not known her name." I gave her my firewood; she looks "at the door on the sledge, that will not have to go
+on tonight." And then her name in the box is Asgerd.
+...Right. So nobody told me that. I read a door, gave a bandit some sticks, and found out she was the kid. That's as good as anything in Dark Souls or
+Disco Elysium. It's from a toll booth!! Sigga said people came through "going south... and didn't stop"; these are the ones who stayed. Every "bandit" out here
+has had a reason. I'm now ashamed of the man at the watchtower. The game may not mind; I do.
+Frost off the cairn book was worth it too.
+
+(2h39) Through the nick. Asked Asgerd about the dead: "My mother went up it, the first winter, while we were asleep. That's why somebody sits up now." Christ.
+THE BLACK BRAKE, the far side. "There is a road here that nobody made: only feet, year on year, all of them north." Two of the dead walk past me with snow on their shoulders
+and don't look round. No fight, unless I start one. Better than any draugr I ever hit with an axe.
+DOESN'T FIT: TALK TO WALKER: "It has turned off its way to come at you." It hadn't, it walked off, and LOOK straight after says it "has not looked round at you". Had me
+reaching for the bow. Then the snow comes on thick and takes the horizon away; the towers are gone. The weather's a real thing you have to reckon with.
+
+(2h44) North again after them. "All those feet, and not a heel mark pointing back." "Rag, and frozen leather, and a button." Another waymark, miles from anywhere,
+still pointing to the Kettle and Helm; Halla's husband or somebody walked out here with a stick to advertise. Ha.
+CAST LIGHT in falling snow: "The light lies along the snow, and every hollow in it has a shadow. There are the tracks, under what fell on them." Spells do things to WEATHER. 
+Then THE BROKEN CRAGS (shots/dead-at-the-wall.png). A row of the dead along the foot of the wall with their backs to me. "The dead are standing, close
+together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round." WOW, number two (or three), and it's the biggest.
+I followed a trail of nobody's directions for five screens and THIS was at the end of it. Nobody sent me here. The hair's up on my arms again.
+One of these might be Asgerd's mother.
+
+(2h46) THE GATE (shots/the-gate.png). Four dead men in old mail across the gap, "still at their posts, like men waiting to be relieved. When you come up the road they turn their heads all
+together to look at you, and lift what is left of their spears." Magnificent.
+DOESN'T FIT (this one hurt): the box opens "The gate is where Fenn said it would be". Fenn has never mentioned a gate to me. I walked here on my own two feet
+following the dead, the proudest I've been in a game this year, and the game told me I'd been sent. It took the discovery off me at the exact moment it should've handed it over.
+Only Brekka said anything ("dead men on it"). Cost: real; it popped the bubble at the biggest reveal so far.
+THEORY: "like men waiting to be relieved". Relieved by whom? Whoever the cup's for.
