@@ -37,10 +37,10 @@ const food = (sim: Sim): string | undefined => sim.content.settle?.food.find((id
 /** All the meat, fish and cheese carried, counted together. */
 const larder = (sim: Sim): number => (sim.content.settle?.food ?? []).reduce((n, id) => n + (sim.p.inv[id] ?? 0), 0);
 
-/** A button's words with who is here and what it will cost put into them: "Throw the wolf your leg of ham (your only food)", "Pay them 40 silver to leave here" (once they have named it). */
+/** A button's words with who is here and what it will cost put into them: "Throw the wolf your only food", "Pay them 40 silver to leave here" (once they have named it). */
 export function offerLabel(sim: Sim, label: string): string {
   if (!label.includes('{')) return label;
-  const only = (item?: string): string => (item ? `your ${sim.content.items[item].name}${larder(sim) === 1 ? ' (your only food)' : ''}` : 'some meat');
+  const only = (item?: string): string => (!item ? 'some meat' : larder(sim) === 1 ? 'your only food' : `your ${sim.content.items[item].name}`);
   const list = keepers(sim, 'meat');
   const name = (sim.content.enemies[list[0]?.ref]?.name ?? '').replace(/^the /, '').replace(/^snow /, '');
   const alike = list.every((a) => a.ref === list[0].ref);
@@ -69,7 +69,7 @@ export function tryLabel(sim: Sim, line: string): string {
   const id = sim.state.room;
   const at = sim.state.flags[`toll.${id}`] ? parseWild(id) : null;
   const words = at && holdAt(sim.content, ...at)?.toll?.offer === line ? tollTaken(sim, id).words : '';
-  return line[0].toUpperCase() + line.slice(1) + (words ? ` (${words})` : '');
+  return words ? `Pay ${words}` : line[0].toUpperCase() + line.slice(1);
 }
 
 /** A fire made where beasts had their ground, while they are off after meat: they do not come back to it. */

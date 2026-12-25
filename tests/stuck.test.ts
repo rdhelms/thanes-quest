@@ -28,13 +28,13 @@ function out(room: string, bag: Record<string, number> = {}): Sim {
   return sim;
 }
 
-/** The nearest place out in the country where a button begins with this. */
-function where(starts: string, bag: Record<string, number> = {}): string {
+/** The nearest place out in the country where some of these keep the ground, and a button begins with this. */
+function where(kind: string, starts: string, bag: Record<string, number> = {}): string {
   for (let d = 2; d < 14; d++)
     for (let x = -d; x <= d; x++)
       for (let y = -d; y <= d; y++) {
         const id = wildId(x, y);
-        if (Math.max(Math.abs(x), Math.abs(y)) === d && roomOf(content, id)?.spawns?.length && labels(out(id, bag)).some((l) => l.startsWith(starts))) return id;
+        if (Math.max(Math.abs(x), Math.abs(y)) === d && roomOf(content, id)?.spawns?.some((s) => s.kind === kind && s.post) && labels(out(id, bag)).some((l) => l.startsWith(starts))) return id;
       }
   throw new Error(`nowhere to ${starts}`);
 }
@@ -46,16 +46,16 @@ describe('nobody who only taps is stuck', () => {
 });
 
 describe('what the buttons say', () => {
-  it('names the meat, and says when it is the last of the food', () => {
-    const room = where('Throw the wol', { venison: 1 });
+  it('names the meat, or says when it is the last of the food', () => {
+    const room = where('wolf', 'Throw the wol', { venison: 1 });
     const throwing = (bag: Record<string, number>): string => labels(out(room, bag)).find((l) => l.startsWith('Throw')) ?? '';
-    expect(throwing({ venison: 1 })).toMatch(/^Throw the wol(?:f|ves) your haunch of venison \(your only food\)$/);
+    expect(throwing({ venison: 1 })).toMatch(/^Throw the wol(?:f|ves) your only food$/);
     expect(throwing({ venison: 1, cheese: 1 })).toMatch(/your haunch of venison$/);
     expect(throwing({})).toBe('');
   });
 
   it('names a price once it has been asked, for a camp and for a toll', () => {
-    const sim = out(where('Pay them to leave'));
+    const sim = out(where('bandit', 'Pay them to leave'));
     sim.p.gold = 200;
     expect(labels(sim)).toContain('Pay them to leave here');
     type(sim, 'pay the reavers');
@@ -67,7 +67,7 @@ describe('what the buttons say', () => {
     pass.p.gold = 90;
     expect(labels(pass)).toContain('Pay the toll');
     type(pass, 'pay the toll');
-    expect(labels(pass).find((l) => l.startsWith('Pay the toll'))).toMatch(/\(.*\d+ silver/);
+    expect(labels(pass).find((l) => l.startsWith('Pay '))).toMatch(/^Pay \d+ silver/);
   });
 
   it('lets whoever has heard her name call Toke\'s dog', () => {
@@ -83,7 +83,7 @@ describe('what the buttons say', () => {
 
 describe('beasts led off with meat', () => {
   it('stay off for good if a fire is made where they lay', () => {
-    const room = where('Throw the bear', { venison: 1 });
+    const room = where('bear', 'Throw the bear', { venison: 1 });
     const sim = out(room, { venison: 1, flint: 1, wood: 6, firewood: 2 });
     type(sim, 'throw meat to the wolves');
     expect(sim.rs.actors.filter((a) => a.ref === 'bear')).toEqual([]);
@@ -104,7 +104,7 @@ describe('beasts led off with meat', () => {
     expect(sim.rs.actors.some((a) => a.ref === 'greyback')).toBe(true);
     expect(labels(sim).some((l) => l.startsWith('Throw'))).toBe(false);
     sim.p.inv.venison = 1;
-    expect(labels(sim)).toContain('Throw the Greyback your haunch of venison (your only food)');
+    expect(labels(sim)).toContain('Throw the Greyback your only food');
     type(sim, 'throw meat to the wolves');
     expect(sim.rs.actors.some((a) => a.ref === 'greyback')).toBe(false);
     expect(sim.state.flags['quest:greyback']).toBe(2);

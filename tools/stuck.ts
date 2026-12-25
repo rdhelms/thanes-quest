@@ -117,6 +117,9 @@ function waitsCheck(): string[] {
 
 // --- Costs -------------------------------------------------------------------------------------
 
+/** The most letters of a button that a phone held upright has room for: what comes after them is not seen. */
+const LONG = 37;
+
 function costsCheck(): string[] {
   const wrong = new Set<string>();
   const bag = { silver: 90, venison: 1, cheese: 1, bread: 1, potion: 1, flint: 1, wood: 6, torch: 2, herb: 3, pelt: 1, hatchet: 1, resin: 1, hare: 1, char: 1 };
@@ -138,6 +141,7 @@ function costsCheck(): string[] {
           seen.add(o.line);
           often.set(o.label, (often.get(o.label) ?? 0) + 1);
           pressed++;
+          if (o.label.length > LONG) wrong.add(`"${o.label}" is cut short on a phone (${room})`);
           const sim = set();
           sim.p.x = at.x, sim.p.y = at.y;
           const [inv, gold] = [{ ...sim.p.inv }, sim.p.gold];
