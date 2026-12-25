@@ -513,3 +513,31 @@ the other night at the croft. So I've no fire, two more of them in front of me, 
 
 20:51. Got my fire, the storm lifted, and behind it on the horizon a long black wall and a tower that I hadn't been able to see (shots/47-gate-ahead.png). Shiver. That's how to show me something.
 (He walked off from the fire by himself AGAIN and I had to call him back.) "Sleep by the fire": "Something comes to the edge of the light once, and looks, and goes away again." Lovely.
+
+20:52. THE GATE (shots/49-gate.png). "still at their posts, like men waiting to be relieved." I'd dreaded this all week: a row of dead men to fight. They came down off the wall at me and I
+thought right, this is where I stop. Said the sun's name.
+"They cannot bear it, and they stand there and bear it... not one face turns away. The nearest has his eyes on the ring." It was a PASSWORD. They'd been waiting for somebody to come and
+relieve them. "Then he stands his spear against the tower, upright, where the next man will find it." And in the picture the spears are leaning there. (shots/50-spears.png)
+WOW. WOW. That's level with the breath and the fire. I actually put my hand over my mouth. Did I see it coming? No. Does it make sense? Completely: Fenn said "nobody has told them".
+Two and two and it let me do it.
+And then: "Winter Blood: The cold takes a quarter longer to get into you." SHUT UP.
+WANT: go through.
+(The other dead standing in ranks to the right by the wall, I don't know who they are. They haven't moved. The game hasn't said.)
+
+20:53. "You know when you have come into it, because the wind stops. It does not die down. It stops." The snow is hanging in the air and there's a town on the skyline with no smoke
+(shots/51-wind-stops.png). Oh I'm IN now. Two lines of footprints going on ahead of me. DOESN'T FIT: at the gate, "there is no track on it"; there are two. Tapped them, nothing.
+Then a wall of stopped snow you can't push through. "will not move aside". "Make room": VETH! Worked first time. "the flakes go aside like a crowd". The help line "It wants pushing aside by something
+stronger than a shoulder" came up as I was already doing it. Good puzzle, fair. The PICTURE didn't open though, no path to see. DOESN'T FIT, small cost, I wanted to see that one.
+
+20:53. "After a while... the small ones stop, and the large ones go on deeper, as if she was carrying something." Oh God. It's a mother and a child. The last Thane had a CHILD with her. It's Marta
+and Tova all over again, that's what Fenn's sum was. THEORY: she's sitting in that town holding her child's breath, hundreds of years, and the whole winter is that. Two sizes of footprints and the
+game never said it. The raven stopped in mid-air in the picture, and there is a path pushed through the snow now (I take back the bit about no path). (shots/52-raven.png) WOW no. 3.
+(The words say "she" already: gives a tiny bit away. I'd have let me find it.)
+
+20:54. "She is saying ISKA, ISKA, ISKA, without a breath between. On one of her hands is a brass ring. You look at your own hand." OH. (shots/53-the-thane.png)
+And the button "Breathe on the coal" is sitting right under "Kneel beside her". If I touch that by accident NOW I will scream. ...Hang on. "One, and what you can carry in your arms." Marta said that
+when she gave it to me. "Don't sneeze." OH MY GOD. It's for the CHILD.
+
+20:55. Said it WITH her. "For the space of one word there are two people holding it. Her lips stop." I took the weight off her. That's any mother's dream, that is, somebody coming in and saying
+I've got it for a minute. I'm properly crying. Marta was "Who would miss you? Good" and now I know why it had to be me.
+"You are now known as RENOWNED. Choose your reward in Quests." Oh go AWAY.
