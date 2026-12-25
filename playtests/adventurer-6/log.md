@@ -734,7 +734,7 @@ What I don't remember without looking: what most of the shops sold; anything I b
 
 ## What didn't fit
 
-Most costly first. Kinds: **pictures** = words against pictures; **happens** = said against happens; **story** = puzzle or story; **parser** = it took my words for something else; **voice** = one person speaking with another's mouth or a menu speaking over a person. Clock times are my player's clock. Where no screenshot is named I didn't keep one; the exact words are what I have.
+Most costly first. Kinds: **pictures** = words against pictures; **happens** = said against happens; **story** = puzzle or story; **parser** = it took my words for something else; **voice** = one person speaking with another's mouth or a menu speaking over a person. Clock times are my player's clock, and good to a few minutes where the log only gives the stretch. Where no screenshot is named I didn't keep one; the exact words are what I have.
 
 ### The ones that did damage
 
@@ -783,7 +783,7 @@ Most costly first. Kinds: **pictures** = words against pictures; **happens** = s
 26. **0h40, the inn.** *Pictures.* The red curtain, the brightest thing there: "You see nothing like that here." `examine kettle` described Fenn.
 27. **7h46, Hollowmere.** *Happens.* `enter the hall`, six feet from the door: "It is a long walk, and nobody is going to do it for you." 6h18: `go in the elder's hall`: "Elder Marta is not here."
 28. **6h41.** *Happens.* `walk to where the wind stops`: "There is a wall between." I'd stood there the night before.
-29. **8h03, the thaw hasn't reached everywhere.** *Pictures, happens.* "A wide white fell" over a brown and green picture; reavers who "stick their spears in the snow" in mud (7h33); from Thorn Dell the tree still has "something in its branches" when I'd cut them down; the Wishing Stones still ask for LESS SNOW.
+29. **8h03, the thaw hasn't reached everywhere.** *Pictures, happens.* "A wide white fell" over a brown and green picture; reavers who "stick their spears in the snow" in mud (Thorn Dell, about 7h35); from Thorn Dell the tree still has "something in its branches" when I'd cut them down; the Wishing Stones still ask for LESS SNOW.
 30. **8h37, Ivar.** *Happens.* "She's let me have the chair", said outside his own hut, three hours from the chair.
 31. **5h43, the two dead at the Giant's Table.** *Story.* They only stood looking at the light. SOL hurts them and gives them health bars. 5h50: `cast flame` with no target flew at a walker who was doing no harm.
 32. **5h08.** *Happens.* The coal: "not while something is trying to kill you", beside a dead man who "has not turned for you".
@@ -834,4 +834,38 @@ Most costly first. Kinds: **pictures** = words against pictures; **happens** = s
 - That hares come out at dusk and a snare on the run takes one. I never set a snare.
 
 **Held**
-- Halla's coals "never last past the bridge". Fires light outside the valley. Stand still and most go by. The rune shows itself when the sun is gone. The coal brings one person home. "When this winter's done" the hanged can come down. All true, and a pleasure each time.
+- Halla's coals "never last past the bridge". Fires light outside the valley. Stand still and most go by. The rune shows itself when the sun is gone. The coal brings one person home. The hanged can come down once the winter's over. All true, and a pleasure each time.
+
+## Puzzles
+
+In the order I met them. "Fair" means I could have worked it out from what I'd been shown.
+
+1. **The frost at the hearth: what's wrong with the girl.** Learned: from the frost leaning at the hearth and Marta's moving lips, within half an hour. Past it: read ISKA at the watchtower, went back, typed `tell marta to let go`, lit the fire. Fair: the best kind. The magic word is the clue. The errand to Runa for a tonic turns out to be beside the point, and I'd guessed as much before I set out, which I enjoyed.
+2. **Two wolves on a kill.** Learned by walking into them. Past it: fought. Fair; the captions tell you what's coming. Tried first: shouting, which raised the ravens and not the wolves. Something about that would have been good.
+3. **The pinewood wolf with a collared dog beside it.** Learned: Toke looking at the door when asked about her. Past it: called her name. Fair, but the "Call Ash" button gives it away.
+4. **The grain robbers.** Learned: Gorm. Past it: talked, then carried messages both ways until it was halves. Fair. Should have taken: `ask for half the grain`, `invite robbers to the inn`. I proposed the solution two hours before Gorm did and wasn't understood.
+5. **Gorm's fourth ewe.** Learned: he mentions his mark in passing, and I saw it on a fleece. Past it: led her home, `give sheep to gorm`. Fair, but `put sheep in pen` and telling him about her should both work. She was standing there.
+6. **The buried mound south of the ford.** Learned: "too straight along the top". Past it: `dig the mound`, then a cut pole for the slab, then a torch. Entirely fair and entirely mine.
+7. **The unworn flagstone.** Learned by reading. Past it: never properly; nothing I typed was understood (see above), and I got by without knowing how. Fair as a clue, unfair as a puzzle. It should take stepping over it, going round it, putting weight on it, and throwing something heavy on it.
+8. **Herdis's name.** Finished it with a button. Not really a puzzle, and it shouldn't be one.
+9. **The amulet under thin ice.** Learned: Fenn, who gives the answer with the question. Past it: said ISKA at the tarn, in fact by accident. Fair but over-told.
+10. **The Lee Croft's wolf, roof, wood, food.** Learned: Hild. Past it: threw the wolf some mutton and cast Mend on the roof. Good answers to both. The wood and food are a list, not a puzzle.
+11. **Ash Rest.** Learned: Torunn. Paid off two bandits, then found I needed nails I hadn't been told of. Not fair, and I gave up.
+12. **The hanging tree: why?** Learned by looking. Past it: read the names and then asked. Fairest thing in the game. There's nothing to win, which is why it's good.
+13. **Eldmark Nick.** Learned on arrival. Past it: paid in firewood, because I'd read what they were burning. Fair. The typed payment should have worked.
+14. **The cairn with the book of Frost.** Learned: "too careful for a grave". Took it apart by hand. Fair.
+15. **The guards at the Gate.** Learned: Fenn, then in person. Tried: showing the ring, relieving them. Got wonderful answers that pointed to the wrong solution. Past it: SOL. Half fair: Fenn does say that the dead can't stand that word. But the best clues in the scene point at a password, and there isn't one.
+16. **The wolves at Drovers' Notch.** Learned: the wood stacked in two dead fire rings. Lit them. Fair, and the reason is lovely.
+17. **The rune under the Giant's Table.** Learned: the scratched line, and Fenn, who tells you outright. Went at night. Over-told.
+18. **The box in the ice.** Melted it with Flame. A fair idea, spoiled by eight minutes of not being able to stand next to it.
+19. **The Blind Flat.** Not meant as an obstacle. Waited until a dead man got out of my way.
+20. **The Toll-House.** Past it: ISKA, and walked under the chain. Fair and satisfying. The board isn't fair.
+21. **The hanging snow.** Learned at the spot. Past it: ORUN showed the footprints, and VETH opened the way. I had the word's meaning from Fenn; the status line gave the answer and its map location before I could use it.
+22. **The woman in the Hollow.** Learned by everything since the first hour. Tried `tell her to let go`, `tell her about tova`, `show her my ring`, ORUN: every one answered properly. Past it: knelt and said the word with her. This is the best puzzle I've met in years. The last puzzle taught you a solution, and it's the wrong one for exactly the reason you can see in front of you.
+23. **The coal.** Tried all three things. It's not a choice, and the refusals make you glad it isn't.
+24. **The hanged dead, after the thaw.** Learned from the chief. `help them cut the dead down`, then `bury them`. Fair, and typed.
+25. **Thorn Dell.** Learned: Marta's errand. Past it: asked the reavers, asked Marta, went between them. Fair. It's a problem between people, and it's solved by finding a place that nobody's law had thought of.
+26. **The wolves at the Lee Hut.** A long fire. Fair, by then easy.
+27. **The glove.** Learned by carrying messages. The only true decision: whether to tell him. Fair, and I don't know what the other answer does. I don't want to.
+
+**In general:** I never needed the hint book, and I was never properly stuck. When I was held up it was by the parser or by walking, not by a puzzle. The puzzles that worked were made of things I already had. The ones that didn't had somebody standing by reading me the answer: Fenn three times, the status line once, a button once. I'd like to be trusted more. I'd have liked to be stuck once, honestly, overnight.
