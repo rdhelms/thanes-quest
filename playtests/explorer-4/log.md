@@ -219,3 +219,28 @@ against a tree and let me beat him to death. What stays: "Nine days is a long ti
 
 **First hour.** Would I pay $20 now? Yes. I've had an hour where the thing I tried worked more often than not, and I've got a question I want
 answered. I'd want the fighting to not matter much.
+
+(1h24) Bought a torch and a pot off Halla: "There are vaults out there, they say, under the old towers." TOLD. (I know. I've been down one.)
+The three coals in the horn went out on the way, "all three, as she said they would be". Held. Nice small beat.
+SET A SNARE button in the field; I moved, typed SET SNARE: "You turn it over twice and learn nothing." Meaningless answer.
+WHERE IS THE TARN answers in ridges. On the way there's a great dead tree in the words "on the skyline, north and west", and it's really
+DRAWN there on the horizon (shots/dead-tree-skyline.png). Landmarks! I'm going to that tree. This is how you make a country.
+
+Fenn's hut. "The hermit's bed. It does not look slept in. It looks read in." Ha, lovely.
+Got Flame out of the singed book: "you understand, suddenly, how fire is spoken to. It is mostly a matter of tone." Good.
+DOESN'T FIT (shots/fenn-hut.png): there's a candle BURNING on his table, bright flame. The hearth's dead, he's been gone nine
+days, and no fire in this valley will stay lit; that's the whole plot. The words say "a candle stub". Cost: a real false clue. I
+thought somebody had been here, and looked round for them for a couple of minutes.
+Four WALLS of books and READ BOOKS gives "You turn a page or two. You have had what there is to have out of it." On my first try. For me that's
+the biggest let-down yet: I read every book in Skyrim. "The game does not know the word rug", with a big coloured rug in the
+middle of the floor. "PAPER" unknown too, and there's a paper on the desk.
+
+(1h27) Lit Fenn's hearth with Flame: "it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with
+the spell." Consistent with everything. 
+Tarn: typed LOOK AT AMULET and it WALKED me out to the thin middle of the ice, stood me next to the thing, and nothing happened.
+DOESN'T FIT: Fenn: "Nothing heavier than a hare can cross there." I stood on it. I could apparently have just looked my way across.
+Cost: took the danger out of the one puzzle here. Then ISKA: "It would bear a horse now." Took the amulet. Puzzle was handed to me by
+Fenn ("there's a word for that") so no triumph, but the ice line is good. Also the word's rule is that it holds only while I stand still,
+and here I walked all over it. (Written as "thickens" rather than "holds". Hm. OK.)
+Nice: the amulet is "faintly warm" after 40 years in ice.
+Off to the barrow, then that tree.
