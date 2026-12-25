@@ -735,3 +735,23 @@ Two robbers on the land Torunn wants. "Everything you're carrying," he says, "an
 Built Torunn's. "You pull down the tents, and spend half a day putting up a hut where they stood... and the tent hides under the thatch." The tent hides under the thatch! The snow turned green while I stacked the last of the wood: "Green light hangs in folds over the northern sky, and the snow is green under it" (shot: ash-rest-aurora). Slept on the floor of the house I'd built. In the morning Torunn walked up the road and there was a chopping block in the yard with an axe in it, and a road to the door.
 
 It's the same shape as Hild's: same six steps, same line about the fox. I'd do a third. I'm not sure I'd do an eighth unless the people start talking to each other.
+
+## 7h22 to 7h42. A Stolen Spring
+
+Thought this was the "kill three bandits, bring back the sack" one, and left it for six hours because of that.
+
+"Two hide tents and a dead fire... and three people keeping close round the fire as if it were lit. The sticks in it have been laid and relaid until they are half charcoal; whatever they struck sparks with is gone, and they have stopped trying." I stopped with my hand on the sword. "Say it from there," says the big man. He has not got up, and you are not sure he can.
+
+"It's seed. You don't eat seed. You put it in the ground, and if you're lucky you get a year out of it." They're starving next to a sack of grain and they haven't opened it. "And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow. 
+
+I typed LIGHT THEIR FIRE. No button for it. "You go down on one knee at their dead fire, with the arrow on you the whole time, and strike Halla's steel... The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow." I'd call that the best single reward for typing I've had in the whole game. Offered them my meat: "Keep it. You've given us the one thing we wanted. Sit down, if you like."
+
+And then the game broke my heart in the other way:
+- DOESN'T FIT (very costly): "Sit down, if you like." So I typed SIT BY THE FIRE and the youngest came at me with a knife. The girl who'd warmed her hands at it. I took a cut, held her with ISKA and ran out of the hollow. I'd done nothing. I imagine I stepped over some line on the ground I couldn't see. It invited me.
+- DOESN'T FIT (costly): when I come back with Gorm's answer: "the big man looks at the fire that is not burning, for a long time." It IS burning; I lit it, it's drawn behind the box. LOOK afterwards: "a dead fire in a hollow", and there it is, in flames (shot: fire-they-say-is-dead). So the one thing I did that nobody asked me to do is the one thing the ending forgets.
+
+Between those: Gorm. "I went out to them in my shirt, and they laughed at me." So that's what hurt. Not the grain! "What does a man who's got no field want with seed grain?... He wants a field." "Tell them the seed goes into my ground, and the harvest is halves, and there's a roof for them. And tell the one with the bow I'd just got out of bed. A man doesn't look his best." 
+
+"Halves," he says. "He'll be robbed." AHAHA. Then Sigrun makes ME carry the sack in: "He'll want to see it come back over his own doorstep. Not in our hands." And the youngest running back with a sock of silver, "I was keeping it. Don't tell the others." And Gorm pays every coin in the house: "There's three more to feed now, so you'll not get the cheese." The three of them are drawn standing in his yard. This was never a bandit quest. I'd have killed them in any other game, and I did kill that lad at the watchtower, who had a heap of slit packs and a fire. I've been thinking about him since.
+
+Gorm knows about Hild's cheese: "Is it good? No. Don't tell me." The two halves of the game talk to each other.
