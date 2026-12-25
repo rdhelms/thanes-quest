@@ -376,3 +376,33 @@ I cried. Don't tell anyone.
 - 5:27 went back to Asgerd. Still there by the same fire, same "sledge wants dry ground" set-up. "help pull the sledge" gets 'does not know the word "pull"', "carve my name on the door" gets "That is more than you know how to make" (a door made of carved names!!), "ask asgerd about going home" gets "The home," says Asgerd. "I've told you, and I've told the door." The home? DOESN'T FIT, all three, cost medium. I came back specially to see them get home and there's nothing to see. TOLD, NEVER CHECKED: "Then we go home".
 - Going to look at this Pale Stand. If the dead are actually walking there I'm going to be annoyed.
 - 5:31 The Pale Stand. OK so I take some of it back. They aren't walking: one of them, "sitting where it stopped... It has the look of somebody who walked a long way to hear a thing, and has heard it." GOOD LINE. And the game says "Whatever the Elder wanted gone from here has gone already. That is as good as done". So the job's just out of date. But Marta said it a minute after telling me they'd all sat down, so it's still wrong in HER mouth, and "gone already" with him sitting right behind me. (gone-already.png) Cost now: medium.
+- 5:33 Marta paid me 40 silver for a job where I did nothing ("It's done, then. Good."). DOESN'T FIT, small. Told her Asgerd's going home: "All of them? With the door? They'll want seed, and a cock and two hens, and they won't ask." She is already counting. "I'll see that they don't have to." PERFECT Marta.
+- Asked for more work. "Something has moved into the old stones at The Broken Marker, five ridges north and two ridges west of here... there's 55 silver for you." One ridge further, 15 silver more. OK, I can see the pattern now, that's the endless-quests machine. I've got 204 silver and nothing to spend it on.
+
+## Stopped (third time, for good)
+10:00, clock 5:34 (this sitting 14 minutes). In the Elder's Hall, being offered the next clear-out job.
+**Why I stopped:** I came back to see Asgerd get home and she's still sitting at the same fire, and what I got instead was "go there, 40 silver", "go there, 55 silver". The story's done and the stuff left over is chores. I'd played 41 minutes past the end (26 + 14), and the last ten were me looking for one more good scene.
+**Would I open it tomorrow without being told to?** No. If you told me there was a new story in it, yes, instantly. I never found the white hart and I'm a bit sad about it, but not sad enough to walk round in the snow looking.
+
+## Retelling (final, short, at 5:34)
+You turn up in a village where all the fires have gone out except one, and it turns out the old lady in charge is doing it herself, by saying a word all night, because it's keeping a dying girl from dying. You get her to stop by laying a fire and lighting it for her. The girl lives. So that worked. Then you find out somebody way up north has been doing the same thing for three hundred years, for her little boy, and that's why it's winter everywhere, and that one DOESN'T work, he dies the second she stops. But you give her your way home so she can take him back, and you walk. Then everything thaws, and the seat they've been keeping empty is where you sit down. In between I got a dog, two houses, some good sword fights, and helped some robbers bury their mum.
+
+### Against the bar
+- **Nearest to wow:** the last Thane, from the small footprints stopping to the sun coming up. A real one.
+- **Furthest from wow:** the job board after the end. And Marta sending me to kill things she'd just told me had sat down.
+- **What'd stay:** the footprints. The seat and the cup. "It's staying a door."
+
+---
+
+# When you finish
+
+## From memory
+(written before looking back at anything above)
+
+**What I remember without trying:** Marta's lips moving. Saying ISKA in her hall and her going "Don't. Please. Not in here." The dog. The small footprints stopping. All the dead with their faces against the rock. The stopped snow. The night going to daytime when I said SOL at the gate. The door-key on the grave. The green map. Dying three times in the first hour from swimming, a well and some ice.
+
+**People:** Marta (grumpy, brave, funny, did a terrible thing for a good reason). Tova (seven, names everybody, "Biscuit", then "Door", knits a scarf with a hole for your head by mistake). Odd the smith (talks like every word costs money). Sigga the baker (feeds you at you). Gorm (loves his sheep more than people, pretends not to). Toke and Ash the dog. Fenn (four hundred books, pretends to be fed up, secretly thrilled). Runa. Halla at the inn. Torunn who'll chop your tables. Hild who I gave a house. Brekka who thinks about everyone as skins. Asgerd and her door. The old reaver with his hand on the sledge. The woman in the snow. I don't think she ever had a name. That's kind of the point, maybe.
+
+**What happened:** one village frozen by one person who couldn't let a child go, then a whole country frozen by one person who couldn't let a child go. First time you save the kid, second time you can't.
+
+**What I still wonder:** Where's the white hart? Why's Marta been called Coldhand since she was nine, "Nobody remembers why. I do"? Which one of the dead was Asgerd's mum? Who were Eyvind, Sigrun and Little Oda, and was it their last day in that house? Who was Rafn? What's in the frozen town? Who am I, and why did I come north with nothing? 
