@@ -343,3 +343,25 @@ He never brings up Give-back-books or the shelf in the inn, whatever.
 - DOESN'T FIT: Fenn's opening line after I did the biggest thing in 300 years: "Well? I have four hundred books to get through and one lifetime". You had to open "Tell them some news" to get anything. Cost: medium.
 - "There is a white hart" is on my list of news and I don't remember ever seeing a white hart. I must have walked past it in a snowstorm? Cost: small, confusing. I want to go find it.
 - 5:14 Ash Rest was the last flag on my map. Got there and it's... a tent and two bandits. "Everything you're carrying," he says, "and then we'll see." which is WORD FOR WORD what the reaver chief said under the Hanging Tree. DOESN'T FIT, cost: medium-high. After Asgerd I don't want to stab some guy by a tent for 6 silver. "tell them winter is over" got "there is nobody here to ask" (there are two people). Left. First time tonight the game's felt like a normal game.
+- 5:16 The barrow: "The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet." It takes the whole village leaning on it, Marta told me that about Ragna. So they ALL leaned on it. I got that by myself. Good.
+- DOESN'T FIT: "examine the stone door" there gives me the standing stone on the ridge off to the west. "read the names" gives the usual rune line, nothing about who's in there now. I came to pay my respects. Cost: medium.
+- 5:18 used the coal for the first time ever. "the snow, the cold and the long way back all fold up like a letter." Nice, and now I know exactly what she saw.
+- Tova: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it." ...that's the end. Stopping there. That's a perfect place. (youre-door.png)
+- DOESN'T FIT: "call tova biscuit" gets 'does not know the word "biscuit"'. The game INVENTED Biscuit. She calls me it! Cost: small but silly.
+
+## Stopped (second time)
+09:57, clock 5:19 (this sitting 2 h 50). Standing by the fire in the Elder's Hall talking to Tova. Finished the second story at 4:53 and played 26 minutes after it.
+**Why I stopped:** it's past midnight for a fourteen year old and Tova just gave me my real name, which felt like the end of the film. Also Ash Rest was just two guys by a tent, which made me notice I was tired.
+**What kept me going after the end:** Asgerd and the door (went straight back up to tell her), the map going green, telling Fenn seven bits of news.
+**Would I open it tomorrow without being told to?** Yes, I think, for a bit. I want to see Asgerd get home, I want to find that white hart, and Torunn still needs a house. But I've seen THE story now so it's more like visiting. Not "I need to know what happens".
+
+## Retelling (at 5:19, to my friend at school)
+OK so you know I said Marta was freezing the village by saying a word all night. So then the wizard guy Fenn says someone up north is doing the same thing but to the whole COUNTRY. You go south first to get a word that scares the dead, it only shows at night under this giant stone table and there's zombies just standing there staring at it. Then you go north, and there's these three reavers with a body on a sledge who won't come in the village, because it's their mum and she was from there and her dad burned all her stuff. So you go and ask Marta and she lets them bury her, and he hangs his door key on her grave. I'm not joking it's a side quest.
+Then there's a tree with people hanging off it and you beat the chief and you can TYPE "cut them down" and it does it. Then there's this woman burning her own village's houses for firewood one plank at a time, but she won't burn the door because everyone's names are on it. And ALL the dead people are walking north and just standing at a wall.
+Then you go through a gate and the snow is stopped in the air. Like paused. And there's footprints, a big pair and a small pair, and then the small ones stop. And there's a woman kneeling there who's been saying the word for THREE HUNDRED YEARS because her little boy's one breath from dying and she stopped everything so he wouldn't. And you kneel down and say it with her so she can stop. And you've got this magic coal that takes you home once, and you give it to HER. And she goes home with him, and you have to walk. Fourteen days. And when you get back there's a party and you sit in the seat nobody ever sits in.
+I cried. Don't tell anyone.
+
+### Against the bar
+- **Nearest to wow this sitting:** 1. giving her the coal / "You did not say the sun's name. It comes up anyway." 2. "You look at your own hand." 3. The dead with their faces to the wall. 4. Ragna's cairn and the door-key. 5. saying SOL at the gate and night turning to day. 6. the map going green.
+- **Furthest from wow:** Ash Rest (tent, two bandits, a line I'd already heard); "She is saying the one word" two seconds after she stopped; missing Ragna's burial; a wall of buttons squashing the words flat in every fight; ten empty snow screens up the east side.
+- **What'd stay with me:** the small footprints stopping. The seat. "It's staying a door."
