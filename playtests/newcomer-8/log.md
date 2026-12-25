@@ -106,3 +106,7 @@ Would I pay $5 now? Yes. It was like one very good episode of something. If it e
 
 ## Stopped (58 minutes)
 At Fenn's tarn, just been given the next big job. Stopped because the first story ended and it's bedtime, not because I was annoyed. Would I open it tomorrow without anybody reminding me? Yes: I want to know what's holding the winter, and who the swept place in the barrow is for. A bit less keen because what's next sounds like a longer walk and more fighting than what's behind.
+
+## Sitting 2, the next evening (59 min on the clock)
+
+- It had saved itself. "Continue" is under "Begin a new saga"; I'd have put it on top. But fine.
