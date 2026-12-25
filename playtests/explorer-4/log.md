@@ -244,3 +244,39 @@ Fenn ("there's a word for that") so no triumph, but the ice line is good. Also t
 and here I walked all over it. (Written as "thickens" rather than "holds". Hm. OK.)
 Nice: the amulet is "faintly warm" after 40 years in ice.
 Off to the barrow, then that tree.
+
+(1h32) Pond on the way: slide-marks of children under this year's snow. CUT A HOLE IN THE ICE button! Did it with the hatchet. No hook. Later.
+THE BARROW. One pair of boots up and back. I typed LOOK AT FOOTPRINTS on a whim: "narrow, with a long stride for their size... Beside
+them, all the way, the snow is scuffed, as if something light had been carried bristles-down." A BROOM. Somebody sweeps the barrow.
+Sherlock moment, and it left me to do the sum. The footprints themselves aren't drawn, mind: DOESN'T FIT (noticed): unmarked snow in the picture.
+Door won't budge: "a door for the dead, and for a village carrying one of them. It is not for one person with cold hands." Good refusal. It
+tells me what would open it.
+
+(1h37) Shepherd's Bottom: a ruined fold, and scratched on a stone "a tally, in fives, given up at forty-one". Nothing to do with
+anything, unexplained. That's the stuff. That dead tree's still on the skyline, and moves as I move. 
+West Ridge: second standing stone, second word, VETH: "Open. Away. Make room." Barrow door, obviously. (Obviously to me: words + door.)
+Said it at the wolf to see, which made it angry, fair. Killed it, quick, fine. Fighting is shallow: hold Shift on the "!", hit twice, repeat.
+At least it's short.
+Runeword stones as the way you get powers: I'm getting stronger by WALKING, not by killing. I like that very much.
+
+(1h40) THE PINEWOOD. Two grey shapes. LOOK: "a wolf, and something smaller, with a collar on." LOOK AT WOLF: "Not a wolf. A grey bitch... a collar
+of plaited leather half grown into the fur of her neck. Somebody made that collar." I KNEW IT. I typed CALL ASH and "The grey dog stops as if she had
+walked into a wall." Then she comes in on her belly, and "The wolf stands a while longer under the pines, watching her. Then it turns
+and goes off up the hill toward the ridge, by itself." Oh, that got me. The wolf by itself. No fight. I guessed it an hour
+ago from Halla's gossip and the game let me be right. This is the best scene so far. (Want, want, want.)
+Offered her the hare: "Whatever she wants, it is not that." Good.
+DOESN'T FIT: Ash is "keeping close to your heel". She isn't in the picture. I walked about looking for her; thought she'd got stuck behind the
+pine. For a dog I'd just won over with one word, that's a real let-down. LOOK at the place doesn't mention her either. (kept shots/no-ash.png)
+DOESN'T FIT: THINK says "Fenn's amulet is frozen into the thin middle of the tarn. The ice would have to freeze harder before it would
+bear you." The amulet is in my bag. I chipped it out twenty minutes ago. I opened the bag to check I hadn't dreamt it. And it says "Halla at the
+inn has a flint": I've got it. A journal that's behind the facts is a small trust problem, and I do read journals.
+(1h43) She turned up in the picture one screen on. So she was only missing in the wood. Better. But she is in my BAG: "wolf pelt 3 / grey dog". I
+laughed, but it's the wrong laugh. DOESN'T FIT: a dog listed among my goods next to a wolf's skin.
+
+(1h45) Walked Ash into the inn. "Toke sees her before he sees you. He does not call her. He goes down on his heels and holds out the bitten hand,
+flat, and she goes to him with her ears down and smells it, the rag and the bite under the rag, for a long time." IT WAS THE DOG THAT BIT
+HIM. He'd said "one of them had this before I could draw". He'd been hiding it. "I had her clear, and I didn't draw." I had something in my
+eye. That's a side quest worth any I've done in a big RPG and it took ten minutes. Did I see it coming? The dog yes, the bite no, and it makes perfect
+sense of "every time that door opens he looks up". That's how you do it.
+Hard editor: "I've a dog and no hand. You've a hand and no bow." Too neat. Cut. Quiver he's "never once got to the bottom of": funny
+way to say infinite arrows.
