@@ -702,3 +702,36 @@ She came up the road "with her crook and her bundle. She stops when she sees the
 
 What's thin: BUILD is one command and half a day gone. I'd have cheerfully done it a bit slower, and chosen something. And Hild straight off: "We're nearly right. It's only the wood. There's never quite enough wood." a moment after I'd stacked it. Give her a word about the roof first.
 - DOESN'T FIT: WAIT: "Time passes. It is still cold." while standing in front of a neighbour arriving. Stock line.
+
+## 6h53 to 7h12. The stall, a temper, Fenn's sum
+
+Back to Hollowmere and the walk is now "About an hour", not two, because there's a road where people walk between Hild's and the village. I nearly missed it. I built a house and it made a road and the road made the world smaller. And there's a stall by the forge "that was not there before", ewes' cheese on it, and "Somebody comes back to a house out there, and then there's something new on my stall. So keep on." I shall.
+
+- Can't find her: TALK TO STALL WOMAN gave me "Nobody stops you, but Sigga is watching, so you think better of it" (it seems to have thought I was stealing). Her name's Liv, which I got off a button.
+- SELL RED DRAUGHTS at the inn: "Nobody here is buying." Halla sells them to me at six.
+
+Odd tempers my sword. "Better," he says, handing it back. From Odd, that is a poem. (Second sentence: cut.) Mail shirt: "He did not die in it," says Odd. "He died out of it. Let that be a lesson."
+- DOESN'T FIT: 17 of 35 in the pack, and "Lighten that first. I sell iron. I don't sell mules." Good line, no number. I had to put things down until it let me.
+- DOESN'T FIT (this one annoyed me): the mail knocks the Greyback cloak off. Brekka hung that round my shoulders. A cloak goes OVER mail, on every Viking ever drawn, and the grey cloak from a hook in a hut does. LOOK AT GREYBACK CLOAK then describes the wrong one: "An old grey cloak off the pegs of an empty hut".
+- DEEDS, a page I found by pressing Escape: "Read ISKA... and held a whole sky of snow on it, for as long as one word lasts." It's my own saga being written. Nobody told me it was there. Hild's house isn't in it! Neither is the kettle. That's the wrong thing to leave out.
+
+The tarn: "There is the print of two knees in the snow at the edge of the ice, and nobody in it." Fenn's gone in with the amulet after forty years. Two and two. I could kiss that sentence.
+
+Fenn: "I taught Marta Coldhand her letters. I should have taught her sums." "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. Do the sum." You do it. He watches you do it. "Something bigger than a child. Further off than a room. Held longer than anybody could who has to stop for breath."
+
+WOW. That's the turn. The small story was the big story in miniature. I'd had everything but the size. Saw it coming? Half of it. Does it make sense of what was there? All of it: the colder winters, the wind that's moved, snow standing in the air like flies in amber, the dead that can't get where they're going, the empty place kept swept. "The last Thane went up that road, the songs say. None of the songs has the Thane come home." So the cup's for the last Thane. And the ring I'm wearing is his. THEORY: the last Thane is up there holding a word on something, dead, never stopping for breath. And I'll have to tell him to stop, and now I know how that's done because I've done it once.
+
+- It explains "The gate is where Fenn said it would be" on the wall yesterday: I'd got there before he'd told me. And now TELL FENN I HAVE BEEN TO THE GATE: he tells me what's there. "I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home." I have stood AMONG them. A man who's dreamt of that road for sixty years and I can't tell him I've been. DOESN'T FIT, and costly: the game let me go, which I love it for, and then has nobody I can tell.
+
+On the cup: "People who never knew whose it was have filled it for longer than anybody has kept count... I have never been so annoyed by a piece of kindness in my life." That's the best line in the game so far. Every other one of his, too: "Asa would say it was a waste of a good necklace to hang it on a nail. She'd be right. She generally was."
+- "Fenn says On Songs, I have now said everything I know" - the machinery's showing: "On <topic>".
+
+Next: the sun's own name, under the Giant's Table, in the south, at night. "Which is the wrong way entirely. These things are always arranged like that." Yes, all right, I saw what you did there, and I forgive it because he's funny.
+
+## 7h12 to 7h22. Ash Rest
+
+Two robbers on the land Torunn wants. "Everything you're carrying," he says, "and then we'll see." TELL BANDIT THERE IS A WARM HALL IN HOLLOWMERE: silence. I've got three people off a floor and into houses and I'd have built these two one as well. The game's whole new idea is putting roofs over people who've none, and here are two people in a tent. That's the most natural thing in the world to try. They took ten silver, "One snowdrift's much like another", third time I've heard it.
+
+Built Torunn's. "You pull down the tents, and spend half a day putting up a hut where they stood... and the tent hides under the thatch." The tent hides under the thatch! The snow turned green while I stacked the last of the wood: "Green light hangs in folds over the northern sky, and the snow is green under it" (shot: ash-rest-aurora). Slept on the floor of the house I'd built. In the morning Torunn walked up the road and there was a chopping block in the yard with an axe in it, and a road to the door.
+
+It's the same shape as Hild's: same six steps, same line about the fox. I'd do a third. I'm not sure I'd do an eighth unless the people start talking to each other.
