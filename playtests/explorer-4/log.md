@@ -1045,3 +1045,65 @@ What I notice I don't remember: a single fight, apart from the bear. A single th
 You come to this valley where the winter hasn't stopped, and it turns out the winter is an old woman refusing to let a child die. She knows one word that can hold a thing still, and she's holding the girl on it, and everything for miles round is paying for it in snow. You have to be the one to say stop. And then you work out that it isn't the first time. Way up north, behind a wall, there's been somebody doing the same for three hundred years, and there are dead men still on guard for her because nobody ever told them they could go. So you walk up there with one live coal that'll take you home, once, and you give it to her.
 
 And then you go home the long way, and it's spring. And here's what I'd tell you in the pub: the story ends and you go back out, and the dead have all sat down. All of them, everywhere, in woods nobody sent you to. And there's an old boy in a tent still writing down who goes past because somebody has to know. And I met a man on a road carrying dinner from the first house I ever mended to the last one, and he said, "It goes where people live. That's how you get a road."
+
+## What didn't fit
+
+Most costly first. Kinds: PARSER (sensible words refused or misread), FORGETS (said vs what happens after), STAMP (a line printed where it isn't true or a second time), PICTURE (words vs drawing), STORY (story vs itself), RULES (systems disagreeing).
+
+1. **The hall, "She stops."** STRIKE STEEL (the scene's own words a page earlier, "You strike the steel once, so that she can see the spark") got "It rings, a long clear note, and something a good way off stops to listen." PARSER. A joke at the exact second a child is dying. Cost: a jolt out of the best scene up to then. LIGHT HEARTH worked. (shot: she-stops)
+2. **The Stolen Spring, sitting down.** "Sit down, if you like." SIT BY THE FIRE, and the youngest came at me with a knife. PARSER / FORGETS. Cost: made me run from people I'd just made friends of.
+3. **The Stolen Spring, the fire I lit.** On returning: "the big man looks at the fire that is not burning, for a long time"; LOOK: "a dead fire in a hollow", with flames drawn. FORGETS. The unprompted kindness is the thing the ending forgets. (shot: fire-they-say-is-dead)
+4. **Nobody can be told where I've been.** I stood among the dead at hour three. Fenn then tells me what's there; Asgerd, whose mother is there, says "Ask the door"; TELL gets no purchase. FORGETS. And the reverse: the first arrival at the Gate reads "The gate is where Fenn said it would be" when Fenn had said nothing. STORY. Cost: took my proudest discovery off me. (shot: the-gate)
+5. **Tally Gap and Asgerd.** The old man has registered all hundred and six of Eldmark, "who went where... Nearly." ASK ABOUT ASGERD, ABOUT ASGERD'S MOTHER, TELL HIM ASGERD IS AT ELDMARK NICK: "I only know what's written down." She's one of them, looking for where her mother went. STORY / FORGETS. (shot: tally-gap)
+6. **The same robbers three times.** "One snowdrift's much like another... It is counted twice. Then they pick up what they can carry and go off over the snow, and do not look round", at the Last Hold, Crow's Rest and Ash Rest. STAMP. The first was one of the best human moments of that hour. The second un-made it.
+7. **People go back to their first line.** Halla ("Mind the door... There's stew for a silver") ten seconds after leaping between me and the hearth; Marta ("Go on, now") after "Please. Not in here"; Brekka ("Ask for something I haven't already given you", and a shop line about seven silver) on the heels of "Good dog"; Ivar ("She was right, too") just after learning she wasn't. LOOK AT COLLAR: "You see nothing like that here." FORGETS. (shot: marta-secret)
+8. **The white hart.** Looks at you "the way a king looks at somebody who has come to ask for something." BOW: "You think better of it." TALK: "Things rarely do." FOLLOW: my own tracks. PARSER. Eight hours of rumour and nothing to say to it. (shot: white-hart)
+9. **The unburied dead.** BURY DEAD MAN and PRAY FOR DEAD MAN at Stag Spring: "Water runs over the stones at the mouth of the gap. You leave it be." BURN: "You say it very quietly, at your own coat." After the thaw COVER WALKER WITH STONES: "You try it. Nothing comes of it." PARSER. The right answer exists elsewhere (BURY BONES: "The ground is as hard as iron... until the winter ends"), and once the winter has ended I still can't.
+10. **RELIEVE THE GUARD.** With the ring, on the right day, refused, and a flash of light works instead. The dead go on standing by the open gate ("The guards went back into their towers... the road north is open"). STORY. Softened by Fenn ("I suppose you did") and by what you see if you walk back after the end. (shots: the-gate, gate-after)
+11. **North of the hollow.** A town drawn on the skyline, a road to it, "There is no way north from here." And ASK HER NAME prints nothing. PARSER / PICTURE.
+12. **The watchtower robber.** I killed him on day one. "The man by the fire keeps his eyes on you", fire still burning, days later. FORGETS. Also: he stood against a tree and let me hit him; TAKE BOW from his hand "the iron takes a little skin".
+13. **Marta's job board after the end.** Every dead man in the country has sat down; "The dead are walking at The Grey Copse... Put them down, and there's 70 silver in it." STORY. The copse itself gets it exactly right. (shot: grey-copse-sat-down)
+14. **Dagny's regards.** "Give my regards, if you go. I won't." TELL TORUNN DAGNY SENDS HER REGARDS: gives me Dagny's address. FORGETS.
+15. **My own held fire.** I'd said ISKA and lit a camp fire: "a flame stands up out of the sticks, and it stays up" over a flame drawn flat, then MAKE BOOTS: "It wants a fire to work by". RULES / PICTURE. One true line would've made it the cleverest moment in the game.
+16. **My hut's hearth just draws,** while the plot is that no fire in the valley will, and nobody says where the edge is. STORY.
+17. **"Walking north with snow on its shoulders" underground,** inside a sealed vault. STAMP. (shot: vault-under-tower)
+18. **The same hut twice.** "A cold hearth, a broken stool and a puddle" at the Cold Croft and at the Lone Steading, whose roof is whole; the snowdrift version in a hut three men were living in. STAMP.
+19. **Smoke Camp.** "Today that's all of it", then they stand still for as long as I like; the winter's end can't be told to them. FORGETS. (shot: camp-in-the-mist)
+20. **The toll-house.** Attacked while walking up to READ BOARD; the archer asks for a toll with his chief dead at my feet; the price goes up. FORGETS.
+21. **A dead walker** "has turned off its way to come at you" while walking away. PICTURE / STAMP, twice.
+22. **The journal and THINK** tell me to get an amulet that's in my bag and a flint I've got. FORGETS.
+23. **The game's own button words refused when typed**: SIT AND REST AN HOUR: "The game does not know the word 'rest'"; "You look at the hour, and decide to stay on your feet." PARSER.
+24. **GO IN at a hut with a door**: "Not here, at any rate"; "Nothing happens, though you were quite sure about it"; ENTER HUT, silence; OPEN DOOR works. GO DOWN at a stair leaves by the south. ENTER CAVE and LOOK AT CAVE at a black hole drawn in the rock: nothing. PARSER.
+25. **Taking from too far away** says it's stuck ("Stiff as a board, and frozen fast"), never "you're too far". PARSER.
+26. **Pack weight.** An armful for the roof over my head won't fit in the pack; the mail pushes the bearskin off my back; "drop hook": "You are not carrying that"; two cloaks and it always picks the wrong one; "left in the chest at the inn" when I'm at my own chest. RULES.
+27. **Wood off the woodpile onto the woodpile** counts as stacking wood (the Cold Croft). RULES. (shot: last-roof-before-wall)
+28. **Fenn's candle** burning in a hut where no fire can burn, called "a candle stub". PICTURE, and a false clue. (shot: fenn-hut)
+29. **The ledger takes one name.** Several I'd carried: "You're in. Once is enough." PARSER / STORY. (I'm not certain how my first entry was read.)
+30. **Fallbacks that talk like a machine**: "The reeve? I only mentioned it. There's no more to it than I said"; "The farm? Did I say that?"; "Fenn says On Songs, I have now said everything I know"; "'I don't know,' and then, in case you were in any doubt, 'no'" from three people.
+31. **Deeds** leaves out every house, every settler, the kettle and the book, and puts "Felled 16 foes" and "Hunted your own supper" just before the climax. STORY.
+32. Smaller: the ford is on the wrong side of the village from Thorn Dell; Ash is invisible for one screen and then listed in the bag beside a wolf pelt (shot: no-ash); "It did not try to eat me" about the wolf and worse about Greyback; no smoke or lit window drawn over a hut whose words have smoke; the barrow field deep in snow while the valley's thawed (shot: barrow-after); ring of stones "long cold" with my fire in it; "Sneak" mentions a wolf and snow in a thaw; "2 pitch torchs"; "From your Hut"; SKILLS says four foes when there'd been two; nobody in Hollowmere sleeps; "Runa and Halla" named by tips before I'd met them; a perk line cut off by its own box.
+
+**Every TOLD.** False or shaky: "The Elder will be at the ford at first light. So could you be" (I was there in the first hour and saw nothing, though my own keys had cost me some time). "Somebody is sitting in the Cold Steading" (nobody was; may be the thaw). Never checked: venison sells to Halla; feathers and resin make a fire arrow; six pelts make a bigger pack; reavers' tracks lead to loot; there's fish under every mere; wind can't find you among trees. Held, and I want it said because it's why I trusted the place: a day to Runa's and back; the coals dying before the bridge; "ask me what you like"; fire gets things out of ice; starwort at night, rime-ice on clear nights; snow standing in the air like flies in amber and hearing your own eyelids; vaults under old towers; the Greyback's hide; three robbers southwest, one with a bow; reavers in every gap; ravens over a kill; a white deer far out; another wall and more country past it.
+
+## Puzzles
+
+1. **Keeping warm, getting a flint.** Learned from my own cold hut. Bought/given at the inn. Fair.
+2. **The yard with a wolf in it.** Learned by looking. Killed it. Fair. Going round should be offered more.
+3. **Catching a hare.** Thought of it myself from ISKA. "Like a cup off a shelf." Perfect.
+4. **Fenn's amulet on thin ice.** Told outright. ISKA. Fair but handed to me, and it walked me onto the ice before I'd solved anything.
+5. **Toke's dog.** From gossip plus a collar plus a name. CALL ASH. Fair, and best-in-class for guessing ahead.
+6. **The barrow door.** Tried VETH. Refused with a reason that turned out to be the point. Very fair.
+7. **Getting past the reavers.** Wood, silver, words or a sword. The wood at Asgerd's is lovely. Should've been taken: offering robbers a roof, a job, a warm hall.
+8. **The hall.** From the stone, my own fires, Marta's lips, Runa, Marta's own two sentences. Lay a fire, light it, tell her to stop. Completely fair; the solution's a conversation. Should've been taken: STRIKE STEEL.
+9. **The Stolen Spring.** Learned by walking up and listening. Nothing to solve but whom to believe. Fair. SIT BY THE FIRE should've been taken.
+10. **Ragna.** Carry a word between people who can't. Fair.
+11. **Marta's secret.** Not a puzzle, a choice; better.
+12. **The Greyback.** The only fight that asked me to think: bow, fire, ISKA, blade. Fair.
+13. **The Drovers' Notch.** Fenn's "between two fires" and the blackened rings. Elegant. It needed only one fire; I wanted it to need both.
+14. **SOL at the Giant's Table.** Told: night, underneath. Fair, no puzzle left.
+15. **The Gate.** SOL, told. Fair, and I'd brought a better answer: RELIEVE THE GUARD, with the ring.
+16. **The still country.** VETH for a path, ORUN for what's under things, SOL to see by. All known rules. Very fair.
+17. **The hollow.** Speak the word with her; don't take the boy; GIVE COAL TO HER before my word runs out. Everything handed over hours before as something else. The best puzzle I've met in an adventure game. ASK HER NAME should've been taken.
+18. **The kettle, Rafn's box, the coffin, the box in the fog.** Little ones nobody sets you. All fair, all better than any chest.
+19. **Making houses.** A list, not a puzzle, and still what I'd go back for.
+
