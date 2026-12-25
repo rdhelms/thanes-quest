@@ -726,3 +726,13 @@ count it. Eleven" came two minutes apart and could be swapped. And everything is
 **What I can't judge:** sound and music, I had none. A real phone in a real hand, a thumb, a screen in sunlight, a battery. I never turned the phone sideways, never wanted to.
 
 **The one change that would do most:** leave the big moments alone. No trophy, tip, title or reward on screen until I've walked away from them, and let me stand at the ford for Ragna. If it has to be a small one: make the coal ask first.
+
+## Against the alternatives
+
+1. **This game.** Best of the lot for an evening when I've an hour and I'm awake. Nothing else on the list made me do the thing myself, with my own finger, and mind about it.
+2. **An episode of a TV drama.** Very close, and first on a tired night, because it asks nothing of me and my husband can watch it too. An average episode doesn't end as well as this does.
+3. **A cosy farming game.** Better at the bit I kept wanting: doing up the house, always something small to finish. This has perhaps half an hour of that and does it with more heart. The farming game never frightens me or sends me home by accident.
+4. **A word puzzle app.** Wins at ten minutes in a queue, where this one is no use. I don't remember any puzzle from last week.
+5. **Scrolling my phone.** Last. It's what I'd do if this weren't there, and I never feel better after it.
+
+I am less sure of 1 over 2 than it looks. I've just finished it, and that flatters it.
