@@ -846,3 +846,55 @@ WOW. There it is. That's the word I've been holding off using. I'd got as far as
 Surprising? I'd have sworn I had it. Inevitable? Every single line about small footprints and long breaths.
 
 I'm thinking about the coal. "One, and what you can carry in your arms." HA. Marta said it as a rule in passing. I don't need to carry fire up here. I can carry HIM to the fire.
+
+TAKE THE BOY (there's a button; I'd got there first in my head): "You could take him yourself. He would weigh nothing. You would breathe on the coal and be at the Elder's hearth with him in your arms, and she would kneel here with her hands on the empty snow, saying her word over nothing. You take your hands back."
+
+I felt found out. That's exactly what I'd been about to do and I hadn't thought of her at all. The game let my clever answer be possible, and wrong. 
+
+So: say her word with her. "For the space of one word there are two people holding him. Her lips stop." "The snow still hangs, held up now by nothing but you: the whole sky of it, on one word." The coal's dead in its box "because you are holding something still". And my word's going, and I can't say it again, because there's a number on the bottom of the screen that's been teaching me that for nine hours. The COOLDOWN is the drama. I've never seen anybody do that.
+
+Who gets the coal? One, and what you can carry in your arms. I looked at the screen for a good minute, and then I went cold all over: GIVE COAL TO HER.
+
+"You put the box into her hands. The word ends." 
+
+"All the snow in the sky comes down at once." The raven "catches itself, and flaps away north, complaining." "The boy's breath finishes going out of him." And in the box, the smell of "a hall with a fire at one end and a door at the other. Something moves in her face." She "bends her head over the open box the way a woman bends over a hearth on a cold morning to blow it awake. She breathes on it. Then there is a hollow in the snow in front of you, and the print of two knees, and you."
+
+THE PRINT OF TWO KNEES. Fenn's knees at the tarn. 
+
+"The box is gone... it is a very long way back on foot. You start walking."
+
+I had to get up and walk about. I'm forty-five. That is the best puzzle solution I have ever typed. Better than anything in the Sierra games, and I'll fight about it. Everything in it had been handed to me hours ago as something else: the word, that the word stops fires, that the word has a wait on it, the coal, its limit, the breath, the taking turns. It's a kindness that costs you your own way home. And it's the whole thing about Marta: somebody has to be there when you stop.
+
+WANT vs HAVE TO: I haven't wanted anything this much in a game since I can't remember when.
+
+Nits so I'm honest: "You did not say the sun's name. It comes up anyway." It's a bit pleased with itself. I'd keep it, just. "The silence afterward is larger than any you have ever heard" could be anyone's; cut. ASK HER NAME printed nothing at all, just swallowed it, and that is the question.
+
+## 8h58 to 9h14. The way home, and the cup
+
+"Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road... the dead are sitting at the side of the way, facing north, and not one of them gets up." There's the answer for the dead. 
+
+The valley's THAWED (shots: the-thaw, hollowmere-thaw). Brown, green, standing water, "a drip at every eave". A brown hare: "sits tight in its form, brown on brown." After nine hours of white I actually said "oh, look at it." And in the square a snowman with "a very straight back, and a scrap of purple wool at its neck. It is the Elder." 
+
+- DOESN'T FIT: I wanted to walk past the hollow to that town. It's drawn, four towers, right there. "The town is still a long way off... Wherever she was taking him, it was there. She got this far." Good, sad. Then GO NORTH: "There is no way north from here." There's plainly a road. Say it's too far, say I'm too tired. The bald line's a door painted on a wall. And GO SOUTH took fourteen days and all of the way home off me; I didn't get to walk a single screen of the thaw going south, nor pass the gate, nor see the guards. I'd have liked the gate at least. Relieved or not? The last thing I know about those four is that they're facing a wall in the dark. That thread's been left hanging and it was MY thread.
+
+The hall. "Shut the door," says Marta, without looking up. You shut it. The same thing she'd have said to anyone. Everyone's there. "You came back the long way," says Tova. "The box came back the short way. I told them you would." Ivar's in the chair nearest the door. "He does not look like a man who is going anywhere." (I did that! Telling him did that, I think.) Gorm: "I've a ewe leaning on my leg in a field gone soft, and I left her to come and eat with you. Don't tell her."
+
+I looked for them. TALK TO BOY: "You look along the benches. They are not at the table." / "Sit down, Thane," says Marta, who has seen you looking.
+
+I knew then. I sat down. The end of the bench nearest the door, in front of the cup. "Leave it," says Marta.
+
+"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper... We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."
+
+They were dead. Of course they were dead, they'd been dead longer than the village has had a hall. All I did was let them stop. ALL OF US: it takes the whole village to move that stone. And she'd swept it forty years. 
+
+I'm not going to be clever about it. I cried, and I haven't at a game since I was a kid.
+
+"Don't do that again." She goes back to her place. And I drank it, the cup, all of it. "Then Halla fills it again." 
+
+That's the ending. "Then Halla fills it again" is five words and it's the whole thing.
+
+Did I see it coming? I saw the swept place coming, and the cup. I'd let myself think the boy might live, because Tova did. That's what it was for, showing me Tova first. Does it make sense of what was there? Everything. I can't find a loose thread but the guards and Fenn (who isn't at the table, and he of all people should have been, and I want to go and tell him).
+
+A hard editor: "with the whole of Hollowmere watching her do it" could go. Nothing else.
+
+It's 02:43 by the wall clock and nine and a quarter hours on the game's. I'm not going to bed. The game hasn't rolled any credits; it's let me out of the door.
