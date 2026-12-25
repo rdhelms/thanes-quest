@@ -97,3 +97,7 @@ What'd stay with me: "Nine days is a long time not to be worse."
 
 ### The first hour
 Would I ask a parent for $5 now? Yeah, I think so. Honest worry: my friends will look at it and say it looks like a 1990 game, and there's a LOT of reading. But I haven't been bored since I left the inn. The start (15 minutes of talking in two rooms) was the slow part. No refund.
+(clock 1:03) TOLD kept: coals died on the way, "as she said they would be".
+Went to rob the robbers. They're starving people who stole a sack of seed grain and WON'T EAT IT. "It's seed. You don't eat seed... if you're lucky you get a year out of it." "tell him we're sorry Sigrun laughed." "I wasn't frightened," says the woman with the bow. Great, now I can't kill them. Three people with actual voices in four lines.
+(I never talked to Gorm yet though, my guy just knew about the grain. Halla had mentioned it 3 min ago so ok.)
+I have a "Flame: light an arrow" button!! Fire arrows!!
