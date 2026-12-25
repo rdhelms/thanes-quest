@@ -49,7 +49,7 @@ const TRUE = [
   /drift of weed|green (shine|sea|shoulder)|gone green|grey-green|roped together|thinking about winter|mud (of the bottom|much further)/i,
   /Cold Steading|Winter Firs|Cold Camp|Frost-Bit|Frost twenty|Flame, Frost|rime-ice|frozen shut/,
   /one winter|this winter|a winter\b|long winter|some winter|the winter (left|broke)|every winter|snow went off|milk froze|off the ice|before the snow|if I have the snow right|the cold (came|last|takes)|for the cold|snow up there|week it snows|have no frost/i,
-  /sit in the snow|snow off|snow like a page|under the snow, in the lee|out on the ice|Wet's cold|put a cold in you|cold work|whoever's cold|not had a drip|given up\.|meltwater has run|"Cold\?|out of the cold/,
+  /snow in it that lands|snow will rot|Snow's a page|sit in the snow|snow off|snow like a page|under the snow, in the lee|out on the ice|Wet's cold|put a cold in you|cold work|whoever's cold|not had a drip|given up\.|meltwater has run|"Cold\?|out of the cold/,
 ];
 /** Out past the gate it goes on snowing: that is what the breaking of this winter was. */
 const NORTHERN = /snow|frozen/i;
@@ -123,7 +123,7 @@ export function thawReport(rings: number, part = '1/1'): number {
               continue;
             }
             if (!COLD.test(s.replace(/snow bears?|frostcaps?|snowshoes?/gi, ''))) continue;
-            if (!process.env.ALL && (STILL.some((r) => r.test(s)) || (NORTH.includes(room) && NORTHERN.test(s)))) continue;
+            if (!process.env.ALL && ([...STILL, ...TRUE].some((r) => r.test(s)) || (NORTH.includes(room) && NORTHERN.test(s)))) continue;
             const had = found.get(s);
             if (had) had.n++;
             else found.set(s, { n: 1, where: `${room} (${stage === 1 ? 'begun' : 'well on'}): ${line}` });
