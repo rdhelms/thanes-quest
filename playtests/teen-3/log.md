@@ -113,3 +113,17 @@ Now I'm gonna use the holy tragic word to freeze this rude guy and steal his stu
 (clock 1:14) !!!!! I used ISKA to be a thief. Snow stops in mid air "like seed in a jar". And then: "Over by the tower wall the campfire lies down flat on its sticks". LIES DOWN FLAT. The exact words everyone's been using. *I* just did the curse. It's on the screen too, the fire goes flat and black. I said out loud NO WAY. That's the wow. They let me do it by accident while being greedy.
 (shot iska is just before)
 Annoying after that: "You will have to wait" so I can't even use it to rob him.
+(clock 1:17) Fought the camper: VETH threw him clean off the screen behind a tree lol, then 3 arrows. No damage. Too easy with a bow. Got 3 silver and a red draught. He turned out to be a thief (other people's packs slit open) so I don't feel bad. But I started it for no reason and the game let me.
+Buttons in a fight: TEN of them now, and the log is squashed down to 3 lines. It's getting to be a wall of buttons.
+"steal from camp" -> "It is a little large, and a good walk off." what? 
+DOESN'T FIT: cooked my hare standing next to a roaring campfire and the text says "You... say the spell at it twice". There's a fire RIGHT THERE.
+Quote I liked: "It is the first fire you have seen in this country that was not being begged to live."
+I saw a "thaw the box" button and tracks one screen north, going back.
+(clock 1:20) Bare Lea, a random in-between screen, in freezing fog. A box frozen in the ice; the Flame button offers "thaw the box". Inside: 17 silver, "and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." ow. A little story in a random loot box. The footprints: "They do not look back any more."
+Now I've got exactly 20 silver = Frost book = amulet = Light. Is that on purpose?? Also ravens circling to the east. Going to look at the ravens because of course.
+(clock 1:23) RAVENS = a wolf on a kill outside an empty hut. There was a button "Claim the hut". Tried it with the wolf there: "Not while something else thinks it is theirs." Lit an arrow on fire (Flame + bow) and shot the wolf, "The wolf yelps at the fire and bolts". Then claimed it. I HAVE A HOUSE. In fog. In the middle of nowhere. Nobody told me I could do that. It's "on your map. Store things, keep a fire, sleep."
+OK this just became one of those games. The fire arrow drawn glowing in the fog was sick.
+Fog is annoying for shooting but in a good way: "Your arrow goes where the wolf was when you loosed it."
+(clock 1:27) My hut. Buttons: Sweep the snow out, Fix the stool, Patch the roof (hole in it! you can see the sky!), and it all CHANGES in the picture. Then I fetched wood and lit the fire and the frost on the walls melted and the whole room went orange (shot my-hut). After an hour and a half of every fire dying, one stays lit and it's MINE. That got me. Second real wow, a quiet one. Fully WANTED to do all of it.
+Small stuff: "Go in" and "Go inside" are two buttons for the same door. Need a trip out for each armful of wood, fine.
+DOESN'T FIT (tiny): thick white fog outside, clear blue sky in the hut's window.
