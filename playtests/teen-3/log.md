@@ -189,3 +189,19 @@ Shots: if-i-stop, she-stops, it-does-not-lie-down.
 DOESN'T FIT (small): the scene plays like I've only just realised ("this time you hear what they say"), when I'd already said ISKA at her and she begged me not to an hour ago.
 There's a black and white "Chilled" label on while the room's roaring hot.
 WOW ranking: 1 this, 2 finishing Herdis's name, 3 "Don't. Please. Not in here."
+(clock 2:29) Marta: she's swept an empty place in the barrow for forty years, nobody knows who for. "You can have the ring. I'll keep the broom." !!! That's the footprints at the barrow I saw at 0:47, "one pair of boots, going up and coming back". And the cup nobody drinks, and "Not there" STILL when I sit on the bench after everything. So there's a second mystery sitting under the first one the whole time. THEORY: there was a Thane once, he's not dead, the place is his and the cup's his. And now I'm "Thane".
+TOLD: coal in a horn box, breathe on it and it brings me back to this hearth. One trip.
+Tova named me BISCUIT. "You tell her you have not. She accepts this at once, as a thing that can be mended." I told her my real name was Moth: "That's your old one... I'll keep it for you, in case you want it back. But here you're Biscuit." I would die for this child.
+"I was going to say something. At midwinter. I had my mouth open for it... It's gone." oh no. Perfect.
+"Tell her a name..." button: closed the menu and just waited with the text box, first look confusing, but fine.
+
+## Stopped  (clock 2:29)
+Finished the chapter, it's late, on a school night I'd have been told off by now. Stopping because it's an ending, not because I'm bored. Would I open it tomorrow without being reminded? YES. Reasons in order: what's in the empty place in the barrow / the Giant's Table / 5 more spells / my hut.
+
+## Retelling
+"So the ice lady wasn't evil. The kid was DYING, like mid last breath, and she knew one magic word that stops things, so she said it. And she couldn't stop saying it, for ten days, and it was sucking the heat out of every fire in the valley to do it, and everyone was freezing because of her and nobody knew, and she couldn't tell anyone. And you find the same word on a rock, and when you use it the campfire next to you lies down flat and you go OHHHH. And at the end she has to stop, and you have to get the fire lit before the kid runs out of breath, and there's like an actual string of breath coming out of her on the screen. And then the kid calls you Biscuit. Also I have a house. Also I went down a grave that wasn't on any quest and finished carving a dead woman's name for her because she did it herself and ran out of time, and the game LET me, and later when I met a witch it had it on a list of things I could tell her."
+
+### Against the bar
+Nearest to wow: "She stops." and then handing me the controls.
+Furthest: the button that says "freeze the pale flagstone fast" and the game going 'I don't know the word "fast"'. And seven rows of buttons.
+What would stay: "She has been breathing out since midwinter." HERDIS. Biscuit.
