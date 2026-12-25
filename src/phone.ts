@@ -665,6 +665,9 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   let walked = false;
 
   let boxed = false;
+  /** Where the row of offers stands. */
+  let foot = { lies: '', at: new DOMRect() };
+  addEventListener('resize', () => (foot.lies = ''));
   const offers = (): void => {
     if (shell.modal) return void (boxed = true);
     const sim = shell.sim;
@@ -694,7 +697,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const room = root.classList.contains('sideways') ? Math.max(1, Math.min(3, Math.floor((size.visible - 60 - taken) / 54))) : Math.max(2, Math.min(3, Math.round((size.visible - size.ground - taken) / 54)));
     // Over the sword, each keeps its place for as long as it stands. (Nothing comes up where somebody
     // is tapping their way along the ground: their next tap would be on it.)
-    const r = deeds.getBoundingClientRect();
+    // (Measured again only when what places it has changed: to measure it is to have the page laid out.)
+    const lies = `${root.className}/${stage.className}/${size.visible}`;
+    if (lies !== foot.lies) foot = { lies, at: deeds.getBoundingClientRect() };
+    const r = foot.at;
     const still = !danger && steady.tapping(performance.now(), { left: r.right - 262, right: r.right, top: r.bottom - room * 54, bottom: r.bottom });
     const lines = here.map((o) => o.line);
     slots = still && slots.length ? slots.map((l) => (l !== null && lines.includes(l) ? l : null)) : still ? Array(room).fill(null) : places(slots, lines, room);
