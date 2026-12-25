@@ -905,3 +905,37 @@ What I'd weigh it against for a weekend, best first:
 4. **The best of the Sierra adventures I grew up with.** It beats them on writing, fairness and kindness, and it isn't close. It loses to them in one way: those games had an answer for the rude or stupid thing I typed at the *screen*, the rug, the window, the kettle, and somebody had drawn every room by hand. And I remember them being hard. I was never stuck here.
 5. **A tabletop evening with a good dungeon master.** On its night it's better than anything on this list, and it's five people's diaries, so it isn't on offer most weekends. What it has that this doesn't is a person who understands what I meant. The Hanging Tree with a human being running it would have been unforgettable for the right reason. The game came nearer to that feeling than any other computer game I've played, which is why it hurts when it drops it.
 6. **A big open-world RPG.** Fifty times the content, and I'd have to be paid to go back to most of it. This made me care about one doorpost. I put it last for this weekend and this person. Someone who wants to hit things, collect things and live in a place for a hundred hours would turn my list upside down, and wouldn't be wrong.
+
+## A public review
+
+**Recommended.** 8.7 hours on record.
+
+> You type. Don't leave, you can click as well, but type.
+>
+> It starts with a frozen village and a girl who won't get better, and I'd guessed the secret in half an hour, and I was right, and it didn't matter, because knowing it is what makes the rest work. The whole story hangs on one word of magic and what it costs. The ending uses that word in a way I didn't see coming until I was on my knees doing it. I've read a lot of fantasy. This is better than most of it.
+>
+> Go off the road. The best things aren't on the quest list: a door on a moor, a tree, a glove. Remember names. Pass on messages. When you learn a word that shows hidden things, say it everywhere you've ever been.
+>
+> Now the bad. The game mishears you, and always when you mean it most. I said something kind to a man under his mother's hanging tree and it had me tell him the local gossip. Different people say the same jokes word for word, including one about counting your fingers from a man with one hand. The pictures and the words don't always agree. The house-building is carrying logs. If you skim text you'll wonder what the fuss is about.
+>
+> I kept playing for an hour and a half after the end, to see some people right. I can't remember the last time I did that.
+
+## Paying
+
+**$20?** Yes, without hesitating. I'd made up my mind by the first hour and it only got surer. I'd feel I'd had the better of the deal.
+
+**$40?** Not today. For the story alone I'd nearly say yes, and I've paid more than that for worse. But at $40 I stop forgiving. I expect the picture that matters most to be right, the game to understand a plain sentence at its most important moments, and twenty people to have twenty ways of saying goodbye. What makes the difference isn't more of it. There's enough. It's finish. With those things put right I'd pay $40 and not mention the price to anyone.
+
+**Would I tell a friend?** Yes, two in particular, both readers, and I'd start with the glove. I'd say: "It's about a word that makes things stop, and people who can't stop saying it. Give it three hours. Type to people. It'll annoy you, keep going." I wouldn't tell the friends who don't read. I couldn't make a trailer of this: the best parts are sentences.
+
+**What would make it a game I'd tell everyone about?** If I didn't have to say "it'll annoy you, keep going". And something you can show in ten seconds. The campfire lying down flat when you say ISKA is that thing already. It should happen in the first half hour, not at two and a half.
+
+## Anything else
+
+- **What I can't judge.** I heard nothing: no idea if there's music, or what it does to the hall or the still place. If the wind really does cut out where the wind stops, that would be something. I read every word, and a person at the end of a working day would skim, and this game is poor value to a skimmer. The tool stops the world while I think, so I can't say whether the fights are fair at a person's speed, or whether the walking gets dull in real minutes. The clock is the tool's estimate.
+- **I wasn't quite blind.** I'd been shown a page about what the owner wants, and some file names with places in them, before I started. I knew there would be a thaw. I didn't know what caused it, and I don't think it changed what I found.
+- **I didn't use the hint book.**
+- **Things I'd protect if someone's about to improve this.** That nothing flags the Door. That nobody at the feast mentions the blanket. That Toke's line about the two of them being up at the barrow is offhand. That the Wishing Stones and the Sleeper's Hollow aren't for anything. That there's no reward for cutting down the dead. The cheapest way to ruin this game would be to put markers on it.
+- **The sameness I noticed in the writing.** Four mothers, four doors. It comes off, just. A fifth wouldn't. The other habit is the closing sentence that's a bit pleased with itself ("It is the best noise you have heard in this valley"; "The silence afterward is larger than any you have ever heard"). The best lines here stop one sentence earlier.
+- **When I'd have put it down,** if I hadn't been hooked already: the seven minutes at the box in the ice followed by the six minutes behind the dead man, 5h37 to 5h52. A person who hadn't yet seen the Gate might not have come back from that.
+- **What I'm left wondering.** Where she was taking him. Who lays the pine. What Tova was going to say. I hope the last one is never answered, or is very small.
