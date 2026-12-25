@@ -221,3 +221,35 @@ Coal home: "the snow, the cold and the long way back all fold up like a letter."
 (15:17, clock 3h51) Brought the grain back over Gorm's own doorstep. "They carried it all that way, and gave it you to bring in." "There's three more to feed now, so you'll not get the cheese." And they're all THERE, on the farm, with four sheep. shots/gorms-farm-full.png  Sigrun: "Mind the fourth ewe. She bites. I like her." Worth it. That whole story is worth the price of a small game.
 DOESN'T FIT: typed "tell sigrun gorm had just got out of bed" (Gorm asked me to!). Got: 'You tell Sigrun that Gorm has the grain robbers living on his farm, and they are to sow a field at halves. "Old news here. Try it further off."' She IS a grain robber. On his farm. Laughed at the game, not with it. And the message Gorm gave me never got delivered in words.
 A stall has appeared in the square since Hild got her house. "Somebody comes back to a house out there, and then there's something new on my stall." 
+(15:17, clock 3h55) FENN. "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. Do the sum."
+You do it. He watches you do it.
+OH that's good. The winter itself is somebody saying ISKA. "Held longer than anybody could who has to stop for breath." "The last Thane went up that road, the songs say. None of the songs has the Thane come home."
+THEORY 4: the last Thane is still up there holding something, dead or as good as, and that's who the cup is for, and the swept place in the barrow, and what the dead are listening to with their faces to the north wall. Everything I've seen in four hours just lined up behind one idea. I did NOT see the scale of that coming, and it's completely fair. That's how you do a second act.
+"I taught Marta Coldhand her letters. I should have taught her sums." "In the south, which is the wrong way entirely. These things are always arranged like that." a wink at quest design; just about gets away with it.
+TOLD: gate in the north, dead men on it who don't know they're dead; a word the dead can't stand, under the Giant's Table, only shows at night, in the south (that's Runa's "three great stones", 3 S and 1 E of her, through a gap in the wall 2 W 1 S).
+(15:18, clock 4h05) Tarn: "ISKA. The word leaves your mouth as frost. Out on the tarn the ice groans, whitens, and thickens... with a sound like a slow door closing. It would bear a horse now." I'd actually only meant to ask Fenn ABOUT it. Then Fenn, asked about the tarn, said "Thin in the middle... Don't stand there telling me so. Go and say it." DOESN'T FIT: I'd said it 20 seconds before, in his face.
+The amulet: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." Perfect. And he "does not look back at the ice".
+Tried pinching firewood: "I counted those," says Fenn, from wherever he is. Ha!
+"two towers and a row of dead men. I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home."
+Ash Rest, for Torunn. Two bandits. No fight: paid ten silver. I'd told them about Gorm: "You've been out in the wind too long," says the bandit, and thinks about it. "Is that true?"  I then tried to tell them there was work in the village and they just said "Nobody here asked." Shame.
+DOESN'T FIT / TOLD false: Marta: "it is only ever the roof that has gone." Torunn/Hild's journal: a house. "This is the house Torunn spoke of. It wants a HUT BUILT (three armfuls of wood and a bag of nails)." There's no house. Two tents and a chest. I have no nails: the shop's back in Hollowmere. So a walk back for nothing. Mildly annoyed; not doing it now.
+
+### 4h05 to 4h29: Grey Crags, then the Last Steading
+
+(Aside for whoever runs these tests: a second project note was shown to me here without my asking. It was about how the test sessions are chained and held nothing about the game's content. It named another file for tips, which I have not opened.)
+
+**Grey Crags (4h08).** The big dead oak I have been seeing on the skyline from half the country is now a thing I could walk to, drawn near, and behind it in the far wall there are two pale gate towers. Then I opened the map from up here and the country has got *huge*. That is the second time a climb and a map have made this place feel vast, and it is the cheapest, most effective trick in the game. (shots/grey-crags-tree-and-gate.png)
+
+The dead traveller: "the way you lie down by a fire. There was no fire." Good. That sentence would survive a hard editor. The waymarks have little scratched pictures: "a little helmet. Or a kettle. Whoever cut it was cold." I laughed. That is a joke only a reader gets.
+
+DOESN'T FIT: `search pack` here only told me again that "Their pack is still under their head." At the other dead traveller `search the traveller` was what worked. I guessed it the second time; I'd have walked off the first time. Small cost, but it is the parser asking me to know its word and not my intent.
+
+**The Last Steading (4h15).** Brekka. "You're not trying to rob me. Good. Then we can trade." Finally someone who does not talk like the village. "Snow's a page. Most of what it says is: something was here, and it was hungry." The deer going "All one way, like geese that have got it wrong: north." She is the best of the outliers. I could pick her out with the name covered up.
+
+The menu is not as good as she is: 17 rows, shop goods and conversation all in one list, and you read past "Buy a hook and line" to get to "The walking dead". It makes a person into a counter.
+
+I spent a quarter of an hour on a pack. Everything weighs, I have been at 34 of 35 since Ash Rest, and buying hides failed until I put things down on her doorstep. The pack scene itself is nice ("holds each hide up to the fire and looks for daylight through it", "It'll shed rain, and it won't set the dogs off") but the reason I was there was housekeeping, not wanting.
+
+DOESN'T FIT: `gather wood` at Brekka's: "The wood would be missed" (good, I like that the game has manners), and one command later `make a fire` finds dead wood on the same ground and "You break an armful more to carry". Trivial.
+
+WANT TO: the thing in the dead oak's branches. HAVE TO: Thorn Dell, because Marta asked.
