@@ -115,9 +115,9 @@ export function heard(sim: Sim): Heard {
   out.rain = sky === 'rain' ? 1 : 0;
   out.snow = out.rain ? 0 : falls / 3;
   out.fog = sky === 'fog';
-  // Once the thaw is on, water runs under everything.
+  // Once the thaw is on, water runs under everything, until there is only what always runs.
   const thaw = thawAt(sim);
-  const running = (stream ? 0.4 : 0.22) * thaw;
+  const running = thaw > 2 ? (stream ? 0.6 : 0) : (stream ? 0.4 : 0.22) * thaw;
   if (thaw && out.water.vol < running) out.water = { vol: running, pan: 0 };
   if (!thaw && sim.room.things?.some((t) => t.id === 'hotspring')) out.water = { vol: 0.3, pan: 0 };
   // It blows harder on the heights, and passes over a hollow.
@@ -133,6 +133,7 @@ export function heard(sim: Sim): Heard {
 const GROUND: Record<number, string> = {
   [R.snow]: 'snow', [R.white]: 'snow', [R.ice]: 'ice', [R.water]: 'water', [R.wood]: 'boards', [R.leather]: 'boards',
   [R.stone]: 'stone', [R.stoneW]: 'stone', [R.rock]: 'stone', [R.earth]: 'earth', [R.thatch]: 'earth',
+  [R.green]: 'earth', [R.gold]: 'earth',
 };
 
 /** What a foot comes down on at a spot. Snow that is thawing is wet. */
@@ -147,7 +148,8 @@ export function ground(sim: Sim, x: number, y: number): string {
     seen[g] = (seen[g] ?? 0) + 1;
   }
   const g = Object.entries(seen).sort((a, b) => b[1] - a[1])[0][0];
-  return g === 'snow' && outdoor(sim) && thawAt(sim) ? 'slush' : g;
+  const stage = outdoor(sim) ? thawAt(sim) : 0;
+  return g === 'snow' && stage ? (stage > 2 ? 'earth' : 'slush') : g;
 }
 
 /** What is remembered of somebody from one tick to the next. */

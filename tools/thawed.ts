@@ -47,6 +47,9 @@ const NORTHERN = /snow|frozen/i;
 /** The things everybody is asked about. */
 const ASK = ['winter', 'the dead', 'the weather', 'the cold', 'the snow', 'the tree', 'the road', 'the fire'];
 
+/** What is typed anywhere, round the year. */
+const TRY = ['veth', 'iska', 'orun', 'sol', 'swim', 'fish', 'dig', 'listen', 'smell', 'look at the ground', 'look at the sky', 'look at the snow', 'look at the grass', 'look at the trees', 'look at the water', 'drink the water', 'make a snowball', 'wait', 'jump', 'dance', 'sit down', 'warm my hands', 'look at the tracks', 'pick flowers'];
+
 const said = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : e.t === 'page' ? e.lines : []));
 const sentences = (t: string): string[] => t.replace(/\s+/g, ' ').split(/(?<=[.!?]["']?)\s+/).filter(Boolean);
 
@@ -83,8 +86,9 @@ export function thawReport(rings: number, part = '1/1'): number {
       if (!stage && year !== 'winter') continue;
       if (year && NORTH.includes(room)) continue;
       const arrived = said(base.drain());
+      if (year) base.p.words.push(...['veth', 'iska', 'orun', 'sol'].map((w) => `word:${w}`).filter((w) => !base.p.words.includes(w)));
       const frozen = JSON.stringify(base.state);
-      const lines = new Set(['look']);
+      const lines = new Set(['look', ...(year ? TRY : [])]);
       for (const t of base.things()) for (const n of t.nouns ?? []) lines.add(`look ${n}`);
       shell.modals = [];
       for (const o of shell.suggest()) if (!/^(save|restore|map|journal|bag|inventory)/.test(o.line)) lines.add(o.line);

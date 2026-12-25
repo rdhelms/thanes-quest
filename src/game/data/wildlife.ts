@@ -252,6 +252,10 @@ export const wildlife: WildlifeDef = {
     cutFlame: 'You hold the flame down to the ice until it runs, and then sinks, and then falls through. Black water wells up in the hole and steams.',
     cutAgain: 'You knock the skin of new ice off the hole. Black water again.',
     fishNoIce: 'There is no ice here to fish through.',
+    fishNoWater: 'There is no water here to fish in.',
+    cutNoIce: 'There is no ice on it to cut.',
+    fishCatchOpen: 'You take your boots off, and wade out to your knees, and work the line for an hour with the water going round your legs. Then the line goes heavy: a char, fat and speckled red, and a good deal livelier than they are in the winter.',
+    fishNoneOpen: 'You wade out to your knees and work the line for an hour. Nothing. Something jumps, further out, where you were an hour ago.',
     fishNoHole: 'You would have to get through the ice first.',
     fishNoLine: 'You have no hook and line. Halla keeps one at the inn in Hollowmere, and Brekka sells them.',
     fishCatch: 'You sit by the hole and work the line for an hour, and your hands go numb. Then the line goes heavy: a char, fat and speckled red, out onto the ice, where it stiffens almost at once.',
@@ -398,7 +402,8 @@ export const wildOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'See to the snare', say: 'check the snare', if: [{ wild: 'snared' }] },
   { label: 'Cut a hole in the ice', say: 'cut a hole in the ice', if: [{ wild: 'canChop' }, { has: 'tackle' }, { calm: true }] },
   { label: 'Break the ice with VETH', say: 'cut a hole in the ice', if: [{ wild: 'canVeth' }, { has: 'tackle' }, { calm: true }] },
-  { label: 'Fish through the hole', say: 'fish', if: [{ wild: 'canFish' }, { calm: true }] },
+  { label: 'Fish through the hole', say: 'fish', if: [{ wild: 'canFish' }, { not: { thaw: 3 } }, { calm: true }] },
+  { label: 'Fish', say: 'fish', if: [{ wild: 'canFish' }, { thaw: 3 }, { calm: true }] },
   { label: 'Cook and eat {cooks}', say: 'cook', if: [{ fire: true }, { wild: 'meat' }, { calm: true }] },
 ];
 

@@ -20,6 +20,7 @@ import { burnable, burnUp, kindOf, mendWreck, unowned, wrecks, type Subject } fr
 import { answers, might, run, test } from './rules';
 import { mendable, settleDo } from './settle';
 import type { Sim, Spot } from './sim';
+import { thawAt } from './thaw';
 import type { ChoiceRow, Rule, SpellDef } from './types';
 import { exposed, noFireHere, plantShows, sightHere, skyHere, snowed, stormy } from './weather';
 import { brewKit } from './brew';
@@ -103,7 +104,7 @@ function flameAims(sim: Sim): Aim[] {
   const warmBy = fireNear(sim);
   // Ice over deep water, melted through to fish by.
   const hole = (sim.room.things ?? []).find((t) => t.id === 'hole');
-  if (hole && w && !wildTest(sim, 'hole'))
+  if (hole && w && thawAt(sim) < 3 && !wildTest(sim, 'hole'))
     out.push({ use: 'hole', label: 'melt a hole in the ice', word: 'ice', nouns: ['tarn', 'hole'], at: { x: hole.x, y: hole.y, d: far }, offer: (p.inv[w.fish.line] ?? 0) > 0, do: () => void cutHole(sim, 'flame') });
   // New snow, melted off whatever grows under it.
   if (outside && snowed(sim) === 'snow' && !test(sim, { sky: 'filled:wind' })) {

@@ -1884,7 +1884,7 @@ export function command(sim: Sim, line: string, afoot = false): void {
     const re = stock(sim);
     const own = said.length === 1 && re.some((r) => r.test(said[0].text.trim())) ? aside(sim, line) : undefined;
     if (own) {
-      said[0].text = own;
+      said[0].text = sim.told(own);
       delete said[0].who;
     }
   }
