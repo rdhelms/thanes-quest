@@ -226,3 +226,79 @@ The game ended, so I stopped. Would I open it tomorrow without being reminded? H
 A village in the snow where every fire lay down on midwinter night. Halla the innkeeper with the last one, who hadn't slept. Sigga making eleven loaves of dough nobody could bake. Odd the smith on the step ("you can't hold a heat"). Marta, tall, grey, purple muffler, with her hand on Tova. Runa the herb woman, laughed when I said who'd sent me. The stone where the two of them learned their letters. The word that stops the snow. The horrible long breath, and lighting the fire. Being called Biscuit. The ring, the broom. Hild's house and the ham. Fenn, very old, cross, who told me about the north. The Giant's Table at night. The scarf with the hole. Asgerd burning the door with her own name on it, and her mum's. The dead waiting at the wall. The woman kneeling with my ring on. Giving away the coal. "Shut the door." The cup.
 Still wonder: who the boy was, and the mother's name. How Marta got into the barrow to sweep. What Tova was going to say! She had her mouth open for it. I never found out. Who lives in the town up north. Whether Asgerd's mum sat down by the road. Who put the children's boots in the box.
 I can't tell you anything about Gorm's robbers, brewing, books, "Lore is now 12", what the score is for, or who Toke is.
+
+## A last retelling
+You know I don't play games. This took me three evenings, two hours twenty all in, and I finished it, which I've never done. You walk into a village where every fire has lain down, like a dog that's been told to, and an old woman sends you out in the snow because you're the only one she can spare. She's got a little girl under her hand and she won't take the hand off. I worked out why before anybody said it. Then you light a fire at the exact second she lets go. That's evening one, and I'd have been happy with that. Then the kid names you Biscuit and it turns out the whole winter is the same thing, only bigger and further off and somebody else's child. In between I fixed a woman's roof and gave a wolf some ham. At the end you've got one way home and there's somebody who needs it more, and you hand it over and walk. When you get back you sit down in the seat they told you off for sitting in on the first night. I cried, on my phone, at a game with people the size of my fingernail.
+It is also, I should say, black empty screen for two thirds of the phone, a wall of buttons, and a lot of plain white field.
+
+### Against the bar
+- Nearest to wow: sitting down at the feast ("Leave it," says Marta), with the coal just behind it, then Tova's breath, then saying ISKA the first time.
+- Furthest: "A dead walker ... has not seen you" from one I'd just blasted; wolves the words said followed me and I never saw; being refused a fire at Hild's for want of ham.
+- What stays: "You did not say the sun's name. It comes up anyway." The names on the door. Halla filling the cup again.
+
+## What didn't fit (most costly first)
+1. **The barrow door** (puzzle/story). Marta: "I've swept one place in it for forty years, with nobody in it"; and there's a scuffed, swept step outside. The door: "It would take a great many people leaning on it together to move it", and VETH only rocks it: "it wants the same again before it will move. That is rather the point of it." So how did one woman get in with a broom? Sent me to the west ridge and back for VETH, about 5 min by the clock. (The word was needed later, so not wasted, but I didn't know that.) The feast half-answers it ("all of us"). shots/barrow.png, barrow-veth.png
+2. **No fire without ham** at the Lee Croft (puzzle). "A fire is the last thing. It still wants something to eat hung under the eaves", while I'm Chilled with wood and flint in hand, after a button offered to give the wolf the only meat. About 7 min fetching more. 
+3. **Stuck waiting for night** at the Giant's Table (puzzle). The words say it shows when the sun is gone; there is no way on the buttons to wait. My own fire only gave a description, "Sit by the fire an hour" had gone. Typing "wait until night" worked. Someone who only taps may stop here. Then waiting beside my own burning fire left me "Numb". shots/numb-by-the-fire.png
+4. **The wolves that weren't** (words against picture). "Wolves found you on the way back. They came out of the trees in a loose grey line and followed you... they stop all together and sit down in the snow". None seen, none drawn. Broke my belief. shots/wolves-not-there.png
+5. **"Has not seen you"** (said against happens). SOL had just hit it, health bar half down: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." I was swinging; north is a cliff; it went left. Stopped being frightened of them. shots/has-not-seen-you.png
+6. **Day and night flip at the watchtower**: dusk/night there, bright day one step south at the High Garth, night again one step back. Thought I'd slept. shots/watchtower-dusk.png, highgarth-day.png, tower-night-again.png
+7. **Cold on the step of the house I'd just heated**, and "Come in under it," says Hild, with no going in. shots/cold-on-the-step.png
+8. **The Elder's entrance at the inn**: "The door opens... The woman who comes in is tall and thin... with a purple muffler". Nobody comes in, nobody moves. The best moment so far, and I was hunting for her in the picture. shots/inn-elder-words.png
+9. **Gate opened, waiting dead still waiting.** They stand "the way people wait at a door that has not been opened yet". I opened it. They don't stir. shots/crowd-of-dead.png, the-gate.png
+10. **Hild after the roof is mended**: "I'd go tomorrow, if there was a roof to go to." Next breath she only wants food and a fire.
+11. **Halla with the flint** speaks as if I'm just setting off ("They'll be dead before you're over the bridge"); I'd been and come back.
+12. **Asgerd: the dead "don't stop for anybody."** The very next screen: "One of the dead has stopped walking. It turns, slowly, toward you." 
+13. **The hall, "the long one across the square"**, isn't longer than the inn in the picture. About a minute outside the village looking for it.
+14. **Odd**, "the most cheerful you have ever seen him", sells me a shield and "goes back to looking at nothing".
+15. **Things drawn big that say nothing when tapped**: the carved figure at the Grey Ward (words just say "A ruin"), the small rune stones at the barrow and the Table, the rock wall. shots/silent-statue.png
+16. **Bone Hollow**: "The camp is yours", fire burning, and I'd never been there.
+17. **"The boy's breath"**: the first mention of a boy, at the climax. And "as if she was carrying something" before I'd met a she.
+18. **Opening picture**: words describe eleven roofs and a thread of smoke from the top of the pass; picture is a bridge. shots/opening.png
+19. Small: Biscuit told as my old name; Tova's loaf baked when no oven would stay lit; Sigga's loaves minutes after the first fire; Fenn's wood "stacked to the eaves" at knee height; Tova knitting by the hearth, drawn in bed; dead man "lies still", nothing on the ground; taking wood from the pile by the wall to stack by the wall; "Throw them some meat" for one wolf; "Felled 1 foes".
+
+**TOLD, and false or never checked:** "there and back in a day, if the wolves are busy elsewhere" (about ten minutes, no wolves seen). The wolf at the croft "will be back, but not before tomorrow" (never saw it again; didn't wait). The dead "don't stop for anybody" (false). Gorm's robbers south-west below the pinewood (never went). "Don't stand between Halla and her fire" (never tested). **True:** the inn, Runa, the stone and the hall, out in the wild a fire takes, the Table at night, SOL and the dead, the wolf on the path, "He'll tell you it's my fault. He'll be half right", three ridges south and one east.
+
+## Puzzles
+1. *Who can help Tova / what is Marta doing?* Told by Marta, Runa, the stone. Fair, lovely: I had it at the stone, before the game said so.
+2. *Box in ice.* Hatchet from the woodpile, then a button. "Hit" on the ice should have worked, it did nothing.
+3. *Lighting the hearth.* Flint, wood, lay it, light it. Always told what's missing, one thing at a time, so three walks over the square. Fair, fiddly. Then talking to Marta again was the step, not obvious but natural.
+4. *Wolf at the croft.* Button for meat. Great.
+5. *Making the croft fit.* Clear list. The meat trap was unfair.
+6. *Toll-house.* Paid. Fair. *Eldmark.* Wood instead of silver; best of the lot, because it told me who they were.
+7. *Night at the Table.* Fairly told; no tappable way to do it. Needed typing. Would have expected a "Wait here till dark" button.
+8. *Barrow.* Tried VETH, reasonable, refused; see above.
+9. *Gate.* SOL. Fair, long set up, over in one tap.
+10. *Hanging snow.* VETH. Fair, felt clever. If I'd skipped the west ridge it would have been ten screens back, and I'd have stopped.
+11. *The kneeling woman.* Kneel, ISKA with her, coal. The first two are on buttons and in the words; the coal I got from remembering Marta. "Give the coal to her" being on a button gives it away a bit, but I'd got there. Best puzzle in the game because the answer costs you something.
+Hint book: never opened.
+
+## Against the bar
+**Reached it:** the two endings, and that they're the same story twice. The cup and the seat. Marta, Halla, Tova, Asgerd: women who say less than they mean. The map. The village answering what I do: stall, road, smoke, thaw, the muffler going from Marta's neck to mine.
+**Fell short:** the big wide middle. White fields that look alike, wolves and boxes with the same words each time, the same news line parroted back. The magic word I walked an hour for ends the gate in two sentences. Fenn talks for five boxes. The game keeps telling me about "Lore is now 12", weather, brewing and hardiness while I'm trying to follow a story. And some lines tell me what to feel: "the best noise you have heard in this valley", "and you are sorry about that", "the way things become yours".
+**The one change:** make the phone screen worthy of the pictures. The picture is a third of it, with black below, and on the busy screens up to thirteen buttons shuffle about under a two-line slot of text. Bigger picture, three or four buttons that fit the moment, the rest behind one "more". I missed the dead boy in the snow because he's a few dots.
+
+**Systems I noticed:** cold (clear; good when a fire fixed it, silly on Hild's step). Weather (pretty in the picture, a nuisance in words). Animals (wolf and ham: delight; hares: wallpaper). Plants (picked resin, got a lecture, ignored). Making things (snowshoes: lovely, two minutes, worn in the picture). Magic (ISKA delighted; the numbers counting down on the buttons are clear). Telling people news (a machine, except Asgerd, "One log."). A home (Hild's: the best side thing; my own bed in the hall, sweet). Underground: never got in anywhere, one shut door.
+
+**Typing:** twice. "Biscuit", because the box already said "my name is" and I only had to finish it: easy and worth it. "wait until night", because I was stuck: it understood plain English and I was amazed. Never otherwise; the buttons did the rest. "A typing adventure" on the title nearly stopped me starting.
+
+**Speed and sound:** started in about 2 s to a tappable title, and the answer to a tap was on screen in well under half a second, timed from outside with the tool's own delay included. That's the development version on this machine, not the real site on a real phone, so I can't say how long a first download takes. I can't hear, so nothing on the sound.
+
+## Against the alternatives (what I'd pick of an evening, best first)
+1. **An episode of a good TV drama.** Still first, just. Less effort, faces I can see. But no episode this year ended better than this did.
+2. **This game.** First evening beats most telly. The middle evening doesn't.
+3. **My cosy farming game.** Prettier on the phone, easier, always something to do tomorrow, which this hasn't once it's over. But I've never told anyone about my farm.
+4. **The word puzzle app.** Five minutes, no lost feeling. For a tired night. It doesn't stay with me at all.
+5. **Scrolling my phone.** What I'd actually do if the game annoyed me, and nearly did twice in evening two. Never once glad afterwards.
+
+## Public review
+**Recommended.** 2.3 hours, finished.
+I don't play games and I finished this one. It looks like something from 1988 and says it's a typing game; ignore that, you can tap everything. It's a story about a village, a sick little girl and an old woman who won't let go, and it made me cry twice. You hardly have to fight: you can pay people, feed wolves, or run. It's fiddly on a phone, far too many buttons, tiny picture, and the walking about in the middle drags. Stick with it to the end. Sit down when you get the chance.
+
+## Paying
+$5: yes. After the first evening, and again at the end. But only because a friend sent it: from a shop page with that title screen, no. Would I tell a friend? Yes, my sister: "It's like a really good short story you're in. Don't let anyone tell you the end. Ignore the first screen."
+
+## Anything else
+- I'm an AI playing her. I stayed through some bits she might not have: the wait on Hild's step, being stuck at the Table by day, and the walk round the barrow. My guess for where the real woman stops is the Table, by day, with no button to wait. Discount the tears a bit too; my honest claim is that the feast callback works because it was set up two hours earlier and nobody explains it.
+- I'd seen some project notes and file names beforehand (listed at the top). One thing to add there: the notes said the owner dislikes the opening line "There is smoke from one roof". I liked it, for what it's worth. File names like "feast", "hollow-boy" and "thaw" may have made me quicker to guess a boy, a feast and a thaw than a real player would be.
+- I never did Gorm's grain, Torunn's house, Dagny, the barrow or the mine. It never felt as if I'd skipped anything I needed, which is good, but I also didn't feel I was missing anything.
