@@ -77,3 +77,23 @@ Going to the tarn for the free singed book.
 (clock 0:51) Frozen Tarn. Amulet visible in the ice.
 DOESN'T FIT (proper one): Fenn: "Nothing heavier than a hare can cross there." Message: "It is out in the middle, where the ice is clear as glass and nearly as thin." But I walked ONTO the ice, right up to the amulet, stood on it, walked past it to the other side. Nothing happened. And "take amulet" while standing on top of it says "It is out in the middle". I AM in the middle. (shot standing-on-amulet). Cost: a couple of minutes trying to grab it, and it made the puzzle feel fake: invisible-wall stuff.
 THEN I typed "break the ice" and died: "The ice bears you for three glorious heartbeats". Funny, but it's silly that the words kill me on ice I've just strolled across. Death #3.
+(clock 0:54) Fenn's hut, a room made of books. Free spell: Flame. "You understand, suddenly, how fire is spoken to. It is mostly a matter of tone." LOL. Lit his hearth: goes up, then lies down flat. "There was nothing the matter with the spell." So the curse beats magic too. 
+Tried: "burn the books" -> "there are things you would burn first, and your boots are one of them." "sleep in bed" -> "It is somebody else's bed, and there are books in it." It keeps having answers. This is the thing I'd show friends.
+TOLD (after dying): Runa is five ridges south past the watchtower; Halla has a flint; farm is south of the tarn.
+(clock 0:56) Gorm's farm. DOESN'T FIT / bug: came down from the tarn and I was GONE. My guy was standing behind the house, totally hidden. Took me a minute and 3 goes at the pad to find him. (shot where-am-i)
+Tried arson on a haystack: it catches, then "lies down flat". The curse even stops ME being an idiot. Consistent, love that. Sheep: pets fine ("leans on you with her whole weight, sighs"), but same line for "steal a sheep".
+## 09:50ish (clock 1:00) Halla, at night
+Got flint and three hot coals in a cow horn. TOLD: the coals "never last past the bridge"; out past the valley a fire will still take. "Marta's been looking for somebody she can spare... She found you, then."
+Halla about Tova: "Marta says she's not worse... Nine days is a long time not to be worse." Goosebumps. Everyone half knows.
+DOESN'T FIT (small): Sigga and Odd still stand outside in the square in the middle of the night, when the whole point is there's nowhere warm but the inn. Noticed, no cost.
+
+## Retelling (1 hour)
+"ok so it's this old-looking pixel game, you're a nobody who walks into a frozen village where every fire died on the same night, except one, and this woman hasn't slept for nine days keeping it going. The boss lady of the village picks you to go get medicine for a kid *because nobody would miss you*, she literally says that. And I'm pretty sure she's the one doing it. I think she froze the kid. Also I got in a fight with two wolves and one of them had a COLLAR so I went and asked the hunter and it was his dog and I got her to come by saying her name. And you can type anything. I hugged the evil lady. I've died three times and all of them were me being stupid."
+
+### Against the bar
+Nearest to wow: calling Ash. Close second: hugging Marta.
+Furthest: walking all over the ice that's supposed to be too thin for a hare; being lost behind a house.
+What'd stay with me: "Nine days is a long time not to be worse."
+
+### The first hour
+Would I ask a parent for $5 now? Yeah, I think so. Honest worry: my friends will look at it and say it looks like a 1990 game, and there's a LOT of reading. But I haven't been bored since I left the inn. The start (15 minutes of talking in two rooms) was the slow part. No refund.
