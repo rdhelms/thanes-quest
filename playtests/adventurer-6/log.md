@@ -713,3 +713,21 @@ She's kneeling there with the ring on, saying the word. You can't tell her to st
 And: three robbers who stole seed corn, and miles away a door standing on its own on a moor with their heights cut in the post. "Tell it I've grown." And: a reaver bringing his mother home to a village that burned her things. And: a man with one hand and a woman who knitted him a pair of gloves forty years ago and kept them. "He'll only want the one now." I walked in and he was in the chair.
 
 What I don't remember without looking: what most of the shops sold; anything I brewed except "red"; the names of about half the places; how fighting works. I couldn't tell you what my score was. I remember every person's name but Runa's I had to think about. I remember that the game kept repeating "something else to be gloomy about" and "the same number of fingers", which I'd rather not.
+
+## A last retelling
+
+"It's an old-fashioned one. You type at it. No, listen.
+
+"You come into a village where every fire's gone out but one, and the woman in charge asks who'd miss you, and you haven't got an answer, and she says good. There's a little girl she's sitting with. You learn a word off a rock that makes things stop, and you say it, and a campfire lies down flat, and you realise that's what the old woman's muttering. She's stopped the kid dying, and she can't stop stopping it. So you get her to let go.
+
+"Then it turns out the whole winter's the same thing. Somebody went up north three hundred years ago with a sick child and said that word and hasn't breathed since. And I'll tell you how it ends because you won't play it: you get there and she can't hear you, she can't stop to hear you. So you kneel down in the snow and say it *with* her. So that she can stop. And I thought I'd saved them. I hadn't. I'd let them go home.
+
+"But that's not what I'd tell you about. There's this old boy with one hand, up in a hut, asked the old woman to marry him forty years ago and she said she'd sooner marry the weather. And I happened to mention to her that he's alive. She goes in the back and comes out with one glove. She'd knitted him a pair. She never sent it. She says, 'He'll only want the one now. Don't tell him I kept it.' So of course I told him. And next time I went in the hall he was sat next to her.
+
+"Nobody sent me to do that. That's what it's like. It's full of that. It also thinks 'dead' is a magic word that means you want to gossip, and everyone says goodbye with the same three jokes. But the glove."
+
+### Against the bar
+
+**Nearest to wow:** kneeling and saying ISKA with her. Then "Tell it I've grown", then the glove. If you asked me in a month it might be the glove.
+**Furthest from it:** `tell the chief the dead will rest when the winter ends`, under his mother's rope, answered as gossip.
+**Would stay:** the small footprints stop and the large ones go on deeper. MOTHER. "He'll only want the one now." "Then Halla fills it again."
