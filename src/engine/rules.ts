@@ -38,6 +38,7 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('thaw' in c) return thawAt(sim) >= c.thaw;
   if ('make' in c) return makeTest(sim, c.make);
   if ('settle' in c) return settleTest(sim, c.settle);
+  if ('country' in c) return sim.content.country?.test(sim, c.country) ?? false;
   if ('tidings' in c) return newsFor(sim, c.tidings);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);

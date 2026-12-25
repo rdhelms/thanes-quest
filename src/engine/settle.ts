@@ -8,7 +8,8 @@
 // that are near enough in: people who are in the valley already, and want a roof (SettleDef.winter).
 //
 // It is all in the flags, and all of it is to be seen: in the picture, on the map, and in what LOOK
-// and the people themselves say. Nothing here goes backwards: nobody leaves, and nothing falls down.
+// and the people themselves say. Nothing in this file goes backwards: what a year does to the people
+// who have come, once the story is over, is in country.ts.
 //
 //   back.<room>.roof / wood / food / lit / come / laid.wood / laid.food / well / grown / pane
 //   road.<room>   the sides its road goes out by ("ns")
@@ -528,7 +529,7 @@ export function roadSays(sim: Sim): string {
 }
 
 /** A clear spot by the road for a waymark: off the way, and off whatever stands here. */
-function waymarkAt(room: RoomDef): [number, number] | null {
+export function clearSpot(room: RoomDef): [number, number] | null {
   const spots: [number, number][] = [[182, 128], [138, 128], [200, 127], [120, 127], [218, 128], [102, 128], [236, 128], [84, 128]];
   const props = [...room.scene.props, ...(room.scene.when ?? []).flatMap((w) => w.props ?? [])];
   const wide = (p: PropDef): [number, number] => (p.t === 'hall' ? [p.x - 14, p.x + (p.w ?? 60) + 14] : p.t === 'woodpile' ? [p.x - 4, p.x + 36] : p.t === 'scarp' ? [999, 999] : [p.x - (p.w ?? p.r ?? 16) / 2 - 8, p.x + (p.w ?? p.r ?? 16) / 2 + 8]);
@@ -548,7 +549,7 @@ export function roadParts(sim: Sim, id: string): { props?: PropDef[]; layers?: L
   // To the door of whoever lives here.
   const yard = settled(sim, id) || placeOn(sim, id) ? doorstep(sim.content, id, placeOn(sim, id)?.kind === 'home') : null;
   if (yard) layers.push({ t: 'road', w: 7, pts: [mid, [(mid[0] + yard[0]) / 2, 135], yard] });
-  const mark = !yard && (at[0] + at[1]) % 2 === 0 ? waymarkAt(room) : null;
+  const mark = !yard && (at[0] + at[1]) % 2 === 0 ? clearSpot(room) : null;
   return [{ layers, ...(mark ? { props: [{ t: 'waypost', x: mark[0], y: mark[1] }] } : {}) }];
 }
 
@@ -648,6 +649,32 @@ export function byRoad(sim: Sim, from: [number, number], to: [number, number]): 
   return null;
 }
 
+/** The places passed through going by road from one to another, both among them; or null if no road goes there. */
+export function roadBetween(sim: Sim, a: string, b: string): string[] | null {
+  const c = sim.content;
+  const from = new Map<string, string | null>([[a, null]]);
+  const queue = [a];
+  while (queue.length) {
+    const at = queue.shift()!;
+    if (at === b) {
+      const path: string[] = [];
+      for (let p: string | null = at; p; p = from.get(p) ?? null) path.unshift(p);
+      return path;
+    }
+    const cell = gridOf(c, at);
+    if (!cell) continue;
+    const inside = depthOf(c, cell[0], cell[1]) === 0;
+    for (const s of SIDES) {
+      const [x, y] = [cell[0] + STEP[s][0], cell[1] + STEP[s][1]];
+      const to = placeAt(c, x, y);
+      if (from.has(to) || !(roadSides(sim.state.flags, at).includes(s) || (inside && depthOf(c, x, y) === 0 && !!roomOf(c, at)?.exits?.[s]))) continue;
+      from.set(to, at);
+      queue.push(to);
+    }
+  }
+  return null;
+}
+
 /** "Follow the road": off along it, if it only goes one way from here, or else which ways there are. */
 function follow(sim: Sim): void {
   const sides = roadSides(sim.state.flags, sim.state.room);
@@ -666,7 +693,8 @@ function follow(sim: Sim): void {
 export function supply(sim: Sim): Map<string, Partial<Record<Want, string>>> {
   const s = def(sim)!;
   const list = lived(sim);
-  const left = new Map(list.map((p) => [p.id, tradeOf(sim, p).gives ? s.loads : 0]));
+  // (Whoever never got their hay in has nothing to send anybody.)
+  const left = new Map(list.map((p) => [p.id, tradeOf(sim, p).gives && !sim.state.flags[`poor.${p.id}`] ? s.loads : 0]));
   const out = new Map<string, Partial<Record<Want, string>>>();
   for (const p of list) {
     const got: Partial<Record<Want, string>> = {};
@@ -749,9 +777,51 @@ function tend(sim: Sim): void {
   if (Number(f['home.wood'] ?? 0) < 6) f['home.wood'] = Number(f['home.wood'] ?? 0) + 1;
 }
 
+/** Somebody comes to an empty place without its having been made ready, and does it up themselves. False if there is no way there. */
+export function moveIn(sim: Sim, id: string): boolean {
+  const s = def(sim)!;
+  const f = sim.state.flags;
+  const p = placeOn(sim, id)!;
+  f[flag(id, 'roof')] = sim.state.tick;
+  const r = route(sim, p);
+  if (!r.path) return delete f[flag(id, 'roof')], false;
+  tread(sim, r.path);
+  for (const k of ['lit', 'come']) f[flag(id, k)] = sim.state.tick;
+  for (const k of ['wood', 'food'] as Want[]) f[flag(id, k)] = s.stock[k];
+  f[flag(id, 'hung')] = s.food.find((x) => sim.content.items[x])!;
+  delete f[`goal.${id}`];
+  for (const k of ['back.n', `back.trade.${p.trade}`]) f[k] = Number(f[k] ?? 0) + 1;
+  if (f[`back.trade.${p.trade}`] === 1) run(sim, (tradeOf(sim, p).first ?? []).filter((e) => !('note' in e)));
+  return true;
+}
+
+/** The house is shut up: the fire out, and what was put by gone. */
+export function moveOut(sim: Sim, id: string): void {
+  const f = sim.state.flags;
+  if (f[flag(id, 'grown')]) f[flag(id, 'were')] = f[flag(id, 'grown')];
+  for (const k of ['come', 'lit', 'wood', 'food', 'grown', 'well', 'ready', 'tried', 'hung']) delete f[flag(id, k)];
+}
+
+/** Those who shut it up are back in it. */
+export function moveBack(sim: Sim, id: string): void {
+  const f = sim.state.flags;
+  const s = def(sim)!;
+  for (const k of ['lit', 'come']) f[flag(id, k)] = sim.state.tick;
+  for (const k of ['wood', 'food'] as Want[]) f[flag(id, k)] = Math.max(num(sim, id, k), s.stock[k]);
+  if (f[flag(id, 'were')]) f[flag(id, 'grown')] = f[flag(id, 'were')];
+  delete f[flag(id, 'were')];
+}
+
 function arrive(sim: Sim, p: Place, path: string[]): void {
   const s = def(sim)!;
   const f = sim.state.flags;
+  // Somebody who had shut it up for the winter has seen the smoke: they are only coming home.
+  if (f[`shut.${p.id}`]) {
+    delete f[`shut.${p.id}`];
+    moveBack(sim, p.id);
+    if (sim.state.room === p.id) come(sim, p, [p.who]);
+    return sim.note(s.words[sim.state.room === p.id ? 'homeHere' : 'home'].replace('%s', nameOf(sim, p.who)).replace('%p', calledIn(sim, p)));
+  }
   const trade = tradeOf(sim, p);
   const first = !f[`back.trade.${p.trade}`];
   tread(sim, path);
@@ -807,6 +877,8 @@ function state(sim: Sim, p: Place): string {
   const w = def(sim)!.words;
   const short = lacking(sim, p.id);
   const who = nameOf(sim, p.who);
+  const ails = sim.content.country?.ails(sim, p.id);
+  if (ails) return ails.look;
   if (short.length) return w.isShort.replace('%w', who).replace('%s', listed(short.map((x) => w[`of.${x}`])));
   return (num(sim, p.id, 'grown') ? w.isGrown : w.isWell).replace('%w', who);
 }
@@ -817,9 +889,10 @@ export function settleJournal(sim: Sim): string[] {
   if (!s || !settling(sim)) return [];
   const w = s.words;
   const here = lived(sim);
+  const old = sim.content.country?.journal(sim) ?? [];
   const asked = (p: Place): boolean => !!sim.state.flags[`asked.${p.who}`] && waitsFor(sim, p.who)?.id === p.id;
   const begun = places(sim).filter((p) => !settled(sim, p.id) && (num(sim, p.id, 'roof') || asked(p)));
-  if (!here.length && !begun.length) return [];
+  if (!here.length && !begun.length) return old;
   const got = supply(sim);
   const out: string[] = [];
   for (const p of here) {
@@ -830,7 +903,7 @@ export function settleJournal(sim: Sim): string[] {
     out.push(`${cap(called(sim, p))}: ${sim.content.chars[p.who].name}`, `  ${[state(sim, p), ...from].join(' ')}`, '');
   }
   for (const p of begun) out.push(cap(called(sim, p)), `  ${ready(sim, p) ? waiting(sim, p) : `${asked(p) ? w.asked.replace(/%w/g, nameOf(sim, p.who)) : ''}${(num(sim, p.id, 'roof') ? w.begun : w.unbegun).replace('%s', listed(wants(sim, p)))}`}`, '');
-  return out;
+  return [...out, ...old];
 }
 
 /** The page of it, asked for by name. */
@@ -1065,6 +1138,15 @@ function lay(c: Content, X: number, Y: number, base: RoomDef, home = false): Lay
   return { house, yard: [yard, 121], pile, people: [[cx, 135], [cx < 160 ? yard - 34 : yard + 34, 134]], dir: out < 0 ? 1 : -1 };
 }
 
+/** The house at a place that people live at, as it is drawn, if it has a thatched roof. */
+export function houseOf(c: Content, id: string): House | null {
+  const at = parseWild(id);
+  const room = roomOf(c, id);
+  if (!room || (at && kindAt(c, at[0], at[1]) === 'pass')) return null;
+  const hall = room.scene.props.find((p) => p.t === 'hall');
+  return hall ? { x: hall.x, y: hall.y, w: hall.w! } : (at && lay(c, at[0], at[1], room)?.house) || null;
+}
+
 /** The step of the door of whoever lives at a place, for a road to come to. */
 function doorstep(c: Content, id: string, home: boolean): [number, number] | null {
   const at = parseWild(id)!;
@@ -1182,7 +1264,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
   const wander = ([x, y]: [number, number], r: number): [number, number, number, number] => [Math.max(24, x - r), y - 3, Math.min(296, x + r), y + 4];
   const npcs: NpcDef[] = [
     ...(room.npcs ?? []),
-    { char: site.who, x: Math.round(l.people[0][0]), y: l.people[0][1], wander: wander(l.people[0], 18), if: came },
+    { char: site.who, x: Math.round(l.people[0][0]), y: l.people[0][1], wander: wander(l.people[0], 18), if: [...came, { not: { country: `out:${site.who}` } }] },
     { char: site.kin, x: Math.round(l.people[1][0]), y: l.people[1][1], wander: wander(l.people[1], 14), if: grown },
   ];
 

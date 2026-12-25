@@ -3,8 +3,11 @@
 // for but somebody taking up a finished saga, and gives it to the game it is part of.
 
 import type { Content } from '../engine/types';
+import { works } from '../engine/country';
+import { country } from './data/country';
 import { year } from './data/year';
 
 export function turn(content: Content): void {
   content.year = year;
+  content.country = works(content, country);
 }

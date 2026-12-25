@@ -139,7 +139,9 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const short = lacking(sim, place.id);
   const grown = !!num(sim, place.id, 'grown');
   const item = (key: string): string => sim.named(String(sim.state.flags[`back.${place.id}.${key}`]), 1, true);
+  const ails = sim.content.country?.ails(sim, place.id);
   const how = (): string => {
+    if (ails) return ails.own;
     if (short.length) return say('short', { s: listed(short.map((x) => s.words[`of.${x}`])) });
     return say(grown ? 'grown' : 'well');
   };
@@ -164,7 +166,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   if (!word) {
     const turn = num(sim, place.id, 'talked');
     sim.state.flags[`back.${place.id}.talked`] = turn + 1;
-    const mind = [...(short.length ? [how] : []), ...(['storm', 'snow'].includes(skyWords(sim).next) ? [sky] : []), seen, neighbour, gift, ...(short.length ? [] : [how]), () => say('hello')];
+    const mind = [...(short.length || ails ? [how] : []), ...(['storm', 'snow'].includes(skyWords(sim).next) ? [sky] : []), seen, neighbour, gift, ...(short.length || ails ? [] : [how]), () => say('hello')];
     return mind[turn % mind.length]();
   }
   const about = subjectOf(sim, place, word);
@@ -174,14 +176,14 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     case 'night': return say('night');
     case 'road': return say('road', { s: roadWays(sim, place) });
     case 'seen': return seen();
-    case 'house': case 'why': return house();
+    case 'house': case 'why': return ails ? how() : house();
     case 'wood': case 'food': return goods(about);
     case 'near': return neighbour();
     case 'village': {
       const n = byRoad(sim, [place.x, place.y], [0, 0]);
       return say('village', { c: n ? `${count(n)} ${n === 1 ? 'ridge' : 'ridges'}` : 'a good way' });
     }
-    case 'winter': return say(wintry(sim) ? 'winter.on' : 'winter.off');
+    case 'winter': return sim.content.country?.season(sim, who) ?? say(wintry(sim) ? 'winter.on' : 'winter.off');
     case 'kin': return grown ? say(who === place.kin ? 'grown' : 'kinned') : say('kin');
     case 'you': return say('you');
     case 'ground': return say('ground');

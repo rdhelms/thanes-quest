@@ -1,6 +1,7 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
 
@@ -162,6 +163,12 @@ export type Cond =
    * (somebody of it has come back somewhere), 'n:<how many places>'.
    */
   | { settle: string }
+  /**
+   * One of the country's questions once the year goes round (see country.ts): 'on', 'season:<season>',
+   * 'need' or 'need:<what>' (something is wanted here), 'do:<what>:<how>' (that can be seen to here now,
+   * that way), 'short' (of the wood for it, with trees about), 'out:<who>' (away along a road just now).
+   */
+  | { country: string }
   /** True while there is something the player could tell whoever is being spoken to (or, with 'camp', whoever keeps the ground here) that would matter to them (see tidings.ts). */
   | { tidings: 'person' | 'camp' }
   /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). 'fire': beasts led off from here, whom one would keep away for good. */
@@ -1850,6 +1857,8 @@ export interface Content {
   thaw?: ThawDef;
   /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */
   year?: YearDef;
+  /** What goes on out there while it does: works, not words, and it comes with the year (see country.ts). */
+  country?: CountryWorks;
   /** The lie of the land between places (see land.ts). */
   land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
@@ -2456,6 +2465,33 @@ export interface ThawDef {
  * The year once the story is over (see thaw.ts and after.ts): it goes on turning, and what people
  * need, and do, comes of that. It is a part of the game of its own, fetched last (src/game/after.ts).
  */
+export interface CountryWorks {
+  /** Every second or so. */
+  tick(sim: Sim): void;
+  /** What somebody spoken to has to say of it before anything else, or null. */
+  greet(sim: Sim, def: CharDef): string | null;
+  /** What is to be seen of it here, for LOOK; and in the picture, with a key for which picture that is. */
+  look(sim: Sim): string;
+  parts(sim: Sim, id: string): { props?: PropDef[]; layers?: LayerDef[] }[];
+  key(sim: Sim, id: string): string;
+  /** What stands here because of it, to be looked at and used; and how something that is always here is drawn, or null for not at all. */
+  things(sim: Sim, id: string): ThingDef[];
+  drawn(sim: Sim, id: string, p: PropDef): PropDef | null;
+  /** Whoever is going by along the road here. */
+  passing(sim: Sim, id: string): NpcDef[];
+  test(sim: Sim, what: string): boolean;
+  /** Something typed about it. True if it is answered. */
+  line(sim: Sim, line: string): boolean;
+  /** The Elder, asked what there is to do. */
+  marta(sim: Sim, who: string): void;
+  /** What is the matter at a place, as they would say it and as it looks; or null. */
+  ails(sim: Sim, id: string): { own: string; look: string } | null;
+  /** What somebody says of the time of year. */
+  season(sim: Sim, who: string): string | null;
+  /** The old steadings that want something, for the page about the country. */
+  journal(sim: Sim): string[];
+}
+
 export interface YearDef {
   /** The flag that holds the tick it began to turn at: with the spring. */
   from: string;

@@ -837,6 +837,9 @@ export const behaviours: Record<string, Behaviour> = {
     else settleDo(sim, what as Step);
   },
 
+  // What the Elder has heard of, out in the country (engine/country.ts).
+  country: (sim, arg) => sim.content.country?.marta(sim, String(arg)),
+
   temper: (sim, arg) => {
     const p = sim.p;
     const what = arg === 'armor' ? 'armor' : 'weapon';

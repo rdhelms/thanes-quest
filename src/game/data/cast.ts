@@ -392,6 +392,7 @@ export const chars: Record<string, CharDef> = {
       { if: [{ quest: 'north', is: 1 }, { not: { flag: 'bounty.room' } }], say: `"I sent you to the tarn to ask Fenn why. It's up past Gorm's." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane. Ask."` },
       { if: [{ quest: 'north', is: 2 }, { not: { flag: 'bounty.room' } }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. If you want work meanwhile, ask."` },
       { if: [{ quest: 'north', min: 3, max: 6 }, { not: { flag: 'bounty.room' } }], say: `"North, then." Marta does not look up from her mending. "Nobody has ever come back down that road. Be the first, Thane. Until you're ready, there's work here, if you ask for it."` },
+      { if: [{ country: 'on' }, { not: { flag: 'bounty.room' } }], say: `"Thane." Marta does not look up from her mending. "You've the look of somebody with nothing to do. I had it myself for a while. It passes off."` },
       { say: `"Thane." Marta does not look up from her mending. "You have the look of someone with idle hands."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
     ],
     topics: {
@@ -454,6 +455,8 @@ export const chars: Record<string, CharDef> = {
       ],
       work: [
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
+        // Once the year goes round, there is only what people truly want.
+        { if: [{ country: 'on' }, { not: { flag: 'bounty.room' } }], say: '', do: [{ run: 'country', arg: 'Elder Marta' }] },
         { if: [LIT], say: `"Work." She almost smiles. "There's never any shortage."`, do: [{ run: 'bountyOffer', arg: 'Elder Marta' }] },
         { if: [{ quest: 'hearth', min: 3 }], say: `"When she's breathing," says Marta, "ask me again."` },
         { say: `"You have your work already: a bottle, from down the south road." She looks at you. "And I have nothing to pay you with that you'd want."` },
@@ -1680,6 +1683,12 @@ export const chars: Record<string, CharDef> = {
       },
       { if: [{ quest: 'stores', is: 1 }, { flag: 'stores.offer' }], say: `"Tell them halves," says Gorm. "And a roof. And I'd just got out of bed."` },
       { if: [{ quest: 'stores', is: 1 }], say: `"They're south-west, in the hollow below the pinewood. Mind yourself; one of them has a bow."` },
+      // What he said he would do in the spring, when it comes to it.
+      {
+        if: [{ country: 'season:autumn' }, { quest: 'stores', is: 2 }, { not: { flag: 'gorm.loaf' } }],
+        say: `Gorm has something under his jerkin, and has clearly had it there for some time. It is a loaf, and it is still warm, though that may be Gorm. "South field," he says. "First one. I said." He breaks it across, and holds out the bigger half, and does not start on his own until you have.`,
+        do: [{ set: 'gorm.loaf' }, { heal: 60 }],
+      },
       { if: [THAW, { flag: 'thieves.farm' }], say: `"The snow on the south field has gone soft. Soft! I put my hand in it." Gorm holds the hand up, as if it might still be wet. "Eyvind's cut the first furrow already, the great lump, and Oda's walking behind him giving the worms names. I'll be sowing in a month. You'll have the first loaf, Thane, and the second."` },
       { if: [THAW], say: `"The snow on the south field has gone soft. Soft! I put my hand in it." Gorm holds the hand up, as if it might still be wet. "I'll be sowing in a month. You'll have the first loaf, Thane, and the second."` },
       { if: [COLD], say: `"There'll be a spring now, thanks to you. If there's a spring." Gorm looks at Halla's little fire. "I'd give the grain back to see that stand up straight."` },

@@ -51,7 +51,7 @@ export function whereabouts(sim: Sim, id: string): string | null {
   if (/^(the|a) /i.test(name)) return null;
   const says = (all: [string, string], p: string): string => all[tally(id) % 2].replaceAll('%n', name).replace('%p', p);
   // Asked for in the same room, they are pointed at.
-  if (sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.hereSays, '');
+  if (sim.folk().some((n) => n.char === id && all(sim, n.if))) return says(common.hereSays, '');
   for (const [room, where] of Object.entries(common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.whereSays, parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
   const home = homes(c)[id];
@@ -62,7 +62,7 @@ export function whereabouts(sim: Sim, id: string): string | null {
 /** Where somebody the hero has met is to be found just now, as the hero would think of it ("at the inn"); null where that is not known, or they are here. */
 export function whereIs(sim: Sim, id: string): string | null {
   const c = sim.content;
-  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return null;
+  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
   for (const [room, where] of Object.entries(c.common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return where.replace(/, .*$/, '');
   const home = homes(c)[id];

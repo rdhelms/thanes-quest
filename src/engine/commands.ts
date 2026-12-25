@@ -1102,7 +1102,7 @@ function placeLook(sim: Sim): string {
   if (sim.room.afar && skylineLost(sim)) look = look.replace(sim.room.afar, '');
   // Prints the new snow has filled are not there to be told of.
   if (sim.room.printsSeen && filled(sim)) look = look.replace(sim.room.printsSeen, '');
-  return `${look} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
+  return `${look} ${sim.content.country?.look(sim) ?? ''} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
 }
 
 /** Are there ravens about here, to be seen flying low? */
@@ -1942,6 +1942,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // "Buy two draughts", "sell all the pelts".
   if (tradeLine(sim, line, afoot)) return;
   // "How is the country doing?", "what does this place need?", "mend the roof", "follow the road".
+  if (sim.content.country?.line(sim, line)) return;
   if (settleLine(sim, line)) return;
   // "Make mittens", "what can I make from the hide?": made of what the country gives.
   if (makeLine(sim, line, afoot)) return;

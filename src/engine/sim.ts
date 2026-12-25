@@ -47,7 +47,7 @@ export const TICKS_PER_SECOND = 20;
 export const DAY_LENGTH = 9600;
 
 /** How many times it has begun to get light, by this tick: the end of the night, and a little before full day. */
-const daybreaks = (tick: number): number => Math.floor(tick / DAY_LENGTH + 0.18);
+export const daybreaks = (tick: number): number => Math.floor(tick / DAY_LENGTH + 0.18);
 
 export type Behaviour = (sim: Sim, arg?: Value) => void;
 
@@ -205,9 +205,9 @@ export class Sim {
       const plain = sharpEyed(this);
       const thaw = thawDrawn(this, id, def.kind);
       // Whatever was made of snow is gone by the summer.
-      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t));
+      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => (this.content.country ? this.content.country.drawn(this, id, p) ?? [] : p));
       const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
-      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
+      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(this.content.country?.parts(this, id) ?? [])])));
       thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
@@ -217,7 +217,7 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id, kind);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (this.content.country?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -673,7 +673,7 @@ export class Sim {
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
-    here.push(...coldThings(this));
+    here.push(...coldThings(this), ...(this.content.country?.things(this, this.state.room) ?? []));
     // The road trodden here since people came back to the country.
     const road = settleThings(this);
     if (road.length) return [...road, ...here.filter((t) => t.id !== 'path')].concat(this.lying());
@@ -811,13 +811,18 @@ export class Sim {
     return { id, kind, ref, x, y, dir, act: 'idle', frame: 0, t: 0, wait: 20, tx: x, ty: y, hp, ai: {} };
   }
 
+  /** Everybody with a place in a room, and whoever is passing through it on the road. */
+  folk(id = this.state.room): NpcDef[] {
+    return [...(roomOf(this.content, id)?.npcs ?? []), ...(this.content.country?.passing(this, id) ?? [])];
+  }
+
   /**
    * Let the room's people come and go as things now stand: whoever should be here and is not
    * arrives at their place, and whoever should not be has left.
    */
   muster(): void {
     const rs = this.rs;
-    const due = (this.room.npcs ?? []).filter((n) => all(this, n.if));
+    const due = this.folk().filter((n) => all(this, n.if));
     rs.actors = rs.actors.filter((a) => a.kind !== 'npc' || (!(a.ai.placed > 0) && due.some((n) => a.id === `npc:${n.char}`)));
     for (const n of due)
       if (!rs.actors.some((a) => a.id === `npc:${n.char}`)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
@@ -836,7 +841,7 @@ export class Sim {
 
   /** The one of somebody's places in this room that holds as things stand (they may be in it in more than one way). */
   private placeOf(char: string): NpcDef | undefined {
-    const places = (this.room.npcs ?? []).filter((n) => n.char === char);
+    const places = this.folk().filter((n) => n.char === char);
     return places.find((n) => all(this, n.if)) ?? places[0];
   }
 
@@ -849,7 +854,7 @@ export class Sim {
   place(char: string, at?: { x: number; y: number; dir?: Dir; pose?: 'sit' | 'kneel' }): void {
     const rs = this.rs;
     const id = `npc:${char}`;
-    const due = (this.room.npcs ?? []).find((n) => n.char === char && all(this, n.if));
+    const due = this.folk().find((n) => n.char === char && all(this, n.if));
     const to = at ?? due;
     rs.actors = rs.actors.filter((a) => a.id !== id);
     if (!to) return;
@@ -905,7 +910,7 @@ export class Sim {
     // posts, and anything not yet defeated is back on its feet.
     rs.actors = [];
     rs.shots = [];
-    for (const n of def.npcs ?? [])
+    for (const n of this.folk(id))
       if (all(this, n.if)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
     for (const s of def.spawns ?? []) {
       const e = this.content.enemies[s.kind];
@@ -1061,6 +1066,7 @@ export class Sim {
     wildTick(this);
     rareTick(this);
     settleTick(this);
+    if (this.state.tick % 20 === 0) this.content.country?.tick(this);
     howls(this);
     updateCombat(this);
     if (p.dead) return;

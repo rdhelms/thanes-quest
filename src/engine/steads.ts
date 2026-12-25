@@ -257,7 +257,8 @@ function sheeppen(sc: Scene, p: P, def: { kind: string }): void {
   const hw = more ? 34 : 14;
   const at = (t: string, q: Partial<P>): void => PROPS[t].draw(sc, { t, x, y, ...q } as P, def as never);
   if (more) at('fence', { x: x - hw, y: y - 13, x1: x + hw, y1: y - 13 });
-  for (const [dx, dy] of more ? [[-18, -7], [2, -9], [18, -5]] : [[2, -3]]) at('sheep', { x: x + dx, y: y + dy, seed: 5 + dx });
+  // (With a seed, one of them has got out.)
+  for (const [dx, dy] of (more ? [[-18, -7], [2, -9], [18, -5]] : [[2, -3]]).slice(p.seed ? 1 : 0)) at('sheep', { x: x + dx, y: y + dy, seed: 5 + dx });
   at('fence', { x: x - hw, y, x1: x + hw, y1: y });
   sc.blockRect(x - hw - 2, y - (more ? 14 : 4), x + hw + 2, y + 1);
 }
