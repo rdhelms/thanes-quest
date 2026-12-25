@@ -5,17 +5,37 @@ import { parsePart, type PartDef, type TuneDef, type TuneEvent } from './engine/
 
 type Ctx = BaseAudioContext;
 
-/** A decaying burst of noise, a little of it at a time: the sound of a large stone room. */
-function* impulse(buf: AudioBuffer): Generator<void> {
-  const n = buf.length;
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
+/** How long the great stone room rings, in seconds. */
+const HALL = 3;
+
+/** The sound of that room from its `from`th second on: a burst of noise, dying away, worked out a little of it at a time. */
+function* ringing(buf: AudioBuffer, from: number): Generator<void> {
+  const n = buf.sampleRate * HALL;
+  // What a browser would even the whole of it out to (this noise has a mean square of 1/3, dying as the power of 5.2).
+  const even = (0.00125893 * (44100 / buf.sampleRate)) / Math.sqrt(1 / 3 / 6.2);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
     // (How loud it still is, worked out now and then and not for each of a quarter of a million moments.)
-    for (let i = 0, loud = 1; i < n; i++) {
-      if (!(i & 63)) loud = Math.pow(1 - i / n, 2.6);
+    for (let i = 0, loud = 0; i < d.length; i++) {
+      if (!(i & 63)) loud = even * Math.pow(Math.max(0, 1 - (from * buf.sampleRate + i) / n), 2.6);
       d[i] = (Math.random() * 2 - 1) * loud;
       if (!((i + 1) & 16383)) yield;
     }
+  }
+}
+
+/** The room, a second of it to each of three: a browser takes one long sound in all at once, and holds the picture up while it does. */
+function* room(ctx: Ctx, from: AudioNode, to: AudioNode): Generator<void> {
+  for (let s = 0; s < HALL; s++) {
+    const buf = ctx.createBuffer(2, ctx.sampleRate, ctx.sampleRate);
+    yield* ringing(buf, s);
+    const verb = ctx.createConvolver();
+    verb.normalize = false;
+    verb.buffer = buf;
+    const late = ctx.createDelay(HALL);
+    late.delayTime.value = s;
+    from.connect(late).connect(verb).connect(to);
+    yield;
   }
 }
 
@@ -171,26 +191,24 @@ function play(r: Rig, inst: PartDef['inst'], ev: TuneEvent, t: number, dur: numb
 
 /**
  * Build the signal chain: instruments -> (dry + reverb) -> compressor -> out. The reverb takes some
- * working out: `later`, it is done in small pieces while the game goes on, and is heard once it is ready.
+ * working out: `later`, it is done in small pieces while the game goes on, and is heard as it comes.
  */
 export function rig(ctx: Ctx, out: AudioNode, later = false): Rig {
   const bus = ctx.createGain();
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18;
   comp.ratio.value = 4;
-  const verb = ctx.createConvolver();
-  const hall = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 3), ctx.sampleRate);
-  const work = impulse(hall);
+  const wet = ctx.createGain();
+  wet.gain.value = 0.32;
+  bus.connect(comp);
+  wet.connect(comp);
+  const work = room(ctx, bus, wet);
   const more = (): void => {
-    do if (work.next().done) return void (verb.buffer = hall);
+    do if (work.next().done) return;
     while (!later);
     setTimeout(more, 60);
   };
   more();
-  const wet = ctx.createGain();
-  wet.gain.value = 0.32;
-  bus.connect(comp);
-  bus.connect(verb).connect(wet).connect(comp);
   comp.connect(out);
   return { ctx, bus, noise: noise(ctx) };
 }

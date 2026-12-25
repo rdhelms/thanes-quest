@@ -4,7 +4,7 @@
 // while he walks, the one he is coming to, before he gets there.
 
 import { threat } from './engine/combat';
-import { parseWild, roomOf } from './engine/frontier';
+import { roomOf } from './engine/frontier';
 import { PH, PW } from './engine/scene';
 import type { Shell } from './engine/shell';
 import { lacksUnder } from './engine/vaults';
@@ -13,10 +13,13 @@ import { everySoOften } from './frames';
 
 /** How near the edge of the picture somebody walking to it is taken to mean it. */
 const NEAR = 60;
+/** How many looks in a row he has to be found standing for it to be more than a pause between two steps. */
+const STOOD = 5;
 
 export function lookAhead(shell: Shell): void {
   let from = '';
   let jobs: { id: string; draw: boolean }[] = [];
+  let stood = 0;
   everySoOften(150, () => {
     // Not before the title is up.
     if (shell.uiTick < 10) return;
@@ -32,13 +35,14 @@ export function lookAhead(shell: Shell): void {
       jobs = next.flatMap((id) => [{ id, draw: false }, { id, draw: true }]);
     }
     const walking = !!(p.mdx || p.mdy) && !shell.modal;
+    stood = walking ? 0 : stood + 1;
+    if (!walking && !shell.modal && stood < STOOD) return;
     if (!jobs.length || (!shell.modal && !walking && sim.rs.actors.some((a) => threat(sim, a)))) return;
     let job: (typeof jobs)[number] | undefined = jobs[0];
     if (walking) {
       const { walkTop } = sim.scene();
       const to = p.mdx > 0 && p.x > PW - NEAR ? exits.e : p.mdx < 0 && p.x < NEAR ? exits.w : p.mdy < 0 && p.y < walkTop + NEAR / 2 ? exits.n : p.mdy > 0 && p.y > PH - NEAR / 2 ? exits.s : undefined;
-      // Drawing is only for the place he is about to be in; what the others are is a small thing to work out.
-      job = jobs.find((j) => j.id === to) ?? jobs.find((j) => !j.draw && parseWild(j.id));
+      job = jobs.find((j) => j.id === to);
     }
     if (!job) return;
     jobs.splice(jobs.indexOf(job), 1);
