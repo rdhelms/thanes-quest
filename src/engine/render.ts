@@ -249,11 +249,27 @@ export class Renderer {
     const drift = Math.round(tick * v.wind * 0.7 * v.way);
     const [from, to] = [this.view.x, this.view.x + this.view.w];
     const [open, thing] = enough;
+    const { gusts } = this;
+    const gust = (y: number): void => {
+      const row = ((y >> 2) & 31) * 64;
+      for (let x = from; x < to; x++) gusts[x] = (Renderer.gustNoise[row + (((x - drift) >> 2) & 63)] - 0.5) * 0.5 * span;
+    };
+    // Over and under the picture a whole row stands at the one distance: the sky's, beyond everything, or its own.
     const { up, down } = this.extra;
-    for (let y = 0; y < up; y++)
-      for (let x = from; x < to; x++) if (this.veilAt(x, -400, x, y, tick) > bayer4(x, y - up & 3) * 0.94 + 0.03) this.top[y * PW + x] = this.veilColour(x, y - up & 3);
-    for (let y = 0; y < down; y++)
-      for (let x = from; x < to; x++) if (this.veilAt(x, PH + y, x, PH + y, tick) > bayer4(x, y) * 0.94 + 0.03) this.foot[y * PW + x] = this.veilColour(x, y);
+    const beyond = (sheet: Uint8Array, rows: number, dither: number, ground: (y: number) => number): void => {
+      for (let y = 0; y < rows; y++) {
+        const k = ((y + dither) & 3) * 4;
+        const own = along[ground(y) + FAR];
+        const shade = (dither || y >= PH ? (y + dither) & 3 : y) * PW;
+        if (v.wind > 1 && !(y & 3)) gust(y);
+        for (let x = from, i = y * PW + from; x < to; x++, i++) {
+          const far = open[k + (x & 3)] - (v.wind > 1 ? gusts[x] : 0);
+          if (far <= 0 || across[x] + own > far * far) sheet[i] = pale[shade + x];
+        }
+      }
+    };
+    beyond(this.top, up, 4 - (up & 3), () => -400);
+    beyond(this.foot, down, 0, (y) => Math.min(PH + y, FAR - 1));
     if (v.wind <= 1) {
       const squared = Float64Array.from([...open, ...thing], (d) => (d > 0 ? d * d : -1));
       for (let y = 0; y < PH; y++) {
@@ -265,11 +281,9 @@ export class Renderer {
       }
       return;
     }
-    const { gusts } = this;
     for (let y = 0; y < PH; y++) {
       const k = (y & 3) * 4;
-      const row = ((y >> 2) & 31) * 64;
-      if (!k) for (let x = from; x < to; x++) gusts[x] = (Renderer.gustNoise[row + (((x - drift) >> 2) & 63)] - 0.5) * 0.5 * span;
+      if (!k) gust(y);
       for (let x = from, i = y * PW + from; x < to; x++, i++) {
         const foot = feet[i];
         const far = (foot > 1023 ? thing : open)[k + (x & 3)] - gusts[x];
@@ -1227,7 +1241,7 @@ export class Renderer {
     if (clear) {
       const { up, down } = this.extra;
       for (let y = 0; y < PH; y++)
-        for (let x = 0, i = y * PW; x < PW; x++, i++) {
+        for (let x = this.view.x, i = y * PW + x; x < this.view.x + this.view.w; x++, i++) {
           const c = fb[PIC_Y * SW + i];
           if (c === clear[i]) continue;
           if (y - PH + up >= 0) this.top[(y - PH + up) * PW + x] = c;

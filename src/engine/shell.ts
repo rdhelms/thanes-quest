@@ -476,7 +476,8 @@ export class Shell {
    * it, a box just answered or the picture, and must not choose anything in this one.
    */
   get justShown(): boolean {
-    return this.modal !== this.shown || this.uiTick - this.shownAt < 8;
+    // (Nothing came before the title that a tap could have been meant for.)
+    return this.uiTick >= 10 && (this.modal !== this.shown || this.uiTick - this.shownAt < 8);
   }
 
   /** Show a message, split across several boxes if it is long. */

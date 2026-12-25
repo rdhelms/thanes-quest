@@ -607,9 +607,9 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const look = `${g}|${o.label}|${o.wait ?? ''}`;
     if (b.dataset.look !== look) {
       b.dataset.look = look;
-      // ("Step aside (8 breath)": what it costs is said after it, more quietly.)
+      // ("Step aside (8 breath)": what it costs is said after it, more quietly, or under it if it is long.)
       const [, name, cost] = /^(.*?) \((.*)\)$/.exec(o.label) ?? [, o.label, ''];
-      b.replaceChildren(glyph(g), el('span', '', name!), ...(cost ? [el('small', '', cost)] : []), ...(o.wait === undefined ? [] : [el('em', '', String(o.wait))]));
+      b.replaceChildren(glyph(g), ...(name!.length + cost!.length > 24 && cost ? [el('div', 'two', el('span', '', name!), el('small', '', cost))] : [el('span', '', name!), ...(cost ? [el('small', '', cost)] : [])]), ...(o.wait === undefined ? [] : [el('em', '', String(o.wait))]));
       b.classList.toggle('wait', o.wait !== undefined);
     }
     return b;
