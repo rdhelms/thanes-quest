@@ -156,6 +156,8 @@ export const village: RoomDef = {
           { t: 'snowman', x: 252, y: 166, ramp: 'purple' },
         ],
       },
+      // And built again, in a winter that is only a winter.
+      { if: [{ country: 'season:winter' }], props: [{ t: 'snowman', x: 252, y: 166, ramp: 'purple' }] },
     ],
   },
   doors: [
