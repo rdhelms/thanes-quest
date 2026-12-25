@@ -110,3 +110,16 @@ At Fenn's tarn, just been given the next big job. Stopped because the first stor
 ## Sitting 2, the next evening (59 min on the clock)
 
 - It had saved itself. "Continue" is under "Begin a new saga"; I'd have put it on top. But fine.
+- Coming back, it reminds me in one paragraph what I was doing. More TV "previously on". Really good for somebody like me.
+- DOESN'T FIT (small): Fenn's woodpile "stacked to the eaves" is a knee-high pile in the picture. And it's right here and I need wood for Hild's house, but there's no way to take any (no "not yours", just the description).
+- A button offered "Cut a hole in the ice". Did it. "black water wells up into it." And then nothing: no fish, no next thing. The button went. So why offer it? Fishing, I suppose, with a line I haven't got. It should say.
+- Walking a lot of white fields with nothing in them now. Farm, Drovers' Bottom, Common Lane. Pretty, but same-y after the village.
+- A dead man in the trees "stopped walking. It turns, slowly, toward you", and then followed me to the next screen: "What saw you back there has come on after you, following your track." Brrr. Good creepy. 
+- First fight. Guard button goes gold, says "Guard!", I hold it, "Parried!", then Hit. Even I could do that. Took about a minute. Didn't hate it. I'd not want ten. Didn't know why I had to fight him except he was there.
+- DOESN'T FIT (tiny): "It goes down and lies still." There's nothing on the ground. shots/dead-gone.png. And two hares sat there all through a sword fight.
+- The Lee Croft: a cottage with a hole in the roof, and a wolf on the step. I didn't want to kill it and there was a button "Throw them some meat". Off it went. Delighted. More of that please. (It was Hild's meat for the eaves. Oh well.) "Them": it's one wolf.
+- "What does this place need?" is a button, and answers with a plain list: roof (1 wood), 3 wood by the wall, food under the eaves, a fire. That's a farming-game to-do list and I like it.
+- DOESN'T FIT (tiny): a chest "put where whoever has the camp can see it, with the snow kicked off it". There's no camp, only a wolf and an empty house.
+- PHONE: eleven buttons now, six rows of them, and the words above are squeezed to two lines. I have to hunt for the one I want each time and they move about. shots/too-many-buttons.png
+- Mended the roof and the hole went, in the picture. Properly satisfying. Then took three armfuls of wood off the pile by the wall... to stack them in a pile by the wall. DOESN'T FIT, silly, but the pile grew and I liked it anyway.
+- "Chilled" again and ice creeping round the edge of the picture. I get it: hurry up and light the fire.
