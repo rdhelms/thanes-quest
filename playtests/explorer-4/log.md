@@ -597,3 +597,49 @@ DRINK FROM CUP: "Not that one," says Marta, without turning round. "That one is 
 PUZZLE: letting go. Learned from: the word on the stone, my own fire going still, Marta's lips, Runa's "go and look at that hall again", Marta's own two sentences. Passed by typing it. Fair, completely; the best puzzle I've met since I was fourteen, because the solution is talking a woman into the thing she's most frightened of.
 
 TOLD: Marta "Bring me that bottle, and then ask me what you like." HELD. She told me the lot.
+
+## 5h14 to 5h33. After the ring
+
+Marta rakes a coal into a horn box: "A coal knows its own hearth. Breathe on that and it'll bring you back to this one, wherever you are. One, and what you can carry in your arms. Don't sneeze." So that's the way home, and it's a thing with a rule. Good magic.
+
+Then the ring and the place in the barrow that's been swept forty years: "You can have the ring," says Marta. "I'll keep the broom." I'd put that on a wall. In eleven words, that's her.
+
+"You sleep a day and a night without moving, and wake warm, which you had forgotten was possible." 
+- DOESN'T FIT: I woke warm two mornings ago in my own bed, and the game made a point of it. That phrase is also a tic: "Warm again. You had forgotten what it was like" (Asgerd's fire), "which you had forgotten was possible", and now Halla: "I slept... I'd forgotten what it was like."
+
+"There is frost on the inside of the shutters, all the same." So it isn't over. Right way to do it: nobody announces Chapter Two, there's frost.
+
+Tova: "Have you got a name?"... You tell her you have not. She accepts this at once, as a thing that can be mended. "Then you're Biscuit," she says. I laughed. So I've been nameless the whole time and it's a joke AND it's going to matter, I'd bet money. "She had her hand on me the whole time. Da says... I remember it was a very long breath." And "I was going to say something. At midwinter. I had my mouth open for it." She frowns. "It's gone." That pays off Odd's line on the step five hours ago. Two and two.
+
+Marta on what's next: "It's colder every day. I can count, Thane. One hearth doesn't mend that... Next winter will be colder than this one. She'll be eight." SHE'LL BE EIGHT. That's how you give a quest.
+
+Odd gives me twenty-five silver: "That's for the sword, if you bought it. If you didn't, buy it." And: "She's named the bellows. I'm not to tell you what." People have changed. This is what I asked for two hours ago.
+- DOESN'T FIT: buy the shield in the same visit: "says Odd, and goes back to looking at nothing." No he doesn't. His forge is roaring and his girl's alive.
+
+A herder called Hild wants to come and live by my hut, if I'll build her a house: nails given, wood, food and a lit fire so she can see the smoke. Marta says there's three on Halla's floor who need roofs. So the hut-mending I found on my own at the start is a whole thing: put roofs on the empty country and people come and live there. THIS is the system I'd stay up for. It's the opposite of clearing out bandit camps.
+And Marta's small job: reavers sat a fortnight at Thorn Dell with a sledge, taking turns by it "as if there were somebody ill on it." "I don't like what I don't understand at my doors." I want to go this minute.
+
+## 5h33 to 5h53. The kettle, and Thorn Dell
+
+Halla on Fenn: "Back at his tarn. He left a book behind. It's about sheep. I think it was meant as a remark." Laughed. Torunn, who wants a roof: "I've split everything Halla has. Twice. Find me a roof, or I'll start on the tables."
+- DOESN'T FIT: "A small woman in a hood" is by the fire. TALK TO SMALL WOMAN: Torunn, the TALL one, answers. TALK TO HOODED WOMAN: "The game does not know the word 'hooded'."
+
+The Cold Camp: "a ring of stones, long cold, with an iron kettle still hanging over it"... "with its lid frozen on. Whatever was in it is in it still." TAKE KETTLE: "It belongs to whoever is coming back for it." Then it nagged at me, so I tried to open it. Not VETH (VETH makes every pine drop its snow and stand there "green and surprised", lovely). So I lit a fire there. "You sit on your heels and wait, and after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it."
+
+That is the best thing I've found by poking. One point. No quest, no loot, no name. I'd worked it out and it answered me with that. "You drink all of it." If anyone asks me what this game is, it's the tea.
+
+- DOESN'T FIT: and then LOOK says the ring of stones is "long cold", with my fire in it.
+
+Thorn Dell. I'd come with a new sword, for bandits. "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours... We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far." He nods at the spears. "We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit." 
+
+I've had whole RPGs that didn't get one situation that good. And I'd BEEN to the oak and heard "My mother's up there", so I know what he's turning down.
+
+Coal home (it "folds up like a letter"), Marta: "Ragna Toft." She says it as if she had not said it in a long time... "her father burned everything she'd left behind, in the square, so the whole valley could watch... It's Sigga's bakehouse now, the Toft house." And: "it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly." So the magic door's rule is a rule about people. 
+
+Back to him: takes his hand off the sledge "for the first time since you came, and rubs his face with it." "Toft," he says. "She never told us that." / "Outside the door. She'd have liked that better. She never would sit where she was told."
+
+And the game says: "The Elder will be at the ford at first light. So could you be." I'm going.
+
+- DOESN'T FIT: the ford is SOUTH of the village. Thorn Dell is three ridges north and two west, the barrow's north too. Marta's asking them to walk past the barrow, round the village and over the river to leave their spears, then come back. It says "the sledge goes out of the hollow, south, toward Hollowmere". She'd say the Brow. I noticed because I know the country by now, which is a compliment and a complaint.
+
+Tova: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it."
