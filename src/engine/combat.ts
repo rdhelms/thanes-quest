@@ -6,6 +6,7 @@ import { thawAt } from './thaw';
 import { gainSkill, hasPerk } from './growth';
 import { coldBlow, coldBreath } from './cold';
 import { placed } from './heard';
+import { auroraUp } from './rare';
 import { keepStill } from './magic';
 import { parseWild } from './frontier';
 import { all, run } from './rules';
@@ -872,7 +873,7 @@ function updateShots(sim: Sim): void {
  */
 export function mend(sim: Sim, ticks: number, fighting = false): void {
   const p = sim.p;
-  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
+  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'deepwell') ? 2 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick || auroraUp(sim) ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
   if (!fighting) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.02);
   else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
   // Health per hundred seconds, from whatever is worn.

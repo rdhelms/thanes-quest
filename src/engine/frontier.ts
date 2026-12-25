@@ -7,6 +7,8 @@ import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
+import { landPass } from './land';
+import { spied } from './outlook';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
@@ -76,7 +78,7 @@ function namesFor(c: Content, X: number, Y: number): string[] {
 const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ? v[k % v.length] : v);
 /** One of several, by the cell, so that no place has the same one as any that touches it (of four or more). */
 const spread = (X: number, Y: number, n: number): number => (((X + 2 * Y) % n) + n) % n;
-const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
+export const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
 /** Out past the first march, and past the last of those that keep what is inside them tame. */
 const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
 const untamed = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[(c.frontier!.marches.within?.length ?? 0) - 1] ?? Infinity);
@@ -136,6 +138,8 @@ export function nameAt(c: Content, X: number, Y: number): string {
 
 /** How far apart two generated places of a kind must be before they may open their descriptions alike. */
 const OPEN_APART = 4;
+/** And how far apart, if it can be helped, for somebody walking straight from one to the other. */
+const STRAIGHT = 12;
 type Openings = { at: Map<string, string>; used: Map<string, [number, number][]>; ring: number };
 const openCache = new WeakMap<Content, Openings>();
 
@@ -161,7 +165,7 @@ export function openingAt(c: Content, X: number, Y: number): string {
       const here = f.text[biome as Biome] ?? f.text.crags;
       const all = [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
       const start = mix(x, y, f.seed, 47) % all.length;
-      const nearby = (line: string): number => (o!.used.get(line) ?? []).filter(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART).length;
+      const nearby = (line: string): number => (o!.used.get(line) ?? []).reduce((n, [u, v]) => n + (Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART ? 4 : (u === x || v === y) && Math.abs(u - x) + Math.abs(v - y) <= STRAIGHT ? 1 : 0), 0);
       let line = all[start];
       let best = Infinity;
       for (let k = 0; k < all.length && best; k++) {
@@ -286,6 +290,8 @@ export interface MapCell {
   goal?: boolean;
   /** A place with a name of its own: made by hand, or where one of the hand-written sights stands. */
   named?: boolean;
+  /** Not walked to yet, but seen from the top of a hill. */
+  spied?: boolean;
   /** Who has come to live there, since the winter. */
   folk?: string;
 }
@@ -313,6 +319,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
       if (to && !cells.has(k)) cells.set(k, { x: x + STEP[side][0], y: y + STEP[side][1], mark: '', name: '', here: false });
     }
   }
+  spied(c, flags, cells);
   // The player's own hut, under the name they gave it.
   const home = typeof flags['home.at'] === 'string' ? cells.get(key(...((parseWild(flags['home.at'] as string) ?? [NaN, NaN]) as [number, number]))) : undefined;
   if (home) Object.assign(home, { mark: 'home', named: true, name: String(flags['home.name'] ?? c.frontier?.home?.name ?? home.name) });
@@ -685,7 +692,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)));
+      return landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach))));
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
@@ -882,7 +889,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const way = at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east';
       // Not the same words on every screen: from near, what can be made out; from far, one of several ways of putting it.
       const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
-      const look = d <= 2 && a.near ? a.near : looks.length ? looks[mix(X, Y, f.seed, 811) % looks.length] : undefined;
+      const look = d <= 2 && a.near ? a.near : looks.length ? saidAt(looks, X, Y) : undefined;
       sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
@@ -1583,7 +1590,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const byHand = valley?.roads?.[`${X},${Y}`];
   const opening = byHand?.look ?? hold?.cross?.opening ?? (valley ? drawn : openingAt(c, X, Y));
   // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
-  const trail = deadRoad && f.text.deadRoad?.length ? ' ' + f.text.deadRoad[mix(X, Y, f.seed, 307) % f.text.deadRoad.length] : '';
+  const trail = deadRoad && f.text.deadRoad?.length ? ' ' + saidAt(f.text.deadRoad, X, Y) : '';
   const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';
   // What can be seen a long way off, to the north.
   const afar = sighted.filter((a) => a.look && !a.if).map((a) => ' ' + a.look).join('');
@@ -1617,7 +1624,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(rested && deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${deadRestSeen}` })) : []),
     ...(rested && deadRestSeen ? [{ if: c.rest!, look: `${look} ${deadRestSeen}` }] : []),
     ...(left && biome === 'camp' && !bare ? [{ if: [...f.gone!.if, { quiet: true } as Cond], look: f.gone!.look }] : []),
-    ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
+    ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: saidAt(f.text.campQuiet, X, Y) }] : []),
     ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
     ...(hold?.cross?.let ? [{ if: [{ flag: `let.${id}` }], look: describe('', hold.cross.let) }] : []),
     ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),

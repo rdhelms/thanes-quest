@@ -13,6 +13,7 @@ import { mainGround } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import { tellings } from '../src/engine/glimpse';
+import { landHears } from '../src/engine/outlook';
 import { game, offered, says, type, walk } from './helpers';
 
 function memoryStore(): { get(k: string): string | null; set(k: string, v: string): void } {
@@ -802,7 +803,7 @@ describe('the frontier', () => {
       for (const t of r.things ?? []) {
         expect(canReach(seen, t.x, t.y, t.reach ?? 30), `${id} ${t.id}`).toBe(true);
         for (const n of t.nouns) expect(parser.hasNoun(n), `${id} noun ${n}`).toBe(true);
-        for (const line of t.try ?? []) expect(parser.parse(line).ok, line).toBe(true);
+        for (const line of t.try ?? []) expect(parser.parse(line).ok || landHears(line), line).toBe(true);
       }
       for (const s of r.spawns ?? []) expect(content.enemies[s.kind], s.kind).toBeDefined();
       // A different copy of the content generates the identical room.

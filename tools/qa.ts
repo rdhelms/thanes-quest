@@ -24,6 +24,7 @@ import { thawReport } from './thawed';
 import { asksCheck } from './asks';
 import { timesReport } from './times';
 import { newsCheck } from './news';
+import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
@@ -699,7 +700,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1293,6 +1294,7 @@ import { scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
+if (mode === 'repeats') repeatsReport();
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 

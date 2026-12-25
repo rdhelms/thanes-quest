@@ -317,8 +317,16 @@ the game:
   go in the journal; follow their tracks. A bow (tap an animal to shoot at it, or `shoot the deer`),
   or ISKA and a hand, takes them. Ask Toke for a
   snare or buy one from Brekka (set it on a hare's run, see to it after a night) and buy a hook and line from Halla or Brekka (cut a hole in a
-  mere's ice with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
+  mere's ice, or a river's, with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
   fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
+- **The lie of the land.** The country has one shape: heights, woods, meres, march walls and rivers
+  that are the same from wherever they are seen, so the picture's hills are the places that way, and
+  LOOK tells the same thing in words (what is far off is named only once you have been there).
+  `look at the ridge`, `look at the trees`, `look east`, `climb the hill` (which marks what you can see
+  on the map), `follow the river` (up, down), `where is the nearest wood?`. A river rises at a spring,
+  a hot spring (bathe in it) or a fall (go in behind it), runs to a mere, and can be fished. About one
+  night in four, if it is clear, the green light is up, and spells come back twice as fast; now and
+  then by day a great herd goes by to the north.
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
@@ -386,6 +394,7 @@ src/main.ts          browser boot: canvas, keyboard, sound, frame loop
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
 src/ahead.ts         makes the places next door ready while nothing much is happening
+src/crash.ts         Sentry, for crash reports and feedback: fetched, as the map is, after the game is up
 src/chart.ts         the map: a sheet over the whole window, dragged and pinched (its styles in src/chart.css)
 src/inks.ts          how everything on the map is drawn, at the screen's own resolution
 src/sound.ts         switches the sound on, puts it to sleep, and passes on what can be heard
@@ -406,6 +415,8 @@ src/engine/          the engine; nothing in here knows about this particular gam
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   atlas.ts           what the map has on it, and the reckoning of its view
+  land.ts vista.ts   the lie of the land: heights, rivers, what grows; and the painting of it
+  outlook.ts rare.ts the same in words, and what is typed about it; green light, herds, clearings
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
@@ -435,6 +446,7 @@ src/game/            the game itself, as data
   data/spellwork.ts  the uses of each spell, and what each kind of thing says to one
   data/prices.ts     what everything costs, and what moves it
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
+  data/land.ts       how high each kind of country lies, and the words for hills, rivers, trees and ground
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
@@ -600,6 +612,7 @@ npm run qa -- flee       # something has seen a new Thane, who turns and runs: i
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- phrases    # plausible things to type that got no proper answer
+npm run qa -- repeats    # how often walking straight on shows the same sentences or picture again, against targets (VERBOSE=1)
 npm run qa -- words      # words used in descriptions that the parser does not know
 npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
                          # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)

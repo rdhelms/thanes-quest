@@ -154,10 +154,11 @@ describe('the animals', () => {
     const kill = cells().find(([x, y]) => roomOf(content, wildId(x, y))!.things?.some((t) => t.id === 'kill') && roomOf(content, wildId(x, y))!.spawns!.some((s) => s.kind === 'raven'))!;
     const [x, y] = kill;
     const next = ([[x - 1, y, 'east'], [x + 1, y, 'west'], [x, y - 1, 'south'], [x, y + 1, 'north']] as [number, number, string][]).find(([a, b]) => roomOf(content, wildId(a, b)) && kindIn('raven').indexOf(wildId(a, b)) < 0)!;
+    const ravens = (way: string) => new RegExp(content.wildlife!.signs.ravens.map((s) => s.replace('%w', way)).join('|'));
     const sim = when(0.3, wildId(next[0], next[1]));
-    expect(type(sim, 'look').join(' ')).toMatch(new RegExp(`To the ${next[2]}, ravens`));
+    expect(type(sim, 'look').join(' ')).toMatch(ravens(next[2]));
     const night = when(0.8, wildId(next[0], next[1]));
-    expect(type(night, 'look').join(' ')).not.toMatch(/ravens are going round/);
+    expect(type(night, 'look').join(' ')).not.toMatch(ravens('.*'));
   });
 });
 
@@ -206,7 +207,7 @@ describe('snares', () => {
 });
 
 describe('fishing', () => {
-  const mere = cells().map(([x, y]) => wildId(x, y)).find((id) => roomOf(content, id)!.things?.some((t) => t.id === 'hole'))!;
+  const mere = cells().filter(([x, y]) => kindAt(content, x, y) === 'mere').map(([x, y]) => wildId(x, y)).find((id) => roomOf(content, id)!.things?.some((t) => t.id === 'hole'))!;
 
   it('wants a hole cut in the ice, a hook and line, and an hour at a time; fewer bite the more are taken', () => {
     const sim = when(0.2, mere, 160, 150);

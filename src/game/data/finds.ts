@@ -44,6 +44,9 @@ const icebox: FindDef = {
     'A lump of dirty ice lies here, as big as a barrel, with something square inside it.',
     'There is a hump of ice here with corners showing through it: a box, by the shape.',
     'Something has been frozen into a block of ice here, and it has straight sides.',
+    'Under a skin of ice as thick as your arm there is a box, or something shaped like one.',
+    'You nearly walk past it: a lump of ice with a lid in it.',
+    'There is a corner of worked wood sticking out of the ice here, and the rest of it inside.',
   ],
   seenWhen: [
     { if: [opened, thawed], seen: 'A box stands open in a puddle of ice at the foot of a drift.' },

@@ -8,6 +8,7 @@
 // the wolves of the country be heard at night. None of it changes the game, and none of it knows
 // how a sound is made: that is the browser's business (see soundscape.ts).
 
+import { heightAt, inLand } from './land';
 import { cellOf, keeperAt, made, parseWild, roomOf, wildId, type Side } from './frontier';
 import { coming, hostile, hushed, keeping } from './combat';
 import { mix, stream } from './noise';
@@ -73,7 +74,7 @@ const space = (sim: Sim): Heard['space'] => (outdoor(sim) ? 'open' : sim.room.da
 const pines = new WeakMap<RoomDef, number>();
 function treesIn(def: RoomDef): number {
   let n = pines.get(def);
-  if (n === undefined) pines.set(def, (n = Math.min(1, (def.scene.layers.filter((l) => l.t === 'treeline').length + def.scene.props.filter((p) => p.t === 'pine').length) / 8)));
+  if (n === undefined) pines.set(def, (n = Math.min(1, (def.scene.layers.reduce((n, l) => n + (l.t === 'treeline' ? 1 : l.t === 'ground' && l.wood ? 2 : 0), 0) + def.scene.props.filter((p) => p.t === 'pine').length) / 8)));
   return n;
 }
 
@@ -89,6 +90,8 @@ export function heard(sim: Sim): Heard {
     if (vol > out.fire.vol) out.fire = { vol, pan: at.pan };
   }
   const river = sim.room.scene.layers.find((l) => l.t === 'river');
+  // Out in the country a river makes no sound under its ice, but where it is falling, or once the thaw is on.
+  const stream = sim.room.scene.layers.some((l) => l.t === 'stream');
   if (river) out.water = { vol: placed(sim, x, Number((river as { y?: number }).y ?? y), 70).vol, pan: 0 };
   if (where === 'vault') return out;
   if (where === 'room') {
@@ -106,7 +109,12 @@ export function heard(sim: Sim): Heard {
   out.fog = sky === 'fog';
   // Once the thaw is on, water runs under everything.
   const thaw = thawAt(sim);
-  if (thaw && out.water.vol < 0.22 * thaw) out.water = { vol: 0.22 * thaw, pan: 0 };
+  const running = (stream ? 0.4 : 0.22) * thaw;
+  if (thaw && out.water.vol < running) out.water = { vol: running, pan: 0 };
+  if (!thaw && sim.room.things?.some((t) => t.id === 'hotspring')) out.water = { vol: 0.3, pan: 0 };
+  // It blows harder on the heights, and passes over a hollow.
+  const at = inLand(sim.content, sim.state.room);
+  if (at && out.wind) out.wind = Math.max(0.15, out.wind + 0.12 * Math.max(-1.5, Math.min(2.5, heightAt(sim.content, ...at))));
   return out;
 }
 

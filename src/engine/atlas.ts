@@ -95,7 +95,7 @@ export function atlas(sim: Sim): Atlas {
 export function placeName(sim: Sim, a: Atlas, dx: number, dy: number): { name: string; away: string } {
   const s = a.at.get(`${a.x + dx},${a.y + dy}`);
   const folk = s?.folk ? `, ${s.folk}` : '';
-  const name = !dx && !dy ? (s ? s.name + folk : sim.room.name) : s?.mark || s?.goal ? s.name + folk || 'Where you have been sent' : s ? 'Not yet walked' : 'Unknown country';
+  const name = !dx && !dy ? (s ? s.name + folk : sim.room.name) : s?.spied && !s.name ? 'Seen from a height' : s?.mark || s?.goal ? s.name + folk || 'Where you have been sent' : s ? 'Not yet walked' : 'Unknown country';
   const away = [dy < 0 ? `${-dy} north` : dy > 0 ? `${dy} south` : '', dx < 0 ? `${-dx} west` : dx > 0 ? `${dx} east` : ''].filter(Boolean).join(', ');
   return { name, away };
 }

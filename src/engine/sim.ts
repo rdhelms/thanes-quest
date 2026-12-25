@@ -11,6 +11,7 @@ import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { howls } from './heard';
+import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
@@ -656,8 +657,8 @@ export class Sim {
     // What grows wild comes back a while after it was taken; a flower that opens only at night is not there by day.
     const gone = (t: ThingDef): boolean => rs.gone.includes(t.id) && !(t.regrow && tick - (rs.goneAt?.[t.id] ?? tick) >= t.regrow);
     const now = (t: ThingDef): boolean => !t.when || (t.when === 'night' ? this.daylight() <= 0.35 : this.daylight() > 0.35);
-    // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm.
-    const shows = (t: ThingDef): boolean => (!t.take || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
+    // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm. (At the foot of a fall the ice needs no clear night.)
+    const shows = (t: ThingDef): boolean => (!t.take || t.id.startsWith('fall.') || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
     const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)) && all(this, t.if));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
@@ -1036,6 +1037,7 @@ export class Sim {
     if (p.dead) return;
     this.updateActors();
     wildTick(this);
+    rareTick(this);
     settleTick(this);
     howls(this);
     updateCombat(this);

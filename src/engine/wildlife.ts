@@ -11,7 +11,7 @@
 
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
-import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
+import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { placed } from './heard';
 import { mix, stream } from './noise';
@@ -230,15 +230,10 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   if (ice && !iceTaken) {
     const hx = Math.round(Number(ice.x ?? 160) + (r() - 0.5) * Number(ice.rx ?? 40) * 0.6);
     const hy = Math.round(Number(ice.y ?? 156));
-    const hole = `hole.${id}`;
-    things.push({ id: 'hole', nouns: ['hole'], x: hx, y: hy, reach: 30, hidden: true, look: w.words.holeLook, lookWhen: [{ if: [{ due: hole }], look: w.words.holeSkinned }] });
-    when.push({ if: [{ flag: hole }, { not: { due: hole } }], props: [{ t: 'icehole', x: hx, y: hy, v: 'cut' }] }, { if: [{ flag: hole }, { due: hole }], props: [{ t: 'icehole', x: hx, y: hy, v: 'skin' }] });
-    // ISKA over an open hole closes it again: water stills, and is ice.
-    // VETH breaks it open. Both before what the mere has to say to either word.
-    rules.unshift(
-      { on: 'iska', if: [{ flag: hole }, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
-      { on: 'veth', if: [{ wild: 'atHole' }], do: [{ run: 'wildHole' }] },
-    );
+    const hole = iceHole(w, id, hx, hy);
+    things.push(hole.thing);
+    when.push(...hole.when);
+    rules.unshift(...hole.rules);
   }
   // The deer's trodden way can be followed, and read for how new it is: it is not "no prints here".
   const way = things.find((t) => t.id === 'herdway');
@@ -256,6 +251,21 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   // ISKA where something is about: whatever it was doing, it is doing no longer.
   for (const kind of [...placed]) if (w.words[`iska.${kind}`]) rules.push({ on: 'iska', if: [{ life: kind, held: true }], do: [{ say: w.words[`iska.${kind}`] }] });
   return { ...def, spawns, things, rules, scene: { ...def.scene, layers, when } };
+}
+
+/** Where a hole could be cut in the ice of a mere or a river, and fished through: the thing, the hole as drawn, and what the words do to it. */
+export function iceHole(w: WildlifeDef, id: string, x: number, y: number): { thing: ThingDef; when: NonNullable<RoomDef['scene']['when']>; rules: Rule[] } {
+  const hole = `hole.${id}`;
+  return {
+    thing: { id: 'hole', nouns: ['hole'], x, y, reach: 30, hidden: true, look: w.words.holeLook, lookWhen: [{ if: [{ due: hole }], look: w.words.holeSkinned }] },
+    when: [{ if: [{ flag: hole }, { not: { due: hole } }], props: [{ t: 'icehole', x, y, v: 'cut' }] }, { if: [{ flag: hole }, { due: hole }], props: [{ t: 'icehole', x, y, v: 'skin' }] }],
+    // ISKA over an open hole closes it again: water stills, and is ice.
+    // VETH breaks it open. Both before what the mere has to say to either word.
+    rules: [
+      { on: 'iska', if: [{ flag: hole }, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
+      { on: 'veth', if: [{ wild: 'atHole' }], do: [{ run: 'wildHole' }] },
+    ],
+  };
 }
 
 const listed = (xs: string[]): string => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('; ')}; and ${xs[xs.length - 1]}`);
@@ -957,7 +967,7 @@ export function wildLine(sim: Sim, line: string): string {
   if (/^\s*(?:take up|lift|collect|pull up)\s+(?:the\s+|my\s+)?(?:snare|trap)s?\b/i.test(line)) return 'take trap';
   if (/^\s*(?:check|see to|empty|go to|visit)\s+(?:the\s+|my\s+)?(?:snare|trap)s?\b/i.test(line)) return 'check trap';
   // "Cut a hole in the ice", "break the ice", "make a hole".
-  if (/^\s*(?:cut|chop|hack|break|smash|make|bore|open)\s+(?:a\s+|the\s+)?(?:hole|ice|tarn)\b/i.test(line) && (sim.room.things ?? []).some((t) => t.id === 'hole')) return 'chop hole';
+  if (/^\s*(?:cut|chop|hack|break|smash|make|bore|open)\s+(?:a\s+|the\s+)?(?:hole|ice|tarn|river)\b/i.test(line) && (sim.room.things ?? []).some((t) => t.id === 'hole')) return 'chop hole';
   // "Go fishing", "fish through the hole", "ice fish".
   if (/^\s*(?:go\s+fishing|ice\s*fish(?:ing)?|fish\b.*|drop\s+(?:a|the|my)\s+line.*|sit\s+and\s+fish.*)$/i.test(line)) return 'fish';
   return line;
@@ -972,11 +982,11 @@ export function wildAbout(sim: Sim): string {
   const st = sim.state.flags[`snare.${sim.state.room}`] ? snareState(sim) : 'none';
   if (st !== 'none') out.push(st === 'hare' ? w.words.aboutSnareHare : w.words.aboutSnare);
   // Signs of what is not to be seen just now: a hare's run, until new snow lies on it, and fish going by under the ice.
-  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(w.words.aboutRun);
+  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(saidAt(w.signs.run, ...here));
   const ice = (sim.room.things ?? []).some((t) => t.id === 'hole') && !wildTest(sim, 'hole');
-  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(w.words.aboutFish);
+  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(saidAt(w.signs.fish, ...here));
   const ravens = ravensNear(sim);
-  if (ravens.length) out.push(w.words.ravensAfar.replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
+  if (ravens.length) out.push(saidAt(w.signs.ravens, ...here).replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
   return out.join(' ');
 }
 

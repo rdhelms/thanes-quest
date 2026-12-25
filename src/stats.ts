@@ -9,14 +9,14 @@
 // Feedback is another matter: words the player writes and chooses to send (src/feedback.ts). It
 // goes through Sentry too, whatever the settings say, since pressing Send is asking for it to be
 // sent; but nothing else goes with it.
+//
+// Sentry itself (src/crash.ts) is no part of the first download: it is fetched once the game is up,
+// or at once if anything goes wrong before then, which is kept until it comes and handed over.
 
-import * as Sentry from '@sentry/browser';
 import { everyFrame } from './frames';
 import { TICK_MS, type Shell } from './engine/shell';
 import type { Batch, Beat } from '../worker/play';
 
-/** Where crash reports and feedback go (Sentry project thanes-quest). A DSN is public by design. */
-const DSN = 'https://6c24dc4438d0551e51cc57db9633cab2@o4506797212303360.ingest.us.sentry.io/4512581356552192';
 /** The commit this build was made from (vite.config.ts). */
 export const VERSION: string = import.meta.env.VITE_COMMIT ?? 'dev';
 /** How often a batch is sent while there is something to send, and how often a pulse is taken. */
@@ -24,7 +24,7 @@ const FLUSH_MS = 15000;
 const PULSE_MIN = 2;
 
 /** Has the player, or their browser, said no to statistics and crash reports? */
-function declined(shell?: Shell): boolean {
+export function declined(shell?: Shell): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   return nav.doNotTrack === '1' || nav.globalPrivacyControl === true || !(shell ? shell.settings.stats : askedFor());
 }
@@ -38,16 +38,51 @@ function askedFor(): boolean {
   }
 }
 
-/**
- * Something that went wrong and was got over (a game that could not be saved, say): the player
- * plays on, and it is reported all the same.
- */
-export function report(what: string, error: unknown): void {
-  Sentry.captureException(error, { tags: { trouble: what } });
+type Crash = typeof import('./crash');
+let crash: Crash | undefined;
+let coming: Promise<Crash | undefined> | undefined;
+let how: Parameters<Crash['startSentry']> | undefined;
+/** What went wrong before Sentry was there to hear of it. */
+const kept: { error: unknown; what?: string }[] = [];
+
+/** Sentry, fetched the first time it is wanted. Where it cannot be had, it is asked for again the next time. */
+function fetched(): Promise<Crash | undefined> {
+  return (coming ??= import('./crash').then(
+    (c) => {
+      unwatch();
+      c.startSentry(...how!);
+      crash = c;
+      for (const k of kept.splice(0)) c.caught(k.error, k.what);
+      return c;
+    },
+    () => (coming = undefined),
+  ));
 }
 
-/** An error made on purpose, to see that errors arrive, begins with these words (after its kind, if that is given); it is kept apart from the players' own. */
-const TEST = /(^|: )Test error\b/;
+const wrong = (e: ErrorEvent): void => early(e.error ?? new Error(e.message));
+const refused = (e: PromiseRejectionEvent): void => early(e.reason);
+function early(error: unknown, what?: string): void {
+  if (kept.length < 10) kept.push({ error, what });
+  void fetched();
+}
+function unwatch(): void {
+  window.removeEventListener('error', wrong);
+  window.removeEventListener('unhandledrejection', refused);
+}
+
+/**
+ * Listen for crashes from before the game is up, so that a game that does not come up at all is
+ * heard of too: `of` gives the game once there is one. With `keep`, nothing leaves the page: what
+ * would have been sent is kept in `outbox` instead, and shown in the console.
+ */
+export function watchCrashes(of: () => Shell | undefined, touch: boolean, keep = false): void {
+  how = [of, touch, keep, outbox];
+  window.addEventListener('error', wrong);
+  window.addEventListener('unhandledrejection', refused);
+}
+
+/** The game is up, and the line is free: fetch what listens for the rest of the visit. */
+export const listenOn = (): void => void fetched();
 
 /**
  * What would have gone to Sentry from a copy run locally, which sends nothing: each envelope, as
@@ -56,83 +91,13 @@ const TEST = /(^|: )Test error\b/;
 export const outbox: unknown[][] = [];
 
 /**
- * Sentry, for crash reports and for feedback. It is started before the game is, so that a game that
- * does not come up at all is heard of too: `of` gives the game once there is one. With `keep`, nothing leaves the page: what would
- * have been sent is kept in `outbox` instead, and shown in the console.
+ * Something that went wrong and was got over (a game that could not be saved, say): the player
+ * plays on, and it is reported all the same.
  */
-export function startSentry(of: () => Shell | undefined, touch: boolean, keep = false): void {
-  Sentry.init({
-    dsn: DSN,
-    release: `thanes-quest@${VERSION}`,
-    environment: keep ? 'local' : 'production',
-    sendDefaultPii: false,
-    // Counts of what was not sent are themselves sent, unless told not to.
-    sendClientReports: false,
-    // A session is counted as the page opens, whatever beforeSend says: not for anyone who has said no.
-    integrations: (all) => all.filter((i) => i.name !== 'BrowserSession' || !declined(of())),
-    ...(keep
-      ? {
-          transport: (options: Parameters<typeof Sentry.createTransport>[0]) =>
-            Sentry.createTransport(options, async (req) => {
-              const body = typeof req.body === 'string' ? req.body : new TextDecoder().decode(req.body);
-              const items = body.split('\n').filter(Boolean).map((l) => JSON.parse(l) as unknown);
-              outbox.push(items);
-              console.info('[sentry, not sent]', items);
-              return { statusCode: 200 };
-            }),
-        }
-      : {}),
-    beforeSend: (event) => {
-      const shell = of();
-      if (declined(shell)) return null;
-      event.tags = { ...event.tags, room: shell?.sim.state.room ?? 'none', controls: touch ? 'touch' : 'keys' };
-      // A browser driven by a program is a tester, or a crawler: marked, so as not to be taken for a player.
-      if (navigator.webdriver) event.tags.driven = 'yes';
-      if (event.exception?.values?.some((e) => TEST.test(e.value ?? ''))) event.environment = 'test';
-      return event;
-    },
-  });
-  // beforeSend never sees feedback. What the SDK would add to it by itself (the clicks and console
-  // lines before it, the locale and time zone) is no part of what the player was told is sent.
-  Sentry.addEventProcessor((event) => {
-    if (event.type !== 'feedback') return event;
-    delete event.breadcrumbs;
-    delete event.user;
-    delete event.extra;
-    if (event.contexts) delete event.contexts.culture;
-    return event;
-  });
-}
+export const report = (what: string, error: unknown): void => (crash ? crash.caught(error, what) : early(error, what));
 
-/**
- * Send a player's words, with where they are in the game, as Sentry user feedback. Resolves once
- * Sentry has taken it (true), or it could not be sent (false).
- */
-export function sendFeedback(shell: Shell, touch: boolean, message: string, email: string): Promise<boolean> {
-  const client = Sentry.getClient();
-  if (!client) return Promise.resolve(false);
-  const w = shell.whereabouts();
-  const controls = touch ? 'touch' : 'keys';
-  return new Promise((resolve) => {
-    let id = '';
-    const done = (ok: boolean): void => {
-      clearTimeout(timer);
-      off();
-      resolve(ok);
-    };
-    const timer = setTimeout(() => done(false), 20000);
-    const off = client.on('afterSendEvent', (event, response) => {
-      if (event.event_id === id) done(typeof response?.statusCode === 'number' && response.statusCode >= 200 && response.statusCode < 300);
-    });
-    Sentry.withScope((scope) => {
-      // Tags, to sort feedback by; the rest as a context, to read.
-      scope.setTags({ room: w.room, story: w.story, controls, version: VERSION });
-      scope.setContext('game', { place: w.place, room: w.room, story: w.story, score: w.score, minutes: w.minutes, day: w.day, controls, version: VERSION, quests: w.quests });
-      scope.setContext('recent', { lines: w.recent.join('\n') });
-      id = Sentry.captureFeedback({ message, ...(email ? { email } : {}), source: 'game', url: location.origin + location.pathname }, {}, scope);
-    });
-  });
-}
+/** Send a player's words (see crash.ts): true once they are taken, false if they could not be sent. */
+export const sendFeedback = async (shell: Shell, touch: boolean, message: string, email: string): Promise<boolean> => (await fetched())?.sendFeedback(shell, touch, message, email) ?? false;
 
 /** The anonymous play statistics (see the README): a beat for each moment worth counting. */
 export function startStats(shell: Shell, touch: boolean): void {

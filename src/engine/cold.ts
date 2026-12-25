@@ -199,6 +199,9 @@ export function drift(sim: Sim): number {
   const c = sim.content.cold!;
   if (c.spare && all(sim, c.spare)) return 0;
   if (fireNear(sim)) return c.fire;
+  // By a hot spring it is as warm as by a fire.
+  const hot = sim.room.things?.find((t) => t.id === 'hotspring');
+  if (hot && sim.within(hot.x, hot.y, 60)) return c.fire;
   if (sim.room.scene.kind !== 'outdoor') return c.roof;
   if (!sim.afield()) return c.home;
   if (c.warmAt?.includes(sim.state.room)) return c.roof;

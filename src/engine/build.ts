@@ -9,11 +9,12 @@ import './under';
 import './passes';
 import './deep';
 import './steads';
+import './vista';
 import { Scene, lightPass } from './scene';
 import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 
 /** Layers that only paint: they have no say in where can be walked. */
-const PAINT = new Set(['sky', 'whiteout', 'mountains', 'treeline', 'snow', 'path', 'tufts', 'prints', 'ice']);
+const PAINT = new Set(['sky', 'whiteout', 'mountains', 'treeline', 'snow', 'path', 'tufts', 'prints', 'ice', 'land', 'ground', 'stream']);
 
 /**
  * Just the ground of a scene, to find out where can be walked: the same `ctl` and `walkTop` as
