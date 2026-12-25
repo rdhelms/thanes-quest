@@ -186,8 +186,7 @@ export function slick(sim: Sim, x: number, y: number): boolean {
 }
 
 /** What stands at a spot and is tall enough to stop an arrow, or somebody running. */
-export function solid(sim: Sim, x: number, y: number): boolean {
-  const sc = sim.scene();
+export function solid(sim: Sim, x: number, y: number, sc = sim.scene()): boolean {
   const [i, j] = [Math.round(x), Math.round(y)];
   if (i < 0 || i >= PW || j < sc.walkTop || j >= PH) return false;
   return sc.blocked(i, j) && sc.pri[Math.max(0, j - 14) * PW + i] >= j - 8;
@@ -407,8 +406,7 @@ export function scent(sim: Sim, a: ActorState): number {
 export const laden = (sim: Sim): number => Math.max(0, Math.min(1, (sim.load() / sim.limit() - HEAVY) / (1 - HEAVY)));
 export const asideCost = (sim: Sim): number => Math.round(ASIDE * (1 + laden(sim)));
 
-const clear = (sim: Sim, x: number, y: number): boolean => {
-  const sc = sim.scene();
+const clear = (sim: Sim, x: number, y: number, sc = sim.scene()): boolean => {
   return x > 9 && x < PW - 10 && y > sc.walkTop + 1 && y < PH - 3 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
 };
 
@@ -556,11 +554,14 @@ function giveIn(sim: Sim): void {
   }
 }
 
+const STANDS: Record<string, string> = {
+  pine: 'tree', hungpine: 'tree', greatoak: 'tree', deadtree: 'tree', hangtree: 'tree', boulder: 'boulder', crag: 'rock', stone: 'stone', tallystone: 'stone', dolmen: 'stones', cairn: 'cairn',
+  tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel',
+};
 /** What the thing standing at a spot is called, for somebody with their back to it. */
 function standing(sim: Sim, x: number, y: number): string {
-  const kinds: Record<string, string> = { pine: 'tree', oak: 'tree', greatoak: 'tree', deadtree: 'tree', birch: 'tree', boulder: 'rock', crag: 'rock', menhir: 'stone', stone: 'stone', cairn: 'cairn' };
-  const near = (sim.room.scene.props ?? []).map((p) => ({ p, d: Math.hypot(p.x - x, (p.y - y) * 2) })).sort((a, b) => a.d - b.d)[0];
-  return (near && near.d < 40 && kinds[near.p.t]) || (sim.room.scene.kind === 'outdoor' ? 'rock' : 'wall');
+  const near = (sim.room.scene.props ?? []).filter((p) => STANDS[p.t]).map((p) => ({ p, d: Math.hypot(p.x - x, (p.y - y) * 2) })).sort((a, b) => a.d - b.d)[0];
+  return near && near.d < 70 ? STANDS[near.p.t] : sim.room.scene.kind === 'outdoor' ? 'rock' : 'wall';
 }
 
 /** An arrow in a tree: said when it was the player's, or was meant for them. */
@@ -569,19 +570,30 @@ export function stopped(sim: Sim, s: Shot): void {
   sim.note(words(sim).stopped[s.from === 'player' ? 'yours' : 'theirs'].replace('%s', standing(sim, s.x, s.y)));
 }
 
+type Cover = { x: number; y: number; what: string } | null;
+/** The last answer, which holds for as long as nobody has moved: it is asked for at every picture drawn. */
+const lastCover = new WeakMap<Sim, { key: string; at: Cover }>();
+
 /** The nearest spot with something solid beside it; from a bow, the nearest with something solid in between. */
-function coverSpot(sim: Sim): { x: number; y: number; what: string } | null {
+function coverSpot(sim: Sim): Cover {
   const p = sim.p;
   const bow = fightOn(sim).find((a) => defOf(sim, a).ai === 'archer');
-  let best: { x: number; y: number; what: string; d: number } | null = null;
-  for (let y = Math.round(p.y) - 40; y <= p.y + 40; y += 4)
-    for (let x = Math.round(p.x) - 88; x <= p.x + 88; x += 4) {
-      const d = Math.hypot(x - p.x, (y - p.y) * 2);
-      if ((best && d >= best.d) || !clear(sim, x, y)) continue;
-      const side = [-12, 12].find((s) => solid(sim, x + s, y) && (!bow || Math.sign(bow.x - x) === Math.sign(s)));
-      if (side) best = { x, y, d, what: standing(sim, x + side, y) };
+  const [px, py] = [Math.round(p.x / 4) * 4, Math.round(p.y / 4) * 4];
+  const key = `${sim.state.room} ${px} ${py} ${bow ? Math.round(bow.x / 8) : ''}`;
+  const last = lastCover.get(sim);
+  if (last?.key === key) return last.at;
+  const sc = sim.scene();
+  let best: { x: number; y: number; side: number; d: number } | null = null;
+  for (let y = py - 40; y <= py + 40; y += 4)
+    for (let x = px - 88; x <= px + 88; x += 4) {
+      const d = Math.hypot(x - px, (y - py) * 2);
+      if (best && d >= best.d) continue;
+      const side = [-12, 12].find((s) => (!bow || Math.sign(bow.x - x) === Math.sign(s)) && solid(sim, x + s, y, sc));
+      if (side && clear(sim, x, y, sc)) best = { x, y, d, side };
     }
-  return best;
+  const at = best && { x: best.x, y: best.y, what: standing(sim, best.x + best.side, best.y) };
+  lastCover.set(sim, { key, at });
+  return at;
 }
 const hidden = (sim: Sim): boolean => {
   const bow = fightOn(sim).find((a) => defOf(sim, a).ai === 'archer');
@@ -684,7 +696,9 @@ const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [/^(?:drop|throw down|throw off|let go of|put down) (?:the |my )?(?:pack|bag|load|everything)$/, dropPack, 'fight'],
   [/^(?:let|allow) (?:the \w+ |him |her |them |it |\w+ )+?(?:go|leave|live)$|^(?:spare|release|free|forgive)(?: .*)?$|^(?:go|leave|go home|be off|get out|run)$|^(?:tell|order) (?:him|her|them|the \w+) to (?:go|leave|run|get out|go home|be off)$|^show mercy$/, (sim) => spare(sim, false), 'knees'],
   [/^(?:take|rob|empty|search|demand|get|ask for) (?:(?:the|his|her|their) )?(?:\w+'s? )?(?:purses?|silver|money|key|him|her|them)$|^rob(?: .*)?$/, (sim) => spare(sim, true), 'knees'],
-  [/^(?:strike|cut|kill|finish|execute|murder|slay|put)(?: (?:the \w+|him|her|them|it))?(?: down| to the sword)?$/, strikeDown, 'knees'],
+  [/^(?:strike|cut) (?:(?:the )?\w+(?: \w+)?) down$|^(?:kill|finish|execute|murder|slay) (?:the )?\w+(?: \w+)?$|^put (?:the \w+|him|her|them) to the sword$/, strikeDown, 'knees'],
+  // A blow too many, from somebody still in the swing of it, is not that.
+  [/^(?:strike|hit|attack|swing|stab|kill|cut|punch|kick)(?: .*)?$/, (sim) => handsUp(sim, onKnees(sim)[0]), 'knees'],
 ];
 
 const QUIET = /^(?:(?:step|move) (?:aside|out of (?:the|its|his|her) way)|dodge|sidestep|duck|stand (?:your|my) ground|back away|swing (?:the|my) torch)$/;
@@ -719,7 +733,7 @@ export function fightOffers(sim: Sim): { label: string; line: string }[] {
   const cost = asideCost(sim);
   out.push({ label: p.sp < cost * 0.6 ? 'Step aside (no breath left)' : `Step aside (${cost} breath${laden(sim) > 0 ? ', heavy pack' : ''})`, line: 'step aside' });
   out.push({ label: p.sp < p.maxSp * 0.6 ? 'Stand, and get your breath' : 'Stand your ground', line: 'stand your ground' });
-  out.push({ label: 'Back away, facing them'.replace('them', foes.length > 1 ? 'them' : isMan(defOf(sim, foes[0])) ? 'the blade' : 'it'), line: 'back away' });
+  out.push({ label: `Back away, facing ${foes.length > 1 || isMan(defOf(sim, foes[0])) ? 'them' : 'it'}`, line: 'back away' });
   const men = robbers(sim);
   if (men.length && p.gold > 0) out.push({ label: `Give them ${ransom(sim)} silver to stop`, line: 'yield' });
   const beast = hungry(sim);

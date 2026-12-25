@@ -736,7 +736,7 @@ function runner(ticks: number): void {
       };
       for (; t < ticks && !p.dead; t++) {
         const sc = sim.scene();
-        const foes = sim.rs.actors.filter((a) => alive(a) && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
+        const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
         const near = Math.min(999, ...foes.map((a) => Math.hypot(a.x - p.x, (a.y - p.y) * 2)));
         const ex = sim.room.exits ?? {};
         const edge = (side: string): [number, number] => (side === 'e' ? [PWx - 7, p.y] : side === 'w' ? [6, p.y] : side === 'n' ? [p.x, sc.walkTop + 1] : [p.x, 198]);

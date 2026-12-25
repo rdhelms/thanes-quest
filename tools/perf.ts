@@ -110,7 +110,7 @@ const brink = (x: number, y: number, tick: number, sky: string): Sim => {
 const saved = (sim: Sim): Record<string, string> => ({
   'thanes-quest:save:auto': JSON.stringify({ v: 1, content: content.saveVersion, label: 'Measured', state: sim.state }),
   // No statistics: nothing that is not the game's own work.
-  'thanes-quest:settings': JSON.stringify({ stats: false }),
+  'thanes-quest:settings': JSON.stringify({ stats: false, waits: false }), // (A fight that waits is a picture standing still: the work is in one that does not.)
 });
 
 // ---------------------------------------------------------------------------------------------

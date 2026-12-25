@@ -571,7 +571,7 @@ export class Shell {
     const sim = this.sim;
     const p = sim.p;
     if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.slip) return false;
-    if (this.bound || this.errand || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
+    if (this.bound || this.errand || this.rush || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
     return !sim.rs.shots.some((s) => s.drop === undefined && !((s.held ?? 0) > 0)) && fightOn(sim).length > 0;
   }
 
@@ -595,7 +595,7 @@ export class Shell {
     }
     if (!begun) return;
     this.beat = 0;
-    this.bound = this.errand = null;
+    this.bound = this.errand = this.rush = null;
     this.tapDir = [0, 0];
     this.balked = this.held.size > 0;
   }
@@ -793,6 +793,8 @@ export class Shell {
         : p.dir === 'down' ? dy > -3 && dy < far / 2 && Math.abs(dx) <= 15
         : dy < 3 && dy > -far / 2 && Math.abs(dx) <= 15;
       if (inArc) this.strike();
+      // In a fight that waits, that is one thing to do, not two.
+      else if (this.settings.waits && fightOn(this.sim).includes(at.foe) && Math.hypot(dx, dy * 2) < 90) (this.rush = { id: at.foe.id, n: 60 }), this.takes(2);
       // Walking at it turns the player to face it, and the next click strikes.
       else this.walkTo(Math.round(at.foe.x), Math.round(at.foe.y));
     } else if (at.k === 'look') {
@@ -960,6 +962,8 @@ export class Shell {
   }
 
   private direction(): [number, number] {
+    const go = this.closing();
+    if (go) return go;
     const h = this.held;
     const keys: [number, number] = [(h.has('ArrowRight') ? 1 : 0) - (h.has('ArrowLeft') ? 1 : 0), (h.has('ArrowDown') ? 1 : 0) - (h.has('ArrowUp') ? 1 : 0)];
     const b = this.bound;
@@ -1352,7 +1356,45 @@ export class Shell {
     if (!this.modal) this.resume();
   }
 
+  /** A foe being gone at, to be struck as soon as it is in reach, and for how many ticks more. */
+  private rush: { id: string; n: number } | null = null;
+  /** The next step of that; null if there is nobody to go at, or they are there. */
+  private closing(): [number, number] | null {
+    const r = this.rush;
+    if (!r) return null;
+    const a = this.sim.rs.actors.find((b) => b.id === r.id);
+    const p = this.sim.p;
+    if (!a || !hostile(this.sim, a) || r.n-- <= 0 || this.held.size || this.tapDir[0] || this.tapDir[1]) return (this.rush = null);
+    const [dx, dy] = [a.x - p.x, a.y - p.y];
+    if (Math.abs(dx) < 23 && Math.abs(dy) <= 6) {
+      this.rush = null;
+      this.queue.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
+      this.sent = [0, 0];
+      this.beat = Math.max(this.beat, 8);
+      return [0, 0];
+    }
+    this.beat = Math.max(this.beat, 2);
+    return [Math.abs(dx) >= 20 ? Math.sign(dx) : 0, Math.abs(dy) > 4 ? Math.sign(dy) : 0];
+  }
+  /** Whoever a blow is meant for, when nobody is in reach of it: what is left open, or else the nearest. */
+  private meant(noun?: string): ActorState | undefined {
+    const sim = this.sim;
+    const p = sim.p;
+    if (!this.settings.waits || (p.weapon && this.content.items[p.weapon]?.kind === 'bow')) return undefined;
+    const off = (a: ActorState): number => Math.hypot(a.x - p.x, (a.y - p.y) * 2) - (a.ai.open > 0 ? 60 : 0);
+    const all_ = noun ? sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(sim, a) && !((a.ai.lag ?? 0) > 0) && this.content.enemies[a.ref].nouns.includes(noun)) : fightOn(sim).filter((a) => off(a) < 90);
+    const a = all_.sort((x, y) => off(x) - off(y))[0];
+    return a && !(Math.abs(a.x - p.x) < 24 && Math.abs(a.y - p.y) <= 8) ? a : undefined;
+  }
+
   private strike(at?: string): void {
+    const far = at ? undefined : this.meant();
+    if (far) {
+      this.rush = { id: far.id, n: 60 };
+      this.bound = this.errand = null;
+      this.takes(2);
+      return;
+    }
     this.queue.push(at ? { t: 'attack', at } : { t: 'attack' });
     this.takes(5);
   }
@@ -1410,10 +1452,13 @@ export class Shell {
   /** A blow or a guard asked for in words, in a fight: the same as the key for it. */
   private blow(line: string): boolean {
     const m = /^(?:(strike|swing|hit|attack|stab)|guard|block|parry|defend|raise (?:my |your |the )?(?:guard|shield))(?: (?:out|now|it|them|him|her|myself))?$/i.exec(line.trim());
+    // Said of something further off than an arm: go over, and strike.
+    const r = m ? null : this.sim.parser.parse(line);
+    const foe = r?.ok && r.verb === 'attack' && r.nouns.length === 1 && !this.modal ? this.meant(r.nouns[0]) : undefined;
+    if (foe) return (this.rush = { id: foe.id, n: 200 }), (this.bound = this.errand = null), true;
     if (!m || !fightOn(this.sim).length) return false;
-    if (!m[1]) this.guard();
-    else if (this.sim.rs.actors.some((a) => hostile(this.sim, a) && Math.abs(a.x - this.sim.p.x) < 34 && Math.abs(a.y - this.sim.p.y) < 12)) this.strike();
-    else return false;
+    if (m[1]) this.strike();
+    else this.guard();
     return true;
   }
 
@@ -1421,7 +1466,7 @@ export class Shell {
   private send(line: string): void {
     // A new line drops whatever walk the last one was waiting on.
     this.bound = this.errand ? null : this.bound;
-    this.errand = null;
+    this.errand = this.rush = null;
     this.tries = 0;
     this.queue.push({ t: 'say', line, afoot: true });
     // In a fight, whatever is done takes its moment; only looking and asking are free.
@@ -1494,10 +1539,17 @@ export class Shell {
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
     if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
     const things = sim.things();
-    const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
+    // (Nobody searches a heap of bones with a wolf at their throat.)
+    const hands = fight.length > 0 && !sim.rs.actors.some((a) => c.enemies[a.ref]?.ai === 'boss');
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
     // (Not what is standing there: a dog can be called that is not yet at anybody's heel.)
     const about = new Set(sim.rs.actors.filter((a) => a.act !== 'dead').flatMap((a) => (c.enemies[a.ref] ?? c.chars[a.ref])?.nouns ?? []));
+    // (In a fight, only what has to do with somebody in it: a name to call.)
+    const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
+    const touches = (line: string): boolean => {
+      const r = sim.parser.parse(line);
+      return r.ok && r.nouns.some((n) => about.has(n));
+    };
     const doing = new Set<string>();
     const same = (r: ReturnType<typeof sim.parser.parse>): string => (r.ok ? `${r.verb} ${r.nouns.join(' ')}` : '');
     const lacking = (line: string): boolean => {
@@ -1506,8 +1558,8 @@ export class Shell {
     };
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
-      if (t.take && !t.unoffered) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
+      if (t.take && !t.unoffered && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      for (const line of sim.triesOf(t)) if (!lacking(line) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a
@@ -1524,7 +1576,7 @@ export class Shell {
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
     // (A thing here that is to be lit is the fire: not two buttons for the one.)
-    for (const o of c.offers ?? []) if (all(sim, o.if) && !doing.has(same(sim.parser.parse(o.say)))) here.push({ label: offerLabel(sim, o.label), line: o.say });
+    for (const o of hands ? [] : c.offers ?? []) if (all(sim, o.if) && !doing.has(same(sim.parser.parse(o.say)))) here.push({ label: offerLabel(sim, o.label), line: o.say });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));

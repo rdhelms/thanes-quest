@@ -204,6 +204,7 @@ describe('a fight can end without anybody dead', () => {
     shake(sim, foe, 20);
     const hp = foe.hp;
     for (let i = 0; i < 30; i++) sim.step([{ t: 'attack' }]);
+    for (const line of ['strike', 'hit bandit', 'attack', 'kill']) say(sim, line);
     expect(foe.hp).toBe(hp);
   });
 
@@ -235,6 +236,20 @@ describe('what is offered in a fight', () => {
         expect(say(sim, o.line), o.line).not.toMatch(/does not know|You try|Nothing happens/);
       }
     }
+  });
+
+  it('puts first what the place has to offer about whoever is there, and leaves out the rest', () => {
+    const kept = new Map<string, string>();
+    const shell = new Shell(content, { get: (k) => kept.get(k) ?? null, set: (k, v) => void kept.set(k, v) }, false, behaviours);
+    shell.modals = [];
+    const sim = shell.sim;
+    sim.state.flags['ash.named'] = true;
+    sim.enterRoom('pinewood', 130, 128);
+    shell.modals = [];
+    for (const a of sim.rs.actors) if (a.kind === 'enemy') [a.ai.seen, a.ai.calm] = [1, 0];
+    const labels = shell.suggest().map((o) => o.label);
+    expect(labels[0]).toBe('Call Ash');
+    expect(labels).not.toContain('Map');
   });
 
   it('understands other ways of saying it', () => {
@@ -280,6 +295,15 @@ describe('a fight that waits', () => {
     for (let i = 0; i < 40; i++) shell.tick();
     expect(shell.sim.p.hp).toBe(hp);
     expect(shell.sim.p.blocking).toBe(false);
+  });
+
+  it('goes at a foe out of reach with one press of Hit, and strikes it', () => {
+    const shell = playing();
+    const wolf = shell.sim.rs.actors[0];
+    wolf.ai.open = wolf.ai.stun = 60;
+    shell.keyDown('Control');
+    for (let i = 0; i < 30; i++) shell.tick();
+    expect(shell.sim.rs.actors[0].hp).toBeLessThan(content.enemies.wolf.hp);
   });
 
   it('does not wait for whoever has asked it not to', () => {

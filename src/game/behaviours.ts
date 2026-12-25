@@ -2,6 +2,7 @@
 // Data refers to them by name with { run: 'name' }.
 
 import { hostile, mend, threat } from '../engine/combat';
+import { beaten } from '../engine/foes';
 import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
 import { goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
@@ -879,7 +880,7 @@ export const behaviours: Record<string, Behaviour> = {
   ashComes: (sim) => {
     const f = sim.state.flags;
     const gone = (ref: string): void => void (sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && a.ref === ref && a.act !== 'dead')));
-    const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead');
+    const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead' && !beaten(a));
     sim.say('You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you.');
     gone('ash');
     f['ash.called'] = true;
