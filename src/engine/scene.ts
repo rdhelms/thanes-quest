@@ -74,6 +74,10 @@ export class Scene {
   mix = NONE.mix;
   /** Light level per pixel, when the scene is lit. Used to darken sprites. */
   light: Float32Array | null = null;
+  /** For the country beyond the picture's own ground: how far off each point of it is (see vista.ts); 0 where there is none. */
+  far?: Uint8Array;
+  /** Where the bare twigs of birches are, to be put into leaf in the summer (see thaw.ts). */
+  twigs: number[] = [];
   walkTop = 0;
   /** Points on ground that counts as the room's own, as well as the middle (see SceneDef). */
   grounds: [number, number][] = [];

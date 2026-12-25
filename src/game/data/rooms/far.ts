@@ -1,6 +1,7 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
-import type { Cond, RoomDef } from '../../../engine/types';
+import type { Cond, Effect, RoomDef } from '../../../engine/types';
+import { RAGNA_HOME } from '../ragna';
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -44,14 +45,14 @@ export const bellmere: RoomDef = {
     { on: 'iska', if: [{ flag: 'bell.frozen' }], do: [{ say: 'The mere is as hard as it will go. Far below, something creaks.' }] },
     { on: 'orun', do: [{ say: "ORUN. The ice goes clear, all the way down. There are roofs under it: a street of them, ridge-poles and all, running to the bell's foot. Further out, where the mere is deepest, a line of small dark shapes lies along the bottom, evenly spaced, as people are spaced who cross ice roped together. The bell called them in. You let the word go, and are glad to." }] },
     { on: 'iska', do: [{ set: 'bell.frozen' }, { score: 3, id: 'bell.frozen' }, { say: 'ISKA. The word goes out across the mere as frost, and the ice whitens and thickens under it with a long groan. It would bear you now, out to the bell.' }] },
-    { on: ['cast frost'], if: [{ knows: 'frost' }, { not: { flag: 'bell.frozen' } }], do: [{ set: 'bell.frozen' }, { score: 3, id: 'bell.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore.' }] },
+    { on: ['cast frost'], aim: { at: 'thicken the ice', use: 'water', nouns: ['tarn', 'ground'] }, if: [{ knows: 'frost' }, { not: { flag: 'bell.frozen' } }], do: [{ set: 'bell.frozen' }, { score: 3, id: 'bell.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore.' }] },
     { on: ['read bell', 'read inscription', 'look inscription'], if: [{ near: 'bell' }], do: [{ say: 'Cast into the rim, in letters a hand high: I CALLED THEM IN. I CALLED THEM HOME. I WAS NOT ANSWERED.' }] },
     { on: ['read bell', 'read inscription'], do: [{ say: 'There are letters on the rim, but you cannot make them out from the shore.' }] },
-    { on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }, { flag: 'bell.rung' }], do: [{ sound: 'word' }, { say: 'It rings again, lower and shorter. It has said what it had to say.' }] },
+    { on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }, { flag: 'bell.rung' }], do: [{ sound: 'bell.low' }, { say: 'It rings again, lower and shorter. It has said what it had to say.' }] },
     {
       on: ['attack bell', 'push bell', 'pet bell', 'use bell', 'knock bell', 'veth'], if: [{ near: 'bell' }],
       do: [
-        { set: 'bell.rung' }, { sound: 'word' }, { run: 'attune' }, { score: 10, id: 'bell.rung' },
+        { set: 'bell.rung' }, { sound: 'bell' }, { run: 'attune' }, { score: 10, id: 'bell.rung' },
         { say: 'You strike the bell. For a moment nothing happens, and you feel foolish. Then it speaks: one note, so deep that you feel it in the ice under your boots before you hear it. It goes out across the mere and the shore and the hills beyond, and it does not stop. Somewhere it is still going.\n\nPart of it stays. You can feel it settled behind your breastbone, where the words live, making room.' },
         { note: 'Your mana runs deeper than it did.' },
       ],
@@ -69,6 +70,11 @@ const THAW: Cond = { flag: 'winter.broken' };
 const LET: Cond[] = [THAW, { calm: true }];
 const NOT_LET: Cond = { any: [{ not: THAW }, { calm: false }] };
 const CUT: Cond = { flag: 'tree.cut' };
+const OPEN = ['open chest', 'take chest', 'look chest', 'take work', 'take work *', 'take torc'];
+const PUT_BACK = ['use work', 'use work *', 'drop work', 'give work', 'give work *', 'use torc', 'use torc *', 'drop torc', 'give torc', 'give torc *'];
+const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }];
+/** Its owners are standing there, and mean no harm. */
+const WATCHED: Cond[] = [{ quiet: false }, ...LET];
 
 export const hangtree: RoomDef = {
   id: 'hangtree',
@@ -136,13 +142,15 @@ export const hangtree: RoomDef = {
     },
     { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
-    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ flag: 'tree.looted' }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
-    { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.' },
+    { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ any: [{ flag: 'tree.looted' }, { flag: 'tree.returned' }] }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
+    { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.', lookWhen: [{ if: [CUT], look: 'Crows, a great many, going round and round the top of the tree. There is nothing in it for them now.' }] },
   ],
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.hangtree' } }], do: [{ set: 'seen.hangtree' }, { score: 5, id: 'seen.hangtree' }] },
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
+    // The one whose son would not bring her here.
+    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
     // Asked, the reavers say whose the dead are, and why they are up there.
     {
       on: ['ask reaver *', 'ask bandit *', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, ...LET, { not: CUT }],
@@ -179,8 +187,15 @@ export const hangtree: RoomDef = {
     { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
-    { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tree.looted' }], do: [{ say: 'Empty. The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny.' }] },
-    { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tree.cache' }, { near: 'hoard' }], do: [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }, { say: 'Seventy silver in a wet leather bag, two red draughts, and an iron torc with somebody else\'s hair still caught in the twist. You take all of it. You wash the torc in snow first.' }] },
+    // Taken in front of the people it belongs to: they see it done, and it can be put back.
+    { on: PUT_BACK, if: [...WATCHED, { flag: 'tree.looted' }, { has: 'torc' }, { gold: 70 }], do: [{ gold: -70 }, { lose: 'torc' }, { set: 'tree.looted', to: false }, { set: 'tree.returned' }, { sound: 'take' }, { say: 'You put it back, the leather bag and the torc, and lay the lid over it. The big man in the fur cloak has watched your hands the whole time. "Hm," he says.' }] },
+    { on: PUT_BACK, if: [...WATCHED, { flag: 'tree.looted' }], do: [{ say: 'You have not got all of it to put back.' }] },
+    { on: OPEN, if: [{ flag: 'tree.returned' }], do: [{ say: 'It is all there, where you put it back. You leave it.' }] },
+    { on: OPEN, if: [{ flag: 'tree.looted' }, THAW], do: [{ say: 'Empty. You emptied it.' }] },
+    { on: OPEN, if: [{ flag: 'tree.looted' }], do: [{ say: 'Empty. The reavers robbed the valley; you have robbed the reavers. The crows think this is very funny.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }, ...WATCHED, { not: { flag: 'tree.asked' } }], do: [{ set: 'tree.asked' }, { say: 'There is silver in it, seventy or so in a wet leather bag, and two red draughts, and an iron torc. Two steps away, the reavers have stopped talking. You have not taken anything yet.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }, ...WATCHED], do: [...HOARD, { say: 'You take the silver, and the draughts, and the torc, with their owners looking on. Nobody lifts a hand. The big man in the fur cloak turns his back, and goes and stands by the fire.' }] },
+    { on: OPEN, if: [{ flag: 'tree.cache' }, { near: 'hoard' }], do: [...HOARD, { say: 'Seventy silver in a wet leather bag, two red draughts, and an iron torc with somebody else\'s hair still caught in the twist. You take all of it. You wash the torc in snow first.' }] },
   ],
 };
 
@@ -192,6 +207,8 @@ const rapt: [string, string] = [
 
 export const dolmen: RoomDef = {
   id: 'dolmen',
+  // The rune shows after dark, until it has been read.
+  waits: [{ for: 'night', if: [{ not: { knows: 'word:sol' } }] }],
   mark: 'table',
   music: 'wild',
   name: "The Giant's Table",
@@ -226,7 +243,7 @@ export const dolmen: RoomDef = {
   things: [
     { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.', lookWhen: [{ if: [{ night: true }], look: 'The capstone alone must weigh as much as the Elder\'s hall. Under it, on the smooth face, a rune has lit: dull red, like a coal seen through a hand. Up close it might be read.' }] },
     {
-      id: 'rune', nouns: ['rune', 'inscription', 'light'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
+      id: 'rune', nouns: ['rune', 'inscription', 'light'], x: 160, y: 130, reach: 36, try: ['read rune'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }],
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },
@@ -251,7 +268,7 @@ export const dolmen: RoomDef = {
     { on: ['climb table', 'climb menhir', 'climb boulder', 'climb'], do: [{ die: 'You get up one of the uprights by fingertips and bad judgement, and stand on the capstone, lord of all you survey. It is the wind that takes you off it. It is a very long way down, onto very old rock.' }] },
     { on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
     {
-      on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ night: false }, { not: { knows: 'word:sol' } }],
+      on: ['sit', 'sit table', 'sleep', 'wait', 'wait|sit|watch|camp|sleep nightfall'], if: [{ night: false }, { not: { knows: 'word:sol' } }],
       do: [{ set: 'hero.pose', to: 'sit' }, { run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
     },
     { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },

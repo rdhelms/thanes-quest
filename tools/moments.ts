@@ -21,6 +21,7 @@ import { Renderer, SW } from '../src/engine/render';
 import { Shell } from '../src/engine/shell';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { frame, memory, png } from './shotlib';
 
 const [out, from, ...lines] = process.argv.slice(2);
@@ -33,7 +34,7 @@ shell.sim.adopt(JSON.parse(readFileSync(from, 'utf8')));
 shell.modals = [];
 shell.tick();
 const renderer = new Renderer();
-renderer.panel = true;
+renderer.bare = true;
 
 const PIC = 176;
 const S = 2;

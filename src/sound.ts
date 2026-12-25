@@ -1,54 +1,61 @@
-// Square-wave jingles in the spirit of a one-voice speaker. Browser only.
+// The one place the browser's sound is switched on, put to sleep and woken. What is heard is the
+// soundscape's business (soundscape.ts) and the music's (music.ts).
 
-type Note = [freq: number, seconds: number];
+import { Ear, heard } from './engine/heard';
+import type { Shell } from './engine/shell';
+import { Soundscape } from './soundscape';
 
-const TUNES: Record<string, Note[]> = {
-  take: [[660, 0.05], [880, 0.08]],
-  score: [[523, 0.07], [659, 0.07], [784, 0.07], [1047, 0.14]],
-  quest: [[392, 0.1], [523, 0.1], [659, 0.2]],
-  door: [[180, 0.05], [140, 0.08]],
-  swing: [[300, 0.03], [200, 0.04]],
-  hit: [[140, 0.05], [100, 0.06]],
-  hurt: [[220, 0.05], [160, 0.09]],
-  block: [[500, 0.03], [420, 0.03]],
-  parry: [[880, 0.03], [1320, 0.05], [1760, 0.07]],
-  coin: [[1320, 0.04], [1760, 0.06]],
-  cast: [[440, 0.04], [660, 0.04], [990, 0.08]],
-  word: [[110, 0.12], [165, 0.12], [220, 0.25]],
-  level: [[523, 0.08], [659, 0.08], [784, 0.08], [1047, 0.08], [1319, 0.2]],
-  death: [[392, 0.18], [370, 0.18], [349, 0.18], [330, 0.3], [262, 0.5]],
-  win: [[523, 0.12], [523, 0.06], [523, 0.06], [659, 0.18], [784, 0.18], [1047, 0.4]],
-};
-
+let scape: Soundscape | null = null;
 let ctx: AudioContext | null = null;
 
-/** Browsers only allow sound after a key or click; call this from one. Returns the shared context. */
-export function unlockSound(): AudioContext {
-  ctx ??= new AudioContext();
-  if (ctx.state === 'suspended') void ctx.resume();
-  return ctx;
-}
+/** The longest that the sounds are waited for, in seconds. */
+const MAKING = 8;
 
-/** Silent and at rest while the page is hidden; as it was when it is looked at again. */
-export function restSound(hidden: boolean): void {
-  if (!ctx) return;
-  void (hidden ? ctx.suspend() : ctx.resume());
-}
-
-export function playSound(id: string): void {
-  const tune = TUNES[id];
-  if (!ctx || !tune) return;
-  let t = ctx.currentTime;
-  for (const [freq, dur] of tune) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.03, t);
-    gain.gain.setValueAtTime(0, t + dur * 0.92);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + dur);
-    t += dur;
+/** Browsers only allow sound after a key or a tap: call this from one. Gives the soundscape, the same one each time. */
+export function unlockSound(): Soundscape {
+  if (!scape) {
+    scape = new Soundscape((ctx = new AudioContext()));
+    // The sounds are made out of the game's way. Where that cannot be done, each is made as it is wanted.
+    const made = scape;
+    made.coming = ctx.currentTime + MAKING;
+    try {
+      const w = new Worker(new URL('./voices.worker.ts', import.meta.url), { type: 'module' });
+      w.onmessage = (e: MessageEvent<{ id: string; d: Float32Array }>) => made.take(e.data.id, e.data.d);
+      w.onerror = (e) => (e.preventDefault(), (made.coming = 0));
+    } catch {
+      made.coming = 0;
+    }
   }
+  // A phone call, or another app, may have stopped it since.
+  if (ctx!.state !== 'running' && !document.hidden) void ctx!.resume();
+  scape.rest(false);
+  return scape;
+}
+
+/** Nothing is heard from a page that is not being looked at: it dies away, and then costs nothing at all. */
+export function restSound(away: boolean): void {
+  if (!ctx || !scape) return;
+  scape.rest(away);
+  if (document.hidden) void ctx.suspend();
+  else if (!away) void ctx.resume();
+}
+
+const ear = new Ear();
+/** How often the wind is seen to, in milliseconds. */
+const OFTEN = 220;
+let seen = 0;
+
+/** Each frame: play whatever has just made a sound, and now and then see to what goes on all the while. */
+export function hear(shell: Shell, now: number): void {
+  const cues = shell.sounds.splice(0);
+  if (!scape) return;
+  scape.setEnabled(shell.settings.sound);
+  if (!shell.settings.sound) return;
+  // As the picture has it: while a box is being read, as things stood when its words were said.
+  const sim = shell.view;
+  cues.push(...ear.listen(sim));
+  for (const c of cues) scape.play(c);
+  if (now - seen < OFTEN) return;
+  seen = now;
+  scape.update(heard(sim));
 }

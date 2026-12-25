@@ -13,6 +13,7 @@ import { mainGround } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import { tellings } from '../src/engine/glimpse';
+import { landHears } from '../src/engine/outlook';
 import { game, offered, says, type, walk } from './helpers';
 
 function memoryStore(): { get(k: string): string | null; set(k: string, v: string): void } {
@@ -176,7 +177,7 @@ describe('simulation', () => {
     expect(sim.state.room).toBe('northgate');
     sim.give('ring');
     sim.p.cd = {};
-    expect(type(sim, 'sol').join(' ')).toContain('the road between is open');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.state.flags['gate.open']).toBe(true);
     walk(sim, 0, -1, 60);
     expect(sim.state.room).toBe('oldroad');
@@ -420,7 +421,7 @@ describe('magic', () => {
     for (let i = 0; i < 12; i++) sim.step();
     expect(foe.x).toBeGreaterThan(x + 30);
     expect(sim.p.cd['word:veth']).toBeGreaterThan(200);
-    expect(type(sim, 'veth')).toEqual([content.text.wordTired]);
+    expect(type(sim, 'veth')[0]).toMatch(/^A word once said is gone from you for a while\. This one will come back in (a breath or two|about \w+ breaths)\.$/);
   });
 
   it('needs light in dark places', () => {
@@ -470,7 +471,7 @@ describe("the cup at the end of the Elder's table", () => {
 
   it('is drunk once, by whoever sits down tired at the end of the bench nearest the door', () => {
     const sim = hall(...FEAST);
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
     const gold = sim.p.gold;
     // Sitting down comes first, and is where Marta says what she has to say.
     const sat = type(sim, 'sit down').join(' ');
@@ -593,7 +594,8 @@ describe('things found in QA', () => {
       const walk = sim.drain().find((e) => e.t === 'walk');
       expect(walk, line).toMatchObject({ side: { north: 'n', 'go west': 'w', s: 's', 'walk east': 'e' }[line] });
     }
-    expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north')]);
+    // Shut on one side, a place says which way goes round.
+    expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north') + ' You can get round by the west or the east.']);
     const exits = type(sim, 'exits')[0];
     expect(exits).toContain(`North: ${road('wild_0_1')}, the road to Hollowmere.`);
     expect(exits).toContain(`West: ${road('wild_-1_2')}, the road to the hollow.`);
@@ -802,7 +804,7 @@ describe('the frontier', () => {
       for (const t of r.things ?? []) {
         expect(canReach(seen, t.x, t.y, t.reach ?? 30), `${id} ${t.id}`).toBe(true);
         for (const n of t.nouns) expect(parser.hasNoun(n), `${id} noun ${n}`).toBe(true);
-        for (const line of t.try ?? []) expect(parser.parse(line).ok, line).toBe(true);
+        for (const line of t.try ?? []) expect(parser.parse(line).ok || landHears(line), line).toBe(true);
       }
       for (const s of r.spawns ?? []) expect(content.enemies[s.kind], s.kind).toBeDefined();
       // A different copy of the content generates the identical room.
@@ -892,7 +894,7 @@ describe('fighting with some skill', () => {
     sim.drain();
     gainSkill(sim, 'sorcery', 30);
     expect(hasPerk(sim, 'thrift')).toBe(true);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Sorcery is now 10. Thrift: '))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Thrift: '))).toBe(true);
     sim.teach('flame');
     sim.p.mp = 20;
     type(sim, 'cast flame');
@@ -1048,11 +1050,11 @@ describe('answering a blow', () => {
     expect(foe.ai.stun).toBeGreaterThan(10);
   });
 
-  it('explains the warning the first time one is given', () => {
+  it('shows in words what is coming, each time anything begins', () => {
     const { sim, foe } = duel();
     sim.drain();
     while (!(foe.ai.wind > 0)) sim.step();
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('gold !'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.sign)).toBe(true);
   });
 });
 
@@ -1334,7 +1336,7 @@ describe('once the hearth is lit', () => {
 
 describe('housekeeping', () => {
   it('keeps every standing hint short enough to show whole', () => {
-    for (const key of ['parryHint', 'shieldHint', 'tomeHint']) expect(content.text[key].length, key).toBeLessThanOrEqual(80);
+    for (const key of ['shieldHint', 'tomeHint']) expect(content.text[key].length, key).toBeLessThanOrEqual(80);
   });
 
   it('forgets who was in a room once it is left, so saves stay small', () => {
@@ -1807,12 +1809,21 @@ describe('where the wind stops', () => {
     expect(type(sim, 'veth')[0]).toContain('walk back to their places in the row');
     expect(sim.rs.actors.filter((a) => a.ref === 'gateguard').length).toBe(4);
     const score = sim.state.score;
-    expect(type(sim, 'sol').join(' ')).toContain('go back into the dark of their towers');
+    // Held up to them, the ring gets a man waiting for a word; and the two together are what he was waiting for.
+    expect(type(sim, 'show ring to guards').join(' ')).toContain('then at your mouth, and waits');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.rs.actors).toEqual([]);
     expect(sim.state.score).toBe(score + 10);
     expect(sim.state.flags['quest:north']).toBe(4);
     expect(type(sim, 'look')[0]).toContain('the road between them is open');
+    expect(sim.state.flags['gate.relieved']).toBe(true);
+    expect(type(sim, 'look at the guards')[0]).toContain('sitting in a row along the wall');
+    expect(type(sim, 'look at the spears')[0]).toContain('spears');
+    // One that was opened before the guards knew the word for what it was can still be stood down.
+    delete sim.state.flags['gate.relieved'];
     expect(type(sim, 'look at the guards')[0]).toContain('where the word sent them');
+    expect(type(sim, 'tell them they are relieved').join(' ')).toContain('all of it');
+    expect(sim.state.flags['gate.relieved']).toBe(true);
     // They stay gone.
     sim.enterRoom('northgate', 160, 150);
     expect(sim.rs.actors).toEqual([]);
@@ -1853,7 +1864,7 @@ describe('where the wind stops', () => {
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
     expect(notes(sim)).toContain('you will have to say it again');
-    expect(type(sim, 'veth')).toEqual([content.text.wordTired]);
+    expect(type(sim, 'veth')[0]).toMatch(/^A word once said is gone from you for a while\. This one will come back in (a breath or two|about \w+ breaths)\.$/);
     sim.p.cd = {};
     expect(type(sim, 'veth')[0]).toContain('a small dry sound');
     walk(sim, 0, -1, 80);
@@ -1944,7 +1955,7 @@ describe('growing stronger over a long game', () => {
     const sim = game('pinewood', 200, 132);
     const wolf = sim.rs.actors.find((a) => a.kind === 'enemy')!;
     sim.rs.actors = [wolf];
-    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(11);
+    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(7);
     sim.p.skills.lore.lv = 40;
     sim.teach('word:veth');
     type(sim, 'veth');
@@ -2088,7 +2099,8 @@ describe('a Thane at home', () => {
     sim.p.hp = 3;
     expect(type(sim, 'sleep')[0]).toContain('Lie down in this hall and you would not get up');
     expect(sim.p.hp).toBeLessThan(4);
-    expect(type(sim, 'look at the bed')).toEqual([content.text.notHere]);
+    // (The only bed there is Tova's.)
+    expect(type(sim, 'look at the bed')[0]).toContain('girl of about seven');
     sim.state.flags['hearth.lit'] = true;
     sim.enterRoom('hall', 160, 120);
     expect(type(sim, 'look at the bed')[0]).toContain("A bed made up for you beside the Elder's hearth");
@@ -2360,8 +2372,8 @@ describe('the fourth word', () => {
   it('can be waited for, under the capstone, as the place says', () => {
     const sim = game('dolmen', 160, 136);
     expect(sim.daylight()).toBe(1);
-    expect(offered(sim)).toContain('wait');
-    expect(type(sim, 'wait').join(' ')).toContain('something has begun to glow');
+    expect(offered(sim)).toContain('wait until night');
+    expect(type(sim, 'wait until night').join(' ')).toContain('something has begun to glow');
     expect(sim.daylight()).toBeLessThan(0.35);
     expect(type(sim, 'look')[0]).toContain('a rune has lit');
     // Once it is dark, waiting does not skip a night and a day.
@@ -2442,6 +2454,8 @@ describe('shrines of different kinds', () => {
 describe('fighting from the keyboard', () => {
   it('parries when Shift goes down as the warning shows, all the way through the key handling', () => {
     const shell = new Shell(content, memoryStore(), false, behaviours);
+    // (With fights set not to wait.)
+    shell.settings.waits = false;
     shell.modals = [];
     const sim = shell.sim;
     sim.enterRoom('camp', 200, 150);
@@ -2459,6 +2473,8 @@ describe('fighting from the keyboard', () => {
     shell.modals = [];
     let parried = false;
     for (let i = 0; i < 80 && !parried; i++) {
+      // A quick cut, which a guard turns.
+      if (!(foe.ai.atk > 0)) foe.ai.plan = 0;
       // The moment a player would see the "!" and react.
       if (foe.ai.wind > 0 && !sim.p.blocking) shell.keyDown('Shift');
       shell.tick();
@@ -2511,7 +2527,7 @@ describe('marks on the map', () => {
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(true);
     sim.drain();
     sim.enterRoom('bellmere', 60, 156);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place you had marked'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('the place marked on your map'))).toBe(true);
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(false);
     // A task's mark stays until the task is done.
     sim.state.flags['goal.gate'] = 'northgate';
@@ -2576,7 +2592,7 @@ describe('doing things out of order', () => {
     // The same word from somebody wearing the ring, and they go.
     sim.give('ring');
     sim.p.cd = {};
-    expect(type(sim, 'sol').join(' ')).toContain('the road between is open');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.state.flags['gate.open']).toBe(true);
     expect(sim.rs.actors.filter((a) => a.ref === 'gateguard').length).toBe(0);
   });
@@ -3148,7 +3164,7 @@ describe('what to do next, as the story goes', () => {
     next('The road north is open', { 'quest:north': 4 });
     next('They go north. So do you.', { 'quest:north': 5 });
     next('She kneels in a hollow in the snow', { 'quest:north': 6 });
-    next('Hollowmere is a very long way south', { 'quest:north': 7, 'winter.broken': true, 'sol.said': true });
+    next('They will be waiting for you in Hollowmere', { 'quest:north': 7, 'winter.broken': true, 'sol.said': true });
     next('The winter has broken. The Elder always has work', { 'quest:north': 8, 'marta.thaw': true });
     next('a place for you at the end of the bench nearest the door', { 'home.cup': true });
     expect(new Set(seen).size).toBe(seen.length);
@@ -3608,7 +3624,7 @@ describe('the night the hearth is lit', () => {
     expect(shell.sim.p.inv.ring).toBe(1);
     expect(shell.sim.p.inv.bottle).toBeUndefined();
     // (Tova is there too, asleep under the furs by the hearth.)
-    expect(folk(shell)).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke']);
+    expect(folk(shell)).toEqual(['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke']);
     expect(typed(shell, 'look')[0]).toContain('The hall is full, and warm, and loud');
 
     for (const [who, word] of [['odd', 'nothing to say about iron'], ['halla', 'asleep on her feet'], ['sigga', 'Take both'], ['gorm', 'That will do'], ['toke', "Don't give them one"], ['elder', 'Let them shout'], ['tova', 'properly asleep']]) {
@@ -3689,7 +3705,7 @@ describe('news of the hero', () => {
     const at = sim.mark();
     gainSkill(sim, 'blade', 400);
     const told = sim.since(at);
-    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Blade is now 12. Riposte: '))).toBe(true);
+    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Riposte: '))).toBe(true);
     expect(told.some((e) => e.t === 'say')).toBe(false);
     for (let i = 0; i < 200; i++) shell.tick();
     expect(shell.modal).toBeUndefined();
@@ -3798,7 +3814,7 @@ describe('found by playing on past the cold hearth', () => {
     const p = new Parser(content.vocab);
     expect(p.parse('look at the rings')).toEqual({ ok: true, verb: 'look', nouns: ['ring'] });
     expect(p.parse('look at the ravens')).toEqual({ ok: true, verb: 'look', nouns: ['raven'] });
-    expect(p.parse('look at the grass')).toMatchObject({ ok: false });
+    expect(p.parse('look at the cutlass')).toMatchObject({ ok: false });
   });
 
   it('lets the dead of the gate be named, looked at and spoken to, and answers for the woman in the hollow', () => {
@@ -3985,7 +4001,7 @@ describe('the thaw, where it can be seen', () => {
       expect(sim.rs.actors.filter((a) => a.kind === 'npc'), room).toEqual([]);
     }
     sim.enterRoom('hall', 160, 130);
-    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
+    expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
     sim.state.flags['hall.thaw'] = false;
     sim.enterRoom('village', 160, 150);
     expect(sim.rs.actors.map((a) => a.ref).sort()).toEqual(['boy', 'girl', 'hild', 'odd', 'sigga']);
@@ -4032,7 +4048,7 @@ describe('the thaw, where it can be seen', () => {
       sim.enterRoom(room, 160, 140);
       expect(sim.state.flags['hall.thaw']).toBe(true);
       const here = sim.rs.actors.filter((a) => a.kind === 'npc').map((a) => a.ref).sort();
-      expect.soft(here, `in the ${room}, as the thaw comes`).toEqual(room === 'village' ? [] : ['gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
+      expect.soft(here, `in the ${room}, as the thaw comes`).toEqual(room === 'village' ? [] : ['fenn', 'gorm', 'halla', 'marta', 'odd', 'sigga', 'toke', 'tova']);
     }
   });
 
@@ -4304,7 +4320,7 @@ describe('the hollow', () => {
     rested(sim);
     expect(type(sim, 'orun')[0]).toContain('The place that was kept swept is not empty any more');
     rested(sim);
-    expect(type(sim, 'orun')[0]).toContain('Somebody has been up since, and swept round them');
+    expect(type(sim, 'orun')[0]).toContain('The floor has been swept round them');
     // The feast is not over until the Thane has sat down at it: Marta tells the rest later.
     sim.state.flags['hall.thaw'] = false;
     sim.enterRoom('hall', 200, 124);

@@ -38,7 +38,7 @@ export const cold: ColdDef = {
     camp: 'Your fire: a ring of stones on ground kicked clear of snow, sticks laid crosswise, and a flame standing up out of them that does not lie down. Out here a fire still takes.',
     ashes: 'A ring of stones round grey ash, with the snow coming back over it. You made this fire. You were here.',
     gather: 'You knock the snow off a few dead boughs, break them to length and tie them up: an armful, for somewhere with no trees.',
-    gatherPile: 'You knock the ice off the top of the pile and work an armful of split logs loose. Whoever stacked them is not coming back to count. You tie it up to carry.',
+    gatherPile: 'You knock the ice off the top of the pile and work an armful of split logs loose. You tie it up to carry.',
     deadfall: [
       [
         'Dead wood at the foot of the trees',
@@ -95,6 +95,12 @@ export const coldRules: Rule[] = [
   { on: ['look hearth'], if: [{ fire: true }, { not: { near: 'campfire', d: 80 } }], do: [{ say: 'A fire, and the snow round it gone to slush. It is warm here.' }] },
   { on: ['douse hearth', 'douse', 'attack hearth', 'use snow hearth', 'drop snow hearth'], if: [{ near: 'campfire', d: 60 }], do: [{ run: 'douseFire' }] },
   { on: ['douse hearth', 'douse'], do: [{ say: 'There is no fire of yours here to put out, and nobody would thank you for putting out theirs.' }] },
+  // Waiting for an hour, or for the sky, is waiting until it comes: with the fire kept in, if there is one.
+  { on: ['wait|sit|watch|camp daybreak'], if: [...OUT, { fire: true }, { calm: true }, { night: true }], do: [{ run: 'sleepOut' }] },
+  { on: ['wait|sit|watch|camp daybreak'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'day' }] },
+  { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }, { night: true }], do: [{ say: 'It is dark already.' }] },
+  { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'night' }] },
+  { on: ['wait|sit|watch|camp clearsky'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'clear' }] },
   // Resting: by a fire, out here, a night can be slept through, or an hour sat out.
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }, { night: true }], do: [{ run: 'sleepOut' }] },
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }], do: [{ run: 'sitOut' }] },

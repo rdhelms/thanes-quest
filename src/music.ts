@@ -5,15 +5,38 @@ import { parsePart, type PartDef, type TuneDef, type TuneEvent } from './engine/
 
 type Ctx = BaseAudioContext;
 
-/** A decaying burst of noise: the sound of a large stone room. */
-function impulse(ctx: Ctx, seconds: number): AudioBuffer {
-  const n = Math.floor(ctx.sampleRate * seconds);
-  const buf = ctx.createBuffer(2, n, ctx.sampleRate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+/** How long the great stone room rings, in seconds. */
+const HALL = 3;
+
+/** The sound of that room from its `from`th second on: a burst of noise, dying away, worked out a little of it at a time. */
+function* ringing(buf: AudioBuffer, from: number): Generator<void> {
+  const n = buf.sampleRate * HALL;
+  // What a browser would even the whole of it out to (this noise has a mean square of 1/3, dying as the power of 5.2).
+  const even = (0.00125893 * (44100 / buf.sampleRate)) / Math.sqrt(1 / 3 / 6.2);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    // (How loud it still is, worked out now and then and not for each of a quarter of a million moments.)
+    for (let i = 0, loud = 0; i < d.length; i++) {
+      if (!(i & 63)) loud = even * Math.pow(Math.max(0, 1 - (from * buf.sampleRate + i) / n), 2.6);
+      d[i] = (Math.random() * 2 - 1) * loud;
+      if (!((i + 1) & 16383)) yield;
+    }
   }
-  return buf;
+}
+
+/** The room, a second of it to each of three: a browser takes one long sound in all at once, and holds the picture up while it does. */
+function* room(ctx: Ctx, from: AudioNode, to: AudioNode): Generator<void> {
+  for (let s = 0; s < HALL; s++) {
+    const buf = ctx.createBuffer(2, ctx.sampleRate, ctx.sampleRate);
+    yield* ringing(buf, s);
+    const verb = ctx.createConvolver();
+    verb.normalize = false;
+    verb.buffer = buf;
+    const late = ctx.createDelay(HALL);
+    late.delayTime.value = s;
+    from.connect(late).connect(verb).connect(to);
+    yield;
+  }
 }
 
 function noise(ctx: Ctx): AudioBuffer {
@@ -166,18 +189,26 @@ function play(r: Rig, inst: PartDef['inst'], ev: TuneEvent, t: number, dur: numb
   }
 }
 
-/** Build the signal chain: instruments -> (dry + reverb) -> compressor -> out. */
-function rig(ctx: Ctx, out: AudioNode): Rig {
+/**
+ * Build the signal chain: instruments -> (dry + reverb) -> compressor -> out. The reverb takes some
+ * working out: `later`, it is done in small pieces while the game goes on, and is heard as it comes.
+ */
+export function rig(ctx: Ctx, out: AudioNode, later = false): Rig {
   const bus = ctx.createGain();
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18;
   comp.ratio.value = 4;
-  const verb = ctx.createConvolver();
-  verb.buffer = impulse(ctx, 3);
   const wet = ctx.createGain();
   wet.gain.value = 0.32;
   bus.connect(comp);
-  bus.connect(verb).connect(wet).connect(comp);
+  wet.connect(comp);
+  const work = room(ctx, bus, wet);
+  const more = (): void => {
+    do if (work.next().done) return;
+    while (!later);
+    setTimeout(more, 60);
+  };
+  more();
   comp.connect(out);
   return { ctx, bus, noise: noise(ctx) };
 }
@@ -187,9 +218,9 @@ interface Parsed {
   parts: { def: PartDef; events: TuneEvent[] }[];
 }
 
-const parse = (tune: TuneDef): Parsed => ({ tune, parts: tune.parts.map((def) => ({ def, events: parsePart(def.notes, tune.beats) })) });
+export const parse = (tune: TuneDef): Parsed => ({ tune, parts: tune.parts.map((def) => ({ def, events: parsePart(def.notes, tune.beats) })) });
 
-function scheduleBar(r: Rig, p: Parsed, bar: number, t: number): void {
+export function scheduleBar(r: Rig, p: Parsed, bar: number, t: number): void {
   const beat = 60 / p.tune.bpm;
   const from = bar * p.tune.beats;
   for (const part of p.parts)
@@ -204,6 +235,8 @@ export class Music {
   private playing: { id: string; gain: GainNode; rig: Rig; next: number; bar: number } | null = null;
   private want: string | null = null;
   private on = true;
+  /** Whether a tune that rests may: only while there is something else to be heard. */
+  rests = true;
 
   constructor(tunes: Record<string, TuneDef>, private volume = 0.5) {
     for (const t of Object.values(tunes)) this.tunes.set(t.id, parse(t));
@@ -211,12 +244,13 @@ export class Music {
   }
 
   /** Call once sound is allowed (after a key press or tap). */
-  attach(ctx: AudioContext): void {
+  attach(out: AudioNode): void {
     if (this.master) return;
+    const ctx = out.context;
     this.master = ctx.createGain();
     this.master.gain.value = this.on ? this.volume : 0;
-    this.master.connect(ctx.destination);
-    this.rig = rig(ctx, this.master);
+    this.master.connect(out);
+    this.rig = rig(ctx, this.master, true);
   }
 
   setEnabled(on: boolean): void {
@@ -259,37 +293,8 @@ export class Music {
       scheduleBar(p.rig, parsed, p.bar, p.next);
       p.next += barLen;
       p.bar = (p.bar + 1) % parsed.tune.bars;
+      // Once through, and then the country has the air to itself for a while.
+      if (!p.bar && this.rests) p.next += parsed.tune.rest ?? 0;
     }
   }
-}
-
-/**
- * Render the opening seconds of a tune without playing it and report how loud it is.
- * Used to check that a tune makes sound and does not clip, by someone who cannot listen.
- */
-export async function measure(tune: TuneDef, seconds = 12): Promise<{ peak: number; rms: number; silentTenths: number }> {
-  const ctx = new OfflineAudioContext(2, Math.floor(44100 * seconds), 44100);
-  const out = ctx.createGain();
-  out.connect(ctx.destination);
-  const r = rig(ctx, out);
-  const parsed = parse(tune);
-  const barLen = (60 / tune.bpm) * tune.beats;
-  for (let bar = 0, t = 0.1; t < seconds; bar++, t += barLen) scheduleBar(r, parsed, bar % tune.bars, t);
-  const buf = await ctx.startRendering();
-  const d = buf.getChannelData(0);
-  let peak = 0;
-  let sum = 0;
-  let silent = 0;
-  const win = Math.floor(44100 / 10);
-  for (let i = 0; i < d.length; i += win) {
-    let wmax = 0;
-    for (let j = i; j < Math.min(d.length, i + win); j++) {
-      const a = Math.abs(d[j]);
-      if (a > wmax) wmax = a;
-      sum += d[j] * d[j];
-    }
-    if (wmax > peak) peak = wmax;
-    if (wmax < 0.002) silent++;
-  }
-  return { peak: +peak.toFixed(3), rms: +Math.sqrt(sum / d.length).toFixed(4), silentTenths: silent };
 }

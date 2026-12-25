@@ -8,6 +8,7 @@ import { PALETTE, spriteColour } from '../src/engine/palette';
 import type { Facing } from '../src/engine/doll';
 import type { Act } from '../src/engine/types';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 const [out, ...who] = process.argv.slice(2);
 const acts: Act[] = ['idle', 'sit', 'kneel'];

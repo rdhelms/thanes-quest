@@ -5,16 +5,23 @@
 import { hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
+import { hangs, type Cue } from './heard';
+import { fightOffers, fightOn, known, moveOf } from './foes';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
 import { askers, fresh, look, rewardLine, type Place } from './goals';
+import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { howMany } from './price';
-import { PH, PW, footOf } from './scene';
+import { type Flame, PH, PW, footOf } from './scene';
+import { spellOffers } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
-import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, SimEvent } from './types';
+import { goodbye } from './tidings';
+import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, MoveDef, SimEvent } from './types';
+import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
+import { countryOf } from './works';
 
 export interface Store {
   get(key: string): string | null;
@@ -27,8 +34,8 @@ export interface Store {
  * long as the box is up; and `cues`, whatever is to be heard or named as it comes up.
  */
 export type Modal = { at?: GameState; cues?: (() => void)[] } & (
-  /** `any`: goes away on any key at all, not only the usual ones. */
-  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean }
+  /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. `late`: ticks it holds back, while the picture behind it shows something. */
+  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean; late?: number }
   /** `heads`: which of these lines head a section. */
   | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[]; board?: Board }
   /**
@@ -67,12 +74,17 @@ export function asksFeedback(line: string): boolean {
 /** Somewhere to come back to once every box is closed: the menu, at the row chosen from it, or the bag. */
 type Return = { to: 'menu'; sel: number } | { to: 'bag'; item: string; room: string };
 
+/** How long somebody is away before it is another day when they come back: six hours. */
+const NIGHT = 6 * 3600 * 1000;
+
 interface SaveFile {
   v: 1;
   /** The content's save version when this was written. */
   content: number;
   label: string;
   state: GameState;
+  /** When it was, by the clock on the wall (Shell.clock), if there was one. */
+  at?: number;
 }
 
 /**
@@ -117,6 +129,10 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
   return out;
 }
 export const TICK_MS = 50;
+/** How many ticks a fire that will not take is seen for, from the spark to the dark. */
+const FLARE = 46;
+/** What can be asked in a fight that waits, without its costing a moment. */
+const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 'status', 'skills', 'journal', 'quests'];
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
@@ -147,7 +163,7 @@ export class Shell {
   /** Open boxes, front first. The simulation waits while any is open. */
   modals: Modal[] = [];
   /** Sounds to play, drained by the browser layer. */
-  sounds: string[] = [];
+  sounds: Cue[] = [];
   /** Buzzes for a phone to give, in milliseconds, drained by the browser layer. */
   buzz: number[] = [];
   /**
@@ -159,6 +175,19 @@ export class Shell {
   /** The name of a place just come to, shown large across the picture until the shell's tick `until`. */
   banner: { text: string; until: number } | null = null;
   private stillFor = 0;
+  /** In a fight that waits: is the world standing still, for the player to make up their mind? */
+  yourMove = false;
+  /** Whether there are buttons on the screen for walking, striking and guarding. */
+  pads = false;
+  /** Ticks still to run of whatever the player has just done. */
+  private beat = 0;
+  /** A guard raised by a tap, which stays up until what it was raised for has come; and whether that has shown itself yet. */
+  private guarding = false;
+  private met = false;
+  /** A key held down to walk by, that a foe's move has stopped: it must be let go first. */
+  private balked = false;
+  /** Remarks made at the moment a foe began something, shown once that has been answered. */
+  private noteNext: string[] = [];
   /**
    * Moments in play worth counting (a game begun, a room reached, a score, a death), drained by the
    * browser layer, which sends them on if the player allows it. `d` is what it was about: an id.
@@ -174,7 +203,8 @@ export class Shell {
   private keptAt = 0;
   private keptScore = 0;
   /** `stats`: whether anonymous play statistics and crash reports may be sent. */
-  settings = { sound: true, music: true, tapToWalk: false, stats: true };
+  /** ... `waits`: in a fight, nothing moves until the player does. */
+  settings = { sound: true, music: true, tapToWalk: false, stats: true, waits: true };
   /** Interface clock (cursor blink, flames). Not part of the simulation. */
   uiTick = 0;
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
@@ -212,8 +242,6 @@ export class Shell {
   startHint = 'Arrows walk. Click, press 1-9, or type.';
   /** Put words on the typing line for the player to finish; a touch screen puts them in its own field. */
   prefill: (text: string) => void = (text) => void (this.input = text);
-  /** Space list rows further apart, for fingers. */
-  roomy = false;
   /** The page has its keyboard up for a line to be typed: the world waits for it. */
   writing = false;
   /** The text the help page is read from. The browser layer swaps in one written for touch screens. */
@@ -235,9 +263,70 @@ export class Shell {
     }
   }
 
-  private fresh(saved?: GameState): Sim {
+  /** A world, new or saved, of as much of the game as is here. */
+  private world(saved?: GameState): Sim {
     const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours });
     sim.dev = this.dev;
+    return sim;
+  }
+
+  /** How many times a part of the game has been asked for and not come, since one last did: the browser layer keeps count (src/parts.ts). */
+  missed = 0;
+  /** Load the page again, for a player who would sooner not wait. */
+  reload: (() => void) | null = null;
+  /** The box that says so, while the game waits for a part of itself, and whether it owns to any trouble. */
+  private waiting: { box: Modal; trouble: boolean } | null = null;
+  /** What was chosen before there was a game to do it in. */
+  private chosen: (() => void) | null = null;
+
+  /** Is a part of the game wanted now that has not come yet? The world makes no move until it has. */
+  private get wanting(): boolean {
+    const c = this.content;
+    return !!c.partial || lacksUnder(c, this.sim.state.room) || (!c.year && !!c.later && all(this.sim, c.later));
+  }
+
+  /** The whole of the game is here, and takes the place of its first part (src/game/front.ts), under whatever is being read. */
+  take(content: Content, behaviours: Record<string, Behaviour>): void {
+    const { player, flags } = this.sim.state;
+    this.content = content;
+    this.behaviours = behaviours;
+    const beats = this.beats;
+    this.sim = this.world();
+    this.viewed = null;
+    // What a new hero may have been given already: silver from a game too old to take up, and how fights go.
+    this.sim.p.gold += player.gold;
+    if (flags.gentle !== undefined) this.sim.state.flags.gentle = flags.gentle;
+    this.absorb();
+    this.beats = beats;
+    this.settle();
+  }
+
+  /** Put up the word that something is still on its way, or bring it up to date, or put it away. True while the game must wait. */
+  private settle(): boolean {
+    const w = this.waiting;
+    if (!this.wanting) {
+      if (w) this.modals = this.modals.filter((m) => m !== w.box);
+      this.waiting = null;
+      const f = this.chosen;
+      this.chosen = null;
+      f?.();
+      return false;
+    }
+    if (w && this.modals.includes(w.box) && w.trouble === this.missed > 0) return true;
+    // Said only once there is nothing left to read, or something has been chosen that cannot be done yet.
+    if (this.modals.some((m) => m !== w?.box) && !this.chosen) return true;
+    // (To go on waiting is the first of the two, so that somebody tapping on through what there was to read does not leave.)
+    const say = (key: string): string => this.sim.text(key);
+    const box: Modal = this.missed
+      ? { k: 'list', title: say('partMissed'), items: [say('partWait'), say('partReload')], sel: 0, cancel: false, pick: (i) => i && this.reload?.() }
+      : { k: 'msg', text: say('partComing'), stays: true };
+    this.modals = [box, ...this.modals.filter((m) => m !== w?.box)];
+    this.waiting = { box, trouble: this.missed > 0 };
+    return true;
+  }
+
+  private fresh(saved?: GameState): Sim {
+    const sim = this.world(saved);
     // What the player's hands were doing is no part of a saved game. A save made in mid-stride
     // (every room is entered walking) would otherwise walk on by itself when taken up again.
     if (saved) {
@@ -286,9 +375,15 @@ export class Shell {
     this.modals.unshift({
       k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
       pick: (i) => {
-        if (i === 0) this.beats.push({ e: 'start' });
-        else if (auto && this.restore(slot)) this.beats.push({ e: 'continue' });
-        else this.afresh(slot);
+        if (i === 0) return void this.beats.push({ e: 'start' });
+        this.chosen = () => {
+          if (auto && this.restore(slot)) {
+            this.beats.push({ e: 'continue' });
+            this.back = { night: !!this.clock && !!auto.at && this.clock() - auto.at > NIGHT };
+          }
+          else this.afresh(slot);
+        };
+        this.settle();
       },
     });
   }
@@ -352,6 +447,24 @@ export class Shell {
     if (m) m.cues = undefined;
     else this.afterBoxes = [];
     for (const f of cues) f();
+  }
+
+  /** A fire that caught where none will burn, for as long as the picture is showing it lie down. */
+  private flare: { x: number; y: number; up: number; at: number } | null = null;
+
+  /** That fire as it is just now: up, then pressed flat, then nothing. */
+  get flaring(): Flame | null {
+    const f = this.flare;
+    const t = f ? this.uiTick - f.at : FLARE;
+    if (!f || t >= FLARE) return null;
+    const size = t < 8 ? (t + 1) / 8 : t > FLARE - 10 ? (FLARE - t) / 10 : 1;
+    return { x: f.x, y: f.y, up: f.up, size: 0.9 * size, flat: Math.max(0, Math.min(1, (t - 16) / 8)) };
+  }
+
+  /** Is the box now up still holding back, while the picture shows something? */
+  get late(): boolean {
+    const m = this.modal;
+    return m?.k === 'msg' && !!m.late && (m !== this.shown || this.uiTick - this.shownAt < m.late);
   }
 
   /** The box showing, and when it came up. */
@@ -458,6 +571,14 @@ export class Shell {
     if (this.gains.length) this.tellGains();
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
+    if ((this.waiting || !this.modal) && this.settle()) return;
+    if (this.back && !this.modal) {
+      // Once the story is over, the country has gone on while the player was away from it.
+      const told = countryOf(this.sim)?.back(this.sim, this.back.night);
+      this.back = null;
+      this.absorb();
+      if (told) this.showNote(told);
+    }
     // The name of a place waits behind a box, and is shown once there is a picture to show it across.
     if (this.modal && this.banner) this.banner.until = this.uiTick + 70;
     if (this.noteHeld && this.modal?.k !== 'msg') {
@@ -465,6 +586,8 @@ export class Shell {
       this.noteHeld = '';
     }
     if (this.modal) return;
+    // What was said over a foe's move is told once that has been dealt with.
+    if (this.noteNext.length && this.uiTick >= this.noteUntil) this.showNote(this.noteNext.splice(0).join(' '));
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
     if (this.modal) return;
@@ -478,7 +601,8 @@ export class Shell {
     if (this.input && this.sim.state.tick > 0) return;
     // The same with a phone's keyboard up and nothing on the line yet, unless something said is still being done.
     if (this.writing && this.sim.state.tick > 0 && !this.queue.length && !this.busy) return;
-    const [dx, dy] = this.direction();
+    if (this.still()) return;
+    const [dx, dy] = this.balked ? [0, 0] : this.direction();
     if (dx !== this.sent[0] || dy !== this.sent[1]) {
       this.queue.push({ t: 'move', dx, dy });
       this.sent = [dx, dy];
@@ -487,13 +611,70 @@ export class Shell {
     this.queue = [];
     const first = this.sim.state.tick === 0;
     this.played++;
+    if (this.beat > 0) this.beat--;
     this.sim.step(intents);
     this.absorb();
+    this.fought();
     if (this.sim.state.score !== this.keptScore || this.sim.state.tick - this.keptAt >= KEEP_EVERY) this.keep();
     if (first && this.startHint) {
       this.noteText = this.startHint;
       this.noteUntil = this.uiTick + 160;
     }
+  }
+
+  /**
+   * In a fight the world moves when the player does, unless they have asked for it not to wait:
+   * with something after them, and nothing being done about it, it stands still, for as long as
+   * they like to look at it. Whatever they do runs its course, or until a foe begins something new.
+   */
+  private still(): boolean {
+    this.yourMove = this.mayWait();
+    if (!this.yourMove) return false;
+    const f = this.sim.state.flags;
+    // Whatever was last said of the fight stays to be read for as long as it does.
+    this.noteUntil = Math.max(this.noteUntil, this.uiTick + 2);
+    if (!f['hint.fight']) {
+      f['hint.fight'] = true;
+      this.message(this.content.fight!.words.waits);
+    }
+    return true;
+  }
+  private mayWait(): boolean {
+    const sim = this.sim;
+    const p = sim.p;
+    if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.slip) return false;
+    if (this.bound || this.errand || this.rush || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
+    return !sim.rs.shots.some((s) => s.drop === undefined && !((s.held ?? 0) > 0)) && fightOn(sim).length > 0;
+  }
+
+  /**
+   * After each tick of a fight. Something new begun by a foe stops whatever the player was in the
+   * middle of, so that it can be answered.
+   */
+  private fought(): void {
+    if (!this.settings.waits || !this.content.fight) return;
+    const sim = this.sim;
+    const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead');
+    const begun = foes.some((a) => a.ai.sign === sim.state.tick);
+    const coming = foes.some((a) => a.ai.atk > 0 || a.ai.draw > 0) || sim.rs.shots.some((s) => s.from === 'enemy' && s.drop === undefined);
+    if (this.guarding) {
+      this.met ||= coming;
+      if (begun || this.beat <= 0 || (this.met && !coming)) {
+        this.guarding = this.met = false;
+        this.beat = 0;
+        this.queue.push({ t: 'block', on: false });
+      }
+    }
+    if (!begun) return;
+    this.beat = 0;
+    this.bound = this.errand = this.rush = null;
+    this.tapDir = [0, 0];
+    this.balked = this.held.size > 0;
+  }
+
+  /** Give what the player has just done its time, in a fight. */
+  private takes(ticks: number): void {
+    if (this.settings.waits && fightOn(this.sim).length) this.beat = Math.max(this.beat, ticks);
   }
 
   /**
@@ -519,7 +700,7 @@ export class Shell {
    * happens to whoever steps on it, are only walked into when they are what was pointed at.
    */
   walkTo(x: number, y: number, typed = false, doorAt?: number, side?: 'n' | 's' | 'e' | 'w'): void {
-    if (this.modal) return;
+    if (this.modal || this.content.partial) return;
     this.errand = null;
     const p = this.sim.p;
     const ways: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -657,7 +838,7 @@ export class Shell {
    * Anywhere else it is `walkTo`: bare ground, a door, the way off the edge of the picture.
    */
   point(x: number, y: number, loose = false): void {
-    if (this.modal) return;
+    if (this.modal || this.content.partial) return;
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
     let at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
     // At the very foot or side of the picture, the way on comes before a thing lying there: a
@@ -677,13 +858,15 @@ export class Shell {
       const p = this.sim.p;
       const [dx, dy] = [at.foe.x - p.x, at.foe.y - p.y];
       const far = 28;
-      if (p.weapon && this.content.items[p.weapon]?.kind === 'bow') return void this.queue.push({ t: 'attack', at: at.foe.id });
+      if (p.weapon && this.content.items[p.weapon]?.kind === 'bow') return this.strike(at.foe.id);
       const inArc =
         p.dir === 'right' ? dx > -4 && dx < far && Math.abs(dy) <= 8
         : p.dir === 'left' ? dx < 4 && dx > -far && Math.abs(dy) <= 8
         : p.dir === 'down' ? dy > -3 && dy < far / 2 && Math.abs(dx) <= 15
         : dy < 3 && dy > -far / 2 && Math.abs(dx) <= 15;
-      if (inArc) this.queue.push({ t: 'attack' });
+      if (inArc) this.strike();
+      // In a fight that waits, that is one thing to do, not two.
+      else if (this.settings.waits && fightOn(this.sim).includes(at.foe) && Math.hypot(dx, dy * 2) < 90) (this.rush = { id: at.foe.id, n: 60 }), this.takes(2);
       // Walking at it turns the player to face it, and the next click strikes.
       else this.walkTo(Math.round(at.foe.x), Math.round(at.foe.y));
     } else if (at.k === 'look') {
@@ -701,7 +884,7 @@ export class Shell {
    * A typed line waiting on a walk: what was typed, how near to its object the player must come,
    * and how many times the walk has been tried.
    */
-  private errand: { line: string; x: number; y: number; d: number } | null = null;
+  private errand: { line: string; x: number; y: number; d: number; from: string } | null = null;
   private tries = 0;
 
   /** True while the player is being walked over to something a typed line named. */
@@ -725,12 +908,12 @@ export class Shell {
       this.plan();
       if (this.bound.paces.length) {
         this.tries++;
-        this.errand = { line: e.line, x: e.x, y: e.y, d: e.d };
+        this.errand = { line: e.line, x: e.x, y: e.y, d: e.d, from: this.sim.state.room };
         return;
       }
       this.bound = null;
     }
-    this.queue.push({ t: 'say', line: e.line });
+    this.queue.push({ t: 'say', line: e.line, far: true });
   }
 
   /** The walk a typed line asked for is over: send the line again from here. */
@@ -738,7 +921,7 @@ export class Shell {
     const e = this.errand;
     this.errand = null;
     this.bound = null;
-    if (e) this.queue.push({ t: 'say', line: e.line, afoot: true });
+    if (e) this.queue.push({ t: 'say', line: e.line, afoot: true, from: e.from });
   }
 
   /** Where a pointed-at walk will end, while one is under way: so the picture can mark the spot. */
@@ -789,7 +972,7 @@ export class Shell {
         if (!b.told) {
           b.told = true;
           const def = this.content.enemies[(inside[0] ?? wary.find((z) => z.moving)!).foe.ref];
-          this.showNote(this.content.text.letPass.replace('%s', def?.name ?? 'stranger'));
+          this.showNote(this.content.text[this.sim.room.scene.kind === 'outdoor' ? 'letPass' : 'letPassIn'].replace('%s', def?.name ?? 'stranger'));
         }
       }
     }
@@ -797,12 +980,29 @@ export class Shell {
     b.i = 0;
   }
 
-  /** A blow (or an arrow) is being wound up at the player right now: the moment a guard would turn it. */
+  /**
+   * A blow (or an arrow) is being wound up at the player right now, which they have learned a
+   * guard will turn: until they have, it is for them to find out.
+   */
   guardNow(): boolean {
+    return this.answers('guard');
+  }
+  /** The same for a step aside, or for standing still. */
+  answers(how: MoveDef['answer']): boolean {
     const sim = this.sim;
     if (this.modal || sim.isDark()) return false;
     const p = sim.p;
-    return sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && a.ai.wind > 0 && Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 140);
+    return sim.rs.actors.some((a) => {
+      if (a.kind !== 'enemy' || a.act === 'dead' || !(a.ai.wind > 0) || Math.hypot(a.x - p.x, (a.y - p.y) * 2) >= 140) return false;
+      const m = moveOf(sim, a, this.content.enemies[a.ref]);
+      return m ? m.answer === how && known(sim, m) : how === 'guard';
+    });
+  }
+
+  /** Something within reach has been left open: the moment to strike. */
+  hitNow(): boolean {
+    const p = this.sim.p;
+    return !this.modal && !this.sim.isDark() && this.sim.rs.actors.some((a) => a.ai.open > 0 && hostile(this.sim, a) && Math.abs(a.x - p.x) < 34 && Math.abs(a.y - p.y) < 12);
   }
 
   /**
@@ -826,7 +1026,8 @@ export class Shell {
       if (!def || def.ai === 'boss') continue;
       if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, postOf(sim, a) + 10), moving: false, foe: a });
       // The dead held at the edge of warded ground have eyes for nothing else: no berth needed.
-      else if (!a.ai.seen && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
+      // (One that has been struck knows very well who is there.)
+      else if (!a.ai.seen && a.hp >= (a.ai.max ?? def.hp) && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
         // The dead on their road turn only for somebody close, or coming at them (and a walk
         // never steps at them): a short berth does. Anything else has to be kept well clear of.
         const r = def.drift ? 40 : (def.ai === 'archer' ? 170 : 120) + 12;
@@ -837,6 +1038,8 @@ export class Shell {
   }
 
   private direction(): [number, number] {
+    const go = this.closing();
+    if (go) return go;
     const h = this.held;
     const keys: [number, number] = [(h.has('ArrowRight') ? 1 : 0) - (h.has('ArrowLeft') ? 1 : 0), (h.has('ArrowDown') ? 1 : 0) - (h.has('ArrowUp') ? 1 : 0)];
     const b = this.bound;
@@ -862,7 +1065,7 @@ export class Shell {
           b.hold = true;
           if (!b.told) {
             b.told = true;
-            this.showNote(this.content.text.letPass.replace('%s', this.content.enemies[by.foe.ref]?.name ?? 'stranger'));
+            this.showNote(this.content.text[this.sim.room.scene.kind === 'outdoor' ? 'letPass' : 'letPassIn'].replace('%s', this.content.enemies[by.foe.ref]?.name ?? 'stranger'));
           }
           return [0, 0];
         }
@@ -896,6 +1099,8 @@ export class Shell {
     if (power >= this.jolt.power || this.uiTick >= this.jolt.until) this.jolt = { power, until: this.uiTick + ticks, hurt: k === 'hurt' };
     this.stillFor = Math.max(this.stillFor, still);
     this.buzz.push(buzz);
+    // Hurt while standing, or waiting for something else: time to think again.
+    if (k === 'hurt') this.beat = 0;
   }
 
   /** Turn simulation events into boxes and sounds. */
@@ -904,23 +1109,36 @@ export class Shell {
     const events = this.sim.drain();
     // Two remarks made at the same moment are both shown, one after the other, not the second over the first.
     let noted = false;
+    let signed = false;
     // Whatever is heard between one box and the next is heard as the next comes up; and after the
     // last, with the last, unless the player has been taken somewhere else since it was said.
     const boxed = events.some((e) => this.sim.momentOf(e));
     let cues: (() => void)[] = [];
     let last: Modal | undefined;
     let moved = false;
+    let flared = false;
     const cue = (f: () => void): void => void (boxed ? cues.push(f) : f());
     for (const [i, e] of events.entries()) {
       const at = this.sim.momentOf(e);
       const open = this.modals.length;
-      if (e.t === 'say') this.message(e.text, e.who);
+      if (e.t === 'say') {
+        this.message(e.text, e.who);
+        const box = this.modals[open];
+        if (flared && box?.k === 'msg') box.late = FLARE;
+        flared = false;
+      }
       else if (e.t === 'talk') {
         // A new conversation starts at the top of its menu, wherever the last one was left.
         if (this.talkingTo !== e.char) this.talkLast = null;
         this.talkingTo = e.char;
       } else if (e.t === 'approach') this.goFor(e);
       else if (e.t === 'walk') this.walkTo(e.x, e.y, true, e.door, e.side);
+      else if (e.t === 'note' && e.sign) {
+        // What a foe has begun is read first, and by itself; whatever else was said at that moment comes after.
+        this.showNote(e.text);
+        signed = true;
+      }
+      else if (e.t === 'note' && signed) this.noteNext.push(e.text);
       else if (e.t === 'note') {
         // A note that goes with something said is shown once that has been read, not in the
         // middle of it: whether it came just after the words or just before them.
@@ -932,7 +1150,11 @@ export class Shell {
       else if (e.t === 'gain') this.gains.push(e);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 }), look(this.sim, 'map');
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
-      else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push(e.id)));
+      else if (e.t === 'flare') {
+        cue(() => void (this.flare = { ...e, at: this.uiTick }));
+        flared = true;
+      }
+      else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push({ s: e.id, vol: e.vol ?? 1, pan: e.pan ?? 0, k: e.k ?? 1 })));
       else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'placed') this.bound = this.errand = null;
       else if (e.t === 'room') {
@@ -1100,7 +1322,7 @@ export class Shell {
       const open = this.modals.length;
       // Typing goes on to the typing line whatever is open over the picture, short of a choice that
       // must be made (a level, or what to do after dying). A space only types once something has been.
-      const typed = key.length === 1 && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
+      const typed = key.length === 1 && !this.content.partial && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
       if (typed) this.input += key;
       else if (key === 'Backspace' && (m.k !== 'list' || m.cancel)) this.input = this.input.slice(0, -1);
       // A card that must be seen (the end) is not put away by a key pressed as it comes up, by
@@ -1131,6 +1353,7 @@ export class Shell {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
         this.pointMap(m.dx + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0), m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0));
       } else if (key === 'Enter' || key === 'Escape' || (key === ' ' && !typed) || (m.k === 'msg' && m.any)) {
+        if (this.hurry()) return true;
         this.modals.shift();
         // Esc puts the whole of a page away, not just the sheet of it showing.
         if (key === 'Escape' && m.k === 'page') while (this.modal?.k === 'page' && this.modal.title === m.title) this.modals.shift();
@@ -1142,11 +1365,15 @@ export class Shell {
       if (!this.modal) this.resume();
       return true;
     }
+    if (this.content.partial) return true;
     if (key.startsWith('Arrow')) {
       if (this.settings.tapToWalk) {
         const d: [number, number] = key === 'ArrowLeft' ? [-1, 0] : key === 'ArrowRight' ? [1, 0] : key === 'ArrowUp' ? [0, -1] : [0, 1];
         this.tapDir = d[0] === this.tapDir[0] && d[1] === this.tapDir[1] ? [0, 0] : d;
-      } else this.held.add(key);
+      } else {
+        this.held.add(key);
+        this.balked = false;
+      }
       return true;
     }
     // Function keys, after the fashion of the old typing adventures.
@@ -1159,10 +1386,10 @@ export class Shell {
       this.noteUntil = this.uiTick + 50;
     } else if (key === 'F3') this.input = this.last.slice(0, MAX_INPUT);
     else if (key === 'F4') this.queue.push({ t: 'say', line: 'map' });
-    else if (key === 'Control') this.queue.push({ t: 'attack' });
-    else if (key === 'Shift') this.queue.push({ t: 'block', on: true });
+    else if (key === 'Control') this.strike();
+    else if (key === 'Shift') this.guard();
     // Space on an empty line is a second attack key, for keyboards where Ctrl+arrow is taken.
-    else if (key === ' ' && !this.input) this.queue.push({ t: 'attack' });
+    else if (key === ' ' && !this.input) this.strike();
     else if (key === 'Tab') this.bag();
     else if (key === 'Escape') this.menu();
     // An empty Enter repeats the last line; but not straight after a box was closed, when it is
@@ -1204,10 +1431,18 @@ export class Shell {
     else if (this.modal?.k === 'list' && this.modal.cancel) this.keyDown('Escape');
   }
 
+  /** What is asked of a box that is holding back is the box, and not that it should go. */
+  private hurry(): boolean {
+    const m = this.modal;
+    if (m?.k !== 'msg' || !this.late) return false;
+    m.late = 0;
+    return true;
+  }
+
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {
     const m = this.modal;
-    if (!m || m.k === 'feedback' || this.holding(m)) return;
+    if (!m || m.k === 'feedback' || this.holding(m) || this.hurry()) return;
     // A place on the map that can be walked to by the way already known: asked, not closed.
     const to = this.mapTarget();
     if (to) return this.askJourney(to);
@@ -1217,9 +1452,60 @@ export class Shell {
     if (!this.modal) this.resume();
   }
 
+  /** A foe being gone at, to be struck as soon as it is in reach, and for how many ticks more. */
+  private rush: { id: string; n: number } | null = null;
+  /** The next step of that; null if there is nobody to go at, or they are there. */
+  private closing(): [number, number] | null {
+    const r = this.rush;
+    if (!r) return null;
+    const a = this.sim.rs.actors.find((b) => b.id === r.id);
+    const p = this.sim.p;
+    if (!a || !hostile(this.sim, a) || r.n-- <= 0 || this.held.size || this.tapDir[0] || this.tapDir[1]) return (this.rush = null);
+    const [dx, dy] = [a.x - p.x, a.y - p.y];
+    if (Math.abs(dx) < 23 && Math.abs(dy) <= 6) {
+      this.rush = null;
+      this.queue.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
+      this.sent = [0, 0];
+      this.beat = Math.max(this.beat, 8);
+      return [0, 0];
+    }
+    this.beat = Math.max(this.beat, 2);
+    return [Math.abs(dx) >= 20 ? Math.sign(dx) : 0, Math.abs(dy) > 4 ? Math.sign(dy) : 0];
+  }
+  /** Whoever a blow is meant for, when nobody is in reach of it: what is left open, or else the nearest. */
+  private meant(noun?: string): ActorState | undefined {
+    const sim = this.sim;
+    const p = sim.p;
+    if (!this.settings.waits || (p.weapon && this.content.items[p.weapon]?.kind === 'bow')) return undefined;
+    const off = (a: ActorState): number => Math.hypot(a.x - p.x, (a.y - p.y) * 2) - (a.ai.open > 0 ? 60 : 0);
+    const all_ = noun ? sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(sim, a) && !((a.ai.lag ?? 0) > 0) && this.content.enemies[a.ref].nouns.includes(noun)) : fightOn(sim).filter((a) => off(a) < 90);
+    const a = all_.sort((x, y) => off(x) - off(y))[0];
+    return a && !(Math.abs(a.x - p.x) < 24 && Math.abs(a.y - p.y) <= 8) ? a : undefined;
+  }
+
+  private strike(at?: string): void {
+    const far = at ? undefined : this.meant();
+    if (far) {
+      this.rush = { id: far.id, n: 60 };
+      this.bound = this.errand = null;
+      this.takes(2);
+      return;
+    }
+    this.queue.push(at ? { t: 'attack', at } : { t: 'attack' });
+    this.takes(5);
+  }
+  private guard(): void {
+    this.queue.push({ t: 'block', on: true });
+    if (!this.settings.waits || !fightOn(this.sim).length) return;
+    this.guarding = true;
+    this.met = false;
+    this.takes(44);
+  }
+
   keyUp(key: string): void {
     this.held.delete(key);
-    if (key === 'Shift') this.queue.push({ t: 'block', on: false });
+    if (!this.held.size) this.balked = false;
+    if (key === 'Shift' && !this.guarding) this.queue.push({ t: 'block', on: false });
   }
 
   /** Forget held keys, for when the window loses focus. */
@@ -1244,7 +1530,9 @@ export class Shell {
     if (!line.trim()) return;
     this.last = line;
     this.remember(`> ${line}`);
+    if (how === 'typed') line = this.offered(line);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
+    if (this.blow(line)) return void this.tally[how]++;
     const r = this.sim.parser.parse(line);
     this.tally[how]++;
     if (how === 'typed' && !r.ok) this.tally.unparsed++;
@@ -1258,13 +1546,38 @@ export class Shell {
     else this.send(line);
   }
 
+  /** A button's own words, typed, are the button: "pay an armful of firewood", "go deeper". Anything else is left as it is. */
+  private offered(line: string): string {
+    const plain = (s: string): string => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const said = plain(line);
+    if (!said.includes(' ')) return line;
+    const row = this.suggest().find((o) => !o.wait && plain(o.label) === said);
+    return row ? row.line : line;
+  }
+
+  /** A blow or a guard asked for in words, in a fight: the same as the key for it. */
+  private blow(line: string): boolean {
+    const m = /^(?:(strike|swing|hit|attack|stab)|guard|block|parry|defend|raise (?:my |your |the )?(?:guard|shield))(?: (?:out|now|it|them|him|her|myself))?$/i.exec(line.trim());
+    // Said of something further off than an arm: go over, and strike.
+    const r = m ? null : this.sim.parser.parse(line);
+    const foe = r?.ok && r.verb === 'attack' && r.nouns.length === 1 && !this.modal ? this.meant(r.nouns[0]) : undefined;
+    if (foe) return (this.rush = { id: foe.id, n: 200 }), (this.bound = this.errand = null), true;
+    if (!m || !fightOn(this.sim).length) return false;
+    if (m[1]) this.strike();
+    else this.guard();
+    return true;
+  }
+
   /** Send a line to the world, as typed. */
   private send(line: string): void {
     // A new line drops whatever walk the last one was waiting on.
     this.bound = this.errand ? null : this.bound;
-    this.errand = null;
+    this.errand = this.rush = null;
     this.tries = 0;
     this.queue.push({ t: 'say', line, afoot: true });
+    // In a fight, whatever is done takes its moment; only looking and asking are free.
+    const verb = this.sim.parser.parse(line);
+    if (!(verb.ok && FREE.includes(verb.verb))) this.takes(/^stand your ground$/.test(line) ? 44 : 10);
   }
 
   /**
@@ -1284,7 +1597,7 @@ export class Shell {
    * unshown, never a word that a story may be waiting on.
    */
   suggest(): Offer[] {
-    if (this.modal) return [];
+    if (this.modal || this.content.partial) return [];
     const sim = this.sim;
     const p = sim.p;
     const c = this.content;
@@ -1295,15 +1608,25 @@ export class Shell {
       const left = p.cd[id] ?? 0;
       belt.push(left > 0 ? { label: w.verb.toUpperCase(), line: w.verb, wait: Math.ceil(left / 20) } : { label: w.verb.toUpperCase(), line: w.verb });
     }
-    for (const id of p.spells) belt.push({ label: `Cast ${c.spells[id]?.name ?? id}`, line: `cast ${id}` });
+    const busy = this.pressed();
+    // Each spell keeps its place among the numbers, whether or not it has a button of its own just now.
+    const slot = new Map<string, number>();
+    const first = belt.length;
+    for (const { at, ...o } of spellOffers(sim, busy)) slot.set(o.line, first + at), belt.push(o);
+    const unused = first + p.spells.length - belt.length;
     const draughts = p.inv.potion ?? 0;
     const drink: Offer = { label: draughts > 1 ? `Drink a draught (${draughts})` : 'Drink a draught', line: 'drink potion' };
     if (draughts > 0) belt.push(drink);
 
     // Looking about, and the map (or the way out, indoors), always stand first and in the same
     // place, so that a thumb going to them does not land on something that has just come in ahead.
-    const here: Offer[] = [{ label: 'Look around', line: 'look' }];
-    if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
+    // In a fight, what can be done about it comes first, and looking about after it; the rest can wait.
+    const fight = fightOffers(sim);
+    // (A touch screen has buttons of its own for these two.)
+    if (fight.length && !this.pads && fightOn(sim).length) fight.unshift({ label: 'Strike', line: 'strike' }, { label: 'Raise your guard', line: 'guard' });
+    const here: Offer[] = [...fight, { label: 'Look around', line: 'look' }];
+    if (fight.length) this.talkOffer = null;
+    else if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
     else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
     // By a door, going in at it, as going out is offered indoors.
@@ -1322,16 +1645,27 @@ export class Shell {
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
     if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
     const things = sim.things();
-    const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
+    // (Nobody searches a heap of bones with a wolf at their throat.)
+    const hands = fight.length > 0 && !sim.rs.actors.some((a) => c.enemies[a.ref]?.ai === 'boss');
     // A thing to be tried with something carried ("lay the log on the hearth") is offered only to whoever carries it.
+    // (Not what is standing there: a dog can be called that is not yet at anybody's heel.)
+    const about = new Set(sim.rs.actors.filter((a) => a.act !== 'dead').flatMap((a) => (c.enemies[a.ref] ?? c.chars[a.ref])?.nouns ?? []));
+    // (In a fight, only what has to do with somebody in it: a name to call.)
+    const close = things.filter((t) => dist(t.x, t.y) <= (t.reach ?? 30));
+    const touches = (line: string): boolean => {
+      const r = sim.parser.parse(line);
+      return r.ok && r.nouns.some((n) => about.has(n));
+    };
+    const doing = new Set<string>();
+    const same = (r: ReturnType<typeof sim.parser.parse>): string => (r.ok ? `${r.verb} ${r.nouns.join(' ')}` : '');
     const lacking = (line: string): boolean => {
       const r = sim.parser.parse(line);
-      return r.ok && r.nouns.some((n) => !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
+      return r.ok && r.nouns.some((n) => !about.has(n) && !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
-    // In the dark there is nothing to be seen to try, only the light to make.
-    for (const t of sim.isDark() ? [] : close) {
-      if (t.take && !t.unoffered) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
+    // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
+    for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
+      if (t.take && !t.unoffered && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      for (const line of sim.triesOf(t)) if (!lacking(line) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a
@@ -1347,23 +1681,27 @@ export class Shell {
       const it = c.items[id];
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
-    for (const o of c.offers ?? []) if (all(sim, o.if)) here.push({ label: o.label, line: o.say });
+    // (A thing here that is to be lit is the fire: not two buttons for the one.)
+    for (const o of hands ? [] : c.offers ?? []) if (all(sim, o.if) && !doing.has(same(sim.parser.parse(o.say)))) here.push({ label: offerLabel(sim, o.label), line: o.say });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));
     const fixed = once(belt);
     const free = once(here);
     // The numbers: the belt's first, in its own order; then what is here, in the order shown.
-    [...fixed, ...free].slice(0, 10).forEach((o, i) => (o.key = String((i + 1) % 10)));
+    [...fixed, ...free].forEach((o, i) => {
+      const n = slot.get(o.line) ?? (i < first ? i : i + unused);
+      if (n < 10) o.key = String((n + 1) % 10);
+    });
     const flask = fixed.find((o) => o.line === drink.line);
     const front = flask && p.hp < p.maxHp && this.pressed() ? [flask] : [];
     const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
     if (shown.length <= OFFERS) return shown;
     // Too many: spells are dropped from the end before anything else.
-    const spells = new Set(p.spells.map((id) => `cast ${id}`));
+    const isSpell = (line: string): boolean => line === 'cast' || p.spells.some((id) => line === `cast ${id}` || line.startsWith(`cast ${id} at`));
     let over = shown.length - OFFERS;
     const out = [...shown];
-    for (let i = out.length - 1; i >= 0 && over > 0; i--) if (spells.has(out[i].line)) out.splice(i, 1), over--;
+    for (let i = out.length - 1; i >= 0 && over > 0; i--) if (isSpell(out[i].line)) out.splice(i, 1), over--;
     return out.slice(0, OFFERS);
   }
 
@@ -1396,8 +1734,11 @@ export class Shell {
     // A fight is on while something hostile is close or mid-swing; the music lingers a little after.
     if (this.pressed()) this.fightUntil = this.uiTick + 70;
     if (this.uiTick < this.fightUntil) return cues.boss && sim.rs.actors.some((a) => hostile(sim, a) && this.content.enemies[a.ref]?.ai === 'boss') ? cues.boss : cues.battle;
+    // Where the snow hangs in the air there is nothing at all to be heard, music or anything else.
+    if (hangs(sim)) return '';
     // Out of doors after dark, the night has its own music.
     if (cues.night && sim.room.scene.kind === 'outdoor' && sim.daylight() < 0.3) return cues.night;
+    if (sim.room.tuneless && all(sim, sim.room.tuneless)) return '';
     return sim.room.music ?? cues.fallback;
   }
 
@@ -1436,7 +1777,12 @@ export class Shell {
       k: 'list', title: def.name, items: [...options.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at < 0 ? options.length : at, cancel: true, onCancel: leave,
       pick: (i) => {
         this.talkLast = options[i]?.label ?? null;
-        if (i >= options.length) leave();
+        if (i >= options.length) {
+          leave();
+          // Said in passing: there is nothing to answer, or to tap away.
+          const bye = goodbye(this.sim, id);
+          if (bye) this.sim.note(bye);
+        }
         else {
           // Standing near enough to talk is not always near enough to trade: the row walks the last step itself.
           this.tries = 0;
@@ -1642,7 +1988,7 @@ export class Shell {
 
   private settingsMenu(sel = 0): void {
     const s = this.settings;
-    const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats') => (i: number): void => {
+    const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats' | 'waits') => (i: number): void => {
       s[k] = !s[k];
       this.tapDir = [0, 0];
       this.keepSettings();
@@ -1664,6 +2010,7 @@ export class Shell {
           this.settingsMenu(i);
         },
       ],
+      ...(this.content.fight ? [[`Fights wait for you: ${s.waits ? 'yes' : 'no, they do not'}`, flip('waits')] as [string, (i: number) => void]] : []),
       [`Anonymous play statistics: ${s.stats ? 'on' : 'off'}`, flip('stats')],
       // Back to the menu these were opened from: closing them is enough.
       ['Back', () => {}],
@@ -1699,6 +2046,11 @@ export class Shell {
     }
     return 'brokenSave';
   }
+
+  /** The time by the clock on the wall, in milliseconds. Not given, nobody is ever found to have been away overnight. */
+  clock?: () => number;
+  /** A game has just been taken up again; and whether a night has gone by since it was put down. */
+  private back: { night: boolean } | null = null;
 
   /** Told of whatever goes wrong with saved games, for whoever makes the game to hear of it. */
   trouble: (what: 'save' | 'restore', error: unknown) => void = () => {};
@@ -1762,7 +2114,7 @@ export class Shell {
     if (st.player.dead) return;
     const label = `${this.sim.room.name}, score ${st.score}`;
     const told = this.unkept;
-    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st } satisfies SaveFile));
+    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}) } satisfies SaveFile));
     // Whoever asks for a save is told how it went every time.
     if (!quiet && (kept || told)) this.message(this.sim.text(kept ? 'saved' : 'unkept'));
   }

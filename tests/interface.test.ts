@@ -2,7 +2,7 @@
 // sheet, the map, and the line across the top.
 
 import { describe, expect, it } from 'vitest';
-import { atlas, middle, onScreen, placeName, pointer, under, within, type Atlas } from '../src/engine/atlas';
+import { atlas, framed, middle, onScreen, placeName, pointer, under, within, type Atlas } from '../src/engine/atlas';
 import { inventoryPage, itemActions, weighed } from '../src/engine/commands';
 import { Renderer } from '../src/engine/render';
 import { asksFeedback, type Offer, Shell, type Modal } from '../src/engine/shell';
@@ -394,6 +394,28 @@ describe('the map', () => {
       }
   });
 
+  it('can be dragged any way however little is known, and never clean out of sight', () => {
+    const { a } = opened('village');
+    // All of it fits in a window with room to spare.
+    expect(Math.max((a.x1 - a.x0 + 1) * 100, (a.y1 - a.y0 + 1) * 76)).toBeLessThan(600);
+    for (const [w, h] of [[390, 760], [1280, 800], [844, 390]])
+      for (const z of [0.3, 0.9, 1.9]) {
+        const [x, y] = middle(a.x, a.y);
+        const v = framed({ x, y, z, w, h }, a, edge);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          // A short drag moves it by just so much, as it is opened.
+          const near = within({ ...v, x: v.x + (dx * 40) / z, y: v.y + (dy * 40) / z }, a, edge);
+          expect([(near.x - v.x) * z, (near.y - v.y) * z].map(Math.round), `${w}x${h} at ${z}`).toEqual([dx * 40 || 0, dy * 40 || 0]);
+          // However long a one leaves some of what is known clear of the edges.
+          const far = within({ ...v, x: v.x + dx * 1e5, y: v.y + dy * 1e5 }, a, edge);
+          const [l, t] = onScreen(far, a.x0 * 100, a.y0 * 76);
+          const [r, b] = onScreen(far, (a.x1 + 1) * 100, (a.y1 + 1) * 76);
+          expect(Math.min(r, w - edge.right) - Math.max(l, edge.left)).toBeGreaterThan(20);
+          expect(Math.min(b, h - edge.bottom) - Math.max(t, edge.top)).toBeGreaterThan(20);
+        }
+      }
+  });
+
   it('points to anywhere you have been sent that is out of view', () => {
     // Fenn sends you to the Giant's Table, far to the south, beyond the first wall.
     const { shell, m, a } = opened('tarn', { 'goal.dolmen': 'dolmen' });
@@ -499,10 +521,11 @@ describe('playing without typing', () => {
 
   it('runs the offer showing a digit from that key, on an empty line with nothing open', () => {
     const offers = learned().suggest();
-    expect(offers.length).toBeGreaterThanOrEqual(10);
-    const keys = offers.map((o) => o.key).filter(Boolean);
-    expect(new Set(keys).size).toBe(10);
-    for (const key of ['1', '4', '9', '0']) {
+    const keys = offers.map((o) => o.key).filter(Boolean) as string[];
+    // Spells that share a button leave the numbers they have in a fight unused, for the rest to keep theirs.
+    expect(keys.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const key of keys) {
       const s = learned();
       s.keyDown(key);
       expect(s.input, key).toBe('');
@@ -590,7 +613,8 @@ describe('playing without typing', () => {
     const lines = offers.map((s) => s.line);
     const at = (line: string): number => lines.indexOf(line);
     const words = Object.values(content.words).map((w) => w.verb);
-    const spells = Object.keys(content.spells).map((id) => `cast ${id}`);
+    // Hurt, the spell that mends has a button of its own; the rest share one.
+    const spells = ['cast mend', 'cast'];
     // Looking about and the map never move from the front; what is here comes straight after them.
     expect(lines.slice(0, 3)).toEqual(['look', 'map', `talk to ${content.chars[who.ref].nouns[0]}`]);
     expect(at('take cheese')).toBeGreaterThan(2);
@@ -611,6 +635,8 @@ describe('playing without typing', () => {
     shell.modals = [];
     for (const id of Object.keys(many)) shell.sim.teach(id);
     for (const w of Object.values(content.words)) shell.sim.teach(w.id);
+    // In a fight, when each of them has a button.
+    shell.sim.spawn('wolf', 200, 150);
     const offers = shell.suggest();
     expect(offers.length).toBe(16);
     const lines = offers.map((s) => s.line);
@@ -1056,10 +1082,13 @@ describe('a newcomer who only taps', () => {
     let said = '';
     for (let i = 0; i < 300; i++) {
       if (shell.modal) shell.keyDown('Enter');
-      else shell.tick();
+      else {
+        if (shell.yourMove) shell.submit('stand your ground', 'offered');
+        shell.tick();
+      }
       said += ' ' + shell.noteText;
     }
-    expect(said).toMatch(/have seen you, and are coming|lifted its head/);
+    expect(said).toMatch(/A wolf gets up under the pines/);
     expect(said).toMatch(/teeth in you|has your arm/);
   });
 });

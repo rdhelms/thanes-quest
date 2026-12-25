@@ -909,17 +909,88 @@ function rune(sc: Scene, p: P): void {
 }
 
 /** A dead tree: a bare trunk and a few crooked limbs carrying a line of snow. */
+/** A waterfall down the face of a crag: frozen in ropes and pillars, or with v: 'run', let go again. */
+function icefall(sc: Scene, p: P): void {
+  if (sc.bare) return;
+  const { x, y } = p;
+  const [h, w, seed, run] = [p.h ?? 40, p.w ?? 14, p.seed ?? 1, p.v === 'run'];
+  const [ropes, gaps] = [new Near(seed), new Near(seed + 1)];
+  for (let up = 0; up < h; up++) {
+    const t = up / h;
+    // Narrow at the lip, and spread at the foot.
+    const half = w * (0.3 + 0.5 * (1 - t) ** 1.6) + (gaps.at(up * 0.16, 3) - 0.5) * 5;
+    for (let dx = -Math.ceil(half); dx <= half; dx++) {
+      const r = ropes.at(dx * 0.62 + 20, up * 0.05);
+      const edge = Math.abs(dx) / half;
+      if (edge > 0.72 && r < 0.42) continue;
+      if (run && r > 0.34) sc.put(x + dx, y - up, r > 0.6 ? R.snow : R.water, r > 0.6 ? 0.9 : 0.55 + 0.4 * r, y);
+      else sc.put(x + dx, y - up, R.ice, clamp(0.16 + 0.95 * r - 0.16 * edge), y);
+    }
+  }
+}
+
+/** A pool of hot water in bare wet ground, moss round the edge, and the smoke of it going up. */
+function hotspring(sc: Scene, p: P): void {
+  if (sc.bare) return;
+  const { x, y } = p;
+  const seed = p.seed ?? 1;
+  for (let dy = -13; dy <= 13; dy++)
+    for (let dx = -44; dx <= 44; dx++) {
+      const n = vnoise((x + dx) * 0.11, (y + dy) * 0.22, seed);
+      const d = Math.hypot(dx / 25, dy / 7.5) * (0.8 + 0.4 * n);
+      if (d < 0.86) sc.put(x + dx, y + dy, R.water, 0.45 + 0.5 * vnoise((x + dx) * 0.14, (y + dy) * 0.5, seed + 1), 0);
+      else if (d < 1) sc.put(x + dx, y + dy, R.rock, 0.2 + 0.3 * n, 0);
+      else if (d < 1.28) sc.put(x + dx, y + dy, R.green, 0.35 + 0.6 * hash2(dx, dy, seed), 0);
+      else if (d < 1.56 && n > 0.36) sc.put(x + dx, y + dy, R.earth, 0.2 + 0.5 * n, 0);
+    }
+  for (let up = 0; up < 58; up++)
+    for (let dx = -26; dx <= 26; dx++) {
+      const wide = 7 + up * 0.3;
+      const off = Math.abs(dx - Math.sin(up * 0.11 + seed) * (2 + up * 0.09)) / wide;
+      if (off < 1 && fbm((x + dx) * 0.11, (y - up) * 0.09, seed + 2, 3) - 0.3 * off - up * 0.003 > 0.14 + 0.34 * hash2(dx, up, seed)) sc.put(x + dx, y - 3 - up, R.snow, 0.72 + 0.28 * hash2(dx, up, 4), 0);
+    }
+}
+
+/** What stands close to at the foot of the picture where there are no trees: reeds in the ice, heather, or rock. All of it below where anybody walks. */
+function fringe(sc: Scene, p: P, v: 'reeds' | 'heather' | 'outcrop'): void {
+  if (sc.bare) return;
+  const { x, y } = p;
+  const [h, seed] = [p.h ?? 26, p.seed ?? 1];
+  if (v === 'outcrop') {
+    const w = 40;
+    const grain = new NearFbm(seed + 2, 2);
+    for (let px = Math.floor(x - w); px <= x + w; px++) {
+      const tall = (h + 8) * (1 - Math.abs(px - x) / w) ** 0.6 * (0.7 + 0.5 * vnoise(px * 0.11, 1, seed));
+      for (let py = Math.floor(y - tall); py < PH; py++) {
+        const [d, n] = [py - (y - tall), grain.at(px * 0.2, py * 0.2)];
+        sc.put(px, py, d < 2 + 3 * n ? R.snow : R.rock, d < 2 + 3 * n ? 0.9 : 0.2 + 0.4 * n + (px < x ? 0.12 : 0), 255);
+      }
+    }
+    return;
+  }
+  for (let k = 0; k < (v === 'reeds' ? 34 : 60); k++) {
+    const px = x + (hash2(k, 1, seed) - 0.5) * 84;
+    const tall = v === 'reeds' ? h + 26 * hash2(k, 2, seed) : h * 0.4 + 12 * hash2(k, 2, seed);
+    const lean = (hash2(k, 3, seed) - 0.4) * (v === 'reeds' ? 12 : 16);
+    line(sc, px, y, px + lean, y - tall, v === 'reeds' ? R.thatch : k % 3 ? R.earth : R.wood, 0.3 + 0.5 * hash2(k, 4, seed), 255, 1);
+    if (v === 'reeds' && k % 3 === 0) line(sc, px + lean, y - tall, px + lean, y - tall - 4, R.wood, 0.3, 255, 1.8);
+    if (v === 'heather' && k % 4 === 0) line(sc, px + lean - 2, y - tall, px + lean + 2, y - tall, R.snow, 0.92, 255, 1);
+  }
+}
+
 function deadtree(sc: Scene, p: P): void {
   const { x, y } = p;
   const h = p.h ?? 50;
   const seed = p.seed ?? 1;
+  // With v: 'burnt', what a fire left: black, and short in the limb.
+  const bark = p.v === 'burnt' ? R.ink : R.wood;
   const lean = (hash2(seed, 1, 5) - 0.5) * 0.28;
   const at = (t: number): number => x + lean * h * t + Math.sin(t * 5 + seed) * 1.2;
   for (let py = y - h; py < y; py++) {
     const t = (y - py) / h;
     const hw = (1 - t) * h * 0.045 + 0.7;
     const cx = at(t);
-    for (let px = Math.floor(cx - hw); px <= cx + hw; px++) sc.put(px, py, R.wood, (px < cx ? 0.5 : 0.26) + 0.1 * hash2(px, py, seed), y);
+    for (let px = Math.floor(cx - hw); px <= cx + hw; px++) sc.put(px, py, bark, (px < cx ? 0.5 : 0.26) + 0.1 * hash2(px, py, seed), y);
   }
   const n = 4 + Math.floor(hash2(seed, 2, 5) * 3);
   for (let k = 0; k < n; k++) {
@@ -927,14 +998,14 @@ function deadtree(sc: Scene, p: P): void {
     const side = (k + (seed & 1)) & 1 ? 1 : -1;
     const bx = at(t);
     const by = y - h * t;
-    const len = h * (0.36 - 0.24 * t) * (0.7 + hash2(seed, 20 + k, 5) * 0.6);
+    const len = (p.v === 'burnt' ? 0.6 : 1) * h * (0.36 - 0.24 * t) * (0.7 + hash2(seed, 20 + k, 5) * 0.6);
     const mx = bx + side * len * 0.55;
     const my = by - len * 0.18;
     const ex = bx + side * len;
     const ey = by - len * (0.5 + hash2(seed, 30 + k, 5) * 0.4);
-    line(sc, bx, by, mx, my, R.wood, 0.3, y, 1.9);
-    line(sc, mx, my, ex, ey, R.wood, 0.36, y, 1.2);
-    line(sc, mx, my, mx + side * len * 0.18, my - len * 0.42, R.wood, 0.3, y, 1);
+    line(sc, bx, by, mx, my, bark, 0.3, y, 1.9);
+    line(sc, mx, my, ex, ey, bark, 0.36, y, 1.2);
+    line(sc, mx, my, mx + side * len * 0.18, my - len * 0.42, bark, 0.3, y, 1);
     line(sc, bx + side, by - 1.6, mx, my - 1.6, R.snow, 0.95, y, 1);
     // With v: 'ropes', something hangs from the bigger limbs.
     if (p.v === 'ropes' && len > 14) {
@@ -1398,6 +1469,11 @@ Object.assign(PROPS, {
   post: draw(post),
   oven: shaded(oven, 6, 16, 3.5),
   scarp: draw(scarp),
+  icefall: draw(icefall),
+  hotspring: draw(hotspring),
+  reeds: draw((sc, p) => fringe(sc, p, 'reeds')),
+  heather: draw((sc, p) => fringe(sc, p, 'heather')),
+  outcrop: draw((sc, p) => fringe(sc, p, 'outcrop')),
   crag: { draw: crag, shadow: (sc: Scene, p: P, def: { kind: string }): void => void (def.kind === 'outdoor' && sc.shadowEllipse(p.x + (p.w ?? 60) * 0.22, p.y + 1, (p.w ?? 60) * 0.62, 5)) },
   wall: { draw: wall, shadow: (sc: Scene, p: P, def: { kind: string }): void => void (def.kind === 'outdoor' && sc.shadowEllipse(p.x + 8, p.y + 1, (p.w ?? 60) * 0.56, 3.5)) },
 });

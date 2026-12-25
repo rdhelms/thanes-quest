@@ -1,12 +1,14 @@
 // The country beyond the map. These are the settings and the wording the engine's generator
 // draws on; the screens themselves are made as the player walks into them.
 
+import { since } from './days';
+import { RAGNA_HOME, WAITING } from './ragna';
 import { home } from './home';
 import type { FrontierDef, SightDef } from '../../engine/types';
 import { crossings } from './crossings';
 import { finds, stores, wordSays } from './finds';
 import { trails } from './trails';
-import { once } from '../../engine/glimpse';
+import { once, parts } from '../../engine/glimpse';
 import { vaults } from './vaults';
 
 // Things written by hand that stand, once each, somewhere out in the generated country. Each has
@@ -27,9 +29,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. The snow gives up its footprints: one pair of boots, round and round the fire, and round again. Then one line of them goes straight off into the trees, long in the stride. None come back.' }] },
-      { on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'It is burning. Let it burn down by itself. Somebody may yet see the smoke.' }] },
+      { on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], aim: { at: 'light the fire', use: '', quiet: true }, if: [{ flag: 'sight.kettle' }], do: [{ say: 'It is burning. Let it burn down by itself. Somebody may yet see the smoke.' }] },
       {
-        on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], if: [near('kettle')],
+        on: ['light hearth', 'light inn', 'use hearth', 'light', 'cast flame'], aim: { at: 'light the fire', use: 'hearth' }, if: [near('kettle')],
         do: [{ set: 'sight.kettle' }, { heal: 20 }, { warm: 40 }, { sound: 'take' }, { say: 'The sticks catch at the first spark. You sit on your heels and wait, and after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it.' }],
       },
       { on: ['drink inn', 'open inn', 'drink'], if: [{ flag: 'sight.kettle' }], do: [{ say: 'Empty. You saw to that.' }] },
@@ -78,7 +80,7 @@ const sights: SightDef[] = [
     seen: 'A loaded sledge stands frozen into a drift, with nobody near it.',
     prop: { t: 'sledge' },
     thing: {
-      nouns: ['sledge'], try: ['open sledge'],
+      nouns: ['sledge'], try: ['open sledge'], tryWhen: [{ if: [{ flag: 'sight.sledge' }], try: [] }],
       look: 'A sledge loaded for a long journey and then left: bedding, a churn, and a cradle lashed on top of all. The traces have been cut, not broken. Whatever pulled it was let go.',
     },
     rules: [
@@ -97,12 +99,15 @@ const sights: SightDef[] = [
     prop: { t: 'snowman', ramp: 'grey' },
     thing: {
       nouns: ['snowman'], try: ['look snowman'],
+      lookWhen: [{ if: [{ flag: 'watcher.hard' }], look: 'A man of snow, frozen as clear and hard as a bottle, with a strip of grey blanket at his neck. He is facing the valley. The weather can do what it likes.' }],
       look: 'A man of snow, built with care and built to last: packed hard, glazed with water, and mended more than once. He wears a strip of grey blanket at his neck, and he is facing the valley.',
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. At his feet, under the snow, five flat stones are laid in a row, each with a name scratched on it and none with a date. The ground under them is frozen hard, and has never been dug.' }] },
       { on: ['talk snowman', 'thank snowman'], do: [{ say: 'You say good day to him. It seems the least you can do. He goes on watching the valley.' }] },
       { on: ['attack snowman', 'push snowman', 'take snowman', 'pull snowman'], do: [{ say: 'You find you would as soon knock down a gravestone, without quite knowing why.' }] },
+      { on: ['iska', 'cast frost'], aim: { at: 'freeze the man of snow', use: 'hold', nouns: ['snowman', 'snow'] }, if: [{ near: 'watcher', d: 120 }, { not: { flag: 'watcher.hard' } }], do: [{ set: 'watcher.hard' }, { say: 'The cold goes into him to the middle, and he creaks, and is clear and hard as a bottle. Whatever the weather does, he will be the last thing on this hill to go.' }] },
+      { on: ['cast flame'], aim: { at: 'melt the man of snow', use: '', nouns: ['snowman'], quiet: true }, if: [{ near: 'watcher', d: 120 }], do: [{ say: 'You get as far as opening your mouth, and he goes on looking down at the valley, and you shut it again.' }] },
       { on: ['pet snowman', 'use snowman'], if: [near('watcher')], do: [{ say: 'There is a soft place at the shoulder where the last storm got at him. You pack it hard again, and wet it, and let it freeze. He will stand a while longer.' }] },
     ],
   },
@@ -111,7 +116,7 @@ const sights: SightDef[] = [
     seen: 'Somebody has cut a hole in the ice at the edge of the mere, and left a rod standing in it.',
     prop: { t: 'icehole' },
     thing: {
-      nouns: ['hole'], try: ['pull rod'],
+      nouns: ['hole'], try: ['pull rod'], tryWhen: [{ if: [{ flag: 'sight.fishhole' }], try: [] }],
       look: 'A hole the width of a bucket, cut through ice as thick as your arm is long, with a hazel rod wedged upright beside it and the line still down. It has skinned over. The rod bends a little, now and then, by itself.',
     },
     rules: [
@@ -168,7 +173,7 @@ const sights: SightDef[] = [
     untrodden: true,
     prop: { t: 'hall', w: 60, v: 'drifted' },
     thing: {
-      nouns: ['hall', 'door'], reach: 60, try: ['open door', 'sleep'],
+      nouns: ['hall', 'door', 'man'], reach: 60, try: ['open door', 'sleep'],
       look: 'A turf-roofed house of logs, drifted to the eaves. The door is frozen into its frame: a skin of ice runs right round it, like the seal on a jar. No smoke, and no tracks but yours.',
       lookWhen: [{ if: [{ flag: 'sight.shuthouse' }], look: 'A turf-roofed house of logs, drifted to the eaves, with its door standing a hand open. Inside: one room, a cold hearth, a chair, and the man in the chair. His boots are side by side by the door.' }],
     },
@@ -179,6 +184,8 @@ const sights: SightDef[] = [
         on: 'veth', if: [near('shuthouse'), { not: { flag: 'sight.shuthouse' } }],
         do: [{ set: 'sight.shuthouse' }, { sound: 'door' }, { say: 'VETH. The ice round the door lets go all at once, like a held breath, and the door swings in.\n\nInside there is one room, a cold hearth, and a man in a chair in front of it, with his boots off and set side by side by the door, as a man sets them who has come in for the night. He has been dead a long time. Of all the dead you have met out here, he is the only one who has stayed where he sat down.' }],
       },
+      { on: ['bury', 'bury *'], if: [{ flag: 'sight.shuthouse' }], do: [{ say: 'He is by his own hearth, in his own house. You leave him there.' }] },
+      { on: ['sit', 'sit *'], if: [{ flag: 'sight.shuthouse' }, near('shuthouse')], do: [{ say: 'You sit on the floor for a while, across the hearth from him. He does not seem to mind the company.' }] },
       // Weighed before it is said, so that it costs nothing: from out here, the house would not hear it.
       { on: 'say veth', if: [{ not: { flag: 'sight.shuthouse' } }, { not: near('shuthouse') }], do: [{ say: 'You have the word ready, and stop. From out here the house would not hear it. You would need to be nearer the door.' }] },
       {
@@ -220,9 +227,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. The grey bark goes thin as paper, and under it, running up the trunk, is a line of old nail-holes, each a hand above the one before. The lowest is at the height of your knee. The highest is the one the lantern hangs from now.' }] },
-      { on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], if: [{ flag: 'sight.lamp' }], do: [{ say: 'It is burning. Leave it be. Whoever it was for, it can be seen a long way off again.' }] },
+      { on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], aim: { at: 'light the lamp', use: '', quiet: true }, if: [{ flag: 'sight.lamp' }], do: [{ say: 'It is burning. Leave it be. Whoever it was for, it can be seen a long way off again.' }] },
       {
-        on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], if: [near('lamp')],
+        on: ['light lamp', 'light light', 'light tree', 'use lamp', 'use light', 'light', 'cast flame'], aim: { at: 'light the lamp', use: 'hearth' }, if: [near('lamp')],
         do: [{ set: 'sight.lamp' }, { sound: 'take' }, { say: 'You go up the trunk, which allows it under protest, and get the lantern open with one hand and a spark into it with the other. The stub catches. You climb down and stand back to look. It is not much of a light, but then it was never meant for you.' }],
       },
       { on: ['climb tree', 'climb lamp', 'climb light', 'climb'], if: [near('lamp')], do: [{ say: 'You go up as far as the lantern and look out over the drifts, the way it does. Nobody is coming. You climb down again.' }] },
@@ -302,9 +309,9 @@ const sights: SightDef[] = [
     },
     rules: [
       { on: 'orun', do: [{ say: "ORUN. The snow goes to glass. Under it lie the floors of a dozen houses, set round the oven in a ring, every door facing it, and from every doorstep a path is worn into the stone, straight to the oven's mouth." }] },
-      { on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], if: [{ flag: 'sight.oven' }], do: [{ say: 'It is lit. Stand by it a while. That is what it is for.' }] },
+      { on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], aim: { at: 'light the oven', use: '', quiet: true }, if: [{ flag: 'sight.oven' }], do: [{ say: 'It is lit. Stand by it a while. That is what it is for.' }] },
       {
-        on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], if: [near('oven')],
+        on: ['light oven', 'light hearth', 'use oven', 'light', 'cast flame'], aim: { at: 'light the oven', use: 'hearth' }, if: [near('oven')],
         do: [{ set: 'sight.oven' }, { heal: 15 }, { sound: 'take' }, { say: 'The kindling was laid a very long time ago and is as dry as paper. It catches at the first spark, the oven draws the way it was built to, and after a while warmth comes out of its mouth like a slow breath. You stand in front of it with your hands out, and are warm. You leave the loaf where it is.' }],
       },
       { on: ['warm', 'warm oven', 'sit oven'], if: [{ flag: 'sight.oven' }, near('oven')], do: [{ say: 'You stand by the oven until your fingers remember what they are for.' }] },
@@ -368,7 +375,7 @@ const sights: SightDef[] = [
     prop: { t: 'cairn', seed: 23 },
     when: [{ if: [{ not: { flag: 'sight.pedlar' } }], prop: { t: 'cairn', seed: 23, v: 'frame' } }],
     thing: {
-      nouns: ['frame'], try: ['read the frame', 'take the frame'],
+      nouns: ['frame'], try: ['read the frame', 'take the frame'], tryWhen: [{ if: [{ flag: 'sight.pedlar' }], try: [] }],
       look: "A pedlar's frame: two uprights of ash, bent and pegged, with a shelf at the foot and straps of plaited hide worn dark by somebody's shoulders. It leans against a cairn of flat stones, waist high. There are words burned into the crossbar.",
       lookWhen: [{ if: [{ flag: 'sight.pedlar' }], look: 'A cairn of flat stones, waist high, with a pale stripe down one side where a frame leaned against it for a long time.' }],
     },
@@ -459,11 +466,25 @@ export const frontier: FrontierDef = {
       nouns: ['deadtree'], seen: 'It is a long way off, {way}, and bigger than any tree has a right to be: black, and bare, and spread like a hand. Nothing else stands up out of the country near it. From here you cannot tell what, if anything, hangs in it.',
     },
     {
-      at: 'northgate', v: 'gate', reach: 7, look: 'A long way north the last wall runs right across the world, and in it, very small, two square towers.',
+      at: 'northgate', v: 'gate', reach: 7, look: [
+        'A long way north the last wall runs right across the world, and in it, two square towers.',
+        'Two square towers stand up out of the last wall, {way}, with nothing on either side of them but rock.',
+        'North, as far as you can see, is the last wall, and there is a gate in it: two towers, and a dark place between.',
+        'The far wall is ruled across the north like the bottom line of a page. Two towers break it, {way}.',
+        'There are two towers on the skyline, {way}, a good deal too square to be crags.',
+        'Whoever built the two towers in the far wall, {way}, meant them to be seen from here.',
+        'The last wall shuts off the north. The one way in it is {way}, between two towers.',
+      ],
       nouns: ['lastwall'], seen: 'The wall is a grey line drawn across the north from one side of the world to the other, and the towers are two notches in it, {way}. Nothing moves along it that you can see. Nothing would be big enough, at this distance.',
     },
     {
-      at: 'dolmen', v: 'dolmen', reach: 4, look: 'Away to the north something like a great stone table stands against the sky.',
+      at: 'dolmen', v: 'dolmen', reach: 4, look: [
+        'Away to the north something like a great stone table stands against the sky.',
+        'On a bare rise, {way}, two stones hold up a third.',
+        'Something flat-topped stands up {way}, much too big to be furniture and much too tidy to be a crag.',
+        'There is a thing like a doorway on the skyline, {way}, with no house to it.',
+        'Three stones stand against the sky, {way}, with daylight under the top one.',
+      ],
       nouns: ['dolmen'], seen: 'Two stones standing and a third laid across them, {way}, as level as a board. It would be a very large table, or a very small house. Either way, somebody meant it to be seen from here.',
     },
     { at: 'village', v: 'smoke', reach: 4, if: [{ not: { flag: 'hearth.lit' } }], nouns: ['smoke'], seen: 'One grey thread of smoke, {way}, going straight up into the still air from where Hollowmere must be. One roof, out of eleven.' },
@@ -693,8 +714,9 @@ export const frontier: FrontierDef = {
           // Talked to rather than paid. Only one thing gets anybody through for nothing: having
           // carried one of their own home.
           answers: [
-            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
-            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.fought' }], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: RAGNA_HOME, free: true, say: 'At the name the hand that was out for your purse goes down.\n\n"Toft," says one of the others. "That\'s the old man\'s mother. From Thorn Dell. They walked her in at the ford, and half the village came out and carried stones for her." He looks at you a while. "That was you."\n\nNobody says anything else. Then the big one jerks his head at the gap. "Go on through. Keep your silver. And if anybody asks, you paid." They take up their things and go off along the foot of the wall, without looking back.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: WAITING, free: true, say: 'At the name the hand that was out for your purse goes down. "They\'re taking her home?" Nobody says anything for a while. Then the big one jerks his head at the gap. "Go on through. Keep your silver." They take up their things and go off along the foot of the wall.' },
+            { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [since('bier.fought')], say: 'At the name the hand closes. "We heard about the sledge at Thorn Dell," he says. "All of it. And be glad all of it is all we want."' },
             { on: ['ask reaver ragna', 'ask bandit ragna'], say: '"Never heard of her." The hand stays where it is.' },
             { on: ['ask reaver key', 'ask bandit key', 'ask reaver eldmark', 'ask bandit eldmark', 'ask reaver door', 'ask bandit door'], say: 'His hand goes to the iron key on the thong at his neck, the way a tongue goes to a sore tooth. "Eldmark," he says. "It still turns. There\'s nothing on the other side of it worth the walk." The hand comes out again, palm up. "All of it."' },
             { on: ['ask reaver gorm', 'ask bandit gorm', 'ask reaver grain', 'ask bandit grain'], if: [{ flag: 'thieves.farm' }], say: '"The farmer took them in? For halves?" He looks at the others, and something goes across his face and is put away again. "Then he\'s a fool, and they\'re lucky. We had a field. The cold came and sat down in it." The hand comes out again. "All of it."' },
@@ -744,6 +766,13 @@ export const frontier: FrontierDef = {
       'A broad trail has been trodden through the snow here by a great many people walking one behind another. It goes north, and nobody has come back down it.',
       'The snow is scuffed into a trail by feet that dragged. It runs north. Nothing on it is going the other way.',
       'Tracks cross the snow here, a few at a time and a great many altogether, and every one of them points north.',
+      'The way north has been walked flat here by people who did not lift their feet.',
+      'Rag, and frozen leather, and a button: they have been walking north through here for a long time.',
+      'A furrow goes north through the snow, as wide as a cart, worn by people in no hurry.',
+      'North again, the same as before: all those feet, and not a heel mark pointing back.',
+      'You cross the way the dead go. It is easy walking, and you do not care for it.',
+      'There is a road here that nobody made: only feet, year on year, all of them north.',
+      'Here and there beside the trodden way lies a thing somebody dropped, and did not stop for. The way goes north.',
     ],
     deadTrack: [
       'Boots, and feet bound up in rags, and bare feet: a great many of them, and some of them small. Every one is going north. Not one comes back.',
@@ -971,9 +1000,9 @@ export const frontier: FrontierDef = {
       first: ['The Low', 'The Sealed', 'The Cold', 'The Forgotten', 'The Drowned', 'The Nameless'],
       second: ['Vault', 'Crypt', 'Undercroft', 'Cellar', 'Hollow'],
       look: [
-        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light.',
-        'The stair ends in a low chamber of coffins and dust.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
-        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot.',
+        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light. At the back a stair goes on down.',
+        'The stair comes down into a low chamber of coffins and dust, and goes on down out of the back of it.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
+        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot; and short of them a stair goes on down.',
       ],
     },
     snow: [
@@ -998,7 +1027,7 @@ export const frontier: FrontierDef = {
       'The hills are further apart on this side of the wall.',
       'Nobody comes to this side of the wall for firewood.',
     ],
-    pond: 'A pond, frozen to the bottom.',
+    pond: 'A pond, frozen over.',
     boulders: 'Boulders under caps of snow, where the ice left them.',
     trodden: 'A path trodden into the snow.' + once('path.made', '', ' Whoever made it comes this way more than once.'),
     woodpile: 'Split logs, stacked against the wall.',
@@ -1007,18 +1036,44 @@ export const frontier: FrontierDef = {
     tower: 'A tower with its top broken off.' + once('tower.guarded', '', ' Whoever it guarded against has long since stopped coming, or arrived.'),
     stones: 'Old stones' + once('stones.reason', ', set upright, with a rune cut in each.', ', set upright by someone with a reason, and a rune cut in each.') + ' None of them is a word you know.',
     leave: {
-      ask: '"To go?" They look at each other. "%D silver, and it\'s yours. One snowdrift\'s much like another."',
-      askOne: '"To go?" He thinks about it. "%D silver, and it\'s yours. One snowdrift\'s much like another."',
+      ask: parts(
+        ['"To go?" They look at each other. ', '"Go? What, from here?" Nobody gets up. ', 'They talk it over among themselves, not very quietly. ', '"Is that all you came for?" Somebody laughs. ', 'Nobody speaks for a while. Then one of them shrugs. '],
+        ['"%D silver, and it\'s yours.', '"Make it %d silver, and you can have it.', '"%D. Silver, and counted out.', '"For %d silver, we were never here.'],
+        [' One snowdrift\'s much like another."', ' It was only ever somewhere to sit down."', ' There\'s nobody left round here to rob, anyway."', ' We don\'t get attached."', ' It lets the wind in on three sides."', ' You\'ll be sorry you asked, when you\'ve slept here."', ' The mice go with it."'],
+      ),
+      askOne: parts(
+        ['"To go?" He thinks about it. ', '"Go? What, from here?" He looks about him. ', 'He rubs his chin for some time. ', '"Is that all you came for?" He nearly laughs. ', 'He says nothing for a while. Then he shrugs. '],
+        ['"%D silver, and it\'s yours.', '"Make it %d silver, and you can have it.', '"%D. Silver, and counted out.', '"For %d silver, I was never here.'],
+        [' One snowdrift\'s much like another."', ' It was only ever somewhere to sit down."', ' There\'s nobody left round here to rob, anyway."', ' I don\'t get attached."', ' It lets the wind in on three sides."', ' You\'ll be sorry you asked, when you\'ve slept here."', ' The mice go with it."'],
+      ),
       short: '"%D silver," you are told again, "and you\'ve not got it."',
-      paid: 'You put down %d silver where they can see it, and stand back. It is counted twice. Then they pick up what they can carry and go off over the snow, and do not look round.',
-      paidOne: 'You put down %d silver where he can see it, and stand back. He counts it twice. Then he picks up what he can carry and goes off over the snow, and does not look round.',
+      paid: parts(
+        ['You put down %d silver where they can see it, and stand back. '],
+        ['It is counted twice. ', 'One of them bites a coin, out of habit. ', 'It is shared out on the spot, with some argument. '],
+        ['Then they pick up what they can carry and go off over the snow, and do not look round.', 'They have done this before: they are packed before you have put your purse away, and gone.', 'Then they are gone, and they have left the pot.', 'They go off a few at a time, and the last of them lifts a hand, not very high.'],
+      ),
+      paidOne: parts(
+        ['You put down %d silver where he can see it, and stand back. '],
+        ['He counts it twice. ', 'He bites a coin, out of habit. ', 'He puts it away in three different places. '],
+        ['Then he picks up what he can carry and goes off over the snow, and does not look round.', 'He has done this before: he is packed before you have put your purse away, and gone.', 'Then he is gone, and he has left the pot.', 'He goes off, and a good way out he lifts a hand, not very high.'],
+      ),
       nobody: 'There is nobody here who would take silver to go.',
       lured: 'You throw %s out as far as you can, past them. One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow.',
       luredOne: 'You throw %s out as far as you can. The wolf looks at it, and at you, and goes after it, and keeps going with it. It will be back, but not before tomorrow.',
+      luredBear: 'You throw %s out as far as you can. The bear looks at it, and at you, and goes after it in its own time, and lies down over it a good way off. It will be back, but not before tomorrow.',
+      luredWanted: 'Unless it comes back to a fire. No beast will lie down where there has been one.',
       nothing: 'There is nothing here to throw meat to.',
       noMeat: 'You have no meat to throw.',
     },
-    campQuiet: 'A camp with nobody in it. The fire is burning down, the tents hang open, and whatever these people took from other people is lying about for the snow to cover.',
+    campQuiet: [
+      'A camp with nobody in it. The fire is burning down, the tents hang open, and what was left lying about is there for the snow to cover.',
+      'An empty camp. The tents are sagging already, with nobody to beat them clear.',
+      'Tents, and nobody in them. A pot stands by the fire with something frozen to the bottom of it.',
+      'There was a camp here, and there still is, but for the people.',
+      'Nobody is left in this camp. One tent flap goes on slapping.',
+      'A deserted camp: a fire nobody is feeding, a boot with no fellow, and hides hung up to dry for no one.',
+      'Nobody has stayed to say whose camp this is: some tents, a fire, and a bad smell.',
+    ],
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
     crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),
     deadtrees: 'Dead, every one. The bark comes away in your hand like wet paper, and there is frost under it.',
@@ -1031,7 +1086,13 @@ export const frontier: FrontierDef = {
       'An empty hut, shut up against the cold. The woodpile by its wall has not been touched since the first snow.',
     ],
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
-    hutDoorEmpty: 'Inside there is a cold hearth, a broken stool and a drift of snow.' + once('hut.in', '', ' Whoever lived here took what they could carry.'),
+    hutKnock: 'You knock, and stand and listen. Nobody comes. The door moves a little under your knuckles: it is not fast.',
+    hutDoorEmpty: parts(
+      ['Inside there is a cold hearth, '],
+      ['a broken stool', 'half a table', 'a row of empty pegs', 'a shelf with one cup on it', 'a bench on three legs'],
+      [' and a drift of snow.', ' and a sill of snow under the roof-hole.', ' and snow blown in as far as the ash.', ' and a heap of snow where the roof has let it in.'],
+      [once('hut.in', '', ' Whoever lived here took what they could carry.'), ' Mice have had the rest.', ' The floor was swept before it was left.', '', ' There is a paler patch on the wall where something used to hang.', ' It smells of old smoke, and of nobody.', ' The peg that barred the door is lying behind it.'],
+    ),
     waymark: [once('waymark', 'A waymark: flat stones piled chest-high, with an arrow scratched on the top one, pointing %s.',
       'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',
       'A waymark: a cairn of flat stones as high as your chest, and a stick in the top of it with a rag tied on, gone grey. On the top stone an arrow is scratched, pointing %s, and beside it what might be a kettle, or a helmet.',
@@ -1050,8 +1111,8 @@ export const frontier: FrontierDef = {
       'It takes a while to get open. Somebody packed it carefully: %s silver, in a stocking with the toe knotted.',
     )],
     chestKept: [once('chest.kept', 'Their chest: iron-bound, with the snow kicked off it.',
-      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening. They keep it where they can see it.',
-      'A small chest, with the snow kicked off it. Whatever they take off travellers that is worth keeping goes in there.',
+      'Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening.',
+      'A small chest, put where whoever has the camp can see it, with the snow kicked off it.',
     )],
     chestKeptOpen: [once('chest.kept.in', 'You break the hasp. Inside: %s silver.',
       'You break the hasp. Inside, %s silver in a purse that somebody else made, and somebody else again filled.',
@@ -1102,6 +1163,7 @@ export const frontier: FrontierDef = {
     pillars: 'Drums of grey stone, notched round and round with a tally that goes on longer than seems reasonable.',
     stairBelow: 'The stair is behind you, under the arch. That is the only way out, and it goes up.',
     waymarkStone: 'You find a flat stone and set it on top, as others have.',
+    shrineGive: 'You put one silver down on the cairn with the rest of it. It looks at home there.',
     shrineTake: 'You leave the offerings where they lie. Some debts are not worth taking on.',
     firstStep: 'You are off the edge of every map but your own. MAP shows it.',
     stair: 'In the doorway a stair goes down under it, into the dark.',
@@ -1115,8 +1177,11 @@ export const frontier: FrontierDef = {
     cryptRune: 'A rune cut into the wall, giving a faint green light. It is not one of the great words. It is a name, perhaps, or a warning.',
     cryptRead: 'You trace the rune, and it gives up a little of what it knows: not a word of power, only a glimpse of how such words are made. You understand the old tongue a shade better than you did.',
     cryptReadAgain: 'It has nothing more to tell you.',
-    cryptCoffins: 'Stone coffins and burial niches.' + once('crypt', '', ' You have learned not to lift lids.'),
+    cryptHeavy: 'The lid weighs more than you do.',
+    cryptCoffins: 'Stone coffins and burial niches.',
     cryptWayOut: 'The stair back up to the snow.',
+    cryptDeeper: 'Another arch, and a stair going on down. Whoever laid the dead here did not cut it: the steps are square, and wide enough to carry something heavy up, and hardly worn.',
+    stairBoth: 'One stair is behind you, and goes up to the snow. The other goes on down.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
     cryptTrapStep: 'You step round the flagstone that sits proud of the others.',

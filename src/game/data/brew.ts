@@ -13,6 +13,14 @@ export const brew: BrewDef = {
   pot: 'brewpot',
   regrow: 19200,
   known: { mend: 'potion' },
+  // A few that go together better than they should.
+  blends: {
+    'hush+warm': { name: "hare's draught", boon: 'hare', ticks: 4800, does: 'lets you walk among the deer and the hares, who take you for something that eats grass', felt: 'You feel, for no reason, that nothing out here has anything to fear from you.' },
+    'hush+keen': { name: "wolf's draught", boon: 'pack', ticks: 4800, does: 'makes wolves slow to mind you, as they are with their own', felt: 'You know which way the wind is without thinking about it, and stand so as not to be on it.' },
+    'light+still': { name: 'clear draught', boon: 'clearhead', ticks: 4800, does: 'brings back your strength for spells twice as fast', felt: 'Your head is as clear as a cold morning. The spells you know stand in it in a row.' },
+    'hush+keen+light': { name: "owl's draught", boon: 'owl', ticks: 4800, does: 'makes a night outdoors half as dark', felt: 'You find that you have not blinked for some time.' },
+    'mend+still+wind': { name: 'long draught', mana: true, does: 'gives you back all your strength for spells at once', felt: 'It goes down, and goes on going down, and everything you had spent comes back up to meet it.' },
+  },
   effects: {
     mend: {
       name: 'mending', heal: 20, taste: 0.4, does: 'closes a wound',
@@ -256,9 +264,11 @@ export const brew: BrewDef = {
     fewer: 'Brewing wants two different things at least, and you have only the one kind with you.',
     same: 'More %s in the pot is only more %s. It is things that are not the same that do something to each other.',
     notCarried: 'You have no %s with you.',
-    nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. You tip it into the snow.',
+    nothing: 'You brew the %s over the fire, and stir, and wait. What comes of it is grey, and smells of nothing, and does nothing: whatever is in them, they have nothing in common. It is hot, though, and you drink it for that.',
     made: 'You brew the %s over the fire, stirring, until it goes dark and smells of what it is, and pour it off: %d.',
     found: 'You can tell now what each of them brought to it (%s).',
+    blended: 'And it has come out as more than what went into it: it %e.',
+    blends: 'Draughts with a name of their own (%n of %m)',
     badMade: 'By the smell of it, some of it is not going to be pleasant.',
     learned: '(%p: %e. It is in your journal.)',
     pickFirst: 'Brew: what goes in first?',
@@ -355,6 +365,11 @@ const teach = (r: (typeof RECIPES)[number], k: number): Rule['do'] => [{ gold: `
 export const brewTopics: Record<string, Record<string, string | { if?: Cond[]; say: string; do?: Rule['do'] }[]>> = {
   runa: {
     brew: `"Two different things in a pot over a fire, and what they've both got in them is what you get. Not what either one does on its own: what they both do." She holds up two fingers, then a third. "Taste a thing and you'll know one thing about it. Smell it, if you've a nose, and you'll know another. The rest you find with a pot."`,
+    tome: [
+      { if: [{ any: [{ knows: 'mend' }, { has: 'tomeMend' }] }], say: `"I had the one, and you've got it. Fenn has the rest. Four hundred, and he's read them all twice, and he still walks about in this weather without a hat."` },
+      { say: `"I've one of Fenn's. Mend. It's under the pot, where it does some good. {Price:runa.mend} silver, and I'll find a flat stone."` },
+    ],
+    shelf: [{ say: '', do: [{ cmd: 'ask runa about tome' }] }],
     pot: [
       { if: [{ has: 'brewpot' }], say: `"You've a pot. Scour it now and then. Not with snow; with sand, if you can find any."` },
       { say: `"I've two. The small one's four silver, and you'll scour it after."` },
@@ -384,6 +399,7 @@ export const brewMenus: Record<string, { label: string; say: string; if?: Cond[]
     // The first has a pot in the price, for whoever has none.
     { label: 'Pot and recipe for cold ({cost:runa.first} silver)', say: 'buy recipe', if: [...next(0), { not: { has: 'brewpot' } }] },
     ...RECIPES.map((r, k) => ({ label: `Recipe ${r.label} ({cost:${costs(k)}} silver)`, say: 'buy recipe', if: [...next(k), ...(k ? [] : [{ has: 'brewpot' }])] })),
+    { label: "Fenn's book of Mend ({cost:runa.mend} silver)", say: 'buy mend', if: [{ not: { any: [{ knows: 'mend' }, { has: 'tomeMend' }] } }] },
     { label: 'How brewing is done', say: 'ask runa about brew' },
     { label: "What she makes of what you picked", say: 'ask runa about plant', if: [{ any: [...PLANTS, 'herb'].map((id) => ({ has: id })) }] },
     { label: 'Sell your pickings ({cost:runa.plant} silver)', say: 'sell plant', if: [{ any: PLANTS.map((id) => ({ has: id })) }] },
@@ -403,6 +419,10 @@ export const brewRules: Rule[] = [
   { on: ['buy pot'], if: [RUNA], do: [{ say: '"Four silver," says Runa. "I\'m fond of that pot."' }] },
   { on: ['buy pot'], if: [HALLA, { gold: 4 }], do: [{ gold: -4 }, { give: 'brewpot' }, { sound: 'take' }, { say: 'Halla fetches a little iron pot from the back, looks into it, and wipes it out with her apron before she hands it over. "Four silver. Brew outside."' }, { set: 'pot.halla' }, { note: 'Tip: at a fire, BREW two different things you have gathered.' }] },
   { on: ['buy pot'], if: [HALLA], do: [{ say: '"Four silver," says Halla. "It\'s a good pot."' }] },
+  // Fenn's other book of Mend, which he lent her and she has no use for.
+  { on: ['buy mend', 'buy tome', 'buy tome runa', 'buy mend runa'], if: [RUNA, { any: [{ knows: 'mend' }, { has: 'tomeMend' }] }], do: [{ say: '"You have it already," says Runa. "I only had the one."' }] },
+  { on: ['buy mend', 'buy tome', 'buy tome runa', 'buy mend runa'], if: [RUNA, { gold: 'runa.mend' }], do: [{ gold: '-runa.mend' }, { give: 'tomeMend' }, { sound: 'take' }, { say: 'Runa takes a small green book from under a leg of the pot-stand, and the stand leans. "Fenn lent it me. I told him, I have moss for that." She blows the soot off it. "It does pots, too, he says. I never got so far as pots."' }] },
+  { on: ['buy mend', 'buy tome', 'buy tome runa', 'buy mend runa'], if: [RUNA], do: [{ say: '"{Price:runa.mend} silver," says Runa. "It\'s holding my pot up."' }] },
   // What goes with what, for silver: from Runa, one at a time.
   ...RECIPES.flatMap((r, k): Rule[] => [
     { on: ['buy recipe', 'buy recipe runa'], if: [RUNA, ...next(k), { gold: costs(k) }], do: teach(r, k) },

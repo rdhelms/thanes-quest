@@ -65,12 +65,17 @@ export const GLOWING = new Set<number>([...rampIdx[R.fire], ...rampIdx[R.glow], 
  * For each colour, the ember tone it takes in firelight at night: [at the edge of the light, close
  * to the fire]. The light is dim away from the fire, so even white snow takes a middle tone there.
  */
-export const EMBER_OF = [0, 1].map((near) =>
-  PALETTE.map(([r, g, b]) => {
-    const lum = (0.3 * r + 0.55 * g + 0.15 * b) / 255;
-    return rampIdx[R.ember][Math.max(0, Math.min(4, Math.round(lum * 3.2 - 0.6) + near))];
-  }),
-);
+const litIn = (ramp: number): number[][] =>
+  [0, 1].map((near) =>
+    PALETTE.map(([r, g, b]) => {
+      const lum = (0.3 * r + 0.55 * g + 0.15 * b) / 255;
+      const tones = rampIdx[ramp];
+      return tones[Math.max(0, Math.min(tones.length - 1, Math.round(((lum * 3.2 - 0.6) * (tones.length - 1)) / 4) + near))];
+    }),
+  );
+export const EMBER_OF = litIn(R.ember);
+/** The same, in the pale light of the Light spell. */
+export const MOON_OF = litIn(R.moon);
 
 /** Interface colours. */
 export const UI = {

@@ -2,7 +2,7 @@
 // swap this file's contents and the same engine runs a different game.
 
 import { feats, renown } from './data/feats';
-import type { CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
+import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
@@ -10,30 +10,37 @@ import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
 import { matter } from './data/matter';
+import { spellMatter, spellwork } from './data/spellwork';
+import { fight } from './data/fight';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
+import { dawn, since } from './data/days';
+import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
-import { fallbacks, intro, text } from './data/text';
+import { opening } from './front';
+import { fallbacks } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { land } from './data/land';
 import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { common } from './data/common';
+import { tidings } from './data/tidings';
+import { voices } from './data/voices';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
+import { sounds } from './data/sounds';
+import { tried } from './data/tried';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
 
-const hero: CharSpec = {
-  skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
-};
-
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
-  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it.` }],
+  use: [{ teach: spell }, { run: 'study', arg: 20 }, { score: spell === 'flame' ? 5 : 2, id: `spell.${spell}` }, { say: learned }, { note: `Tip: CAST ${spell.toUpperCase()} to use it, by itself or AT something.` }],
+  offer: { label: `Read the book of ${spell[0].toUpperCase()}${spell.slice(1)}`, say: `read ${spell}`, if: [{ not: { knows: spell } }] },
 });
 
 const items: Record<string, ItemDef> = {
@@ -93,6 +100,10 @@ const items: Record<string, ItemDef> = {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
     use: [{ run: 'tonic' }, { learn: 'herb:mend' }, { learn: 'herb:warm' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
+  },
+  bar: {
+    id: 'bar', weight: 12, icon: 'silver', name: 'bar of old silver', nouns: ['bar'], kind: 'misc',
+    look: 'Old silver, run in a mould, as long as your forearm. It is no use to you as it is. A smith would give good coin for it; the thing is to get it to one.',
   },
   bearskin: {
     id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, wear: { mantle: 'white', cloak: 'white' }, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
@@ -155,7 +166,7 @@ const items: Record<string, ItemDef> = {
   // What the pack is carried in. Each lets a Thane carry more, for good.
   trappack: {
     id: 'trappack', weight: 0, carry: 20, keep: 'Brekka would know. Somehow, from two ridges off, she would know.', name: "Brekka's pack", nouns: ['pack'], kind: 'misc', icon: 'sack', don: [{ say: 'It is on your back, and has not been off it since Brekka pulled the strap tight.' }],
-    look: 'A pack of grey wolf-hide, fur turned inward, with a frame of willow sewn into the back and a strap across the chest. Six wolves went into it. It rides high and close, and takes a good deal more than your old one ever did without once complaining about it.',
+    look: 'A pack of hide, sewn so close that the stitches have to be looked for, with a frame of willow in the back and a strap across the chest. Somebody\'s whole evening went into it. It rides high and close, and takes a good deal more than your old one ever did without once complaining about it.',
   },
   frame: {
     id: 'frame', weight: 0, carry: 15, keep: 'Somebody carried it forty winters before you. You can manage a few more.', name: "pedlar's frame", nouns: ['frame'], kind: 'misc', icon: 'sack', don: [{ say: 'It is on your back already, and your pack rides on it.' }],
@@ -178,7 +189,7 @@ const enemies: Record<string, EnemyDef> = {
     id: 'wolf', leaves: 'meat', name: 'wolf', nouns: ['wolf'], ai: 'wolf', hp: 14, dmg: 5, speed: 2.1, run: 2.7,
     spec: { body: 'wolf', skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'Lean and grey, with its ribs showing, and its eyes on you.',
-    notice: 'A wolf has lifted its head. It looks at you a long moment, and then it is coming, low and quick.',
+    notice: 'A wolf lifts its head, looks at you, and comes, low and quick.',
     strikes: 'A wolf has its teeth in you.',
     about: ['A wolf is nosing about in the snow, and has not seen you.', '%s are nosing about in the snow, and have not seen you.'],
     keeps: ['A wolf stands over something it has killed, and watches you across it.', '%s stand over something they have killed, and watch you across it.'],
@@ -188,21 +199,21 @@ const enemies: Record<string, EnemyDef> = {
   },
   // Toke's dog, gone wild with the pack in the pinewood. She answers to her name, from anybody who knows it.
   ash: {
-    id: 'ash', name: 'grey dog', nouns: ['dog', 'wolf', 'ash'], ai: 'wolf', alone: true, hp: 11, dmg: 3, speed: 2.1, run: 2.7,
+    id: 'ash', cows: true, name: 'grey dog', nouns: ['dog', 'wolf', 'ash'], ai: 'wolf', alone: true, hp: 11, dmg: 3, speed: 2.1, run: 2.7,
     spec: { body: 'wolf', size: 0.85, skin: 'grey', hair: 'grey', hairStyle: 'short', tunic: 'grey', legs: 'grey', boots: 'grey', collar: 'leather' },
     look: 'Not a wolf. A grey bitch, as thin as the wolf she runs with, with a collar of plaited leather half grown into the fur of her neck. Somebody made that collar. She keeps her eyes on you, and her ears go back and forward as if she were listening for something that is not being said.',
-    notice: 'Two grey shapes get up from under the pines and come at you, low and quick: a wolf, and something smaller, with a collar on.',
+    notice: 'A wolf gets up under the pines, and something smaller, with a collar.',
     strikes: 'The grey dog has your arm, and lets go again at once, as if she had not meant to.',
     dead: 'A grey bitch, dead under the pines, as thin as any wolf. There is a pale ring in the fur of her neck where a collar was.',
     kills: 'The last thing you see is the grey dog, standing over you, with her head on one side.',
     death: [{ set: 'ash.dead' }, { set: 'wolves.news', to: ' The grey dog is dead, and you have her collar.' }, { give: 'collar' }, { note: 'She had a collar on, of plaited leather, half grown into her ruff. You take it.' }],
   },
   bandit: {
-    id: 'bandit', leaves: 'silver', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
+    id: 'bandit', leaves: 'silver', name: 'bandit', nouns: ['bandit', 'reaver'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
     look: 'A hard-faced man in a cloak cut for somebody shorter, with a sword in his hand. He has not taken his eyes off your pack.',
     hail: '"Everything you\'re carrying," he says, "and then we\'ll see."',
-    notice: 'A man with a sword has seen you, and is coming, looking at your pack and not your face.',
+    notice: 'A man with a sword is coming, looking at your pack, not your face.',
     strikes: 'The bandit\'s sword finds you.',
     about: ['A man with a sword is standing about, and has not seen you.', '%s are standing about, and have not seen you.'],
     keeps: ['A man with a sword keeps to his own ground, and watches you.', '%s keep to their own ground, and watch you.'],
@@ -211,7 +222,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [...reaver],
   },
   archer: {
-    id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
+    id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit', 'reaver'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
@@ -272,6 +283,7 @@ const enemies: Record<string, EnemyDef> = {
     hail: 'It does not answer. It has turned off its way to come at you.',
     notice: 'One of the dead has stopped walking. It turns, slowly, toward you.',
     about: ['One of the dead is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['One of the dead is walking to the wall and back, in the dark, as if it had been told to wait. It has not turned for you.', '%s are walking up and down in the dark, from wall to wall, and have not turned for you.'],
     also: [
       {
         look: 'One of the dead, in the clothes it died in, with its hands hanging open at its sides. It walks as if the ground were sloping up in front of it and had been for years.',
@@ -284,7 +296,7 @@ const enemies: Record<string, EnemyDef> = {
     ],
     strikes: 'The dead thing\'s blow lands, and the cold of it goes in further than the blade.',
     spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'fur', eyes: 'glow', hunch: true, armed: true, bias: -1, outline: 'ice', ragged: true },
-    dead: 'One of the dead, lying still in the snow, with its face to the north. For now.',
+    dead: 'One of the dead, lying where it went down, with its face to the north. For now.',
     look: 'One of the dead, with frost in its beard. It has the walk of somebody who has been going to the same place for a long time and is no nearer.',
     kills: 'The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be.',
     death: [{ gold: 6 }, { note: 'It goes down and lies still. For now. There was old silver on it.' }],
@@ -310,6 +322,17 @@ const enemies: Record<string, EnemyDef> = {
   },
   whitehart: {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
+    does: {
+      bow: [{ say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
+      talk: [{ say: 'You say good day to it, there being nobody about to hear. One ear comes round to you, and stays.' }],
+      pray: [{ say: 'You go down on one knee. When you look up it has come a step nearer, or the light has changed.' }],
+      give: [{ say: 'You hold it out on the flat of your hand. The white hart looks at it, and at you, very kindly, and stays where it is.' }],
+      follow: [{ say: 'You take a step after it. It takes one away, no faster. It could keep this up all day, and you could not.' }],
+      thank: [{ say: 'You thank it. It seems the thing to do. The hart breathes out, and the breath hangs there after it has turned its head.' }],
+      sing: [{ say: 'You sing it the one verse you know. It hears you out, which is more than most have.' }],
+      pet: [{ say: 'You put a hand out. There is a good deal of ground between you, and it means to keep all of it.' }],
+      else: [{ say: 'The white hart stands and looks at you, without fear, and waits to see what you will do.' }],
+    },
     spec: { body: 'deer', size: 1.4, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     look: 'A hart as white as the drifts, and half as tall again as any deer has a right to be. It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something.',
     about: ['A white hart is standing in the snow, half as tall again as any deer, looking at you.', '%s are standing in the snow, looking at you.'],
@@ -317,7 +340,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'antlers' }, { give: 'venison', n: 2 }, { set: 'hart.killed' }, { say: 'The white hart runs a dozen strides with your arrows in it, and then, quite slowly, kneels. You stand over it for a long time before you take out your knife. Hunters in this country go their whole lives without seeing one.' }],
   },
   bear: {
-    id: 'bear', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1, run: 2.5,
+    id: 'bear', leaves: 'meat', name: 'snow bear', nouns: ['bear'], ai: 'melee', reach: 30, hp: 48, dmg: 11, speed: 1.1, run: 2.5,
     spec: { body: 'bear', size: 1.5, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     dead: 'The bear, dead, like a drift with fur on it.',
     look: 'A bear the colour of the drifts, with a head like an anvil. It was asleep until you came. It would like you to know that.',
@@ -330,7 +353,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ give: 'bearskin', took: 'You take the great white pelt.' }],
   },
   greyback: {
-    id: 'greyback', name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
+    id: 'greyback', firm: true, name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
     spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
     look: 'A grey bear the size of a hay-cart, old, with his ribs showing through the fur. A white scar runs across his face from brow to jaw, and the eye under it is white as well. He is in no hurry at all.',
     notice: 'The Greyback has seen you. He does not hurry.',
@@ -338,6 +361,10 @@ const enemies: Record<string, EnemyDef> = {
     strikes: 'The Greyback hits you.',
     kills: "The Greyback adds you to the list of things he has taken from other people's trap-lines.",
     death: [{ quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { say: 'The Greyback goes down like a wall falling. For a moment the crags are very quiet. Then, somewhere, a crow starts telling everyone.' }],
+    fed: [
+      { set: 'greyback.fed' }, { set: 'greyback.news', to: 'The Greyback is old, and blind on one side. You have fed him.' }, { set: 'greyback.end', to: 'Brekka leaves the Greyback what her traps can spare, out by the crags, and he leaves her lines alone.' }, { quest: 'greyback', stage: 2 }, { score: 6, id: 'greyback.kill' }, { set: 'goal.greyback', to: false }, { run: 'mark', arg: 'brekka' }, { sound: 'quest' },
+      { say: 'You throw it wide of him, on the side of the white eye. He does not see it fall. He has to go and find it, with his nose down, turning his whole head.\n\nHe eats lying down, with a paw over it, the way an old dog does. When you walk past him he does not get up.' },
+    ],
   },
   rimewalker: {
     id: 'rimewalker', name: 'rime-walker', nouns: ['rimewalker', 'wight'], ai: 'wight', undead: true, drift: true, reach: 27, hp: 52, dmg: 12, speed: 0.95,
@@ -345,6 +372,7 @@ const enemies: Record<string, EnemyDef> = {
     look: 'Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it.',
     notice: 'Something in a coat of ice has turned toward you.',
     about: ['Something in a coat of ice is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['Something in a coat of ice is standing in the dark with its face to the wall. It has not turned for you.', '%s are standing in the dark with their faces to the wall. They have not turned for you.'],
     strikes: 'The rime-walker\'s hand. Cold goes into you at the shoulder.',
     kills: 'The rime-walker lays a hand on you, almost gently. The frost goes in at the shoulder and reaches your heart before you can be surprised.',
     death: [{ gold: 10 }, { note: 'It breaks like a dropped jug. There is silver in the pieces.' }, { chance: 0.3, do: [{ give: 'potion' }] }],
@@ -363,7 +391,7 @@ const enemies: Record<string, EnemyDef> = {
   },
   // The guards of the north gate. They are not to be beaten: whatever is knocked down gets up again.
   gateguard: {
-    id: 'gateguard', name: 'gate guard', nouns: ['guard'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
+    id: 'gateguard', firm: true, name: 'gate guard', nouns: ['guard'], ai: 'wight', undead: true, alone: true, reach: 27, hp: 90, dmg: 13, speed: 0.9,
     hail: 'It does not answer. It looks at you the way a door looks at you.',
     // Not wandering, and not unaware: at their posts, and watching the road, which is where you are.
     about: ['%s stands at his post in the gap, with his face to the road, and does not move.', '%s stand at their posts in the gap, in a row, with their faces to the road, and do not move.'],
@@ -382,30 +410,36 @@ const thieves: Effect[] = [{ add: 'bandits.killed', n: 1 }, { set: 'thieves.foug
 enemies.eyvind = {
   ...enemies.bandit,
   id: 'eyvind',
+  firm: true,
   name: 'robber',
   // "The big man".
   nouns: ['eyvind', 'bandit', 'reaver', 'man'],
   hp: 26,
   spec: { ...enemies.bandit.spec!, hair: 'blond', size: 1.12 },
   look: 'A big man, thinner than a man that size ought to be, sitting on a pack by a fire that is not lit, with a sword across his knees. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
+  lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A big man, thinner than a man that size ought to be, sitting on a pack as near the fire as he can get, with a sword on the ground behind him. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.' }],
+  truce: [{ flag: 'camp.fire' }],
   warn: '"That\'s near enough," says a big man by the cold fire. He does not get up. "We\'ve nothing you\'d want, and nothing to spare. Stand there, if you\'ve something to say."',
-  hail: '"Say it from there," says the big man.',
+  hail: [{ if: [{ flag: 'camp.fire' }], say: '"Say it, then," says the big man, to the fire.' }, { say: '"Say it from there," says the big man.' }],
   notice: 'The big man by the fire is on his feet, with the sword.',
   strikes: 'The big man\'s sword.',
-  dead: 'A big man, dead by a fire that never caught, thinner than a man that size ought to be. Round his neck, on a thong, is an iron door-key, worn bright.',
+  dead: 'A big man, dead by the fire, thinner than a man that size ought to be. Round his neck, on a thong, is an iron door-key, worn bright.',
   kills: 'The big man looks at you for a while after, as if he had expected something else of the day.',
   death: thieves,
 };
 enemies.sigrun = {
   ...enemies.archer,
   id: 'sigrun',
+  firm: true,
   name: 'robber with a bow',
   // "The woman".
   nouns: ['sigrun', 'bandit', 'woman'],
   spec: { ...enemies.archer.spec!, hair: 'blond', hairStyle: 'long' },
   look: 'A woman with a short bow, an arrow on the string, and the same wide face as the big man. She is shaking, and the arrow is not.',
-  hail: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.',
+  lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A woman with the same wide face as the big man. Her bow is across her knees, and she has both hands out to the fire. She is not shaking.' }],
+  hail: [{ if: [{ flag: 'camp.fire' }], say: '"Talk to him," says the woman with the bow, and nods at the big man. "I\'m busy." She is getting warm.' }, { say: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.' }],
   notice: 'The woman with the bow has drawn on you.',
+  truce: [{ flag: 'camp.fire' }],
   strikes: 'An arrow, from the woman by the tents.',
   dead: 'A woman with a short bow, dead in the trodden snow, with the same wide face as the big man.',
   kills: 'The woman with the bow lowers it, at last.',
@@ -414,6 +448,7 @@ enemies.sigrun = {
 enemies.oda = {
   ...enemies.bandit,
   id: 'oda',
+  firm: true,
   name: 'young robber',
   // "The girl".
   nouns: ['oda', 'bandit', 'girl'],
@@ -422,7 +457,8 @@ enemies.oda = {
   spec: { ...enemies.bandit.spec!, hair: 'blond', beard: false, size: 0.9 },
   look: 'The youngest of them, all elbows, in a coat made for somebody bigger, with a knife held the way you would hold a knife for bread.',
   hail: 'The youngest of them looks at the big man before saying anything, and then says nothing.',
-  notice: 'The youngest of them has a knife out, and is coming, because the others are.',
+  notice: 'The youngest has a knife out, and is coming, because the others are.',
+  truce: [{ flag: 'camp.fire' }],
   strikes: 'The young one\'s knife.',
   dead: 'The youngest of them, dead, in a coat made for somebody bigger.',
   kills: 'The youngest of them stands over you with the knife, and does not seem to know what to do next.',
@@ -434,6 +470,7 @@ enemies.oda = {
 enemies.mourner = {
   ...enemies.bandit,
   id: 'mourner',
+  firm: true,
   name: 'old reaver',
   nouns: ['mourner', 'reaver', 'bandit', 'man'],
   hp: 30,
@@ -444,7 +481,7 @@ enemies.mourner = {
   hail: '"I can hear you from there," says the old reaver. "My ears are older than the rest of me, but not by much."',
   // He has said his piece: whoever has heard it may come and look at what is on the sledge.
   truce: [{ flag: 'bier.asked' }, { not: { flag: 'bier.fought' } }],
-  notice: 'The old reaver has taken his hand off the sledge, and the others are coming with him.',
+  notice: 'The old reaver takes his hand off the sledge. The others come with him.',
   strikes: 'The old reaver\'s blade. He is slower than he was, and not by much.',
   dead: 'The old reaver, dead beside the sledge, with one hand still out toward it. On a thong round his neck is an iron door-key.',
   kills: 'The old reaver goes back to the end of the sledge, and puts his hand back where it was.',
@@ -453,6 +490,7 @@ enemies.mourner = {
 enemies.bearer = {
   ...enemies.bandit,
   id: 'bearer',
+  firm: true,
   name: 'reaver',
   nouns: ['reaver', 'bandit'],
   spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur' },
@@ -488,6 +526,7 @@ for (const [id, { from, ...own }] of Object.entries(crossingFoes)) enemies[id] =
 enemies.treechief = {
   ...enemies.chief,
   id: 'treechief',
+  firm: true,
   warn: '"That\'s far enough," calls a big man in a fur cloak, from under the tree. The others are getting up. "Go round."',
   hail: [
     { if: [{ flag: 'tree.buried' }], say: '"That\'s done, then," says the big man in the fur cloak. He is looking at the stones. "We\'ll strike the tents when the road dries."' },
@@ -496,7 +535,7 @@ enemies.treechief = {
     { say: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."' },
   ],
   topics: {
-    ragna: [{ if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
+    ragna: [{ if: RAGNA_HOME, say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
     wight: [{ if: [{ flag: 'winter.broken' }], say: '"Every one of them was pulling at the rope, night and day, to get north. Then they weren\'t." He looks at you. "I don\'t ask what did it."' }],
   },
   truce: [{ flag: 'winter.broken' }],
@@ -506,11 +545,16 @@ for (const id of ['treebandit', 'treearcher'] as const) {
   const { hail, ...as } = enemies[id === 'treebandit' ? 'bandit' : 'archer'];
   // Once there is nothing to fight over, whichever of them is spoken to, it is he who answers.
   const his = (enemies.treechief.hail as { if?: Cond[]; say: string }[]).filter((h) => h.if);
-  enemies[id] = { ...as, id, hail: [...his, ...(typeof hail === 'string' ? [{ say: hail }] : hail ?? [])], topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
+  enemies[id] = { ...as, id, firm: true, hail: [...his, ...(typeof hail === 'string' ? [{ say: hail }] : hail ?? [])], topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
 }
+// Spoken to again. Given last, so that the ones with a name and a voice of their own, made from these, are not given it.
+enemies.bandit.hailMore = ['"I heard you," he says. He is looking at your boots now. "Them too."', '"Keep talking," he says. "It\'s your breath."', 'He shrugs, and does not lower the sword.'];
+enemies.archer.hailMore = ['"I can hear you from here," says the robber. "Here is where I\'m staying."', 'The robber says nothing, and moves the point of the arrow from your chest to your knee, and back.', '"Walk on," says the robber. "I shan\'t ask it often."'];
+enemies.chief.hailMore = ['"Still talking," says the chief, to the others and not to you. "They do that, first."', '"I\'ve said the price," says the chief. "It doesn\'t come down for conversation."', '"Go round," says the chief, "or pay, or fight. I\'m easy. I\'m only not patient."'];
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
+items.ewe.follows = { body: 'sheep', skin: 'white', hair: 'white', hairStyle: 'short', tunic: 'white', legs: 'fur', boots: 'fur' };
 
 // What people, the folk on the road and places say to whatever a typist tries (see answers.ts).
 for (const [id, does] of Object.entries(foeDoes)) if (enemies[id]) enemies[id].does = does;
@@ -552,7 +596,7 @@ const spells: Record<string, SpellDef> = {
 
 const words: Record<string, WordDef> = {
   veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.', struck: 'VETH! What is near you is thrown back.' },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and keep the word.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and let it be. Strike one of them, and that one comes loose.' },
   orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
   sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow, and turn their faces away.' },
 };
@@ -560,24 +604,21 @@ const words: Record<string, WordDef> = {
 // Perks: what practice earns. Each is named here; what it does is written where it applies in
 // the engine (combat.ts, magic.ts, sim.ts) and looked up by id.
 const perks: PerkDef[] = [
-  { id: 'riposte', skill: 'blade', lv: 12, name: 'Riposte', text: 'The blow you strike just after turning an attack aside lands twice as hard.' },
+  { id: 'riposte', skill: 'blade', lv: 12, name: 'Riposte', text: 'The blow you strike just after parrying an attack, or stepping out of its way, lands twice as hard.' },
   { id: 'reach', skill: 'blade', lv: 25, name: 'Long Reach', text: 'You have learned to use the whole length of your arm. Your swings carry further.' },
   { id: 'bulwark', skill: 'block', lv: 10, name: 'Bulwark', text: 'Your guard stops more, and holding it costs you less breath.' },
-  { id: 'steady', skill: 'block', lv: 20, name: 'Steady Advance', text: 'You can walk, slowly, with your guard up.' },
+  { id: 'steady', skill: 'block', lv: 20, name: 'Planted Feet', text: 'A heavy blow no longer beats down your guard, and you can walk, slowly, behind it.' },
   { id: 'quickdraw', skill: 'archery', lv: 10, name: 'Quick Draw', text: 'You nock and loose nearly twice as fast.' },
-  { id: 'heavyshot', skill: 'archery', lv: 20, name: 'Heavy Shot', text: 'Your arrows land hard enough to throw a foe back.' },
-  { id: 'thrift', skill: 'sorcery', lv: 10, name: 'Thrift', text: 'Spells cost you a quarter less.' },
+  { id: 'heavyshot', skill: 'archery', lv: 20, name: 'Heavy Shot', text: 'Your arrows strike a quarter harder, and throw a foe back.' },
+  { id: 'thrift', skill: 'sorcery', lv: 10, name: 'Thrift', text: 'Spells cost you a quarter less, and your mana returns half as fast again.' },
   { id: 'wildfire', skill: 'sorcery', lv: 20, name: 'Wildfire', text: 'Your bolts burst where they land, catching whatever stands close by.' },
-  { id: 'secondwind', skill: 'mending', lv: 10, name: 'Second Wind', text: 'Mending yourself gives you your breath back as well.' },
+  { id: 'hale', skill: 'mending', lv: 10, name: 'Hale', text: 'Draughts, food and mending all restore half as much again.' },
   { id: 'vigor', skill: 'mending', lv: 20, name: 'Vigour', text: 'Your wounds close slowly even in the middle of a fight.' },
-  { id: 'executioner', skill: 'blade', lv: 40, name: 'Finisher', text: 'A foe already half beaten takes a quarter more from every blow you land.' },
   { id: 'ironarm', skill: 'block', lv: 35, name: 'Iron Arm', text: 'Raising your guard costs you no breath, and a parried foe stays open half as long again.' },
-  { id: 'hawkeye', skill: 'archery', lv: 35, name: 'Hawk Eye', text: 'Your arrows strike a quarter harder.' },
-  { id: 'deepwell', skill: 'sorcery', lv: 35, name: 'Deep Well', text: 'Your mana returns twice as fast.' },
-  { id: 'hale', skill: 'mending', lv: 35, name: 'Hale', text: 'Draughts, food and mending all restore half as much again.' },
   { id: 'oldtongue', skill: 'lore', lv: 40, name: 'Old Tongue', text: 'Runewords come back to you far sooner.' },
   { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives a little strength back to your spells.' },
   { id: 'lightfoot', skill: 'tracking', lv: 10, name: 'Light Foot', text: 'Beasts, and whatever keeps a place, let you a fifth nearer before they stir.' },
+  { id: 'readsbeasts', skill: 'tracking', lv: 15, name: 'Reads Beasts', text: 'You can tell what a beast is about to do, and what to do about it.' },
   { id: 'oldsnow', skill: 'tracking', lv: 20, name: 'Old Snow', text: 'You can follow prints that new snow, wind or rain has been over.' },
   { id: 'nothingwasted', skill: 'tracking', lv: 35, name: 'Nothing Wasted', text: 'You bring away more from every beast you take.' },
   { id: 'winterblood', skill: 'hardiness', lv: 10, name: 'Winter Blood', text: 'The cold takes a quarter longer to get into you.' },
@@ -589,7 +630,8 @@ const perks: PerkDef[] = [
   { id: 'kindling', skill: 'craft', lv: 10, name: 'Good Kindling', text: 'The fires you build burn half as long again.' },
   { id: 'sparing', skill: 'craft', lv: 20, name: 'Sparing Hand', text: 'Whatever you build or make takes an armful less wood.' },
   { id: 'goodmeasure', skill: 'craft', lv: 35, name: 'Good Measure', text: 'Arrows, torches, snares and suchlike: you make twice as many from the same stuff.' },
-  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'Whatever you sell fetches a silver more.' },
+  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'However much of a thing you bring to sell, nobody gives you less for the last of it.' },
+  { id: 'levelvoice', skill: 'speech', lv: 15, name: 'Level Voice', text: 'When you shout in a fight, even reavers think twice.' },
   { id: 'goodname', skill: 'speech', lv: 20, name: 'Good Name', text: 'Anybody who holds a road or a house for silver will take half.' },
   { id: 'welcomeguest', skill: 'speech', lv: 35, name: 'Welcome Guest', text: 'A bed does you good for twice as long after you leave it.' },
   { id: 'longvoice', skill: 'lore', lv: 25, name: 'Long Voice', text: 'Your runewords carry further and last half as long again.' },
@@ -631,10 +673,10 @@ const quests: Record<string, QuestDef> = {
       1: 'There is smoke from every roof, and it is still the coldest winter anyone can remember. It is colder every day. Marta says to go to the tarn and ask Fenn why: it is north-east of Hollowmere, up past Gorm\'s farm, and marked on the map.',
       2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map.{veth.where}",
       3: "You have the sun's name. The gate is north: past the barrow, past the Hanging Tree, past the first wall, in the last wall you can see. It is marked on the map.",
-      4: 'The dead of the gate have gone back into their towers. The road north is open, and there is no track on it.',
+      4: 'The dead of the gate have gone into their towers. The road north is open, and there is no track on it.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north. So do you.",
       6: 'She kneels in a hollow in the snow with her hands on the drift, saying one word, without a breath between. There is a brass ring on her hand.',
-      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. Hollowmere is a very long way south.',
+      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.',
       8: 'The winter has broken.',
     },
   },
@@ -652,8 +694,8 @@ const quests: Record<string, QuestDef> = {
     lead: { who: 'brekka', text: 'Something has been robbing Brekka the trapper. Ask her at her steading what is out there.' },
     stages: {
       1: "A great grey bear has been robbing Brekka's traps. He dens at {greyback.name}, {greyback.way} of her steading.",
-      2: 'The Greyback is dead. Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
-      3: "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.",
+      2: '{greyback.news} Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
+      3: '{greyback.end}',
     },
   },
   bounty: {
@@ -721,7 +763,7 @@ const rules: Rule[] = [
   ...coldRules,
   // Toke will not ask for a draught, but he will take one, wherever he is.
   {
-    on: ['give potion toke', 'give toke potion', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
+    on: ['give potion toke', 'give potion', 'use potion toke'], if: [{ near: 'toke' }, { has: 'potion' }, { not: { flag: 'toke.mended' } }],
     do: [{ lose: 'potion' }, { set: 'toke.mended' }, { run: 'practise', arg: 'archery=90' }, { sound: 'take' }, { say: 'Toke looks at the flask, and at you, and then pulls the stopper with his teeth and drinks it off. He unwinds the rag. The bite has closed to a pink seam. He opens and shuts the hand, slowly. "Well," he says. "Stand there. No, there. Feet apart. Now draw with your back, not your arm." It is the longest speech you have had from him, and it lasts most of an hour.' }, { note: 'You shoot a good deal better than you did.' }],
   },
   { on: ['price', 'price *'], if: [{ near: 'odd' }, { flag: 'hearth.lit' }], do: [{ say: '"Sword, twenty-five. Shield, fifteen. Mail, forty-five. Nails, {price:odd.nails} a bag. The steel is sixty. Tempering starts at forty and climbs, because iron does not get easier to improve," says Odd.' }] },
@@ -736,7 +778,7 @@ const rules: Rule[] = [
   ...brewRules,
   ...settleShop,
   // Whoever keeps a camp or a roof out there will leave it for silver; wolves will leave a kill to go after meat.
-  { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'give bandit work', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
+  { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
   { on: ['ask bandit work', 'ask bandit toll', 'ask bandit hut', 'ask bandit camp', 'ask bandit tent', 'ask bandit roof', 'ask bandit settling', 'talk bandit', 'ask bandit'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff', arg: 'ask' }] },
   { on: ['feed wolf', 'feed', ...['food', 'venison', 'char', 'hare', 'ptarmigan', 'smokedmeat'].flatMap((n) => [`feed ${n} wolf`, `feed wolf ${n}`, `give ${n} wolf`, `give wolf ${n}`, `drop ${n} wolf`])], if: [{ leaves: 'meat' }], do: [{ run: 'lure' }] },
   { on: ['brew', 'brew *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
@@ -756,16 +798,18 @@ const rules: Rule[] = [
   { enter: true, if: [{ has: 'coals' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. The three coals from Halla's fire are black and cold, all three, as she said they would be. You tip them out into the snow." }] },
   { on: ['blow', 'blow *'], do: [{ say: 'You breathe out. Your breath hangs in the air a moment, and drifts off.' }] },
   { on: ['temper', 'temper *'], do: [{ say: 'That is smith\'s work, and the only smith is Odd, in Hollowmere.' }] },
+  { on: ['give sheep *'], if: [{ has: 'ewe' }, { not: { near: 'gorm' } }], do: [{ say: 'She has Gorm\'s notch in her ear, and there is nobody for a day in any direction who does not know it. She goes home to Gorm.' }] },
   // Trade at the lone steadings.
   ...folkRules(['buy potion', 'buy'], 'buy', [{ gold: 'folk.potion' }], [{ gold: '-folk.potion' }, { give: 'potion' }, { sound: 'take' }]),
   ...folkRules(['buy potion', 'buy'], 'poor'),
   // What somebody out here asked to be brought them, handed over in any words.
-  { on: ['give herb runa', 'give runa herb', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
-  { on: ['give pelt brekka', 'give brekka pelt', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
+  { on: ['give herb runa', 'give herb', 'use herb runa'], if: [{ near: 'runa', d: 400 }, { has: 'herb', n: 3 }], do: [{ cmd: 'buy tonic' }] },
+  { on: ['give pelt brekka', 'give pelt', 'use pelt brekka', 'drop pelt'], if: [{ near: 'brekka', d: 400 }, { has: 'pelt', n: 6 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
+  { on: ['give deerhide brekka', 'give deerhide', 'use deerhide brekka'], if: [{ near: 'brekka', d: 400 }, { has: 'deerhide', n: 4 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
   // Toke's dog, or her collar, brought back to him: wherever he is, it is the same as talking to him.
   { on: ['give dog', 'give dog toke', 'give toke dog', 'call dog', 'call ash'], if: [{ near: 'toke', d: 400 }, { has: 'dog' }], do: [{ cmd: 'talk to toke' }] },
-  { on: ['give collar', 'give collar toke', 'give toke collar'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
-  { on: ['give glove', 'give glove ivar', 'give ivar glove', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
+  { on: ['give collar', 'give collar toke'], if: [{ near: 'toke', d: 400 }, { has: 'collar' }], do: [{ cmd: 'talk to toke' }] },
+  { on: ['give glove', 'give glove ivar', 'use glove ivar'], if: [{ near: 'ivar', d: 400 }, { has: 'glove' }, { quest: 'message', is: 2 }], do: [{ cmd: 'talk to ivar' }] },
   ...folkRules(['sell pelt', 'give pelt'], 'pelt', [{ has: 'pelt' }], [{ lose: 'pelt' }, { gold: 'sold' }, { sound: 'take' }]),
   ...folkRules(['sell bearskin', 'give bearskin'], 'bearskin', [{ has: 'bearskin' }], [{ lose: 'bearskin' }, { gold: 'sold' }, { sound: 'take' }]),
   ...folkRules(['sell herb', 'give herb'], 'herb', [{ has: 'herb' }], [{ lose: 'herb' }, { gold: 'sold' }, { sound: 'take' }]),
@@ -778,7 +822,7 @@ const rules: Rule[] = [
   ...makeRules,
   { on: ['sell pelt', 'sell bearskin', 'sell herb', 'sell venison', 'sell hare', 'sell char', 'sell ptarmigan', 'sell foxpelt'], if: [withFolk], do: [{ say: 'You are not carrying any.' }] },
   ...folkRules(['sell *', 'sell'], 'other'),
-  { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, back in Hollowmere.' }] },
+  { on: ['sell pelt', 'sell bearskin'], do: [{ say: 'Nobody here is buying. Odd the smith takes skins, in Hollowmere.' }] },
   { on: ['sell herb'], do: [{ say: 'Nobody here is buying. Halla at the inn would take them for her stew.' }] },
   ...folkRules(['sell venison', 'give venison'], 'venison', [{ has: 'venison' }], [{ lose: 'venison' }, { gold: 'sold' }, { sound: 'take' }]),
   { on: ['sell venison'], do: [{ say: 'Nobody here is buying. Halla at the inn would pay for fresh meat.' }] },
@@ -801,17 +845,23 @@ const rules: Rule[] = [
   // costs nothing. Out where it is quiet, an hour sitting down mends a little.
   { on: ['sleep', 'sleep *'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }, { not: { flag: 'hearth.lit' } }], do: [{ say: 'There is a floor\'s worth of people nearer the fire than you would get. The bed at the back is four silver, and nobody else has asked for it.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }], do: [{ say: 'Halla would sweep round you, and then over you. The bed at the back is four silver.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ open: false }, { flag: 'hearth.lit' }, { afield: false }], do: [{ say: 'It is not a night\'s sleep you would get in here. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ open: false }, { afield: false }], do: [{ say: 'You would be cold through by midnight, in a house with no fire in it. The inn has a bed.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }], do: [{ say: 'Not out here in the snow. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
   { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. For a bed, the inn has one.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
   // "Wait for night", "wait till morning": waiting is waiting.
+  // "Wait until dawn", "sleep till morning", "wait for nightfall".
+  { on: ['sleep daybreak', 'sleep nightfall'], do: [{ cmd: 'sleep' }] },
   { on: ['wait *', 'wait * *'], do: [{ cmd: 'wait' }] },
   { on: 'wait', if: [{ calm: false }], do: [{ say: 'Not with that about.' }] },
   { on: 'wait', if: [{ thaw: 1 }], do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. Somewhere, something drips.' }] },
   { on: 'wait', do: [{ run: 'pass', arg: 400 }, { say: 'Time passes. It is still cold.' }] },
   { on: ['shout', 'shout *'], do: [{ say: 'Your voice rolls off toward the mountains. Something up there may have heard it.' }] },
-  { on: ['listen', 'listen *'], if: [{ thaw: 1 }], do: [{ say: 'Wind, and under it water: dripping, running, talking to itself under the ice.' }] },
-  { on: ['listen', 'listen *'], do: [{ say: 'Wind, and under it the creak of snow settling.' }] },
+  // Whatever there is to be heard, here and in the places about (heard.ts).
+  { on: ['listen', 'listen *'], do: [{ run: 'listen' }] },
   { on: ['smell', 'smell *'], do: [{ say: 'Snow, and pine. Cold has a smell of its own, you are finding.' }] },
   { on: ['sit', 'sit *'], do: [{ say: 'You sit down in the snow for a moment. The cold comes up through you, and you stand again.' }] },
   { on: 'knock', do: [{ say: 'There is no door here to knock on.' }] },
@@ -824,13 +874,13 @@ const rules: Rule[] = [
   { on: ['bye', 'bye *'], do: [{ say: 'You nod. Nods are free.' }] },
   { on: ['yes', 'no'], do: [{ say: 'Nobody has asked you anything.' }] },
   { on: ['curse', 'curse *'], do: [{ say: 'You swear at the cold. It does not mind.' }] },
-  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Runewords are learned by reading the standing stones that hold them.' }] },
+  { on: ['learn', 'learn *'], do: [{ say: 'Spells are learned by reading tomes: READ one. Somebody in Hollowmere will know who has any. Runewords are learned by reading the standing stones that hold them.' }] },
   { on: ['melt', 'melt *', 'melt * *'], if: [{ thaw: 1 }], do: [{ say: 'Give it a week. Everything else is.' }] },
   { on: ['melt', 'melt *', 'melt * *'], do: [{ say: 'You breathe on it until your lips are numb. It does not notice. Nothing you carry is hot enough to argue with a winter like this one.' }] },
   { on: ['freeze', 'freeze *'], do: [{ say: 'It is frozen enough already. Everything here is.' }] },
   { on: ['skate', 'skate *'], do: [{ say: 'There is nothing here smooth enough to slide on.' }] },
   { on: ['fish', 'fish *'], do: [{ say: 'You have no line, no hook, and no patience. The fish are safe.' }] },
-  { on: ['block', 'block *'], do: [{ say: 'Hold Shift to raise your guard. It only stops what comes from the front, so turn to face the blow. Raise it as a foe winds up, when the gold ! shows, and the blow is turned aside altogether.' }] },
+  { on: ['block', 'block *'], do: [{ say: 'Hold Shift to raise your guard. It only stops what comes from the front, so turn to face the blow. Raised as a foe winds up, when the ! shows, it turns a quick blow aside altogether. A heavy one goes through it: step out of its way.' }] },
   { on: ['run', 'run *'], do: [{ say: 'You are already going as fast as the snow allows.' }] },
   { on: ['say', 'say *'], do: [{ say: 'You say it. The cold air swallows the words. (To speak to someone, TALK TO them.)' }] },
   { on: ['kiss *', 'pet *', 'clasp *', 'comfort *', 'cover *', 'wake *', 'feed *', 'aid *', 'bow *', 'toast *', 'play *'], do: [{ say: 'You think better of it.' }] },
@@ -872,6 +922,7 @@ const wonder: Content['wonder'] = {
     { say: 'A town, once. You have only ever heard of it as a place people came from.' },
   ],
   gap: [
+    { if: [{ flag: 'gate.relieved' }], say: 'The guards had the ring and the word, and stood their spears against the wall, and went in and sat down. The road north is open.' },
     { if: [{ flag: 'gate.open' }], say: 'The guards went back into their towers for the sun\'s name, and the road north is open.' },
     { if: [{ quest: 'north', min: 2 }], say: 'Fenn says there is a gate in the last wall, kept by men who have been dead longer than anybody remembers, and that past it the wind stops.' },
   ],
@@ -897,9 +948,11 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
   { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
   { if: [{ quest: 'message', is: 3 }, { flag: 'ivar.told' }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and told him the one thing she asked you not to.' },
-  { if: [{ quest: 'greyback', min: 2 }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
+  { if: [{ quest: 'greyback', min: 2 }, { not: { flag: 'greyback.fed' } }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
+  { if: [{ flag: 'greyback.fed' }], text: 'Fed the Greyback, who had robbed traps for six winters because he could not hunt.' },
   { if: [{ flag: 'tonic' }], text: "Drank Runa's tonic, and kept it down." },
-  { if: [{ has: 'trappack' }], text: 'Carried the hides of six wolves to Brekka, and carried them away again as a pack.' },
+  { if: [{ has: 'trappack' }, { not: { flag: 'pack.deer' } }], text: 'Carried the hides of six wolves to Brekka, and carried them away again as a pack.' },
+  { if: [{ has: 'trappack' }, { flag: 'pack.deer' }], text: 'Had a pack made by Brekka, out of four deer hides and no wolves.' },
   { if: [{ has: 'frame' }], text: "Took up a pedlar's frame where he set it down, having further to go than he did." },
   { if: [{ knows: 'word:veth' }], text: 'Read VETH from the stone on the west ridge.' },
   { if: [{ flag: 'sight.shuthouse' }], text: "Opened a dead man's door with a word, and slept a night out of the wind." },
@@ -986,11 +1039,30 @@ for (const [id, topics] of Object.entries(settleTopics)) {
 const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
+/** Everybody who can be talked to can be told something, when there is something they would want to know. It comes after what they sell, and before what they can be asked. */
+const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
+  Object.fromEntries(Object.entries(all).map(([id, ch]) => {
+    if (id === 'ash' || id === 'kneeler') return [id, ch];
+    const menu = [...(ch.menu ?? [])];
+    const at = menu.findIndex((m) => m.say.startsWith('ask '));
+    menu.splice(at < 0 ? menu.length : at, 0, { label: tidings.text.row, say: `tell ${ch.nouns[0]} the news`, if: [{ tidings: 'person' }] });
+    return [id, { ...ch, menu }];
+  }));
+
+/** The waits a button offers, each with what it will cost where there is neither fire nor roof. */
+const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'Wait for daylight', 'wait until daylight'], ['sky', 'Wait for a clear sky', 'wait for a clear sky'], ['view', 'Wait for it to clear', 'wait for it to clear']] as const).flatMap(([awaits, label, say]) => [
+  { label, say, if: [{ awaits }, { snug: true }] },
+  { label: `${label} (it will be cold)`, say, if: [{ awaits }, { snug: false }] },
+]);
+
 export const content: Content = {
-  title: "Thane's Quest",
-  tagline: 'A typing adventure in the north',
-  saveVersion: 2,
+  ...opening,
+  dawn,
+  // The story is over, and the years begin to turn.
+  later: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
   mend: [
+    // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
+    { if: [{ flag: 'bier.buried' }, { not: { flag: 'dawned' } }], set: { 'bier.told': true } },
     // Once, the gate stayed marked on the map after the winter was broken.
     { if: [{ flag: 'winter.broken' }, { flag: 'goal.gate' }], set: { 'goal.gate': false } },
     // VETH, once known, is no longer hinted at.
@@ -1009,26 +1081,28 @@ export const content: Content = {
   offers: [
     { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
-    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
+    { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }, { awaits: 'fire' }, { leaves: 'fire' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
-    // A storm out in the country, by a fire or under a roof: it can be sat out.
-    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { any: [{ fire: true }, { open: false }] }] },
+    // A storm out in the country can be sat out: by a fire, under a roof, or at a price in the open.
+    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: true }] },
+    { label: 'Wait out the storm (it will be cold)', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: false }] },
+    // Whatever shows itself only at some hour, or under some sky, can be waited for where it is.
+    ...waitOffers,
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },
     // A pot, a fire, and two different things gathered: a draught can be brewed.
     { label: 'Brew something', say: 'brew', if: [{ brewable: true }, { calm: true }] },
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
-    { label: 'Pay them to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
-    { label: 'Throw them some meat', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
+    { label: 'Pay them {silver}to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Tell them the news', say: 'tell them the news', if: [{ tidings: 'camp' }] },
+    { label: 'Throw {beast} {meat}', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
     ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
-  flags: { 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
-  start: { room: 'ford', x: 160, y: 160, dir: 'up' },
-  hero,
+  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
@@ -1037,9 +1111,13 @@ export const content: Content = {
   },
   wildlife,
   drawn,
-  matter,
+  // What a thing is made of answers a spell as it does a runeword.
+  plain: tried,
+  matter: { ...matter, kinds: Object.fromEntries(Object.entries(matter.kinds).map(([id, k]) => [id, { ...k, says: { ...k.says, ...spellMatter[id] } }])) },
+  spellwork,
+  fight,
   rooms: Object.fromEntries(roomList.map((r) => [r.id, r])),
-  chars: { ...chars, ...crossingFolk, ...settlers },
+  chars: telling({ ...chars, ...crossingFolk, ...ragnaFolk, ...settlers }),
   items,
   enemies,
   quests,
@@ -1059,10 +1137,13 @@ export const content: Content = {
   cold,
   weather,
   thaw,
+  land,
   brew,
   make,
   settle,
-  text,
+  tidings,
+  voices,
+  sounds,
   hints: [
     { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
@@ -1079,8 +1160,7 @@ export const content: Content = {
   renown,
   wonder,
   common,
-  related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'] },
+  related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
-  intro,
 };
 

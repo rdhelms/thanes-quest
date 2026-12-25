@@ -5,17 +5,20 @@ import type { Cond, Effect, Rule, Topic } from './types';
 import { hostile, threat } from './combat';
 import { hasPerk } from './growth';
 import { command } from './commands';
-import { fireNear, stage, warm, woodHere } from './cold';
-import { wouldLeave } from './leave';
+import { fireNear, flare, stage, warm, woodHere } from './cold';
+import { ledOff, wouldLeave } from './leave';
 import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
 import { settleTest } from './settle';
+import { newsFor } from './tidings';
 import { thawAt } from './thaw';
+import { awaits, sheltered, wantsFire } from './waiting';
 import { skyTest } from './weather';
 import { matches } from './parser';
 import { pay, silver, soldFor } from './price';
 import { nearestGround } from './walk';
+import { countryOf } from './works';
 
 export const questKey = (id: string): string => `quest:${id}`;
 
@@ -27,6 +30,7 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.min !== undefined) return Number(v ?? 0) >= c.min;
     return !!v;
   }
+  if ('fits' in c) return sim.space(c.fits) > 0;
   if ('brewable' in c) return brewable(sim) === c.brewable;
   if ('brewkit' in c) return brewKit(sim) === c.brewkit;
   if ('life' in c) return lifeHere(sim, c.life, c.held);
@@ -35,6 +39,8 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('thaw' in c) return thawAt(sim) >= c.thaw;
   if ('make' in c) return makeTest(sim, c.make);
   if ('settle' in c) return settleTest(sim, c.settle);
+  if ('country' in c) return countryOf(sim)?.test(sim, c.country) ?? false;
+  if ('tidings' in c) return newsFor(sim, c.tidings);
   if ('has' in c) {
     if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
     const pre = c.has.slice(0, -1);
@@ -49,7 +55,9 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.max !== undefined && stage > c.max) return false;
     return true;
   }
-  if ('leaves' in c) return wouldLeave(sim, c.leaves);
+  if ('leaves' in c) return c.leaves === 'fire' ? ledOff(sim) : wouldLeave(sim, c.leaves);
+  if ('awaits' in c) return c.awaits === 'fire' ? wantsFire(sim) : awaits(sim, c.awaits);
+  if ('snug' in c) return sheltered(sim) === c.snug;
   if ('learnt' in c) {
     const [plant, effect] = c.learnt.split(':');
     return knownOf(sim, plant).includes(effect);
@@ -59,7 +67,8 @@ export function test(sim: Sim, c: Cond): boolean {
   if ('night' in c) return sim.daylight() < 0.35 === c.night;
   if ('quiet' in c) return !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet;
   if ('calm' in c) return !sim.rs.actors.some((a) => threat(sim, a)) === c.calm;
-  if ('at' in c) return c.at.includes(s.room);
+  if ('at' in c) return c.at.some((id) => id === s.room || (id.endsWith('*') && s.room.startsWith(id.slice(0, -1))));
+  if ('thing' in c) return sim.things().some((t) => t.nouns.includes(c.thing)) || sim.rs.actors.some((a) => (a.kind === 'npc' ? sim.content.chars : sim.content.enemies)[a.ref]?.nouns.includes(c.thing));
   if ('afield' in c) return sim.afield() === c.afield;
   if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
   if ('lit' in c) return !sim.isDark() === c.lit;
@@ -122,6 +131,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('muster' in e) sim.muster();
     else if ('place' in e) sim.place(e.place, e.x === undefined ? undefined : { x: e.x, y: e.y ?? 0, dir: e.dir, pose: e.pose });
     else if ('sound' in e) sim.sound(e.sound);
+    else if ('flare' in e) flare(sim, sim.room.things?.find((t) => t.nouns.includes(e.flare)));
     else if ('run' in e) sim.behaviours[e.run]?.(sim, e.arg);
     else if ('cmd' in e) command(sim, e.cmd);
     else if ('win' in e) sim.win(e.win, e.end);
@@ -163,6 +173,7 @@ function refuse(sim: Sim, effects: Effect[]): true {
   const what = effects.find((e): e is Extract<Effect, { give: string }> => 'give' in e)!;
   const seller = sim.rs.actors
     .filter((a) => a.kind === 'npc' && sim.content.chars[a.ref]?.full && sim.within(a.x, a.y, 60))
+    .sort((a, b) => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) - Math.hypot(b.x - sim.p.x, (b.y - sim.p.y) * 2))
     .map((a) => sim.content.chars[a.ref])[0];
   const name = sim.named(what.give, what.n ?? 1, true);
   if (seller) sim.say(seller.full!.replace('%s', name), seller.name);
@@ -201,6 +212,20 @@ export function reach(sim: Sim, rules: Rule[] | undefined, verb: string, nouns: 
   const nearer = weigh(true);
   if (!nearer || nearer.rule === now?.rule) return null;
   return nearer.own ?? nearer.passed ?? null;
+}
+
+/** Would any of these rules answer this, as things stand? */
+export const answers = (sim: Sim, rules: Rule[] | undefined, verb: string, nouns: string[]): boolean => answering(rules, verb, nouns).some((r) => all(sim, r.if));
+
+/** Would this rule hold, if everything here were within reach? */
+export function might(sim: Sim, rule: Rule): boolean {
+  const was = sim.probe;
+  sim.probe = { assume: true, hits: 0, misses: [] };
+  try {
+    return all(sim, rule.if);
+  } finally {
+    sim.probe = was;
+  }
 }
 
 /** Say whichever branch of a topic applies. Returns false if none did, and 'brief' if it was only said in passing. */

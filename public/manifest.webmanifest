@@ -1,7 +1,7 @@
 {
   "name": "Thane's Quest",
   "short_name": "Thane's Quest",
-  "description": "An open-world action RPG in an early typing-adventure shell.",
+  "description": "An open-world adventure in a frozen valley, for a phone or a keyboard.",
   "start_url": ".",
   "display": "fullscreen",
   "background_color": "#000000",

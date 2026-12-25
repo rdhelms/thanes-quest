@@ -56,7 +56,7 @@ describe('a place somebody can tell of', () => {
     const lines = Object.values(fact.own!);
     expect(new Set(lines).size).toBe(lines.length);
     expect(Object.keys(fact.own!).filter((id) => !folk().includes(id))).toEqual([]);
-    for (const l of [...lines, ...fact.says]) expect(l).toMatch(/%[wW]ay/);
+    for (const l of [...lines, fact.says]) expect(l).toMatch(/%[wW]ay/);
     const sim = game('village', 160, 150);
     const odd = sim.rs.actors.find((a) => a.ref === 'odd')!;
     [sim.p.x, sim.p.y] = [odd.x - 14, odd.y];

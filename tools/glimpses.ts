@@ -4,7 +4,7 @@
 import { cryptId, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
 import { tellings, toldAt } from '../src/engine/glimpse';
 import type { Content, RoomDef, Value } from '../src/engine/types';
-import { planOf, vaultRoom } from '../src/engine/vaults';
+import { planUnder, vaultRoom } from '../src/engine/vaults';
 
 /** Every text a room can tell: its own description, its things', and what its rules say. */
 export function textsOf(room: RoomDef): string[] {
@@ -59,7 +59,7 @@ export function glimpses(c: Content, rings: number): { places: number; told: num
     places++;
     read(room, id);
     read(roomOf(c, cryptId(X, Y)), id);
-    const plan = planOf(c, X, Y);
+    const plan = planUnder(c, X, Y);
     for (let k = 0; plan && k < plan.rooms.length; k++) read(vaultRoom(c, X, Y, k), `${id} below`);
   }
   return {

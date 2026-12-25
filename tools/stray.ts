@@ -8,9 +8,10 @@
 import { cryptId, roomOf, wildId } from '../src/engine/frontier';
 import { tellings } from '../src/engine/glimpse';
 import { Shell } from '../src/engine/shell';
-import { planOf } from '../src/engine/vaults';
+import { planUnder } from '../src/engine/vaults';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 export const STRAY = /[\u27e6\u00a6\u27e7{}]|%[a-zA-Z]\b|\bundefined\b|\bNaN\b|\[object/;
 
@@ -24,7 +25,7 @@ export function strayReport(rings: number, part = '1/1'): number {
     for (let x = -rings; x <= rings; x++) {
       if (roomOf(content, wildId(x, y))) ids.push(wildId(x, y));
       if (roomOf(content, cryptId(x, y))) ids.push(cryptId(x, y));
-      const plan = planOf(content, x, y);
+      const plan = planUnder(content, x, y);
       for (let k = 0; plan && k < plan.rooms.length; k++) ids.push(`vault_${x}_${y}_${k}`);
     }
   const found = new Map<string, string>();

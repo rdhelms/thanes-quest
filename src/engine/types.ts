@@ -1,6 +1,8 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { CountryDef } from './country';
+import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
 
@@ -61,7 +63,7 @@ export interface SceneDef {
 }
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'hare' | 'fox' | 'bird';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -89,6 +91,8 @@ export interface CharSpec {
   apron?: RampName;
   eyes?: RampName;
   hunch?: boolean;
+  /** A pack on the back, by how full it is: 1 to 3. */
+  pack?: number;
   armed?: boolean;
   /** Shift every clothing tone (negative = darker). */
   bias?: number;
@@ -103,6 +107,8 @@ export type Cond =
   | { flag: string; is?: Value; min?: number }
   /** Carrying this many of a thing (or, with a trailing *, of anything whose id starts so: "brew:*"). */
   | { has: string; n?: number }
+  /** There is room in the pack for one more of a thing. */
+  | { fits: string }
   /** This much silver, or as much as something costs (a price's id: see Content.prices). */
   | { gold: number | string }
   | { near: string; d?: number }
@@ -117,7 +123,7 @@ export type Cond =
   | { quiet: boolean }
   /** True when nothing is out to hurt the player: anything hostile here is only keeping its own ground (or, with false, when something is after them). */
   | { calm: boolean }
-  /** True while the player is in one of these rooms. */
+  /** True while the player is in one of these rooms (one with a trailing * is any whose id starts so: "home_*"). */
   | { at: string[] }
   /** True out beyond the valley (or, with false, inside it, indoors included). */
   | { afield: boolean }
@@ -160,8 +166,26 @@ export type Cond =
    * (somebody of it has come back somewhere), 'n:<how many places>'.
    */
   | { settle: string }
-  /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). */
-  | { leaves: 'silver' | 'meat' }
+  /**
+   * One of the country's questions once the year goes round (see country.ts): 'on', 'season:<season>',
+   * 'need' or 'need:<what>' (something is wanted here), 'do:<what>:<how>' (that can be seen to here now,
+   * that way), 'short' (of the wood for it, with trees about), 'out:<who>' (away along a road just now).
+   */
+  | { country: string }
+  /** True while there is something the player could tell whoever is being spoken to (or, with 'camp', whoever keeps the ground here) that would matter to them (see tidings.ts). */
+  | { tidings: 'person' | 'camp' }
+  /** Whoever keeps this ground would leave it for this: silver, or meat that is carried (see leave.ts). 'fire': beasts led off from here, whom one would keep away for good. */
+  | { leaves: 'silver' | 'meat' | 'fire' }
+  /**
+   * What this place wants is something only time brings, and nothing else is in the way (see waiting.ts):
+   * dark, daylight, a clear night sky, or the view from a hilltop. 'fire': that, and it is too cold to
+   * wait for without the fire that could be made here.
+   */
+  | { awaits: 'night' | 'day' | 'sky' | 'view' | 'fire' }
+  /** True where the cold is not getting any further in: by a fire, under a roof, out of its reach (or, with false, where it is). */
+  | { snug: boolean }
+  /** True where something here answers to this noun. */
+  | { thing: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -200,6 +224,8 @@ export type Effect =
    */
   | { place: string; x?: number; y?: number; dir?: Dir; pose?: 'sit' | 'kneel' }
   | { sound: string }
+  /** A fire struck where none will burn: seen to catch, lie down flat and go out, at the thing named here, or before the hero. */
+  | { flare: string }
   | { run: string; arg?: Value }
   /** Carry on as if this line had been typed instead: one phrasing standing for another. */
   | { cmd: string }
@@ -231,14 +257,61 @@ export interface Rule {
    * that, and goes past it.
    */
   find?: boolean;
+  /**
+   * For a rule that answers a spell: what it does there, as a button has it ("melt the ice"), and
+   * which of the spell's uses it is (SpellworkDef.uses). `quiet`: answered, but not offered, where
+   * the button would give away what is there to be found.
+   */
+  aim?: { at: string; use: string; nouns?: string[]; quiet?: boolean };
+}
+
+/**
+ * A line put in words the game has nothing for (Content.plain). Where `like` fits it (lower case, no
+ * stop at the end) and `if` holds, `as` is read in its place, with what was caught put in for $1 and
+ * so on, and goes on down the list; or `say` is the answer, one of several by what was typed, with
+ * `do` done after it.
+ */
+export interface PlainLine {
+  like: RegExp;
+  if?: Cond[];
+  as?: string;
+  say?: string | string[];
+  do?: Effect[];
+  /** Only for a line that nothing else had more than a refusal for. */
+  last?: true;
 }
 
 /**
  * What a person does when a verb is done to them that nothing else here answers: given something
- * they do not want (`give`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
+ * they do not want (`give`; or, for one thing or kind of thing, `give sheep`, `give food`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
  * taken), and so on, by verb. Said in their own voice, at whatever point of the story it is.
  */
 export type Does = Partial<Record<string, Topic>>;
+
+/**
+ * What each first light does, whether it is waited for, slept to or walked into. Whichever of
+ * `marks` are set by then (a flag, or `flag=2` for one that has got so far) have been through a
+ * night, and are kept as `dawned.<mark>`: what was done today is not yet what somebody did this
+ * morning. Then the `events` whose conditions hold are done, wherever the player is.
+ */
+export interface DawnDef {
+  marks: Iterable<string>;
+  events: DawnEvent[];
+}
+
+/**
+ * Something that happens at first light. Nothing does that the player could not know of: either it is
+ * told as it happens (a `say` or a `note` in `do`), or it can be seen afterwards that it did, in the
+ * place named by `trace`. And what somebody has told the player to come to (`promised`, the flag it
+ * sets) waits for them: it is only ever done where they are there to see it, by whatever rule or event
+ * does it. `npm run qa -- promised` holds all of them to that.
+ */
+export interface DawnEvent {
+  if: Cond[];
+  do: Effect[];
+  trace?: string;
+  promised?: string;
+}
 
 /**
  * What a place says, in its own voice, to anything tried there that would otherwise get one of the
@@ -269,6 +342,8 @@ export interface ThingDef {
   take?: string;
   /** Not offered as a button to take: taken only when asked for (wood to be had everywhere there are trees, say). */
   unoffered?: boolean;
+  /** Found by hand, so that what there is to try with it is offered in the dark as well. */
+  felt?: true;
   takeSay?: string;
   /** Not present until a rule shows it. */
   hidden?: boolean;
@@ -352,6 +427,8 @@ export interface SpawnDef {
    * it, or once it has been struck, and goes no further from it than this until then.
    */
   post?: number;
+  /** A beast asleep at its post: it lies there, and does not turn to face anybody until it is roused. */
+  lies?: true;
   /** Said under the picture when the player comes near it at its post: in place of its kind's own warning. */
   warn?: string;
   /** What LOOK says of it while it keeps to its post, in place of its kind's own words: of one, and of several (`%s`). */
@@ -374,6 +451,8 @@ export interface RoomDef {
   name: string;
   look: string;
   lookWhen?: LookWhen[];
+  /** What is heard of it: under the ground, from next door as well (see LISTEN). */
+  hums?: HumDef[];
   /** Sentences added to the end of what LOOK says, each while its conditions hold. */
   lookParts?: { if?: Cond[]; look: string }[];
   /** More that can be done here with something carried, offered when it is chosen in the bag. */
@@ -388,12 +467,18 @@ export interface RoomDef {
   rules?: Rule[];
   /** Said in place of a stock answer while its conditions hold (see Aside). */
   asides?: Aside[];
+  /** What is worth waiting for here, while its conditions hold: the hour at which something shows itself. */
+  waits?: { for: 'night' | 'day'; if?: Cond[] }[];
   /** Pitch black unless the player carries light. */
   dark?: boolean;
   /** Lit after all while these hold, dark or not: a fire burning in the room, say. */
   bright?: Cond[];
   /** Which tune plays here. */
   music?: string;
+  /** No tune while these hold: the place is told in what can be heard in it. */
+  tuneless?: Cond[];
+  /** What can be heard here now and then, besides what everything here makes for itself (see heard.ts). */
+  hears?: SoundDef[];
   /**
    * What to draw for this place on the map: wood, open, dead, mere, bell, water, village, farm,
    * camp, tower, stone, crag, shrine, steading, barrow, gate, oak, table (see `place` in src/inks.ts).
@@ -445,6 +530,8 @@ export interface CharDef {
   specWhen?: { if: Cond[]; spec: Partial<CharSpec> }[];
   look: string;
   lookWhen?: LookWhen[];
+  /** Said after it, while each holds: what can be seen of theirs. */
+  lookParts?: { if?: Cond[]; look: string }[];
   talk: Topic;
   /** Answers to "ask <character> about <noun>", by canonical noun. */
   topics?: Record<string, Topic>;
@@ -461,6 +548,35 @@ export interface CharDef {
   full?: string;
   /** What they do when a verb is done to them that nothing else answers (see Does). */
   does?: Does;
+  /** What can be heard of them now and then, where they are: a smith at his anvil. */
+  hears?: SoundDef[];
+}
+
+/**
+ * Something heard now and then: which sound (see voices.ts), between how many ticks apart, how loud
+ * (0.4 if absent), and how far off it is down to half that (90 if absent). In a room, where it
+ * comes from, or everywhere.
+ */
+export interface SoundDef {
+  s: string;
+  every: [number, number];
+  if?: Cond[];
+  vol?: number;
+  half?: number;
+  x?: number;
+  y?: number;
+}
+
+/** What can be heard in the country (see heard.ts). */
+export interface SoundsDef {
+  /** The kind of creature that howls at night. */
+  howls: string;
+  /** Things drawn that make a sound of their own, by type of prop. */
+  props: Record<string, SoundDef>;
+  /** What is heard now and then in any place under the ground. */
+  under?: SoundDef[];
+  /** What LISTEN says. `next.<kind>` is what is heard of a creature in the place next door, `here.<kind>` in this one. */
+  words: Record<string, string>;
 }
 
 /** Where on the body a piece of gear is worn: the hands, the head, the neck (under any cloak), the feet, and under the feet. */
@@ -531,8 +647,18 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: Topic;
+  /** And to being spoken to again, by turns: nobody says the same thing twice running. */
+  hailMore?: string[];
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
+  /** How it carries itself in a fight (FightDef.tempers), if not as its kind does. */
+  temper?: string;
+  /** Its nerve never goes: it fights to the end, whatever is done. */
+  firm?: true;
+  /** Its nerve gone, it neither runs nor fights: it stands off, and waits to see what the player is. */
+  cows?: true;
+  /** What comes of throwing meat to it, for one that stops for that even when it has come at somebody: it is done with the player. */
+  fed?: Effect[];
   /**
    * While these hold (it has been talked with, say) it lets the player come and go on its ground, and
    * strikes only if it, or one of those with it, is struck.
@@ -557,12 +683,16 @@ export interface EnemyDef {
   fell?: string;
   /** What LOOK says of one going about its own business, not yet having seen anybody; and of several, with %s for how many ("Two wolves"). */
   about?: [string, string];
+  /** The same, of one met under a roof or under the ground, where nobody can be told to be walking north through the snow. */
+  under?: [string, string];
   /** Other ways of telling the same creature (`look`, and `about` if given): one of them, or the first, by place. */
   also?: { look: string; about?: [string, string] }[];
   /** What LOOK says of one keeping its post, and of several (a spawn's own `keeps` comes first). */
   keeps?: [string, string];
   /** What is different about how it is drawn while something holds: a hare's brown coat, once the snow is going. */
   specWhen?: { if: Cond[]; spec: Partial<CharSpec> }[];
+  /** ...or while something holds. */
+  lookWhen?: LookWhen[];
   /** How it looks once it is dead and still lying there. */
   dead?: string;
   spec: CharSpec;
@@ -623,6 +753,13 @@ export interface SpellDef {
   shot?: 'flame' | 'frost';
 }
 
+/** What spells do to things and to the weather (engine/spellwork.ts), in the game's words. */
+export interface SpellworkDef {
+  /** Every use there is to be found, as "flame.thaw": what it does, for the list of what has been found, and what is said as it is done. */
+  uses: Record<string, { does: string; say?: string; label?: string }>;
+  words: Record<string, string>;
+}
+
 export interface WordDef {
   /** "word:" plus the verb. */
   id: string;
@@ -636,6 +773,67 @@ export interface WordDef {
   bare?: string;
   /** Said in passing when it is spoken with something hostile about. */
   struck?: string;
+}
+
+/** One thing a foe does in a fight: how it shows, what it does if it is not answered, and what answers it. */
+export interface MoveDef {
+  id: string;
+  /** What its body is doing as it begins, for the player to read: one of these. */
+  sign: string[];
+  /** What meets it: a raised guard, stepping aside, or only standing still. */
+  answer: 'guard' | 'aside' | 'stand';
+  /** Ticks it takes to come, in plain sight. */
+  wind: number;
+  /** Of the foe's own strength. */
+  dmg: number;
+  /** It goes through a guard. */
+  breaks?: true;
+  /** A blow struck at it as it winds up does not stop it. */
+  through?: true;
+  /** All show: nothing is struck. Run from it, and the next is meant. */
+  bluff?: true;
+  /** It throws itself this far, in a straight line at where the player stood. */
+  dash?: number;
+  /** Begun from this far off (and no further than `to`), and not from close to. */
+  from?: number;
+  to?: number;
+  /** What it does before anything else. */
+  first?: true;
+  /** Cold it puts into whoever it takes hold of. */
+  chill?: number;
+  /** Ticks it is left open by its missing. */
+  open: number;
+  /** How often, against its others. */
+  odds: number;
+  /** Said when it comes to nothing, and what is learned by meeting it wrongly. */
+  miss: string;
+  taught?: string;
+}
+
+/** How a kind of foe carries itself: what it does, how much it will stand, and what it does when it will stand no more. */
+export interface TemperDef {
+  /** How much it takes to make it think better of the fight; absent, nothing will. */
+  nerve?: number;
+  breaks: 'runs' | 'yields' | 'never';
+  moves: MoveDef[];
+  /** It minds being shouted at. */
+  noise?: true;
+  /** It says what it wants before it takes it. */
+  demands?: true;
+}
+
+export interface FightDef {
+  tempers: Record<string, TemperDef>;
+  words: {
+    waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
+    crash: string; slid: string; slidMan: string; open: string; between: string; bolts: { beast: string; man: string };
+    yields: string; yieldsBow: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string;
+    gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
+    torch: string; torchDead: string; torchNone: string; torchOut: string;
+    meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
+    pack: string; packNone: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
+    look: { yields: string; bolts: string; cowed: string }; aside: string; passDriven: { wolf: string; man: string };
+  };
 }
 
 export interface PerkDef {
@@ -786,6 +984,8 @@ export interface CrossingDef {
   beaten?: string;
   /** Once they have let the player by (see the `letBy` behaviour), and so are gone, or keep to one side. */
   let?: string;
+  /** Once those who let the player by have gone from it for good. */
+  left?: { if: Cond[]; look: string };
   held?: string;
   slip?: string;
   open?: string;
@@ -916,18 +1116,28 @@ export interface VaultDef {
   /**
    * The way in, out in the wild: where it stands (at the back of the picture, or on a free spot in
    * the foreground), and the door down, open while `open` holds, as a box about where it stands.
+   * A vault with none lies under every ruined tower, below the one room the towers all have.
    */
-  way: Omit<FindDef, 'id' | 'biomes' | 'minDepth' | 'odds' | 'at' | 'purse' | 'variants' | 'spare'> & {
+  way?: Omit<FindDef, 'id' | 'biomes' | 'minDepth' | 'odds' | 'at' | 'purse' | 'variants' | 'spare'> & {
     at: 'back' | 'spot';
     /** How far it reaches to either side of where it stands, so that nothing else is put on it. */
     r: number;
     open: Cond[];
     door: [number, number, number, number];
   };
+  /** The rooms, from the top down, by their names in `below`. One `with` another is there only where that one is. */
+  steps: { chance?: number; pieces: string[]; with?: string }[];
+  /** The room, if the vault has it, with a second way out into the open air: where on its back wall, what has to hold for that to be open, and how it looks from outside. */
+  outlet?: { piece: string; x: number; open: Cond[]; prop: PropKind; look: string };
+  /** What is down there. Fetched after the rest of the game, so not there at first (see `lacksUnder` in vaults.ts). */
+  below?: VaultBelow;
+}
+
+/** The inside of a vault: its rooms, and what every one of them has. */
+export interface VaultBelow {
+  rooms: Record<string, VaultPiece>;
   /** What is drawn at either end of every room: the way back up, and the way on down. */
   ends: { up: PropKind; down: PropKind };
-  /** The rooms, from the top down. */
-  steps: { chance?: number; pieces: VaultPiece[] }[];
   /**
    * What a room of it may be dressed with, a few to a room, by the room's own dice, so that no two
    * rooms look alike: `at` 'wall' (stood against the back wall), 'roof' (hung from it) or 'floor';
@@ -960,6 +1170,17 @@ export interface VaultPiece {
   /** Drawn in place of the vault's own way back up, and way on down. */
   up?: PropKind;
   down?: PropKind;
+  hums?: HumDef[];
+  /** Nothing drips here, though it does in the rooms about it. */
+  dry?: true;
+}
+
+/** What can be heard of a room under the ground, in it and through the doors either side: the first that holds. */
+export interface HumDef {
+  if?: Cond[];
+  say: string;
+  /** Water running, this loud (0 to 1): heard in the room as long as it runs. */
+  water?: number;
 }
 
 /**
@@ -1266,9 +1487,9 @@ export interface FrontierDef {
     stones: string;
     tents: string;
     /** How a camp looks once nobody is left in it. */
-    campQuiet: string;
+    campQuiet: string | string[];
     /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
-    leave: Record<'ask' | 'askOne' | 'short' | 'paid' | 'paidOne' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string>;
+    leave: Record<'short' | 'nobody' | 'lured' | 'luredOne' | 'luredBear' | 'luredWanted' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
     crag: string;
     deadtrees: string;
     shrineLook: string;
@@ -1277,7 +1498,9 @@ export interface FrontierDef {
     /** One of these, by cell. */
     hutEmpty: string | string[];
     hutDoorLived: string;
-    hutDoorEmpty: string;
+    /** Knocking at one that nobody lives in. */
+    hutKnock: string;
+    hutDoorEmpty: Told;
     /** A waymark: one of these, by place (`%s` the way its arrow points). */
     waymark: string | string[];
     /** A chest left out in the wild, and what is in it (`%s` the silver): one of these, by place. */
@@ -1317,6 +1540,10 @@ export interface FrontierDef {
     stairBelow: string;
     waymarkStone: string;
     shrineTake: string;
+    /** Silver left there. */
+    shrineGive: string;
+    /** A coffin tried by hand. */
+    cryptHeavy: string;
     /** Shown once, on first walking out into generated country. */
     firstStep: string;
     stair: string;
@@ -1335,6 +1562,9 @@ export interface FrontierDef {
     cryptReadAgain: string;
     cryptCoffins: string;
     cryptWayOut: string;
+    /** The stair going on down from it, and what is said of the two of them. */
+    cryptDeeper: string;
+    stairBoth: string;
     /** ORUN said in a vault: where a flagstone was laid to be stepped on, and where none was. Then the flagstone stepped round, once it has been seen. */
     cryptTrapSeen?: string;
     cryptOrun?: string;
@@ -1372,6 +1602,11 @@ export interface BrewDef {
   regrow: number;
   /** Draughts that are an item of the game's own: the effects (sorted ids joined by '+') to the item. */
   known?: Record<string, string>;
+  /**
+   * Draughts that are more than the sum of what is in them: the effects (sorted ids joined by '+')
+   * to a name of its own, and a thing more it does: a boon, for as long as the rest, or strength for spells at once.
+   */
+  blends?: Record<string, { name: string; does: string; felt: string; boon?: string; ticks?: number; mana?: boolean }>;
   /** Under the ground, now and then, in a room of a vault: this plant (Content.vaults). */
   under?: { item: string; chance: number };
   words: BrewWords;
@@ -1426,6 +1661,10 @@ export interface BrewPlant {
 
 export interface BrewWords {
   noFire: string;
+  /** The first time a draught with a name of its own is brewed: %e, what more it does. */
+  blended: string;
+  /** %n of %m of them found. */
+  blends: string;
   /** %s: a plant growing here, to be picked before it is tasted. */
   tasteFirst: string;
   fewer: string;
@@ -1574,8 +1813,10 @@ export interface MatterLine {
   say?: string;
   /** Warmth gained, or lost. */
   warm?: number;
+  /** A fire is seen to catch there, and to lie down and go out. */
+  flare?: true;
   /** Something done, that says what it did, or does nothing and leaves it to the next line. */
-  act?: 'gather' | 'kindle' | 'enter';
+  act?: 'gather' | 'kindle' | 'enter' | 'bury';
 }
 export interface DrawnDef {
   /** What it is made of, where its nouns do not say (a kind in Content.matter). */
@@ -1585,13 +1826,21 @@ export interface DrawnDef {
 }
 
 export interface Content {
-  /** Props drawn, by type: what they answer to and look like, where nothing in the room does. */
+  /** Props drawn, by type, or by type and kind (`hang:herbs`): what they answer to and look like, where nothing in the room does. */
   drawn?: Record<string, DrawnDef>;
   /** What things are made of, and what each kind of stuff answers to a verb or a runeword. */
   matter?: MatterDef;
+  /** What players type that is said another way in the game, or that a place ought to answer (see plainly.ts). */
+  plain?: PlainLine[];
+  /** What spells do beyond a fight. */
+  spellwork?: SpellworkDef;
+  /** How foes carry themselves in a fight, and what is said of it. */
+  fight?: FightDef;
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;
+  /** Only the first part of the game, enough for the title and the first words (src/game/front.ts): nothing in it may move until the whole has come. */
+  partial?: true;
   /**
    * Raise this only when no older saved game could be made sense of: every one of them is then
    * turned away, and its player told so. A change that asks for less goes in `mend`.
@@ -1602,7 +1851,10 @@ export interface Content {
    * are set, a thing named (`room/thing`) is gone from its place, and whoever is named (by room and
    * spawn) is up again, if they had been killed.
    */
+  tidings?: TidingsDef;
   mend?: { if: Cond[]; set?: Record<string, Value>; gone?: string; back?: [room: string, spawn: string] }[];
+  /** What each new morning brings (see DawnDef). */
+  dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
   offers?: { label: string; say: string; if?: Cond[] }[];
   /** World flags as they stand before anything has happened. */
@@ -1642,6 +1894,14 @@ export interface Content {
   calm?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
+  /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */
+  year?: YearDef;
+  /** When that part is wanted, and the year begins. */
+  later?: Cond[];
+  /** What goes on out there while it does, in words; it comes with the year (see country.ts, and works.ts). */
+  country?: CountryDef;
+  /** The lie of the land between places (see land.ts). */
+  land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
   settle?: SettleDef;
   /** The cold, out in the country: something to live with (see cold.ts). None if absent. */
@@ -1654,6 +1914,8 @@ export interface Content {
   wildlife?: WildlifeDef;
   /** The weather out in the country, which changes on its own and which everything answers to (see weather.ts). None if absent. */
   weather?: WeatherDef;
+  /** What can be heard out in the country, and what LISTEN says of it (see heard.ts). None if absent. */
+  sounds?: SoundsDef;
   /** When these hold the dead walk no longer: nothing undead is met anywhere, by day or by night. */
   rest?: Cond[];
   /** What THINK says when no task is open: the first whose conditions hold. */
@@ -1665,6 +1927,8 @@ export interface Content {
   wonder?: Record<string, Topic>;
   /** What anybody would know, asked about something they have just mentioned. */
   common?: CommonDef;
+  /** How each person puts what anybody might have to say, by character or kind of enemy (see voice.ts). */
+  voices?: VoicesDef;
   /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
   related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
@@ -1796,6 +2060,8 @@ export interface PlayerState {
   warm?: number;
   /** The tick at which the guard was last raised: a blow soon after is parried. */
   guardT?: number;
+  /** Stepping aside, or going back a step at a time: so far each tick, for so many more. */
+  slip?: { dx: number; dy: number; n: number; back?: true };
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */
   temper?: { weapon: number; armor: number; rime?: boolean };
   spells: string[];
@@ -1841,13 +2107,76 @@ export type Intent =
    * A typed line. `afoot` says the sender will walk the player over if the answer would otherwise
    * be that something is too far away: the simulation then asks for that walk instead of refusing.
    */
-  | { t: 'say'; line: string; afoot?: boolean }
+  /**
+   * `far`: a line that wanted the player nearer to something, when there was no getting there.
+   * `from`: a line sent again at the end of a walk, and the place it was said in: said of that place, it is nothing to the next.
+   */
+  | { t: 'say'; line: string; afoot?: boolean; far?: true; from?: string }
   /** Go on through the door (by its place in the room's list) the player stands at. */
   | { t: 'through'; door: number }
   /** Walk to a place already been to, by the way already known (see journey.ts). */
   | { t: 'journey'; to: string }
   /** How hard the world hits: gentle takes two fifths off every blow the player takes. */
   | { t: 'ease'; gentle: boolean };
+
+/** How a piece of news is taken by somebody with no words of their own for it. */
+export type Feel = 'good' | 'sad' | 'fear' | 'wonder' | 'use';
+
+/** Something the player may come to know, and tell (see tidings.ts). Lists of people are ids, or groups of them (`#village`), with spaces between. */
+export interface Tiding {
+  id: string;
+  /** What the TELL menu calls it. It can be typed as it stands. */
+  row: string;
+  /** The words it is known by when it is typed. */
+  words: string;
+  /** When the player knows it: from the first moment this holds, and for good. */
+  if: Cond[];
+  /** Once this holds it is no longer so, or no longer news, and is not told. */
+  over?: Cond[];
+  /** What is told, to follow "that": "the gate in the north stands open". */
+  is: string;
+  /** The same, as it comes to somebody a long way off by way of a good many others. */
+  bent?: string;
+  feel: Feel;
+  /** Who it matters to. */
+  cares: string;
+  /** Who knew it already, without being told. */
+  knew?: string;
+  /**
+   * Whom it is about. It is no news to them, and nobody says it to them as if they were somebody
+   * else; unless there is a way of putting it to them (`you`: "your door is still standing"), and of
+   * their saying it themselves (`we`).
+   */
+  whose?: { who: string; you?: string; we?: string };
+  /** The piece of news somebody will have asked after when they were told that one: a plain "yes" to them tells it. */
+  answers?: string;
+}
+
+/** How somebody speaks: what they say of whatever anybody may have to speak of (see voice.ts, and data/voices.ts for what is what). */
+export interface Voice {
+  /** How they talk, in a line, for whoever writes the next thing they say. */
+  as: string;
+  /** What they would never be heard to say. */
+  never?: RegExp;
+  /** What there is to say -> their own ways of saying it. */
+  says: Record<string, string[]>;
+}
+export type VoicesDef = Record<string, Voice>;
+
+/** What people know, how they hear of it, and what they say to it (see tidings.ts). */
+export interface TidingsDef {
+  facts: Tiding[];
+  groups: Record<string, string>;
+  /** Words of their own for a piece of news, by person. (What they say to any other is in their voice: Content.voices.) */
+  own: Record<string, Record<string, Topic>>;
+  /** Who sends word to whom, of those with a house already. */
+  sends: Record<string, string>;
+  /** When nobody brings up what they have heard, or goes back over it: everybody is in the middle of something. */
+  hush?: Cond[];
+  /** Somebody who stands a traveller something for good news, once a day. */
+  treat: { who: string; say: string; do: Effect[] };
+  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
+}
 
 /** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
 /** What a thing costs, or, with `fetches`, what somebody gives the hero for it (less, for a while, the more of it they have been sold). */
@@ -1877,8 +2206,12 @@ export type SimEvent =
   /** A conversation with this character has begun or continued. */
   | { t: 'talk'; char: string }
   /** A passing remark that does not stop play. */
-  | { t: 'note'; text: string }
-  | { t: 'sound'; id: string }
+  /** `sign`: something a foe has begun, to be read and answered before anything else is. */
+  | { t: 'note'; text: string; sign?: true }
+  /** Something heard: which sound, how loud (1 if absent), from which side (-1 to 1), and how high (1). */
+  | { t: 'sound'; id: string; vol?: number; pan?: number; k?: number }
+  /** A fire that catches, lies down flat and goes out: where its foot is, and how far off the ground. */
+  | { t: 'flare'; x: number; y: number; up: number }
   /** A blow landed or taken, to be felt as well as heard: `hit` a foe struck, `kill` one struck down, `hurt` the player struck, `block` a blow taken on the guard, `parry` one turned aside. */
   | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
   /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */
@@ -2141,6 +2474,50 @@ export interface WeatherDef {
 }
 
 /** The thaw: when it begins, how it climbs, and what it does to the words the country is told in (see thaw.ts). */
+export interface LandDef {
+  /** How much higher (or lower) than the country round it each kind of place stands. */
+  rise: Record<string, number>;
+  /** Openings (FrontierDef.text) that say how a place lies: by how much, up or down. */
+  lies: [RegExp, number][];
+  /** And those that say what trees stand there (see Stand). */
+  stands: [RegExp, string][];
+  /** What may lie underfoot in each kind of place (see Ground). */
+  ground: Record<string, string[]>;
+  words: LandWords;
+}
+
+/** Every way the country has of being told. In each: {way} a side, {near} and {far} what is there, {off} how far. Of a list, each place has its own. */
+export interface LandWords {
+  /** The ground on one side, by how it goes from here: steep, up, level, down, drop. */
+  lie: Record<string, string[]>;
+  /** What is to be seen past that; `shut` where a hill hides whatever is behind it. */
+  past: string[];
+  shut: string[];
+  /** Each kind of country, seen from another, in the winter and once it has thawed. */
+  seen: Record<string, [string[], string[]?]>;
+  /** The wall of a march, seen across the country between. */
+  wall: string[];
+  /** A river here: going through, rising here, or ending here; under its ice, and then in the thaw. */
+  river: Record<'through' | 'spring' | 'hot' | 'fall' | 'mouth', [string[], string[]]>;
+  /** Looking at one: where it comes from and goes to. */
+  course: Record<'through' | 'source' | 'mouth', string>;
+  /** The high ground about, asked after: when it is somewhere, and when it is here. */
+  high: string[];
+  highHere: string[];
+  /** The trees that stand here, by Stand; no trees at all; and where the next wood is. */
+  trees: Record<string, string[]>;
+  wood: string[];
+  /** What is underfoot, by Ground; how deep it lies on high ground, low ground and any other; and once it thaws, by stage. */
+  ground: Record<string, string[]>;
+  deep: Record<'high' | 'low' | 'mid', string[]>;
+  thawed: [string[], string[]];
+  /** Anything asked after while the weather hides it. */
+  lost: string;
+  /** Where there is a top to climb to, looked at. */
+  rise: string[];
+  say: Record<string, string>;
+}
+
 export interface ThawDef {
   /** The winter has broken. */
   begins: Cond[];
@@ -2163,6 +2540,68 @@ export interface ThawDef {
   turns: [string | RegExp, string, string?][];
 }
 
+/**
+ * The year once the story is over (see thaw.ts and after.ts): it goes on turning, and what people
+ * need, and do, comes of that. It is a part of the game of its own, fetched last (src/game/after.ts).
+ */
+export interface CountryWorks {
+  /** Every second or so. */
+  tick(sim: Sim): void;
+  /** What somebody spoken to has to say of it before anything else, or null. */
+  greet(sim: Sim, def: CharDef): string | null;
+  /** What is to be seen of it here, for LOOK; and in the picture, with a key for which picture that is. */
+  look(sim: Sim): string;
+  parts(sim: Sim, id: string): { props?: PropDef[]; layers?: LayerDef[] }[];
+  key(sim: Sim, id: string): string;
+  /** What stands here because of it, to be looked at and used; and how something that is always here is drawn, or null for not at all. */
+  things(sim: Sim, id: string): ThingDef[];
+  drawn(sim: Sim, id: string, p: PropDef): PropDef | null;
+  /** Whoever is going by along the road here. */
+  passing(sim: Sim, id: string): NpcDef[];
+  test(sim: Sim, what: string): boolean;
+  /** Something typed about it. True if it is answered. */
+  line(sim: Sim, line: string): boolean;
+  /** The Elder, asked what there is to do. */
+  marta(sim: Sim, who: string): void;
+  /** What people are saying, asked of somebody who hears it all. */
+  gossip(sim: Sim, who: string): void;
+  /** What is the matter at a place, as they would say it and as it looks; or null. */
+  ails(sim: Sim, id: string): { own: string; look: string } | null;
+  /** What somebody says of the time of year. */
+  season(sim: Sim, who: string): string | null;
+  /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */
+  back(sim: Sim, night: boolean): string | null;
+  /** Something sold in the village, and something killed for the pot. */
+  sold(sim: Sim, item: string): void;
+  felled(sim: Sim, a: ActorState): void;
+  /** Has all the game been hunted out of a place? */
+  thin(sim: Sim, room: string): boolean;
+  /** Is somebody here shaking with cold, to look at? */
+  shakes(sim: Sim, who: string): boolean;
+  /** The old steadings that want something, for the page about the country. */
+  journal(sim: Sim): string[];
+}
+
+export interface YearDef {
+  /** The flag that holds the tick it began to turn at: with the spring. */
+  from: string;
+  /** What has to be over first. */
+  if: Cond[];
+  /** Days in a season. */
+  days: number;
+  /**
+   * What is told in the words of the thaw, as it is told in summer, in autumn and in a winter that has
+   * come round again: null where it is as true then as it was, and '' where there is nothing to say.
+   */
+  turns: [string | RegExp, string | null, string | null, (string | null)?][];
+  /** Things in a picture that were made of snow, and are not there in the summer. */
+  gone: string[];
+  /** What is underfoot out in the country, looked at. */
+  ground: Record<'summer' | 'autumn', string[]>;
+  /** The weather of each season but the spring, which keeps the thaw's own. */
+  weather: Record<'summer' | 'autumn' | 'winter', { first: SkyKind[]; next?: Partial<Record<SkyKind, [SkyKind, number][]>>; kinds?: Partial<Record<SkyKind, Partial<SkyDef>>> }>;
+}
+
 /** The wild's animals: who lives where, herds, ravens at kills, snares and fishing, and the words for all of it (see wildlife.ts). */
 export interface WildlifeDef {
   live: LifeDef[];
@@ -2177,6 +2616,8 @@ export interface WildlifeDef {
   /** What else each thing taken gives, besides itself: a hare, its skin. */
   with?: Record<string, string>;
   /** Words: what is said, by key (see data/wildlife.ts). */
+/** What tells of an animal that is not to be seen just now: a hare's run, fish under the ice, ravens over a kill (%w, which way). */
+  signs: { run: string[]; fish: string[]; ravens: string[] };
   words: Record<string, string>;
   /** What watching each kind a while tells. */
   watch: Record<string, string>;
@@ -2243,37 +2684,35 @@ export interface SettleDef {
   talk: SettleTalk;
 }
 
-/** Ways of talking, and what is said in each: every line is filled in from how things stand when it is said. */
+/**
+ * Plain facts of the country, each put four ways and filled in from how things stand when it is said.
+ * What they have to say of their own house and of each other, and what they add to a fact, is in each
+ * one's voice (Content.voices).
+ */
 export interface SettleTalk {
-  /** Which way of talking each of them has, by character. */
+  /** Which way of putting a fact each of them has, by character. */
   manner: Record<string, string>;
   /** What the words somebody may ask about come to: subject -> the words, with spaces between. */
   about: Record<string, string>;
   /** The weather there is, as the beginning of a sentence. */
   now: Record<string, string>;
-  /** manner -> what is being said -> ways of saying it. */
-  says: Record<string, Record<string, string[]>>;
+  /** manner -> what the fact is of -> how it is put. */
+  says: Record<string, Record<string, string>>;
 }
 
 /** What anybody would know, asked about something they had just mentioned and have nothing of their own to say about (see asked.ts). */
 export interface CommonDef {
   facts: CommonFact[];
-  /** Which way of putting it each character has (an index into `says`). */
-  full: string[];
   /** When somebody has something better to do than say what anybody knows. */
   hush?: Record<string, Cond[]>;
+  /** People from nowhere near, who know neither what anybody in the valley would know nor who is where in it. */
+  strangers: string[];
   /** Something only mentioned: said by character, or `*`. "%t" is the thing ("the shirt"), "%T" the same to begin with. */
   passing: Record<string, string[]>;
   /** Where somebody is: "at the inn", by room. */
   where: Record<string, string>;
   /** Put after that, by whoever is asked out in the country: ", back in the valley". */
   afar: string;
-  /** Of somebody in the same room: "%n is right there." */
-  hereSays: [string, string];
-  /** "%n is %p." */
-  whereSays: [string, string];
-  /** "%n lives %p.": out in the country, by the way there. */
-  wildSays: [string, string];
 }
 export interface CommonFact {
   /** The words it answers to, with spaces between. */
@@ -2281,8 +2720,8 @@ export interface CommonFact {
   if?: Cond[];
   /** Not said by these: they know better. */
   not?: string[];
-  /** Briefly, and at more length. "%sky" is the weather. */
-  says: [string, string];
+  /** The fact, to go into the words of whoever says it (`plain`, in Content.voices): no capital, and no full stop. "%sky" is the weather. */
+  says: string;
   /** What each of these says instead, by who they are: better than anything else they have said of it. */
   own?: Record<string, string>;
   /** A place with a name of its own that it tells of: "%way" is the way there from here, and it goes on the map. */

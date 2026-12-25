@@ -7,6 +7,8 @@ import { cellOf, parseWild, homes, roomOf, wayTo } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
 import { settlerSays, settlerShrugs, skyWords } from './settletalk';
+import { sendWord } from './tidings';
+import { putting } from './voice';
 import type { Sim } from './sim';
 import type { CharDef, CommonFact, Topic } from './types';
 
@@ -41,19 +43,38 @@ function alsoSays(sim: Sim, def: CharDef, word: string): string | null {
   return best?.text ?? null;
 }
 
-/** Where somebody is just now, by the rooms people are to be found in: "at the inn", "at the Lee Croft, two ridges south". */
-function whereabouts(sim: Sim, id: string): string | null {
+/** One of the ways somebody has of putting a thing, and the same one each time it is asked of the same thing. */
+function puts(sim: Sim, who: string, key: string, of: string, fill: Record<string, string>): string | null {
+  const all = putting(sim.content, who, key, fill);
+  return all.length ? all[(tally(who) + tally(of)) % all.length] : null;
+}
+
+/** Where somebody is just now, as somebody else would say it, by the rooms people are to be found in: "at the inn", "at the Lee Croft, two ridges south". */
+export function whereabouts(sim: Sim, id: string, asked: string): string | null {
   const c = sim.content;
   const common = c.common!;
   const name = c.chars[id].name.replace(/ the .*$/, '');
-  const says = (all: [string, string], p: string): string => all[tally(id) % 2].replaceAll('%n', name).replace('%p', p);
+  // Nobody is told where to find "The boy".
+  if (/^(the|a) /i.test(name)) return null;
+  const at = (p: string): string | null => puts(sim, asked, 'where', id, { n: name, p });
   // Asked for in the same room, they are pointed at.
-  if (sim.room.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.hereSays, '');
+  if (sim.folk().some((n) => n.char === id && all(sim, n.if))) return puts(sim, asked, 'there', id, { n: name });
   for (const [room, where] of Object.entries(common.where))
-    if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.whereSays, parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
+    if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
   const home = homes(c)[id];
-  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return says(common.wildSays, `at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
+  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(`at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
   return null;
+}
+
+/** Where somebody the hero has met is to be found just now, as the hero would think of it ("at the inn"); null where that is not known, or they are here. */
+export function whereIs(sim: Sim, id: string): string | null {
+  const c = sim.content;
+  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
+  for (const [room, where] of Object.entries(c.common.where))
+    if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return where.replace(/, .*$/, '');
+  const home = homes(c)[id];
+  if (!home || !roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return null;
+  return `at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}`;
 }
 
 /** The name of the house somebody waits for, as they would say it. */
@@ -81,10 +102,13 @@ export function pointOut(sim: Sim, id: string): void {
 export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
   const say = (text: string): true => (sim.say(text, def.name), true);
   const w = word.toLowerCase().replace(/'s$/, '');
-  if (!w) return false;
+  // (A dog has nothing to say to it, and shows as much.)
+  if (!w || (def.spec.body && def.spec.body !== 'human')) return false;
   const theirs = settlerSays(sim, def.id, w) ?? settlerSays(sim, def.id, sim.parser.nounOf(w) ?? w);
   if (theirs) {
     say(theirs);
+    // "Give my regards, if you go": then that is word to carry.
+    if (/\bmy regards\b/.test(theirs)) sendWord(sim, def.id, sim.parser.nounOf(w) ?? w);
     // Whoever has said which house they want has it put on the map.
     if (theirs.includes(wantedName(sim, def.id))) settleWants(sim, def.id);
     return true;
@@ -92,14 +116,14 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
   const common = sim.content.common;
   if (!common) return false;
   const hush = common.hush?.[def.id];
-  const ours = !(hush && all(sim, hush) && !mentioned(sim, w)) && (!!common.passing[def.id] || !!settlerShrugs(sim, def.id, null));
+  const ours = !(hush && all(sim, hush) && !mentioned(sim, w)) && !common.strangers.includes(def.id) && (!!common.passing[def.id] || !!settlerShrugs(sim, def.id, null));
   if (ours) {
     const person = Object.values(sim.content.chars).filter((ch) => ch.id !== def.id && ch.nouns[0] === (sim.parser.nounOf(w) ?? w) && ch.name.toLowerCase().includes(ch.nouns[0]));
-    const at = person.length === 1 ? whereabouts(sim, person[0].id) : null;
+    const at = person.length === 1 ? whereabouts(sim, person[0].id, def.id) : null;
     const fits = (f: CommonFact): boolean => f.words.split(' ').some((x) => same(x, w)) && !f.not?.includes(def.id) && all(sim, f.if);
     const fact = common.facts.find(fits);
     const way = fact?.place ? wayThere(sim, fact.place) : '';
-    const told = fact && (fact.own?.[def.id] ?? fact.says[common.full.includes(def.id) ? 1 : 0]).replace('%sky', skyWords(sim).now).replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase()));
+    const told = fact && (fact.own?.[def.id]?.replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase())) ?? puts(sim, def.id, 'plain', w, { f: fact.says.replace('%sky', skyWords(sim).now).replace('%way', way) }));
     if (told && fact.place) return say(told), pointOut(sim, fact.place), true;
     const also = mentioned(sim, w) || fact ? alsoSays(sim, def, w) : null;
     if (also && (!told || fact.after)) return say(also);

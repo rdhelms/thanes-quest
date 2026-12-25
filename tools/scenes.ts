@@ -16,6 +16,7 @@ import { Sim } from '../src/engine/sim';
 import type { GameState, Rule } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { gridReport, newGrid, tryGrid } from './grid';
 
 export type Scene = {
@@ -42,7 +43,33 @@ export type Scene = {
   verbs?: string[];
   /** Whole lines a typist would try here, the play testers' own among them. */
   lines?: string[];
+  /** Somebody or something stood beside the hero, by kind: alive, or dead. */
+  beside?: string;
+  fallen?: string;
+  /** Who or what of it the answer is to, if not everybody. */
+  whom?: string[];
+  /** What the moment waits on (see waits.ts): each stands for every way of answering it. */
+  waits?: (keyof typeof WAITS)[];
 };
+
+/**
+ * What a scene can be waiting on, and what somebody would type to it: every one of these has to be
+ * taken, or answered in a way that is true of it (% is each of the people there, or what lies dead).
+ */
+export const WAITS = {
+  /** Laid wood, and something to light it with. */
+  spark: ['light the fire', 'light it', 'strike steel', 'strike the steel', 'strike the flint', 'strike a light', 'strike a spark', 'strike the steel on the flint', 'strike the flint on the steel', 'use the flint', 'use the steel', 'use the flint and steel', 'light the kindling', 'light the wood', 'set fire to the kindling', 'put a light to the wood', 'make a spark'],
+  /** A fire burning, and room at it. */
+  seat: ['sit by the fire', 'sit down by the fire', 'sit at the fire', 'sit down', 'sit', 'warm my hands', 'warm my hands at the fire', 'warm myself', 'get warm', 'look at the fire', 'sit by the fire an hour', 'sit and rest'],
+  /** Somebody who has just said something to the hero, and is looking at them. */
+  answer: ['bow', 'bow to %', 'nod', 'nod to %', 'shake hands with %', 'thank %', 'say sorry', 'apologize to %', 'ask % name', 'who are you', 'say hello', 'wave to %', 'say goodbye'],
+  /** Something wild that stands and looks. */
+  beast: ['bow', 'bow to %', 'kneel', 'kneel to %', 'talk to %', 'say hello to %', 'greet %', 'wave to %', 'follow %', 'give food to %', 'feed %', 'touch %', 'thank %', 'look at %', 'sing to %'],
+  /** Somebody dead. */
+  dead: ['bury %', 'bury the dead', 'bury the body', 'pray for %', 'pray', 'say a few words', 'say a few words over %', 'cover %', 'cover % with snow', 'close his eyes', 'look at %', 'touch %', 'take %', 'search %', 'burn %', 'wake %', 'kneel beside %'],
+  /** A way in. */
+  hole: ['look at the %', 'look in the %', 'enter the %', 'go into the %', 'climb into the %'],
+} satisfies Record<string, string[]>;
 
 /** Said to and of each person: looked at, talked to, thanked, held. */
 const PERSON = ['look at %', 'talk to %', 'thank %', 'hug %', 'touch %', 'take %s hand'];
@@ -65,7 +92,7 @@ export function linesOf(s: Scene): string[] {
 }
 
 /** What could be said anywhere: the game's stock refusals, its dry fallbacks, and its catch-all rules. */
-function stockTexts(): RegExp[] {
+export function stockTexts(): RegExp[] {
   const keys = ['unknownWord', 'noVerb', 'notHere', 'notClose', 'takePerson', 'cantTake', 'talkThing', 'talkNoOne', 'personAway', 'personGone', 'shrug', 'cantUse', 'nothingSpecial', 'scenery', 'useWhat', 'notCarried', 'takeWhat', 'wonderNot', 'cantEquip', 'noVerb'];
   const texts = [...keys.map((k) => content.text[k]).filter(Boolean), ...content.fallbacks];
   // A game-wide rule that answers a verb whatever it is done to ("give * *", "sit *").
@@ -79,7 +106,7 @@ function stockTexts(): RegExp[] {
 }
 
 /** Send a line as typed, walking over to whatever it names first as the player would be walked. */
-function typeLine(sim: Sim, line: string): { said: string[]; notes: string[] } {
+export function typeLine(sim: Sim, line: string): { said: string[]; notes: string[] } {
   const said: string[] = [];
   const notes: string[] = [];
   let send: { line: string; afoot: boolean } | null = { line, afoot: true };
@@ -103,7 +130,7 @@ function typeLine(sim: Sim, line: string): { said: string[]; notes: string[] } {
 }
 
 /** The scene's moment, as a state to try lines from. */
-function prepare(s: Scene, dir: string): GameState {
+export function prepare(s: Scene, dir: string): GameState {
   const sim = s.from === 'new' ? new Sim(content, { behaviours }) : new Sim(content, { saved: JSON.parse(readFileSync(`${dir}/${s.from}.json`, 'utf8')), behaviours });
   sim.dev = true;
   for (const [k, v] of Object.entries(s.set ?? {})) sim.state.flags[k] = v;
@@ -115,6 +142,13 @@ function prepare(s: Scene, dir: string): GameState {
   if (sim.state.room !== room || s.x !== undefined) sim.enterRoom(room, s.x ?? 160, s.y ?? Math.round((sc.walkTop + 168) / 2));
   for (let i = 0; i < 60; i++) sim.step();
   sim.drain();
+  for (const kind of [s.beside, s.fallen]) {
+    if (!kind) continue;
+    // (With nothing about that would start a fight over it.)
+    sim.rs.actors = sim.rs.actors.filter((a) => a.kind === 'npc');
+    sim.spawn(kind, sim.p.x + (kind === s.beside ? 60 : 20), sim.p.y + 4);
+    if (kind === s.fallen) Object.assign(sim.rs.actors[sim.rs.actors.length - 1], { act: 'dead', hp: 0 });
+  }
   for (const l of s.before ?? []) {
     typeLine(sim, l);
     for (let i = 0; i < 300 && (sim.p.cd ? Object.values(sim.p.cd).some((v) => v > 0) : false); i++) sim.step();
@@ -181,7 +215,7 @@ export const scenes: Scene[] = [
     lines: ['read sign', 'cross the bridge', 'drink from the river', 'swim', 'look at the smoke', 'go north'],
   },
   {
-    id: 'square-cold', from: 'a-cold-inn', room: 'village',
+    id: 'square-cold', waits: ['answer'], from: 'a-cold-inn', room: 'village',
     people: ['odd', 'smith', 'the man on the step', 'sigga', 'baker', 'woman', 'the woman in shawls'],
     things: ['dough', 'board', 'loaves', 'well', 'anvil', 'forge', 'woodpile', 'hatchet', 'hall', 'inn', 'shield', 'smoke', 'roofs', 'step'],
     gifts: ['hatchet'],
@@ -189,14 +223,14 @@ export const scenes: Scene[] = [
     lines: ['ask odd about his girl', 'ask sigga about the bread', 'take a loaf', 'eat bread', 'light the forge', 'take wood', 'make a fire', 'sit on the step', 'sit with odd', 'knock on the hall door', 'enter hall', 'go to the inn'],
   },
   {
-    id: 'inn-cold', from: 'a-cold-inn', room: 'inn',
+    id: 'inn-cold', waits: ['answer', 'seat'], from: 'a-cold-inn', room: 'inn',
     people: ['halla', 'innkeeper', 'woman', 'toke', 'hunter', 'gorm', 'farmer', 'fenn', 'hermit', 'old man', 'children', 'the crowd'],
     things: ['fire', 'hearth', 'stick', 'kettle', 'bed', 'barrel', 'chest', 'table', 'bench', 'coats', 'bearskin'],
     verbs: ['sit'],
     lines: ['ask halla about the flint', 'ask halla for a flint', 'take flint', 'feed the fire', 'put a stick on the fire', 'help halla', 'ask toke about ash', 'ask fenn about the two girls', 'ask gorm about the robbers', 'look at the children', 'cover the children', 'buy ale', 'sleep'],
   },
   {
-    id: 'hall-cold', from: 'b-errand', room: 'hall',
+    id: 'hall-cold', waits: ['answer'], from: 'b-errand', room: 'hall',
     people: ['marta', 'elder', 'woman', 'the woman on the stool', 'tova', 'girl', 'child'],
     things: ['hearth', 'pallet', 'furs', 'frost', 'stool', 'cup', 'bench', 'table', 'chair', 'banner', 'books', 'ash'],
     gifts: ['flint', 'log'],
@@ -204,14 +238,14 @@ export const scenes: Scene[] = [
     lines: ['sit on the bench', 'drink from the cup', 'touch the child', 'ask marta about the cup', 'what are you saying', 'lay a fire in the hearth', 'lay the log on the hearth', 'light the hearth', 'cover the girl with my cloak', 'hold her hand', 'listen to marta', 'ask marta about tova'],
   },
   {
-    id: 'tower', from: 'b-errand', room: 'tower', x: 160, y: 190,
+    id: 'tower', waits: ['answer', 'seat'], from: 'b-errand', room: 'tower', x: 160, y: 190,
     people: ['camper', 'man', 'man by the fire', 'stranger', 'archer'],
     things: ['stone', 'rune', 'tower', 'fire', 'campfire', 'packs', 'heather', 'snow'],
     verbs: ['wave'],
     lines: ['read the stone', 'touch the rune', 'ask camper his name', 'ask camper about runa', 'warm my hands at his fire', 'sit by the fire', 'give the camper silver', 'make a fire', 'look at the packs'],
   },
   {
-    id: 'runa', from: 'b-errand', room: 'wild_0_5',
+    id: 'runa', waits: ['answer'], from: 'b-errand', room: 'wild_0_5',
     people: ['runa', 'woman', 'herb-wife', 'old woman'],
     things: ['hut', 'woodpile', 'smoke', 'sill', 'draughts', 'barrel'],
     gifts: ['herb', 'hatchet'],
@@ -219,7 +253,7 @@ export const scenes: Scene[] = [
     lines: ['talk to runa', 'ask runa about marta', 'ask runa about the stone', 'ask runa about frostcaps', 'where are frostcaps', 'buy a draught', 'give frostcaps to runa', 'knock on the door', 'enter hut'],
   },
   {
-    id: 'hall-climax', from: 'd-before-hall', room: 'hall',
+    id: 'hall-climax', waits: ['answer'], from: 'd-before-hall', room: 'hall',
     people: ['marta', 'elder', 'woman', 'tova', 'girl', 'child'],
     things: ['hearth', 'pallet', 'furs', 'table', 'bottle', 'frost', 'cup'],
     gifts: ['bottle', 'flint'],
@@ -227,7 +261,7 @@ export const scenes: Scene[] = [
     lines: ['give bottle to marta', 'give the bottle to tova', 'put the bottle on the table', 'tell marta to let go', 'tell marta to stop', 'ask marta about iska', 'lay a fire in the hearth', 'lay a fire', 'make a fire', 'build a fire in the hearth', 'lay the log on the hearth', 'light fire', 'strike the flint', 'hold out the flint', 'give marta the flint', 'say iska', 'hold tova', 'pick up the girl', 'feed tova the medicine'],
   },
   {
-    id: 'hall-stopped', from: 'd-before-hall', room: 'hall',
+    id: 'hall-stopped', waits: ['spark'], from: 'd-before-hall', room: 'hall',
     before: ['put the bottle on the table', 'lay the log on the hearth', 'give the flint to marta'],
     people: ['marta', 'tova', 'girl'],
     things: ['hearth', 'fire', 'kindling', 'log', 'bottle', 'breath'],
@@ -235,7 +269,7 @@ export const scenes: Scene[] = [
     lines: ['light fire', 'strike the flint', 'strike a spark', 'blow on the kindling', 'light the kindling', 'give tova the bottle', 'hold tova', 'leave', 'wait'],
   },
   {
-    id: 'hall-morning', from: 'f-morning', room: 'hall',
+    id: 'hall-morning', waits: ['answer', 'seat'], from: 'f-morning', room: 'hall',
     people: ['marta', 'elder', 'tova', 'girl'],
     things: ['hearth', 'fire', 'bed', 'cup', 'bench', 'ring', 'ember', 'shutters', 'frost'],
     verbs: ['sit', 'sleep'],
@@ -243,7 +277,7 @@ export const scenes: Scene[] = [
   },
   // --- Where the Wind Stops.
   {
-    id: 'tarn-sum', from: 'f-morning', room: 'tarn',
+    id: 'tarn-sum', waits: ['answer'], from: 'f-morning', room: 'tarn',
     set: { 'quest:errand': 1 },
     people: ['fenn', 'hermit', 'old man'],
     things: ['ice', 'tarn', 'amulet', 'hut', 'knees'],
@@ -272,7 +306,7 @@ export const scenes: Scene[] = [
     lines: ['ask chief about the hanged', 'ask chief about his mother', 'cut the bodies down', 'read the names', 'go round', 'pay respects', 'pray'],
   },
   {
-    id: 'gate', from: 'j-home-sol', room: 'northgate', x: 160, y: 190,
+    id: 'gate', waits: ['answer'], from: 'j-home-sol', room: 'northgate', x: 160, y: 190,
     set: { 'gate.open': false, 'quest.north': 4 },
     people: ['guards', 'guard', 'dead men', 'the dead'],
     things: ['towers', 'gate', 'doorways', 'wall', 'spears', 'mail'],
@@ -291,7 +325,7 @@ export const scenes: Scene[] = [
     lines: ['touch a flake', 'push through the snow', 'say veth', 'follow the footprints', 'look at the raven', 'take a flake'],
   },
   {
-    id: 'hollow', from: 'l-hollow', room: 'hollow',
+    id: 'hollow', waits: ['answer'], from: 'l-hollow', room: 'hollow',
     people: ['woman', 'her', 'the kneeling woman', 'mother'],
     things: ['her hands', 'ring', 'drift', 'snow', 'town', 'frost'],
     gifts: ['coal', 'ember', 'ring', 'muffler', 'cloak'],
@@ -299,7 +333,7 @@ export const scenes: Scene[] = [
     lines: ['kneel beside her', 'take her hand', 'tell her she can stop', 'tell her to stop', 'ask her name', 'say orun', 'dig in the snow', 'look under her hands'],
   },
   {
-    id: 'hollow-boy', from: 'l-hollow', room: 'hollow', before: ['orun'],
+    id: 'hollow-boy', waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun'],
     people: ['woman', 'her', 'mother', 'boy', 'son', 'child', 'him'],
     things: ['breath', 'her hands', 'drift', 'ring'],
     gifts: ['coal', 'muffler', 'cloak'],
@@ -307,7 +341,7 @@ export const scenes: Scene[] = [
     lines: ['take the boy', 'give the boy to his mother', 'pick up the boy', 'cover the boy', 'take her hand', 'tell her she can stop', 'say iska', 'say sol', 'kneel beside her'],
   },
   {
-    id: 'hollow-held', from: 'l-hollow', room: 'hollow', before: ['orun', 'iska'],
+    id: 'hollow-held', waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun', 'iska'],
     people: ['woman', 'her', 'mother', 'boy', 'him'],
     things: ['breath', 'her hands', 'ring', 'coal', 'box'],
     gifts: ['coal', 'ember'],
@@ -320,7 +354,7 @@ export const scenes: Scene[] = [
     lines: ['look at the snowman', 'take the wool', 'take the muffler', 'listen', 'enter hall'],
   },
   {
-    id: 'feast', from: 'm-thaw-home', room: 'hall',
+    id: 'feast', waits: ['answer', 'seat'], from: 'm-thaw-home', room: 'hall',
     people: ['marta', 'halla', 'tova', 'odd', 'gorm', 'sigga', 'toke'],
     things: ['cup', 'bench', 'table', 'purse', 'box', 'fire'],
     verbs: ['sit', 'toast', 'eat'],
@@ -328,14 +362,14 @@ export const scenes: Scene[] = [
   },
   // --- Side stories.
   {
-    id: 'pinewood', from: 'a-cold-inn', room: 'pinewood', x: 300, y: 150,
+    id: 'pinewood', waits: ['beast'], from: 'a-cold-inn', room: 'pinewood', x: 300, y: 150,
     people: ['ash', 'dog', 'wolf', 'grey dog'],
     things: ['collar', 'pines', 'tracks'],
     verbs: ['call', 'whistle', 'pet'],
     lines: ['call ash', 'whistle for the dog', 'say ash', 'look at the collar', 'kneel', 'hold out my hand'],
   },
   {
-    id: 'ash-home', from: 'c-bottle', room: 'inn',
+    id: 'ash-home', waits: ['answer'], whom: ['toke', 'hunter'], from: 'c-bottle', room: 'inn',
     people: ['toke', 'hunter', 'ash', 'dog'],
     things: ['bow', 'quiver', 'hand', 'rag'],
     gifts: ['dog', 'potion'],
@@ -343,28 +377,33 @@ export const scenes: Scene[] = [
     lines: ['give the dog to toke', 'ask toke about ash', 'ask toke about the bite', 'pet ash', 'look at ash'],
   },
   {
-    id: 'robbers', from: 'a-cold-inn', room: 'camp', x: 300, y: 150,
+    id: 'robbers', waits: ['answer'], from: 'a-cold-inn', room: 'camp', x: 300, y: 150,
     people: ['eyvind', 'big man', 'man', 'robber', 'sigrun', 'woman', 'woman with the bow', 'oda', 'youngest', 'girl'],
     things: ['sack', 'grain', 'fire', 'chest', 'tents', 'key'],
     verbs: ['wave'],
     lines: ['ask sigrun about the bow', 'talk to the youngest', 'ask man about the key', 'light their fire', 'take the sack', 'offer silver for the grain', 'ask eyvind about gorm'],
   },
   {
-    id: 'gorm', from: 'c-bottle', room: 'inn',
+    id: 'robbers-warm', waits: ['seat', 'answer'], from: 'f-morning', room: 'camp', x: 300, y: 150, set: { 'thieves.farm': false, 'camp.looted': false }, before: ['light their fire'],
+    people: ['eyvind', 'big man', 'oda', 'youngest'],
+    things: ['fire', 'kettle', 'key'],
+  },
+  {
+    id: 'gorm', waits: ['answer'], from: 'c-bottle', room: 'inn',
     people: ['gorm', 'farmer'],
     things: ['sack', 'grain'],
     gifts: ['grain'],
     lines: ['give the grain to gorm', 'tell gorm about the robbers', 'put the sack down'],
   },
   {
-    id: 'thorn-dell', from: 'g1-dell', room: '',
+    id: 'thorn-dell', waits: ['answer'], from: 'g1-dell', room: '',
     people: ['old reaver', 'old man', 'reaver', 'reavers'],
     things: ['sledge', 'hide', 'body', 'mother', 'fire', 'key'],
     verbs: ['bow'],
     lines: ['ask the old reaver about the sledge', 'look under the hide', 'ask him her name', 'tell him about hollowmere', 'offer to help'],
   },
   {
-    id: 'ivar', from: 'g2-glove', room: '',
+    id: 'ivar', waits: ['answer'], from: 'g2-glove', room: '',
     people: ['ivar', 'old hunter', 'man'],
     things: ['glove', 'hut', 'hand', 'stump'],
     gifts: ['glove'],
@@ -383,13 +422,13 @@ export const scenes: Scene[] = [
     lines: ['light the fires', 'light the fire-stones', 'read the tally stone', 'count the strokes', 'take the wood', 'say iska'],
   },
   {
-    id: 'toll-house', from: 'h-before-table', room: 'wild_3_6', x: 160, y: 110,
+    id: 'toll-house', waits: ['answer'], from: 'h-before-table', room: 'wild_3_6', x: 160, y: 110,
     people: ['reaver', 'man', 'man on the chain', 'reavers'],
     things: ['chain', 'board', 'chalk', 'toll-house', 'house'],
     lines: ['pay the toll', 'read the board', 'wipe the chalk', 'haggle', 'ask the reaver about the board', 'duck under the chain', 'say iska'],
   },
   {
-    id: 'eldmark-nick', from: 'h-before-table', room: 'wild_1_-6', x: 160, y: 190,
+    id: 'eldmark-nick', waits: ['answer', 'seat'], from: 'h-before-table', room: 'wild_1_-6', x: 160, y: 190,
     give: ['firewood'],
     people: ['asgerd', 'reaver', 'woman', 'reavers'],
     things: ['door', 'sledge', 'beams', 'timbers', 'fire', 'names', 'lintel'],
@@ -402,27 +441,39 @@ export const scenes: Scene[] = [
     lines: ['break the ice', 'free the stag', 'look at the stag', 'melt the ice'],
   },
   {
+    id: 'stag-spring-after', waits: ['hole'], whom: ['cave', 'hole', 'cleft'], from: 'h-before-table', room: 'wild_-3_-6', x: 160, y: 190, set: { 'pass.wild_-3_-6': true },
+    things: ['cave', 'hole', 'spring', 'ice'],
+  },
+  {
     id: 'carters', from: 'h-before-table', room: 'wild_6_-5', x: 20, y: 150,
     people: ['wolves', 'wolf'],
     things: ['cart', 'barrels', 'fish', 'herring'],
     lines: ['take a fish', 'throw a fish to the wolves', 'walk past the wolves', 'look at the cart'],
   },
   {
-    id: 'ferry', from: 'h-before-table', room: 'wild_6_0', x: 20, y: 150,
+    id: 'ferry', waits: ['answer'], from: 'h-before-table', room: 'wild_6_0', x: 20, y: 150,
     people: ['ferryman', 'ferrymen', 'ferry folk', 'bram'],
     things: ['tent', 'landing', 'steps', 'oars', 'stovepipe'],
     lines: ['pay the ferryman', 'pay a penny', 'dig the snow', 'ask the ferryman about the ferry', 'cross the landing'],
   },
   {
-    id: 'tally-gap', from: 'h-before-table', room: 'wild_-6_-5', x: 300, y: 150,
+    id: 'tally-gap', waits: ['answer'], from: 'h-before-table', room: 'wild_-6_-5', x: 300, y: 150,
     people: ['reckoner', 'clerk', 'man', 'scribe'],
     things: ['book', 'register', 'tent', 'sledge', 'names'],
     lines: ['read the book', 'write my name', 'sign the book', 'ask the reckoner about the book', 'pay the toll'],
   },
   {
-    id: 'robbers-gap', from: 'g1-dell', room: 'wild_-6_3', x: 300, y: 150, set: { 'pass.wild_-6_3': false },
+    id: 'robbers-gap', waits: ['answer'], from: 'g1-dell', room: 'wild_-6_3', x: 300, y: 150, set: { 'pass.wild_-6_3': false },
     people: ['ulf', 'reaver', 'man'],
     things: ['cask', 'seats', 'cups'],
     lines: ["i'm from hollowmere", 'ask ulf about the bench', 'sit at the cask', 'drink'],
   },
+  // --- Out in the country.
+  { id: 'the-hanged', waits: ['dead'], from: 'j-home-sol', room: 'hangtree', x: 160, y: 190, people: ['bodies', 'the hanged'] },
+  { id: 'white-hart', waits: ['beast'], from: 'k-gate', room: 'wild_4_4', beside: 'whitehart', people: ['white hart', 'hart', 'stag'] },
+  { id: 'deer', waits: ['beast'], from: 'k-gate', room: 'wild_4_4', beside: 'deer', people: ['deer'] },
+  { id: 'dead-walker', waits: ['dead'], from: 'k-gate', room: 'wild_4_4', fallen: 'wight', people: ['walker', 'dead man', 'body'] },
+  { id: 'dead-reaver', waits: ['dead'], from: 'k-gate', room: 'wild_4_4', fallen: 'bandit', people: ['reaver', 'body', 'man'] },
+  { id: 'dead-reaver-thaw', waits: ['dead'], from: 'n-feast', room: 'wild_4_4', fallen: 'bandit', people: ['reaver', 'body', 'man'] },
+  { id: 'dead-at-the-spring', waits: ['dead'], from: 'h-before-table', room: 'wild_-3_-6', x: 160, y: 190, set: { 'pass.wild_-3_-6': true }, fallen: 'wight', people: ['walker', 'dead man', 'body'] },
 ];

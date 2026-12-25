@@ -7,6 +7,7 @@ import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 /** One frame as RGB, with the night tint the browser applies. */
 export function frame(shell: Shell, renderer: Renderer): Uint8Array {
@@ -35,7 +36,6 @@ export interface Opts { touch: boolean; score: number; silver: number; live: boo
 export function setup(room: string, x: number | undefined, y: number | undefined, o: Opts): Shell {
   const shell = new Shell(content, memory(), true, behaviours);
   shell.modals = [];
-  shell.roomy = o.touch;
   const sim = shell.sim;
   for (const [k, v] of o.flags) sim.state.flags[k] = v === 'true' ? true : isNaN(Number(v)) ? v : Number(v);
   for (const g of o.gives) sim.give(g);

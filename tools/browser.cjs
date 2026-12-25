@@ -34,7 +34,7 @@
 //
 // Real keys and clicks go to the page. The development build's `window.game` is read only to know
 // when a box or a menu is up, where things stand, and when a walk is over. PORT moves the control
-// port (7777) and GAME the address of the game (http://localhost:5173/), so that two can run side by
+// port (7777), SLOW=4 makes the machine that many times slower, as a phone is, and GAME the address of the game (http://localhost:5173/), so that two can run side by
 // side; VIEW=WxH and TOUCH=1 set the window, for the phone layout (add ?touch to the address), and
 // PROFILE names the browser profile kept on disk, so that one player's saves are not another's.
 //
@@ -65,6 +65,7 @@ const serve = async () => {
     p.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
   };
   hook(page);
+  if (process.env.SLOW) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.SLOW) });
   await page.goto(process.argv[3] || URL0);
 
   const run = async (acts) => {
@@ -136,11 +137,11 @@ const status = async () => {
 };
 // Answer message boxes (printing them) until a menu is waiting or nothing is.
 let boxes = 0;
-// TAPONLY=1 (in the environment): a box is answered as a thumb would, by tapping the words under
-// the picture (the phone layout held upright), never with a key.
+// TAPONLY=1 (in the environment): a box is answered as a thumb would, by tapping the words
+// themselves, never with a key.
 const answer = async () => {
   if (!process.env.TAPONLY) return void (await post([{ press: 'Enter' }]));
-  const [r] = await post([{ eval: `(() => { const b = document.querySelector('#panel .card .body') || document.querySelector('canvas'); const r = b.getBoundingClientRect(); return JSON.stringify([r.left + r.width / 2, r.top + Math.min(r.height / 2, 30)]); })()` }]);
+  const [r] = await post([{ eval: `(() => { const b = document.querySelector('#phone .box') || document.querySelector('canvas'); const r = b.getBoundingClientRect(); return JSON.stringify([r.left + r.width / 2, r.top + Math.min(r.height / 2, 30)]); })()` }]);
   const [x, y] = JSON.parse(r);
   await post([{ tap: [x, y] }, { wait: 120 }]);
 };
@@ -278,11 +279,11 @@ const play = async (cmds) => {
     else if (op === 'tap') { await post([{ tapText: a.join(' ') }, { wait: 300 }]); await settle(); }
     else if (op === 'tapat') {
       // A finger on the picture, at a point of it (320x200, as :go takes).
-      // Held upright the canvas shows only the columns in view: a point outside them is tapped at their edge.
-      const [r] = await post([{ eval: `(() => { const c = document.querySelector('canvas'); const b = c.getBoundingClientRect(); const v = window.game.renderer.view; return JSON.stringify([b.left, b.top, b.width / c.width, b.height / c.height, v.x, v.w]); })()` }]);
-      const [l, t, sx, sy, vx, vw] = JSON.parse(r);
+      // Held upright the canvas shows only the columns in view: a point outside them is tapped at their edge. (Above the picture is more sky.)
+      const [r] = await post([{ eval: `(() => { const c = document.querySelector('canvas'); const b = c.getBoundingClientRect(); const v = window.game.renderer.view; return JSON.stringify([b.left, b.top, b.width / c.width, b.height / c.height, v.x, v.w, window.game.renderer.bare ? window.game.renderer.extra.up : 8]); })()` }]);
+      const [l, t, sx, sy, vx, vw, top] = JSON.parse(r);
       const x = Math.max(vx, Math.min(vx + vw - 1, Number(a[0]))) - vx;
-      await post([{ tap: [l + (x + 0.5) * sx, t + (Number(a[1]) + 8.5) * sy] }, { wait: Number(a[2] ?? 300) }]);
+      await post([{ tap: [l + (x + 0.5) * sx, t + (Number(a[1]) + top + 0.5) * sy] }, { wait: Number(a[2] ?? 300) }]);
       await settle();
     }
     else if (op === 'view') { const [w, h] = a[0].split('x').map(Number); await post([{ viewport: { width: w, height: h } }, { wait: 400 }]); }

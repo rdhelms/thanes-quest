@@ -1,10 +1,10 @@
-// The game on a phone held upright. The place fills the screen (src/main.ts); everything here lies
+// The game on a phone or a tablet, either way up. The place fills the screen (src/main.ts); everything here lies
 // over it, each thing where a phone's games have taught a thumb to look for it: health at the top
 // left; the bag, the map and the menu at the top right; a stick under the left thumb; the sword and
 // the shield under the right, once there is one to use; and over them what can be done where the
 // player stands, in words. Talk comes up in a box at the foot of the screen, and the bag and the
-// menus as sheets drawn up from it. Like the other controls (src/touch.ts), all of it only feeds the
-// shell the keys and the lines that a keyboard would.
+// menus as sheets drawn up from it. All of it only feeds the shell the keys and
+// the lines that a keyboard would.
 
 import { warmth } from './engine/cold';
 import { drawText } from './engine/font';
@@ -15,6 +15,7 @@ import { footOf } from './engine/scene';
 import { REWARD, feats, fresh, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { ItemDef } from './engine/types';
+import { atHand } from './athand';
 import { everySoOften } from './frames';
 import { glyph, type Glyph } from './glyphs';
 import { steering, unwrap } from './touch';
@@ -120,11 +121,16 @@ function drawingFor(o: Offer): Glyph {
   if (verb === 'ready') return /bow/.test(o.label) ? 'bow' : 'sword';
   if (verb === 'light' || verb === 'burn' || /fire|coal/.test(o.line)) return 'flame';
   if (verb === 'drink') return 'flask';
+  if (o.line === 'step aside' || o.line === 'back away') return 'step';
+  if (o.line === 'stand your ground') return 'shield';
   return 'hand';
 }
 
 export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, tap: (e: PointerEvent) => void): Phone {
   const root = document.documentElement;
+  root.classList.add('touch');
+  // The offers carry no numbers here, so a keyboard's digits are only digits.
+  shell.digits = false;
   shell.startHint = 'Slide your thumb on the left to walk, or tap where you want to go.';
   shell.helpText = 'helpPhone';
   shell.boards = true;
@@ -171,16 +177,18 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     badge(toMap, fresh(sim, 'map').length, 'Map');
     badge(toMenu, fresh(sim, 'character').length, 'Menu');
   };
-  everySoOften(250, () => root.classList.contains('upright') && !shell.modal && badges());
+  everySoOften(250, () => !shell.modal && badges());
   const boss = el('div', 'boss', el('b'), el('div', 'gauge hp', el('i')));
   const place = el('div', 'place');
+  // In a fight that is waiting for the player, that it is.
+  const turn = el('div', 'turn');
   const toast = el('div', 'toast');
   toast.setAttribute('aria-live', 'polite');
   // What has just been earned: a feat or a new name in a card of its own, and points as they come.
   const prize = el('div', 'prize');
   prize.setAttribute('aria-live', 'polite');
   const plus = el('div', 'plus');
-  const top = el('div', 'top', el('div', 'bar', vitals, tools), boss, place, prize, toast);
+  const top = el('div', 'top', el('div', 'bar', vitals, tools), boss, place, turn, toast, prize);
 
   // --- the left thumb: a stick that comes up under it, wherever it lands
   const nub = el('i');
@@ -303,13 +311,29 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     field.value = '';
     refit();
   });
+  // Android's back gesture puts the keyboard away and leaves the field holding the focus: once what
+  // can be seen is back to its full height, the field lets go, and the controls come back.
+  let full = 0;
+  let raised = false;
+  const visible = (): number => window.visualViewport?.height ?? window.innerHeight;
+  field.addEventListener('focus', () => ([full, raised] = [visible(), false]));
+  window.visualViewport?.addEventListener('resize', () => {
+    const h = visible();
+    if (document.activeElement !== field) [full, raised] = [h, false];
+    else if (h < full - 120) raised = true;
+    else if (raised && h > full - 60) (raised = false), field.blur();
+    refit();
+  });
+  window.visualViewport?.addEventListener('scroll', refit);
+  // A tap on the picture, with nothing open, is a move in the world: the keyboard goes away.
+  at('screen').addEventListener('pointerdown', () => !shell.modal && field.blur());
+  // Safari ignores the page's "no zooming"; a pinch would otherwise zoom the whole game.
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
   field.addEventListener('input', () => {
     shell.input = field.value;
     line.classList.toggle('full', !!field.value.trim());
   });
-  const other = shell.prefill;
   shell.prefill = (text) => {
-    if (!root.classList.contains('upright')) return other(text);
     root.classList.add('typing');
     field.value = shell.input = text;
     field.focus();
@@ -477,27 +501,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     ];
   };
 
-  /**
-   * In a private copy, made for trying these controls: straight to a place that has something to
-   * show, with a few things in the bag.
-   */
-  const trial = (what: 'inn' | 'fight') => (): void => {
-    if (shell.justShown) return;
-    shell.modals = [];
-    const { sim } = shell;
-    for (const id of ['sword', 'shield', 'potion', 'potion', 'torch', 'cheese', 'bearcloak', 'amulet']) sim.give(id);
-    sim.p.gold = 30;
-    const [room, x, y] = what === 'inn' ? (['inn', 176, 150] as const) : (['wild_-3_-6', 90, 145] as const);
-    sim.enterRoom(room, x, y, 'up');
-    for (const line of ['equip sword', 'equip shield', 'equip cloak']) sim.step([{ t: 'say', line }]);
-    if (what === 'fight') {
-      sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy');
-      sim.spawn('wolf', 210, 145);
-    }
-    sim.drain();
-    shell.startHint = '';
-    shell.banner = null;
-  };
+  /** The ways out, to the rest of Daventry and to the source: on the title and at the foot of the menu, as they are beside the bag and the menu where there is a keyboard. */
+  const out = (): Node[] => [...document.querySelectorAll('#keys .out')].map((o) => o.cloneNode(true));
 
   let seen: Modal | undefined;
   let kind = '';
@@ -510,7 +515,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (m.k === 'msg') {
       kind = 'talk';
       const words = el('div', 'words', el('p', '', unwrap(m.text, 32)));
-      box.replaceChildren(...(m.who ? [el('h2', '', m.who)] : []), words, el('div', 'on', glyph('down')));
+      box.replaceChildren(...(m.who ? [el('h2', '', m.who)] : []), words, ...(m.stays ? [] : [el('div', 'on', glyph('down'))]));
     } else if (m.k === 'page' && m.board) {
       kind = 'sheet tall';
       box.replaceChildren(...(m.board.of === 'quests' ? buildQuests(m) : buildFeats(m)));
@@ -531,12 +536,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       const order = m.items.map((_, i) => i).sort((a, b) => Number(b === m.sel) - Number(a === m.sel));
       box.replaceChildren(
         nameplate(m.banner), el('p', 'tag', m.title), el('div', 'gap'),
-        ...order.map((i) => {
+        el('div', 'ways', ...order.map((i) => {
           const [a, ...b] = m.items[i].split(': ');
           const quiet = m.quiet?.includes(i);
           return button(quiet ? 'act plain' : i === m.sel ? 'act main' : 'act', pick(m, i), a, ...(b.length ? [el('small', '', b.join(': '))] : []));
-        }),
-        ...(import.meta.env.VITE_PRIVATE ? [el('div', 'trial', button('act', trial('inn'), 'Try the inn'), button('act', trial('fight'), 'Try a fight'))] : []),
+        })),
+        ...out(),
       );
     } else if (m.bag) {
       kind = 'sheet tall';
@@ -553,19 +558,19 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       const [title, ...rest] = m.title.split('\n');
       const lead = !!m.lead || !rest.length;
       const last = m.items[m.items.length - 1];
-      const out = m.cancel && /^(Back|Close|No)$/.test(last) && m.items.length > 2;
+      const back = m.cancel && /^(Back|Close|No)$/.test(last) && m.items.length > 2;
       const menu = !!m.front;
-      const names = m.items.map((t, i) => [t, i] as const).filter(([t, i]) => !(out && i === m.items.length - 1) && !(menu && (t === 'Resume' || t === 'Bag' || t === 'Map' || t.startsWith('Walking: ') || (import.meta.env.VITE_PRIVATE && t === 'Send feedback'))));
+      const names = m.items.map((t, i) => [t, i] as const).filter(([t, i]) => !(back && i === m.items.length - 1) && !(menu && (t === 'Resume' || t === 'Bag' || t === 'Map' || t.startsWith('Walking: '))));
       const short = names.length <= 3 && !menu;
       kind = short ? 'sheet ask' : 'sheet tall';
-      const h = head(lead ? title : unwrap(m.title, 32), lead ? rest.filter(Boolean).join('  ') : '', m.cancel ? m : null, out && last === 'Back');
+      const h = head(lead ? title : unwrap(m.title, 32), lead ? rest.filter(Boolean).join('  ') : '', m.cancel ? m : null, back && last === 'Back');
       if (short) box.replaceChildren(h, el('div', 'acts down', ...names.map(([t, i], k) => button(k ? 'act' : 'act main', pick(m, i), t))));
       else
         box.replaceChildren(h, el('div', 'words', ...names.map(([t, i]) => {
           const b = row(t, pick(m, i));
           if (m.fresh?.includes(i)) b.append(el('em', 'new', 'New'));
           return b;
-        })));
+        }), ...(menu ? out() : [])));
     }
     // It comes up from the foot of the screen, but only from nothing: one box after another just changes.
     box.className = `box ${kind}`;
@@ -602,7 +607,9 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const look = `${g}|${o.label}|${o.wait ?? ''}`;
     if (b.dataset.look !== look) {
       b.dataset.look = look;
-      b.replaceChildren(glyph(g), el('span', '', o.label), ...(o.wait === undefined ? [] : [el('em', '', String(o.wait))]));
+      // ("Step aside (8 breath)": what it costs is said after it, more quietly.)
+      const [, name, cost] = /^(.*?) \((.*)\)$/.exec(o.label) ?? [, o.label, ''];
+      b.replaceChildren(glyph(g), el('span', '', name!), ...(cost ? [el('small', '', cost)] : []), ...(o.wait === undefined ? [] : [el('em', '', String(o.wait))]));
       b.classList.toggle('wait', o.wait !== undefined);
     }
     return b;
@@ -617,19 +624,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const sim = shell.sim;
     const p = sim.p;
     if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false);
-    const list = shell.suggest();
-    const isRune = (o: Offer): boolean => o.line.startsWith('cast ') || p.words.some((id) => Object.values(sim.content.words).some((w) => w.id === id && w.verb === o.line));
-    const magic = list.filter(isRune);
+    const { here, magic, asks } = atHand(shell);
     const danger = shell.danger;
-    // A word with somebody who has something to ask comes before anything else.
-    const asks = (o: Offer): boolean => o.line.startsWith('talk') && [...shell.askers].some((id) => sim.content.chars[id]?.nouns.some((n) => o.line.split(' ').includes(n)));
-    // Looking round is always there to be done, so it goes last; the way out is next to it.
-    const rank = (o: Offer): number => (o.line === 'look' ? 9 : o.line === 'leave' ? 7 : o.line.startsWith('ready ') ? (danger ? 6 : 8) : o.line.startsWith('talk') ? (asks(o) ? 0 : 1) : o.line.startsWith('take') ? 2 : o.line === 'go in' ? 3 : 4);
     const armed = !!p.weapon || danger;
     const bow = sim.content.items[p.weapon ?? '']?.kind === 'bow';
-    // In a fight only what bears on it is put before the fight itself: a word with whoever it is, or the bow for the blade.
-    const bears = (o: Offer): boolean => !danger || o.line.startsWith('talk') || (o.line.startsWith('ready ') && (bow || /bow/.test(o.label)));
-    const here = list.filter((o) => !isRune(o) && o.line !== 'map' && o.line !== 'drink potion' && bears(o)).sort((a, b) => rank(a) - rank(b));
     arms.hidden = !armed && !magic.length && !p.inv.potion;
     hit.hidden = guard.hidden = !armed;
     const face: Glyph = bow ? 'bow' : p.weapon ? 'sword' : 'fist';
@@ -644,12 +642,16 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     stage.classList.toggle('reach', !flask.hidden || !runes.hidden);
     // As many as there is room for under the picture, over the buttons: two at least, three at most.
     const taken = 18 + (!flask.hidden || !runes.hidden ? 162 : armed ? 98 : 0);
-    const room = Math.max(2, Math.min(3, Math.round((size.visible - size.ground - taken) / 54)));
+    const room = root.classList.contains('sideways') ? Math.max(1, Math.min(3, Math.floor((size.visible - 60 - taken) / 54))) : Math.max(2, Math.min(3, Math.round((size.visible - size.ground - taken) / 54)));
     const shown = runesOpen ? magic : all || here.length <= room ? here : here.slice(0, room);
     const now = shown.map((o) => o.line).join('|') + (runesOpen ? '' : here.length > room ? (all ? '-' : '+') : '');
     const buttons = shown.map((o) => offerButton(o, runesOpen ? 'rune' : drawingFor(o)));
-    shown.forEach((o, i) => buttons[i].classList.toggle('asks', asks(o)));
-    for (const l of [...made.keys()]) if (!list.some((s) => s.line === l)) made.delete(l);
+    shown.forEach((o, i) => {
+      buttons[i].classList.toggle('asks', asks(o));
+      // What would answer the blow that is coming, once that has been learned.
+      buttons[i].classList.toggle('now', (o.line === 'step aside' && shell.answers('aside')) || (o.line === 'stand your ground' && shell.answers('stand')));
+    });
+    for (const l of [...made.keys()]) if (![...here, ...magic].some((s) => s.line === l)) made.delete(l);
     if (now !== order) {
       order = now;
       const extra = !runesOpen && here.length > room;
@@ -678,7 +680,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       }
     }
   };
-  everySoOften(100, () => root.classList.contains('upright') && offers());
+  everySoOften(100, offers);
 
   const width = (e: HTMLElement, v: number, max: number): void => void (e.style.transform = `scaleX(${Math.max(0, Math.min(1, v / Math.max(1, max)))})`);
   const text = (e: HTMLElement, t: string): void => void (e.textContent !== t && (e.textContent = t));
@@ -723,6 +725,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
         requestAnimationFrame(edge);
       }
       stage.classList.toggle('open', !!m);
+      root.classList.toggle('boxed', !!m);
       stage.dataset.kind = m ? kind.split(' ')[0] : '';
       if (m !== lay) (lay = m), lift();
       const p = shell.view.p;
@@ -734,11 +737,11 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       const tired = p.sp < 5 && !p.dead;
       sp.classList.toggle('low', tired);
       hit.classList.toggle('tired', tired);
-      text(boons, renderer.boons(shell.view).join(', '));
+      text(boons, renderer.boons(shell.view).map(([t]) => t).join(', '));
       // Walking behind the buttons over the thumbs, the hero shows through them.
       const canvas = at('screen') as HTMLCanvasElement;
       const row = canvas.clientHeight / canvas.height;
-      const [hx, hy] = [(p.x - renderer.view.x) * row, size.ground + (p.y - 168) * row];
+      const [hx, hy] = [at('view').offsetLeft + (p.x - renderer.view.x) * row, size.ground + (p.y - 168) * row];
       for (const e of [deeds, write]) {
         const over = p.act === 'walk' && !m && hx + 14 > e.offsetLeft && hx - 14 < e.offsetLeft + e.offsetWidth && hy > e.offsetTop && hy - 34 * row < e.offsetTop + e.offsetHeight;
         e.classList.toggle('behind', over);
@@ -747,6 +750,11 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       stage.classList.toggle('hurt', jolt);
       stage.style.setProperty('--cold', String(Math.max(0, Math.min(1, (64 - warmth(shell.view)) / 60))));
       guard.classList.toggle('now', shell.guardNow());
+      hit.classList.toggle('now', shell.hitNow());
+      turn.hidden = !shell.yourMove || !!m;
+      if (!turn.hidden) text(turn, shell.sim.content.fight!.words.yours);
+      // A box that holds back while the picture shows something (a fire that will not take).
+      stage.classList.toggle('late', shell.late);
       const foe = shell.sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && shell.sim.content.enemies[a.ref]?.ai === 'boss');
       boss.hidden = !foe || !!m;
       if (foe) {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chart, edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
 import { drift } from '../src/engine/cold';
 import { journeyBar, journeyTime } from '../src/engine/journey';
-import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settling, windowNear } from '../src/engine/settle';
+import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settleSleep, settling, windowNear } from '../src/engine/settle';
 import type { Sim } from '../src/engine/sim';
 import { validate } from '../src/engine/validate';
 import { content } from '../src/game/content';
@@ -164,7 +164,7 @@ describe('houses in the long winter', () => {
     sim.p.inv.smokedmeat = 1;
     while (sim.daylight() < 1) sim.state.tick += 100;
     let lines = 0;
-    while (!sim.state.flags[`back.${CROFT}.lit`] && lines++ < 20) {
+    while (testOf(sim, { settle: 'want' }) && lines++ < 20) {
       sim.p.inv.firewood = Math.max(1, sim.p.inv.firewood ?? 0);
       for (const line of ['mend the roof', 'stack wood', 'hang food', 'light the fire in the hut']) type(sim, line);
     }
@@ -279,10 +279,10 @@ describe('what the people out there say', () => {
     sim.enterRoom(CROFT, 160, 150);
     beside(sim, 'hild');
     expect(type(sim, 'ask hild about wood').join()).toMatch(/short/);
-    expect(type(sim, 'ask hild about her neighbours').join()).toMatch(/Nobody yet/);
+    expect(type(sim, 'ask hild about her neighbours').join()).toMatch(/nobody yet/i);
     sim.p.inv.firewood = 3;
     type(sim, 'give wood');
-    expect(type(sim, 'ask hild about wood').join()).toMatch(/you brought/);
+    expect(type(sim, 'ask hild about wood').join()).toMatch(/you that brought it/);
     settle(sim, DELL);
     sim.enterRoom(CROFT, 160, 150);
     beside(sim, 'hild');
@@ -302,11 +302,18 @@ describe('what the people out there say', () => {
   });
 
   it('has every way of talking say everything there is to say', () => {
-    const { says: ways, manner } = content.settle!.talk;
-    const keys = Object.keys(ways.warm).filter((k) => !k.startsWith('wait.')).sort();
-    for (const [id, way] of Object.entries(ways)) expect(Object.keys(way).filter((k) => !k.startsWith('wait.')).sort(), id).toEqual(keys);
-    for (const p of [...Object.values(content.settle!.sites), content.settle!.home]) for (const who of [p.who, p.kin]) expect(ways[manner[who]], who).toBeTruthy();
-    for (const who of WAITING) expect(ways[manner[who]]['wait.house'], who).toBeTruthy();
+    const { says: plain, manner } = content.settle!.talk;
+    const keys = Object.keys(plain.warm).sort();
+    for (const [id, way] of Object.entries(plain)) expect(Object.keys(way).sort(), id).toEqual(keys);
+    // And what is theirs alone to say, each of them says in a way of their own.
+    const people = [...Object.values(content.settle!.sites), content.settle!.home].flatMap((p) => [p.who, p.kin]).filter((id): id is string => !!id);
+    const own = Object.keys(content.voices!.settlerlad.says).filter((k) => !/^(?:wait|in)\./.test(k));
+    expect(own.length).toBeGreaterThan(30);
+    for (const who of people) {
+      expect(plain[manner[who]], who).toBeTruthy();
+      for (const k of own) expect(content.voices![who].says[k]?.length, `${who} ${k}`).toBeGreaterThan(0);
+    }
+    for (const who of WAITING) for (const k of ['wait.hello', 'wait.house', 'wait.silver']) expect(content.voices![who].says[k]?.length, `${who} ${k}`).toBeGreaterThan(0);
   });
 });
 
@@ -522,6 +529,11 @@ describe('the country coming back', () => {
     bringBack(sim, CROFT);
     const day = Math.floor(sim.state.tick / DAY);
     expect(type(sim, 'sleep').join(' ')).toContain('by the fire you lit');
+    // Above the snow line it is still cold out, and a night by a fire sees to that.
+    Object.assign(sim.state.flags, { gentle: false, 'winter.broken': false });
+    sim.p.warm = 20;
+    settleSleep(sim);
+    expect(sim.p.warm).toBe(100);
     expect(sim.daylight()).toBe(1);
     expect(sim.state.tick).toBeGreaterThan(day * DAY);
   });
@@ -559,7 +571,7 @@ describe('the country coming back', () => {
     sim.p.gold = 20;
     beside(sim, 'hild');
     const said = type(sim, 'pay hild for what they need').join(' ');
-    expect(said).toMatch(/"Eight silver will have a load of \w+ sent up from the village/);
+    expect(said).toMatch(/You count out eight silver, and a load of \w+ is to be sent up from the village/);
     expect(said).not.toMatch(/%/);
     expect(sim.p.gold).toBe(12);
     // A window, and a light behind it.
@@ -585,6 +597,8 @@ describe('the country coming back', () => {
         [sim.p.x, sim.p.y] = [a.x + 12, a.y];
         sim.p.gold = 50;
         if (row.say === 'sleep') continue;
+        // (What there is to tell somebody is a list to pick from, and tests/tidings.test.ts goes down it.)
+        if (/ the news$/.test(row.say)) continue;
         expect(type(sim, row.say).join(), `${p.who}: ${row.say}`).toMatch(/.{12}/);
       }
     }

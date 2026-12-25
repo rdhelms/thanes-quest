@@ -1,21 +1,35 @@
 // System messages and replies that do not belong to any one room.
 
 export const text: Record<string, string> = {
+  // A part of the game that is still being fetched (src/parts.ts), and one that has been asked for and did not come.
+  partComing: 'A moment. The rest of the game is still on its way.',
+  partMissed: 'The rest of the game has not come through',
+  partWait: 'Wait: it is being asked for again',
+  partReload: 'Load the page again',
   unknownWord: 'The game does not know the word "%s".',
   noVerb: 'What do you want to do with it?',
   notHere: 'You see nothing like that here.',
   deadFoe: 'It is dead. There is nothing more on it worth the taking.',
+  theirFire: 'It is somebody else\'s fire, and they are sitting at it with their weapons across their knees. You stay where you are.',
+  ontheirs: 'It is not yours, and whoever\'s it is is standing there looking at you. You keep your hands to yourself.',
   notClose: 'You are not close enough.',
+  cannotNear: 'You would have to be nearer to it for that, and there is no getting nearer as things stand.',
   takeWhat: 'Take what, exactly?',
   haveIt: 'You already have it.',
+  haveWood: 'What there was lying dead here is on your back already. The rest is standing, and green.',
+  noWood: 'There is no dead wood lying about here to gather.',
   takePerson: 'They would object, and they would be right to.',
   cantTake: 'It is not yours, not loose, or not worth the trouble.',
   taken: 'Taken: %s.',
   talkThing: 'It does not answer. Things rarely do.',
   talkNoOne: 'There is nobody near enough to hear you.',
   wonderNot: 'You have no answer to that yourself, and there is nobody here to ask. Somebody who has lived here longer than you might know.',
-  personAway: 'There is nobody of that name here.',
+  personAway: 'There is nobody like that here.',
   personGone: '%s is not here.',
+  personWhere: '%s is not here, but %p, as far as you know.',
+  personLost: 'You could not say. Somebody else might.',
+  whereNot: 'You could not say. It is not on your map, and nothing here answers to it.',
+  notWanted: '"Keep it," says %s. "You\'ll want it."',
   handsEmpty: 'Your hands are already empty.',
   unequipped: 'You put it away.',
   noHint: 'Nothing presses. Talk to people: in this valley somebody always wants something.',
@@ -37,6 +51,7 @@ export const text: Record<string, string> = {
   placeOut: 'You are in %s.',
   placeThrough: 'There is a wall between: the way through it is %w, at %s.',
   noWay: 'There is no way %s from here.',
+  roundBy: ' You can get round by the %s.',
   walkHint: 'GO NORTH (or N, S, E, W) walks off that side of the picture.',
   shrug: 'That gets you a blank look.',
   emptyHanded: 'Nothing but the clothes you stand in.',
@@ -54,7 +69,7 @@ export const text: Record<string, string> = {
   notOn: 'You have not got that on, or in your hands.',
   shieldHint: 'Shield on your arm. Hold Shift (or Guard) to raise it.',
   foundSilver: 'You take %s silver from the body.',
-  tough: 'It is bigger than any of its kind you saw near the valley.',
+  tough: 'It is bigger than any of its kind near the valley.',
   tougher: 'It is old, and scarred, and bigger again. Think before you close with it.',
   toughest: 'You have never seen one like it, and you would as soon not have.',
   // The same, of somebody: the wild makes people harder too.
@@ -62,12 +77,13 @@ export const text: Record<string, string> = {
   tougherOne: 'Older than most who live by that trade, and scarred, which is to say good at it. Think before you close.',
   toughestOne: 'Whoever this is has outlived everybody who ever came at them. You would as soon not be next.',
   couldDo: 'Within reach, you could:',
-  atGoal: '%s. This is the place you had marked.',
+  atGoal: '%s. This is the place marked on your map.',
   winded: 'You are winded: your blows are weak until you catch your breath.',
   paused: 'Paused. Press any key, click or tap to go on.',
   lowHint: 'You are badly hurt. Tip: DRINK DRAUGHT, if you carry one.',
   foeSeen: '%s has seen you, and is coming.',
   // A walk the player pointed out, held up while one of the dead goes by across it.
+  letPassIn: 'A %s is close by, going up and down in the dark, and has not seen you. You stand still and let it go by.',
   letPass: 'A %s is close by, going north, and has not seen you. You stand still and let it go by.',
   foesSeen: '%s have seen you, and are coming.',
   foeStrikes: '%s strikes you.',
@@ -85,10 +101,10 @@ export const text: Record<string, string> = {
   gentleHint: 'Hurt, and in no hurry to be hurt again? Menu, then Settings, can make fights gentle (and the cold with them). Running away is allowed too.',
   shotMissed: 'Your arrow goes where the %s was when you loosed it.',
   boltMissed: 'It goes where the %s was a moment ago.',
+  loosed: '%s comes loose of the word.',
   arrowHeld: 'An arrow on its way to you stops in the air, and hangs there.',
   quiver: 'Toke\'s quiver rides at your hip. However many you take out of it, it is never empty.',
   missed: 'Your blow finds only air. A blow lands only on what is within arm\'s reach, in front of you: go to it first (a tap or a click on it does).',
-  parryHint: 'A gold ! means a blow is coming. Guard (Shift) as it shows, to turn it aside.',
   firstDusk: 'Night is falling. Out past the valley, the dead walk further in the dark.',
   dusk: 'The light is going. Night is falling.',
   dawn: 'The sky is paling in the east. Day is coming.',
@@ -103,19 +119,22 @@ export const text: Record<string, string> = {
   'bounty.offer.camp': '"Reavers have made a camp at a place the trappers call {bounty.name}, {bounty.way} of here, and every week they come a little nearer. I won\'t have them at my doors in the spring. See to it, and there\'s {bounty.pay} silver for you."',
   'bounty.offer.bier': '"Reavers have been sitting at a place the trappers call {bounty.name}, {bounty.way} of here, for a fortnight. They have a sledge with them. They don\'t raid, and they don\'t move on, and the trapper who saw them says they take turns sitting by the sledge, as if there were somebody ill on it." She bites off a thread. "I don\'t like what I don\'t understand at my doors. Find out what they want, and see to it, and there\'s {bounty.pay} silver for you."',
   'bounty.offer.deadwood': '"The dead are walking at {bounty.name}, {bounty.way} of here. A trapper saw them from the ridge, and he hasn\'t been right since. Put them down, and there\'s {bounty.pay} silver in it."',
-  'bounty.offer.crags': '"Something has denned at {bounty.name}, {bounty.way} of here. Toke found its tracks above the ridge, and he didn\'t like the size of them. I want it dead before it finds its way down to Gorm\'s last few ewes. There\'s {bounty.pay} silver in it."',
+  'bounty.offer.crags': '"Something has denned at {bounty.name}, {bounty.way} of here. Toke found its tracks above the ridge, and he didn\'t like the size of them. I want it gone before it finds its way down to Gorm\'s last few ewes. There\'s {bounty.pay} silver in it."',
   'bounty.offer.ruin': '"Something has moved into the old stones at {bounty.name}, {bounty.way} of here. Nobody should be living there. Go and see that nobody is, and there\'s {bounty.pay} silver for you."',
   'bier.pay': '"They were at the ford at first light, the three of them and the sledge, and the spears left on the far bank, as I said." Marta counts {bounty.pay} silver into your hand. "Half the village came out to watch, and stayed to carry stones. I never asked them to." She goes back to her mending. "He hung his door-key on the cairn before he went. I don\'t suppose he has a door to go with it."',
+  'bier.paySeen': '"You were there," says Marta, and counts {bounty.pay} silver into your hand. "I never asked them to carry stones." She goes back to her mending. "I don\'t suppose he has a door to go with that key."',
   'bier.payFought': 'You tell Marta what was on the sledge, and the name cut into it.\n\n"Ragna." Marta puts her mending down. "Ragna Toft." She says it as if she had not said it in a long time. "Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she\'d left behind, in the square, so the whole valley could watch." She counts {bounty.pay} silver into your hand, and does not look at it. "And they were bringing her home."\n\nShe is quiet for a long time.\n\n"I\'ll send Odd with a sled. She can go under the Toft stone, by the barrow door. It\'s that or the crows."',
   diagonal: 'There is no going that way across country, straight. Go %a, then %b; or %b, then %a.',
   'bounty.what.camp': 'the reavers driven out of',
   'bounty.what.bier': 'to know what the reavers with the sledge are waiting for at',
   'bounty.what.deadwood': 'the dead laid to rest at',
-  'bounty.what.crags': 'the beasts killed at',
+  'bounty.what.crags': 'the beasts gone from',
   'bounty.what.ruin': 'the old stones cleared at',
   'bounty.gone': 'You look the place over, slowly, from one end to the other. Whatever the Elder wanted gone from here has gone already. That is as good as done, and she will want to hear it.',
+  'bounty.smoked': 'They have been led off with meat, and a fire lit where they lay. They will not lie there again.',
   'bounty.goneNews': 'Whatever was there had gone already.',
   'bounty.remind': '"I said {bounty.name}, {bounty.way} of here. It won\'t see to itself."',
+  'bounty.remindRest': '"I said {bounty.name}, {bounty.way} of here. They say the dead have sat down everywhere. Go and see that they have there, and the silver is yours."',
   'bounty.remindDone': '"Then say so, and be paid."',
   'bounty.none': '"For once I have nothing that needs killing. Enjoy it while it lasts."',
   'bounty.pay': '"It\'s done, then. Good." She counts {bounty.pay} silver into your hand, slowly. "Hollowmere will sleep a little easier for that. When you want more of the same, you know where I sit."',
@@ -180,12 +199,23 @@ export const text: Record<string, string> = {
   leftBehindMany: 'No room in your pack: %s stay where they lie.',
   overladen: 'Your pack is fuller than it will hold. Lighten it before you take anything more.',
   canCarry: 'You can carry %s now.',
-  'stronger.hp': 'All of this has hardened you. Health %s.',
-  'stronger.mp': 'Your head holds more than it did. Mana %s.',
-  'stronger.sp': 'You are longer in the wind than you were. Stamina %s.',
+  'stronger.hp': 'All of this has hardened you. It would take more to knock you down than it did.',
+  'stronger.mp': 'Your head holds more than it did. There is room in it for another spell or two.',
+  'stronger.sp': 'You are longer in the wind than you were. That hill used to stop you halfway.',
   potToo: 'Runa puts a little iron pot in with it, to do it in.',
   tollHalf: 'Then %s silver is counted back into your palm. "We\'ve heard of you."',
-  strongerBack: 'A deeper wind, and a broader back with it: you can carry %s now.',
+  strongerBack: 'A broader back goes with it: the straps sit easier, and there is room in the pack for more.',
+  'grown.blade': 'The sword has stopped feeling like something you are carrying, and begun to feel like something you are doing.',
+  'grown.block': 'Your arm has begun to go up before you have told it to.',
+  'grown.archery': 'You find you are looking at the mark now, and not at the arrow.',
+  'grown.sorcery': 'The words of a spell come in the right order, without your having to line them up first.',
+  'grown.mending': 'You know by the feel of a hurt, now, which way it wants to close.',
+  'grown.lore': 'The old words have begun to sit in your mouth as if they had been made for it.',
+  'grown.tracking': 'You read that without stopping. It is only afterward that you notice.',
+  'grown.hardiness': 'It has been some time since you thought about your feet.',
+  'grown.brewing': 'You have begun to know when a pot is ready by the sound of it.',
+  'grown.craft': 'Your hands have begun to know which way the grain runs.',
+  'grown.speech': 'People have begun to wait for the end of what you are saying.',
   howMany: 'How many?',
   boughtMany: 'In all that is %s, for %t silver.',
   soldMany: 'In all that is %s, for %t silver.',
@@ -217,10 +247,15 @@ export const text: Record<string, string> = {
   questDone: 'Quest complete: %s.',
   castWhat: 'Cast what? You have to name the spell.',
   healOther: 'MEND puts back whoever says it. There is no saying it for somebody else, and you keep your breath.',
+  wardOther: 'WARD guards whoever says it, or a thing that stays where it is put. You keep your breath.',
   noSpell: 'You know no spell by that name.',
   noMana: 'You reach for the power and find the well dry. Give it a moment.',
   wordUnknown: 'The word sits in your mouth like a pebble. You do not yet know how to mean it.',
-  wordTired: 'The word will not come again so soon.',
+  // %s: how long yet, in breaths (see magic.ts).
+  wordTired: 'A word once said is gone from you for a while. This one will come back in %s.',
+  wordSoon: 'a breath or two',
+  wordLater: 'about %s breaths',
+  tomeKnown: 'You have read this one already, in another copy. Old Fenn takes back books that have been read.',
   noBow: 'You have nothing in hand that shoots.',
   noSwap: 'You have nothing else to fight with.',
   notHurt: 'You are not hurt. You put the stopper back in, for later.',
@@ -253,27 +288,20 @@ export const text: Record<string, string> = {
   help:
     'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
     'Nothing has to be typed. The numbered buttons by the picture offer what can be done here: click one, or press its number on an empty typing line. Your runewords, spells and draughts keep the same numbers wherever you are.\n\n' +
-    'Hold Shift to guard. Raise it when a foe shows a gold ! and the blow is turned aside, leaving them open.\n\n' +
+    'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing: Shift raises your guard, which turns a quick blow and leaves them open; STEP ASIDE from a heavy one, which would go through it. Trees, fire, ice, meat, noise and silver end fights too. BACK AWAY, SHOUT, THROW IT SOME MEAT, YIELD.\n\n' +
     'Tab opens your bag: what each thing weighs, and how full your pack is. Choose a thing to drink, eat, read, use, ready, wear, drop or store it; a full pack takes nothing more. Esc opens the menu; its Settings can make fights and the cold gentler, or stop the anonymous play statistics the game sends. Whatever the menu opens goes back to it when closed.\n\n' +
     'Typing does all of that and more: LOOK, LOOK AT SIGN, TAKE HATCHET, TALK TO WOMAN, ASK ELDER ABOUT BARROW, READ TOME, CAST FLAME, BUY SWORD, WEAR TORC. Name something across the picture and you walk over to it first; an arrow key stops you. SWAP changes between your last two weapons. The world waits while you type.\n\n' +
     'MAP shows where you have been, and the arrow keys look about it. QUESTS lists what there is to do and what you have done, JOURNAL what you have found out, SKILLS shows your character (health, skills, perks, spells), and DEEDS what you have done. EXITS lists the ways out. THINK reminds you what to do next, and what is within reach. SAVE and RESTORE do what they say. FEEDBACK (or BUG) sends a word to whoever makes the game.\n\n' +
     'Out past the valley the cold gets in: faster at night, in the wind and further out, and frost creeps in at the edges of the picture as it does. MAKE A FIRE where there is wood and you have a light, or get under a roof, or go home; SLEEP by a fire to see a night out. Furs worn keep some of it off. HOW COLD AM I says how you are.\n\n' +
-    'On a touch screen: the pad walks, Hit and Guard fight, OK answers, Bag opens your bag, Menu goes back, and the buttons above the pad offer what can be done where you stand.\n\n' +
+    '' +
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
   helpPhone:
     'Slide your thumb anywhere on the lower left to walk. Or tap the place you want to go, a person to talk to them, or a thing to take it or look at it. Drag across the picture to look along it.\n\n' +
-    'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it. When a foe shows a gold !, the shield lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
+    'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it.\n\n' +
+    'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing, at the top of the screen. The shield turns a quick blow and leaves them open; step aside from a heavy one, which would go through it. The buttons over the sword say what else can be done, and what it costs. Many fights can be ended without a blow.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the screen as it does. Make a fire, or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
-    'At the top are your quests, your bag, the map, which marks where you have been sent with a gold flag, and the menu. A red mark on any of them means there is something new in it. Quests has what you have been asked to do, who else has something to ask, your achievements, and the rewards that renown earns you; the menu has saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends.\n\n' +
+    'At the top are your quests, your bag, the map, which marks where you have been sent with a gold flag, and the menu. A red mark on any of them means there is something new in it. Quests has what you have been asked to do, who else has something to ask, your achievements, and the rewards that renown earns you; the menu has your character, your journal, saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Type does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
-  helpTouch:
-    'The pad walks, and so does a tap on the place you want to go; a tap near a side of the picture walks off it. Tap a person to talk to them, or a thing to take it or look at it. Hit swings your weapon.\n\n' +
-    'When a foe shows a gold !, the Guard button lights up gold: hold it then, and the blow is turned aside, leaving them open.\n\n' +
-    'Nothing has to be typed. The buttons above the pad offer what can be done where you stand. Your runewords, spells and draughts keep their places wherever you are.\n\n' +
-    'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the picture as it does. Make a fire (a button offers it, where there is wood), or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
-    'Bag opens your bag: tap a thing to drink, eat, read, use, ready, wear, drop or store it. A full pack takes nothing more. OK answers a message.\n\n' +
-    'Menu has the map, which marks where you have been sent with a gold flag (drag it to look about it, pinch it to go nearer); your quests and achievements, and the rewards they earn; saving; and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
-    'Typing, in the box above the pad, does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 
 export const fallbacks: string[] = [

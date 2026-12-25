@@ -226,7 +226,7 @@ export const makeNouns: Record<string, string[]> = {
   ironarrows: ['iron arrows', 'iron arrow', 'iron headed arrows', 'iron headed arrow', 'arrowheads', 'arrowhead'],
   smokedmeat: ['smoked meat', 'strip of smoked meat', 'strips of smoked meat', 'dried meat', 'jerky', 'smoked venison'],
   rack: ['smoke rack', 'smokerack', 'drying rack', 'meat rack', 'smokehouse'],
-  doorhide: ['door hide', 'door curtain', 'curtain', 'hide curtain'],
+  doorhide: ['door hide', 'door curtain', 'hide curtain'],
   furblanket: ['fur blanket', 'fur bedding'],
   rimeedge: ['rime edge', 'rimed edge', 'frost edge', 'cold edge'],
   making: ['making things', 'things to make', 'sewing', 'clothes', 'clothing', 'crafting', 'skins', 'hides'],
@@ -241,6 +241,7 @@ export const makeRules: Rule[] = [
   { on: ['buy deerhide', 'buy deerhide brekka', 'buy pelt'], if: [NEAR_BREKKA, { gold: 4 }], do: [{ gold: -4 }, { give: 'deerhide' }, { sound: 'take' }, { say: 'Brekka drags a deer hide off the pile and shakes the frost out of it. "Four silver. Mind the hole."' }] },
   { on: ['buy deerhide', 'buy deerhide brekka', 'buy pelt'], if: [NEAR_BREKKA], do: [{ say: '"Four silver for a deer hide," says Brekka. "I had to carry it home."' }] },
   // Offered what is better made something of, nobody buys it.
+  { on: ['give deerhide', 'give deerhide brekka'], if: [NEAR_BREKKA, { has: 'deerhide', n: 4 }, { not: { has: 'trappack' } }], do: [{ cmd: 'ask brekka about pack' }] },
   { on: ['sell hareskin', 'sell deerhide', 'sell feather', 'sell amber', 'sell rimeice', 'give hareskin brekka', 'give deerhide brekka'], if: [NEAR_BREKKA], do: [{ say: '"Don\'t sell that," says Brekka. "Make something of it."' }] },
   { on: ['sell ore', 'sell rimeice', 'give ore', 'give rimeice', 'give ore odd', 'give rimeice odd'], if: [{ near: 'odd' }], do: [{ cmd: 'ask odd about ore' }] },
 ];

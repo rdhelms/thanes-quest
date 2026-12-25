@@ -4,41 +4,31 @@
 import { warm } from './cold';
 import { castAt, hitEnemy, worn } from './combat';
 import { gainSkill, hasPerk } from './growth';
+import { inWords } from './price';
 import type { Sim } from './sim';
-import type { WordDef } from './types';
+import { drawn, glow, harden, learnUse, pay } from './spellwork';
+import type { ActorState, WordDef } from './types';
 import { wordOnSky } from './weather';
 
-/** Cast a spell. Returns false (having said why) if it could not be cast. */
-export function cast(sim: Sim, noun: string | undefined): boolean {
+/**
+ * Cast a spell at nothing in particular, or (`at`) a bolt at one creature. Returns false (having
+ * said why) if it could not be cast. What it does to a thing that is named is in spellwork.ts.
+ */
+export function cast(sim: Sim, noun: string | undefined, at?: ActorState): boolean {
   const p = sim.p;
   if (!noun) return sim.say(sim.text('castWhat')), false;
   const spell = sim.content.spells[noun];
   if (!spell || !p.spells.includes(spell.id)) return sim.say(sim.text('noSpell')), false;
-  const cost = spell.cost * (hasPerk(sim, 'thrift') ? 0.75 : 1);
-  if (p.mp < cost) return sim.say(sim.text('noMana')), false;
-  p.mp -= cost;
-  sim.sound('cast');
-  const sorcery = 1 + p.skills.sorcery.lv / 40;
-  const mending = 1 + p.skills.mending.lv / 40;
-  if (spell.kind === 'bolt') {
-    castAt(sim, spell.shot ?? 'flame', spell.power * sorcery);
-    gainSkill(sim, 'sorcery', 2);
-  } else if (spell.kind === 'heal') {
-    p.hp = Math.min(p.maxHp, p.hp + spell.power * mending * (hasPerk(sim, 'hale') ? 1.5 : 1));
-    if (hasPerk(sim, 'secondwind')) p.sp = p.maxSp;
-    gainSkill(sim, 'mending', 6);
+  if (!pay(sim, spell.id)) return false;
+  if (spell.kind === 'bolt') castAt(sim, spell.shot ?? 'flame', spell.power * drawn(sim, spell.id), at);
+  else if (spell.kind === 'heal') {
+    p.hp = Math.min(p.maxHp, p.hp + spell.power * drawn(sim, spell.id) * (hasPerk(sim, 'hale') ? 1.5 : 1));
     // As it says: it is warmth, and some of it stays.
     warm(sim, 15);
     sim.note('Warmth knits you back together.');
-  } else if (spell.kind === 'light') {
-    sim.state.flags.light = sim.state.tick + spell.power;
-    gainSkill(sim, 'sorcery', 4);
-    sim.note('A pale light gathers around you.');
-  } else {
-    sim.state.flags.ward = sim.state.tick + spell.power;
-    gainSkill(sim, 'mending', 5);
-    sim.note('The air hardens around you.');
-  }
+    learnUse(sim, `${spell.id}.self`);
+  } else if (spell.kind === 'light') glow(sim);
+  else harden(sim);
   return true;
 }
 
@@ -54,12 +44,14 @@ export function invoke(sim: Sim, word: WordDef): boolean {
     return false;
   }
   if ((p.cd[word.id] ?? 0) > 0) {
-    sim.say(sim.text('wordTired'));
+    // A breath is three seconds, near enough.
+    const breaths = Math.ceil(p.cd[word.id] / 60);
+    sim.say(sim.text('wordTired', breaths < 3 ? sim.text('wordSoon') : sim.text('wordLater', inWords(breaths))));
     return false;
   }
   // Lore shortens the wait.
   p.cd[word.id] = Math.round(word.cooldown * (1 - Math.min(0.5, p.skills.lore.lv * 0.005)) * (hasPerk(sim, 'oldtongue') ? 0.6 : 1) * (1 - worn(sim, 'words') / 100));
-  sim.sound('word');
+  sim.sound(`word.${word.kind}`);
   gainSkill(sim, 'lore', 8);
   sim.state.flags.spoke = sim.state.tick;
   if (hasPerk(sim, 'echo')) p.mp = Math.min(p.maxMp, p.mp + 8);
@@ -75,7 +67,11 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       touched++;
       a.ai.stun = Math.round(34 * long);
       a.ai.poise = 0;
+      // One held by the freezing word is thrown as it stands, and is held still where it stops.
+      const held = a.ai.frozen ?? 0;
+      a.ai.frozen = 0;
       hitEnemy(sim, a, 3, 'lore');
+      a.ai.frozen = held;
       // Thrown, and seen to be: carried back across the snow over a moment, until something stops it.
       const def = sim.content.enemies[a.ref];
       const heft = def?.ai === 'boss' ? 0.25 : def?.undead ? 0.7 : (def?.spec.size ?? 1) > 1.3 ? 0.8 : 1;
@@ -150,10 +146,16 @@ export const HOLD_MOST = 200;
 /** The longest that ISKA can be kept, by standing still where it was said: thirty seconds. */
 export const KEEP_MOST = 600;
 
+/** An arrow or a spell sent at something, and the freezing word is no longer kept. */
+export function letGo(sim: Sim): void {
+  delete sim.state.flags['iska.keep'];
+}
+
 /**
- * Every tick: while whoever said ISKA stands where they said it, strikes nothing, and has not kept
- * it past KEEP_MOST, whatever it holds stays held, and so does everything in the air, and the fires.
- * A step, a blow, or leaving the place, and the word runs down as it would have.
+ * Every tick: while whoever said ISKA stands where they said it, strikes and looses nothing, and has
+ * not kept it past KEEP_MOST, whatever it holds stays held, and so does everything in the air, and
+ * the fires. A step, a blow, an arrow (see letGo), or leaving the place, and the word runs down as
+ * it would have. What is struck comes loose at once (see hitEnemy).
  */
 export function keepStill(sim: Sim): void {
   const k = sim.state.flags['iska.keep'];

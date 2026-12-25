@@ -1,7 +1,7 @@
 # Thane's Quest
 
 An open-world action RPG inside an early typing-adventure shell. You walk a small frozen valley,
-fight in real time, and do everything else by clicking, tapping or pressing a number. Or by
+fight foes who wait for your move, and do everything by clicking, tapping or pressing a number. Or by
 typing, which does all of that and a good deal more.
 
 Everything in it is original: the world, names, characters, art, sound and text. It is free to use,
@@ -46,7 +46,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
   the runewords and spells you know, the map, and indoors the way out. Click one, or press its
-  number on an empty typing line (1 to 9, then 0). The runewords, the spells and the draughts hold
+  number on an empty typing line (1 to 9, then 0). Out of a fight, spells with nothing to do where
+  you stand share one button, Cast a spell. The runewords, the spells and the draughts hold
   the first numbers, in the order they were learned, and keep them wherever you are; a word not
   ready yet stays in its place, dimmed, with the seconds left on it. What belongs to the spot comes
   first in the row, numbered after them: Look around and Map (or Go out) always first and in the
@@ -62,7 +63,7 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, quests, character, journal, save, restore, settings, how to
   play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
-  and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
+  wait for you, whether they and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
@@ -98,7 +99,7 @@ will not fit stays where it fell, and sellers will not sell what will not fit. E
 back what he made; Fenn takes back books you have read), `drop` things (they stay where they are
 put, to be taken again), or keep them in the chest at the inn (`put pelts in chest`, `take sword
 from chest`). `weigh` tells what something weighs. Three things let you carry more: a pack Brekka
-the trapper makes from six wolf pelts, the wind that comes of long practice at walking, tracking and making (Stamina), and something found far out
+the trapper makes from six wolf pelts or four deer hides, the wind that comes of long practice at walking, tracking and making (Stamina), and something found far out
 in the wild.
 
 There are eleven skills, and they rise only by use: Blade, Block, Archery, Sorcery and Mending in
@@ -113,18 +114,15 @@ about <thing>` for subjects the menu does not list. A row ending in `...` (telli
 register at Tally Gap) puts its start on the typing line for you to finish in your own words: `my
 name is ...`, `write ...`.
 
-On a phone or tablet the page adds a thumb pad, Hit / Guard / OK / Bag / Menu buttons, a command
-field that uses the device's keyboard, and a row of buttons offering what can be done where you
-stand (held upright, on as many rows as it takes, so none is off the edge). Held upright, the
-picture is shown larger, as a window three quarters of its width or more that follows the hero
-(and any foe near), with nothing drawn over it. The map fills the screen, and is dragged and pinched. The space between
-the picture and the controls shows the game's words in large type: the open message or page (tap
-it to go on), the open menu as rows to tap (in two columns, or tighter, when there are many), and
-with nothing open, the last few things said. In a talk, a reply offers Ask something else and
-Done, and the topics have Done in place of a Farewell row. While typing, the keyboard stays up from one line to the
-next, with the picture and what was said back above it; a tap on the picture puts it away. Add `?touch` to the address to see that layout on a
-computer. Added to a phone's home
-screen, the game opens full screen.
+On a phone or tablet (or with `?touch` in the address) the place fills the screen, and the controls
+lie over it (`src/phone.ts`). Slide a thumb anywhere on the lower left to walk, or tap where you want to go. Health,
+stamina and mana are at the top left; quests, bag, map and menu at the top right, with a red mark
+on whatever holds something new. At the lower right are the sword, the shield, the draughts and the
+runewords, and over them the two or three things most worth doing where you stand, with the rest
+behind `...`. In a fight those are the ways to answer it, and what would answer the blow that is
+coming lights up. Type opens the keyboard, to say or do anything else. Held upright, the picture is a
+window that follows the hero (and any foe near), under more sky and over more ground; held sideways it
+is the whole picture. Added to a phone's home screen, the game opens full screen.
 
 Every fight starts with words: what has seen you is said under the picture, and so, now and then,
 is what is hurting you. LOOK names whatever is about and what it is doing. Nothing strikes in the
@@ -133,40 +131,75 @@ white, the picture stops for a moment and shakes, harder and edged in red when y
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left, and one struck down is said to fall. ISKA holds every creature in the
 screen, whatever it was doing, even one still on its way in, and for longer the further off the
-furthest is: long enough to walk to it and past it. Standing still where you said it (no step, no
-blow) keeps it holding, up to thirty seconds. VETH throws whatever is near back across the
+furthest is: long enough to walk to it and past it. Standing still where you said it (no step, blow,
+spell or arrow) keeps it holding, up to thirty seconds. Whatever you strike comes loose, though
+VETH throws a thing as it stands. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
-and add half to every blow you land, and nothing follows you out of the screen you walk off. Fights reward timing. An enemy about to strike shows a large gold `!` (and on a phone the Guard button lights up gold);
-raise your guard while it shows and the blow is parried, leaving the attacker open. A swing, a shot or a guard turns you to the
+and add half to every blow you land, and nothing follows you out of the screen you walk off.
+
+A fight waits for you: nothing moves until you do (a setting turns that off, for whoever would rather
+fight in real time). Before a foe does anything it shows a `!`, and a line says what its body is
+doing. A quick blow is met with a guard. A heavy one (a leap, a charge, an overhead swing, the hands
+of the dead) goes through a guard, so step aside. A bear that rears and roars is bluffing: stand.
+Answered right, a foe is left OPEN and the next blow counts for more; once you have learned a move,
+its mark is red if it is heavy, and the button that meets it lights up. Each foe has only so much
+nerve. Wounds, wasted blows, fire, noise, a light at night and seeing its fellows go all take from it.
+Then beasts run and people yield, and you `let them go`, `take their purse` or `strike them down`;
+which you did gets about, and changes how others meet you. Some never break. Other ends: `throw it
+some meat`, `yield` (half your silver), `back away` from an unhurt beast. The ground counts: trees and
+rocks stop arrows and charges, and guard your back; ice, or ground frozen with Frost, takes the feet
+from whatever charges; a pack over two-thirds full makes stepping aside dearer (`drop my pack`);
+beasts downwind smell you sooner. Running is a bad plan. The buttons offer all of this, with its cost.
+
+A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
-hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants a
-perk at three levels (the character sheet, `skills`, lists what you have earned). The line under the typing
+hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants
+two or three perks as it rises (the character sheet, `skills`, lists what you have earned, and is the only
+place that gives numbers: people out in the world say how you have come on, and ask what happened to
+you when you are badly hurt). A full pack shows on your back, and breath shows in the cold, quicker the less of it is left. The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
 Light, Warmed, Hush, Keen, Still, Wind, Rested), and how cold you are (Chilled, Cold, Numb).
+
+**Spells.** Five, learned from books: Flame (free, on the table in Fenn's hut), Mend, Frost and Ward
+(Fenn sells them, Runa sells Mend for less, and a hunter's store may hold one), and Light (for a
+kindness). Cast by itself a spell goes ahead of you, or at whatever is fighting you. Said at a thing
+(`cast flame at the box`, `freeze the water`, `mend the roof`, `light the floor`) it does what the
+thing lets it: Flame thaws, lights, burns, dries and cooks; Frost holds water, snow and a blade and
+lays a fire low; Light shows tracks, floors and a way through fog; Mend puts broken things and roofs
+back, for a little wood; Ward keeps off wind and storm as well as blows. A spell's button names the
+one thing it would do here, or opens a list. Each costs mana and has a reach, and both what it does
+and how far grow with practice. `spells` lists what you have found out so far.
 
 Eight things grow wild, each in its own country (frostcaps, red moss, pine resin, wolf's-beard,
 crowberries, reed root, starwort only at night, glowcaps only under the ground); a tap or `take`
 picks one, LOOK says what grows about, and it grows back in two days. Each does three things: Taste
 (`eat`) shows the first, Smell the second, and Runa tells what she knows. With a little pot (Runa
-or Halla, 4 silver) and a fire (your own, a hearth, or Runa's), Brew something (`brew resin and
+or Halla, 4 silver) and a fire (your own, a hearth, or Runa's, or the Flame spell and no fire at all), Brew something (`brew resin and
 lichen`, `mix X with Y`) makes a draught of whatever two or three of them have in common, and shows
 which brought what. Draughts mend, warm, give wind, steady a word (ISKA holds longer), hush your
 steps (what keeps its ground gives you more room), sharpen your nose (what is in the screens around
-is said as you come in) or let you see in the dark; bile and chill are the bad ones, never deadly.
-A draught lasts half a day, says what it is good for, and says when it is wearing off. Runa sells
+is said as you come in, and marked at the edges of the picture) or let you see in the dark; bile and chill are the bad ones, never deadly.
+A few that go together well have a name of their own and do something more. A draught lasts half a
+day, says what it is good for, and shows how much of its time is left. Runa sells
 four recipes, the first of them for the cold, with the makings and a pot in the price. The journal keeps what is known; `what does the resin do`, `what goes with moss`, `what can i
 brew` and `brew something against the cold` are typed. Runa buys what you pick and Halla buys what you brew.
+People need them too: a chill, a cut, a lost night's sleep, game that has gone wary. Whoever tells you
+of it says what they have heard goes into the pot for it, and once you have brewed it for somebody,
+people brew it for each other.
 
 **Silver.** `buy two draughts`, `sell all the pelts` and the like trade several at once; tapped, a
 row asks how many. A buyer gives less for more of the same until some of it has been used, skins and
 meat fetch more in the winter, and people who come back to the country bring the price of what they
-make down (`src/game/data/prices.ts`). Building anything takes a bag of nails from Odd's forge
+make down (`src/game/data/prices.ts`). Hollowmere has only so much meat, hide, iron, wood, light and
+draughts by it: what comes down the roads and what you sell adds to it, a winter and a bad night take
+from it, and prices, the shelves and what people say go by what is left (`src/engine/stores.ts`). Building anything takes a bag of nails from Odd's forge
 (bought, or made from iron-stone); Halla sells window glass, to set in a house that is lived in: its
 light can be seen, from there and the next screen, through fog and storm. What a settler is short
 of can be paid for. Reavers who keep a camp or a roof will leave it for silver (`pay them to
-leave`), and wolves will follow meat thrown to them, for a day.
+leave`), and wolves and bears will follow meat thrown to them, for a day, or for good if a fire is
+made where they lay. A button that costs something says what.
 
 Out past the valley the cold gets in. It falls faster in the open, in the wind, the further
 out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
@@ -178,6 +211,8 @@ Make a fire button or `make camp` lights one beside you; beasts keep off it, Sit
 an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloak, a muffler, a
 pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
 it and lays a fire flat while it holds, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
+A house with its fire lit keeps the cold off its step, and a wall or a crag keeps off the wind. Where a
+place wants the night, daylight or a clear sky, and that is all it wants, a button waits for it.
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
 is off on gentle, in a fight it bites half as hard, once the winter has broken it is felt only above the snow line, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
@@ -259,6 +294,12 @@ or `go to <place>`): the hours pass and you are there. Not with anything hostile
 road beyond the gate, and not through a wall by a pass you have not opened. There is a day and a night, it snows, and there is music (Esc opens the menu to
 switch music or sound effects off).
 
+The country can be heard, and what is heard is so: the wind blows as hard as the weather does, a fire
+is louder the nearer it is, feet sound of what they are on, and a wolf that howls at night is a wolf,
+that way and about that far off. A blow or a bow being drawn is heard before it lands. Out in the
+country the music stops now and then to let all this be heard. LISTEN says it in words, and what is
+in the places next door as well, unless the wind is too high.
+
 The first story, The Cold Hearth, ends with a fire lit and a ring given. That does not finish
 the game:
 
@@ -268,7 +309,9 @@ the game:
 - **People.** Three live out at lone steadings (a trapper, an old hunter, a herb-wife). Each
   trades, tells what lies nearby, and has something they want and something worth having.
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
-  are worn one at a time.
+  are worn one at a time. The stair goes on down: three to six levels more, where what is done on one
+  tells on the others (water let out at the top fills the bottom), a wind that takes a torch, and
+  silver by weight. The thaw makes another place of it.
 - **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
   barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
   something in the way that the place explains and more than one way past it, and something at the
@@ -297,10 +340,18 @@ the game:
   All of them bolt from somebody walking near (less from somebody standing still) and none of them
   fights. Watch the deer (`watch the fox`, `where do the deer sleep`) to learn their habits, which
   go in the journal; follow their tracks. A bow (tap an animal to shoot at it, or `shoot the deer`),
-  or ISKA and a hand, takes them. Ask Toke for a
+  or ISKA and a hand, takes them. Three taken off one piece of ground in a few days leave nothing on it for five more. Ask Toke for a
   snare or buy one from Brekka (set it on a hare's run, see to it after a night) and buy a hook and line from Halla or Brekka (cut a hole in a
-  mere's ice with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
+  mere's ice, or a river's, with a hatchet or VETH, then Fish through the hole, an hour a go). Cook something at a
   fire for more good; the folk out there, Odd and Halla buy hares, birds, char and fox pelts.
+- **The lie of the land.** The country has one shape: heights, woods, meres, march walls and rivers
+  that are the same from wherever they are seen, so the picture's hills are the places that way, and
+  LOOK tells the same thing in words (what is far off is named only once you have been there).
+  `look at the ridge`, `look at the trees`, `look east`, `climb the hill` (which marks what you can see
+  on the map), `follow the river` (up, down), `where is the nearest wood?`. A river rises at a spring,
+  a hot spring (bathe in it) or a fall (go in behind it), runs to a mere, and can be fished. About one
+  night in four, if it is clear, the green light is up, and spells come back twice as fast; now and
+  then by day a great herd goes by to the north.
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
@@ -311,7 +362,7 @@ the game:
   clear night, and amber only by a mere after a wind or a storm; iron-stone lies in the old mines.
   The recipes are in `src/game/data/make.ts`, and the working of them in `src/engine/make.ts`.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
-  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by, and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
+  tells the hour, and `wait` (or `rest`, out in the wild) lets one go by (`wait until dawn`, or `until dark`, lets go as many as it takes), and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
   score, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
@@ -329,14 +380,43 @@ the game:
   come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and
   walking is quicker, and what each trade makes turns up on a stall in the village and with the others.
   The map shows the lit roofs and the roads; `how is the country doing` and the journal say who lives
-  where and what they are short of. Nothing is ever lost by leaving it alone. The places, people and
+  where and what they are short of. The places, people and
   words are in `src/game/data/settle.ts`, and the working of it in `src/engine/settle.ts`. What the
   people out there say is made from how things stand (the weather, what keeps the ground near by, who
   their neighbours are, what they are short of, what was brought): the ways of putting it are in
   `src/game/data/settletalk.ts`, and what is so is worked out in `src/engine/settletalk.ts`.
+- **The year goes round.** Once the story is over the seasons turn, five days to each, and what
+  people out there need comes of how things are: the wind, the snow, what keeps the ground near by,
+  what was put by. Nothing is on a list. Whoever you speak to has heard, the thing can be seen
+  where it is, and a button or a typed line (tools, a spell, a runeword) sees to it. Left alone it
+  goes on without you: a neighbour helps, or it costs them something, and a house may stand shut
+  until the spring. Some of it comes before the end as well, once there are houses lived in: chills and
+  cuts, a larder or a forge with nothing in it, a door with no hide to hang on it, and loads that stand
+  waiting on the weather until somebody carries them over. A game taken up again on another day is a morning later. It is a part of the
+  game fetched by itself (`src/game/after.ts`): the working in `src/engine/country.ts`, the words
+  in `src/game/data/country.ts` and `seasons.ts`. `npm run qa -- year` plays a year of it, idle and
+  busy, and checks that it is all so; `npm run qa -- trade` runs what there is of things for a year, and
+  says what ran short, who saw to it, and what never mattered; `SEASON=summer npm run qa -- thaw` reads every place in a
+  season.
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
+- **Said another way.** A line the parser has no words for, or would take for something else, is put
+  in words it knows, or answered on the spot, by a list in `src/game/data/tried.ts`
+  (`src/engine/plainly.ts` reads it). Every line a play tester ever typed is kept in `tests/corpus`, with
+  the saved game it was typed in, and `npm run qa -- corpus` types them all again.
+- **What people know.** What you have seen and done is news to somebody. `tell halla about the gate`,
+  `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
+  would care about and has not been told. They say something to it once, and answer out of knowing it
+  from then on. Word also goes by itself, quicker along a road, and may have changed on the way. Now and
+  then somebody asks you to pass on a word to a neighbour. The news is in `src/game/data/tidings.ts`;
+  who knows what is worked out in `src/engine/tidings.ts`. A sentence is taken for news only when the
+  news is what it says (`src/engine/meant.ts`), and a thing somebody has asked for is taken however it
+  is held out: `npm run qa -- meant dir` and `signals dir` check both.
+- **A voice each.** Everybody who can be met says goodbye, takes good news and bad, puts off a question,
+  thanks and refuses in their own words, which are in `src/game/data/voices.ts` by person and occasion.
+  `src/engine/voice.ts` picks one, and `npm run qa -- repeats` fails if two people share a line. Somebody
+  new needs an entry there (`tests/voices.test.ts` says what is missing).
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
@@ -368,14 +448,30 @@ If the browser will not keep a saved game, the player is told. You can die. It i
 TypeScript, a 320x200 indexed framebuffer drawn to a canvas, and WebAudio. The one runtime
 dependency is Sentry's browser SDK, for crash reports.
 
+**It is fetched in parts.** The first is the engine with the title and the first words
+(`src/game/front.ts`). The whole of the game (`src/whole.ts`) and what is under the ground
+(`src/game/under.ts`), and what goes on once the story is over (`src/game/after.ts`), follow at
+once, while those are read; then the map and the crash reports.
+All of them come within the first seconds, wanted or not, so an open page plays on with the line
+lost. Nothing in the world moves while a part it needs is missing: the player is told, and it is asked
+for again until it comes (`src/parts.ts`; `wanting` in `src/engine/shell.ts`). What each part may weigh
+is in `tools/budget.ts`, and the build prints what each does. So: put data where it is
+needed, not in `front.ts`; do not import `content.ts` from the engine, `main.ts` or `front.ts`; and in
+tests and tools import `src/game/all.ts`, which has every part in place.
+
 ```
 src/main.ts          browser boot: canvas, keyboard, sound, frame loop
+src/parts.ts         fetches the parts of the game after the first, and asks again for one that did not come
+src/whole.ts         what is in the second part: everything but what is under the ground
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
 src/ahead.ts         makes the places next door ready while nothing much is happening
+src/crash.ts         Sentry, for crash reports and feedback: fetched, as the map is, after the game is up
 src/chart.ts         the map: a sheet over the whole window, dragged and pinched (its styles in src/chart.css)
 src/inks.ts          how everything on the map is drawn, at the screen's own resolution
-src/sound.ts         square-wave jingles
+src/sound.ts         switches the sound on, puts it to sleep, and passes on what can be heard
+src/soundscape.ts    plays it: the wind, fires and water that go on all the while, and everything heard once
+src/voices.ts        makes every sound but the music, out of noise and arithmetic (voices.worker.ts does it out of the game's way)
 src/touch.ts         on-screen controls for phones and tablets; pointing at the picture, and
                      the numbered buttons, for a desktop
 src/music.ts         synthesiser and sequencer that plays the tunes
@@ -391,11 +487,15 @@ src/engine/          the engine; nothing in here knows about this particular gam
   build.ts layers.ts props.ts scenery.ts still.ts indoors.ts scene.ts   pictures composed from data
   doll.ts icons.ts font.ts palette.ts               characters, item icons, text, colour
   atlas.ts           what the map has on it, and the reckoning of its view
+  land.ts vista.ts   the lie of the land: heights, rivers, what grows; and the painting of it
+  outlook.ts rare.ts the same in words, and what is typed about it; green light, herds, clearings
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
+  spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
   thaw.ts            how far the thaw has come at each place, once the winter has broken
+  heard.ts           what can be heard, and from where; the howling of real wolves; LISTEN
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
   noise.ts           seeded noise and hashing, for pictures and for generated country
@@ -403,6 +503,8 @@ src/engine/          the engine; nothing in here knows about this particular gam
   types.ts           the data model
 src/game/            the game itself, as data
   content.ts         items, enemies, spells, quests, global rules; assembles everything
+  front.ts           as much of it as the title and the first words need; under.ts what is under the ground
+  all.ts             all of it at once, for tests and tools
   data/rooms/        the hand-made screens: the valley and the old watchtower (world.ts), their
                      interiors (inside.ts), three landmarks far out (far.ts), and the gate in
                      the north wall with the road beyond it (north.ts)
@@ -411,10 +513,14 @@ src/game/            the game itself, as data
   data/text.ts       system messages, the help page and the opening words
   data/music.ts      nine original tunes, as data
   data/crossings.ts  the eight ways through the first wall, their keepers and the folk met there
+  data/days.ts       what a new day brings, and `since`: a line that waits until a morning has broken since something
+  data/ragna.ts      Ragna Toft's burial at the ford, at first light
   data/matter.ts     what each kind of thing (wood, stone, cloth, ice...) says to each verb and word,
                      what can be broken up, and what is somebody's
+  data/spellwork.ts  the uses of each spell, and what each kind of thing says to one
   data/prices.ts     what everything costs, and what moves it
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
+  data/land.ts       how high each kind of country lies, and the words for hills, rivers, trees and ground
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
@@ -535,16 +641,20 @@ Things met again and again (a box frozen into ice, say) are "finds": the `finds`
 for silver that grows with distance from home, and variants so that no two read alike (see
 `FindDef` in `src/engine/types.ts`). `tests/finds.test.ts` plays each one every way it can be done.
 A spell is cast before a room's rules hear it (`cast flame`), as a runeword is spoken before they
-hear it (`veth`), so a rule for either costs what the spell or the word costs.
+hear it (`veth`), so a rule for either costs what the spell or the word costs. Give a
+`cast` rule an `aim` (what it does, as a button would say it) and it is offered, answers to the thing
+by name, and is remembered as a use of the spell.
 
 The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see `VaultDef` and
 `VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
 wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
-dice pick which, so no two are alike. A piece's `on` holds the way on shut until it is got past.
+dice pick which, so no two are alike. The rooms themselves are in `src/game/data/below.ts`, which is
+fetched on its own, as are the pictures of them (`src/engine/under.ts`, `deep.ts`, `tower.ts`). The one with no way in of its own (`undercroft`, rooms in
+`src/game/data/tower.ts`) lies under every ruined tower. A piece's `hums` are what LISTEN hears of it, there and from next door. A piece's `on` holds the way on shut until it is got past.
 Each room also varies its walls and floor, and the kind's `dress` scatters a few things (roots,
 pots, a lamp niche) where they leave the way, the finds and the doors clear.
-`tests/vaults.test.ts` checks every vault near home and plays some of each kind to the bottom with
-nothing but the buttons.
+`tests/vaults.test.ts` and `tower.test.ts` check every one near home and play some of each kind to the
+bottom with nothing but the buttons.
 
 ## QA tools
 
@@ -569,7 +679,7 @@ TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a p
 
 npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
                          # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
-npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
+npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- way        # a tap-only walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met
@@ -577,7 +687,11 @@ npm run qa -- run        # a new Thane who never fights runs for it each way: ho
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
+npm run qa -- corpus     # every line any play tester ever typed, typed again where it was typed: none may get a refusal it does not deserve
+                         # (tests/corpus, made by tools/playtest/harvest.cjs; PART=1/4, TESTER=name, ALL=1 shows the fair refusals)
 npm run qa -- phrases    # plausible things to type that got no proper answer
+npm run qa -- repeats    # how often walking straight on shows the same sentences, picture or hut again, and how many lines two people share,
+                         # against targets (VERBOSE=1)
 npm run qa -- words      # words used in descriptions that the parser does not know
 npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
                          # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)
@@ -586,14 +700,26 @@ npm run qa -- glimpses 14 # every line about people who are gone, across the cou
 npm run qa -- says       # generated text the place gives the lie to, or that repeats within two screens
 npm run qa -- menus      # every row of every conversation menu must get a real reply
 npm run qa -- tries      # every command a thing offers, and LOOK at every thing, must be answered
+npm run qa -- stuck      # every kind of place, by its buttons alone: waits that cannot be waited out, buttons that hide what they cost
+                         # or have nothing left to give, shut doors that do not say why, company there is no way past but a fight
+                         # (ONLY=waits,costs,menus,spent,shut,fights,daylight)
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these four:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these ten:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
+npm run qa -- told dir   # every piece of news told to everybody who would care, twice: a true answer each time, and none that treats it as new again
+npm run qa -- meant dir  # sentences that only sound like news, said to everybody: each taken for something it did not say (PART=1/4)
+npm run qa -- signals dir # what somebody has asked for, told or held out in every fair way: each that is not taken for the answer
+npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
+npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
+npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
+npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them
+npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true
+npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune
 npm run qa -- export wild_3_1 > room.json   # any room, as the plain data it is
 npm run qa -- room room.json                # the gate a room from anywhere must pass

@@ -7,10 +7,12 @@ import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
+import { landPass } from './land';
+import { spied } from './outlook';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
-import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
+import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, towerPlan, ARRIVE, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
 import { lieAbout } from './make';
 import { populate } from './wildlife';
@@ -19,15 +21,17 @@ import { beside, settlePass } from './settle';
 
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
-type Side = 'n' | 's' | 'e' | 'w';
+export type Side = 'n' | 's' | 'e' | 'w';
 const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const BACK: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
 
 export const wildId = (x: number, y: number): string => `wild_${x}_${y}`;
+/** Ways of saying "go down there" that name no particular thing. */
+const DOWNWARD = ['enter undercroft', 'enter sky', 'take arch', 'climb arch', 'climb undercroft', 'open undercroft'];
 /** The vault under the ruined tower in a cell, where there is one. */
 export const cryptId = (x: number, y: number): string => `crypt_${x}_${y}`;
 
-function parseCrypt(id: string): [number, number] | null {
+export function parseCrypt(id: string): [number, number] | null {
   const m = /^crypt_(-?\d+)_(-?\d+)$/.exec(id);
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
@@ -75,8 +79,9 @@ function namesFor(c: Content, X: number, Y: number): string[] {
 /** Of the ways a thing can be told, the one this place has. */
 const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ? v[k % v.length] : v);
 /** One of several, by the cell, so that no place has the same one as any that touches it (of four or more). */
-const spread = (X: number, Y: number, n: number): number => (((X + 2 * Y) % n) + n) % n;
-const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
+// (A long list is gone through in longer steps from row to row, so that what comes round again is well away.)
+const spread = (X: number, Y: number, n: number): number => (((X + (n < 30 ? 2 : Math.round(n * 0.45)) * Y) % n) + n) % n;
+export const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
 /** Out past the first march, and past the last of those that keep what is inside them tame. */
 const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
 const untamed = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[(c.frontier!.marches.within?.length ?? 0) - 1] ?? Infinity);
@@ -136,6 +141,8 @@ export function nameAt(c: Content, X: number, Y: number): string {
 
 /** How far apart two generated places of a kind must be before they may open their descriptions alike. */
 const OPEN_APART = 4;
+/** And how far apart, if it can be helped, for somebody walking straight from one to the other. */
+const STRAIGHT = 12;
 type Openings = { at: Map<string, string>; used: Map<string, [number, number][]>; ring: number };
 const openCache = new WeakMap<Content, Openings>();
 
@@ -161,7 +168,7 @@ export function openingAt(c: Content, X: number, Y: number): string {
       const here = f.text[biome as Biome] ?? f.text.crags;
       const all = [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
       const start = mix(x, y, f.seed, 47) % all.length;
-      const nearby = (line: string): number => (o!.used.get(line) ?? []).filter(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART).length;
+      const nearby = (line: string): number => (o!.used.get(line) ?? []).reduce((n, [u, v]) => n + (Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART ? 4 : (u === x || v === y) && Math.abs(u - x) + Math.abs(v - y) <= STRAIGHT ? 1 : 0), 0);
       let line = all[start];
       let best = Infinity;
       for (let k = 0; k < all.length && best; k++) {
@@ -286,6 +293,8 @@ export interface MapCell {
   goal?: boolean;
   /** A place with a name of its own: made by hand, or where one of the hand-written sights stands. */
   named?: boolean;
+  /** Not walked to yet, but seen from the top of a hill. */
+  spied?: boolean;
   /** Who has come to live there, since the winter. */
   folk?: string;
 }
@@ -313,6 +322,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
       if (to && !cells.has(k)) cells.set(k, { x: x + STEP[side][0], y: y + STEP[side][1], mark: '', name: '', here: false });
     }
   }
+  spied(c, flags, cells);
   // The player's own hut, under the name they gave it.
   const home = typeof flags['home.at'] === 'string' ? cells.get(key(...((parseWild(flags['home.at'] as string) ?? [NaN, NaN]) as [number, number]))) : undefined;
   if (home) Object.assign(home, { mark: 'home', named: true, name: String(flags['home.name'] ?? c.frontier?.home?.name ?? home.name) });
@@ -466,6 +476,13 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
     ...(thaw ? { thaw: { ...thaw, say: byPlace(thaw.say, k) } } : {}),
     ...(cross ? { cross } : {}),
   };
+}
+
+/** The ways round, where a place is shut on one side: whichever ways across it lead somewhere that is open on that side. */
+export function waysRound(c: Content, room: string, side: Side): Side[] {
+  const exits = roomOf(c, room)?.exits ?? {};
+  if (exits[side]) return [];
+  return (side === 'n' || side === 's' ? (['w', 'e'] as const) : (['n', 's'] as const)).filter((s) => exits[s] && roomOf(c, exits[s]!)?.exits?.[side]);
 }
 
 /**
@@ -685,7 +702,7 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)));
+      return landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach))));
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
@@ -882,13 +899,13 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const way = at[0] === X ? 'due north' : at[0] < X ? 'north and west' : 'north and east';
       // Not the same words on every screen: from near, what can be made out; from far, one of several ways of putting it.
       const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
-      const look = d <= 2 && a.near ? a.near : looks.length ? looks[mix(X, Y, f.seed, 811) % looks.length] : undefined;
+      const look = d <= 2 && a.near ? a.near : looks.length ? saidAt(looks, X, Y) : undefined;
       sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
   const wayAt = vault ? spotForWay(c, vault, X, Y, walkTop) : null;
-  const onWay = (x: number, y: number, r: number): boolean => !!wayAt && Math.abs(wayAt[0] - x) < r + vault!.def.way.r + 6 && Math.abs(wayAt[1] - y) < 18;
+  const onWay = (x: number, y: number, r: number): boolean => !!wayAt && Math.abs(wayAt[0] - x) < r + vault!.def.way!.r + 6 && Math.abs(wayAt[1] - y) < 18;
   const crowded = (x: number, y: number, r: number): boolean => onWay(x, y, r) || props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10);
   const place = (t: string, y0: number, y1: number, r: number, more: Partial<PropDef> = {}): PropDef | null => {
     for (let k = 0; k < 8; k++) {
@@ -973,9 +990,21 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       mark = tower ? 'tower' : 'stone';
       if (tower) {
         // Under every such tower is the vault it was built to guard.
-        things.push({ id: 'ruin', nouns: ['tower', 'door', 'arch'], x: tower.x, y: tower.y + 4, reach: 400, look: `${f.text.tower} ${f.text.stair}` });
+        things.push({ id: 'ruin', nouns: ['tower', 'door', 'arch', 'undercroft', 'hatch'], x: tower.x, y: tower.y + 4, reach: 400, look: `${f.text.tower} ${f.text.stair}` });
         doors.push({ x0: tower.x - 6, y0: tower.y + 3, x1: tower.x + 6, y1: tower.y + 5, to: cryptId(X, Y), x: 60, y: 126, dir: 'right' });
-        rules.push({ on: ['enter tower', 'enter door', 'open door', 'enter arch', 'climb tower', 'enter', 'climb', 'enter crag'], do: [{ say: f.text.stairWalk }] });
+        rules.push({ on: ['climb tower', 'climb', 'enter crag'], do: [{ say: f.text.stairWalk }] });
+        rules.push({ on: DOWNWARD, do: [{ cmd: 'enter tower' }] });
+        // What is under it may have broken out into the open air, close by its foot.
+        const plan = towerPlan(c, X, Y);
+        const out = plan?.def.outlet;
+        const k = out ? plan!.rooms.indexOf(out.piece) : -1;
+        if (out && k >= 0) {
+          const [hx, hy] = [tower.x + (tower.x < 160 ? 34 : -34), tower.y + 5];
+          const open = plan!.fill(out.open, { room: vaultRoomId(X, Y, k) });
+          when.push({ if: open, props: [{ ...out.prop, x: hx, y: hy }] });
+          things.push({ id: 'outlet', nouns: ['breach', 'hole'], x: hx, y: hy + 3, reach: 400, look: out.look, try: ['go into the hole'], if: open });
+          doors.push({ x0: hx - 7, y0: hy, x1: hx + 7, y1: hy + 2, to: vaultRoomId(X, Y, k), x: out.x, y: 118, dir: 'down', if: open });
+        }
       }
       else {
         const a = place('stone', 116, 122, 8, { h: 40 + Math.floor(roll() * 16), v: pick(['a', 'b', 'c']) });
@@ -1024,6 +1053,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         { on: ['pray', 'pray *', 'pet shrine', 'pet menhir', 'pet rune', 'read rune', 'read menhir', 'read shrine'], if: [{ near: 'shrine', d: 54 }], do: [{ run: 'bless', arg: id }] },
         { on: ['pray', 'pray *'], do: [{ say: f.text.shrineFar }] },
         { on: ['take shrine', 'take work', 'take treasure', 'take cairn'], do: [{ say: f.text.shrineTake }] },
+        { on: ['leave', 'drop', 'use', 'give'].flatMap((v) => [`${v} work`, `${v} work *`]), if: [{ near: 'shrine', d: 54 }, { gold: 1 }], do: [{ gold: -1 }, { sound: 'take' }, { say: f.text.shrineGive }] },
       );
       pines(2 + Math.floor(roll() * 3));
     } else if (biome === 'pass') {
@@ -1062,7 +1092,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
           try: ['claim the hut'], tryWhen: [{ if: [mine(id)], try: ['go inside'] }, { if: [{ flag: 'home.at' }], try: [] }],
         } : {}),
       });
-      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : f.text.hutDoorEmpty }] });
+      if (!who) rules.push({ on: ['knock door', 'knock hut', 'knock hall', 'knock'], do: [{ say: f.text.hutKnock }] });
+      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : saidAt(f.text.hutDoorEmpty, X, Y) }] });
       pines(2 + Math.floor(roll() * 3));
     }
   }
@@ -1249,7 +1280,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const let_ = { flag: `let.${id}` };
     things.push({
       id: 'gap', nouns: ['gap'], x: tx, y: ty, reach: 400, look: hold.look.replace('%s', way),
-      lookWhen: [...(cross?.let ? [{ if: [let_], look: cross.let.replace('%s', way) }] : []), { if: [open], look: hold.beaten.replace('%s', way) }],
+      lookWhen: [...(cross?.left ? [{ if: cross.left.if, look: cross.left.look.replace('%s', way) }] : []), ...(cross?.let ? [{ if: [let_], look: cross.let.replace('%s', way) }] : []), { if: [open], look: hold.beaten.replace('%s', way) }],
       ...(toll ? { try: [toll.offer], tryWhen: [{ if: [open], try: [] }] } : {}),
     });
     // A crossing made by hand: what is to be seen there, who is there, and its own rules, first.
@@ -1270,7 +1301,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // What they take instead of silver, handed over in any words: "give the wood to her", "put the wood on the fire".
       for (const g of toll.goods ?? []) {
         const ns = (c.items[g]?.nouns ?? [g]).join('|');
-        rules.push({ on: [`give ${ns}`, `give ${ns} *`, `give * ${ns}`, `drop ${ns}`, `drop ${ns} hearth`, `use ${ns} hearth`, `use ${ns} *`, `light hearth ${ns}`], if: [shut, { quiet: false }, { has: g }], do: [{ run: 'payToll', arg: id }] });
+        rules.push({ on: [`give ${ns}`, `give ${ns} *`, `give * ${ns}`, `drop ${ns}`, `drop ${ns} hearth`, `use ${ns} hearth`, `use ${ns} *`, `light hearth ${ns}`], if: [shut, { quiet: false }, { has: g }], do: [{ run: 'payToll', arg: `${id}:goods` }] });
       }
       // What they will say to anything else put to them, and the one thing that gets anybody through for nothing.
       for (const a of toll.answers ?? []) rules.push({ on: a.on, if: [shut, { quiet: false }, ...(a.if ?? [])], do: [{ say: a.say }, ...(a.do ?? []), ...(a.free ? [{ run: 'payToll', arg: `${id}:free` }] : [])] });
@@ -1286,7 +1317,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     else if (hold.mark === 'bones') things.push({ id: 'den', nouns: ['bones'], x: mx, y: my, reach: 40, icon: 'bones', look: 'Bones, cracked for the marrow, and trodden into the snow with the blood of whatever they were.' });
     rules.push({ on: ['enter gap', 'climb gap', 'enter'], do: [{ say: `It is the way ${way}: walk on through it, if they let you.` }] });
-    rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { say: hold.open }] });
+    rules.push({ cleared: true, if: [shut], do: [{ set: `pass.${id}` }, { sound: 'quest' }, { score: 5, id: `pass.${id}` }, { run: 'passWon', arg: hold.open }] });
   }
 
   // By day there may be game, for anyone with a bow and the patience to use it.
@@ -1356,7 +1387,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     things.push({ id: 'walldead', nouns: f.text.wallDead.nouns, x: 160, y: top + 2, reach: 400, look: f.text.wallDead.look, ...(rest.length ? { lookWhen: [{ if: rest, look: f.text.wallDead.rested }] } : {}) });
     const w = f.text.wallDead;
     rules.push(
-      ...(rest.length ? [{ on: w.word, if: rest, do: [{ say: w.saidRested }] }, { on: w.on, if: rest, do: [{ say: w.restedTry }] }] : []),
+      ...(rest.length ? [{ on: w.word, if: rest, do: [{ say: w.saidRested }] }, { on: [...w.on, 'bury', 'bury *'], if: rest, do: [{ say: w.restedTry }] }] : []),
       { on: w.word, do: [{ say: w.said }] },
       { on: w.on, do: [{ say: w.tried }] },
       { enter: true, do: [{ set: 'seen.walldead' }] },
@@ -1401,7 +1432,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
         const coins = goods ? Math.ceil(silver / 3) : silver;
         const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
-        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], look: chestLook });
+        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], tryWhen: [{ if: [{ flag: `loot.${id}` }], try: [] }], look: chestLook, lookWhen: [{ if: [{ flag: `loot.${id}` }], look: f.text.chestEmpty }] });
         if (lies) rules.push(
           { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
           {
@@ -1420,7 +1451,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const at = spot();
       if (at) {
         const silver = 3 + level * 3 + Math.floor(roll() * 5);
-        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], look: byPlace(f.text.bones, mix(X, Y, f.seed, 4507)) });
+        things.push({ id: 'bones', nouns: ['bones'], x: at[0], y: at[1], reach: 28, icon: 'bones', try: ['search bones'], tryWhen: [{ if: [{ flag: `bones.${id}` }], try: [] }], look: byPlace(f.text.bones, mix(X, Y, f.seed, 4507)) });
         rules.push(
           { on: ['look bones', 'take bones', 'open bones', 'pet bones'], if: [{ flag: `bones.${id}` }], do: [{ say: f.text.bonesEmpty }] },
           {
@@ -1434,6 +1465,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // It goes where nothing else stands, placed after everything else so that nothing moves for it.
   const found = finding ? placeFind(c, finding, level, layers, props, things, clear) : vault && wayAt ? placeWay(c, vault, X, Y, wayAt, doors) : null;
+  if (vault?.def.way) rules.push({ on: DOWNWARD, if: vault.fill(vault.def.way.open), do: [{ cmd: `enter ${vault.def.way.thing.nouns[0]}` }] });
   if (vault?.def.mark) mark = vault.def.mark;
   if (found) {
     const { def, at, fill } = found;
@@ -1530,6 +1562,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     when.push({ if: c.rest!, props: [sat] });
     things.push({ id: 'atrest', nouns: f.text.deadRestNouns ?? ['bones'], x: walker.x, y: walker.y, reach: 400, hidden: true, look: f.text.deadRest! });
     rules.push({ enter: true, if: c.rest, do: [{ show: 'atrest' }] });
+    if (f.text.wallDead) rules.push({ on: [...f.text.wallDead.on, 'bury', 'bury *'], if: c.rest, do: [{ say: f.text.wallDead.restedTry }] });
   }
 
   // Said once, at the foot of a wall on its far side, where the country gets harder: not on every screen beyond it.
@@ -1565,11 +1598,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     return {
       toward: toward ? ' ' + toward.replace('%s', along) : '',
       flag: keeper ? `pass.${wildId(t.at[0], t.at[1])}` : '',
-      opened: keeper && f.text.scarpWay ? ' ' + f.text.scarpWay.replace('%s', along) : '',
+      // (A gap in this very wall has been told already.)
+      opened: keeper && t.far && f.text.scarpWay ? ' ' + f.text.scarpWay.replace('%s', along) : '',
     };
   });
   // The ways told, as things stand: those in `open` have been opened.
-  const wayText = (open: string[] = []): string => tells.map((t) => (t.flag && open.includes(t.flag) ? t.opened || t.toward : t.toward)).join('');
+  const wayText = (open: string[] = []): string => tells.map((t) => (t.flag && open.includes(t.flag) ? t.opened : t.toward)).join('');
   // Every combination of the ways told having been opened, the most first.
   const flags = tells.map((t) => t.flag).filter(Boolean);
   const openings = flags.length === 2 ? [flags, [flags[0]], [flags[1]]] : flags.length ? [flags] : [];
@@ -1580,7 +1614,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const byHand = valley?.roads?.[`${X},${Y}`];
   const opening = byHand?.look ?? hold?.cross?.opening ?? (valley ? drawn : openingAt(c, X, Y));
   // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
-  const trail = deadRoad && f.text.deadRoad?.length ? ' ' + f.text.deadRoad[mix(X, Y, f.seed, 307) % f.text.deadRoad.length] : '';
+  const trail = deadRoad && f.text.deadRoad?.length ? ' ' + saidAt(f.text.deadRoad, X, Y) : '';
   const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';
   // What can be seen a long way off, to the north.
   const afar = sighted.filter((a) => a.look && !a.if).map((a) => ' ' + a.look).join('');
@@ -1614,8 +1648,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(rested && deadRestSeen ? openings.map((o) => ({ if: [...c.rest!, ...isSet(o)], look: `${describe(wayText(o))} ${deadRestSeen}` })) : []),
     ...(rested && deadRestSeen ? [{ if: c.rest!, look: `${look} ${deadRestSeen}` }] : []),
     ...(left && biome === 'camp' && !bare ? [{ if: [...f.gone!.if, { quiet: true } as Cond], look: f.gone!.look }] : []),
-    ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: f.text.campQuiet }] : []),
+    ...(biome === 'camp' && !bare ? [{ if: [{ quiet: true }], look: saidAt(f.text.campQuiet, X, Y) }] : []),
     ...openings.map((o) => ({ if: isSet(o), look: describe(wayText(o)) })),
+    ...(hold?.cross?.left ? [{ if: hold.cross.left.if, look: describe('', hold.cross.left.look) }] : []),
     ...(hold?.cross?.let ? [{ if: [{ flag: `let.${id}` }], look: describe('', hold.cross.let) }] : []),
     ...(hold ? [{ if: [{ flag: `pass.${id}` }], look: describe('', true) }] : []),
   ];
@@ -1742,7 +1777,7 @@ function placeFind(
  * stands in the same place whichever attempt at the cell this is.
  */
 function spotForWay(c: Content, plan: VaultPlan, X: number, Y: number, walkTop: number): [number, number] {
-  const { r, at } = plan.def.way;
+  const { r, at } = plan.def.way!;
   const roll = stream(mix(X, Y, c.frontier!.seed, 7741));
   // Clear of the edges and of the cross through the middle that keeps every edge in reach.
   const span = Math.max(0, 160 - 16 - r - (14 + r));
@@ -1753,13 +1788,16 @@ function spotForWay(c: Content, plan: VaultPlan, X: number, Y: number, walkTop: 
 }
 
 function placeWay(c: Content, plan: VaultPlan, X: number, Y: number, at: [number, number], doors: DoorDef[]): { def: FindDef; at: [number, number]; fill: <T>(v: T) => T } {
-  const way = plan.def.way;
+  const way = plan.def.way!;
   const [x, y] = at;
   const def = { ...way, id: plan.def.id, biomes: [], odds: 0 } as unknown as FindDef;
   const [x0, y0, x1, y1] = way.door;
   doors.push({ x0: x + x0, y0: y + y0, x1: x + x1, y1: y + y1, to: vaultRoomId(X, Y, 0), x: 62, y: 128, dir: 'right', if: plan.fill(way.open) });
   return { def, at, fill: plan.fill };
 }
+
+/** Where the way on down stands in the vault under a tower. */
+const DEEPER = 186;
 
 /** The vault under a ruined tower: dark, guarded, and worth the trouble. */
 function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
@@ -1772,6 +1810,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
   const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
   const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
   const FL = 98;
+  // The stair goes on down, into whatever the builders of the tower had under it.
+  const deeper = !!towerPlan(c, X, Y);
   const runeX = Math.round(236 + roll() * 50);
   const hoardX = Math.round(256 + roll() * 24);
   const two = roll() < 0.6;
@@ -1779,7 +1819,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
     { t: 'arch', x: 44, y: FL, w: 30, h: 46 },
     { t: 'niche', x: 92, y: 52, w: 26, h: 20 },
     { t: 'niche', x: 146, y: 52, w: 26, h: 20 },
-    ...(roll() < 0.6 ? [{ t: 'niche', x: 196, y: 52, w: 26, h: 20 }] : []),
+    ...(roll() < 0.6 && !deeper ? [{ t: 'niche', x: 196, y: 52, w: 26, h: 20 }] : []),
+    ...(deeper ? [{ t: 'stairdown', x: DEEPER, y: FL }] : []),
     { t: 'rune', x: runeX, y: 56, h: 22, v: pick(['a', 'b', 'c']) },
     { t: 'pillar', x: Math.round(78 + roll() * 12), y: 110, lit: 1 },
     { t: 'pillar', x: Math.round(214 + roll() * 12), y: 110, lit: -1 },
@@ -1816,8 +1857,12 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       when: [{ if: [{ flag: `lid.${id}` }], props: [{ ...coffin, v: 'open' }] }],
       lights: [{ x: runeX, y: 56, r: 34, i: 0.7, kind: 'glow' }, { x: 160, y: 126, r: 90, i: 0.5, kind: 'warm' }],
     },
-    doors: [{ x0: 36, y0: 107, x1: 52, y1: 109, to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down' }],
+    doors: [
+      { x0: 36, y0: 107, x1: 52, y1: 109, to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down', out: true },
+      ...(deeper ? [{ x0: DEEPER - 8, y0: 107, x1: DEEPER + 8, y1: 109, to: vaultRoomId(X, Y, 0), x: ARRIVE[0], y: ARRIVE[1], dir: 'right' as const }] : []),
+    ],
     things: [
+      ...(deeper ? [{ id: 'down', nouns: ['passage'], x: DEEPER, y: 108, reach: 400, look: f.text.cryptDeeper, try: ['go deeper'] }] : []),
       { id: 'hoard', nouns: ['treasure', 'cup'], x: hoardX, y: 154, reach: 40, try: ['take treasure'], look: f.text.cryptTreasure },
       { id: 'rune', nouns: ['rune', 'inscription'], x: runeX, y: 108, reach: 40, try: ['read rune'], look: f.text.cryptRune },
       { id: 'coffins', nouns: ['sarcophagus', 'niche'], x: 124, y: 156, reach: 400, look: f.text.cryptCoffins },
@@ -1842,13 +1887,15 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       { on: ['read rune', 'pet rune', 'read inscription'], if: [{ flag: `rune.${id}` }], do: [{ say: f.text.cryptReadAgain }] },
       { on: ['read rune', 'pet rune', 'read inscription'], if: [{ near: 'rune' }], do: [{ set: `rune.${id}` }, { run: 'study', arg: 25 }, { sound: 'word' }, { score: 2, id: `rune.${id}` }, { say: f.text.cryptRead }] },
       { on: ['read rune', 'pet rune', 'read inscription'], do: [{ say: 'You are not close enough.' }] },
-      { on: ['enter', 'climb', 'exits', 'enter arch', 'climb arch', 'enter door'], do: [{ say: f.text.stairBelow }] },
+      ...(deeper ? [{ on: ['enter undercroft', 'enter sky', 'climb undercroft'], do: [{ cmd: 'enter passage' }] } as Rule] : []),
+      { on: ['enter', 'climb', 'exits', 'enter arch', 'climb arch', 'enter door'], do: [{ say: deeper ? f.text.stairBoth : f.text.stairBelow }] },
       // A flagstone that ORUN has shown is stepped round; one that has not been seen is stepped on.
       ...(trap && f.text.cryptTrapStep ? [{ zone: 'plate', if: [{ flag: `trap.${id}.seen` }, { not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { note: f.text.cryptTrapStep }] } as Rule] : []),
       ...(trap ? [{ zone: 'plate', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { sound: 'hurt' }, { hurt: 6 + level * 2, why: f.text.cryptTrap }, { say: f.text.cryptTrap }] } as Rule] : []),
       ...(trap && f.text.cryptTrapSeen ? [{ on: 'orun', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}.seen` }, { say: f.text.cryptTrapSeen }] } as Rule] : []),
       ...(f.text.cryptOrun ? [{ on: 'orun', do: [{ say: f.text.cryptOrun }] } as Rule] : []),
       // The dead in the coffins keep what was buried with them, unless somebody throws the lid off.
+      { on: ['push', 'open', 'take'].flatMap((v) => [`${v} sarcophagus`, `${v} chest`]), do: [{ say: f.text.cryptHeavy }] },
       ...(f.text.cryptLid && kinds.length
         ? [
             { on: 'veth', if: [{ flag: `lid.${id}` }, { quiet: true }], do: [{ say: f.text.cryptLidDone ?? '' }] },

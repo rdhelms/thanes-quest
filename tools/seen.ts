@@ -5,6 +5,7 @@ import { Renderer } from '../src/engine/render';
 import type { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { frame, setup } from './frame';
 
 const cache = new Map<number, number>();

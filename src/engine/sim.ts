@@ -1,6 +1,7 @@
 // The simulation. Headless and deterministic: no DOM, no clock, no Math.random. It takes intent
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
+import { notice } from './tidings';
 import { buildScene } from './build';
 import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
@@ -10,10 +11,12 @@ import { toldAt } from './glimpse';
 import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
+import { howls } from './heard';
+import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
-import { plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
-import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands } from './frontier';
+import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
+import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands, waysRound } from './frontier';
 import { adoptGoals, goalsTick } from './goals';
 import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
 import { journey, named } from './journey';
@@ -22,7 +25,8 @@ import { all, questKey, run } from './rules';
 import { priced } from './price';
 import { PW, Recent, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
-import type {
+import { countryOf } from './works';
+import type { LayerDef, PropDef,
   GearSlot, Kept,
   ActorState, Board, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
@@ -43,6 +47,9 @@ export interface Spot {
 export const TICKS_PER_SECOND = 20;
 /** Ticks in a full day and night: eight minutes. */
 export const DAY_LENGTH = 9600;
+
+/** How many times it has begun to get light, by this tick: the end of the night, and a little before full day. */
+export const daybreaks = (tick: number): number => Math.floor(tick / DAY_LENGTH + 0.18);
 
 export type Behaviour = (sim: Sim, arg?: Value) => void;
 
@@ -125,7 +132,7 @@ export class Sim {
       const seed = opts.seed ?? 1;
       this.state = {
         v: 1, seed, rng: seed | 0, tick: 0, room: content.start.room, player: newPlayer(content),
-        rooms: {}, flags: { ...content.flags }, scored: [], score: 0, won: false, feats: [], rewards: 0, rank: 0, looked: {},
+        rooms: {}, flags: { ...content.flags, dawned: true }, scored: [], score: 0, won: false, feats: [], rewards: 0, rank: 0, looked: {},
       };
       this.enterRoom(content.start.room, content.start.x, content.start.y, content.start.dir);
     }
@@ -158,6 +165,8 @@ export class Sim {
       this.enterRoom(standIn(this.content, room), PW / 2, 140);
       this.say(this.text('placeGone', this.room.name));
     }
+    // Whatever was done before the game kept count of mornings was done long enough ago.
+    if (!this.state.flags['dawned']) this.sleptOn();
     for (const { if: when, set, gone, back } of this.content.mend ?? []) {
       if (!all(this, when)) continue;
       Object.assign(this.state.flags, set);
@@ -165,6 +174,7 @@ export class Sim {
       const rs = back && this.state.rooms[back[0]];
       if (rs) rs.dead = rs.dead.filter((id) => id !== back[1]);
     }
+    this.state.flags['dawned'] = true;
     this.settle(this.scene());
     adoptGrowth(this);
     adoptGoals(this);
@@ -194,8 +204,14 @@ export class Sim {
       const def = roomOf(this.content, id)!.scene;
       // The player's own fire, or its ashes, is part of the picture where it was made.
       const fire = campProps(this, id);
-      this.scenes.set(key, (sc = buildScene({ ...def, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
-      thawScene(sc, thawDrawn(this, id, def.kind), [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
+      // Prints stand out to eyes made clear by a draught, or by the Light spell.
+      const plain = sharpEyed(this);
+      const thaw = thawDrawn(this, id, def.kind);
+      // Whatever was made of snow is gone by the summer.
+      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
+      const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
+      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])])));
+      thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
   }
@@ -204,7 +220,7 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id, kind);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (thaw ? `*${thaw}` : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (countryOf(this)?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -236,7 +252,8 @@ export class Sim {
   }
 
   /** Of the ways something can be told (its own, and any `also`), the one this place has. */
-  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { under?: [string, string]; also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+    if (def.under && this.room.scene.kind !== 'outdoor') return { look: def.look, about: def.under };
     if (!def.also?.length) return def;
     const k = [...this.state.room].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
     const one = [def, ...def.also][k % (def.also.length + 1)];
@@ -310,7 +327,8 @@ export class Sim {
     this.tell(e);
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
-    if (text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
+    if (who) this.lastBy = who;
+    if (who || text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {
@@ -324,12 +342,19 @@ export class Sim {
   heard: string[] = [];
   /** The last things anybody has said here, for whatever they mentioned to be asked about. Not saved. */
   spoken: string[] = [];
+  /** The name of whoever last had something to say here: it is they who are being spoken to. Not saved. */
+  lastBy: string | null = null;
   talked(char: string): void {
     this.talking = char;
+    this.lastBy = this.content.chars[char]?.name ?? this.lastBy;
     this.out.push({ t: 'talk', char });
   }
   /** Whoever was last spoken with in this room: a bare "the walking dead" is said to them. Not saved. */
   talking: string | null = null;
+  /** Who the line being carried out tells something that is no news the game knows of: by character. Not saved. */
+  stated: string | null = null;
+  /** The line being carried out, as it was sent. */
+  typed = '';
   /** The nouns of the last line that named anything, here: what "it" means. */
   it: string[] = [];
   /** How many passing remarks have been made: lets a caller tell whether something already spoke up. */
@@ -343,8 +368,14 @@ export class Sim {
     this.notes++;
     this.out.push({ t: 'note', text: this.told(text) });
   }
-  sound(id: string): void {
-    this.out.push({ t: 'sound', id });
+  /** Something a foe has begun, in words: to be read before anything else, and answered. */
+  sign(text: string): void {
+    this.notes++;
+    this.out.push({ t: 'note', text: this.told(text), sign: true });
+  }
+  /** Something heard, and if it matters, how loud, from which side and how high. */
+  sound(id: string, how: { vol?: number; pan?: number; k?: number } = {}): void {
+    this.out.push({ t: 'sound', id, ...how });
   }
   /** A blow, to be felt: the browser shakes the picture, holds it for a moment, and on a phone buzzes. */
   impact(k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void {
@@ -392,8 +423,8 @@ export class Sim {
       } else if (slot === 'trinket') {
         p.trinket = item;
         this.note(this.text('wearing', def!.name));
-      } else if (def?.kind === 'tome') this.note(this.text('tomeHint'));
-      if (def?.carry) this.note(this.text('canCarry', String(this.limit())));
+      } else if (def?.kind === 'tome') this.note(this.text(def.use?.some((e) => 'teach' in e && p.spells.includes(e.teach)) ? 'tomeKnown' : 'tomeHint'));
+      if ((def?.carry ?? 0) > 0) this.note(this.text('canCarry', String(this.limit())));
     }
     if (fit < n) {
       const at = this.dropAt ?? { x: p.x + (p.dir === 'left' ? -14 : 14), y: p.y + 1 };
@@ -509,7 +540,7 @@ export class Sim {
     const name = def?.one ?? def?.name ?? item;
     if (n !== 1) return `${n} ${def?.plural ?? `${name}s`}`;
     // "Gorm's cheese" is already particular.
-    if (/^[A-Z]|'s /.test(name)) return name;
+    if (/^[A-Z]/.test(name)) return name;
     return the ? `the ${name}` : `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
   }
 
@@ -652,13 +683,13 @@ export class Sim {
     // What grows wild comes back a while after it was taken; a flower that opens only at night is not there by day.
     const gone = (t: ThingDef): boolean => rs.gone.includes(t.id) && !(t.regrow && tick - (rs.goneAt?.[t.id] ?? tick) >= t.regrow);
     const now = (t: ThingDef): boolean => !t.when || (t.when === 'night' ? this.daylight() <= 0.35 : this.daylight() > 0.35);
-    // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm.
-    const shows = (t: ThingDef): boolean => (!t.take || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
+    // Some things that grow show only under a clear sky, or where no new snow lies; and what stands far off on the skyline is lost in a fog or a storm. (At the foot of a fall the ice needs no clear night.)
+    const shows = (t: ThingDef): boolean => (!t.take || t.id.startsWith('fall.') || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
     const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)) && all(this, t.if));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
-    here.push(...coldThings(this));
+    here.push(...coldThings(this), ...(countryOf(this)?.things(this, this.state.room) ?? []));
     // The road trodden here since people came back to the country.
     const road = settleThings(this);
     if (road.length) return [...road, ...here.filter((t) => t.id !== 'path')].concat(this.lying());
@@ -681,10 +712,27 @@ export class Sim {
   passTime(ticks: number): void {
     const p = this.p;
     this.state.tick += ticks;
+    if (daybreaks(this.state.tick) > daybreaks(this.state.tick - ticks)) this.dawn();
     for (const k of Object.keys(p.cd)) p.cd[k] = Math.max(0, p.cd[k] - ticks);
     mend(this, ticks);
     p.sp = p.maxSp;
     passCold(this, ticks);
+  }
+
+  /** First light: what was done before it has been slept on, and what waited for it happens (see DawnDef). */
+  private dawn(): void {
+    const d = this.content.dawn;
+    if (!d) return;
+    this.sleptOn();
+    for (const e of d.events) if (all(this, e.if)) run(this, e.do);
+  }
+
+  private sleptOn(): void {
+    const f = this.state.flags;
+    for (const mark of this.content.dawn?.marks ?? []) {
+      const [flag, n] = mark.split('=');
+      if (n ? Number(f[flag] ?? 0) >= Number(n) : f[flag]) f[`dawned.${mark}`] = true;
+    }
   }
 
   within(x: number, y: number, d: number): boolean {
@@ -741,9 +789,13 @@ export class Sim {
   /** Set while a line that trades several of a thing is being carried out, one of them at a time. Never part of a saved game. */
   dealing = false;
 
+  /** The line being carried out has been walked for already, and there was no getting there. */
+  far = false;
+
   /** Ask whoever is sending the player's lines to walk within reach of a spot, and send this one again. */
   approach(at: Spot, line: string): void {
-    this.out.push({ t: 'approach', ...at, line });
+    // (Something told to somebody is told them when they are reached, and not asked them.)
+    this.out.push({ t: 'approach', ...at, line: this.stated ? this.typed : line });
   }
 
   /** Ask to be walked somewhere, as a click there would: through a door, or off an edge. */
@@ -779,13 +831,18 @@ export class Sim {
     return { id, kind, ref, x, y, dir, act: 'idle', frame: 0, t: 0, wait: 20, tx: x, ty: y, hp, ai: {} };
   }
 
+  /** Everybody with a place in a room, and whoever is passing through it on the road. */
+  folk(id = this.state.room): NpcDef[] {
+    return [...(roomOf(this.content, id)?.npcs ?? []), ...(countryOf(this)?.passing(this, id) ?? [])];
+  }
+
   /**
    * Let the room's people come and go as things now stand: whoever should be here and is not
    * arrives at their place, and whoever should not be has left.
    */
   muster(): void {
     const rs = this.rs;
-    const due = (this.room.npcs ?? []).filter((n) => all(this, n.if));
+    const due = this.folk().filter((n) => all(this, n.if));
     rs.actors = rs.actors.filter((a) => a.kind !== 'npc' || (!(a.ai.placed > 0) && due.some((n) => a.id === `npc:${n.char}`)));
     for (const n of due)
       if (!rs.actors.some((a) => a.id === `npc:${n.char}`)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
@@ -804,7 +861,7 @@ export class Sim {
 
   /** The one of somebody's places in this room that holds as things stand (they may be in it in more than one way). */
   private placeOf(char: string): NpcDef | undefined {
-    const places = (this.room.npcs ?? []).filter((n) => n.char === char);
+    const places = this.folk().filter((n) => n.char === char);
     return places.find((n) => all(this, n.if)) ?? places[0];
   }
 
@@ -817,11 +874,19 @@ export class Sim {
   place(char: string, at?: { x: number; y: number; dir?: Dir; pose?: 'sit' | 'kneel' }): void {
     const rs = this.rs;
     const id = `npc:${char}`;
-    const due = (this.room.npcs ?? []).find((n) => n.char === char && all(this, n.if));
+    const due = this.folk().find((n) => n.char === char && all(this, n.if));
     const to = at ?? due;
     rs.actors = rs.actors.filter((a) => a.id !== id);
     if (!to) return;
-    const a = this.makeActor(id, 'npc', char, to.x, to.y, to.dir ?? 'down', 1);
+    // Nobody is stood where the hero already is, or somebody else: they would not be seen. They stand beside them.
+    const taken = (x: number, y: number): boolean => [this.p, ...rs.actors.filter((o) => o.act !== 'dead')].some((o) => Math.abs(o.x - x) < 14 && Math.abs(o.y - y) < 7);
+    let [x, y] = [to.x, to.y];
+    if (at && taken(x, y)) {
+      const sc = this.scene();
+      const spot = [[24, 0], [-24, 0], [24, 8], [-24, 8], [40, 4], [-40, 4]].map(([dx, dy]) => [to.x + dx, to.y + dy]).find(([u, v]) => u > 12 && u < PW - 12 && !sc.blocked(u, v) && !taken(u, v));
+      if (spot) [x, y] = spot;
+    }
+    const a = this.makeActor(id, 'npc', char, x, y, to.dir ?? 'down', 1);
     if (at) a.ai.placed = 1;
     if (at?.pose) a.act = at.pose;
     rs.actors.push(a);
@@ -847,9 +912,10 @@ export class Sim {
     const def = roomOf(this.content, id);
     if (!def) return;
     const p = this.p;
+    delete p.slip;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
-    if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []), (this.spoken = []);
+    if (this.state.room !== id) (this.talking = this.lastBy = null), (this.it = []), (this.heard = []), (this.spoken = []);
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];
@@ -864,7 +930,7 @@ export class Sim {
     // posts, and anything not yet defeated is back on its feet.
     rs.actors = [];
     rs.shots = [];
-    for (const n of def.npcs ?? [])
+    for (const n of this.folk(id))
       if (all(this, n.if)) rs.actors.push(this.makeActor(`npc:${n.char}`, 'npc', n.char, n.x, n.y, n.dir ?? 'down', 1));
     for (const s of def.spawns ?? []) {
       const e = this.content.enemies[s.kind];
@@ -891,6 +957,7 @@ export class Sim {
     // Walking in from the side of the picture, nobody arrives where a tree hides them from whoever is playing.
     if (def.scene.kind === 'outdoor' && (p.x < 24 || p.x > PW - 25)) [p.x, p.y] = inSight(sc, p.x, p.y);
     this.sceneWas = this.sceneKey(id);
+    notice(this);
     // Standing in a doorway on arrival must not send the player straight back.
     p.inside = this.standingIn();
     // Whatever keeps ground out here is never come upon inside it: walking in over an edge, the
@@ -915,7 +982,7 @@ export class Sim {
     // walking with a thumb held down goes straight on through it without noticing.
     const sent = this.sentTo(id);
     const place = sent || named(this, id);
-    this.out.push({ t: 'room', id, ...(place ? { place: def.name, halt: first || sent } : {}) });
+    this.out.push({ t: 'room', id, ...(place ? { place: thawed(this, def.name), halt: first || sent } : {}) });
     if (said) this.say(said);
     // Arriving somewhere one was sent is worth saying.
     if (sent) this.note(this.text('atGoal', def.name));
@@ -975,6 +1042,8 @@ export class Sim {
       if (it.t === 'move') {
         p.mdx = Math.sign(it.dx);
         p.mdy = Math.sign(it.dy);
+        // Walking takes over from going back a step at a time.
+        if (p.slip?.back && (p.mdx || p.mdy)) delete p.slip;
       } else if (it.t === 'attack') playerAttack(this, it.at);
       else if (it.t === 'block') {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
@@ -985,7 +1054,8 @@ export class Sim {
         }
         p.blocking = it.on;
       }
-      else if (it.t === 'say') this.telling(() => command(this, it.line, !!it.afoot));
+      else if (it.t === 'say' && it.from && it.from !== this.state.room) continue;
+      else if (it.t === 'say') (this.stated = null), (this.typed = it.line), (this.far = !!it.far), this.telling(() => command(this, it.line, !!it.afoot));
       else if (it.t === 'ease') this.state.flags.gentle = it.gentle;
       else if (it.t === 'through') this.through(it.door);
       else if (it.t === 'journey') journey(this, it.to);
@@ -1000,6 +1070,7 @@ export class Sim {
     }
     this.state.tick++;
     goalsTick(this);
+    if (daybreaks(this.state.tick) > daybreaks(this.state.tick - 1)) this.dawn();
     // Out of doors, the day's turning is worth a word.
     if (this.room.scene.kind === 'outdoor') {
       const phase = (t: number): number => ((t + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
@@ -1015,7 +1086,10 @@ export class Sim {
     if (p.dead) return;
     this.updateActors();
     wildTick(this);
+    rareTick(this);
     settleTick(this);
+    if (this.state.tick % 20 === 0) countryOf(this)?.tick(this);
+    howls(this);
     updateCombat(this);
     if (p.dead) return;
     this.checkTriggers();
@@ -1031,6 +1105,21 @@ export class Sim {
         p.act = 'idle';
         p.t = 0;
       }
+      return;
+    }
+    // Out of the way of something, or going back from it a step at a time, facing it all the while.
+    if (p.slip) {
+      const { dx, dy, back } = p.slip;
+      if (!back || this.state.tick % 2) {
+        const sc = this.scene();
+        const [nx, ny] = [p.x + dx, p.y + dy];
+        if (back) this.tryStep(dx, dy);
+        else if (nx > EDGE + 1 && nx < PW - 2 - EDGE && ny > sc.walkTop + 1 && ny < footOf() - 3 && !this.footBlocked(sc, nx, ny)) [p.x, p.y] = [nx, ny];
+      }
+      p.act = 'walk';
+      p.t++;
+      p.frame = Math.floor(p.t / 2) & 3;
+      if (p.slip && --p.slip.n <= 0) delete p.slip;
       return;
     }
     // Holding a guard roots you to the spot and slowly tires you.
@@ -1114,6 +1203,16 @@ export class Sim {
     return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && (!stormy(this) || this.keeps('drifts')) && !this.rs.actors.some((a) => threat(this, a));
   }
 
+  /** The shut side last walked at, so that it is said once. */
+  private triedShut = '';
+
+  /** That a side of the picture has no way out of it, and which way round there is. */
+  noWay(side: Side): string {
+    const words = { n: 'north', s: 'south', e: 'east', w: 'west' };
+    const round = waysRound(this.content, this.state.room, side);
+    return this.text('noWay', words[side]) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
+  }
+
   /** Move the player if the ground allows, or into the next room at an edge. */
   private tryStep(dx: number, dy: number): boolean {
     const p = this.p;
@@ -1122,7 +1221,14 @@ export class Sim {
     const nx = p.x + dx;
     const ny = p.y + dy;
     const leave = (side: Side, to: string | undefined, x: number, y: number, dir: Dir): boolean => {
-      if (!to) return false;
+      if (!to) {
+        // Once each time in: whoever walks at a shut side is told, and told which way goes round.
+        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side && waysRound(this.content, this.state.room, side).length) {
+          this.triedShut = this.state.room + side;
+          this.note(this.noWay(side));
+        }
+        return false;
+      }
       // A held way is not passed while whoever holds it is still standing (not whatever came in after the player).
       // Stilled where they stand, they hold nothing: whoever walks by them while the word lasts
       // is through, and leaves them holding it still.
@@ -1147,7 +1253,7 @@ export class Sim {
     if (nx < EDGE) return leave('w', ex.w, PW - EDGE - 2, p.y, 'left');
     if (nx > PW - 1 - EDGE) return leave('e', ex.e, EDGE + 1, p.y, 'right');
     if (ny <= sc.walkTop) return leave('n', ex.n, p.x, footOf() - 4, 'up');
-    if (ny >= footOf() - 2) return ex.s ? leave('s', ex.s, p.x, this.scene(ex.s).walkTop + 2, 'down') : false;
+    if (ny >= footOf() - 2) return leave('s', ex.s, p.x, ex.s ? this.scene(ex.s).walkTop + 2 : 0, 'down');
     if (this.footBlocked(sc, nx, ny)) return false;
     p.x = nx;
     p.y = ny;
@@ -1346,15 +1452,17 @@ export function drawnThings(c: Content, room: RoomDef, broken?: string[]): Thing
   if (kept) return kept;
   const out: ThingDef[] = [];
   const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
-  for (const p of room.scene.props ?? []) {
-    const d = c.drawn?.[p.t];
-    if (!d || broken?.includes(`${p.t}:${p.x},${p.y}`)) continue;
+  // What is only drawn at times (by day, once the fire is lit) is only there at those times.
+  const all: [PropDef, ThingDef['if']][] = [...(room.scene.props ?? []).map((p): [PropDef, undefined] => [p, undefined]), ...(room.scene.when ?? []).flatMap((w) => (w.props ?? []).map((p): [PropDef, ThingDef['if']] => [p, w.if]))];
+  for (const [p, when] of all) {
+    const d = c.drawn?.[`${p.t}:${p.v}`] ?? c.drawn?.[p.t];
+    if (!d || broken?.some((k) => k.replace('*', '') === `${p.t}:${p.x},${p.y}`)) continue;
     // Whatever of it the place already answers for is left to the place; the rest (the rag on a
     // waymark the place tells of) is told as the place tells the whole.
     const left = d.nouns.filter((n) => !answers(n));
     if (!left.length) continue;
     const whole = (room.things ?? []).find((t) => t.nouns.includes(d.nouns[0]));
-    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(d.of ? { of: d.of } : {}), ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
+    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(when?.length ? { if: when } : {}), ...(d.of ? { of: d.of } : {}), ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
   }
   if (!broken?.length) drawnCache.set(room, out);
   return out;

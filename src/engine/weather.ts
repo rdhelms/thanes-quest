@@ -15,17 +15,18 @@ import { hasPerk } from './growth';
 import { mix } from './noise';
 import { windowNear } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
-import { thawAt, thawedSince, thawing } from './thaw';
-import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef } from './types';
+import { thawAt, thawedSince, thawing, yearNow, type Season } from './thaw';
+import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef, WeatherDef } from './types';
 
 // ---------------------------------------------------------------------------------------------
 // What the weather is, when
 
 const seqs = new WeakMap<object, SkyKind[]>();
 
-/** The weather in the country in a given spell, counted from the start of the game; or from the end of the winter, with the thaw's own table. */
-function spell(c: Content, k: number, thaw = false): SkyKind {
-  const w = thaw ? c.weather!.thaw! : c.weather!;
+type Table = Pick<WeatherDef, 'first' | 'next'>;
+
+/** The weather in the country in a given spell, counted from the start of the game; or, with a table of its own, from the end of the winter, or from the start of a season. */
+function spell(c: Content, k: number, w: Table = c.weather!): SkyKind {
   let seq = seqs.get(w);
   if (!seq) seqs.set(w, (seq = []));
   while (seq.length <= k) {
@@ -58,8 +59,24 @@ export function skyAt(sim: Sim, tick = sim.state.tick): SkyKind {
   const now = Math.floor(Math.max(0, tick) / slot);
   if (!thawing(sim)) return spell(sim.content, now);
   // Above the snow line, the thaw's rain falls as snow.
-  const k = spell(sim.content, Math.max(0, now - Math.floor(thawedSince(sim) / slot)), true);
+  const y = yearNow(sim, tick);
+  if (y && y.season !== 'spring') return spell(sim.content, Math.floor(y.into / slot), yearly(sim, y.season, y.n));
+  const k = y?.n ? spell(sim.content, Math.floor(y.into / slot), yearly(sim, 'spring', y.n)) : spell(sim.content, Math.max(0, now - Math.floor(thawedSince(sim) / slot)), sim.content.weather!.thaw!);
   return k === 'rain' && !thawAt(sim) ? 'snow' : k;
+}
+
+const tables = new WeakMap<object, Map<number, Table>>();
+/** The weather of one season of one year: each begins in its own way, and no two years go on the same. */
+function yearly(sim: Sim, season: Season, n: number): Table {
+  const w = sim.content.weather!;
+  const own = season === 'spring' ? w.thaw! : sim.content.year!.weather[season];
+  let all_ = tables.get(own);
+  if (!all_) tables.set(own, (all_ = new Map()));
+  let t = all_.get(n);
+  // (A year of its own is told by where in its first spells it starts.)
+  const skip = (n >> 2) % Math.max(1, own.first.length - 2);
+  if (!t) all_.set(n, (t = { first: own.first.slice(skip), next: own.next ?? w.next }));
+  return t;
 }
 
 /** The weather out in the country just now, wherever the player is. */
@@ -68,8 +85,10 @@ export const skyNow = (sim: Sim): SkyKind => skyAt(sim);
 /** A kind of weather as it is here: the winter's, or the thaw's where that has got to. */
 function defOf(sim: Sim, k: SkyKind): SkyDef {
   const w = sim.content.weather!;
-  const mild = w.thaw?.kinds[k];
-  return mild && thawAt(sim) ? { ...w.kinds[k], ...mild } : w.kinds[k];
+  const mild = thawAt(sim) ? w.thaw?.kinds[k] : undefined;
+  const y = yearNow(sim);
+  const own = y && y.season !== 'spring' ? sim.content.year!.weather[y.season].kinds?.[k] : undefined;
+  return mild || own ? { ...w.kinds[k], ...mild, ...own } : w.kinds[k];
 }
 
 /** Is there weather out in the country at all: a game with it, and either the winter still on or a thaw with weather of its own. */
@@ -109,7 +128,19 @@ export function skyHere(sim: Sim): SkyKind | null {
 /** For a moment, said SOL: the cloud broken, or the fog lifted. Said VETH in a fog: torn open. */
 const broken = (sim: Sim): boolean => Number(sim.state.flags['sky.sol'] ?? 0) > sim.state.tick;
 const gusted = (sim: Sim): boolean => Number(sim.state.flags['sky.gust'] ?? 0) > sim.state.tick;
-const stilled = (sim: Sim): boolean => Number(sim.state.flags.stilled ?? 0) > sim.state.tick;
+export const stilled = (sim: Sim): boolean => Number(sim.state.flags.stilled ?? 0) > sim.state.tick;
+
+/** Is something a spell did to this place (a flag holding the room and the tick it wears off) still so? */
+export function spelt(sim: Sim, flag: string, room = sim.state.room): boolean {
+  const [at, until] = String(sim.state.flags[flag] ?? '').split('|');
+  return at === room && Number(until) > sim.state.tick;
+}
+
+/** Are the player's eyes made clear, by a draught or the Light spell: a fog thinner, and prints plainer? */
+export const sharpEyed = (sim: Sim): boolean => Number(sim.state.flags.clear ?? 0) > sim.state.tick;
+
+/** Is the air held still round the player by the Ward spell? */
+export const airStill = (sim: Sim): boolean => Number(sim.state.flags.ward ?? 0) > sim.state.tick;
 
 /** How open a place is to the wind: more the further out from home. */
 function exposure(sim: Sim): number {
@@ -127,6 +158,9 @@ export function windHere(sim: Sim): number {
   const k = skyOn(sim) ? skyNow(sim) : 'clear';
   return Math.min(3, defOf(sim, k).wind * exposure(sim));
 }
+
+/** The wind over a roof out beyond the valley, as it blows on whoever is not under it; none over a roof at home. */
+export const windOver = (sim: Sim): number => (outThere(sim) && !stilled(sim) ? Math.min(3, defOf(sim, skyNow(sim)).wind * exposure(sim)) : 0);
 
 /** The cold's bite here, against a clear day, by day and by night: cloud keeps the night's cold in. */
 export function skyBite(sim: Sim): { bite: number; night: number } {
@@ -264,6 +298,13 @@ export function moonRing(sim: Sim): boolean {
  * In a thaw it is the rain that takes them, and a wind does nothing to mud.
  */
 export function filled(sim: Sim): false | 'snow' | 'wind' | 'rain' {
+  const by = snowed(sim);
+  // The Light spell, held low, shows the edges of prints through new snow; it cannot put back what a wind took.
+  return by === 'snow' && spelt(sim, 'sky.lit') ? false : by;
+}
+
+/** Is the ground here under new snow, or scoured by the wind, or washed by the rain, whatever can be made out through it? */
+export function snowed(sim: Sim): false | 'snow' | 'wind' | 'rain' {
   if (!skyBites(sim) || hasPerk(sim, 'oldsnow')) return false;
   const sw = String(sim.state.flags['sky.swept'] ?? '').split('|');
   if (sw[0] === sim.state.room && Number(sw[1]) > sim.state.tick) return false;
@@ -295,7 +336,8 @@ export function plantShows(sim: Sim, item: string): boolean {
   if (!need || !skyBites(sim)) return true;
   if (need === 'clear') return !defOf(sim, skyNow(sim)).cloud || broken(sim);
   if (need === 'blown') return blown(sim);
-  return filled(sim) !== 'snow';
+  // New snow melted off with the Flame spell shows what it had covered; the Light spell only shows prints.
+  return spelt(sim, 'sky.melt') || snowed(sim) !== 'snow';
 }
 
 /**
@@ -392,12 +434,12 @@ export function stormy(sim: Sim): boolean {
 }
 
 export function stormStep(sim: Sim): boolean {
-  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts') && !hasPerk(sim, 'headdown') && !windowNear(sim);
+  return stormy(sim) && exposed(sim) && sim.state.tick % 3 === 0 && !sim.keeps('drifts') && !hasPerk(sim, 'headdown') && !windowNear(sim) && !airStill(sim) && !spelt(sim, 'firm');
 }
 
 /** Why a fire will not take here in this wind, if it will not: no spark in a wind, nothing at all in a storm, where nothing breaks it. */
 export function noFireHere(sim: Sim, how: string, trees: boolean): string | null {
-  if (!skyBites(sim) || trees || !exposed(sim) || stilled(sim)) return null;
+  if (!skyBites(sim) || trees || !exposed(sim) || stilled(sim) || airStill(sim)) return null;
   const k = skyNow(sim);
   const w = sim.content.weather!.words;
   if (k === 'blizzard') return String(w.noFire);
@@ -434,15 +476,23 @@ const pick = (list: string[], sim: Sim): string => {
   return list[mix(...at, Math.floor(sim.state.tick / (sim.content.weather!.slot)), 31) % list.length];
 };
 
-/** LOOK's sentence for the weather here, and the signs of what is coming. */
+/**
+ * LOOK's sentence for the weather here, and the signs of what is coming. It is one sky over the whole
+ * country: what has been told of it once is not told again from the next place along, until it changes.
+ */
 export function skyLook(sim: Sim, ravens: boolean): string {
   const k = skyHere(sim);
   if (!k) return '';
   const d = defOf(sim, k);
   const night = sim.daylight() < 0.35;
+  const way = d.sight && !broken(sim) ? windowNear(sim) : null;
+  const f = sim.state.flags;
+  const sky = [k, night, broken(sim), stilled(sim), way, ...signs(sim, ravens)].join();
+  if (f['sky.told'] === sky && f['sky.at'] !== sim.state.room) return '';
+  f['sky.told'] = sky;
+  f['sky.at'] = sim.state.room;
   const w = sim.content.weather!.words;
   const now = broken(sim) && (d.cloud || d.sight) ? String(k === 'fog' ? w.solFogLook : night ? w.solNightLook : w.solLook) : stilled(sim) && d.fall ? String(w.stillLook) : pick(night && d.lookNight ? d.lookNight : d.look, sim);
-  const way = d.sight && !broken(sim) ? windowNear(sim) : null;
   const window = way ? [way === 'here' ? String(w.windowHere) : String(w.window).replace('%s', way)] : [];
   return [now, ...window, ...signs(sim, ravens)].join(' ');
 }
@@ -465,15 +515,20 @@ export function skyTime(sim: Sim): string {
   return k ? defOf(sim, k).time : '';
 }
 
-/** Each tick: a change in the weather is said, out in it. */
+/** Weather that changes what can be seen, or done, or lived through: the rest is in the picture, and in LOOK. */
+const matters = (k: SkyKind): boolean => k !== 'clear' && k !== 'overcast' && k !== 'snow';
+
+/** Each tick: a change in the weather that matters is said, out in it, and in other words than the last. */
 export function weatherTick(sim: Sim): void {
   const w = sim.content.weather;
   if (!w || sim.state.tick % w.slot || !skyOn(sim)) return;
   const [was, now] = [skyAt(sim, sim.state.tick - 1), skyAt(sim, sim.state.tick)];
-  if (was === now) return;
+  if (was === now || !(matters(was) || matters(now))) return;
   // Prints on the ground are the first thing it takes: said while they can still be followed.
   const prints = (STORMY.includes(now) || now === 'rain') && skyBites(sim) && !filled(sim) && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks'));
-  sim.note(pick(defOf(sim, now).comes, sim) + (prints ? ` ${w.words.filling}` : ''));
+  const [f, comes] = [sim.state.flags, defOf(sim, now).comes];
+  const turn = (f[`sky.came.${now}`] = Number(f[`sky.came.${now}`] ?? -1) + 1);
+  sim.note(comes[turn % comes.length] + (prints ? ` ${w.words.filling}` : ''));
 }
 
 /** A runeword said out in the weather: SOL breaks the cloud for a moment, VETH tears a fog, ISKA holds the falling snow and the wind. */

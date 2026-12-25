@@ -12,7 +12,7 @@ export const home: HomeDef = {
   burns: BURNS,
   text: {
     // Outside.
-    claim: 'You put your shoulder to the drifted door until it gives, and stand in the doorway. One room: a cold hearth, a box bed, a broken stool, snow on the floor and sky in the roof. Whoever lived here took what they could carry and left the rest.\n\nIt will do. It is yours now: nobody else is going to come for it.',
+    claim: 'You put your shoulder to the drifted door until it gives, and stand in the doorway. %i And there is a box bed in the corner, and at the far end you can see the sky.\n\nIt will do. It is yours now: nobody else is going to come for it.',
     claimNote: 'This hut is yours, and on your map. Store things, keep a fire, sleep.',
     claimBusy: 'Not while something else thinks it is theirs.',
     claimHave: 'You have a hut already, %w. One fire is as many as anybody can keep in.',

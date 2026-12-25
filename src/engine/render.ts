@@ -2,21 +2,26 @@
 // Pure with respect to the game: it reads state and keeps only caches.
 
 import { above, below, type Beyond } from './beyond';
-import { coldOn, stage as coldStage, warmth } from './cold';
+import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
 import { drawText, wrap } from './font';
 import { depthOf, made, parseWild } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
-import { PALE, EMBER_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
-import { hostile, threat } from './combat';
+import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
+import { hostile, keeping, postOf, threat } from './combat';
+import { scents } from './brew';
+import { known, moveOf } from './foes';
 import { ravensNear } from './wildlife';
+import { GAP, HERD, auroraNight, herdPassing } from './rare';
+import { thawAt, yearNow } from './thaw';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
 import { PH, PW, Recent, deep, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
-import type { Act, CharSpec, Dir, SceneDef, Shot } from './types';
+import { countryOf } from './works';
+import type { Act, CharSpec, Dir, EnemyDef, SceneDef, Shot } from './types';
 
 export const SW = 320;
 export const SH = 200;
@@ -29,6 +34,22 @@ const beast = (spec: CharSpec): boolean => !!spec.body && spec.body !== 'human';
 
 /** How far above the top of the picture the sky's furthest point is reckoned to stand, in rows (see Renderer.feetOf). */
 const FAR = 512;
+
+/** How long a draught of anything lasts, in ticks: what its bar is measured against. */
+const LASTS = 4800;
+/** The draughts with names of their own: what they are called here, their flag, and what they stand for. */
+const BLENDS: [string, string, string[]][] = [['Owl', 'owl', ['hush', 'keen', 'light', 'clear']], ['Wolf', 'pack', ['hush', 'keen']], ['Hare', 'hare', ['hush', 'warm']], ['Clear', 'clearhead', ['still', 'light', 'clear']]];
+
+/** What a keen nose makes out over the edge of the picture: small marks, a row to a string. */
+const SCENTS: Record<string, string[]> = {
+  paw: ['.#.#.#.', '.#.#.#.', '.......', '..###..', '.#####.', '..#.#..'],
+  hoof: ['..#.#..', '.##.##.', '.##.##.', '.##.##.', '.##.##.', '..#.#..'],
+  bird: ['...#...', '.#.#.#.', '..###..', '...#...', '...#...', '...#...'],
+  man: ['...#...', '...#...', '..#.#..', '..###..', '.#...#.', '#..#..#'],
+  dead: ['..###..', '.#####.', '.#.#.#.', '.#####.', '..#.#..', '..###..'],
+};
+/** The mark for a kind of thing that lives: by its body, and by whether it is still alive. */
+const scentOf = (def: EnemyDef | undefined): string => (!def ? 'paw' : def.undead ? 'dead' : ({ deer: 'hoof', bird: 'bird', human: 'man' } as Record<string, string>)[def.spec.body ?? 'human'] ?? 'paw');
 /** The most that fog or driven snow hides of anything standing within reach: a ghost of it always shows. */
 const THING_VEIL = 0.8;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
@@ -53,13 +74,10 @@ export class Renderer {
   view = { x: 0, w: SW };
   /** Where the view is, unrounded, and the room it was in: it glides, except into a new room. */
   private cam = { x: 0, room: '', at: 0 };
-  /** The game's words are shown beside the picture (a phone held upright): no box is drawn over it. */
-  panel = false;
   /**
    * Rows of the place to draw beyond the picture, over it (more sky, or a high roof) and under it
    * (the ground running on toward the eye). A phone held upright is taller than the picture is, and
-   * fills the rest of its screen with them. Nothing happens there: nobody can walk on them. With any,
-   * the page also shows for itself what is otherwise written over the picture (see `bare`).
+   * fills the rest of its screen with them.
    */
   extra = { up: 0, down: 0 };
   /** How many of the rows under the picture anybody may be drawn on: those that can be walked on, and a little over. */
@@ -73,10 +91,8 @@ export class Renderer {
   get row0(): number {
     return this.bare ? PIC_Y - this.extra.up : 0;
   }
-  /** The page shows the bars, the names and the frost and blood at the edges: none of it is drawn over the picture. */
-  private get bare(): boolean {
-    return this.extra.up + this.extra.down > 0;
-  }
+  /** On a phone or a tablet the page itself shows the bars, the names, the words, and the frost and blood at the edges: nothing is written or drawn over the picture. */
+  bare = false;
   /** Looking about: how far the view has been dragged from where it would be. It goes back as the hero moves. */
   peek = 0;
   /** The falling snow's own clock: it stands still while ISKA holds it. */
@@ -194,7 +210,8 @@ export class Renderer {
       for (let y = 0; y < PH; y++)
         for (let x = 0; x < PW; x++) {
           const i = y * PW + x;
-          const gy = sc.pri[i] > 0 ? sc.pri[i] : y >= edge ? y : Math.round(y - (edge - y) * 3);
+          const off = sc.far ? sc.far[i] & 127 : 0;
+          const gy = sc.pri[i] > 0 ? sc.pri[i] : off ? Math.min(y, Math.round(sc.walkTop + 10 - off * 2.4)) : y >= edge ? y : Math.round(y - (edge - y) * 3);
           feet[i] = gy + FAR + (sc.pri[i] > 0 && gy >= sc.walkTop ? 1024 : 0);
         }
     }
@@ -289,9 +306,13 @@ export class Renderer {
     // Snowshoes come off at the door, and in the dark under the ground.
     const outdoors = sim.room.scene.kind === 'outdoor';
     const worn = sim.wearing().filter((id) => sim.content.items[id]?.wear && (outdoors || sim.content.items[id].slot !== 'under'));
-    if (!worn.length) return ['hero', sim.content.hero];
-    const key = `hero:${worn.join('+')}`;
-    return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear))];
+    // How much is on his back shows, and so does being badly hurt, or bent under more than is comfortable.
+    const full = sim.load() / sim.limit();
+    const pack = full > 0.8 ? 3 : full > 0.5 ? 2 : full > 0.2 ? 1 : 0;
+    const hunch = full > 0.95 || sim.p.hp < sim.p.maxHp * 0.3;
+    if (!worn.length && !pack && !hunch) return ['hero', sim.content.hero];
+    const key = `hero:${worn.join('+')}${pack || ''}${hunch ? '~' : ''}`;
+    return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear), pack && { pack }, hunch && { hunch })];
   }
 
   private sprite(key: string, spec: CharSpec, dir: Dir, act: Act, frame: number): Sprite {
@@ -354,14 +375,28 @@ export class Renderer {
       }
   }
 
+  /** Ground the Frost spell has turned to ice: blue, with cracks of light across it, breaking up at the edge. */
+  private glaze(sc: Scene, cx: number, cy: number): void {
+    for (let y = Math.max(0, cy - 20); y <= Math.min(PH - 1, cy + 20); y++)
+      for (let x = Math.max(0, cx - 40); x <= Math.min(PW - 1, cx + 40); x++) {
+        const d = Math.hypot(x - cx, (y - cy) * 2) / 40;
+        const i = y * PW + x;
+        if (sc.pri[i] !== 0 || y <= sc.walkTop || 1 - d < bayer4(x, y) * 0.35) continue;
+        this.fb[(y + PIC_Y) * SW + x] = sceneColour(R.ice, (x + y * 3) % 23 < 2 ? 0.95 : 0.45 + 0.25 * vnoise(x / 9, y / 4, 7), x, y);
+      }
+  }
+
   /**
    * Out of doors at night, a fire lights the snow round it: a pool of warm light, brightest at its
    * foot and breaking up at the edge, that breathes a little as the flames do.
    */
-  private firelight(sc: Scene, tick: number): void {
+  private firelight(sc: Scene, tick: number, more: Flame[] = [], low = false): void {
     const strength = Math.min(1, (this.night - 0.3) / 0.4);
-    for (const [k, f] of sc.flames.entries()) {
-      const r = 60 * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
+    for (const [k, f] of [...sc.flames, ...more].entries()) {
+      // Anything but a fire (`more`) gives a paler light: the Light spell, round whoever said it.
+      const tone = k < sc.flames.length ? EMBER_OF : MOON_OF;
+      // (A fire laid low by the Frost spell lights less of the ground.)
+      const r = (low && k < sc.flames.length ? 34 : 60) * f.size ** 1.3 * (1 + 0.04 * Math.sin(tick * 0.31 + k * 2.1));
       const ry = r * 0.5;
       const cy = f.y - f.up * 0.5;
       // The light falls off as (1 - d) ** 1.8, and a point is lit if there is more of it there than its
@@ -379,7 +414,7 @@ export class Renderer {
           // Not the sky, and not the face of anything standing between the fire and the eye.
           if (d >= lit[k] || sc.ramp[y * PW + x] === R.sky || sc.pri[y * PW + x] > f.y + 6) continue;
           const i = (y + PIC_Y) * SW + x;
-          this.fb[i] = EMBER_OF[d < bright[k] ? 1 : 0][this.fb[i]] ?? this.fb[i];
+          this.fb[i] = tone[d < bright[k] ? 1 : 0][this.fb[i]] ?? this.fb[i];
         }
       }
     }
@@ -478,6 +513,19 @@ export class Renderer {
     }
   }
 
+  /** Breath on a cold day: a small cloud now and then, and one after another when there is little left. */
+  private breath(p: { x: number; y: number; dir: Dir; sp: number; maxSp: number }, tick: number): void {
+    const spent = 1 - p.sp / p.maxSp;
+    const every = spent > 0.7 ? 12 : spent > 0.4 ? 22 : 56;
+    const t = tick % every;
+    if (t > 9 || p.dir === 'up') return;
+    const way = p.dir === 'right' ? 1 : p.dir === 'left' ? -1 : 0;
+    const [cx, cy, rad] = [p.x + way * (5 + t * 0.7), p.y - 28 - t * 0.4 + PIC_Y, 1 + t * 0.22];
+    for (let y = Math.floor(cy - rad); y <= cy + rad; y++)
+      for (let x = Math.floor(cx - rad); x <= cx + rad; x++)
+        if (x >= 0 && x < PW && y >= PIC_Y && Math.hypot(x - cx, y - cy) <= rad && bayer4(x & 3, y & 3) > t * 0.1) this.fb[y * SW + x] = sceneColour(R.white, 0.9, x, y);
+  }
+
   private drawIcon(sc: Scene, icon: { w: number; h: number; px: ([number, number] | null)[] }, ax: number, ay: number, lift: number): void {
     const bx = Math.round(ax) - (icon.w >> 1);
     const by = Math.round(ay) - icon.h - lift;
@@ -533,6 +581,39 @@ export class Renderer {
       }
   }
 
+  /**
+   * What is lending its help just now, or taking it away, and how much of its time is left (1 for
+   * what has no end to be waited for): a ward, borrowed strength, a carried light, what a draught
+   * is doing, and what the cold has done. A draught with a name of its own stands for all of what is in it.
+   */
+  boons(sim: Sim): [string, number][] {
+    const f = sim.state.flags;
+    const until = (k: string): boolean => Number(f[k] ?? 0) > sim.state.tick;
+    // And whatever the cold has done: it is said here too, for as long as it lasts.
+    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
+    // And what something drunk is doing: going quietly, a keen nose, a steady voice, a deep wind; a
+    // draught with a name of its own stands for all of what is in it. Under each, how much of it is left.
+    const left = (k: string): number => Number(f[k] ?? 0) - sim.state.tick;
+    const own = BLENDS.filter(([, k]) => until(k));
+    const part = (k: string): boolean => until(k) && !own.some(([, , parts]) => parts.includes(k));
+    return [
+      ...(until('ward') ? [['Ward', left('ward') / 240]] : []), ...(until('might') ? [['Might', 1]] : []), ...(until('rimed') ? [['Rime', left('rimed') / 500]] : []), ...(until('arrow.lit') ? [['Lit', left('arrow.lit') / 400]] : []),
+      ...(until('glow') || (until('light') && sim.room.dark) ? [['Light', left(until('glow') ? 'glow' : 'light') / (until('glow') ? 1800 : LASTS)]] : []),
+      ...own.map(([label, k]) => [label, left(k) / LASTS]),
+      ...(until('warm.until') && coldOn(sim) && !own.some(([, , parts]) => parts.includes('warm')) ? [['Warmed', left('warm.until') / LASTS]] : []),
+      ...[['Hush', 'hush'], ['Keen', 'keen'], ['Still', 'still'], ['Wind', 'wind'], ...(until('glow') ? [] : [['Sight', 'clear']])].filter(([, k]) => part(k)).map(([label, k]) => [label, left(k) / LASTS]),
+      ...(until('rested') ? [['Rested', 1]] : []), ...(chill ? [[chill, 1]] : []),
+    ] as [string, number][];
+  }
+
+  /** What a keen nose makes out on each side, as marks: worked out once a second, for it asks after every place round about. */
+  private smells(sim: Sim): { side: string; kinds: string[] }[] {
+    const key = `${sim.state.room}|${Math.floor(sim.state.tick / 20)}`;
+    if (this.smelt.key !== key) this.smelt = { key, of: scents(sim).map(({ side, kinds }) => ({ side, kinds: [...new Set(kinds.map((k) => scentOf(sim.content.enemies[k])))] })) };
+    return this.smelt.of;
+  }
+  private smelt: { key: string; of: { side: string; kinds: string[] }[] } = { key: '', of: [] };
+
   private bar(x: number, label: string, v: number, max: number, colour: number, w = 24): void {
     drawText(this.fb, SW, x, 0, label, UI.black);
     this.fill(x + 9, 1, w + 2, 6, UI.black);
@@ -581,39 +662,36 @@ export class Renderer {
   /**
    * The line across the top. From the left: a sun or a moon for the hour, the score, the silver
    * in the purse (a silver coin, the amount and the word), then health, mana and stamina. Each has
-   * a place of its own, wide enough for four figures, so nothing runs into anything else. Over a
-   * narrower view (a phone held upright) the bars are shorter and the silver goes without its word.
+   * a place of its own, wide enough for four figures, so nothing runs into anything else.
    */
   private statusLine(shell: Shell): void {
     const { fb } = this;
     const sim = shell.view;
     const p = sim.p;
-    const { x: vx, w: vw } = this.view;
-    const narrow = vw < 300;
-    this.fill(vx, 0, vw, 8, UI.white);
+    this.fill(0, 0, SW, 8, UI.white);
     // A small sun or moon, so the hour can be told at a glance: night matters out in the wild.
     const moon = sim.daylight() < 0.5;
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10 || (moon && (dx + 2) * (dx + 2) + (dy + 1) * (dy + 1) < 8)) continue;
-        fb[(4 + dy) * SW + vx + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
+        fb[(4 + dy) * SW + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
       }
     // No ceiling is shown: the world is meant to keep growing, and the score with it.
-    drawText(fb, SW, vx + 14, 0, `Score: ${sim.state.score}`, UI.black);
+    drawText(fb, SW, 14, 0, `Score: ${sim.state.score}`, UI.black);
     // Silver in the purse: a silver coin with a dark rim, then how many.
-    const cx = vx + (narrow ? 108 : 109);
+    const cx = 109;
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10) continue;
         fb[(4 + dy) * SW + cx + dx] = d > 5 ? spriteColour(R.metal, 1) : (dx + dy < -1 ? spriteColour(R.metal, 3) : spriteColour(R.metal, 2));
       }
-    drawText(fb, SW, cx + 6, 0, narrow ? `${p.gold}` : `${p.gold} silver`, UI.black);
+    drawText(fb, SW, cx + 6, 0, `${p.gold} silver`, UI.black);
     // Badly hurt, the health bar flashes: it is easy to miss in the middle of a fight.
-    const bw = narrow ? 16 : 24;
+    const bw = 24;
     const step = bw + 14;
-    const bx = vx + vw - 3 * step;
+    const bx = SW - 3 * step;
     this.bar(bx, 'H', p.hp, p.maxHp, p.hp < p.maxHp * 0.3 && !p.dead && (shell.uiTick >> 2) & 1 ? UI.white : UI.health, bw);
     this.bar(bx + step, 'M', p.mp, p.maxMp, UI.mana, bw);
     this.bar(bx + 2 * step, 'S', p.sp, p.maxSp, UI.stamina, bw);
@@ -678,17 +756,8 @@ export class Renderer {
     this.listRows = null;
     this.overlay = null;
     // The feedback box and the map are the page's own, over the picture.
-    if (!m || m.k === 'feedback' || m.k === 'map') return;
+    if (!m || m.k === 'feedback' || m.k === 'map' || shell.late) return;
     const { fb } = this;
-    // With the words beside the picture, nothing is drawn over it but the game's name on the title page.
-    if (this.panel) {
-      if (m.k === 'list' && m.banner && !this.bare) {
-        const bx = this.view.x + ((this.view.w - m.banner.length * 16) >> 1);
-        drawText(fb, SW, bx + 2, 26, m.banner, UI.black, -1, 2);
-        drawText(fb, SW, bx, 24, m.banner, UI.gold, -1, 2);
-      }
-      return;
-    }
     if (m.k === 'msg') {
       // Speech carries the speaker's name above it.
       const head = m.who ? [m.who, ''] : [];
@@ -720,7 +789,7 @@ export class Renderer {
       // As many rows as the box can hold; a longer list scrolls with the cursor.
       const room = 16 - title.length - 1;
       // On touch screens the rows are spaced out, as far as the box allows.
-      const pitch = shell.roomy ? Math.max(9, Math.min(14, Math.floor((150 - (title.length + 1) * 9) / Math.min(m.items.length, room)))) : 9;
+      const pitch = 9;
       const n = Math.min(m.items.length, Math.max(1, Math.floor((room * 9) / pitch)));
       let first = Math.max(0, Math.min(m.items.length - n, m.top ?? 0));
       if (m.sel < first) first = m.sel;
@@ -749,17 +818,8 @@ export class Renderer {
     }
   }
 
-  /** Whatever is lending the hero its help just now (a ward, borrowed strength, a carried light, something drunk), and what the cold has done. */
-  boons(sim: Sim): string[] {
-    const st = sim.state;
-    const until = (k: string): boolean => Number(st.flags[k] ?? 0) > st.tick;
-    const chill = ['', 'Chilled', 'Cold', 'Numb'][coldStage(sim)];
-    return [until('ward') ? 'Ward' : '', until('might') ? 'Might' : '', until('light') && sim.room.dark ? 'Light' : '', until('warm.until') && coldOn(sim) ? 'Warmed' : '', until('hush') ? 'Hush' : '', until('keen') ? 'Keen' : '', until('still') ? 'Still' : '', until('wind') ? 'Wind' : '', until('rested') ? 'Rested' : '', chill].filter(Boolean);
-  }
-
   /** How to leave what is open, in a word or two: back to the menu, or out to the game. */
   private leave(shell: Shell): string {
-    if (shell.roomy) return shell.backToMenu ? 'Tap: back' : 'Tap: close';
     return shell.backToMenu ? 'Esc: back' : 'Esc: close';
   }
 
@@ -770,7 +830,7 @@ export class Renderer {
 
   /** On some nights the sky itself is lit: slow green curtains, high up. */
   private aurora(sc: Scene, day: number, tick: number, depth: number): void {
-    if (mix(day, 77) / 4294967296 > 0.45) return;
+    if (!auroraNight(day)) return;
     const t = tick * 0.02;
     for (let x = 0; x < PW; x++) {
       const strength = clamp((vnoise(x * 0.012, t * 0.2 + day, 8) - 0.18) * 2.6) * depth;
@@ -832,6 +892,35 @@ export class Renderer {
       }
   }
 
+  /** Where a great herd goes by: the row, for each column, of the slope a cell and a half off, or -1 where something nearer hides it. */
+  private slopes = new WeakMap<Scene, Int16Array>();
+  private herd(sim: Sim, sc: Scene): void {
+    const h = sc.far && herdPassing(sim);
+    if (!h) return;
+    let rows = this.slopes.get(sc);
+    if (!rows) {
+      rows = new Int16Array(PW).fill(-1);
+      for (let x = 0; x < PW; x++) for (let y = 0; y < sc.walkTop; y++) if (Math.abs((sc.far![y * PW + x] & 127) - 21) <= 2 && !sc.pri[y * PW + x]) rows[x] = y;
+      this.slopes.set(sc, rows);
+    }
+    for (let k = 0; k < HERD; k++) {
+      const x = Math.round(h.x - h.way * (k * GAP + 3 * hash2(k, 1, 61)));
+      const y = x < 0 || x >= PW ? -1 : rows[x];
+      if (y < 0) continue;
+      const step = (sim.state.tick >> 2) + k;
+      const calf = hash2(k, 2, 61) < 0.25;
+      const put = (dx: number, dy: number, shade: number): void => {
+        const [px, py] = [x + dx * h.way, y + dy - (k % 3)];
+        if (px >= 0 && px < PW && py >= 0 && !sc.pri[py * PW + px]) this.fb[(py + PIC_Y) * SW + px] = spriteColour(R.wood, shade);
+      };
+      for (let dx = -2; dx <= (calf ? 0 : 2); dx++) for (let dy = -3; dy >= (calf ? -3 : -4); dy--) put(dx, dy, dy === -3 ? 1 : 2);
+      put(calf ? 1 : 3, -5, 2);
+      put(calf ? 1 : 3, -4, 2);
+      if (!calf) put(4, -5, 1), k % 4 === 0 && (put(3, -7, 3), put(2, -6, 3));
+      for (const [leg, off] of [[-2, 0], [calf ? 0 : 2, 1]]) put(leg + ((step + off) & 1), -1, 0), put(leg, -2, 0);
+    }
+  }
+
   draw(shell: Shell): Uint8Array {
     const { fb } = this;
     const sim = shell.view;
@@ -860,10 +949,12 @@ export class Renderer {
     const outdoors = sim.room.scene.kind === 'outdoor';
     // The sun's word makes a noon of any hour, for a moment, and lets it go again.
     const noon = Math.min(1, Math.max(0, Number(sim.state.flags['sol.noon'] ?? 0) - sim.state.tick) / 15);
-    this.night = outdoors ? (1 - sim.daylight()) * (1 - noon) : 0;
+    this.night = outdoors ? (1 - sim.daylight()) * (1 - noon) * (Number(st.flags.owl ?? 0) > st.tick ? 0.5 : 1) : 0;
     // Under cloud there are no stars, no moon and no lights in the sky.
     if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
-    if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick);
+    if (outdoors && !dark) this.herd(sim, sc);
+    if (!dark && String(st.flags.slick ?? '').split('|')[0] === st.room && Number(String(st.flags.slick).split('|')[1]) > st.tick) this.glaze(sc, Number(st.flags['slick.x']), Number(st.flags['slick.y']));
+    if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick, Number(st.flags.glow ?? 0) > st.tick ? [{ x: p.x, y: p.y, up: 0, size: 0.9 }] : [], fireLow(sim));
     // A fog, or falling snow thick enough to hide things: whatever is far from the hero is lost in it.
     if (sky) this.veil(sc, shell.uiTick);
 
@@ -900,7 +991,9 @@ export class Renderer {
       const spec = now >= 0 ? { ...who!.spec, ...who!.specWhen![now].spec } : who?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
-      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
+      // Somebody with a chill, or a cough, cannot keep still.
+      const shivers = a.kind === 'npc' && shell.uiTick % 10 < 5 && countryOf(sim)?.shakes(sim, a.ref);
+      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, shivers ? { ...a, x: a.x + (shell.uiTick & 1 ? 1 : 0) } : a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // Somebody with something to ask that has not been heard yet: a gold mark over them, that rises and falls.
       if (char && this.bare && !dark && !shell.modal && shell.askers.has(a.ref)) {
         const mx = Math.round(a.x);
@@ -915,12 +1008,18 @@ export class Renderer {
       }
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
-      // A foe about to strike says so: this is the moment to guard or step aside.
-      // Large and boxed, so that it reads on a phone: it shows exactly while a guard would parry.
-      if (!dark && a.ai.wind > 0 && a.act !== 'dead') {
-        const wx = Math.round(a.x) - 6;
-        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 18 + PIC_Y);
-        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, 15, 18, UI.gold), this.fill(wx - 1, wy - 1, 13, 16, UI.black), drawText(fb, SW, wx, wy, '!', UI.gold, -1, 2)) });
+      // A foe about to do something says so: this is the moment to answer it. Large and boxed, so
+      // that it reads on a phone. Red, for a heavy blow, once the player knows it for one; and one
+      // left open says that too.
+      const cue = a.act === 'dead' || dark ? '' : a.ai.wind > 0 ? '!' : a.ai.open > 0 && hostile(sim, a) ? 'OPEN' : '';
+      if (cue) {
+        const m = a.kind === 'enemy' ? moveOf(sim, a, sim.content.enemies[a.ref]) : undefined;
+        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, m) ? UI.health : UI.gold) : UI.white;
+        const big = cue === '!' ? 2 : 1;
+        const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
+        const wx = Math.max(3, Math.min(PW - w - 3, Math.round(a.x) - (w >> 1)));
+        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2 - 8 * big + PIC_Y);
+        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, w + 4, 8 * big + 2, ink), this.fill(wx - 1, wy - 1, w + 2, 8 * big, UI.black), drawText(fb, SW, wx, wy, cue, ink, -1, big)) });
       }
       if (!dark && a.act !== 'dead' && a.hp < full) {
         const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2;
@@ -956,10 +1055,9 @@ export class Renderer {
     if (!dark) {
       // Ravens going round over a kill in the next place over, small against the sky that way.
       if (outdoors) {
-        // (To know, the next place has to be made: one at a time, a frame apart, not all at once.)
-        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s]);
-        const slow = next.filter((s) => !made(sim.content, sim.room.exits![s]!));
-        for (const side of ravensNear(sim, next.filter((s) => !slow.includes(s) || s === slow[0]))) {
+        // (To know, the next place has to be made: that is done a little at a time, see ahead.ts.)
+        const next = (['n', 'e', 'w'] as const).filter((s) => sim.room.exits?.[s] && made(sim.content, sim.room.exits[s]));
+        for (const side of ravensNear(sim, next)) {
           const cx = side === 'e' ? PW - 46 : side === 'w' ? 46 : 160;
           // Before a storm they fly low.
           const cy = Math.max(12, sc.walkTop - (flyLow(sim) ? 22 : 52));
@@ -1000,6 +1098,7 @@ export class Renderer {
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
       person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
+      if (outdoors && thawAt(sim) < 3) items.push({ y: p.y + 0.6, draw: () => this.breath(p, shell.uiTick) });
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
@@ -1007,8 +1106,12 @@ export class Renderer {
       // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
       // In a wind they lean with it, and so does their smoke.
       const lean = sky && !stilled ? sky.wind * sky.way : 0;
-      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k, lean) }));
+      // (And one laid low by the Frost spell lies down too, until it gets up again.)
+      const low = fireLow(sim);
+      sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled || low ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k, lean) }));
       if (sky) sc.flames.forEach((f, k) => items.push({ y: f.y - 0.5, draw: () => this.smoke(sc, f, stilled ? this.snowT : shell.uiTick, k, lean) }));
+      const caught = shell.flaring;
+      if (caught) items.push({ y: caught.y, draw: () => this.drawFlame(sc, caught, shell.uiTick, 5) });
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick, !!(s.tip && sim.content.items[s.tip]?.arrow?.burns)) });
     }
     // Whoever walks on the ground under the picture is drawn on it there with everything else, and it is then put back where it belongs.
@@ -1025,6 +1128,38 @@ export class Renderer {
       const by = PIC_Y + 8;
       if (!this.bare) for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [scale, scale]]) drawText(fb, SW, bx + ox, by + oy, ban.text, UI.black, -1, scale);
       if (!this.bare) drawText(fb, SW, bx, by, ban.text, UI.gold, -1, scale);
+    }
+    // Gone quiet, the hero can tell how near is too near: a broken ring round whatever keeps its ground here.
+    if (!dark && !shell.modal && Number(st.flags.hush ?? 0) > st.tick)
+      for (const a of sim.rs.actors) {
+        if (a.kind !== 'enemy' || a.act === 'dead' || !keeping(sim, a)) continue;
+        const r = postOf(sim, a);
+        for (let k = 0, n = Math.max(12, Math.round(r / 3)); r > 0 && k < n; k++) {
+          const t = ((k + ((shell.uiTick >> 4) & 1) * 0.5) / n) * Math.PI * 2;
+          const [x, y] = [Math.round(a.ai.px + Math.cos(t) * r), Math.round(a.ai.py + (Math.sin(t) * r) / 2)];
+          if (x < 1 || x >= PW - 1 || y <= sc.walkTop || y >= PH || sc.pri[y * PW + x] !== 0) continue;
+          this.fill(x, y + PIC_Y, 2, 1, UI.gold);
+        }
+      }
+    // A keen nose: marks at the edges of the picture for what is over each.
+    if (!shell.modal && Number(st.flags.keen ?? 0) > st.tick)
+      for (const { side, kinds } of this.smells(sim)) {
+        const { x: vx, w: vw } = this.view;
+        const n = kinds.length;
+        kinds.forEach((id, k) => {
+          const [x, y] = side === 'w' ? [vx + 4, 84 + (k * 2 - n + 1) * 5] : side === 'e' ? [vx + vw - 11, 84 + (k * 2 - n + 1) * 5] : [vx + (vw >> 1) - 3 + (k * 2 - n + 1) * 6, side === 'n' ? 4 : PH - 11];
+          this.fill(x - 1, y + PIC_Y - 1, 9, 8, UI.black);
+          SCENTS[id].forEach((row, dy) => [...row].forEach((c, dx) => c === '#' && this.fill(x + dx, y + PIC_Y + dy, 1, 1, UI.gold)));
+        });
+      }
+    // In a fight that is waiting for the player, that it is.
+    if (shell.yourMove && !shell.modal && !this.bare && sim.content.fight) {
+      const said = sim.content.fight.words.yours;
+      const w = said.length * 8 + 6;
+      const x = this.view.x + ((this.view.w - w) >> 1);
+      this.fill(x, PIC_Y + 3, w, 12, UI.gold);
+      this.fill(x + 1, PIC_Y + 4, w - 2, 10, UI.black);
+      drawText(fb, SW, x + 3, PIC_Y + 5, said, UI.gold, -1);
     }
     // The cold creeps in from the edges of the picture as it gets into the hero, and goes as it goes.
     if (!dark && !this.bare) this.frost(warmth(sim));
@@ -1051,16 +1186,21 @@ export class Renderer {
       const at = parseWild(st.room);
       const far = at ? Math.max(0, depthOf(sim.content, at[0], at[1]) - 1) : 0;
       // Once the weather has broken, the wind is gone, and at home there is hardly a flake.
-      const still = !!sim.content.calm && all(sim, sim.content.calm);
+      const y = yearNow(sim)?.season;
+      const mild = thawAt(sim) > 2;
+      const broke = !!sim.content.calm && all(sim, sim.content.calm);
+      const still = broke && y !== 'winter';
       // Where all of it hung, all of it comes down when the word that held it ends.
       const loosed = still && !!sim.room.hung;
       const wind = loosed ? 0.9 : still ? 0 : Math.min(2.4, far * 0.4);
       // In some places the snow does not fall at all: it hangs where it was, until the weather breaks.
-      const hung = !still ? sim.room.hung : undefined;
+      const hung = !broke ? sim.room.hung : undefined;
       // Out in the country, once it has broken, the weather comes as rain; where the snow hung, the last of it falls.
       // That holds for the places made by hand out there too (the gate, the Hanging Tree), not only the generated country.
       const cell = at ?? sim.content.frontier?.grid[st.room] ?? null;
-      if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
+      if (mild) {
+        // No snow in the air, nor any rain here: the weather has its own way of saying so.
+      } else if (still && cell && depthOf(sim.content, cell[0], cell[1]) > 0 && !sim.room.hung) {
         this.rain(70 + Math.min(80, far * 10), -0.6, stilled);
       } else
       for (let i = 0, n = hung ?? (loosed ? 320 : still ? (at ? 40 + Math.min(60, far * 8) : 7) : 54 + Math.min(120, far * 20)); i < n; i++) {
@@ -1095,6 +1235,9 @@ export class Renderer {
         }
     }
 
+    this.band = -1;
+    this.overlay = null;
+    if (this.bare) return fb;
     this.statusLine(shell);
 
     // Typing line
@@ -1103,10 +1246,8 @@ export class Renderer {
     // A line longer than the screen is wide shows its end, where the typing is, behind a '<'.
     const shown = shell.input.length > 37 ? '<' + shell.input.slice(-36) : '>' + shell.input;
     drawText(fb, SW, 0, PIC_Y + PH + 8, shown + cursor, UI.grey);
-    this.band = -1;
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
-    // (Held upright, the page shows the note beside the picture instead, whole.)
-    if (shell.uiTick < shell.noteUntil && !this.panel) {
+    if (shell.uiTick < shell.noteUntil) {
       // A long hint takes a second line, borrowed from the foot of the picture; a longer one
       // still is shown two lines at a time, each for its share of the time the whole is shown.
       const lines = wrap(shell.noteText, 40);
@@ -1128,12 +1269,19 @@ export class Renderer {
     const tips = p.nock && sim.content.items[p.weapon ?? '']?.kind === 'bow' ? p.nock : null;
     const held = [...[p.weapon, p.shield].filter(Boolean).map((id) => sim.content.items[id!]?.name ?? id), ...(tips ? [`${p.inv[tips]} ${sim.content.items[tips].name}${p.inv[tips] === 1 ? '' : 's'}`] : [])];
     const hands = held.length ? `[${held.join(' + ')}]` : '';
-    // Whatever is lending its help just now, and whatever the cold has done, at the right-hand end.
-    const boons = this.boons(sim).join(' ');
-    if (boons) drawText(fb, SW, SW - boons.length * 8, PIC_Y + PH + 16, boons, UI.gold);
+    // Whatever is lending its help just now, at the right-hand end. Under each, how much of it is left.
+    const boons = this.boons(sim);
+    const width = boons.reduce((n, [t]) => n + t.length + 1, -1);
+    let bx = SW - width * 8;
+    for (const [t, of] of boons) {
+      const w = t.length * 8;
+      drawText(fb, SW, bx, PIC_Y + PH + 16, t, UI.gold);
+      if (of < 1) this.fill(bx, SH - 1, Math.max(1, Math.round((w - 1) * of)), 1, UI.gold);
+      bx += w + 8;
+    }
     // The words are what can be typed, so they are never crowded off the line: what is in the
     // hands is shortened to the weapon alone, or left out, before a word is.
-    const room = 40 - (boons ? boons.length + 1 : 0);
+    const room = 40 - (boons.length ? width + 1 : 0);
     const weapon = p.weapon ? `[${sim.content.items[p.weapon]?.name ?? p.weapon}]` : '';
     // Crowded, each thing in hand by its last word ("[sword+shield]"), so that a shield is never left out for want of room.
     const short = held.length > 1 ? `[${held.map((n) => n.split(' ').pop()).join('+')}]` : '';
@@ -1142,7 +1290,7 @@ export class Renderer {
 
     // Something that takes a whole fight to bring down gets its name and its health across the top.
     const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai === 'boss');
-    if (boss && !this.bare) {
+    if (boss) {
       const name = sim.content.enemies[boss.ref].name;
       const w = Math.min(160, this.view.w - 16);
       const x0 = this.view.x + ((this.view.w - w) >> 1);

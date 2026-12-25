@@ -6,14 +6,20 @@ import { PH, PW, Scene, line } from './scene';
 import { clamp, fbm, hash2, lerp, vnoise } from './noise';
 import type { PropDef, SceneDef } from './types';
 
-function pine(sc: Scene, p: { x: number; y: number; h: number; seed: number }): void {
-  const { x, y, h, seed } = p;
+/**
+ * A fir under snow. `v` is another sort of tree standing in the same place, and as much in the way:
+ * 'young', all of a height; 'old', broad and hung low; 'thin', a black pole with a crown to it; or a 'birch'.
+ */
+function pine(sc: Scene, p: { x: number; y: number; h: number; seed: number; v?: string }): void {
+  const { x, y, seed, v } = p;
+  if (v === 'birch' || v === 'thin') return void (pole(sc, x, y, p.h * (v === 'thin' ? 1.2 : 1), seed, v === 'birch'), sc.blockEllipse(x, y - 1, Math.max(4, p.h * 0.06), 2.5));
+  const h = v === 'young' ? 34 + 8 * hash2(seed, 5, 5) : v === 'old' ? p.h * 1.3 : p.h;
   const tiers = Math.max(4, Math.round(h / 10));
   const trunkH = Math.max(3, h * 0.14);
   const top = y - h;
   const cb = y - trunkH;
   const ch = cb - top;
-  const maxHW = h * 0.25;
+  const maxHW = h * (v === 'young' ? 0.31 : 0.25);
   const tw = Math.max(1, h * 0.035);
   for (let py = Math.floor(cb - 3); py < y; py++)
     for (let px = Math.floor(x - tw); px <= Math.ceil(x + tw); px++)
@@ -50,7 +56,45 @@ function pine(sc: Scene, p: { x: number; y: number; h: number; seed: number }): 
       }
     }
   }
-  sc.blockEllipse(x, y - 1, Math.max(4, h * 0.06), 2.5);
+  sc.blockEllipse(x, y - 1, Math.max(4, p.h * 0.06), 2.5);
+}
+
+/** A tree that is mostly trunk: a birch, white and barred, with a brown haze of twigs; or a thin black pine with a tuft at the top. */
+function pole(sc: Scene, x: number, y: number, h: number, seed: number, birch: boolean): void {
+  if (sc.bare) return;
+  const lean = (hash2(seed, 1, 6) - 0.5) * 0.16 * h;
+  const at = (t: number): number => x + lean * t * t;
+  for (let up = 0; up < h; up++) {
+    const t = up / h;
+    const hw = Math.max(0.5, h * 0.028 * (1 - t));
+    for (let px = Math.floor(at(t) - hw); px <= at(t) + hw; px++) {
+      const bar = birch && hash2(up >> 1, px >> 2, seed) > 0.78;
+      sc.put(px, y - up, birch ? (bar ? R.ink : R.cream) : R.wood, birch ? (px < at(t) ? 0.95 : 0.4) : px < at(t) ? 0.24 : 0.06, y);
+    }
+  }
+  const n = birch ? 13 : 9;
+  for (let k = 0; k < n; k++) {
+    const t = (birch ? 0.36 : 0.6) + ((birch ? 0.6 : 0.38) * k) / n;
+    const way = k & 1 ? 1 : -1;
+    const len = h * (birch ? 0.3 : 0.17) * (1.1 - t * 0.7) * (0.7 + 0.6 * hash2(seed, k, 7));
+    const [bx, by] = [at(t), y - h * t];
+    if (birch) {
+      // Up and out, and then a haze of fine twigs hanging from it.
+      const [ex, ey] = [bx + way * len * 0.7, by - len * 0.9];
+      line(sc, bx, by, ex, ey, R.wood, 0.16, y, 1.1);
+      for (let j = 0; j < len * 1.6; j++) {
+        const [t1, t2] = [0.35 + 0.75 * hash2(j, k, seed), hash2(j, k + 40, seed)];
+        const [tx, ty] = [bx + (ex - bx) * t1 + (t2 - 0.5) * 5, by + (ey - by) * t1];
+        for (let d = 0; d < 2 + 5 * t2; d++) {
+          sc.put(tx + (way * d) / 3, ty + d - 2, R.earth, 0.3 + 0.4 * hash2(j, d, seed), y);
+          sc.twigs.push(Math.round(ty + d - 2) * PW + Math.round(tx + (way * d) / 3));
+        }
+        if (j % 5 === 0) sc.put(tx, ty - 3, R.snow, 0.86, y);
+      }
+    } else {
+      for (let d = 0; d < len; d++) for (let dy = -2; dy <= 2 - d / len; dy++) if (hash2(d, dy + k * 7, seed) > 0.24) sc.put(bx + way * d, by + dy + d * 0.22, dy === -2 && hash2(d, k, seed) > 0.4 ? R.snow : R.pine, dy === -2 ? 0.8 : 0.1 + 0.2 * hash2(d, dy, seed + 1), y);
+    }
+  }
 }
 
 function boulder(sc: Scene, p: { x: number; y: number; r: number; seed: number; ramp?: number }, snowy: boolean): void {
@@ -276,6 +320,15 @@ function melt(sc: Scene, p: { x: number; y: number; w: number; h: number; seed: 
       else if (grass > 0.58) [sc.ramp[i], sc.shade[i]] = [R.thatch, (0.24 + 0.3 * m) * lit];
       else [sc.ramp[i], sc.shade[i]] = [R.earth, (0.3 + 0.45 * m) * lit];
     }
+}
+
+/** Two spears stood up against a wall, butts in the snow, by whoever has done with them. */
+function spears(sc: Scene, p: { x: number; y: number }): void {
+  const { x, y } = p;
+  for (const [k, lean] of [[0, 3], [6, 2]] as const) {
+    line(sc, x + k, y, x + k + lean, y - 27, R.wood, 0.42, y, 1.2);
+    for (let i = 0; i < 6; i++) for (let w = -1; w <= 1; w++) if (Math.abs(w) * 2 <= i) sc.put(x + k + lean + w, y - 33 + i, R.snow, w > 0 ? 0.6 : 0.95, y);
+  }
 }
 
 /** A figure of snow, built by somebody short: three lumps, two stones for eyes, and a scrap of cloth. */
@@ -574,7 +627,7 @@ const outdoors = (def: SceneDef): boolean => def.kind === 'outdoor';
 export const PROPS: Record<string, PropImpl> = {
   pine: {
     needs: ['h'],
-    draw: (sc, p) => pine(sc, { x: p.x, y: p.y, h: p.h ?? 60, seed: p.seed ?? 1 }),
+    draw: (sc, p) => pine(sc, { x: p.x, y: p.y, h: p.h ?? 60, seed: p.seed ?? 1, v: p.v }),
     shadow: (sc, p, def) => {
       const h = p.h ?? 60;
       if (outdoors(def)) sc.shadowEllipse(p.x + h * 0.2, p.y + 1, h * 0.28, Math.max(2, h * 0.05));
@@ -596,6 +649,7 @@ export const PROPS: Record<string, PropImpl> = {
     shadow: (sc, p) => void ((p.v ?? 'cold') === 'cold' && hallShadow(sc, { x: p.x, y: p.y, w: p.w ?? 120 })),
   },
   melt: { needs: ['w', 'h'], draw: (sc, p) => melt(sc, { x: p.x, y: p.y, w: p.w ?? 40, h: p.h ?? 12, seed: p.seed ?? 1 }) },
+  spears: { draw: (sc, p) => spears(sc, p) },
   snowman: { draw: (sc, p) => snowman(sc, { x: p.x, y: p.y, ramp: R[p.ramp ?? 'purple'] }), shadow: (sc, p) => sc.shadowEllipse(p.x + 5, p.y, 9, 2.5) },
   well: { draw: (sc, p) => well(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 9, p.y + 1, 19, 4.5) },
   woodpile: { draw: (sc, p) => woodpile(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 24, p.y, 18, 3) },

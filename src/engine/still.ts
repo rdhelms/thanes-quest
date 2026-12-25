@@ -351,7 +351,13 @@ function hands(sc: Scene, p: P): void {
  */
 function far(sc: Scene, p: P): void {
   const d = Math.max(1, p.r ?? 2);
-  const { x, y } = p;
+  const { x } = p;
+  // It stands on the country as it lies: over whatever is nearer than it is, and hides it.
+  let y = p.y;
+  if (sc.far) for (let py = 0; py < y; py++) {
+    const off = sc.far[py * PW + clamp(Math.round(x), 0, PW - 1)] & 127;
+    if (off && off < d * 15) y = py + 1;
+  }
   // Blue-grey with the air between, the paler the further.
   const tone = clamp(0.5 + 0.08 * d, 0, 0.95);
   // Behind the nearer country: the forest on the horizon, and the snow on its tops, stand in front.

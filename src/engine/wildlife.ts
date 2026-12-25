@@ -11,16 +11,19 @@
 
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
-import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
+import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
+import { placed } from './heard';
 import { mix, stream } from './noise';
 import { all, run } from './rules';
 import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import { legAt } from './trails';
 import { tamed } from './settle';
-import { filled, flyLow, lyingUp, sheltering, shyIn } from './weather';
-import type { ActorState, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
+import { filled, flyLow, lyingUp, sheltering, shyIn, spelt } from './weather';
+import { thawAt } from './thaw';
+import { countryOf } from './works';
+import type { ActorState, Cond, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
 const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -43,6 +46,8 @@ export const inHours = (ph: number, h: [number, number]): boolean => (h[0] <= h[
 export function due(sim: Sim, s: SpawnDef): boolean {
   // What means harm keeps off a road that people use, and away from where they live.
   if (!sim.content.enemies[s.kind]?.habit && tamed(sim, sim.state.room)) return false;
+  // Ground that has been hunted out has nothing on it to hunt.
+  if (sim.content.enemies[s.kind]?.ai === 'prey' && countryOf(sim)?.thin(sim, sim.state.room)) return false;
   if (s.when === 'night' && sim.daylight() > 0.35) return false;
   if (s.when === 'day' && sim.daylight() < 0.5) return false;
   // Out of their hours, unless a storm has sent a herd into the trees early; and nothing is out that is under cover from the weather.
@@ -229,15 +234,10 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   if (ice && !iceTaken) {
     const hx = Math.round(Number(ice.x ?? 160) + (r() - 0.5) * Number(ice.rx ?? 40) * 0.6);
     const hy = Math.round(Number(ice.y ?? 156));
-    const hole = `hole.${id}`;
-    things.push({ id: 'hole', nouns: ['hole'], x: hx, y: hy, reach: 30, hidden: true, look: w.words.holeLook, lookWhen: [{ if: [{ due: hole }], look: w.words.holeSkinned }] });
-    when.push({ if: [{ flag: hole }, { not: { due: hole } }], props: [{ t: 'icehole', x: hx, y: hy, v: 'cut' }] }, { if: [{ flag: hole }, { due: hole }], props: [{ t: 'icehole', x: hx, y: hy, v: 'skin' }] });
-    // ISKA over an open hole closes it again: water stills, and is ice.
-    // VETH breaks it open. Both before what the mere has to say to either word.
-    rules.unshift(
-      { on: 'iska', if: [{ flag: hole }, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
-      { on: 'veth', if: [{ wild: 'atHole' }], do: [{ run: 'wildHole' }] },
-    );
+    const hole = iceHole(w, id, hx, hy);
+    things.push(hole.thing);
+    when.push(...hole.when);
+    rules.unshift(...hole.rules);
   }
   // The deer's trodden way can be followed, and read for how new it is: it is not "no prints here".
   const way = things.find((t) => t.id === 'herdway');
@@ -255,6 +255,22 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   // ISKA where something is about: whatever it was doing, it is doing no longer.
   for (const kind of [...placed]) if (w.words[`iska.${kind}`]) rules.push({ on: 'iska', if: [{ life: kind, held: true }], do: [{ say: w.words[`iska.${kind}`] }] });
   return { ...def, spawns, things, rules, scene: { ...def.scene, layers, when } };
+}
+
+const ICED: Cond = { not: { thaw: 3 } };
+/** Where a hole could be cut in the ice of a mere or a river, and fished through: the thing, the hole as drawn, and what the words do to it. */
+export function iceHole(w: WildlifeDef, id: string, x: number, y: number): { thing: ThingDef; when: NonNullable<RoomDef['scene']['when']>; rules: Rule[] } {
+  const hole = `hole.${id}`;
+  return {
+    thing: { id: 'hole', nouns: ['hole'], x, y, reach: 30, hidden: true, look: w.words.holeLook, lookWhen: [{ if: [{ due: hole }], look: w.words.holeSkinned }] },
+    when: [{ if: [{ flag: hole }, ICED, { not: { due: hole } }], props: [{ t: 'icehole', x, y, v: 'cut' }] }, { if: [{ flag: hole }, ICED, { due: hole }], props: [{ t: 'icehole', x, y, v: 'skin' }] }],
+    // ISKA over an open hole closes it again: water stills, and is ice.
+    // VETH breaks it open. Both before what the mere has to say to either word.
+    rules: [
+      { on: 'iska', if: [{ flag: hole }, ICED, { not: { due: hole } }], do: [{ set: hole, to: 1 }, { say: w.words.iskaHole }] },
+      { on: 'veth', if: [{ wild: 'atHole' }], do: [{ run: 'wildHole' }] },
+    ],
+  };
 }
 
 const listed = (xs: string[]): string => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('; ')}; and ${xs[xs.length - 1]}`);
@@ -342,7 +358,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Anything wild minds movement more than it minds a shape: somebody standing still can be a good
   // deal nearer than somebody walking, and nearer still if they are hushed.
   // In a fog they let somebody come nearer still.
-  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim) * (hasPerk(sim, 'lightfoot') ? 0.8 : 1);
+  const shy = h.shy * (hushed(sim) ? 0.4 : p.act === 'walk' ? 1 : 0.6) * shyIn(sim) * (hasPerk(sim, 'lightfoot') ? 0.8 : 1) * (Number(sim.state.flags.hare ?? 0) > sim.state.tick ? 0.3 : 1);
   // Just come into the place, they have not taken it in yet.
   if ((ai.settle ?? 0) > 0) ai.settle--;
   const tick = sim.state.tick;
@@ -424,7 +440,7 @@ export function beastAI(sim: Sim, a: ActorState, def: EnemyDef): void {
         ai.mode = M.fly;
         ai.vx = (side === 'w' ? -1 : 1) * (2 + sim.rand() * 0.8);
       }
-      sim.sound('swing');
+      sim.sound('wings', placed(sim, a.x, a.y));
       return;
     }
     ai.mode = M.flee;
@@ -578,10 +594,10 @@ export function snareState(sim: Sim, room = sim.state.room): 'none' | 'wait' | '
   if (!w || !set) return 'none';
   if (darkBetween(set, sim.state.tick) < w.snare.wait) return 'wait';
   const spawns = roomOf(sim.content, room)?.spawns ?? [];
-  if (!spawns.some((s) => s.kind === w.snare.takes)) return 'empty';
+  if (!spawns.some((s) => s.kind === w.snare.takes) || countryOf(sim)?.thin(sim, room)) return 'empty';
   const at = parseWild(room) ?? [0, 0];
   const roll = mix(set, at[0], at[1], 77) / 4294967296;
-  if (spawns.some((s) => s.kind === w.snare.robber) && roll < 0.3) return 'robbed';
+  if (spawns.some((s) => s.kind === w.snare.robber) && roll < 0.3 && !sim.state.flags[`snare.${room}.ward`]) return 'robbed';
   return roll < 0.85 ? 'hare' : 'empty';
 }
 
@@ -604,13 +620,17 @@ export function wildEnter(sim: Sim): void {
   sim.state.flags[`snare.${id}.got`] = st === 'none' || st === 'wait' ? false : st;
 }
 
+/** Summer and autumn: no ice on anything. */
+const open = (sim: Sim): boolean => thawAt(sim) > 2;
+
 /** The wild's own questions, for Cond { wild } (see types.ts). */
 export function wildTest(sim: Sim, q: string): boolean {
   const w = sim.content.wildlife;
   if (!w) return false;
   const id = sim.state.room;
   const here = (t: string): boolean => (sim.room.things ?? []).some((x) => x.id === t);
-  const holeOpen = !!sim.state.flags[`hole.${id}`] && Number(sim.state.flags[`hole.${id}`]) > sim.state.tick;
+  const water = open(sim);
+  const holeOpen = !water && !!sim.state.flags[`hole.${id}`] && Number(sim.state.flags[`hole.${id}`]) > sim.state.tick;
   switch (q) {
     case 'snared':
       return !!sim.state.flags[`snare.${id}`];
@@ -619,15 +639,15 @@ export function wildTest(sim: Sim, q: string): boolean {
     case 'hole':
       return here('hole') && holeOpen;
     case 'canChop':
-      return here('hole') && !holeOpen && w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0);
+      return here('hole') && !holeOpen && !water && w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0);
     case 'canVeth':
-      return here('hole') && !holeOpen && !w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0) && sim.p.words.includes('word:veth');
+      return here('hole') && !holeOpen && !water && !w.fish.cut.some((t) => (sim.p.inv[t] ?? 0) > 0) && sim.p.words.includes('word:veth');
     case 'atHole': {
       const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
-      return !!t && !holeOpen && sim.within(t.x, t.y, (t.reach ?? 30) + 10);
+      return !!t && !holeOpen && !water && sim.within(t.x, t.y, (t.reach ?? 30) + 10);
     }
     case 'canFish':
-      return here('hole') && holeOpen && (sim.p.inv[w.fish.line] ?? 0) > 0;
+      return here('hole') && (holeOpen || water) && (sim.p.inv[w.fish.line] ?? 0) > 0;
     case 'meat':
       return Object.keys(sim.p.inv).some((k) => (sim.p.inv[k] ?? 0) > 0 && sim.content.items[k]?.kind === 'food' && !!w.words[`cook.${k}`]);
   }
@@ -788,6 +808,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
     if (take) {
       sim.state.flags[`snare.${id}`] = false;
       sim.state.flags[`snare.${id}.got`] = false;
+      delete sim.state.flags[`snare.${id}.ward`];
       sim.setThing('snare', false);
       sim.give(w.snare.item);
       return void sim.say(w.words.snareUp), true;
@@ -797,6 +818,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
   if (st === 'hare' && !sim.fits(w.snare.takes)) return void sim.say(sim.text('tooHeavy', sim.named(w.snare.takes, 1, true))), true;
   sim.state.flags[`snare.${id}`] = false;
   sim.state.flags[`snare.${id}.got`] = false;
+  delete sim.state.flags[`snare.${id}.ward`];
   sim.setThing('snare', false);
   sim.give(w.snare.item);
   sim.sound('take');
@@ -811,10 +833,11 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
 }
 
 /** Cutting a hole in the ice, with a blade or the word that breaks things. */
-export function cutHole(sim: Sim, how: 'blade' | 'veth', afoot: string | null = null): boolean {
+export function cutHole(sim: Sim, how: 'blade' | 'veth' | 'flame', afoot: string | null = null): boolean {
   const w = sim.content.wildlife;
   const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
   if (!w || !t) return false;
+  if (open(sim)) return void sim.say(w.words.cutNoIce), true;
   const key = `hole.${sim.state.room}`;
   if (Number(sim.state.flags[key] ?? 0) > sim.state.tick) return void sim.say(w.words.holeOpen), true;
   const skinned = !!sim.state.flags[key];
@@ -823,17 +846,18 @@ export function cutHole(sim: Sim, how: 'blade' | 'veth', afoot: string | null = 
   if (how === 'blade' && afoot && !sim.within(t.x, t.y, (t.reach ?? 30) + 4)) return void sim.approach({ x: t.x, y: t.y, d: 24 }, afoot), true;
   sim.state.flags[key] = sim.state.tick + w.fish.open;
   sim.setThing('hole', true);
-  sim.sound(how === 'veth' ? 'word' : 'hit');
-  sim.say(skinned ? w.words.cutAgain : how === 'veth' ? w.words.cutVeth : w.words.cutBlade);
+  sim.sound('break.ice');
+  sim.say(how === 'flame' ? w.words.cutFlame : skinned ? w.words.cutAgain : how === 'veth' ? w.words.cutVeth : w.words.cutBlade);
   return true;
 }
 
 /** An hour sat at a hole in the ice with a line down it. */
 function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
   const t = (sim.room.things ?? []).find((x) => x.id === 'hole');
-  if (!t) return void sim.say(w.words.fishNoIce), true;
+  if (!t) return void sim.say(open(sim) ? w.words.fishNoWater : w.words.fishNoIce), true;
   const key = `hole.${sim.state.room}`;
-  if (!(Number(sim.state.flags[key] ?? 0) > sim.state.tick)) return void sim.say(w.words.fishNoHole), true;
+  const water = open(sim);
+  if (!water && !(Number(sim.state.flags[key] ?? 0) > sim.state.tick)) return void sim.say(w.words.fishNoHole), true;
   if (!((sim.p.inv[w.fish.line] ?? 0) > 0)) return void sim.say(w.words.fishNoLine), true;
   if (!sim.within(t.x, t.y, (t.reach ?? 30) + 4)) {
     if (afoot) return void sim.approach({ x: t.x, y: t.y, d: 24 }, afoot), true;
@@ -843,28 +867,29 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
   sim.passTime(w.fish.hour);
   sim.state.flags['hero.pose'] = 'sit';
   // The hole stays open as long as somebody keeps the ice off it.
-  sim.state.flags[key] = Math.max(Number(sim.state.flags[key]), sim.state.tick + w.fish.open / 2);
+  if (!water) sim.state.flags[key] = Math.max(Number(sim.state.flags[key]), sim.state.tick + w.fish.open / 2);
+  // They come to a light held over it (the Light spell), as they do not by day or in the dark.
   // Every fish taken from a hole leaves fewer that day to come to it.
   const day = Math.floor(sim.state.tick / DAY_LENGTH);
   const [d0, n0] = String(sim.state.flags[`fished.${sim.state.room}`] ?? '0:0').split(':').map(Number);
   const taken = d0 === day ? n0 : 0;
-  const odds = w.fish.odds * (sim.daylight() < 0.5 ? 0.7 : 1) * 0.5 ** taken;
+  const odds = w.fish.odds * (spelt(sim, 'hole.lit') ? 1.3 : sim.daylight() < 0.5 ? 0.7 : 1) * 0.5 ** taken;
   if (sim.rand() < odds) {
     sim.state.flags[`fished.${sim.state.room}`] = `${day}:${taken + 1}`;
     sim.give(w.fish.catch);
     sim.sound('take');
     sim.award('wild.fished', 2);
     gainSkill(sim, 'tracking', 8);
-    sim.say(w.words.fishCatch);
-  } else sim.say(w.words.fishNone);
+    sim.say(water ? w.words.fishCatchOpen : w.words.fishCatch);
+  } else sim.say(water ? w.words.fishNoneOpen : w.words.fishNone);
   return true;
 }
 
 /** Meat cooked at a fire, and eaten hot: more to it, and the warmth goes all the way down. */
-function cook(sim: Sim, w: WildlifeDef, item: string): boolean {
-  const said = w.words[`cook.${item}`];
+export function cook(sim: Sim, w: WildlifeDef, item: string, bySpell?: string): boolean {
+  const said = bySpell ?? w.words[`cook.${item}`];
   if (!said || !((sim.p.inv[item] ?? 0) > 0)) return false;
-  if (!all(sim, [{ fire: true }])) return void sim.say(w.words.cookNoFire), true;
+  if (!bySpell && !all(sim, [{ fire: true }])) return void sim.say(w.words.cookNoFire), true;
   const use = sim.content.items[item].use ?? [];
   const heal = use.reduce((n, e) => n + ('heal' in e ? e.heal : 0), 0);
   sim.lose(item);
@@ -953,7 +978,7 @@ export function wildLine(sim: Sim, line: string): string {
   if (/^\s*(?:take up|lift|collect|pull up)\s+(?:the\s+|my\s+)?(?:snare|trap)s?\b/i.test(line)) return 'take trap';
   if (/^\s*(?:check|see to|empty|go to|visit)\s+(?:the\s+|my\s+)?(?:snare|trap)s?\b/i.test(line)) return 'check trap';
   // "Cut a hole in the ice", "break the ice", "make a hole".
-  if (/^\s*(?:cut|chop|hack|break|smash|make|bore|open)\s+(?:a\s+|the\s+)?(?:hole|ice|tarn)\b/i.test(line) && (sim.room.things ?? []).some((t) => t.id === 'hole')) return 'chop hole';
+  if (/^\s*(?:cut|chop|hack|break|smash|make|bore|open)\s+(?:a\s+|the\s+)?(?:hole|ice|tarn|river)\b/i.test(line) && (sim.room.things ?? []).some((t) => t.id === 'hole')) return 'chop hole';
   // "Go fishing", "fish through the hole", "ice fish".
   if (/^\s*(?:go\s+fishing|ice\s*fish(?:ing)?|fish\b.*|drop\s+(?:a|the|my)\s+line.*|sit\s+and\s+fish.*)$/i.test(line)) return 'fish';
   return line;
@@ -968,11 +993,11 @@ export function wildAbout(sim: Sim): string {
   const st = sim.state.flags[`snare.${sim.state.room}`] ? snareState(sim) : 'none';
   if (st !== 'none') out.push(st === 'hare' ? w.words.aboutSnareHare : w.words.aboutSnare);
   // Signs of what is not to be seen just now: a hare's run, until new snow lies on it, and fish going by under the ice.
-  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(w.words.aboutRun);
+  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim) && !countryOf(sim)?.thin(sim, sim.state.room)) out.push(saidAt(w.signs.run, ...here));
   const ice = (sim.room.things ?? []).some((t) => t.id === 'hole') && !wildTest(sim, 'hole');
-  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(w.words.aboutFish);
+  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(saidAt(w.signs.fish, ...here));
   const ravens = ravensNear(sim);
-  if (ravens.length) out.push(w.words.ravensAfar.replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
+  if (ravens.length) out.push(saidAt(w.signs.ravens, ...here).replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
   return out.join(' ');
 }
 

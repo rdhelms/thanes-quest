@@ -2,6 +2,8 @@
 // and the way past that comes out of that. Keyed by the pass's cell. Further out, the passes are
 // held as the marches' `holds` have it.
 
+import { since } from './days';
+import { RAGNA_HOME, WAITING } from './ragna';
 import type { CharDef, Cond, CrossingDef, EnemyDef, TollDef } from '../../engine/types';
 
 const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
@@ -19,10 +21,13 @@ const BROKEN: Cond = { flag: 'winter.broken' };
 /** What pays a toll, and how it is offered: as at any pass. */
 const PAY = ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy gap', 'buy'];
 
+const NAMED = ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'];
+
 /** Having carried one of their own home gets anybody through any gap held by reavers. Every Eldmark reaver has heard. */
-const ragna = (said: string): TollDef['answers'] => [
-  { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.fought' } }], free: true, say: said },
-  { on: ['ask reaver ragna', 'ask bandit ragna', 'ask reaver sledge', 'ask bandit sledge'], if: [{ flag: 'bier.fought' }], say: '"We heard about the sledge at Thorn Dell." That is all anybody says, and nobody moves out of your way.' },
+const ragna = (said: string, going = '"They\'re taking her home?" Nobody says anything for a while. "Go on through, then. Keep your silver."'): TollDef['answers'] => [
+  { on: NAMED, if: RAGNA_HOME, free: true, say: said },
+  { on: NAMED, if: WAITING, free: true, say: going },
+  { on: NAMED, if: [since('bier.fought')], say: '"We heard about the sledge at Thorn Dell." That is all anybody says, and nobody moves out of your way.' },
 ];
 
 /** Folk of the passes, as foes: whoever speaks for the rest. */
@@ -117,7 +122,7 @@ const drovers: CrossingDef = {
   ],
   rules: [
     {
-      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], if: [shut(DROVERS), near('rings'), SPARK],
+      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], aim: { at: 'light the fire', use: 'hearth' }, if: [shut(DROVERS), near('rings'), SPARK],
       do: [
         { run: 'letBy', arg: wild(DROVERS) }, { warm: 20 },
         { say: 'The wood under the stone is as dry as the day it was split, and it goes up at the first spark. The wolves get up. They look at the fire, not at you, and one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers\' mothers, when there were still droves to wait for. The road south is open.' },
@@ -139,7 +144,7 @@ const tollhouse: CrossingDef = {
   name: 'The Toll-House',
   thaw: { if: [BROKEN], let: true, do: [{ set: 'tollhouse.wiped' }], say: 'Nobody is sitting on the chain, and the chain is down. On the board by the door somebody has wiped out the chalk with a sleeve.' },
   hold: 'reavers',
-  opening: 'A toll-house stands at the mouth of the gap: four stone walls, roofless. Two posts stand across the road from it with a chain slung between them, and a board is nailed up on the wall beside the door.',
+  opening: 'A toll-house stands at the mouth of the gap: four stone walls, roofless. Two posts stand across the road from it, to carry a chain, and a board is nailed up on the wall beside the door.',
   look: 'Reavers have the toll-house. Smoke goes up from the fire they keep inside the walls, and one of them sits on the chain. Whoever goes %s goes under that chain.',
   let: 'The chain is down in the snow, and the way %s is open. The toll-house is empty again.',
   beaten: 'The toll-house is empty, and the chain is down in the snow. The way %s is open.',
@@ -164,6 +169,8 @@ const tollhouse: CrossingDef = {
     { id: 'house', nouns: ['hall', 'hut'], x: 252, y: 104, reach: 400, look: 'A toll-house, built of the same grey stone as the wall, square and plain. The roof has gone, and the door with it, and somebody has been burning the rafters.' },
   ],
   rules: [
+    { on: ['enter hall', 'enter', 'enter door'], if: [shut(TOLLHOUSE)], do: [{ say: 'They have their fire in there, and nobody is asking you in to it.' }] },
+    { on: ['enter hall', 'enter', 'enter door'], do: [{ say: 'You look in at the door. Four walls, no roof, and a black place on the floor where the fire was.' }] },
     { on: ['read rota', 'read sign', 'look rota', 'read inscription'], if: [near('board'), { flag: 'tollhouse.wiped' }], do: [{ say: 'Painted, in letters faded almost to nothing: A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING.\n\nThe chalk over it is a grey smear, where somebody wiped it off with a sleeve.' }] },
     { on: ['read rota', 'read sign', 'look rota', 'read inscription'], if: [near('board')], do: [{ say: 'Painted, in letters faded almost to nothing: A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING.\n\nAnd over all of it, in chalk, in letters a hand high: ALL OF IT.' }] },
     { on: ['read rota', 'read sign'], do: [{ say: 'You will have to go nearer. The paint is very faded.' }] },
@@ -193,6 +200,8 @@ const tollhouse: CrossingDef = {
 // -------------------------------------------------------------------------------------------
 
 const ELDMARK = '1,-6';
+/** The ground has dried, and what is left of Eldmark has gone home, with the Thane looking on. */
+const HOMEWARD: Cond = { flag: 'eldmark.home' };
 const eldmark: CrossingDef = {
   name: 'Eldmark Nick',
   hold: 'reavers',
@@ -212,20 +221,24 @@ const eldmark: CrossingDef = {
   far: 'Black smoke goes up from the foot of it, %s, the way painted wood burns.',
   mark: 'none',
   keeps: ['A reaver stands between you and the nick, by the fire.', '%s stand between you and the nick, by the fire, and watch you.'],
-  props: [{ t: 'timbers', x: 70, y: 146 }],
-  when: [{ if: [{ any: [shut(ELDMARK), let_(ELDMARK)] }], props: [{ t: 'campfire', x: 214, y: 134 }] }, { if: [open(ELDMARK), { not: let_(ELDMARK) }], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }],
+  left: { if: [HOMEWARD], look: 'The way %s through the nick is open, and nobody sits by it. Where the sledge stood two ruts begin, and go down out of the nick and away east.' },
+  when: [{ if: [{ not: HOMEWARD }], props: [{ t: 'timbers', x: 70, y: 146 }] }, { if: [HOMEWARD], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }, { if: [{ not: HOMEWARD }, { any: [shut(ELDMARK), let_(ELDMARK)] }], props: [{ t: 'campfire', x: 214, y: 134 }] }, { if: [open(ELDMARK), { not: let_(ELDMARK) }], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }],
   things: [
     {
       id: 'theirfire', nouns: ['hearth'], x: 214, y: 136, reach: 400, look: 'A fire of house-beams, painted once, burning with a black smoke. They feed it one beam at a time, and watch the snow below the nick while they do it.',
+      lookWhen: [{ if: [HOMEWARD], look: 'Ash, and the nails out of a good many houses.' }],
       tryWhen: [{ if: [{ flag: 'eldmark.watch' }, shut(ELDMARK)], try: ['keep watch'] }],
     },
+    { id: 'ruts', nouns: ['tracks'], x: 70, y: 150, reach: 400, if: [HOMEWARD], look: 'Two ruts, deep in the soft ground, and the prints of fourteen people pulling. They go down out of the nick and away east, and they do not stop anywhere that you can see.' },
     {
-      id: 'timbers', nouns: ['sledge', 'door', 'adit'], x: 70, y: 146, reach: 40, try: ['look at the door'],
+      id: 'timbers', if: [{ not: HOMEWARD }], nouns: ['sledge', 'door', 'adit'], x: 70, y: 146, reach: 40, try: ['look at the door'],
       look: 'House-timbers, roped down on a sledge: beams with the adze marks still on them, a lintel, doorposts with the hinge-marks. On top is a door of oak boards, studded with iron, and cut all over with names, every one in a different hand.',
     },
   ],
   rules: [
     { on: ['look door', 'read door', 'read inscription', 'look sledge', 'read name', 'look name', 'read name door', 'look name door'], if: [near('timbers')], do: [{ say: 'Names, cut into the oak with knives: hundreds of them, small and close, up to the height a child could reach and over the top of the lintel-rail. Some are cut deep and some are only scratched. At the bottom, newest, smallest: ASGERD, and under it, ASGERD\'S MOTHER, as if the one who cut it had not known her name.' }] },
+    // Wood is wanted at this fire whether or not it is the toll.
+    { on: ['give woodpile asgerd', 'give woodpile hearth', 'use woodpile', 'use|drop|store woodpile hearth|sledge', 'light woodpile', 'light hearth woodpile', 'feed hearth', 'feed hearth woodpile'], if: [let_(ELDMARK), { has: 'firewood' }, { not: BROKEN }], do: [{ lose: 'firewood' }, { set: 'eldmark.wood' }, { say: 'You put the wood down by the fire. Asgerd puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight.' }] },
     { on: ['take door', 'push door', 'pull door', 'take sledge', 'push sledge'], do: [{ say: 'It is the last thing of Eldmark that is not ash, and they are sitting round it.' }] },
     { on: ['watch', 'watch *'], if: [shut(ELDMARK), { flag: 'eldmark.watch' }], do: [
       { say: 'You sit up with the fire. They are asleep before you have your hands out to it, all of them, sitting up, the way people sleep who have not lain down in a month.\n\nTwice in the night the dead come up out of the dark below the nick: slow, one behind another, not looking at the fire, or at you, going north. You do not wake anybody. You feed the fire, a beam at a time.' },
@@ -236,15 +249,15 @@ const eldmark: CrossingDef = {
     { on: ['watch', 'watch *'], do: [{ say: 'You have done your night\'s watch here.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The snow of the nick shows its tracks: bare feet and boots and rag-bound feet, going north up it in the dark, a few at a time, for a long time. Beside the fire, small prints walk round and round the sledge, and stop, and go north with the rest.' }] },
   ],
-  npcs: [{ char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK)] }],
+  npcs: [{ char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK), { not: HOMEWARD }] }],
   toll: {
     keeper: 'asgerd',
     goods: ['firewood'],
     instead: true,
     ask: '"Your silver," says the woman. "All of it. Silver doesn\'t burn, but there\'s a man at the Ferry who sells wood for it, when he\'s sober." You have %n silver.',
     askGoods: '"Is that wood?" The woman is on her feet. "Put it down here, and keep your silver. Silver doesn\'t burn." She is looking at %t as if it were a meal.',
-    paid: 'She takes the purse and weighs it in her hand without opening it, and puts it inside her coat. "Go on, then," she says, and sits down by the fire again. "Mind the dead up there. They come up the nick after dark, and they don\'t stop for anybody."',
-    paidGoods: 'You put the wood down by the fire. She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight. "Go on through," she says, without looking up. "Mind the dead. They come up the nick after dark, and they don\'t stop for anybody."',
+    paid: 'She takes the purse and weighs it in her hand without opening it, and puts it inside her coat. "Go on, then," she says, and sits down by the fire again. "Mind the dead up there. They come up the nick after dark. Stand still and most of them go by."',
+    paidGoods: 'You put the wood down by the fire. She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight. "Go on through," she says, without looking up. "Mind the dead. They come up the nick after dark. Stand still and most of them go by."',
     broke: '"No wood, and no silver." She looks at you properly for the first time: at the snow on you, and how far you have walked. Then she looks at the two behind her, grey in the face and swaying where they stand. "Then sit up with the fire tonight," she says, "so they can lie down. And go through at first light."',
     brokeHas: '"No wood, and no silver." She looks at what you have: %g. "None of that burns." Then she looks at the two behind her, grey in the face and swaying where they stand. "Sit up with the fire tonight," she says, "so they can lie down. And go through at first light."',
     brokeDo: [{ set: 'eldmark.watch' }, { note: 'You can keep watch by their fire tonight.' }],
@@ -287,10 +300,15 @@ const stag: CrossingDef = {
       lookWhen: [{ if: [let_(STAG)], look: 'The spring\'s ice lies broken in shards where the stag was. There is a trail across the snow from it, up into the rocks.' }],
       tryWhen: [{ if: [let_(STAG)], try: [] }],
     },
+    {
+      id: 'cleft', nouns: ['crag', 'hole'], x: 122, y: 106, reach: 60,
+      look: 'A black cleft in the rock, as tall as you are, with icicles over it like teeth: it is where the spring comes out. It goes back about the length of an arm, and after that there is only room in it for ice.',
+      lookWhen: [{ if: [{ thaw: 1 }], look: 'A black cleft in the rock, as tall as you are, with the spring running out of it. It goes back about the length of an arm, and after that there is only room in it for water.' }],
+    },
   ],
   rules: [
     {
-      on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], if: [shut(STAG), near('spring')],
+      on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], aim: { at: 'melt the ice', use: 'thaw', nouns: ['stag', 'tarn'] }, if: [shut(STAG), near('spring')],
       do: [
         { say: 'You go at the ice with your heels and with whatever you have, and it is a long hour\'s work, with the wolves watching every stroke. At last it gives with a crack like a branch, and the stag tips forward out of it onto the snow.' },
         { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(STAG) },
@@ -299,6 +317,8 @@ const stag: CrossingDef = {
     },
     { on: ['attack tarn', 'attack stag', 'chop tarn', 'melt tarn', 'take stag', 'pull stag'], if: [shut(STAG)], do: [{ say: 'You would have to be standing on the ice to get at it.' }] },
     { on: ['give venison wolf', 'drop venison', 'give venison'], if: [shut(STAG), { has: 'venison' }], do: [{ lose: 'venison' }, { say: 'You throw the meat up into the gap. It is gone before it lands, and the wolf that has it is gone with it, with two others after it. The rest look at you, and then down at the stag in the ice. One meal does not go far among so many.' }] },
+    { on: ['enter crag', 'enter hole', 'climb crag', 'enter'], do: [{ say: 'You get your head and one shoulder into the cleft, and that is all of you that is going. It is as dark as a boot in there, and it smells of stone.' }] },
+    { on: 'orun', if: [let_(STAG)], do: [{ say: 'ORUN. The spring is running, and there is nothing in it but water. Wolves have been down to drink.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The ice goes clear. Under the stag the spring is still running, a finger\'s width, where nothing can drink from it. Round the ice the snow is trodden into a ring by wolves walking round and round it.' }] },
   ],
 };
@@ -508,12 +528,19 @@ export const crossingFolk: Record<string, CharDef> = {
   asgerd: {
     id: 'asgerd',
     name: 'Asgerd',
-    nouns: ['asgerd', 'woman'],
+    nouns: ['asgerd', 'woman', 'reaver', 'bandit'],
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A tall woman sitting by a fire of house-beams, with frost in her eyebrows and an iron key on a thong at her neck. The others have gone to lie down out of the wind.',
     talk: [
+      {
+        if: [BROKEN, { thaw: 2 }, since('winter.broken')],
+        say: '"Dry," says Asgerd, and stamps on it, to show you. "Near enough." The others have the traces over their shoulders already. "We said we\'d not go without telling somebody. There\'s only you comes up here."\n\nThe sledge goes down out of the nick a yard at a time, and away east, with the door on top of it and every name in Eldmark the right way up. She walks behind, with her hand on it. She said it was three days.',
+        do: [{ set: 'eldmark.home' }, { muster: true }, { sound: 'quest' }],
+      },
       { if: [BROKEN], say: '"The sledge wants dry ground," says Asgerd. "Then we go home, and see what there is of it."' },
       { if: [{ flag: 'eldmark.watched' }], say: '"You sat up," says Asgerd. "Nobody\'s done that for us since we left." She puts a beam on. "Go on, if you\'re going. They come up after dark."' },
+      { if: [{ flag: 'eldmark.wood' }], say: '"That\'s a beam we\'ve still got," says Asgerd. "Go on, if you\'re going."' },
+      { if: [{ flag: `free.${wild(ELDMARK)}` }], say: '"Keep your silver," says Asgerd. "Go on, if you\'re going."' },
       { say: '"You paid," says Asgerd. "Go on, if you\'re going."' },
     ],
     topics: {
@@ -535,6 +562,7 @@ export const crossingFolk: Record<string, CharDef> = {
     },
     shrug: '"Ask the door," says Asgerd. "It knows more names than I do."',
     menu: [
+      { label: 'Give her the wood', say: 'give firewood to asgerd', if: [{ has: 'firewood' }, { not: BROKEN }] },
       { label: 'The door', say: 'ask asgerd about door' },
       { label: 'The dead', say: 'ask asgerd about wight' },
     ],

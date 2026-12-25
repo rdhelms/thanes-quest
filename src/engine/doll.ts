@@ -121,6 +121,7 @@ interface HumanSpec {
   apron?: number;
   eyes?: [number, number];
   hunch?: boolean;
+  pack?: number;
   /** Always carries a drawn blade. */
   armed?: boolean;
   /** Shift every clothing tone (negative = darker). */
@@ -235,6 +236,15 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.seg(CX - 3, 17 + b, CX - 4.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 3.6, sp.cloak, 1);
       P.seg(CX - 3.6, 17 + b, CX - 5.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 1.4, sp.cloak, 0);
     }
+    // On the back, over whatever is worn there; it rides higher the fuller it is.
+    if (sp.pack) {
+      P.bias = 0;
+      const [w, h] = [2.2 + sp.pack * 1.1, 3 + sp.pack * 1.3];
+      P.ell(CX - 3 - w * 0.7, 20 - sp.pack * 0.4 + b, w, h, R.leather, 1);
+      P.rect(CX - 3 - w * 1.5, 19 - sp.pack * 0.4 + b, CX - 3, 20 - sp.pack * 0.4 + b, R.leather, 0);
+      if (sp.pack > 2) P.rect(CX - 7.5, 12 + b, CX - 2, 14.5 + b, R.cream, 1, 1);
+      P.bias = bias;
+    }
     // torso
     P.rect(CX - 3, 15 + b, CX + 2, 25 + b, sp.tunic, 2, 1);
     if (!sp.dress) P.rect(CX - 3, 25 + b, CX + 3, 28 + b - (sit || kneel ? 2 : 0), sp.tunic, 1);
@@ -311,6 +321,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     const aL = walk ? [-1, 0, 1, 0][f] : 0;
     const aR = -aL;
     P.bias = bias;
+    // From in front, a full pack stands up behind the shoulders.
+    if (sp.pack && sp.pack > 1 && front) P.rect(CX - 3.5 - sp.pack * 0.8, 15.5 - sp.pack * 1.2 + b, CX + 3.5 + sp.pack * 0.8, 24 + b, R.leather, 0, 1);
     if (sp.cloak !== undefined && front) P.rect(CX - 5, 16 + b, CX + 5, (sit || kneel ? 27 : 29) + b, sp.cloak, 0);
     if (sit && sp.dress) {
       // The skirt over the knees, and the boots under its hem.
@@ -368,6 +380,17 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     if (sp.cloak !== undefined && !front) {
       P.rect(CX - 5, 15 + b, CX + 5, 30 + b, sp.cloak, 1, 2);
       P.rect(CX - 0.5, 19 + b, CX + 0.5, 30 + b, sp.cloak, 0);
+    }
+    if (sp.pack) {
+      P.bias = 0;
+      const w = 2.4 + sp.pack * 0.9;
+      if (front) for (const x of [-2.5, 2]) P.rect(CX + x, 15 + b, CX + x + 1, 21 + b, R.leather, 1);
+      else {
+        P.rect(CX - w, 17 - sp.pack + b, CX + w, 22 + sp.pack + b, R.leather, 1, 1);
+        P.rect(CX - w, 19 - sp.pack + b, CX + w, 20 - sp.pack + b, R.leather, 0);
+        if (sp.pack > 2) P.rect(CX - w - 0.5, 12 + b, CX + w + 0.5, 14.5 + b, R.cream, 1, 1);
+      }
+      P.bias = bias;
     }
     // arms
     const swingArm = swing;
@@ -556,6 +579,36 @@ function deer(frame: number, F: number, size: number): Sprite {
   return raster(P.shapes, WW, 30, 1, 16, g + 6, [R.ink, 0], size);
 }
 
+/** A sheep in her winter wool: a cloud on four short dark legs, with a dark face at the front of it. */
+function sheep(frame: number, F: number, size: number): Sprite {
+  const P = new Pose();
+  P.dy = 2;
+  const f = frame & 3;
+  const a = [1.6, 0.5, -1.6, -0.5][f];
+  const b = f & 1 ? -0.5 : 0;
+  const g = 15;
+  // far legs
+  P.seg(14, 10 + b, 14 - a, g - 0.5, 1.3, R.fur, 0);
+  P.seg(6.5, 10 + b, 6.5 + a, g - 0.5, 1.3, R.fur, 0);
+  // wool, in lumps
+  P.ell(10, 7.2 + b, 7.4, 4.2, F, 2);
+  P.ell(4.6, 7.4 + b, 3.4, 3.6, F, 2);
+  P.ell(8, 4.4 + b, 3.2, 2, F, 3);
+  P.ell(13, 4.6 + b, 3, 2, F, 3);
+  P.ell(15, 7 + b, 3, 3.6, F, 2);
+  P.ell(9.6, 10.2 + b, 6, 1.4, F, 1, true);
+  // face and ear
+  P.ell(18.6, 4.6 + b, 2, 2.4, R.fur, 1);
+  P.rect(19, 5 + b, 21, 7 + b, R.fur, 1);
+  P.seg(17.4, 3 + b, 15.8, 3.8 + b, 1.2, R.fur, 0);
+  P.ell(17.6, 2.4 + b, 1.6, 1.1, F, 3);
+  P.rect(19, 3.8 + b, 19.8, 4.6 + b, R.ink, 0);
+  // near legs
+  P.seg(13, 10.5 + b, 13 + a, g - 0.5, 1.5, R.fur, 1);
+  P.seg(7.6, 10.5 + b, 7.6 - a, g - 0.5, 1.5, R.fur, 1);
+  return raster(P.shapes, 24, 19, 1, 11, g + 2, [R.ink, 0], size);
+}
+
 /** A bear: the wolf's box, filled a good deal fuller. Meant to be drawn large. */
 function bear(frame: number, F: number, size: number): Sprite {
   const P = new Pose();
@@ -740,6 +793,7 @@ function resolve(c: CharSpec): HumanSpec {
     apron: c.apron && R[c.apron],
     eyes: c.eyes && [R[c.eyes], 3],
     hunch: c.hunch,
+    pack: c.pack,
     armed: c.armed,
     bias: c.bias,
     outline: c.outline && [R[c.outline], 1],
@@ -772,9 +826,9 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
     for (let y = 0; y < s.h; y++) cells.set(s.cells.subarray(y * s.w, (y + 1) * s.w), (s.h - 1 - y) * s.w);
     return { ...s, cells, oy: s.h - 2 };
   }
-  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer') {
+  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep') {
     const f = act === 'walk' ? frame : 1;
-    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
+    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
     // Lying down, for the night or out of the wind: the legs folded under.
     if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;

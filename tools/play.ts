@@ -27,6 +27,7 @@ import { Shell } from '../src/engine/shell';
 import type { ActorState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 const DIRS: Record<string, [string, number, number]> = {
   north: ['ArrowUp', 0, -1], south: ['ArrowDown', 0, 1], east: ['ArrowRight', 1, 0], west: ['ArrowLeft', -1, 0],

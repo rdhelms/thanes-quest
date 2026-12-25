@@ -14,7 +14,7 @@
 // tools/browser.cjs does.
 
 import { createServer, type Server } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { extname, join, resolve } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
@@ -24,6 +24,8 @@ import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import type { GameState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
+import { weigh } from './budget';
 
 const DIST = resolve(process.env.DIST ?? 'dist');
 const SLOW = Number(process.env.SLOW ?? 6);
@@ -35,11 +37,12 @@ const ONLY = process.env.ONLY ?? '';
  * longer than that is a tick shown late. Raise one only for something worth the wait.
  */
 const BUDGET: Record<string, number> = {
-  'load: sent, KB': 500,
   'load: something to see, ms': 1500,
-  'load: title, ms': 5300,
-  'load: playable, ms': 6500,
+  'load: title, ms': 3500,
+  'load: first words, ms': 4200,
+  'load: walking, ms': 6500,
   'again: title, ms': 2000,
+  'again: walking, ms': 3300,
   'frame: middling, ms': 20,
   'frame: slowest in twenty, ms': 42,
   'frame: worst, ms': 150,
@@ -107,7 +110,7 @@ const brink = (x: number, y: number, tick: number, sky: string): Sim => {
 const saved = (sim: Sim): Record<string, string> => ({
   'thanes-quest:save:auto': JSON.stringify({ v: 1, content: content.saveVersion, label: 'Measured', state: sim.state }),
   // No statistics: nothing that is not the game's own work.
-  'thanes-quest:settings': JSON.stringify({ stats: false }),
+  'thanes-quest:settings': JSON.stringify({ stats: false, waits: false }), // (A fight that waits is a picture standing still: the work is in one that does not.)
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -185,7 +188,7 @@ const busy = async (cdp: Page): Promise<{ at: number; task: number }> => {
 
 /** Read whatever box is up, until the game is going. */
 async function read(page: Page): Promise<void> {
-  for (let i = 0; i < 40 && (await page.evaluate(() => document.documentElement.classList.contains('boxed'))); i++) {
+  for (let i = 0; i < 80 && (await page.evaluate(() => document.documentElement.classList.contains('boxed'))); i++) {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
   }
@@ -194,9 +197,9 @@ async function read(page: Page): Promise<void> {
 /** Take up the saved game from the title. */
 async function goOn(page: Page, url: string): Promise<void> {
   await page.goto(url);
-  await page.waitForSelector('#panel .row');
+  await page.waitForSelector('#phone .act');
   await page.waitForTimeout(300);
-  await page.locator('#panel .row', { hasText: 'Continue' }).tap();
+  await page.locator('#phone .act', { hasText: 'Continue' }).tap();
   await page.waitForTimeout(700);
   await read(page);
 }
@@ -220,31 +223,43 @@ async function main(): Promise<void> {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const wanted = (name: string): boolean => name.includes(ONLY);
 
+  if (wanted('weight')) {
+    const files = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.js.br'));
+    const page = brotliCompressSync(readFileSync(join(DIST, 'index.html')), { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }).length;
+    for (const { part, kb, most } of weigh(files.map((name) => ({ name, bytes: statSync(join(DIST, 'assets', name)).size })), page)) {
+      BUDGET[`weight: ${part}, KB`] = most;
+      note('weight', `${part}, KB`, kb);
+    }
+  }
+
   if (wanted('load')) {
     // The middle one of three, each a phone that has never seen the game: the first page a browser opens is slower than the rest.
     const runs: number[][] = [];
     for (let i = 0; i < 3; i++) {
-      const { page, cdp, ctx } = await phone(browser, { 'thanes-quest:settings': '{"stats":false}' }, true);
-      let sent = 0;
-      cdp.on('Network.loadingFinished', (e: { encodedDataLength: number }) => (sent += e.encodedDataLength));
-      const drawn = (): Promise<number> => page.evaluate('window.__watch.first');
-      const now = (): Promise<number> => page.evaluate(() => performance.now());
-      await page.goto(url);
-      await page.waitForSelector('#panel .row');
-      await page.waitForTimeout(500);
-      const run = [sent / 1000, await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0), await drawn()];
-      const from = await now();
-      await page.locator('#panel .row').first().tap();
-      await page.waitForSelector('#panel .words');
-      run.push(run[2] + (await now()) - from);
-      await page.goto(url);
-      await page.waitForSelector('#panel .row');
-      runs.push([...run, await drawn()]);
+      const { page, ctx } = await phone(browser, { 'thanes-quest:settings': '{"stats":false}' }, true);
+      /** From the page being asked for: the title, the first words of a new saga, and the hero free to walk, for someone who reads none of it. */
+      const visit = async (): Promise<number[]> => {
+        await page.goto(url);
+        await page.waitForSelector('#phone .act');
+        const now = (): Promise<number> => page.evaluate(() => performance.now());
+        const title: number = await page.evaluate('window.__watch.first');
+        await page.locator('#phone .act', { hasText: 'Begin a new saga' }).tap();
+        await page.waitForSelector('#phone .words');
+        const words = await now();
+        await read(page);
+        return [title, words, await now()];
+      };
+      const paint = (): Promise<number> => page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0);
+      const first = await visit();
+      const seen = await paint();
+      // Everything has come before the second visit, as it will have.
+      await page.waitForLoadState('networkidle');
+      runs.push([seen, ...first, ...(await visit())]);
       await ctx.close();
     }
     const middle = (k: number): number => runs.map((r) => r[k]).sort((a, b) => a - b)[1];
-    ['sent, KB', 'something to see, ms', 'title, ms', 'playable, ms'].forEach((what, k) => note('load', what, middle(k)));
-    note('again', 'title, ms', middle(4));
+    ['something to see, ms', 'title, ms', 'first words, ms', 'walking, ms'].forEach((what, k) => note('load', what, middle(k)));
+    ['title, ms', 'first words, ms', 'walking, ms'].forEach((what, k) => note('again', what, middle(k + 4)));
   }
 
   for (const [name, sim] of Object.entries(scenes())) {

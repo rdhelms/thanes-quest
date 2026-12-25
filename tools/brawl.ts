@@ -1,15 +1,22 @@
 // A stand-in for a person in a fight. It sees what a person sees, and is as slow as one.
 
+import { beaten, moveOf } from '../src/engine/foes';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, Intent } from '../src/engine/types';
 
-export interface Skill { react: number; guards: boolean; drinks: boolean }
+export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; says?: boolean }
 export const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 export const DECENT: Skill = { react: 6, guards: true, drinks: true };
 /** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
 export const TAPPER: Skill = { react: 16, guards: false, drinks: false };
 
-const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead';
+/** Somebody whose fights wait for them, and who has learned what each sign means: answers every one, and strikes what is left open. */
+export const READER: Skill = { react: 2, guards: false, drinks: true, reads: true };
+
+/** `says`: and says ISKA, if they know it, as often as it can be said, once anything means them harm. */
+
+/** Still to be fought: not dead, nor running, nor on its knees. */
+const alive = (a: ActorState): boolean => a.kind === 'enemy' && a.act !== 'dead' && !beaten(a);
 
 /** Fight everything in the room. Returns health left (0 if dead) and how long it took. */
 export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; ticks: number; parries: number } {
@@ -18,6 +25,7 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
   let guardFor = 0;
   let sawWind = -1;
   let parries = 0;
+  let met = -1;
   const start = sim.state.tick;
   // HALT=n: walks n ticks at a time, then stands n ticks looking, as somebody does who walks by
   // tapping, or plays with a slow hand.
@@ -43,9 +51,25 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
       it.push({ t: 'say', line: 'drink potion' });
       wait = 14;
     }
+    if (who.says && p.words.includes('word:iska') && !(p.cd['word:iska'] > 0) && foes.some((f) => f.ai.seen > 0)) {
+      send([...it, { t: 'move', dx: 0, dy: 0 }, { t: 'say', line: 'iska' }]);
+      continue;
+    }
     // Guarding: notice a wind-up, and get the shield up a reaction time later.
     const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60);
     if (who.guards && threat && sawWind < 0 && guardFor <= 0) sawWind = who.react;
+    if (who.reads && guardFor <= 0) {
+      const at = foes.filter((f) => (f.ai.atk > 0 || f.ai.draw > 0) && f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 150).sort((a, b) => (b.ai.atk ?? 0) - (a.ai.atk ?? 0))[0];
+      const answer = at && moveOf(sim, at, sim.content.enemies[at.ref])?.answer;
+      if (at && answer && at.ai.t0 !== met) {
+        met = at.ai.t0;
+        if (answer === 'aside') it.push({ t: 'say', line: 'step aside' });
+        else if (answer === 'guard') it.push({ t: 'move', dx: Math.sign(at.x - p.x) || 1, dy: 0 }, { t: 'block', on: true });
+        guardFor = answer === 'guard' ? 18 : answer === 'stand' ? 18 : 12;
+        send(it);
+        continue;
+      }
+    }
     if (sawWind > 0 && --sawWind === 0) {
       const tdx = threat ? threat.x - p.x : dx;
       it.push({ t: 'move', dx: Math.sign(tdx) || 1, dy: 0 }, { t: 'block', on: true });

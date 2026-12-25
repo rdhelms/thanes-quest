@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Thane's Quest</title>
-    <meta name="description" content="An open-world action RPG in an early typing-adventure shell. Walk, fight in real time, and type everything else." />
+    <meta name="description" content="An open-world adventure in a frozen valley, for a phone or a keyboard. Tap, click, or say what you want to do in your own words." />
     <meta name="theme-color" content="#000000" />
     <!-- What a shared link shows. card.png is drawn by the game itself: npm run shot -- public/card.png card village --night -->
     <link rel="canonical" href="https://thanes-quest.daventry.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Thane's Quest" />
     <meta property="og:title" content="Thane's Quest" />
-    <meta property="og:description" content="A typing adventure in the north. Walk a frozen valley, fight in real time, and type everything else. Free, in the browser." />
+    <meta property="og:description" content="An adventure in the far north. Walk a frozen valley, meet the people in it, and decide what to do about them: tap, click, or say it in your own words. Free, in the browser." />
     <meta property="og:url" content="https://thanes-quest.daventry.io/" />
     <meta property="og:image" content="https://thanes-quest.daventry.io/card.png" />
     <meta property="og:image:type" content="image/png" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="A snowbound village of two log halls at night under the northern lights, with the words Thane's Quest above it in gold pixel letters." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Thane's Quest" />
-    <meta name="twitter:description" content="A typing adventure in the north. Walk a frozen valley, fight in real time, and type everything else." />
+    <meta name="twitter:description" content="An adventure in the far north. Walk a frozen valley, meet the people in it, and decide what to do about them: tap, click, or say it in your own words." />
     <meta name="twitter:image" content="https://thanes-quest.daventry.io/card.png" />
     <meta name="twitter:image:alt" content="A snowbound village of two log halls at night under the northern lights, with the words Thane's Quest above it in gold pixel letters." />
     <!-- Added to a phone's home screen, the game opens full screen, without the browser round it. -->
@@ -42,10 +42,9 @@
       html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
       body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
       canvas { image-rendering: pixelated; display: block; touch-action: none; }
-      /* The picture's frame: on a phone, a fixed size, with the canvas in the middle of it (held
-         upright the canvas shows a part of the picture, larger). */
+      /* The picture's frame: of account only on a phone (src/phone.css). */
       #view { display: contents; }
-      .touch #view { display: flex; flex: none; align-items: center; justify-content: center; overflow: hidden; }
+      .touch #view { display: block; }
 
       /* With a keyboard and a mouse: what can be done here, as numbered buttons under the picture
          (or beside it, in a window too short for both), with the bag and the menu at the end. The
@@ -77,9 +76,8 @@
       button.wait small { font-size: 0.85em; color: #e8c15a; }
       #keys kbd { color: #8d919c; }
       /* The ways out: to the rest of Daventry, and to the game's own source. Quiet until looked
-         at, and never in the game's way. With a keyboard they sit beside the bag and the menu.
-         On a phone they show only on the title screen and the main menu: under the menu held
-         upright, in a corner held sideways. */
+         at, and never in the game's way. With a keyboard they sit beside the bag and the menu;
+         on a phone, on the title screen and at the foot of the menu. */
       .out {
         display: flex; flex: none; align-items: baseline; gap: 7px; font: 12px/1 system-ui, sans-serif; letter-spacing: 0.02em;
         color: #5d6371; white-space: nowrap;
@@ -94,10 +92,6 @@
       #keys .out { align-self: center; margin-right: 8px; }
       .beside #keys .out { flex-basis: 100%; flex-wrap: wrap; justify-content: center; row-gap: 6px; margin: 4px 0 0; order: 9; }
       .beside #keys .out .dot { display: none; }
-      #out-corner { display: none; }
-      #panel .out { align-self: center; margin-top: 12px; font-size: 14px; }
-      #panel .out a { padding: 8px 4px; }
-      @media (max-height: 700px) { #panel .out.in-menu { display: none; } }
       .beside body { flex-direction: row; }
       .beside #bar { flex-direction: column; align-items: stretch; }
       .beside #offers { flex-direction: column; flex-wrap: nowrap; }
@@ -108,135 +102,9 @@
       /* A column cut short fades out at its foot, to say there is more. */
       .beside .over #offers { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
 
-      /* Touch controls: hidden unless the device has no keyboard to speak of. */
-      #ui { display: none; }
-      .touch body { justify-content: flex-start; padding-top: max(6px, env(safe-area-inset-top)); box-sizing: border-box; }
       /* The page is pinned to the part of the screen that can be seen: with a phone's keyboard up,
          Safari pans that part down over a page that stays where it was (main.ts moves the page with it). */
       .touch body { position: fixed; left: 0; right: 0; top: 0; }
-      .touch #ui {
-        display: flex; flex-direction: column; gap: 8px; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
-        font: 15px/1.2 system-ui, sans-serif; color: #e4e4e4; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-      }
-      .touch button {
-        font: inherit; color: #e8e8e8; background: #23262e; border: 1px solid #474d5d; border-radius: 8px;
-        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-      }
-      .touch button:active, .touch button.down { background: #3c59a8; border-color: #6c8ad0; }
-      #chips { display: flex; gap: 6px; overflow-x: auto; min-height: 36px; scrollbar-width: none; }
-      #chips::-webkit-scrollbar { display: none; }
-      #chips button { flex: none; padding: 8px 12px; white-space: nowrap; }
-      /* Upright, every offer is in sight at once, on as many rows as it takes: what can be done
-         where the player stands is never off the edge of the screen. The words above make room. */
-      .upright.touch #chips { flex-wrap: wrap; overflow: visible; }
-      .upright.touch #chips button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-      #say { display: flex; gap: 6px; margin: 0; }
-      #cmd {
-        flex: 1; min-width: 0; font: 16px/1.2 ui-monospace, Menlo, monospace; color: #fff; background: #10121c;
-        border: 1px solid #474d5d; border-radius: 8px; padding: 9px 10px; -webkit-user-select: text; user-select: text;
-      }
-      #cmd:focus { outline: none; border-color: #6c8ad0; }
-      #say button { padding: 0 14px; }
-      #pads { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-      #dpad {
-        position: relative; width: 136px; height: 136px; border-radius: 50%; flex: none; touch-action: none;
-        background: radial-gradient(circle, #343a4b 0 22%, #1c202c 23% 100%); border: 1px solid #474d5d;
-      }
-      #dpad i { position: absolute; width: 0; height: 0; border: 9px solid transparent; opacity: 0.55; }
-      #dpad .u { left: 59px; top: 10px; border-bottom-color: #cdd3dc; border-top-width: 0; }
-      #dpad .d { left: 59px; bottom: 10px; border-top-color: #cdd3dc; border-bottom-width: 0; }
-      #dpad .l { top: 59px; left: 10px; border-right-color: #cdd3dc; border-left-width: 0; }
-      #dpad .r { top: 59px; right: 10px; border-left-color: #cdd3dc; border-right-width: 0; }
-      #dpad[data-dir~="up"] .u, #dpad[data-dir~="down"] .d, #dpad[data-dir~="left"] .l, #dpad[data-dir~="right"] .r { opacity: 1; }
-      #acts { display: grid; grid-template-columns: repeat(3, 62px); grid-auto-rows: 54px; gap: 8px; }
-      #acts .hit { grid-row: span 2; background: #4a1a1c; border-color: #b02c2a; font-weight: 600; }
-      #acts .hit.down { background: #b02c2a; }
-      /* While a blow is coming that a guard would turn, the Guard button says so. */
-      #acts .guard.now { background: #e0b43a; border-color: #fff0b0; color: #1a1206; font-weight: 700; }
-      #acts .guard.now::after { content: '!'; }
-      /* Upright, the pad and buttons sit at the foot of the screen, where thumbs are. */
-      .upright.touch #pads {
-        position: fixed; left: 50%; transform: translateX(-50%); width: min(calc(100vw - 20px), 500px); box-sizing: border-box;
-        bottom: max(18px, env(safe-area-inset-bottom));
-      }
-      /* Upright, the game's words are also shown in the space between the picture and the controls,
-         in type large enough to read: the open message, page or menu, or else what was said lately. */
-      #panel { display: none; }
-      .upright.touch body { padding-bottom: calc(146px + max(18px, env(safe-area-inset-bottom))); overscroll-behavior: none; }
-      .upright.touch #view { flex: none; }
-      /* While a box or a menu is open the world waits, and the pad and buttons make way for the
-         words: every row of a long menu has room. (A conversation keeps the typing line.) */
-      .upright.touch.boxed #pads { display: none; }
-      .upright.touch.boxed body, .upright.low.touch.boxed body { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-      .upright.touch #panel {
-        display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: min(100vw, 520px); padding: 0 10px; box-sizing: border-box;
-        font: 17px/1.45 system-ui, sans-serif; color: #ecebe6; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-      }
-      .upright.touch #ui { flex: none; }
-      #panel .card {
-        display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; max-height: 100%; overflow: hidden;
-        background: #14161f; border: 1px solid #474d5d; border-radius: 10px; padding: 12px 14px; box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-      }
-      #panel .body {
-        flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-        scrollbar-width: thin; scrollbar-color: #474d5d transparent;
-      }
-      #panel .list .body { display: flex; flex-direction: column; gap: 5px; }
-      #panel .list .body.two { display: grid; grid-template-columns: 1fr 1fr; }
-      #panel .body.below { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
-      #panel .msg, #panel .page { cursor: pointer; }
-      #panel .head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; min-height: 22px; }
-      #panel .head span { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #e8c15a; }
-      #panel .close { flex: none; width: 34px; height: 28px; margin: -4px -4px -4px 0; padding: 0; font-size: 15px; color: #b9bdc8; }
-      #panel .words { margin: 0; white-space: pre-line; }
-      #panel .cols { white-space: pre-wrap; font: 15px/1.4 ui-monospace, Menlo, monospace; }
-      #panel .go { flex: none; margin-top: 6px; text-align: right; font-size: 14px; color: #8fa6dc; }
-      #panel .row { flex: none; min-height: 42px; padding: 7px 12px; text-align: left; font-size: 17px; line-height: 1.25; }
-      #panel .row.sel { border-color: #8fa6dc; background: #2a3044; }
-      /* Rows that would not all fit close up; and further, if they still would not. */
-      #panel .list .body.tight { gap: 4px; }
-      #panel .list .body.tight .row { min-height: 36px; padding: 5px 10px; font-size: 16px; }
-      #panel .list .body.tighter { gap: 3px; }
-      #panel .list .body.tighter .row { min-height: 32px; padding: 4px 9px; font-size: 15px; line-height: 1.2; }
-      /* A conversation is left by Done, at the top of its menu and at the foot of each reply. */
-      #panel .close.done { width: auto; padding: 0 12px; font-size: 15px; font-weight: 600; color: #e8e8e8; }
-      #panel .ways { flex: none; display: flex; gap: 8px; margin-top: 10px; }
-      #panel .ways .row { flex: 1 1 0; text-align: center; font-size: 16px; }
-      #panel .ways .done { flex: 0 0 34%; }
-      #panel .row .num { float: right; margin-left: 12px; color: #8d919c; font-variant-numeric: tabular-nums; }
-      #panel .past { background: transparent; border-color: #262a36; color: #8d919c; font-size: 15px; }
-      #panel .past p { margin: 0 0 8px; white-space: pre-line; }
-      #panel .past p:last-child { margin-bottom: 0; color: #b4b7bf; }
-      #panel .past .note, #panel .past .note:last-child { font-style: italic; color: #9a8a58; }
-      #panel .past b { font-weight: 600; color: #a8934f; }
-      /* While a box is open the panel answers it, so the empty suggestion row and the command field
-         make way for it (a field already in use stays). */
-      .upright.touch #chips:empty, .touch.upright.boxed:not(.typing):not(.talking) #say { display: none; }
-      /* On a short phone the pad and buttons give up a little room to the words. */
-      .upright.low.touch body { padding-bottom: calc(130px + max(14px, env(safe-area-inset-bottom))); gap: 8px; }
-      .upright.low.touch #pads { bottom: max(14px, env(safe-area-inset-bottom)); }
-      .upright.low.touch #dpad { width: 122px; height: 122px; }
-      .upright.low.touch #dpad .u, .upright.low.touch #dpad .d { left: 52px; }
-      .upright.low.touch #dpad .l, .upright.low.touch #dpad .r { top: 52px; }
-      .upright.low.touch #acts { grid-auto-rows: 50px; }
-      .upright.low.touch #panel { font-size: 16px; line-height: 1.4; }
-      .upright.low.touch #panel .row { min-height: 40px; font-size: 16px; }
-
-      /* While the phone's keyboard is up there is no room for the pad. (Upright and sideways, and
-         short, are set by main.ts from the screen as it is without the keyboard.) */
-      .typing #pads, .typing #chips { display: none; }
-      .upright.touch.typing body { padding-bottom: 6px; }
-
-      .sideways.touch.front #out-corner { display: flex; flex-direction: column; align-items: flex-end; gap: 0; position: fixed; top: max(6px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 13px; }
-      .sideways.touch.front #out-corner a { padding: 7px 2px; }
-      .sideways.touch.front #out-corner .dot { display: none; }
-      .sideways.touch body { justify-content: center; padding-top: 0; }
-      .sideways.touch #ui { gap: 6px; width: min(520px, calc(100vw - 300px)); }
-      .sideways.touch #pads { display: block; }
-      .sideways.touch #dpad { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: 12px; }
-      .sideways.touch #acts { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: 12px; grid-template-columns: repeat(2, 62px); }
-      .sideways.touch #acts .hit { grid-row: auto; grid-column: span 2; }
 
       /* The feedback box (src/feedback.ts), over everything, drawn like the game's own boxes: pale,
          with a red rule inside a black edge. Upright on a phone it keeps to what the keyboard leaves. */
@@ -295,8 +163,6 @@
       }
       #coming b { font: 600 24px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #e8c15a; }
       #coming a { color: #e8c15a; }
-      /* The end card's invitation to say what you thought: there, but quieter than the rows above it. */
-      #panel .row.quiet { color: #9aa0ad; background: transparent; border-style: dashed; }
     </style>
   </head>
   <body>
@@ -309,25 +175,6 @@
         <button type="button" id="more" hidden>More &#9662;</button>
         <button type="button" data-key="Tab"><kbd>Tab</kbd>Bag</button>
         <button type="button" data-key="Escape"><kbd>Esc</kbd>Menu</button>
-      </div>
-    </div>
-    <div id="panel" aria-live="polite"></div>
-    <span class="out" id="out-corner"><a href="https://daventry.io/" target="_blank" rel="noopener" tabindex="-1" title="Make and play retro adventure games at daventry.io">More at <b>daventry.io</b><i aria-hidden="true">&#8599;</i></a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/rdhelms/thanes-quest" target="_blank" rel="noopener" tabindex="-1" title="The game's source code, on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Source<i aria-hidden="true">&#8599;</i></a></span>
-    <div id="ui">
-      <div id="chips"></div>
-      <form id="say" autocomplete="off">
-        <input id="cmd" type="text" placeholder="Type a command" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Command" />
-        <button type="submit">Send</button>
-      </form>
-      <div id="pads">
-        <div id="dpad" aria-label="Walk"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i></div>
-        <div id="acts">
-          <button type="button" data-key="Escape">Menu</button>
-          <button type="button" data-key="Tab">Bag</button>
-          <button type="button" data-key="Control" class="hit">Hit</button>
-          <button type="button" data-key="Shift" class="guard">Guard</button>
-          <button type="button" data-key="Enter">OK</button>
-        </div>
       </div>
     </div>
     <div id="phone"></div>

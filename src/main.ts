@@ -1,20 +1,19 @@
-// Browser boot: a canvas, the keyboard, sound and a frame loop. Everything else is headless.
+// Browser boot: a canvas, the keyboard and a frame loop. Everything else is headless. This is the
+// first part of the game to be fetched, and what it brings with it is waited for by everybody: the
+// rest comes in parts of its own (src/parts.ts).
 
-import { lookAhead } from './ahead';
-import { setupChart } from './chart';
+import type { Chart } from './chart';
 import { GLOWING, PALETTE } from './engine/palette';
 import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
-import { behaviours } from './game/behaviours';
-import { content } from './game/content';
-import { Music, measure } from './music';
-import { everyFrame, startFrames } from './frames';
-import { playSound, restSound, unlockSound } from './sound';
-import { setupFeedback } from './feedback';
-import { outbox, report, sendFeedback, startSentry, startStats } from './stats';
+import { front } from './game/front';
+import { everyFrame, soon, startFrames } from './frames';
+import type { Music } from './music';
+import { bring } from './parts';
 import { setupPhone, type Phone } from './phone';
 import { PH, footOf, setDeep } from './engine/scene';
-import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
+import { listenOn, outbox, report, sendFeedback, startStats, watchCrashes } from './stats';
+import { isTouchDevice, setupBar, setupPointer } from './touch';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
 canvas.width = SW;
@@ -55,18 +54,44 @@ const store = {
 
 // Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
 // locally sends nothing; what it would have sent to Sentry is kept in `outbox` (game.outbox).
-const hosted = !import.meta.env.DEV && !import.meta.env.VITE_PRIVATE && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
-const touch = isTouchDevice() || !!import.meta.env.VITE_PRIVATE;
+const hosted = !import.meta.env.DEV && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+const touch = isTouchDevice();
 let up: Shell | undefined;
-startSentry(() => up, touch, !hosted);
+watchCrashes(() => up, touch, !hosted);
 
-const shell = (up = new Shell(content, store, import.meta.env.DEV, behaviours));
+// The rest of the game is on its way while this part is still being set up.
+let whole: typeof import('./whole') | undefined;
+let music: Music | undefined;
+bring(() => import('./whole'), (w) => {
+  whole = w;
+  music = new w.Music(w.content.music);
+  arrived(() => shell.take(w.content, w.behaviours));
+  w.lookAhead(shell);
+  w.setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
+  bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
+  bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
+  if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
+}, missed);
+/** A part has come, and is put where it goes. */
+function arrived(put: () => void): void {
+  shell.missed = 0;
+  put();
+  soon();
+}
+/** One did not, and will be asked for again. A line that drops now and then is nobody's news; one that goes on failing is. */
+function missed(why: unknown): void {
+  if (++shell.missed === 3) report('part', why);
+  soon();
+}
+
+const shell = (up = new Shell(front, store, import.meta.env.DEV));
 shell.trouble = report;
+shell.reload = () => location.reload();
+shell.clock = () => Date.now();
 shell.showTitle();
 const renderer = new Renderer();
-const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
-const wake = (): void => music.attach(unlockSound());
+const wake = (): void => void (whole && music?.attach(whole.unlockSound().music));
 
 let phone: Phone | null = null;
 const bar = document.getElementById('bar')!;
@@ -77,11 +102,8 @@ const bar = document.getElementById('bar')!;
  */
 const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
 
-/**
- * Largest whole-pixel scale that fits the window, leaving room for the touch controls if shown,
- * or else for the buttons that offer what can be done.
- */
-const steady = { w: 0, h: 0, view: 0 };
+/** A phone's screen, as it is without the keyboard. */
+const steady = { w: 0, h: 0 };
 /**
  * A phone held upright: how many columns of the picture fill the width of it; the most rows of sky
  * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side. The
@@ -89,7 +111,6 @@ const steady = { w: 0, h: 0, view: 0 };
  * many rows (`walk`), whichever is less: a longer way than that is only longer.
  */
 const TALL = { cols: 200, sky: 128, hands: 232, sticks: 176, walk: 28 };
-const tall = { scale: 1 };
 function lay(vw: number, vh: number): { up: number; down: number; walk: number; scale: number; cols: number } {
   const room = vh - TALL.hands - probe.offsetHeight;
   // A screen too short for that shows more of the picture's width, and so less of its height in all.
@@ -101,9 +122,23 @@ function lay(vw: number, vh: number): { up: number; down: number; walk: number; 
   const walk = Math.max(0, Math.min(TALL.walk, Math.floor((vh - TALL.sticks - probe.offsetHeight) / scale) - up - PH));
   return { up, down: Math.max(0, Math.ceil(vh / scale) - PH), walk, scale, cols };
 }
+/**
+ * A phone held sideways, or a tablet: the whole width of the picture, as large as the screen will
+ * take it, with more sky and more ground where there is height to spare.
+ */
+function broad(vw: number, vh: number): { up: number; down: number; walk: number; scale: number; cols: number } {
+  const scale = Math.min(vw / SW, vh / PH);
+  const spare = Math.max(0, Math.floor(vh / scale) - PH);
+  const up = Math.min(TALL.sky, Math.round(spare * 0.6));
+  const under = spare - up;
+  return { up, down: Math.ceil(vh / scale) - PH - up + Math.ceil(LIFT / scale), walk: under > 6 ? Math.min(TALL.walk, under - 3) : 0, scale, cols: SW };
+}
+/** How far the picture may be lifted, held sideways, behind what comes up from the foot of the screen: ground is drawn on for that too, in CSS pixels. */
+const LIFT = 200;
 /** As tall as the strip at the foot of the screen that belongs to the phone itself. */
 const probe = document.getElementById('safe')!;
-const box = { w: SW, h: SH };
+/** How large a point of the picture is, in CSS pixels. */
+const box = { scale: 1 };
 const frameEl = document.getElementById('view')!;
 /** How far under the picture can be walked. If it comes to less than it was (the phone is turned on its side), nobody is left standing past it. */
 function ground(rows: number): void {
@@ -119,93 +154,73 @@ function fit(): void {
   // sight. Either way the page is fitted to what can be seen, and moved to where that is.
   const vv = window.visualViewport;
   const vh = vv?.height ?? window.innerHeight;
-  let w = vw;
-  let h = vh;
   if (touch) {
     document.body.style.height = `${vh}px`;
     document.body.style.top = `${vv?.offsetTop ?? 0}px`;
-    // Which way up the phone is, and whether it is a short one, are judged from the screen without
-    // the keyboard: a short phone with its keyboard up is still upright.
+    // Which way up the phone is is judged from the screen without the keyboard.
     const root = document.documentElement;
-    const typing = root.classList.contains('typing');
-    if (!typing || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
-    const landscape = steady.w > steady.h;
-    root.classList.toggle('upright', !landscape);
-    root.classList.toggle('sideways', landscape);
-    root.classList.toggle('low', steady.h <= 700);
-    if (landscape) {
-      // Sideways, the pad and buttons sit either side of the picture, and the offers under it.
-      w -= 2 * 156;
-      h -= (document.getElementById('ui')?.offsetHeight ?? 0) + 24;
-    } else {
-      // Upright, the place fills the screen: the picture across it, with more sky over it, and the
-      // ground running on under it to the foot of the screen, where the controls are (src/phone.ts).
-      const { up, down, walk, scale, cols } = lay(steady.w, steady.h);
-      ground(walk);
-      renderer.zoomW = cols;
-      renderer.panel = true;
-      renderer.extra = { up, down };
-      tall.scale = scale;
-      sizeCanvas();
-      phone?.fitted(vh, (up + PH) * scale);
-      return;
-    }
+    if (!root.classList.contains('typing') || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
+    const sideways = steady.w > steady.h;
+    root.classList.toggle('sideways', sideways);
+    // The place fills the screen: the picture, with more sky over it, and the ground running on
+    // under it to the foot of the screen, where the controls are (src/phone.ts).
+    const { up, down, walk, scale, cols } = (sideways ? broad : lay)(steady.w, steady.h);
+    ground(walk);
+    renderer.bare = true;
+    renderer.zoomW = cols;
+    renderer.extra = { up, down };
+    box.scale = scale;
+    sizeCanvas();
+    phone?.fitted(vh, (up + PH) * scale);
+    return;
   }
-  renderer.extra = { up: 0, down: 0 };
-  ground(0);
-  renderer.zoomW = SW;
-  renderer.panel = false;
-  // With a keyboard, snap to whole device pixels for even lettering. On a phone, size matters more:
-  // fill the width.
+  // Whole device pixels, for even lettering.
   const snap = (exact: number): number => Math.max(1, Math.floor(exact * dpr)) / dpr;
-  let scale = Math.max(0.5, Math.min(w / SW, h / SH));
-  if (!touch) {
-    // The offers go in a row under the picture. A window too short to hold both without the
-    // picture dropping a size, but with width to spare, has them in a column beside it instead.
-    const under = snap(Math.min(w / SW, (h - BAR.clear - BAR.row) / SH));
-    const beside = snap(Math.min((w - BAR.clear - BAR.side) / SW, h / SH));
-    const side = beside > under;
-    scale = side ? beside : under;
-    // Its size is fixed here, so that nothing moves as the buttons come and go: the picture's
-    // width and one row of buttons, or two where there is room for a second.
-    const two = 2 * BAR.row + BAR.gap;
-    document.documentElement.classList.toggle('beside', side);
-    bar.style.width = `${side ? BAR.side : SW * scale}px`;
-    bar.style.height = `${side ? SH * scale : h - SH * scale - BAR.clear >= two ? two : BAR.row}px`;
-  }
-  box.w = SW * scale;
-  box.h = SH * scale;
+  // The offers go in a row under the picture. A window too short to hold both without the
+  // picture dropping a size, but with width to spare, has them in a column beside it instead.
+  const under = snap(Math.min(vw / SW, (vh - BAR.clear - BAR.row) / SH));
+  const beside = snap(Math.min((vw - BAR.clear - BAR.side) / SW, vh / SH));
+  const side = beside > under;
+  const scale = side ? beside : under;
+  // Its size is fixed here, so that nothing moves as the buttons come and go: the picture's
+  // width and one row of buttons, or two where there is room for a second.
+  const two = 2 * BAR.row + BAR.gap;
+  document.documentElement.classList.toggle('beside', side);
+  bar.style.width = `${side ? BAR.side : SW * scale}px`;
+  bar.style.height = `${side ? SH * scale : vh - SH * scale - BAR.clear >= two ? two : BAR.row}px`;
+  box.scale = scale;
   sizeCanvas();
 }
 
-/**
- * The picture's frame, as fit() sized it, and the picture in it: the canvas holds just what is
- * shown.
- */
+/** The canvas holds just what is shown of the picture: in the middle of the screen, on a phone. */
 function sizeCanvas(): void {
-  if (renderer.extra.up + renderer.extra.down > 0) {
-    const s = steady.w / canvas.width;
-    frameEl.style.width = canvas.style.width = `${steady.w}px`;
-    frameEl.style.height = canvas.style.height = `${canvas.height * s}px`;
-    return;
-  }
-  const s = Math.min(box.w / canvas.width, box.h / canvas.height);
-  frameEl.style.width = `${box.w}px`;
-  frameEl.style.height = `${box.h}px`;
-  canvas.style.width = `${canvas.width * s}px`;
-  canvas.style.height = `${canvas.height * s}px`;
+  const [w, h] = [canvas.width * box.scale, canvas.height * box.scale];
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  if (!touch) return;
+  frameEl.style.width = `${w}px`;
+  frameEl.style.height = `${h}px`;
+  frameEl.style.left = `${(steady.w - w) / 2}px`;
 }
 if (touch) {
-  // There is no Shift key on a phone: the button says Guard.
-  content.text.parryHint = 'A gold ! means a blow is coming. The shield under your thumb lights up gold with it: hold it then, to turn the blow aside.';
-  content.text.shieldHint = 'Shield on your arm. Hold the shield button to raise it.';
-  setupTouch(shell, renderer, canvas, fit);
+  shell.pads = true;
+  front.text.shieldHint = 'Shield on your arm. Hold the shield button to raise it.';
   phone = setupPhone(shell, renderer, fit, (e) => pointer?.tap(e));
 }
 else setupBar(shell);
 const pointer = setupPointer(shell, renderer, canvas);
-const chart = setupChart(shell, touch);
-window.addEventListener('resize', () => (fit(), chart.fit()));
+// Held sideways, a phone may be wider than the picture: a tap to either side of it is the way out over that side.
+if (touch) document.body.addEventListener('pointerdown', (e) => e.target === document.body && pointer.tap(e));
+// The map is no part of the first download: it is fetched once the game is up, or when it is first
+// opened, if that is sooner. Where it cannot be had, it is asked for again.
+let chart: Chart | undefined;
+let unrolling = false;
+function unroll(): void {
+  if (chart || unrolling) return;
+  unrolling = true;
+  import('./chart').then((c) => ((chart = c.setupChart(shell, touch)), soon()), () => setTimeout(() => (unrolling = false), 2000));
+}
+window.addEventListener('resize', () => (fit(), chart?.fit()));
 fit();
 
 window.addEventListener('keydown', (e) => {
@@ -226,7 +241,9 @@ window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
 
 // Nothing is heard from a page that is not being looked at, and nothing is spent on it.
-document.addEventListener('visibilitychange', () => restSound(document.hidden));
+document.addEventListener('visibilitychange', () => whole?.restSound(document.hidden));
+window.addEventListener('blur', () => whole?.restSound(true));
+window.addEventListener('focus', () => whole?.restSound(false));
 
 /**
  * The game moves twenty times a second, and a screen is refreshed sixty times or more: a picture is
@@ -243,36 +260,37 @@ function news(now: number): boolean {
   const m = shell.modal;
   const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : [0, 0, 0];
   const tick = m && now - touched > ASLEEP_MS ? Math.floor(shell.uiTick / 20) : shell.uiTick;
-  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.peek, renderer.panel, canvas.width];
+  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.peek, canvas.width];
   if (is.every((v, i) => v === drawn[i])) return false;
   drawn.splice(0, drawn.length, ...is);
   return true;
 }
 
-const guardBtn = document.querySelector<HTMLButtonElement>('#acts .guard');
 let last = performance.now();
 function frame(now: number): void {
   shell.advance(now - last);
   last = now;
-  if (shell.sounds.length) for (const id of shell.sounds.splice(0)) playSound(id);
+  whole?.hear(shell, now);
   // The map covers the window: there is no call to draw the place under it.
-  if (chart.update()) return void (drawn.length = 0);
+  if (shell.modal?.k === 'map') unroll();
+  if (chart?.update()) return void (drawn.length = 0);
   if (!news(now)) return;
   // A blow is felt in the hand, on a phone that allows it (and only while sound effects are on: the
   // same switch turns both off). Several in one frame are felt as the hardest of them.
   const buzz = Math.max(0, ...shell.buzz.splice(0));
   if (buzz && touch && shell.settings.sound && 'vibrate' in navigator) navigator.vibrate(buzz);
-  music.setEnabled(shell.settings.music);
-  music.cue(shell.musicCue());
-  // While a blow is coming that a guard would turn, the Guard button lights up.
-  if (touch) guardBtn?.classList.toggle('now', shell.guardNow());
+  if (music) {
+    music.setEnabled(shell.settings.music);
+    // With the rest of what can be heard switched off, a tune that stopped would only leave a silence.
+    music.rests = shell.settings.sound;
+    music.cue(shell.musicCue());
+  }
   const fb = renderer.draw(shell);
-  // Only the columns in view are put on the canvas; held upright, without the lines under the
-  // picture either (the page shows what they would say).
+  // Only the columns in view are put on the canvas; and on a phone, only the place, without the
+  // lines over and under it (the page shows what they would say).
   const { x: vx, w: vw } = renderer.view;
   const { up, down } = renderer.extra;
-  const page = up + down > 0;
-  const rows = page ? up + PH + down : SH;
+  const rows = touch ? up + PH + down : SH;
   if (canvas.width !== vw || canvas.height !== rows) {
     canvas.width = vw;
     canvas.height = rows;
@@ -283,7 +301,7 @@ function frame(now: number): void {
   // The picture takes on the hour; the status line, typing line and any message box do not.
   const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
   const over = renderer.overlay;
-  if (page) {
+  if (touch) {
     // Three sheets one over another: the sky, the picture, and the ground.
     for (let y = 0, i = 0; y < rows; y++) {
       const [sheet, row] = y < up ? [renderer.top, y] : y < up + PH ? [fb, y - up + PIC_TOP] : [renderer.foot, y - up - PH];
@@ -299,18 +317,15 @@ function frame(now: number): void {
       for (let x = Math.max(vx, over.x); x < Math.min(vx + vw, over.x + over.w); x++) rgba[y * vw + x - vx] = pal32[fb[y * SW + x]];
   }
   ctx.putImageData(image, 0, 0);
-  if (page) phone?.frame();
+  phone?.frame();
 }
 everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
 everyFrame(() => document.getElementById('coming')?.remove());
-lookAhead(shell);
+// And the title can be read: whatever else a visit may want is fetched while it is.
+setTimeout(() => (unroll(), listenOn()), 2500);
 // Under the open map nothing stirs, and the map wakes for itself when it is touched.
 startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 
 if (hosted) startStats(shell, touch);
-// (A private copy, made to be tried, sends nothing at all, and says that it could not.)
-setupFeedback(shell, touch, (words, email) => (import.meta.env.VITE_PRIVATE ? Promise.resolve(false) : sendFeedback(shell, touch, words, email)));
-
-if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, measure, outbox } });
 

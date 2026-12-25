@@ -16,6 +16,7 @@ import { drawText } from '../src/engine/font';
 import { PALETTE, UI } from '../src/engine/palette';
 import { Renderer, SH, SW } from '../src/engine/render';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { frame, png, setup, type Opts } from './shotlib';
 
 function main(): void {

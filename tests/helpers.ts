@@ -213,6 +213,14 @@ export class Bot {
     const c = this.sim.content;
     type Side = 'n' | 's' | 'e' | 'w';
     for (let hops = 0; hops < 60 && this.sim.state.room !== to; hops++) {
+      // Dodged through a door in a fight, into somewhere with no way on: back out by it.
+      const out = roomOf(c, this.sim.state.room);
+      if (out?.doors?.length && !Object.keys(out.exits ?? {}).length) {
+        const d = out.doors[0];
+        this.fight();
+        this.walkTo((d.x0 + d.x1) >> 1, (d.y0 + d.y1) >> 1, 3);
+        continue;
+      }
       const from = this.sim.state.room;
       const prev = new Map<string, [string, Side] | null>([[from, null]]);
       const queue = [from];
@@ -258,7 +266,7 @@ export class Bot {
 
   private foes(): ActorState[] {
     // Game that only runs away is not worth the chase.
-    return this.sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && this.sim.content.enemies[a.ref]?.ai !== 'prey' && !this.truce.has(a.ref));
+    return this.sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && !(a.ai.bolt > 0) && !(a.ai.yield > 0) && this.sim.content.enemies[a.ref]?.ai !== 'prey' && !this.truce.has(a.ref));
   }
 
   /** Fight until nothing in the room is left standing. */

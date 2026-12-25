@@ -498,5 +498,3 @@ Object.assign(PROPS, {
   facewall: draw(facewall),
   floorkeeper: draw(floorKeeper),
 });
-
-export const DEEP_READY = PW > 0;

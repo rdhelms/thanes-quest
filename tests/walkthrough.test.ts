@@ -69,7 +69,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.door('village');
   bot.door('inn');
   bot.meet('halla');
-  expect(bot.say('talk to halla')).toContain('dead before you\'re over the bridge');
+  expect(bot.say('talk to halla')).toContain('never last past the bridge');
   expect(has('flint') && has('coals')).toBe(true);
   bot.door('village');
   bot.walkTo(146, 124, 12);
@@ -205,7 +205,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(has('ring')).toBe(true);
   expect(has('bottle')).toBe(false);
   // The village has come in to see whether it would take, and Tova is asleep. The night ends at the door.
-  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(6);
+  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
   expect(has('ember')).toBe(false);
   makeForTheDoor(bot);
   expect(said()).toContain("I'll keep the broom");
@@ -381,8 +381,18 @@ describe('a Thane', () => {
     expect(bot.say('talk to reaver')).toContain('sit where she was told');
     bot.truce.clear();
     expect(sim.state.flags['bounty.done']).toBe(true);
+    // She is put in the ground at first light, not before.
     elder();
-    expect(bot.say('talk to elder')).toContain('the ford at first light');
+    expect(bot.say('talk to elder')).toContain('First light');
+    bot.door('village');
+    expect(sim.state.flags['bier.buried']).toBeFalsy();
+    // A first light the Thane did not come to is stood through, and she is brought over when he does.
+    bot.say('wait until dawn');
+    expect(sim.state.flags['bier.buried']).toBeFalsy();
+    bot.travel('ford');
+    expect(sim.state.flags['bier.seen']).toBeTruthy();
+    elder();
+    expect(bot.say('talk to elder')).toContain('stone');
     bot.door('village');
     bot.meet('odd');
     sellAll(bot, 'pelt');
@@ -633,7 +643,7 @@ describe('a Thane', () => {
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(9);
     expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.

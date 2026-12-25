@@ -10,7 +10,7 @@ import type { Cond, MatterDef, MatterLine } from '../../engine/types';
 
 /** The valley before its fires will take. */
 const NO_FIRE: Cond[] = [{ afield: false }, { not: { flag: 'hearth.lit' } }];
-const flat = (first: string): MatterLine => ({ if: NO_FIRE, say: `${first} It catches. Then the little flame lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking.` });
+const flat = (first: string): MatterLine => ({ if: NO_FIRE, flare: true, say: `${first} It catches. Then the little flame lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking.` });
 const WILD: Cond[] = [{ afield: true }, { open: true }];
 
 export const matter: MatterDef = {
@@ -18,7 +18,7 @@ export const matter: MatterDef = {
   noSpark: 'You have nothing to strike a light with. Halla\'s flint would do it, or a torch, or the Flame spell.',
   /** What is always there to be spoken of, though nothing in the words or the picture names it. */
   always: { open: ['snow', 'sky', 'ground', 'weather', 'air'], roofed: ['ground', 'air', 'wall', 'walls', 'roof'] },
-  kin: { chop: 'attack', close: 'open', pull: 'push', listen: 'knock', store: 'take', wipe: 'pet', blow: 'pet', melt: 'light', lash: 'use', climb: 'climb', dig: 'dig' },
+  kin: { bow: 'pray', chop: 'attack', close: 'open', pull: 'push', listen: 'knock', store: 'take', wipe: 'pet', blow: 'pet', melt: 'light', lash: 'use', climb: 'climb', dig: 'dig' },
   tools: { flint: 'light', torch: 'light', weapon: 'attack' },
   owned: {
     kinds: ['cloth', 'rope', 'vessel', 'metal', 'coin', 'book', 'food', 'lamp', 'chest', 'furniture', 'cask', 'straw', 'firewood', 'plant'],
@@ -192,7 +192,7 @@ export const matter: MatterDef = {
       says: {
         take: 'It is doing more good where it hangs.',
         use: [{ act: 'enter' }, { say: 'You try %s. It is fast.' }],
-        open: [{ act: 'enter' }, { say: 'You try %s. It is fast, and there is ice in the crack.' }],
+        open: [{ act: 'enter' }, { say: 'You try %s. It does not open, and there is nothing to say it was ever meant to again.' }],
         push: [{ act: 'enter' }, { say: 'You put your shoulder to %s. It does not give.' }],
         light: [flat('You hold a spark to %s.'), { say: 'Oak, and iced over. It would take more than a spark.' }],
         attack: 'You kick %s. It is a good stout door, and now your foot hurts.',
@@ -413,6 +413,8 @@ export const matter: MatterDef = {
         pet: [{ lit: true, say: 'You put your hand as near as you dare, and then a little nearer, and take it back.' }, { say: 'Stone cold.' }],
         smell: [{ lit: true, say: 'Woodsmoke. There is no better smell in the world, just now.' }, { say: 'Old smoke, and wet ash.' }],
         eat: 'You are cold, not mad.',
+        sit: [{ lit: true, say: 'You sit down by %s and get your boots as near it as they will go. It is a while before you think about anything else.', warm: 8 }, { say: 'You sit down by %s, out of habit. There is no more warmth in it than in any other place to sit.' }],
+        warm: [{ lit: true, say: 'You hold your hands out to %s, and turn them, and the feeling comes back into them.', warm: 4 }, { say: 'You hold your hands out to %s. It is as cold as they are.' }],
         push: [{ lit: true, say: 'You push the ends of the sticks in toward the middle, and it takes hold of them.' }, { say: 'You stir the ash. There is not a spark in it.' }],
         veth: [{ lit: true, say: 'VETH. %S goes flat, like grass in a wind, and roars, and stands up again.' }, { say: 'VETH. The old ash goes up in a cloud, hangs there, and comes down on your boots.' }],
         iska: [{ lit: true, say: 'ISKA. %S lies down flat and does not move, and gives no warmth, until the word lets go of it.' }, { say: 'ISKA. Frost runs over the dead ash. It could not have been any colder.' }],
@@ -543,6 +545,9 @@ export const matter: MatterDef = {
         equip: 'No.',
         pet: 'Frozen as hard as wood.',
         smell: 'Nothing. It is too cold even for that.',
+        bury: [{ if: [{ not: { flag: 'winter.broken' } }], say: 'You scrape at the ground beside %s until your fingers hurt, and leave a mark in it you could cover with a coin. It will not be dug until the winter ends.' }, { say: 'You lay stones over %s, as many as will stay. It keeps the ravens off, which is most of what a grave is for.' }],
+        pray: 'You say what you can remember of the right words over %s. Nobody else is going to.',
+        cover: 'You put a little snow over %s with your hand. The wind has most of it off again before you have stood up.',
         eat: 'You are hungry, but something has been at it before you, and its table manners were poor.',
         push: 'It is frozen to the ground.',
         veth: 'VETH. The snow jumps off %s, and for a moment it stirs. Then it lies as it lay.',
@@ -561,6 +566,31 @@ export const matter: MatterDef = {
         attack: 'You have no quarrel with %s.',
         push: 'You leave them as they lie.',
         eat: 'No.',
+        cover: 'You put a little snow over %s with your hand. It is not much of a burial.',
+        wake: 'You say something to %s, not very loud. Nothing here is going to answer.',
+      },
+    },
+    // Somebody who lies where they fell, a little while ago.
+    dead: {
+      of: 'bones',
+      words: [],
+      says: {
+        take: 'You have been through what %s had, and there is nothing else there that you want.',
+        use: 'You straighten the arms, and leave it at that.',
+        attack: 'That is done already.',
+        read: 'You look %s over for a name, on a belt or in a collar. There is none.',
+        pet: 'Cold already. Everything is, out here.',
+        clasp: 'You hold the hand for a little. It does not close on yours.',
+        kiss: 'You take hold of %s by the shoulders for a moment, and lay them down again.',
+        talk: 'You say something to %s, quietly. It is said more for you than for them.',
+        thank: 'You say it. It is late to be saying it.',
+        bury: [
+          { if: [{ not: { flag: 'winter.broken' } }], say: 'The ground is as hard as iron, and you have no way into it. You straighten the limbs, and shut the eyes, and put a little snow over the face with your hand. It will blow off again by morning. It is what there is.' },
+          { act: 'bury', say: 'The ground gives, now, a hand\'s depth at a time. It takes you a good while. You put %s down into it, and the earth back on top, and the turf on that, and stand there until it seems all right to go.' },
+        ],
+        cover: 'You put a little snow over the face with your hand, after you have shut the eyes.',
+        pray: 'You say what you can remember of the right words over %s. Nobody else is going to.',
+        wake: 'No. There is a word for that, and somebody ought not to have said it.',
       },
     },
     body: {
@@ -693,6 +723,14 @@ export const matter: MatterDef = {
         equip: 'It is using that itself.',
         pet: [{ here: true, say: 'You hold out a hand. It looks at the hand, and at you, and moves off a little.' }, { say: 'You would have to find %s first.' }],
         open: 'No.',
+        bow: [{ here: true, say: 'You bow to %s. It watches you do it, and goes on with what it was doing.' }, { say: 'You would have to find %s first.' }],
+        pray: [{ here: true, say: 'You go down on one knee and keep still. %S has a look at that, too, and finds nothing in it to run from.' }, { say: 'You would have to find %s first.' }],
+        talk: [{ here: true, say: 'You say good day to %s. An ear comes round to you, and goes back again.' }, { say: 'You would have to find %s first.' }],
+        sing: [{ here: true, say: 'You sing %s the one verse you know, quietly. Both ears come round for it, and that is as much as anybody has ever done.' }, { say: 'You would have to find %s first.' }],
+        thank: [{ here: true, say: 'You say thank you to %s. It has no idea what for.' }, { say: 'You would have to find %s first.' }],
+        follow: [{ here: true, say: 'You go a few steps after %s, and it goes a few more. It has done this before, and is better at it.' }, { say: 'You would have to find %s first.' }],
+        give: [{ here: true, say: 'You hold it out. It gets a long look, and so do you, and nothing comes any nearer.' }, { say: 'You would have to find %s first.' }],
+        feed: [{ here: true, say: 'You hold out what you have. It gets a long look, and so do you, and nothing comes any nearer.' }, { say: 'You would have to find %s first.' }],
         push: [{ here: true, say: 'It moves off before you can.' }, { say: 'You would have to find %s first.' }],
         smell: 'Warm wool, or fur, a long way back in the cold.',
         eat: 'You would have to catch it first.',

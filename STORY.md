@@ -21,7 +21,8 @@ Three things are kept in Hollowmere, and nobody knows who for.
   everybody says a different thing.
 - **The swept place.** In the barrow one place among the dead is kept swept clean, with nobody in
   it. The Elder before Marta gave her a broom and showed it to her. Marta has swept it forty years
-  and worn out eleven brooms.
+  and worn out eleven brooms. All Hollowmere leans on the stone to let her in, spring and autumn. In
+  the winter she sweeps the step.
 - **The ring.** Thane is an old word: whoever the valley sent when a thing had to be gone and seen
   to. There has not been one in Hollowmere since before the hall was built. The Elder keeps a brass
   ring by for when there is.
@@ -157,7 +158,8 @@ say why.
 Marta asks who would miss the hero, and gets no answer, and says "Good." She cannot spare anybody
 from the village, and she can spare a stranger. She sends the hero down the south road, past the old
 watchtower, for a bottle of the black stuff that Runa makes, which puts back what the cold takes
-out. Halla gives the hero her flint and steel, and a horn with three coals from her fire, which are
+out. Halla gives the hero her flint and steel, which strikes a flame on the inn floor that stands up,
+and lies down flat, and goes out, and a horn with three coals from her fire, which are
 dead before the hero is out of the valley, as she said they would be. Out past the valley, she has
 heard, a fire will still take; and it does.
 
@@ -242,12 +244,13 @@ is pressed flat where they lay, and their tracks go north.
 
 At the gate, two square towers stand in the gap in the last wall, and between them stand dead men
 in old mail of a make the Thane has never seen, frost to the bone, like men waiting to be relieved. They cannot
-be beaten: one that is knocked down gets up again. The Thane says the sun's name, and they turn
-their faces from it and go back into the dark of their towers. (From a stranger the word only turns
-them: they turn back, and stand where they stood, and the nearest looks at the speaker's bare hand.
-They stand aside for the brass ring. Shown the ring without the word, the nearest comes out of the
-row to look at it close, and then at the Thane's mouth, and waits; told then that they are relieved,
-he makes the start of a word, as if waiting to be given the rest.)
+be beaten: one that is knocked down gets up again. They want a ring and a word together. Shown the
+ring without the word, the nearest comes out of the row to look at it close, and then at the Thane's
+mouth, and waits; told then that they are relieved, he makes the start of a word, as if waiting to be
+given the rest. (From a stranger with no ring the word only turns them: they turn back, and stand
+where they stood, and the nearest looks at the speaker's bare hand.) The Thane, wearing the brass
+ring, says the sun's name. They cannot bear it, and they stand and bear it, and the nearest says it
+back, all of it. They stand their spears against the towers for the next man, and go in, and sit down.
 
 Beyond the gate, at the side of the old road, is the stone Fenn looked sixty years for. The Thane
 reads ORUN and says it at the road. The snow goes clear, with a fine grey line between each winter's
@@ -282,7 +285,8 @@ him her blanket and Marta gives him the swept place, and goes on sweeping the re
 a day behind anybody who comes home that way. At the feast for it, Halla moves the cup out of the
 Thane's way, as she always does. Marta hears about the ring, and knows a little more than she did
 about a broom; or, if the boy came home, she has heard it already, and says only that they took him
-up to the barrow that morning, all of them.
+up to the barrow that morning, all of them. A Thane who is in Hollowmere at that first light carries
+him in, with every back there is to the great stone.
 
 **Her word, said with her.** The Thane kneels beside her and says ISKA with her. For the space of
 one word two people are holding him, and her lips stop. Now the whole sky hangs on the Thane's one
@@ -317,11 +321,14 @@ deer to follow and less interest in anybody walking. Near half the reavers' camp
 fires out. At the ways through the first wall nobody asks for anything: the wolves have gone after
 the deer or lie full, the chalk is wiped off the toll-house board, the old man at Tally Gap goes on
 writing, and Bram stands on his landing listening to the mere let go. Asgerd says that all of the
-dead sat down in one night, and she slept, and that they will not be burning the door. Under the
+dead sat down in one night, and she slept, and that they will not be burning the door. When the
+ground has dried they rope the door down and go home with it, and the Thane who comes by sees them
+off: after that there are ruts going away east from a cold fire. Under the
 Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling, and not
 one of them wants to be the first with a knife. If the Thane cuts, they take the weight of each as it
 comes. The ground takes a spade now, and the dead who are lying there can be buried, with the
-reavers' help or without it, a grave under every name.
+reavers' help or without it, a grave under every name. Ropes cut and nothing more done, the reavers
+have seen to it by morning.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
 before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up
@@ -405,17 +412,20 @@ slower the seventh. The bear is old, with its ribs showing, and the eye under th
 hero kills it in the crags near her steading. Brekka makes a cloak of its hide: "He kept me cold for
 six winters. He can keep you warm." Skinning it, she found a dog's tooth broken off in the scar.
 Blind on that side, the bear could not hunt, so it followed her lines and ate what she caught. She
-threads the tooth onto Stone's collar on the peg by her door. "Stone did that. Good dog."
+threads the tooth onto Stone's collar on the peg by her door. "Stone did that. Good dog." Or the
+hero throws it meat, and it eats, and goes. Then Brekka gives them a bearskin she has by her, and
+the collar stays on its peg as it was.
 
 **Brekka's pack.** Brekka thinks little of the hero's bag: they carry like somebody who means to
 come back for things, and out in the wild nobody comes back for things. For six sound wolf pelts she
 makes a pack of wolf-hide on a willow frame: "Six wolves carried their own winters on their backs
-all their lives. They can carry yours."
+all their lives. They can carry yours." For four deer hides, which she sells, she makes the same pack
+with no wolves in it.
 
 **What is carried.** A Thane's pack holds only so much. Odd buys back what he made, for less than he
 sold it, and will not buy what he did not. Once his forge is lit he counts the price of a sword back
 into the Thane's hand. Fenn takes back the books the hero has read and finds each a gap on his
-shelf. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
+shelf. The singed book of Flame on his table is anybody's: he never liked it. Halla keeps a chest at the foot of the inn's bed for lodgers' things.
 
 **Runa's tonic.** For three frostcaps Runa brews a thumb-sized bottle of the black stuff for the
 hero's own use, which warms whoever drinks it all through and keeps the cold out half a day. She says the red draughts Halla sells as Fenn's are hers. Halla says Fenn brews
@@ -429,7 +439,8 @@ silver she will tell four more things that go together, the first of them for th
 rest the hero finds by tasting, smelling and brewing. Runa buys whatever is picked, because her
 knees would rather somebody else picked it. Halla will not have brewing in her kitchen, buys what is
 brewed for three silver and sells it on for six, and says the pot Runa sold is one of hers that Runa
-never paid for.
+never paid for. Under one leg of the pot-stand Runa keeps Fenn's own book of Mend, which he lent her,
+and she will sell it.
 
 **The Elder's Work.** Marta always has more work for a Thane, for whoever asks for it, and pays for
 it slowly: reavers camped too near, the dead walking, a beast denned too near Gorm's last ewes, and
@@ -449,14 +460,16 @@ Ragna. Marta knows it: Ragna Toft, two roofs from the well, who went over the pa
 when Marta was small, and whose father burned everything she left behind in the square. The Toft
 house is Sigga's bakehouse now. Marta did not know there were reavers who would sit in the snow
 sooner than walk in without asking. They may come to the ford at first light with their spears left
-on the far side; the barrow stone will not move for her, because there is not enough of the village
+on the far side, and until then they stand on the far bank with her, where the hero can wait with
+them. It was the hero who asked for her, and the old man will not have her brought over without: a
+first light nobody comes to is stood through, and they bring her over when the hero does come. The barrow stone will not move for her, because there is not enough of the village
 that remembers her kindly, but there is room under the Toft stone by the barrow door. The old reaver
 had never heard the name Toft. Outside the door, he says, she would have liked better: she never
 would sit where she was told. Half the village came out to watch, and stayed to carry stones, and he
 hung his door-key on the cairn before he went, though Marta supposes he has no door to go with it. A hero who fights them instead
 finds an old woman under the hide, with her hair combed and a door-key round her neck, and RAGNA,
 HOLLOWMERE cut into the crossbar. Told of it, Marta says her name, and that they were bringing her
-home, and sends Odd with a sled: she goes under the Toft stone all the same.
+home, and sends Odd with a sled: by the next morning she is under the Toft stone all the same.
 
 **The stray.** One of Gorm's lost ewes, Bryn, went through the fence the night the grain was taken.
 She is still alive, out in the wild, and has been trying to walk home in circles. A hero who finds
@@ -615,7 +628,8 @@ letter gone to pulp; a shirt with RAFN burned on the lid of its chest; a mended 
 
 **A box frozen into the ice.** Meltwater ran over it in some thaw and set again. Flame, or SOL's
 noon, thaws it out; so does a fire lit against it with a flint, in an hour; so does a blade, in two.
-VETH bursts it, and half the silver goes into the drift. ISKA only freezes it in further.
+VETH bursts it, and half the silver goes into the drift. ISKA only freezes it in further, and so does Frost. A box that VETH has burst can be put back
+together with Mend, and some of what blew away is found.
 
 **A bundle hung high in a pine.** A hunter's, hung out of the reach of wolves, and never taken
 down. VETH shakes it out of the tree. An arrow can cut the cord, once the hand is steady enough. A
@@ -661,6 +675,23 @@ there was nobody left to lay it; the risen dead stand against the back wall, as 
 they can get. A broom stands in the corner, and the floor has been swept. The name can be finished
 with the chisel left under it. ORUN shows a ring worn in the floor by somebody walking it round and
 round, then two marks where somebody knelt.
+
+**Under a ruined tower.** The vault with the coffins is only the top of it: a stair goes on down.
+Whoever built the towers meant to be able to sit in one all winter. First is a cistern the width of
+the floor, fed by the melt off the hill, with a board on a chain that lets it all down a cut. It can
+be waded (which puts out a torch), frozen (ISKA, Frost), or let down. ORUN shows where the cut goes:
+past every floor, to come out over the door of the strongroom, so that it could be drowned before it
+was taken. Under some towers the side of the hill has since fallen in on the next floor, and a white
+bear sleeps there on a bed of heather with an iron-bound box for a pillow; the snow in the gap can be
+dug or melted through, and is then a way in and out. Below that is a gallery where the wind off the
+gap puts out any flame but three lamps, set back in niches by somebody who knew about it. Under some
+there is the watch's room, with a hearth whose flue goes up inside the tower wall, and bunks that
+burn. Then a long hall whose floor falls to a drain choked with silt: dry, two of the dead walk it;
+once the water is let down it is drowned and they are gone, until the drain is cleared. At the
+bottom are bars of old silver, each as much as anybody can well carry (Odd buys them), a chest, and
+an alcove behind a fall of ice that no fire or word will shift. When the winter breaks the ice goes
+by itself, the cistern runs over, the hall floods, the bear has gone out, and the alcove can be
+reached.
 
 **An old mine.** In a face of rock, an adit boarded and barred from the inside, its nails bent over
 toward the outside, and warm air coming out between the boards. Inside, a tally of days cut in a
@@ -783,10 +814,47 @@ waymarks, and nothing hostile keeps to it. What they make goes down it to a stal
 which Liv minds, and to each other: cheese and wood and smoked meat from one place to the next,
 carried by Snorri. Halla sells window glass, and a light behind it can be seen through a fog. After
 the thaw, a place that wants for nothing for a day has more people in it. Beside the hero's own hut a
-second can be built, and Una comes to live in it, and keeps the hero's fire in. Nobody who comes
-leaves again, and nothing that is mended falls down.
+second can be built, and Una comes to live in it, and keeps the hero's fire in.
 
 Nobody has to do any of this, and neither story waits on it.
+
+## The year goes round
+
+When the feast for the thaw is over the year begins to turn, five days to a season: grass and open
+water, then bracken and rain, then snow, and it is only a winter. The people the hero met by the
+robbers' fire go home in the summer. Gorm's barley comes up, and he brings the hero half of the
+first loaf, as he said he would.
+
+The country gets on with it, and not everything goes well. A wind takes part of a roof. A ewe gets
+out. Hay lies cut, and rain is coming. A house has no wood put by. Snow shuts a door. Wolves come
+down after dark from the ground they keep near by. Whoever is spoken to has heard of the oldest of
+it, and says where. The hero can see to any of it, by hand or with the old words or a spell, and is
+thanked, and as a rule given something. Left alone, a neighbour comes with a ladder, or the ewe
+walks home; or the hay spoils, and nobody gets cheese that winter. A house with nothing to burn in
+the winter falls ill, and then is shut up, and its people are gone until the spring, when they come
+back to it.
+
+People go short of smaller things too, and did before the winter broke. Somebody cannot get warm, or
+cannot sleep; an axe slips, or breaks, and there is no iron; a hunter comes home with nothing; a load
+stands under the eaves of the house it was to leave, because of the weather. A draught, a haunch, a
+hide or a strong back sees to it. What the hero brews for one of them the rest of them learn, and
+brew for each other after that. The hooks over Halla's bar are full or bare by what has come down the
+roads, and she pays by what is on them. Ground that has been hunted too hard lies empty for some days,
+and people have noticed.
+
+Marta gives no more work, because it finds itself. People go along the roads with what they send each
+other, new ones take empty houses in the summer, there are lambs in the spring, and Tova grows out of
+her boots.
+
+## Word gets about
+
+What the hero has seen and done is news to somebody, and the hero can be the one who tells them. People
+say what they make of it once, and know it from then on. Word goes from house to house without the hero
+too, over days, quicker by road, and by the time it is a long way off it can have changed: that Gorm
+robbed three reavers, and made them plough. Whoever has it wrong can be put right. Now and then
+somebody asks the hero to say to a neighbour that they are well, and is glad to hear it was done. The
+three by the robbers' fire, once it has been lit for them, let whoever lit it sit there, and the dead
+can be buried where they lie when the ground has thawed.
 
 ## Far places
 
@@ -799,7 +867,8 @@ further out a line of small dark shapes lies evenly spaced, as people are who cr
 together.
 
 **The Hanging Tree**, far to the north, on the way to the gate. ORUN finds the reavers' buried chest
-between its roots.
+between its roots. After the thaw its owners are standing there: a Thane who opens it in front of
+them can still leave it, and one who takes it can put it back.
 
 **The Giant's Table**, far to the south, beyond the first wall. Two stones the height of a house
 stand on a bare rise, with a third laid across them. Nothing living keeps the country round it. By night the dead

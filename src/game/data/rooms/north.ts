@@ -22,7 +22,7 @@ const waste = (hz: number, seed: number): RoomDef['scene']['layers'] => [{ t: 'w
 
 /** Nothing burns in the still country, and the coal will not wake. */
 const noFire = (ids: string[]): RoomDef['rules'] => [
-  { on: ['light', 'light *', 'use flint', 'use flint *', 'cast flame'], if: [HELD], do: [{ say: 'Nothing will burn here. You strike the steel, and the sparks hang in the air like little red seeds, and go dark where they hang.' }] },
+  { on: ['light', 'light *', 'use flint', 'use flint *', 'cast flame'], aim: { at: 'light a fire', use: '', nouns: ['hearth', 'woodpile', 'camp', 'torch', 'lamp', 'candle', 'self'], quiet: true }, if: [HELD], do: [{ say: 'Nothing will burn here. You strike the steel, and the sparks hang in the air like little red seeds, and go dark where they hang.' }] },
   { on: ['warm', 'warm *'], if: [HELD], do: [{ say: 'There is nothing here to be warm by, and there has not been for a very long time.' }] },
   { on: ['listen', 'listen *'], if: [HELD, { at: ids }], do: [{ say: 'Nothing. No wind. You can hear your own eyelids.' }] },
 ];
@@ -32,6 +32,8 @@ const WALLDEAD: NonNullable<RoomDef['scene']['when']>[number]['props'] & object 
 
 const stillSky = (held: string, broken: string): ThingDef => ({ id: 'sky', nouns: ['sky', 'weather', 'mountain'], x: 160, y: 60, reach: 400, look: held, lookWhen: [{ if: [BROKEN], look: broken }] });
 
+/** The guards had the ring and the word both, which is what they were waiting for; or only the word, in a game begun before they knew it for that. */
+const RELIEVED: Cond = { flag: 'gate.relieved' };
 export const northgate: RoomDef = {
   id: 'northgate',
   mark: 'gate',
@@ -40,6 +42,7 @@ export const northgate: RoomDef = {
   look: 'The last wall you can see runs right across the north, and in the one gap in it stands a gate: two square towers, and no doors between them. In the gap, in a row, stand dead men in old mail of a make you have never seen. They are frost to the bone, and still at their posts. On either side of the towers, all along the foot of the wall, more of the dead are standing with their faces to the rock.',
   lookWhen: [
     { if: [BROKEN], look: 'Two square towers stand in the one gap in the north wall, and the road runs between them. The doors of the towers stand open. Inside, the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. Along the foot of the wall the rest of the dead have sat down where they stood. There is a thin rain.' },
+    { if: [RELIEVED], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. Four spears stand against the towers. Inside, in the dark, the guards have sat down. Along the foot of the wall on either side the dead still stand with their faces to the rock. Past the gate the old road goes on north, and there is no track on it.' },
     { if: [{ flag: 'gate.open' }], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. The guards have gone back into the dark of their towers. Along the foot of the wall on either side the dead still stand with their faces to the rock. Past the gate the old road goes on north, and there is no track on it.' },
   ],
   scene: {
@@ -58,6 +61,7 @@ export const northgate: RoomDef = {
     when: [
       { if: [BROKEN], props: [{ t: 'folk', x: 113, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, { t: 'folk', x: 209, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, ...WALLDEAD.map((p) => ({ ...p, v: 'sit-up' }))] },
       { if: [HELD], props: WALLDEAD },
+      { if: [RELIEVED], props: [{ t: 'spears', x: 95, y: 125 }, { t: 'spears', x: 222, y: 124 }] },
     ],
   },
   exits: { n: 'oldroad' },
@@ -76,7 +80,11 @@ export const northgate: RoomDef = {
     {
       id: 'watch', nouns: ['guard'], x: 160, y: 124, reach: 400, hidden: true,
       look: 'They are inside the towers, in the dark, where the word sent them. You can see the shine of frost in there, in a row, and it does not move.',
-      lookWhen: [{ if: [BROKEN], look: 'The dead guards are sitting with their backs against the stones, all in a row, with what is left of their spears across their knees, like men at the end of a long watch.' }],
+      lookWhen: [
+        { if: [BROKEN, RELIEVED], look: 'The dead guards are sitting with their backs against the stones, all in a row, with their hands open on their knees. Their spears are outside, where they left them for the next man.' },
+        { if: [BROKEN], look: 'The dead guards are sitting with their backs against the stones, all in a row, with what is left of their spears across their knees, like men at the end of a long watch.' },
+        { if: [RELIEVED], look: 'They are inside the towers, sitting in a row along the wall, with their hands open on their knees. One of them has taken his helmet off.' },
+      ],
     },
     { id: 'wall', nouns: ['scarp', 'mountain'], x: 160, y: 100, reach: 400, look: 'Sheer rock, east and west as far as you can see, and nothing but this one gap in it. There is no other wall beyond it, only a sky of a different white.' },
     { id: 'snow', nouns: ['snow', 'ground', 'path'], x: 160, y: 150, reach: 400, look: 'The old road, under the snow, running up to the gate. A great many feet have come up it, and every track turns off short of the towers and goes along under the wall, east or west. Not one goes between them.' },
@@ -90,11 +98,15 @@ export const northgate: RoomDef = {
   rules: [
     { enter: true, if: [{ not: { flag: 'seen.northgate' } }], do: [{ set: 'seen.northgate' }, { score: 5, id: 'seen.northgate' }] },
     {
+      enter: true, if: [{ not: { flag: 'gate.open' } }, { not: { flag: 'gate.met' } }, { not: { flag: 'goal.gate' } }],
+      do: [{ set: 'gate.met' }, { say: 'There is a gate at the end of the road: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
+    },
+    {
       enter: true, if: [{ not: { flag: 'gate.open' } }, { not: { flag: 'gate.met' } }],
       do: [{ set: 'gate.met' }, { say: 'The gate is where Fenn said it would be: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
     },
     { enter: true, if: [{ flag: 'gate.open' }], do: [{ show: 'watch' }] },
-    // The sun's name turns them; it does not relieve them. They stand aside for the ring.
+    // The sun's name turns them; it does not relieve them. With the ring, it is the word whoever posted them stands them down with.
     {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }, { not: { has: 'ring' } }],
       do: [
@@ -106,12 +118,20 @@ export const northgate: RoomDef = {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }],
       do: [
         { say: 'You say the sun\'s name.' },
-        { set: 'gate.open' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'door' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
-        { say: 'They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
+        { set: 'gate.open' }, { set: 'gate.relieved' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'gate' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
+        { say: 'They cannot bear it, and they stand there and bear it. The row shakes from one end to the other, and not one face turns away.\n\nThe nearest has his eyes on the ring. His jaw works, and out of him, in a voice like ice settling, comes the same word back: all of it. Then he stands his spear against the tower, upright, where the next man will find it.\n\nThe others stand theirs beside it. They go in out of the road, two to each tower, and you hear them sit down. The road between is open.' },
       ],
+    },
+    // A gate opened before the guards knew the word for what it was: it can still be said to them again.
+    {
+      on: ['sol', 'relieve', 'relieve guard', 'relieve wight', 'give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ flag: 'gate.open' }, { not: RELIEVED }, { has: 'ring' }, { knows: 'word:sol' }, HELD],
+      do: [{ set: 'gate.relieved' }, { say: 'You stand in the doorway, hold up the ring where they can see it, and say the sun\'s name again, quietly, the way you would to somebody you were letting go home.\n\nThey turn round from the wall. The nearest says the word back to you, all of it. They come out past you one at a time and stand their spears against the towers, and go in again, and sit down.' }],
     },
     // What the gate makes a person want to try. Only somebody who posted them could stand them down.
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [BROKEN], do: [{ say: 'They are sitting down, with their spears across their knees. Nobody needs to tell them anything now.' }] },
+    { on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, RELIEVED], do: [{ say: 'You hold it up in the doorway. The nearest looks at it, and goes on sitting. He has had his orders.' }] },
+    { on: ['take spear', 'pull spear', 'use spear', 'attack spear'], if: [RELIEVED], do: [{ say: 'They have been left for the next man, and you are not the next man. You leave them where they stand.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [RELIEVED], do: [{ say: 'They have been told once, and it was enough.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
     // The ring is what they are waiting for, and it is not enough by itself: whoever posted them
     // stood them down with a word as well.
@@ -119,11 +139,13 @@ export const northgate: RoomDef = {
       on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, { not: { flag: 'gate.open' } }],
       do: [{ set: 'gate.shown' }, { say: 'You hold up your hand with the ring on it.\n\nEvery head in the row turns to it. The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits. When nothing comes he steps back into his place and lifts his spear.' }],
     },
+    { on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, { flag: 'gate.open' }], do: [{ say: 'There is nobody left in the gap to hold it up to. They are in their towers, and have done with rings.' }] },
     { on: ['give * guard', 'give * wight'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'He does not look at it. He is looking at your hand.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }, { flag: 'gate.shown' }], do: [{ say: 'You hold up the ring and tell them they are relieved. The nearest looks at it a long while. His jaw works, and a sound comes out of him like ice settling: the start of a word, as if he were waiting for you to say the rest of it. Then he lifts his spear again.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], do: [{ say: 'You tell them they are relieved. They come on all the same.' }] },
     { on: 'sol', if: [BROKEN], do: [{ say: 'SOL. In the towers nobody stirs. They sit with their heads against the stone.' }] },
+    { on: 'sol', if: [RELIEVED], do: [{ say: 'SOL. In the dark of the towers somebody says it back, under his breath, and nobody gets up.' }] },
     { on: 'sol', do: [{ say: 'SOL. In the dark of the towers there is a sound like a row of men turning their faces to the wall.' }] },
     { on: 'iska', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'ISKA. They stop where they stand; but they were not going anywhere. When the word lets go of them they are exactly as they were.' }] },
     { on: 'veth', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'VETH. It throws the nearest of them back a spear\'s length. They get up, without hurry, and walk back to their places in the row.' }] },
@@ -260,7 +282,7 @@ export const windend: RoomDef = {
     { zone: 'curtain', if: [HELD, { not: { flag: 'still.path1' } }], do: [{ goto: 'windend', x: 160, y: 112, dir: 'up' }, { say: 'Here the snow hangs as thick as a wall: a whole sky of it, stopped in the middle of falling. You put your shoulder to it. It does not give. Each flake is as fixed as a nail, and will not be gone round, and will not move aside.' }, { note: 'It wants pushing aside by something stronger than a shoulder.' }] },
     {
       on: 'veth', if: [HELD, { not: { flag: 'still.path1' } }],
-      do: [{ set: 'still.path1' }, { sound: 'door' }, { score: 3, id: 'still.path1' }, { say: 'You say VETH, and it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed. You can walk down it.' }],
+      do: [{ set: 'still.path1' }, { sound: 'part' }, { score: 3, id: 'still.path1' }, { say: 'You say VETH, and it pushes a path open through the hanging snow: the flakes go aside like a crowd, and stay where they are pushed. You can walk down it.' }],
     },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The path is open already. The word goes down it, and you do not hear it come to anything.' }] },
     { on: 'iska', if: [HELD], do: [{ say: 'ISKA. You say it, and nothing changes. It is like pouring a cup of water into a lake. The warmth goes out of your hands just the same.' }] },
@@ -275,6 +297,8 @@ export const hanging: RoomDef = {
   id: 'hanging',
   mark: 'open',
   music: 'barrow',
+  // Her word, from the north, once there is a way through to it.
+  hears: [{ s: 'whisper', x: 160, y: 40, every: [14, 14], vol: 0.3, half: 120, if: [HELD, { flag: 'still.path2' }] }],
   name: 'The Hanging Snow',
   hung: 420,
   look: 'It is all of it now: a whole sky of snow, stopped in the middle of falling, so thick that you cannot see your own feet. A raven hangs above you with its wings half open, at the top of a beat. The footprints go on. You are walking in a path as wide as you are, and it ends just ahead.',
@@ -333,7 +357,7 @@ export const hanging: RoomDef = {
     { zone: 'curtain', if: [HELD, { not: { flag: 'still.path2' } }], do: [{ goto: 'hanging', x: 160, y: 112, dir: 'up' }, { say: 'The path your word made ends here, in a wall of hanging snow. It does not give. When your tongue is ready, you will have to say it again.' }] },
     {
       on: 'veth', if: [HELD, { not: { flag: 'still.path2' } }],
-      do: [{ set: 'still.path2' }, { sound: 'door' }, { score: 3, id: 'still.path2' }, { say: 'VETH. The snow goes aside, and stays aside, and the path runs on north.\n\nThen you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next.' }],
+      do: [{ set: 'still.path2' }, { sound: 'part' }, { score: 3, id: 'still.path2' }, { say: 'VETH. The snow goes aside, and stays aside, and the path runs on north.\n\nThen you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next.' }],
     },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The path is open. Up it, the small dry sound does not miss a beat.' }] },
     { on: 'iska', if: [HELD], do: [{ say: 'ISKA. Yours goes into the word that is already being said here, and is lost in it. The raven does not so much as settle a feather.' }] },
@@ -349,7 +373,7 @@ export const hanging: RoomDef = {
 /** "The woman" here can only mean one person, and rules for her answer to it as well as to her own name. */
 const her = (patterns: string[]): string[] => patterns.flatMap((p) => (p.includes('kneeler') ? [p, p.replace('kneeler', 'woman')] : [p]));
 
-const GIVE = her(['give ember', 'give ember kneeler', 'give kneeler ember', 'use ember kneeler', 'drop ember', 'give ember boy']);
+const GIVE = her(['give ember', 'give ember kneeler', 'use ember kneeler', 'drop ember', 'give ember boy']);
 const TAKE = ['take boy', 'pull boy', 'open boy', 'pet boy', 'take boy ember', 'use ember boy'];
 
 /**
@@ -363,6 +387,7 @@ export const hollow: RoomDef = {
   id: 'hollow',
   mark: 'open',
   music: 'barrow',
+  hears: [{ s: 'whisper', x: 136, y: 126, every: [14, 14], vol: 0.4, half: 70, if: [HELD, { not: { flag: 'hollow.joined' } }] }],
   name: 'The Hollow',
   hung: 420,
   look: 'She is kneeling in a hollow in the snow. Frost has grown over her shoulders like a fur. Her hands are spread flat on the drift in front of her, and her lips are moving. All round, as far up as you can look, the snow hangs.',
@@ -405,7 +430,7 @@ export const hollow: RoomDef = {
   npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
-      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her', 'give the coal to her'], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
+      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
       lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
@@ -455,8 +480,8 @@ export const hollow: RoomDef = {
         { say: 'You say the sun\'s name.' },
         { set: 'hollow.now', to: 'leaves' }, { place: 'kneeler', x: 176, y: 106, dir: 'up' },
         { say: 'She cannot bear it. Her lips stop. She takes her hands off the snow and puts them over her face, and goes off into the white like that, not fast, the way the guards went from the gate. She does not look back.' },
-        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'door' },
-        { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the boy\'s breath finishes going out of him. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
+        { set: 'hollow.now', to: false }, { set: 'sol.said' }, { set: 'ember.ready', to: 0 }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { muster: true }, { show: 'boy' }, { quest: 'north', stage: 7 }, { sound: 'snowfall' },
+        { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining.\n\nIn the hollow, the breath finishes going out of the small boy who was under her hands. There is nobody with him but you.\n\nIn your pack the horn box has gone warm.' },
       ],
     },
     { on: 'sol', do: [{ say: 'SOL. Nobody is here to hear it. The sun is coming up anyway.' }] },
@@ -466,7 +491,7 @@ export const hollow: RoomDef = {
       on: 'iska', if: [HELD, { not: { flag: 'hollow.joined' } }, { flag: 'hollow.seen' }],
       do: [
         { set: 'hollow.joined' }, { score: 10, id: 'hollow.joined' }, { goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' },
-        { say: 'You kneel down beside her in the snow.\n\nThen you say her word with her. You put your own ISKA into the cold beside hers, over the boy, and feel it go out of you, and the warmth go after it: out of your hands, out of your feet, out of the middle of you, as if somebody were drawing it off on a thread. For the space of one word there are two people holding him.\n\nHer lips stop.\n\nThe silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word. Slowly, with a sound like ice cracking on a pond in spring, she turns her head and looks at you, and at your hand, and at the ring on it.\n\nYou take out the horn box and open it, and the coal in it is as grey and dull as before, because you are holding something still. Your word is going. You feel it thin in your mouth like the last heat going out of a stone, and you know you cannot say it again, not for a long while, not in time.' },
+        { say: 'You kneel down beside her in the snow.\n\nThen you say her word with her. You put your own ISKA into the cold beside hers, over the small boy under her hands, and feel it go out of you, and the warmth go after it: out of your hands, out of your feet, out of the middle of you, as if somebody were drawing it off on a thread. For the space of one word there are two people holding him.\n\nHer lips stop.\n\nThe silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you: the whole sky of it, on one word. Slowly, with a sound like ice cracking on a pond in spring, she turns her head and looks at you, and at your hand, and at the ring on it.\n\nYou take out the horn box and open it, and the coal in it is as grey and dull as before, because you are holding something still. Your word is going. You feel it thin in your mouth like the last heat going out of a stone, and you know you cannot say it again, not for a long while, not in time.' },
       ],
     },
     {
@@ -484,7 +509,7 @@ export const hollow: RoomDef = {
       do: [
         { lose: 'ember' }, { set: 'hollow.now', to: 'box' },
         { say: 'You put the box into her hands.\n\nThe word ends.' },
-        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'door' },
+        { set: 'coal.given' }, { set: 'winter.broken' }, { set: 'goal.gate', to: false }, { run: 'winterBreaks' }, { hide: 'drift' }, { show: 'fall' }, { set: 'hollow.now', to: 'ends' }, { sound: 'snowfall' },
         { say: 'All the snow in the sky comes down at once. It comes down with a sound like a long sigh, and the wind gets up under it and blows it sideways, and the raven drops out of the air, and catches itself, and flaps away north, complaining. The boy\'s breath finishes going out of him.' },
         { set: 'hollow.now', to: 'wakes' },
         { say: 'In her hands the coal wakes. It goes from grey to red to orange, and the smell comes up out of the box, peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face.' },

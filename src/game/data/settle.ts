@@ -3,6 +3,7 @@
 // who come are named and described, and no more: what there is to them is the place they live in, the
 // trade they keep, and what they are short of.
 
+import { workSounds } from './sounds';
 import { settleTalkDef } from './settletalk';
 import type { CharDef, CharSpec, Cond, ItemDef, Rule, SettleDef, SettleTrade, Topic } from '../../engine/types';
 
@@ -173,13 +174,18 @@ export const settle: SettleDef = {
     'did.stone': 'You lay poles from wall to wall, nail them down, and spend half a day covering them with brushwood and turf. The toll-house has a roof.',
     'did.home': 'You spend half a day putting up another hut, across the way from your own: logs notched at the corners, moss in the gaps, the rafters nailed, and thatch on top. It is small and it is sound.',
     'did.wood': 'You stack the wood by the wall, under the eaves, where it will stay dry. There is enough now to begin with.',
+    'did.wood.first': 'You carry in the wood you have brought.',
     'did.woodSome': 'You stack the wood by the wall, under the eaves. It wants %s more.',
     'did.food': 'You hang %s under the eaves, too high for a fox.',
     'did.fire': 'You lay a fire in the hearth and light it. It draws, and in a while there is smoke going up from the roof.',
     noWood: 'You have no wood.',
     noFood: 'You have nothing to eat that would keep.',
     noSpark: 'You have nothing to light it with: a flint, a torch, or the Flame spell.',
-    notYet: 'A fire is the last thing. It still wants %s.',
+    noFuel: 'There is nothing to burn in it. It wants an armful of wood first.',
+    fuelHere: 'There is wood to break here.',
+    litYet: 'It is warm in there now. Before anybody could live in it, it still wants %s.',
+    nobodyComing: 'There is nobody on the way here to wait for.',
+    waited: 'You go in and sit by the fire, and get up now and then to look out at the door.',
     soon: 'That can be seen a long way off, and there are people looking for a roof. Somebody will come, in the next day or so.',
     soonWinter: 'That can be seen from the rise above Hollowmere, and %w has been watching for it. Expect somebody here by daylight, in the next day or so, if the weather allows.',
     soonFirst: 'That can be seen from the rise above Hollowmere, and %w has been watching for it. It is not far. If you wait a little, you will see %w come.',
@@ -197,6 +203,8 @@ export const settle: SettleDef = {
     taken: 'There are people on their way here, looking for that smoke. It is theirs.',
     // Somebody comes.
     arrives: '%s has come to live at %p. There is a road there now, and it is on your map.',
+    home: '%s is home again at %p. They saw the smoke.',
+    homeHere: '%s is coming up the road with a bundle, and home again. They have seen the smoke.',
     arrivesHere: 'Somebody is coming up the road with a pack: %s. They have seen the smoke.',
     arrivesFirst: 'Hild is coming up the road, with her crook and her bundle. She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle.',
     grewHere: 'Somebody else has come up the road to live here too.',
@@ -206,27 +214,24 @@ export const settle: SettleDef = {
     insideLit: 'Nobody answers. There is only the fire you lit, and four walls to keep it in. You sit by it until your fingers work.',
     insideMended: 'It is dry inside, and dark, and bare. The hearth is cold.',
     warmed: 'You go in, and they make room at the hearth and go on with what they were doing. You stay until your fingers work.',
-    thanked: '"What for?" says %w. "It was you who lit the fire."',
+    hung: 'You had left %f hanging under the eaves, for whoever came. It was found the first night.',
     leaveIt: 'It is there for whoever lives here. You leave it.',
     woodby: 'Wood, stacked and dry, for whoever comes.',
     putby: 'Wood, stacked and dry, and something to eat hung up over it.',
     // Giving.
-    'gave.wood': 'You stack the wood with the rest. "That\'s us right for wood," says %w, "from now on."',
-    'gave.woodSome': 'You stack the wood with the rest. "%s more, and we\'d be right for good."',
-    'gave.food': '"That\'s us right for food," says %w, "from now on."',
-    'gave.foodSome': 'It is taken with thanks, and hung up. "%s would see us right for good."',
-    oneMeal: 'One more like it',
-    'gave.silver': '"%d silver will have a load of %g sent up from the village," says %w, and counts it. "That\'s us right for %g, from now on."',
-    'short.silver': '"%d silver would do it, and you\'ve not got it on you."',
-    'enough.silver': '"We want for nothing you could buy. Keep it."',
+    oneMeal: 'one meal',
+    meals: '%n meals',
+    'gave.silver': 'You count out %d silver, and a load of %g is to be sent up from the village.',
+    'short.silver': 'It would take %d silver to have that sent up from the village, and you have not got it on you.',
+    'enough.silver': 'They want for nothing here that silver would buy.',
     // A window.
     paneSet: 'You cut a square hole in the wall by the door, set the glass in it with moss and resin, and %w stands a lamp behind it. It will show from the next hill, whatever the weather is doing.',
     paneNowhere: 'It wants a house to go in, with somebody living there to put a light behind it.',
     paneDone: 'There is a window here already, and a lamp in it.',
     paneNone: 'You have no glass. Halla has some, at the inn.',
     paneLook: 'A little window of clear glass, with a lamp behind it.',
-    'enough.wood': '"We\'ve wood enough. Keep it for somebody who hasn\'t."',
-    'enough.food': '"We\'ve food enough. Keep it for somebody who hasn\'t."',
+    'enough.wood': 'They have wood enough here. You keep yours.',
+    'enough.food': 'They have food enough here. You keep yours.',
     // How they do.
     'of.wood': 'wood',
     'of.food': 'food',
@@ -282,16 +287,38 @@ export const settle: SettleDef = {
 
 const look = (skinned: Partial<CharSpec>): CharSpec => ({ skin: 'skin', hair: 'brown', hairStyle: 'short', tunic: 'grey', legs: 'leather', boots: 'fur', ...skinned });
 
-/** What each trade says of its own work. */
-const WORK: Record<string, string> = {
-  herder: '"Ewes. Milk, and then cheese, and lambs when they feel like it. What we don\'t eat goes down the road."',
-  hunter: '"Deer, mostly, and hare. The meat keeps, once it\'s smoked, and there\'s always somebody wants some."',
-  fisher: '"Char, out of the meres. I split them and the wind does the rest. They go down the road by the stringful."',
-  woodcutter: '"I cut, and it goes down the road to whoever\'s cold."',
-  burner: '"You stack it, you turf it over, and then you sit up with it for three nights so that it doesn\'t catch. Odd takes all the charcoal I can make."',
-  stonecutter: '"Stone. For hearths, mostly. Everybody wants a hearth this year. There\'s iron in some of it, and that\'s worth more."',
-  carter: '"Whatever wants to be somewhere else. Runa\'s draughts, Brekka\'s furs. I take them through the gap and bring back what they\'re short of."',
+/** What each trade says of its own work: a way of putting it for each of those who follow it. */
+const WORK: Record<string, string[]> = {
+  herder: [
+    '"Ewes. Milk, and then cheese, and lambs when they feel like it. What we don\'t eat goes down the road."',
+    '"I get up when they do. They get up early. The cheese is what I have to show for it."',
+    '"It\'s sheep, for my sins. You count them out and you count them in, and in between there\'s cheese."',
+  ],
+  hunter: [
+    '"Deer, mostly, and hare. The meat keeps, once it\'s smoked, and there\'s always somebody wants some."',
+    '"I sit very still for a very long time. Then there\'s meat, or there isn\'t. What there is goes in the smoke."',
+  ],
+  fisher: [
+    '"Char, out of the meres. I split them and the wind does the rest. They go down the road by the stringful."',
+    '"A line, a hole, and nobody talking. You\'d be surprised what people will give for a dried fish in spring."',
+  ],
+  woodcutter: [
+    '"I cut, and it goes down the road to whoever\'s cold."',
+    '"Trees come down, logs go out. Somebody\'s always got a gap in a wall."',
+    '"You\'re looking at it. If it\'s standing up, I\'ve not got to it yet."',
+  ],
+  burner: [
+    '"You stack it, you turf it over, and then you sit up with it for three nights so that it doesn\'t catch. Odd takes all the charcoal I can make."',
+    '"Charcoal. It\'s wood with the patience cooked into it. Three nights to a stack, and no sleep, and it all goes to Odd."',
+  ],
+  stonecutter: [
+    '"Stone. For hearths, mostly. Everybody wants a hearth this year. There\'s iron in some of it, and that\'s worth more."',
+    '"I hit it until it\'s square. If it goes red where I hit it there\'s iron in it, and that goes down to Odd by itself."',
+  ],
+  carter: ['"Whatever wants to be somewhere else. Runa\'s draughts, Brekka\'s furs. I take them through the gap and bring back what they\'re short of."'],
 };
+const said: Record<string, number> = {};
+const workOf = (trade: string): string => WORK[trade][(said[trade] = (said[trade] ?? -1) + 1) % WORK[trade].length];
 
 const HERE = on('settled');
 /** What can be asked of somebody who lives out there: what they need, and what they know. */
@@ -330,8 +357,9 @@ const buying = (s: Sale, silver = s.silver): NonNullable<CharDef['menu']>[number
 function settler(id: string, name: string, nouns: string[], trade: string, spec: CharSpec, lookAt: string, talk: string): CharDef {
   return {
     id, name: `${name} the ${trades[trade].name}`, nouns: [id, ...nouns], spec, look: lookAt, talk: [{ if: [HERE, on('kind:home'), { not: { flag: `met.${id}` } }], say: '', do: [{ set: `met.${id}` }, { run: 'settle', arg: 'talk' }] }, ...(greet(id, talk) as Exclude<Topic, string>)],
+    ...(workSounds[trade] ? { hears: workSounds[trade] } : {}),
     // Anything else they are asked about is answered from how things stand (settletalk.ts).
-    topics: { work: WORK[trade], name: `"${name}."` },
+    topics: { work: workOf(trade), name: `"${name}."` },
     menu: [...(trades[trade].sells ?? []).map((s) => ({ ...buying(s), if: [HERE] })), ...waiting(id), ...country(id), { label: 'Ask for a bed for the night', say: 'sleep', if: [HERE, { night: true }] }],
     full: '"You\'ve no room for it."',
   };
@@ -372,7 +400,10 @@ export const settlers: Record<string, CharDef> = Object.fromEntries(
     {
       id: 'liv', name: 'Liv', nouns: ['liv', 'woman'], spec: look({ hair: 'ink', hairStyle: 'long', dress: true, tunic: 'green', legs: 'green', collar: 'cream' }),
       look: 'A young woman behind the stall, with a tally-stick on a string round her neck.',
-      talk: '"It all comes down the road," says Liv. "I only stand behind it."',
+      talk: [
+        { if: [{ flag: 'thaw.home' }, { not: { flag: 'liv.thaw' } }], do: [{ set: 'liv.thaw' }], say: '"It\'s mostly mud, now, the road," says Liv. "I\'m not complaining. Mud\'s only snow that\'s given up."' },
+        { say: '"It all comes down the road," says Liv. "I only stand behind it."' },
+      ],
       topics: {
         settling: [{ if: [on('n:4')], say: '"There\'s more every week. I\'ve run out of board."' }, { say: '"Somebody comes back to a house out there, and then there\'s something new on my stall."' }],
         work: '"I sell what they send. They get most of it. I get the draught round my ankles."', name: '"Liv."',
@@ -532,6 +563,8 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'Stack wood by the wall', say: 'stack wood', if: [on('do:wood')] },
   { label: 'Hang food under the eaves', say: 'hang food', if: [on('do:food')] },
   { label: 'Light the fire in the hut', say: 'light the fire in the hut', if: [on('do:fire')] },
+  { label: 'Go in and get warm', say: 'enter', if: [{ any: [on('lit'), on('settled')] }, { not: on('kind:home') }, { any: [{ cold: 1 }, { hurt: true }] }, { calm: true }] },
+  { label: 'Wait for somebody to come', say: 'wait for somebody to come', if: [on('due')] },
   { label: 'Sleep in the hut', say: 'sleep', if: [on('lit'), { not: on('settled') }, { night: true }, { not: on('kind:home') }] },
   { label: 'What does this place need?', say: 'what does this place need', if: [on('want')] },
 ];

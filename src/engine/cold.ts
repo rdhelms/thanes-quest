@@ -8,16 +8,19 @@ import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { growthTick, hasPerk, practiseOnce } from './growth';
 import { mix } from './noise';
+import { PH, PW } from './scene';
 import type { Sim } from './sim';
-import { settled } from './settle';
-import { thawing } from './thaw';
-import { skyBite, windHere } from './weather';
+import { num, settled } from './settle';
+import { thawing, wintersAgain } from './thaw';
+import { airStill, noFireHere, skyBite, spelt, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
 
 /** Warmth, out of a hundred. */
 export const FULL = 100;
 /** How near a fire must be to warm somebody, as the fight measures (depth counting double). */
 export const FIRE_REACH = 52;
+/** Warmth a warming draught goes on putting back, each tick, where the cold would have been taking it. */
+const WARMING = 0.006;
 /** How many old fires are remembered, to be found again where they were made. */
 const ASHES = 6;
 
@@ -100,12 +103,13 @@ export function kindle(sim: Sim, x: number, y: number): void {
   f['camp.x'] = Math.round(x);
   f['camp.y'] = Math.round(y);
   f['camp.out'] = sim.state.tick + burns(sim);
+  sim.sound('kindle');
   practiseOnce(sim, `fire.${sim.state.room}`, 'craft', 5);
 }
 
-/** Keep the player's fire going until this tick at least: fed through the night, say. */
+/** Keep the player's fire going, where they are beside it, until this tick at least: fed through the night, say. */
 export function feed(sim: Sim, until: number): void {
-  if (camp(sim)) sim.state.flags['camp.out'] = Math.max(Number(sim.state.flags['camp.out']), until);
+  if (camp(sim)?.room === sim.state.room) sim.state.flags['camp.out'] = Math.max(Number(sim.state.flags['camp.out']), until);
 }
 
 /** Put the player's fire out: ISKA lays it flat, or it is put out by hand. */
@@ -138,9 +142,27 @@ export function campKey(sim: Sim, id: string): string {
   return campProps(sim, id).map((p) => `~${p.v ?? 'lit'}${p.x},${p.y}`).join('');
 }
 
+/** Has the Frost spell laid the fire here down low, for a while? */
+export const fireLow = (sim: Sim): boolean => spelt(sim, 'fire.low');
+
+/** A fire struck where none will burn, for the picture to show: in the hearth or the pit close by, if `at` is one, or on whatever clear floor there is by the hero. */
+export function flare(sim: Sim, at?: ThingDef): void {
+  const p = sim.p;
+  const { props, when, kind } = sim.room.scene;
+  const drawn = [...props, ...(when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? [])];
+  const pit = at && sim.within(at.x, at.y, 110) ? drawn.find((d) => /hearth|fire/.test(d.t) && Math.hypot(d.x - at.x, d.y - at.y) < 40) : undefined;
+  const side = p.dir === 'left' ? -1 : 1;
+  // Where it is least hidden: nobody standing on it or in front of it, nor anything of the room's.
+  const hid = sim.scene().pri;
+  const clear = ([x, y]: number[]): number => (hid[Math.round(y - 4) * PW + Math.round(x)] > y ? -1 : Math.min(40, ...sim.rs.actors.map((a) => Math.hypot(a.x - x, (a.y - y) * 0.7))));
+  const [x, y] = [16, 30, 46].flatMap((d) => [[d * side, 2], [-d * side, 2], [d * side, 12], [-d * side, 12]]).map(([dx, dy]) => [Math.max(10, Math.min(PW - 10, p.x + dx)), Math.min(PH - 6, p.y + dy)]).reduce((a, b) => (clear(b) > clear(a) + 3 ? b : a));
+  sim.emit(pit ? { t: 'flare', x: pit.x, y: pit.y + 1, up: kind === 'outdoor' ? 2 : 4 } : { t: 'flare', x: Math.round(x), y: Math.round(y), up: 0 });
+  sim.sound('kindle');
+}
+
 /** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. `low`: one that somebody only just keeps in will do. */
 export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {
-  if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick) return false;
+  if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick || fireLow(sim)) return false;
   return sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
 }
 
@@ -193,14 +215,43 @@ export function drift(sim: Sim): number {
   const c = sim.content.cold!;
   if (c.spare && all(sim, c.spare)) return 0;
   if (fireNear(sim)) return c.fire;
+  // By a hot spring it is as warm as by a fire.
+  const hot = sim.room.things?.find((t) => t.id === 'hotspring');
+  if (hot && sim.within(hot.x, hot.y, 60)) return c.fire;
   if (sim.room.scene.kind !== 'outdoor') return c.roof;
   if (!sim.afield()) return c.home;
   if (c.warmAt?.includes(sim.state.room)) return c.roof;
-  // Where somebody lives there is a fire, and a door that opens.
-  if (settled(sim, sim.state.room)) return c.home;
-  // Warmed through by something drunk, it stays put back for a while.
-  if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return 0;
+  // Where somebody lives there is a fire, and a door that opens; and so there is where one has been lit for whoever will come.
+  if (settled(sim, sim.state.room) || num(sim, sim.state.room, 'lit')) return c.home;
+  // Warmed through by something drunk, it goes on warming, slowly, for as long as that lasts: the frost can be seen to go.
+  if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return WARMING;
   return -bite(sim);
+}
+
+/** What stands up high enough to keep the wind off whoever is close under it. */
+const WALLS = ['hall', 'tollhouse', 'tower', 'crag'];
+/** What was last found of it, for each game: where it was looked for, and the answer. Asked every tick. */
+const lee = new WeakMap<Sim, { at: string; is: boolean }>();
+/** Is the player close under a wall, out of the worst of the wind? */
+export function inLee(sim: Sim): boolean {
+  if (sim.room.scene.kind !== 'outdoor') return false;
+  const at = `${sim.state.room} ${Math.round(sim.p.x / 3)} ${Math.round(sim.p.y / 3)}`;
+  const was = lee.get(sim);
+  if (was?.at === at) return was.is;
+  const is = underWall(sim);
+  lee.set(sim, { at, is });
+  return is;
+}
+function underWall(sim: Sim): boolean {
+  const { x, y } = sim.p;
+  const { props, when } = sim.room.scene;
+  return [...props, ...(when ?? []).flatMap((w) => (w.props?.some((p) => WALLS.includes(p.t)) && all(sim, w.if) ? w.props : []))].some((p) => {
+    if (!WALLS.includes(p.t) || y < p.y - 2 || y > p.y + 16) return false;
+    // A hall is placed by its left corner, everything else by its middle.
+    const w = p.w ?? 40;
+    const left = p.t === 'hall' ? p.x : p.x - w / 2;
+    return x > left - 6 && x < left + w + 6;
+  });
 }
 
 /** Warmth lost each tick out here, as things stand: the wind, the hour, the country, and what is worn. */
@@ -216,9 +267,11 @@ export function bite(sim: Sim): number {
   const sat = sim.state.flags['hero.pose'] === 'sit' ? 0.7 : 1;
   const fight = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a)) ? 0.5 : 1;
   // A hood keeps half the wind out of it.
-  const wind = windAt(sim) * (sim.keeps('wind') ? 0.5 : 1);
+  // And while the Ward spell holds the air still, there is none.
+  const wind = airStill(sim) ? 0 : windAt(sim) * (sim.keeps('wind') ? 0.5 : 1) * (inLee(sim) ? 0.3 : 1);
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
-  const mild = thawing(sim) ? 0.5 : 1;
+  // (A winter that has come round again is a winter.)
+  const mild = thawing(sim) && !wintersAgain(sim) ? 0.5 : 1;
   return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);
 }
 
@@ -308,9 +361,15 @@ export function numbStep(sim: Sim): boolean {
  * A flame cast with nothing hostile about, out of doors beyond home, does what a flame does to
  * that kind of country: where there is wood and no fire, the game's `flame` effects make one.
  */
-export function castCold(sim: Sim, spell: string): void {
+export function castCold(sim: Sim, spell: string): boolean {
   const c = sim.content.cold;
-  if (!c?.flame || sim.content.spells[spell]?.shot !== 'flame') return;
-  if (sim.room.scene.kind !== 'outdoor' || !sim.afield() || sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a))) return;
+  if (!c?.flame || sim.content.spells[spell]?.shot !== 'flame' || !couldKindle(sim)) return false;
   run(sim, c.flame);
+  return true;
+}
+
+/** Could the Flame spell make a fire here: out of doors beyond home, with wood and no fire, and nothing hostile about? */
+export function couldKindle(sim: Sim): boolean {
+  if (sim.room.scene.kind !== 'outdoor' || !sim.afield() || sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && hostileNow(sim, a))) return false;
+  return !fireNear(sim) && woodHere(sim) && !noFireHere(sim, 'flame', treesHere(sim));
 }

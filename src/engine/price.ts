@@ -5,6 +5,8 @@
 // than one of a thing can be bought or sold at once, typed ("sell all the pelts") or tapped.
 
 import { hasPerk } from './growth';
+import { cellOf } from './frontier';
+import { countryOf } from './works';
 import { command } from './commands';
 import { all } from './rules';
 import { DAY_LENGTH, Sim } from './sim';
@@ -37,7 +39,7 @@ export function priceOf(sim: Sim, id: string): number {
   if (!p) throw new Error(`No price: ${id}`);
   const n = p.base + (p.by ?? []).reduce((sum, b) => sum + (all(sim, b.if) ? b.add : 0), 0);
   if (!p.fetches) return Math.max(1, n);
-  return Math.max(1, n + (hasPerk(sim, 'fairdealing') ? 1 : 0) - Math.floor(stocked(sim, id) / FILL));
+  return Math.max(1, n - (hasPerk(sim, 'fairdealing') ? 0 : Math.floor(stocked(sim, id) / FILL)));
 }
 
 /** An amount of silver as a rule gives it: a number, or a price by name, with its sign ("-halla.potion"). */
@@ -57,6 +59,9 @@ export function soldFor(sim: Sim, amount: number | string): void {
   const id = amount.slice(1);
   if (!sim.content.prices?.[id]?.fetches) return;
   const was = priceOf(sim, id);
+  const [who, what] = id.split('.');
+  // What is sold in the village is there to be had by the rest of it.
+  if (!cellOf(sim.content, sim.state.room)?.some(Boolean) && who) countryOf(sim)?.sold(sim, what);
   sim.state.flags[`sold.${id}`] = `${stocked(sim, id) + 1}:${sim.state.tick}`;
   if (priceOf(sim, id) < was) sim.note(sim.text('priceFalls'));
 }

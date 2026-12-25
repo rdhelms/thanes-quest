@@ -9,6 +9,7 @@ import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { routeTo } from '../src/engine/walk';
 import { BOUNTY_KINDS, behaviours, setJob, wantsDoing } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { DECENT, brawl } from './brawl';
 
 type Season = 'winter' | 'thaw' | 'thaws meanwhile';

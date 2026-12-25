@@ -3,7 +3,7 @@
 // as snow. What it does as well as says is the same everywhere: dead wood can be taken and burnt,
 // and what nobody owns can be broken up.
 
-import { treesHere } from './cold';
+import { flare, treesHere } from './cold';
 import { hostile, keeping } from './combat';
 import { parseWild } from './frontier';
 import { parseHome } from './home';
@@ -25,6 +25,10 @@ export interface Subject {
   alive?: boolean;
   /** One that means harm. */
   foe?: boolean;
+  /** Something somebody here has on them. */
+  theirs?: boolean;
+  /** The kind of creature it was, if it lies dead here. */
+  body?: string;
 }
 
 /** Plural as spoken of: "the boughs", "the people", but not "the moss" or "the grass". */
@@ -47,6 +51,7 @@ export function kindOf(sim: Sim, s: Subject): string {
   const by = (w: string): string | undefined => words.get(w) ?? words.get(w.replace(/s$/, '')) ?? words.get(w.replace(/es$/, ''));
   if (s.def?.of) return s.def.of;
   if (s.foe && m.kinds.foe) return 'foe';
+  if (s.body) return ['human', undefined].includes(sim.content.enemies[s.body].spec.body) ? 'dead' : 'flesh';
   const parts = s.word.split(' ');
   // "Stone table", "last wall": a name the game has for one thing is that thing, whatever its last word is.
   if (parts.length > 1 && s.noun && m.nouns[s.noun]) return m.nouns[s.noun];
@@ -65,6 +70,7 @@ function lit(sim: Sim, s: Subject): boolean {
 function fillIn(text: string, word: string): string {
   const them = many(word) ? 'them' : 'it';
   const cap = (t: string): string => t[0].toUpperCase() + t.slice(1);
+  word = word.replace(/^the /, '');
   const out = text.replace(/%s/g, `the ${word}`).replace(/%S/g, `The ${word}`).replace(/%i/g, them).replace(/%I/g, cap(them === 'it' ? 'it' : 'they'));
   return many(word) ? agree(out, word) : out;
 }
@@ -106,6 +112,7 @@ export function matter(sim: Sim, verb: string, s: Subject, enter?: (noun?: strin
       // Nothing is burnt with nothing to burn it with, whatever it is.
       if (v === 'light' && !l.lit && !test(sim, m.spark)) return sim.say(m.noSpark), true;
       if (l.act && !act(sim, l.act, s, enter)) continue;
+      if (l.flare) flare(sim, s.def);
       if (l.say) sim.say(fillIn(l.say, s.word));
       if (l.warm) run(sim, [{ warm: l.warm }]);
       return true;
@@ -115,7 +122,7 @@ export function matter(sim: Sim, verb: string, s: Subject, enter?: (noun?: strin
 }
 
 /** Has nobody a claim on what is here: out in the wild, or under it, with none about whose it might be? */
-function unowned(sim: Sim): boolean {
+export function unowned(sim: Sim): boolean {
   const id = sim.state.room;
   if (!sim.afield() || sim.content.rooms[id] || sim.room.haven || parseHome(id)) return false;
   return (!!parseWild(id) || !!parseVaultRoom(id)) && !sim.rs.actors.some((a) => a.kind === 'npc');
@@ -127,6 +134,13 @@ const lived = (sim: Sim): boolean => sim.rs.actors.some((a) => a.kind === 'npc')
 function act(sim: Sim, what: NonNullable<MatterLine['act']>, s: Subject, enter?: (noun?: string) => boolean): boolean {
   const c = sim.content.cold;
   if (what === 'enter') return !!enter?.(s.noun);
+  // Whoever of them lies nearest, under the ground and out of the picture.
+  if (what === 'bury') {
+    const lie = sim.rs.actors.filter((a) => a.ref === s.body && a.act === 'dead').sort((a, b) => Math.hypot(a.x - sim.p.x, a.y - sim.p.y) - Math.hypot(b.x - sim.p.x, b.y - sim.p.y))[0];
+    if (!lie) return false;
+    sim.rs.actors = sim.rs.actors.filter((a) => a !== lie);
+    return true;
+  }
   if (!c) return false;
   if (what === 'kindle') {
     if (!sim.afield() || sim.room.scene.kind !== 'outdoor') return false;
@@ -157,7 +171,8 @@ export function unbroken(sim: Sim, id: string, props: PropDef[]): PropDef[] {
   const broken = sim.state.rooms[id]?.broken;
   const m = sim.content.matter;
   if (!broken?.length || !m) return props;
-  return props.map((p) => (broken.includes(key(p)) && m.breaks[p.t] ? { t: m.breaks[p.t].into, x: p.x1 !== undefined ? Math.round((p.x + p.x1) / 2) : p.x, y: p.y1 !== undefined ? Math.round((p.y + p.y1) / 2) : p.y } : p));
+  // What was burnt has gone up in smoke, and left nothing to draw.
+  return props.filter((p) => !broken.includes(`${key(p)}*`)).map((p) => (broken.includes(key(p)) && m.breaks[p.t] ? { t: m.breaks[p.t].into, x: p.x1 !== undefined ? Math.round((p.x + p.x1) / 2) : p.x, y: p.y1 !== undefined ? Math.round((p.y + p.y1) / 2) : p.y } : p));
 }
 
 /** Marks the picture of a room with what has been broken in it. */
@@ -176,25 +191,62 @@ export function brokenThings(sim: Sim): ThingDef[] {
 
 /** What is left of whatever was broken here, for the look of the place. */
 export function brokenAbout(sim: Sim): string {
-  const names = [...new Set((sim.rs.broken ?? []).map((k) => sim.content.drawn?.[k.split(/[^a-z]/)[0]]?.nouns[0]).filter((n): n is string => !!n))];
+  const names = [...new Set((sim.rs.broken ?? []).filter((k) => !k.endsWith('*')).map((k) => sim.content.drawn?.[k.split(/[^a-z]/)[0]]?.nouns[0]).filter((n): n is string => !!n))];
   return names.length ? sim.content.matter!.brokenAbout.replace('%s', names.length < 2 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`) : '';
+}
+
+/** What is drawn where this thing is, if it can be broken up and has not been: only what is really there, and not something of the same name across the picture. */
+function breakable(sim: Sim, d: ThingDef): PropDef | null {
+  const m = sim.content.matter!;
+  const drawn = sim.content.drawn ?? {};
+  const b = sim.rs.broken;
+  const p = sim.room.scene.props
+    .filter((q) => m.breaks[q.t] && !b?.includes(key(q)) && !b?.includes(`${key(q)}*`) && drawn[q.t]?.nouns.some((n) => d.nouns.includes(n)))
+    .sort((a, c) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(c.x - d.x, c.y - d.y))[0];
+  return p && Math.hypot(p.x - d.x, p.y - d.y) <= 40 ? p : null;
+}
+
+/** Can this be burnt where it stands: dry wood, drawn here, and nobody's? */
+export const burnable = (sim: Sim, d: ThingDef): boolean => unowned(sim) && !!sim.content.matter?.breaks[breakable(sim, d)?.t ?? '']?.give;
+
+/** Burn it up: gone from the picture, and where it stood. */
+export function burnUp(sim: Sim, d: ThingDef): { x: number; y: number } {
+  const p = breakable(sim, d)!;
+  (sim.rs.broken ??= []).push(`${key(p)}*`);
+  if ((sim.room.things ?? []).some((t) => t.id === d.id)) sim.rs.gone.push(d.id);
+  return { x: p.x1 !== undefined ? Math.round((p.x + p.x1) / 2) : p.x, y: p.y1 !== undefined ? Math.round((p.y + p.y1) / 2) : p.y };
+}
+
+/** What has been broken here and could be put together again: its name, where it lies, and whether it wants its wood back. */
+export function wrecks(sim: Sim): { word: string; nouns: string[]; x: number; y: number; wood: boolean; key: string }[] {
+  const m = sim.content.matter;
+  if (!m) return [];
+  return (sim.rs.broken ?? []).filter((k) => !k.endsWith('*')).flatMap((k) => {
+    const p = sim.room.scene.props.find((q) => key(q) === k);
+    const d = p && sim.content.drawn?.[p.t];
+    return p && d && m.breaks[p.t] ? [{ word: d.nouns[0], nouns: [...d.nouns, ...m.broken[m.breaks[p.t].into].nouns], x: p.x, y: p.y, wood: !!m.breaks[p.t].give, key: k }] : [];
+  });
+}
+
+/** Put it back as it was. */
+export function mendWreck(sim: Sim, w: { key: string; nouns: string[]; x: number; y: number }): void {
+  const rs = sim.rs;
+  rs.broken = rs.broken!.filter((k) => k !== w.key);
+  const own = (sim.room.things ?? []).filter((t) => rs.gone.includes(t.id) && t.nouns.some((n) => w.nouns.includes(n)) && Math.hypot(t.x - w.x, t.y - w.y) <= 40).map((t) => t.id);
+  rs.gone = rs.gone.filter((id) => !own.includes(id));
 }
 
 function breakUp(sim: Sim, s: Subject, verb: string): boolean {
   const m = sim.content.matter!;
   const d = s.def;
   if (!d || !unowned(sim) || sim.rs.actors.some((a) => hostile(sim, a) && !keeping(sim, a) && sim.within(a.x, a.y, 50))) return false;
-  const drawn = sim.content.drawn ?? {};
   const rs = sim.rs;
-  const p = sim.room.scene.props
-    .filter((q) => m.breaks[q.t] && !rs.broken?.includes(key(q)) && drawn[q.t]?.nouns.some((n) => d.nouns.includes(n)))
-    .sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0];
-  // Only what is really there where the thing is, and not something else of the same name across the picture.
-  if (!p || Math.hypot(p.x - d.x, p.y - d.y) > 40) return false;
+  const p = breakable(sim, d);
+  if (!p) return false;
   const how = m.breaks[p.t];
   (rs.broken ??= []).push(key(p));
   if ((sim.room.things ?? []).some((t) => t.id === d.id)) rs.gone.push(d.id);
-  sim.sound(verb === 'veth' ? 'word' : 'hit');
+  sim.sound('break');
   sim.say(`${verb === 'attack' ? '' : `${verb.toUpperCase()}. `}${fillIn(verb === 'attack' ? how.say : how.word, s.word)}`);
   if (how.give) {
     const [x, y] = nearestGround(sim.scene(), p.x, p.y + 6, 12);

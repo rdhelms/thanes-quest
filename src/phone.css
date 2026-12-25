@@ -1,19 +1,20 @@
-/* The game on a phone held upright (src/phone.ts). Sizes are in points: nothing to be pressed is
+/* The game on a phone or a tablet (src/phone.ts); held sideways, see the foot of this sheet. Sizes are in points: nothing to be pressed is
    smaller than 44, and nothing to be read is smaller than 13. */
 #safe { position: fixed; bottom: 0; width: 0; height: env(safe-area-inset-bottom); visibility: hidden; }
 #phone { display: none; }
-.touch.upright #phone {
+.touch #phone {
   --b: max(14px, env(safe-area-inset-bottom));
   --t: max(12px, env(safe-area-inset-top));
+  --l: max(14px, env(safe-area-inset-left));
+  --r: max(14px, env(safe-area-inset-right));
   --ink: #f4f3ee; --dim: #b9becb; --gold: #f0c75e; --card: #161a28; --edge: rgba(255, 255, 255, 0.13);
   display: block; position: absolute; inset: 0 0 auto; height: 100%; overflow: hidden; overflow: clip; color: var(--ink);
   font: 17px/1.45 -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; touch-action: none; pointer-events: none;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 /* (The picture is taller than the screen: clipped, not hidden, or the keyboard could scroll the lot away.) */
-.touch.upright body { padding: 0; background: #0a0c15; overflow: hidden; overflow: clip; }
-.touch.upright #view { position: absolute; top: 0; left: 0; transition: transform 0.18s ease-out; }
-.touch.upright #ui, .touch.upright #panel, .touch.upright #out-corner { display: none !important; }
+.touch body { padding: 0; background: #0a0c15; overflow: hidden; overflow: clip; }
+.touch #view { position: absolute; top: 0; left: 0; transition: transform 0.18s ease-out; }
 #phone > * { pointer-events: auto; }
 #phone [hidden] { display: none !important; }
 #phone svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -28,7 +29,7 @@
 #phone.hurt .blood { opacity: 1; transition: none; }
 
 /* --- the top */
-#phone .top { position: absolute; inset: 0 0 auto; padding: var(--t) 14px 0; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#phone .top { position: absolute; inset: 0 0 auto; padding: var(--t) var(--r) 0 var(--l); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 #phone .bar { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; }
 #phone .vitals { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; }
 #phone .gauge { position: relative; width: 132px; height: 12px; border-radius: 6px; background: rgba(8, 10, 20, 0.62); box-shadow: 0 0 0 1.5px rgba(8, 10, 20, 0.5); overflow: hidden; transition: opacity 0.4s; }
@@ -56,6 +57,11 @@
 #phone .tools [data-badge]:not([data-badge='new'])::after { content: attr(data-badge); top: -4px; right: -4px; min-width: 18px; width: auto; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; font-size: 12px; line-height: 18px; font-weight: 700; text-align: center; color: #fff; }
 #phone .tile[data-badge]::after { top: 6px; left: 7px; }
 #phone .new { flex: none; padding: 1px 8px; border-radius: 9px; background: #e5484d; color: #fff !important; font-size: 13px; line-height: 1.4; font-weight: 700; font-style: normal; }
+#phone .deed.now { background: var(--gold); color: #1b1405; }
+#phone .deed.now svg, #phone .deed.now small { color: inherit; }
+#phone .turn { padding: 3px 13px; border-radius: 13px; background: var(--gold); color: #1b1405; font-size: 14px; font-weight: 700; }
+#phone.danger .place { display: none; }
+#phone.late .box { visibility: hidden; }
 #phone .deed.asks { box-shadow: inset 0 0 0 2px var(--gold); }
 #phone .prize { display: flex; align-items: center; gap: 12px; min-width: 210px; max-width: 92%; padding: 9px 16px 9px 10px; box-sizing: border-box; border-radius: 18px; background: rgba(12, 15, 28, 0.92); box-shadow: 0 0 0 1.5px var(--gold), 0 6px 24px rgba(0, 0, 0, 0.35); line-height: 1.25; opacity: 0; transform: translateY(-14px); transition: opacity 0.3s, transform 0.3s; }
 #phone .prize:not(.show) { position: absolute; top: calc(var(--t) + 62px); }
@@ -72,7 +78,7 @@
 
 /* --- the left thumb */
 #phone .stick { position: absolute; left: 0; width: 48%; top: calc(var(--ground) + 4px); bottom: 0; touch-action: none; }
-#phone .ring { position: absolute; left: 88px; top: calc(100% - var(--b) - 66px); width: 116px; height: 116px; margin: -58px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.24); }
+#phone .ring { position: absolute; left: calc(var(--l) + 74px); top: calc(100% - var(--b) - 66px); width: 116px; height: 116px; margin: -58px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.24); }
 #phone .ring i { position: absolute; left: 32px; top: 32px; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); }
 #phone .stick.on .ring { background: rgba(255, 255, 255, 0.13); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
 #phone .stick.on .ring i { background: rgba(255, 255, 255, 0.9); }
@@ -80,7 +86,7 @@
 @keyframes here { to { box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 7px rgba(240, 199, 94, 0.22); } }
 
 /* --- the right thumb */
-#phone .arms { position: absolute; right: 0; bottom: var(--b); width: 0; height: 0; }
+#phone .arms { position: absolute; right: calc(var(--r) - 14px); bottom: var(--b); width: 0; height: 0; }
 #phone .arms button { position: absolute; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 15, 28, 0.6); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28); touch-action: none; transition: background 0.2s, box-shadow 0.2s; }
 #phone .arms .hit { right: 16px; bottom: 6px; width: 80px; height: 80px; }
 #phone .arms .hit svg { width: 36px; height: 36px; }
@@ -90,14 +96,14 @@
 #phone .arms .runes { right: 28px; bottom: 98px; width: 50px; height: 50px; }
 #phone.danger .arms .hit { background: #b5312c; box-shadow: inset 0 0 0 2px #ff9c8f; }
 #phone.danger .arms .guard { background: rgba(38, 48, 86, 0.92); }
-#phone .arms .guard.now { background: var(--gold) !important; color: #1b1405; box-shadow: 0 0 0 6px rgba(240, 199, 94, 0.4); }
+#phone .arms .guard.now, #phone .arms .hit.now { background: var(--gold) !important; color: #1b1405; box-shadow: 0 0 0 6px rgba(240, 199, 94, 0.4); }
 #phone .arms .flask.now { background: #b5312c; }
 #phone .arms .open { background: var(--ink); color: #161a28; }
 #phone .arms button.down { transform: scale(0.92); box-shadow: inset 0 0 0 2px #fff, 0 0 0 5px rgba(255, 255, 255, 0.2); }
 #phone .flask small { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: var(--ink); color: #161a28; font-size: 13px; line-height: 20px; font-weight: 700; }
 
 /* --- what can be done here, in words */
-#phone .deeds { position: absolute; right: 14px; bottom: calc(var(--b) + 4px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 262px; max-height: 300px; pointer-events: none; }
+#phone .deeds { position: absolute; right: var(--r); bottom: calc(var(--b) + 4px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 262px; max-height: 300px; pointer-events: none; }
 #phone.armed .deeds { bottom: calc(var(--b) + 102px); }
 #phone.reach .deeds { bottom: calc(var(--b) + 162px); }
 #phone .deeds, #phone .write { transition: opacity 0.2s; }
@@ -105,6 +111,7 @@
 #phone .deed { pointer-events: auto; display: flex; align-items: center; gap: 9px; max-width: 100%; height: 46px; padding: 0 17px 0 13px; box-sizing: border-box; border-radius: 23px; background: rgba(12, 15, 28, 0.74); box-shadow: inset 0 0 0 1px var(--edge); font-size: 16px; font-weight: 600; line-height: 1.1; }
 #phone .deed span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #phone .deed svg { width: 21px; height: 21px; color: var(--gold); }
+#phone .deed small { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--dim); }
 #phone .deed.down { background: #2c3450; }
 #phone .deed.wait { opacity: 0.6; }
 #phone .deed em { font-style: normal; color: var(--gold); }
@@ -117,7 +124,7 @@
 #phone .deeds.all > .deed.down { background: #2c3450; }
 #phone .deeds.all .last { position: sticky; bottom: 0; flex: none; background: var(--card); box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.2); }
 #phone .deeds.all .more { width: 100%; background: none; box-shadow: none; }
-#phone .write { position: absolute; left: 14px; bottom: calc(var(--b) + 142px); display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 13px; border-radius: 23px; background: rgba(12, 15, 28, 0.74); box-shadow: inset 0 0 0 1px var(--edge); font-size: 16px; font-weight: 600; }
+#phone .write { position: absolute; left: var(--l); bottom: calc(var(--b) + 142px); display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 13px; border-radius: 23px; background: rgba(12, 15, 28, 0.74); box-shadow: inset 0 0 0 1px var(--edge); font-size: 16px; font-weight: 600; }
 
 /* While anything is open the world waits, and the controls make way for it. */
 #phone.open .stick, #phone.open .write, #phone.open .arms, #phone.open .deeds, #phone[data-kind='title'] .top, #phone[data-kind='sheet'] .top { display: none; }
@@ -225,13 +232,18 @@
 #phone .look { white-space: pre-line; }
 
 #phone .title { top: 0; align-items: stretch; gap: 10px; padding: calc(var(--t) + 6%) 24px calc(var(--b) + 12px); text-align: center; max-width: 440px; pointer-events: none; }
-#phone .title button { pointer-events: auto; flex: none; }
+#phone .title .ways { display: flex; flex-direction: column; gap: 10px; }
+#phone .title button, #phone .out a { pointer-events: auto; flex: none; }
+#phone .out { align-self: center; justify-content: center; font-size: 14px; color: var(--dim); }
+#phone .out a { padding: 10px 4px; color: var(--dim); }
+#phone .out a b { color: var(--ink); }
+#phone .out svg { width: 1.15em; height: 1.15em; stroke: none; fill: currentColor; }
+#phone .title .out { text-shadow: 0 1px 4px rgba(6, 9, 22, 0.9); }
+#phone .words .out { margin-top: 8px; }
 #phone .name { align-self: center; width: min(78vw, 340px); }
-#phone .tag { font-size: 17px; font-weight: 600; text-shadow: 0 1px 6px rgba(6, 9, 22, 0.9); }
+#phone .tag { font-size: 17px; font-weight: 600; text-shadow: 0 0 7px #060916, 0 0 3px #060916, 0 1px 3px #060916; }
 #phone .title .act { min-height: 56px; background: rgba(12, 15, 28, 0.74); box-shadow: inset 0 0 0 1px var(--edge); }
 #phone .title .main { background: var(--gold); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
-#phone .trial { display: flex; gap: 10px; }
-#phone .trial .act { flex: 1; min-height: 50px; }
 #phone .title .plain { background: none; box-shadow: none; min-height: 44px; font-weight: 500; }
 
 /* --- typing */
@@ -250,11 +262,42 @@
 #phone .shut, #phone .send { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 #phone .send { background: #333a52; color: #9aa0b2; }
 #phone .full .send { background: var(--gold); color: #1b1405; }
-@media (prefers-reduced-motion: reduce) { #phone *, .touch.upright #view { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { #phone *, .touch #view { animation: none !important; transition: none !important; } }
 /* The narrowest phones: shorter bars, so that all four buttons fit beside them. */
 @media (max-width: 350px) {
   #phone .bar .gauge { width: 96px; }
   #phone .bar .sp, #phone .bar .mp { width: 82px; }
   #phone .tools { gap: 5px; }
   #phone .row.feats { gap: 8px; }
+}
+
+/* --- held sideways: the picture is as tall as the screen, and everything lies over its corners */
+.sideways #phone { --t: max(10px, env(safe-area-inset-top)); }
+.sideways #phone .dusk { background: linear-gradient(to bottom, rgba(8, 11, 24, 0.45), transparent 76px), radial-gradient(circle at 0 100%, rgba(9, 14, 34, 0.6), transparent 250px), radial-gradient(circle at 100% 100%, rgba(9, 14, 34, 0.6), transparent 300px); }
+.sideways #phone .stick { width: 40%; top: 45%; }
+.sideways #phone .sheet { max-height: calc(100% - 12px); max-width: 640px; }
+.sideways #phone .sheet.tall { height: min(620px, calc(100% - 12px)); }
+.sideways #phone .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sideways #phone .acts.down { flex-direction: row; }
+.sideways #phone .acts.down .act { flex: 1 1 0; }
+.sideways #phone .talk { max-width: 640px; min-height: 104px; }
+.sideways #phone .ask { max-height: calc(100% - 20px); }
+.sideways #phone .talk.ask .words { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+.sideways #phone .talk.ask .words .row { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09); }
+.sideways #phone .title { max-width: 620px; padding: calc(var(--t) + 2%) 20px calc(var(--b) - 4px); gap: 6px; }
+.sideways #phone .name { width: min(44vw, 38vh * 1.5, 340px); }
+.sideways #phone .title .ways { flex-direction: row; flex-wrap: wrap; }
+.sideways #phone .title .ways .act { flex: 1 1 0; }
+.sideways #phone .title .ways .plain { flex: 1 0 100%; }
+/* The list of everything there is to do opens beside the sword, not over it: there is no height for
+   that. It stops short of what is said at the top, which in a fight is what is about to happen. */
+.sideways #phone.danger .turn { position: absolute; top: var(--t); }
+.sideways #phone .deeds.all { bottom: var(--b); max-height: calc(100% - var(--t) - var(--b) - 92px); }
+.sideways #phone.reach .deeds.all, .sideways #phone.armed .deeds.all { right: calc(var(--r) + 178px); }
+.sideways #phone .toast { max-width: 100%; }
+/* The words go between the bars and the buttons, where there is the width for them. */
+@media (min-width: 640px) {
+  .sideways #phone .bar { position: absolute; left: var(--l); right: var(--r); top: var(--t); }
+  .sideways #phone .toast, .sideways #phone .prize, .sideways #phone .place { max-width: calc(100vw - var(--l) - var(--r) - 390px); }
+  .sideways #phone.danger .toast { margin-top: 30px; }
 }

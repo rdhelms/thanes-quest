@@ -34,8 +34,8 @@ const CAMPFIRE: Cond = { flag: 'camp.fire' };
 
 export const charDoes: Record<string, Does> = {
   marta: {
+    'give food': [{ if: [TFEAST], say: `"Put it on the table with the rest," says Marta. "Somebody will eat it."`, do: [{ run: 'handOver' }] }],
     give: [
-      { if: [TFEAST], say: `"Put it on the table with the rest," says Marta. "Somebody will eat it."` },
       { if: [COLD], say: `Marta does not take it. "Not with this hand," she says, "and I've only the one free." The other stays flat on the furs.` },
       { say: `"Keep it," says Marta, without looking up from her mending. "A Thane with empty pockets is a Thane who'll be back asking."` },
     ],
@@ -59,7 +59,7 @@ export const charDoes: Record<string, Does> = {
       { say: `She bears it for exactly as long as is polite, and then a little longer, and then she says, "That will do."` },
     ],
     sit: [
-      { if: [COLD], say: `You sit on the end of the bench nearest the pallet. The cold comes up out of the wood. Marta does not look round. Nobody has sat with her for nine days, by the look of the floor.` },
+      { if: [COLD], say: `You sit on the end of the bench nearest the pallet. The cold comes up out of the wood. Marta does not look round. Nobody has sat with her in all this time, by the look of the floor.` },
       { if: [TFEAST], say: '', do: [{ cmd: 'sit bench' }] },
       { say: `"Sit, then," says Marta, and moves her mending so there is room. She does not say anything else, and nor do you, and it is not a bad hour.` },
     ],
@@ -70,7 +70,7 @@ export const charDoes: Record<string, Does> = {
     ],
     pray: [{ if: [COLD], say: `You kneel on the other side of the pallet. The cold coming off the furs is worse down here, like kneeling at the edge of a frozen pool. Marta does not look at you.` }],
     cover: [{ if: [COLD], say: `You start to take off your cloak, and Marta shakes her head without looking. "It isn't that kind of cold," she says.` }],
-    wake: [{ if: [COLD], say: `Marta is not asleep. She has not been asleep for nine days, by the look of her.` }],
+    wake: [{ if: [COLD], say: `Marta is not asleep. She has not been asleep since midwinter, by the look of her.` }],
     aid: [
       { if: [COLD], say: `"You can't help with this," says Marta. "Nobody can. Do what I sent you to do."` },
       { say: `"There's always work," says Marta. "Ask me for it, and I'll find you some."` },
@@ -149,6 +149,7 @@ export const charDoes: Record<string, Does> = {
   },
 
   halla: {
+    'give firewood': [{ say: `"That burns," says Halla, and it is on before you have let go of it.`, do: [{ run: 'handOver' }] }],
     give: [
       { if: [COLD], say: `"What do I want with that?" says Halla, without turning round. "Bring me something that burns."` },
       { say: `"If it's not silver and it's not meat, I've no use for it," says Halla.` },
@@ -178,7 +179,8 @@ export const charDoes: Record<string, Does> = {
   },
 
   toke: {
-    give: [{ if: [{ not: { flag: 'toke.mended' } }], say: `"Keep it," says Toke. "I can't hold anything in this hand anyway."` }, { say: `"Keep it," says Toke. "You'll want it more than me."` }],
+    'give bow': [{ if: [THAW], say: `"No," says Toke. "Keep her."` }],
+    give: [{ if: [{ not: { flag: 'toke.mended' } }, { not: THAW }], say: `"Keep it," says Toke. "I can't hold anything in this hand anyway."` }, { say: `"Keep it," says Toke. "You'll want it more than me."` }],
     thank: [{ say: `"Hm," says Toke.` }],
     pet: [
       { if: [{ not: { flag: 'toke.mended' } }], say: `"Not that one," says Toke, moving the bitten hand out of reach. He gives you the other.` },
@@ -227,13 +229,17 @@ export const charDoes: Record<string, Does> = {
   },
 
   brekka: {
-    give: [{ say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Six. You know what I want."` }],
+    give: [
+      { if: [{ has: 'trappack' }], say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Or something I can eat."` },
+      { say: `Brekka looks at it, and at you, and does not take it. "Pelts," she says. "Six. You know what I want."` },
+    ],
     thank: [{ say: `Brekka nods, once. It costs her something.` }],
     pet: [{ say: `Brekka looks at your hand until it goes away.` }],
     else: [{ say: `Brekka looks at you the way she would look at a snare with nothing in it.` }],
   },
 
   ivar: {
+    'give mittens': [{ say: `"One of them's no use to me," says Ivar, "and you'd miss the other."` }],
     give: [{ say: `"I've no use for it," says Ivar. "I've no use for most things, now. It's restful."` }],
     thank: [{ say: `"Don't," says Ivar. "I'm too old to be thanked. It goes to my knees."` }],
     pet: [{ say: `Ivar takes your hand in his good one. It is like being held by a tree root.` }],
@@ -282,7 +288,7 @@ export const charDoes: Record<string, Does> = {
   // People at the crossings, once they have let the Thane by.
   asgerd: {
     give: [{ if: [{ flag: 'winter.broken' }], say: `"Keep it," says Asgerd. "We've beams enough for what's left of this."` }, { say: `"Wood," says Asgerd, "I'll take, any day. Anything else, keep."` }],
-    thank: [{ say: `"You paid," says Asgerd. "Nobody thanks a toll."` }],
+    thank: [{ if: [{ any: [{ flag: 'eldmark.wood' }, { flag: 'eldmark.watched' }] }], say: `"No," says Asgerd. "That's the wrong way round."` }, { say: `"Nobody thanks a toll," says Asgerd.` }],
     pet: [{ say: `Asgerd looks at your hand on her shoulder. "Sit down, if you're stopping," she says. "Don't stand over me."` }],
     sit: [{ say: `You sit by the fire with Asgerd. She puts a beam on, and the paint on it bubbles and runs. Neither of you says anything about the door.` }],
     else: [{ say: `"Go on, if you're going," says Asgerd. "They come up the nick after dark."` }],
@@ -319,15 +325,14 @@ export const foeDoes: Record<string, Does> = {
   eyvind: {
     give: [{ if: [CAMPFIRE], say: `"Keep it," says the big man. "You've given us the one thing we wanted. Sit down, if you like."` }, { say: `"Keep it," says the big man, without getting up. "We've had enough of other people's things."` }],
     thank: [{ say: `"For what?" says the big man.` }],
-    pet: [{ say: `"That's near enough," says the big man, and behind him the woman with the bow draws.` }],
-    sit: [{ if: [CAMPFIRE], say: `You sit at their fire. Nobody tells you not to. The youngest moves up to make room, and the big man watches the kettle, and nobody says anything for a long time, and it is warm.` }, { say: `"Not at our fire," says the big man. "There's no fire. Sit somewhere else."` }],
+    pet: [{ if: [CAMPFIRE], say: `The big man looks at your hand until you take it back.` }, { say: `"That's near enough," says the big man, and behind him the woman with the bow draws.` }],
     else: [{ say: `"Say it from there," says the big man.` }],
   },
   sigrun: {
-    give: [{ say: `"Give it to him," says the woman with the bow, and nods at the big man. The arrow does not move.` }],
-    thank: [{ say: `The woman with the bow does not answer. The arrow does not move.` }],
-    pet: [{ say: `The arrow comes up to your face. "No," says the woman with the bow.` }],
-    else: [{ say: `"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.` }],
+    give: [{ if: [{ flag: 'camp.fire' }], say: `"Give it to him," says the woman with the bow, and nods at the big man. She does not take her hands from the fire.` }, { say: `"Give it to him," says the woman with the bow, and nods at the big man. The arrow does not move.` }],
+    thank: [{ if: [{ flag: 'camp.fire' }], say: `The woman with the bow does not answer. She moves over a little, though, on the side where the fire is.` }, { say: `The woman with the bow does not answer. The arrow does not move.` }],
+    pet: [{ if: [{ flag: 'camp.fire' }], say: `She looks at the hand until you take it back. "No," says the woman with the bow.` }, { say: `The arrow comes up to your face. "No," says the woman with the bow.` }],
+    else: [{ if: [{ flag: 'camp.fire' }], say: `"Talk to him," says the woman with the bow, and nods at the big man. She is getting warm.` }, { say: `"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.` }],
   },
   oda: {
     give: [{ say: `The youngest of them looks at it, and at the big man, and puts her hands behind her back.` }],
@@ -390,6 +395,8 @@ export const foeDoes: Record<string, Does> = {
     else: [{ if: [{ calm: false }], say: `The rime-walker does not hear you. Frost grows on the air between you.` }, { say: `The rime-walker does not look at you. It is looking at something you cannot see.` }],
   },
   ash: {
+    bow: [{ say: `You get down low and keep still. The grey dog stops as well, with her ears forward. Nobody has got down to her size in a long while.` }],
+    pray: [{ say: `You get down low and keep still. The grey dog stops as well, with her ears forward. Nobody has got down to her size in a long while.` }],
     pet: [{ say: `She backs off as your hand comes out, just out of reach, and stands there with her ears going back and forward. Not yet. Somebody made that collar; somebody called her something.` }],
     give: [{ say: `She looks at what you hold out, and at you, and does not come. Whatever she is waiting to hear, it is not that.` }],
     else: [{ say: `The grey dog keeps her distance, with her head on one side, listening for something that is not being said.` }],
@@ -434,10 +441,11 @@ export const asides: Record<string, Aside[]> = {
   ],
   pinewood: [{ say: [`The pines creak. Something in them is watching you, from further off than you would like.`] }],
   camp: [
+    { if: [{ quiet: false }, { flag: 'camp.sat' }], say: [`The youngest watches you try it. You leave it be.`, `The big man shakes his head, not unkindly, and moves the kettle an inch. You leave it.`] },
     { if: [{ quiet: false }], say: [`The woman with the bow follows you with the arrow. You leave it be.`, `"From there," says the big man, without getting up. You leave it.`] },
     { say: [`Whoever camped here has gone. You leave it be.`] },
   ],
-  tarn: [{ say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
+  tarn: [{ if: [{ thaw: 3 }], say: [`Something jumps, out in the tarn, and the rings go all the way to the shore. You leave it be.`] }, { if: [{ flag: 'tarn.frozen' }, { not: { thaw: 1 } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
   dolmen: [{ say: [`The stones stand as they have always stood. Nothing you do here will hurry them.`, `You leave it. Whatever this place is for, it is not that.`] }],
   hangtree: [{ if: [{ flag: 'winter.broken' }, { calm: true }, { quiet: false }], say: [`The ropes creak in the tree, and one of the reavers looks round at you and away again. You leave it be.`] }, { if: [{ quiet: true }], say: [`The ropes creak in the tree. You leave it be.`] }, { say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
   northgate: [{ if: [{ not: { flag: 'gate.open' } }], say: [`The dead at their posts do not move, and do not take their eyes off the road.`, `Nothing in the gap moves but your breath.`] }, { say: [`The gate stands open, and the wind comes through it. You leave it be.`] }],
@@ -580,12 +588,17 @@ export const hangtreeRules: Rule[] = [
   { on: ['bow', 'bow *', 'pray', 'pray *'], if: [{ quiet: false }, { flag: 'winter.broken' }], do: [{ say: `You bow your head to the tree. After a moment the big man in the fur cloak bows his.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], if: [{ quiet: false }], do: [{ say: `You bow your head to the tree. Under it the big man in the fur cloak watches you do it, and for once does not tell you to go round.` }] },
   { on: ['bow', 'bow *', 'pray', 'pray *'], do: [{ say: `You stand under the tree with your head bowed, for whoever they were. The ropes creak. Nobody else is here to do it.` }] },
+  { on: ['pet bones', 'cover bones', 'cover bones *', 'cover', 'wake bones', 'light bones', 'use flint bones'], if: [{ flag: 'tree.buried' }], do: [{ say: `They are under the ground, each under a name. You let them be.` }] },
+  { on: ['pet bones', 'cover bones', 'cover bones *', 'cover', 'wake bones', 'light bones', 'use flint bones'], if: [{ flag: 'tree.walked' }], do: [{ say: `There is nobody left here to do it for. The ropes are cut, and the snow under them has been walked on.` }] },
+  { on: ['pet bones', 'cover bones', 'cover bones *', 'cover', 'wake bones', 'light bones', 'use flint bones'], if: [{ flag: 'tree.cut' }], do: [{ say: `You go along the row, and put each pair of hands together, and turn each collar up. It is not a thing that needed doing. You feel the better for it.` }] },
+  { on: ['pet bones', 'cover bones', 'cover bones *', 'cover', 'wake bones', 'light bones', 'use flint bones'], do: [{ say: `You reach up. The nearest pair of boots turns a little on its rope, away from you, and a little back. They hang where their own people hung them, and it is not for you to say otherwise.` }] },
   { on: ['avoid', 'avoid *'], if: [{ any: [{ quiet: true }, { flag: 'winter.broken' }] }], do: [{ say: `There is nobody asking you to go round.` }] },
   { on: ['avoid', 'avoid *'], do: [{ say: `You go round, as they ask, wide of the tree, and they watch you all the way.` }] },
 ];
 
 /** The gate, the old road and the hanging snow, on the way north. */
 export const gateRules: Rule[] = [
+  { on: ['ask wight name', 'ask guard name'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: `You ask the nearest one his name. If he ever had an answer to that, he has been on duty too long to give it.` }] },
   { on: ['clasp wight', 'clasp guard', 'take wight glove', 'take guard glove', 'take wight', 'take guard'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: `You take the nearest one by the wrist. The mail on it is frozen into a single piece, and the hand inside the glove is as hard as the haft it holds. He lets you, and does not look at you. He is looking at your other hand, the one with the ring.` }] },
   { on: ['turn wight', 'turn guard', 'push wight', 'push guard', 'turn wight *', 'turn guard *'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: `You put a hand on the nearest one's arm. It is like taking hold of a frozen gatepost. He does not turn: he has been told which way to face, and by somebody with more right than you.` }] },
 ];
@@ -598,6 +611,7 @@ export const hangingRules: Rule[] = [
   { on: ['pet', 'push', 'take'], if: [HELD], do: [{ cmd: 'push snow' }] },
 ];
 export const towerRules: Rule[] = [
+  { on: ['sit'], if: [{ quiet: false }, { not: { flag: 'tower.fire' } }], do: [{ say: `You look about for somewhere to sit that the man by the fire would not mind. He would mind all of them.` }] },
   // After his fire has been made to lie down, he has something to say about it before anything else.
   { on: ['talk camper', 'talk bandit', 'talk man'], if: [{ flag: 'tower.still' }, { quiet: false }], do: [{ cmd: 'ask camper about hearth' }] },
   { on: ['sit hearth', 'sit camp', 'sit'], if: [{ flag: 'tower.fire' }], do: [{ say: `You sit by your own fire, in the lee of the stone, and hold your hands over it. Up by the tower the man by his fire watches you do it, and after a while sits down himself.` }] },
@@ -613,6 +627,7 @@ export const innRules: Rule[] = [
   { on: ['cover girl', 'cover boy', 'cover girl *', 'cover boy *', 'give bearcloak girl', 'give bearcloak boy'], if: [COLD], do: [{ say: `You start to take off your cloak to put over the two of them. A woman on the bench stops your hand. "They're warm enough between them," she says. "You'll want that, out there."` }] },
   { on: ['sit', 'sit *'], if: [COLD], do: [{ say: `You find a space on the floor at the back, and sit with your knees up, like everybody else. The fire is a long way off. From here you can hear it, a small sound, like somebody breathing in their sleep.` }] },
   { on: ['pet crowd', 'clasp crowd', 'comfort crowd', 'comfort', 'kiss crowd'], if: [COLD], do: [{ say: `You put a hand on the nearest shoulder. Whoever it is puts a hand up over yours for a moment, without turning round, and then back into a sleeve.` }] },
+  { on: ['sit', 'sit *'], if: [{ not: { fire: true } }], do: [{ say: 'You sit down on the end of the bench for a moment. Nobody minds, and nobody moves up.' }] },
 ];
 
 /** The square, while the valley is cold. */

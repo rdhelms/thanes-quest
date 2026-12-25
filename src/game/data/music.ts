@@ -17,7 +17,7 @@ const G = ['G2', 'D3', 'G3', 'B3', 'D4'];
 
 /** The valley: the main theme. D Dorian, the raised sixth giving it a little light. */
 const valley: TuneDef = {
-  id: 'valley', bpm: 72, beats: 4, bars: 16,
+  id: 'valley', bpm: 72, beats: 4, bars: 16, rest: 45,
   parts: [
     {
       inst: 'pad', vol: 0.34,
@@ -110,7 +110,7 @@ const hearth: TuneDef = {
 
 /** The wild: a drone on E, a horn calling across a great deal of empty space. */
 const wild: TuneDef = {
-  id: 'wild', bpm: 54, beats: 4, bars: 16,
+  id: 'wild', bpm: 54, beats: 4, bars: 16, rest: 55,
   parts: [
     { inst: 'pad', vol: 0.5, notes: '[E2 B2 E3]:16 | [C2 G2 E3]:8 | [D2 A2 F#3]:8 | [E2 B2 E3]:16 | [A2 E3 C4]:8 | [B2 F#3 B3]:8 |' },
     { inst: 'choir', vol: 0.34, notes: '-:8 | [E4 G4 B4]:8 | [E4 G4 C5]:8 | [D4 F#4 A4]:8 | -:8 | [E4 G4 B4]:8 | [E4 A4 C5]:8 | [D#4 F#4 B4]:8 |' },
@@ -129,7 +129,7 @@ const wild: TuneDef = {
 
 /** Under the barrow: a low drone, a choir moving by a half step, and a bell with nothing to say. */
 const barrow: TuneDef = {
-  id: 'barrow', bpm: 48, beats: 4, bars: 8,
+  id: 'barrow', bpm: 48, beats: 4, bars: 8, rest: 50,
   parts: [
     { inst: 'strings', vol: 0.4, notes: '[D2 A2]:32 |' },
     { inst: 'choir', vol: 0.36, notes: '[D3 F3 A3]:8 | [Eb3 G3 Bb3]:8 | [D3 F3 A3]:8 | [C3 Eb3 G3]:4 | [D3 F3 A3]:4 |' },
@@ -181,7 +181,7 @@ const battle: TuneDef = {
 
 /** Out of doors after dark: a held chord in A minor, a few high notes a long way apart, and a great deal of quiet. */
 const night: TuneDef = {
-  id: 'night', bpm: 50, beats: 4, bars: 16,
+  id: 'night', bpm: 50, beats: 4, bars: 16, rest: 60,
   parts: [
     // Four bars of A minor, two each of F and G; then A minor again, D minor, E minor.
     { inst: 'pad', vol: 0.5, notes: '[A2 E3 C4]:16 | [F2 C3 A3]:8 | [G2 D3 B3]:8 | [A2 E3 C4]:16 | [D2 A2 F3]:8 | [E2 B2 G3]:8 |' },

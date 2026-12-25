@@ -4,8 +4,10 @@
 //   npm run qa -- glimpses   every place within so many rings, read through: is any glimpse told twice?
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
 //   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
+//   npm run qa -- year       a year of days after the story is over, idle and then busy: what happens, what is told of it, and is it so?
+//   npm run qa -- trade      what there is of things and who goes without, for a year of days and in the long winter: what is short, what that does to prices, who sees to it, and what never matters
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
-//   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
+//   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
@@ -14,13 +16,24 @@ import type { ActorState, Cond, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
-import { DECENT, NOVICE, TAPPER, brawl, type Skill } from './brawl';
+import { DECENT, NOVICE, READER, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
+import { yearReport } from './year';
+import { tradeReport } from './trade';
+import { asksCheck } from './asks';
+import { promises } from './promised';
+import { timesReport } from './times';
+import { newsCheck } from './news';
+import { toldCheck } from './told';
+import { waitsCheck } from './waits';
+import { corpusCheck } from './corpus';
+import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
 // ---------------------------------------------------------------------------------------------
@@ -72,7 +85,7 @@ function glimpsesReport(rings: number): void {
 // ---------------------------------------------------------------------------------------------
 // Fights: a stand-in for a person. It sees what a person sees, and is as slow as one.
 
-interface Kit { name: string; items: string[]; hp: number; blade: number }
+interface Kit { name: string; items: string[]; hp: number; blade: number; says?: boolean }
 const KITS: Kit[] = [
   { name: 'hatchet', items: ['hatchet'], hp: 40, blade: 5 },
   { name: 'sword+shield', items: ['sword', 'shield'], hp: 50, blade: 9 },
@@ -95,6 +108,14 @@ const SAGA: Kit[] = [
   { name: '+mail', items: ['sword', 'shield', 'mail'], hp: 70, blade: 16 },
   { name: 'longsword+mail', items: ['longsword', 'shield', 'mail'], hp: 80, blade: 18 },
 ];
+/** The word that holds everything still, said as often as it can be: with a bow, with a sword, and the bow without it. */
+const WORDED: Kit[] = [
+  { name: 'saga bow', items: ['sword', 'bow'], hp: 60, blade: 14 },
+  { name: 'bow+ISKA', items: ['sword', 'bow'], hp: 60, blade: 14, says: true },
+  { name: 'saga sword', items: ['sword'], hp: 60, blade: 14 },
+  { name: 'sword+ISKA', items: ['sword'], hp: 60, blade: 14, says: true },
+];
+const KIT = { saga: SAGA, newcomer: NEWCOMER, iska: WORDED }[process.env.KITS ?? ''] ?? KITS;
 
 function fights(): void {
   // The story's fights, two of the valley's roads, then the frontier at one, two, three, four
@@ -104,13 +125,13 @@ function fights(): void {
   const rooms = named.length ? named : ['pinewood', 'ridge', 'tower', 'camp', 'hangtree', 'dolmen', 'northgate', 'wild_2_1', 'wild_1_-2', 'wild_3_1', 'wild_3_0', 'wild_4_1', 'wild_-4_2', 'wild_1_-5', 'wild_6_2', 'wild_-6_-3', 'wild_9_0', 'wild_0_9'];
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
-  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT] : [NOVICE, DECENT]) {
-    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
-    row(['room', ...(process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS).map((k) => k.name)]);
+  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, READER] : [NOVICE, DECENT, READER]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+    row(['room', ...KIT.map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
       const cells = [room];
-      for (const kit of process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS) {
+      for (const kit of KIT) {
         let wins = 0;
         let hp = 0;
         let secs = 0;
@@ -134,7 +155,9 @@ function fights(): void {
           if (process.env.ONLY) sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy' || a.ref === process.env.ONLY);
           if (kit.items.includes('bow')) sim.p.weapon = 'bow';
           sim.drain();
-          const r = brawl(sim, who);
+          if (kit.says) sim.teach('word:iska');
+          sim.drain();
+          const r = brawl(sim, { ...who, says: kit.says });
           if (r.hp > 0) wins++;
           hp += r.hp;
           secs += r.ticks / 20;
@@ -596,7 +619,7 @@ function menus(): void {
         // Only rows that would be on offer in this state.
         if (m.if && !m.if.every((c) => ruleTest(sim, c))) continue;
         sim.step([{ t: 'say', line: m.say }]);
-        const said = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : []));
+        const said = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : e.t === 'choose' ? [e.rows.map((r) => r.label).join(' / ')] : []));
         tried++;
         const first = said[0] ?? '(nothing)';
         if (stock.has(first) || first === '(nothing)' || first.startsWith('The saga has no use') || first === (ch.shrug ?? '')) bad.push(`${ch.name} / "${m.label}" (${m.say})${lit ? ' after the saga' : ''} -> ${first.slice(0, 60)}`);
@@ -696,7 +719,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -729,7 +752,7 @@ function runner(ticks: number): void {
       };
       for (; t < ticks && !p.dead; t++) {
         const sc = sim.scene();
-        const foes = sim.rs.actors.filter((a) => alive(a) && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
+        const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && content.enemies[a.ref]?.ai !== 'prey' && !(a.ai.lag > 0));
         const near = Math.min(999, ...foes.map((a) => Math.hypot(a.x - p.x, (a.y - p.y) * 2)));
         const ex = sim.room.exits ?? {};
         const edge = (side: string): [number, number] => (side === 'e' ? [PWx - 7, p.y] : side === 'w' ? [6, p.y] : side === 'n' ? [p.x, sc.walkTop + 1] : [p.x, 198]);
@@ -1153,7 +1176,8 @@ function nounsCheck(): void {
     for (const a of sim.rs.actors) a.ai.calm = 1e6;
     sim.step([{ t: 'say', line: 'look' }]);
     const lookText = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
-    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))];
+    // (The player's own chest and boots, that a tide-line or a bush comes up to, are not things of the place.)
+    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))].map((s) => s.replace(/\byour (?:chest|boots?)\b/g, 'you'));
     const phrases = new Set(texts.flatMap(namedIn));
     // What is drawn, by the name a player would give it: the first word that maps to what it answers.
     const typedFor = (t: string): string | undefined => DRAWN[t] ?? (content.drawn?.[t] ? content.drawn[t].nouns[0] : undefined);
@@ -1288,13 +1312,34 @@ if (mode === 'says') saysCheck();
 
 import { scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
+if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
+if (mode === 'trade') process.exitCode = tradeReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
+if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);
+if (mode === 'promised') {
+  const bad = promises(content, behaviours);
+  for (const b of bad) console.log(b);
+  console.log(`promised: ${content.dawn?.events.length ?? 0} things that happen at first light, ${bad.length} of them behind the player's back.`);
+  process.exitCode = bad.length ? 1 : 0;
+}
+if (mode === 'corpus') process.exitCode = corpusCheck() ? 1 : 0;
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
+import { stuckReport } from './stuck';
+if (mode === 'stuck') process.exitCode = stuckReport(process.env.ONLY?.split(','), !!process.env.VERBOSE) ? 1 : 0;
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 
 // ---------------------------------------------------------------------------------------------
 // Said: whatever somebody has just named, they can be asked about (tools/said.ts).
 
 import { saidCheck } from './said';
+import { meantCheck } from './meant';
+import { signalsCheck } from './signals';
+if (mode === 'signals') process.exitCode = signalsCheck(content, behaviours, process.argv[3] ?? '.').length ? 1 : 0;
+if (mode === 'meant') process.exitCode = meantCheck(content, behaviours, scenes, process.argv[3] ?? '.') ? 1 : 0;
 if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'waits') waitsCheck(content, behaviours, scenes, process.argv[3] ?? '.');
+if (mode === 'told') toldCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'news') newsCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'asks') asksCheck(content, behaviours, process.argv[3] ?? '.');
+if (mode === 'times') timesReport(content, readFileSync('src/game/behaviours.ts', 'utf8'));
