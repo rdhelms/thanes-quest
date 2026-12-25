@@ -1003,7 +1003,7 @@ let typedNow: string[] = [];
  */
 function seenHere(sim: Sim): { s: string; of: string }[] {
   if (sim.isDark()) return [];
-  const texts = [sim.lookOf(sim.room), ...whatIsAbout(sim), ...sim.things().map((t) => sim.lookOf(t)), ...sim.heard];
+  const texts = [sim.lookOf(sim.room), ...whatIsAbout(sim), ...sim.things().map((t) => sim.lookOf(t)), landAbout(sim), wildAbout(sim), ...sim.heard];
   return texts.flatMap((of) => sim.wouldTell(of).split(/(?<=[.!?]["”]?)\s+/).map((s) => ({ s: s.trim(), of }))).filter(({ s }) => s);
 }
 

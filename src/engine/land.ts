@@ -269,9 +269,9 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
     when.push({ if: [{ not: { thaw: 1 } }], props: [fall] }, { if: [{ thaw: 1 }], props: [{ ...fall, v: 'run' }] });
     things.push({ id: 'waterfall', nouns: ['waterfall'], x: crag.x, y: crag.y + 2, reach: 400, look: w.say.fall, lookWhen: [{ if: [{ thaw: 1 }], look: w.say.falling }] });
     const rime = c.items.rimeice;
-    if (rime && !things.some((t) => t.take === 'rimeice')) things.push({ id: 'lie.rimeice', nouns: rime.nouns, x: crag.x + 12, y: crag.y + 4, reach: 34, icon: 'icicles', take: 'rimeice', takeSay: w.say.tookRime, look: w.say.rime, regrow: 9600, if: [{ not: { thaw: 1 } }] });
+    if (rime && !things.some((t) => t.id === 'fall.rimeice')) things.push({ id: 'fall.rimeice', nouns: rime.nouns, x: crag.x + 12, y: crag.y + 4, reach: 34, icon: 'icicles', take: 'rimeice', takeSay: w.say.tookRime, look: w.say.rime, regrow: 9600, if: [{ not: { thaw: 1 } }] });
   }
-  if (isTop(c, X, Y)) things.push({ id: 'rise', nouns: ['height'], x: 160, y: def.scene.walkTop + 2, reach: 400, look: w.say.rise, try: ['climb to the top'] });
+  if (isTop(c, X, Y)) things.push({ id: 'rise', nouns: ['height'], x: 160, y: def.scene.walkTop + 2, reach: 400, look: w.rise[(((X + 2 * Y) % w.rise.length) + w.rise.length) % w.rise.length], try: ['climb to the top'] });
   return { ...def, things, scene: { ...def.scene, layers, props, ...(when.length ? { when } : {}) } };
 }
 

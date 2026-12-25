@@ -2215,6 +2215,8 @@ export interface LandWords {
   thawed: [string[], string[]];
   /** Anything asked after while the weather hides it. */
   lost: string;
+  /** Where there is a top to climb to, looked at. */
+  rise: string[];
   say: Record<string, string>;
 }
 
