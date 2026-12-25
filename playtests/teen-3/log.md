@@ -52,3 +52,16 @@ Drinking the cup: "It's not for anybody, so far as I was ever able to learn."
 Fight is turn-based-ish: time stops till I pick. "Your move". Buttons: Step aside, Stand your ground, Shout, Back to the tree. I like it, like Superhot but with wolves. Step aside -> wolf flies past, says OPEN over it, Hit button goes gold. That feels GOOD. Took no damage.
 Ugly: "Your move" is printed right on top of the big "The Pinewood" title. Buttons jump around a row each turn when the text changes.
 AND ONE OF THEM ISN'T A WOLF. The log called it "the grey dog" and then "The grey dog has stopped. She will not come on, and she will not go." I typed look at grey dog: collar half grown into her neck, "her ears go back and forward as if she were listening for something that is not being said". (shot grey-dog) I need her name. THIS IS MY DOG NOW. I stopped fighting completely.
+Trying to get the dog. "pet the dog" / "come here girl": "Whatever she answers to, it is not that." So she has a NAME. Look around says "She is looking at your hands" so I typed "hold out hand" and got "You are in as many clothes as you own." ??? (bad parse, broke the moment). Dropped my hatchet to show I'm friendly - nothing, though the hatchet does get drawn on the snow which is neat.
+DOESN'T FIT (tiny): look around still says two grey shapes keep close together, after the wolf's gone, then also that the dog stands alone.
+Going back to ask Toke because he said "my dog wouldn't either". WANT to, not have to.
+Annoying: to close a message you have to tap ON the box (or the picture?). Tapping the big black empty space under a short message does nothing, and my thumb is down there. I pressed the walk pad twice at a box that was still open.
+(clock 0:35) Toke: "You've been in the wood," he says. He does not ask what you saw there. New topic, the grey dog. '"Ash," he says. "Her name's Ash."' ... wait. His hand. HIS OWN DOG BIT HIM. That's why he said "two, that I saw", and why he's watching the door. He knew. Oh that's really good. I figured that out myself, nobody told me.
+(The list of file names I was shown had "call-ash" in it, but it meant nothing to me until now.)
+Running back.
+(clock 0:37) There's a "Call Ash" button now. "You say her name. The grey dog stops as if she had walked into a wall." Then "she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there."
+...ok. I got a bit of a lump. NEAREST TO WOW so far. I turned a boss fight into a dog because I bothered to look at it. (shot ash-comes)
+(clock 0:40) Took Ash to Toke. "She didn't know me... I had her clear, and I didn't draw." "I've a dog and no hand. You've a hand and no bow." Got the BOW + a quiver that never runs out ("I've never once got to the bottom of it, and I stopped looking") which is a hilarious way to explain infinite arrows.
+This whole thing took maybe 10 minutes and it's a better side quest than 90% of the ones in big open-world games. My theory about the bite was right.
+DOESN'T FIT (pictures): the text says he kneels and she goes to him; on screen he just stands there and the dog stays by me till afterwards. Noticed, no cost.
+Bit sad: she stays with him. I wanted a dog companion. (TOLD earlier: "clear that wood, and you can have her [the bow]" - kept.)
