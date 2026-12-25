@@ -623,3 +623,15 @@ Oh, that is so good. That's a whole short story, with a beginning, three people 
 DOESN'T FIT: they'd "sat a fortnight in the snow", and "stick their spears in the snow", in the mud, three weeks into a thaw; my fault for coming late, but the game knew it was spring everywhere else. And from Thorn Dell the tree still had "something in its branches" after I'd cut everyone down.
 
 The mothers: MOTHER in the tree, Asgerd's mother, Ragna, the last Thane. By the fourth I stopped thinking the writer had only one idea and started thinking that was the idea.
+
+### 7h45 to 8h03: going round everybody
+
+- At Ragna's cairn: "An iron door-key hangs on a thong from the top stone." Marta, counting out the pay: "I don't suppose he has a door to go with that key." Fourth door, no house. Yes. All right. You win.
+- Gorm: "Eyvind's cut the first furrow already, the great lump, and Oda's walking behind him giving the worms names." Eyvind: "Ours went to iron a foot down, the last winters. This is good ground." 
+- The fourth ewe's off again. "standing quite still, as if that made her hard to see." "Then she sighs, and turns herself about to face the farm, and waits for you to come along." An errand I didn't mind, because it's thirty seconds and the sheep is funny.
+- **Fenn, in his own hut.** This is where he'd been keeping it. "Three hundred winters, by that snow. Give or take. Without a breath between. Marta managed nine days of it, and it very nearly killed her." He looks at the window. "I know a little about not being able to leave a thing where it lies. I should not care to do it for three hundred." So TOLD: held, and beautifully. It's just that at the feast he said "Sit. Tell me" and then didn't. If I hadn't walked back out there I'd have thought he never heard.
+
+DOESN'T FIT (7h51) and this one hurt: Sigrun, greeting me: "**Their** door is still standing, with the marks of how tall **they** were. It gets into the work, a thing like that." It's HER door. I told her about it and watched her hold out her hand at her ribs. The gossip machine has turned the best moment in the game into news about some other people and handed it back to her.
+DOESN'T FIT (8h03): Fenn: "Well. I shall have to find something else to be gloomy about." Marta said that to me on Saturday, about Hild.
+DOESN'T FIT (7h56): The Wishing Stones after the thaw still say LESS SNOW, SPRING. ANY SPRING. I'd have bet money there'd be a new stone on top. And at the Sleeper's Hollow the hump is "old snow that is not melting", fine, still asleep; ten out of ten, no notes.
+DOESN'T FIT (7h46): `enter the hall` from the square: "It is a long walk, and nobody is going to do it for you. The map shows the way." The door is six feet away. It let me in anyway, and next command I was talking to Marta.
