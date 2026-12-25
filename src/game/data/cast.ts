@@ -113,6 +113,8 @@ export const chars: Record<string, CharDef> = {
         { say: `"Every winter's colder than the one before. My mother said so, and I thought it was only what mothers say. Then I was a mother."` },
       ],
       work: [
+        { if: [{ country: 'word' }], say: '', do: [{ run: 'gossip', arg: 'sigga' }] },
+        { if: [{ country: 'on' }], say: `"Marta's stopped giving it out. She says it finds itself." Sigga looks round, and puts her head nearer. "She stands at the door and looks out for it, when she thinks we're busy."` },
         { if: [LIT], say: `"Marta has work for a Thane; she has work for everybody. And there are people out past the valley who'd pay for a strong arm, Halla says."` },
         { if: [{ quest: 'hearth', min: 2 }], say: `"She found you something, then. She finds everybody something."` },
         { say: `"Work? There's no work. There's keeping warm." She considers you. "Marta will find you something. She finds everybody something."` },
@@ -1266,7 +1268,7 @@ export const chars: Record<string, CharDef> = {
       menhir: `"It's up on the bare ridge, west and north. I don't go near it. My dog wouldn't either."`,
       tracks: [{ say: `"Look at the edges first. Sharp, and they were made since the last snow. Rounded, and full, and whatever made them is a day off, or dead." He holds up the bitten hand. "Wolves go single file, each in the last one's steps. Count the pads where they bunch up at a drift, not along the line, or you'll count one and meet four." He goes back to watching the door. "Deep and lazy, they've eaten, and they're going home. Follow them the way they're going and you'll find where they lie up. That's worth knowing, whether you mean to go in or go round."\n\nAfter a while he adds: "Brekka says one of your words will make old snow give up every print that was ever in it." He makes a face. "I'd sooner use my eyes. They don't run out. She traps out past the edge of the valley, if you want to ask her." He tells you the way, as trappers tell it: by which side of which trees.`, do: [{ run: 'mark', arg: 'brekka' }, { note: 'Brekka\'s steading is marked on your map.' }] }],
       tree: [{ if: [THAW], say: `"I've hunted that wood thirty years. It's never been this loud."` }, { say: `"I've hunted that wood thirty years. It's never been this quiet, or this cold."` }],
-      work: [{ if: [{ quest: 'wolves', is: 2 }], say: `"I've none to give. Ask Marta; she has work for everybody."` }, { say: `"Clear that wood, and the bow's yours. That's all the work I have."` }],
+      work: [{ if: [{ quest: 'wolves', is: 2 }, { country: 'on' }], say: `"I've none to give. Ask at the inn. It comes in there with the draught, and sits down."` }, { if: [{ quest: 'wolves', is: 2 }], say: `"I've none to give. Ask Marta; she has work for everybody."` }, { say: `"Clear that wood, and the bow's yours. That's all the work I have."` }],
       elder: [
         { if: [LIT], say: `"She told me I couldn't draw my bow. She was right." Toke flexes the hand. "She told you that you could be spared. I'd not have liked to be told that. You went anyway."` },
         { say: `"She says I can't draw my bow. She's right. She said it as if she'd counted my fingers."` },

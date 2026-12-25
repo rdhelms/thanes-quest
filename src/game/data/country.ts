@@ -23,6 +23,7 @@ export const country: CountryDef = {
   needs: {
     roof: {
       look: 'The wind has had part of the thatch off the roof, and the poles show through the hole.',
+      seen: /^(?:roof|thatch|hole)$/,
       told: ['The wind has had part of the roof off at %p', '%w has a hole in the roof at %p, since the wind', 'They can see the sky from their beds at %p, and never asked to'],
       own: {
         warm: '"It went in the night," says %w. "We lay there and looked at the stars. They were lovely. I\'d sooner have the roof."',
@@ -43,6 +44,7 @@ export const country: CountryDef = {
     },
     hay: {
       look: 'The hay is cut, and lies in small heaps, waiting for somebody to bring it in.',
+      seen: /^(?:hay|heaps?|haystack|haycocks?|field|meadow)$/,
       told: ['There\'s hay lying cut at %p, and not enough hands to get it in', '%w has been looking at the sky all morning at %p, with the hay still out'],
       own: {
         warm: '"It\'s all cut," says %w, "and it wants to be under cover before the rain finds out about it. You wouldn\'t have an hour?"',
@@ -59,6 +61,7 @@ export const country: CountryDef = {
     },
     stack: {
       look: 'The woodstack against the wall is about as high as your knee, with a winter coming.',
+      seen: /^(?:wood|woodstack|woodpile|stack|firewood|logs?)$/,
       told: ['There\'s hardly a stick put by for the winter at %p', '%w has a woodstack at %p you could step over'],
       own: {
         warm: '"We\'ve wood for a week," says %w, "if it\'s a warm week. I keep meaning to make a start."',
@@ -75,6 +78,7 @@ export const country: CountryDef = {
     },
     snow: {
       look: 'Snow has drifted up the front of the house, as high as the latch of the door.',
+      seen: /^(?:drift|snow|door|step)$/,
       told: ['It snowed so hard at %p that they can\'t get their door open', '%w is snowed in at %p, and has been talking to people through the window'],
       own: {
         warm: '"I came out by the window," says %w. "It isn\'t a big window. I\'m not going back that way."',
@@ -96,6 +100,7 @@ export const country: CountryDef = {
     },
     wolves: {
       look: 'There are wolf prints all round the yard, and right up to the door, and they are fresh.',
+      seen: /^(?:(?:wolf |paw )?(?:prints?|tracks?)|yard|wolves)$/,
       told: ['Wolves have been down in the night at %p, from %k', 'There are wolves at %p after dark. They come from %k, and walk round the house', '%w has been up three nights at %p, with a pan, because of the wolves from %k'],
       own: {
         warm: '"They come down after dark, from %k," says %w. "They only walk round and round. I lie there and count their feet."',
@@ -132,6 +137,7 @@ export const country: CountryDef = {
     },
     stray: {
       look: 'There is a ewe short in the pen. She went %e, by the tracks.',
+      seen: /^(?:pen|ewe|sheep|fold|flock)$/,
       told: ['A ewe has got out at %p, and gone off %e', '%w has been up and down calling a ewe at %p. She went %e'],
       own: {
         warm: '"One of them\'s off," says %w. "%e, she went. She\'s a good girl really. If you see her, tell her I\'m not cross."',

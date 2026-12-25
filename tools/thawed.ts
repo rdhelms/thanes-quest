@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { depthOf, roomOf, wildId } from '../src/engine/frontier';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
+import { moveIn, places as settleable } from '../src/engine/settle';
 import { Shell } from '../src/engine/shell';
 import { thawAt } from '../src/engine/thaw';
 import type { SimEvent } from '../src/engine/types';
@@ -46,9 +47,9 @@ const EVER: Record<string, RegExp[]> = {
 const TRUE = [
   /runs out (over|across|from)|ice goes away|too busy to freeze|skins over with ice|icicle|Then it is winter|sun on the snow/i,
   /drift of weed|green (shine|sea|shoulder)|gone green|grey-green|roped together|thinking about winter|mud (of the bottom|much further)/i,
-  /Cold Steading|Cold Camp|Frost-Bit|Frost twenty|Flame, Frost|rime-ice|frozen shut/,
+  /Cold Steading|Winter Firs|Cold Camp|Frost-Bit|Frost twenty|Flame, Frost|rime-ice|frozen shut/,
   /one winter|this winter|a winter\b|long winter|some winter|the winter (left|broke)|every winter|snow went off|milk froze|off the ice|before the snow|if I have the snow right|the cold (came|last|takes)|for the cold|snow up there|week it snows|have no frost/i,
-  /sit in the snow|snow off|snow like a page|under the snow, in the lee|out on the ice|Wet's cold|put a cold in you|cold work|"Cold\?|out of the cold/,
+  /sit in the snow|snow off|snow like a page|under the snow, in the lee|out on the ice|Wet's cold|put a cold in you|cold work|whoever's cold|not had a drip|given up\.|meltwater has run|"Cold\?|out of the cold/,
 ];
 /** Out past the gate it goes on snowing: that is what the breaking of this winter was. */
 const NORTHERN = /snow|frozen/i;
@@ -89,6 +90,8 @@ export function thawReport(rings: number, part = '1/1'): number {
       Object.assign(base.state.flags, { 'hearth.lit': true, 'winter.broken': true, 'winter.tick': DAY_LENGTH * 10, 'sky.is': 'overcast', gentle: true, ...(well ? { 'thaw.home': true, 'home.cup': true } : {}) });
       base.state.tick = Math.round(DAY_LENGTH * (well ? 14.2 : 10.2));
       if (year) Object.assign(base.state.flags, { 'home.done': true, 'marta.thaw': true, 'hall.thaw': false, 'year.tick': base.state.tick - (nth_ * content.year!.days + 2) * DAY_LENGTH });
+      // With some of the country lived in, and one of each trade in it.
+      if (year) for (const p of settleable(base).slice(0, 10)) moveIn(base, p.id);
       base.enterRoom(room, 160, 150);
       const stage = thawAt(base);
       if (!stage && year !== 'winter') continue;

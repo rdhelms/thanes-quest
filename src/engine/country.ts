@@ -46,8 +46,9 @@ type Manner = string;
 type How = 'hand' | 'mend' | 'flame' | 'veth' | 'sol' | 'draught';
 
 export interface NeedDef {
-  /** Seen from the road, for LOOK. */
+  /** Seen from the road, for LOOK; and looked at by any of these names. */
   look: string;
+  seen?: RegExp;
   /** As somebody else tells of it: sentences to choose from, without their stops. */
   told: string[];
   /** What whoever it has come to says of it, by their way of talking. */
@@ -760,10 +761,12 @@ function line(sim: Sim, typed: string): boolean {
     const word = l.slice(l.search(/veth|sol/)) as 'veth' | 'sol';
     return can(sim, need, word) && see(sim, word);
   }
+  const at = /^(?:look(?: at)?|l|x|examine|inspect|check) (?:the |their |her |his )?([a-z ]+)$/.exec(l)?.[1];
+  if (at && def.seen?.test(at)) return sim.say(fill(sim, def.look, h)), true;
   // What they need is what is wrong.
   if (/^what(?:'s|s| is| does| do| would)?\b.*\b(?:need|needs|want|wants|wrong|matter|the trouble|to be done)\b/.test(l)) return sim.say(fill(sim, `${def.look} ${D.words.page}`, h).replace('%s', def.label.replace(/ \(.*$/, '').replace(/^./, (ch) => ch.toLowerCase()))), true;
   const spell = /^(?:cast |use )?(mend|flame)\b(?: (?:at|on|over|the|her|his|their|[a-z' -]+))*$/.exec(l);
-  if (spell && def.did[spell[1] as How] && sim.p.spells.includes(spell[1]) && (/^(?:cast|use) /.test(l) || spell[1] === 'flame' || !carried(sim) || need !== 'roof') && /\b(?:roof|thatch|hole|snow|drift|door|house|hut|them|him|her|people)\b|^(?:cast |use )?(?:mend|flame)$/.test(l + (l.includes(h.who) ? ' them' : ''))) return can(sim, need, spell[1] as How) && see(sim, spell[1] as How);
+  if (spell && def.did[spell[1] as How] && sim.p.spells.includes(spell[1]) && (/^(?:cast|use) /.test(l) || spell[1] === 'flame' || !carried(sim) || need !== 'roof') && /\b(?:roof|thatch|hole|snow|drift|door|house|hut|them|him|her|people)\b|^(?:cast |use )?(?:mend|flame)$/.test(l + (l.includes(h.who) ? ' them' : '')) && can(sim, need, spell[1] as How)) return see(sim, spell[1] as How);
   if (/^(?:help|help out|lend a hand|give (?:them|him|her) a hand|help (?:them|him|her|the people|out here|with it|with that|with this))$/.test(l) || l === `help ${h.who}` || def.like.test(l)) return see(sim, def.did.hand ? 'hand' : 'draught');
   return false;
 }
@@ -799,7 +802,7 @@ function offers(): { label: string; say: string; if: Cond[] }[] {
       const w = by[how];
       return w ? [{ label: `${def.label.replace(/ \(.*$/, '')} ${w[0]}`, say: w[1], if: [{ country: `do:${need}:${how}` }, { not: { country: `do:${need}:${first}` } }] as Cond[] }] : [];
     });
-  }).concat([{ label: 'Break some wood', say: 'gather wood', if: [{ country: 'short' }] }]);
+  }).concat([{ label: 'Break some wood', say: 'break a branch', if: [{ country: 'short' }] }]);
 }
 
 /** Set the country going, by a game's own words for it. */

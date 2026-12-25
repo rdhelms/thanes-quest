@@ -357,6 +357,9 @@ export const turns: YearDef['turns'] = [
   t('and the grass is under three feet of a winter that ought to be over.', 'and the grass is up on the tops, in this weather, with the flies after the deer.', 'and the grass is coming down off the tops ahead of the snow.', 'and the grass is under three feet of snow, where it belongs in this month.'),
   t("There's nothing near here but snow, that I know of.", "There's nothing near here but grass, that I know of."),
   t(', with snow in it that lands.', ', with nothing in it.', ', with rain in it that only wets you.'),
+  t(/"It's mostly mud, now, the road," says Liv\. "I'm not complaining\. Mud's only snow that's given up\."/, '"It\'s mostly dust, now, the road," says Liv. "I\'m not complaining. Dust\'s only mud that\'s had a rest."', '"It\'s mostly mud, now, the road," says Liv. "I\'m not complaining. Mud\'s only dust with a drink in it."', '"It\'s frozen, now, the road," says Liv. "I\'m not complaining. It\'s the first week nobody\'s been stuck in it."'),
+  t("Soft. You'll leave a boot in it.", 'Dry. It wants rain.', "Soft. You'll leave a boot in it.", "Hard. It's only the top of it that's frozen, though. I tried it with a spade."),
+  t("It's soft, all of a sudden. You'll leave a boot in it, if you're not careful where you stand.", "It's gone hard as a loaf. It wants a day's rain, and then everybody will want it to stop.", "It's gone soft again. You'll leave a boot in it, if you're not careful where you stand.", "There's a hand's breadth of frost in it, and under that it's only earth. It used to go down as far as anybody dug."),
   // Tracks, by those who read them.
   t('a narrow way trodden in the snow,', 'a narrow way trodden in the grass,'),
   t('a narrow way trodden into the snow', 'a narrow way trodden into the grass'),
@@ -366,6 +369,8 @@ export const turns: YearDef['turns'] = [
   t('and they were made since the last snow.', 'and they were made since the last rain.'),
   t('Count the pads where they bunch up at a drift,', 'Count the pads where they bunch up at a stream,'),
   t('Brekka says one of your words will make old snow give up every print that was ever in it.', 'Brekka says one of your words will make old ground give up every print that was ever in it.'),
+  t('with a drip all along its eaves', 'with martins in and out under its eaves', 'with leaves blown up against its door'),
+  t('and a drip all along its eaves', 'and martins in and out under its eaves', 'and leaves blown up against its door'),
   // --- What anybody tries, anywhere
   t('Wet earth, and pine. You had forgotten that the ground had a smell.', 'Hay, and pine, and warm stone.', 'Wet leaves, and pine, and somebody\'s woodsmoke.'),
   t('You sit down in the wet for a moment. It comes up through you, and you stand again.', 'You sit down in the grass for a moment. Something small walks over your hand, going somewhere. You stand again.'),
