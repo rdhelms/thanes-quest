@@ -123,3 +123,13 @@ At Fenn's tarn, just been given the next big job. Stopped because the first stor
 - PHONE: eleven buttons now, six rows of them, and the words above are squeezed to two lines. I have to hunt for the one I want each time and they move about. shots/too-many-buttons.png
 - Mended the roof and the hole went, in the picture. Properly satisfying. Then took three armfuls of wood off the pile by the wall... to stack them in a pile by the wall. DOESN'T FIT, silly, but the pile grew and I liked it anyway.
 - "Chilled" again and ice creeping round the edge of the picture. I get it: hurry up and light the fire.
+- Oh for heaven's sake. "A fire is the last thing. It still wants something to eat hung under the eaves." I gave the wolf Hild's meat because the game gave me a button to. Now I'm freezing next to a pile of wood in front of a mended house with a flint in my pocket and it won't let me light a fire because there's no HAM. That's silly. It should let me light it and tell me about the meat after. Back to Halla, four screens each way.
+- I've a coal that takes me home. Trying it.
+- The coal: "the snow, the cold and the long way back all fold up like a letter." Lovely, and SO welcome. A home button.
+- DOESN'T FIT: Hild: "I'd go tomorrow, if there was a roof to go to." I have just mended the roof. Then, asked which house, she only wants "something to eat put by and a fire lit", so she DOES know. No way for me to tell her "it's done". Cost: small, took the shine off.
+- Halla has slept! "A day and a night, they tell me." The inn's half empty now, she's behind the bar. The world noticed. I'm fond of her.
+- Halla's list is SEVENTEEN things. On the phone I have to read down the lot to find "smoked meat". Shop and talk should be separate.
+- Hung the meat, lit the fire. "If you wait a little, you will see Hild come." So I'm waiting. TOLD: Hild comes in a little.
+- (I "hung the meat under the eaves" from the far side of the field, without taking a step. Noticed.)
+- DOESN'T FIT: I'm standing on the doorstep of a house whose fire I have just lit, smoke going up, at nightfall, and I'm "Chilled": "The wind is finding the gaps in your clothes". There's no way in through the door and the fire doesn't warm me. shots/cold-on-the-step.png. Cost: annoyed. I made a warm house and I'm not let in it.
+- The weather messages pile up: "It thins, and stops, and the country comes back a piece at a time. The country lies open to the north..." That's the second time in the same words. Nobody's voice. Skipping those now.
