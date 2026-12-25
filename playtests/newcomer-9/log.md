@@ -89,3 +89,35 @@ go and "5 south". That is exactly what I need, I get lost.
 Bag empty, no money. So the shops were no use to me and nobody said how to earn. Tapped an axe in the
 snow by the woodpile, it is mine now. (Nobody minds?)
 TOLD: The High Garth, 5 south.
+
+19:55. Tap low on the picture and he walks south, screen by screen. Easy. (After I got the hatchet a big sword
+and shield button arrived and squeezed everything up, half the bottom of the screen is buttons.)
+"MAP shows it", why is it shouting MAP at me? There is a map button. Leftover from typing I guess.
+A box frozen in the ice. Hacked it out with my axe: 17 silver, and "a pair of children's boots, good
+ones, hardly worn. You take the silver. You leave the boots." (shots/06-boots.png) Oof. Small,
+finds itself, no fuss. That's the nicest kind of surprise in this so far.
+"You are now known as Noticed." By who? The hare? Chose Health +5 because I don't know what mana is for.
+I'm "Chilled". It says a fire would see it off, but everybody says fires lie down and die. And the
+quest note NOW says "Halla at the inn has a flint". Nobody told me before I left. I'm three screens
+away and not walking back.
+DOESN'T FIT (maybe): fires die / a fire would fix it. Will see.
+
+19:55. The Old Watchtower, on the way like Marta said (TOLD held). A stone with a rune and a hollow "about the
+size of two children sitting". Pressed "Read rune": "It is ISKA: stillness. Said, it holds whatever is near you, for as
+long as you hold still yourself."
+OH. That is what Marta is saying! Her lips moving, her hand that doesn't move on the furs, and the frost. She's
+holding that girl with this word, and it took all the fires in the valley with it. I worked that out by
+myself, sitting here, twenty-eight minutes in. THIS IS THE BEST BIT SO FAR. Like guessing the
+murderer before the detective. Did I see it coming? Half. It makes sense looking back.
+
+19:57. Runa's steading, no trouble finding it. (A "camper" with a bow told me to go away; I never saw her,
+she was off the side of my screen. "The bow does not come down." What bow? DOESN'T FIT: a button and
+a person talking who isn't in the picture. Cost: a moment of "who?".)
+Runa: "And she's breathing?" ... "You cannot remember having seen her breathe." Goosebumps.
+"If the girl can swallow it, it'll mend her." "If," you say. "If," says Runa. Good, plain.
+Runa and Marta were the two children at the stone. It ties up. She more or less tells me what I had already
+guessed ("the milk froze in her mother's pail"), which makes me feel clever, but it does do the sum for
+me a bit. The bottle was free, no puzzle at all. Fine by me.
+She also sells six things and has a topic "The walking dead", which came out of nowhere.
+(My own fumble: a stray tap closed her list and walked me off south. Tool, not game.)
+WANT: go back and look at that hall.
