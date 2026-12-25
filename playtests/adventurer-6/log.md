@@ -731,3 +731,107 @@ What I don't remember without looking: what most of the shops sold; anything I b
 **Nearest to wow:** kneeling and saying ISKA with her. Then "Tell it I've grown", then the glove. If you asked me in a month it might be the glove.
 **Furthest from it:** `tell the chief the dead will rest when the winter ends`, under his mother's rope, answered as gossip.
 **Would stay:** the small footprints stop and the large ones go on deeper. MOTHER. "He'll only want the one now." "Then Halla fills it again."
+
+## What didn't fit
+
+Most costly first. Kinds: **pictures** = words against pictures; **happens** = said against happens; **story** = puzzle or story; **parser** = it took my words for something else; **voice** = one person speaking with another's mouth or a menu speaking over a person. Clock times are my player's clock. Where no screenshot is named I didn't keep one; the exact words are what I have.
+
+### The ones that did damage
+
+1. **The word "dead" (and "ivar", and "grain") sets off the gossip list.** *Parser, story.* Four times, and three of them were in the best stories in the game:
+   - 4h36, Hanging Tree (hanging-tree.png). I typed `tell the chief the dead will rest when the winter ends`. "You tell the reaver chief that the reavers hang their dead in an oak in the north, to stop them walking. 'We know,' says the reaver chief. 'Everybody along the wall knows.'"
+   - 8h28, Marta. `tell marta ivar is not dead yet`, which is the message in his own words. "You tell Marta that the dead from the Hanging Tree are in the ground, each under a name. 'Well. I shall have to find something else to be gloomy about.'"
+   - 3h51, Gorm's farm. `tell sigrun gorm had just got out of bed`, which Gorm asked me to pass on. "You tell Sigrun that Gorm has the grain robbers living on his farm... 'Old news here. Try it further off.'" She is a grain robber on his farm.
+   - about 8h25, Lee Hut. `tell ivar brekka asked after him`: "It's Ivar. The rest you can see for yourself."
+
+   Cost: the biggest there was. Each time I'd said the kind, clever or simply correct thing, and been made to say something stupid instead. It also taught me to stop typing sentences to people and use the list, which is the opposite of what the game wants. If I hadn't tried the list, I'd have lost the glove altogether.
+2. **7h51, Sigrun hands her own childhood back to me as somebody else's news.** *Story.* "Their door is still standing, with the marks of how tall they were. It gets into the work, a thing like that." It is her door and her height on it. Cost: put a dent in my favourite side story after it was finished.
+3. **5h14, Marta asks "Did they look at it? The ring?" and there's no way to answer.** *Story, parser.* They had. `tell marta the guards knew the ring`: "You've said. It was more of a shock the first time." Cost: a whole scene I'd walked home for.
+4. **6h08, the Gate (the-gate.png, sol-at-the-gate.png).** *Story.* The guard looks at the ring "the way a clerk looks at a seal", then "at your mouth, and waits"; `relieve the guards` gets "the start of a word, as if he were waiting for you to say the rest of it." That is a man waiting to be given a word. The word, when I bring it, only frightens them: "They cannot bear it... and go back into the dark of their towers". The credits then say "dead men still waiting to be relieved", and after the thaw "Nobody needs to tell them anything now" (gate-after.png). Cost: the largest let-down in the main story. I'd solved a better puzzle than the one that was there.
+5. **Everybody shares the same jokes.** *Voice.* All game.
+   - "Do try to come back with the same number of fingers": Marta, Fenn, and Ivar, who has one hand.
+   - "Well. I shall have to find something else to be gloomy about": Runa, Fenn, Marta.
+   - "If you must. I had just got used to you": Marta, Fenn.
+   - "Mind how you go. I mean it. I've seen the state of that road": Sigga, Halla (who hasn't left the fire in nine days), Gorm.
+   - "You're making that up... You're not": Sigga, Halla.
+   - "Is that all of it?": Tova, three times, once about the dead and once about a child who walked into the snow.
+
+   Cost: these people are otherwise as distinct as people in a good novel. From about hour one I skipped goodbyes, and by hour three I'd stopped telling anyone news twice.
+6. **5h54, the Toll-House.** *Happens.* The man on the chain says "Read the board." `read the board` walks me through the armed men to get to it, and they take half my health. Cost: health, trust, and I never did read the board.
+7. **5h37 to 5h45, the box in the ice.** *Happens, parser.* "You would have to get nearer." There's no way to. `walk to the chest` walked me out of the bottom of the picture and into the next place, twice. The same thing at the first barrow at 8h05: `enter the mound` walks out of the top. Cost: eight minutes, then five.
+8. **5h46 to 5h52, the Blind Flat (deer-and-walker.png).** *Happens.* A walking dead man paces a cliff foot because north is a wall. Each time he's near, I stop and forget where I was going. Cost: six minutes of typing `east`, and it turned something frightening into a turnstile.
+9. **5h57 to 6h02, asking about the Door against telling about it.** *Parser.* `ask sigrun about the door`: "You shut it, and the warm stays in. That's all I know about doors." `ask eyvind about the notches`: he "shakes his head, slowly". Only `tell` works. Cost: I nearly walked away from the best optional thing in the game. And then `tell the door that oda has grown`, which is what she'd asked me to do: "You have no answer to that yourself, and there is nobody here to ask." Six hours on foot for that.
+10. **2h13, the unworn flagstone in the Long Barrow.** *Story, parser.* I saw at once that it was a trap. `step over the flag`: "Not here, at any rate." `walk around the flag`: "Nothing comes of it." `press flag`: "You push the flag aside, and there is nothing behind but more of the same." `throw stone at flag`: "It lands a little short, and the snow closes over it", underground. "Go deeper" did nothing. ORUN at 8h12 proves I'd been right all along. Cost: the only trap I met, and it didn't know I was solving it.
+11. **6h14, the hanging snow (hanging-snow.png).** *Story.* "VETH would push it aside. Its stone is on the West Ridge, marked on your map." Cost: took the solution out of my hands a couple of seconds before I got to it, in the quietest place in the game.
+12. **2h51, the hall.** *Voice.* As Tova breathes out and before the hearth is lit, Marta's topic list opens ("Tell them some news / Payment / Farewell") and "Speech is now 13." crosses the bottom. Cost: a crack in the first big scene. The same at the end: "Task complete: Where the Wind Stops." under THE END.
+13. **7h07, the feast (the-feast.png).** *Voice, parser.* I typed `talk to the woman`. Marta: "I have been turning it over. That Hild is living at the Lee Croft now. I've decided I mind it less than I expected to." Whoever I say farewell to in that room, Fenn answers.
+14. **7h05, Fenn at the feast.** *Happens.* He'd asked me to come and tell him where the footprints stop. His greeting is that the reavers hang their dead in an oak. `tell fenn where the footprints stop` gets a lecture on ISKA. The right row gets "Sit. Tell me", and then nothing. The real answer is at his hut, at 8h01, and it's superb. Cost: I might easily never have gone.
+15. **6h52, the Hollow (the-hollow.png).** *Pictures.* The words have her kneeling, hands flat on the drift, frost on her like a fur. The figure drawn is standing straight up. Cost: small at the time, because the words carried it, but it is the most important picture in the game.
+
+### The ones that made me trust it less
+
+16. **1h34, Hermit's hut** (hermits-hut-rug.png). *Pictures.* `look at rug`: "Bare boards, worn pale". There's a big bright round rug. The window: "You see nothing like that here." The hanging herbs got me the mushroom in my own bag.
+17. **1h52, the robbers** (robbers.png). *Pictures.* "He has not got up, and you are not sure he can", "says without getting up". He's drawn on his feet, the tallest there.
+18. **4h41, the second long mound.** *Story.* The same paragraph as the first, but "You are not going to dig there." The first had taught me to dig.
+19. **1h34, Gorm and the ewe.** *Happens.* With her behind me: "She'll be bones by now." At 3h30, with four sheep in his pen, "with three ewes and a back like mine."
+20. **1h20, the lost ewe.** *Pictures.* "Just behind you, where she has been the whole way." Nothing's drawn. `take sheep`: "It takes rather more than one the other way."
+21. **3h30, the robbers' camp.** *Happens.* The big man "looks at the fire that is not burning", though every fire in the valley works by then.
+22. **4h05, Ash Rest.** *Happens.* Marta says "it is only ever the roof that has gone", and the journal says "This is the house Torunn spoke of." There's no house: two tents, and I must build a hut with nails I hadn't been told to bring. Cost: I never went back.
+23. **4h52, Eldmark Nick.** *Parser.* The button says "Pay an armful of firewood". Typed letter for letter: "Nobody here is selling that." And `ask the reaver about the names on the door`: "Asgerd."
+24. **4h34, Hanging Tree.** *Voice.* I pressed "Talk to the reaver chief". "Put it all down and walk on, says the robber, and nocks another arrow."
+25. **0h15 and 0h38, Hollowmere's windows.** *Pictures.* "The shutters are closed, and frozen closed", about open windows, one of them lit.
+26. **0h40, the inn.** *Pictures.* The red curtain, the brightest thing there: "You see nothing like that here." `examine kettle` described Fenn.
+27. **7h46, Hollowmere.** *Happens.* `enter the hall`, six feet from the door: "It is a long walk, and nobody is going to do it for you." 6h18: `go in the elder's hall`: "Elder Marta is not here."
+28. **6h41.** *Happens.* `walk to where the wind stops`: "There is a wall between." I'd stood there the night before.
+29. **8h03, the thaw hasn't reached everywhere.** *Pictures, happens.* "A wide white fell" over a brown and green picture; reavers who "stick their spears in the snow" in mud (7h33); from Thorn Dell the tree still has "something in its branches" when I'd cut them down; the Wishing Stones still ask for LESS SNOW.
+30. **8h37, Ivar.** *Happens.* "She's let me have the chair", said outside his own hut, three hours from the chair.
+31. **5h43, the two dead at the Giant's Table.** *Story.* They only stood looking at the light. SOL hurts them and gives them health bars. 5h50: `cast flame` with no target flew at a walker who was doing no harm.
+32. **5h08.** *Happens.* The coal: "not while something is trying to kill you", beside a dead man who "has not turned for you".
+
+### Small, or only noticed
+
+33. 0h15, `follow the wolf tracks`: "You try it. Nothing comes of it." 1h52, `follow the sledge tracks`: "That does nothing here that you can see." Both were drawn and described. *Parser.*
+34. 1h52, `ask for half the grain` not understood, and `invite robbers to the inn`: "Snow has filled the kettle over it." Halves turned out to be the answer. *Parser.*
+35. 0h15, `turn over the rock` and `write on sign` share a line: "You leave it. There is a valley at the end of this road..." *Voice.*
+36. 0h25, the hall: "Halla has a flint. She has had it round her neck for nine days", before I'd met Halla. *Story.*
+37. 2h51, the hearth "nine days cold", and Halla's nine days, when I'd slept out twice. *Happens.*
+38. 1h07, the fire "is down to embers", drawn blazing. *Pictures.*
+39. 1h56, waymark "a rag tied on, gone grey": bright red. *Pictures.*
+40. 2h13, the frozen pack: "The pack steams, and is dry", then "frozen fast". The second hall of the dead repeats the first word for word. *Happens.*
+41. 2h43, a button says "Cook and eat your hare"; the game does not know the word "eat". *Parser.*
+42. 3h43, "I've a crook and no ewes", with a ewe beside her (lee-croft-hild.png). *Happens.*
+43. 3h43, `gather wood`: "You already have it", with one armful; the day before I'd carried three. *Happens.*
+44. 3h43, "Tell her a name..." didn't take a bare name. `my name is Anders` did. *Parser.*
+45. 4h05, Fenn: "Go and say it", seconds after I'd said it. *Happens.*
+46. 4h08, `search pack` against `search the traveller`: only the second works. *Parser.*
+47. 4h25, "The wood would be missed", then an armful taken from the same ground. *Happens.*
+48. 4h46, a chest of 19 silver on a riverbank, nobody's. *Story.*
+49. 4h44 and 4h56, `follow the dead`: "The dead do not hear you." `stand still`, straight after Asgerd advises it: doesn't know "still". ISKA beside the dead: not a word about it. *Parser.*
+50. 5h21, `read the ones further down`: "People have gone over the further, and beasts, and the wind after them." *Parser.*
+51. 5h35, "heaped that cairn", "a sprig of pine": `look at the cairn`: "You see nothing like that here." "sprig" isn't known. *Parser.*
+52. 5h45, `read the name` on the box with RAFN burned in the lid: "Nobody has written anything there." 5h55, `ask about rafn`: not known. *Happens, parser.*
+53. 5h40, the rune hangs in the air between the stones (giants-table.png), where the words put it on the underside of the capstone. *Pictures.*
+54. 6h03, `where they came from`, a row in Eyvind's open list, read as "where". *Parser.*
+55. 7h10, the credits: "Had a pack made by Brekka, out of four deer hides and no wolves" next to "Held a whole sky on one word", and "Felled 4 foes". *Voice.*
+56. 3h06, '"Bye!" Says Tova', capital S. *Slip.*
+
+### Told, and what came of it
+
+**False, or false for most of the game**
+- Gorm: "She'll be bones by now." False, and a joy.
+- Marta: "it is only ever the roof that has gone." False at Ash Rest.
+- The man on the chain: "Read the board." It gets you stabbed.
+- "The reaver chief looks at you differently." Nothing came of it that I could see until the thaw, which would have come anyway.
+- The guard waiting for a word. He wasn't, or not for any I found.
+- Fenn: "come and tell me that too." False at the feast, true at his hut.
+
+**Never settled**
+- Tova: "I had my mouth open for it. It's gone." I asked to the end. Odd told me the same thing in the first ten minutes, so I'd been waiting eight and a half hours.
+- Who still lays fresh pine on the cairn at the Leaning Marker.
+- Who RAFN was.
+- The town beyond the Hollow. She got that far and no further, and neither did I.
+- Gorm sowing in a month. I didn't stay a month.
+- That hares come out at dusk and a snare on the run takes one. I never set a snare.
+
+**Held**
+- Halla's coals "never last past the bridge". Fires light outside the valley. Stand still and most go by. The rune shows itself when the sun is gone. The coal brings one person home. "When this winter's done" the hanged can come down. All true, and a pleasure each time.
