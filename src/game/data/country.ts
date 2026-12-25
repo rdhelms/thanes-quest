@@ -276,9 +276,9 @@ export const country: CountryDef = {
     martaNone: '"There\'s nobody wants for anything," says Marta, "that I\'ve heard of." She turns her mending over and looks at the back of it. "I said that yesterday as well, to see how it sounded. Sit down, if you like."',
     martaMore: 'She bites off a thread. "That\'s not all I\'ve heard. But it\'s the oldest."',
     page: 'You could %s.',
-    day: 'It is the %n day of the %s.',
+    day: 'The %n day of %s.',
     nth: ['first', 'second', 'third', 'fourth', 'fifth'],
-    since: 'Nobody has seen you since yesterday, and things have gone on without you.',
+    since: 'Nobody has seen you since yesterday.',
     away: '%w is out along the road with a load, and will be back before dark.',
   },
 };

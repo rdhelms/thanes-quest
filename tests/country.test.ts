@@ -146,7 +146,7 @@ describe('the country after the end', () => {
     now += 60_000;
     const soon = again();
     expect(soon.sim.state.tick).toBeLessThan(sim.state.tick + 5);
-    expect(soon.noteText).toMatch(/It is the first day of the spring\.$/);
+    expect(soon.noteText).toMatch(/The first day of spring\.$/);
     now += 9 * 3600_000;
     const later = again();
     expect(later.sim.state.tick - sim.state.tick).toBeGreaterThan(DAY_LENGTH * 0.3);

@@ -805,7 +805,6 @@ function offers(): { label: string; say: string; if: Cond[] }[] {
   }).concat([{ label: 'Break some wood', say: 'break a branch', if: [{ country: 'short' }] }]);
 }
 
-/** Set the country going, by a game's own words for it. */
 /** Somebody comes back to the game. What went on while they were gone is a morning like any other: found out by going, or by asking. */
 function back(sim: Sim, night: boolean): string | null {
   if (!on(sim)) return null;
@@ -819,9 +818,10 @@ function back(sim: Sim, night: boolean): string | null {
   }
   const y = yearNow(sim)!;
   const day = D.words.day.replace('%n', D.words.nth[Math.min(D.words.nth.length - 1, Math.floor(y.into / DAY))]).replace('%s', y.season);
-  return `${sim.room.name}. ${day}${slept ? ` ${D.words.since}` : ''}`;
+  return slept ? `${day} ${D.words.since}` : `${sim.room.name}. ${day}`;
 }
 
+/** Set the country going, by a game's own words for it. */
 export function works(content: Content, def: CountryDef): CountryWorks {
   D = def;
   content.items[def.ewe.item] ??= { id: def.ewe.item, weight: 0, name: 'strayed ewe', nouns: ['sheep'], kind: 'misc', keep: def.words.keep, look: def.words.led };
