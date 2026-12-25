@@ -286,7 +286,9 @@ the game:
 - **People.** Three live out at lone steadings (a trapper, an old hunter, a herb-wife). Each
   trades, tells what lies nearby, and has something they want and something worth having.
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
-  are worn one at a time.
+  are worn one at a time. The stair goes on down: three to six levels more, where what is done on one
+  tells on the others (water let out at the top fills the bottom), a wind that takes a torch, and
+  silver by weight. The thaw makes another place of it.
 - **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
   barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
   something in the way that the place explains and more than one way past it, and something at the
@@ -395,8 +397,20 @@ If the browser will not keep a saved game, the player is told. You can die. It i
 TypeScript, a 320x200 indexed framebuffer drawn to a canvas, and WebAudio. The one runtime
 dependency is Sentry's browser SDK, for crash reports.
 
+**It is fetched in parts.** The first is the engine with the title and the first words
+(`src/game/front.ts`). The whole of the game (`src/whole.ts`) and what is under the ground
+(`src/game/under.ts`) follow at once, while those are read; then the map and the crash reports.
+All of them come within the first seconds, wanted or not, so an open page plays on with the line
+lost. Nothing in the world moves while a part it needs is missing: the player is told, and it is asked
+for again until it comes (`src/parts.ts`; `wanting` in `src/engine/shell.ts`). What each part may weigh
+is in `tools/budget.ts`, and the build prints what each does. So: put data where it is
+needed, not in `front.ts`; do not import `content.ts` from the engine, `main.ts` or `front.ts`; and in
+tests and tools import `src/game/all.ts`, which has every part in place.
+
 ```
 src/main.ts          browser boot: canvas, keyboard, sound, frame loop
+src/parts.ts         fetches the parts of the game after the first, and asks again for one that did not come
+src/whole.ts         what is in the second part: everything but what is under the ground
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
 src/ahead.ts         makes the places next door ready while nothing much is happening
@@ -437,6 +451,8 @@ src/engine/          the engine; nothing in here knows about this particular gam
   types.ts           the data model
 src/game/            the game itself, as data
   content.ts         items, enemies, spells, quests, global rules; assembles everything
+  front.ts           as much of it as the title and the first words need; under.ts what is under the ground
+  all.ts             all of it at once, for tests and tools
   data/rooms/        the hand-made screens: the valley and the old watchtower (world.ts), their
                      interiors (inside.ts), three landmarks far out (far.ts), and the gate in
                      the north wall with the road beyond it (north.ts)
@@ -580,11 +596,13 @@ by name, and is remembered as a use of the spell.
 The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see `VaultDef` and
 `VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
 wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
-dice pick which, so no two are alike. A piece's `on` holds the way on shut until it is got past.
+dice pick which, so no two are alike. The rooms themselves are in `src/game/data/below.ts`, which is
+fetched on its own, as are the pictures of them (`src/engine/under.ts`, `deep.ts`, `tower.ts`). The one with no way in of its own (`undercroft`, rooms in
+`src/game/data/tower.ts`) lies under every ruined tower. A piece's `hums` are what LISTEN hears of it, there and from next door. A piece's `on` holds the way on shut until it is got past.
 Each room also varies its walls and floor, and the kind's `dress` scatters a few things (roots,
 pots, a lamp niche) where they leave the way, the finds and the doors clear.
-`tests/vaults.test.ts` checks every vault near home and plays some of each kind to the bottom with
-nothing but the buttons.
+`tests/vaults.test.ts` and `tower.test.ts` check every one near home and play some of each kind to the
+bottom with nothing but the buttons.
 
 ## QA tools
 

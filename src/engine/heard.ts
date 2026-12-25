@@ -9,9 +9,10 @@
 // how a sound is made: that is the browser's business (see soundscape.ts).
 
 import { heightAt, inLand } from './land';
-import { cellOf, keeperAt, made, parseWild, roomOf, wildId, type Side } from './frontier';
+import { cellOf, keeperAt, made, parseCrypt, parseWild, roomOf, wildId, type Side } from './frontier';
 import { coming, hostile, hushed, keeping } from './combat';
 import { mix, stream } from './noise';
+import { parseVaultRoom } from './vaults';
 import { R } from './palette';
 import { PH, PW } from './scene';
 import { all } from './rules';
@@ -20,7 +21,7 @@ import { thawAt } from './thaw';
 import { doing, ravensNear } from './wildlife';
 import { flyLow, skyHere, skyNow, stilled, weatherOn, windHere, windOver } from './weather';
 import type { Sim } from './sim';
-import type { ActorState, RoomDef, SoundDef } from './types';
+import type { ActorState, HumDef, RoomDef, SoundDef } from './types';
 
 /** Something heard once: which sound, how loud (0 to 1), from which side (-1 left to 1 right), and how high (1 as it is made). */
 export interface Cue {
@@ -78,6 +79,9 @@ function treesIn(def: RoomDef): number {
   return n;
 }
 
+/** What a room under the ground sounds like, as things stand in it. */
+const humOf = (sim: Sim, def: RoomDef | undefined): HumDef | undefined => def?.hums?.find((h) => all(sim, h.if));
+
 export function heard(sim: Sim): Heard {
   const where = space(sim);
   const out: Heard = { held: silent(sim), space: where, wind: 0, trees: 0, snow: 0, rain: 0, fog: false, fire: NONE, water: NONE };
@@ -93,7 +97,11 @@ export function heard(sim: Sim): Heard {
   // Out in the country a river makes no sound under its ice, but where it is falling, or once the thaw is on.
   const stream = sim.room.scene.layers.some((l) => l.t === 'stream');
   if (river) out.water = { vol: placed(sim, x, Number((river as { y?: number }).y ?? y), 70).vol, pan: 0 };
-  if (where === 'vault') return out;
+  if (where === 'vault') {
+    const running = humOf(sim, sim.room)?.water;
+    if (running) out.water = { vol: Math.max(out.water.vol, running), pan: 0 };
+    return out;
+  }
   if (where === 'room') {
     // What gets through a roof.
     out.wind = windOver(sim) * 0.4;
@@ -227,7 +235,7 @@ export class Ear {
         if ((now.warned && !w.warned) || (now.seen && !w.seen)) (say(voice[0], 0.7, at, high), (now.next = tick + 90));
         else if (tick >= now.next) {
           // One that keeps its ground lets anybody near it know, for as long as they are near it.
-          if (hostile(sim, a) && (now.warned || now.seen) && at.vol > 0.25) say(voice[0], keeping(sim, a) ? 0.5 : 0.4, at, high);
+          if (hostile(sim, a) && (now.warned || now.seen) && a.act !== 'sit' && at.vol > 0.25) say(voice[0], keeping(sim, a) ? 0.5 : 0.4, at, high);
           now.next = tick + 90 + Math.floor(this.roll() * 120);
         }
       } else if (body === 'bird') {
@@ -350,12 +358,16 @@ export function howls(sim: Sim): void {
 
 const SIDES: Record<Side, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 
+const underground = (id: string): boolean => !!parseCrypt(id) || !!parseVaultRoom(id);
+
 /** What is about in a place next door, by the sort of noise it makes, or nothing. */
 function next(sim: Sim, to: string): string | null {
   const c = sim.content;
   const at = parseWild(to);
   const alive = (def: RoomDef | undefined): string | undefined => (def?.spawns ?? []).find((s) => hears(s.kind) && !(c.enemies[s.kind]?.undead && sim.atRest()) && !sim.state.rooms[to]?.dead.includes(s.id) && all(sim, s.if))?.kind;
   const hears = (kind: string): boolean => !!c.sounds?.words[`next.${kind}`];
+  // Under the ground, through a door: whatever walks there.
+  if (!at && underground(to)) return alive(roomOf(c, to)) ?? null;
   if (!at || made(c, to)) return at && !sim.kept(to) ? null : alive(roomOf(c, to)) ?? null;
   const kind = tamed(sim, to) ? null : keeperAt(c, at[0], at[1]);
   return kind && hears(kind) ? kind : null;
@@ -377,23 +389,31 @@ export function listen(sim: Sim): void {
     if (h.trees > 0.4 && w > 0.45 && w < 2) out.push(words.trees);
   } else out.push(words[h.space === 'vault' ? 'under' : h.wind > 0.5 ? 'roof' : 'room']);
   if (h.fire.vol > 0.15) out.push(words.fire);
-  if (h.water.vol > 0.5) out.push(words.water);
+  const hum = h.space === 'vault' && humOf(sim, sim.room);
+  if (hum) out.push(`${words.here} ${hum.say}`);
+  else if (h.water.vol > 0.5) out.push(words.water);
   else if (h.water.vol > 0) out.push(words.thaw);
   // Whatever is here and cannot be seen for the weather is heard all the same.
   const here = new Set(sim.rs.actors.filter((a: ActorState) => a.kind === 'enemy' && a.act !== 'dead' && !a.ai.gone && !coming(a)).map((a) => a.ref));
   const close = [...here].filter((kind) => words[`here.${kind}`]);
-  for (const kind of close) out.push(words[`here.${kind}`]);
+  // (What lies asleep at its post is heard to be asleep.)
+  const asleep = (kind: string): boolean => sim.rs.actors.some((a) => a.ref === kind && a.act === 'sit' && keeping(sim, a));
+  for (const kind of close) out.push((asleep(kind) && words[`asleep.${kind}`]) || words[`here.${kind}`]);
   if (h.space === 'open' && h.wind >= 2) out.push(words.lost);
   else {
     const told = new Set<string>();
+    // Sound comes up a stair and down one, whether or not the way through is clear.
+    const stairs = (sim.room.doors ?? []).filter((d) => underground(d.to) || h.space === 'vault').map((d): [string, string] => [words[!underground(sim.state.room) ? 'under.ground' : d.out ? 'above' : 'below'], d.to]);
     const ways: [string, string][] = h.space === 'open'
-      ? (Object.entries(sim.room.exits ?? {}) as [Side, string][]).map(([s, to]) => [words.beyond.replace('%w', SIDES[s]), to])
-      : (sim.room.doors ?? []).filter((d) => h.space === 'vault' && all(sim, d.if)).map((d) => [words.further, d.to]);
+      ? [...(Object.entries(sim.room.exits ?? {}) as [Side, string][]).map(([s, to]): [string, string] => [words.beyond.replace('%w', SIDES[s]), to]), ...stairs]
+      : stairs;
     for (const [where, to] of ways) {
       const kind = to && next(sim, to);
-      if (!kind || told.has(where)) continue;
+      const humming = underground(to) ? humOf(sim, roomOf(sim.content, to))?.say : undefined;
+      if ((!kind && !humming) || told.has(where)) continue;
       told.add(where);
-      out.push(`${where} ${(h.space === 'vault' && words[`under.${kind}`]) || words[`next.${kind}`]}`);
+      if (humming) out.push(`${where} ${humming}`);
+      if (kind) out.push(`${humming ? words.too : where} ${(underground(to) && words[`under.${kind}`]) || words[`next.${kind}`]}`);
     }
     const [when, way, far] = String(sim.state.flags['howl.at'] ?? '').split('|');
     if (when && sim.state.tick - Number(when) < 1200 && h.space === 'open') out.push(words[`heard.${far}`].replace('%w', way));

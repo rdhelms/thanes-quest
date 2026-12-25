@@ -1,7 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
-import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
+import type { CharDef, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
@@ -15,7 +15,8 @@ import { crossingFoes, crossingFolk } from './data/crossings';
 import { dawn, since } from './data/days';
 import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
-import { fallbacks, intro, text } from './data/text';
+import { opening } from './front';
+import { fallbacks } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
 import { land } from './data/land';
@@ -31,10 +32,6 @@ import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
-
-const hero: CharSpec = {
-  skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
-};
 
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
@@ -99,6 +96,10 @@ const items: Record<string, ItemDef> = {
     id: 'tonic', weight: 1, name: "Runa's tonic", nouns: ['tonic'], kind: 'potion', consumed: true,
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
     use: [{ run: 'tonic' }, { learn: 'herb:mend' }, { learn: 'herb:warm' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
+  },
+  bar: {
+    id: 'bar', weight: 12, icon: 'silver', name: 'bar of old silver', nouns: ['bar'], kind: 'misc',
+    look: 'Old silver, run in a mould, as long as your forearm. It is no use to you as it is. A smith would give good coin for it; the thing is to get it to one.',
   },
   bearskin: {
     id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, wear: { mantle: 'white', cloak: 'white' }, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
@@ -278,6 +279,7 @@ const enemies: Record<string, EnemyDef> = {
     hail: 'It does not answer. It has turned off its way to come at you.',
     notice: 'One of the dead has stopped walking. It turns, slowly, toward you.',
     about: ['One of the dead is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['One of the dead is walking to the wall and back, in the dark, as if it had been told to wait. It has not turned for you.', '%s are walking up and down in the dark, from wall to wall, and have not turned for you.'],
     also: [
       {
         look: 'One of the dead, in the clothes it died in, with its hands hanging open at its sides. It walks as if the ground were sloping up in front of it and had been for years.',
@@ -290,7 +292,7 @@ const enemies: Record<string, EnemyDef> = {
     ],
     strikes: 'The dead thing\'s blow lands, and the cold of it goes in further than the blade.',
     spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'fur', eyes: 'glow', hunch: true, armed: true, bias: -1, outline: 'ice', ragged: true },
-    dead: 'One of the dead, lying still in the snow, with its face to the north. For now.',
+    dead: 'One of the dead, lying where it went down, with its face to the north. For now.',
     look: 'One of the dead, with frost in its beard. It has the walk of somebody who has been going to the same place for a long time and is no nearer.',
     kills: 'The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be.',
     death: [{ gold: 6 }, { note: 'It goes down and lies still. For now. There was old silver on it.' }],
@@ -362,6 +364,7 @@ const enemies: Record<string, EnemyDef> = {
     look: 'Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it.',
     notice: 'Something in a coat of ice has turned toward you.',
     about: ['Something in a coat of ice is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['Something in a coat of ice is standing in the dark with its face to the wall. It has not turned for you.', '%s are standing in the dark with their faces to the wall. They have not turned for you.'],
     strikes: 'The rime-walker\'s hand. Cold goes into you at the shoulder.',
     kills: 'The rime-walker lays a hand on you, almost gently. The frost goes in at the shoulder and reaches your heart before you can be surprised.',
     death: [{ gold: 10 }, { note: 'It breaks like a dropped jug. There is silver in the pieces.' }, { chance: 0.3, do: [{ give: 'potion' }] }],
@@ -1018,9 +1021,7 @@ const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
   }));
 
 export const content: Content = {
-  title: "Thane's Quest",
-  tagline: 'A typing adventure in the north',
-  saveVersion: 2,
+  ...opening,
   dawn,
   mend: [
     // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
@@ -1062,8 +1063,6 @@ export const content: Content = {
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
   flags: { 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
-  start: { room: 'ford', x: 160, y: 160, dir: 'up' },
-  hero,
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
@@ -1102,7 +1101,6 @@ export const content: Content = {
   settle,
   tidings,
   sounds,
-  text,
   hints: [
     { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
@@ -1119,6 +1117,5 @@ export const content: Content = {
   common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
-  intro,
 };
 

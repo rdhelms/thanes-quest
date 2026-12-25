@@ -14,6 +14,7 @@ import type { ActorState, Cond, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';

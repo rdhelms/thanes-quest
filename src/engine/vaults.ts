@@ -3,12 +3,12 @@
 // vault every time, and no two quite alike. Where one stands, and everything about it, comes from
 // its cell's position alone, so nothing of it is stored but what the player has done there.
 
-import { depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
+import { cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import { plantLook } from './brew';
 import { lieUnder } from './make';
-import type { Cond, Content, DoorDef, Effect, LayerDef, PropDef, RoomDef, Rule, ThingDef, VaultDef, VaultPiece } from './types';
+import type { Cond, Content, DoorDef, Effect, LayerDef, PropDef, RoomDef, Rule, ThingDef, VaultBelow, VaultDef } from './types';
 
 export const vaultId = (x: number, y: number): string => `vault_${x}_${y}`;
 export const vaultRoomId = (x: number, y: number, k: number): string => `vault_${x}_${y}_${k}`;
@@ -73,12 +73,24 @@ function rolled(c: Content, X: number, Y: number): VaultDef | null {
   return found;
 }
 
+/**
+ * Is what is under the ground wanted here, and not there yet? It is fetched after the rest of the
+ * game: nobody goes on into the country, where there are ways down, until it has come. (In the
+ * valley there are none.)
+ */
+export function lacksUnder(c: Content, room: string): boolean {
+  if (c.frontier?.vaults?.every((v) => v.below) ?? true) return false;
+  const at = parseVaultRoom(room) ?? cellOf(c, room);
+  return !at || depthOf(c, at[0], at[1]) > 0;
+}
+
 /** A vault as it is laid out: which pieces, in what order, and the words filled in throughout. */
 export interface VaultPlan {
   def: VaultDef;
   id: string;
   name: string;
-  rooms: VaultPiece[];
+  /** By their names in the vault's `below`. */
+  rooms: string[];
   level: number;
   /** Fills in a vault's words: out in the wild, or in a room (with `room`, `next` and `prev`). */
   fill: <T>(v: T, more?: Record<string, string>) => T;
@@ -86,23 +98,35 @@ export interface VaultPlan {
 
 const planCache = new WeakMap<Content, Map<string, VaultPlan | null>>();
 
-export function planOf(c: Content, X: number, Y: number): VaultPlan | null {
+/** The vault with a way in of its own in a cell, if there is one. */
+export const planOf = (c: Content, X: number, Y: number): VaultPlan | null => laidOut(c, X, Y, 'way');
+
+/**
+ * What lies below the vault under a ruined tower, for a cell that has one: whoever asks knows that
+ * already. (Where a tower stands there is no other way down, so the two never share a cell.)
+ */
+export const towerPlan = (c: Content, X: number, Y: number): VaultPlan | null => laidOut(c, X, Y, 'tower');
+
+/** Whatever run of rooms there is under a cell. */
+export const planUnder = (c: Content, X: number, Y: number): VaultPlan | null => planOf(c, X, Y) ?? (roomOf(c, cryptId(X, Y)) ? towerPlan(c, X, Y) : null);
+
+function laidOut(c: Content, X: number, Y: number, how: 'way' | 'tower'): VaultPlan | null {
   let mine = planCache.get(c);
   if (!mine) planCache.set(c, (mine = new Map()));
-  const key = `${X},${Y}`;
+  const key = `${X},${Y},${how}`;
   if (mine.has(key)) return mine.get(key)!;
-  const def = vaultAt(c, X, Y);
+  const def = how === 'way' ? vaultAt(c, X, Y) : c.frontier?.vaults?.find((v) => !v.way);
   let plan: VaultPlan | null = null;
   if (def) {
     const f = c.frontier!;
     const roll = stream(mix(X, Y, f.seed, 7723));
     const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
     const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
-    const rooms: VaultPiece[] = [];
+    const rooms: string[] = [];
     for (const step of def.steps) {
       const take = step.chance === undefined || roll() < step.chance;
       const piece = pick(step.pieces);
-      if (take) rooms.push(piece);
+      if (take && (!step.with || rooms.includes(step.with))) rooms.push(piece);
     }
     const first = pick(def.first);
     const second = pick(def.second);
@@ -133,7 +157,7 @@ export function planOf(c: Content, X: number, Y: number): VaultPlan | null {
       };
       return go(v, false);
     };
-    plan = { def, id, name: `The ${first} ${second}`, rooms, level, fill };
+    plan = { def, id, name: how === 'way' ? `The ${first} ${second}` : def.first[0], rooms, level, fill };
   }
   mine.set(key, plan);
   return plan;
@@ -141,17 +165,20 @@ export function planOf(c: Content, X: number, Y: number): VaultPlan | null {
 
 /** A room under the ground, by its place in its vault's run, counted from the top. */
 export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef | undefined {
-  const plan = planOf(c, X, Y);
-  const piece = plan?.rooms[k];
-  if (!plan || !piece) return undefined;
-  const above = roomOf(c, wildId(X, Y));
+  const plan = planUnder(c, X, Y);
+  if (!plan?.rooms[k]) return undefined;
+  const { def } = plan;
+  if (!def.below) throw new Error(`${vaultRoomId(X, Y, k)} was wanted before what is under the ground had come`);
+  const { below } = def;
+  const piece = below.rooms[plan.rooms[k]];
+  const outside = roomOf(c, wildId(X, Y));
+  const above = def.way ? outside : roomOf(c, cryptId(X, Y));
   const way = above?.doors?.find((d) => d.to === vaultRoomId(X, Y, 0));
   if (!above || !way) return undefined;
   const id = vaultRoomId(X, Y, k);
   const fill = <T>(v: T): T => plan.fill(v, { room: id, next: vaultRoomId(X, Y, k + 1), prev: k ? vaultRoomId(X, Y, k - 1) : above.id });
   // Whatever rises here is as tough as what lives in the country over it.
   const levelled = (list: Effect[]): Effect[] => list.map((e) => ('spawn' in e ? { level: plan.level, ...e } : 'chance' in e ? { ...e, do: levelled(e.do) } : e));
-  const { def } = plan;
   const f = c.frontier!;
   const last = k === plan.rooms.length - 1;
   const up = k === 0
@@ -159,8 +186,11 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     : { to: vaultRoomId(X, Y, k - 1), x: RETURN[0], y: RETURN[1], dir: 'left' as const };
   const doors: DoorDef[] = [{ x0: UP[0], y0: UP[1], x1: UP[2], y1: UP[3], ...up, out: true }];
   if (!last) doors.push({ x0: DOWN[0], y0: DOWN[1], x1: DOWN[2], y1: DOWN[3], to: vaultRoomId(X, Y, k + 1), x: ARRIVE[0], y: ARRIVE[1], dir: 'right', ...(piece.on ? fill(piece.on) : {}) });
+  // A second way out, into the open air: it comes out where the country has the other end of it.
+  const hole = def.outlet?.piece === plan.rooms[k] && outside?.doors?.find((d) => d.to === id);
+  if (outside && hole) doors.push({ x0: def.outlet!.x - 8, y0: UP[1], x1: def.outlet!.x + 8, y1: UP[3], to: outside.id, x: Math.round((hole.x0 + hole.x1) / 2), y: hole.y1 + 7, dir: 'down', if: fill(def.outlet!.open) });
   const things: ThingDef[] = [
-    { id: 'up', nouns: ['arch'], x: UP_X, y: 108, reach: 400, look: k === 0 ? 'The way back up, to the snow and the sky.' : 'The way back up.' },
+    { id: 'up', nouns: ['arch'], x: UP_X, y: 108, reach: 400, look: k === 0 && def.way ? 'The way back up, to the snow and the sky.' : 'The way back up.' },
     // The way on down, offered as a button; where it is shut, trying it says why.
     ...(last ? [] : [{ id: 'down', nouns: ['passage'], x: DOWN_X, y: 108, reach: 400, look: 'The way on, deeper.', try: ['go deeper'] } as ThingDef]),
     ...fill(piece.things ?? []),
@@ -175,21 +205,22 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
     { enter: true, if: [{ not: { flag: `seen.${id}` } }], do: [{ set: `seen.${id}` }, { score: k === 0 ? 2 : 1, id: `seen.${id}` }] },
     ...(last ? [{ enter: true, if: [{ not: { flag: `${plan.id}.bottom` } }], do: [{ set: `${plan.id}.bottom` }, { add: 'vaults.bottomed', n: 1 }, { score: 4, id: `${plan.id}.bottom` }] } as Rule] : []),
     { enter: true, if: [{ lit: true }, { not: { flag: `told.${id}` } }], do: [{ set: `told.${id}` }, { cmd: 'look' }] },
-    ...fill(def.rules ?? []),
+    ...fill(below.rules ?? []),
+    { on: ['enter undercroft', 'enter sky', 'climb undercroft'], do: last ? [{ say: 'This is as far down as it goes.' }] : [{ cmd: 'enter passage' }] },
     { on: ['climb', 'climb arch'], do: [{ say: last ? 'This is as far down as it goes. The way back up is behind you.' : 'The way back up is behind you; the way on down is ahead.' }] },
   ];
   // The vault's own dice, and this room's: walls and floors of its own, and a few things about.
   const vs = Math.floor(stream(mix(X, Y, f.seed, 7741))() * 9973);
   const dice = stream(mix(X, Y, f.seed, 7759 + k * 31));
-  const layers = [...fill(piece.layers), ...(def.over ?? [])].map((l): LayerDef => {
+  const layers = [...fill(piece.layers), ...(below.over ?? [])].map((l): LayerDef => {
     const seed = (typeof l.seed === 'number' ? l.seed : 0) + vs * 8 + k;
     // A mine's timbers are set where each gang set them.
     const pts = l.t === 'minewall' && Array.isArray(l.pts) ? [(l.pts[0] as number[]).map((x) => x + Math.round((dice() - 0.5) * 18))] : l.pts;
     return { ...l, seed, ...(pts ? { pts } : {}) };
   });
-  const props: PropDef[] = [{ ...(piece.up ?? def.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? def.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)];
+  const props: PropDef[] = [{ ...(piece.up ?? below.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? below.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)];
   const zoned = [...fill(piece.zones ?? []), ...(piece.when ?? []).flatMap((w) => fill(w.props ?? []).map((p) => ({ x0: p.x - (p.w ?? 30) / 2, x1: p.x + (p.w ?? 30) / 2, y0: p.y - 4, y1: p.y + 4 })))];
-  props.push(...dress(def, dice, props, [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y0 }))], zoned, fill(piece.spawns ?? [])));
+  props.push(...dress(piece.dry ? { ...below, dress: below.dress?.filter((d) => d.prop.t !== 'drip') } : below, dice, props, [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y0 }))], zoned, fill(piece.spawns ?? [])));
   // Now and then, something growing in the dark down here, to be gathered (Content.brew), by dice of its own.
   const under = c.brew?.under;
   const grows = under && c.brew!.plants[under.item] && c.items[under.item];
@@ -215,11 +246,12 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
   things.unshift(...lieUnder(c, def.id, X, Y, k, spot));
   return {
     id,
-    name: plan.name,
+    name: def.way ? plan.name : above.name,
     music: def.music ?? f.under,
     dark: true,
     ...(piece.bright ? { bright: fill(piece.bright) } : {}),
     look: fill(piece.look),
+    ...(piece.hums ? { hums: fill(piece.hums) } : {}),
     ...(piece.lookWhen ? { lookWhen: fill(piece.lookWhen) } : {}),
     scene: {
       kind: 'indoor', walkTop: FLOOR + 8, ambient: 0.3, grounds: [ARRIVE, RETURN],
@@ -241,7 +273,7 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
  * clears everything else the room has (its props, its things, its ways through, its zones, where
  * anything stands up, and where the player comes in), or left out.
  */
-function dress(def: VaultDef, dice: () => number, props: PropDef[], spots: { x: number; y: number }[], zones: { x0: number; x1: number; y0: number; y1: number }[], spawns: { x: number; y: number }[]): PropDef[] {
+function dress(def: VaultBelow, dice: () => number, props: PropDef[], spots: { x: number; y: number }[], zones: { x0: number; x1: number; y0: number; y1: number }[], spawns: { x: number; y: number }[]): PropDef[] {
   const list = def.dress ?? [];
   if (!list.length) return [];
   const out: PropDef[] = [];

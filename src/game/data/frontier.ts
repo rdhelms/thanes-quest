@@ -1000,9 +1000,9 @@ export const frontier: FrontierDef = {
       first: ['The Low', 'The Sealed', 'The Cold', 'The Forgotten', 'The Drowned', 'The Nameless'],
       second: ['Vault', 'Crypt', 'Undercroft', 'Cellar', 'Hollow'],
       look: [
-        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light.',
-        'The stair ends in a low chamber of coffins and dust.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
-        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot.',
+        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light. At the back a stair goes on down.',
+        'The stair comes down into a low chamber of coffins and dust, and goes on down out of the back of it.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
+        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot; and short of them a stair goes on down.',
       ],
     },
     snow: [
@@ -1177,6 +1177,8 @@ export const frontier: FrontierDef = {
     cryptHeavy: 'The lid weighs more than you do.',
     cryptCoffins: 'Stone coffins and burial niches.',
     cryptWayOut: 'The stair back up to the snow.',
+    cryptDeeper: 'Another arch, and a stair going on down. Whoever laid the dead here did not cut it: the steps are square, and wide enough to carry something heavy up, and hardly worn.',
+    stairBoth: 'One stair is behind you, and goes up to the snow. The other goes on down.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
     cryptTrapStep: 'You step round the flagstone that sits proud of the others.',

@@ -34,7 +34,7 @@
 //
 // Real keys and clicks go to the page. The development build's `window.game` is read only to know
 // when a box or a menu is up, where things stand, and when a walk is over. PORT moves the control
-// port (7777) and GAME the address of the game (http://localhost:5173/), so that two can run side by
+// port (7777), SLOW=4 makes the machine that many times slower, as a phone is, and GAME the address of the game (http://localhost:5173/), so that two can run side by
 // side; VIEW=WxH and TOUCH=1 set the window, for the phone layout (add ?touch to the address), and
 // PROFILE names the browser profile kept on disk, so that one player's saves are not another's.
 //
@@ -65,6 +65,7 @@ const serve = async () => {
     p.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
   };
   hook(page);
+  if (process.env.SLOW) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.SLOW) });
   await page.goto(process.argv[3] || URL0);
 
   const run = async (acts) => {

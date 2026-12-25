@@ -100,7 +100,7 @@ describe('vaults under the wild', () => {
       expect(validate(content, wild), wild.id).toEqual([]);
       expect(plan.rooms.length).toBeGreaterThanOrEqual(3);
       expect(plan.rooms.length).toBeLessThanOrEqual(6);
-      shapes.add(`${plan.def.id}:${plan.rooms.map((r) => r.id).join(',')}:${plan.name}`);
+      shapes.add(`${plan.def.id}:${plan.rooms.join(',')}:${plan.name}`);
       for (let k = 0; k < plan.rooms.length; k++) {
         const room = roomOf(content, vaultRoomId(x, y, k))!;
         expect(room, `${x},${y} ${k}`).toBeTruthy();
@@ -178,23 +178,23 @@ describe('vaults under the wild', () => {
     expect(type(sim, 'finish the name').join(' ')).toMatch(/finish the name/);
     expect(sim.state.flags[`${b.plan.id}.named`]).toBeTruthy();
 
-    const living = placed.find((v) => v.plan.rooms.some((r) => r.id === 'living'))!;
-    const k = living.plan.rooms.findIndex((r) => r.id === 'living');
+    const living = placed.find((v) => v.plan.rooms.some((r) => r === 'living'))!;
+    const k = living.plan.rooms.findIndex((r) => r === 'living');
     const home = game(vaultRoomId(living.x, living.y, k), 62, 128);
     home.state.flags.light = 1e9;
     expect(type(home, 'knock on the wall').join(' ')).toMatch(/hollow/);
     expect(offered(home).length).toBeGreaterThan(0);
 
-    const trapped = placed.find((v) => v.plan.rooms.some((r) => r.id === 'floor'))!;
-    const f = trapped.plan.rooms.findIndex((r) => r.id === 'floor');
+    const trapped = placed.find((v) => v.plan.rooms.some((r) => r === 'floor'))!;
+    const f = trapped.plan.rooms.findIndex((r) => r === 'floor');
     const hall = game(vaultRoomId(trapped.x, trapped.y, f), 62, 128);
     hall.state.flags.light = 1e9;
     expect(type(hall, 'look at the flagstone').join(' ')).toMatch(/go round it/);
   });
 
   it('take a toll from the careless and spare the careful', () => {
-    const trapped = placed.find((v) => v.plan.rooms.some((r) => r.id === 'floor'))!;
-    const f = trapped.plan.rooms.findIndex((r) => r.id === 'floor');
+    const trapped = placed.find((v) => v.plan.rooms.some((r) => r === 'floor'))!;
+    const f = trapped.plan.rooms.findIndex((r) => r === 'floor');
     // Walking straight across the pale flagstone costs blood.
     const careless = game(vaultRoomId(trapped.x, trapped.y, f), 200, 140);
     careless.state.flags.light = 1e9;

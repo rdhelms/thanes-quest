@@ -1,6 +1,11 @@
 // System messages and replies that do not belong to any one room.
 
 export const text: Record<string, string> = {
+  // A part of the game that is still being fetched (src/parts.ts), and one that has been asked for and did not come.
+  partComing: 'A moment. The rest of the game is still on its way.',
+  partMissed: 'The rest of the game has not come through',
+  partWait: 'Wait: it is being asked for again',
+  partReload: 'Load the page again',
   unknownWord: 'The game does not know the word "%s".',
   noVerb: 'What do you want to do with it?',
   notHere: 'You see nothing like that here.',
@@ -70,6 +75,7 @@ export const text: Record<string, string> = {
   lowHint: 'You are badly hurt. Tip: DRINK DRAUGHT, if you carry one.',
   foeSeen: '%s has seen you, and is coming.',
   // A walk the player pointed out, held up while one of the dead goes by across it.
+  letPassIn: 'A %s is close by, going up and down in the dark, and has not seen you. You stand still and let it go by.',
   letPass: 'A %s is close by, going north, and has not seen you. You stand still and let it go by.',
   foesSeen: '%s have seen you, and are coming.',
   foeStrikes: '%s strikes you.',

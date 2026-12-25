@@ -15,6 +15,7 @@ import { thawAt } from '../src/engine/thaw';
 import type { SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 /** Winter's own words. */
 const COLD = /\b(snow\w*|froze\w*|frost\w*|ice|icy|icicles?|freez\w*|drift(s|ed)?|rime|sleet|blizzard|winter('s)?)\b/i;

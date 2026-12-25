@@ -5,6 +5,7 @@
 import { threat } from './engine/combat';
 import { roomOf } from './engine/frontier';
 import type { Shell } from './engine/shell';
+import { lacksUnder } from './engine/vaults';
 import { everySoOften } from './frames';
 
 export function lookAhead(shell: Shell): void {
@@ -15,6 +16,8 @@ export function lookAhead(shell: Shell): void {
     if (shell.uiTick < 10) return;
     const { sim } = shell;
     const { room, player: p } = sim.state;
+    // Nor while a part of the game that a place may want is still on its way.
+    if (lacksUnder(sim.content, room)) return;
     if (room !== from) {
       from = room;
       const next = [...new Set([...Object.values(sim.room.exits ?? {}), ...(sim.room.doors ?? []).map((d) => d.to)])].filter((id): id is string => !!id);

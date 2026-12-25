@@ -246,7 +246,8 @@ export class Sim {
   }
 
   /** Of the ways something can be told (its own, and any `also`), the one this place has. */
-  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+  toldHere<T extends { look: string; about?: [string, string] }>(def: T & { under?: [string, string]; also?: { look: string; about?: [string, string] }[] }): { look: string; about?: [string, string] } {
+    if (def.under && this.room.scene.kind !== 'outdoor') return { look: def.look, about: def.under };
     if (!def.also?.length) return def;
     const k = [...this.state.room].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
     const one = [def, ...def.also][k % (def.also.length + 1)];

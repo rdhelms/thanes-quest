@@ -7,6 +7,7 @@ import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 /** One frame as RGB, with the night tint the browser applies. */
 export function frame(shell: Shell, renderer: Renderer): Uint8Array {

@@ -334,7 +334,7 @@ function setupPanel(shell: Shell): void {
         c.append(ways);
         // A tap anywhere else on it goes on with the conversation, as OK does.
         c.addEventListener('click', () => shell.modal === m && shell.press());
-      } else answerable(c, body, !!m.more);
+      } else if (!m.stays) answerable(c, body, !!m.more);
     } else if (m.k === 'page') {
       [c, body] = card('page', m.title);
       // A page laid out in columns keeps its columns; any other reads as running text.

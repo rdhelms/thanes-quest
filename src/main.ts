@@ -1,16 +1,15 @@
-// Browser boot: a canvas, the keyboard, sound and a frame loop. Everything else is headless.
+// Browser boot: a canvas, the keyboard and a frame loop. Everything else is headless. This is the
+// first part of the game to be fetched, and what it brings with it is waited for by everybody: the
+// rest comes in parts of its own (src/parts.ts).
 
-import { lookAhead } from './ahead';
 import type { Chart } from './chart';
 import { GLOWING, PALETTE } from './engine/palette';
 import { Renderer, SH, SW } from './engine/render';
 import { Shell } from './engine/shell';
-import { behaviours } from './game/behaviours';
-import { content } from './game/content';
-import { Music } from './music';
+import { front } from './game/front';
 import { everyFrame, soon, startFrames } from './frames';
-import { hear, restSound, unlockSound } from './sound';
-import { setupFeedback } from './feedback';
+import type { Music } from './music';
+import { bring } from './parts';
 import { listenOn, outbox, report, sendFeedback, startStats, watchCrashes } from './stats';
 import { isTouchDevice, setupBar, setupPointer, setupTouch } from './touch';
 
@@ -58,13 +57,37 @@ const touch = isTouchDevice();
 let up: Shell | undefined;
 watchCrashes(() => up, touch, !hosted);
 
-const shell = (up = new Shell(content, store, import.meta.env.DEV, behaviours));
+// The rest of the game is on its way while this part is still being set up.
+let whole: typeof import('./whole') | undefined;
+let music: Music | undefined;
+bring(() => import('./whole'), (w) => {
+  whole = w;
+  music = new w.Music(w.content.music);
+  arrived(() => shell.take(w.content, w.behaviours));
+  w.lookAhead(shell);
+  w.setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
+  bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
+  if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
+}, missed);
+/** A part has come, and is put where it goes. */
+function arrived(put: () => void): void {
+  shell.missed = 0;
+  put();
+  soon();
+}
+/** One did not, and will be asked for again. A line that drops now and then is nobody's news; one that goes on failing is. */
+function missed(why: unknown): void {
+  if (++shell.missed === 3) report('part', why);
+  soon();
+}
+
+const shell = (up = new Shell(front, store, import.meta.env.DEV));
 shell.trouble = report;
+shell.reload = () => location.reload();
 shell.showTitle();
 const renderer = new Renderer();
-const music = new Music(content.music);
 /** Sound may only start after a key or tap; this is called from both. */
-const wake = (): void => music.attach(unlockSound().music);
+const wake = (): void => void (whole && music?.attach(whole.unlockSound().music));
 
 const bar = document.getElementById('bar')!;
 /**
@@ -176,8 +199,8 @@ function sizeCanvas(): void {
 }
 if (touch) {
   // There is no Shift key on a phone: the button says Guard.
-  content.text.parryHint = 'A gold ! means a blow is coming, and the Guard button lights up gold with it. Hold Guard while it is lit, to turn the blow aside.';
-  content.text.shieldHint = 'Shield on your arm. Hold Guard to raise it.';
+  front.text.parryHint = 'A gold ! means a blow is coming, and the Guard button lights up gold with it. Hold Guard while it is lit, to turn the blow aside.';
+  front.text.shieldHint = 'Shield on your arm. Hold Guard to raise it.';
   setupTouch(shell, renderer, canvas, fit);
 }
 else setupBar(shell);
@@ -212,9 +235,9 @@ window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
 
 // Nothing is heard from a page that is not being looked at, and nothing is spent on it.
-document.addEventListener('visibilitychange', () => restSound(document.hidden));
-window.addEventListener('blur', () => restSound(true));
-window.addEventListener('focus', () => restSound(false));
+document.addEventListener('visibilitychange', () => whole?.restSound(document.hidden));
+window.addEventListener('blur', () => whole?.restSound(true));
+window.addEventListener('focus', () => whole?.restSound(false));
 
 /**
  * The game moves twenty times a second, and a screen is refreshed sixty times or more: a picture is
@@ -242,7 +265,7 @@ let last = performance.now();
 function frame(now: number): void {
   shell.advance(now - last);
   last = now;
-  hear(shell, now);
+  whole?.hear(shell, now);
   // The map covers the window: there is no call to draw the place under it.
   if (shell.modal?.k === 'map') unroll();
   if (chart?.update()) return void (drawn.length = 0);
@@ -251,10 +274,12 @@ function frame(now: number): void {
   // same switch turns both off). Several in one frame are felt as the hardest of them.
   const buzz = Math.max(0, ...shell.buzz.splice(0));
   if (buzz && touch && shell.settings.sound && 'vibrate' in navigator) navigator.vibrate(buzz);
-  music.setEnabled(shell.settings.music);
-  // With the rest of what can be heard switched off, a tune that stopped would only leave a silence.
-  music.rests = shell.settings.sound;
-  music.cue(shell.musicCue());
+  if (music) {
+    music.setEnabled(shell.settings.music);
+    // With the rest of what can be heard switched off, a tune that stopped would only leave a silence.
+    music.rests = shell.settings.sound;
+    music.cue(shell.musicCue());
+  }
   // While a blow is coming that a guard would turn, the Guard button lights up.
   if (touch) guardBtn?.classList.toggle('now', shell.guardNow());
   const fb = renderer.draw(shell);
@@ -286,14 +311,10 @@ function frame(now: number): void {
 everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.
 everyFrame(() => document.getElementById('coming')?.remove());
-lookAhead(shell);
 // And the title can be read: whatever else a visit may want is fetched while it is.
 setTimeout(() => (unroll(), listenOn()), 2500);
 // Under the open map nothing stirs, and the map wakes for itself when it is touched.
 startFrames(() => (shell.modal?.k === 'map' ? 250 : shell.due));
 
 if (hosted) startStats(shell, touch);
-setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
-
-if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content, music, outbox } });
 
