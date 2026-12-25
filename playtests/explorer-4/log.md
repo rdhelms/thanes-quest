@@ -524,3 +524,40 @@ ASK MARTA ABOUT WORD: "I don't know what you mean," says Marta, and her lips are
 So I tried it. SAY VETH TO TOVA (the opening word, on the girl being held shut): "VETH. The furs lift on the pallet, and Marta's free hand comes down on them like a lid. She looks at you. You find that you have nothing further to say." The hair went up. I'd just tried to let a child die, more or less, to see what would happen, and the game knew exactly what I'd done and so did Marta. This is the parser paying for itself. No button would have offered me that.
 
 Then she goes back to her first line and has forgotten it. I'd want the next talk to be different for the rest of the game.
+
+## 4h18 to 4h36. My hut, and down under the Last Ward
+
+Home to the Lee Croft and lit my own hearth with my own flint. The room warmed up in the picture, gold on the logs. "You wake whole, and warm through, and for a moment you do not know where you are; and then you do." I've had that waking. Paid my rent on this hut with that line.
+
+- DOESN'T FIT / question: every hearth in the valley lies down and won't take, that's the whole plot, and my hearth, three ridges from Hollowmere, just takes. "It catches, and the hearth draws." Nobody notices, least of all me. If there's an edge to it, I'd love to have been told where I'd walked over it. If I'm the exception, that's the biggest thing in the game and it went by without a word.
+
+Outside my door this morning: a red deer the wolves had pulled down in the night, and three ravens squabbling on it "with an eye on you". Nobody put that there for me. This is what makes the country feel lived in when I'm not looking.
+
+- DOESN'T FIT (small): at the Last Ward I typed GO DOWN, meaning the stair, and ended up back home, one screen north. ENTER CELLAR: "You try. Nothing comes of it but cold hands." LOOK AT RUINS then says "In the doorway a stair goes down under it, into the dark." Cellar isn't a word for that? ENTER TOWER did it.
+
+Down. "It is pitch dark. Something nearby is breathing, and you hope it is you." Old joke, still works, and it's in the right place. CAST LIGHT and the vault comes up out of the black (shot: vault-under-tower): coffins, a green rune burning on the wall, runes round the arch, a heap of gold. Beautiful room. "Whoever built the tower built it on top of this, and knew what they were sitting on." Iceberg. "It is not one of the great words. It is a name, perhaps, or a warning." Good.
+
+- DOESN'T FIT: LOOK, in a sealed vault, three yards from its walls: "One of the dead is walking north with snow on its shoulders, and has not looked round at you." Snow. Underground. The line I admired most on the Waste is a line that gets printed anywhere. That's the second time tonight a good line's turned out to be a stamp.
+
+Took the grave goods (40 silver, "very cold to the touch"), and that turned him round, or I touched him, I can't tell which. I'd like it to be the gold.
+
+Then the best bit. OPEN COFFIN: "The lid weighs more than you do." All right: the opening word. "VETH. The lid of the nearer coffin shoots off its end and breaks on the floor like a dropped plate. Inside, somebody lies with their hands folded on a heap of old silver. You take it: 16 silver. Then the hands unfold." THEN THE HANDS UNFOLD. Laughed and jumped at once. And I said ISKA to hold him, and my own light went out, because of course it did: the word stops everything, light too. Pitch dark in a tomb with the thing I'd just woken, through nobody's fault but mine, out of rules I already knew. That is exactly, exactly what a good night at the table is like. And the coffin's drawn open after.
+
+Worth it? The best dungeon room I've been in this year and it's ONE room. That's the ache in it. I want the stair to go on down.
+
+## 4h36 to 4h51. Runa
+
+The High Garth is one screen south of the watchtower. I'd been carrying "a day there and back" about since the first half hour, and there it is. TOLD: there and back in a day. HELD (near enough, two ridges past my own hut).
+
+Runa: "She does not ask who you are. She asks who sent you, and when you tell her, she laughs once, without much pleasure in it." "Marta Coldhand wants something from me." COLDHAND, dropped like that. And then:
+
+"And she's breathing?" You think about it. You cannot remember having seen her breathe. Runa stops pouring for a moment, and then goes on.
+
+And: "If the girl can swallow it, it'll mend her." "If," you say. "If," says Runa. Two people both knowing it won't work and neither saying why. I went back over Marta's hall in my head and no, I hadn't seen her breathe; it says "Nothing about her moves at all." It plays fair.
+
+ASK ABOUT LETTERS: "I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail... You've had your hand on it. I can see that much. Then go and look at that hall again." The milk in the pail is the kind of thing you'd get in a real folk tale. And Runa's a real person: envy, sixty years of it, and she's still frightened for her. "Quicker than me at everything, and never once enjoyed it."
+
+Her trade talk's as good. The spell-book has been under a leg of the pot-stand: "Fenn lent it me. I told him, I have moss for that." "You're looking at the view. Look at your feet." If I'm hard: "It is less a spell than a kindness with rules" is the kind of line that thinks it's cleverer than it is. Cut it.
+
+- DOESN'T FIT: ASK RUNA ABOUT WINTER: "The frostcaps like it. Nothing else does." and one question later she says "I've been thinking... about the winter Fenn taught us our letters." I asked about that winter, having been offered it on her own list.
+- DOESN'T FIT (costly): back at the watchtower. TALK TO STRANGER: "The wind goes round the broken tower, and the man by the fire keeps his eyes on you. You leave it." There's no man. I killed him on the first day, and I've felt a bit bad about it. His fire's still burning five days on with nobody to feed it, "the first fire you have seen in this country that was not being begged to live", after I've lit six of my own. LOOK AT MAN gives me the standing stone, "as tall as a man". This is the one killing in the game I've got on my conscience and the game doesn't remember doing it.
