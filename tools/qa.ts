@@ -5,6 +5,7 @@
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
 //   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
 //   npm run qa -- year       a year of days after the story is over, idle and then busy: what happens, what is told of it, and is it so?
+//   npm run qa -- trade      what there is of things and who goes without, for a year of days and in the long winter: what is short, what that does to prices, who sees to it, and what never matters
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
@@ -24,6 +25,7 @@ import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
 import { yearReport } from './year';
+import { tradeReport } from './trade';
 import { asksCheck } from './asks';
 import { promises } from './promised';
 import { timesReport } from './times';
@@ -717,7 +719,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1311,6 +1313,7 @@ if (mode === 'says') saysCheck();
 import { scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
+if (mode === 'trade') process.exitCode = tradeReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);

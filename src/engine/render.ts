@@ -19,6 +19,7 @@ import { all } from './rules';
 import { PH, PW, Recent, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
+import { countryOf } from './works';
 import type { Act, CharSpec, Dir, EnemyDef, Shot } from './types';
 
 export const SW = 320;
@@ -260,9 +261,13 @@ export class Renderer {
     // Snowshoes come off at the door, and in the dark under the ground.
     const outdoors = sim.room.scene.kind === 'outdoor';
     const worn = sim.wearing().filter((id) => sim.content.items[id]?.wear && (outdoors || sim.content.items[id].slot !== 'under'));
-    if (!worn.length) return ['hero', sim.content.hero];
-    const key = `hero:${worn.join('+')}`;
-    return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear))];
+    // How much is on his back shows, and so does being badly hurt, or bent under more than is comfortable.
+    const full = sim.load() / sim.limit();
+    const pack = full > 0.8 ? 3 : full > 0.5 ? 2 : full > 0.2 ? 1 : 0;
+    const hunch = full > 0.95 || sim.p.hp < sim.p.maxHp * 0.3;
+    if (!worn.length && !pack && !hunch) return ['hero', sim.content.hero];
+    const key = `hero:${worn.join('+')}${pack || ''}${hunch ? '~' : ''}`;
+    return [key, Object.assign({}, sim.content.hero, ...worn.map((id) => sim.content.items[id].wear), pack && { pack }, hunch && { hunch })];
   }
 
   private sprite(key: string, spec: CharSpec, dir: Dir, act: Act, frame: number): Sprite {
@@ -461,6 +466,19 @@ export class Renderer {
           this.fb[(py + PIC_Y) * SW + px] = sceneColour(R.rock, 0.62 + 0.25 * hash2(px, py, 53), px, py);
         }
     }
+  }
+
+  /** Breath on a cold day: a small cloud now and then, and one after another when there is little left. */
+  private breath(p: { x: number; y: number; dir: Dir; sp: number; maxSp: number }, tick: number): void {
+    const spent = 1 - p.sp / p.maxSp;
+    const every = spent > 0.7 ? 12 : spent > 0.4 ? 22 : 56;
+    const t = tick % every;
+    if (t > 9 || p.dir === 'up') return;
+    const way = p.dir === 'right' ? 1 : p.dir === 'left' ? -1 : 0;
+    const [cx, cy, rad] = [p.x + way * (5 + t * 0.7), p.y - 28 - t * 0.4 + PIC_Y, 1 + t * 0.22];
+    for (let y = Math.floor(cy - rad); y <= cy + rad; y++)
+      for (let x = Math.floor(cx - rad); x <= cx + rad; x++)
+        if (x >= 0 && x < PW && y >= PIC_Y && Math.hypot(x - cx, y - cy) <= rad && bayer4(x & 3, y & 3) > t * 0.1) this.fb[y * SW + x] = sceneColour(R.white, 0.9, x, y);
   }
 
   private drawIcon(sc: Scene, icon: { w: number; h: number; px: ([number, number] | null)[] }, ax: number, ay: number, lift: number): void {
@@ -929,7 +947,9 @@ export class Renderer {
       const spec = now >= 0 ? { ...who!.spec, ...who!.specWhen![now].spec } : who?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
-      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
+      // Somebody with a chill, or a cough, cannot keep still.
+      const shivers = a.kind === 'npc' && shell.uiTick % 10 < 5 && countryOf(sim)?.shakes(sim, a.ref);
+      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, shivers ? { ...a, x: a.x + (shell.uiTick & 1 ? 1 : 0) } : a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to do something says so: this is the moment to answer it. Large and boxed, so
@@ -1022,6 +1042,7 @@ export class Renderer {
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
       person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
+      if (outdoors && thawAt(sim) < 3) items.push({ y: p.y + 0.6, draw: () => this.breath(p, shell.uiTick) });
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);

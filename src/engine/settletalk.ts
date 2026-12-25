@@ -116,7 +116,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   };
 
   // Whoever sat the winter out has that to say first, the first time they are spoken to with it over.
-  const over = (): string => `${say('winter.off')} ${say(p && num(sim, p.id, 'grown') ? 'grown' : p ? 'well' : 'hello')}`;
+  const over = (): string => `${say('winter.off')} ${say(p && num(sim, p.id, 'grown') ? 'grown' : p ? 'well' : 'hello')}`.replace('" "', ' ');
   if (!word && s.winter?.who.includes(who) && !wintry(sim) && !sim.state.flags[`thawed.${who}`]) {
     sim.state.flags[`thawed.${who}`] = true;
     return over();

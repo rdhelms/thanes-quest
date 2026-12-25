@@ -7,6 +7,9 @@ import type { Cond, PriceDef } from '../../engine/types';
 const THAW: Cond = { flag: 'winter.broken' };
 const from = (trade: string): Cond => ({ settle: `trade:${trade}` });
 
+/** Dearer in the village while there is hardly any of it there, and cheaper while there is plenty (engine/stores.ts). */
+const going = (good: string, low = 1, plenty = -1): NonNullable<PriceDef['by']> => [{ if: [{ country: `low:${good}` }], add: low }, { if: [{ country: `plenty:${good}` }], add: plenty }];
+
 /** What somebody gives for a skin, a haunch or a handful of something: less once the winter is over, if `thaw` says so. */
 const fetches = (base: number, thaw = 0, by: PriceDef['by'] = []): PriceDef => ({ base, fetches: true, by: [...(thaw ? [{ if: [THAW], add: thaw }] : []), ...by] });
 
@@ -23,27 +26,27 @@ const folk = (who: string, pelt: PriceDef['by'] = []): Record<string, PriceDef> 
 });
 
 export const prices: Record<string, PriceDef> = {
-  'halla.potion': { base: 6, by: [{ if: [from('carter')], add: -1 }] },
-  'halla.torch': { base: 3, by: [{ if: [from('burner')], add: -1 }] },
-  'halla.smokedmeat': { base: 3, by: [{ if: [from('hunter')], add: -1 }] },
-  'halla.venison': fetches(4, -1),
+  'halla.potion': { base: 6, by: [{ if: [from('carter')], add: -1 }, ...going('draught', 2)] },
+  'halla.torch': { base: 3, by: [{ if: [from('burner')], add: -1 }, ...going('light')] },
+  'halla.smokedmeat': { base: 3, by: [{ if: [from('hunter')], add: -1 }, ...going('food')] },
+  'halla.venison': fetches(4, -1, going('food', 2)),
   'halla.herb': fetches(2),
-  'halla.hare': fetches(2),
-  'halla.ptarmigan': fetches(1),
-  'halla.char': fetches(2),
-  'halla.brew': fetches(3),
+  'halla.hare': fetches(2, 0, going('food')),
+  'halla.ptarmigan': fetches(1, 0, going('food', 1, 0)),
+  'halla.char': fetches(2, 0, going('food')),
+  'halla.brew': fetches(3, 0, going('draught', 2)),
   'folk.potion': { base: 7, by: [{ if: [from('carter')], add: -1 }] },
   // Once there is a cart to take them down to the south, Brekka can sell her skins on.
   ...folk('brekka', [{ if: [from('carter')], add: 1 }]),
   ...folk('ivar'),
   ...folk('runa'),
   'runa.plant': fetches(2),
-  'odd.pelt': fetches(3, -1),
-  'odd.bearskin': fetches(8, -2),
-  'odd.foxpelt': fetches(2),
+  'odd.pelt': fetches(3, -1, going('hide', 2)),
+  'odd.bearskin': fetches(8, -2, going('hide', 3, -2)),
+  'odd.foxpelt': fetches(2, 0, going('hide')),
   'odd.bar': fetches(14),
   // A bag of nails: dearer until there is charcoal to be had for making them.
-  'odd.nails': { base: 5, by: [{ if: [from('burner')], add: -1 }] },
+  'odd.nails': { base: 5, by: [{ if: [from('burner')], add: -1 }, ...going('iron', 2)] },
   // The first draught Runa teaches comes with the makings of it, and with a pot for whoever has none.
   'runa.first': { base: 4, by: [{ if: [{ not: { has: 'brewpot' } }], add: 2 }] },
   // What a reaver sitting on a camp or a roof wants to leave it: so much a head.

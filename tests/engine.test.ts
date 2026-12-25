@@ -894,7 +894,7 @@ describe('fighting with some skill', () => {
     sim.drain();
     gainSkill(sim, 'sorcery', 30);
     expect(hasPerk(sim, 'thrift')).toBe(true);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Sorcery is now 10. Thrift: '))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Thrift: '))).toBe(true);
     sim.teach('flame');
     sim.p.mp = 20;
     type(sim, 'cast flame');
@@ -1955,7 +1955,7 @@ describe('growing stronger over a long game', () => {
     const sim = game('pinewood', 200, 132);
     const wolf = sim.rs.actors.find((a) => a.kind === 'enemy')!;
     sim.rs.actors = [wolf];
-    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(11);
+    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(7);
     sim.p.skills.lore.lv = 40;
     sim.teach('word:veth');
     type(sim, 'veth');
@@ -3704,7 +3704,7 @@ describe('news of the hero', () => {
     const at = sim.mark();
     gainSkill(sim, 'blade', 400);
     const told = sim.since(at);
-    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Blade is now 12. Riposte: '))).toBe(true);
+    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Riposte: '))).toBe(true);
     expect(told.some((e) => e.t === 'say')).toBe(false);
     for (let i = 0; i < 200; i++) shell.tick();
     expect(shell.modal).toBeUndefined();

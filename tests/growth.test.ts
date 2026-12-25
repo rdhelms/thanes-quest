@@ -46,7 +46,7 @@ describe('growing by what is done', () => {
     const sim = game('village');
     for (let n = 0; n < 30; n++) gainSkill(sim, 'craft', 12);
     const said = sim.drain();
-    expect(said.some((e) => e.t === 'note' && /^Craft is now 6\./.test(e.text))).toBe(true);
+    expect(said.some((e) => e.t === 'note' && e.text === content.text['grown.craft'])).toBe(true);
     expect(said.every((e) => e.t === 'note' || e.t === 'sound')).toBe(true);
   });
 

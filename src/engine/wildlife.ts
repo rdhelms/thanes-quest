@@ -22,6 +22,7 @@ import { legAt } from './trails';
 import { tamed } from './settle';
 import { filled, flyLow, lyingUp, sheltering, shyIn, spelt } from './weather';
 import { thawAt } from './thaw';
+import { countryOf } from './works';
 import type { ActorState, Cond, Content, EnemyDef, LayerDef, PropDef, RoomDef, Rule, SpawnDef, ThingDef, WildlifeDef } from './types';
 
 type Side = 'n' | 's' | 'e' | 'w';
@@ -45,6 +46,8 @@ export const inHours = (ph: number, h: [number, number]): boolean => (h[0] <= h[
 export function due(sim: Sim, s: SpawnDef): boolean {
   // What means harm keeps off a road that people use, and away from where they live.
   if (!sim.content.enemies[s.kind]?.habit && tamed(sim, sim.state.room)) return false;
+  // Ground that has been hunted out has nothing on it to hunt.
+  if (sim.content.enemies[s.kind]?.ai === 'prey' && countryOf(sim)?.thin(sim, sim.state.room)) return false;
   if (s.when === 'night' && sim.daylight() > 0.35) return false;
   if (s.when === 'day' && sim.daylight() < 0.5) return false;
   // Out of their hours, unless a storm has sent a herd into the trees early; and nothing is out that is under cover from the weather.
@@ -591,7 +594,7 @@ export function snareState(sim: Sim, room = sim.state.room): 'none' | 'wait' | '
   if (!w || !set) return 'none';
   if (darkBetween(set, sim.state.tick) < w.snare.wait) return 'wait';
   const spawns = roomOf(sim.content, room)?.spawns ?? [];
-  if (!spawns.some((s) => s.kind === w.snare.takes)) return 'empty';
+  if (!spawns.some((s) => s.kind === w.snare.takes) || countryOf(sim)?.thin(sim, room)) return 'empty';
   const at = parseWild(room) ?? [0, 0];
   const roll = mix(set, at[0], at[1], 77) / 4294967296;
   if (spawns.some((s) => s.kind === w.snare.robber) && roll < 0.3 && !sim.state.flags[`snare.${room}.ward`]) return 'robbed';
@@ -990,7 +993,7 @@ export function wildAbout(sim: Sim): string {
   const st = sim.state.flags[`snare.${sim.state.room}`] ? snareState(sim) : 'none';
   if (st !== 'none') out.push(st === 'hare' ? w.words.aboutSnareHare : w.words.aboutSnare);
   // Signs of what is not to be seen just now: a hare's run, until new snow lies on it, and fish going by under the ice.
-  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(saidAt(w.signs.run, ...here));
+  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim) && !countryOf(sim)?.thin(sim, sim.state.room)) out.push(saidAt(w.signs.run, ...here));
   const ice = (sim.room.things ?? []).some((t) => t.id === 'hole') && !wildTest(sim, 'hole');
   if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(saidAt(w.signs.fish, ...here));
   const ravens = ravensNear(sim);
