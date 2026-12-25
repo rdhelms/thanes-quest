@@ -236,3 +236,26 @@ the swept place and the seat are theirs.
 TOLD: a word the dead can't stand, under the Giant's Table, only shows at night, in the south.
 "which is the wrong way entirely. These things are always arranged like that." Ha, it knows.
 But: dead men on a gate. I smell fighting.
+
+20:10. Fenn's wife went through the ice forty years ago and her amulet froze where he can see it every morning. "There's a word
+for that, as this valley has cause to know." I KNOW that word! Pressed the sparkle, ISKA, the ice groaned and went
+thick, walked out and got it. Did a spell and it was a kind thing to do with it. Loved that. (The ice "whitens" and the picture stays
+the same, dark patch and all. DOESN'T FIT, noticed only.)
+DOESN'T FIT, and this one stung: I walk back to him with his dead wife's amulet in my hand and the first thing he says is
+"Somebody ought to be told, and you have an ear free... Brekka has had the axe slip at the Last Steading". A new job off a pile.
+I had to tap past it to give him the thing. Cost: took me right out of it.
+Then: "I'd forgotten it was so small." Oh. That is the saddest line in it. And up the bank he goes and doesn't look back.
+Ten minutes, a whole little story. SIDE STORY done: What the Ice Kept. Because it was right there, needed no
+walking, and I had what it needed.
+
+20:11. Bag (shots/16-bag.png): "Smokedmeat", "TomeLight", "Herb" for the frostcaps. And the ring, the meat and the BOOK
+all have the same picture, a sort of brown bread roll. The flint and the ember share one too.
+DOESN'T FIT: words against pictures. After that map it looks like a different, cheaper app. The words when
+you tap one are lovely though ("It was on Marta's finger. It fits."). Red dot on every single thing.
+Also "Trusted", "Well Known"... third reward in an hour, +5 of something. I tap one and forget it. Doesn't change anything
+I notice.
+Plan: Giant's Table is 10 south, and Hild's croft is on the way. Croft first, because I WANT to.
+
+20:12. Gorm: robbers took his seed grain. "A farm can lose a winter. It can't lose a spring." Sheep: "Wolves, cold, one that simply gave
+up". Good. TOLD: robbers south-west, in the trees below the pinewood; three, one with a bow. That's the man
+with the fire. Not doing it, I'm not fighting three men for a barrel. Sorry Gorm.
