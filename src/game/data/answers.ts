@@ -59,7 +59,7 @@ export const charDoes: Record<string, Does> = {
       { say: `She bears it for exactly as long as is polite, and then a little longer, and then she says, "That will do."` },
     ],
     sit: [
-      { if: [COLD], say: `You sit on the end of the bench nearest the pallet. The cold comes up out of the wood. Marta does not look round. Nobody has sat with her for nine days, by the look of the floor.` },
+      { if: [COLD], say: `You sit on the end of the bench nearest the pallet. The cold comes up out of the wood. Marta does not look round. Nobody has sat with her in all this time, by the look of the floor.` },
       { if: [TFEAST], say: '', do: [{ cmd: 'sit bench' }] },
       { say: `"Sit, then," says Marta, and moves her mending so there is room. She does not say anything else, and nor do you, and it is not a bad hour.` },
     ],
@@ -70,7 +70,7 @@ export const charDoes: Record<string, Does> = {
     ],
     pray: [{ if: [COLD], say: `You kneel on the other side of the pallet. The cold coming off the furs is worse down here, like kneeling at the edge of a frozen pool. Marta does not look at you.` }],
     cover: [{ if: [COLD], say: `You start to take off your cloak, and Marta shakes her head without looking. "It isn't that kind of cold," she says.` }],
-    wake: [{ if: [COLD], say: `Marta is not asleep. She has not been asleep for nine days, by the look of her.` }],
+    wake: [{ if: [COLD], say: `Marta is not asleep. She has not been asleep since midwinter, by the look of her.` }],
     aid: [
       { if: [COLD], say: `"You can't help with this," says Marta. "Nobody can. Do what I sent you to do."` },
       { say: `"There's always work," says Marta. "Ask me for it, and I'll find you some."` },

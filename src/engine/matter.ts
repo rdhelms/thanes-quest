@@ -3,7 +3,7 @@
 // as snow. What it does as well as says is the same everywhere: dead wood can be taken and burnt,
 // and what nobody owns can be broken up.
 
-import { treesHere } from './cold';
+import { flare, treesHere } from './cold';
 import { hostile, keeping } from './combat';
 import { parseWild } from './frontier';
 import { parseHome } from './home';
@@ -112,6 +112,7 @@ export function matter(sim: Sim, verb: string, s: Subject, enter?: (noun?: strin
       // Nothing is burnt with nothing to burn it with, whatever it is.
       if (v === 'light' && !l.lit && !test(sim, m.spark)) return sim.say(m.noSpark), true;
       if (l.act && !act(sim, l.act, s, enter)) continue;
+      if (l.flare) flare(sim, s.def);
       if (l.say) sim.say(fillIn(l.say, s.word));
       if (l.warm) run(sim, [{ warm: l.warm }]);
       return true;

@@ -27,6 +27,7 @@ import { mix } from './noise';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
 import { settlerSays } from './settletalk';
+import { putting, ways } from './voice';
 import { skyNow, weatherOn } from './weather';
 import type { Cond, Content, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SettleDef, SettleSite, SettleTrade, ThingDef, Want } from './types';
 import { countryOf } from './works';
@@ -346,7 +347,8 @@ export function settleGive(sim: Sim, what: Want): void {
   sim.state.flags[flag(p.id, `laid.${what}`)] = num(sim, p.id, `laid.${what}`) + gave;
   sim.sound('take');
   const left = need - gave;
-  sim.say(left ? w[`gave.${what}Some`].replace('%s', what === 'wood' ? armfuls(left) : left === 1 ? w.oneMeal : `${count(left)} more`) : w[`gave.${what}`].replace(/%w/g, nameOf(sim, p.who)), who);
+  const still = what === 'wood' ? armfuls(left) : left === 1 ? w.oneMeal : w.meals.replace('%n', count(left));
+  sim.say(putting(sim.content, p.who, left ? 'more' : 'full', { s: still.replace(' of wood', ''), g: w[`of.${what}`] })[0], who);
 }
 
 /** Silver for what people are short of: a load of it is sent for, and it sees them right for good. */
@@ -358,12 +360,14 @@ export function settlePay(sim: Sim): void {
   const what = lacking(sim, p.id)[0];
   if (!what) return sim.say(w['enough.silver'], who);
   const cost = priceOf(sim, def(sim)!.share);
-  if (sim.p.gold < cost) return sim.say(w['short.silver'].replace('%d', cap(inWords(cost))), who);
+  if (sim.p.gold < cost) return sim.say(w['short.silver'].replace('%d', inWords(cost)), who);
   sim.p.gold -= cost;
   sim.state.flags[flag(p.id, `laid.${what}`)] = def(sim)!.laid[what];
   gainSkill(sim, 'speech', 8);
   sim.sound('take');
-  sim.say(w['gave.silver'].replace('%d', cap(inWords(cost))).replaceAll('%g', w[`of.${what}`]).replace(/%w/g, nameOf(sim, p.who)), who);
+  // (Not the stacking of it: it is not here yet.)
+  const glad = putting(sim.content, p.who, 'full', { g: w[`of.${what}`] })[0];
+  sim.say(`${w['gave.silver'].replace('%d', inWords(cost)).replaceAll('%g', w[`of.${what}`])} ${glad.slice(glad.indexOf('"'))}`, who);
 }
 
 /** A pane of glass set in the wall of a house that is lived in, for a light to stand behind. */
@@ -1294,7 +1298,8 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     ] as Rule[]),
     { on: ['wait person', `wait ${site.who}`, 'wait'], if: [{ settle: 'due' }], do: [{ run: 'settle', arg: 'wait' }] },
     { on: ['sleep', 'sleep *'], if: home ? [...came, near, { night: true }] : [...lit, { quiet: true }], do: [{ run: 'settle', arg: 'sleep' }] },
-    { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: w.thanked.replace('%w', who(c, site)) }] },
+    { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: ways(c, site.who, 'thanked')[0] ?? '' }] },
+    ...(site.kin ? [{ on: ['thank', 'thank *'], if: [...grown, { near: site.kin }], do: [{ say: ways(c, site.kin, 'thanked')[0] ?? '' }] }] : []),
     { on: ['give woodpile', `give woodpile *`, 'give * woodpile'], if: [...came, near], do: [{ run: 'settle', arg: 'give:wood' }] },
     { on: ['give food', 'give food *', ...foodNouns.flatMap((n) => [`give ${n}`, `give ${n} *`, `give * ${n}`])], if: [...came, near], do: [{ run: 'settle', arg: 'give:food' }] },
     { on: ['give work', 'give work *', 'give * work', 'buy woodpile *', 'buy food *'], if: [...came, near], do: [{ run: 'settle', arg: 'pay' }] },

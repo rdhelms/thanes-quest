@@ -5,7 +5,7 @@ import type { Cond, Effect, Rule, Topic } from './types';
 import { hostile, threat } from './combat';
 import { hasPerk } from './growth';
 import { command } from './commands';
-import { fireNear, stage, warm, woodHere } from './cold';
+import { fireNear, flare, stage, warm, woodHere } from './cold';
 import { ledOff, wouldLeave } from './leave';
 import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
@@ -131,6 +131,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     else if ('muster' in e) sim.muster();
     else if ('place' in e) sim.place(e.place, e.x === undefined ? undefined : { x: e.x, y: e.y ?? 0, dir: e.dir, pose: e.pose });
     else if ('sound' in e) sim.sound(e.sound);
+    else if ('flare' in e) flare(sim, sim.room.things?.find((t) => t.nouns.includes(e.flare)));
     else if ('run' in e) sim.behaviours[e.run]?.(sim, e.arg);
     else if ('cmd' in e) command(sim, e.cmd);
     else if ('win' in e) sim.win(e.win, e.end);

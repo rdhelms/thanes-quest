@@ -63,7 +63,7 @@ export interface SceneDef {
 }
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'hare' | 'fox' | 'bird';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -222,6 +222,8 @@ export type Effect =
    */
   | { place: string; x?: number; y?: number; dir?: Dir; pose?: 'sit' | 'kneel' }
   | { sound: string }
+  /** A fire struck where none will burn: seen to catch, lie down flat and go out, at the thing named here, or before the hero. */
+  | { flare: string }
   | { run: string; arg?: Value }
   /** Carry on as if this line had been typed instead: one phrasing standing for another. */
   | { cmd: string }
@@ -1781,6 +1783,8 @@ export interface MatterLine {
   say?: string;
   /** Warmth gained, or lost. */
   warm?: number;
+  /** A fire is seen to catch there, and to lie down and go out. */
+  flare?: true;
   /** Something done, that says what it did, or does nothing and leaves it to the next line. */
   act?: 'gather' | 'kindle' | 'enter' | 'bury';
 }
@@ -1792,7 +1796,7 @@ export interface DrawnDef {
 }
 
 export interface Content {
-  /** Props drawn, by type: what they answer to and look like, where nothing in the room does. */
+  /** Props drawn, by type, or by type and kind (`hang:herbs`): what they answer to and look like, where nothing in the room does. */
   drawn?: Record<string, DrawnDef>;
   /** What things are made of, and what each kind of stuff answers to a verb or a runeword. */
   matter?: MatterDef;
@@ -1893,6 +1897,8 @@ export interface Content {
   wonder?: Record<string, Topic>;
   /** What anybody would know, asked about something they have just mentioned. */
   common?: CommonDef;
+  /** How each person puts what anybody might have to say, by character or kind of enemy (see voice.ts). */
+  voices?: VoicesDef;
   /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
   related?: Record<string, string[]>;
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
@@ -2063,7 +2069,11 @@ export type Intent =
    * A typed line. `afoot` says the sender will walk the player over if the answer would otherwise
    * be that something is too far away: the simulation then asks for that walk instead of refusing.
    */
-  | { t: 'say'; line: string; afoot?: boolean }
+  /**
+   * `far`: a line that wanted the player nearer to something, when there was no getting there.
+   * `from`: a line sent again at the end of a walk, and the place it was said in: said of that place, it is nothing to the next.
+   */
+  | { t: 'say'; line: string; afoot?: boolean; far?: true; from?: string }
   /** Go on through the door (by its place in the room's list) the player stands at. */
   | { t: 'through'; door: number }
   /** Walk to a place already been to, by the way already known (see journey.ts). */
@@ -2094,23 +2104,37 @@ export interface Tiding {
   cares: string;
   /** Who knew it already, without being told. */
   knew?: string;
+  /**
+   * Whom it is about. It is no news to them, and nobody says it to them as if they were somebody
+   * else; unless there is a way of putting it to them (`you`: "your door is still standing"), and of
+   * their saying it themselves (`we`).
+   */
+  whose?: { who: string; you?: string; we?: string };
+  /** The piece of news somebody will have asked after when they were told that one: a plain "yes" to them tells it. */
+  answers?: string;
 }
+
+/** How somebody speaks: what they say of whatever anybody may have to speak of (see voice.ts, and data/voices.ts for what is what). */
+export interface Voice {
+  /** How they talk, in a line, for whoever writes the next thing they say. */
+  as: string;
+  /** What they would never be heard to say. */
+  never?: RegExp;
+  /** What there is to say -> their own ways of saying it. */
+  says: Record<string, string[]>;
+}
+export type VoicesDef = Record<string, Voice>;
 
 /** What people know, how they hear of it, and what they say to it (see tidings.ts). */
 export interface TidingsDef {
   facts: Tiding[];
   groups: Record<string, string>;
-  /** Which way of talking each person has. */
-  manner: Record<string, string>;
-  /**
-   * What each way of talking has to say, by what is happening. %f is what is told, %r the same in
-   * short, and %b what it had become on the way; %w who is speaking, %n somebody else, %m a message.
-   */
-  says: Record<string, Record<string, string[]>>;
-  /** Words of their own for a piece of news, by person. */
+  /** Words of their own for a piece of news, by person. (What they say to any other is in their voice: Content.voices.) */
   own: Record<string, Record<string, Topic>>;
   /** Who sends word to whom, of those with a house already. */
   sends: Record<string, string>;
+  /** When nobody brings up what they have heard, or goes back over it: everybody is in the middle of something. */
+  hush?: Cond[];
   /** Somebody who stands a traveller something for good news, once a day. */
   treat: { who: string; say: string; do: Effect[] };
   text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
@@ -2142,6 +2166,8 @@ export type SimEvent =
   | { t: 'note'; text: string; sign?: true }
   /** Something heard: which sound, how loud (1 if absent), from which side (-1 to 1), and how high (1). */
   | { t: 'sound'; id: string; vol?: number; pan?: number; k?: number }
+  /** A fire that catches, lies down flat and goes out: where its foot is, and how far off the ground. */
+  | { t: 'flare'; x: number; y: number; up: number }
   /** A blow landed or taken, to be felt as well as heard: `hit` a foe struck, `kill` one struck down, `hurt` the player struck, `block` a blow taken on the guard, `parry` one turned aside. */
   | { t: 'impact'; k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry' }
   /** Come into a room. `place`: the name of a place worth announcing; `halt`: stop the player's walk there. */
@@ -2605,27 +2631,27 @@ export interface SettleDef {
   talk: SettleTalk;
 }
 
-/** Ways of talking, and what is said in each: every line is filled in from how things stand when it is said. */
+/**
+ * Plain facts of the country, each put four ways and filled in from how things stand when it is said.
+ * What they have to say of their own house and of each other, and what they add to a fact, is in each
+ * one's voice (Content.voices).
+ */
 export interface SettleTalk {
-  /** Which way of talking each of them has, by character. */
+  /** Which way of putting a fact each of them has, by character. */
   manner: Record<string, string>;
   /** What the words somebody may ask about come to: subject -> the words, with spaces between. */
   about: Record<string, string>;
   /** The weather there is, as the beginning of a sentence. */
   now: Record<string, string>;
-  /** manner -> what is being said -> ways of saying it. */
-  says: Record<string, Record<string, string[]>>;
+  /** manner -> what the fact is of -> how it is put. */
+  says: Record<string, Record<string, string>>;
 }
 
 /** What anybody would know, asked about something they had just mentioned and have nothing of their own to say about (see asked.ts). */
 export interface CommonDef {
   facts: CommonFact[];
-  /** Which way of putting it each character has (an index into `says`). */
-  full: string[];
   /** When somebody has something better to do than say what anybody knows. */
   hush?: Record<string, Cond[]>;
-  /** Of a place out in the country, asked for by its whole name, by somebody with nothing to say of it. "%w" is the way. */
-  placeSays: [string, string];
   /** People from nowhere near, who know neither what anybody in the valley would know nor who is where in it. */
   strangers: string[];
   /** Something only mentioned: said by character, or `*`. "%t" is the thing ("the shirt"), "%T" the same to begin with. */
@@ -2634,12 +2660,6 @@ export interface CommonDef {
   where: Record<string, string>;
   /** Put after that, by whoever is asked out in the country: ", back in the valley". */
   afar: string;
-  /** Of somebody in the same room: "%n is right there." */
-  hereSays: [string, string];
-  /** "%n is %p." */
-  whereSays: [string, string];
-  /** "%n lives %p.": out in the country, by the way there. */
-  wildSays: [string, string];
 }
 export interface CommonFact {
   /** The words it answers to, with spaces between. */
@@ -2647,8 +2667,8 @@ export interface CommonFact {
   if?: Cond[];
   /** Not said by these: they know better. */
   not?: string[];
-  /** Briefly, and at more length. "%sky" is the weather. */
-  says: [string, string];
+  /** The fact, to go into the words of whoever says it (`plain`, in Content.voices): no capital, and no full stop. "%sky" is the weather. */
+  says: string;
   /** What each of these says instead, by who they are: better than anything else they have said of it. */
   own?: Record<string, string>;
   /** A place with a name of its own that it tells of: "%way" is the way there from here, and it goes on the map. */

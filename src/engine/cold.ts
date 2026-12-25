@@ -8,6 +8,7 @@ import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
 import { growthTick, hasPerk, practiseOnce } from './growth';
 import { mix } from './noise';
+import { PH, PW } from './scene';
 import type { Sim } from './sim';
 import { num, settled } from './settle';
 import { thawing, wintersAgain } from './thaw';
@@ -143,6 +144,21 @@ export function campKey(sim: Sim, id: string): string {
 
 /** Has the Frost spell laid the fire here down low, for a while? */
 export const fireLow = (sim: Sim): boolean => spelt(sim, 'fire.low');
+
+/** A fire struck where none will burn, for the picture to show: in the hearth or the pit close by, if `at` is one, or on whatever clear floor there is by the hero. */
+export function flare(sim: Sim, at?: ThingDef): void {
+  const p = sim.p;
+  const { props, when, kind } = sim.room.scene;
+  const drawn = [...props, ...(when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? [])];
+  const pit = at && sim.within(at.x, at.y, 110) ? drawn.find((d) => /hearth|fire/.test(d.t) && Math.hypot(d.x - at.x, d.y - at.y) < 40) : undefined;
+  const side = p.dir === 'left' ? -1 : 1;
+  // Where it is least hidden: nobody standing on it or in front of it, nor anything of the room's.
+  const hid = sim.scene().pri;
+  const clear = ([x, y]: number[]): number => (hid[Math.round(y - 4) * PW + Math.round(x)] > y ? -1 : Math.min(40, ...sim.rs.actors.map((a) => Math.hypot(a.x - x, (a.y - y) * 0.7))));
+  const [x, y] = [16, 30, 46].flatMap((d) => [[d * side, 2], [-d * side, 2], [d * side, 12], [-d * side, 12]]).map(([dx, dy]) => [Math.max(10, Math.min(PW - 10, p.x + dx)), Math.min(PH - 6, p.y + dy)]).reduce((a, b) => (clear(b) > clear(a) + 3 ? b : a));
+  sim.emit(pit ? { t: 'flare', x: pit.x, y: pit.y + 1, up: kind === 'outdoor' ? 2 : 4 } : { t: 'flare', x: Math.round(x), y: Math.round(y), up: 0 });
+  sim.sound('kindle');
+}
 
 /** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. `low`: one that somebody only just keeps in will do. */
 export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {

@@ -322,6 +322,15 @@ function melt(sc: Scene, p: { x: number; y: number; w: number; h: number; seed: 
     }
 }
 
+/** Two spears stood up against a wall, butts in the snow, by whoever has done with them. */
+function spears(sc: Scene, p: { x: number; y: number }): void {
+  const { x, y } = p;
+  for (const [k, lean] of [[0, 3], [6, 2]] as const) {
+    line(sc, x + k, y, x + k + lean, y - 27, R.wood, 0.42, y, 1.2);
+    for (let i = 0; i < 6; i++) for (let w = -1; w <= 1; w++) if (Math.abs(w) * 2 <= i) sc.put(x + k + lean + w, y - 33 + i, R.snow, w > 0 ? 0.6 : 0.95, y);
+  }
+}
+
 /** A figure of snow, built by somebody short: three lumps, two stones for eyes, and a scrap of cloth. */
 function snowman(sc: Scene, p: { x: number; y: number; ramp: number }): void {
   const { x, y } = p;
@@ -640,6 +649,7 @@ export const PROPS: Record<string, PropImpl> = {
     shadow: (sc, p) => void ((p.v ?? 'cold') === 'cold' && hallShadow(sc, { x: p.x, y: p.y, w: p.w ?? 120 })),
   },
   melt: { needs: ['w', 'h'], draw: (sc, p) => melt(sc, { x: p.x, y: p.y, w: p.w ?? 40, h: p.h ?? 12, seed: p.seed ?? 1 }) },
+  spears: { draw: (sc, p) => spears(sc, p) },
   snowman: { draw: (sc, p) => snowman(sc, { x: p.x, y: p.y, ramp: R[p.ramp ?? 'purple'] }), shadow: (sc, p) => sc.shadowEllipse(p.x + 5, p.y, 9, 2.5) },
   well: { draw: (sc, p) => well(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 9, p.y + 1, 19, 4.5) },
   woodpile: { draw: (sc, p) => woodpile(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 24, p.y, 18, 3) },

@@ -161,6 +161,8 @@ const icebox: FindDef = {
       on: ['take', 'look', 'use', 'equip', 'open', 'read', 'drop', 'leave'].map((verb) => `${verb} ${left}`), if: [opened], do: [{ say: `{${left}}` }],
     })),
     { on: ['boots', 'letter', 'shirt'].flatMap((left) => ['take', 'look', 'open', 'read'].map((verb) => `${verb} ${left}`)), if: [not(opened), not(burst)], do: [{ say: 'Whatever is in the box, the ice has it, and the lid is shut on it.' }] },
+    { on: ['read name', 'look name', 'read chest', 'read inscription', 'look inscription', 'read name *', 'look name *'], if: [opened], do: [{ say: '{name}' }] },
+    { on: ['read name', 'look name', 'read chest', 'read inscription', 'look inscription', 'read name *', 'look name *'], if: [not(opened), not(burst)], do: [{ say: 'If there is a name on it, the ice has it. You would have to get the box out first.' }] },
     { on: 'orun', if: [not(opened), not(burst)], do: [{ say: 'ORUN. The ice goes clear as water, and the box with it. Inside: {orun}' }] },
     { on: 'orun', do: [{ say: 'ORUN. Nothing here is hiding any more. The box has told you all it had.' }] },
   ],
@@ -170,6 +172,7 @@ const icebox: FindDef = {
       look: 'A strongbox bound with iron, frozen into a hummock of grey ice. Meltwater ran over it in some thaw and set again, and now you can see the lid through a hand\'s depth of ice, and the lock, and that nobody has opened it.',
       inside: 'Packed in straw gone black: {purse} silver in a cloth bag, and under it a pair of children\'s boots, good ones, hardly worn. You take the silver. You leave the boots.',
       orun: 'a cloth bag, heavy at the bottom, and a pair of small boots.',
+      name: 'There is no name on it anywhere, nor in the boots.',
       boots: 'You lift one of the boots out of the straw and turn it over. Somebody\'s child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for. They would fit nobody you know. You put it back beside the other one, and close the lid on them.',
     },
     {
@@ -177,6 +180,7 @@ const icebox: FindDef = {
       look: 'A box the size of a lamb, roped round and frozen solid into a lump of old ice. Somebody set it down here in a thaw, meaning to come back for it before the frost. The frost came first.',
       inside: 'Inside: {purse} silver, a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now.',
       orun: 'silver, a whetstone, and a folded letter. ORUN cannot read it for you.',
+      name: 'There is no name on the box. There may be one in the letter, if anybody could read it.',
       letter: 'You unfold the letter as far as it will go, which is not far. The ink has run into the paper and frozen there, and whatever it said, it says it to nobody now. You fold it again and put it back in the box.',
     },
     {
@@ -184,6 +188,7 @@ const icebox: FindDef = {
       look: 'A travelling chest of the kind that rides on a sledge, sunk to its hasp in a hummock of ice. There is a name burned into the lid. Through the ice it cannot be read.',
       inside: 'Inside, rolled in a good wool shirt with somebody\'s mother\'s stitching on it: {purse} silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that.',
       orun: 'a shirt, rolled tight round something heavy. The name on the lid is RAFN.',
+      name: 'RAFN, burned into the lid with a hot iron, by somebody who took trouble over it. You say it over to yourself. You have not met anybody of that name, and nobody has asked you to look for one.',
       shirt: 'You hold the shirt up. Somebody\'s mother made it for somebody called Rafn, and stitched it well, and it was meant to be worn. You fold it back into the box along the creases it already has.',
     },
   ],
@@ -223,6 +228,7 @@ const icebox: FindDef = {
     boots: 'There is nothing of the kind in the box.',
     letter: 'There is nothing of the kind in the box.',
     shirt: 'There is nothing of the kind in the box.',
+    name: 'There is no name on it. Whoever it was knew whose it was.',
   },
 };
 

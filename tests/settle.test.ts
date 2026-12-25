@@ -279,10 +279,10 @@ describe('what the people out there say', () => {
     sim.enterRoom(CROFT, 160, 150);
     beside(sim, 'hild');
     expect(type(sim, 'ask hild about wood').join()).toMatch(/short/);
-    expect(type(sim, 'ask hild about her neighbours').join()).toMatch(/Nobody yet/);
+    expect(type(sim, 'ask hild about her neighbours').join()).toMatch(/nobody yet/i);
     sim.p.inv.firewood = 3;
     type(sim, 'give wood');
-    expect(type(sim, 'ask hild about wood').join()).toMatch(/you brought/);
+    expect(type(sim, 'ask hild about wood').join()).toMatch(/you that brought it/);
     settle(sim, DELL);
     sim.enterRoom(CROFT, 160, 150);
     beside(sim, 'hild');
@@ -302,11 +302,18 @@ describe('what the people out there say', () => {
   });
 
   it('has every way of talking say everything there is to say', () => {
-    const { says: ways, manner } = content.settle!.talk;
-    const keys = Object.keys(ways.warm).filter((k) => !k.startsWith('wait.')).sort();
-    for (const [id, way] of Object.entries(ways)) expect(Object.keys(way).filter((k) => !k.startsWith('wait.')).sort(), id).toEqual(keys);
-    for (const p of [...Object.values(content.settle!.sites), content.settle!.home]) for (const who of [p.who, p.kin]) expect(ways[manner[who]], who).toBeTruthy();
-    for (const who of WAITING) expect(ways[manner[who]]['wait.house'], who).toBeTruthy();
+    const { says: plain, manner } = content.settle!.talk;
+    const keys = Object.keys(plain.warm).sort();
+    for (const [id, way] of Object.entries(plain)) expect(Object.keys(way).sort(), id).toEqual(keys);
+    // And what is theirs alone to say, each of them says in a way of their own.
+    const people = [...Object.values(content.settle!.sites), content.settle!.home].flatMap((p) => [p.who, p.kin]).filter((id): id is string => !!id);
+    const own = Object.keys(content.voices!.settlerlad.says).filter((k) => !/^(?:wait|in)\./.test(k));
+    expect(own.length).toBeGreaterThan(30);
+    for (const who of people) {
+      expect(plain[manner[who]], who).toBeTruthy();
+      for (const k of own) expect(content.voices![who].says[k]?.length, `${who} ${k}`).toBeGreaterThan(0);
+    }
+    for (const who of WAITING) for (const k of ['wait.hello', 'wait.house', 'wait.silver']) expect(content.voices![who].says[k]?.length, `${who} ${k}`).toBeGreaterThan(0);
   });
 });
 
@@ -564,7 +571,7 @@ describe('the country coming back', () => {
     sim.p.gold = 20;
     beside(sim, 'hild');
     const said = type(sim, 'pay hild for what they need').join(' ');
-    expect(said).toMatch(/"Eight silver will have a load of \w+ sent up from the village/);
+    expect(said).toMatch(/You count out eight silver, and a load of \w+ is to be sent up from the village/);
     expect(said).not.toMatch(/%/);
     expect(sim.p.gold).toBe(12);
     // A window, and a light behind it.

@@ -57,10 +57,11 @@ function hall(id: string, seed: number, shelves: ('laid' | 'empty')[], older: bo
   const asked = flag('{room}.asked');
   const bare = nBare === 1 ? 'One shelf is bare, with its stone lying on the floor in front of it.' : `${COUNT[nBare][0].toUpperCase()}${COUNT[nBare].slice(1)} shelves are bare, each with its stone on the floor in front of it.`;
   const dead = `${COUNT[nLaid][0].toUpperCase()}${COUNT[nLaid].slice(1)} of the dead lie on stone shelves along the wall, on their backs, wrapped to the chin, with their feet toward the way on. On each chest is a flat stone, as much as a grown person can lift. ${bare}`;
+  const below = `${COUNT[nLaid][0].toUpperCase()}${COUNT[nLaid].slice(1)} of them down here, laid as the others were, with their feet the same way. The wrappings have gone to nothing, and the stones have sunk to where the breastbones were. ${bare}`;
   return {
     id,
     look: older
-      ? `A lower hall, older than the one above it: the stones are rougher, and the marks on the shelves are worn almost smooth. ${dead}`
+      ? `A lower hall, older than the one above it: the walls are rougher, and the marks on the shelves are worn almost smooth. ${below}`
       : `A hall of the dead. ${dead}`,
     lookWhen: [{ if: [lifted], look: `A hall of the dead, with the dead on stone shelves along the wall, a flat stone on each chest; and the shelf nearest the way up bare now, with its stone on the floor where you put it.` }],
     layers: BARROW(seed),
@@ -68,7 +69,7 @@ function hall(id: string, seed: number, shelves: ('laid' | 'empty')[], older: bo
     when: [{ if: [lifted], props: [{ t: 'bier', x: fx, y: FLOOR, w: 42, v: 'empty', seed }] }],
     things: [
       {
-        id: 'dead', nouns: ['wight', 'bones'], x: fx, y: 110, reach: 46, look: dead,
+        id: 'dead', nouns: ['wight', 'bones'], x: fx, y: 110, reach: 46, look: older ? below : dead,
         try: ['lift the stone'], tryWhen: [{ if: [lifted], try: [] }],
         lookWhen: [{ if: [lifted], look: 'The dead lie on their shelves along the wall, each with a stone on its chest. The nearest shelf is bare: its dead got up, and is gone where they go.' }],
       },
@@ -122,6 +123,11 @@ const floorHall: VaultPiece = {
     { on: ['look flagstone', 'look ground', 'knock flagstone', 'knock ground', 'pet flagstone'], if: [not(plate), not(plateSeen)], do: [{ set: '{room}.seen' }, { say: 'One flagstone, sharp at the edges and pale, in a path where every other has been worn hollow. Feet went round it, for as long as there were feet. You will go round it too.' }] },
     { on: ['avoid flagstone', 'avoid', 'avoid ground'], if: [not(plate)], do: [{ set: '{room}.seen' }, { set: '{room}.plate' }, { say: 'You go round the pale flagstone the way the feet went, close along the wall, and nothing happens, which is what you wanted to happen.' }] },
     { on: ['avoid flagstone', 'avoid', 'avoid ground'], do: [{ say: 'You are past it.' }] },
+    // Set off on purpose, from where it cannot reach.
+    {
+      on: ['push flagstone', 'use flagstone', 'attack flagstone'], if: [plateSeen, not(plate), near('flagstone', 90)],
+      do: [{ set: '{room}.plate' }, { sound: 'hit' }, { say: 'You kneel well to one side of it, reach out, and lean on it with the flat of your hand. It sinks a finger\'s width. Something old and sharp comes out of the wall at the height a knee would have been, and finds nobody, and goes back in. It does not come out again.' }],
+    },
     { zone: 'plate', if: [plateSeen, not(plate)], do: [{ set: '{room}.plate' }, { note: 'You step round the flagstone nobody wore.' }] },
     { zone: 'plate', if: [not(plate)], do: [{ set: '{room}.plate' }, { sound: 'hurt' }, { hurt: 8, why: 'A flagstone in a barrow, laid to be stepped on.' }, { say: 'The pale flagstone sinks a finger\'s width under your boot, and something old and sharp comes out of the wall at knee height, and goes back. It had been waiting a long time.' + once('barrow', '', ' It was laid there for whoever came down without being one of the ones who wore the path.') }] },
     { on: 'cast light', aim: { at: 'light the floor', use: 'floor', nouns: ['flagstone', 'ground'] }, if: [not(plate), not(plateSeen)], do: [{ set: '{room}.seen' }, { say: 'The light lies along the floor, and every flag throws a little shadow where feet have worn it. One, pale and sharp, throws none. Feet went round it.' }] },

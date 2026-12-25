@@ -130,7 +130,9 @@ export const behaviours: Record<string, Behaviour> = {
       return;
     }
     // Goods that are taken instead of silver, and held out, need no asking for.
-    if ((!f[`toll.${id}`] && !(only === 'goods' && toll.instead)) || only === 'ask') {
+    // (Nor does a price that is held out, called what it is: "give him a penny".)
+    const exact = !!toll.price && /\b(?:give|here|pay|hand|offer)\b.*\b(?:penny|coin|(?:one|1|a) silver|fare)\b/i.test(sim.typed ?? '');
+    if ((!f[`toll.${id}`] && !exact && !(only === 'goods' && toll.instead)) || only === 'ask') {
       f[`toll.${id}`] = true;
       return void sim.say(fill(goods.length && toll.askGoods ? toll.askGoods : toll.ask));
     }

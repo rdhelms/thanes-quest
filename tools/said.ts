@@ -88,8 +88,8 @@ export function saidCheck(content: Content, behaviours: Record<string, Behaviour
   const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
   const scenes = new Map<string, Scene>();
   // A line that only owns to having mentioned it (Content.common.passing, and the settlers' own).
-  const passing = [...Object.values(content.common?.passing ?? {}).flat(), ...Object.values(content.settle?.talk.says ?? {}).flatMap((m) => m.passing)].map((t) => new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[tT]/g, "[\\w' -]+")}$`, 'i'));
-  const vague = [...Object.values(content.settle?.talk.says ?? {}).flatMap((m) => m.shrug)];
+  const passing = [...Object.values(content.common?.passing ?? {}).flat(), ...Object.values(content.voices ?? {}).flatMap((v) => v.says.passing ?? [])].map((t) => new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[tT]/g, "[\\w' -]+")}$`, 'i'));
+  const vague = Object.values(content.voices ?? {}).flatMap((v) => v.says.shrug ?? []);
   const stock = [content.text.shrug, content.text.wonderNot, content.text.talkNoOne].map((t) => t.trim());
   const unknown = content.text.unknownWord.split('%s')[0];
   const heard = new Set<string>();

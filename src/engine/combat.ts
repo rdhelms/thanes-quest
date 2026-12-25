@@ -322,11 +322,13 @@ export function playerAttack(sim: Sim, at?: string): void {
 
 /**
  * A spell is sent at whatever is there to be fought: the nearest foe, wherever it stands, the
- * player turning to it. With nothing about it goes the way they face, as an arrow does.
+ * player turning to it. With nothing about it goes the way they face, as an arrow does. One that has
+ * its mind on something else (the light off a stone, the sun's name) is not what anybody means by it.
  */
 export function castAt(sim: Sim, kind: Shot['kind'], dmg: number, at?: ActorState): void {
   letGo(sim);
-  const near = at ?? nearest(sim, sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a)));
+  const about = sim.rs.actors.filter((a) => hostile(sim, a) && !coming(a) && !((a.ai.averted ?? 0) > 0 || (sim.content.enemies[a.ref]?.drift && warded(sim, a) && a.hp >= (a.ai.max ?? sim.content.enemies[a.ref].hp))));
+  const near = at ?? nearest(sim, about);
   if (!near) return shoot(sim, kind, dmg);
   aimAt(sim, near, kind, dmg);
 }

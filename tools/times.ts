@@ -63,13 +63,14 @@ const FINE: [string, string][] = [
   ['go tomorrow, if there was a roof', 'whenever there is'],
   ['I go at first light', 'the next'],
   ['out of the water this morning', 'a fisher\'s catch'],
-  ['My knees said so this morning', 'they say so most'],
   ['We took him up the next morning', 'the thaw comes after it'],
   ['I carried the lantern up to the barrow, in the morning', 'the coal came home days before the Thane did'],
   ['the morning after a wind', 'any'],
   ['Sit up with the fire tonight', 'the next one'],
   ['"In the morning," says Marta', 'until it is'],
   ['wants them yesterday', 'a way of saying soon'],
+  ["I'll have that about four in the morning", 'the next one: he does not sleep'],
+  ['It was four in the morning, and I was hungry', 'a tale he tells against himself'],
 ];
 
 export interface Told { path: string; text: string; conds: string }

@@ -34,6 +34,7 @@ import { calledIn, clearSpot, houseOf, lacking, lived, moveBack, moveIn, moveOut
 import { daybreaks, type Sim } from './sim';
 import { SEASONS, yearNow, type Season } from './thaw';
 import type { CharDef, Cond, Content, CountryWorks, Effect, LayerDef, NpcDef, PropDef, SkyKind, Want } from './types';
+import { cap, ways } from './voice';
 import { skyAt } from './weather';
 
 const DAY = 9600;
@@ -52,6 +53,7 @@ export interface NeedDef {
   /** As somebody else tells of it: sentences to choose from, without their stops. */
   told: string[];
   /** What whoever it has come to says of it, by their way of talking. */
+  /** That it is so, as whoever lives there says it, by manner; and they add something of their own (their voice's `woe`). */
   own: Record<Manner, string>;
   /** On the button, and what that types. */
   label: string;
@@ -75,6 +77,8 @@ export interface NeedDef {
 
 export interface CountryDef {
   /** Those who have always lived out there. `who`: the first of them that is at home. `gives`: what they thank somebody with. */
+  /** Which way of telling their own trouble the people of the old steadings have. (The new ones': SettleTalk.manner.) */
+  manner: Record<string, Manner>;
   steads: { id: string; who: string[]; sheep?: boolean; pens?: Cond[]; name?: string; gives: string }[];
   /** Trades that keep sheep; and those with anything about the yard that a wolf would come down for. */
   sheep: string[];
@@ -85,11 +89,6 @@ export interface CountryDef {
   /** Running short, as it is told; and the end of it. */
   short: Record<Want, string[]>;
   news: Record<'arrived' | 'shut' | 'back' | 'grown' | 'lambs' | 'taller', string[]>;
-  /** How people put what they have heard: %F the news, %d where that is. */
-  frames: Record<Manner, { news: string[]; need: string[] }>;
-  thanks: Record<Manner, string[]>;
-  /** Asked about the time of the year. */
-  season: Record<Manner, Record<Season, string>>;
   /** What is said of each season as it comes in. */
   turns: Record<Season, string>;
   /** What else comes with a season, the first time it comes round. */
@@ -98,7 +97,7 @@ export interface CountryDef {
   young: string[];
   /** The draughts that do somebody ill some good. */
   draughts: string[];
-  carries: { look: string; load: Record<Want, string>; says: Record<Manner, string> };
+  carries: { look: string; load: Record<Want, string> };
   words: Record<'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
 }
 
@@ -122,12 +121,8 @@ interface Hold {
 
 const flagOf = (sim: Sim, k: string): string | number | boolean | undefined => sim.state.flags[k];
 const num = (sim: Sim, k: string): number => Number(flagOf(sim, k) ?? 0);
-const cap = (s: string): string => s.replace(/(^\W*|[.!?]"? ")([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
 const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
-const manner = (sim: Sim, who: string): Manner => {
-  const m = sim.content.settle?.talk.manner[who] ?? sim.content.tidings?.manner[who] ?? 'dry';
-  return D.frames[m] ? m : 'dry';
-};
+const manner = (sim: Sim, who: string): Manner => sim.content.settle?.talk.manner[who] ?? D.manner[who] ?? 'dry';
 /** The tick a morning came at. */
 const morning = (d: number): number => Math.ceil((d - 0.18) * DAY);
 const on = (sim: Sim): boolean => typeof flagOf(sim, 'year.tick') === 'number';
@@ -515,10 +510,9 @@ function turn(sim: Sim, key: string, lines: string[]): string {
 function thank(sim: Sim, h: Hold): string {
   const f = sim.state.flags;
   delete f[`owed.${h.id}`];
-  const how = manner(sim, h.who);
   const gift = h.gives && sim.fits(h.gives) ? h.gives : null;
   if (gift) sim.give(gift);
-  return `${turn(sim, `thanks.${how}`, D.thanks[how]).replaceAll('%w', nameOf(sim, h.who).split(' ')[0])}${gift ? ` ${D.words.gift.replace('%s', sim.named(gift, 1))}` : ''}`;
+  return `${turn(sim, `thanks.${h.who}`, ways(sim.content, h.who, 'thanks'))}${gift ? ` ${D.words.gift.replace('%s', sim.named(gift, 1))}` : ''}`;
 }
 
 function fill(sim: Sim, text: string, h: Hold, by?: string): string {
@@ -568,7 +562,7 @@ function greet(sim: Sim, def: CharDef): string | null {
   const f = sim.state.flags;
   const who = def.id;
   const road = walking(sim).find((w) => w.who === who && w.room === sim.state.room);
-  if (road) return fill(sim, D.carries.says[manner(sim, who)].replaceAll('%g', D.carries.load[road.want]).replaceAll('%b', road.to.name), road.from);
+  if (road) return fill(sim, ways(sim.content, who, 'load')[0].replaceAll('%g', D.carries.load[road.want]).replaceAll('%b', road.to.name), road.from);
   const own = holdAt(sim);
   const mine = own?.who === who ? own : null;
   if (mine && f[`owed.${mine.id}`]) return thank(sim, mine);
@@ -576,21 +570,21 @@ function greet(sim: Sim, def: CharDef): string | null {
   if (num(sim, `said.${who}`) === day) return null;
   // Their own trouble is told once, and is there to be seen after that.
   if (mine && needOf(sim, mine.id) && !f[`need.${mine.id}.said`]) return (f[`said.${who}`] = day), (f[`need.${mine.id}.said`] = true), ownWord(sim, mine);
-  if (!sim.content.tidings?.manner[who] && !sim.content.settle?.talk.manner[who]) return null;
+  const [frames, needs] = [ways(sim.content, who, 'news'), ways(sim.content, who, 'need')];
+  if (!frames.length) return null;
   // Word of a place takes a day to get about, and nobody brings somebody word of their own house.
   const want = wanted(sim).find(({ h, from }) => h.who !== who && !f[`need.${h.id}.told`] && from < day);
-  const frames = D.frames[manner(sim, who)];
   const put = (t: string, F: string, h?: Hold): string => framed(sim, def, t, F, h);
   if (want) {
     f[`said.${who}`] = day;
     heardOf(sim, want.h);
-    return put(oneOf(sim, who, frames.need), tellingOf(sim, want.h, want.what), want.h);
+    return put(oneOf(sim, who, needs), tellingOf(sim, want.h, want.what), want.h);
   }
   if (f['country.also'] && !mine) {
     const text = String(f['country.also']);
     delete f['country.also'];
     f[`said.${who}`] = day;
-    return put(oneOf(sim, who, frames.news), text);
+    return put(oneOf(sim, who, frames), text);
   }
   for (const item of unsaid(sim)) {
     const [kind, id, on_, by] = item.split('|');
@@ -599,14 +593,18 @@ function greet(sim: Sim, def: CharDef): string | null {
     known(sim, id, kind);
     if (!text) continue;
     f[`said.${who}`] = day;
-    return put(oneOf(sim, who, frames.news), text);
+    return put(oneOf(sim, who, frames), text);
   }
   return null;
 }
 
 const framed = (sim: Sim, def: CharDef, t: string, F: string, h?: Hold): string => t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, '')).replaceAll('%d', h ? whereIs(sim, h) : '');
 
-const ownWord = (sim: Sim, h: Hold): string => fill(sim, D.needs[needOf(sim, h.id)!].own[manner(sim, h.who)], h);
+/** What somebody says of their own trouble: that it is so, and what they have to say to it; or all of it their own way. */
+function ownWord(sim: Sim, h: Hold): string {
+  const need = needOf(sim, h.id)!;
+  return fill(sim, ways(sim.content, h.who, `in.${need}`)[0] ?? `"${D.needs[need].own[manner(sim, h.who)]} ${ways(sim.content, h.who, 'woe')[0]}"`, h);
+}
 
 /** What word has got about of: whatever has been wanted since before this morning, the oldest first. */
 const heard = (sim: Sim): ReturnType<typeof wanted> => wanted(sim).filter(({ from }) => from < num(sim, 'year.day'));
@@ -618,7 +616,7 @@ function gossip(sim: Sim, who: string): void {
   const def = sim.content.chars[who];
   if (!first || !def) return;
   heardOf(sim, first.h);
-  sim.say(framed(sim, def, oneOf(sim, who, D.frames[manner(sim, who)].need), tellingOf(sim, first.h, first.what), first.h), def.name);
+  sim.say(framed(sim, def, oneOf(sim, who, ways(sim.content, who, 'need')), tellingOf(sim, first.h, first.what), first.h), def.name);
 }
 
 /** The Elder, asked for work once there is none but this. */
@@ -853,7 +851,7 @@ export function works(content: Content, def: CountryDef): CountryWorks {
       const h = on(sim) && needOf(sim, id) ? holdAt(sim, id) : undefined;
       return h ? { own: ownWord(sim, h), look: fill(sim, D.needs[needOf(sim, id)!].look, h) } : null;
     },
-    season: (sim, who) => (on(sim) ? D.season[manner(sim, who)][yearNow(sim)!.season] : null),
+    season: (sim, who) => (on(sim) ? ways(sim.content, who, yearNow(sim)!.season)[0] ?? null : null),
     back,
     journal: (sim) => {
       if (!on(sim)) return [];

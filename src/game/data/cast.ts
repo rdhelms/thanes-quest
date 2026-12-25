@@ -794,7 +794,10 @@ export const chars: Record<string, CharDef> = {
       {
         if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }],
         say: `Halla has heard where the Elder sent you. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They never last past the bridge." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
-        do: [{ set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }],
+        do: [
+          { set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }, { flare: '' },
+          { say: `You strike it over a pinch of straw on the floor, to see if she is right. It catches, and stands up, as bright as you like. Then it lies down flat, as if a hand were on it, and goes out.\n\n"There," says Halla, who has still not turned round.` },
+        ],
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is {price:halla.potion}, a torch is {price:halla.torch}, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },
       { if: [THAW], say: `"There was a drip off the eaves this morning. A drip! In this month!" Halla pushes a horn across the counter without being asked. "I don't know what you did, and I've decided I don't want to. Drink that."`, do: [{ heal: 6 }, { set: 'halla.horn' }] },
@@ -1042,6 +1045,7 @@ export const chars: Record<string, CharDef> = {
       ],
       barrow: `"A grave. A big one, and well kept. Marta sweeps it. Ask her what for and she'll tell you: the floor."`,
       menhir: [
+        { if: [{ knows: 'word:orun' }, { not: { flag: 'fenn.stone' } }, { not: { flag: 'fenn.told' } }, { not: FEAST }, { not: { flag: 'hall.thaw' } }], say: `"You have found it. I can see it on you." He puts the book down. "Where?"`, do: [{ cmd: 'talk fenn' }] },
         { if: [{ knows: 'word:orun' }], say: `"West ridge. The old watchtower. The Giant's Table. And one on the wrong side of a gate, as I now know."` },
         { say: `"Two stones near this valley still hold their words: one on the west ridge, one by the old watchtower. There are others, further off. There is one I never found."` },
       ],
@@ -1445,6 +1449,7 @@ export const chars: Record<string, CharDef> = {
         do: [{ lose: 'glove' }, { give: 'spear' }, { quest: 'message', stage: 3 }, { score: 8, id: 'message.done' }, { set: 'goal.ivar', to: false }, { set: 'ivar.asked' }],
       },
       // Down in Hollowmere, once he has been told and the snow is off the road: in the chair by Marta's hearth.
+      { if: [THAW, { flag: 'ivar.told' }, { not: { at: ['hall'] } }], say: `"I'm coming down," says Ivar. "I've said so to the stove, so there's no getting out of it. You go on ahead. I walk like a man with a lot to look at."` },
       { if: [THAW, { flag: 'ivar.told' }], say: `"She's let me have the chair," says Ivar. "She says it's because it's nearest the door, and I'll be first out of it." He does not look like a man who is going anywhere.` },
       { if: [{ flag: 'ivar.asked' }, { not: { flag: 'ivar.answered' } }], say: `Ivar is still looking at the cuff of the glove. "New?" he says. "Or put by?"` },
       { if: [THAW, { quest: 'message', is: 3 }], say: `"Snow's off the road," says Ivar. "My knees say it's still too far." He looks at the glove. "They're probably right."` },

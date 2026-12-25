@@ -32,6 +32,8 @@ const WALLDEAD: NonNullable<RoomDef['scene']['when']>[number]['props'] & object 
 
 const stillSky = (held: string, broken: string): ThingDef => ({ id: 'sky', nouns: ['sky', 'weather', 'mountain'], x: 160, y: 60, reach: 400, look: held, lookWhen: [{ if: [BROKEN], look: broken }] });
 
+/** The guards had the ring and the word both, which is what they were waiting for; or only the word, in a game begun before they knew it for that. */
+const RELIEVED: Cond = { flag: 'gate.relieved' };
 export const northgate: RoomDef = {
   id: 'northgate',
   mark: 'gate',
@@ -40,6 +42,7 @@ export const northgate: RoomDef = {
   look: 'The last wall you can see runs right across the north, and in the one gap in it stands a gate: two square towers, and no doors between them. In the gap, in a row, stand dead men in old mail of a make you have never seen. They are frost to the bone, and still at their posts. On either side of the towers, all along the foot of the wall, more of the dead are standing with their faces to the rock.',
   lookWhen: [
     { if: [BROKEN], look: 'Two square towers stand in the one gap in the north wall, and the road runs between them. The doors of the towers stand open. Inside, the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. Along the foot of the wall the rest of the dead have sat down where they stood. There is a thin rain.' },
+    { if: [RELIEVED], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. Four spears stand against the towers. Inside, in the dark, the guards have sat down. Along the foot of the wall on either side the dead still stand with their faces to the rock. Past the gate the old road goes on north, and there is no track on it.' },
     { if: [{ flag: 'gate.open' }], look: 'Two square towers stand in the one gap in the north wall, and the road between them is open. The guards have gone back into the dark of their towers. Along the foot of the wall on either side the dead still stand with their faces to the rock. Past the gate the old road goes on north, and there is no track on it.' },
   ],
   scene: {
@@ -58,6 +61,7 @@ export const northgate: RoomDef = {
     when: [
       { if: [BROKEN], props: [{ t: 'folk', x: 113, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, { t: 'folk', x: 209, y: 123, v: 'sit-down', seed: 8, lit: 0.55 }, ...WALLDEAD.map((p) => ({ ...p, v: 'sit-up' }))] },
       { if: [HELD], props: WALLDEAD },
+      { if: [RELIEVED], props: [{ t: 'spears', x: 95, y: 125 }, { t: 'spears', x: 222, y: 124 }] },
     ],
   },
   exits: { n: 'oldroad' },
@@ -76,7 +80,11 @@ export const northgate: RoomDef = {
     {
       id: 'watch', nouns: ['guard'], x: 160, y: 124, reach: 400, hidden: true,
       look: 'They are inside the towers, in the dark, where the word sent them. You can see the shine of frost in there, in a row, and it does not move.',
-      lookWhen: [{ if: [BROKEN], look: 'The dead guards are sitting with their backs against the stones, all in a row, with what is left of their spears across their knees, like men at the end of a long watch.' }],
+      lookWhen: [
+        { if: [BROKEN, RELIEVED], look: 'The dead guards are sitting with their backs against the stones, all in a row, with their hands open on their knees. Their spears are outside, where they left them for the next man.' },
+        { if: [BROKEN], look: 'The dead guards are sitting with their backs against the stones, all in a row, with what is left of their spears across their knees, like men at the end of a long watch.' },
+        { if: [RELIEVED], look: 'They are inside the towers, sitting in a row along the wall, with their hands open on their knees. One of them has taken his helmet off.' },
+      ],
     },
     { id: 'wall', nouns: ['scarp', 'mountain'], x: 160, y: 100, reach: 400, look: 'Sheer rock, east and west as far as you can see, and nothing but this one gap in it. There is no other wall beyond it, only a sky of a different white.' },
     { id: 'snow', nouns: ['snow', 'ground', 'path'], x: 160, y: 150, reach: 400, look: 'The old road, under the snow, running up to the gate. A great many feet have come up it, and every track turns off short of the towers and goes along under the wall, east or west. Not one goes between them.' },
@@ -98,7 +106,7 @@ export const northgate: RoomDef = {
       do: [{ set: 'gate.met' }, { say: 'The gate is where Fenn said it would be: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
     },
     { enter: true, if: [{ flag: 'gate.open' }], do: [{ show: 'watch' }] },
-    // The sun's name turns them; it does not relieve them. They stand aside for the ring.
+    // The sun's name turns them; it does not relieve them. With the ring, it is the word whoever posted them stands them down with.
     {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }, { not: { has: 'ring' } }],
       do: [
@@ -110,12 +118,20 @@ export const northgate: RoomDef = {
       on: 'sol', if: [{ not: { flag: 'gate.open' } }],
       do: [
         { say: 'You say the sun\'s name.' },
-        { set: 'gate.open' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'gate' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
-        { say: 'They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open.' },
+        { set: 'gate.open' }, { set: 'gate.relieved' }, { run: 'guardsGo' }, { show: 'watch' }, { sound: 'gate' }, { score: 10, id: 'gate.open' }, { quest: 'north', stage: 4 },
+        { say: 'They cannot bear it, and they stand there and bear it. The row shakes from one end to the other, and not one face turns away.\n\nThe nearest has his eyes on the ring. His jaw works, and out of him, in a voice like ice settling, comes the same word back: all of it. Then he stands his spear against the tower, upright, where the next man will find it.\n\nThe others stand theirs beside it. They go in out of the road, two to each tower, and you hear them sit down. The road between is open.' },
       ],
+    },
+    // A gate opened before the guards knew the word for what it was: it can still be said to them again.
+    {
+      on: ['sol', 'relieve', 'relieve guard', 'relieve wight', 'give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ flag: 'gate.open' }, { not: RELIEVED }, { has: 'ring' }, { knows: 'word:sol' }, HELD],
+      do: [{ set: 'gate.relieved' }, { say: 'You stand in the doorway, hold up the ring where they can see it, and say the sun\'s name again, quietly, the way you would to somebody you were letting go home.\n\nThey turn round from the wall. The nearest says the word back to you, all of it. They come out past you one at a time and stand their spears against the towers, and go in again, and sit down.' }],
     },
     // What the gate makes a person want to try. Only somebody who posted them could stand them down.
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [BROKEN], do: [{ say: 'They are sitting down, with their spears across their knees. Nobody needs to tell them anything now.' }] },
+    { on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, RELIEVED], do: [{ say: 'You hold it up in the doorway. The nearest looks at it, and goes on sitting. He has had his orders.' }] },
+    { on: ['take spear', 'pull spear', 'use spear', 'attack spear'], if: [RELIEVED], do: [{ say: 'They have been left for the next man, and you are not the next man. You leave them where they stand.' }] },
+    { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [RELIEVED], do: [{ say: 'They have been told once, and it was enough.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ flag: 'gate.open' }], do: [{ say: 'They are in the dark of their towers, facing the wall. Whatever you tell them now, they are not listening for it.' }] },
     // The ring is what they are waiting for, and it is not enough by itself: whoever posted them
     // stood them down with a word as well.
@@ -123,11 +139,13 @@ export const northgate: RoomDef = {
       on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, { not: { flag: 'gate.open' } }],
       do: [{ set: 'gate.shown' }, { say: 'You hold up your hand with the ring on it.\n\nEvery head in the row turns to it. The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits. When nothing comes he steps back into his place and lifts his spear.' }],
     },
+    { on: ['give ring', 'give ring guard', 'give ring wight', 'give ring gap'], if: [{ has: 'ring' }, { flag: 'gate.open' }], do: [{ say: 'There is nobody left in the gap to hold it up to. They are in their towers, and have done with rings.' }] },
     { on: ['give * guard', 'give * wight'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'He does not look at it. He is looking at your hand.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }, { flag: 'gate.shown' }], do: [{ say: 'You hold up the ring and tell them they are relieved. The nearest looks at it a long while. His jaw works, and a sound comes out of him like ice settling: the start of a word, as if he were waiting for you to say the rest of it. Then he lifts his spear again.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], if: [{ has: 'ring' }], do: [{ say: 'You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same.' }] },
     { on: ['relieve', 'relieve guard', 'relieve wight', 'shout', 'shout guard', 'shout wight'], do: [{ say: 'You tell them they are relieved. They come on all the same.' }] },
     { on: 'sol', if: [BROKEN], do: [{ say: 'SOL. In the towers nobody stirs. They sit with their heads against the stone.' }] },
+    { on: 'sol', if: [RELIEVED], do: [{ say: 'SOL. In the dark of the towers somebody says it back, under his breath, and nobody gets up.' }] },
     { on: 'sol', do: [{ say: 'SOL. In the dark of the towers there is a sound like a row of men turning their faces to the wall.' }] },
     { on: 'iska', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'ISKA. They stop where they stand; but they were not going anywhere. When the word lets go of them they are exactly as they were.' }] },
     { on: 'veth', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'VETH. It throws the nearest of them back a spear\'s length. They get up, without hurry, and walk back to their places in the row.' }] },

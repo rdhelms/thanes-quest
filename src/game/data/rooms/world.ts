@@ -361,7 +361,11 @@ export const pinewood: RoomDef = {
       id: 'tracks', nouns: ['tracks'], x: 180, y: 132, reach: 400, look: 'Paw prints cross the path, two sets of them, going round and round under the trees. One set is a wolf\'s, each print as broad as your hand. The other is smaller, and the claws show less.',
       lookWhen: [{ if: [{ flag: 'pinewood.clear' }], look: 'Old paw prints under the trees, filling with snow. Nothing has made new ones.' }],
       // Whoever knows her name can call her by it.
-      try: [], tryWhen: [{ if: [{ flag: 'ash.named' }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], try: ['call Ash'] }],
+      try: [], tryWhen: [
+        { if: [{ flag: 'ash.named' }, { flag: 'ash.tried' }, { not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], try: ['call Ash'] },
+        // (Until somebody has tried, the button is only for trying: whose dog she is is theirs to see.)
+        { if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], try: ['call the dog'] },
+      ],
     },
     { id: 'path', nouns: ['path'], x: 190, y: 130, reach: 400, look: 'East to the village. North, the path climbs toward a bare ridge. South, it drops into thicker trees, and somebody has been dragging things along it.' },
     { id: 'boulder', nouns: ['boulder'], x: 106, y: 150, reach: 50, look: 'A boulder the frost has split almost in two.' },
@@ -378,7 +382,7 @@ export const pinewood: RoomDef = {
     { on: 'listen', do: [{ say: 'Wind in the needles, and nothing under it.' }] },
     // Toke's dog answers to her name, and to nothing else.
     { on: ['call ash', 'say ash', 'shout ash', 'talk ash', 'sing ash', 'ask ash', 'ask dog ash', 'call dog ash', 'call wolf ash'], if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], do: [{ run: 'ashComes' }] },
-    { on: ['call', 'call dog', 'call wolf', 'sing', 'talk dog', 'shout', 'shout dog', 'pet dog', 'give dog'], if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], do: [{ say: 'The grey dog\'s ears come up at the sound of you. Then they go back down. Whatever she answers to, it is not that.' }] },
+    { on: ['call', 'call dog', 'call wolf', 'sing', 'talk dog', 'shout', 'shout dog', 'pet dog', 'give dog'], if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'ash.dead' } }, { not: { flag: 'pinewood.clear' } }], do: [{ set: 'ash.tried' }, { say: 'The grey dog\'s ears come up at the sound of you. Then they go back down. Whatever she answers to, it is not that.' }] },
     { on: 'orun', if: [{ not: { flag: 'orun.pinewood' } }], do: [{ set: 'orun.pinewood' }, { give: 'venison' }, { sound: 'take' }, { say: 'ORUN. High in the fork of a pine, where you have walked past it a dozen times, a bundle hangs wrapped in bark: a hunter\'s cache, out of the reach of wolves. Smoked venison. Toke\'s, very likely. You take one piece and leave the rest, which is nearly honest.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The wood has no more secrets, or none it is willing to part with.' }] },
   ],
@@ -665,7 +669,7 @@ export const camp: RoomDef = {
         { say: 'You go down on one knee at their dead fire, with the arrow on you the whole time, and say the spell into it, very quietly. It catches, and stands up, and stays.\n\nNobody says anything. The youngest puts her hands out to it first. Then the woman with the bow lets the string down a little, and holds one hand out to the flames, and keeps the other on the bow.\n\n"They burn again in the valley, then," says the big man. "We heard a hammer, two nights back, and thought we\'d dreamed it." He looks at you over the fire. "It doesn\'t change what we owe the farmer. But I\'ll sit by it."' },
       ],
     },
-    { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },
+    { on: ['light hearth', 'light', 'use flint hearth', 'use flint', 'give flint bandit', 'give flint reaver', 'give flint man', 'warm bandit', 'warm'], if: [{ has: 'flint' }, { quiet: false }], do: [{ flare: 'hearth' }, { say: 'You strike a spark into their laid fire. It catches, and lies down flat, and goes out, the way every fire in the valley does.\n\n"Every night," says the big man, not unkindly. "Every night the same."' }] },
     // What the three will say from where they sit, once they have said why they are here.
     { on: ['ask bandit key', 'ask reaver key', 'ask man key', 'ask person key', 'ask key'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"It\'s to our door, at home." The big man closes his hand over it. "There\'s a door. That\'s about all there is, now."' }] },
     { on: ['ask bandit eldmark', 'ask reaver eldmark', 'ask person eldmark', 'ask eldmark'], if: [{ quiet: false }, { flag: 'thieves.heard' }], do: [{ say: '"Past Eldmark, and smaller," says the big man. "You\'ll not have heard of it. Nobody will, now."' }] },

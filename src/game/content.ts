@@ -27,6 +27,7 @@ import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
 import { common } from './data/common';
 import { tidings } from './data/tidings';
+import { voices } from './data/voices';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
 import { sounds } from './data/sounds';
 import { tried } from './data/tried';
@@ -552,6 +553,7 @@ enemies.chief.hailMore = ['"Still talking," says the chief, to the others and no
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
+items.ewe.follows = { body: 'sheep', skin: 'white', hair: 'white', hairStyle: 'short', tunic: 'white', legs: 'fur', boots: 'fur' };
 
 // What people, the folk on the road and places say to whatever a typist tries (see answers.ts).
 for (const [id, does] of Object.entries(foeDoes)) if (enemies[id]) enemies[id].does = does;
@@ -670,7 +672,7 @@ const quests: Record<string, QuestDef> = {
       1: 'There is smoke from every roof, and it is still the coldest winter anyone can remember. It is colder every day. Marta says to go to the tarn and ask Fenn why: it is north-east of Hollowmere, up past Gorm\'s farm, and marked on the map.',
       2: "Fenn has set you a sum: one child, one word, one room, and every fire in a valley out. North, past a gate kept by the dead, the wind stops, and every year it stops nearer. The dead cannot stand the sun's name. It is cut under the Giant's Table, far to the south, beyond the first wall, and it shows only at night. The place is marked on the map.{veth.where}",
       3: "You have the sun's name. The gate is north: past the barrow, past the Hanging Tree, past the first wall, in the last wall you can see. It is marked on the map.",
-      4: 'The dead of the gate have gone back into their towers. The road north is open, and there is no track on it.',
+      4: 'The dead of the gate have gone into their towers. The road north is open, and there is no track on it.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north. So do you.",
       6: 'She kneels in a hollow in the snow with her hands on the drift, saying one word, without a breath between. There is a brass ring on her hand.',
       7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.',
@@ -838,6 +840,10 @@ const rules: Rule[] = [
   // costs nothing. Out where it is quiet, an hour sitting down mends a little.
   { on: ['sleep', 'sleep *'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }, { not: { flag: 'hearth.lit' } }], do: [{ say: 'There is a floor\'s worth of people nearer the fire than you would get. The bed at the back is four silver, and nobody else has asked for it.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }], do: [{ say: 'Halla would sweep round you, and then over you. The bed at the back is four silver.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ open: false }, { flag: 'hearth.lit' }, { afield: false }], do: [{ say: 'It is not a night\'s sleep you would get in here. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ open: false }, { afield: false }], do: [{ say: 'You would be cold through by midnight, in a house with no fire in it. The inn has a bed.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }], do: [{ say: 'Not out here in the snow. There is a bed made up for you by the Elder\'s hearth, in the hall, and it costs nothing.' }] },
   { on: ['sleep', 'sleep *'], if: [{ afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. For a bed, the inn has one.' }] },
   { on: ['sleep', 'sleep *'], do: [{ say: 'Lie down here and you may not get up. Find a bed: the inn has one.' }] },
@@ -911,6 +917,7 @@ const wonder: Content['wonder'] = {
     { say: 'A town, once. You have only ever heard of it as a place people came from.' },
   ],
   gap: [
+    { if: [{ flag: 'gate.relieved' }], say: 'The guards had the ring and the word, and stood their spears against the wall, and went in and sat down. The road north is open.' },
     { if: [{ flag: 'gate.open' }], say: 'The guards went back into their towers for the sun\'s name, and the road north is open.' },
     { if: [{ quest: 'north', min: 2 }], say: 'Fenn says there is a gate in the last wall, kept by men who have been dead longer than anybody remembers, and that past it the wind stops.' },
   ],
@@ -1130,6 +1137,7 @@ export const content: Content = {
   make,
   settle,
   tidings,
+  voices,
   sounds,
   hints: [
     { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },

@@ -171,7 +171,7 @@ export const hall: RoomDef = {
   things: [
     {
       id: 'hearth', nouns: ['hearth', 'ash'], x: 160, y: 106, reach: 60, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
-      look: 'A hearth you could roast an ox in. There is no fire on it, and the ash is nine days cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
+      look: 'A hearth you could roast an ox in. There is no fire on it, and the ash has long gone cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
       lookWhen: [
         { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that fire.' },
         { if: [{ flag: 'hall.laid' }], look: 'A fire is laid on the hearth, as it should be laid: kindling, and a dry log across it. It wants a spark; and it wants the spark to be let live.' },
@@ -188,7 +188,7 @@ export const hall: RoomDef = {
       id: 'rime', nouns: ['rime', 'feather'], x: 160, y: 100, reach: 400, look: 'Frost, grown on the inside of the walls in long white feathers. The feathers all lean one way, the way grass leans in a stream: toward the pallet in front of the hearth.',
       lookWhen: [{ if: [{ flag: 'marta.stopped' }], look: 'The frost feathers have gone soft at the edges. One of them lets go of the wall while you watch.' }],
     },
-    { id: 'stool', nouns: ['stool'], x: 196, y: 126, reach: 40, look: 'A three-legged stool, drawn up to the pallet. She has sat on it for nine days.' },
+    { id: 'stool', nouns: ['stool'], x: 196, y: 126, reach: 40, look: 'A three-legged stool, drawn up to the pallet, its feet in rings of clear board where the frost has grown round them. She has hardly been up off it.' },
     { id: 'throne', nouns: ['throne'], x: 258, y: 112, reach: 40, look: "The Elder's chair, carved with knotwork and capped with brass. Nobody but the Elder sits in it." },
     { id: 'banner', nouns: ['banner'], x: 160, y: 106, reach: 400, look: 'Two banners, purple and red, each with a gold lozenge: the mark of Hollowmere. They hang very still.' },
     {
@@ -280,11 +280,12 @@ export const hall: RoomDef = {
     { on: STRIKE, if: [COLD, { flag: 'marta.stopped' }], do: [{ say: 'You have nothing to strike a light with.' }] },
     {
       on: STRIKE, if: [COLD, { flag: 'hall.laid' }, { has: 'flint' }],
-      do: [{ set: 'hall.tried' }, { say: 'You strike the steel. The spark falls into the tinder, and catches; and then the little flame lies down flat, as if a wind were pressing on it, and goes out without smoking.\n\n"It won\'t take," says Marta, "while I—" and does not finish.\n\nThe hall is very quiet.' }],
+      do: [{ set: 'hall.tried' }, { flare: 'hearth' }, { say: 'You strike the steel. The spark falls into the tinder, and catches; and then the little flame lies down flat, as if a wind were pressing on it, and goes out without smoking.\n\n"It won\'t take," says Marta, "while I—" and does not finish.\n\nThe hall is very quiet.' }],
     },
-    { on: STRIKE, if: [COLD, { has: 'flint' }, WOOD], do: [{ say: 'There is nothing on the hearth yet but ash nine days cold. The wood you brought wants laying on it first.' }] },
-    { on: STRIKE, if: [COLD, { has: 'flint' }], do: [{ say: 'There is nothing on the hearth but ash nine days cold. A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square.' }] },
-    { on: STRIKE, if: [COLD], do: [{ say: 'You have nothing to strike a light with. Halla has a flint. She has had it round her neck for nine days.' }] },
+    { on: STRIKE, if: [COLD, { has: 'flint' }, WOOD], do: [{ say: 'There is nothing on the hearth yet but ash long gone cold. The wood you brought wants laying on it first.' }] },
+    { on: STRIKE, if: [COLD, { has: 'flint' }], do: [{ say: 'There is nothing on the hearth but ash long gone cold. A fire wants laying first: a log that is dry all through, and kindling split from it. There is a woodpile out in the square.' }] },
+    { on: STRIKE, if: [COLD, { flag: 'halla.met' }], do: [{ say: 'You have nothing to strike a light with. Halla, at the inn, has a flint on a string round her neck.' }] },
+    { on: STRIKE, if: [COLD], do: [{ say: 'You have nothing to strike a light with. Somebody in Hollowmere must have: there is one chimney smoking.' }] },
     { on: STRIKE, do: [{ say: 'It is burning beautifully. Leave it be.' }] },
     {
       on: OFFER, if: [COLD, { flag: 'marta.stopped' }], do: [{ say: 'She has stopped. It is for you to strike it now.' }],
@@ -305,7 +306,7 @@ export const hall: RoomDef = {
     },
     { on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }, { knows: 'word:iska' }], do: [{ say: 'You hold out the flint to her. It is her hearth.\n\nShe does not take it. "If I stop, she breathes out," says Marta. "With the lung-cold on her, and nothing to put back what it has taken." She does not look at the flint, or at you. "Bring me the bottle."' }] },
     { on: OFFER, if: [COLD, { has: 'flint' }, { flag: 'hall.laid' }], do: [{ say: 'You hold out the flint. Marta looks at it, and at you. "It won\'t take," she says, and her lips go on moving. If you knew what they were saying, you think, you would know what you were asking of her.' }] },
-    { on: OFFER, if: [COLD, { has: 'flint' }], do: [{ say: 'You hold out the flint. Marta looks at the hearth, where there is nothing but ash nine days cold, and then at you, and says nothing at all.' }] },
+    { on: OFFER, if: [COLD, { has: 'flint' }], do: [{ say: 'You hold out the flint. Marta looks at the hearth, where there is nothing but ash long gone cold, and then at you, and says nothing at all.' }] },
     { on: OFFER, if: [LIT, { has: 'flint' }], do: [{ say: '"It\'s Halla\'s," says Marta. "And she tells me she never wants to see it again."' }] },
     // Nobody walks out between her stopping and the spark.
     { zone: 'leaving', if: [{ flag: 'marta.stopped' }, COLD], do: [{ goto: 'hall', x: 120, y: 126, dir: 'right' }, { say: 'You have your hand on the door. Behind you Marta says nothing at all. You turn round.' }] },
@@ -504,7 +505,7 @@ export const inn: RoomDef = {
     { id: 'children', nouns: ['girl', 'boy'], x: 92, y: 117, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
     { id: 'counter', nouns: ['counter', 'bar'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
     { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel, and a full one.' },
-    { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a fur blanket. Four silver a night, fleas at no extra charge.' },
+    { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a red curtain and a fur blanket. Four silver a night, fleas at no extra charge.' },
     {
       id: 'chest', nouns: ['chest'], x: 44, y: 112, reach: 30, icon: 'chest', store: true, try: ['open chest'],
       look: "A plank chest at the foot of the bed, with a hasp and no lock, for lodgers' things.",
@@ -544,6 +545,7 @@ export const inn: RoomDef = {
     { on: ['sell herb', 'give herb', 'give herb halla'], if: [{ has: 'herb' }], do: [{ lose: 'herb' }, { gold: '+halla.herb' }, { sound: 'take' }, { say: '"Frostcaps!" Halla has {price:halla.herb} silver out before you have finished unwrapping them. "That\'s the stew saved. Bring more."' }] },
     // While the fires are out Gorm is here, and so is where his grain comes home to.
     { on: ['give grain', 'give grain gorm', 'use grain', 'use grain gorm', 'drop grain'], if: [{ has: 'grain' }, { near: 'gorm' }], do: [{ cmd: 'talk to gorm' }] },
+    { on: ['talk gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ cmd: 'give sheep to gorm' }] },
     { on: ['give sheep', 'give sheep gorm', 'use sheep gorm'], if: [{ has: 'ewe' }, { near: 'gorm' }], do: [{ lose: 'ewe' }, { set: 'farm.stray' }, { gold: 9 }, { give: 'cheese' }, { sound: 'quest' }, { say: 'Gorm looks at her, and at you, and at her again, as if one of you might not be real. "Bryn," he says. "That\'s Bryn. She went through the fence the night they took the grain." He gets up, Halla or no Halla, and takes her out to the pen himself. When he comes back he gives you everything he has in his pockets, which is nine silver and the end of a cheese. "I can count to four again."' }] },
     { on: ['close door', 'close'], do: [{ say: 'You shut the door. The cold stays out, for now.' }] },
     { on: ['give flint halla', 'give flint'], if: [LIT, { has: 'flint' }], do: [{ say: '"Keep it," says Halla. "I never want to strike that thing again as long as I live."' }] },
@@ -612,8 +614,8 @@ export const hut: RoomDef = {
   rules: [
     firstVisit('hut'),
     { on: ['warm', 'warm *'], if: [LIT], do: [{ say: 'You warm yourself at the hermit\'s fire. It is a very good fire.' }] },
-    { on: 'cast flame', aim: { at: 'light the hearth', use: '', nouns: ['ash'] }, if: [COLD, { near: 'hearth', d: 110 }, { not: { flag: 'hut.tried' } }], do: [{ set: 'hut.tried' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You say the spell into it, and it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with the spell.' }] },
-    { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ say: 'There is kindling in the basket, laid ready by somebody methodical. You strike a spark into it. The flame comes up, and lies down flat, and goes out.' }] },
+    { on: 'cast flame', aim: { at: 'light the hearth', use: '', nouns: ['ash'] }, if: [COLD, { near: 'hearth', d: 110 }, { not: { flag: 'hut.tried' } }], do: [{ set: 'hut.tried' }, { flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You say the spell into it, and it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with the spell.' }] },
+    { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You strike a spark into it. The flame comes up, and lies down flat, and goes out.' }] },
     ...fennRules,
     { on: ['buy', 'buy *', 'learn'], if: [{ not: { near: 'fenn', d: 400 } }], do: [{ say: 'There is nobody here to sell you anything. The books look at you from the shelves.' }] },
     { on: ['sleep', 'sleep bed'], if: [{ near: 'fenn', d: 400 }], do: [{ say: '"That\'s my bed," says Fenn, "and I may want it some day."' }] },

@@ -243,7 +243,7 @@ describe('what is offered in a fight', () => {
     const shell = new Shell(content, { get: (k) => kept.get(k) ?? null, set: (k, v) => void kept.set(k, v) }, false, behaviours);
     shell.modals = [];
     const sim = shell.sim;
-    sim.state.flags['ash.named'] = true;
+    sim.state.flags['ash.named'] = sim.state.flags['ash.tried'] = true;
     sim.enterRoom('pinewood', 130, 128);
     shell.modals = [];
     for (const a of sim.rs.actors) if (a.kind === 'enemy') [a.ai.seen, a.ai.calm] = [1, 0];
