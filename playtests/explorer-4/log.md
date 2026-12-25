@@ -817,3 +817,32 @@ HIS KNEES. Will have to be told. That's as good as writing gets in this form.
 
 - DOESN'T FIT: next topic along, THE ELDER: "I asked her to marry me once. She said she'd sooner marry the weather. She was right, too." As if I'd never said it. She wasn't right! He's just learned she wasn't!
 - DOESN'T FIT: PUT GREYBACK CLOAK IN CHEST put my GREY WOOL cloak in. Two cloaks and it always picks the wrong one.
+
+## 8h30 to 8h54. The Broken Marker, the Gate, and the Hollow
+
+The Broken Marker: another dead man for Marta, 55 silver. Fire and SOL. "For a breath it is noon in the ruin, and the shadows of walls that are no longer there lie across the snow, as sharp as the ones that are." Very fine, and I only got it because I'd killed him already and the word had nothing to do. Reward for wasting a word!
+
+The Gate. RELIEVE THE GUARD with the ring on: "The nearest looks at the ring on your hand, and lifts his spear all the same." So it has changed since I came without the ring. And then SOL: "They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open." All right... but.
+- DOESN'T FIT / disappointment: I'd worked out on day three that they want relieving. I've got the Thane's ring. I came with the RIGHT ANSWER and the lock takes the key Fenn told me about, which is to blind them. It's in the dark, facing the wall, unrelieved. "Whatever you tell them now, they are not listening for it." It knows what I want. I hope it's saving it.
+- TELL THE DEAD THE GATE IS OPEN: "The guards went back into their towers for the sun's name, and the road north is open." That's an answer for someone asking for a hint. The dead still stand with their noses to the rock beside an open gate! They've been walking for a generation to get through it. Do they want through or don't they? That's a hole.
+
+North of the wall: "...thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from. The word is ORUN. It shows what is hidden." I thought of him before it told me to; would cut "thinking about Fenn" down to nothing but I see why.
+
+"You know when you have come into it, because the wind stops. It does not die down. It stops, the way the snow stopped at the watchtower." And it's drawn, snow hanging in the air (shot: where-the-wind-stops), a town on the skyline "and no smoke over any of it". LISTEN: "Nothing. No wind. You can hear your own eyelids." IVAR'S WORDS. TAKE SNOWFLAKE: "It is like taking hold of a nail driven into the air. It does not come." I typed that as a joke.
+TOLD: snow standing in the air like flies in amber, quiet enough to hear your eyelids. HELD, to the letter.
+
+ORUN: "The footprints show... hers, and the small ones, which have begun to drag." Oh no. "After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something."
+
+Oh no.
+
+A raven with its wings half open "at the top of a beat". VETH pushes a path through the hanging snow, "the flakes go aside like a crowd". Three words, each doing its own work. SOL lights every flake "like a room full of candles." I know all these rules. Nobody's explaining anything to me now.
+
+"Then you hear it, before you see anything: a small dry sound, over and over, like ice settling in a cold night, with no space at all between one and the next." She. Kneeling. "Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing." "On one of her hands is a brass ring. You look at your own hand." 
+
+(shot: the-hollow) ORUN clears the drift like a window: "Under her hands a small boy lies curled on his side, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished."
+
+WOW. There it is. That's the word I've been holding off using. I'd got as far as "the last Thane is holding something" and I'd assumed a monster, a winter, a god. It's a child. It's the same thing. It was always the same thing. One kid with his breath halfway out and she's stopped the whole world sooner than let him finish it. Eighty years of winters, a wall of the dead who can't go, for that. And you can't even be angry with her, because I'd met Marta first.
+
+Surprising? I'd have sworn I had it. Inevitable? Every single line about small footprints and long breaths.
+
+I'm thinking about the coal. "One, and what you can carry in your arms." HA. Marta said it as a rule in passing. I don't need to carry fire up here. I can carry HIM to the fire.
