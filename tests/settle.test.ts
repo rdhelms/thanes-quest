@@ -164,7 +164,7 @@ describe('houses in the long winter', () => {
     sim.p.inv.smokedmeat = 1;
     while (sim.daylight() < 1) sim.state.tick += 100;
     let lines = 0;
-    while (!sim.state.flags[`back.${CROFT}.lit`] && lines++ < 20) {
+    while (testOf(sim, { settle: 'want' }) && lines++ < 20) {
       sim.p.inv.firewood = Math.max(1, sim.p.inv.firewood ?? 0);
       for (const line of ['mend the roof', 'stack wood', 'hang food', 'light the fire in the hut']) type(sim, line);
     }

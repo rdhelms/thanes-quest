@@ -478,6 +478,13 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
   };
 }
 
+/** The ways round, where a place is shut on one side: whichever ways across it lead somewhere that is open on that side. */
+export function waysRound(c: Content, room: string, side: Side): Side[] {
+  const exits = roomOf(c, room)?.exits ?? {};
+  if (exits[side]) return [];
+  return (side === 'n' || side === 's' ? (['w', 'e'] as const) : (['n', 's'] as const)).filter((s) => exits[s] && roomOf(c, exits[s]!)?.exits?.[side]);
+}
+
 /**
  * From a place under the wall of a march, the nearest way through that same stretch of wall:
  * a pass, or a gate made by hand. Which way along the wall it lies, how far, and where.

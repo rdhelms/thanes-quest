@@ -21,7 +21,8 @@ Three things are kept in Hollowmere, and nobody knows who for.
   everybody says a different thing.
 - **The swept place.** In the barrow one place among the dead is kept swept clean, with nobody in
   it. The Elder before Marta gave her a broom and showed it to her. Marta has swept it forty years
-  and worn out eleven brooms.
+  and worn out eleven brooms. All Hollowmere leans on the stone to let her in, spring and autumn. In
+  the winter she sweeps the step.
 - **The ring.** Thane is an old word: whoever the valley sent when a thing had to be gone and seen
   to. There has not been one in Hollowmere since before the hall was built. The Elder keeps a brass
   ring by for when there is.

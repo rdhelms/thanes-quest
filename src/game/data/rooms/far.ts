@@ -204,6 +204,8 @@ const rapt: [string, string] = [
 
 export const dolmen: RoomDef = {
   id: 'dolmen',
+  // The rune shows after dark, until it has been read.
+  waits: [{ for: 'night', if: [{ not: { knows: 'word:sol' } }] }],
   mark: 'table',
   music: 'wild',
   name: "The Giant's Table",
@@ -238,7 +240,7 @@ export const dolmen: RoomDef = {
   things: [
     { id: 'table', nouns: ['table', 'dolmen', 'menhir', 'boulder'], x: 160, y: 128, reach: 400, look: 'The capstone alone must weigh as much as the Elder\'s hall, and it lies up there as level as a board.', lookWhen: [{ if: [{ night: true }], look: 'The capstone alone must weigh as much as the Elder\'s hall. Under it, on the smooth face, a rune has lit: dull red, like a coal seen through a hand. Up close it might be read.' }] },
     {
-      id: 'rune', nouns: ['rune', 'inscription', 'light'], x: 160, y: 130, reach: 36, try: ['read rune', 'wait'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }, { if: [{ night: true }], try: ['read rune'] }],
+      id: 'rune', nouns: ['rune', 'inscription', 'light'], x: 160, y: 130, reach: 36, try: ['read rune'], tryWhen: [{ if: [{ knows: 'word:sol' }], try: [] }],
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },
@@ -263,7 +265,7 @@ export const dolmen: RoomDef = {
     { on: ['climb table', 'climb menhir', 'climb boulder', 'climb'], do: [{ die: 'You get up one of the uprights by fingertips and bad judgement, and stand on the capstone, lord of all you survey. It is the wind that takes you off it. It is a very long way down, onto very old rock.' }] },
     { on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
     {
-      on: ['sit', 'sit table', 'sleep', 'wait'], if: [{ night: false }, { not: { knows: 'word:sol' } }],
+      on: ['sit', 'sit table', 'sleep', 'wait', 'wait|sit|watch|camp|sleep nightfall'], if: [{ night: false }, { not: { knows: 'word:sol' } }],
       do: [{ set: 'hero.pose', to: 'sit' }, { run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
     },
     { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },

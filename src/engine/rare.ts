@@ -7,7 +7,7 @@ import { kindAt } from './frontier';
 import { practiseOnce } from './growth';
 import { heightAt, inLand } from './land';
 import { mix } from './noise';
-import { lieOf, sightline } from './outlook';
+import { sightline } from './outlook';
 import { DAY_LENGTH, type Sim } from './sim';
 import { thawAt } from './thaw';
 import { skyHere, skylineLost } from './weather';
@@ -75,11 +75,6 @@ export function rareTick(sim: Sim): void {
   if (!at) return;
   const w = sim.content.land.words.say;
   const f = sim.state.flags;
-  const lost = skylineLost(sim);
-  if (lost !== !!f['land.lost']) {
-    f['land.lost'] = lost;
-    if (!lost && sim.daylight() > 0.35) sim.note(`${w.clears} ${lieOf(sim, ...at, 'n')}`.trim());
-  }
   const day = dayOf(sim.state.tick);
   if (auroraUp(sim) && f['aurora.day'] !== day) {
     sim.note(f['aurora.day'] === undefined ? w.auroraFirst : thawAt(sim) ? w.auroraThaw : w.aurora);

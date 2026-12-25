@@ -127,7 +127,7 @@ export const chars: Record<string, CharDef> = {
       fenn: `"The hermit, from down by the tarn. He's as mad as a spring hare. He taught half this village its letters, and none of us any manners."`,
       barrow: [
         { if: CAME, say: `"We all went up. Every one of us, the little ones too. I never saw that stone moved for anybody I hadn't known all my life, and I never was so sure it was right."` },
-        { say: `"That's the mound up north, where we put our dead. Marta goes up with a broom, spring and autumn. I asked her once what she sweeps. She said: the floor."` },
+        { say: `"That's the mound up north, where we put our dead. We all go up and lean on the stone, spring and autumn, and Marta goes in with a broom. I asked her once what she sweeps. She said: the floor."` },
       ],
       cup: [
         { if: [{ flag: 'home.cup' }], say: `"You drank it. I saw you. I waited for the roof to come down, and Halla just filled it again."` },
@@ -431,8 +431,8 @@ export const chars: Record<string, CharDef> = {
       barrow: [
         { if: CAME, say: SHE_CAME },
         { if: [{ flag: 'boy.home' }, THAW], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing." Marta looks at the fire. "It was swept for more than him. There's room beside him yet, and I sweep it. It isn't for you or me to say that nobody's coming."` },
-        { if: [{ flag: 'sol.said' }, THAW], say: `"I went up and swept it, the morning the wind changed. I shall go on. It isn't for you or me to say that nobody's coming."` },
-        { if: [LIT], say: `"I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty. She didn't know who for." Marta looks at the fire. "I don't either. I sweep it."` },
+        { if: [{ flag: 'sol.said' }, THAW], say: `"I went up the morning the wind changed, and swept as far as the stone. They'll open it for me in the spring, and I shall do the rest. It isn't for you or me to say that nobody's coming."` },
+        { if: [LIT], say: `"They open it for me spring and autumn. I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty. She didn't know who for." Marta looks at the fire. "I don't either. I sweep it."` },
         { say: `"It's where we put our dead. I don't intend to have it opened this winter."` },
       ],
       hearth: [
@@ -1330,11 +1330,16 @@ export const chars: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'red', hairStyle: 'long', tunic: 'leather', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A weathered woman in a coat made of several animals, none of them recently alive. She has a skinning knife in one hand and seems to have forgotten it is there.',
     lookParts: [
-      { if: [{ quest: 'greyback', is: 3 }], look: 'Through the door behind her you can see a dog\'s collar on a peg, with a broken yellow tooth threaded on it.' },
-      { if: [{ not: { quest: 'greyback', is: 3 } }], look: 'Through the door behind her you can see a dog\'s collar, hanging on a peg.' },
+      { if: [{ quest: 'greyback', is: 3 }, { not: { flag: 'greyback.fed' } }], look: 'Through the door behind her you can see a dog\'s collar on a peg, with a broken yellow tooth threaded on it.' },
+      { if: [{ any: [{ not: { quest: 'greyback', is: 3 } }, { flag: 'greyback.fed' }] }], look: 'Through the door behind her you can see a dog\'s collar, hanging on a peg.' },
     ],
     talk: [
       { if: [{ not: { flag: 'brekka.met' } }], say: `"Well, here's a face." She looks you over the way she might look over a pelt. "I'm Brekka. I trap, and I skin what I trap, and I keep to myself. You're the first thing on two legs I've seen since the leaves fell that wasn't dead or trying to rob me." She waits. "You're not trying to rob me. Good. Then we can trade."`, do: [{ set: 'brekka.met' }, { run: 'home', arg: 'brekka' }] },
+      {
+        if: [{ quest: 'greyback', is: 2 }, { flag: 'greyback.fed' }],
+        say: `"Fed him?" She makes you tell it twice, and the second time she wants to know which eye. Then she is quiet for a while.\n\n"Left," she says. "That's where Stone had hold of him, six winters back. So he can't see to hunt, and he follows my lines, and eats what I've caught for him." She looks at the collar on its peg. "I skin forty hares a month. He can have what's inside them. I'll leave it out by the crags."\n\nShe takes a white skin down off the wall and puts it into your arms. "I'd have made you something out of him. You'll have to make do with this one."`,
+        do: [{ give: 'bearskin' }, { quest: 'greyback', stage: 3 }, { score: 8, id: 'greyback.done' }, { set: 'goal.brekka', to: false }],
+      },
       {
         if: [{ quest: 'greyback', is: 2 }],
         say: `"Dead? The Greyback?" She makes you tell it twice, and the second time she wants the details. Then she is gone, with a sledge and a knife, and back before dark with the hide. She cuts and stitches by the fire while you wait, and does not say a word until it is done. "There." She hangs it round your shoulders. "He kept me cold for six winters. He can keep you warm."\n\nThen she opens her other hand. In it is a dog's tooth, broken off short, yellow with age.\n\n"It was in the scar," she says. "Under the eye. It's been in there six winters." She sits a while, turning it over. "He couldn't see on that side. He couldn't hunt. So he followed my lines, and ate what I'd caught for him."\n\nShe gets up and threads the tooth onto the collar on the peg by the door.\n\n"Stone did that," she says. "Good dog."`,
@@ -1352,10 +1357,12 @@ export const chars: Record<string, CharDef> = {
           say: `"The white ones I can live with. There's one bear I'd pay to see dead. A grey one, old, with a scar across his face, bigger than any white bear you've met. He follows my trap-lines and eats what I catch, and last month he ate the dog." She spits. "He dens in the crags. Kill the Greyback, and I'll make you something from his hide that you'll not be sorry to own."`,
           do: [{ run: 'haunt', arg: 'greyback' }, { quest: 'greyback', stage: 1 }, { score: 2, id: 'greyback.start' }],
         },
-        { if: [{ quest: 'greyback', is: 1 }], say: `"He dens in the crags. You won't have to look hard for him; he'll find you. Keep your guard up. He swings slow, but he only has to land once." She looks at the peg by the door. "He landed once on Stone."` },
+        { if: [{ quest: 'greyback', is: 1 }], say: `"He dens in the crags. You won't have to look hard for him; he'll find you. Keep your guard up. He swings slow, but he only has to land once." She looks at the peg by the door. "He landed once on Stone. The only thing I ever saw stop him was meat."` },
+        { if: [{ flag: 'greyback.fed' }], say: `"The white ones? Big as a shed, and bad-tempered about being woken. The grey one's no trouble now. He's only old."` },
         { say: `"White, big as a shed, and bad-tempered about being woken. Stay in front of one and keep your guard up: it swings slow, but it only has to land once."` },
       ],
       dog: [
+        { if: [{ quest: 'greyback', is: 3 }, { flag: 'greyback.fed' }], say: `"Stone." She looks at the collar by the door. "He took that bear's eye, and it cost me six winters of hares. I'd not have told him so."` },
         { if: [{ quest: 'greyback', is: 3 }], say: `"Stone." She touches the tooth on the collar by the door. "He had the last word. He generally did. He'd have liked that cloak; he liked anything that smelled of bear, right up to the end."` },
         { say: `"Stone. Ugly as a boot, and worth two of me on a trap-line." She looks at the peg by the door, where a collar hangs. "Six winters he kept that bear off the catch. The seventh, he was slower."` },
       ],

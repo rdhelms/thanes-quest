@@ -507,7 +507,6 @@ export const tower: RoomDef = {
       // A fire of your own, by the stone, for as long as nobody says the word over it.
       { if: [{ flag: 'tower.fire' }], props: [{ t: 'campfire', x: 126, y: 146, v: 'kettle' }] },
     ],
-    lights: [{ x: 244, y: 140, r: 30, i: 0.6, kind: 'warm' }],
   },
   // He keeps his fire and leaves the road alone: only somebody who comes up to his camp, or goes for him, is shot at.
   spawns: [{ id: 'lookout', kind: 'lookout', x: 270, y: 150, post: 60 }],
@@ -793,7 +792,7 @@ export const barrow: RoomDef = {
   },
   things: [
     {
-      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it and the frost in the cut shining. It would take a great many people leaning on it together to move it.',
+      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it, like a name, and the frost in the cut shining. All Hollowmere has to lean on it together to move it. They come up and do that spring and autumn, and when there is somebody to carry in.',
       lookWhen: [{ if: CAME, look: 'The great stone has been moved, and set back, not long ago: the frost is broken all round its edge, and there are the marks of rollers in the slush.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     { id: 'mound', nouns: ['barrow'], x: 160, y: 120, reach: 400, look: 'A barrow: a hill somebody built, to put people in. Forty generations of Hollowmere are under it, the Elder says, and room kept for the rest.' },
@@ -818,14 +817,13 @@ export const barrow: RoomDef = {
       on: 'orun', if: [...CAME, { not: { flag: 'barrow.looked' } }],
       do: [{ set: 'barrow.looked' }, { sound: 'quest' }, { score: 5, id: 'barrow.looked' }, { say: 'You stand at the door and say ORUN.\n\nThe place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child\'s blanket you have seen before, on a pallet by the Elder\'s hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning.' }],
     },
-    { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. Somebody has been up since, and swept round them.' }] },
-    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean. A birch broom leans in the corner. It has been used this week.' }] },
-    { on: 'orun', if: [{ flag: 'sol.said' }], do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it. A birch broom leans in the corner. It has been used this week.' }] },
+    { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. The floor has been swept round them.' }] },
+    { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
-    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. It was set there by a whole village leaning on it together, and it wants the same again before it will move. That is rather the point of it.' }] },
+    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. One word is not a village. It is opened spring and autumn, and for the dead, and nobody living has any business in there before that. The way north goes round the mound, by the ridge or by the tarn.' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
-    { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village carrying one of them. It is not for one person with cold hands.' }] },
+    { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.' }] },
     { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: THAW }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
   ],

@@ -1060,6 +1060,8 @@ export const frontier: FrontierDef = {
       nobody: 'There is nobody here who would take silver to go.',
       lured: 'You throw %s out as far as you can, past them. One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow.',
       luredOne: 'You throw %s out as far as you can. The wolf looks at it, and at you, and goes after it, and keeps going with it. It will be back, but not before tomorrow.',
+      luredBear: 'You throw %s out as far as you can. The bear looks at it, and at you, and goes after it in its own time, and lies down over it a good way off. It will be back, but not before tomorrow.',
+      luredWanted: 'Unless it comes back to a fire. No beast will lie down where there has been one.',
       nothing: 'There is nothing here to throw meat to.',
       noMeat: 'You have no meat to throw.',
     },

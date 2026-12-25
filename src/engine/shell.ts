@@ -9,6 +9,7 @@ import { hangs, type Cue } from './heard';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
+import { offerLabel } from './leave';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { PH, PW } from './scene';
@@ -1383,7 +1384,7 @@ export class Shell {
       const it = c.items[id];
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
-    for (const o of c.offers ?? []) if (all(sim, o.if)) here.push({ label: o.label, line: o.say });
+    for (const o of c.offers ?? []) if (all(sim, o.if)) here.push({ label: offerLabel(sim, o.label), line: o.say });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));

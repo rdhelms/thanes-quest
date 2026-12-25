@@ -6,7 +6,7 @@
 import { depthOf, keeperAt, parseWild, roomOf, wayTo, wildId } from './frontier';
 import { plural } from './combat';
 import { mix } from './noise';
-import { byRoad, calledIn, lacking, listed, lived, nameOf, num, placeOn, places, roadWays, settled, supply, waitsFor, wants, wintry, count, type Place } from './settle';
+import { byRoad, calledIn, lacking, listed, lived, nameOf, num, placeOn, places, ready, roadWays, settled, supply, waitsFor, wants, wintry, count, type Place } from './settle';
 import { ahead, skyNow } from './weather';
 import { herdOf } from './wildlife';
 import type { Sim } from './sim';
@@ -121,8 +121,8 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     const put = { p: calledIn(sim, waits), d: wayTo(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
     // Whoever holds it might be got to go without a fight, and so it is said.
     const go = held.length ? sim.content.enemies[held[0].kind].leaves : undefined;
-    const house = (): string => say(num(sim, waits.id, 'lit') ? 'wait.lit' : held.length ? 'wait.held' : waits.kind === 'home' ? 'wait.beside' : 'wait.house', { ...put, g: go ? say(`wait.${go}`) : '' });
-    if (!word) return say(num(sim, waits.id, 'lit') ? 'wait.lit' : 'wait.hello', put);
+    const house = (): string => say(ready(sim, waits) ? 'wait.lit' : held.length ? 'wait.held' : waits.kind === 'home' ? 'wait.beside' : 'wait.house', { ...put, g: go ? say(`wait.${go}`) : '' });
+    if (!word) return say(ready(sim, waits) ? 'wait.lit' : num(sim, waits.id, 'roof') ? 'wait.begun' : 'wait.hello', put);
     const about = subjectOf(sim, waits, word);
     if (about?.startsWith('person:')) return about.slice(7) === who ? say('wait.hello') : person(about.slice(7));
     switch (about) {

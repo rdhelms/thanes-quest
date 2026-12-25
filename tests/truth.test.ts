@@ -129,9 +129,9 @@ describe('the second story', () => {
     tree.state.flags['tree.cut'] = true;
     expect(offered(tree)).not.toContain('cut rope');
     const table = thane('dolmen', 160, 136);
-    expect(offered(table)).toContain('wait');
+    expect(offered(table)).toContain('wait until night');
     table.teach('word:sol');
-    expect(offered(table)).not.toContain('wait');
+    expect(offered(table)).not.toContain('wait until night');
     expect(offered(table)).not.toContain('read rune');
   });
 

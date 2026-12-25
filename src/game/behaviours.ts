@@ -4,19 +4,20 @@
 import { hostile, mend, threat } from '../engine/combat';
 import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
-import { goHome, lure, payOff } from '../engine/leave';
+import { goHome, lure, payOff, smokedOut } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
-import { burns, camp, coldOn, douse, drift, feed, fireNear, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
+import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, tamed, type Step } from '../engine/settle';
+import { carrierSays, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
-import { noFireHere, stormLeft } from '../engine/weather';
+import { awaits, waitFor } from '../engine/waiting';
+import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
 
 export { wayTo };
 
@@ -32,6 +33,13 @@ export const wantsDoing = (sim: Sim, x: number, y: number): boolean =>
   !sim.state.rooms[wildId(x, y)]?.dead.length &&
   !tamed(sim, wildId(x, y)) &&
   !!roomOf(sim.content, wildId(x, y))?.spawns?.some((s) => !s.when && sim.content.enemies[s.kind]?.ai !== 'prey' && !sim.content.enemies[s.kind]?.habit && all(sim, s.if));
+/** Can whatever keeps a place be got to go without coming to blows: all of it for silver, or all for meat, or by the sun's name? */
+export function peaceable(sim: Sim, id: string): boolean {
+  const kinds = (roomOf(sim.content, id)?.spawns ?? []).filter((s) => !s.when && all(sim, s.if)).map((s) => sim.content.enemies[s.kind]).filter((e) => e && e.ai !== 'prey' && !e.habit);
+  const sun = kinds.filter((e) => e.undead);
+  const rest = kinds.filter((e) => !e.undead);
+  return (!sun.length || sim.p.words.includes('word:sol')) && rest.every((e) => e.leaves && e.leaves === rest[0].leaves);
+}
 /** She names it: the job is that place, and it is on the map. */
 export function setJob(sim: Sim, found: { x: number; y: number; kind: string }, who: string): void {
   const f = sim.state.flags;
@@ -312,8 +320,27 @@ export const behaviours: Record<string, Behaviour> = {
     const phase = ((sim.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
     const until = arg === 'dusk' ? 0.66 : arg === 'dawn' ? 0.01 : arg === 'light' ? 0.95 : null;
     const ticks = until !== null ? Math.round((((until - phase + 1) % 1) || 1) * DAY_LENGTH) : Number(arg ?? 0);
+    // Whoever waits beside a fire of their own keeps it in.
+    if (fireNear(sim)) feed(sim, sim.state.tick + ticks + 400);
     // Wounds mend and breath comes back, as they would have standing still that long.
     sim.passTime(ticks);
+  },
+
+  /** Wait until it is `night`, `day`, or `clear` overhead (or, by day, until the skyline can be seen). */
+  waitTill: (sim, arg) => {
+    const f = sim.state.flags;
+    const fire = fireNear(sim);
+    const roof = sim.room.scene.kind !== 'outdoor';
+    f['hero.pose'] = 'sit';
+    if (arg === 'day' && sim.daylight() >= 0.35) behaviours.pass(sim, 'light');
+    else if (arg === 'clear') {
+      const what = sim.daylight() < 0.35 ? 'sky' : 'view';
+      if (!skylineLost(sim) && !awaits(sim, 'sky')) return sim.say('It is as clear as it is going to be.');
+      if (!waitFor(sim, what)) return sim.say('You wait two days for it, and it does not clear.');
+      return sim.say(what === 'sky' ? 'You wait, looking up now and then. In the end the cloud goes over, and there are stars.' : 'You wait, looking out now and then. In the end it lifts, and you can see a long way.');
+    } else waitFor(sim, arg === 'night' ? 'night' : 'day');
+    const by = fire ? 'You sit by the fire, and feed it, and wait. ' : roof ? 'You sit down and wait. ' : 'You wait, and stamp your feet, and wait. ';
+    sim.say(by + (arg === 'night' ? 'The light goes.' : 'In the end it gets light.'));
   },
 
   /** A shrine in the wild: once a day it mends whoever asks, and stands over them for a while. */
@@ -584,7 +611,13 @@ export const behaviours: Record<string, Behaviour> = {
     // Where there are trees, a traveller who knows the country takes an armful on for later.
     const more = trees && !carried && sim.fits(c.fuel) ? (sim.give(c.fuel), ' You break an armful more to carry, for somewhere there are no trees.') : '';
     const tip = first ? ' Sit by it a while, or sleep by it, if it is night.' : '';
-    sim.say(lit + more + tip);
+    // A fire where beasts had lain, while they were off after meat: they will not have the place again.
+    const off = smokedOut(sim);
+    sim.say(lit + more + (off ? ' Whatever had its ground here will smell this for a week, and lie up somewhere else.' : tip));
+    if (off && sim.state.flags['bounty.room'] === sim.state.room && !sim.state.flags['bounty.done']) {
+      sim.state.flags['bounty.news'] = ` ${sim.text('bounty.smoked')}`;
+      behaviours.bountyCheck(sim);
+    }
   },
 
   // A home of the player's own (see HomeDef): its fire, its wood, its bed, its name, and what is put up in it.
@@ -763,7 +796,7 @@ export const behaviours: Record<string, Behaviour> = {
       'Numb. You cannot feel your hands or your feet, and every step comes slower. The cold will not kill you by itself; it will leave you nothing to fight with. A fire.',
     ];
     const wear = worn >= 60 ? ' What you have on keeps most of the wind out.' : worn >= 30 ? ' What you have on keeps some of the wind out.' : worn > 0 ? ' What you have on keeps a little of the wind out.' : out ? ' Your cloak has seen better winters, and keeps out very little.' : '';
-    const fire = fireNear(sim) && s > 0 ? ' The fire is getting into you.' : '';
+    const fire = fireNear(sim) && s > 0 ? ' The fire is getting into you.' : out && drift(sim) < 0 && inLee(sim) ? ' Close in under the wall here, you are out of the worst of the wind.' : '';
     sim.say(`${how[s]}${wear}${fire}`);
   },
 
@@ -794,6 +827,7 @@ export const behaviours: Record<string, Behaviour> = {
     else if (what === 'mark') settleMark(sim);
     else if (what === 'ask') settleAsk(sim);
     else if (what === 'sleep') settleSleep(sim);
+    else if (what === 'wait') settleWait(sim);
     else if (what === 'keep') settleKeep(sim);
     else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, sim.state.room) ? 'theirs' : 'taken']);
     else if (what === 'need') needs(sim);
@@ -926,7 +960,9 @@ export const behaviours: Record<string, Behaviour> = {
     // The first time, it is the reavers with the sledge, who have been sitting there a fortnight.
     const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
     const at = bier && parseWild(bier);
-    const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'bier' } : findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
+    // Whoever has asked for gentle fights is sent first where it can be done without one.
+    const words = (x: number, y: number): boolean => fresh(x, y) && peaceable(sim, wildId(x, y));
+    const found = at && fresh(at[0], at[1]) ? { x: at[0], y: at[1], kind: 'bier' } : (f.gentle ? findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, words) : null) ?? findNear(sim.content, 0, 0, BOUNTY_KINDS, 20, ring, fresh);
     if (!found) sim.say(sim.text('bounty.none'), who);
     else setJob(sim, found, who);
   },

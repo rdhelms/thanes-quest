@@ -594,7 +594,8 @@ describe('things found in QA', () => {
       const walk = sim.drain().find((e) => e.t === 'walk');
       expect(walk, line).toMatchObject({ side: { north: 'n', 'go west': 'w', s: 's', 'walk east': 'e' }[line] });
     }
-    expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north')]);
+    // Shut on one side, a place says which way goes round.
+    expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north') + ' You can get round by the west or the east.']);
     const exits = type(sim, 'exits')[0];
     expect(exits).toContain(`North: ${road('wild_0_1')}, the road to Hollowmere.`);
     expect(exits).toContain(`West: ${road('wild_-1_2')}, the road to the hollow.`);
@@ -2361,8 +2362,8 @@ describe('the fourth word', () => {
   it('can be waited for, under the capstone, as the place says', () => {
     const sim = game('dolmen', 160, 136);
     expect(sim.daylight()).toBe(1);
-    expect(offered(sim)).toContain('wait');
-    expect(type(sim, 'wait').join(' ')).toContain('something has begun to glow');
+    expect(offered(sim)).toContain('wait until night');
+    expect(type(sim, 'wait until night').join(' ')).toContain('something has begun to glow');
     expect(sim.daylight()).toBeLessThan(0.35);
     expect(type(sim, 'look')[0]).toContain('a rune has lit');
     // Once it is dark, waiting does not skip a night and a day.
@@ -4304,7 +4305,7 @@ describe('the hollow', () => {
     rested(sim);
     expect(type(sim, 'orun')[0]).toContain('The place that was kept swept is not empty any more');
     rested(sim);
-    expect(type(sim, 'orun')[0]).toContain('Somebody has been up since, and swept round them');
+    expect(type(sim, 'orun')[0]).toContain('The floor has been swept round them');
     // The feast is not over until the Thane has sat down at it: Marta tells the rest later.
     sim.state.flags['hall.thaw'] = false;
     sim.enterRoom('hall', 200, 124);

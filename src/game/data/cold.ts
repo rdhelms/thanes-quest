@@ -95,6 +95,12 @@ export const coldRules: Rule[] = [
   { on: ['look hearth'], if: [{ fire: true }, { not: { near: 'campfire', d: 80 } }], do: [{ say: 'A fire, and the snow round it gone to slush. It is warm here.' }] },
   { on: ['douse hearth', 'douse', 'attack hearth', 'use snow hearth', 'drop snow hearth'], if: [{ near: 'campfire', d: 60 }], do: [{ run: 'douseFire' }] },
   { on: ['douse hearth', 'douse'], do: [{ say: 'There is no fire of yours here to put out, and nobody would thank you for putting out theirs.' }] },
+  // Waiting for an hour, or for the sky, is waiting until it comes: with the fire kept in, if there is one.
+  { on: ['wait|sit|watch|camp daybreak'], if: [...OUT, { fire: true }, { calm: true }, { night: true }], do: [{ run: 'sleepOut' }] },
+  { on: ['wait|sit|watch|camp daybreak'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'day' }] },
+  { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }, { night: true }], do: [{ say: 'It is dark already.' }] },
+  { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'night' }] },
+  { on: ['wait|sit|watch|camp clearsky'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'clear' }] },
   // Resting: by a fire, out here, a night can be slept through, or an hour sat out.
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }, { night: true }], do: [{ run: 'sleepOut' }] },
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }], do: [{ run: 'sitOut' }] },

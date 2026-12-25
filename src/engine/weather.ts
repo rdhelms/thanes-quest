@@ -457,15 +457,23 @@ const pick = (list: string[], sim: Sim): string => {
   return list[mix(...at, Math.floor(sim.state.tick / (sim.content.weather!.slot)), 31) % list.length];
 };
 
-/** LOOK's sentence for the weather here, and the signs of what is coming. */
+/**
+ * LOOK's sentence for the weather here, and the signs of what is coming. It is one sky over the whole
+ * country: what has been told of it once is not told again from the next place along, until it changes.
+ */
 export function skyLook(sim: Sim, ravens: boolean): string {
   const k = skyHere(sim);
   if (!k) return '';
   const d = defOf(sim, k);
   const night = sim.daylight() < 0.35;
+  const way = d.sight && !broken(sim) ? windowNear(sim) : null;
+  const f = sim.state.flags;
+  const sky = [k, night, broken(sim), stilled(sim), way, ...signs(sim, ravens)].join();
+  if (f['sky.told'] === sky && f['sky.at'] !== sim.state.room) return '';
+  f['sky.told'] = sky;
+  f['sky.at'] = sim.state.room;
   const w = sim.content.weather!.words;
   const now = broken(sim) && (d.cloud || d.sight) ? String(k === 'fog' ? w.solFogLook : night ? w.solNightLook : w.solLook) : stilled(sim) && d.fall ? String(w.stillLook) : pick(night && d.lookNight ? d.lookNight : d.look, sim);
-  const way = d.sight && !broken(sim) ? windowNear(sim) : null;
   const window = way ? [way === 'here' ? String(w.windowHere) : String(w.window).replace('%s', way)] : [];
   return [now, ...window, ...signs(sim, ravens)].join(' ');
 }
@@ -488,15 +496,20 @@ export function skyTime(sim: Sim): string {
   return k ? defOf(sim, k).time : '';
 }
 
-/** Each tick: a change in the weather is said, out in it. */
+/** Weather that changes what can be seen, or done, or lived through: the rest is in the picture, and in LOOK. */
+const matters = (k: SkyKind): boolean => k !== 'clear' && k !== 'overcast' && k !== 'snow';
+
+/** Each tick: a change in the weather that matters is said, out in it, and in other words than the last. */
 export function weatherTick(sim: Sim): void {
   const w = sim.content.weather;
   if (!w || sim.state.tick % w.slot || !skyOn(sim)) return;
   const [was, now] = [skyAt(sim, sim.state.tick - 1), skyAt(sim, sim.state.tick)];
-  if (was === now) return;
+  if (was === now || !(matters(was) || matters(now))) return;
   // Prints on the ground are the first thing it takes: said while they can still be followed.
   const prints = (STORMY.includes(now) || now === 'rain') && skyBites(sim) && !filled(sim) && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks'));
-  sim.note(pick(defOf(sim, now).comes, sim) + (prints ? ` ${w.words.filling}` : ''));
+  const [f, comes] = [sim.state.flags, defOf(sim, now).comes];
+  const turn = (f[`sky.came.${now}`] = Number(f[`sky.came.${now}`] ?? -1) + 1);
+  sim.note(comes[turn % comes.length] + (prints ? ` ${w.words.filling}` : ''));
 }
 
 /** A runeword said out in the weather: SOL breaks the cloud for a moment, VETH tears a fog, ISKA holds the falling snow and the wind. */

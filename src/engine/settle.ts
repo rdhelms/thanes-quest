@@ -144,11 +144,14 @@ const done = (sim: Sim, p: Place, step: Step): boolean => {
   return num(sim, p.id, step) >= stock(sim, step);
 };
 
+/** Has a place all it needs for somebody to come: a roof, wood and food put by, and a fire to be seen by. */
+export const ready = (sim: Sim, p: Place): boolean => (['roof', 'wood', 'food', 'fire'] as Step[]).every((step) => done(sim, p, step));
+
 /** The place here that nobody lives in yet, and nobody is on the way to, with nothing hostile in it. */
 function open(sim: Sim): Place | null {
   if (!settling(sim)) return null;
   const p = placeOn(sim, sim.state.room);
-  return p && fit(sim, p) && !done(sim, p, 'fire') ? p : null;
+  return p && !settled(sim, p.id) && fit(sim, p) && !ready(sim, p) ? p : null;
 }
 const quiet = (sim: Sim): boolean => all(sim, [{ quiet: true }]);
 
@@ -159,7 +162,7 @@ function can(sim: Sim, p: Place, step: Step): boolean {
   if (!done(sim, p, 'roof')) return false;
   if (step === 'wood') return wood(sim) > 0;
   if (step === 'food') return foods(sim).length > 0;
-  return done(sim, p, 'wood') && done(sim, p, 'food') && !!spark(sim);
+  return (num(sim, p.id, 'wood') > 0 || wood(sim) > 0) && !!spark(sim);
 }
 
 const armfuls = (n: number): string => `${count(n)} ${n === 1 ? 'armful' : 'armfuls'} of wood`;
@@ -181,7 +184,7 @@ export function wants(sim: Sim, p: Place, spoken = false): string[] {
   if (!done(sim, p, 'roof')) out.push(w[`want.${p.kind}`].replace('%s', timber(sim, p)));
   if (!done(sim, p, 'wood')) out.push(w['want.wood'].replace('%s', armfuls(stock(sim, 'wood') - num(sim, p.id, 'wood'))));
   if (!done(sim, p, 'food')) out.push(w['want.food']);
-  out.push(w['want.fire']);
+  if (!done(sim, p, 'fire')) out.push(w['want.fire']);
   return out;
 }
 
@@ -191,7 +194,7 @@ export function needs(sim: Sim): void {
   const p = s && settling(sim) ? placeOn(sim, sim.state.room) : null;
   if (!s || !p) return sim.say(s?.words.nowhere ?? sim.text('nothingHere'));
   if (settled(sim, p.id)) return sim.say(state(sim, p));
-  if (done(sim, p, 'fire')) return sim.say(waiting(sim, p));
+  if (ready(sim, p)) return sim.say(waiting(sim, p));
   if (!fit(sim, p)) return sim.say(s.words[p.kind === 'home' ? 'unfitHome' : 'unfit']);
   if (!quiet(sim)) return sim.say(s.words.held);
   const w = s.words;
@@ -224,7 +227,7 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
   const p = placeOn(sim, sim.state.room);
   if (!p) return sim.say(w.nowhere);
   if (settled(sim, p.id)) return step === 'wood' || step === 'food' ? settleGive(sim, step) : sim.say(w.theirs);
-  if (done(sim, p, 'fire')) return sim.say(waiting(sim, p));
+  if (ready(sim, p)) return sim.say(waiting(sim, p));
   if (!fit(sim, p)) return sim.say(w[p.kind === 'home' ? 'unfitHome' : 'unfit']);
   if (!quiet(sim)) return sim.say(w.busy);
   if (done(sim, p, step)) return sim.say(w[`done.${step}`]);
@@ -251,13 +254,18 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
     return sim.say(spell ? sim.content.spellwork!.uses['mend.roof'].say! : w[`did.${p.kind}`]);
   }
   if (!done(sim, p, 'roof')) return sim.say(w[`noroof.${p.kind}`]);
+  // With the fire lit already, the last thing put by is what somebody has been waiting for.
+  const put = (said: string): void => {
+    if (done(sim, p, 'fire') && ready(sim, p)) f[flag(p.id, 'ready')] = sim.state.tick;
+    sim.say(done(sim, p, 'fire') && ready(sim, p) ? `${said}\n\n${soon(sim, p)}` : said);
+  };
   if (step === 'wood') {
     const n = Math.min(wood(sim), stock(sim, 'wood') - num(sim, p.id, 'wood'));
     if (!n) return sim.say(w.noWood);
     sim.lose(fuel, n);
     f[flag(p.id, 'wood')] = num(sim, p.id, 'wood') + n;
     sim.sound('take');
-    return sim.say(done(sim, p, 'wood') ? w['did.wood'] : w['did.woodSome'].replace('%s', armfuls(stock(sim, 'wood') - num(sim, p.id, 'wood'))));
+    return put(done(sim, p, 'wood') ? w['did.wood'] : w['did.woodSome'].replace('%s', armfuls(stock(sim, 'wood') - num(sim, p.id, 'wood'))));
   }
   if (step === 'food') {
     const id = foods(sim)[0];
@@ -266,17 +274,55 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
     f[flag(p.id, 'food')] = num(sim, p.id, 'food') + 1;
     f[flag(p.id, 'hung')] = id;
     sim.sound('take');
-    return sim.say(w['did.food'].replace('%s', sim.named(id, 1, true)));
+    return put(w['did.food'].replace('%s', sim.named(id, 1, true)));
   }
-  if (!done(sim, p, 'wood') || !done(sim, p, 'food')) return sim.say(w.notYet.replace('%s', listed(wants(sim, p).slice(0, -1))));
+  // Whoever has mended a roof may sit under it by a fire: all it takes is something to burn, put by already or carried.
+  const n = num(sim, p.id, 'wood') ? 0 : Math.min(wood(sim), stock(sim, 'wood'));
+  if (!num(sim, p.id, 'wood') && !n) return sim.say(`${w.noFuel}${treesHere(sim) ? ` ${w.fuelHere}` : ''}`);
   const how = by === 'flame' ? 'spell' : spark(sim);
   if (!how) return sim.say(w.noSpark);
+  if (n) sim.lose(fuel, n), (f[flag(p.id, 'wood')] = n);
   if (how === 'torch') sim.lose('torch');
   if (how === 'spell') sim.p.mp -= sim.content.spells.flame?.cost ?? 6;
   f[flag(p.id, 'lit')] = sim.state.tick;
   sim.sound('quest');
+  sim.say(`${n ? `${w['did.wood.first']} ` : ''}${w['did.fire']}\n\n${ready(sim, p) ? soon(sim, p) : w.litYet.replace('%s', listed(wants(sim, p)))}`);
+}
+
+/** What is said once a place has all it needs: who will come, and when; or why nobody can. */
+function soon(sim: Sim, p: Place): string {
+  const w = def(sim)!.words;
   const r = route(sim, p);
-  sim.say(`${w['did.fire']}\n\n${r.path ? (wintry(sim) ? winterWord(sim, 'soon').replace(/%w/g, nameOf(sim, p.who)) : w.soon) : w.shut.replace('%s', r.why)}`);
+  return !r.path ? w.shut.replace('%s', r.why) : wintry(sim) ? winterWord(sim, 'soon').replace(/%w/g, nameOf(sim, p.who)) : w.soon;
+}
+
+/** Since when somebody could have been on the way to a place: from the fire, or from whatever was put by last after it. */
+const since = (sim: Sim, p: Place): number => Math.max(num(sim, p.id, 'lit'), num(sim, p.id, 'ready'));
+
+/** Is somebody on the way here, or only waiting for the light or the weather, so that they could be waited for? */
+const expected = (sim: Sim): Place | null => {
+  const p = settling(sim) ? placeOn(sim, sim.state.room) : null;
+  return p && !settled(sim, p.id) && fit(sim, p) && ready(sim, p) && route(sim, p).path ? p : null;
+};
+
+/** Sit by the fire that was lit for them until whoever is coming has come: an hour, or a night, or as long as the weather keeps them. */
+export function settleWait(sim: Sim): void {
+  const w = def(sim)!.words;
+  const p = expected(sim);
+  if (!p) return sim.say(w.nobodyComing);
+  if (!quiet(sim)) return sim.say(w.busy);
+  const from = sim.state.tick;
+  while (!settled(sim, p.id) && sim.state.tick - from < 4 * DAY) {
+    sim.passTime(100);
+    const comes = sim.state.tick >= since(sim, p) + takes(sim) && sim.daylight() >= 1 && !foul(sim);
+    if (comes) break;
+  }
+  warm(sim, 100);
+  delete sim.state.flags[flag(p.id, 'tried')];
+  sim.say(w.waited);
+  // They are seen on the road the moment the clock next looks for them.
+  sim.state.tick -= sim.state.tick % 20;
+  settleTick(sim);
 }
 
 /** Wood or food given to people who are short of it: it sees them right for good. */
@@ -667,8 +713,9 @@ export function settleTick(sim: Sim): void {
   for (const p of places(sim)) {
     if (!num(sim, p.id, 'lit')) continue;
     if (!settled(sim, p.id)) {
+      if (!ready(sim, p)) continue;
       // They travel by day, and come when there is light to see the smoke by.
-      if (now < num(sim, p.id, 'lit') + takes(sim) || sim.daylight() < 1 || now < num(sim, p.id, 'tried') || foul(sim)) continue;
+      if (now < since(sim, p) + takes(sim) || sim.daylight() < 1 || now < num(sim, p.id, 'tried') || foul(sim)) continue;
       const r = route(sim, p);
       if (r.path) arrive(sim, p, r.path);
       else {
@@ -782,7 +829,7 @@ export function settleJournal(sim: Sim): string[] {
     });
     out.push(`${cap(called(sim, p))}: ${sim.content.chars[p.who].name}`, `  ${[state(sim, p), ...from].join(' ')}`, '');
   }
-  for (const p of begun) out.push(cap(called(sim, p)), `  ${num(sim, p.id, 'lit') ? waiting(sim, p) : `${asked(p) ? w.asked.replace(/%w/g, nameOf(sim, p.who)) : ''}${(num(sim, p.id, 'roof') ? w.begun : w.unbegun).replace('%s', listed(wants(sim, p)))}`}`, '');
+  for (const p of begun) out.push(cap(called(sim, p)), `  ${ready(sim, p) ? waiting(sim, p) : `${asked(p) ? w.asked.replace(/%w/g, nameOf(sim, p.who)) : ''}${(num(sim, p.id, 'roof') ? w.begun : w.unbegun).replace('%s', listed(wants(sim, p)))}`}`, '');
   return out;
 }
 
@@ -829,7 +876,7 @@ export function asking(sim: Sim): string | null {
   const s = def(sim);
   if (!s?.winter || !settling(sim)) return null;
   const next = s.winter.who.find((who) => waitsFor(sim, who));
-  return next && !num(sim, waitsFor(sim, next)!.id, 'lit') ? next : null;
+  return next && !ready(sim, waitsFor(sim, next)!) ? next : null;
 }
 
 /** Whoever is next says which house they want, once, and what is in the way of it. The first of them brings something for it. */
@@ -861,14 +908,14 @@ export function keptBy(sim: Sim, id: string): string {
 
 /** Mark the nearest empty place on the map, for somebody told that there are some. */
 export function settleMark(sim: Sim): void {
-  const list = places(sim).filter((p) => (wintry(sim) ? fit(sim, p) : p.kind === 'hut') && !num(sim, p.id, 'lit')).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+  const list = places(sim).filter((p) => (wintry(sim) ? fit(sim, p) : p.kind === 'hut') && !ready(sim, p)).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
   markOne(sim, list[0]);
 }
 
 /** Mark the place somebody wants to live in, once they have said which it is. */
 export function settleWants(sim: Sim, who: string): void {
   const p = waitsFor(sim, who);
-  if (p && !num(sim, p.id, 'lit')) markOne(sim, p);
+  if (p && !ready(sim, p)) markOne(sim, p);
 }
 
 function markOne(sim: Sim, p: Place | undefined): void {
@@ -955,6 +1002,9 @@ export function settleTest(sim: Sim, what: string): boolean {
     }
     case 'begun': return !!placeOn(sim, id) && num(sim, id, 'roof') > 0;
     case 'lit': return !!placeOn(sim, id) && num(sim, id, 'lit') > 0;
+    // Everything done, and somebody to come: they can be waited for.
+    case 'due': return !!expected(sim) && quiet(sim);
+    case 'ready': return !!placeOn(sim, id) && ready(sim, placeOn(sim, id)!);
     case 'settled': return settled(sim, id);
     case 'lacks': return lacking(sim, id).includes(arg as Want);
     case 'pay': return lacking(sim, id).length > 0;
@@ -1159,6 +1209,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
       { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock'], if: [...roof, { not: conj(lit) }], do: [{ say: w.insideMended }] },
       { on: ['warm', 'warm *', 'sit hearth'], if: came, do: [{ run: 'pass', arg: 300 }, { warm: 100 }, { say: w.warmed }] },
     ] as Rule[]),
+    { on: ['wait person', `wait ${site.who}`, 'wait'], if: [{ settle: 'due' }], do: [{ run: 'settle', arg: 'wait' }] },
     { on: ['sleep', 'sleep *'], if: home ? [...came, near, { night: true }] : [...lit, { quiet: true }], do: [{ run: 'settle', arg: 'sleep' }] },
     { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: w.thanked.replace('%w', who(c, site)) }] },
     { on: ['give woodpile', `give woodpile *`, 'give * woodpile'], if: [...came, near], do: [{ run: 'settle', arg: 'give:wood' }] },
