@@ -500,7 +500,7 @@ export const inn: RoomDef = {
     },
     { id: 'crowd', nouns: ['crowd'], x: 100, y: 136, reach: 400, hidden: true, look: 'Men, women and children, in all the clothes they own, with their faces to the fire.' },
     { id: 'children', nouns: ['girl', 'boy'], x: 92, y: 117, reach: 40, hidden: true, look: 'Two children, asleep in one coat, on a bearskin, as near the hearth as they were let. One of them has hold of the other\'s ear.' },
-    { id: 'counter', nouns: ['counter'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
+    { id: 'counter', nouns: ['counter', 'bar'], x: 250, y: 132, reach: 44, look: 'A plank counter, scrubbed white. Behind it: red draughts for the hurt, pitch torches for the dark, and ale for everything else.' },
     { id: 'barrel', nouns: ['barrel', 'ale'], x: 306, y: 116, reach: 40, look: 'The ale barrel, and a full one.' },
     { id: 'bed', nouns: ['bed'], x: 31, y: 106, reach: 40, look: 'A box bed with a fur blanket. Four silver a night, fleas at no extra charge.' },
     {

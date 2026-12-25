@@ -3,9 +3,11 @@
 
 import '../engine/under';
 import '../engine/deep';
+import '../engine/tower';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
+import { undercroft } from './data/tower';
 
 export function dig(content: Content): void {
-  for (const v of content.frontier!.vaults!) v.below = below[v.id];
+  for (const v of content.frontier!.vaults!) v.below = v.id === 'undercroft' ? undercroft : below[v.id];
 }

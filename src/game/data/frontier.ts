@@ -1177,6 +1177,8 @@ export const frontier: FrontierDef = {
     cryptHeavy: 'The lid weighs more than you do.',
     cryptCoffins: 'Stone coffins and burial niches.',
     cryptWayOut: 'The stair back up to the snow.',
+    cryptDeeper: 'Another arch, and a stair going on down. Whoever laid the dead here did not cut it: the steps are square, and wide enough to carry something heavy up, and hardly worn.',
+    stairBoth: 'One stair is behind you, and goes up to the snow. The other goes on down.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
     cryptTrapStep: 'You step round the flagstone that sits proud of the others.',

@@ -279,6 +279,16 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say('The pitch catches and the torch flares. The dark backs off a few paces and waits.');
   },
 
+  /** The torch goes out, if one is burning (a spell's light does not), and `arg` says how. */
+  snuff: (sim, arg) => {
+    const f = sim.state.flags;
+    const until = Number(f.torch ?? 0);
+    if (until <= sim.state.tick) return;
+    f.torch = 0;
+    if (Number(f.light ?? 0) <= until) f.light = 0;
+    sim.say(String(arg));
+  },
+
   /** A deadline: `arg` is "flag=ticks", and the flag holds the tick that many from now (see the `due` condition). */
   until: (sim, arg) => {
     const [flag, ticks] = String(arg).split('=');

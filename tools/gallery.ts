@@ -1,7 +1,7 @@
 // QA tool: contact sheets in /tmp/gal of every vault room (vaults), of rooms (rooms), and of fires and frost (cold).
 import { writeFileSync } from 'node:fs';
 import { Renderer, SH, SW } from '../src/engine/render';
-import { planOf, vaultRoomId } from '../src/engine/vaults';
+import { planUnder, vaultRoomId } from '../src/engine/vaults';
 import { content } from '../src/game/content';
 import '../src/game/all';
 import { frame, png, setup, type Opts } from './shotlib';
@@ -32,16 +32,16 @@ if (mode === 'vaults') {
   const byPiece = new Map<string, string[]>();
   for (let y = -R; y <= R; y++)
     for (let x = -R; x <= R; x++) {
-      const plan = planOf(content, x, y);
+      const plan = planUnder(content, x, y);
       if (!plan) continue;
       plan.rooms.forEach((p, k) => {
-        const key = `${plan.def.id}.${p.id}`;
+        const key = `${plan.def.id}.${p}`;
         if (!byPiece.has(key)) byPiece.set(key, []);
         byPiece.get(key)!.push(vaultRoomId(x, y, k));
       });
     }
   for (const [k, v] of byPiece) console.log(k, v.length, v.slice(0, 4).join(' '));
-  for (const kind of ['barrow', 'mine', 'cellar']) {
+  for (const kind of ['barrow', 'mine', 'cellar', 'undercroft']) {
     const shots: Uint8Array[] = [];
     for (const [k, v] of byPiece) if (k.startsWith(kind + '.')) for (const id of v.slice(0, 3)) shots.push(shot(id, 160, 130, { gives: ['torch'], cmds: ['light torch'] }));
     sheet(`/tmp/gal/${process.env.OUT ?? "vault"}-${kind}.png`, shots, 3);

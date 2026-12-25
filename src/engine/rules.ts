@@ -28,6 +28,7 @@ export function test(sim: Sim, c: Cond): boolean {
     if (c.min !== undefined) return Number(v ?? 0) >= c.min;
     return !!v;
   }
+  if ('fits' in c) return sim.space(c.fits) > 0;
   if ('brewable' in c) return brewable(sim) === c.brewable;
   if ('brewkit' in c) return brewKit(sim) === c.brewkit;
   if ('life' in c) return lifeHere(sim, c.life, c.held);

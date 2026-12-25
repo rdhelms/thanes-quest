@@ -12,7 +12,7 @@ import { spied } from './outlook';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
-import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, type VaultPlan } from './vaults';
+import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, towerPlan, ARRIVE, type VaultPlan } from './vaults';
 import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
 import { lieAbout } from './make';
 import { populate } from './wildlife';
@@ -26,10 +26,12 @@ const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 const BACK: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
 
 export const wildId = (x: number, y: number): string => `wild_${x}_${y}`;
+/** Ways of saying "go down there" that name no particular thing. */
+const DOWNWARD = ['enter undercroft', 'enter sky', 'take arch', 'climb arch', 'climb undercroft', 'open undercroft'];
 /** The vault under the ruined tower in a cell, where there is one. */
 export const cryptId = (x: number, y: number): string => `crypt_${x}_${y}`;
 
-function parseCrypt(id: string): [number, number] | null {
+export function parseCrypt(id: string): [number, number] | null {
   const m = /^crypt_(-?\d+)_(-?\d+)$/.exec(id);
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
@@ -896,7 +898,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
   const wayAt = vault ? spotForWay(c, vault, X, Y, walkTop) : null;
-  const onWay = (x: number, y: number, r: number): boolean => !!wayAt && Math.abs(wayAt[0] - x) < r + vault!.def.way.r + 6 && Math.abs(wayAt[1] - y) < 18;
+  const onWay = (x: number, y: number, r: number): boolean => !!wayAt && Math.abs(wayAt[0] - x) < r + vault!.def.way!.r + 6 && Math.abs(wayAt[1] - y) < 18;
   const crowded = (x: number, y: number, r: number): boolean => onWay(x, y, r) || props.some((p) => Math.abs(p.x - x) < r + 12 && Math.abs(p.y - y) < 10);
   const place = (t: string, y0: number, y1: number, r: number, more: Partial<PropDef> = {}): PropDef | null => {
     for (let k = 0; k < 8; k++) {
@@ -981,9 +983,21 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       mark = tower ? 'tower' : 'stone';
       if (tower) {
         // Under every such tower is the vault it was built to guard.
-        things.push({ id: 'ruin', nouns: ['tower', 'door', 'arch'], x: tower.x, y: tower.y + 4, reach: 400, look: `${f.text.tower} ${f.text.stair}` });
+        things.push({ id: 'ruin', nouns: ['tower', 'door', 'arch', 'undercroft', 'hatch'], x: tower.x, y: tower.y + 4, reach: 400, look: `${f.text.tower} ${f.text.stair}` });
         doors.push({ x0: tower.x - 6, y0: tower.y + 3, x1: tower.x + 6, y1: tower.y + 5, to: cryptId(X, Y), x: 60, y: 126, dir: 'right' });
         rules.push({ on: ['climb tower', 'climb', 'enter crag'], do: [{ say: f.text.stairWalk }] });
+        rules.push({ on: DOWNWARD, do: [{ cmd: 'enter tower' }] });
+        // What is under it may have broken out into the open air, close by its foot.
+        const plan = towerPlan(c, X, Y);
+        const out = plan?.def.outlet;
+        const k = out ? plan!.rooms.indexOf(out.piece) : -1;
+        if (out && k >= 0) {
+          const [hx, hy] = [tower.x + (tower.x < 160 ? 34 : -34), tower.y + 5];
+          const open = plan!.fill(out.open, { room: vaultRoomId(X, Y, k) });
+          when.push({ if: open, props: [{ ...out.prop, x: hx, y: hy }] });
+          things.push({ id: 'outlet', nouns: ['breach', 'hole'], x: hx, y: hy + 3, reach: 400, look: out.look, try: ['go into the hole'], if: open });
+          doors.push({ x0: hx - 7, y0: hy, x1: hx + 7, y1: hy + 2, to: vaultRoomId(X, Y, k), x: out.x, y: 118, dir: 'down', if: open });
+        }
       }
       else {
         const a = place('stone', 116, 122, 8, { h: 40 + Math.floor(roll() * 16), v: pick(['a', 'b', 'c']) });
@@ -1443,6 +1457,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // It goes where nothing else stands, placed after everything else so that nothing moves for it.
   const found = finding ? placeFind(c, finding, level, layers, props, things, clear) : vault && wayAt ? placeWay(c, vault, X, Y, wayAt, doors) : null;
+  if (vault?.def.way) rules.push({ on: DOWNWARD, if: vault.fill(vault.def.way.open), do: [{ cmd: `enter ${vault.def.way.thing.nouns[0]}` }] });
   if (vault?.def.mark) mark = vault.def.mark;
   if (found) {
     const { def, at, fill } = found;
@@ -1753,7 +1768,7 @@ function placeFind(
  * stands in the same place whichever attempt at the cell this is.
  */
 function spotForWay(c: Content, plan: VaultPlan, X: number, Y: number, walkTop: number): [number, number] {
-  const { r, at } = plan.def.way;
+  const { r, at } = plan.def.way!;
   const roll = stream(mix(X, Y, c.frontier!.seed, 7741));
   // Clear of the edges and of the cross through the middle that keeps every edge in reach.
   const span = Math.max(0, 160 - 16 - r - (14 + r));
@@ -1764,13 +1779,16 @@ function spotForWay(c: Content, plan: VaultPlan, X: number, Y: number, walkTop: 
 }
 
 function placeWay(c: Content, plan: VaultPlan, X: number, Y: number, at: [number, number], doors: DoorDef[]): { def: FindDef; at: [number, number]; fill: <T>(v: T) => T } {
-  const way = plan.def.way;
+  const way = plan.def.way!;
   const [x, y] = at;
   const def = { ...way, id: plan.def.id, biomes: [], odds: 0 } as unknown as FindDef;
   const [x0, y0, x1, y1] = way.door;
   doors.push({ x0: x + x0, y0: y + y0, x1: x + x1, y1: y + y1, to: vaultRoomId(X, Y, 0), x: 62, y: 128, dir: 'right', if: plan.fill(way.open) });
   return { def, at, fill: plan.fill };
 }
+
+/** Where the way on down stands in the vault under a tower. */
+const DEEPER = 186;
 
 /** The vault under a ruined tower: dark, guarded, and worth the trouble. */
 function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
@@ -1783,6 +1801,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
   const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
   const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
   const FL = 98;
+  // The stair goes on down, into whatever the builders of the tower had under it.
+  const deeper = !!towerPlan(c, X, Y);
   const runeX = Math.round(236 + roll() * 50);
   const hoardX = Math.round(256 + roll() * 24);
   const two = roll() < 0.6;
@@ -1790,7 +1810,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
     { t: 'arch', x: 44, y: FL, w: 30, h: 46 },
     { t: 'niche', x: 92, y: 52, w: 26, h: 20 },
     { t: 'niche', x: 146, y: 52, w: 26, h: 20 },
-    ...(roll() < 0.6 ? [{ t: 'niche', x: 196, y: 52, w: 26, h: 20 }] : []),
+    ...(roll() < 0.6 && !deeper ? [{ t: 'niche', x: 196, y: 52, w: 26, h: 20 }] : []),
+    ...(deeper ? [{ t: 'stairdown', x: DEEPER, y: FL }] : []),
     { t: 'rune', x: runeX, y: 56, h: 22, v: pick(['a', 'b', 'c']) },
     { t: 'pillar', x: Math.round(78 + roll() * 12), y: 110, lit: 1 },
     { t: 'pillar', x: Math.round(214 + roll() * 12), y: 110, lit: -1 },
@@ -1827,8 +1848,12 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       when: [{ if: [{ flag: `lid.${id}` }], props: [{ ...coffin, v: 'open' }] }],
       lights: [{ x: runeX, y: 56, r: 34, i: 0.7, kind: 'glow' }, { x: 160, y: 126, r: 90, i: 0.5, kind: 'warm' }],
     },
-    doors: [{ x0: 36, y0: 107, x1: 52, y1: 109, to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down' }],
+    doors: [
+      { x0: 36, y0: 107, x1: 52, y1: 109, to: above.id, x: Math.round((way.x0 + way.x1) / 2), y: way.y1 + 7, dir: 'down', out: true },
+      ...(deeper ? [{ x0: DEEPER - 8, y0: 107, x1: DEEPER + 8, y1: 109, to: vaultRoomId(X, Y, 0), x: ARRIVE[0], y: ARRIVE[1], dir: 'right' as const }] : []),
+    ],
     things: [
+      ...(deeper ? [{ id: 'down', nouns: ['passage'], x: DEEPER, y: 108, reach: 400, look: f.text.cryptDeeper, try: ['go deeper'] }] : []),
       { id: 'hoard', nouns: ['treasure', 'cup'], x: hoardX, y: 154, reach: 40, try: ['take treasure'], look: f.text.cryptTreasure },
       { id: 'rune', nouns: ['rune', 'inscription'], x: runeX, y: 108, reach: 40, try: ['read rune'], look: f.text.cryptRune },
       { id: 'coffins', nouns: ['sarcophagus', 'niche'], x: 124, y: 156, reach: 400, look: f.text.cryptCoffins },
@@ -1853,7 +1878,8 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
       { on: ['read rune', 'pet rune', 'read inscription'], if: [{ flag: `rune.${id}` }], do: [{ say: f.text.cryptReadAgain }] },
       { on: ['read rune', 'pet rune', 'read inscription'], if: [{ near: 'rune' }], do: [{ set: `rune.${id}` }, { run: 'study', arg: 25 }, { sound: 'word' }, { score: 2, id: `rune.${id}` }, { say: f.text.cryptRead }] },
       { on: ['read rune', 'pet rune', 'read inscription'], do: [{ say: 'You are not close enough.' }] },
-      { on: ['enter', 'climb', 'exits', 'enter arch', 'climb arch', 'enter door'], do: [{ say: f.text.stairBelow }] },
+      ...(deeper ? [{ on: ['enter undercroft', 'enter sky', 'climb undercroft'], do: [{ cmd: 'enter passage' }] } as Rule] : []),
+      { on: ['enter', 'climb', 'exits', 'enter arch', 'climb arch', 'enter door'], do: [{ say: deeper ? f.text.stairBoth : f.text.stairBelow }] },
       // A flagstone that ORUN has shown is stepped round; one that has not been seen is stepped on.
       ...(trap && f.text.cryptTrapStep ? [{ zone: 'plate', if: [{ flag: `trap.${id}.seen` }, { not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { note: f.text.cryptTrapStep }] } as Rule] : []),
       ...(trap ? [{ zone: 'plate', if: [{ not: { flag: `trap.${id}` } }], do: [{ set: `trap.${id}` }, { sound: 'hurt' }, { hurt: 6 + level * 2, why: f.text.cryptTrap }, { say: f.text.cryptTrap }] } as Rule] : []),

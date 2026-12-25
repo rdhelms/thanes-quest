@@ -284,6 +284,8 @@ export const village: RoomDef = {
     { on: ['sell pelt'], if: [{ near: 'odd' }], do: [{ say: '"Bring me a pelt and I will give you {price:odd.pelt} silver for it," says Odd.' }] },
     { on: ['sell trinket', 'sell token', 'sell torc', 'sell hearthstone', 'sell brooch', 'sell harefoot', 'sell antlers'], if: [{ near: 'odd' }], do: [{ run: 'sellTrinket' }] },
     { on: ['sell bearskin', 'give bearskin'], if: [{ near: 'odd' }, { has: 'bearskin' }], do: [{ lose: 'bearskin' }, { gold: '+odd.bearskin' }, { sound: 'take' }, { say: 'Odd runs a thumb through the white fur and almost whistles. "{Price:odd.bearskin} silver. And I am not asking how."' }] },
+    { on: ['sell bar', 'give bar', 'give bar odd'], if: [{ near: 'odd' }, { has: 'bar' }], do: [{ lose: 'bar' }, { gold: '+odd.bar' }, { sound: 'take' }, { say: 'Odd sets the bar on the anvil and hits it once, and listens. "That is old," he says. "That is good." He counts out {price:odd.bar} silver, and puts the bar somewhere behind him without looking round.' }] },
+    { on: ['sell bar'], if: [{ near: 'odd' }], do: [{ say: '"Old silver, in the bar? I would give {price:odd.bar} for one," says Odd. "You have not got one."' }] },
     // What Odd made he will buy back, for less than he sold it; what he did not make, he will not.
     { on: ['sell sword'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ run: 'buyBack', arg: 'sword=10' }] },
     { on: ['sell longsword', 'sell sword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ run: 'buyBack', arg: 'longsword=25' }] },

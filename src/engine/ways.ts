@@ -104,7 +104,20 @@ function hatch(sc: Scene, p: P): void {
     for (let py = y - hh - 5; py < y - hh; py++) for (let px = x - hw; px <= x + hw; px++) sc.put(px, py, R.wood, py === y - hh - 5 ? 0.55 : 0.32, y - hh);
 }
 
+/** A hole low in the snow at the foot of something, with the snow thrown out in front of it. */
+function burrow(sc: Scene, p: P): void {
+  const { x, y } = p;
+  for (let py = y - 15; py < y + 5; py++)
+    for (let px = x - 17; px <= x + 17; px++) {
+      const d = Math.hypot((px - x) / 11, (py - y + 3) / 10);
+      const lip = Math.hypot((px - x) / 16, (py - y + 2) / 15);
+      if (py <= y && d < 1) sc.put(px, py, R.ink, 0, y);
+      else if (lip < 1 && (py <= y || Math.abs(px - x) > 7)) sc.put(px, py, R.snow, 0.98 - 0.22 * lip + 0.05 * (hash2(px, py, 116) - 0.5) - (py > y ? 0.12 : 0), y);
+    }
+}
+
 Object.assign(PROPS, {
+  burrow: { draw: burrow },
   adit: { draw: adit, shadow: (sc: Scene, p: P) => sc.shadowEllipse(p.x + 6, p.y, (p.w ?? 70) / 2, 4) },
   hatch: { draw: hatch },
 });

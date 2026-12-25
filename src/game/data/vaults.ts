@@ -279,4 +279,33 @@ const cellar: VaultDef = {
   ],
 };
 
-export const vaults: VaultDef[] = [mine, cellar, barrow];
+// =============================================================================================
+// Under the towers
+
+/**
+ * Below the vault that every ruined tower stands on. It has no way in of its own: the stair goes on
+ * down out of that. Whoever built a tower here meant to be able to sit in it all winter, and what is
+ * under it follows from that: water first, high up, where the melt off the hill could be led into
+ * it; then the watch's own quarters; and lowest of all what they were guarding, under the water, so
+ * that it could be drowned before it was taken. So the water is let down through every floor, by one
+ * board, from the top; and where the hill has since fallen in, the air comes through as well.
+ */
+const undercroft: VaultDef = {
+  id: 'undercroft', biomes: [], odds: 0,
+  first: ['The Undercroft'], second: [''],
+  purse: 30,
+  steps: [
+    { pieces: ['cistern'] },
+    { chance: 0.6, pieces: ['den'] },
+    { with: 'den', pieces: ['gallery'] },
+    { chance: 0.55, pieces: ['guard'] },
+    { pieces: ['hall'] },
+    { pieces: ['strong', 'strong2'] },
+  ],
+  outlet: {
+    piece: 'den', x: 166, open: [{ any: [flag('{room}.out'), flag('winter.broken')] }], prop: { t: 'burrow' },
+    look: 'A hole low in the snow by the foot of the tower, big enough to crawl through, with the dark in it and a smell of bear.',
+  },
+};
+
+export const vaults: VaultDef[] = [mine, cellar, barrow, undercroft];

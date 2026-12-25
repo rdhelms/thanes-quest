@@ -97,6 +97,10 @@ const items: Record<string, ItemDef> = {
     look: 'A thumb-sized bottle of something black, stoppered with wax. Runa says it puts back what the cold takes out, and that it stays put back.',
     use: [{ run: 'tonic' }, { learn: 'herb:mend' }, { learn: 'herb:warm' }, { say: 'It tastes like the bottom of a well. For a moment you can feel every one of your bones. Then they feel stronger than they did, and warm all through, as if you had been sitting by a fire since morning.' }],
   },
+  bar: {
+    id: 'bar', weight: 12, icon: 'silver', name: 'bar of old silver', nouns: ['bar'], kind: 'misc',
+    look: 'Old silver, run in a mould, as long as your forearm. It is no use to you as it is. A smith would give good coin for it; the thing is to get it to one.',
+  },
   bearskin: {
     id: 'bearskin', weight: 15, icon: 'pelt', name: 'white bearskin', nouns: ['bearskin'], kind: 'wrap', warm: 35, wear: { mantle: 'white', cloak: 'white' }, look: 'The pelt of a snow bear, white as the drifts and heavy as a door. Worth real silver to anyone who has to sleep cold; and worn, it keeps the wind off like a wall.',
     don: [{ say: 'You get the bearskin round your shoulders, which takes some doing, and pull it close. It is like wearing a door; and like a door, it keeps the wind out.' }],
@@ -275,6 +279,7 @@ const enemies: Record<string, EnemyDef> = {
     hail: 'It does not answer. It has turned off its way to come at you.',
     notice: 'One of the dead has stopped walking. It turns, slowly, toward you.',
     about: ['One of the dead is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['One of the dead is walking to the wall and back, in the dark, as if it had been told to wait. It has not turned for you.', '%s are walking up and down in the dark, from wall to wall, and have not turned for you.'],
     also: [
       {
         look: 'One of the dead, in the clothes it died in, with its hands hanging open at its sides. It walks as if the ground were sloping up in front of it and had been for years.',
@@ -287,7 +292,7 @@ const enemies: Record<string, EnemyDef> = {
     ],
     strikes: 'The dead thing\'s blow lands, and the cold of it goes in further than the blade.',
     spec: { skin: 'wight', hair: 'white', hairStyle: 'short', beard: true, tunic: 'rock', legs: 'rock', boots: 'rock', cloak: 'fur', eyes: 'glow', hunch: true, armed: true, bias: -1, outline: 'ice', ragged: true },
-    dead: 'One of the dead, lying still in the snow, with its face to the north. For now.',
+    dead: 'One of the dead, lying where it went down, with its face to the north. For now.',
     look: 'One of the dead, with frost in its beard. It has the walk of somebody who has been going to the same place for a long time and is no nearer.',
     kills: 'The dead thing is cold, and then everything is. In a while you get up again, with frost in your hair, and find that you too have somewhere to be.',
     death: [{ gold: 6 }, { note: 'It goes down and lies still. For now. There was old silver on it.' }],
@@ -359,6 +364,7 @@ const enemies: Record<string, EnemyDef> = {
     look: 'Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it.',
     notice: 'Something in a coat of ice has turned toward you.',
     about: ['Something in a coat of ice is walking north, and has not turned for you.', '%s are walking north, and have not turned for you.'],
+    under: ['Something in a coat of ice is standing in the dark with its face to the wall. It has not turned for you.', '%s are standing in the dark with their faces to the wall. They have not turned for you.'],
     strikes: 'The rime-walker\'s hand. Cold goes into you at the shoulder.',
     kills: 'The rime-walker lays a hand on you, almost gently. The frost goes in at the shoulder and reaches your heart before you can be surprised.',
     death: [{ gold: 10 }, { note: 'It breaks like a dropped jug. There is silver in the pieces.' }, { chance: 0.3, do: [{ give: 'potion' }] }],

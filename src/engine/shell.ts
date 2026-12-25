@@ -820,7 +820,7 @@ export class Shell {
         if (!b.told) {
           b.told = true;
           const def = this.content.enemies[(inside[0] ?? wary.find((z) => z.moving)!).foe.ref];
-          this.showNote(this.content.text.letPass.replace('%s', def?.name ?? 'stranger'));
+          this.showNote(this.content.text[this.sim.room.scene.kind === 'outdoor' ? 'letPass' : 'letPassIn'].replace('%s', def?.name ?? 'stranger'));
         }
       }
     }
@@ -893,7 +893,7 @@ export class Shell {
           b.hold = true;
           if (!b.told) {
             b.told = true;
-            this.showNote(this.content.text.letPass.replace('%s', this.content.enemies[by.foe.ref]?.name ?? 'stranger'));
+            this.showNote(this.content.text[this.sim.room.scene.kind === 'outdoor' ? 'letPass' : 'letPassIn'].replace('%s', this.content.enemies[by.foe.ref]?.name ?? 'stranger'));
           }
           return [0, 0];
         }
@@ -1364,8 +1364,8 @@ export class Shell {
       const r = sim.parser.parse(line);
       return r.ok && r.nouns.some((n) => !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
-    // In the dark there is nothing to be seen to try, only the light to make.
-    for (const t of sim.isDark() ? [] : close) {
+    // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
+    for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
       if (t.take && !t.unoffered) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
       for (const line of sim.triesOf(t)) if (!lacking(line)) here.push({ label: line[0].toUpperCase() + line.slice(1), line });
     }

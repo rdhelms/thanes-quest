@@ -75,6 +75,7 @@ export const text: Record<string, string> = {
   lowHint: 'You are badly hurt. Tip: DRINK DRAUGHT, if you carry one.',
   foeSeen: '%s has seen you, and is coming.',
   // A walk the player pointed out, held up while one of the dead goes by across it.
+  letPassIn: 'A %s is close by, going up and down in the dark, and has not seen you. You stand still and let it go by.',
   letPass: 'A %s is close by, going north, and has not seen you. You stand still and let it go by.',
   foesSeen: '%s have seen you, and are coming.',
   foeStrikes: '%s strikes you.',

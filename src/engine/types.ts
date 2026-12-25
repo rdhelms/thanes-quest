@@ -103,6 +103,8 @@ export type Cond =
   | { flag: string; is?: Value; min?: number }
   /** Carrying this many of a thing (or, with a trailing *, of anything whose id starts so: "brew:*"). */
   | { has: string; n?: number }
+  /** There is room in the pack for one more of a thing. */
+  | { fits: string }
   /** This much silver, or as much as something costs (a price's id: see Content.prices). */
   | { gold: number | string }
   | { near: string; d?: number }
@@ -288,6 +290,8 @@ export interface ThingDef {
   take?: string;
   /** Not offered as a button to take: taken only when asked for (wood to be had everywhere there are trees, say). */
   unoffered?: boolean;
+  /** Found by hand, so that what there is to try with it is offered in the dark as well. */
+  felt?: true;
   takeSay?: string;
   /** Not present until a rule shows it. */
   hidden?: boolean;
@@ -371,6 +375,8 @@ export interface SpawnDef {
    * it, or once it has been struck, and goes no further from it than this until then.
    */
   post?: number;
+  /** A beast asleep at its post: it lies there, and does not turn to face anybody until it is roused. */
+  lies?: true;
   /** Said under the picture when the player comes near it at its post: in place of its kind's own warning. */
   warn?: string;
   /** What LOOK says of it while it keeps to its post, in place of its kind's own words: of one, and of several (`%s`). */
@@ -393,6 +399,8 @@ export interface RoomDef {
   name: string;
   look: string;
   lookWhen?: LookWhen[];
+  /** What is heard of it: under the ground, from next door as well (see LISTEN). */
+  hums?: HumDef[];
   /** Sentences added to the end of what LOOK says, each while its conditions hold. */
   lookParts?: { if?: Cond[]; look: string }[];
   /** More that can be done here with something carried, offered when it is chosen in the bag. */
@@ -611,6 +619,8 @@ export interface EnemyDef {
   fell?: string;
   /** What LOOK says of one going about its own business, not yet having seen anybody; and of several, with %s for how many ("Two wolves"). */
   about?: [string, string];
+  /** The same, of one met under a roof or under the ground, where nobody can be told to be walking north through the snow. */
+  under?: [string, string];
   /** Other ways of telling the same creature (`look`, and `about` if given): one of them, or the first, by place. */
   also?: { look: string; about?: [string, string] }[];
   /** What LOOK says of one keeping its post, and of several (a spawn's own `keeps` comes first). */
@@ -951,16 +961,19 @@ export interface VaultDef {
   /**
    * The way in, out in the wild: where it stands (at the back of the picture, or on a free spot in
    * the foreground), and the door down, open while `open` holds, as a box about where it stands.
+   * A vault with none lies under every ruined tower, below the one room the towers all have.
    */
-  way: Omit<FindDef, 'id' | 'biomes' | 'minDepth' | 'odds' | 'at' | 'purse' | 'variants' | 'spare'> & {
+  way?: Omit<FindDef, 'id' | 'biomes' | 'minDepth' | 'odds' | 'at' | 'purse' | 'variants' | 'spare'> & {
     at: 'back' | 'spot';
     /** How far it reaches to either side of where it stands, so that nothing else is put on it. */
     r: number;
     open: Cond[];
     door: [number, number, number, number];
   };
-  /** The rooms, from the top down, by their names in `below`. */
-  steps: { chance?: number; pieces: string[] }[];
+  /** The rooms, from the top down, by their names in `below`. One `with` another is there only where that one is. */
+  steps: { chance?: number; pieces: string[]; with?: string }[];
+  /** The room, if the vault has it, with a second way out into the open air: where on its back wall, what has to hold for that to be open, and how it looks from outside. */
+  outlet?: { piece: string; x: number; open: Cond[]; prop: PropKind; look: string };
   /** What is down there. Fetched after the rest of the game, so not there at first (see `lacksUnder` in vaults.ts). */
   below?: VaultBelow;
 }
@@ -1002,6 +1015,15 @@ export interface VaultPiece {
   /** Drawn in place of the vault's own way back up, and way on down. */
   up?: PropKind;
   down?: PropKind;
+  hums?: HumDef[];
+}
+
+/** What can be heard of a room under the ground, in it and through the doors either side: the first that holds. */
+export interface HumDef {
+  if?: Cond[];
+  say: string;
+  /** Water running, this loud (0 to 1): heard in the room as long as it runs. */
+  water?: number;
 }
 
 /**
@@ -1381,6 +1403,9 @@ export interface FrontierDef {
     cryptReadAgain: string;
     cryptCoffins: string;
     cryptWayOut: string;
+    /** The stair going on down from it, and what is said of the two of them. */
+    cryptDeeper: string;
+    stairBoth: string;
     /** ORUN said in a vault: where a flagstone was laid to be stepped on, and where none was. Then the flagstone stepped round, once it has been seen. */
     cryptTrapSeen?: string;
     cryptOrun?: string;

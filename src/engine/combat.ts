@@ -709,7 +709,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   // Holding its ground: it stays at its post, facing whoever is about, until they come near it.
   // Somebody coming close is told so first, in so many words.
   const fromPost = ai.post > 0 ? Math.hypot(p.x - ai.px, (p.y - ai.py) * 2) : 0;
-  const warn = ai.post > 0 ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id)?.warn ?? def.warn : undefined;
+  const own = ai.post > 0 ? (sim.room.spawns ?? []).find((sp) => sp.id === a.id) : undefined;
+  const warn = ai.post > 0 ? own?.warn ?? def.warn : undefined;
   const ground = postOf(sim, a);
   // (At peace, there is nothing to warn anybody off.)
   if (ai.post > 0 && !ai.warned && ground >= 0 && (warn ? fromPost < ground + 90 : fromPost <= ground)) {
@@ -722,6 +723,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   if (ai.post > 0 && fromPost > ground) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
+    else if (own?.lies) a.act = 'sit';
     else {
       a.act = 'idle';
       face();
