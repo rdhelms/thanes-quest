@@ -655,3 +655,61 @@ Why: I'm full, in a good way. I'd come to settle things and most of them were se
 An hour and five minutes past "The end." I don't do that. The last game I kept playing after the credits was years ago.
 
 Would I open it tomorrow? Not tomorrow. I'd come back next weekend to see if it's gone green, because the game's told me it's thawing and Gorm says he'll sow in a month.
+
+### Another day (clock 8h15 to 8h43): Ivar's glove
+
+Came back "next weekend" from the title menu. What had changed on its own: children round the snowman in the square, Tova with news ("Wolves have been down in the night at the Lee Hut... Are you going to go?"), Marta teasing me about the ewe, "like a lady and her maid". Not green yet. If it had been only that I'd have looked in, smiled, and gone.
+
+I went to the Lee Hut because Brekka had asked me, on Saturday, to say to Ivar One-Glove that she'd asked after him. No other reason. Wolves: laid a long fire, two minutes, "I had got used to it. I shall have to get used to this." 
+
+`ask ivar about the elder`: "Marta Coldhand. I asked her to marry me once. She said she'd sooner marry the weather. She was right, too... She'll think the bear got all of me. Tell her it didn't."
+
+So I told her.
+
+> Marta Coldhand says nothing for the space of three breaths, which for her is a long speech. "Not dead," she says at last. "No. He wouldn't be." ... and comes back with one grey glove. "I made him a pair, forty years ago, and never sent them. He'll only want the one now. Don't tell him I kept it."
+
+Read that again. *He'll only want the one now.*
+
+I took it to him. "The left. She'd remember that." It fits "the way a thing fits that was made to measure a long time ago." And then he turns the cuff over and looks at the yellowed wool and asks ME: "Did she make this new? Or has she had it by her?"
+
+This is the only real choice in the whole game and it's about a glove. I told him. Forty years. "I asked her to marry me, and she said she'd sooner marry the weather. And then she went home and knitted." He looks at his knees. "Well. They'll have to be told."
+
+And I walked back to Hollowmere and opened the door and **he was sitting by the fire.** (shots/ivar-in-the-hall.png) In a chair. Next to her. "She's let me have the chair. She says it's because it's nearest the door, and I'll be first out of it." Marta: "He'd been told, I gather." She looks at you, and you cannot tell what she thinks of you. "He sits there. I let him."
+
+I laughed and then I was gone. The main ending is grand; this is the one I'll tell people about first because you can tell it in a minute and it's *funny* and then it isn't. It also turns over everything about Marta from the first hour: why she's Coldhand, "I'd sooner marry the weather", knitting, the muffler. Seen coming? Not until "one grey glove".
+
+Was it worth coming back? Yes. That alone.
+
+DOESN'T FIT, and these are getting monotonous, because it's one fault over and over:
+- `tell ivar brekka asked after him`: "It's Ivar. The rest you can see for yourself." It heard "ivar". The message was in the news list all along ("Brekka sent that? Is Brekka ill?" There is a pause. "Say I send the same." Lovely.)
+- `tell marta ivar is not dead yet` (HIS OWN WORDS: "Tell her Ivar's not dead yet"): "You tell Marta that the dead from the Hanging Tree are in the ground, each under a name. 'Well. I shall have to find something else to be gloomy about.'" The word "dead" again. This is exactly the bug from the hanging tree at 4h36, same word. It could have thrown away the best side story in the game.
+- Ivar, whose hand is inside a bear, saying goodbye: "Do try to come back with the same number of fingers." I honestly can't tell if that's the best joke in the game or a pasted line. I've had it from four people. It's a pasted line.
+- He said "She's let me have the chair" to me while still standing outside his own hut, three hours' walk away. One command too early.
+
+## Stopped, for good (clock 8h43)
+
+Slept twice to see what the days would bring: "A ewe has got out at the Lee Croft, and gone off south. Are you going to go?" No. That's the bottom of the well; that's a machine making up sheep. I've had two lost ewes and a wolf yard, and they're fine and I can see the join. I saved, and I looked at the two of them by the fire, and closed it.
+
+An hour and a half past the end. What kept me: people with unfinished business who I'd met before the end. What stopped me: when the next thing on offer was a chore with nobody in it.
+
+Never done, and why: Ash Rest for Torunn (wood, nails, food: an evening of carrying); Cold Steading for Dagny (one bandit); the Greyback and the white hart (I don't hunt for sport, and nobody I cared about asked); the reavers' board at the toll-house; whatever Tova had her mouth open to say.
+
+(And one last word before I closed it. ORUN, in the hall: "Under the cup the board is worn into a shallow ring; and round it, fainter and fainter, one laid over another, are the rings of other cups on other tables, older than this one. Always in the same place: at the end nearest the door, where somebody coming in out of the cold would sit down first." And SOL: "Not under this roof," says Marta, without turning round. "This roof has had enough of words.")
+
+---
+
+# When I'd finished
+
+## From memory
+
+*(written before re-reading any of the log)*
+
+It's always winter and all the fires have gone out in a village but one. You come in out of the snow with nothing. The old woman who runs it, Marta, is sitting by a sick girl, whispering. You find out from a stone that the word she's whispering stops things. She said it to stop the girl's last breath, and she can't stop saying it, and it's taken all the heat out of the valley. You tell her to let go and light the fire. The girl, Tova, lives, and is a terror, and keeps giving you names. Even, because her dad's called Odd. They give you a ring nobody's worn for longer than anyone knows and call you Thane, and there's a cup of beer on the table nobody's allowed to drink and a swept place in the burial mound that nobody lies in.
+
+But the winter goes on. An old hermit works out that it's the same word, much further north, for much longer. I went north to look. There's a huge dead tree full of hanged people, and it isn't a gallows, it's raiders tying up their own dead so they don't walk away. One's just labelled MOTHER. I walked beside the dead to a wall where hundreds of them stand with their faces on the stone. The guards at the gate looked at my ring and then at my mouth. I got the sun's name from under a stone table and said it. Past the gate the snow just hangs. There are footprints, a woman's and a child's. The child's stop. Hers go deeper.
+
+She's kneeling there with the ring on, saying the word. You can't tell her to stop because she can't stop to listen. So you kneel down and say it with her, and for one breath you're holding the whole sky up, so she can stop. Then you give her the magic coal that takes one person home, and she takes her boy, and you walk back for fourteen days. When you get there they're in the mound. They're dead. They were always dead. They're home. Tova's blanket's on them. You sit in the last place on the bench, which is where the cup is, and drink it, and somebody fills it again.
+
+And: three robbers who stole seed corn, and miles away a door standing on its own on a moor with their heights cut in the post. "Tell it I've grown." And: a reaver bringing his mother home to a village that burned her things. And: a man with one hand and a woman who knitted him a pair of gloves forty years ago and kept them. "He'll only want the one now." I walked in and he was in the chair.
+
+What I don't remember without looking: what most of the shops sold; anything I brewed except "red"; the names of about half the places; how fighting works. I couldn't tell you what my score was. I remember every person's name but Runa's I had to think about. I remember that the game kept repeating "something else to be gloomy about" and "the same number of fingers", which I'd rather not.
