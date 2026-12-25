@@ -7,6 +7,7 @@
 import type { CountryDef } from '../../engine/country';
 
 export const country: CountryDef = {
+  manner: { eyvind: 'slow', gorm: 'warm', runa: 'dry', brekka: 'brisk', ivar: 'dry' },
   steads: [
     { id: 'farm', who: ['eyvind', 'gorm'], sheep: true, pens: [{ flag: 'farm.stray' }], name: 'the farm', gives: 'cheese' },
     { id: 'wild_0_5', who: ['runa'], gives: 'potion' },
@@ -25,12 +26,7 @@ export const country: CountryDef = {
       look: 'The wind has had part of the thatch off the roof, and the poles show through the hole.',
       seen: /^(?:roof|thatch|hole)$/,
       told: ['The wind has had part of the roof off at %p', '%w has a hole in the roof at %p, since the wind', 'They can see the sky from their beds at %p, and never asked to'],
-      own: {
-        warm: '"It went in the night," says %w. "We lay there and looked at the stars. They were lovely. I\'d sooner have the roof."',
-        dry: '"We have a window in the roof now," says %w. "I never asked for one."',
-        brisk: '"Roof\'s open," says %w. "An armful of poles would close it. Mine are all wet."',
-        slow: '%w is looking up at the hole. "I\'ll get to it," says %w. "It wants a pole I haven\'t got."',
-      },
+      own: { warm: 'The roof\'s half off.', dry: 'We\'ve lost some roof.', brisk: 'Roof\'s open.', slow: 'There\'s roof gone.' },
       label: 'Mend their roof (1 wood)', say: 'mend the roof', wood: 1, takes: 800, skill: 'craft',
       did: {
         hand: ['You go up with your armful, and lay the straight ones across the hole, and tie the thatch down over them. From up there you can see the whole of the yard, and %w in the middle of it, pointing.', 'You go up. There is an old nest in the hole, and you move it along a little and mend round it. When you come down again %w is holding the ladder with both hands, and has been the whole time.'],
@@ -46,12 +42,7 @@ export const country: CountryDef = {
       look: 'The hay is cut, and lies in small heaps, waiting for somebody to bring it in.',
       seen: /^(?:hay|heaps?|haystack|haycocks?|field|meadow)$/,
       told: ['There\'s hay lying cut at %p, and not enough hands to get it in', '%w has been looking at the sky all morning at %p, with the hay still out'],
-      own: {
-        warm: '"It\'s all cut," says %w, "and it wants to be under cover before the rain finds out about it. You wouldn\'t have an hour?"',
-        dry: '"That is next winter, lying there in heaps," says %w. "It only wants rain on it, and then it\'s nothing."',
-        brisk: '"Hay\'s down. Rain\'s coming, or it will be," says %w. "Take a fork, if you\'re stopping."',
-        slow: '"It won\'t carry itself," says %w. "I\'ve waited, to see."',
-      },
+      own: { warm: 'The hay\'s still out.', dry: 'Hay, and no hands.', brisk: 'Hay\'s down.', slow: 'There\'s hay to carry.' },
       label: 'Help get the hay in', say: 'help with the hay', takes: 1600,
       did: { hand: ['You carry hay until there is none left to carry. Some of it goes on the stack, and some down your neck. When it is done the stack is higher than %w, who walks all the way round it, twice.'] },
       lasts: 3,
@@ -63,12 +54,7 @@ export const country: CountryDef = {
       look: 'The woodstack against the wall is about as high as your knee, with a winter coming.',
       seen: /^(?:wood|woodstack|woodpile|stack|firewood|logs?)$/,
       told: ['There\'s hardly a stick put by for the winter at %p', '%w has a woodstack at %p you could step over'],
-      own: {
-        warm: '"We\'ve wood for a week," says %w, "if it\'s a warm week. I keep meaning to make a start."',
-        dry: '%w nods at the woodstack. "That will do us until the first snow. I hope it\'s late."',
-        brisk: '"Stack\'s too low," says %w. "Want two more armfuls in it before the snow. Then we\'re right."',
-        slow: '"There\'s a deal of winter to a small stack," says %w. "I\'ve been working it out."',
-      },
+      own: { warm: 'The woodstack\'s so low.', dry: 'That\'s all our wood.', brisk: 'Stack\'s low.', slow: 'It\'s a small stack.' },
       label: 'Fill their woodstack (2 wood)', say: 'fill the woodstack', wood: 2, takes: 400, skill: 'craft',
       did: { hand: ['You stack it bark side up, as high as your chin, and %w lays the last few on top and stands back. It looks like a winter\'s worth.', 'You split the last of it on the step, and stack it, and %w comes behind you turning every third piece the other way round. Nobody says anything about this. The stack is as high as the eaves.'] },
       lasts: 4,
@@ -80,12 +66,7 @@ export const country: CountryDef = {
       look: 'Snow has drifted up the front of the house, as high as the latch of the door.',
       seen: /^(?:drift|snow|door|step)$/,
       told: ['It snowed so hard at %p that they can\'t get their door open', '%w is snowed in at %p, and has been talking to people through the window'],
-      own: {
-        warm: '"I came out by the window," says %w. "It isn\'t a big window. I\'m not going back that way."',
-        dry: '"The door opens outward," says %w. "It seemed a good idea when it was hung."',
-        brisk: '"Out through the window," says %w. "Shovel\'s inside."',
-        slow: '"It\'ll go by itself," says %w. "In the spring."',
-      },
+      own: { warm: 'We\'re snowed in.', dry: 'The door\'s under that.', brisk: 'Door\'s blocked.', slow: 'Door won\'t open.' },
       label: 'Dig out their door', say: 'dig out the door', takes: 400,
       did: {
         hand: ['You dig with your hands and then with a board, and get down to the step. The door opens as far as your foot, and then the whole way. A good deal of warm air comes out, and stands about.'],
@@ -102,12 +83,7 @@ export const country: CountryDef = {
       look: 'There are wolf prints all round the yard, and right up to the door, and they are fresh.',
       seen: /^(?:(?:wolf |paw )?(?:prints?|tracks?)|yard|wolves)$/,
       told: ['Wolves have been down in the night at %p, from %k', 'There are wolves at %p after dark. They come from %k, and walk round the house', '%w has been up three nights at %p, with a pan, because of the wolves from %k'],
-      own: {
-        warm: '"They come down after dark, from %k," says %w. "They only walk round and round. I lie there and count their feet."',
-        dry: '"We have had callers," says %w. "From %k. They didn\'t knock."',
-        brisk: '"Wolves. From %k," says %w. "Either somebody goes up there, or there\'s a fire kept here all night. I\'ve not the wood for it."',
-        slow: '"They were under the window," says %w. "They come from %k. I said go home. They looked at me."',
-      },
+      own: { warm: 'Wolves, after dark. From %k.', dry: 'We\'ve had wolves. From %k.', brisk: 'Wolves. From %k.', slow: 'It\'s wolves, nights. From %k.' },
       label: 'Lay a fire to burn all night (2 wood)', say: 'light a fire against the wolves', wood: 2, takes: 300,
       did: { hand: ['You lay it long, out in the yard, in the way of the prints, so that it will creep along from one end to the other until morning, and show %w how it is done. Nothing with four feet will come past that.', 'You build it where the prints are thickest, with green stuff on top to make it smoke, and leave %w sitting by it with a long stick, looking very much as if it might be fun.'] },
       lasts: 4,
@@ -118,12 +94,7 @@ export const country: CountryDef = {
     ill: {
       look: '%w is out in the yard in a blanket, coughing.',
       told: ['%w has a cough at %p that won\'t let go', 'You can hear %w coughing at %p from the road'],
-      own: {
-        warm: '"It\'s only a cough," says %w, and has it. It takes some time. "There. It\'s been like that since the wood ran low."',
-        dry: '"I am told it is only a cough," says %w, when it is over. "I was told by somebody who hadn\'t got it."',
-        brisk: '"Cough," says %w, and does. "Something hot would shift it. Or something red."',
-        slow: '%w coughs, and holds up a hand for you to wait, and coughs. "That\'s all of that one," says %w.',
-      },
+      own: { warm: 'It\'s only a cough.', dry: 'I\'ve a cough.', brisk: 'It\'s a cough.', slow: 'It won\'t shift.' },
       label: 'Give them a draught', say: 'give them a draught', takes: 100,
       did: {
         draught: ['%w drinks it, makes a face, and waits. You both wait. The cough does not come. %w\'s eyebrows go up.'],
@@ -139,12 +110,7 @@ export const country: CountryDef = {
       look: 'There is a ewe short in the pen. She went %e, by the tracks.',
       seen: /^(?:pen|ewe|sheep|fold|flock)$/,
       told: ['A ewe has got out at %p, and gone off %e', '%w has been up and down calling a ewe at %p. She went %e'],
-      own: {
-        warm: '"One of them\'s off," says %w. "%e, she went. She\'s a good girl really. If you see her, tell her I\'m not cross."',
-        dry: '"We are one short," says %w. "She went %e. I hope it\'s everything she wanted."',
-        brisk: '"Ewe\'s out. Went %e," says %w. "Can\'t leave the rest to look. If you\'re going that way, walk her back."',
-        slow: '"She\'ll have gone %e," says %w. "She looks at it, of an evening."',
-      },
+      own: { warm: 'A ewe\'s got out. She went %e.', dry: 'We\'re a ewe short. She went %e.', brisk: 'Ewe\'s out. Went %e.', slow: 'There\'s a ewe gone. %e, she went.' },
       label: 'Lead the ewe home', say: 'lead the ewe home', takes: 60,
       did: { hand: ['The ewe walks in past you, and past %w, and in among the others, and looks back at you both as if you were late.', 'She stops at the edge of the yard and will not go another step until %w has come out and asked her. %w comes out, and asks her.'] },
       lasts: 5,
@@ -165,78 +131,6 @@ export const country: CountryDef = {
     lambs: ['There are lambs at %p. Two of them, and loud'],
     taller: ['Tova has grown out of her boots, and has told everybody', 'Tova has grown out of the next boots as well'],
   },
-  frames: {
-    warm: {
-      news: ['"You\'ll not have heard," says %w. "%F."', '"Now, what was I going to tell you? Yes. %F."', '"%F," says %w. "I thought you\'d want to know."'],
-      need: ['"You\'ll not have heard," says %w. "%F. That\'s %d of here."', '"%F," says %w. "I don\'t like to think of it. It\'s %d, if you\'re going that way."'],
-    },
-    dry: {
-      news: ['"%F," says %w. "I am told these things. I don\'t know why."', '"There\'s news, if you call it that," says %w. "%F."'],
-      need: ['"%F," says %w. "I mention it. It\'s %d, for anybody with legs."', '"It never rains," says %w. "%F. That is %d of here."'],
-    },
-    brisk: {
-      news: ['"News," says %w. "%F. That\'s all of it."', '"%F," says %w. "That is what I heard."'],
-      need: ['"Before you sit down," says %w. "%F. It\'s %d."', '"%F," says %w. "%d. Somebody ought to go."'],
-    },
-    slow: {
-      news: ['"There was something," says %w, and thinks. "%F. That was it."', '"%F," says %w, after a while. "So I heard."'],
-      need: ['"There was somebody by," says %w. "%F. It\'s %d. I\'d go, but I\'m slow."', '"%F," says %w, after a while. "That\'s %d of here."'],
-    },
-    young: {
-      news: ['"Guess what," says %w, and does not wait. "%F!"', '"%F!" says %w. "I heard it first."'],
-      need: ['"Guess what," says %w. "%F! It\'s %d. I\'m not allowed to go."', '"%F," says %w. "It\'s %d. Are you going to go?"'],
-    },
-    rough: {
-      news: ['"Heard something," says %w. "%F."'],
-      need: ['"Heard something," says %w. "%F. %d of here. No business of mine."'],
-    },
-  },
-  thanks: {
-    warm: ['"Look at that," says %w. "I could cry. I won\'t, I\'ve things to do."', '"You came all this way for us," says %w. "I\'ll not forget it, and I\'ll not let anybody else."', '"Sit down a minute," says %w. "No? Then stand there a minute, and let me look at it with you."', '"I said somebody would come," says %w. "I said it so often that they\'d stopped listening."'],
-    dry: ['"I had got used to it," says %w. "I shall have to get used to this."', '"Well," says %w. "Somebody taught you manners. It\'s a pity it isn\'t catching."', '"I suppose I shall have to be pleasant about you now," says %w. "I had other plans."', '"That\'s one thing fewer," says %w. "I\'ll find another. But that\'s one fewer."'],
-    brisk: ['"Good. That\'s done right," says %w. "Take this. Don\'t argue."', '"That\'s a day\'s work you\'ve saved me," says %w. "Here."', '"Right," says %w, and looks it over, and finds nothing. "Right. Good."', '"I owe you one," says %w. "I don\'t like owing. Take this, and I only owe you half."'],
-    slow: ['%w looks at it for some time. "That\'s good," says %w. "That\'s good, that is."', '"You didn\'t have to," says %w. "I know that. So do you."', '%w starts to say something, and thinks better of it, and shakes your hand instead. It goes on for a while.', '"I was going to do that," says %w. "I was coming to it."'],
-    young: ['"Can you do it again?" says %w.', '"I told them you\'d come," says %w. "I did."'],
-    rough: ['"Hm," says %w. It is said kindly.'],
-  },
-  season: {
-    warm: {
-      spring: '"It\'s all coming up at once," says %w. "I go out and look at it before I\'ve got my boots on."',
-      summer: '"Isn\'t it grand?" says %w. "I keep the door open. I\'d nearly forgotten it did that."',
-      autumn: '"It\'s turning," says %w. "I don\'t mind it. I like to have things put by, and look at them."',
-      winter: '"It\'s only a winter," says %w. "It has an end on it. You can tell, if you\'ve seen the other kind."',
-    },
-    dry: {
-      spring: '"Mud," says %w. "People write songs about it. They must live somewhere else."',
-      summer: '"It\'s very well," says %w, "but it won\'t last. I say that every year, and I\'m always right."',
-      autumn: '"The nights are drawing in," says %w. "Nobody asked them to."',
-      winter: '"It\'s cold," says %w, "but it\'s only cold. I\'ve known it to be worse than that."',
-    },
-    brisk: {
-      spring: '"Ground\'s soft. Good. Everything wants doing," says %w.',
-      summer: '"Long days," says %w. "I use them."',
-      autumn: '"Six weeks\' work, and four weeks to do it," says %w. "Same as always."',
-      winter: '"Snow\'s late. Stack\'s what it is," says %w. "We\'ll see."',
-    },
-    slow: {
-      spring: '"There was a bird," says %w. "On that post." It is a while before there is any more. "Small."',
-      summer: '"I sat on the step one night," says %w. "All of it."',
-      autumn: '"I like the smell," says %w. "It\'s only things rotting. But I like it."',
-      winter: '"It\'s come back," says %w. "They do. It\'ll go again."',
-    },
-    young: {
-      spring: '"I\'ve seen a frog," says %w.',
-      summer: '"I\'ve been swimming," says %w. "It was horrible. I\'m going again."',
-      autumn: '"I\'m allowed one more week without boots," says %w.',
-      winter: '"It\'s the good kind of snow," says %w. "It sticks."',
-    },
-    rough: {
-      spring: '"Wet," says %w.',
-      summer: '"Warm," says %w, as if it might be a trick.',
-      autumn: '"Getting colder," says %w.',
-      winter: '"Seen worse," says %w. "So have you."',
-    },
-  },
   turns: {
     spring: 'The snow is going again. There is water running somewhere under it.',
     summer: 'It is a warm morning. The last of the snow has gone, and the hills are green to the top.',
@@ -255,14 +149,6 @@ export const country: CountryDef = {
   carries: {
     look: '%w is on the road here, bent under %g for %b.',
     load: { wood: 'a load of split pine', food: 'a sack of something to eat' },
-    says: {
-      warm: '"I can\'t stop," says %w, stopping. "I\'ve %g here for %b, and I want to be home by dark. It\'s good to have somebody to take it to."',
-      dry: '"%g, for %b," says %w. "It was lighter when I set out."',
-      brisk: '"%g for %b," says %w. "There by noon. Back by dark. Walk with me or don\'t."',
-      slow: '%w puts it down, to talk. "It\'s %g," says %w. "For %b." It is picked up again.',
-      young: '"I\'m carrying it all by myself," says %w. "It\'s %g."',
-      rough: '"It\'s %g," says %w. "It\'s for %b. I\'m not stealing it."',
-    },
   },
   words: {
     keep: 'She stands on your foot. Wherever it is that you are leaving her, she is not staying there.',

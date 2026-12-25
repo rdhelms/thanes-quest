@@ -10,7 +10,7 @@ import type { Cond, MatterDef, MatterLine } from '../../engine/types';
 
 /** The valley before its fires will take. */
 const NO_FIRE: Cond[] = [{ afield: false }, { not: { flag: 'hearth.lit' } }];
-const flat = (first: string): MatterLine => ({ if: NO_FIRE, say: `${first} It catches. Then the little flame lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking.` });
+const flat = (first: string): MatterLine => ({ if: NO_FIRE, flare: true, say: `${first} It catches. Then the little flame lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking.` });
 const WILD: Cond[] = [{ afield: true }, { open: true }];
 
 export const matter: MatterDef = {

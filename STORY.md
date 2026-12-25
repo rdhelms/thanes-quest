@@ -158,7 +158,8 @@ say why.
 Marta asks who would miss the hero, and gets no answer, and says "Good." She cannot spare anybody
 from the village, and she can spare a stranger. She sends the hero down the south road, past the old
 watchtower, for a bottle of the black stuff that Runa makes, which puts back what the cold takes
-out. Halla gives the hero her flint and steel, and a horn with three coals from her fire, which are
+out. Halla gives the hero her flint and steel, which strikes a flame on the inn floor that stands up,
+and lies down flat, and goes out, and a horn with three coals from her fire, which are
 dead before the hero is out of the valley, as she said they would be. Out past the valley, she has
 heard, a fire will still take; and it does.
 
@@ -243,12 +244,13 @@ is pressed flat where they lay, and their tracks go north.
 
 At the gate, two square towers stand in the gap in the last wall, and between them stand dead men
 in old mail of a make the Thane has never seen, frost to the bone, like men waiting to be relieved. They cannot
-be beaten: one that is knocked down gets up again. The Thane says the sun's name, and they turn
-their faces from it and go back into the dark of their towers. (From a stranger the word only turns
-them: they turn back, and stand where they stood, and the nearest looks at the speaker's bare hand.
-They stand aside for the brass ring. Shown the ring without the word, the nearest comes out of the
-row to look at it close, and then at the Thane's mouth, and waits; told then that they are relieved,
-he makes the start of a word, as if waiting to be given the rest.)
+be beaten: one that is knocked down gets up again. They want a ring and a word together. Shown the
+ring without the word, the nearest comes out of the row to look at it close, and then at the Thane's
+mouth, and waits; told then that they are relieved, he makes the start of a word, as if waiting to be
+given the rest. (From a stranger with no ring the word only turns them: they turn back, and stand
+where they stood, and the nearest looks at the speaker's bare hand.) The Thane, wearing the brass
+ring, says the sun's name. They cannot bear it, and they stand and bear it, and the nearest says it
+back, all of it. They stand their spears against the towers for the next man, and go in, and sit down.
 
 Beyond the gate, at the side of the old road, is the stone Fenn looked sixty years for. The Thane
 reads ORUN and says it at the road. The snow goes clear, with a fine grey line between each winter's

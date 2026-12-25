@@ -402,8 +402,14 @@ the game:
   `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
   would care about and has not been told. They say something to it once, and answer out of knowing it
   from then on. Word also goes by itself, quicker along a road, and may have changed on the way. Now and
-  then somebody asks you to pass on a word to a neighbour. The news, and each way of talking, are in
-  `src/game/data/tidings.ts`; who knows what is worked out in `src/engine/tidings.ts`.
+  then somebody asks you to pass on a word to a neighbour. The news is in `src/game/data/tidings.ts`;
+  who knows what is worked out in `src/engine/tidings.ts`. A sentence is taken for news only when the
+  news is what it says (`src/engine/meant.ts`), and a thing somebody has asked for is taken however it
+  is held out: `npm run qa -- meant dir` and `signals dir` check both.
+- **A voice each.** Everybody who can be met says goodbye, takes good news and bad, puts off a question,
+  thanks and refuses in their own words, which are in `src/game/data/voices.ts` by person and occasion.
+  `src/engine/voice.ts` picks one, and `npm run qa -- repeats` fails if two people share a line. Somebody
+  new needs an entry there (`tests/voices.test.ts` says what is missing).
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
 `deeds` lists what you have done so far. It only ever grows.
@@ -688,12 +694,14 @@ npm run qa -- stuck      # every kind of place, by its buttons alone: waits that
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)
-STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these eight:
+STATES=dir npm test      # ...keeps the game at seventeen points of the story, in dir, for these ten:
 npm run qa -- talk dir   # what every person says to every topic at each point: lines gone stale stand out
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
 npm run qa -- told dir   # every piece of news told to everybody who would care, twice: a true answer each time, and none that treats it as new again
+npm run qa -- meant dir  # sentences that only sound like news, said to everybody: each taken for something it did not say (PART=1/4)
+npm run qa -- signals dir # what somebody has asked for, told or held out in every fair way: each that is not taken for the answer
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)

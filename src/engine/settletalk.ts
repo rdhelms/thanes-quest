@@ -7,17 +7,21 @@ import { depthOf, keeperAt, parseWild, roomOf, wayTo, wildId } from './frontier'
 import { plural } from './combat';
 import { mix } from './noise';
 import { byRoad, calledIn, lacking, listed, lived, nameOf, num, placeOn, places, ready, roadWays, settled, supply, waitsFor, wants, wintry, count, type Place } from './settle';
+import { cap, putting, ways } from './voice';
 import { ahead, skyNow } from './weather';
 import { herdOf } from './wildlife';
 import type { Sim } from './sim';
 import type { Want } from './types';
 import { countryOf } from './works';
 
-/** Every sentence begun with a capital, whatever was put at the front of it. */
-const cap = (s: string): string => s.replace(/(^\W*|[.!?]"? "?)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
 const low = (s: string): string => s[0].toLowerCase() + s.slice(1);
 const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
 const DAY = 9600;
+/** What they add of their own to a plain fact, by what it is of. */
+const ADDS: Record<string, string> = {
+  ...Object.fromEntries(['storm', 'snow', 'rain', 'wind', 'fog', 'same'].map((k) => [`sky.${k}`, 'air'])), 'sky.clearing': 'fine', 'sky.fair': 'fine',
+  seen: 'wild', herd: 'game', unseen: 'game', road: 'road', village: 'road', ground: 'land', far: 'far', person: 'others', waiting: 'others', 'toll.lived': 'others',
+};
 
 /** The weather there is, and what it is going to do, as somebody would say it. */
 export const skyWords = (sim: Sim): { now: string; next: string } => {
@@ -74,8 +78,8 @@ function subjectOf(sim: Sim, p: Place | null, word: string): string | null {
 /** Somebody who lives out there, or is waiting to: what they say, asked about something, or null if it is nothing they know of. `''` is only being talked to. */
 export function settlerSays(sim: Sim, who: string, word: string): string | null {
   const s = sim.content.settle;
-  const manner = s?.talk.says[s.talk.manner[who]];
-  if (!s || !manner) return null;
+  const plain = s?.talk.says[s.talk.manner[who]];
+  if (!s || !plain) return null;
   const here = placeOn(sim, sim.state.room);
   const p = here && settled(sim, here.id) ? here : null;
   const waits = p ? null : waitsFor(sim, who);
@@ -83,7 +87,9 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const day = Math.floor(sim.state.tick / DAY);
   // One way of putting it today, and perhaps another tomorrow; and not the one just heard.
   const say = (key: string, put: Record<string, string> = {}): string => {
-    const all = manner[key].map((t) => cap(Object.entries({ w: nameOf(sim, who), ...put }).reduce((a, [k, v]) => a.replaceAll(`%${k}`, v), t.replaceAll('%now', skyWords(sim).now))));
+    const fill = { now: skyWords(sim).now, ...put };
+    const adds = ways(sim.content, who, ADDS[key])[0];
+    const all = plain[key] ? [cap(Object.entries(fill).reduce((a, [k, v]) => a.replaceAll(`%${k}`, v), `"${plain[key]}${adds ? ` ${adds}` : ''}"`))] : putting(sim.content, who, key, fill);
     const fresh = all.filter((t) => !sim.spoken.includes(t));
     const from = fresh.length ? fresh : all;
     return from[mix(tally(who), tally(key), day) % from.length];
@@ -110,9 +116,10 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   };
 
   // Whoever sat the winter out has that to say first, the first time they are spoken to with it over.
+  const over = (): string => `${say('winter.off')} ${say(p && num(sim, p.id, 'grown') ? 'grown' : p ? 'well' : 'hello')}`;
   if (!word && s.winter?.who.includes(who) && !wintry(sim) && !sim.state.flags[`thawed.${who}`]) {
     sim.state.flags[`thawed.${who}`] = true;
-    return say('winter.off');
+    return over();
   }
 
   if (waits) {
@@ -122,7 +129,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     const put = { p: calledIn(sim, waits), d: wayTo(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
     // Whoever holds it might be got to go without a fight, and so it is said.
     const go = held.length ? sim.content.enemies[held[0].kind].leaves : undefined;
-    const house = (): string => say(ready(sim, waits) ? 'wait.lit' : held.length ? 'wait.held' : waits.kind === 'home' ? 'wait.beside' : 'wait.house', { ...put, g: go ? say(`wait.${go}`) : '' });
+    const house = (): string => say(ready(sim, waits) ? 'wait.lit' : held.length ? 'wait.held' : waits.kind === 'home' ? 'wait.beside' : 'wait.house', { ...put, g: go ? ` ${say(`wait.${go}`)}` : '' });
     if (!word) return say(ready(sim, waits) ? 'wait.lit' : num(sim, waits.id, 'roof') ? 'wait.begun' : 'wait.hello', put);
     const about = subjectOf(sim, waits, word);
     if (about?.startsWith('person:')) return about.slice(7) === who ? say('wait.hello') : person(about.slice(7));
@@ -130,7 +137,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
       case 'house': case 'work': case 'near': case 'wood': case 'food': case 'kin': return house();
       case 'sky': return sky();
       case 'seen': return seen();
-      case 'winter': case 'why': return say(wintry(sim) ? 'wait.winter' : 'winter.off');
+      case 'winter': case 'why': return wintry(sim) ? say('wait.winter') : over();
       case 'ground': case 'toll': return about === 'toll' ? toll() : say(about);
       default: return ['settling', 'newhut', 'name'].includes(word) ? house() : null;
     }
@@ -148,20 +155,21 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   };
   const goods = (want: Want): string => {
     const trade = s.trades[place.trade];
-    if (trade.gives === want) return say(`${want}.gives`);
-    if (short.includes(want)) return say(`${want}.short`);
+    const what = s.words[`of.${want}`];
+    if (trade.gives === want) return say('gives', { s: what });
+    if (short.includes(want)) return say('short', { s: what });
     const by = supply(sim).get(place.id)?.[want];
-    if (by === 'hand' || !by) return say(by ? `${want}.hand` : grown ? 'grown' : 'well');
+    if (by === 'hand' || !by) return say(by ? 'hand' : grown ? 'grown' : 'well', { s: what });
     const q = placeOn(sim, by)!;
-    return say(`${want}.from`, { n: nameOf(sim, q.who), p: calledIn(sim, q) });
+    return say('from', { s: what, n: nameOf(sim, q.who), p: calledIn(sim, q) });
   };
   const neighbour = (): string => {
     if (!near.length) return say('alone');
     const q = near[0];
     return say(Math.hypot(q.x - place.x, q.y - place.y) > 4 ? 'far' : 'near', { n: nameOf(sim, q.who), p: calledIn(sim, q), d: whither(q) });
   };
-  const gift = (): string => (sim.state.flags[`back.${place.id}.gave`] ? say('gift', { f: item('gave') }) : sim.state.flags[`back.${place.id}.hung`] ? say('hung', { f: item('hung') }) : say('you'));
-  const house = (): string => say(`house.${place.kind === 'stone' || place.kind === 'camp' || place.kind === 'home' ? place.kind : 'hut'}`);
+  const gift = (): string => (sim.state.flags[`back.${place.id}.gave`] ? say('gift', { f: item('gave') }) : sim.state.flags[`back.${place.id}.hung`] ? `${s.words.hung.replace('%f', item('hung'))} ${say('you')}` : say('you'));
+  const house = (): string => say('house');
 
   // Only talked to: what is most on their minds, and then one thing after another.
   if (!word) {
@@ -184,7 +192,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
       const n = byRoad(sim, [place.x, place.y], [0, 0]);
       return say('village', { c: n ? `${count(n)} ${n === 1 ? 'ridge' : 'ridges'}` : 'a good way' });
     }
-    case 'winter': return countryOf(sim)?.season(sim, who) ?? say(wintry(sim) ? 'winter.on' : 'winter.off');
+    case 'winter': return countryOf(sim)?.season(sim, who) ?? (wintry(sim) ? say(ways(sim.content, who, 'winter.on').length ? 'winter.on' : 'winter') : over());
     case 'kin': return grown ? say(who === place.kin ? 'grown' : 'kinned') : say('kin');
     case 'you': return say('you');
     case 'ground': return say('ground');
@@ -197,9 +205,8 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
 
 /** Said of something they only mentioned, or did not. */
 export const settlerShrugs = (sim: Sim, who: string, thing: string | null): string | null => {
-  const s = sim.content.settle;
-  const all = s?.talk.says[s.talk.manner[who]]?.[thing ? 'passing' : 'shrug'];
-  if (!all) return null;
+  const all = sim.content.settle?.talk.manner[who] ? ways(sim.content, who, thing ? 'passing' : 'shrug') : [];
+  if (!all.length) return null;
   const t = all[mix(tally(who), tally(thing ?? ''), sim.spoken.length) % all.length];
   return cap(thing ? t.replace(/"%t/, `"${thing.replace(/^./, (c) => c.toUpperCase())}`).replaceAll('%t', thing) : t);
 };

@@ -717,7 +717,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1330,6 +1330,10 @@ if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 // Said: whatever somebody has just named, they can be asked about (tools/said.ts).
 
 import { saidCheck } from './said';
+import { meantCheck } from './meant';
+import { signalsCheck } from './signals';
+if (mode === 'signals') process.exitCode = signalsCheck(content, behaviours, process.argv[3] ?? '.').length ? 1 : 0;
+if (mode === 'meant') process.exitCode = meantCheck(content, behaviours, scenes, process.argv[3] ?? '.') ? 1 : 0;
 if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'waits') waitsCheck(content, behaviours, scenes, process.argv[3] ?? '.');
 if (mode === 'told') toldCheck(content, behaviours, process.argv[3] ?? '.');

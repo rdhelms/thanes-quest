@@ -13,7 +13,7 @@ import { ICONS } from './icons';
 import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { howMany } from './price';
-import { PH, PW } from './scene';
+import { type Flame, PH, PW } from './scene';
 import { spellOffers } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
@@ -33,8 +33,8 @@ export interface Store {
  * long as the box is up; and `cues`, whatever is to be heard or named as it comes up.
  */
 export type Modal = { at?: GameState; cues?: (() => void)[] } & (
-  /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. */
-  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean }
+  /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. `late`: ticks it holds back, while the picture behind it shows something. */
+  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean; late?: number }
   /** `heads`: which of these lines head a section. */
   | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[] }
   /**
@@ -126,6 +126,8 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
   return out;
 }
 export const TICK_MS = 50;
+/** How many ticks a fire that will not take is seen for, from the spark to the dark. */
+const FLARE = 46;
 /** What can be asked in a fight that waits, without its costing a moment. */
 const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 'status', 'skills', 'journal', 'quests'];
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
@@ -443,6 +445,24 @@ export class Shell {
     if (m) m.cues = undefined;
     else this.afterBoxes = [];
     for (const f of cues) f();
+  }
+
+  /** A fire that caught where none will burn, for as long as the picture is showing it lie down. */
+  private flare: { x: number; y: number; up: number; at: number } | null = null;
+
+  /** That fire as it is just now: up, then pressed flat, then nothing. */
+  get flaring(): Flame | null {
+    const f = this.flare;
+    const t = f ? this.uiTick - f.at : FLARE;
+    if (!f || t >= FLARE) return null;
+    const size = t < 8 ? (t + 1) / 8 : t > FLARE - 10 ? (FLARE - t) / 10 : 1;
+    return { x: f.x, y: f.y, up: f.up, size: 0.9 * size, flat: Math.max(0, Math.min(1, (t - 16) / 8)) };
+  }
+
+  /** Is the box now up still holding back, while the picture shows something? */
+  get late(): boolean {
+    const m = this.modal;
+    return m?.k === 'msg' && !!m.late && (m !== this.shown || this.uiTick - this.shownAt < m.late);
   }
 
   /** The box showing, and when it came up. */
@@ -832,7 +852,7 @@ export class Shell {
    * A typed line waiting on a walk: what was typed, how near to its object the player must come,
    * and how many times the walk has been tried.
    */
-  private errand: { line: string; x: number; y: number; d: number } | null = null;
+  private errand: { line: string; x: number; y: number; d: number; from: string } | null = null;
   private tries = 0;
 
   /** True while the player is being walked over to something a typed line named. */
@@ -856,12 +876,12 @@ export class Shell {
       this.plan();
       if (this.bound.paces.length) {
         this.tries++;
-        this.errand = { line: e.line, x: e.x, y: e.y, d: e.d };
+        this.errand = { line: e.line, x: e.x, y: e.y, d: e.d, from: this.sim.state.room };
         return;
       }
       this.bound = null;
     }
-    this.queue.push({ t: 'say', line: e.line });
+    this.queue.push({ t: 'say', line: e.line, far: true });
   }
 
   /** The walk a typed line asked for is over: send the line again from here. */
@@ -869,7 +889,7 @@ export class Shell {
     const e = this.errand;
     this.errand = null;
     this.bound = null;
-    if (e) this.queue.push({ t: 'say', line: e.line, afoot: true });
+    if (e) this.queue.push({ t: 'say', line: e.line, afoot: true, from: e.from });
   }
 
   /** Where a pointed-at walk will end, while one is under way: so the picture can mark the spot. */
@@ -1060,11 +1080,17 @@ export class Shell {
     let cues: (() => void)[] = [];
     let last: Modal | undefined;
     let moved = false;
+    let flared = false;
     const cue = (f: () => void): void => void (boxed ? cues.push(f) : f());
     for (const [i, e] of events.entries()) {
       const at = this.sim.momentOf(e);
       const open = this.modals.length;
-      if (e.t === 'say') this.message(e.text, e.who);
+      if (e.t === 'say') {
+        this.message(e.text, e.who);
+        const box = this.modals[open];
+        if (flared && box?.k === 'msg') box.late = FLARE;
+        flared = false;
+      }
       else if (e.t === 'talk') {
         // A new conversation starts at the top of its menu, wherever the last one was left.
         if (this.talkingTo !== e.char) this.talkLast = null;
@@ -1087,6 +1113,10 @@ export class Shell {
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads);
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 });
       else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
+      else if (e.t === 'flare') {
+        cue(() => void (this.flare = { ...e, at: this.uiTick }));
+        flared = true;
+      }
       else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push({ s: e.id, vol: e.vol ?? 1, pan: e.pan ?? 0, k: e.k ?? 1 })));
       else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'placed') this.bound = this.errand = null;
@@ -1286,6 +1316,7 @@ export class Shell {
         // Look about the map, as far as the country known so far: the place under the cursor is named below it.
         this.pointMap(m.dx + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0), m.dy + (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0));
       } else if (key === 'Enter' || key === 'Escape' || (key === ' ' && !typed) || (m.k === 'msg' && m.any)) {
+        if (this.hurry()) return true;
         this.modals.shift();
         // Esc puts the whole of a page away, not just the sheet of it showing.
         if (key === 'Escape' && m.k === 'page') while (this.modal?.k === 'page' && this.modal.title === m.title) this.modals.shift();
@@ -1363,10 +1394,18 @@ export class Shell {
     else if (this.modal?.k === 'list' && this.modal.cancel) this.keyDown('Escape');
   }
 
+  /** What is asked of a box that is holding back is the box, and not that it should go. */
+  private hurry(): boolean {
+    const m = this.modal;
+    if (m?.k !== 'msg' || !this.late) return false;
+    m.late = 0;
+    return true;
+  }
+
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {
     const m = this.modal;
-    if (!m || m.k === 'feedback' || this.holding(m)) return;
+    if (!m || m.k === 'feedback' || this.holding(m) || this.hurry()) return;
     // A place on the map that can be walked to by the way already known: asked, not closed.
     const to = this.mapTarget();
     if (to) return this.askJourney(to);
@@ -1455,6 +1494,7 @@ export class Shell {
     if (line === MORE) return this.restOut();
     this.last = line;
     this.remember(`> ${line}`);
+    if (how === 'typed') line = this.offered(line);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
     if (this.blow(line)) return void this.tally[how]++;
     const r = this.sim.parser.parse(line);
@@ -1468,6 +1508,15 @@ export class Shell {
     else if (verb === 'quit') this.menu();
     else if (verb === 'inventory' && r.ok && !r.nouns.length) this.bag();
     else this.send(line);
+  }
+
+  /** A button's own words, typed, are the button: "pay an armful of firewood", "go deeper". Anything else is left as it is. */
+  private offered(line: string): string {
+    const plain = (s: string): string => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const said = plain(line);
+    if (!said.includes(' ')) return line;
+    const row = [...this.suggest(), ...this.rest].find((o) => !o.wait && o.line !== MORE && plain(o.label) === said);
+    return row ? row.line : line;
   }
 
   /** A blow or a guard asked for in words, in a fight: the same as the key for it. */

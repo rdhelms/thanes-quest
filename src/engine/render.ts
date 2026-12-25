@@ -694,7 +694,7 @@ export class Renderer {
     this.listRows = null;
     this.overlay = null;
     // The feedback box and the map are the page's own, over the picture.
-    if (!m || m.k === 'feedback' || m.k === 'map') return;
+    if (!m || m.k === 'feedback' || m.k === 'map' || shell.late) return;
     const { fb } = this;
     // With the words beside the picture, nothing is drawn over it but the game's name on the title page.
     if (this.panel) {
@@ -1033,6 +1033,8 @@ export class Renderer {
       const low = fireLow(sim);
       sc.flames.forEach((f, k) => items.push({ y: f.y, draw: () => this.drawFlame(sc, stilled || low ? { ...f, flat: 1 } : f, stilled ? this.snowT : shell.uiTick, k, lean) }));
       if (sky) sc.flames.forEach((f, k) => items.push({ y: f.y - 0.5, draw: () => this.smoke(sc, f, stilled ? this.snowT : shell.uiTick, k, lean) }));
+      const caught = shell.flaring;
+      if (caught) items.push({ y: caught.y, draw: () => this.drawFlame(sc, caught, shell.uiTick, 5) });
       for (const s of sim.rs.shots) items.push({ y: s.y, draw: () => this.drawShot(sc, s, shell.uiTick, !!(s.tip && sim.content.items[s.tip]?.arrow?.burns)) });
     }
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());

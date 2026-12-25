@@ -177,7 +177,7 @@ describe('simulation', () => {
     expect(sim.state.room).toBe('northgate');
     sim.give('ring');
     sim.p.cd = {};
-    expect(type(sim, 'sol').join(' ')).toContain('the road between is open');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.state.flags['gate.open']).toBe(true);
     walk(sim, 0, -1, 60);
     expect(sim.state.room).toBe('oldroad');
@@ -1809,12 +1809,21 @@ describe('where the wind stops', () => {
     expect(type(sim, 'veth')[0]).toContain('walk back to their places in the row');
     expect(sim.rs.actors.filter((a) => a.ref === 'gateguard').length).toBe(4);
     const score = sim.state.score;
-    expect(type(sim, 'sol').join(' ')).toContain('go back into the dark of their towers');
+    // Held up to them, the ring gets a man waiting for a word; and the two together are what he was waiting for.
+    expect(type(sim, 'show ring to guards').join(' ')).toContain('then at your mouth, and waits');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.rs.actors).toEqual([]);
     expect(sim.state.score).toBe(score + 10);
     expect(sim.state.flags['quest:north']).toBe(4);
     expect(type(sim, 'look')[0]).toContain('the road between them is open');
+    expect(sim.state.flags['gate.relieved']).toBe(true);
+    expect(type(sim, 'look at the guards')[0]).toContain('sitting in a row along the wall');
+    expect(type(sim, 'look at the spears')[0]).toContain('spears');
+    // One that was opened before the guards knew the word for what it was can still be stood down.
+    delete sim.state.flags['gate.relieved'];
     expect(type(sim, 'look at the guards')[0]).toContain('where the word sent them');
+    expect(type(sim, 'tell them they are relieved').join(' ')).toContain('all of it');
+    expect(sim.state.flags['gate.relieved']).toBe(true);
     // They stay gone.
     sim.enterRoom('northgate', 160, 150);
     expect(sim.rs.actors).toEqual([]);
@@ -2583,7 +2592,7 @@ describe('doing things out of order', () => {
     // The same word from somebody wearing the ring, and they go.
     sim.give('ring');
     sim.p.cd = {};
-    expect(type(sim, 'sol').join(' ')).toContain('the road between is open');
+    expect(type(sim, 'sol').join(' ')).toContain('comes the same word back: all of it');
     expect(sim.state.flags['gate.open']).toBe(true);
     expect(sim.rs.actors.filter((a) => a.ref === 'gateguard').length).toBe(0);
   });

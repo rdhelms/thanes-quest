@@ -16,11 +16,13 @@
 import { threat } from './combat';
 import { cellOf, depthOf, keeperAt, roomOf, wildId } from './frontier';
 import { gainSkill, practiseOnce } from './growth';
+import { contentWords, fits, formOf, weightOf, type Form } from './meant';
 import { mix } from './noise';
 import { all, run } from './rules';
 import { byRoad, calledIn, lived, nameOf, placeOn, settled } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, CharDef, ChoiceRow, EnemyDef, Tiding, TidingsDef, Topic } from './types';
+import { putting } from './voice';
 import { countryOf } from './works';
 
 /** Somebody who can be told things. */
@@ -38,7 +40,6 @@ interface Listener {
 }
 
 const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
-const cap = (s: string): string => s.replace(/(^\W*|[.!?]"? "?)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
 const num = (sim: Sim, key: string): number => Number(sim.state.flags[key] ?? 0);
 const now = (sim: Sim): number => sim.state.tick + 1;
 const live = (sim: Sim, t: Topic | undefined): Exclude<Topic, string>[number] | undefined => (typeof t === 'string' ? { say: t } : t?.find((b) => all(sim, b.if)));
@@ -54,7 +55,8 @@ function keeper(sim: Sim, def: EnemyDef, actor: ActorState): Listener {
 /** Everybody here who could be told something, whoever is being talked with first, and then the nearest. */
 function listeners(sim: Sim): Listener[] {
   // (Of those who keep a gap, the one who speaks for them.)
-  const far = (a: ActorState): number => (a.kind === 'npc' && a.ref === sim.talking ? -1 : Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2) + (a.kind === 'npc' ? 0 : sim.content.enemies[a.ref]?.warn ? 1000 : 2000));
+  const last = (a: ActorState): boolean => (sim.lastBy ? (a.kind === 'npc' ? sim.content.chars[a.ref] : sim.content.enemies[a.ref])?.name === sim.lastBy : a.kind === 'npc' && a.ref === sim.talking);
+  const far = (a: ActorState): number => (last(a) && sim.within(a.x, a.y, 160) ? -1 : Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2) + (a.kind === 'npc' ? 0 : sim.content.enemies[a.ref]?.warn ? 1000 : 2000));
   return [...sim.rs.actors].sort((a, b) => far(a) - far(b)).flatMap((a) => {
     const ch = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
     if (ch) return ch.id === 'kneeler' || ch.nouns.includes('dog') ? [] : [person(sim, ch, a)];
@@ -108,10 +110,13 @@ function local(sim: Sim, who: Listener): Tiding[] {
   return out;
 }
 
-/** Everything the player could tell of, as things stand. */
+/** Is it their own business that is being told? */
+const theirOwn = (sim: Sim, who: Listener, t: Tiding): boolean => !!t.whose && inList(sim.content.tidings!, t.whose.who, who.id);
+
+/** Everything the player could tell of, as things stand; not of somebody's own doings, to them. */
 function known(sim: Sim, who: Listener): Tiding[] {
   notice(sim);
-  return [...sim.content.tidings!.facts.filter((t) => sim.state.flags[`word.f.${t.id}`] && !(t.over && all(sim, t.over))), ...local(sim, who)];
+  return [...sim.content.tidings!.facts.filter((t) => sim.state.flags[`word.f.${t.id}`] && !(t.over && all(sim, t.over)) && !(theirOwn(sim, who, t) && !t.whose!.you)), ...local(sim, who)];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -161,21 +166,33 @@ export function newsFor(sim: Sim, whom: 'person' | 'camp'): boolean {
 // ---------------------------------------------------------------------------------------------
 // Saying it
 
-/** One way of putting something, in the way somebody talks: not the one just heard, and not the same one twice running. */
+/** One way of putting something, in somebody's own voice: not the one just heard, and not the same one twice running. */
 function put(sim: Sim, who: Listener, key: string, fill: Record<string, string> = {}): string {
-  const d = sim.content.tidings!;
-  const says = d.says[sim.content.settle?.talk.manner[who.id] ?? d.manner[who.id] ?? 'rough'];
   const n = num(sim, `word.n.${who.key}`);
   sim.state.flags[`word.n.${who.key}`] = n + 1;
-  const lines = says[key].map((t) => cap(Object.entries({ w: who.called, ...fill }).reduce((a, [k, v]) => a.replaceAll(`%${k}`, v), t)));
+  const lines = putting(sim.content, who.id, key, fill);
   const fresh = lines.filter((t) => !sim.spoken.some((s) => s.includes(t)));
-  const from = fresh.length ? fresh : lines;
+  const other = lines.filter((t) => !sim.spoken[0]?.includes(t));
+  const from = fresh.length ? fresh : other.length ? other : lines;
   return from[(mix(tally(who.id), tally(key), 3) + n) % from.length];
 }
-const said = (fact: Tiding): Record<string, string> => ({ f: fact.is, b: fact.bent ?? fact.is, r: fact.row });
+function said(sim: Sim, who: Listener, fact: Tiding): Record<string, string> {
+  const we = theirOwn(sim, who, fact) ? fact.whose!.we : undefined;
+  return { f: we ?? fact.is, b: we ?? fact.bent ?? fact.is, r: we ? we.replace(/,.*$/, '') : fact.row };
+}
 
 /** The flags a piece of news turns on: an answer that waits on one of them is an answer to the news. */
 const turns = (fact: Tiding): string[] => [...JSON.stringify(fact.if).matchAll(/"(?:flag|quest|knows)":"([^"]+)"/g)].map((m) => m[1]);
+
+/** What they would say if they were asked about a thing, by way of whatever other thing they would answer it as. */
+function answerOf(sim: Sim, who: Listener, noun: string, deep = 0): Exclude<Topic, string>[number] | undefined {
+  const b = live(sim, who.topics[noun]);
+  const as = b && !b.say && deep < 3 ? b.do?.flatMap((e) => ('cmd' in e ? (/^ask \S+ about (\S+)$/.exec(e.cmd)?.[1] ?? []) : []))[0] : undefined;
+  return as ? answerOf(sim, who, sim.parser.nounOf(as) ?? as, deep + 1) ?? b : b;
+}
+
+/** Has that been said here in the last little while? */
+const justSaid = (sim: Sim, say: string): boolean => !!say && sim.spoken.some((t) => t.includes(sim.fill(say)));
 
 /** What they are already written to say of it: the word to ask them about, if what they would answer now comes of the news, or moves a story on. */
 function theirs(sim: Sim, who: Listener, fact: Tiding, again: boolean, keep = false): string | null {
@@ -188,7 +205,7 @@ function theirs(sim: Sim, who: Listener, fact: Tiding, again: boolean, keep = fa
     if (!own && !(Array.isArray(who.topics[w]) && wait.some((x) => JSON.stringify(b.if ?? []).includes(`"${x}"`)))) continue;
     // Said to them again, it is only put to them again if they have something else to say to it by now.
     const key = `word.a.${who.key}|${fact.id}`;
-    if (again && (!b.do || sim.state.flags[key] === tally(b.say))) return null;
+    if (again && (!b.do || sim.state.flags[key] === tally(b.say) || justSaid(sim, b.say))) return null;
     if (keep) sim.state.flags[key] = tally(b.say);
     return w;
   }
@@ -204,24 +221,27 @@ function mark(sim: Sim, who: Listener, fact: Tiding): void {
 }
 
 /** Tell somebody something. Returns a question to put to them instead, where they are written to answer to it. */
-function tell(sim: Sim, who: Listener, fact: Tiding): string | null {
+function tell(sim: Sim, who: Listener, fact: Tiding, twice = false): string | null {
   const d = sim.content.tidings!;
-  const again = wasTold(sim, who, fact);
+  const told = wasTold(sim, who, fact);
+  const again = twice || told;
   const ask = theirs(sim, who, fact, again, true);
   if (ask) return mark(sim, who, fact), `ask ${who.noun} about ${ask}`;
-  const opening = (knew(sim, who, fact) && fact.is.includes(who.called) ? d.text.was : d.text.tell).replace('%w', who.called).replace('%f', fact.is);
+  const opening = (knew(sim, who, fact) && fact.is.includes(who.called) ? d.text.was : d.text.tell).replace('%w', who.called).replace('%f', (theirOwn(sim, who, fact) && fact.whose!.you) || fact.is);
   const own = ownOf(d, who, fact);
   const b = own && (typeof own !== 'string' || own[0] !== '@') ? live(sim, own) : undefined;
   const had = heard(sim, who, fact);
   const spoke = spokenOf(sim, who, fact) > 0;
   let line: string;
   let treat = false;
-  if (again) line = put(sim, who, 'told', said(fact));
+  // (Told it three times running, they have nothing left to say of it. Asked of it a moment ago, they had known.)
+  if (told && sim.spoken.filter((t) => t.startsWith(opening)).length > 1) return sim.say(put(sim, who, 'still'), who.name), null;
+  if (again) line = put(sim, who, told ? 'told' : 'knew', said(sim, who, fact));
   else if (b?.say) line = b.say;
-  else if (knew(sim, who, fact)) line = put(sim, who, 'knew', said(fact));
-  else if (!cares(d, who, fact)) line = put(sim, who, 'meh', said(fact));
-  else if (had && (spoke || had.bent)) line = put(sim, who, had.bent ? 'right' : 'knew', said(fact));
-  else line = put(sim, who, fact.feel, said(fact));
+  else if (knew(sim, who, fact)) line = put(sim, who, 'knew', said(sim, who, fact));
+  else if (!cares(d, who, fact)) line = put(sim, who, 'meh', said(sim, who, fact));
+  else if (had && (spoke || had.bent)) line = put(sim, who, had.bent ? 'right' : 'knew', said(sim, who, fact));
+  else line = put(sim, who, fact.feel, said(sim, who, fact));
   if (!again && !knew(sim, who, fact) && who.id === d.treat.who && fact.feel === 'good' && num(sim, 'word.treat') !== Math.floor(sim.state.tick / DAY_LENGTH) + 1) treat = true;
   mark(sim, who, fact);
   sim.say(`${opening}\n\n${line}${treat ? `\n\n${d.treat.say}` : ''}`, who.name);
@@ -293,6 +313,8 @@ export function greeted(sim: Sim, def: CharDef): boolean {
   const fresh = Math.abs(was) !== last;
   // Whatever moves a story on is said before any of it.
   if (fresh && b.do?.some((e) => !('run' in e))) return (f[`word.s.${def.id}`] = last), false;
+  // Nor is anything else brought up in the middle of a feast.
+  if (d.hush?.some((c) => all(sim, [c]))) return false;
   const who = person(sim, def);
   const say = (text: string): true => (sim.say(text, def.name), true);
   // What has been going on out in the country is the first thing anybody has to say, unless they have business.
@@ -322,7 +344,7 @@ export function greeted(sim: Sim, def: CharDef): boolean {
     const news = known(sim, who).find((t) => cares(d, who, t) && !wasTold(sim, who, t) && !knew(sim, who, t) && !spokenOf(sim, who, t) && !theirs(sim, who, t, false) && heard(sim, who, t));
     if (news) {
       f[`word.h.${who.key}|${news.id}`] = 1;
-      const as = heard(sim, who, news)!.bent ? news.bent! : news.is;
+      const as = said(sim, who, news)[heard(sim, who, news)!.bent ? 'b' : 'f'];
       return say(put(sim, who, 'heard', { f: as }));
     }
   }
@@ -333,35 +355,54 @@ export function greeted(sim: Sim, def: CharDef): boolean {
   const mull = known(sim, who).filter((t) => cares(d, who, t) && wasTold(sim, who, t) && spokenOf(sim, who, t) < 2).pop();
   if (!mull) return say(put(sim, who, 'still'));
   f[`word.h.${who.key}|${mull.id}`] = 2;
-  return say(put(sim, who, 'mull', said(mull)));
+  return say(put(sim, who, 'mull', said(sim, who, mull)));
 }
 
 // ---------------------------------------------------------------------------------------------
 // Typed
 
-const SMALL = new Set('a an the of to in at on by is are was were has have had been be that about it its and or up out down now again his her their my your our with for from there they he she who how where what i you we us me them him some'.split(' '));
-const wordsOf = (s: string): string[] => s.toLowerCase().replace(/'s\b/g, '').replace(/[^a-z ]+/g, ' ').split(' ').filter((w) => w && !SMALL.has(w));
-const one = (w: string): string => (w.length > 3 ? w.replace(/s$/, '') : w);
-
 /** What of the things that are known a line is telling, if any of them. */
-function meant(sim: Sim, who: Listener, text: string, least: number): Tiding | null {
-  const plain = (s: string): string => s.toLowerCase().replace(/[^a-z ]+/g, '').trim();
-  const typed = [...new Set(wordsOf(text).map(one))];
+function meant(sim: Sim, who: Listener, text: string, form: Form): Tiding | null {
   const d = sim.content.tidings!;
   let best: { t: Tiding; n: number } | null = null;
   for (const t of known(sim, who)) {
-    const has = new Set(wordsOf(`${t.words} ${t.row}`).map(one));
-    const hits = plain(text) === plain(t.row) || plain(text) === plain(t.is) ? 100 : typed.filter((w) => has.has(w)).length;
-    if (hits < least) continue;
+    const fit = fits(d, t, text, form);
+    if (!fit) continue;
     // Of two it could be, the one that would be news, and of those the newest.
-    const n = hits * 10 + (cares(d, who, t) ? 4 : 0) + (wasTold(sim, who, t) ? 0 : 3) + num(sim, `word.f.${t.id}`) / 1e8;
+    // Asked about a thing, whatever they have words of their own for comes before whatever they have not.
+    const n = fit * 10 + (cares(d, who, t) ? 4 : 0) + (wasTold(sim, who, t) ? 0 : 3) + (form === 'about' && ownOf(d, who, t) ? 6 : 0) + num(sim, `word.f.${t.id}`) / 1e8;
     if (!best || n > best.n) best = { t, n };
   }
   return best?.t ?? null;
 }
 
+/** Something they do not know and would want to, that asking them about a thing comes to telling them: it is the hero who has seen it. */
+export function askedNews(sim: Sim, def: CharDef, what: string, actor?: ActorState): boolean {
+  const d = sim.content.tidings;
+  if (!d || def.busy?.some((b) => all(sim, b.if))) return false;
+  const who = person(sim, def, actor);
+  const fact = meant(sim, who, what, 'about');
+  if (!fact || !cares(d, who, fact) || wasTold(sim, who, fact) || knew(sim, who, fact) || theirs(sim, who, fact, false)) return false;
+  tell(sim, who, fact);
+  return true;
+}
+
+/** Is there something they have been waiting to say, that moves a story on and has not been said? */
+export function hasToSay(sim: Sim, def: CharDef): boolean {
+  const b = live(sim, def.talk);
+  return !!b?.do && Math.abs(num(sim, `word.s.${def.id}`)) !== tally(b.say) && !justSaid(sim, b.say);
+}
+
+/** Somebody told something they have nothing to say to: they have heard it, all the same. */
+export function takenIn(sim: Sim, def: CharDef): boolean {
+  if (!sim.content.tidings || sim.stated !== def.id) return false;
+  sim.stated = null;
+  sim.say(put(sim, person(sim, def), 'ack'), def.name);
+  return true;
+}
+
 const PRONOUN = /^(?:them|him|her|it|everyone|everybody|all|all of them|people)$/;
-/** Who of those here a phrase means. */
+/** Who of those here a phrase means: with nobody named, whoever was last spoken to, or stands nearest. */
 function named(sim: Sim, phrase: string | undefined): Listener | undefined {
   const here = listeners(sim);
   if (!phrase || PRONOUN.test(phrase)) return here[0];
@@ -377,15 +418,25 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
   const d = sim.content.tidings;
   if (!d) return line;
   // Manners: "say hello to Halla", "I'm sorry", "say goodbye".
-  const polite = /^\s*(?:(?:say|i'm|i am|we're)\s+)?(?:so |very )*(?:(hello|hi|good (?:day|morning|evening))|(sorry|apologi[sz]e|beg (?:your )?pardon)|(goodbye|bye|farewell|good night))(?:\s+(?:to|for)?\s*(.+?))?[\s.!]*$/i.exec(line);
+  const polite = /^\s*(?:(?:say|i'm|i am|we're)\s+)?(?:so |very )*(?:(hello|hi|good (?:day|morning|evening))|(sorry|apologi[sz]e|beg (?:your )?pardon)|(goodbye|bye|farewell|good night))(?:\s+(?:(?:to|for)\s+)?(.+?))?[\s.!]*$/i.exec(line);
   if (polite) {
     const beast = polite[4] && !named(sim, polite[4]);
     const who = beast ? undefined : named(sim, polite[4]);
     if (polite[1]) return who || beast ? `talk to ${who ? who.noun : polite[4]}` : (sim.say(d.text.hello), null);
     if (beast) return polite[2] ? `thank ${polite[4]}` : line;
-    if (!who) return sim.say(d.text[polite[2] ? 'sorry' : 'bye']), null;
+    // (Said to nobody by name, with nobody near enough to take it to themselves, it is said to the place.)
+    if (!who || (!polite[4] && !(who.actor && sim.within(who.actor.x, who.actor.y, 160)))) return sim.say(d.text[polite[2] ? 'sorry' : 'bye']), null;
     const busy = who.foe ? undefined : sim.content.chars[who.id].busy?.find((b) => all(sim, b.if));
     return sim.say(busy?.say ?? put(sim, who, polite[2] ? 'sorry' : 'bye'), who.name), null;
+  }
+  // "Yes", "they did", to somebody who has just asked.
+  if (/^\s*(?:(?:say )?(?:yes|yeah|aye|nod)|(?:yes,? )?(?:they|it|he|she) (?:did|was|were|is|are|has|have|had))[\s.!]*$/i.test(line) && sim.spoken[0]?.includes('?')) {
+    const who = listeners(sim)[0];
+    const fact = who && known(sim, who).find((t) => t.answers && wasTold(sim, who, d.facts.find((x) => x.id === t.answers)!) && !wasTold(sim, who, t) && cares(d, who, t));
+    if (fact) {
+      const ask = tell(sim, who, fact);
+      return ask ?? (who.foe ? undefined : sim.talked(who.id), null);
+    }
   }
   if (!/^\s*(?:tell|say|inform|let|give|pass|deliver|send|bring|share|warn|report|mention)\b/i.test(line)) return line;
   const l = line.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/[’]/g, "'");
@@ -401,12 +452,16 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
   const done = (who: Listener): null => (who.foe ? undefined : sim.talked(who.id), null);
 
   // "Give Dagny's regards to Hild", "tell Hild that Dagny sends her love", "give hild the word from dagny".
-  if (/\b(?:regards|greetings?|message|love|hello|respects|best wishes|kind words?|word from|sends? word)\b/.test(l)) {
+  if (/\b(?:regards|greetings?|message|love|hello|respects|best wishes|kind words?|word from|sends? word|sends? (?:his|her|their)|(?:asked|asks|asking) after|was asking|says? (?:hello|hi|good day))\b/.test(l)) {
     const who = listeners(sim).find((x) => letters(sim, x).some((from) => new RegExp(`\\b${from}\\b`).test(l))) ?? listeners(sim).find((x) => letters(sim, x).length);
     const from = who && (letters(sim, who).find((x) => new RegExp(`\\b${x}\\b`).test(l)) ?? letters(sim, who)[0]);
     if (who && from) return near(who) ? (give(sim, who, from), done(who)) : null;
     if (/^(?:give|pass|deliver|send|bring)\b/.test(l) && listeners(sim).length && !sim.parser.nounsIn(l).some((n) => sim.content.items[n])) return sim.say(d.text.none.replace('%w', listeners(sim)[0].called)), null;
-    if (!/^(?:tell|say)\b/.test(l)) return line;
+    if (!/^(?:tell|say|let)\b/.test(l)) return line;
+    // "Brekka asked after you", when nobody sent it: heard, and no more made of it.
+    const told = /^(?:tell|let)\s+(\S+)\s.*\b(?:asked|asks|asking) after\b/.exec(l);
+    const hears = told && named(sim, told[1]);
+    if (hears && !hears.foe) return near(hears) ? (sim.say(put(sim, hears, 'ack'), hears.name), done(hears)) : null;
   }
   const news = /^(?:tell|share|give|bring)\s+(?:(.+?)\s+)?(?:something|anything|(?:the |your |my |some |any )?news|what (?:i|you|we)(?:'ve| have)? (?:seen|know|done|heard|did|saw)|what(?:'s| has)? happened|everything)(?:\s+(?:to|with)\s+(.+))?$/.exec(l) ?? /^tell(?:\s+((?:the |old |elder )?[a-z]+))?$/.exec(l);
   if (news) {
@@ -415,23 +470,47 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
   }
   let whom: string | undefined;
   let what: string | undefined;
-  const rest = String.raw`\s+(?:know\s+)?(?:(?:that|about|of|how|where|why)\s+)?(?!to\b)(.+)$`;
+  let link = 'that';
+  const rest = String.raw`\s+(?:know\s+)?(?:(that|about|of|how|where|why)\s+)?(?!to\b)(.+)$`;
   let m: RegExpExecArray | null = null;
   // ("Elder" is Marta, and "the old man" is one man.)
-  for (const who of [String.raw`\S+`, String.raw`(?:(?:the|old|elder) )+\S+`]) if (!what && (m = new RegExp(`^(?:tell|inform|warn|let)\\s+(${who})${rest}`).exec(l)) && named(sim, m[1])) [, whom, what] = m;
+  for (const who of [String.raw`\S+`, String.raw`(?:(?:the|old|elder) )+\S+`]) if (!what && (m = new RegExp(`^(?:tell|inform|warn|let)\\s+(${who})${rest}`).exec(l)) && named(sim, m[1])) (whom = m[1]), (link = m[2] ?? 'that'), (what = m[3]);
   if (what) m = null;
   else if ((m = /^(?:say|report|mention)\s+(?:to\s+(\S+)\s+)?(?:that\s+)?(.+?)(?:\s+to\s+(\S+(?:\s\S+)?))?$/.exec(l))) [whom, what] = [m[1] ?? m[3], m[2]];
   if (!what) return line;
   const who = named(sim, whom);
   if (!who) return line;
+  // ("Tova is up and about" says that it is so, though it names nothing else.)
+  const form = d.facts.some((t) => t.row.toLowerCase() === what) ? 'that' : formOf(link, what);
   // A word said to nobody in particular may be a word of power, or only a word.
-  const fact = meant(sim, who, what, /^(?:say|report|mention)/.test(l) ? 2 : 1);
-  if (!fact) return line;
-  // Nothing to them, and they have something of their own to say of whatever was named.
-  if (!cares(d, who, fact) && !knew(sim, who, fact) && sim.parser.nounsIn(what).some((n) => live(sim, who.topics[n]))) return line;
+  // Word sent to them by somebody, and that somebody named: it is that they are told.
+  const owed = !who.foe && form === 'about' ? letters(sim, who).find((from) => new RegExp(`\\b${from}\\b`).test(what!)) : undefined;
+  if (owed) return near(who) ? (give(sim, who, owed), done(who)) : null;
+  const fact = form === 'about' && /^(?:say|report|mention)/.test(l) ? null : meant(sim, who, what, form);
+  // They are told it, and have heard it, whether or not they have anything to say to it.
+  if (form === 'that' && !who.foe && /^(?:tell|inform|warn|let)/.test(l)) sim.stated = who.id;
+  const owns = sim.parser.nounsIn(what).flatMap((n) => answerOf(sim, who, n) ?? []);
+  const just = owns.some((b) => justSaid(sim, b.say));
+  // Their own doings are no news to them, and they are not asked who they are instead.
+  const own = !fact && form === 'that' && !who.foe && d.facts.find((t) => sim.state.flags[`word.f.${t.id}`] && !(t.over && all(sim, t.over)) && theirOwn(sim, who, t) && fits(d, t, what!, form) > 0);
+  if (own && !sim.content.chars[who.id].busy?.some((b) => all(sim, b.if))) {
+    if (!near(who)) return null;
+    const key = `word.t.${who.key}|${own.id}`;
+    sim.say(put(sim, who, sim.state.flags[key] ? 'still' : 'ack'), who.name);
+    sim.state.flags[key] ||= now(sim);
+    return done(who);
+  }
+  if (!fact) return form === 'that' && just && !who.foe && near(who) ? (sim.say(put(sim, who, 'still'), who.name), done(who)) : line;
+  // Nothing to them, or nothing new, and they have something of their own to say of whatever was named.
+  const strong = contentWords(what).some((w) => weightOf(d, w) >= 0.35);
+  // (Told in so many words a second time, they say that they have been told.)
+  if ((!cares(d, who, fact) || (form === 'about' && (wasTold(sim, who, fact) || !strong))) && (!knew(sim, who, fact) || form === 'about') && owns.length && !just) {
+    if (form === 'that') mark(sim, who, fact);
+    return line;
+  }
   const def = who.foe ? undefined : sim.content.chars[who.id];
   if (def?.busy?.some((x) => all(sim, x.if))) return line;
   if (!near(who)) return null;
-  const ask = tell(sim, who, fact);
+  const ask = tell(sim, who, fact, just);
   return ask ?? done(who);
 }

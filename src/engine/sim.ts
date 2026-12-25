@@ -325,7 +325,8 @@ export class Sim {
     this.tell(e);
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
-    if (text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
+    if (who) this.lastBy = who;
+    if (who || text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {
@@ -339,12 +340,19 @@ export class Sim {
   heard: string[] = [];
   /** The last things anybody has said here, for whatever they mentioned to be asked about. Not saved. */
   spoken: string[] = [];
+  /** The name of whoever last had something to say here: it is they who are being spoken to. Not saved. */
+  lastBy: string | null = null;
   talked(char: string): void {
     this.talking = char;
+    this.lastBy = this.content.chars[char]?.name ?? this.lastBy;
     this.out.push({ t: 'talk', char });
   }
   /** Whoever was last spoken with in this room: a bare "the walking dead" is said to them. Not saved. */
   talking: string | null = null;
+  /** Who the line being carried out tells something that is no news the game knows of: by character. Not saved. */
+  stated: string | null = null;
+  /** The line being carried out, as it was sent. */
+  typed = '';
   /** The nouns of the last line that named anything, here: what "it" means. */
   it: string[] = [];
   /** How many passing remarks have been made: lets a caller tell whether something already spoke up. */
@@ -774,9 +782,13 @@ export class Sim {
   /** Set while a line that trades several of a thing is being carried out, one of them at a time. Never part of a saved game. */
   dealing = false;
 
+  /** The line being carried out has been walked for already, and there was no getting there. */
+  far = false;
+
   /** Ask whoever is sending the player's lines to walk within reach of a spot, and send this one again. */
   approach(at: Spot, line: string): void {
-    this.out.push({ t: 'approach', ...at, line });
+    // (Something told to somebody is told them when they are reached, and not asked them.)
+    this.out.push({ t: 'approach', ...at, line: this.stated ? this.typed : line });
   }
 
   /** Ask to be walked somewhere, as a click there would: through a door, or off an edge. */
@@ -896,7 +908,7 @@ export class Sim {
     delete p.slip;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
-    if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []), (this.spoken = []);
+    if (this.state.room !== id) (this.talking = this.lastBy = null), (this.it = []), (this.heard = []), (this.spoken = []);
     if (left && this.state.room !== id) {
       left.actors = [];
       left.shots = [];
@@ -1035,7 +1047,8 @@ export class Sim {
         }
         p.blocking = it.on;
       }
-      else if (it.t === 'say') this.telling(() => command(this, it.line, !!it.afoot));
+      else if (it.t === 'say' && it.from && it.from !== this.state.room) continue;
+      else if (it.t === 'say') (this.stated = null), (this.typed = it.line), (this.far = !!it.far), this.telling(() => command(this, it.line, !!it.afoot));
       else if (it.t === 'ease') this.state.flags.gentle = it.gentle;
       else if (it.t === 'through') this.through(it.door);
       else if (it.t === 'journey') journey(this, it.to);
@@ -1431,15 +1444,17 @@ export function drawnThings(c: Content, room: RoomDef, broken?: string[]): Thing
   if (kept) return kept;
   const out: ThingDef[] = [];
   const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
-  for (const p of room.scene.props ?? []) {
-    const d = c.drawn?.[p.t];
+  // What is only drawn at times (by day, once the fire is lit) is only there at those times.
+  const all: [PropDef, ThingDef['if']][] = [...(room.scene.props ?? []).map((p): [PropDef, undefined] => [p, undefined]), ...(room.scene.when ?? []).flatMap((w) => (w.props ?? []).map((p): [PropDef, ThingDef['if']] => [p, w.if]))];
+  for (const [p, when] of all) {
+    const d = c.drawn?.[`${p.t}:${p.v}`] ?? c.drawn?.[p.t];
     if (!d || broken?.some((k) => k.replace('*', '') === `${p.t}:${p.x},${p.y}`)) continue;
     // Whatever of it the place already answers for is left to the place; the rest (the rag on a
     // waymark the place tells of) is told as the place tells the whole.
     const left = d.nouns.filter((n) => !answers(n));
     if (!left.length) continue;
     const whole = (room.things ?? []).find((t) => t.nouns.includes(d.nouns[0]));
-    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(d.of ? { of: d.of } : {}), ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
+    out.push({ id: `drawn.${p.t}`, nouns: left, x: p.x, y: p.y, reach: 400, look: whole ? whole.look : d.look, ...(when?.length ? { if: when } : {}), ...(d.of ? { of: d.of } : {}), ...(whole?.lookWhen ? { lookWhen: whole.lookWhen } : {}) });
   }
   if (!broken?.length) drawnCache.set(room, out);
   return out;

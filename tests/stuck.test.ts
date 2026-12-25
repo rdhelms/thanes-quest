@@ -73,7 +73,11 @@ describe('what the buttons say', () => {
   it('lets whoever has heard her name call Toke\'s dog', () => {
     const sim = out('pinewood');
     expect(offered(sim)).not.toContain('call Ash');
+    // The button does not say whose dog she is before anybody has tried to call her.
     sim.state.flags['ash.named'] = true;
+    expect(offered(sim)).toContain('call the dog');
+    expect(offered(sim)).not.toContain('call Ash');
+    type(sim, 'call the dog');
     expect(offered(sim)).toContain('call Ash');
     type(sim, 'call Ash');
     expect(sim.p.inv.dog).toBe(1);

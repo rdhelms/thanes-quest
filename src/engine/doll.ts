@@ -556,6 +556,36 @@ function deer(frame: number, F: number, size: number): Sprite {
   return raster(P.shapes, WW, 30, 1, 16, g + 6, [R.ink, 0], size);
 }
 
+/** A sheep in her winter wool: a cloud on four short dark legs, with a dark face at the front of it. */
+function sheep(frame: number, F: number, size: number): Sprite {
+  const P = new Pose();
+  P.dy = 2;
+  const f = frame & 3;
+  const a = [1.6, 0.5, -1.6, -0.5][f];
+  const b = f & 1 ? -0.5 : 0;
+  const g = 15;
+  // far legs
+  P.seg(14, 10 + b, 14 - a, g - 0.5, 1.3, R.fur, 0);
+  P.seg(6.5, 10 + b, 6.5 + a, g - 0.5, 1.3, R.fur, 0);
+  // wool, in lumps
+  P.ell(10, 7.2 + b, 7.4, 4.2, F, 2);
+  P.ell(4.6, 7.4 + b, 3.4, 3.6, F, 2);
+  P.ell(8, 4.4 + b, 3.2, 2, F, 3);
+  P.ell(13, 4.6 + b, 3, 2, F, 3);
+  P.ell(15, 7 + b, 3, 3.6, F, 2);
+  P.ell(9.6, 10.2 + b, 6, 1.4, F, 1, true);
+  // face and ear
+  P.ell(18.6, 4.6 + b, 2, 2.4, R.fur, 1);
+  P.rect(19, 5 + b, 21, 7 + b, R.fur, 1);
+  P.seg(17.4, 3 + b, 15.8, 3.8 + b, 1.2, R.fur, 0);
+  P.ell(17.6, 2.4 + b, 1.6, 1.1, F, 3);
+  P.rect(19, 3.8 + b, 19.8, 4.6 + b, R.ink, 0);
+  // near legs
+  P.seg(13, 10.5 + b, 13 + a, g - 0.5, 1.5, R.fur, 1);
+  P.seg(7.6, 10.5 + b, 7.6 - a, g - 0.5, 1.5, R.fur, 1);
+  return raster(P.shapes, 24, 19, 1, 11, g + 2, [R.ink, 0], size);
+}
+
 /** A bear: the wolf's box, filled a good deal fuller. Meant to be drawn large. */
 function bear(frame: number, F: number, size: number): Sprite {
   const P = new Pose();
@@ -772,9 +802,9 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
     for (let y = 0; y < s.h; y++) cells.set(s.cells.subarray(y * s.w, (y + 1) * s.w), (s.h - 1 - y) * s.w);
     return { ...s, cells, oy: s.h - 2 };
   }
-  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer') {
+  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep') {
     const f = act === 'walk' ? frame : 1;
-    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
+    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
     // Lying down, for the night or out of the wind: the legs folded under.
     if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;

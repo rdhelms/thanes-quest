@@ -58,6 +58,10 @@ export const FAIR: Judged[] = [
   ['not there', /^(?:go to chest|catch rabbit)$/],
   ['not carried', /^put (?:the )?(?:hides|pot) (?:on|in) the (?:shelf|chest)$/],
   ['the chest is empty', /^take pelt from chest$/],
+  // Seen in the last place, or gone since, or not come yet, or somebody else's supper.
+  ['not there', /^(?:look at (?:sheep|the bones|the cairn|the sprig)|take (?:ash|meat))$/, /^wild/],
+  ['nobody there', /^(?:talk to the boy|tell them the news)$/, /^camp$/],
+  ['nobody there', /^(?:ask about the sledge|where the footprints stopped|ask about rafn)$/, /^(?:wild_1_-6|tarn|wild_3_6)$/],
   ['it is a beast', /^talk to (?:wolf|bear|the dead man)$/],
 ];
 

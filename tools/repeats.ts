@@ -7,7 +7,9 @@
 // For each screen of a walk: which sentences of its LOOK, and of a look at the hills, the trees and
 // the snow, have been read already in the last few screens; whether its picture is one of theirs over
 // again (compared as somebody glancing at it would, by where the light and dark and the colours are,
-// with nothing alive in it); and whether it sounds the same.
+// with nothing alive in it); and whether it sounds the same. Then, of people: the lines written for
+// two of them, and what two of them say word for word alike when the same thing is put to both
+// (tools/shared.ts).
 
 import { heard } from '../src/engine/heard';
 import { edgeOf, parseWild, roomOf, wildId } from '../src/engine/frontier';
@@ -15,11 +17,12 @@ import { PALETTE, sceneColour } from '../src/engine/palette';
 import { PH, PW } from '../src/engine/scene';
 import { Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
+import { outOfVoice, shared } from './shared';
 import { content } from '../src/game/content';
 import '../src/game/all';
 
 /** What each measure may be at most, in the hundred. */
-export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1, sky: 2 };
+export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1, shared: 1, sky: 2 };
 /** Two pictures nearer than this, in the mean over their blocks, are the same picture to a glance. */
 const SAME = 0.07;
 /** The blocks a picture is glanced at in: this many across it, and as many down. */
@@ -216,8 +219,14 @@ export function repeatsReport(next: number, verbose: boolean): void {
   row('looks telling the same weather', skies(next), TARGET.sky);
   const l = sameLines();
   row(`one of ${l.lines} lines of somebody's`, (100 * l.same.length) / l.lines, TARGET.lines);
+  const v = shared();
+  const [whole, parts] = [(100 * v.whole.length) / v.replies, (100 * v.same.length) / v.sentences];
+  row(`one of ${v.replies} replies, by another`, whole, TARGET.shared);
+  row(`one of ${v.sentences} sentences in them`, parts, TARGET.shared);
+  const off = outOfVoice();
   row('what is heard', r.sound);
+  if (off.length) console.log(`  ${off.length} lines not in the voice they are said in:\n${off.join('\n')}`);
   console.log(`  The nearest of the last ${next} pictures is ${(100 * r.nearest).toFixed(1)}% different, on the whole (under ${(100 * SAME).toFixed(0)}% is the same to a glance).`);
-  if (verbose) console.log([...c.twins, ...l.same].join('\n'));
+  if (verbose) console.log([...c.twins, ...l.same, ...v.whole, ...v.same].join('\n'));
   if (verbose) console.log([...r.worst.slice(0, 60).map(([s, n]) => `${String(n).padStart(4)}  ${s}`), ...r.twins.sort().slice(0, 40)].join('\n'));
 }

@@ -255,6 +255,15 @@ const SOMETHING = /^(?:something|anything|things|a thing|stuff|clothes|clothing|
  * "what could the hide become", "ask Brekka to make a cloak". True if it was answered here; a line
  * that names nothing that can be made is left for whatever else MAKE and BUILD might mean.
  */
+/** "Buy a cloak", of whoever is here to make one, is asking them to make it. */
+export function orderLine(sim: Sim, line: string, afoot = false): boolean {
+  const bought = def(sim) && /^(?:buy|order) (?:an? |the |some |my )?(.+?)(?: from (?:\w+))?$/.exec(plain(line));
+  // (What somebody has ready made is bought, and not ordered.)
+  const sold = (id: string): boolean => sim.content.rules.some((r) => [r.on].flat().includes(`buy ${sim.content.items[id]?.nouns[0] ?? id}`));
+  const theirs = bought ? namedBy(sim, bought[1]).find((r) => r.by && !sold(r.id) && sim.rs.actors.some((a) => a.kind === 'npc' && a.ref === r.by!.who)) : undefined;
+  return !!theirs && make(sim, theirs, afoot ? line : null);
+}
+
 export function makeLine(sim: Sim, line: string, afoot = false): boolean {
   const m = def(sim);
   if (!m) return false;
