@@ -182,3 +182,31 @@ What broke it, a little: between "She stops / the breath going out longer than a
 DOESN'T FIT: hearth ash "nine days cold". It was nine days when I arrived and I've slept out twice since. Halla too still says nine.
 "Thane of Hollowmere": so THAT'S the title. A brass ring. Is that the end? It's less than three hours in. If it stopped here it would be a very good short game.
 Went round the room. Odd "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost... For once he has nothing to say about iron." Halla asleep on her feet: "Nobody wakes her. You do not either." Everybody gets one good beat and the beats are all different. Marta: "Her eyes are on the open door, and the cold coming in at it." OK, there's more. And the cup for nobody is still not explained.
+(15:11, clock 3h06) After: Marta gives me a coal in a horn box that brings me home. "As far as you know, nothing has ever been made to bring you back anywhere." The hero who has nobody. Quiet, earned.
+"You can have the ring. I'll keep the broom." 
+"There is frost on the inside of the shutters, all the same." Hook set. "Next winter will be colder than this one. She'll be eight." 
+Tova: "Have you got a name?" ... "Then you're Biscuit." Next time I ask: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it." I laughed. Real kid. "I had my mouth open for it. It's gone." I hope that comes back.
+Marta on the word: "I could count, Thane. I knew what it was costing, by the second day. I could not stop." 
+DOESN'T FIT: (typo) '"Bye!" Says Tova', capital S.
+Quests now: ask Fenn why; empty houses need roofs; reavers at Thorn Dell taking turns sitting by a sledge (3 N, 2 W), 25 silver. That last one's a good hook.
+Marta wouldn't use a cliché like "darkness is rising", she says "I can count".
+
+## Retelling (clock 3h06)
+"So I was right about the elder, and I was wrong about her. The girl was dying and she learned one word when she was nine, and she said it to stop her dying, and it stopped everything: the girl's last breath, every fire in the valley. And she can't stop saying it because when she stops, the kid finishes breathing out. You learn the same word off a stone a mile away and you say it and you see a campfire lie down, and you go: oh no. Then you go back and you hear her whispering it. And you have to talk her into stopping, with no guarantee, and light the fire yourself. The kid coughs and yells and they make you Thane. The kid calls me Door.
+Also I dug a hole in a hill and found a woman who'd buried herself because there was nobody left to do it."
+
+### Against the bar
+Nearest wow: ISKA making the campfire lie down / the hall. Can't separate them.
+Furthest: the unworn flagstone where nothing I typed meant anything, and a hug-of-a-moment getting a topic menu stuck on its face.
+What would stay with me: "her lips are still for exactly as long as it takes her to say it." Herdis.
+If it ended here I'd recommend it. It hasn't. I'm a bit wary: second acts are where games like this go to collect ten of something.
+(15:12, clock 3h21) Village after: smoke off every roof, forge drawn alight, both windows yellow, Sigga's got bread. It really changed. Bought sword and shield; Odd gave me 25 silver "for the sword, if you bought it. If you didn't, buy it." 
+Three women on Halla's floor want houses: Hild (herder), Dagny (charcoal), Torunn (woodcutter: "Find me a roof, or I'll start on the tables."). Each one's house has one wolf or one bandit in it and wants a roof, wood, food, fire. Hmm. That's the first thing here that smells of a quest template. The three do have voices.
+DOESN'T FIT: told Sigga, then Halla, that the robbers never ate the seed. Both, word for word: '"You're making that up," says X, and looks at your face. "You're not."' I only told a second person because the first one was fun. Won't tell a third. Cost: the whole "tell them news" system.
+Gorm isn't at the inn (good, he can go home). Going to the farm, then up to Fenn.
+Toke's lines about deer/white hart: I'd like to see the white one.
+(15:14, clock 3h30) Went back to Gorm with the robbers' answer. "What does a man who's got no field want with seed grain?" Nobody answers him. "He wants a field." ... "And tell the one with the bow I'd just got out of bed. A man doesn't look his best."
+And back at the camp: "Halves," he says. "He'll be robbed." The youngest runs back with a sock of silver, "Don't tell the others."
+So the thing I'd tried to type the first time (share it) was the answer; it just had to be Gorm's idea. Three people, no fight, no villain. Lovely. I did the messenger walk because I wanted to.
+DOESN'T FIT: Gorm: "with three ewes and a back like mine." I gave him the fourth back. He told me "I count them every night." Ouch. One word wrong, in the exact place he'd never get it wrong.
+DOESN'T FIT: the big man "looks at the fire that is not burning" - Marta stopped, every fire in the valley works now, that's the whole point. These three have sat round a dead one that would light. Broke belief for a moment.
