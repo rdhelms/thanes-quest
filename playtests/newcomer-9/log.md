@@ -489,3 +489,18 @@ Against the bar: nearest to wow is still the breath and the fire, but the old ma
 20:45. North by the Grey Crags. "Climb to the top": two boxes of directions in words ("three ridges off", "eight ridges off", skimmed) and the picture didn't change, bit of a cheat, I wanted the VIEW.
 But then the map! Half the country had been inked in, mountains, woods, a stone ring (shots/42-map-climbed.png). THAT was the view. It's huge. Nearly a wow.
 Ash Rest is next door and I've got Marta's 25. I'll pay the man off for the woodcutter, because I like doing up houses.
+
+20:47. Ash Rest. "Put it all down and walk on," with an arrow on the string. I paid them ten. "It is shared out on the spot, with some argument." Funny. No fight in this whole game
+that I haven't been able to walk round, talk to or pay. I love that. (The asking price button didn't give a price, it asks, then the button has it. Fine.)
+DOESN'T FIT: Torunn said "a bandit sitting on it"; two men; and it's "a hut built, three armfuls of wood and a BAG OF NAILS" from scratch. Nobody mentioned nails till I'm here, and they're back at Odd's.
+"This is the house Torunn spoke of": there's no house, there's a tent. Cost: a sigh. I'm not walking back tonight. After the gate.
+
+20:47. A dead one in broad daylight (I thought they were a night thing? never told), five steps from where I walked in. So I pressed the sparkle and SOL. "For a moment the cloud tears open over
+you, and there is sun on the snow." AND IT DID. The whole snowstorm turned blue, in the picture (shots/44-sol.png). WOW. Second best moment in it, and I did it.
+"Echo: Speaking a runeword gives a little strength back to your spells" was stuck on the front of that. Why. WHY.
+Two place names were printed on top of each other as I walked in, couldn't read either.
+
+20:48. At the gap (Eldmark Nick) a toll, and it isn't money. "Is that wood?" The woman is on her feet... "keep your silver. Silver doesn't burn." I gave them my firewood. She looks "at the door on the
+sledge, that will not have to go on tonight." They were going to burn a DOOR. It's somebody's front door. Oh. (And the reaver hung his door-key on the cairn. "I don't suppose he has a door to go
+with it." Two and two! I felt that click.) (shots/45-nick.png) That's the best writing in the wild parts.
+"Stand still and most of them go by": good, somebody finally says it out loud. I'd worked it out.
