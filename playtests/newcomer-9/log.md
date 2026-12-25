@@ -259,3 +259,26 @@ Plan: Giant's Table is 10 south, and Hild's croft is on the way. Croft first, be
 20:12. Gorm: robbers took his seed grain. "A farm can lose a winter. It can't lose a spring." Sheep: "Wolves, cold, one that simply gave
 up". Good. TOLD: robbers south-west, in the trees below the pinewood; three, one with a bow. That's the man
 with the fire. Not doing it, I'm not fighting three men for a barrel. Sorry Gorm.
+
+20:12. Walked out of the valley into a snowstorm (shots/17-storm.png), trees and white. Really pretty and a bit frightening.
+Found the croft first try from the map (TOLD held: the wolf is there, there's a hole in the roof).
+"It is not hunting: it is keeping what it has. Go round, and it will let you go." Good, I don't have to hurt it.
+THEN I went to tap the "..." button and the buttons had shuffled just before my finger landed, so instead I
+tapped the snow and my man WALKED UP TO THE WOLF. Aargh. Buttons shouldn't move about under my thumb,
+not over ground you can walk on. (shots/19-wolf.png)
+
+20:14. Threw the wolf my "only food" and he trotted off with it. Yes!! I got rid of a wolf by being nice to it. THEN I
+remembered: that was Hild's meat, the one I was meant to hang under the eaves. The button could have said so. My own fault, a bit.
+Looked at my list to see what Hild wanted: she isn't on it! The one job I actually want to do isn't in the list.
+Cost: I have to remember it (roof mended, meat hung, fire lit) and I'm not somebody who remembers.
+But this line under Gorm: "Nobody has tried asking them for it." OH. So I could just ASK the robbers. That changes my mind.
+DOESN'T FIT: Gorm said "I went out to them in my shirt, and they laughed at me", which sounds like asking.
+
+20:15. Hammered away at Hild's house: "Mend the roof, 1 wood", and the patch shows on the roof in the picture. "What does this
+place need?" button told me: roof, wood stacked, something to eat, a fire. Now THAT is my farming game.
+The button list is long now: nine things, and "Ready the hatchet" always in it.
+It got dark while I worked, and I'm Chilled again. The place says "it will be cold", the coal could take me home. Good options.
+(My fingers walked me south off the place by accident, the tool's fault: buttons fold away and my next
+tap lands on the ground. Though a thumb would do that too. Same thing as with the wolf.)
+Found a snowman, "mended more than once... facing the valley", with a scrap of blanket. Somebody's lonely out here.
+Nobody explained. Lovely. (shots/20-snowman.png)
