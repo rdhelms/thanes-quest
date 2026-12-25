@@ -113,3 +113,16 @@ Fenn's hut: free book of Flame, "The letters crawl, then settle. You understand,
 DOESN'T FIT: "look at rug" -> "Bare boards, worn pale between the table and the shelves, and swept." There's a huge bright round rag rug in the middle of the floor. shots/hermits-hut-rug.png. Of course I tried to look under it: it's an adventure game! It cost me the belief that the picture means anything in here.
 DOESN'T FIT: "look at window" -> "You see nothing like that here." Big window with sky in it. "look at herbs" (two bunches hanging) described the mushroom in my bag. "read a book from the shelf" re-read me the Flame book.
 DOESN'T FIT: "go to hut" -> "You see nothing like that here." and then I was in the hut.
+(15:00, clock 1h34) Took the sheep home. Typing "put sheep in pen" at the farm: "You can think of nothing to do with the pen just now." (Three sheep standing in it, a fourth behind me, a pen.) TALK to Gorm and telling him about the sheep both 
+gave me "She'll be bones by now" again WITH THE SHEEP STANDING THERE. DOESN'T FIT, and it nearly spoiled the best bit; I thought I'd lost her. Cost about 3 minutes. 
+Then "give sheep to gorm": "Bryn... That's Bryn." ... "I can count to four again." OK. That's lovely. And he talks about four sheep afterwards: "I count them every night. It doesn't take long, but I enjoy it more than I did." 
+Best side story so far, and it was three boxes of text.
+Fenn told me his hut fire etc. I now have Flame. I haven't bought anything: 13 silver.
+Going west: robbers and wolves. The journal says "Nobody has tried asking them for it." so I'll ask. WANT to, not have to.
+(15:00, clock 1h40) PINEWOOD. "a wolf, and something smaller, with a collar on." I called her. "She stops as if she had walked into a wall..." and the wolf "stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself."
+I had to stop for a second. That's the best bit yet. And then the second half dropped: Toke said "one of them had this before I could draw". He knew. He never said a word about her because it was HER that bit him. Nobody has told me that, I did the sum. This is how you do it.
+One gripe: a button saying "Call Ash" appeared before I'd even looked. Gives the whole thing away to anyone who reads buttons. I'd have liked to earn it.
+Toke: "She didn't know me... I had her clear, and I didn't draw." "I've a dog and no hand. You've a hand and no bow." "She pulls a little to the left." 
+I'd guessed right and it still got me. It could have stopped at "Then she puts her head against his knee". No: I'd keep nearly all of it. That's a complete short story in ten minutes and it's better than most RPG companions' whole arcs.
+Ask him about her now: "She's thin. She'll fill out." He puts his hand down, and she is there.  Yes.
+Now I've a bow that never runs out ("My father's. I've never once got to the bottom of it, and I stopped looking").
