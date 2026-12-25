@@ -561,3 +561,39 @@ Her trade talk's as good. The spell-book has been under a leg of the pot-stand: 
 
 - DOESN'T FIT: ASK RUNA ABOUT WINTER: "The frostcaps like it. Nothing else does." and one question later she says "I've been thinking... about the winter Fenn taught us our letters." I asked about that winter, having been offered it on her own list.
 - DOESN'T FIT (costly): back at the watchtower. TALK TO STRANGER: "The wind goes round the broken tower, and the man by the fire keeps his eyes on you. You leave it." There's no man. I killed him on the first day, and I've felt a bit bad about it. His fire's still burning five days on with nobody to feed it, "the first fire you have seen in this country that was not being begged to live", after I've lit six of my own. LOOK AT MAN gives me the standing stone, "as tall as a man". This is the one killing in the game I've got on my conscience and the game doesn't remember doing it.
+
+## 4h51 to 5h14. The hall
+
+Into the hall with the bottle and before I'd typed anything: "You... watch her lips move, and this time you hear what they say. You know that word. Your fingers remember it." So the player who didn't get there gets told here. I had, hours ago, off the mechanics, and it's better to have. It's fair both ways. (Hard editor: "Your fingers remember it" is a bit much.)
+
+"Put it on the table," she says. She doesn't reach. ASK MARTA ABOUT RUNA: "And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what."
+
+Then I stood there. TELL MARTA TO STOP: "If I stop, she breathes out," says Marta. "And there is nothing in this hall to breathe in by." I actually said "oh" out loud. There's the whole thing. She isn't wicked and she isn't wrong. She can't hold and she can't let go. Nothing I'm carrying solves it because the fire can't be lit while she's holding and she can't stop until there's a fire.
+
+LIGHT HEARTH: "nine days cold. A fire wants laying first." Out for a dry log, split it, passed Odd on the step. "Marta won't have me in the hall. She says I let the cold in with me." He looks at his hands. "She's right about that. I do." (Nobody's told him why. Good God.) In, laid the fire, struck it, "It won't take," says Marta, "while I—" and does not finish.
+
+Then TELL MARTA TO STOP again, with the fire laid. "She breathes out. She has been breathing out since midwinter." "And if it doesn't catch?" "You have nothing to say to that. You came here with nothing. You strike the steel once, so that she can see the spark." "When I stop," she says. "Not before."
+
+*She stops.* (shot: she-stops) "Tova's breath comes out of her in a long thin thread of white, and goes on coming, longer than any breath you have seen."
+
+I typed as fast as I've typed in thirty years. LIGHT HEARTH. "The girl's chest does not move. Marta's hand is on it." / "Then it moves."
+
+I had wet eyes. I'll say so. And I did it: my log, my flint, my fingers, my working out. No cutscene did that for me.
+
+What hurt it:
+- DOESN'T FIT (would have been very costly): the first thing I typed after "She stops" was STRIKE STEEL, because the page before it says "You strike the steel once, so that she can see the spark." I got: "You hit the steel. It rings, a long clear note, and something a good way off stops to listen." A joke reply, at the exact second a child is dying, for using the scene's own words. If I had to name one line in the game to fix tonight, it's that.
+- My own fault: I'd typed SAY VETH ahead and it fired after she'd stopped, and gave the "free hand comes down on them like a lid" answer again as though she was still holding. An impatient player could do this.
+- "It is the best noise you have heard in this valley." Telling me. She "cries, thin and furious." That's the best noise; I can hear it. Cut the sentence after.
+- LOOK at any time says "There's nothing more to tell than that" about Tova after Marta's just told me the truth.
+
+Then the ring. "Thane of Hollowmere," she says. Under-played, right. "Behind you the hall has filled up quietly. You did not hear them come: Odd first..." And I'm standing in it (shot: the-hall-warm), gold light, a whole village of people, food on the table. "Odd is sitting on the edge of the bed with his daughter's foot in his hand, the way you would hold a tool you had thought was lost." I'd take that line to my grave. "For once he has nothing to say about iron" is the one to cut, it nudges me.
+
+Sigga with two loaves. Halla "with no fire left to feed, is asleep on her feet at the back of the hall." Toke by the door: "Nobody ever went back out into a winter the better for a speech."
+
+ASK MARTA ABOUT WORD: "I was nine. I never said it again. Not till midwinter, with the child going out of the world in front of me and nothing else in my hand... I could count, Thane. I knew what it was costing, by the second day. I could not stop." There's the human heart in conflict with itself. ASK ABOUT RUNA: "Her stuff did what she said it would. Tell her so, if you pass. Not from me."
+
+DRINK FROM CUP: "Not that one," says Marta, without turning round. "That one is for whoever it's for." So it isn't for me. My THEORY's wrong and I'm pleased it is. "I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty." An empty place in the barrow, an empty cup at the table, and a gate with a guard who wants relieving. Somebody went up there and never came back, and they've been keeping a place for him so long they've forgotten who. Fenn's not here tonight. NEW THEORY: he's the gate's man; the relief is the one it's for.
+
+PUZZLE: letting go. Learned from: the word on the stone, my own fire going still, Marta's lips, Runa's "go and look at that hall again", Marta's own two sentences. Passed by typing it. Fair, completely; the best puzzle I've met since I was fourteen, because the solution is talking a woman into the thing she's most frightened of.
+
+TOLD: Marta "Bring me that bottle, and then ask me what you like." HELD. She told me the lot.
