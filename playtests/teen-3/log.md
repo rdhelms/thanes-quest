@@ -428,7 +428,7 @@ Kinds: PARSER = I typed a sensible thing. WORLD = the game contradicts itself. S
 6. **"i am the thane"** opens the bag, mid-fight (PARSER), 3:10. three-on-one.
 7. **"put a stone on the cairn"** gets "You put your back to the stone, out of the wind, and get your breath." and "say goodbye to ragna" doesn't know "goodbye" (PARSER), 3:44. ragna-cairn.
 8. **Marta pays you to put down dead who have sat down** (WORLD), 5:21. In the same minute she says "Sat down, Toke says, where they stood" and "The dead are walking at The Pale Stand... Put them down". When I got there: "gone already", with one sitting in front of me. gone-already.
-9. **"Frost: freeze the pale flagstone fast"**, the game's own button, gets 'The game does not know the word "fast"' (PARSER), 1:5x in the Long Barrow. frost-fast-bug.
+9. **"Frost: freeze the pale flagstone fast"**, the game's own button, gets 'The game does not know the word "fast"' (PARSER), about 1:56 in the Long Barrow. frost-fast-bug.
 10. **You can walk all over the ice that can't be walked on** (WORLD), 0:50. "Nothing heavier than a hare can cross there", and I stood on the amulet while it said "It is out in the middle". Made me think the puzzle was broken. standing-on-amulet.
 11. **"take down the chain" / "wipe off the chalk"** after beating the toll-house (PARSER). The win had no ending. toll-house-won.
 12. **Fenn isn't at the feast** (STORY), 4:48, when "Everybody in Hollowmere is at the long table", and says "Well?" at 5:06 as if nothing had happened.
@@ -439,7 +439,7 @@ Kinds: PARSER = I typed a sensible thing. WORLD = the game contradicts itself. S
 17. **"measure myself" / "carve my name"** at the Door and at Asgerd's door (PARSER). A post of height marks and a door of names, and neither works.
 18. **"The home," says Asgerd.** (WORLD) and she never goes home while you watch (STORY). 5:27.
 19. **The words' cooldowns** in story places (WORLD): 11 seconds stood in front of four guards waiting for SOL, 14 in the hanging snow for VETH.
-20. **Marta's cosy sewing line** in the middle of the crisis (WORLD), 1:3x: '"Good. Everybody should have a door of their own to be cross behind." She sews a stitch.' She's holding a dying child.
+20. **Marta's cosy sewing line** in the middle of the crisis (WORLD), about 1:35: '"Good. Everybody should have a door of their own to be cross behind." She sews a stitch.' She's holding a dying child.
 21. **"There is a white hart"** is on my list of news and I never knowingly saw one (WORLD), 5:06.
 22. **Nobody cares you beat the toll-house** (WORLD): "none of it that would be news to Torunn", 3:23.
 23. Small ones: the hero hidden behind Gorm's house (where-am-i); "pet ash" in the inn; Runa drawn at 25 and aged about 70; rune still lit by day; birds with ears; mail shirt not drawn; the path VETH opens not drawn; clear sky and fog together; same "ice slumps, and runs, and lets go" on every box; winter title screen after the thaw.
@@ -453,3 +453,54 @@ Kinds: PARSER = I typed a sensible thing. WORLD = the game contradicts itself. S
 - Brekka's wolfskin cloak: "Nobody here is selling that."
 - "Next winter will be colder": didn't happen, because of me. Good.
 - Everything about the main story (the coal, SOL, the gate, the gap, the medicine) was TRUE, every time.
+
+## Puzzles, in the order I met them
+| What was in the way | How I knew | How I got past | Fair? | A sensible thing it should have taken |
+|---|---|---|---|---|
+| Wolves in the pinewood (Toke's bow) | Toke told me how they fight | Fought them, then called Ash by name | Very. He'd told me both things | Later, petting Ash |
+| Amulet on the thin ice (Fenn) | Fenn, and going through the ice and dying | Frost spell | The answer's fair, but I could walk on the ice anyway, so it looked broken | Just picking it up when I was stood on it |
+| VETH and ISKA on the stones | Fenn | Walked there and read them | Yes | |
+| Robbers with Gorm's grain | Gorm | Fight | Yes, not a puzzle | |
+| What's freezing the village | The fires, then ISKA flattening my own campfire | Worked it out, then said it to Marta | The best one. Nobody tells you | |
+| Medicine for Tova | Marta, Runa | Went to Runa | Yes, more of an errand | |
+| The Long Barrow: hidden door, slab, trap flagstone, last name | Look around; shouting VETH; Light showing which stone's not worn; the names on the wall | Dug, VETH, Light and a step round, typed "finish the name" | Yes, all of it. Finishing HERDIS was my own idea | "Frost: freeze the pale flagstone fast", its own button |
+| Marta stopping | Everything before it | Typed "light the fire" in time | Yes. Tense | A button for it when you're not next to the hearth |
+| Wolves at the Drovers' Notch | A standing stone, two fire rings with wood laid ready | "light the fire" | Yes, perfect: it's all lying there | |
+| The word under the Giant's Table | Fenn | Went at night, by luck | Yes | |
+| The toll-house | Smoke on the skyline, the chain | Fight | You can pay, or fight. Not told that reading the board means fight | "a soul on foot, nothing"; "i am the thane" |
+| Reavers at Thorn Dell | Marta's job | Talked instead of fighting, carried the name | Fair IF you can read the line under the buttons | Asking HIM about Ragna |
+| The Hanging Tree | Brekka | Fight, then "cut them down" | Yes. No button for cutting them down, which I think is right | |
+| Asgerd's fire | Smoke | Gave her firewood | Lovely. I had wood by luck, and it noticed | |
+| The gate | Fenn | SOL | Yes, told exactly | "relieve the guards" got a proper answer though it didn't work. Good |
+| The wall of hanging snow | Trying things | VETH | Yes. ISKA gets an answer that tells you something | |
+| The woman | Marta, and the whole first story | Knelt, said ISKA with her, gave her the coal | Yes and it's clever: the first story teaches it. But "Kneel beside her" and "Give the coal to her" are buttons, so a tapper is just handed it | "tell her about tova" |
+
+**Never stuck for long.** I didn't open the hint book once. If anything it's a bit easy, and the buttons give away the two best answers.
+
+## Against the bar
+**Reached it:** the last Thane (4:33 to 4:43). Marta stopping (2:18). The dead at the wall and then sitting down. Cutting down the hanged and it DRAWING them laid out. The key on Ragna's cairn. SOL turning night to day. The map going green. Telling people news and them having something to say about it. All of those are as good as anything I've played, and I don't mean for a small game.
+**Fell short:** the first ten minutes (I died twice being silly and it was slow). Every fight on a phone. The empty screens up the east side, ten in a row with nothing. Everything after Asgerd, when it turns into a job list with bigger numbers. Money: 204 silver and nothing I wanted.
+**Being harder on it, because I liked it:** a lot of people end on a clever short line. Odd, Gorm, Torunn, Brekka, Marta, Fenn, all of them. One by one they're brilliant; after five hours you can hear the pattern (set-up, then a dry little last sentence). Fenn's and Marta's jokes could swap. "You wonder what it does to a man" (the tents under the Hanging Tree) tells me what to think. "Nobody will thank you for it" is close. "It tastes like summer, which you do not remember ever having had" is a bit pretty for me now, though I loved it that night.
+**The one change that'd do most:** on the phone in a fight, show four buttons and let me READ what's coming. If it's about story: let me be at the ford.
+
+## Against the alternatives (best first)
+1. **A fantasy book I liked.** Still first, just. This made me feel the same kind of thing a book does, and it's the only game I've played that did, but the book didn't stop to tell me it doesn't know a word.
+2. **This.** I cried at it. The world remembered what I did. It beats the open-world game on story and it isn't close.
+3. **A big open-world game.** Better to look at, better to fight in, way more to do, and all my friends are on it. I'd play it for longer. But I can't tell you one thing a person in it said to me.
+4. **Watching short videos.** I'd do it without deciding to, which is the honest answer to what I do most. I don't remember any of them from the evenings I played this. The slow bits (first ten minutes, the snow walk, the jobs) are when I'd have switched.
+5. **A popular free phone game.** Feels far better under your thumb than this and I'm bored of it in a week.
+
+## A public review
+**Recommended.** 5.6 hours played.
+Looks like a game from a museum, plays with taps, and it made me cry on a school night. You're nobody, it's winter, every fire's gone out, and when you find out why you'll wish you hadn't. Type stuff in! It has answers for things you'd never expect ("knock", "hug tova", "cut them down"). Fights are decent but on a phone there are about fourteen buttons covering up the bit you need to read. The jobs after the ending are filler. A few times I typed something really obvious and it didn't get it, right when it mattered. Play it anyway, and go and talk to the men with the sledge before you shoot them.
+
+## Paying
+**Would I ask a parent for $5?** Yes. I said yes at the first hour and I'd say it louder now. I'd say "it's five dollars, there's no ads, it's basically a book". I would not have paid from the title screen: "a typing adventure in the north" with that picture, I'd have scrolled past.
+**Would I show friends?** Two of them. Not the group chat. I'd show them the picture of the dead at the wall, and I'd say: "it's got pixel graphics but trust me. Type swim. Now don't."
+**What'd stop them:** how it looks, the word "typing", and the first ten minutes.
+
+## Anything else
+- **Systems I found:** skills that grow by doing, making things (boots), brewing (once, only used because it was there), snares and hunting, weather and night, houses and settlers, words and spells, telling news, places underground, fast travel. **I'd tell friends about:** telling news, and the words. I'd mention the house. I forgot brewing and hunting existed.
+- **What fights felt like:** the first ones were wait, step aside, hit, and fine. Bow plus ISKA is a cheat code. The toll-house and the Hanging Tree were properly fun, a bit scary, and I felt clever. I never died to an enemy (13 felled). Didn't touch the fight setting.
+- **What I can't judge:** sound (I heard none), how the pad and buttons feel under a real thumb, whether it stutters or eats battery. I played a simulated phone screen, one command at a time, so a real kid's fights would be messier and their patience with the snow walks shorter. My clock is the tool's.
+- **Marked down for honesty:** I got back into the game after a gap in my own memory at 2:47, working from my notes, so I may have forgotten small things a real player would remember (the white hart could be one).
