@@ -205,3 +205,6 @@ Finished the chapter, it's late, on a school night I'd have been told off by now
 Nearest to wow: "She stops." and then handing me the controls.
 Furthest: the button that says "freeze the pale flagstone fast" and the game going 'I don't know the word "fast"'. And seven rows of buttons.
 What would stay: "She has been breathing out since midwinter." HERDIS. Biscuit.
+
+## Second sitting (clock 2:30), next evening. Continue from the title menu, one tap, right where I was. Good.
+Marta: "One hearth doesn't mend that... Next winter will be colder than this one. She'll be eight." That "She'll be eight" !!! "ask Fenn why. He'll tell you it's my fault. He'll be half right." OK I'm in.
