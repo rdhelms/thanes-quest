@@ -27,7 +27,7 @@ import { thawReport } from './thawed';
 import { yearReport } from './year';
 import { tradeReport } from './trade';
 import { asksCheck } from './asks';
-import { promises } from './promised';
+import { kept, promises } from './promised';
 import { timesReport } from './times';
 import { newsCheck } from './news';
 import { toldCheck } from './told';
@@ -1318,9 +1318,10 @@ if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);
 if (mode === 'promised') {
-  const bad = promises(content, behaviours);
+  const { bad: early, tried } = kept(content, behaviours, Number(process.argv[3] ?? 2));
+  const bad = [...promises(content, behaviours), ...early];
   for (const b of bad) console.log(b);
-  console.log(`promised: ${content.dawn?.events.length ?? 0} things that happen at first light, ${bad.length} of them behind the player's back.`);
+  console.log(`promised: ${content.dawn?.events.length ?? 0} things that happen at first light, and ${tried} ways of getting to what was promised: ${bad.length} wrong.`);
   process.exitCode = bad.length ? 1 : 0;
 }
 if (mode === 'corpus') process.exitCode = corpusCheck() ? 1 : 0;

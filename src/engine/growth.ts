@@ -48,10 +48,9 @@ export function gainSkill(sim: Sim, id: string, amount: number): void {
     p.bent = { hp: 0, mp: 0, sp: 0, ...p.bent };
     p.bent[pool]++;
     const perk = sim.content.perks.find((k) => k.skill === id && k.lv === s.lv);
-    if (perk) sim.sound('level');
     // What it comes to is told, and not how much of it there is: that is on the character sheet.
-    if (perk) sim.note(`${perk.name}: ${perk.text}`);
-    else if (TOLD.includes(s.lv)) sim.note(sim.text(`grown.${id}`));
+    if (perk) sim.tip(sim.text('perkNew', perk.name).replace('%t', perk.text), 'level');
+    else if (TOLD.includes(s.lv)) sim.tip(sim.text(`grown.${id}`));
   }
   while (p.xp >= levelNeed(p.level)) {
     p.xp -= levelNeed(p.level);
@@ -75,10 +74,9 @@ export function toughen(sim: Sim, pool?: Pool): void {
     if (into === 'mp') p.mp = p.maxMp += STEP;
     else p.sp = p.maxSp += STEP;
   }
-  sim.sound('level');
-  sim.note(sim.text(`stronger.${into}`));
+  sim.tip(sim.text(`stronger.${into}`), 'level');
   // A deeper wind makes a broader back.
-  if (sim.limit() > could) sim.note(sim.text('strongerBack'));
+  if (sim.limit() > could) sim.tip(sim.text('strongerBack'));
 }
 
 /** A game saved before a skill was there to practise starts it now; a level it was still owed is paid. */

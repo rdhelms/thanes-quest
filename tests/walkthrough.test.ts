@@ -380,10 +380,12 @@ describe('a Thane', () => {
     bier();
     expect(bot.say('talk to reaver')).toContain('sit where she was told');
     bot.truce.clear();
-    expect(sim.state.flags['bounty.done']).toBe(true);
-    // She is put in the ground at first light, not before.
+    // She is put in the ground at first light, not before, and nobody is paid for it before.
+    expect(sim.state.flags['bounty.done']).toBeFalsy();
     elder();
     expect(bot.say('talk to elder')).toContain('First light');
+    expect(bot.say('ask elder about work')).toContain('First light');
+    expect(sim.state.flags['bounty.room']).toBe(dell);
     bot.door('village');
     expect(sim.state.flags['bier.buried']).toBeFalsy();
     // A first light the Thane did not come to is stood through, and she is brought over when he does.
@@ -391,6 +393,7 @@ describe('a Thane', () => {
     expect(sim.state.flags['bier.buried']).toBeFalsy();
     bot.travel('ford');
     expect(sim.state.flags['bier.seen']).toBeTruthy();
+    expect(sim.state.flags['bounty.done']).toBe(true);
     elder();
     expect(bot.say('talk to elder')).toContain('stone');
     bot.door('village');
@@ -644,7 +647,7 @@ describe('a Thane', () => {
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
     expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(9);
-    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
+    expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['sit down', 'look', 'leave', 'drink from the cup']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.
     const told = played(sim, 'drink from the cup', () => !!sim.state.flags['home.sat']);

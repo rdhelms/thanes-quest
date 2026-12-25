@@ -12,12 +12,13 @@ import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
 import type { Renderer } from './engine/render';
 import { footOf } from './engine/scene';
-import { REWARD, feats, fresh, renown, tasks, type Feat, type Task } from './engine/goals';
+import { REWARD, feats, fresh, inText, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
-import type { ItemDef } from './engine/types';
+import type { ItemDef, PlayerState } from './engine/types';
 import { atHand } from './athand';
 import { everySoOften } from './frames';
 import { glyph, type Glyph } from './glyphs';
+import { places, spots, Steady } from './steady';
 import { steering, unwrap } from './touch';
 import './phone.css';
 
@@ -170,12 +171,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     b.setAttribute('aria-label', n ? `${name}, ${count ? `${n} new` : 'something new'}` : name);
   };
   const badges = (): void => {
-    const { sim } = shell;
-    const owed = renown(sim).owed;
-    badge(toQuests, fresh(sim, 'quests').length + owed + fresh(sim, 'feats').length, 'Quests', true);
-    badge(toBag, fresh(sim, 'bag').length, 'Bag');
-    badge(toMap, fresh(sim, 'map').length, 'Map');
-    badge(toMenu, fresh(sim, 'character').length, 'Menu');
+    // (While something big is going on none is put up; one that has been looked at still goes.)
+    const { sim, hushed } = shell;
+    const mark = (b: HTMLElement, n: number, name: string, count = false): void => void ((!hushed || !n) && badge(b, n, name, count));
+    mark(toQuests, fresh(sim, 'quests').length + renown(sim).owed, 'Quests', true);
+    mark(toBag, fresh(sim, 'bag').length, 'Bag');
+    mark(toMap, fresh(sim, 'map').length, 'Map');
   };
   everySoOften(250, () => !shell.modal && badges());
   const boss = el('div', 'boss', el('b'), el('div', 'gauge hp', el('i')));
@@ -456,6 +457,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     shell.submit(line, 'offered');
   };
 
+  /** What a reward would add to, as it stands, and what more of it is for. */
+  const POOL = { health: (p: PlayerState) => p.maxHp, stamina: (p: PlayerState) => p.maxSp, mana: (p: PlayerState) => p.maxMp };
+  const DOES = { health: 'take more blows', stamina: 'fight for longer', mana: 'cast more spells' };
+
   /** What there is to do: how far the player's name has got, what they are about, and what they could take up. */
   const buildQuests = (m: Page): Node[] => {
     const { sim } = shell;
@@ -470,14 +475,14 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const card = (t: Task): HTMLElement =>
       el('div', 'quest', el('h3', '', t.name, ...(news.has(t.id) ? [el('em', 'new', 'New')] : [])), el('p', '', t.text), ...(t.marked ? [button('link', instead(m, 'map'), glyph('map'), 'Show on the map')] : []));
     const got = feats(sim).filter((f) => f.got).length;
-    const known = el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${r.next}, and earn a reward` : 'Nobody is better known.'));
+    const known = el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and choose a reward` : 'Nobody is better known.'));
     if (r.owed) {
       known.classList.add('owed');
-      known.append(el('h3', '', r.owed > 1 ? `Choose a reward (${r.owed} waiting)` : 'Choose a reward'), el('div', 'acts', ...(['health', 'stamina', 'mana'] as const).map((k) => button('act main', () => (shell.claim(k), again()), upper(k), el('small', '', `+${REWARD} for good`)))));
+      known.append(el('h3', '', r.owed > 1 ? `Choose a reward (${r.owed} waiting)` : 'Choose a reward'), el('div', 'acts', ...(['health', 'stamina', 'mana'] as const).map((k) => button('act main', () => (shell.claim(k), again()), upper(k), el('small', '', `${POOL[k](sim.p)} to ${POOL[k](sim.p) + REWARD}`), el('small', '', DOES[k])))));
     }
     return [
       head('Quests', '', m, shell.backToMenu),
-      el('div', 'words', known, button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', `${got} of ${(sim.content.feats ?? []).length}`), glyph('next')),
+      el('div', 'words', known, button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', `${got} of ${feats(sim).length}`), glyph('next')),
         ...(open.length ? [el('h4', '', 'Under way'), ...open.map(card)] : []),
         ...(leads.length ? [el('h4', '', 'Worth looking into'), ...leads.map(card)] : []),
         ...(open.length || leads.length ? [] : [el('p', 'none', sim.text('noQuests'))]),
@@ -591,17 +596,21 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   };
 
   // --- what can be done here
-  let made = new Map<string, HTMLButtonElement>();
+  const made = new Map<string, HTMLButtonElement>();
   let order = '';
   let all = false;
   let where = '';
+  /** Which offer stands in which place over the sword, top to bottom. */
+  let slots: (string | null)[] = [];
+  const steady = new Steady();
+  /** A finger is on the row: until it lifts, nothing in it moves. */
+  let pressing: number | null = null;
+  const MORE = '\u2026';
   const offerButton = (o: Offer, g: Glyph): HTMLButtonElement => {
     let b = made.get(o.line);
     if (!b) {
-      b = button('deed', () => {
-        all = runesOpen = false;
-        shell.submit(o.line, 'offered');
-      });
+      b = button('deed', () => take(o.line));
+      b.dataset.line = o.line;
       made.set(o.line, b);
     }
     const look = `${g}|${o.label}|${o.wait ?? ''}`;
@@ -614,16 +623,59 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     }
     return b;
   };
-  const moreButton = button('deed more', () => (all = !all), glyph('more'));
+  const moreButton = button('deed more', () => take(MORE), glyph('more'));
+  moreButton.dataset.line = MORE;
   moreButton.setAttribute('aria-label', 'More things to do here');
+  /** One of the row has been pressed. */
+  const take = (l: string): void => {
+    if (l === MORE) return void (all = !all);
+    // The list folds away, and the row may change: whoever taps there again at once meant this.
+    if (all || runesOpen) steady.answered(performance.now(), deeds.getBoundingClientRect());
+    all = runesOpen = false;
+    slots = [];
+    shell.submit(l, 'offered');
+  };
+  // (Drawn along by a finger, the list is where the finger put it.)
+  deeds.addEventListener('scroll', () => steady.moved());
+  // A finger coming down just as the row changed means what was there when it set out (src/steady.ts).
+  document.addEventListener('pointerdown', (e) => {
+    if (shell.modal || !(e.target instanceof Element) || !(stage.contains(e.target) || e.target.id === 'screen')) return;
+    const on = e.target.closest<HTMLElement>('[data-line]');
+    if (!on && e.target.closest('button, input, form')) return;
+    const now = performance.now();
+    const here = on?.dataset.line ?? null;
+    const meant = steady.meant(now, e.clientX, e.clientY, here);
+    if (meant === null) steady.walked(now, e.clientX, e.clientY);
+    if (here) pressing = e.pointerId;
+    if (meant === here) return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (meant === null) return tap(e);
+    const lift = (u: PointerEvent): void => {
+      if (u.pointerId !== e.pointerId) return;
+      for (const t of ['pointerup', 'pointercancel'] as const) document.removeEventListener(t, lift, true);
+      if (u.type !== 'pointerup' || !meant || shell.modal || Math.hypot(u.clientX - e.clientX, u.clientY - e.clientY) > 14) return;
+      if (meant === MORE || shell.suggest().some((o) => o.line === meant)) take(meant);
+    };
+    for (const t of ['pointerup', 'pointercancel'] as const) document.addEventListener(t, lift, true);
+  }, true);
+  for (const t of ['pointerup', 'pointercancel'] as const)
+    document.addEventListener(t, (e) => void (e.pointerId === pressing && setTimeout(() => (pressing = null))), true);
   /** The first use of each control is pointed out, once, and never again. */
   let walked = false;
 
+  let boxed = false;
+  /** Where the row of offers stands. */
+  let foot = { lies: '', at: new DOMRect() };
+  addEventListener('resize', () => (foot.lies = ''));
   const offers = (): void => {
-    if (shell.modal) return;
+    if (shell.modal) return void (boxed = true);
     const sim = shell.sim;
     const p = sim.p;
-    if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false);
+    // A box has gone: whoever is still tapping through it is not walking off, or pressing what has come up under it.
+    if (boxed) (boxed = false), (slots = []), steady.answered(performance.now(), { left: 0, top: 0, right: 1e5, bottom: 1e5 });
+    if (pressing !== null) return;
+    if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false), (slots = []);
     const { here, magic, asks } = atHand(shell);
     const danger = shell.danger;
     const armed = !!p.weapon || danger;
@@ -643,8 +695,19 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     // As many as there is room for under the picture, over the buttons: two at least, three at most.
     const taken = 18 + (!flask.hidden || !runes.hidden ? 162 : armed ? 98 : 0);
     const room = root.classList.contains('sideways') ? Math.max(1, Math.min(3, Math.floor((size.visible - 60 - taken) / 54))) : Math.max(2, Math.min(3, Math.round((size.visible - size.ground - taken) / 54)));
-    const shown = runesOpen ? magic : all || here.length <= room ? here : here.slice(0, room);
-    const now = shown.map((o) => o.line).join('|') + (runesOpen ? '' : here.length > room ? (all ? '-' : '+') : '');
+    // Over the sword, each keeps its place for as long as it stands. (Nothing comes up where somebody
+    // is tapping their way along the ground: their next tap would be on it.)
+    // (Measured again only when what places it has changed: to measure it is to have the page laid out.)
+    const lies = `${root.className}/${stage.className}/${size.visible}`;
+    if (lies !== foot.lies) foot = { lies, at: deeds.getBoundingClientRect() };
+    const r = foot.at;
+    const still = !danger && steady.tapping(performance.now(), { left: r.right - 262, right: r.right, top: r.bottom - room * 54, bottom: r.bottom });
+    const lines = here.map((o) => o.line);
+    slots = still && slots.length ? slots.map((l) => (l !== null && lines.includes(l) ? l : null)) : still ? Array(room).fill(null) : places(slots, lines, room);
+    const list = runesOpen || all;
+    const shown = runesOpen ? magic : all ? here : slots.flatMap((l) => here.filter((o) => o.line === l));
+    const extra = !runesOpen && here.length > shown.length;
+    const now = (runesOpen ? magic.map((o) => o.line) : all ? lines : slots).join('|') + (list ? '-' : extra ? '+' : '') + [r.right, r.bottom];
     const buttons = shown.map((o) => offerButton(o, runesOpen ? 'rune' : drawingFor(o)));
     shown.forEach((o, i) => {
       buttons[i].classList.toggle('asks', asks(o));
@@ -654,17 +717,19 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     for (const l of [...made.keys()]) if (![...here, ...magic].some((s) => s.line === l)) made.delete(l);
     if (now !== order) {
       order = now;
-      const extra = !runesOpen && here.length > room;
-      if (extra) {
-        moreButton.replaceChildren(glyph(all ? 'down' : 'more'));
-        moreButton.setAttribute('aria-label', all ? 'Fewer things to do' : `${here.length - room} more things to do here`);
+      // The rest of them are a tap away, by a button that is always in the same place, at the end of
+      // the lowest; and all of them together are a list, that scrolls if it must.
+      moreButton.replaceChildren(glyph(all ? 'down' : 'more'));
+      moreButton.setAttribute('aria-label', all ? 'Fewer things to do' : `${here.length - shown.length} more things to do here`);
+      moreButton.disabled = !extra && !all;
+      deeds.classList.toggle('all', all);
+      if (all) deeds.replaceChildren(...buttons, el('div', 'last', moreButton)), (deeds.scrollTop = 0);
+      else if (runesOpen) deeds.replaceChildren(...buttons);
+      else {
+        const rows = slots.map((l) => (l === null ? el('div', 'gap') : buttons[shown.findIndex((o) => o.line === l)]));
+        deeds.replaceChildren(...rows.slice(0, -1), el('div', 'last', rows[rows.length - 1], moreButton));
       }
-      // The rest of them are a tap away, by the shortest that shows; and all of them together are a list, that scrolls if it must.
-      const open = extra && all;
-      deeds.classList.toggle('all', open);
-      const least = shown.reduce((b, o, i) => (o.label.length < shown[b].label.length ? i : b), 0);
-      if (open) deeds.replaceChildren(...buttons, el('div', 'last', moreButton)), (deeds.scrollTop = 0);
-      else deeds.replaceChildren(...buttons.map((b, i) => (extra && i === least ? el('div', 'last', moreButton, b) : b)));
+      steady.shown(performance.now(), spots(deeds));
     }
     // With the keyboard up, the same things over it: they are also a lesson in what can be typed.
     if (shell.writing) {
@@ -775,10 +840,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       if (gain && !m && shell.uiTick >= prizeTill) {
         shell.gains.shift();
         if (gain.k === 'points') {
-          plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points}`));
+          plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points} renown`));
           prizeTill = shell.uiTick + 12;
         } else {
-          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? 'Achievement' : 'You are now known as'), el('b', '', gain.name ?? ''), ...(gain.k === 'rank' ? [el('small', '', 'Choose your reward in Quests')] : [])), ...(gain.k === 'feat' ? [el('em', '', `+${gain.points}`)] : []));
+          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? (gain.did ? 'Achievement' : 'Achievements') : 'Renown'), el('b', '', gain.k === 'feat' ? gain.name! : `You are now ${inText(gain.name!)}`), el('small', '', gain.k === 'feat' ? [gain.did, `+${gain.points} renown`].filter(Boolean).join(' ') : `Choose a reward in Quests: +${REWARD} health, stamina or mana, for good`)));
           prize.classList.add('show');
           prizeTill = prizeShown = shell.uiTick + 70;
         }

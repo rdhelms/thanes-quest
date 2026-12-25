@@ -925,7 +925,7 @@ describe('keeping the game', () => {
     expect(earned).toBeGreaterThan(0);
     const fresh = new Shell(content, store, false, behaviours);
     fresh.showTitle();
-    expect(list(fresh).items[1]).toBe(`Continue: Hollowmere, score ${earned}`);
+    expect(list(fresh).items[1]).toBe(`Continue: Hollowmere, ${earned} renown`);
     expect(fresh.restore('auto')).toBe(true);
     expect(fresh.sim.state.score).toBe(earned);
   });
@@ -948,7 +948,7 @@ describe('keeping the game', () => {
     // Leaving the page now and continuing from the title must not bring the fight back either.
     const later = new Shell(content, store, false, behaviours);
     later.showTitle();
-    expect(list(later).items[1]).toBe('Continue: Hollowmere, score 5');
+    expect(list(later).items[1]).toBe('Continue: Hollowmere, 5 renown');
     choose(shell, 'Try again');
     expect(shell.sim.state.room).toBe('village');
     expect(shell.sim.p.dead).toBe(false);

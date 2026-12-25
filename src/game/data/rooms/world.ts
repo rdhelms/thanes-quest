@@ -240,7 +240,7 @@ export const village: RoomDef = {
     { on: ['take woodpile', 'take log', 'chop woodpile', 'chop log'], if: [{ not: { has: 'log' } }, { near: 'woodpile' }], do: [{ give: 'log' }, { sound: 'take' }, { say: 'You go through the pile until you find a log that is dry all through, and you split kindling off it with the hatchet, on the block.' }, { score: 1, id: 'log' }] },
     { on: ['take woodpile', 'take log'], if: [{ has: 'log' }], do: [{ say: 'One dry log, and the kindling off it. It is enough to lay a fire with.' }] },
     { on: ['take woodpile', 'take log'], do: [{ say: 'You are not close enough.' }] },
-    { on: ['knock door', 'open door'], do: [{ say: 'Nothing in Hollowmere is locked. Nobody has anything left worth stealing, and everybody would know by supper.' }] },
+    { on: ['knock door'], do: [{ say: 'Nothing in Hollowmere is locked. Nobody has anything left worth stealing, and everybody would know by supper.' }] },
     { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], if: [RUNS], do: [{ say: 'You haul up a bucket and drink from your hands. It is so cold it makes your teeth ring, and it is the best thing you have ever tasted.' }, { heal: 3 }] },
     { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], do: [{ say: 'The rope will not move and the bucket will not come up. Winter has the well and is not giving it back.' }] },
     { on: 'climb tree', do: [{ say: 'You get a boot on the lowest bough. It drops its entire load of snow down your neck, and you reconsider.' }] },
@@ -767,7 +767,7 @@ export const ridge: RoomDef = {
 /** The woman with the ring came home by the coal, and Hollowmere has carried her up here. */
 const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
 /** Or the boy was carried home alone, and has been given the place that was kept swept. */
-const LAID: Cond[] = [{ flag: 'boy.home' }, { any: [{ flag: 'boy.laid' }, THAW] }];
+const LAID: Cond[] = [{ flag: 'boy.laid' }];
 const boyLaid = <T extends { if: Cond[] }>(came: T): T => ({ ...came, if: LAID });
 
 export const barrow: RoomDef = {
@@ -802,7 +802,7 @@ export const barrow: RoomDef = {
   },
   things: [
     {
-      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it, like a name, and the frost in the cut shining. All Hollowmere has to lean on it together to move it. They come up and do that spring and autumn, and when there is somebody to carry in.',
+      id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, try: ['push the door'], look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it, like a name, and the frost in the cut shining. All Hollowmere has to lean on it together to move it. They come up and do that spring and autumn, and when there is somebody to carry in.',
       lookWhen: [{ if: CAME, look: 'The great stone has been moved, and set back, not long ago: the frost is broken all round its edge, and there are the marks of rollers in the slush.' }].flatMap((v) => [v, boyLaid(v)]),
     },
     { id: 'mound', nouns: ['barrow'], x: 160, y: 120, reach: 400, look: 'A barrow: a hill somebody built, to put people in. Forty generations of Hollowmere are under it, the Elder says, and room kept for the rest.' },
@@ -830,10 +830,11 @@ export const barrow: RoomDef = {
     { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. The floor has been swept round them.' }] },
     { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
-    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ say: 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. One word is not a village. It is opened spring and autumn, and for the dead, and nobody living has any business in there before that. The way north goes round the mound, by the ridge or by the tarn.' }] },
+    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ run: 'mound', arg: 'veth' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
-    { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.' }] },
+    { on: ['knock door', 'knock barrow'], do: [{ say: 'You knock on the slab, and stand and listen. It is thick, and nobody comes.' }] },
+    { on: ['open door', 'push door', 'pull door', 'open barrow', 'push barrow', 'enter barrow', 'enter door'], do: [{ run: 'mound', arg: 'push' }] },
     { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: RUNS }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
   ],

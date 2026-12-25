@@ -12,6 +12,15 @@ const WHEN = /\b(?:this (?:morning|afternoon|evening)|last night|yesterday|tonig
 /** What makes a time true: something slept on, the night the hearth was lit, the hour itself, or a night just told. */
 const TIED = /dawned\.|"hall\.feast"\}|"night":|"sky":/;
 
+/**
+ * What is told of something that was promised, by the flag that says it has happened (`promised`, in
+ * days.ts and ragna.ts). Nobody's word is taken for these: the line itself has to wait for the flag.
+ * (Marta once paid for a burial with "They were at the ford at first light", the evening before it.)
+ */
+const KEPT: [string, string][] = [
+  ['stood at my ford at first light', 'bier.buried'],
+];
+
 /** A few words of each line that names a time and can be said at any, with why. */
 const FINE: [string, string][] = [
   ['Same as yesterday', 'the price of a bed never changes'],
@@ -22,15 +31,12 @@ const FINE: [string, string][] = [
   ['We took them up to the barrow the next m', 'the coal came home days before the Thane did'],
   ['There\'ll be work tomorrow', 'there will'],
   ['We\'ll take him up to the barrow in the morning', 'until it is morning; and the thaw is there by then'],
-  ['We took him up this morning', 'the thaw feast is a night after the coal'],
   ['The ford, at first light', 'said of the next one, until she is at the ford'],
   ['Tell him the ford, at first light', 'the same'],
   ['bring her to the ford at first light', 'the same'],
-  ['to be at Hollowmere at first light', 'the same'],
   ['The Elder will be at the ford at first light', 'the same'],
+  ['to be buried in Hollowmere at first light', 'the same'],
   ['the ford at first light, the spears left on the far side', 'the same'],
-  ['at the ford at first light, the three', 'told when it has been: paid for only then'],
-  ['stood at my ford at first light', 'once she is buried, which is done at one'],
   ['people at the door this morning', 'once three houses are lived in'],
   ['She was down here this morning', 'a day and a night after the hearth was lit'],
   ['two customers to her already this morning', 'the same'],
@@ -63,7 +69,6 @@ const FINE: [string, string][] = [
   ['go tomorrow, if there was a roof', 'whenever there is'],
   ['I go at first light', 'the next'],
   ['out of the water this morning', 'a fisher\'s catch'],
-  ['We took him up the next morning', 'the thaw comes after it'],
   ['I carried the lantern up to the barrow, in the morning', 'the coal came home days before the Thane did'],
   ['the morning after a wind', 'any'],
   ['Sit up with the fire tonight', 'the next one'],
@@ -85,7 +90,9 @@ export function untimely(content: Content, behaviours: string): { loose: Told[];
       // The words of a list the parser reads are not said.
       if (!WHEN.test(o) || !/\s/.test(o)) return;
       const at = FINE.filter(([bit]) => o.includes(bit));
-      for (const [bit] of at) used.add(bit);
+      const kept = KEPT.find(([bit, flag]) => o.includes(bit) && conds.includes(`{"flag":"${flag}"}`));
+      for (const [bit] of kept ? [...at, kept] : at) used.add(bit);
+      if (kept) return;
       if (!at.length && !TIED.test(conds)) loose.push({ path, text: o, conds });
       return;
     }
@@ -98,7 +105,7 @@ export function untimely(content: Content, behaviours: string): { loose: Told[];
   for (const [k, v] of Object.entries(content)) if (k !== 'vocab') walk(v, k, '');
   // What is said by the game's own behaviours is in no list of lines.
   for (const m of behaviours.matchAll(/(['`"])((?:\\.|(?!\1)[^\\\n])*)\1/g)) walk(m[2], 'behaviours', '');
-  return { loose, unused: FINE.map(([bit]) => bit).filter((bit) => !used.has(bit)) };
+  return { loose, unused: [...FINE, ...KEPT].map(([bit]) => bit).filter((bit) => !used.has(bit)) };
 }
 
 export function timesReport(content: Content, behaviours: string): number {

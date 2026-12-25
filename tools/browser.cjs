@@ -20,6 +20,7 @@
 //   :wait <ms>          :settle (read whatever boxes are up)          :status
 //   :tap <words>        tap the on-screen button or text with these words (touch layout)
 //   :tapat <x> <y> [ms] tap the picture at a point of it (320x200), then wait
+//   :touch <x> <y>      tap the page itself at a point of it, in its own pixels
 //   :buttons            list the on-screen buttons                    :clock   minutes played
 //   :view <W>x<H>       resize the window (e.g. turn a phone sideways: 844x390)
 //   BOXES=<name>        (in the environment) a picture of every box before it is answered: <name>-1, <name>-2...
@@ -79,7 +80,8 @@ const serve = async () => {
       else if (a.up) { await page.keyboard.up(a.up); }
       else if (a.wait) { await page.waitForTimeout(a.wait); }
       else if (a.click) { await page.mouse.click(a.click[0], a.click[1]); }
-      else if (a.tap) { await page.touchscreen.tap(a.tap[0], a.tap[1]); }
+      // (No finger comes down sooner than this after the last, and the game takes one that does for the last tap over again: src/steady.ts.)
+      else if (a.tap) { await page.waitForTimeout(420); await page.touchscreen.tap(a.tap[0], a.tap[1]); }
       else if (a.touchHold) {
         // A finger held down on one spot, as a thumb on the walking pad or the Guard button.
         const [x, y, ms] = a.touchHold;
@@ -94,6 +96,7 @@ const serve = async () => {
         // A button of that name first: words in the story pane can hold the same letters.
         const button = page.getByRole('button', { name: a.tapText, exact: true }).filter({ visible: true }).first();
         const el = (await button.count()) ? button : page.getByText(a.tapText, { exact: !!a.exact }).filter({ visible: true }).first();
+        await page.waitForTimeout(420);
         await el.tap({ timeout: 3000 });
       }
       else if (a.shot) { const f = path.join(CACHE, a.shot + '.png'); await page.screenshot({ path: f }); out.push(f); }
@@ -158,7 +161,13 @@ const settle = async () => {
       if (process.env.BOXES) { await post([{ wait: 300 }]); console.log((await post([{ shot: `${process.env.BOXES}-${++boxes}` }]))[0]); }
       await answer();
     }
-    else if (m.k === 'page') { console.log(`== ${m.title} ==\n` + m.lines.join('\n')); await answer(); }
+    else if (m.k === 'page') {
+      console.log(`== ${m.title} ==\n` + m.lines.join('\n'));
+      // (A page with a board of its own is put away by its cross, and not by a tap anywhere on it.)
+      const [shut] = process.env.TAPONLY ? await post([{ eval: `(() => { const r = document.querySelector('#phone .box [aria-label=Close]')?.getBoundingClientRect(); return r ? JSON.stringify([r.left + r.width / 2, r.top + r.height / 2]) : ''; })()` }]) : [''];
+      if (shut) await post([{ tap: JSON.parse(shut) }, { wait: 200 }]);
+      else await answer();
+    }
     else if (m.k === 'list') { console.log(`MENU ${m.title}: ` + m.items.map((t, n) => (n === m.sel ? '>' : '') + t).join(' / ')); return; }
     else { console.log('MODAL ' + JSON.stringify(m)); return; }
   }
@@ -277,6 +286,7 @@ const play = async (cmds) => {
     else if (op === 'hold') { await post([{ hold: a[0], ms: Number(a[1] ?? 500) }]); }
     else if (op === 'wait') { await post([{ wait: Number(a[0]) }]); await settle(); }
     else if (op === 'tap') { await post([{ tapText: a.join(' ') }, { wait: 300 }]); await settle(); }
+    else if (op === 'touch') { await post([{ tap: [Number(a[0]), Number(a[1])] }, { wait: 300 }]); await settle(); }
     else if (op === 'tapat') {
       // A finger on the picture, at a point of it (320x200, as :go takes).
       // Held upright the canvas shows only the columns in view: a point outside them is tapped at their edge. (Above the picture is more sky.)

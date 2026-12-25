@@ -684,7 +684,7 @@ describe('conversation, hints and first run', () => {
     back.showTitle();
     const again = back.modal;
     if (again?.k !== 'list') throw new Error('expected the title menu');
-    expect(again.items).toEqual(['Begin a new saga', 'Continue: Hollowmere, score 1']);
+    expect(again.items).toEqual(['Begin a new saga', 'Continue: Hollowmere, 1 renown']);
     // Simply opening the game again must not have replaced that save with a fresh start.
     back.keyDown('Enter');
     expect(back.sim.state.room).toBe('village');
@@ -894,7 +894,7 @@ describe('fighting with some skill', () => {
     sim.drain();
     gainSkill(sim, 'sorcery', 30);
     expect(hasPerk(sim, 'thrift')).toBe(true);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('Thrift: '))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('New perk, Thrift: '))).toBe(true);
     sim.teach('flame');
     sim.p.mp = 20;
     type(sim, 'cast flame');
@@ -1597,11 +1597,11 @@ describe('ways back', () => {
     walk(sim, 1, 0, 12);
     // Off the edge of the valley, that is: its own roads are on everybody's map.
     expect(sim.state.room).toBe('wild_3_0');
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('MAP'))).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('off the edge of every map'))).toBe(true);
     // Once is enough.
     walk(sim, 1, 0, 200);
     expect(sim.state.room).toBe('wild_4_0');
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('MAP'))).toBe(false);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.includes('off the edge of every map'))).toBe(false);
   });
 });
 
@@ -3217,8 +3217,8 @@ describe('notes and what is said', () => {
   it('keeps a note that comes with something said until the whole of it has been read', () => {
     const shell = playing('tower', 110, 140);
     shell.submit('read the rune');
-    // (Long enough for what the word itself has earned to be remarked on, and gone.)
-    for (let i = 0; i < 900; i++) {
+    // (Long enough for all that the word itself has earned to be remarked on, a thing at a time, and gone.)
+    for (let i = 0; i < 1200; i++) {
       shell.tick();
       if (shell.modal) shell.keyDown('Enter');
     }
@@ -3705,7 +3705,7 @@ describe('news of the hero', () => {
     const at = sim.mark();
     gainSkill(sim, 'blade', 400);
     const told = sim.since(at);
-    expect(told.some((e) => e.t === 'note' && e.text.startsWith('Riposte: '))).toBe(true);
+    expect(told.some((e) => e.t === 'note' && e.text.startsWith('New perk, Riposte: '))).toBe(true);
     expect(told.some((e) => e.t === 'say')).toBe(false);
     for (let i = 0; i < 200; i++) shell.tick();
     expect(shell.modal).toBeUndefined();
@@ -4392,9 +4392,11 @@ describe('the hollow', () => {
     [sim.p.x, sim.p.y] = [160, 148];
     type(sim, 'take the boy');
     expect(sim.state.flags['boy.home']).toBe(true);
-    sim.state.tick += DAY_LENGTH;
+    // The morning after, wherever the night was spent, he is taken up; and the thaw comes home behind it.
+    sim.passTime(DAY_LENGTH);
     sim.enterRoom('village', 160, 150);
     sim.enterRoom('barrow', 160, 140);
+    expect(sim.state.flags['boy.laid']).toBe(true);
     expect(sim.state.flags['thaw.home']).toBe(true);
     rested(sim);
     expect(type(sim, 'orun')[0]).not.toContain('with nobody in it');

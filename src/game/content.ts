@@ -1,6 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
+import { big, wanted } from './data/big';
 import { feats, renown } from './data/feats';
 import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
@@ -14,7 +15,7 @@ import { spellMatter, spellwork } from './data/spellwork';
 import { fight } from './data/fight';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
-import { dawn, since } from './data/days';
+import { boyWaits, dawn, since } from './data/days';
 import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
 import { opening } from './front';
@@ -83,7 +84,7 @@ const items: Record<string, ItemDef> = {
   harefoot: { id: 'harefoot', weight: 1, name: "hare's foot", nouns: ['harefoot', 'trinket'], kind: 'trinket', mods: { stamina: 50 }, look: "A white hare's foot on a cord, for luck and for wind. Its last owner must have run out of one or the other." },
   antlers: { id: 'antlers', weight: 1, name: "hart's-horn charm", nouns: ['antlers', 'trinket'], kind: 'trinket', mods: { stamina: 40, regen: 10 }, look: "A tine from the white hart's antler, pierced for a cord. Whoever wears it does not tire as other people tire, and mends a little as they walk." },
   ember: {
-    id: 'ember', weight: 0, keep: 'You would sooner leave your own hand behind. It is the way home.', name: 'hearth-ember', nouns: ['ember'], kind: 'misc',
+    id: 'ember', weight: 0, keep: 'You would sooner leave your own hand behind. It is the way home.', name: 'hearth-ember', nouns: ['ember'], kind: 'misc', dear: 'There is no other, and no getting it back.',
     look: "A little box of horn. Inside, on a bed of ash, one coal from the Elder's hearth. A coal knows its own hearth: breathe on it and it brings you back to that one. It takes one, and what one can carry. The box is warm in your hand. As far as you know, nothing has ever been made to bring you back anywhere.",
     use: [{ run: 'emberHome' }],
     offer: { label: 'Breathe on the coal', say: 'use ember', if: [{ quiet: true }, { afield: true }, { due: 'ember.ready' }] },
@@ -616,7 +617,7 @@ const perks: PerkDef[] = [
   { id: 'vigor', skill: 'mending', lv: 20, name: 'Vigour', text: 'Your wounds close slowly even in the middle of a fight.' },
   { id: 'ironarm', skill: 'block', lv: 35, name: 'Iron Arm', text: 'Raising your guard costs you no breath, and a parried foe stays open half as long again.' },
   { id: 'oldtongue', skill: 'lore', lv: 40, name: 'Old Tongue', text: 'Runewords come back to you far sooner.' },
-  { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives a little strength back to your spells.' },
+  { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives you back a little mana.' },
   { id: 'lightfoot', skill: 'tracking', lv: 10, name: 'Light Foot', text: 'Beasts, and whatever keeps a place, let you a fifth nearer before they stir.' },
   { id: 'readsbeasts', skill: 'tracking', lv: 15, name: 'Reads Beasts', text: 'You can tell what a beast is about to do, and what to do about it.' },
   { id: 'oldsnow', skill: 'tracking', lv: 20, name: 'Old Snow', text: 'You can follow prints that new snow, wind or rain has been over.' },
@@ -630,7 +631,7 @@ const perks: PerkDef[] = [
   { id: 'kindling', skill: 'craft', lv: 10, name: 'Good Kindling', text: 'The fires you build burn half as long again.' },
   { id: 'sparing', skill: 'craft', lv: 20, name: 'Sparing Hand', text: 'Whatever you build or make takes an armful less wood.' },
   { id: 'goodmeasure', skill: 'craft', lv: 35, name: 'Good Measure', text: 'Arrows, torches, snares and suchlike: you make twice as many from the same stuff.' },
-  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'However much of a thing you bring to sell, nobody gives you less for the last of it.' },
+  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'You are paid the full price for everything you sell, however many of it you bring.' },
   { id: 'levelvoice', skill: 'speech', lv: 15, name: 'Level Voice', text: 'When you shout in a fight, even reavers think twice.' },
   { id: 'goodname', skill: 'speech', lv: 20, name: 'Good Name', text: 'Anybody who holds a road or a house for silver will take half.' },
   { id: 'welcomeguest', skill: 'speech', lv: 35, name: 'Welcome Guest', text: 'A bed does you good for twice as long after you leave it.' },
@@ -676,7 +677,7 @@ const quests: Record<string, QuestDef> = {
       4: 'The dead of the gate have gone into their towers. The road north is open, and there is no track on it.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north. So do you.",
       6: 'She kneels in a hollow in the snow with her hands on the drift, saying one word, without a breath between. There is a brass ring on her hand.',
-      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.',
+      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.{north.news}',
       8: 'The winter has broken.',
     },
   },
@@ -701,7 +702,7 @@ const quests: Record<string, QuestDef> = {
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
     lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
-    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.' },
+    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.', 3: 'The reavers from {bounty.name} have taken Ragna to the ford, to be buried in Hollowmere at first light, and you are wanted there. The ford is marked on the map, and you can wait there for the light. Elder Marta will pay you afterwards.{bounty.news}' },
   },
   errand: {
     id: 'errand', name: 'What the Ice Kept', done: 2,
@@ -791,6 +792,8 @@ const rules: Rule[] = [
   { on: ['drop snow'], do: [{ say: 'You pack a snowball, look round for somebody to throw it at, and think better of it.' }] },
   { on: ['enter village', 'enter hall'], do: [{ say: 'It is a long walk, and nobody is going to do it for you. The map shows the way.' }] },
   { on: ['blow ember', 'pet ember', 'light ember', 'warm ember', 'open ember'], if: [{ has: 'ember' }], do: [{ run: 'emberHome' }] },
+  // The boy who was carried home, for whoever was not there the morning after.
+  boyWaits,
   // The thaw comes south behind whoever ended the winter.
   { enter: true, if: [{ flag: 'winter.broken' }, { not: { flag: 'thaw.home' } }], do: [{ run: 'thawComes' }] },
   // Three coals from Halla's fire never get as far as the bridge.
@@ -943,7 +946,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },
   { if: [{ flag: 'boy.horse' }], text: 'Carried a carved horse in from a sledge in the snow, and found it somebody to belong to.' },
-  { if: [{ flag: 'bounty.n', min: 1 }], text: "Did the Elder's work in the wild, a job at a time: {bounty.n} of them." },
+  { if: [{ flag: 'bounty.n', min: 1 }, { not: { flag: 'bounty.n', min: 2 } }], text: "Did a job of the Elder's, out in the wild." },
+  { if: [{ flag: 'bounty.n', min: 2 }], text: "Did the Elder's work in the wild, a job at a time: {bounty.n} of them." },
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.gone' }], text: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." },
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
   { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
@@ -967,7 +971,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'deer.killed' }], text: 'Hunted your own supper, and brought it down.' },
   { if: [{ flag: 'slept.out' }], text: 'Slept out in the wild country by a fire of your own making, and woke up.' },
   { if: [{ flag: 'fire.made' }, { not: { flag: 'slept.out' } }], text: 'Made a fire out in the wild country, where a fire still takes.' },
-  { if: [{ flag: 'kills', min: 1 }], text: 'Felled {kills} foes, and walked away from each.' },
+  { if: [{ flag: 'kills', min: 1 }, { not: { flag: 'kills', min: 2 } }], text: 'Felled one foe, and walked away from it.' },
+  { if: [{ flag: 'kills', min: 2 }], text: 'Felled {kills} foes, and walked away from each.' },
   { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
   { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended the longest winter there ever was." },
   { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
@@ -1061,6 +1066,11 @@ export const content: Content = {
   // The story is over, and the years begin to turn.
   later: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
   mend: [
+    // Ragna's burial was once paid for, and off the map, before she was buried.
+    { if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }, { flag: 'bounty.done' }, { flag: 'bounty.what', is: 'to know what the reavers with the sledge are waiting for at' }], set: { 'bier.owed': true, 'bounty.done': false, 'quest:bounty': 3, goal: false } },
+    { if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }], set: { 'goal.ragna': 'ford' } },
+    // The boy was given his place before the feast, whether or not anybody saw it.
+    { if: [{ flag: 'boy.home' }, { flag: 'home.done' }], set: { 'boy.laid': true } },
     // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
     { if: [{ flag: 'bier.buried' }, { not: { flag: 'dawned' } }], set: { 'bier.told': true } },
     // Once, the gate stayed marked on the map after the winter was broken.
@@ -1102,7 +1112,7 @@ export const content: Content = {
     ...wildOffers,
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
-  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
+  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'north.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
@@ -1157,6 +1167,8 @@ export const content: Content = {
   ],
   deeds,
   feats,
+  big,
+  wanted,
   renown,
   wonder,
   common,

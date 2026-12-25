@@ -368,6 +368,14 @@ export class Sim {
     this.notes++;
     this.out.push({ t: 'note', text: this.told(text) });
   }
+  /**
+   * Something worth knowing that can wait: what has been learned, a hint, the name of a quest. It is
+   * shown once nothing else is going on, with the sound that goes with it.
+   */
+  tip(text: string, heard?: string): void {
+    this.notes++;
+    this.out.push({ t: 'note', text: this.told(text), aside: true, ...(heard ? { heard } : {}) });
+  }
   /** Something a foe has begun, in words: to be read before anything else, and answered. */
   sign(text: string): void {
     this.notes++;
@@ -382,8 +390,8 @@ export class Sim {
     this.out.push({ t: 'impact', k });
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
-  /** Something earned, for the page to show. */
-  gain(e: { k: 'points' | 'feat' | 'rank'; points: number; name?: string }): void {
+  /** Something earned, for the page to show, and sound, when there is a quiet moment for it. */
+  gain(e: { k: 'points' | 'feat' | 'rank'; points: number; name?: string; did?: string }): void {
     this.out.push({ t: 'gain', ...e });
   }
   page(title: string, lines: string[], heads?: number[], board?: Board): void {
@@ -593,7 +601,6 @@ export class Sim {
     this.state.scored.push(id);
     this.state.score += points;
     this.gain({ k: 'points', points });
-    this.sound('score');
   }
 
   setQuest(id: string, stage: number): void {
@@ -605,7 +612,7 @@ export class Sim {
     if (!q) return;
     const news = now === 0 ? this.text('questStart', q.name) : stage >= q.done ? this.text('questDone', q.name) : '';
     if (news && this.questNews) this.questNews.push(news);
-    else if (news) this.note(news);
+    else if (news) this.tip(news);
     this.sound('quest');
   }
 

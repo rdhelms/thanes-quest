@@ -119,7 +119,9 @@
 #phone .deed em { font-style: normal; color: var(--gold); }
 #phone .last { display: flex; gap: 8px; max-width: 100%; }
 #phone .last .deed { min-width: 0; }
+#phone .deeds .gap { flex: none; height: 46px; }
 #phone .deed.more { flex: none; width: 46px; padding: 0; justify-content: center; }
+#phone .deed.more:disabled { opacity: 0.35; }
 #phone .deed.more svg { color: var(--ink); }
 #phone .deeds.all { align-items: stretch; gap: 0; width: min(262px, calc(100vw - 134px)); max-height: min(420px, calc(100% - var(--t) - var(--b) - 230px)); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; pointer-events: auto; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--edge); }
 #phone .deeds.all > .deed { flex: none; height: 48px; border-radius: 0; background: none; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09); touch-action: pan-y; }

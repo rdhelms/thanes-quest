@@ -45,6 +45,16 @@ export function vaultAt(c: Content, X: number, Y: number): VaultDef | null {
   return here;
 }
 
+/** The cell of the nearest way down of one kind to the middle of the valley. */
+export function nearestVault(c: Content, kind: string): [number, number] | null {
+  for (let r = 1; r <= 14; r++) {
+    const ring: [number, number][] = [];
+    for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) if (Math.max(Math.abs(x), Math.abs(y)) === r && vaultAt(c, x, y)?.id === kind) ring.push([x, y]);
+    if (ring.length) return ring.reduce((a, b) => (Math.hypot(...b) < Math.hypot(...a) ? b : a));
+  }
+  return null;
+}
+
 /** Where the dice would put a vault, before vaults are kept apart. */
 function rolled(c: Content, X: number, Y: number): VaultDef | null {
   const f = c.frontier;

@@ -117,10 +117,11 @@ name is ...`, `write ...`.
 On a phone or tablet (or with `?touch` in the address) the place fills the screen, and the controls
 lie over it (`src/phone.ts`). Slide a thumb anywhere on the lower left to walk, or tap where you want to go. Health,
 stamina and mana are at the top left; quests, bag, map and menu at the top right, with a red mark
-on whatever holds something new. At the lower right are the sword, the shield, the draughts and the
+on whatever holds something new that is of use. At the lower right are the sword, the shield, the draughts and the
 runewords, and over them the two or three things most worth doing where you stand, with the rest
 behind `...`. In a fight those are the ways to answer it, and what would answer the blow that is
-coming lights up. Type opens the keyboard, to say or do anything else. Held upright, the picture is a
+coming lights up. Buttons keep their places under a thumb (`src/steady.ts`), and one that would spend the
+last of something, or silver, or carry you off, asks first (`src/engine/sure.ts`). Type opens the keyboard, to say or do anything else. Held upright, the picture is a
 window that follows the hero (and any foe near), under more sky and over more ground; held sideways it
 is the whole picture. Added to a phone's home screen, the game opens full screen.
 
@@ -363,7 +364,7 @@ the game:
   The recipes are in `src/game/data/make.ts`, and the working of them in `src/engine/make.ts`.
 - **Night.** It comes round every few minutes, and more walks in the wild after dark. `time`
   tells the hour, and `wait` (or `rest`, out in the wild) lets one go by (`wait until dawn`, or `until dark`, lets go as many as it takes), and mends what an hour would (hurt in the wild with nothing about, a Sit and rest button offers it); the line across the top shows a sun or a moon at its left-hand end, then the
-  score, the silver you carry, and health, mana and stamina.
+  renown, the silver you carry, and health, mana and stamina.
 - **A second story, Where the Wind Stops**, which the Elder begins the morning after: it is
   still colder every day, and she can count. It goes south beyond the first wall for a word that
   shows only at night, and then north through a gate nobody living has passed, to where the snow
@@ -424,7 +425,9 @@ the game:
 `quests` lists what you have been asked to do, who else has something to ask, and your achievements
 (`src/game/data/feats.ts`; `feats` lists them alone). Points and achievements add up to renown, and
 each step up in it earns a reward: `claim health`, `claim stamina` or `claim mana`. The working of it,
-and of what is new since you last looked, is in `src/engine/goals.ts`.
+and of what is new since you last looked, is in `src/engine/goals.ts`. Nothing earned, learned or
+explained is shown over a big scene: it waits its turn (`Shell.hushed`; the scenes are in
+`src/game/data/big.ts`, with what each part of the story waits for at its last, which is always offered first).
 
 `feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
 end) opens a box for a few words to whoever makes the game. The world waits while it is open.
@@ -679,6 +682,8 @@ TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a p
 
 npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
                          # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
+npm run thumb            # a finger on the real page, on seven screens and a desk: no button moves under it, or does what was not meant
+                         # (needs `npm run dev`; VIEW=390x844 for one)
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
@@ -717,7 +722,8 @@ npm run qa -- signals dir # what somebody has asked for, told or held out in eve
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
-npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them
+npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them,
+                         # and nobody pays for it or speaks of it as done before it is, in whatever order things are done
 npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true
 npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune

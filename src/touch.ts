@@ -6,6 +6,7 @@ import type { Renderer } from './engine/render';
 import { footOf } from './engine/scene';
 import type { Shell } from './engine/shell';
 import { everySoOften } from './frames';
+import { spots, Steady } from './steady';
 
 const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] as const;
 
@@ -49,13 +50,34 @@ export function steering(shell: Shell): (dx: number, dy: number, dead: number) =
 function offers(shell: Shell, row: HTMLElement): void {
   const made = new Map<string, HTMLButtonElement>();
   let order = '';
+  const steady = new Steady();
+  row.addEventListener('scroll', () => steady.moved());
+  addEventListener('resize', () => steady.moved());
+  // The mouse is down on the row: until it is let go, nothing in it moves. And pressed just as the
+  // row changed, it means what was there when it set out (src/steady.ts).
+  let pressing = false;
+  row.addEventListener('pointerdown', (e) => {
+    const here = (e.target as Element).closest<HTMLElement>('[data-line]')?.dataset.line ?? null;
+    const meant = steady.meant(performance.now(), e.clientX, e.clientY, here);
+    pressing = !!here;
+    if (meant === here) return;
+    const instead = (c: MouseEvent): void => {
+      c.stopPropagation();
+      if (meant && shell.suggest().some((s) => s.line === meant)) shell.submit(meant, 'offered');
+    };
+    row.addEventListener('click', instead, { capture: true, once: true });
+    addEventListener('pointerup', () => setTimeout(() => row.removeEventListener('click', instead, true)), { once: true });
+  }, true);
+  for (const t of ['pointerup', 'pointercancel'] as const) addEventListener(t, () => setTimeout(() => (pressing = false)));
   everySoOften(100, () => {
+    if (pressing && !shell.modal) return;
     const list = shell.suggest();
     const buttons = list.map((s) => {
       let b = made.get(s.line);
       if (!b) {
         b = document.createElement('button');
         b.type = 'button';
+        b.dataset.line = s.line;
         b.addEventListener('click', () => shell.submit(s.line, 'offered'));
         made.set(s.line, b);
       }
@@ -89,6 +111,7 @@ function offers(shell: Shell, row: HTMLElement): void {
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
     row.scrollTop = 0;
     row.scrollLeft = 0;
+    steady.shown(performance.now(), spots(row));
   });
 }
 

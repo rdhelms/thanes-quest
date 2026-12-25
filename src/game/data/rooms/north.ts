@@ -11,6 +11,7 @@
 // (`northWall` in data/frontier.ts).
 
 import type { Cond, RoomDef, ThingDef } from '../../../engine/types';
+import { FEASTING } from '../big';
 import { far } from './far';
 
 /** The word has ended: the snow has come down, and there is weather again. */
@@ -150,6 +151,7 @@ export const northgate: RoomDef = {
     { on: 'iska', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'ISKA. They stop where they stand; but they were not going anywhere. When the word lets go of them they are exactly as they were.' }] },
     { on: 'veth', if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'VETH. It throws the nearest of them back a spear\'s length. They get up, without hurry, and walk back to their places in the row.' }] },
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], if: [BROKEN], do: [{ say: 'You stand in the doorway a moment. They are sitting in a row along the wall, and one of them has let his head go back against the stone. You do not go in.' }] },
+    { on: ['open gap', 'push gap', 'open', 'push door'], if: [{ not: { flag: 'gate.open' } }], do: [{ say: 'There is no door in it to open. It is a gap, and they are what shuts it. It is they who would have to be got to stand aside.' }] },
     { on: ['enter tower', 'enter door', 'open door', 'climb tower', 'knock door'], do: [{ say: 'The doorways are dark, and what is in the dark belongs there. You stay on the road.' }] },
     { on: ['climb scarp', 'climb gap', 'climb'], do: [{ say: 'The rock is sheer and glazed with ice. There is no way up it. There is the gate.' }] },
     { on: ['attack wight', 'push wight', 'pull wight', 'take wight', 'talk wight', 'pet wight'], if: [BROKEN], do: [{ say: 'They have sat down, and they have earned it. You let them be.' }] },
@@ -344,7 +346,7 @@ export const hanging: RoomDef = {
       enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
       do: [
         { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' }, { run: 'rest' },
-        { set: 'thaw.home' }, { set: 'hall.thaw' },
+        { set: 'thaw.home' }, { set: 'hall.thaw' }, { set: 'north.news', to: FEASTING },
         { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.' },
         { goto: 'village', x: 160, y: 120, dir: 'down', said: 'At last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
       ],

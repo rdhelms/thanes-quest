@@ -41,7 +41,9 @@ export function played(sim: Sim, line: string, done: () => boolean): string {
     const m = shell.modal;
     if (m?.k === 'msg') said.push(m.text);
     else if (m?.k === 'page') said.push(m.lines.join(' '));
-    if (m) shell.keyDown(m.k === 'list' || m.k === 'feedback' ? 'Escape' : 'Enter');
+    // Asked whether it was meant (engine/sure.ts), it was.
+    if (m?.k === 'list' && m.items[1] === sim.text('sure.no')) m.sel = 0, shell.keyDown('Enter');
+    else if (m) shell.keyDown(m.k === 'list' || m.k === 'feedback' ? 'Escape' : 'Enter');
     else shell.tick();
   }
   return said.join(' ');

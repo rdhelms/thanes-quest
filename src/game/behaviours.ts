@@ -16,9 +16,11 @@ import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
+import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
+import { nearestVault } from '../engine/vaults';
 import { countryOf } from '../engine/works';
 
 export { wayTo };
@@ -241,10 +243,13 @@ export const behaviours: Record<string, Behaviour> = {
    */
   thawComes: (sim) => {
     const f = sim.state.flags;
+    // Not before the morning that the boy who was carried home is to be given his place.
+    if (f['boy.home'] && !f['boy.laid'] && !f['dawned.boy.home']) return;
     if (!f['winter.broken'] || f['thaw.home']) return;
     if (!f['coal.given'] && !f['home.walked'] && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2) return;
     f['thaw.home'] = true;
     f['hall.thaw'] = true;
+    f['north.news'] = FEASTING;
     // It arrives as the player does: the place is come into again, as the thaw has it, so that
     // everybody is where the feast puts them and nothing is described that is not there.
     sim.enterRoom(sim.state.room, sim.p.x, sim.p.y, sim.p.dir);
@@ -415,6 +420,18 @@ export const behaviours: Record<string, Behaviour> = {
     sim.state.flags[`${kind}.way`] = wayTo(at[0] - from[0], at[1] - from[1]);
     sim.state.flags[`goal.${kind}`] = wildId(at[0], at[1]);
     sim.note('The place is marked on your map.');
+  },
+
+  /** The barrow in the valley stays shut, and why; and the first time, where the nearest is that can be opened. */
+  mound: (sim, arg) => {
+    const f = sim.state.flags;
+    const at = nearestVault(sim.content, 'barrow');
+    const id = at && wildId(at[0], at[1]);
+    const more = id && !f['mound.told'] && !f[`seen.${id}`] ? `\n\n${sim.text('mound.else', `${wayTo(at[0], at[1])} of Hollowmere`)}` : '';
+    sim.say(sim.text(`mound.${String(arg)}`) + more);
+    if (!more) return;
+    f['mound.told'] = true;
+    pointOut(sim, id!);
   },
 
   /** Somebody says where a place with a name of its own is: it goes on the map until it is found. */
@@ -938,16 +955,28 @@ export const behaviours: Record<string, Behaviour> = {
     );
     sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['mourner', 'bearer'].includes(a.ref)));
     f['bier.gone'] = true;
-    f['bounty.news'] = ' They have taken her to the ford, to be at Hollowmere at first light.';
+    f['bounty.news'] = '';
+    f['goal.ragna'] = 'ford';
     sim.sound('quest');
     sim.say(
       `The two younger reavers put their shoulders to the traces, and the sledge goes out of the hollow, south, toward Hollowmere, with the old man walking beside it with his hand on the load.`,
     );
+    // The Elder's work is done when she is buried, and not before: until then it is the ford that wants the Thane.
     if (f['bounty.room'] === sim.state.room && !f['bounty.done']) {
-      f['bounty.done'] = true;
-      sim.setQuest('bounty', 2);
-      sim.note('The Elder will be at the ford at first light. So could you be.');
+      f['bier.owed'] = true;
+      delete f.goal;
+      sim.setQuest('bounty', 3);
     }
+    sim.note('The Elder will be at the ford at first light, and you are wanted there. It is marked on your map, and you can wait there for the light.');
+  },
+
+  /** Ragna is under her stone, with the Thane there to see it: that is what the Elder said she would pay for. */
+  bierHome: (sim) => {
+    const f = sim.state.flags;
+    f['goal.ragna'] = false;
+    if (!f['bier.owed']) return;
+    f['bounty.done'] = true;
+    f['quest:bounty'] = 2;
   },
 
   /** The Elder names a place in the wild that wants dealing with. `arg` is who is speaking. */
@@ -981,7 +1010,7 @@ export const behaviours: Record<string, Behaviour> = {
   /** Called when a room is cleared: was it the one the Elder asked about? */
   bountyCheck: (sim) => {
     const f = sim.state.flags;
-    if (f['bounty.room'] !== sim.state.room || f['bounty.done']) return;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || f['bier.owed']) return;
     f['bounty.done'] = true;
     sim.setQuest('bounty', 2);
     sim.note("That is the Elder's work done. She will want to hear of it.");
@@ -1009,8 +1038,8 @@ export const behaviours: Record<string, Behaviour> = {
   bountyPay: (sim, arg) => {
     const f = sim.state.flags;
     const n = Number(f['bounty.n'] ?? 0);
-    // The reavers' mother, one way or the other: she was buried this morning, or will be in the morning now that the Elder has heard of her.
-    const bier = f['bier.told'] ? '' : f['bier.gone'] ? (f['bier.seen'] ? 'bier.paySeen' : 'bier.pay') : f['bier.named'] ? 'bier.payFought' : '';
+    // The reavers' mother, one way or the other: she was brought over with the Thane there, or will be buried in the morning now that the Elder has heard of her.
+    const bier = f['bier.told'] ? '' : f['bier.owed'] && f['bier.seen'] ? 'bier.paySeen' : f['bier.named'] && !f['bier.gone'] ? 'bier.payFought' : '';
     if (bier) f['bier.told'] = true;
     if (bier === 'bier.payFought') f['bier.sent'] = true;
     sim.say(sim.fill(sim.text(bier || 'bounty.pay')), String(arg ?? ''));
@@ -1018,7 +1047,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.award(`bounty.${n}`, 5);
     sim.sound('quest');
     f['bounty.n'] = n + 1;
-    for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'goal']) delete f[k];
+    for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'bier.owed', 'goal']) delete f[k];
     f['quest:bounty'] = 0;
   },
 
