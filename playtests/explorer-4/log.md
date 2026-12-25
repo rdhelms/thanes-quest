@@ -507,3 +507,20 @@ And there was this bear. Trapper woman up north, a bear's been robbing her traps
 I still haven't been to fetch the medicine.
 
 **Against the bar.** New nearest-to-wow: the tooth. Then the dead at the cliff where there is no gate. Furthest: two lots of robbers who sold me two camps in identical words, and Brekka turning into a shop counter while the tooth was still swinging. What stays: "Good dog", and "like geese that have got it wrong".
+
+# Second sitting (from 4h10)
+
+Continued from the title: "Continue: The Last Steading, score..." cut off at the edge of the box. Right where I'd left it.
+
+## 4h10 to 4h18. Hollowmere
+
+Walked straight home off the map. Odd on his step: "She's seven." He says nothing more for a while. "She was going to say something. She had her mouth open for it." And: "They're still good. Things keep, in the cold. That's the trouble with it." He's a smith selling a sword and he's talking about his daughter, and he may not know it. That's writing.
+
+- DOESN'T FIT (small): "Halla will see you have a flint for the way," Marta says, five days after Halla did.
+- NOT TESTABLE ANYWHERE: I've been to the wall, I've seen the dead at it, I'm wearing the Greyback, and Sigga and Odd have nothing for any of it. Sigga tells me about midwinter night again in the same words.
+
+ASK MARTA ABOUT WORD: "I don't know what you mean," says Marta, and her lips are still for exactly as long as it takes her to say it. THERE. That's the clue, and it's given as what her mouth does. If I hadn't already worked it out I'd have got it here.
+
+So I tried it. SAY VETH TO TOVA (the opening word, on the girl being held shut): "VETH. The furs lift on the pallet, and Marta's free hand comes down on them like a lid. She looks at you. You find that you have nothing further to say." The hair went up. I'd just tried to let a child die, more or less, to see what would happen, and the game knew exactly what I'd done and so did Marta. This is the parser paying for itself. No button would have offered me that.
+
+Then she goes back to her first line and has forgotten it. I'd want the next talk to be different for the rest of the game.
