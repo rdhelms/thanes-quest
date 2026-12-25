@@ -71,3 +71,9 @@ Rowan Holm: haystack, "Somebody has been pulling hay from the bottom of it a for
 "take hay": "more than a handful would be somebody's winter." 
 Walked past Gorm's farm by accident and off the edge: "You are off the edge of every map but your own." Black grouse in the snow; "They trust their colour more than their wings." CLIMB TO THE TOP of the crag: tells me what's in each direction, old stones in a ring five ridges north, a notch between crags east, bare dead trunks south, wall of rock. Now it feels like a country. I want to go to every one of these.
 The tracks filled in with new snow while I was watching the birds. Huh! It started snowing for real.
+The MAP after climbing that crag: shots/map-from-the-crag.png. Whoa. I expected a handful of screens. There's a whole country unrolled on it: 
+meres, stone rings, steadings, a wall of mountains down the east side, and it's only the bit I could see. Nearest to "wow" yet, and I did it by climbing a rock.
+Fishing hole: hauled the line. A boot, with a pike living in it "which regards you with the outrage of a householder", four silver in the toe, 
+"You feel you have been paid to go away." Laughed out loud. This is the funniest thing in the game so far and it was nowhere near the path.
+Picked frostcaps; brewing gets explained in a pop-up. Bit gamey but ok. 
+Ravens circling to the east. Of course I'm going to look.
