@@ -458,3 +458,28 @@ But now I have to walk ALL the way back to tell him. That's the third time over 
 better. She never would sit where she was told." OK I'm crying a bit. (shots/39-sledge-gone.png)
 DOESN'T FIT, and it's ugly: standing with him, right under "Talk", the button says "Pay them to leave here". And before that "Ready the hatchet". For THIS man.
 "The Elder will be at the ford at first light. So could you be." I'm going. Coal home, on purpose.
+
+20:43. Oh no. Oh, this one HURTS. I came straight from the old man by coal, the game had just said "The Elder will be at the ford at first light. So could you be." I get to Marta and first
+she tells me gossip about Brekka's arm. Then I ask about the work and: "They were at the ford at first light, the three of them and the sledge... Half the village came out to
+watch, and stayed to carry stones." WERE? It was broad day when he left and it's been about a minute. There hasn't BEEN a first light.
+DOESN'T FIT, the worst in the game for me: said against happens. I was promised a funeral, I hurried back to be there, and it's told me in the past tense by a woman I've just watched mend a
+sock. Cost: the ending of the best story in it. I wanted to stand there. If I'd known that asking for my money ended it I'd never have asked.
+"He hung his door-key on the cairn before he went. I don't suppose he has a door to go with it." Even so. Even so, that's beautiful. I'd rather have SEEN it.
+
+20:44. Went up to the barrow to see Ragna's stones. There's no cairn, no key, and "Look around" says "The snow in front of it has been trodden by one pair of boots, going up and
+coming back." Half the village just carried stones here! Two standing stones by the door and tapping them gets nothing. (shots/41-no-cairn.png)
+DOESN'T FIT: words against pictures AND said against happens, both. Looked twice. Cost: the walk, two minutes; and I stopped believing it for a bit. Maybe it turns up tomorrow. I came today.
+
+## Retelling
+
+(third evening, three hours by the tool's clock, nearer two and a half)
+
+I went back to my hut and lit a fire in it and made myself some boots. There's this thing now where you can tell people the news. I told a grumpy bandit by a fire that the little girl
+was better and he said "Nobody told me there was a child. I had salve." I haven't got over that. And the old lady sent me to find out what some raiders were up to, and they
+were three grown men who'd sat two weeks in the snow because they wanted to bury their mother in the village she'd run away from sixty years ago, and didn't know how to ask. And I
+went back and forth and fixed it. And then the game told me I'd missed the funeral, when I'd only been gone a minute. I was so cross.
+The girl calls me Door now.
+
+Against the bar: nearest to wow is still the breath and the fire, but the old man rubbing his face is right behind it. Furthest: "They were at the ford at first light." What stays: "I had salve."
+
+20:44, 3 h 04. Off to bed. Tomorrow without being reminded? Yes, just. I want to know who the cup is for. But if it's a row of dead men to fight, I'm done.
