@@ -787,7 +787,7 @@ export const chars: Record<string, CharDef> = {
       },
       {
         if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }],
-        say: `Halla has heard where the Elder sent you. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They'll be dead before you're over the bridge; they always are." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
+        say: `Halla has heard where the Elder sent you. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They never last past the bridge." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
         do: [{ set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }],
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is {price:halla.potion}, a torch is {price:halla.torch}, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },

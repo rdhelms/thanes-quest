@@ -65,7 +65,7 @@ export const ford: RoomDef = {
     ...ragnaFord.rules,
     {
       enter: true, if: [{ has: 'bottle' }, { not: { flag: 'ford.wolves' } }],
-      do: [{ set: 'ford.wolves' }, { say: 'Wolves found you on the way back. They came out of the trees in a loose grey line and followed you, at the distance wolves keep. Here, at the lip of the valley, they stop all together and sit down in the snow, and watch you go on without them.' }],
+      do: [{ set: 'ford.wolves' }, { say: 'Something has come after you on the way back, a good way behind and out of sight, at the distance wolves keep. Here, at the lip of the valley, it stops. When you look round there is nothing to be seen but the trees.' }],
     },
     { on: ['read sign'], if: [{ near: 'sign' }], do: [{ say: 'HOLLOWMERE, north. Below, in a different hand: "Everywhere else: at your own risk."' }, { score: 1, id: 'sign' }] },
     { on: ['read sign'], do: [{ say: 'You cannot make it out from here.' }] },
@@ -259,7 +259,7 @@ export const village: RoomDef = {
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { has: 'sword' }], do: [{ say: '"You have a sword. Use that one till it breaks," says Odd. "Then come back."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }, { gold: 25 }], do: [{ gold: -25 }, { give: 'sword' }, { sound: 'take' }, { score: 3, id: 'sword' }, { say: 'Twenty-five silver for an iron sword. "It\'s not pretty," says Odd. "It\'s not meant to be."' }] },
     { on: ['buy sword', 'buy'], if: [{ near: 'odd' }], do: [{ say: '"The sword is twenty-five silver," says Odd, "and you don\'t have twenty-five silver."' }] },
-    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd, and goes back to looking at nothing.' }] },
+    { on: ['buy shield'], if: [{ near: 'odd' }, { gold: 15 }, { not: { has: 'shield' } }], do: [{ gold: -15 }, { give: 'shield' }, { sound: 'take' }, { say: 'Fifteen silver buys you a round shield of limewood and hide. "Keep it between you and whatever wants you dead," says Odd.' }] },
     { on: ['buy shield'], if: [{ near: 'odd' }], do: [{ say: '"Fifteen silver for the shield. One to a customer."' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { has: 'longsword' }], do: [{ say: '"You are holding the only one I have made," says Odd.' }] },
     { on: ['buy longsword'], if: [{ near: 'odd' }, { gold: 60 }], do: [{ gold: -60 }, { give: 'longsword' }, { sound: 'take' }, { say: 'Sixty silver. Odd unwraps the longsword from an oiled cloth and holds it out hilt first. For once he looks you in the eye. "Do not chop wood with it."' }] },

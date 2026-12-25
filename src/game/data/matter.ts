@@ -192,7 +192,7 @@ export const matter: MatterDef = {
       says: {
         take: 'It is doing more good where it hangs.',
         use: [{ act: 'enter' }, { say: 'You try %s. It is fast.' }],
-        open: [{ act: 'enter' }, { say: 'You try %s. It is fast, and there is ice in the crack.' }],
+        open: [{ act: 'enter' }, { say: 'You try %s. It does not open, and there is nothing to say it was ever meant to again.' }],
         push: [{ act: 'enter' }, { say: 'You put your shoulder to %s. It does not give.' }],
         light: [flat('You hold a spark to %s.'), { say: 'Oak, and iced over. It would take more than a spark.' }],
         attack: 'You kick %s. It is a good stout door, and now your foot hurts.',

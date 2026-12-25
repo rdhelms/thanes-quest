@@ -69,7 +69,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.door('village');
   bot.door('inn');
   bot.meet('halla');
-  expect(bot.say('talk to halla')).toContain('dead before you\'re over the bridge');
+  expect(bot.say('talk to halla')).toContain('never last past the bridge');
   expect(has('flint') && has('coals')).toBe(true);
   bot.door('village');
   bot.walkTo(146, 124, 12);

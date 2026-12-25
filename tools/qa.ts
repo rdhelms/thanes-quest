@@ -1299,6 +1299,8 @@ if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
+import { stuckReport } from './stuck';
+if (mode === 'stuck') process.exitCode = stuckReport(process.env.ONLY?.split(','), !!process.env.VERBOSE) ? 1 : 0;
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');
 
 // ---------------------------------------------------------------------------------------------

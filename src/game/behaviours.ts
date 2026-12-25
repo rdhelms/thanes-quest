@@ -4,7 +4,7 @@
 import { hostile, mend, threat } from '../engine/combat';
 import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
-import { goHome, lure, payOff, smokedOut } from '../engine/leave';
+import { goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
@@ -13,7 +13,7 @@ import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
+import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
@@ -63,11 +63,6 @@ const RUMOUR_KINDS = ['camp', 'shrine', 'ruin', 'steading', 'crags'];
 
 /** The country past the north gate, where nothing burns and the coal will not wake until the word ends. */
 const STILL = ['oldroad', 'windend', 'hanging', 'hollow'];
-
-/** How many of a thing are carried and could be handed over: not the one worn or held. */
-const spare = (sim: Sim, item: string): number => Math.max(0, (sim.p.inv[item] ?? 0) - (sim.onPerson(item) ? 1 : 0));
-
-const listed = (parts: string[]): string => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
 /** What the pack holds that could be handed over, as somebody turning it out would say it: the first few, and then the rest. */
 function carried(sim: Sim): string {
@@ -124,11 +119,9 @@ export const behaviours: Record<string, Behaviour> = {
     const f = sim.state.flags;
     const p = sim.p;
     if (only === 'free') return (f[`free.${id}`] = true), letBy(sim, id), gainSkill(sim, 'speech', 20);
-    // What they would take: the goods they deal in, every one carried, and the silver, unless the goods are taken instead of it.
-    const goods = (toll.goods ?? []).map((g) => [g, spare(sim, g)] as const).filter(([, n]) => n > 0);
-    const coin = toll.instead && goods.length ? 0 : toll.price ? (p.gold >= toll.price ? toll.price : 0) : p.gold;
+    const { coin, goods, words } = tollTaken(sim, id);
     const fill = (text: string): string =>
-      text.replace('%n', String(p.gold)).replace('%t', listed([...(coin ? [`${coin} silver`] : []), ...goods.map(([g, n]) => sim.named(g, n))])).replace('%g', carried(sim));
+      text.replace('%n', String(p.gold)).replace('%t', words).replace('%g', carried(sim));
     if (!coin && !goods.length) {
       sim.say(fill(toll.brokeHas && carried(sim) ? toll.brokeHas : toll.broke));
       if (toll.brokeDo) run(sim, toll.brokeDo);

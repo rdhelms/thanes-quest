@@ -1064,7 +1064,7 @@ export const content: Content = {
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
-    { label: 'Pay them to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Pay them {silver}to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
     { label: 'Tell them the news', say: 'tell them the news', if: [{ tidings: 'camp' }] },
     { label: 'Throw {beast} {meat}', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
     ...settleOffers,
@@ -1072,7 +1072,7 @@ export const content: Content = {
     ...wildOffers,
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
-  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
+  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,

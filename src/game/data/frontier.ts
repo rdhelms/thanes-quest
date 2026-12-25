@@ -1072,7 +1072,7 @@ export const frontier: FrontierDef = {
       'There was a camp here, and there still is, but for the people.',
       'Nobody is left in this camp. One tent flap goes on slapping.',
       'A deserted camp: a fire nobody is feeding, a boot with no fellow, and hides hung up to dry for no one.',
-      'The camp is yours, for what it is worth: some tents, a fire, and a bad smell.',
+      'Nobody has stayed to say whose camp this is: some tents, a fire, and a bad smell.',
     ],
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
     crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),
