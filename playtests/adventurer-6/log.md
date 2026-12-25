@@ -273,3 +273,23 @@ DOESN'T FIT (4h34): `Talk to the reaver chief` is answered by an archer with "Pu
 DOESN'T FIT (4h34): "They're ours... Go round" is the answer to everything that is not the exact word "dead" (also `ask about the names`, `ask to share the fire`). As a character beat it holds: he would say it three times. As a system it is thin.
 
 The news about Gorm softened him: "The reaver chief looks at you differently." And then nothing came of it. TOLD: chief looks at me differently. Not held so far.
+
+### 4h39 to 4h55: along the north wall to Eldmark Nick
+
+Three of the dead walking north past me at night, and I followed them because I wanted to see where they went. (shots/walkers-by-the-mound.png) "It has the walk of somebody who has been going to the same place for a long time and is no nearer." Followed the smell of burning. Under a cairn "too careful for a grave" I took the stones off one by one and there was a BOOK, and the book taught me Frost. Nobody told me it was there. Typing, and a full half hour of game time and "most of the skin off your knuckles". Worth it. That is what off the path should feel like.
+
+DOESN'T FIT (4h41): there was a second long mound with exactly the words of the first: "too straight along the top for a drift. One end is higher than the other, and it is the south end, as if it were meant to face the sun." At the first one `dig the mound` gave me a door and the best half hour of the early game. Here: "You are not going to dig there." Then `dig at the south end`: "You scrape about at the south with your hands". `clear the snow`: "There is nothing there." The game taught me a lesson and then laughed at me for learning it. Either it is a barrow and it should open, or it should not have the same paragraph. (Real cost: I now don't trust mounds.)
+
+DOESN'T FIT (4h46): a chest of 19 silver sitting on a riverbank under the wall, no owner, no reason. The one thing this evening that came out of a game and not out of a winter.
+
+**Eldmark Nick (4h49).** There is a gap in the wall. The wall that has been the top of the world since the first map. And in the gap people are burning their own moot-hall, beam by beam, to keep three people alive at the pass, and "the door on the sledge they do not touch." I asked, and paid them in firewood because she looked at my firewood "as if it were a meal". "She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight." Then Asgerd gets a name, which I only got because I paid. "Every name in Eldmark is cut in it, and some that aren't in Eldmark any more. When the last beam's gone, we burn it."
+
+Twenty minutes and two of these in a row. The reavers are the best-written people in this game. Everybody down south talks in proverbs; these people talk like they are tired.
+
+"My mother went up it, the first winter, while we were asleep. That's why somebody sits up now." Second mother. It rhymes with the tree, and I'd rather it were a different relative, because twice in twenty minutes I noticed the writer.
+
+DOESN'T FIT (4h52): the button says "Pay an armful of firewood". I typed `pay an armful of firewood`, letter for letter, and got "Nobody here is selling that." The button worked.
+
+DOESN'T FIT (4h54): `ask the reaver about the names on the door` got `"Asgerd."` She told me her name, because I'd said "names". Funny, but wrong; and the menu row "The door" had the good answer.
+
+Theory 5: everything that moves goes north and stops. Whoever is up there said ISKA and never stopped saying it, like Marta, to keep somebody. The dead are going to listen. The question is who they were holding.
