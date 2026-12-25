@@ -765,3 +765,38 @@ And Fenn had told me "between two fires", so I lit one. "The wolves get up. They
 Iron pegs up a crag, "like the rungs of a ladder". Went up in the dark. "...at the far end of it, so small you nearly miss it, is Hollowmere, with smoke going straight up from all eleven of its roofs. It is a fine thing to see from a long way off. You sit and look at it for a while before you climb down." I lit those. Cut "It is a fine thing to see from a long way off." The rest I'd frame.
 
 Picked starwort by moonlight ("they have closed, like fists") and rime-ice off the rock, exactly as Runa and Ivar said I'd find them. TOLD: starwort at night, rime-ice on clear nights on bare rock. BOTH HELD. The herb lore is information people gave me and it's true: that's how you make a country.
+
+## 7h52 to 8h18. The Giant's Table, Rafn, the Toll-House
+
+(shot: giants-table) Best single picture in the game. Three stones black on the stars and a rune burning dull red in the gap, and two of the dead standing at the edge of its light. "...have not turned for you." "Like a coal seen through a hand." They're drawn to it. The dead can't stand it and they can't leave it alone.
+
+Read it: "You lie on your back on the frozen ground and put your palm flat against it, and it is warm... The word is SOL, and it tastes like summer, which you do not remember ever having had." I have three words now and each one tasted of something, and only for me and for Marta. (Hard editor: would cut "It is the first warm stone you have touched since you came north." I would leave it.)
+
+PUZZLE: come at night, look under the top. Learned from Fenn. No puzzle left once he's said it; I happened to arrive at night. Fine, it was the journey.
+
+The Grey Ward: a box in the ice and a line of old boot prints. "Inside, rolled in a good wool shirt with somebody's mother's stitching on it: 36 silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that." And there's a skeleton at the other end of the same screen with a pack beside it. I followed his prints BACK over three screens to see where he'd come from. "The stride has got short, and slow. They are not going much further: west, over the next rise." / "The left foot goes in deeper than the right." So he was limping, came from the toll-house, had buried his money where he could find it again, and got forty yards. Nobody says so. I had to walk it backwards. That's the best piece of environmental storytelling in the game and I bet hardly anyone sees it.
+- DOESN'T FIT: LOOK describes no bones at all in the Grey Ward, though they're drawn. And the box line says "go off again, lighter" with nobody going anywhere.
+- The controls got in the way here. Clicking on the box near the bottom of the screen walked me off the bottom edge into the next place, twice.
+
+The Toll-House. Board: "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING. And over all of it, in chalk, in letters a hand high: ALL OF IT." Funny and frightening. The chief: "All of it. That's 142 silver and 4 red draughts." He's counted! 
+- DOESN'T FIT: I went to READ BOARD, it walked me up to them, and they started cutting me before I'd said a word about the toll.
+- DOESN'T FIT: with the chief dead at my feet, TALK TO ARCHER: "The man on the chain jerks his thumb at the chalk on the board. All of it. That's 148 silver". He'd risen in his price.
+- They're reavers like the ones at Thorn Dell and I killed all three. After Gorm's lot I felt it. I'd have liked to be able to say so to the last one: TELL ARCHER TO GO HOME: "The archer keeps an arrow on the string and an eye on you, and leaves the talking to somebody else." There was nobody else.
+- LOOK IN TOLL-HOUSE: "Four walls, no roof". A place with this much on its outside should have one thing on its inside.
+
+Combat, now: ISKA to hold three men, sword on the first, SOL doesn't bother the living, VETH throws them back, fire for the archer. With the tempered sword it's over in under half a minute and I lost nothing. It went from too samey to too easy without passing through good, bar the bear.
+
+## Stopped, 02:34 (8 h 19 on the game's clock)
+
+Word learned, coal home, asleep in the hall, saved. That's a second evening gone and a late one. I'm stopping because it's a chapter's end and I want to go up to that gate properly, awake. Would I open it tomorrow? I'd open it before breakfast.
+
+## Retelling (8 hours)
+
+You remember the old woman holding the little girl's breath? I got her to stop. I had to lay the fire first, and then ask her, and she looked at me for ever and then she just stopped, and the kid breathes out, and it goes on and on, and I had to get a fire lit before it ran out. And I did. She named me. She keeps naming me. I'm Even now, because her dad's called Odd.
+
+Then it opens out. The old hermit makes me do the sum: if one old woman saying one word over one child puts out every fire in a valley in a night, what's been making every winter colder than the last for eighty years? Somebody up past that gate where the dead are. Somebody who doesn't need to stop for breath. The village has been filling a cup for somebody and sweeping a place for somebody, and they've forgotten who. I think it's the last Thane, and I think I've got his ring on.
+
+But honestly what I'd tell you about is the other stuff. There's a gang that stole a farmer's seed corn, and I went to kill them, and they're sitting round a fire that won't light, starving, next to the sack, and they haven't opened it because you don't eat seed. They want a field. And the farmer wants help with his field. I built a woman a house and she came up the road and looked at the roof. I found a kettle frozen to a tripod and lit a fire under it and it was somebody's tea.
+
+**Against the bar.** Nearest to wow in this stretch: "She stops." and my hands on the keys. Then "Do the sum". Then the seed. Then Hild. Then Rafn, backwards. It's a lot. Furthest: STRIKE STEEL answered with a joke; the girl I'd warmed knifing me for sitting where I was asked to; the fire I lit forgotten; everyone deaf to the fact I've been to the gate. All the same fault: it gives you a wonderful answer once and then doesn't write it down.
+What stays with me tomorrow: "I could count, Thane... I could not stop."
