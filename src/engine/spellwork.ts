@@ -13,6 +13,7 @@
 
 import { camp, coldOn, couldKindle, feed, fireLow, fireNear, kindle, stage, warm, warmth } from './cold';
 import { hostile, keeping, threat } from './combat';
+import { dazzle, fightOn, ice, slick } from './foes';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { parseHome } from './home';
 import { burnable, burnUp, kindOf, mendWreck, unowned, wrecks, type Subject } from './matter';
@@ -164,6 +165,8 @@ function flameAims(sim: Sim): Aim[] {
   return out;
 }
 
+const outdoorsHere = (sim: Sim): boolean => sim.room.scene.kind === 'outdoor';
+
 function frostAims(sim: Sim): Aim[] {
   const out: Aim[] = [];
   const far = reachOf(sim, 'frost');
@@ -179,6 +182,12 @@ function frostAims(sim: Sim): Aim[] {
         here(sim, 'fire.low', 600 * s);
         sim.say(words(sim, 'frost.fire'));
       },
+    });
+  // The ground itself, in a fight: what comes at the player in a hurry goes on past.
+  if (outdoorsHere(sim) && fightOn(sim).length)
+    out.push({
+      use: 'ground', label: 'freeze the ground', word: 'ground', nouns: ['ground', 'snow', 'feet', 'path', 'self'], kinds: ['snow', 'ground'], offer: !slick(sim, p.x, p.y),
+      do: () => ice(sim, 300 * s),
     });
   // A hole in the ice, closed over.
   const hole = (sim.room.things ?? []).find((t) => t.id === 'hole');
@@ -215,6 +224,9 @@ function frostAims(sim: Sim): Aim[] {
 function lightAims(sim: Sim): Aim[] {
   const out: Aim[] = [];
   const bare = (): void => glow(sim);
+  // In the eyes of whatever has come at somebody in the dark.
+  if (sim.daylight() < 0.35 && fightOn(sim).some((a) => !sim.content.enemies[a.ref].undead && !a.ai.dazed))
+    out.push({ use: 'eyes', label: 'dazzle them', word: 'eyes', nouns: ['wolf', 'bear', 'bandit', 'eyes', 'foe'], offer: true, do: () => glow(sim, true) });
   if (sim.isDark()) out.push({ use: 'dark', label: 'see in the dark', word: 'dark', nouns: ['ground', 'dark', 'cave', 'night', 'air'], offer: true, do: bare });
   if (snowed(sim) === 'snow' && (sim.room.things ?? []).some((t) => t.nouns.includes('tracks')) && test(sim, { sky: 'filled' }))
     out.push({ use: 'tracks', label: 'show the tracks', word: 'tracks', nouns: ['tracks', 'snow', 'ground', 'path'], kinds: ['tracks', 'snow', 'ground'], offer: true, do: bare });
@@ -307,6 +319,7 @@ export function glow(sim: Sim, quiet = false): void {
   f.glow = t + Math.round(long);
   f.clear = Math.max(Number(f.clear ?? 0), t + Math.round(long / 2));
   here(sim, 'sky.lit', long / 2);
+  if (dazzle(sim)) return learnUse(sim, 'light.eyes');
   if (quiet) return;
   const did = [prints ? 'light.tracks' : '', fog ? 'light.fog' : ''].filter(Boolean);
   if (did.length) sim.say(did.map((u) => words(sim, u)).join(' '));

@@ -414,7 +414,8 @@ the collar stays on its peg as it was.
 **Brekka's pack.** Brekka thinks little of the hero's bag: they carry like somebody who means to
 come back for things, and out in the wild nobody comes back for things. For six sound wolf pelts she
 makes a pack of wolf-hide on a willow frame: "Six wolves carried their own winters on their backs
-all their lives. They can carry yours."
+all their lives. They can carry yours." For four deer hides, which she sells, she makes the same pack
+with no wolves in it.
 
 **What is carried.** A Thane's pack holds only so much. Odd buys back what he made, for less than he
 sold it, and will not buy what he did not. Once his forge is lit he counts the price of a sword back

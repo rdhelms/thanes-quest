@@ -157,6 +157,13 @@ export const behaviours: Record<string, Behaviour> = {
   },
   lure: (sim) => lure(sim),
 
+  /** A pass, with nobody left to hold it: what is said if they all went down there, and what if some of them ran. */
+  passWon: (sim, arg) => {
+    const here = sim.rs.actors.filter((a) => a.id.includes(':hold') && (a.ai.bolt > 0 || a.ai.yield > 0));
+    const driven = sim.content.fight!.words.passDriven;
+    sim.say(!here.length ? String(arg) : sim.content.enemies[here[0].ref].ai === 'wolf' ? driven.wolf : driven.man);
+  },
+
   /** Those holding a pass let the traveller by: they are gone from it, or stand aside, and it is open. */
   letBy: (sim, arg) => letBy(sim, String(arg ?? sim.state.room)),
 

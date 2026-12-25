@@ -358,6 +358,17 @@ describe('carrying more', () => {
     expect(type(sim, 'ask brekka about a pack')[0]).toContain('outlast you');
   });
 
+  it('or of four deer hides, and no wolves', () => {
+    const sim = atHome('brekka');
+    sim.state.flags['brekka.met'] = true;
+    sim.give('deerhide', 4);
+    const before = sim.limit();
+    expect(type(sim, 'give deer hides to brekka')[0]).toContain('Four deer');
+    expect(sim.p.inv.deerhide).toBeUndefined();
+    expect(sim.limit()).toBe(before + 20);
+    expect(type(sim, 'look at the pack')[0]).not.toContain('wolf');
+  });
+
   it('comes of a deeper wind: every level put into stamina', () => {
     const sim = game();
     const before = sim.limit();

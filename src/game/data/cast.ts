@@ -1379,7 +1379,12 @@ export const chars: Record<string, CharDef> = {
           say: `"Six. Lay them out." She goes over each pelt as if it owed her money, and throws none of them back. Then she sits down by the fire with an awl and a hank of sinew and does not speak again until the light has gone. What she hands you at the end of it is a pack of grey wolf-hide, fur turned in, with a frame of willow sewn into the back and a strap across the chest. "There. Six wolves carried their own winters on their backs all their lives," she says. "They can carry yours."`,
           do: [{ lose: 'pelt', n: 6 }, { give: 'trappack' }, { score: 3, id: 'brekka.pack' }, { sound: 'quest' }],
         },
-        { say: `"That bag." She looks it over the way she looked you over, and finds it wanting. "You carry like somebody who means to come back for things. Out here nobody comes back for things. Bring me six wolf pelts, sound ones, and I'll make you something worth carrying." She is already measuring your shoulders with her eye.` },
+        {
+          if: [{ has: 'deerhide', n: 4 }],
+          say: `"Four deer. Lay them out." She holds each hide up to the fire and looks for daylight through it. Then she sits down with an awl and a hank of sinew and does not speak again until the light has gone. What she hands you at the end of it is a pack of red deer-hide, hair out, with a frame of willow sewn into the back and a strap across the chest. "There. It'll shed rain, and it won't set the dogs off," she says. "And there's six wolves out there that don't know what they owe you."`,
+          do: [{ lose: 'deerhide', n: 4 }, { set: 'pack.deer' }, { give: 'trappack' }, { score: 3, id: 'brekka.pack' }, { sound: 'quest' }],
+        },
+        { say: `"That bag." She looks it over the way she looked you over, and finds it wanting. "You carry like somebody who means to come back for things. Out here nobody comes back for things. Bring me six wolf pelts, sound ones, or four deer hides if you've no quarrel with wolves, and I'll make you something worth carrying." She is already measuring your shoulders with her eye.` },
       ],
       potion: `"It's {price:folk.potion} silver, and my own brewing: frostcap, red moss, and a thing I'll not name. It'll close a wound."`,
       name: `"It's Brekka. My mother had hopes for me. They didn't include this."`,
@@ -1402,7 +1407,7 @@ export const chars: Record<string, CharDef> = {
     full: `"You're carrying more than my sledge does," says Brekka. "Empty something out first. And don't leave it here; I don't keep things for people. They never come back for them."`,
     menu: [
       { label: 'Buy a red draught ({cost:folk.potion} silver)', say: 'buy potion' },
-      { label: 'A pack, from six wolf pelts', say: 'ask brekka about pack', if: [{ not: { has: 'trappack' } }] },
+      { label: 'A pack (6 pelts, or 4 deer hides)', say: 'ask brekka about pack', if: [{ not: { has: 'trappack' } }] },
       { label: 'Sell a wolf pelt ({cost:brekka.pelt} silver)', say: 'sell pelt', if: [{ has: 'pelt' }] },
       { label: 'Sell a bearskin ({cost:brekka.bearskin} silver)', say: 'sell bearskin', if: [{ has: 'bearskin' }] },
       { label: 'Sell frostcaps ({cost:brekka.herb} silver)', say: 'sell herb', if: [{ has: 'herb' }] },

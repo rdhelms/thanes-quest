@@ -605,6 +605,12 @@ export interface EnemyDef {
   hail?: Topic;
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
+  /** How it carries itself in a fight (FightDef.tempers), if not as its kind does. */
+  temper?: string;
+  /** Its nerve never goes: it fights to the end, whatever is done. */
+  firm?: true;
+  /** Its nerve gone, it neither runs nor fights: it stands off, and waits to see what the player is. */
+  cows?: true;
   /** What comes of throwing meat to it, for one that stops for that even when it has come at somebody: it is done with the player. */
   fed?: Effect[];
   /**
@@ -721,6 +727,67 @@ export interface WordDef {
   bare?: string;
   /** Said in passing when it is spoken with something hostile about. */
   struck?: string;
+}
+
+/** One thing a foe does in a fight: how it shows, what it does if it is not answered, and what answers it. */
+export interface MoveDef {
+  id: string;
+  /** What its body is doing as it begins, for the player to read: one of these. */
+  sign: string[];
+  /** What meets it: a raised guard, stepping aside, or only standing still. */
+  answer: 'guard' | 'aside' | 'stand';
+  /** Ticks it takes to come, in plain sight. */
+  wind: number;
+  /** Of the foe's own strength. */
+  dmg: number;
+  /** It goes through a guard. */
+  breaks?: true;
+  /** A blow struck at it as it winds up does not stop it. */
+  through?: true;
+  /** All show: nothing is struck. Run from it, and the next is meant. */
+  bluff?: true;
+  /** It throws itself this far, in a straight line at where the player stood. */
+  dash?: number;
+  /** Begun from this far off (and no further than `to`), and not from close to. */
+  from?: number;
+  to?: number;
+  /** What it does before anything else. */
+  first?: true;
+  /** Cold it puts into whoever it takes hold of. */
+  chill?: number;
+  /** Ticks it is left open by its missing. */
+  open: number;
+  /** How often, against its others. */
+  odds: number;
+  /** Said when it comes to nothing, and what is learned by meeting it wrongly. */
+  miss: string;
+  taught?: string;
+}
+
+/** How a kind of foe carries itself: what it does, how much it will stand, and what it does when it will stand no more. */
+export interface TemperDef {
+  /** How much it takes to make it think better of the fight; absent, nothing will. */
+  nerve?: number;
+  breaks: 'runs' | 'yields' | 'never';
+  moves: MoveDef[];
+  /** It minds being shouted at. */
+  noise?: true;
+  /** It says what it wants before it takes it. */
+  demands?: true;
+}
+
+export interface FightDef {
+  tempers: Record<string, TemperDef>;
+  words: {
+    waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
+    crash: string; slid: string; slidMan: string; open: string; between: string; bolts: { beast: string; man: string };
+    yields: string; yieldsBow: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string;
+    gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
+    torch: string; torchDead: string; torchNone: string; torchOut: string;
+    meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
+    pack: string; packNone: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
+    look: { yields: string; bolts: string; cowed: string }; aside: string; passDriven: { wolf: string; man: string };
+  };
 }
 
 export interface PerkDef {
@@ -1685,6 +1752,8 @@ export interface Content {
   matter?: MatterDef;
   /** What spells do beyond a fight. */
   spellwork?: SpellworkDef;
+  /** How foes carry themselves in a fight, and what is said of it. */
+  fight?: FightDef;
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;
@@ -1898,6 +1967,8 @@ export interface PlayerState {
   warm?: number;
   /** The tick at which the guard was last raised: a blow soon after is parried. */
   guardT?: number;
+  /** Stepping aside, or going back a step at a time: so far each tick, for so many more. */
+  slip?: { dx: number; dy: number; n: number; back?: true };
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */
   temper?: { weapon: number; armor: number; rime?: boolean };
   spells: string[];
@@ -2013,7 +2084,8 @@ export type SimEvent =
   /** A conversation with this character has begun or continued. */
   | { t: 'talk'; char: string }
   /** A passing remark that does not stop play. */
-  | { t: 'note'; text: string }
+  /** `sign`: something a foe has begun, to be read and answered before anything else is. */
+  | { t: 'note'; text: string; sign?: true }
   /** Something heard: which sound, how loud (1 if absent), from which side (-1 to 1), and how high (1). */
   | { t: 'sound'; id: string; vol?: number; pan?: number; k?: number }
   /** A blow landed or taken, to be felt as well as heard: `hit` a foe struck, `kill` one struck down, `hurt` the player struck, `block` a blow taken on the guard, `parry` one turned aside. */

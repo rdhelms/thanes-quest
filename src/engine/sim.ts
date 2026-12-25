@@ -354,6 +354,11 @@ export class Sim {
     this.notes++;
     this.out.push({ t: 'note', text: this.told(text) });
   }
+  /** Something a foe has begun, in words: to be read before anything else, and answered. */
+  sign(text: string): void {
+    this.notes++;
+    this.out.push({ t: 'note', text: this.told(text), sign: true });
+  }
   /** Something heard, and if it matters, how loud, from which side and how high. */
   sound(id: string, how: { vol?: number; pan?: number; k?: number } = {}): void {
     this.out.push({ t: 'sound', id, ...how });
@@ -879,6 +884,7 @@ export class Sim {
     const def = roomOf(this.content, id);
     if (!def) return;
     const p = this.p;
+    delete p.slip;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
     if (this.state.room !== id) (this.talking = null), (this.it = []), (this.heard = []), (this.spoken = []);
@@ -1008,6 +1014,8 @@ export class Sim {
       if (it.t === 'move') {
         p.mdx = Math.sign(it.dx);
         p.mdy = Math.sign(it.dy);
+        // Walking takes over from going back a step at a time.
+        if (p.slip?.back && (p.mdx || p.mdy)) delete p.slip;
       } else if (it.t === 'attack') playerAttack(this, it.at);
       else if (it.t === 'block') {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
@@ -1066,6 +1074,21 @@ export class Sim {
         p.act = 'idle';
         p.t = 0;
       }
+      return;
+    }
+    // Out of the way of something, or going back from it a step at a time, facing it all the while.
+    if (p.slip) {
+      const { dx, dy, back } = p.slip;
+      if (!back || this.state.tick % 2) {
+        const sc = this.scene();
+        const [nx, ny] = [p.x + dx, p.y + dy];
+        if (back) this.tryStep(dx, dy);
+        else if (nx > EDGE + 1 && nx < PW - 2 - EDGE && ny > sc.walkTop + 1 && ny < PH - 3 && !this.footBlocked(sc, nx, ny)) [p.x, p.y] = [nx, ny];
+      }
+      p.act = 'walk';
+      p.t++;
+      p.frame = Math.floor(p.t / 2) & 3;
+      if (p.slip && --p.slip.n <= 0) delete p.slip;
       return;
     }
     // Holding a guard roots you to the spot and slowly tires you.

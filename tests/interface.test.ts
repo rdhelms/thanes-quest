@@ -1082,10 +1082,13 @@ describe('a newcomer who only taps', () => {
     let said = '';
     for (let i = 0; i < 300; i++) {
       if (shell.modal) shell.keyDown('Enter');
-      else shell.tick();
+      else {
+        if (shell.yourMove) shell.submit('stand your ground', 'offered');
+        shell.tick();
+      }
       said += ' ' + shell.noteText;
     }
-    expect(said).toMatch(/have seen you, and are coming|lifted its head/);
+    expect(said).toMatch(/A wolf gets up under the pines/);
     expect(said).toMatch(/teeth in you|has your arm/);
   });
 });

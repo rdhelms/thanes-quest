@@ -6,6 +6,7 @@ import { hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
 import { hangs, type Cue } from './heard';
+import { fightOffers, fightOn, known, moveOf } from './foes';
 import { cellOf, chart, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime } from './journey';
 import { ICONS } from './icons';
@@ -118,6 +119,8 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
   return out;
 }
 export const TICK_MS = 50;
+/** What can be asked in a fight that waits, without its costing a moment. */
+const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 'status', 'skills', 'journal', 'quests'];
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
@@ -160,6 +163,19 @@ export class Shell {
   /** The name of a place just come to, shown large across the picture until the shell's tick `until`. */
   banner: { text: string; until: number } | null = null;
   private stillFor = 0;
+  /** In a fight that waits: is the world standing still, for the player to make up their mind? */
+  yourMove = false;
+  /** Whether there are buttons on the screen for walking, striking and guarding. */
+  pads = false;
+  /** Ticks still to run of whatever the player has just done. */
+  private beat = 0;
+  /** A guard raised by a tap, which stays up until what it was raised for has come; and whether that has shown itself yet. */
+  private guarding = false;
+  private met = false;
+  /** A key held down to walk by, that a foe's move has stopped: it must be let go first. */
+  private balked = false;
+  /** Remarks made at the moment a foe began something, shown once that has been answered. */
+  private noteNext: string[] = [];
   /**
    * Moments in play worth counting (a game begun, a room reached, a score, a death), drained by the
    * browser layer, which sends them on if the player allows it. `d` is what it was about: an id.
@@ -175,7 +191,8 @@ export class Shell {
   private keptAt = 0;
   private keptScore = 0;
   /** `stats`: whether anonymous play statistics and crash reports may be sent. */
-  settings = { sound: true, music: true, tapToWalk: false, stats: true };
+  /** ... `waits`: in a fight, nothing moves until the player does. */
+  settings = { sound: true, music: true, tapToWalk: false, stats: true, waits: true };
   /** Interface clock (cursor blink, flames). Not part of the simulation. */
   uiTick = 0;
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
@@ -499,6 +516,8 @@ export class Shell {
       this.noteHeld = '';
     }
     if (this.modal) return;
+    // What was said over a foe's move is told once that has been dealt with.
+    if (this.noteNext.length && this.uiTick >= this.noteUntil) this.showNote(this.noteNext.splice(0).join(' '));
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
     if (this.modal) return;
@@ -510,7 +529,8 @@ export class Shell {
     // While a line is being typed the world waits for it, as the old typing adventures did: nobody
     // should be eaten halfway through a word.
     if (this.input && this.sim.state.tick > 0) return;
-    const [dx, dy] = this.direction();
+    if (this.still()) return;
+    const [dx, dy] = this.balked ? [0, 0] : this.direction();
     if (dx !== this.sent[0] || dy !== this.sent[1]) {
       this.queue.push({ t: 'move', dx, dy });
       this.sent = [dx, dy];
@@ -519,13 +539,70 @@ export class Shell {
     this.queue = [];
     const first = this.sim.state.tick === 0;
     this.played++;
+    if (this.beat > 0) this.beat--;
     this.sim.step(intents);
     this.absorb();
+    this.fought();
     if (this.sim.state.score !== this.keptScore || this.sim.state.tick - this.keptAt >= KEEP_EVERY) this.keep();
     if (first && this.startHint) {
       this.noteText = this.startHint;
       this.noteUntil = this.uiTick + 160;
     }
+  }
+
+  /**
+   * In a fight the world moves when the player does, unless they have asked for it not to wait:
+   * with something after them, and nothing being done about it, it stands still, for as long as
+   * they like to look at it. Whatever they do runs its course, or until a foe begins something new.
+   */
+  private still(): boolean {
+    this.yourMove = this.mayWait();
+    if (!this.yourMove) return false;
+    const f = this.sim.state.flags;
+    // Whatever was last said of the fight stays to be read for as long as it does.
+    this.noteUntil = Math.max(this.noteUntil, this.uiTick + 2);
+    if (!f['hint.fight']) {
+      f['hint.fight'] = true;
+      this.message(this.content.fight!.words.waits);
+    }
+    return true;
+  }
+  private mayWait(): boolean {
+    const sim = this.sim;
+    const p = sim.p;
+    if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.slip) return false;
+    if (this.bound || this.errand || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
+    return !sim.rs.shots.some((s) => s.drop === undefined && !((s.held ?? 0) > 0)) && fightOn(sim).length > 0;
+  }
+
+  /**
+   * After each tick of a fight. Something new begun by a foe stops whatever the player was in the
+   * middle of, so that it can be answered.
+   */
+  private fought(): void {
+    if (!this.settings.waits || !this.content.fight) return;
+    const sim = this.sim;
+    const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead');
+    const begun = foes.some((a) => a.ai.sign === sim.state.tick);
+    const coming = foes.some((a) => a.ai.atk > 0 || a.ai.draw > 0) || sim.rs.shots.some((s) => s.from === 'enemy' && s.drop === undefined);
+    if (this.guarding) {
+      this.met ||= coming;
+      if (begun || this.beat <= 0 || (this.met && !coming)) {
+        this.guarding = this.met = false;
+        this.beat = 0;
+        this.queue.push({ t: 'block', on: false });
+      }
+    }
+    if (!begun) return;
+    this.beat = 0;
+    this.bound = this.errand = null;
+    this.tapDir = [0, 0];
+    this.balked = this.held.size > 0;
+  }
+
+  /** Give what the player has just done its time, in a fight. */
+  private takes(ticks: number): void {
+    if (this.settings.waits && fightOn(this.sim).length) this.beat = Math.max(this.beat, ticks);
   }
 
   /**
@@ -709,13 +786,13 @@ export class Shell {
       const p = this.sim.p;
       const [dx, dy] = [at.foe.x - p.x, at.foe.y - p.y];
       const far = 28;
-      if (p.weapon && this.content.items[p.weapon]?.kind === 'bow') return void this.queue.push({ t: 'attack', at: at.foe.id });
+      if (p.weapon && this.content.items[p.weapon]?.kind === 'bow') return this.strike(at.foe.id);
       const inArc =
         p.dir === 'right' ? dx > -4 && dx < far && Math.abs(dy) <= 8
         : p.dir === 'left' ? dx < 4 && dx > -far && Math.abs(dy) <= 8
         : p.dir === 'down' ? dy > -3 && dy < far / 2 && Math.abs(dx) <= 15
         : dy < 3 && dy > -far / 2 && Math.abs(dx) <= 15;
-      if (inArc) this.queue.push({ t: 'attack' });
+      if (inArc) this.strike();
       // Walking at it turns the player to face it, and the next click strikes.
       else this.walkTo(Math.round(at.foe.x), Math.round(at.foe.y));
     } else if (at.k === 'look') {
@@ -829,12 +906,25 @@ export class Shell {
     b.i = 0;
   }
 
-  /** A blow (or an arrow) is being wound up at the player right now: the moment a guard would turn it. */
+  /**
+   * A blow (or an arrow) is being wound up at the player right now, which they have learned a
+   * guard will turn: until they have, it is for them to find out.
+   */
   guardNow(): boolean {
     const sim = this.sim;
     if (this.modal || sim.isDark()) return false;
     const p = sim.p;
-    return sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && a.ai.wind > 0 && Math.hypot(a.x - p.x, (a.y - p.y) * 2) < 140);
+    return sim.rs.actors.some((a) => {
+      if (a.kind !== 'enemy' || a.act === 'dead' || !(a.ai.wind > 0) || Math.hypot(a.x - p.x, (a.y - p.y) * 2) >= 140) return false;
+      const m = moveOf(sim, a, this.content.enemies[a.ref]);
+      return !m || (m.answer === 'guard' && known(sim, m));
+    });
+  }
+
+  /** Something within reach has been left open: the moment to strike. */
+  hitNow(): boolean {
+    const p = this.sim.p;
+    return !this.modal && !this.sim.isDark() && this.sim.rs.actors.some((a) => a.ai.open > 0 && hostile(this.sim, a) && Math.abs(a.x - p.x) < 34 && Math.abs(a.y - p.y) < 12);
   }
 
   /**
@@ -929,6 +1019,8 @@ export class Shell {
     if (power >= this.jolt.power || this.uiTick >= this.jolt.until) this.jolt = { power, until: this.uiTick + ticks, hurt: k === 'hurt' };
     this.stillFor = Math.max(this.stillFor, still);
     this.buzz.push(buzz);
+    // Hurt while standing, or waiting for something else: time to think again.
+    if (k === 'hurt') this.beat = 0;
   }
 
   /** Turn simulation events into boxes and sounds. */
@@ -937,6 +1029,7 @@ export class Shell {
     const events = this.sim.drain();
     // Two remarks made at the same moment are both shown, one after the other, not the second over the first.
     let noted = false;
+    let signed = false;
     // Whatever is heard between one box and the next is heard as the next comes up; and after the
     // last, with the last, unless the player has been taken somewhere else since it was said.
     const boxed = events.some((e) => this.sim.momentOf(e));
@@ -954,6 +1047,12 @@ export class Shell {
         this.talkingTo = e.char;
       } else if (e.t === 'approach') this.goFor(e);
       else if (e.t === 'walk') this.walkTo(e.x, e.y, true, e.door, e.side);
+      else if (e.t === 'note' && e.sign) {
+        // What a foe has begun is read first, and by itself; whatever else was said at that moment comes after.
+        this.showNote(e.text);
+        signed = true;
+      }
+      else if (e.t === 'note' && signed) this.noteNext.push(e.text);
       else if (e.t === 'note') {
         // A note that goes with something said is shown once that has been read, not in the
         // middle of it: whether it came just after the words or just before them.
@@ -1179,7 +1278,10 @@ export class Shell {
       if (this.settings.tapToWalk) {
         const d: [number, number] = key === 'ArrowLeft' ? [-1, 0] : key === 'ArrowRight' ? [1, 0] : key === 'ArrowUp' ? [0, -1] : [0, 1];
         this.tapDir = d[0] === this.tapDir[0] && d[1] === this.tapDir[1] ? [0, 0] : d;
-      } else this.held.add(key);
+      } else {
+        this.held.add(key);
+        this.balked = false;
+      }
       return true;
     }
     // Function keys, after the fashion of the old typing adventures.
@@ -1192,10 +1294,10 @@ export class Shell {
       this.noteUntil = this.uiTick + 50;
     } else if (key === 'F3') this.input = this.last.slice(0, MAX_INPUT);
     else if (key === 'F4') this.queue.push({ t: 'say', line: 'map' });
-    else if (key === 'Control') this.queue.push({ t: 'attack' });
-    else if (key === 'Shift') this.queue.push({ t: 'block', on: true });
+    else if (key === 'Control') this.strike();
+    else if (key === 'Shift') this.guard();
     // Space on an empty line is a second attack key, for keyboards where Ctrl+arrow is taken.
-    else if (key === ' ' && !this.input) this.queue.push({ t: 'attack' });
+    else if (key === ' ' && !this.input) this.strike();
     else if (key === 'Tab') this.bag();
     else if (key === 'Escape') this.menu();
     // An empty Enter repeats the last line; but not straight after a box was closed, when it is
@@ -1250,9 +1352,22 @@ export class Shell {
     if (!this.modal) this.resume();
   }
 
+  private strike(at?: string): void {
+    this.queue.push(at ? { t: 'attack', at } : { t: 'attack' });
+    this.takes(5);
+  }
+  private guard(): void {
+    this.queue.push({ t: 'block', on: true });
+    if (!this.settings.waits || !fightOn(this.sim).length) return;
+    this.guarding = true;
+    this.met = false;
+    this.takes(44);
+  }
+
   keyUp(key: string): void {
     this.held.delete(key);
-    if (key === 'Shift') this.queue.push({ t: 'block', on: false });
+    if (!this.held.size) this.balked = false;
+    if (key === 'Shift' && !this.guarding) this.queue.push({ t: 'block', on: false });
   }
 
   /** Forget held keys, for when the window loses focus. */
@@ -1278,6 +1393,7 @@ export class Shell {
     this.last = line;
     this.remember(`> ${line}`);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
+    if (this.blow(line)) return void this.tally[how]++;
     const r = this.sim.parser.parse(line);
     this.tally[how]++;
     if (how === 'typed' && !r.ok) this.tally.unparsed++;
@@ -1291,6 +1407,16 @@ export class Shell {
     else this.send(line);
   }
 
+  /** A blow or a guard asked for in words, in a fight: the same as the key for it. */
+  private blow(line: string): boolean {
+    const m = /^(?:(strike|swing|hit|attack|stab)|guard|block|parry|defend|raise (?:my |your |the )?(?:guard|shield))(?: (?:out|now|it|them|him|her|myself))?$/i.exec(line.trim());
+    if (!m || !fightOn(this.sim).length) return false;
+    if (!m[1]) this.guard();
+    else if (this.sim.rs.actors.some((a) => hostile(this.sim, a) && Math.abs(a.x - this.sim.p.x) < 34 && Math.abs(a.y - this.sim.p.y) < 12)) this.strike();
+    else return false;
+    return true;
+  }
+
   /** Send a line to the world, as typed. */
   private send(line: string): void {
     // A new line drops whatever walk the last one was waiting on.
@@ -1298,6 +1424,9 @@ export class Shell {
     this.errand = null;
     this.tries = 0;
     this.queue.push({ t: 'say', line, afoot: true });
+    // In a fight, whatever is done takes its moment; only looking and asking are free.
+    const verb = this.sim.parser.parse(line);
+    if (!(verb.ok && FREE.includes(verb.verb))) this.takes(/^stand your ground$/.test(line) ? 44 : 10);
   }
 
   /**
@@ -1340,8 +1469,13 @@ export class Shell {
 
     // Looking about, and the map (or the way out, indoors), always stand first and in the same
     // place, so that a thumb going to them does not land on something that has just come in ahead.
-    const here: Offer[] = [{ label: 'Look around', line: 'look' }];
-    if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
+    // In a fight, what can be done about it comes first, and looking about after it; the rest can wait.
+    const fight = fightOffers(sim);
+    // (A touch screen has buttons of its own for these two.)
+    if (fight.length && !this.pads && fightOn(sim).length) fight.unshift({ label: 'Strike', line: 'strike' }, { label: 'Raise your guard', line: 'guard' });
+    const here: Offer[] = [...fight, { label: 'Look around', line: 'look' }];
+    if (fight.length) this.talkOffer = null;
+    else if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
     else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
     // By a door, going in at it, as going out is offered indoors.
@@ -1682,7 +1816,7 @@ export class Shell {
 
   private settingsMenu(sel = 0): void {
     const s = this.settings;
-    const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats') => (i: number): void => {
+    const flip = (k: 'music' | 'sound' | 'tapToWalk' | 'stats' | 'waits') => (i: number): void => {
       s[k] = !s[k];
       this.tapDir = [0, 0];
       this.keepSettings();
@@ -1704,6 +1838,7 @@ export class Shell {
           this.settingsMenu(i);
         },
       ],
+      ...(this.content.fight ? [[`Fights wait for you: ${s.waits ? 'yes' : 'no, they do not'}`, flip('waits')] as [string, (i: number) => void]] : []),
       [`Anonymous play statistics: ${s.stats ? 'on' : 'off'}`, flip('stats')],
       // Back to the menu these were opened from: closing them is enough.
       ['Back', () => {}],
