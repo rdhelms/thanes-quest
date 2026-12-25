@@ -390,3 +390,33 @@ The puzzle (come at night) was given to me outright by Fenn, and I happened to a
 DOESN'T FIT: the rune is drawn hanging in the air between the stones, not on the underside of the capstone, where the words put it.
 
 I said SOL out loud to see what it did, and it hurt the two of them who were only standing there looking at the light. Health bars popped up over their heads. I felt like I'd kicked somebody at a graveside, and then the bars made it a video game. I left. (Afterwards `cast flame` with nothing named flew at a walker who was minding its own business.)
+
+### 5h46 to 5h56: the Blind Flat and the Toll-House
+
+DOESN'T FIT (5h46 to 5h52), and this one made me swear: a dead man stopped me crossing a screen for six minutes. He was walking north, and north is a cliff, so he paced along the foot of it, and every time he was near me my man "stands still and lets it go by" and forgot where he was going. I said `east` ten times. The rule (you freeze when one passes) is wonderful out by the Gate, and here it was a turnstile with a zombie in it.
+The deer, in the same picture, lying down chewing with "One of them always has its head up", while the dead man goes past. shots/deer-and-walker.png. That was nearly worth it.
+
+**The Toll-House.** Man sitting on a chain. "Far enough... Read the board." So I typed `read the board`. My man walked across to the board, *which is behind the men*, and they cut me to half health. DOESN'T FIT: the game told me to do something in a character's own voice and then stabbed me for doing it. I still have not been able to read that board. In a Sierra game this would have been a death and I'd have laughed; here it's a cheat because the instruction was the bait and nobody meant it to be.
+
+Then I said ISKA to three men with knives and walked under their chain while they stood there like fence posts. That is a magic word doing exactly what I know it does. Good. Better than paying "All of it. That's 139 silver and 3 red draughts."
+
+`ask about rafn`: does not know the word "rafn". So the name on the lid is only a name on a lid. A pity. "you are sorry about that" made me want to look for someone who'd know him.
+
+### 5h56 to 6h05: Tell it I've grown
+
+I walked to Gorm's to ask Sigrun, his... I'd half thought she was Gorm's wife. She isn't. She is the grain robber with the bow. And the little one over there is called ODA. And the big one is EYVIND.
+
+I had fought (well, talked) those three, found their names on a doorpost two hours later and four countries away, and it took me until I read the button `Talk to Oda` to put it together. I put my hand over my mouth. I actually did.
+
+- Sigrun: "It's standing?" She holds a hand out flat, at about her ribs. "I was up to there. Eyvind cheated. He stood on a stone."
+- Oda: "Is mine still there? The LITTLE one?" Oda stands up as straight as she goes. "Tell it I've grown."
+- Eyvind: "The door's up?" Eyvind sits down, slowly, on nothing much. "And the house not." ... "There was one for the dog."
+
+**That's the wow.** Not the gate, not the hall. This. Nobody sent me. There was no quest, no marker, no reward, and I'd have missed all of it if I hadn't read the notches, remembered a name and walked back. Three people, three lines, one door, and each of them says a different thing about it. "Tell it I've grown" would survive any editor alive.
+
+It also goes back and changes the robbery: "You don't eat seed", people who have lost everything but a door and won't eat the seed.
+
+DOESN'T FIT, and it nearly cost me the whole thing: I first *asked* Sigrun about the door. "You shut it, and the warm stays in. That's all I know about doors" (a good joke, wrong moment). `ask sigrun about the notches`: "Ask Eyvind. He likes talking." `ask eyvind about the notches`: he "shakes his head, slowly". Only `tell` worked, and only because I'd got a feel for the news list. Asking and telling should both open this door. It is the best thing in the game and the parser stood in front of it.
+I went back to the Door, six hours on foot, to do what Oda asked. `tell the door that oda has grown`: "You have no answer to that yourself, and there is nobody here to ask." DOESN'T FIT, sort of: she told me to! It's a daft thing to want and I'm the player who does it. One sentence there and I'd have told everyone I know. `cut a notch`: "You leave the notch alone. Whoever made it meant it to be there after them." That one was ready for me. So close.
+DOESN'T FIT (6h03): typed the menu row `where they came from` while Eyvind's menu was open and got the exits of Gorm's farm read out to me. It heard "where".
+Going to the Gate now. I've done everything I wanted to do first except Thorn Dell, and nobody's dying in Thorn Dell.
