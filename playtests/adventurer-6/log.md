@@ -253,3 +253,23 @@ I spent a quarter of an hour on a pack. Everything weighs, I have been at 34 of 
 DOESN'T FIT: `gather wood` at Brekka's: "The wood would be missed" (good, I like that the game has manners), and one command later `make a fire` finds dead wood on the same ground and "You break an armful more to carry". Trivial.
 
 WANT TO: the thing in the dead oak's branches. HAVE TO: Thorn Dell, because Marta asked.
+
+### 4h30 to 4h39: The Hanging Tree
+
+I went two ridges north of Brekka's for no reason except that the tree had been on my skyline for four hours. Stone ring with unmarked snow, fox after a hare, and then this. (shots/hanging-tree.png) It is the best single picture in the game so far: the oak filling the whole screen, the empty loops, the tents pitched right under it.
+
+`look at the ropes`: "Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL'S BOY. MOTHER." and every one of them hangs facing north. I had it as a gallows. An execution tree, reavers being reavers. Then MOTHER. Then the big man: "They're ours, up there. Go round." And I sat there and did the sum before I was told: they hang their own dead so the dead can't get up and walk north. I typed `ask the chief about the dead` to check, and he said it: "My mother's up there. ... if you leave them lying they get up and walk off north, and you never see them again. Up there they stay where we can see them. Go round."
+
+That is the best thing in the game. It is a twist on a *picture*. It is fair (the draugr, the dead facing north, the deer going north were all there), I got to it a second before he told me, and it changes the reavers from monsters into people for the whole rest of the map. If I had not typed I would have had "Go round." and a mystery, which also works. This is what I want typing to be for.
+
+"Wow"? Yes. Quiet one. I stopped and looked at the screen for a bit.
+
+I did not fight them. I would not. The game did not tell me not to.
+
+DOESN'T FIT (4h36): `tell the chief the dead will rest when the winter ends`. A kind thing to say, and the thing a person would say. Got: "You tell the reaver chief that the reavers hang their dead in an oak in the north, to stop them walking. 'We know,' says the reaver chief. 'Everybody along the wall knows.'" I told a man about his own mother's rope as if it were gossip. The news system grabbed my sentence because it had "dead" in it. In the best scene in the game. This is the furious kind.
+
+DOESN'T FIT (4h34): `Talk to the reaver chief` is answered by an archer with "Put it all down and walk on, says the robber, and nocks another arrow". Generic robber line, wrong person, wrong place, pressed from the button the game offered me.
+
+DOESN'T FIT (4h34): "They're ours... Go round" is the answer to everything that is not the exact word "dead" (also `ask about the names`, `ask to share the fire`). As a character beat it holds: he would say it three times. As a system it is thin.
+
+The news about Gorm softened him: "The reaver chief looks at you differently." And then nothing came of it. TOLD: chief looks at me differently. Not held so far.
