@@ -1,6 +1,7 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
 import type { Cond, Effect, RoomDef } from '../../../engine/types';
+import { RAGNA_HOME } from '../ragna';
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -148,6 +149,8 @@ export const hangtree: RoomDef = {
     { enter: true, if: [{ not: { flag: 'seen.hangtree' } }], do: [{ set: 'seen.hangtree' }, { score: 5, id: 'seen.hangtree' }] },
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
+    // The one whose son would not bring her here.
+    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
     // Asked, the reavers say whose the dead are, and why they are up there.
     {
       on: ['ask reaver *', 'ask bandit *', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, ...LET, { not: CUT }],

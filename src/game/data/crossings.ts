@@ -200,6 +200,8 @@ const tollhouse: CrossingDef = {
 // -------------------------------------------------------------------------------------------
 
 const ELDMARK = '1,-6';
+/** The ground has dried, and what is left of Eldmark has gone home, with the Thane looking on. */
+const HOMEWARD: Cond = { flag: 'eldmark.home' };
 const eldmark: CrossingDef = {
   name: 'Eldmark Nick',
   hold: 'reavers',
@@ -219,15 +221,17 @@ const eldmark: CrossingDef = {
   far: 'Black smoke goes up from the foot of it, %s, the way painted wood burns.',
   mark: 'none',
   keeps: ['A reaver stands between you and the nick, by the fire.', '%s stand between you and the nick, by the fire, and watch you.'],
-  props: [{ t: 'timbers', x: 70, y: 146 }],
-  when: [{ if: [{ any: [shut(ELDMARK), let_(ELDMARK)] }], props: [{ t: 'campfire', x: 214, y: 134 }] }, { if: [open(ELDMARK), { not: let_(ELDMARK) }], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }],
+  left: { if: [HOMEWARD], look: 'The way %s through the nick is open, and nobody sits by it. Where the sledge stood two ruts begin, and go down out of the nick and away east.' },
+  when: [{ if: [{ not: HOMEWARD }], props: [{ t: 'timbers', x: 70, y: 146 }] }, { if: [HOMEWARD], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }, { if: [{ not: HOMEWARD }, { any: [shut(ELDMARK), let_(ELDMARK)] }], props: [{ t: 'campfire', x: 214, y: 134 }] }, { if: [open(ELDMARK), { not: let_(ELDMARK) }], props: [{ t: 'campfire', x: 214, y: 134, v: 'ash' }] }],
   things: [
     {
       id: 'theirfire', nouns: ['hearth'], x: 214, y: 136, reach: 400, look: 'A fire of house-beams, painted once, burning with a black smoke. They feed it one beam at a time, and watch the snow below the nick while they do it.',
+      lookWhen: [{ if: [HOMEWARD], look: 'Ash, and the nails out of a good many houses.' }],
       tryWhen: [{ if: [{ flag: 'eldmark.watch' }, shut(ELDMARK)], try: ['keep watch'] }],
     },
+    { id: 'ruts', nouns: ['tracks'], x: 70, y: 150, reach: 400, if: [HOMEWARD], look: 'Two ruts, deep in the soft ground, and the prints of fourteen people pulling. They go down out of the nick and away east, and they do not stop anywhere that you can see.' },
     {
-      id: 'timbers', nouns: ['sledge', 'door', 'adit'], x: 70, y: 146, reach: 40, try: ['look at the door'],
+      id: 'timbers', if: [{ not: HOMEWARD }], nouns: ['sledge', 'door', 'adit'], x: 70, y: 146, reach: 40, try: ['look at the door'],
       look: 'House-timbers, roped down on a sledge: beams with the adze marks still on them, a lintel, doorposts with the hinge-marks. On top is a door of oak boards, studded with iron, and cut all over with names, every one in a different hand.',
     },
   ],
@@ -245,7 +249,7 @@ const eldmark: CrossingDef = {
     { on: ['watch', 'watch *'], do: [{ say: 'You have done your night\'s watch here.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The snow of the nick shows its tracks: bare feet and boots and rag-bound feet, going north up it in the dark, a few at a time, for a long time. Beside the fire, small prints walk round and round the sledge, and stop, and go north with the rest.' }] },
   ],
-  npcs: [{ char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK)] }],
+  npcs: [{ char: 'asgerd', x: 236, y: 136, dir: 'left', pose: 'sit', if: [let_(ELDMARK), { not: HOMEWARD }] }],
   toll: {
     keeper: 'asgerd',
     goods: ['firewood'],
@@ -528,6 +532,11 @@ export const crossingFolk: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
     look: 'A tall woman sitting by a fire of house-beams, with frost in her eyebrows and an iron key on a thong at her neck. The others have gone to lie down out of the wind.',
     talk: [
+      {
+        if: [BROKEN, { thaw: 2 }, since('winter.broken')],
+        say: '"Dry," says Asgerd, and stamps on it, to show you. "Near enough." The others have the traces over their shoulders already. "We said we\'d not go without telling somebody. There\'s only you comes up here."\n\nThe sledge goes down out of the nick a yard at a time, and away east, with the door on top of it and every name in Eldmark the right way up. She walks behind, with her hand on it. She said it was three days.',
+        do: [{ set: 'eldmark.home' }, { muster: true }, { sound: 'quest' }],
+      },
       { if: [BROKEN], say: '"The sledge wants dry ground," says Asgerd. "Then we go home, and see what there is of it."' },
       { if: [{ flag: 'eldmark.watched' }], say: '"You sat up," says Asgerd. "Nobody\'s done that for us since we left." She puts a beam on. "Go on, if you\'re going. They come up after dark."' },
       { if: [{ flag: 'eldmark.wood' }], say: '"That\'s a beam we\'ve still got," says Asgerd. "Go on, if you\'re going."' },

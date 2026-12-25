@@ -383,6 +383,10 @@ the game:
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
+- **Said another way.** A line the parser has no words for, or would take for something else, is put
+  in words it knows, or answered on the spot, by a list in `src/game/data/tried.ts`
+  (`src/engine/plainly.ts` reads it). Every line a play tester ever typed is kept in `tests/corpus`, with
+  the saved game it was typed in, and `npm run qa -- corpus` types them all again.
 - **What people know.** What you have seen and done is news to somebody. `tell halla about the gate`,
   `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
   would care about and has not been told. They say something to it once, and answer out of knowing it
@@ -653,6 +657,8 @@ npm run qa -- run        # a new Thane who never fights runs for it each way: ho
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
+npm run qa -- corpus     # every line any play tester ever typed, typed again where it was typed: none may get a refusal it does not deserve
+                         # (tests/corpus, made by tools/playtest/harvest.cjs; PART=1/4, TESTER=name, ALL=1 shows the fair refusals)
 npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- repeats    # how often walking straight on shows the same sentences, picture or hut again, and how many lines two people share,
                          # against targets (VERBOSE=1)
@@ -679,6 +685,7 @@ npm run qa -- told dir   # every piece of news told to everybody who would care,
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
+npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them
 npm run qa -- times      # lines that name a time (this morning, first light) with nothing that makes it true
 npm run listen           # what the game sounds like, rendered without a speaker: how loud each piece is, whether it clips, and a WAV of it
 npm run qa -- music      # clashing notes and loop lengths in each tune

@@ -119,7 +119,7 @@ export type Cond =
   | { quiet: boolean }
   /** True when nothing is out to hurt the player: anything hostile here is only keeping its own ground (or, with false, when something is after them). */
   | { calm: boolean }
-  /** True while the player is in one of these rooms. */
+  /** True while the player is in one of these rooms (one with a trailing * is any whose id starts so: "home_*"). */
   | { at: string[] }
   /** True out beyond the valley (or, with false, inside it, indoors included). */
   | { afield: boolean }
@@ -174,6 +174,8 @@ export type Cond =
   | { awaits: 'night' | 'day' | 'sky' | 'view' | 'fire' }
   /** True where the cold is not getting any further in: by a fire, under a roof, out of its reach (or, with false, where it is). */
   | { snug: boolean }
+  /** True where something here answers to this noun. */
+  | { thing: string }
   | { not: Cond }
   | { any: Cond[] };
 
@@ -252,6 +254,22 @@ export interface Rule {
 }
 
 /**
+ * A line put in words the game has nothing for (Content.plain). Where `like` fits it (lower case, no
+ * stop at the end) and `if` holds, `as` is read in its place, with what was caught put in for $1 and
+ * so on, and goes on down the list; or `say` is the answer, one of several by what was typed, with
+ * `do` done after it.
+ */
+export interface PlainLine {
+  like: RegExp;
+  if?: Cond[];
+  as?: string;
+  say?: string | string[];
+  do?: Effect[];
+  /** Only for a line that nothing else had more than a refusal for. */
+  last?: true;
+}
+
+/**
  * What a person does when a verb is done to them that nothing else here answers: given something
  * they do not want (`give`; or, for one thing or kind of thing, `give sheep`, `give food`), thanked (`thank`), held (`kiss`: hug, embrace), touched (`pet`: a hand
  * taken), and so on, by verb. Said in their own voice, at whatever point of the story it is.
@@ -266,7 +284,21 @@ export type Does = Partial<Record<string, Topic>>;
  */
 export interface DawnDef {
   marks: Iterable<string>;
-  events: { if: Cond[]; do: Effect[] }[];
+  events: DawnEvent[];
+}
+
+/**
+ * Something that happens at first light. Nothing does that the player could not know of: either it is
+ * told as it happens (a `say` or a `note` in `do`), or it can be seen afterwards that it did, in the
+ * place named by `trace`. And what somebody has told the player to come to (`promised`, the flag it
+ * sets) waits for them: it is only ever done where they are there to see it, by whatever rule or event
+ * does it. `npm run qa -- promised` holds all of them to that.
+ */
+export interface DawnEvent {
+  if: Cond[];
+  do: Effect[];
+  trace?: string;
+  promised?: string;
 }
 
 /**
@@ -910,6 +942,8 @@ export interface CrossingDef {
   beaten?: string;
   /** Once they have let the player by (see the `letBy` behaviour), and so are gone, or keep to one side. */
   let?: string;
+  /** Once those who let the player by have gone from it for good. */
+  left?: { if: Cond[]; look: string };
   held?: string;
   slip?: string;
   open?: string;
@@ -1750,6 +1784,8 @@ export interface Content {
   drawn?: Record<string, DrawnDef>;
   /** What things are made of, and what each kind of stuff answers to a verb or a runeword. */
   matter?: MatterDef;
+  /** What players type that is said another way in the game, or that a place ought to answer (see plainly.ts). */
+  plain?: PlainLine[];
   /** What spells do beyond a fight. */
   spellwork?: SpellworkDef;
   /** How foes carry themselves in a fight, and what is said of it. */

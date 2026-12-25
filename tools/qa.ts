@@ -23,10 +23,12 @@ import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
 import { asksCheck } from './asks';
+import { promises } from './promised';
 import { timesReport } from './times';
 import { newsCheck } from './news';
 import { toldCheck } from './told';
 import { waitsCheck } from './waits';
+import { corpusCheck } from './corpus';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -703,7 +705,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1298,6 +1300,13 @@ if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);
 if (mode === 'jobs') jobsReport(Number(process.argv[3] ?? 10), process.env.PART);
 if (mode === 'repeats') repeatsReport(Number(process.env.NEXT ?? 12), !!process.env.VERBOSE);
+if (mode === 'promised') {
+  const bad = promises(content, behaviours);
+  for (const b of bad) console.log(b);
+  console.log(`promised: ${content.dawn?.events.length ?? 0} things that happen at first light, ${bad.length} of them behind the player's back.`);
+  process.exitCode = bad.length ? 1 : 0;
+}
+if (mode === 'corpus') process.exitCode = corpusCheck() ? 1 : 0;
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
 import { stuckReport } from './stuck';
 if (mode === 'stuck') process.exitCode = stuckReport(process.env.ONLY?.split(','), !!process.env.VERBOSE) ? 1 : 0;
