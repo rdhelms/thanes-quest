@@ -579,7 +579,7 @@ function greet(sim: Sim, def: CharDef): string | null {
   // Word of a place takes a day to get about, and nobody brings somebody word of their own house.
   const want = wanted(sim).find(({ h, from }) => h.who !== who && !f[`need.${h.id}.told`] && from < day);
   const frames = D.frames[manner(sim, who)];
-  const put = (t: string, F: string, h?: Hold): string => t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, '')).replaceAll('%d', h ? whereIs(sim, h) : '');
+  const put = (t: string, F: string, h?: Hold): string => framed(sim, def, t, F, h);
   if (want) {
     f[`said.${who}`] = day;
     heardOf(sim, want.h);
@@ -603,11 +603,26 @@ function greet(sim: Sim, def: CharDef): string | null {
   return null;
 }
 
+const framed = (sim: Sim, def: CharDef, t: string, F: string, h?: Hold): string => t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, '')).replaceAll('%d', h ? whereIs(sim, h) : '');
+
 const ownWord = (sim: Sim, h: Hold): string => fill(sim, D.needs[needOf(sim, h.id)!].own[manner(sim, h.who)], h);
+
+/** What word has got about of: whatever has been wanted since before this morning, the oldest first. */
+const heard = (sim: Sim): ReturnType<typeof wanted> => wanted(sim).filter(({ from }) => from < num(sim, 'year.day'));
+
+/** Somebody asked what people are saying: the oldest of it that has not been told yet, or else the oldest. */
+function gossip(sim: Sim, who: string): void {
+  const all_ = heard(sim);
+  const first = all_.find(({ h }) => !flagOf(sim, `need.${h.id}.told`)) ?? all_[0];
+  const def = sim.content.chars[who];
+  if (!first || !def) return;
+  heardOf(sim, first.h);
+  sim.say(framed(sim, def, oneOf(sim, who, D.frames[manner(sim, who)].need), tellingOf(sim, first.h, first.what), first.h), def.name);
+}
 
 /** The Elder, asked for work once there is none but this. */
 function marta(sim: Sim, who: string): void {
-  const all_ = wanted(sim).filter(({ from }) => from < num(sim, 'year.day'));
+  const all_ = heard(sim);
   const first = all_.find(({ h }) => !flagOf(sim, `need.${h.id}.told`)) ?? all_[0];
   if (!first) return sim.say(D.words.martaNone, who);
   heardOf(sim, first.h);
@@ -622,6 +637,8 @@ function look(sim: Sim): string {
   const out: string[] = [];
   if (h && need) out.push(fill(sim, D.needs[need].look, h));
   else if (h && walking(sim).some((w) => w.who === h.who)) out.push(D.words.away.replace('%w', nameOf(sim, h.who)));
+  const e = ewe(sim, sim.state.room);
+  if (e) out.push(D.ewe.look.replace('%p', holdAt(sim, e.h)?.name ?? ''));
   for (const w of walking(sim)) if (w.room === sim.state.room && sim.rs.actors.some((a) => a.id === `npc:${w.who}`)) out.push(D.carries.look.replace('%w', nameOf(sim, w.who)).replace('%g', D.carries.load[w.want]).replace('%b', w.to.name));
   return out.join(' ');
 }
@@ -757,6 +774,7 @@ function test(sim: Sim, what: string): boolean {
   const [key, arg, how] = what.split(':');
   if (key === 'on') return true;
   if (key === 'season') return yearNow(sim)!.season === arg;
+  if (key === 'word') return heard(sim).length > 0;
   if (key === 'ewe') return !!ewe(sim, sim.state.room) && all(sim, [{ quiet: true }]);
   if (key === 'out') return walking(sim).some((w) => w.who === arg);
   const h = holdAt(sim);
@@ -821,6 +839,7 @@ export function works(content: Content, def: CountryDef): CountryWorks {
     test,
     line,
     marta,
+    gossip,
     key: (sim, id) => {
       if (!on(sim)) return '';
       const need = needOf(sim, id);

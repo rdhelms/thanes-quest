@@ -627,6 +627,7 @@ export const innRules: Rule[] = [
   { on: ['cover girl', 'cover boy', 'cover girl *', 'cover boy *', 'give bearcloak girl', 'give bearcloak boy'], if: [COLD], do: [{ say: `You start to take off your cloak to put over the two of them. A woman on the bench stops your hand. "They're warm enough between them," she says. "You'll want that, out there."` }] },
   { on: ['sit', 'sit *'], if: [COLD], do: [{ say: `You find a space on the floor at the back, and sit with your knees up, like everybody else. The fire is a long way off. From here you can hear it, a small sound, like somebody breathing in their sleep.` }] },
   { on: ['pet crowd', 'clasp crowd', 'comfort crowd', 'comfort', 'kiss crowd'], if: [COLD], do: [{ say: `You put a hand on the nearest shoulder. Whoever it is puts a hand up over yours for a moment, without turning round, and then back into a sleeve.` }] },
+  { on: ['sit', 'sit *'], if: [{ not: { fire: true } }], do: [{ say: 'You sit down on the end of the bench for a moment. Nobody minds, and nobody moves up.' }] },
 ];
 
 /** The square, while the valley is cold. */

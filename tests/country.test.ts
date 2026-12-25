@@ -110,6 +110,9 @@ describe('the country after the end', () => {
     const heard = [1, 2, 3, 4].map(() => type(sim, 'talk to halla'));
     expect(heard.filter((t) => t.includes(name)).length).toBe(1);
     expect(sim.state.flags[`goal.${id}`], 'and it is on the map').toBeTruthy();
+    // Asked what people are saying, she has what came in from the north, once, and then this.
+    expect(type(sim, 'ask halla about work')).not.toContain(name);
+    expect(type(sim, 'ask halla about work')).toContain(name);
   });
 
   it('is taken up by a saga that was finished before there was any of it', () => {

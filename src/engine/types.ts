@@ -2491,6 +2491,8 @@ export interface CountryWorks {
   line(sim: Sim, line: string): boolean;
   /** The Elder, asked what there is to do. */
   marta(sim: Sim, who: string): void;
+  /** What people are saying, asked of somebody who hears it all. */
+  gossip(sim: Sim, who: string): void;
   /** What is the matter at a place, as they would say it and as it looks; or null. */
   ails(sim: Sim, id: string): { own: string; look: string } | null;
   /** What somebody says of the time of year. */

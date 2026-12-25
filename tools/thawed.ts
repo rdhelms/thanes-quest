@@ -34,14 +34,22 @@ const STILL: RegExp[] = [
 const WRONG: Record<string, RegExp> = {
   summer: /\b(snow\w*|froze\w*|frost\w*|ice|icy|icicles?|freez\w*|drift(s|ed)?|rime|sleet|blizzard|slush|thaw\w*|melt\w*|dripp?\w*|muddy|mud|puddles?|winter('s)?|cold|spring)\b/i,
   autumn: /\b(snow\w*|froze\w*|frost\w*|ice|icy|icicles?|freez\w*|drift(s|ed)?|rime|sleet|blizzard|slush|thaw\w*|melt\w*|winter('s)?|spring|green|summer)\b/i,
-  winter: /\b(slush|thaw\w*|melt\w*|mud|muddy|puddles?|spring|summer|green|winter('s)?|over|warm|grass)\b/i,
+  winter: /\b(slush|drip\w*|thaw\w*|melt\w*|mud|muddy|puddles?|spring|summer|green|grass|it's over)\b/i,
 };
 /** What is so all the year round, or is told of another time. */
 const EVER: Record<string, RegExp[]> = {
-  summer: [/white mountains|snow bear|frostcap|snowshoe|ice-?axe|mud wall/i],
-  autumn: [/white mountains|snow bear|frostcap|snowshoe|ice-?axe/i],
-  winter: [],
+  summer: [/white mountains|snow bear|frostcap|snowshoe|ice-?axe|mud wall|dried mud|Mud's a page/i, /too cold to keep|so cold that it makes|^Wolves, cold|(going|Mail's|came down|from somewhere) cold|cold (enough to be|as ever)|spring hare|spring and autumn/i],
+  autumn: [/white mountains|snow bear|frostcap|snowshoe|ice-?axe/i, /Pines, green|drift of leaves|in the summer|spring hare|spring and autumn|ahead of the snow|green sticks/i],
+  winter: [/green sticks|spring hare|spring and autumn|end of this one|trampled slush|the grass is under/i],
 };
+/** True in any season: what the words do for a moment, names, what winters did once, and what is only good advice in one. */
+const TRUE = [
+  /runs out (over|across|from)|ice goes away|too busy to freeze|skins over with ice|icicle|Then it is winter|sun on the snow/i,
+  /drift of weed|green (shine|sea|shoulder)|gone green|grey-green|roped together|thinking about winter|mud (of the bottom|much further)/i,
+  /Cold Steading|Cold Camp|Frost-Bit|Frost twenty|Flame, Frost|rime-ice|frozen shut/,
+  /one winter|this winter|a winter\b|long winter|some winter|the winter (left|broke)|every winter|snow went off|milk froze|off the ice|before the snow|if I have the snow right|the cold (came|last|takes)|for the cold|snow up there|week it snows|have no frost/i,
+  /sit in the snow|snow off|snow like a page|under the snow, in the lee|out on the ice|Wet's cold|put a cold in you|cold work|"Cold\?|out of the cold/,
+];
 /** Out past the gate it goes on snowing: that is what the breaking of this winter was. */
 const NORTHERN = /snow|frozen/i;
 /** The things everybody is asked about. */
@@ -96,7 +104,9 @@ export function thawReport(rings: number, part = '1/1'): number {
         const def = a.kind === 'npc' ? content.chars[a.ref] : content.enemies[a.ref];
         if (!def?.nouns?.length || (a.kind === 'enemy' && content.enemies[a.ref].spec.body)) continue;
         lines.add(`talk to ${def.nouns[0]}`);
-        for (const w of ASK) lines.add(`ask ${def.nouns[0]} about ${w}`);
+        // (What is first said by somebody can hide what they say the rest of the year.)
+        if (year) for (let i = 1; i < 5; i++) lines.add(`talk to ${def.nouns[0]}${' '.repeat(i)}`);
+        for (const w of year ? [...ASK, ...Object.keys(def.topics ?? {})] : ASK) lines.add(`ask ${def.nouns[0]} about ${w}`);
       }
       const tell = (line: string, texts: string[]): void => {
         for (const text of texts)
@@ -105,7 +115,7 @@ export function thawReport(rings: number, part = '1/1'): number {
             seen.add(`${stage}|${s}`);
             read++;
             if (year) {
-              if (!WRONG[year].test(s) || (!process.env.ALL && EVER[year].some((r) => r.test(s)))) continue;
+              if (!WRONG[year].test(s) || (!process.env.ALL && [...EVER[year], ...TRUE].some((r) => r.test(s)))) continue;
               found.set(s, { n: (found.get(s)?.n ?? 0) + 1, where: found.get(s)?.where ?? `${room}: ${line}` });
               continue;
             }
@@ -122,8 +132,12 @@ export function thawReport(rings: number, part = '1/1'): number {
         // Close enough to whatever it is.
         const t = sim.things().find((q) => q.nouns?.some((n) => line.endsWith(` ${n}`)));
         if (t && t.reach < 400) [sim.p.x, sim.p.y] = [t.x, Math.min(190, t.y + 6)];
+        const who = line.match(/^(?:talk to|ask) (\S+)/)?.[1];
+        const by = who && sim.rs.actors.find((a) => (a.kind === 'npc' ? content.chars[a.ref] : content.enemies[a.ref])?.nouns?.[0] === who);
+        if (by) [sim.p.x, sim.p.y] = [by.x + 10, by.y + 3];
         sim.drain();
-        sim.step([{ t: 'say', line }]);
+        for (let i = line.length - line.trimEnd().length; i > 0; i--) sim.step([{ t: 'say', line: line.trim() }]), sim.drain();
+        sim.step([{ t: 'say', line: line.trim() }]);
         tell(line, said(sim.drain()));
       }
     }

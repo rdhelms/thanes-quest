@@ -826,10 +826,12 @@ export const chars: Record<string, CharDef> = {
         { say: `"Odd's Tova. Marta's had her up at the hall since midwinter, under every fur in the village. Mine too. Nobody's seen her. Marta says she's not worse." She puts a stick on. "Nine days is a long time not to be worse."` },
       ],
       work: [
+        // Told that once, there is what people have heard since the year began to go round.
+        { if: [{ country: 'word' }, { flag: 'halla.rain' }], say: '', do: [{ run: 'gossip', arg: 'halla' }] },
         {
           if: [THAW],
           say: `"They say there's rain, up north. Rain! And trappers coming in with pelts and all their fingers. Brekka sent word that she's alive, which from Brekka is a love letter." Halla leans on the counter. "And there's talk of a bell stuck in a frozen mere, a long way east. I only pour the ale. I don't vouch for it."`,
-          do: [{ run: 'point', arg: 'bellmere' }, { run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
+          do: [{ set: 'halla.rain' }, { run: 'point', arg: 'bellmere' }, { run: 'mark', arg: 'brekka' }, { run: 'mark', arg: 'ivar' }],
         },
         {
           if: [LIT],

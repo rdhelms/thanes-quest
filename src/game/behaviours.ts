@@ -838,8 +838,9 @@ export const behaviours: Record<string, Behaviour> = {
     else settleDo(sim, what as Step);
   },
 
-  // What the Elder has heard of, out in the country (engine/country.ts).
+  // What the Elder has heard of, out in the country, and what is being said at the inn (engine/country.ts).
   country: (sim, arg) => countryOf(sim)?.marta(sim, String(arg)),
+  gossip: (sim, arg) => countryOf(sim)?.gossip(sim, String(arg)),
 
   temper: (sim, arg) => {
     const p = sim.p;
