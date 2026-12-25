@@ -304,7 +304,7 @@ const undercroft: VaultDef = {
   ],
   outlet: {
     piece: 'den', x: 166, open: [{ any: [flag('{room}.out'), flag('winter.broken')] }], prop: { t: 'burrow' },
-    look: 'A hole low in the snow by the foot of the tower, big enough to crawl through, with the dark in it and a smell of bear.',
+    look: 'A hole low down by the foot of the tower, big enough to crawl through, with the dark in it and a smell of bear.',
   },
 };
 

@@ -1000,9 +1000,9 @@ export const frontier: FrontierDef = {
       first: ['The Low', 'The Sealed', 'The Cold', 'The Forgotten', 'The Drowned', 'The Nameless'],
       second: ['Vault', 'Crypt', 'Undercroft', 'Cellar', 'Hollow'],
       look: [
-        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light.',
-        'The stair ends in a low chamber of coffins and dust.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
-        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot.',
+        'A vault under the old tower, and older than the tower. Niches line the wall. Something is heaped in the far corner, and a rune cut in the wall gives a little green light. At the back a stair goes on down.',
+        'The stair comes down into a low chamber of coffins and dust, and goes on down out of the back of it.' + once('crypt', '', ' Whoever built the tower built it on top of this, and knew what they were sitting on.'),
+        'A burial vault. The air has not moved in a long time' + once('crypt', '.', ', and resents being asked to.') + ' Grave-goods glint at the far end, under a rune that glows like rot; and short of them a stair goes on down.',
       ],
     },
     snow: [

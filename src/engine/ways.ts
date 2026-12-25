@@ -111,7 +111,10 @@ function burrow(sc: Scene, p: P): void {
     for (let px = x - 17; px <= x + 17; px++) {
       const d = Math.hypot((px - x) / 11, (py - y + 3) / 10);
       const lip = Math.hypot((px - x) / 16, (py - y + 2) / 15);
-      if (py <= y && d < 1) sc.put(px, py, R.ink, 0, y);
+      // The dark, with a little of the stair-side of it catching the light; then what is left of a course of stones; then the bank.
+      const stone = Math.floor((Math.atan2(y - py + 1, px - x) / Math.PI) * 6.5);
+      if (py <= y && d < 0.86) sc.put(px, py, R.ink, py > y - 3 ? 0.1 : 0, y);
+      else if (py <= y && d < 1.22 + 0.16 * hash2(stone, 3, 117)) sc.put(px, py, R.rock, 0.36 + 0.26 * hash2(stone, 1, 117) + 0.018 * (y - py) - (d < 0.98 ? 0.16 : 0), y);
       else if (lip < 1 && (py <= y || Math.abs(px - x) > 7)) sc.put(px, py, R.snow, 0.98 - 0.22 * lip + 0.05 * (hash2(px, py, 116) - 0.5) - (py > y ? 0.12 : 0), y);
     }
 }
