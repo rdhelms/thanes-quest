@@ -312,3 +312,39 @@ TOLD: Greyback, a scarred bear, dens in the crags, ate her dog, reward from his 
 Nobody warned me. Grr). Hare=hands, fox=head, deer=feet. Things people dropped are in the ice; fire or a word gets them out, "not the one that throws things".
 Reavers' tracks lead to loot. She gives you jobs as a living, not as a quest list.
 DOESN'T FIT: she SELLS a hook and line. ASK about HOOK: "Iron's Odd's business. Ask him." And typing BUY HOOK did nothing I could see.
+
+(2h17) THE KEPT CIRCLE. A fox is actually stalking an actual hare across the screen as I arrive. "Small things have been left on it over the years: a bead, a bent coin,
+a twist of wool." I typed LEAVE COIN ON CAIRN because that's what you do: "You put one silver down on the cairn with the rest of it. It looks at home
+there." TAKE COIN: "Some debts are not worth taking on." Said ISKA: "Frost runs out as far as the ring of stones, and no further." Oooh. So there's something in
+the world that ISKA can't touch. A place that's KEPT. THEORY: whoever the old Elders fill the cup for made these.
+It's dark, it's coming on to snow, I'm Chilled, and I'm three ridges from anywhere. I'm going to make a camp in a stone circle.
+
+(2h19) Made a fire. Cooked the hare. MAKE lists what can be made of what I carry: boots, snowshoes, snares, mittens, a "door-hide" for my hut, a smoke rack.
+Tried the boots: "It wants a fire to work by". I'm SITTING AT A FIRE. Twice. Then I looked: the flame in the picture was lying flat. I'd said ISKA
+ten seconds before I lit it and hadn't moved since. I was holding my own fire down! Took one step, it stood up, and the boots got made. That's
+astonishing; the plot of the village, done to me by the rules. But the game didn't know how clever it was being: 
+DOESN'T FIT: MAKE A FIRE said "a flame stands up out of the sticks, and it stays up" (it was lying flat), and MAKE told me I had no fire. One line,
+"your fire is lying down; you're still holding it", would've made this the best moment of the game instead of three minutes of thinking it was broken.
+PRAY at the stones takes your aches away and lets you see in the dark a while. Neat.
+"cook hare" used the Flame spell with a fire right there; harmless.
+(2h21) Slept by the fire: "It is the first night you have slept out in this country and woken up." Brewed frostcap + red moss = a red draught that costs 7 silver
+at Brekka's. That's Skyrim alchemy with none of the menus. (Both "mending" on the label; the words are honest.) (Want.) Systems found so far without being told: hut,
+house repairs, snaring, fishing, brewing, crafting, cold, fire, word+world, tracks, ravens, map from heights, offerings.
+
+(2h28) THE HANGING TREE (shots/hanging-tree.png). I'd walked toward that tree for an hour. Bodies on ropes, reavers camped under it. So: the raiders'
+gallows, right? Every fantasy game has one. A big man: "They're ours, up there. Go round." I asked him about the tree: "My mother's up there. And
+Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north, and you never see
+them again. Up there they stay where we can see them. Go round."
+I sat back from the desk. That's the best thing in the game. It took a stock fantasy image and turned it inside out with one man's reason. And cut in the bark:
+ASLAUG. ORM. HILD. KETIL'S BOY. MOTHER. And every one of them hangs facing north. Offered him silver: "Keep it. Go round."
+I'm not fighting them. I am going round. The landmark paid off more than I imagined. THIS is what an open world should do at the end of a long walk.
+DOESN'T FIT (tiny): he gives the same speech whatever I ask about (gate, north, dead). Fits a man who's done talking.
+Only niggle: 13-year-olds. It's done with tact: "You do not look closely."
+
+Next: that gate to the north, where the dead are going. Tova can wait. (She's been not-worse for nine days.)
+
+(2h31) THE HARE HOLT, at the foot of the northern wall. "Somebody has heaped stones over something here, too carefully for it to be a grave." LIFT THE STONES OFF: "most of the
+skin off your knuckles", and a book in pale hide, "as cold as the stones". Fenn wanted 20 silver for Frost and I think I've just dug one up! A river starts here,
+"freezes before it has gone twenty steps", and there's a button: FOLLOW THE RIVER. Black smoke at the wall to the east, "the way painted wood burns". Something howling to the west.
+That's four reasons to go four ways on one screen. It feels like a real place, and old. The journal's now a field guide: what herbs do, what I can make, what lives wild.
+DOESN'T FIT: from the Circle: "the one way in it is due north, between two towers". I've gone due north to the wall and there's rock. Mild; sent me one screen on.
