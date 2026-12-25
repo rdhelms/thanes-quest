@@ -1942,6 +1942,11 @@ export interface Content {
   feats?: FeatDef[];
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
+  /**
+   * What a story is waiting for, at its last: offered before anything else in the room, from anywhere
+   * in it, with a gold mark over the place (x, y), so that nobody walks away from an ending.
+   */
+  wanted?: { if: Cond[]; label: string; line: string; x: number; y: number }[];
   /** How the player is known, by how much renown they have: every step after the first earns a reward. */
   renown?: { at: number; title: string }[];
   /** Replies when nothing else understood the command. */

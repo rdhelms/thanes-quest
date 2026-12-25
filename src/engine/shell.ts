@@ -152,6 +152,8 @@ export interface Offer {
   line: string;
   key?: string;
   wait?: number;
+  /** What a story is waiting for, at its last (Content.wanted). */
+  wanted?: true;
 }
 
 type Gain = Extract<SimEvent, { t: 'gain' }>;
@@ -529,6 +531,11 @@ export class Shell {
       const hs = box.flatMap((b, j) => (b.head ? [j] : []));
       this.modals.push({ k: 'page', title, lines: box.map((b) => b.text), more: i < all.length - 1, ...(hs.length ? { heads: hs } : {}) });
     });
+  }
+
+  /** What the story is waiting for here, if this is where it ends (Content.wanted). */
+  get wanted(): NonNullable<Content['wanted']>[number] | undefined {
+    return this.content.wanted?.find((w) => all(this.sim, w.if));
   }
 
   private asking = { at: -99, who: new Set<string>() };
@@ -1722,6 +1729,9 @@ export class Shell {
     if (fight.length) this.talkOffer = null;
     else if (sim.room.scene.kind === 'outdoor') here.push({ label: 'Map', line: 'map' });
     else if (sim.room.doors?.length) here.push({ label: 'Go out', line: 'leave' });
+    // What a story is waiting for comes before anything there is to look at.
+    const { wanted } = this;
+    if (wanted && !fight.length) here.unshift({ label: wanted.label, line: wanted.line, wanted: true });
     const dist = (x: number, y: number): number => Math.hypot(p.x - x, (p.y - y) * 2);
     // By a door, going in at it, as going out is offered indoors.
     if (sim.room.scene.kind === 'outdoor' && sim.room.doors?.some((d) => all(sim, d.if) && dist((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2) <= 70)) here.push({ label: 'Go in', line: 'go in' });
@@ -1759,7 +1769,7 @@ export class Shell {
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
       if (t.take && !t.unoffered && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
-      for (const line of sim.triesOf(t)) if (!lacking(line) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
+      for (const line of sim.triesOf(t)) if (line !== wanted?.line && !lacking(line) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a

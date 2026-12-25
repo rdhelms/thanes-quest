@@ -16,6 +16,7 @@ import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { Want } from '../engine/types';
+import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
@@ -247,6 +248,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (!f['coal.given'] && !f['home.walked'] && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2) return;
     f['thaw.home'] = true;
     f['hall.thaw'] = true;
+    f['north.news'] = FEASTING;
     // It arrives as the player does: the place is come into again, as the thaw has it, so that
     // everybody is where the feast puts them and nothing is described that is not there.
     sim.enterRoom(sim.state.room, sim.p.x, sim.p.y, sim.p.dir);

@@ -997,6 +997,19 @@ export class Renderer {
         },
       });
     };
+    /** A gold mark, that rises and falls: over somebody with something to ask, or what a story is waiting for. */
+    const mark = (x: number, up: number): void => {
+      const y = up + ((shell.uiTick >> 3) & 1) + PIC_Y;
+      items.push({
+        y: 996,
+        draw: () => {
+          for (let j = -4; j <= 4; j++) this.fill(x - 4 + Math.abs(j), y + j, 9 - 2 * Math.abs(j), 1, UI.black);
+          for (let j = -3; j <= 3; j++) this.fill(x - 3 + Math.abs(j), y + j, 7 - 2 * Math.abs(j), 1, UI.gold);
+        },
+      });
+    };
+    const wanted = dark || shell.modal ? undefined : shell.wanted;
+    if (wanted) mark(wanted.x, wanted.y);
     for (const a of sim.rs.actors) {
       const char = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
       // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
@@ -1008,17 +1021,9 @@ export class Renderer {
       // Somebody with a chill, or a cough, cannot keep still.
       const shivers = a.kind === 'npc' && shell.uiTick % 10 < 5 && countryOf(sim)?.shakes(sim, a.ref);
       person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, shivers ? { ...a, x: a.x + (shell.uiTick & 1 ? 1 : 0) } : a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
-      // Somebody with something to ask that has not been heard yet: a gold mark over them, that rises and falls.
+      // Somebody with something to ask that has not been heard yet.
       if (char && this.bare && !dark && !shell.modal && shell.askers.has(a.ref)) {
-        const mx = Math.round(a.x);
-        const my = Math.round(a.y) - Math.round(38 * (spec.size ?? 1)) - 7 + ((shell.uiTick >> 3) & 1) + PIC_Y;
-        items.push({
-          y: 996,
-          draw: () => {
-            for (let j = -4; j <= 4; j++) this.fill(mx - 4 + Math.abs(j), my + j, 9 - 2 * Math.abs(j), 1, UI.black);
-            for (let j = -3; j <= 3; j++) this.fill(mx - 3 + Math.abs(j), my + j, 7 - 2 * Math.abs(j), 1, UI.gold);
-          },
-        });
+        mark(Math.round(a.x), Math.round(a.y) - Math.round(38 * (spec.size ?? 1)) - 7);
       }
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;

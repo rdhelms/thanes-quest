@@ -11,6 +11,7 @@
 // (`northWall` in data/frontier.ts).
 
 import type { Cond, RoomDef, ThingDef } from '../../../engine/types';
+import { FEASTING } from '../big';
 import { far } from './far';
 
 /** The word has ended: the snow has come down, and there is weather again. */
@@ -344,7 +345,7 @@ export const hanging: RoomDef = {
       enter: true, if: [BROKEN, { not: { flag: 'hollow.left' } }],
       do: [
         { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' }, { run: 'rest' },
-        { set: 'thaw.home' }, { set: 'hall.thaw' },
+        { set: 'thaw.home' }, { set: 'hall.thaw' }, { set: 'north.news', to: FEASTING },
         { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.' },
         { goto: 'village', x: 160, y: 120, dir: 'down', said: 'At last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
       ],

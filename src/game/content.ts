@@ -1,7 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
-import { big } from './data/big';
+import { big, wanted } from './data/big';
 import { feats, renown } from './data/feats';
 import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
@@ -677,7 +677,7 @@ const quests: Record<string, QuestDef> = {
       4: 'The dead of the gate have gone into their towers. The road north is open, and there is no track on it.',
       5: "Under the snow of the old road, many winters down, there are footprints: a woman's, long in the stride, and a child's beside them. They go north. So do you.",
       6: 'She kneels in a hollow in the snow with her hands on the drift, saying one word, without a breath between. There is a brass ring on her hand.',
-      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.',
+      7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.{north.news}',
       8: 'The winter has broken.',
     },
   },
@@ -1112,7 +1112,7 @@ export const content: Content = {
     ...wildOffers,
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
-  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
+  flags: { 'greyback.news': 'The Greyback is dead.', 'greyback.end': "Brekka has made you a cloak of the Greyback's hide, and found her dog's tooth in his scar.", 'bounty.news': '', 'north.news': '', 'stores.news': ' Nobody has tried asking them for it.', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
@@ -1168,6 +1168,7 @@ export const content: Content = {
   deeds,
   feats,
   big,
+  wanted,
   renown,
   wonder,
   common,

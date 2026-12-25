@@ -9,7 +9,7 @@ export interface AtHand {
   here: Offer[];
   /** The words of power and the spells, which have a button of their own. */
   magic: Offer[];
-  /** Is this a word with somebody who has something to ask? */
+  /** Is this a word with somebody who has something to ask, or what a story is waiting for? */
   asks: (o: Offer) => boolean;
 }
 
@@ -18,7 +18,7 @@ export function atHand(shell: Shell): AtHand {
   const all = shell.suggest();
   const spoken = new Set(sim.p.words.map((id) => Object.values(sim.content.words).find((w) => w.id === id)?.verb));
   const isMagic = (o: Offer): boolean => o.line === 'cast' || o.line.startsWith('cast ') || spoken.has(o.line);
-  const asks = (o: Offer): boolean => o.line.startsWith('talk') && [...shell.askers].some((id) => sim.content.chars[id]?.nouns.some((n) => o.line.split(' ').includes(n)));
+  const asks = (o: Offer): boolean => !!o.wanted || o.line.startsWith('talk') && [...shell.askers].some((id) => sim.content.chars[id]?.nouns.some((n) => o.line.split(' ').includes(n)));
   // In a fight, what can be done about it comes first: out of the way of a blow before anything, and
   // then what suits just these foes, before what suits any.
   const fight = new Set(fightOffers(sim).map((o) => o.line));
@@ -26,6 +26,7 @@ export function atHand(shell: Shell): AtHand {
   // Looking round is always there to be done, so it goes last; the way out is next to it.
   const rank = (o: Offer): number => {
     if (fight.has(o.line)) return inFight(o);
+    if (o.wanted) return 8;
     if (o.line === 'look') return 19;
     if (o.line === 'leave') return 17;
     if (o.line.startsWith('ready ')) return fight.size ? 9 : 18;
