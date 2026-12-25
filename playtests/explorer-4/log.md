@@ -672,3 +672,33 @@ The Road Stone. "It is no rune, and it teaches you nothing. It only points along
 A stag. Said ISKA, put two arrows in him, took the haunch, ate it half frozen: "It is the best meal you have had since you came north." Pack full, so I sorted it out on the snow, brewed a draught over my own Flame spell because there was no wood, got my breath back, took the hide. Word, bow, food, weather, weight, brewing all touched each other inside three minutes without a quest anywhere near. This is where the systems hang together. That's the game I'd live in.
 - Typo: "You put down 2 pitch torchs."
 - Tried a crowberry: "Your stomach turns over, and goes on turning... (Crowberries: bile. It is in your journal.)" Skyrim's eat-it-and-see. Fine, borrowed.
+
+## 6h25 to 6h38. Blind Pool, Ivar One-Glove, a glove
+
+Followed the river till it ended: "A river comes in from the north and ends here, ice into ice, in the mere." The button said FOLLOW THE RIVER and the river WENT somewhere. "Ice, milky as a blind eye." Three deer, a hare, footprints, a birch. Nothing to do here at all, and I stood a while. Made snowshoes from the stag's hide and two green sticks over a fire. 
+
+One screen south, by luck, Ivar. "They call me One-Glove; the other one is inside a bear, and I hope it disagreed with him." Everything he says is worth hearing. On the north: "I saw snow up there that wasn't falling. It was just there, in the air, like flies in amber. I'm not a man who turns round, and I turned round." (That's a promise, and I want it kept. TOLD: snow standing in the air in the far north.) "Now you can walk north for a week and it gets quieter, and quieter, till you can hear your own eyelids."
+
+And: "Marta Coldhand. I asked her to marry me once. She said she'd sooner marry the weather. She was right, too... Tell her Ivar's not dead yet. I'd go myself, but my knees have opinions about the distance."
+
+So I told her. She "says nothing for the space of three breaths, which for her is a long speech." Then she fetches ONE grey glove from behind the high seat. "I made him a pair, forty years ago, and never sent them. He'll only want the one now. Don't tell him I kept it."
+
+...I made a noise. "He'll only want the one now." And no quest box popped up over it, it just happened because I'd gone out of my way and said the thing he asked me to. Forty years swept clean in the barrow, forty years with the gloves in a drawer. THAT is depth. Not the size of the map; it's that the woman in the hall's got a drawer.
+
+- DOESN'T FIT (small): Ivar says the draught of bear took his right hand and he's no gloves at all, he lost the left one. Marta gives one. Right. Good. It adds up, I checked.
+- DOESN'T FIT: ASK IVAR ABOUT THE CUP: "That's a young man's question, and I've forgotten the answer." Nice brush-off, but I've seen the same brush-offs for other topics so I can't tell a real mystery from "topic not found."
+
+## 6h38 to 6h53. Building Hild a house
+
+Tova, whispering: "Marta says I'm to stop. I said you hadn't got one, and everybody has to have one, and she said it wasn't mine to give... My da's Odd. So you can be Even. Don't tell her." I laughed so hard I had to explain it to the dog. And under it: "it wasn't mine to give." Whose, then?
+
+- DOESN'T FIT: BUY MAIL SHIRT from Odd with a full pack, and it's *Hild the herder* who says "You've no room for it."
+
+Home. Left my bow and pot in my own chest and slept. (The chest is a place to keep things. The game never told me that, and the line for a full pack says "left in the chest at the inn", when I'm standing at my own hut that has one.) Broke wood, stacked it, half a day putting up a second hut: "logs notched at the corners, moss in the gaps". And there it IS, across the way from mine (shot: two-huts). Then the woodpile appears by its wall, then the strip of meat's hanging under the eaves in red, then smoke. "That can be seen from the rise above Hollowmere, and Hild has been watching for it."
+
+She came up the road "with her crook and her bundle. She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle." (shot: hild-came) A sheep pen's in the yard. There's a trodden path between the doors and off north. "There is ewes' cheese on the stall in Hollowmere now." And LOOK's changed for good: "Across the way from your hut is another, where Hild lives, and keeps your fire in when you are away."
+
+"Comes out again without the bundle" is the right line and it's done with a stage direction. Five hours ago this was a wreck with no roof I'd put my back against out of the wind. I have a street. THIS is the thing I'd play for after the story's done. Skyrim sold me three houses and I never once cared who saw the smoke.
+
+What's thin: BUILD is one command and half a day gone. I'd have cheerfully done it a bit slower, and chosen something. And Hild straight off: "We're nearly right. It's only the wood. There's never quite enough wood." a moment after I'd stacked it. Give her a word about the roof first.
+- DOESN'T FIT: WAIT: "Time passes. It is still cold." while standing in front of a neighbour arriving. Stock line.
