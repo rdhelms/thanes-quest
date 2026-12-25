@@ -3804,7 +3804,7 @@ describe('found by playing on past the cold hearth', () => {
     const p = new Parser(content.vocab);
     expect(p.parse('look at the rings')).toEqual({ ok: true, verb: 'look', nouns: ['ring'] });
     expect(p.parse('look at the ravens')).toEqual({ ok: true, verb: 'look', nouns: ['raven'] });
-    expect(p.parse('look at the grass')).toMatchObject({ ok: false });
+    expect(p.parse('look at the cutlass')).toMatchObject({ ok: false });
   });
 
   it('lets the dead of the gate be named, looked at and spoken to, and answers for the woman in the hollow', () => {
