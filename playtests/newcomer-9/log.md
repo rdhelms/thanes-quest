@@ -320,3 +320,45 @@ Got a trophy and "Fair Dealing: However much of a thing you bring to sell, nobod
 in the "..." list to find "Watch the deer" under five other things. The text says "one of them always has its head up"; there's one deer.
 Waymark: arrow north-west and "what might be a kettle, or a helmet". The Kettle and Helm! The inn! Got it, chuffed.
 DOESN'T FIT: "a rag tied on, gone grey". It's a bright red flag, the reddest thing on the screen (shots/26-greyrag.png). Noticed only.
+
+20:22. Walked west for the flag, past two stones with marks (tapped one; he walked over and stood there, not a word. DOESN'T FIT: two big carved
+stones and nothing to say, when the last carved stone was the best bit in the game). Then a HUT with "Claim the hut". Mine?! "It will do." Ha.
+I've got a house. Now "Go in" and "Go inside", one above the other. What's the difference?
+
+20:23. Inside MY hut (shots/27-my-hut.png): snow on the floor, hole in the roof. Sweep, patch, and they go from the picture. A stool
+with a wobble. I was as happy as I've been all evening.
+And then: I went to press "..." to see what else I could do, and the buttons had moved again when the stool was done, and
+where "..." had been there was now "Breathe on the coal". "The snow, the cold and the long way back all fold up like a letter." (shots/28-coal.png)
+NOOOO. I'm back at the village, ten screens and my last 20 silver from my hut and the Table. No "are you sure?".
+TOOL OR GAME: half and half. I tapped where the button had been without looking first, as a thumb does. A careful look would have saved me. But this is
+the THIRD time tonight a button moved under me (wolf, snowman, this), and this button throws away an evening's walk with one tap, and it sits in
+the top spot nearly everywhere. Costliest thing in the game so far.
+Looking in the menu for a way to undo it.
+"Latest" and "Last safe place" are both already HERE, after the mistake. The only other one is from last night. So no way back.
+I said a word I don't say in front of the kids. Marta has a gold diamond over her head so I'll hear what she wants and then I'm off to bed.
+
+20:24. "Tell them some news"! I could tell Marta about my evening. Hild's moved in: "I shall have to find something else to be gloomy about." A house of my
+own: "Good. Everybody should have a door of their own to be cross behind... The bed stays where it is, all the same." Oh, Marta. She's
+fond of me and she'd die before she said it. And about Fenn, "It was the longest visit he's paid me in forty years."
+That's what cheered me up again. DELIGHT. This is why I'd come back, more than the quest. ("Tell THEM some news", there's one of her.)
+
+## Retelling
+
+(second evening, two hours in all by the tool's clock)
+
+The magic word the old lady used to hold the girl: you can say it too now. I used it to freeze a pond so I could walk out and get an
+old man's dead wife's necklace, which he'd been looking at for forty years because he couldn't reach it. "I'd forgotten it was so small." And then I
+used it on a RABBIT, because I needed something to hang outside a house I was doing up. I did up a whole house for a
+shepherd woman, in a snowstorm, and in the morning she turned up and just stood and looked at the roof. And I've got
+my own hut. With a wobbly stool. And then I pressed the wrong button and got magicked home and I could have
+thrown the phone across the room.
+The story's that there's somebody up north doing what the old lady did, only for hundreds of years, and that's why it's always winter. I
+think it's the last Thane and they've been keeping a cup and a seat for them. I haven't got there. I've been doing up houses.
+
+Against the bar: nearest to wow: still the breath and the fire. Next, the hare. Furthest from it: the coal button; and Fenn telling me about somebody's
+axe while I'm holding his wife's necklace. What stays: "I'd forgotten it was so small", and Marta's door to be cross behind.
+
+## Stopped
+
+20:24, 2 h 03 on the clock (really more like an hour and three quarters, the list-reading is overcounted). Annoyed, late, bed.
+Would she open it tomorrow without being reminded? Yes, though it was nearly no. The news with Marta saved it. She wants her hut back.
