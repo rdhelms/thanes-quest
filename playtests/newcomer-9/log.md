@@ -384,3 +384,19 @@ Going south to the stones, to be there by night.
 me there was a child. I had salve." He looks at the pot. "Tell them I had salve." OH. That's my favourite thing in the whole game and it was a grumpy man by a fire.
 DOESN'T FIT: I then walk ten steps closer and he calls "Far enough... The fire's mine" with an arrow on the string, as if we'd never spoken.
 Cost: a real moment, gone in two seconds. (shots/30-salve.png)
+
+20:27. Camper about the hearths: "Eleven. I've counted them every night... It was better company than you'd think, when it was only the one."
+Then Runa. "Is she loud yet? Good. They are, after." And about the fires: "I went up on the roof to count it. Eleven... She'll have been insufferable. Is she
+well?" That's two old friends who don't speak. Telling people the news is the best thing in this. It beats the magic and the fights I'm avoiding.
+(Two people counting eleven chimneys on the same evening, mind. The same idea twice in two minutes.)
+Sold her a frostcap for 2 silver, so I'm rich. When you sell something the talk just ends and you have to start again.
+Her list has FOURTEEN things now.
+
+20:28. Took another way and found a pedlar's pack-frame leaned on a heap of stones (his grave, I worked out). Burned in it: "ELDMARK TO THE COAST AND BACK,
+FORTY WINTERS", and underneath, "TAKE IT, IF YOU HAVE FURTHER TO GO THAN I DO." Oh my. (shots/31-pedlar.png) I took it. It's gone from the stones in the picture too. Everybody
+in this game has a whole life. Forty winters, forty years, though: Marta sweeping forty years, Fenn's wife forty years ago, the pedlar forty winters.
+Everything is forty.
+
+20:30. Chain's still down, good (TOLD "nobody else today" but it's a new day; I was dreading paying again).
+Another dead walker in the trees. Stood still, let it go north to the cliff, crept past below. And there are the DEER from yesterday, bedded in the Winter Holt at night, just like
+it told me when I watched them ("they walk off west... into The Winter Holt"). TOLD held! (shots/32-deer-night.png) I'm impressed by that. That's not nothing.
