@@ -420,3 +420,61 @@ DOESN'T FIT, and it nearly cost me the whole thing: I first *asked* Sigrun about
 I went back to the Door, six hours on foot, to do what Oda asked. `tell the door that oda has grown`: "You have no answer to that yourself, and there is nobody here to ask." DOESN'T FIT, sort of: she told me to! It's a daft thing to want and I'm the player who does it. One sentence there and I'd have told everyone I know. `cut a notch`: "You leave the notch alone. Whoever made it meant it to be there after them." That one was ready for me. So close.
 DOESN'T FIT (6h03): typed the menu row `where they came from` while Eyvind's menu was open and got the exits of Gorm's farm read out to me. It heard "where".
 Going to the Gate now. I've done everything I wanted to do first except Thorn Dell, and nobody's dying in Thorn Dell.
+
+### 6h06 to 6h16: through the Gate, and where the wind stops
+
+(shots/sol-at-the-gate.png, where-the-wind-stops.png)
+
+I fast-walked to the Gate and it dropped me at the guards' feet already Numb, four of them "coming for you". I held up the ring first. They stopped *mid-charge*, "Every head in the row turns to it", looked at my mouth, waited. So I said SOL.
+
+"They cannot bear it. They turn their faces from it and go back into the dark of their towers, and the road between is open."
+
+And I was... disappointed. DOESN'T FIT, the biggest story one so far: ring, clerk, seal, "looks at your mouth, and waits", "the start of a word, as if he were waiting for you to say the rest of it". That is a man waiting for a PASSWORD. I went and got the word, came back, did it in the right order, and the word turned out to be a torch you wave at them. They were not relieved. They ran away. I'd worked it out and the game didn't know I had. Unless the real word is something else, further on, and I get to come back and let them stand down properly. I hope so. TOLD: he is waiting for a word. Not held yet.
+
+After, I said SOL to the crowd at the wall: "For a breath it is noon, and you can see how alone you are here. Then it is not noon." There is the answer for anyone who says parsers are only for "get lamp".
+
+Past the gate: a stone with ORUN on it, "It shows what is hidden", and "thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from." Poor Fenn. He was one gate short.
+
+**Where the Wind Stops.** "You know when you have come into it, because the wind stops. It does not die down. It stops." Snow hanging in the air, drawn hanging, not moving, after six hours of weather. `touch a snowflake`: "It is like taking hold of a nail driven into the air. It does not come." Another real wow, and it's done by taking something away.
+
+And two lines of footprints going north. I said ORUN: "hers, and the small ones, which have begun to drag."
+
+*Hers.* The last Thane was a woman and she had a child with her and the child was failing. I know what I'm going to find. It is the hall again, isn't it. It is Marta and Tova at the size of a country. I saw it coming a second before and it still got me in the stomach.
+
+Then the bottom of the screen says "VETH would push it aside. Its stone is on the West Ridge, marked on your map." DOESN'T FIT (tone, not logic): worst line at the worst moment. I had Fenn's "VETH opens, and pushes" in my head already and was about two seconds from being clever. And it sends me home for a key at the exact second I most want to go on.
+
+### 6h16 to 6h25: one night at home (15:44)
+
+The coal won't work in the still place: "Nothing burns here, and nothing wakes. You shut the lid." Right. Of course. The rule is the rule. I walked home.
+
+DOESN'T FIT (6h18): in the village I typed `go in the elder's hall`: "Elder Marta is not here." It took "elder's" for Marta. `enter the hall` was fine.
+
+Marta has unravelled her own purple muffler to teach Tova to knit "badly". The muffler! From the start of the game! Not remarked on by anybody but the narrator, once.
+
+I told Marta about the footprints:
+
+> "A child's," says Marta. She gets up, and goes and looks at the broom behind the door, as if it had said something. "How big?" she says. You show her with your hands.
+
+Oh, that's good. She's got there. She has swept a place for forty years and she has just worked out who for, or half of it, and what she does is look at the broom. That's what the news thing should always be. (Then `tell tova` the same: "Is that all of it?" Third time I've had that line off her, for the dead at the gate and this. DOESN'T FIT: a seven-year-old who nearly died, told that a child walked into the snow, shrugs in the same words.)
+
+`ask marta about the last thane` got me the speech about the cup. Which, if you think about it, is an accidental answer.
+
+Slept in the bed: "On the other side of the fire somebody small is already awake, and has been waiting for you to be."
+
+## Stopped (clock 6h25)
+
+It's late, it's Saturday, I've had the game open since after lunch. I'm stopping because I have been sent to fetch a word from a ridge near the village and I'd rather do that fresh than at the end of a night; it's a natural stopping place, and it was made one by the game turning me back. If VETH had been in my pocket I'd have gone on till two.
+
+**Would I open it tomorrow?** Yes. No question. I'd be thinking about the small footprints that "have begun to drag" while brushing my teeth.
+
+### Retelling, short (6h25)
+
+"It wasn't a king. It was a woman. The last Thane, the one everybody's been leaving a cup out for, she walked up that road with a little kid, and you can see how the kid's tracks go all over the road and then they drag, and I got as far as where the snow has just stopped in the air, you can hold a flake and it's like a nail, and there's a town in there with no smoke. And I think she did what the old woman did. She said the word to stop the kid dying. And it never got let go, because there was nobody to come and tell her. And that's the whole winter. That's all it is, it's somebody's mum.
+
+"Oh, and the robbers. The robbers had a *door*. No, I'll tell you about the door."
+
+### Against the bar (6h25)
+
+**Nearest to wow:** the doorpost and "Tell it I've grown". Then the stopped snow. Then the ring.
+**Furthest:** the Gate itself, after all that; and being told VETH by the status line.
+**Would stay with me:** three robbers and a doorpost. "How big?"
