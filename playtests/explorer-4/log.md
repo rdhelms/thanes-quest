@@ -455,3 +455,15 @@ And a skeleton facing the other way about it: "Somebody lay down here on their s
 THEORY: nobody's letting them through because the gate wants relieving and nobody has come. The Thane's cup on Marta's table is for whoever will. If Marta's word holds one girl from going, it's holding the whole queue.
 
 Was it worth it? Yes, easily. This is off every road, no quest sent me, and it was the best twenty minutes since the wall.
+
+## 3h34 to 3h42. Bone Camp and Crow's Rest
+
+The map first (shot: map-gorgeous). I climbed one brow and a third of the far country got inked in, with lakes and another ruin to the west, another circle, a second lake to the east. It's a beautiful object and it makes the world feel enormous. You can also click a named place and walk straight there. "You have crossed that ground, but there is nothing on it to steer by." Good excuse, plainly put.
+
+South to Crow's Rest: a robbers' camp under the towers. "A big reaver in a fur cloak keeps to his own ground, and watches you." Three armed men and a stand-off: good. "Toll," says the chief. "It's whatever you've got. Today that's all of it." Good, that's a voice.
+
+Then I offered to trade and got: "To go?" They look at each other. "Fifteen silver, and it's yours. One snowdrift's much like another." And "It is counted twice. Then they pick up what they can carry and go off over the snow, and do not look round." WORD FOR WORD what the three at the Last Hold said to me fifteen minutes ago. The chief who wanted all of it takes fifteen for his whole camp, off men who own two tents and a fire.
+
+- DOESN'T FIT (costly): the best human moment of the last hour turned out to be a stamp. The first time it was three men with a shrug. The second time it's the game. Now I don't believe the first lot either.
+- DOESN'T FIT: the camp's fire is burning, drawn, smoking. I'm Chilled. SIT BY THE FIRE: "You look at the fire, and decide to stay on your feet." GO TO FIRE: "A crow watches you do it, and says nothing", and I hadn't moved. There's no crow. No button for this fire; the button offers to MAKE A FIRE beside it.
+- DOESN'T FIT: "a heap of other people's things." SEARCH HEAP: "A rough camp: hide tents, a fire pit, and a heap of other people's things." Nothing drawn, nothing to have. I paid fifteen silver for a robbers' camp and there's not so much as a spoon in it. That was the clearest invitation in the game to look for somebody's story (whose things?) and it's wallpaper.
