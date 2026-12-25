@@ -800,3 +800,20 @@ But honestly what I'd tell you about is the other stuff. There's a gang that sto
 
 **Against the bar.** Nearest to wow in this stretch: "She stops." and my hands on the keys. Then "Do the sum". Then the seed. Then Hild. Then Rafn, backwards. It's a lot. Furthest: STRIKE STEEL answered with a joke; the girl I'd warmed knifing me for sitting where I was asked to; the fire I lit forgotten; everyone deaf to the fact I've been to the gate. All the same fault: it gives you a wonderful answer once and then doesn't write it down.
 What stays with me tomorrow: "I could count, Thane... I could not stop."
+
+# Third sitting (from 8h19)
+
+## 8h19 to 8h30. The muffler, and what I told Ivar
+
+(The first thing after the coal, before I slept, which I left out above:) Tova's knitted me a scarf, out of Marta's own muffler, unravelled. "It's got a hole for your head. That was a mistake, but it works." "Marta says it's a long way north. I don't know how far a long way is." If a game wants me to come back alive, that's how. And my man's drawn wearing it. Purple.
+
+ISKA in the hall: "Not under this roof," says Marta, without turning round. "This roof has had enough of words."
+
+Ivar: "The left," he says. "She'd remember that." So the ONE glove she brought out was the left; she remembered which hand the bear had. I'd missed that. (I also grumbled that one up there and I was wrong.) He gives me his boar-spear: "I'm past using this, and you're plainly not." Then he looks at the cuff "where the wool has gone soft and a little yellow, the way wool goes that has been put away." "Did she make this new? Or has she had it by her?"
+
+And the menu (shot: marta-secret) says TELL HIM SHE KEPT IT FORTY YEARS or KEEP MARTA'S SECRET. I sat there. Properly. She'd asked me one thing. I had no idea what either would do and it wasn't a good/evil slider, it was whose friend am I. I told him. "Forty years. I asked her to marry me, and she said she'd sooner marry the weather. And then she went home and knitted." He looks down the road toward Hollowmere, and then at his knees. "Well. They'll have to be told."
+
+HIS KNEES. Will have to be told. That's as good as writing gets in this form.
+
+- DOESN'T FIT: next topic along, THE ELDER: "I asked her to marry me once. She said she'd sooner marry the weather. She was right, too." As if I'd never said it. She wasn't right! He's just learned she wasn't!
+- DOESN'T FIT: PUT GREYBACK CLOAK IN CHEST put my GREY WOOL cloak in. Two cloaks and it always picks the wrong one.
