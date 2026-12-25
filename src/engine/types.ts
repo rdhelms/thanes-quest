@@ -959,10 +959,17 @@ export interface VaultDef {
     open: Cond[];
     door: [number, number, number, number];
   };
+  /** The rooms, from the top down, by their names in `below`. */
+  steps: { chance?: number; pieces: string[] }[];
+  /** What is down there. Fetched after the rest of the game, so not there at first (see `lacksUnder` in vaults.ts). */
+  below?: VaultBelow;
+}
+
+/** The inside of a vault: its rooms, and what every one of them has. */
+export interface VaultBelow {
+  rooms: Record<string, VaultPiece>;
   /** What is drawn at either end of every room: the way back up, and the way on down. */
   ends: { up: PropKind; down: PropKind };
-  /** The rooms, from the top down. */
-  steps: { chance?: number; pieces: VaultPiece[] }[];
   /**
    * What a room of it may be dressed with, a few to a room, by the room's own dice, so that no two
    * rooms look alike: `at` 'wall' (stood against the back wall), 'roof' (hung from it) or 'floor';
@@ -1642,6 +1649,8 @@ export interface Content {
   title: string;
   /** One line under the title on the opening screen: 32 characters at most, to sit on a line. */
   tagline: string;
+  /** Only the first part of the game, enough for the title and the first words (src/game/front.ts): nothing in it may move until the whole has come. */
+  partial?: true;
   /**
    * Raise this only when no older saved game could be made sense of: every one of them is then
    * turned away, and its player told so. A change that asks for less goes in `mend`.

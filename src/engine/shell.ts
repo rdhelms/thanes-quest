@@ -15,6 +15,7 @@ import { PH, PW } from './scene';
 import { spellOffers } from './spellwork';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from './types';
+import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
 
 export interface Store {
@@ -28,8 +29,8 @@ export interface Store {
  * long as the box is up; and `cues`, whatever is to be heard or named as it comes up.
  */
 export type Modal = { at?: GameState; cues?: (() => void)[] } & (
-  /** `any`: goes away on any key at all, not only the usual ones. */
-  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean }
+  /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. */
+  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean }
   /** `heads`: which of these lines head a section. */
   | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[] }
   /**
@@ -232,9 +233,69 @@ export class Shell {
     }
   }
 
-  private fresh(saved?: GameState): Sim {
+  /** A world, new or saved, of as much of the game as is here. */
+  private world(saved?: GameState): Sim {
     const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours });
     sim.dev = this.dev;
+    return sim;
+  }
+
+  /** How many times a part of the game has been asked for and not come, since one last did: the browser layer keeps count (src/parts.ts). */
+  missed = 0;
+  /** Load the page again, for a player who would sooner not wait. */
+  reload: (() => void) | null = null;
+  /** The box that says so, while the game waits for a part of itself, and whether it owns to any trouble. */
+  private waiting: { box: Modal; trouble: boolean } | null = null;
+  /** What was chosen before there was a game to do it in. */
+  private chosen: (() => void) | null = null;
+
+  /** Is a part of the game wanted now that has not come yet? The world makes no move until it has. */
+  private get wanting(): boolean {
+    return !!this.content.partial || lacksUnder(this.content, this.sim.state.room);
+  }
+
+  /** The whole of the game is here, and takes the place of its first part (src/game/front.ts), under whatever is being read. */
+  take(content: Content, behaviours: Record<string, Behaviour>): void {
+    const { player, flags } = this.sim.state;
+    this.content = content;
+    this.behaviours = behaviours;
+    const beats = this.beats;
+    this.sim = this.world();
+    this.viewed = null;
+    // What a new hero may have been given already: silver from a game too old to take up, and how fights go.
+    this.sim.p.gold += player.gold;
+    if (flags.gentle !== undefined) this.sim.state.flags.gentle = flags.gentle;
+    this.absorb();
+    this.beats = beats;
+    this.settle();
+  }
+
+  /** Put up the word that something is still on its way, or bring it up to date, or put it away. True while the game must wait. */
+  private settle(): boolean {
+    const w = this.waiting;
+    if (!this.wanting) {
+      if (w) this.modals = this.modals.filter((m) => m !== w.box);
+      this.waiting = null;
+      const f = this.chosen;
+      this.chosen = null;
+      f?.();
+      return false;
+    }
+    if (w && this.modals.includes(w.box) && w.trouble === this.missed > 0) return true;
+    // Said only once there is nothing left to read, or something has been chosen that cannot be done yet.
+    if (this.modals.some((m) => m !== w?.box) && !this.chosen) return true;
+    // (To go on waiting is the first of the two, so that somebody tapping on through what there was to read does not leave.)
+    const say = (key: string): string => this.sim.text(key);
+    const box: Modal = this.missed
+      ? { k: 'list', title: say('partMissed'), items: [say('partWait'), say('partReload')], sel: 0, cancel: false, pick: (i) => i && this.reload?.() }
+      : { k: 'msg', text: say('partComing'), stays: true };
+    this.modals = [box, ...this.modals.filter((m) => m !== w?.box)];
+    this.waiting = { box, trouble: this.missed > 0 };
+    return true;
+  }
+
+  private fresh(saved?: GameState): Sim {
+    const sim = this.world(saved);
     // What the player's hands were doing is no part of a saved game. A save made in mid-stride
     // (every room is entered walking) would otherwise walk on by itself when taken up again.
     if (saved) {
@@ -282,9 +343,12 @@ export class Shell {
     this.modals.unshift({
       k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
       pick: (i) => {
-        if (i === 0) this.beats.push({ e: 'start' });
-        else if (auto && this.restore(slot)) this.beats.push({ e: 'continue' });
-        else this.afresh(slot);
+        if (i === 0) return void this.beats.push({ e: 'start' });
+        this.chosen = () => {
+          if (auto && this.restore(slot)) this.beats.push({ e: 'continue' });
+          else this.afresh(slot);
+        };
+        this.settle();
       },
     });
   }
@@ -426,6 +490,7 @@ export class Shell {
     this.uiTick++;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
+    if ((this.waiting || !this.modal) && this.settle()) return;
     // The name of a place waits behind a box, and is shown once there is a picture to show it across.
     if (this.modal && this.banner) this.banner.until = this.uiTick + 70;
     if (this.noteHeld && this.modal?.k !== 'msg') {
@@ -485,7 +550,7 @@ export class Shell {
    * happens to whoever steps on it, are only walked into when they are what was pointed at.
    */
   walkTo(x: number, y: number, typed = false, doorAt?: number, side?: 'n' | 's' | 'e' | 'w'): void {
-    if (this.modal) return;
+    if (this.modal || this.content.partial) return;
     this.errand = null;
     const p = this.sim.p;
     const ways: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -623,7 +688,7 @@ export class Shell {
    * Anywhere else it is `walkTo`: bare ground, a door, the way off the edge of the picture.
    */
   point(x: number, y: number, loose = false): void {
-    if (this.modal) return;
+    if (this.modal || this.content.partial) return;
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
     let at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
     // At the very foot or side of the picture, the way on comes before a thing lying there: a
@@ -1065,7 +1130,7 @@ export class Shell {
       const open = this.modals.length;
       // Typing goes on to the typing line whatever is open over the picture, short of a choice that
       // must be made (a level, or what to do after dying). A space only types once something has been.
-      const typed = key.length === 1 && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
+      const typed = key.length === 1 && !this.content.partial && (m.k !== 'list' || m.cancel) && this.input.length < MAX_INPUT && (/[a-z]/i.test(key) || !!this.input);
       if (typed) this.input += key;
       else if (key === 'Backspace' && (m.k !== 'list' || m.cancel)) this.input = this.input.slice(0, -1);
       // A card that must be seen (the end) is not put away by a key pressed as it comes up, by
@@ -1107,6 +1172,7 @@ export class Shell {
       if (!this.modal) this.resume();
       return true;
     }
+    if (this.content.partial) return true;
     if (key.startsWith('Arrow')) {
       if (this.settings.tapToWalk) {
         const d: [number, number] = key === 'ArrowLeft' ? [-1, 0] : key === 'ArrowRight' ? [1, 0] : key === 'ArrowUp' ? [0, -1] : [0, 1];
@@ -1249,7 +1315,7 @@ export class Shell {
    * unshown, never a word that a story may be waiting on.
    */
   suggest(): Offer[] {
-    if (this.modal) return [];
+    if (this.modal || this.content.partial) return [];
     const sim = this.sim;
     const p = sim.p;
     const c = this.content;

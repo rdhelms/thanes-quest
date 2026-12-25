@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { Renderer, SH, SW } from '../src/engine/render';
 import { planOf, vaultRoomId } from '../src/engine/vaults';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { frame, png, setup, type Opts } from './shotlib';
 import type { Shell } from '../src/engine/shell';
 

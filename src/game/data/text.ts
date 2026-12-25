@@ -1,6 +1,11 @@
 // System messages and replies that do not belong to any one room.
 
 export const text: Record<string, string> = {
+  // A part of the game that is still being fetched (src/parts.ts), and one that has been asked for and did not come.
+  partComing: 'A moment. The rest of the game is still on its way.',
+  partMissed: 'The rest of the game has not come through',
+  partWait: 'Wait: it is being asked for again',
+  partReload: 'Load the page again',
   unknownWord: 'The game does not know the word "%s".',
   noVerb: 'What do you want to do with it?',
   notHere: 'You see nothing like that here.',

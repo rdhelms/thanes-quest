@@ -16,6 +16,7 @@ import { PH, PW } from '../src/engine/scene';
 import { Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 /** What each measure may be at most, in the hundred. */
 export const TARGET = { look: 3, hills: 12, trees: 12, snow: 12, picture: 6, hut: 5, leave: 10, lines: 1 };

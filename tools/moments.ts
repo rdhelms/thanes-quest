@@ -21,6 +21,7 @@ import { Renderer, SW } from '../src/engine/render';
 import { Shell } from '../src/engine/shell';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { frame, memory, png } from './shotlib';
 
 const [out, from, ...lines] = process.argv.slice(2);

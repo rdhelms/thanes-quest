@@ -15,6 +15,7 @@
 import { ragnaFord, WAITING } from '../ragna';
 import type { Cond, Effect, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
 import { STALL, stallRules, stallScene, stallThing } from '../settle';
+import { backdrop, fordScene } from './ford';
 import { fennRules } from './inside';
 
 const LIT: Cond = { flag: 'hearth.lit' };
@@ -24,18 +25,6 @@ const THAW: Cond = { flag: 'thaw.home' };
 /** Everybody is up at the hall: the night the hearth was lit, or the feast for the thaw. */
 const FEAST: Cond = { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] };
 const HOME: Cond = { not: FEAST };
-
-/** The usual winter backdrop. Seeds vary the skyline from screen to screen. */
-function backdrop(hz: number, seed: number, near = true): LayerDef[] {
-  return [
-    { t: 'sky', horizon: hz },
-    { t: 'mountains', base: hz + 3, height: 54, seed, far: true },
-    ...(near ? [{ t: 'mountains', base: hz + 5, height: 30, seed: seed + 1 }] : []),
-    { t: 'treeline', y: hz + 4, seed: seed + 2, shade: 0.34, hmin: 5, hvar: 6, spacing: 5 },
-    { t: 'snow', from: hz + 4 },
-    { t: 'treeline', y: hz + 9, seed: seed + 3, shade: 0.2, hmin: 7, hvar: 9, spacing: 7 },
-  ];
-}
 
 const scenery = (snow: string, sky: string): ThingDef[] => [
   { id: 'snow', nouns: ['snow', 'ground'], x: 160, y: 140, reach: 400, look: snow },
@@ -57,27 +46,7 @@ export const ford: RoomDef = {
     { if: [THAW], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
     { if: [LIT], look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
   ],
-  scene: {
-    kind: 'outdoor', horizon: 60, walkTop: 86,
-    layers: [
-      ...backdrop(60, 71),
-      { t: 'river', y: 126, w: 11, seed: 7 },
-      { t: 'path', w: 12, pts: [[160, 172], [160, 150]] },
-      { t: 'path', w: 12, pts: [[160, 102], [163, 84]] },
-      { t: 'tufts', count: 26, seed: 72 },
-    ],
-    props: [
-      { t: 'bridge', x: 160, y: 126, h: 50 },
-      { t: 'pine', x: 40, y: 92, h: 60, seed: 71 },
-      { t: 'pine', x: 250, y: 90, h: 54, seed: 72 },
-      { t: 'pine', x: 300, y: 94, h: 66, seed: 73 },
-      { t: 'signpost', x: 196, y: 158 },
-      { t: 'boulder', x: 100, y: 160, r: 8, seed: 74 },
-      { t: 'pine', x: 26, y: 184, h: 92, seed: 75 },
-      { t: 'pine', x: 296, y: 186, h: 98, seed: 76 },
-    ],
-    when: ragnaFord.when,
-  },
+  scene: { ...fordScene, when: ragnaFord.when },
   npcs: ragnaFord.npcs,
   things: [
     { id: 'river', nouns: ['river', 'water'], x: 160, y: 126, reach: 400, look: 'Fast, black and loud. Plates of ice ride it like cargo.' },

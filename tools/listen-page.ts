@@ -7,6 +7,7 @@ import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import type { GameState, Intent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 import { parse, rig, scheduleBar } from '../src/music';
 import { Soundscape } from '../src/soundscape';
 

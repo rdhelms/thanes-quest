@@ -1,7 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
-import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
+import type { CharDef, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
@@ -15,7 +15,8 @@ import { crossingFoes, crossingFolk } from './data/crossings';
 import { dawn, since } from './data/days';
 import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
-import { fallbacks, intro, text } from './data/text';
+import { opening } from './front';
+import { fallbacks } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
 import { land } from './data/land';
@@ -31,10 +32,6 @@ import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
-
-const hero: CharSpec = {
-  skin: 'skin', hair: 'blond', hairStyle: 'short', tunic: 'red', legs: 'leather', boots: 'fur', collar: 'fur', cloak: 'green',
-};
 
 const tome = (id: string, spell: string, name: string, look: string, learned: string): ItemDef => ({
   id, weight: 2, name, nouns: ['tome', spell], kind: 'tome', look,
@@ -1018,9 +1015,7 @@ const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
   }));
 
 export const content: Content = {
-  title: "Thane's Quest",
-  tagline: 'A typing adventure in the north',
-  saveVersion: 2,
+  ...opening,
   dawn,
   mend: [
     // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
@@ -1062,8 +1057,6 @@ export const content: Content = {
   ],
   // (`bounty.news` is an aside: most of the Elder's work has none.)
   flags: { 'bounty.news': '', 'temper.weaponCost': 40, 'temper.armorCost': 40, 'veth.where': ' (The word VETH, which opens and pushes, is cut in the stone on the west ridge.)' },
-  start: { room: 'ford', x: 160, y: 160, dir: 'up' },
-  hero,
   // The draughts brewed answer to what they do: "drink the draught of warmth".
   vocab: {
     ...vocab,
@@ -1102,7 +1095,6 @@ export const content: Content = {
   settle,
   tidings,
   sounds,
-  text,
   hints: [
     { if: [{ flag: 'home.cup' }, { flag: 'thaw.home' }, { not: { flag: 'back.n', min: 1 } }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. Out in the country there are houses with nobody in them. Halla knows of one.' },
     { if: [{ flag: 'home.cup' }], text: 'The winter has broken, and there is a place for you at the end of the bench nearest the door. The Elder always has work, the smith always wants silver, and the map still has more blank on it than anything else.' },
@@ -1119,6 +1111,5 @@ export const content: Content = {
   common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
-  intro,
 };
 

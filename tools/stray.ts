@@ -11,6 +11,7 @@ import { Shell } from '../src/engine/shell';
 import { planOf } from '../src/engine/vaults';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import '../src/game/all';
 
 export const STRAY = /[\u27e6\u00a6\u27e7{}]|%[a-zA-Z]\b|\bundefined\b|\bNaN\b|\[object/;
 
