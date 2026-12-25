@@ -478,3 +478,18 @@ It's late, it's Saturday, I've had the game open since after lunch. I'm stopping
 **Nearest to wow:** the doorpost and "Tell it I've grown". Then the stopped snow. Then the ring.
 **Furthest:** the Gate itself, after all that; and being told VETH by the status line.
 **Would stay with me:** three robbers and a doorpost. "How big?"
+
+### Sunday (clock 6h25 to 6h38): Fenn, ORUN, VETH
+
+Continued from the title menu ("Continue: The Elder's Hall, score 307"). No recap of any kind. After a week away I'd have needed one; after a night I didn't.
+
+**Fenn, told where the ORUN stone was.** He sits down. "You have not seen him do that before." "I said I should be annoyed. I find I am mostly old." And then "Somebody walked up that road a very long time ago, and did not walk back... Go and see where they stop. Then come and tell me that too. I find I want to know, and I find I'm too old to go." He's the best-drawn man in it. And about the last Thane: "There's a song that says north. Songs say north about everything."
+
+**ORUN.** I said it on the shore of the tarn just to see. "Far down, where the water is black, there is a shape that might be a drift of weed, and might be a woman's shawl. Near the shore, pressed into the ice itself, is the print of a man's two knees, worn there by forty winters of kneeling in the same place. You let the word go." ... Asa. He's never told me. I had the amulet and the ice from yesterday and I had not understood he *kneels* there. "You let the word go", as if you'd looked in someone's window.
+At the barrow: "laid with their feet to the door. And one place among them, swept clean, with nobody in it."
+So I'm going to say ORUN in every place I've ever been. That's a present for people who'd do that. (Shepherd's Bottom: "The world shows its seams for a moment. Nothing here is hidden." Fine.)
+
+**VETH** on the west ridge. "Open. Away. Make room." No obstacle, a walk of four screens. That was a have-to: fetch the key. ORUN on the way is what made it worth it.
+
+DOESN'T FIT (6h35): Fenn said goodbye with "Do try to come back with the same number of fingers", which is Marta's line, and I heard it off Marta twenty minutes ago. That's been on my list since hour two. Two of the best voices in the game, borrowing each other's exit lines.
+Small: `walk to the barrow` and `walk to the west ridge` tell me how far they are and won't walk me, because I haven't been. Fair.
