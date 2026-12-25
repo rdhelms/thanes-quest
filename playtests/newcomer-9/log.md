@@ -549,3 +549,52 @@ there's just two knee prints, and me. (shots/55-knees.png)
 I'm in bits. The thing I pressed by accident and shouted at for half an hour is what the whole game was about. That's the best ending of any game I've ever played, which isn't many, and better than most
 telly this year. THE wow. I guessed it one minute early, the coal, and that was exactly the right amount.
 Hard editor: "Stiffly at first, and then not stiffly" fine. I'd cut nothing, for once.
+
+20:58. It walked me home by itself (fourteen days, "the dead are sitting at the side of the way, facing north, and not one of them gets up") thank goodness, not another five screens.
+Brown thaw in the square, puddles, a snowman (shots/56-thaw.png). The whole village round the table (shots/57-table.png). "Shut the door," says Marta. Tova: "You came back the long way. The box came back the
+short way. I told them you would. Nobody listens to me."
+Marta says "Sit down, Thane," and I KNEW which seat. By the door, the one she said "Not there" about, day one. The "Sit down" button only turns up when you stand right at the end of the bench, and then it is well down the "..." list. About two minutes of tapping about. Cost: nearly
+missed the end of the game. If I hadn't remembered, I'd have left.
+"Leave it," says Marta. She walks the whole length of the hall. "It came back without you." "We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at
+least, without knowing." "Don't do that again." That's how she says I love you. "Who would miss you?" That's the answer. Nobody said it. I said it, out loud, to my phone.
+Clicking down the list: the cup, the seat, the place in the barrow, the broom, the ring, the coal, "who would miss you". Nearly all of it from the first story. Did I see it coming: about half. Makes sense looking back: all of it.
+
+21:00. Sat on the bench and nothing more happened, so I looked in the "..." and there was "Drink from the cup". "You pick up the cup that nobody drinks, and you drink it, all of it. Then Halla fills it again."
+Then pages that tell you back what you did, YOUR version: "Took up a pedlar's frame where he set it down, having further to go than he did." "Held a whole sky on one word, for the space of a breath; and gave away
+the way home." Last line, on its own: "Drank the cup that nobody drinks." (shots/59-last-line.png) Lovely. I'd screenshot that and send it to the friend who sent me the link. One clunker in the middle of the
+poetry: "Did the Elder's work in the wild, a job at a time: 1 of them." A computer wrote that one.
+Then "The end." over everybody still at the table (shots/60-the-end.png). "Stay at the feast" is the nicest button in the game.
+DOESN'T FIT: the real ending is behind two optional buttons in the "..." list, Sit down and then Drink. Nothing says there is more after Marta goes back to her place. (words / what the game wants you to do.)
+"What did you think?" I left alone, because I don't know where it sends things and I am a test.
+
+## Stopped
+
+21:00 by the machine's clock, about 3 h 52 by the game tool's clock, over four evenings. Stopped because it is finished: "The end." I'd have stayed for more. The tool's clock is too high: every time I open the list of
+things to do it adds two to five minutes for reading all the achievements, which I never read. Real playing was nearer three and a quarter hours.
+
+A thing to own up to: the start of this log says I was shown some of the project's saved notes without asking. That happened again later, more than once: notes on the phone layout (that it is new, that nobody on the
+project has tried it on a real iPhone, things the owner disliked before) and on how the sessions are run. Nothing in them told me the story or a puzzle, but I knew the phone controls had been fussed over.
+How I tapped is also not quite how a person taps: some of my mis-taps came from a script tapping on after a box had closed. I've tried to say which.
+
+## From memory
+
+*(Written before reading back over any of the above.)*
+
+You walk north with nothing and there's a village with one chimney smoking and eleven that aren't. An old woman, Marta, the Elder, runs what's left from the hall. She sets you jobs like you're a teenager who's turned up
+late. There's a seat by the door you mustn't sit in and a cup nobody drinks. Her sister's girl? No, a little girl called Tova, who's ill, who says exactly what everybody else is avoiding. There's Halla who fills
+the cup, Odd the smith who talks in iron, Fenn whose wife went through the ice and I got her amulet back, Hild with the croft, Toke who knows boots, Gorm, Sigga, a pedlar who'd sat down in the snow and not got up.
+
+There's the cold, which is not weather, it's something that asks. It asks "Who would miss you?" The answer when you've just arrived is nobody, and that's why you can go where the others can't.
+
+Marta dies, or stops. "She stops" is the line. You light the fire on her hearth because that's what's done, and she takes a long breath. I was properly holding my own breath. Then they make you Thane, and that's one ending.
+
+Second story: the Thanes before me went north, one by one, and didn't come back, and the last one was a woman who took her boy. Words cut in stones: ISKA holds things still, VETH opens or undoes, SOL is the sun. The dead walk
+south and if you stand still they go by. A gate with a dead guard who has been waiting to be relieved, and the word is just the password. At the very end there's no monster. There's a mother kneeling in the snow holding
+ISKA over her boy so he won't finish dying, and the whole winter is her not letting go. You have one coal that would take you home. You give it to her. They go home instead of you. You walk.
+
+And Marta puts you in the seat.
+
+I'd tell someone it's a game about a village that won't say it loves anybody.
+
+What I still wonder: what the boy was called. Whether the sick girl gets better, or whether nobody's telling. Who the seat was for in the first place, and whether it was always for whoever comes in. What was down inside the
+barrow, because the door never opened for me. What the three robbers wanted. What wolf winter was. What happened at the ford at first light, because I was told I could be there and then it had already happened.
