@@ -106,14 +106,19 @@ export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60):
     else shade[i] *= 0.88;
   // Beyond the ground that can be walked on, the country goes on to the foot of the hills: the same
   // patches there, flatter and fewer the further off they are.
-  const top = Math.min(sc.walkTop, Math.max(horizon, sc.walkTop - 44));
+  const land = sc.far;
+  const top = land ? 0 : Math.min(sc.walkTop, Math.max(horizon, sc.walkTop - 44));
   for (let y = top; y < PH; y++) {
-    const far = y < sc.walkTop ? (sc.walkTop - y) / (sc.walkTop - top) : 0;
-    const flat = 1 + 1.6 * far;
-    const cover = most - 0.2 * far * far;
+    const back = !land && y < sc.walkTop ? (sc.walkTop - y) / (sc.walkTop - top) : 0;
     for (let x = 0; x < PW; x++) {
       const i = y * PW + x;
       if (pri[i]) continue;
+      // Where the country itself is drawn, it is known how far off each part of it is, and how high.
+      const off = land ? land[i] : 0;
+      if (land && y < sc.walkTop && (!off || off > 127)) continue;
+      const far = off ? Math.min(1, off / 110) : back;
+      const flat = 1 + 1.6 * far;
+      const cover = most - 0.2 * far * far;
       const m = fbm(x * 0.21, y * 0.4, seed + 7, 3);
       if (ramp[i] === R.ice) {
         // Water on the ice, in long shallow pools.

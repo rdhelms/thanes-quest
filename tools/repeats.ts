@@ -128,6 +128,6 @@ export function repeatsReport(): void {
   row('of a look at the snow', r.snow, TARGET.snow);
   row('a picture', r.picture, TARGET.picture);
   row('what is heard', r.sound);
-  console.log(`  The nearest of the last ${next} pictures is ${(100 * r.nearest).toFixed(1)}% different, on the whole (under ${100 * SAME}% is the same to a glance).`);
+  console.log(`  The nearest of the last ${next} pictures is ${(100 * r.nearest).toFixed(1)}% different, on the whole (under ${(100 * SAME).toFixed(0)}% is the same to a glance).`);
   if (process.env.VERBOSE) console.log([...r.worst.slice(0, 60).map(([s, n]) => `${String(n).padStart(4)}  ${s}`), ...r.twins.sort().slice(0, 40)].join('\n'));
 }

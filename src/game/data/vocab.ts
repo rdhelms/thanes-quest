@@ -180,6 +180,8 @@ export const vocab: VocabDef = {
     bones: ['skeleton', 'remains', 'traveller', 'traveler', 'body', 'bodies', 'hanged'],
     ground: ['floor', 'earth'],
     river: ['stream', 'ford', 'bank'],
+    waterfall: ['falls', 'frozen waterfall', 'icefall', 'frozen fall', 'cascade'],
+    height: ['hilltop', 'high ground', 'brow', 'summit', 'rise', 'hillside'],
     bridge: ['planks'],
     bell: ['bronze bell', 'dome', 'rim'],
     sign: ['signpost', 'signboard', 'sign post'],

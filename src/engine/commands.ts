@@ -23,6 +23,8 @@ import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pa
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
+import { landAbout, landLine, landLook, landWay } from './outlook';
+import { rareAbout } from './rare';
 import { filled, seenFrom, skyLook, skylineLost, skyRead, skyTime } from './weather';
 
 type Target =
@@ -611,9 +613,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       const someone = nouns[0] === 'person' ? nearestChar(sim) : null;
       const outside = sim.room.scene.kind === 'outdoor';
       if (sim.isDark()) sim.say(sim.text('dark'));
-      else if (!nouns.length) sim.say([placeLook(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), makeAbout(sim), brokenAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
+      else if (!nouns.length) sim.say([placeLook(sim), landAbout(sim), rareAbout(sim), skyLook(sim, ravensHere(sim)), brewAbout(sim), makeAbout(sim), brokenAbout(sim), ...whatIsAbout(sim), wildAbout(sim)].filter(Boolean).join(' '));
       else if (someone) sim.say(sim.lookOf(someone.def));
-      else if (DIRS[nouns[0]]) sim.say(wayText(sim, nouns[0]));
+      else if (DIRS[nouns[0]]) sim.say([wayText(sim, nouns[0]), landWay(sim, DIRS[nouns[0]])].filter(Boolean).join(' '));
+      // The hills, the trees, the ground, a river: the country's own, as it lies here.
+      else if ((!target || (target.k === 'thing' && ['snow', 'sky', 'trees', 'stream'].includes(target.def.id))) && landLook(sim, nouns[0])) sim.say(landLook(sim, nouns[0]));
       // Out in the weather, the sky (and the wind, the fog, the storm) is the weather, and what it says is coming.
       else if (['sky', 'weather', 'fog', 'storm', 'forecast'].includes(nouns[0]) && skyRead(sim)) sim.say(skyRead(sim)!);
       // After dark the sky is a different thing to look at.
@@ -1858,6 +1862,10 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = brewLine(sim, line);
   // "Where do the deer sleep?", "set a snare", "cut a hole in the ice": about the wild's animals.
   line = wildLine(sim, line);
+  // "Look at the ridge", "climb the hill", "follow the river down", "where is the nearest mere?"
+  const land = landLine(sim, line);
+  if (land === null) return;
+  line = land;
   // "Frost the river", "thaw the box", "light the floor": a spell, by what it does.
   line = spellLine(sim, line);
   const which = /^\s*(?:cast|use|say)\s+(?:the\s+)?(\w+)(?:\s+spell)?\s+(?:at|on|over|to)\s*$/i.exec(line)?.[1].toLowerCase();

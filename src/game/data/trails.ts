@@ -126,7 +126,13 @@ export const trails: TrailsDef = {
     // The people who fled the cold, by what each of them left behind.
     icebox: {
       prints: ['boots'],
-      seen: 'Old boot prints, one pair, cross the snow here, going {way}.',
+      seen: [
+        'Old boot prints, one pair, cross the snow here, going {way}.',
+        'One pair of boots has gone {way} through here, a good while ago.',
+        'The snow keeps a line of old boot prints, half filled in, going {way}.',
+        'Somebody went by here alone, {way}, and the wind has nearly rubbed them out.',
+        'A single line of old prints goes on {way}.',
+      ],
       read: [
         'Boot prints, one pair, going {way}' + once('trail.icebox@{goal}', ', snowed into and blown over until they are only dimples.', ', snowed into and blown over until they are only dimples. Somebody in boots too big for them, by the long shuffling stride; stuffed with straw, by the shape of the heel.'),
         'The old prints go on {way}.' + once('trail.icebox@{goal}', ' The left foot goes in deeper than the right.', ' Every few steps they turn half round: whoever made them kept looking back. And the left foot goes in deeper than the right. They were carrying something heavy, on that side.'),

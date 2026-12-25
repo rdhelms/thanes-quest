@@ -11,7 +11,7 @@
 
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
-import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, sights, wayTo, wildId } from './frontier';
+import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { placed } from './heard';
 import { mix, stream } from './noise';
@@ -972,11 +972,11 @@ export function wildAbout(sim: Sim): string {
   const st = sim.state.flags[`snare.${sim.state.room}`] ? snareState(sim) : 'none';
   if (st !== 'none') out.push(st === 'hare' ? w.words.aboutSnareHare : w.words.aboutSnare);
   // Signs of what is not to be seen just now: a hare's run, until new snow lies on it, and fish going by under the ice.
-  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(w.words.aboutRun);
+  else if ((sim.room.spawns ?? []).some((s) => s.kind === w.snare.takes) && !lifeHere(sim, w.snare.takes) && !filled(sim)) out.push(saidAt(w.signs.run, ...here));
   const ice = (sim.room.things ?? []).some((t) => t.id === 'hole') && !wildTest(sim, 'hole');
-  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(w.words.aboutFish);
+  if (ice && sim.daylight() > 0.5 && mix(...here, Math.floor(sim.state.tick / 1200), 83) % 2) out.push(saidAt(w.signs.fish, ...here));
   const ravens = ravensNear(sim);
-  if (ravens.length) out.push(w.words.ravensAfar.replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
+  if (ravens.length) out.push(saidAt(w.signs.ravens, ...here).replace('%w', ravens.map((s) => WAY[s]).join(' and ')));
   return out.join(' ');
 }
 

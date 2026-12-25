@@ -18,6 +18,7 @@ import { music } from './data/music';
 import { fallbacks, intro, text } from './data/text';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
+import { land } from './data/land';
 import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
@@ -1067,6 +1068,7 @@ export const content: Content = {
   cold,
   weather,
   thaw,
+  land,
   brew,
   make,
   settle,

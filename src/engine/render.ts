@@ -11,6 +11,7 @@ import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColo
 import { hostile, keeping, postOf, threat } from './combat';
 import { scents } from './brew';
 import { ravensNear } from './wildlife';
+import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { flyLow, sightDist, skyView, type SkyView } from './weather';
 import { all } from './rules';
 import { PH, PW, Recent, flameAt, type Flame, type Scene } from './scene';
@@ -184,7 +185,8 @@ export class Renderer {
       for (let y = 0; y < PH; y++)
         for (let x = 0; x < PW; x++) {
           const i = y * PW + x;
-          const gy = sc.pri[i] > 0 ? sc.pri[i] : y >= edge ? y : Math.round(y - (edge - y) * 3);
+          const off = sc.far ? sc.far[i] & 127 : 0;
+          const gy = sc.pri[i] > 0 ? sc.pri[i] : off ? Math.min(y, Math.round(sc.walkTop + 10 - off * 2.4)) : y >= edge ? y : Math.round(y - (edge - y) * 3);
           feet[i] = gy + FAR + (sc.pri[i] > 0 && gy >= sc.walkTop ? 1024 : 0);
         }
     }
@@ -763,7 +765,7 @@ export class Renderer {
 
   /** On some nights the sky itself is lit: slow green curtains, high up. */
   private aurora(sc: Scene, day: number, tick: number, depth: number): void {
-    if (mix(day, 77) / 4294967296 > 0.45) return;
+    if (!auroraNight(day)) return;
     const t = tick * 0.02;
     for (let x = 0; x < PW; x++) {
       const strength = clamp((vnoise(x * 0.012, t * 0.2 + day, 8) - 0.18) * 2.6) * depth;
@@ -816,6 +818,35 @@ export class Renderer {
       }
   }
 
+  /** Where a great herd goes by: the row, for each column, of the slope a cell and a half off, or -1 where something nearer hides it. */
+  private slopes = new WeakMap<Scene, Int16Array>();
+  private herd(sim: Sim, sc: Scene): void {
+    const h = sc.far && herdPassing(sim);
+    if (!h) return;
+    let rows = this.slopes.get(sc);
+    if (!rows) {
+      rows = new Int16Array(PW).fill(-1);
+      for (let x = 0; x < PW; x++) for (let y = 0; y < sc.walkTop; y++) if (Math.abs((sc.far![y * PW + x] & 127) - 21) <= 2 && !sc.pri[y * PW + x]) rows[x] = y;
+      this.slopes.set(sc, rows);
+    }
+    for (let k = 0; k < HERD; k++) {
+      const x = Math.round(h.x - h.way * (k * GAP + 3 * hash2(k, 1, 61)));
+      const y = x < 0 || x >= PW ? -1 : rows[x];
+      if (y < 0) continue;
+      const step = (sim.state.tick >> 2) + k;
+      const calf = hash2(k, 2, 61) < 0.25;
+      const put = (dx: number, dy: number, shade: number): void => {
+        const [px, py] = [x + dx * h.way, y + dy - (k % 3)];
+        if (px >= 0 && px < PW && py >= 0 && !sc.pri[py * PW + px]) this.fb[(py + PIC_Y) * SW + px] = spriteColour(R.wood, shade);
+      };
+      for (let dx = -2; dx <= (calf ? 0 : 2); dx++) for (let dy = -3; dy >= (calf ? -3 : -4); dy--) put(dx, dy, dy === -3 ? 1 : 2);
+      put(calf ? 1 : 3, -5, 2);
+      put(calf ? 1 : 3, -4, 2);
+      if (!calf) put(4, -5, 1), k % 4 === 0 && (put(3, -7, 3), put(2, -6, 3));
+      for (const [leg, off] of [[-2, 0], [calf ? 0 : 2, 1]]) put(leg + ((step + off) & 1), -1, 0), put(leg, -2, 0);
+    }
+  }
+
   draw(shell: Shell): Uint8Array {
     const { fb } = this;
     const sim = shell.view;
@@ -846,6 +877,7 @@ export class Renderer {
     this.night = outdoors ? (1 - sim.daylight()) * (1 - noon) * (Number(st.flags.owl ?? 0) > st.tick ? 0.5 : 1) : 0;
     // Under cloud there are no stars, no moon and no lights in the sky.
     if (outdoors && !dark && !sky?.cloud) this.nightSky(sc, shell.uiTick, Math.floor((st.tick + DAY_LENGTH * 0.12) / DAY_LENGTH), !!sky?.ring);
+    if (outdoors && !dark) this.herd(sim, sc);
     if (outdoors && !dark && this.night > 0.3) this.firelight(sc, shell.uiTick, Number(st.flags.glow ?? 0) > st.tick ? [{ x: p.x, y: p.y, up: 0, size: 0.9 }] : [], fireLow(sim));
     // A fog, or falling snow thick enough to hide things: whatever is far from the hero is lost in it.
     if (sky) this.veil(sc, shell.uiTick);

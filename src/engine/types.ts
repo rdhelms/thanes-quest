@@ -1,6 +1,7 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { Prospect } from './land';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
 
@@ -13,7 +14,9 @@ export type Value = number | string | boolean;
 export interface LayerDef {
   t: string;
   pts?: number[][];
-  [k: string]: Value | number[][] | undefined;
+  /** The country to be seen, for the layer that draws it: asked for only when it is drawn. */
+  of?: () => Prospect;
+  [k: string]: Value | number[][] | (() => Prospect) | undefined;
 }
 
 export interface PropDef {
@@ -1295,7 +1298,7 @@ export interface FrontierDef {
     stones: string;
     tents: string;
     /** How a camp looks once nobody is left in it. */
-    campQuiet: string;
+    campQuiet: string | string[];
     /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
     leave: Record<'ask' | 'askOne' | 'short' | 'paid' | 'paidOne' | 'nobody' | 'lured' | 'luredOne' | 'nothing' | 'noMeat', string>;
     crag: string;
@@ -1688,6 +1691,8 @@ export interface Content {
   calm?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
+  /** The lie of the land between places (see land.ts). */
+  land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
   settle?: SettleDef;
   /** The cold, out in the country: something to live with (see cold.ts). None if absent. */
@@ -2174,6 +2179,48 @@ export interface WeatherDef {
 }
 
 /** The thaw: when it begins, how it climbs, and what it does to the words the country is told in (see thaw.ts). */
+export interface LandDef {
+  /** How much higher (or lower) than the country round it each kind of place stands. */
+  rise: Record<string, number>;
+  /** Openings (FrontierDef.text) that say how a place lies: by how much, up or down. */
+  lies: [RegExp, number][];
+  /** And those that say what trees stand there (see Stand). */
+  stands: [RegExp, string][];
+  /** What may lie underfoot in each kind of place (see Ground). */
+  ground: Record<string, string[]>;
+  words: LandWords;
+}
+
+/** Every way the country has of being told. In each: {way} a side, {near} and {far} what is there, {off} how far. Of a list, each place has its own. */
+export interface LandWords {
+  /** The ground on one side, by how it goes from here: steep, up, level, down, drop. */
+  lie: Record<string, string[]>;
+  /** What is to be seen past that; `shut` where a hill hides whatever is behind it. */
+  past: string[];
+  shut: string[];
+  /** Each kind of country, seen from another, in the winter and once it has thawed. */
+  seen: Record<string, [string[], string[]?]>;
+  /** The wall of a march, seen across the country between. */
+  wall: string[];
+  /** A river here: going through, rising here, or ending here; under its ice, and then in the thaw. */
+  river: Record<'through' | 'spring' | 'hot' | 'fall' | 'mouth', [string[], string[]]>;
+  /** Looking at one: where it comes from and goes to. */
+  course: Record<'through' | 'source' | 'mouth', string>;
+  /** The high ground about, asked after: when it is somewhere, and when it is here. */
+  high: string[];
+  highHere: string[];
+  /** The trees that stand here, by Stand; no trees at all; and where the next wood is. */
+  trees: Record<string, string[]>;
+  wood: string[];
+  /** What is underfoot, by Ground; how deep it lies on high ground, low ground and any other; and once it thaws, by stage. */
+  ground: Record<string, string[]>;
+  deep: Record<'high' | 'low' | 'mid', string[]>;
+  thawed: [string[], string[]];
+  /** Anything asked after while the weather hides it. */
+  lost: string;
+  say: Record<string, string>;
+}
+
 export interface ThawDef {
   /** The winter has broken. */
   begins: Cond[];
@@ -2210,6 +2257,8 @@ export interface WildlifeDef {
   /** What else each thing taken gives, besides itself: a hare, its skin. */
   with?: Record<string, string>;
   /** Words: what is said, by key (see data/wildlife.ts). */
+/** What tells of an animal that is not to be seen just now: a hare's run, fish under the ice, ravens over a kill (%w, which way). */
+  signs: { run: string[]; fish: string[]; ravens: string[] };
   words: Record<string, string>;
   /** What watching each kind a while tells. */
   watch: Record<string, string>;

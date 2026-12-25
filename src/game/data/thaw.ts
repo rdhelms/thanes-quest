@@ -27,6 +27,7 @@ export const thaw: ThawDef = {
     ['and it would burn once the snow was knocked off it.', 'and it would burn once the wet was shaken off it.'],
   ],
   turns: [
+    ['Where the wind has swept the snow off the ice, something long and dark goes by', 'Where the water on the ice is still, something long and dark goes by'],
     // --- The ground, and the look of each kind of country
     ['Boulders under caps of snow, where the ice left them.', 'Boulders, wet and black, with the snow sliding off them.', 'Boulders, bare and drying, where the ice left them.'],
     ['A path trodden into the snow.', 'A trodden path, gone to slush.', 'A trodden path, all mud.'],
@@ -150,7 +151,6 @@ export const thaw: ThawDef = {
     ['Whatever they were coming to, the snow has it now.', 'Whatever they were coming to, there is no telling now.'],
     ['The tracks in the snow on this side', 'The tracks on this side'],
     ['the top prints were made since the last snow', 'the top prints were made since the last rain'],
-    ['A narrow way is trodden into the snow here from bush to bush', 'A narrow way is trodden here from bush to bush'],
     ["a narrow way trodden into the snow from cover to cover, and set the snare across it on its peg, a fist above the snow", "a narrow way trodden from cover to cover, and set the snare across it on its peg, a fist above the ground"],
     ["The snow gives up what has crossed it since it last fell: ", 'The wet ground gives up what has crossed it: '],
     ["all over the night's snow", 'all over the place'],

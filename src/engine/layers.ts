@@ -23,13 +23,16 @@ const fractal = (seed: number, octaves: number, at: (n: NearFbm, x: number, y: n
   return (x, y) => at(n, x, y);
 };
 
-function sky(sc: Scene, hz: number): void {
-  const clouds = field('clouds', fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3, y * 0.08 + 1.7)));
+function sky(sc: Scene, hz: number, over: number): void {
+  // The common clouds, or those over a place of its own.
+  const cloud = fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3 + over, y * 0.08 + 1.7));
+  const own = over ? cloud() : null;
+  const clouds = own ? null : field('clouds', cloud);
   for (let y = 0; y < hz + 8; y++) {
     const t = clamp(y / hz);
     const s = 0.1 + 0.84 * Math.pow(t, 1.2);
     for (let x = 0; x < PW; x++) {
-      const c = clouds[y * PW + x];
+      const c = clouds ? clouds[y * PW + x] : own!(x, y);
       const cl = c - (0.6 - 0.07 * t);
       if (cl > 0) sc.put(x, y, R.snow, 0.7 + clamp(cl * 3.4, 0, 0.3));
       else sc.put(x, y, R.sky, s + clamp(cl + 0.05, 0, 0.05) * 2.4);
@@ -43,11 +46,14 @@ function whiteout(sc: Scene, hz: number): void {
     for (let x = 0; x < PW; x++) sc.put(x, y, R.snow, 0.5 + 0.34 * clamp(y / hz) + (fbm(x * 0.02 + 3.1, y * 0.05, 23, 2) - 0.5) * 0.08);
 }
 
-function mountains(sc: Scene, o: { base: number; height: number; seed: number; far: boolean }): void {
+function mountains(sc: Scene, o: { base: number; height: number; seed: number; far: boolean; slide?: number }): void {
+  // How far along the range the picture is, for one that goes by as the country is crossed.
+  const slide = o.slide ?? 0;
   // The skyline here, and a little to either side of a point on the slope: each keeps its own noise.
   const skyline = (): ((x: number) => number) => {
     const [na, nb, nc] = [new Near(o.seed), new Near(o.seed + 1), new Near(o.seed + 2)];
-    return (x) => {
+    return (at) => {
+      const x = at + slide;
       const a = 1 - Math.abs(2 * na.at(x * 0.011, 0.5) - 1);
       const b = 1 - Math.abs(2 * nb.at(x * 0.034, 3.5) - 1);
       const c = nc.at(x * 0.12, 7.5);
@@ -58,12 +64,12 @@ function mountains(sc: Scene, o: { base: number; height: number; seed: number; f
   const [sway, grain, streaks] = [new Near(o.seed + 5), new Near(o.seed + 6), new Near(o.seed + 8)];
   for (let x = 0; x < PW; x++) {
     const ty = topAt(x);
-    const line = 5 + 15 * vnoise(x * 0.05, 2, o.seed + 7);
+    const line = 5 + 15 * vnoise((x + slide) * 0.05, 2, o.seed + 7);
     for (let y = Math.floor(ty); y < o.base; y++) {
       const d = y - ty;
-      const xs = x + d * 0.6 + (sway.at(x * 0.06, y * 0.08) - 0.5) * 18;
+      const xs = x + d * 0.6 + (sway.at((x + slide) * 0.06, y * 0.08) - 0.5) * 18;
       const lit = right(xs + 2.5) - left(xs - 2.5) < 0;
-      const n = grain.at(x * 0.3, y * 0.3);
+      const n = grain.at((x + slide) * 0.3, y * 0.3);
       if (o.far) {
         sc.put(x, y, R.snow, (lit ? 0.7 : 0.34) + 0.1 * n + 0.08 * clamp(d / o.height));
       } else {
@@ -354,10 +360,10 @@ const hz = (def: SceneDef): number => def.horizon ?? 70;
 
 /** Layer painters by type name. A room's data picks from these. */
 export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => void> = {
-  sky: (sc, l, def) => sky(sc, num(l, 'horizon', hz(def))),
+  sky: (sc, l, def) => sky(sc, num(l, 'horizon', hz(def)), num(l, 'over', 0)),
   whiteout: (sc, l, def) => whiteout(sc, num(l, 'horizon', hz(def))),
   mountains: (sc, l, def) =>
-    mountains(sc, { base: num(l, 'base', hz(def) + 3), height: num(l, 'height', 50), seed: num(l, 'seed', 1), far: l.far === true }),
+    mountains(sc, { base: num(l, 'base', hz(def) + 3), height: num(l, 'height', 50), seed: num(l, 'seed', 1), far: l.far === true, slide: num(l, 'slide', 0) }),
   treeline: (sc, l, def) =>
     treeline(sc, num(l, 'y', hz(def) + 4), num(l, 'seed', 5), num(l, 'shade', 0.3), num(l, 'hmin', 5), num(l, 'hvar', 6), num(l, 'spacing', 5)),
   snow: (sc, l, def) => snowfield(sc, num(l, 'from', hz(def) + 4)),

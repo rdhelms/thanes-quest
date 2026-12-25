@@ -11,6 +11,7 @@ import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { howls } from './heard';
+import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
@@ -1036,6 +1037,7 @@ export class Sim {
     if (p.dead) return;
     this.updateActors();
     wildTick(this);
+    rareTick(this);
     settleTick(this);
     howls(this);
     updateCombat(this);
