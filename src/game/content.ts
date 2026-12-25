@@ -1,6 +1,7 @@
 // Assembles the game's data into one Content record. Nothing here is code the engine depends on:
 // swap this file's contents and the same engine runs a different game.
 
+import { big } from './data/big';
 import { feats, renown } from './data/feats';
 import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
@@ -616,7 +617,7 @@ const perks: PerkDef[] = [
   { id: 'vigor', skill: 'mending', lv: 20, name: 'Vigour', text: 'Your wounds close slowly even in the middle of a fight.' },
   { id: 'ironarm', skill: 'block', lv: 35, name: 'Iron Arm', text: 'Raising your guard costs you no breath, and a parried foe stays open half as long again.' },
   { id: 'oldtongue', skill: 'lore', lv: 40, name: 'Old Tongue', text: 'Runewords come back to you far sooner.' },
-  { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives a little strength back to your spells.' },
+  { id: 'echo', skill: 'lore', lv: 12, name: 'Echo', text: 'Speaking a runeword gives you back a little mana.' },
   { id: 'lightfoot', skill: 'tracking', lv: 10, name: 'Light Foot', text: 'Beasts, and whatever keeps a place, let you a fifth nearer before they stir.' },
   { id: 'readsbeasts', skill: 'tracking', lv: 15, name: 'Reads Beasts', text: 'You can tell what a beast is about to do, and what to do about it.' },
   { id: 'oldsnow', skill: 'tracking', lv: 20, name: 'Old Snow', text: 'You can follow prints that new snow, wind or rain has been over.' },
@@ -630,7 +631,7 @@ const perks: PerkDef[] = [
   { id: 'kindling', skill: 'craft', lv: 10, name: 'Good Kindling', text: 'The fires you build burn half as long again.' },
   { id: 'sparing', skill: 'craft', lv: 20, name: 'Sparing Hand', text: 'Whatever you build or make takes an armful less wood.' },
   { id: 'goodmeasure', skill: 'craft', lv: 35, name: 'Good Measure', text: 'Arrows, torches, snares and suchlike: you make twice as many from the same stuff.' },
-  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'However much of a thing you bring to sell, nobody gives you less for the last of it.' },
+  { id: 'fairdealing', skill: 'speech', lv: 10, name: 'Fair Dealing', text: 'You are paid the full price for everything you sell, however many of it you bring.' },
   { id: 'levelvoice', skill: 'speech', lv: 15, name: 'Level Voice', text: 'When you shout in a fight, even reavers think twice.' },
   { id: 'goodname', skill: 'speech', lv: 20, name: 'Good Name', text: 'Anybody who holds a road or a house for silver will take half.' },
   { id: 'welcomeguest', skill: 'speech', lv: 35, name: 'Welcome Guest', text: 'A bed does you good for twice as long after you leave it.' },
@@ -945,7 +946,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
   { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },
   { if: [{ flag: 'boy.horse' }], text: 'Carried a carved horse in from a sledge in the snow, and found it somebody to belong to.' },
-  { if: [{ flag: 'bounty.n', min: 1 }], text: "Did the Elder's work in the wild, a job at a time: {bounty.n} of them." },
+  { if: [{ flag: 'bounty.n', min: 1 }, { not: { flag: 'bounty.n', min: 2 } }], text: "Did a job of the Elder's, out in the wild." },
+  { if: [{ flag: 'bounty.n', min: 2 }], text: "Did the Elder's work in the wild, a job at a time: {bounty.n} of them." },
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.gone' }], text: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." },
   { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
   { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
@@ -969,7 +971,8 @@ const deeds: Content['deeds'] = [
   { if: [{ flag: 'deer.killed' }], text: 'Hunted your own supper, and brought it down.' },
   { if: [{ flag: 'slept.out' }], text: 'Slept out in the wild country by a fire of your own making, and woke up.' },
   { if: [{ flag: 'fire.made' }, { not: { flag: 'slept.out' } }], text: 'Made a fire out in the wild country, where a fire still takes.' },
-  { if: [{ flag: 'kills', min: 1 }], text: 'Felled {kills} foes, and walked away from each.' },
+  { if: [{ flag: 'kills', min: 1 }, { not: { flag: 'kills', min: 2 } }], text: 'Felled one foe, and walked away from it.' },
+  { if: [{ flag: 'kills', min: 2 }], text: 'Felled {kills} foes, and walked away from each.' },
   { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
   { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended the longest winter there ever was." },
   { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
@@ -1164,6 +1167,7 @@ export const content: Content = {
   ],
   deeds,
   feats,
+  big,
   renown,
   wonder,
   common,

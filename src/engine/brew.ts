@@ -350,7 +350,7 @@ function brew(sim: Sim, plants: string[]): void {
   gainSkill(sim, 'brewing', BREWED + found.length * FOUND);
   if (!sim.state.flags['brew.first']) {
     sim.state.flags['brew.first'] = true;
-    sim.note(w.firstBrew);
+    sim.tip(w.firstBrew);
   }
 }
 

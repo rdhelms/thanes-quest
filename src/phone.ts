@@ -12,9 +12,9 @@ import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
 import type { Renderer } from './engine/render';
 import { footOf } from './engine/scene';
-import { REWARD, feats, fresh, renown, tasks, type Feat, type Task } from './engine/goals';
+import { REWARD, feats, fresh, inText, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
-import type { ItemDef } from './engine/types';
+import type { ItemDef, PlayerState } from './engine/types';
 import { atHand } from './athand';
 import { everySoOften } from './frames';
 import { glyph, type Glyph } from './glyphs';
@@ -171,12 +171,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     b.setAttribute('aria-label', n ? `${name}, ${count ? `${n} new` : 'something new'}` : name);
   };
   const badges = (): void => {
-    const { sim } = shell;
-    const owed = renown(sim).owed;
-    badge(toQuests, fresh(sim, 'quests').length + owed + fresh(sim, 'feats').length, 'Quests', true);
-    badge(toBag, fresh(sim, 'bag').length, 'Bag');
-    badge(toMap, fresh(sim, 'map').length, 'Map');
-    badge(toMenu, fresh(sim, 'character').length, 'Menu');
+    // (While something big is going on none is put up; one that has been looked at still goes.)
+    const { sim, hushed } = shell;
+    const mark = (b: HTMLElement, n: number, name: string, count = false): void => void ((!hushed || !n) && badge(b, n, name, count));
+    mark(toQuests, fresh(sim, 'quests').length + renown(sim).owed, 'Quests', true);
+    mark(toBag, fresh(sim, 'bag').length, 'Bag');
+    mark(toMap, fresh(sim, 'map').length, 'Map');
   };
   everySoOften(250, () => !shell.modal && badges());
   const boss = el('div', 'boss', el('b'), el('div', 'gauge hp', el('i')));
@@ -457,6 +457,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     shell.submit(line, 'offered');
   };
 
+  /** What a reward would add to, as it stands, and what more of it is for. */
+  const POOL = { health: (p: PlayerState) => p.maxHp, stamina: (p: PlayerState) => p.maxSp, mana: (p: PlayerState) => p.maxMp };
+  const DOES = { health: 'take more blows', stamina: 'fight for longer', mana: 'cast more spells' };
+
   /** What there is to do: how far the player's name has got, what they are about, and what they could take up. */
   const buildQuests = (m: Page): Node[] => {
     const { sim } = shell;
@@ -471,14 +475,14 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const card = (t: Task): HTMLElement =>
       el('div', 'quest', el('h3', '', t.name, ...(news.has(t.id) ? [el('em', 'new', 'New')] : [])), el('p', '', t.text), ...(t.marked ? [button('link', instead(m, 'map'), glyph('map'), 'Show on the map')] : []));
     const got = feats(sim).filter((f) => f.got).length;
-    const known = el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${r.next}, and earn a reward` : 'Nobody is better known.'));
+    const known = el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and choose a reward` : 'Nobody is better known.'));
     if (r.owed) {
       known.classList.add('owed');
-      known.append(el('h3', '', r.owed > 1 ? `Choose a reward (${r.owed} waiting)` : 'Choose a reward'), el('div', 'acts', ...(['health', 'stamina', 'mana'] as const).map((k) => button('act main', () => (shell.claim(k), again()), upper(k), el('small', '', `+${REWARD} for good`)))));
+      known.append(el('h3', '', r.owed > 1 ? `Choose a reward (${r.owed} waiting)` : 'Choose a reward'), el('div', 'acts', ...(['health', 'stamina', 'mana'] as const).map((k) => button('act main', () => (shell.claim(k), again()), upper(k), el('small', '', `${POOL[k](sim.p)} to ${POOL[k](sim.p) + REWARD}`), el('small', '', DOES[k])))));
     }
     return [
       head('Quests', '', m, shell.backToMenu),
-      el('div', 'words', known, button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', `${got} of ${(sim.content.feats ?? []).length}`), glyph('next')),
+      el('div', 'words', known, button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', `${got} of ${feats(sim).length}`), glyph('next')),
         ...(open.length ? [el('h4', '', 'Under way'), ...open.map(card)] : []),
         ...(leads.length ? [el('h4', '', 'Worth looking into'), ...leads.map(card)] : []),
         ...(open.length || leads.length ? [] : [el('p', 'none', sim.text('noQuests'))]),
@@ -830,10 +834,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
       if (gain && !m && shell.uiTick >= prizeTill) {
         shell.gains.shift();
         if (gain.k === 'points') {
-          plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points}`));
+          plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points} renown`));
           prizeTill = shell.uiTick + 12;
         } else {
-          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? 'Achievement' : 'You are now known as'), el('b', '', gain.name ?? ''), ...(gain.k === 'rank' ? [el('small', '', 'Choose your reward in Quests')] : [])), ...(gain.k === 'feat' ? [el('em', '', `+${gain.points}`)] : []));
+          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? (gain.did ? 'Achievement' : 'Achievements') : 'Renown'), el('b', '', gain.k === 'feat' ? gain.name! : `You are now ${inText(gain.name!)}`), el('small', '', gain.k === 'feat' ? [gain.did, `+${gain.points} renown`].filter(Boolean).join(' ') : `Choose a reward in Quests: +${REWARD} health, stamina or mana, for good`)));
           prize.classList.add('show');
           prizeTill = prizeShown = shell.uiTick + 70;
         }

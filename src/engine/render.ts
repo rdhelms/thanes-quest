@@ -674,7 +674,7 @@ export class Renderer {
   }
 
   /**
-   * The line across the top. From the left: a sun or a moon for the hour, the score, the silver
+   * The line across the top. From the left: a sun or a moon for the hour, renown, the silver
    * in the purse (a silver coin, the amount and the word), then health, mana and stamina. Each has
    * a place of its own, wide enough for four figures, so nothing runs into anything else.
    */
@@ -691,8 +691,8 @@ export class Renderer {
         if (d > 10 || (moon && (dx + 2) * (dx + 2) + (dy + 1) * (dy + 1) < 8)) continue;
         fb[(4 + dy) * SW + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
       }
-    // No ceiling is shown: the world is meant to keep growing, and the score with it.
-    drawText(fb, SW, 14, 0, `Score: ${sim.state.score}`, UI.black);
+    // No ceiling is shown: the world is meant to keep growing, and renown with it.
+    drawText(fb, SW, 14, 0, `Renown ${shell.renown}`, UI.black);
     // Silver in the purse: a silver coin with a dark rim, then how many.
     const cx = 109;
     for (let dy = -3; dy <= 3; dy++)

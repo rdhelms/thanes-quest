@@ -5,7 +5,7 @@
 
 import { all, questKey } from './rules';
 import type { Sim } from './sim';
-import type { FeatDef, Looked, QuestDef } from './types';
+import type { FeatDef, ItemDef, Looked, QuestDef } from './types';
 
 const stageOf = (sim: Sim, q: QuestDef): number => Number(sim.state.flags[questKey(q.id)] ?? 0);
 
@@ -68,9 +68,9 @@ function counted(sim: Sim, f: FeatDef): number {
 
 const done = (sim: Sim, f: FeatDef): boolean => all(sim, f.if) && (!f.count || counted(sim, f) >= f.count.n);
 
-/** All the feats there are, as they stand. */
+/** All the feats there are, as they stand: but one that nothing the player does leads toward is not put before them. */
 export const feats = (sim: Sim): Feat[] =>
-  (sim.content.feats ?? []).map((f) => {
+  (sim.content.feats ?? []).filter((f) => !f.when || sim.state.feats?.includes(f.id) || all(sim, f.when)).map((f) => {
     const got = !!sim.state.feats?.includes(f.id);
     const n = f.count ? Math.min(f.count.n, counted(sim, f)) : 0;
     return { id: f.id, name: got || !f.secret ? f.name : '???', text: got ? f.did : f.secret ? sim.text('featSecret') : f.how, points: f.points, got, ...(f.count && f.count.n > 1 ? { n: got ? f.count.n : n, of: f.count.n } : {}) };
@@ -108,13 +108,13 @@ export function renown(sim: Sim): Renown {
   return { points, title: ranks[i].title, next: ranks[i + 1]?.title, from: ranks[i].at, to: ranks[i + 1]?.at, rank: i, owed: Math.max(0, i - (sim.state.rewards ?? 0)) };
 }
 
+/** A title as it is said in a sentence. */
+export const inText = (title: string): string => title[0].toLowerCase() + title.slice(1);
+
 /** Every so often: feats done since last time are said to be done, and so is a step up in renown. */
 export function goalsTick(sim: Sim): void {
   if (sim.state.tick % 10) return;
-  for (const f of newFeats(sim)) {
-    sim.gain({ k: 'feat', points: f.points, name: f.name });
-    sim.sound('level');
-  }
+  for (const f of newFeats(sim)) sim.gain({ k: 'feat', points: f.points, name: f.name, did: f.did });
   const r = renown(sim);
   if (r.rank <= (sim.state.rank ?? 0)) return;
   sim.state.rank = r.rank;
@@ -143,22 +143,27 @@ export function rewardLine(sim: Sim, line: string): boolean {
 
 export type Place = keyof Looked;
 
+/** The kinds of thing that are worth opening the bag to look at when they are new. */
+const USEFUL = new Set<ItemDef['kind'] | undefined>(['weapon', 'shield', 'bow', 'armor', 'trinket', 'wrap', 'gear', 'tome', 'potion', 'key']);
+
 /** Everything a button leads to, as it stands: whatever here was not here at the last look is new. */
 function standing(sim: Sim, at: Place): string[] {
   const { flags } = sim.state;
   if (at === 'quests') {
     const { open, leads } = tasks(sim);
-    return [...open.map((t) => `${t.id}:${flags[questKey(t.id)]}`), ...leads.map((t) => `${t.id}:0`)];
+    return [...open, ...leads].map((t) => t.id);
   }
   if (at === 'feats') return sim.state.feats ?? [];
-  if (at === 'bag') return Object.keys(sim.p.inv).filter((id) => sim.p.inv[id] > 0);
+  // (Herbs and meat are what they were the last time: only what can be used or put on is worth a look.)
+  if (at === 'bag') return Object.keys(sim.p.inv).filter((id) => sim.p.inv[id] > 0 && USEFUL.has(sim.content.items[id]?.kind));
   if (at === 'map') return Object.keys(flags).filter((k) => (k === 'goal' || k.startsWith('goal.')) && flags[k]).map((k) => `${k}:${flags[k]}`);
   return sim.content.perks.filter((k) => (sim.p.skills[k.skill]?.lv ?? 0) >= k.lv).map((k) => k.id);
 }
 
 /** What is new there. */
 export function fresh(sim: Sim, at: Place): string[] {
-  const seen = sim.state.looked?.[at] ?? [];
+  // (A game saved when a quest was news at every step of it wrote the step after its name.)
+  const seen = (sim.state.looked?.[at] ?? []).map((k) => (at === 'quests' ? k.split(':')[0] : k));
   return standing(sim, at).filter((k) => !seen.includes(k));
 }
 

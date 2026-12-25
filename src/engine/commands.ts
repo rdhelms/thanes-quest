@@ -12,7 +12,7 @@ import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
 import { aliases, matches } from './parser';
-import { featsPage, fresh, goalsPage, look, rewardLine } from './goals';
+import { featsPage, fresh, goalsPage, look, renown, rewardLine } from './goals';
 import { all, fire, questKey, might, reach, run, speak, test } from './rules';
 import { leaveLine } from './leave';
 import { plainly } from './plainly';
@@ -334,7 +334,7 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   lines.push(
     pair('Health', of(p.hp, p.maxHp), 'Mana', of(p.mp, p.maxMp)),
     pair('Stamina', of(p.sp, p.maxSp), 'Day', String(Math.floor(sim.state.tick / DAY_LENGTH) + 1)),
-    pair('Score', String(sim.state.score), '', ''),
+    pair('Renown', String(renown(sim).points), '', ''),
     '',
     sim.text('growth'),
     PAGE_BREAK,

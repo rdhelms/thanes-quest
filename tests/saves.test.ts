@@ -89,7 +89,9 @@ describe('games saved in the past', () => {
       for (const [k, v] of Object.entries(was.flags)) if (k.startsWith('quest:')) {
         const q = content.quests[k.slice(6)];
         expect(q, k).toBeDefined();
-        expect(state.flags[k], k).toBe(v);
+        // (The Elder's word about the sledge was once done before the burial it promised: it waits for that now.)
+        const early = k === 'quest:bounty' && was.flags['bier.gone'] && !was.flags['bier.buried'];
+        expect(state.flags[k], k).toBe(early ? 3 : v);
         if (v && Number(v) !== q.done) expect(q.stages[Number(v)], `${k} at ${v}`).toBeDefined();
       }
       // Nothing put down anywhere is gone.

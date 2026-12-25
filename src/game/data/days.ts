@@ -20,7 +20,7 @@ export const since = (flag: string, n?: number): Cond => {
 const HOMES = { at: ['hall', 'inn', 'village', 'barrow', 'farm', 'home_*'] };
 const UNLAID: Cond[] = [{ flag: 'boy.home' }, { not: { flag: 'boy.laid' } }];
 const layHim = (how: string): Effect[] => [
-  { set: 'boy.laid' }, { sound: 'quest' },
+  { big: true }, { set: 'boy.laid' }, { sound: 'quest' },
   { say: `${how} It takes every back there is to move the great stone, and yours is one of them.\n\nYou carry him in, under Tova's blanket, to the place that was kept swept. He weighs nothing.` },
 ];
 /** "All of us", Marta said: whoever carried him home and was away that morning has been waited for, whatever the hour. */

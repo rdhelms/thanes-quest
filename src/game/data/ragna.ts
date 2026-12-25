@@ -22,7 +22,7 @@ const NEWS = ' She is under the Toft stone, by the barrow door.';
 
 /** She is brought over, as the Thane stands there. */
 const bury = (how: string): Effect[] => [
-  { set: 'bier.buried' }, { set: 'bier.seen' }, { run: 'bierHome' }, { set: 'bounty.news', to: NEWS }, { muster: true }, { sound: 'quest' },
+  { big: true }, { set: 'bier.buried' }, { set: 'bier.seen' }, { run: 'bierHome' }, { set: 'bounty.news', to: NEWS }, { muster: true }, { sound: 'quest' },
   { say: `${how} The old man cries, and does not wipe it.\n\nThere are stones to carry, up to the barrow. Marta carries one, and Odd two at a time, and then doors open, and half the village is carrying them. Nobody asked it to.\n\nWhen it is done the old man takes the key from round his neck, and hangs it on the cairn. Then they go back over the bridge, the way they came.` },
 ];
 

@@ -76,8 +76,8 @@ export function learnUse(sim: Sim, use: string): void {
   sim.state.flags[`cast.${use}`] = true;
   const spell = use.split('.')[0];
   practiseOnce(sim, `cast.${use}`, school(sim, spell), 10);
-  sim.note(sim.content.spellwork!.words.learned.replace('%s', sim.content.spells[spell]?.name ?? spell).replace('%d', def.does));
-  if (first) sim.note(sim.content.spellwork!.words.first);
+  sim.tip(sim.content.spellwork!.words.learned.replace('%s', sim.content.spells[spell]?.name ?? spell).replace('%d', def.does));
+  if (first) sim.tip(sim.content.spellwork!.words.first);
 }
 
 /** What is known of what a spell does, and how much more there is to find. */

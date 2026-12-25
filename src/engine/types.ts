@@ -192,8 +192,10 @@ export type Cond =
 export type Effect =
   /** `held`: the picture stays as it is at these words, even if they are the last of the rule (see Sim.telling). */
   | { say: string; held?: true }
-  /** A passing hint under the picture; does not stop play. */
+  /** A passing hint under the picture; does not stop play. One that begins "Tip:" waits for a quiet moment. */
   | { note: string }
+  /** What is happening here is a big moment: nothing earned or explained is shown until it is well over (see Shell.hushed). */
+  | { big: true }
   | { set: string; to?: Value }
   | { add: string; n: number }
   /** Into the pack; whatever will not fit is left on the ground, to be fetched. `took` is a passing hint, given only if all of it was taken. */
@@ -876,6 +878,8 @@ export interface FeatDef {
   /** So many of something: a flag's number, the flags under a prefix, or runewords, perks or stories finished. */
   count?: { n: number; flag?: string; under?: string; of?: 'words' | 'perks' | 'quests' };
   secret?: boolean;
+  /** Not listed until this is so (or it is done): somebody who fights nobody is not asked for a hundred fights. */
+  when?: Cond[];
 }
 
 /** What the player had seen of each thing when they last looked at it (see goals.ts). */
@@ -1936,6 +1940,8 @@ export interface Content {
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   feats?: FeatDef[];
+  /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
+  big?: Cond[][];
   /** How the player is known, by how much renown they have: every step after the first earns a reward. */
   renown?: { at: number; title: string }[];
   /** Replies when nothing else understood the command. */
@@ -2209,7 +2215,7 @@ export type SimEvent =
   | { t: 'talk'; char: string }
   /** A passing remark that does not stop play. */
   /** `sign`: something a foe has begun, to be read and answered before anything else is. */
-  | { t: 'note'; text: string; sign?: true }
+  | { t: 'note'; text: string; sign?: true; aside?: true; heard?: string }
   /** Something heard: which sound, how loud (1 if absent), from which side (-1 to 1), and how high (1). */
   | { t: 'sound'; id: string; vol?: number; pan?: number; k?: number }
   /** A fire that catches, lies down flat and goes out: where its foot is, and how far off the ground. */
@@ -2227,7 +2233,9 @@ export type SimEvent =
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */
   | { t: 'page'; title: string; lines: string[]; heads?: number[]; board?: Board }
   /** Something earned: points alone, a feat done, or a new name for the player (which has a reward with it). */
-  | { t: 'gain'; k: 'points' | 'feat' | 'rank'; points: number; name?: string }
+  | { t: 'gain'; k: 'points' | 'feat' | 'rank'; points: number; name?: string; did?: string }
+  /** A big moment is being told (an effect of the same name). */
+  | { t: 'big' }
   /** The player has asked to see the map. */
   | { t: 'map' }
   /** A choice to be made from a list: each row sends a line, or opens a list of its own. */
