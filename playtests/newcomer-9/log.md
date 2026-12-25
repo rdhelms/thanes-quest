@@ -688,3 +688,41 @@ Most costly first.
 21. **The seat.** Remembered "Not there". Fair as a puzzle, badly placed as a button.
 
 I never used the hint book and never needed one.
+
+## Against the bar
+
+**"Wow."** Reached three or four times: the breath and the fire; the spears; SOL tearing the snowstorm open; the coal. Not reached by the bag, the shop lists, the achievements.
+I should be careful with this. I cried at two things, and I'm soft about sick children, which is what this story is made of. Somebody who isn't might only find it sad.
+
+**Deep.** Yes. "TAKE IT, IF YOU HAVE FURTHER TO GO THAN I DO." "Nobody told me there was a child. I had salve." Everybody has a life I only saw the edge of.
+
+**Vast.** Half. The map after the climb looked huge, and the walk to the gate felt it. But I mostly crossed the same five screens north and south, and places with nothing to say when tapped make it smaller.
+
+**Stories that stay.** Yes. It all comes back at the end, the seat, the cup, the swept place, the coal, and nobody explains it.
+
+**The writing, both ways.** Best: "She has been breathing out since midwinter." "I'd forgotten it was so small." "Silver doesn't burn." Worst: "It is the best noise you have heard in this valley" (I'd just heard it); "Echo: Speaking a runeword gives a little
+strength back to your spells"; "That's a prime one, that. Not a mark on it" about my house.
+Do people sound alike? Marta, Tova, Odd and Fenn don't, I'd know them with the names off. But a lot of the rest share one dry, clipped, sad-funny voice: the camper's "Eleven. I've counted them every night" and Runa's "I went up on the roof to
+count it. Eleven" came two minutes apart and could be swapped. And everything is forty: forty years' sweeping, forty years since Fenn's wife, forty winters on the pedlar's frame.
+
+**For anyone?** For me, yes. No fight in the whole game that I couldn't pay, talk to, feed or stand still for. I never touched the sword.
+
+**What I noticed of the workings**
+- *The cold:* makes a fire feel wonderful. Nags you to light one before you've got a flint.
+- *Weather:* storms are beautiful and hide my little man.
+- *Animals:* the hare, and deer that really do go where the words say they go. Delighted.
+- *Plants:* picked frostcaps, sold one for 2. Barely noticed.
+- *Making things:* boots, a stool, two roofs. Delighted.
+- *Magic:* three words and each one is a key to something. Delighted. Never confusing.
+- *Telling people the news:* the best thing in it after the story.
+- *A home:* yes please. More.
+- *Underground:* never saw any.
+- *Score, renown, rewards, achievements:* in the way. "+5", "Winter Blood", "You are now known as RENOWNED" landed on top of the four best moments. I couldn't tell you what one of them did.
+- *Red badges:* the first one was useful. By the second evening it was my email.
+- *The list of things to do and the flags on the map:* very good. I get lost everywhere and I was hardly lost here.
+- *Buttons:* they move, over ground you can walk on. And "Breathe on the coal" sits among them with no "are you sure", when making a pair of boots does ask.
+- *Speed:* title in about two seconds, back in my game in about two, taps answered at once.
+
+**What I can't judge:** sound and music, I had none. A real phone in a real hand, a thumb, a screen in sunlight, a battery. I never turned the phone sideways, never wanted to.
+
+**The one change that would do most:** leave the big moments alone. No trophy, tip, title or reward on screen until I've walked away from them, and let me stand at the ford for Ragna. If it has to be a small one: make the coal ask first.
