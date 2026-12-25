@@ -158,3 +158,52 @@ have heard in this valley." I know. You don't have to say it. And a trophy box "
 top of it a second later, with a 6 in a red dot. Like someone clapping in the middle of the last note.
 Puzzle was fair: dead hearth, flint, word, all shown before.
 DOESN'T FIT, small: she makes me Thane. After one day? I fetched a bottle. OK, it's the title of the game.
+
+20:04. Spoke to Odd: "sitting on the edge of the bed with his daughter's foot in his hand, the way you would hold a tool you
+had thought was lost... For once he has nothing to say about iron." Best line in the game so far, I'd
+keep it (maybe cut the last sentence).
+I wanted to ask Tova what she'd been about to say! No button for her (I can't even see her, Odd is sitting on top
+of her in the picture). So I tried Type for once: it says "Say or do anything", with little ready answers, like texting. I
+wrote "ask tova what she was going to say" and got: "Asleep... Breathing in and out, like anybody. Let
+her." It understood me! That was a treat. Still want to know though.
+The ring: "The Elder before me gave me that ring and a broom. You can have the ring." Ha!
+The cup nobody knows who for, the place in the barrow swept for ninety years for nobody, the seat I wasn't let sit on.
+THEORY: somebody is missing and everybody has forgotten who.
+The list says talk to Marta for the next story, "Where the Wind Stops". I've asked her five things now and
+don't know which one is it. Nine choices.
+
+20:05. Left the feast and there is a last scene with Marta. A coal in a horn box that takes me home from anywhere
+(for someone who gets lost: thank you). "As far as you know, nothing has ever been made to bring you back anywhere."
+Nice, that one's quiet.
+DOESN'T FIT: then she says the whole Thane / ring and a broom / swept it forty years thing, which she had JUST told me,
+word for word, when I tapped "The ring" and "The barrow" at the party five minutes ago. Same punchline twice.
+Cost: this was meant to be the moving bit and I was thinking "you said". And the good end line,
+"You can have the ring. I'll keep the broom", had already been used up.
+And after that the girl's awake and watching me.
+
+20:05. Tova: "Have you got a name?" No. "Then you're Biscuit." HA. I'm keeping it. I laughed out loud at
+that. And there it is on her list, "What she was going to say": "It's gone." Of course it is. She's seven.
+"I remember it was a very long breath." I'm going to bed on that one, it's gone eleven.
+
+## Retelling
+
+(first evening, about an hour)
+
+So there's this village in the snow where all the fires have gone out, and you turn up, nobody knows who you are, not even you.
+And the old woman in charge asks you "who would miss you?", and when you can't think of anybody she says "Good."
+So you think she's the villain. She sends you to get medicine for a little girl, and on the way you find out what
+she's really doing: she's said a sort of magic word that stops everything, and she's been sitting
+there for nine days holding the girl's last breath in, and it's put out every fire in the valley. And
+she can't stop, because if she stops the girl breathes out. And you have to get her to let go, and
+then you have to light the fire, quick, yourself. And then the girl wakes up and calls you Biscuit.
+
+You just tap where you want to go. I didn't have to fight anybody.
+
+Against the bar: nearest to wow: "She stops", the long white breath, and me hurrying to light the fire, then the whole
+village in the doorway. Furthest from it: Marta telling me the ring and the broom twice in five
+minutes; and standing at her bed knowing the secret and only being able to ask the same two questions.
+What stays: "Things keep, in the cold. That's the trouble with it." And Biscuit.
+
+**The first hour: would she pay $5?** Yes. I'd have paid it at the fire. An hour, one whole story with an ending that
+works, no adverts, no fights, never lost. I'd not ask for my money back. My worry is what's
+next: the list has bears and 100 fights in it, and that's not what I came for.
