@@ -293,3 +293,66 @@ DOESN'T FIT (4h52): the button says "Pay an armful of firewood". I typed `pay an
 DOESN'T FIT (4h54): `ask the reaver about the names on the door` got `"Asgerd."` She told me her name, because I'd said "names". Funny, but wrong; and the menu row "The door" had the good answer.
 
 Theory 5: everything that moves goes north and stops. Whoever is up there said ISKA and never stopped saying it, like Marta, to keep somebody. The dead are going to listen. The question is who they were holding.
+
+### 4h55 to 5h06: past the end of the map, to the Gate
+
+I was meant to be going south for the sun's name. I kept going north instead, because there were dead people walking beside me and I wanted to know where to. I'd call this the best ten minutes I've had in a game this year. In order:
+
+- Through the nick. "There is a road here that nobody made: only feet, year on year, all of them north." (shots/walking-with-the-dead.png)
+- Next ridge, the two gate towers on the skyline. "all those feet, and not a heel mark pointing back."
+- Next, the towers bigger. "Rag, and frozen leather, and a button." (shots/eagle-shelf.png) Every screen the thing on the horizon is drawn nearer. I've been able to see those towers since hour four and I am walking up to them.
+- Next, a white fog comes down as I arrive, and the wall is just dots, and at the bottom of it there are darker dots, and they are people. "At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round." (shots/dead-at-the-wall-in-fog.png) I went cold. Actual wow, said out loud. The fog was weather, I think, and not staged, which makes it better.
+- `look at the dead`: "Men and women, old and young, in the clothes they died in... You walk the length of them."
+- The Gate. (shots/the-gate.png) "dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved."
+
+I thought: *relieved*. I'm the Thane. I have a ring. So I typed `show the ring to the guards`:
+
+> "Every head in the row turns to it. The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits. When nothing comes he steps back into his place and lifts his spear."
+
+And `relieve the guards`: "the start of a word, as if he were waiting for you to say the rest of it."
+
+Nobody told me I could do either of those. That is the best thing a parser has done for me since I was about ten. "Then at your mouth, and waits" is the whole puzzle, told by a dead man, without a word. Now I am going south for the sun's name because *I* want it and not because Fenn sent me. It took the quest log's errand and turned it into my own idea.
+
+Would it have worked with buttons only? No button for the ring. A clicker gets "It looks at you the way a door looks at you" (also good) and a fight he loses, I suppose.
+
+DOESN'T FIT (4h56): Asgerd says "Stand still and most of them go by." I typed `stand still`: The game does not know the word "still".
+DOESN'T FIT (4h44): `follow the dead`: "The dead do not hear you." It took "follow" for talking to them. Following was exactly what I went on to do.
+Oddity: I said ISKA at two walkers on the Eagle Shelf, to see if stillness would stop them. They don't seem to have noticed and nor did the text. The one creature in the world whose whole story is about that word. I would have liked a sentence.
+
+MOMENT, for the record: 5h03, the fog and the wall; 5h05, the ring.
+
+### 5h06 to 5h16: home by the coal, telling Marta
+
+The coal refused me one ridge from the gate ("not while something is trying to kill you") with a single dead walker that the text had just told me "has not turned for you". Waited, worked. Small thing. "the snow, the cold and the long way back all fold up like a letter" is a lovely line and I'm glad the trick exists.
+
+I brought Marta seven pieces of news. "The dead stand at the last wall":
+
+> Marta is counting; you can see it. "Did they look cold?" You say you could not tell. "No," says Marta. "It's a foolish question."
+
+That's as good as anything in the hall scene. Also "the Elder before me gave me that ring and a broom. You can have the ring." And the sweeping: forty years, fifty years, "She didn't know who for... I don't either. I sweep it." So the empty swept place, the filled cup and the ring are all kept for one person who never came back. I'm sure of it now.
+
+And Tova, forbidden to go on naming me: "My da's Odd. So you can be Even. Don't tell her." Actual laugh.
+
+DOESN'T FIT (5h14): I told Marta about the gate, and she asked ME a question, the best question anybody has asked me: "Did they look at it? The ring?" And there is no way to say yes. I tried `tell marta the guards knew the ring`: "You've said. It was more of a shock the first time." It's the one thing I came home bursting to tell. Cost: high, in the sense that it would have been a scene.
+
+## Retelling (clock 5h16)
+
+*(as I'd tell it to somebody over the washing up)*
+
+"Right, so I told you they made me Thane, and it's a job nobody's had for longer than the hall's been standing. The old woman says, here's a ring, I got it with a broom. There's a cup on the table that's always filled and nobody drinks it, and in the barrow there's a place she's swept for forty years with nobody in it, and she doesn't know who it's for. And the winter keeps getting worse, and the wizard on the ice reckons it's the same word the old woman was using to keep the little girl from dying, only somebody much bigger is doing it, a long way north. He wants me to go south first and find the sun's name.
+
+"I went north. I couldn't help it. There's this dead tree you can see from everywhere, and I thought it was a gallows. It isn't. The raiders hang up their own mothers in it so the dead won't get up and walk away from them. And the dead do walk. I walked with them. They go past you with snow on their shoulders and they don't look. You go up through a gap where some people are burning their own town hall a beam at a time and won't burn the door because everybody's name's on it, and you go on north, and at the end there's a wall, and it was foggy, and there were hundreds of them standing with their noses against the rock, waiting. And a gate, with soldiers who've been dead for God knows how long and nobody's ever told them they can stop.
+
+"So I showed them the ring. I just typed it. And one of them came out and looked at it like a clerk, and looked at me, and then he looked at my *mouth*. He was waiting for the password. So now I'm going to get the password.
+
+"What I think: the last Thane went up there and is still holding on to somebody. The dead go because they're called to stop and they can't get in. I'm going to have to tell somebody to let go again, and this time it won't be a nice old lady with a kid who coughs."
+
+### Against the bar (5h16)
+
+**Nearest to wow:** the fog at the wall, then the ring. Before today it was the hall. This is bigger than the hall because no one was telling me a story, I was walking.
+
+**Furthest from it:** inventory, and the shop menus. An hour ago I was dropping books on a doorstep to buy deerskins. And the parser when it grabs the wrong word at the worst time ("tell the chief the dead will rest").
+
+**What would stay with me:** MOTHER cut in the bark. The jaw working. "Did they look cold?"
+
+**Pay?** At this point yes, $20, without thinking.
