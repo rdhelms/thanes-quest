@@ -83,7 +83,7 @@ const items: Record<string, ItemDef> = {
   harefoot: { id: 'harefoot', weight: 1, name: "hare's foot", nouns: ['harefoot', 'trinket'], kind: 'trinket', mods: { stamina: 50 }, look: "A white hare's foot on a cord, for luck and for wind. Its last owner must have run out of one or the other." },
   antlers: { id: 'antlers', weight: 1, name: "hart's-horn charm", nouns: ['antlers', 'trinket'], kind: 'trinket', mods: { stamina: 40, regen: 10 }, look: "A tine from the white hart's antler, pierced for a cord. Whoever wears it does not tire as other people tire, and mends a little as they walk." },
   ember: {
-    id: 'ember', weight: 0, keep: 'You would sooner leave your own hand behind. It is the way home.', name: 'hearth-ember', nouns: ['ember'], kind: 'misc',
+    id: 'ember', weight: 0, keep: 'You would sooner leave your own hand behind. It is the way home.', name: 'hearth-ember', nouns: ['ember'], kind: 'misc', dear: 'There is no other, and no getting it back.',
     look: "A little box of horn. Inside, on a bed of ash, one coal from the Elder's hearth. A coal knows its own hearth: breathe on it and it brings you back to that one. It takes one, and what one can carry. The box is warm in your hand. As far as you know, nothing has ever been made to bring you back anywhere.",
     use: [{ run: 'emberHome' }],
     offer: { label: 'Breathe on the coal', say: 'use ember', if: [{ quiet: true }, { afield: true }, { due: 'ember.ready' }] },

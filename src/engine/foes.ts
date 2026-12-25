@@ -11,6 +11,7 @@ import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
 import { parseWild } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { ground, placed } from './heard';
+import { only } from './leave';
 import { all, run } from './rules';
 import { PH, PW, footOf } from './scene';
 import type { Sim } from './sim';
@@ -739,7 +740,7 @@ export function fightOffers(sim: Sim): { label: string; line: string }[] {
   if (men.length && p.gold > 0) out.push({ label: `Give them ${ransom(sim)} silver to stop`, line: 'yield' });
   const beast = hungry(sim);
   const m = beast && meat(sim);
-  if (beast && m) out.push({ label: `Throw ${the(defOf(sim, beast)).replace('snow ', '')} your ${sim.content.items[m].nouns[0]}`, line: 'throw them some meat' });
+  if (beast && m) out.push({ label: `Throw ${the(defOf(sim, beast)).replace('snow ', '')} ${only(sim, m)}`, line: 'throw them some meat' });
   if (foes.some((a) => isBeast(defOf(sim, a))) && canTorch(sim)) out.push({ label: `Swing the torch (${TORCH} breath)`, line: 'swing the torch' });
   if (foes.some((a) => !a.ai.heard && !defOf(sim, a).undead && (temperOf(sim, defOf(sim, a))?.noise || a.hp < (a.ai.max ?? defOf(sim, a).hp) * 0.6))) out.push({ label: `Shout (${SHOUT} breath)`, line: 'shout at them' });
   const frost = sim.content.spells.frost;

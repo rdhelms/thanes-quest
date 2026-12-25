@@ -618,6 +618,8 @@ export interface ItemDef {
   use?: Effect[];
   /** Used up by using it. */
   consumed?: boolean;
+  /** There is no other, and no getting it back: what is asked before a button gives it up (see sure.ts). */
+  dear?: string;
   /** What happens when somebody tries to put it on, for a thing that is not for wearing. */
   /** Not carried but following: drawn at the hero's heel, as this. */
   follows?: CharSpec;

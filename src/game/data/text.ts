@@ -114,6 +114,12 @@ export const text: Record<string, string> = {
   rankUp: 'You are now %s. There is a reward to choose: see QUESTS.',
   rewardOwed: 'You have a reward to choose. Type CLAIM HEALTH, CLAIM STAMINA or CLAIM MANA for %s more of it, for good.',
   rewarded: 'Your %s goes up to %n.',
+  // Asked before a button does what a finger might not have meant (see sure.ts).
+  'sure.away': 'This takes you straight back to %s, however far that is.',
+  'sure.food': 'You have nothing else to eat but %s.',
+  'sure.last': 'That is the only %s you have.',
+  'sure.silver': 'That will cost you %s of your %n silver.',
+  'sure.no': 'Not now',
   noReward: 'There is no reward waiting for you. Renown earns them: finish quests and achievements.',
   // The Elder's work. {bounty.x} is filled in from what she has asked for.
   'bounty.offer.camp': '"Reavers have made a camp at a place the trappers call {bounty.name}, {bounty.way} of here, and every week they come a little nearer. I won\'t have them at my doors in the spring. See to it, and there\'s {bounty.pay} silver for you."',

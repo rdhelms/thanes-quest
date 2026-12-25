@@ -37,17 +37,19 @@ const food = (sim: Sim): string | undefined => sim.content.settle?.food.find((id
 /** All the meat, fish and cheese carried, counted together. */
 const larder = (sim: Sim): number => (sim.content.settle?.food ?? []).reduce((n, id) => n + (sim.p.inv[id] ?? 0), 0);
 
+/** Meat that would be thrown or cooked, as a button says it. */
+export const only = (sim: Sim, item?: string): string => (!item ? 'some meat' : larder(sim) === 1 ? 'your only food' : `your ${sim.content.items[item].name}`);
+
 /** A button's words with who is here and what it will cost put into them: "Throw the wolf your only food", "Pay them 40 silver to leave here" (once they have named it). */
 export function offerLabel(sim: Sim, label: string): string {
   if (!label.includes('{')) return label;
-  const only = (item?: string): string => (!item ? 'some meat' : larder(sim) === 1 ? 'your only food' : `your ${sim.content.items[item].name}`);
   const list = keepers(sim, 'meat');
   const name = (sim.content.enemies[list[0]?.ref]?.name ?? '').replace(/^the /, '').replace(/^snow /, '');
   const alike = list.every((a) => a.ref === list[0].ref);
   return label
     .replace('{beast}', list.length === 1 ? `the ${name}` : !alike ? 'the beasts' : name === 'wolf' ? 'the wolves' : `the ${name}s`)
-    .replace('{meat}', only(food(sim)))
-    .replace('{cooks}', only(Object.keys(sim.p.inv).find((id) => sim.p.inv[id] > 0 && sim.content.wildlife?.words[`cook.${id}`])))
+    .replace('{meat}', only(sim, food(sim)))
+    .replace('{cooks}', only(sim, Object.keys(sim.p.inv).find((id) => sim.p.inv[id] > 0 && sim.content.wildlife?.words[`cook.${id}`])))
     .replace('{silver}', sim.state.flags[`asked.${sim.state.room}`] ? `${asked(sim, keepers(sim, 'silver').length)} silver ` : '');
 }
 

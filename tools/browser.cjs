@@ -79,7 +79,8 @@ const serve = async () => {
       else if (a.up) { await page.keyboard.up(a.up); }
       else if (a.wait) { await page.waitForTimeout(a.wait); }
       else if (a.click) { await page.mouse.click(a.click[0], a.click[1]); }
-      else if (a.tap) { await page.touchscreen.tap(a.tap[0], a.tap[1]); }
+      // (No finger comes down sooner than this after the last, and the game takes one that does for the last tap over again: src/steady.ts.)
+      else if (a.tap) { await page.waitForTimeout(420); await page.touchscreen.tap(a.tap[0], a.tap[1]); }
       else if (a.touchHold) {
         // A finger held down on one spot, as a thumb on the walking pad or the Guard button.
         const [x, y, ms] = a.touchHold;
@@ -94,6 +95,7 @@ const serve = async () => {
         // A button of that name first: words in the story pane can hold the same letters.
         const button = page.getByRole('button', { name: a.tapText, exact: true }).filter({ visible: true }).first();
         const el = (await button.count()) ? button : page.getByText(a.tapText, { exact: !!a.exact }).filter({ visible: true }).first();
+        await page.waitForTimeout(420);
         await el.tap({ timeout: 3000 });
       }
       else if (a.shot) { const f = path.join(CACHE, a.shot + '.png'); await page.screenshot({ path: f }); out.push(f); }

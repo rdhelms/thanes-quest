@@ -16,6 +16,7 @@ import { all, questKey } from './rules';
 import { howMany } from './price';
 import { type Flame, PH, PW, footOf } from './scene';
 import { spellOffers } from './spellwork';
+import { sure } from './sure';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import { goodbye } from './tidings';
 import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, MoveDef, SimEvent } from './types';
@@ -137,6 +138,8 @@ const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 's
 const KEEP_EVERY = 100;
 /** The most things offered at once. The first ten can be had by a digit key. */
 const OFFERS = 16;
+/** For how many ticks a number that has just changed still means what it did: less than anybody could have read it in. */
+const SETTLE = 6;
 /** How near somebody must be to be offered a word with (depth counting double): the player goes up to them to say it. */
 const TALK = 84;
 
@@ -1403,8 +1406,8 @@ export class Shell {
     // never the start of a line: a number pressed a moment late would otherwise sit on the line
     // and quietly turn every number after it into typing. Further along a line it is only a digit.
     else if (this.digits && !this.input && key.length === 1 && key >= '0' && key <= '9') {
-      const offer = this.suggest().find((o) => o.key === key);
-      if (offer) this.submit(offer.line, 'offered');
+      const line = this.numbered(key);
+      if (line) this.submit(line, 'offered');
     }
     else if (key.length === 1 && this.input.length < MAX_INPUT) this.input += key;
     else return false;
@@ -1533,6 +1536,8 @@ export class Shell {
     this.remember(`> ${line}`);
     if (how === 'typed') line = this.offered(line);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
+    const o = how === 'offered' && this.suggest().find((x) => x.line === line);
+    if (o && this.unsure(line, o.label)) return;
     if (this.blow(line)) return void this.tally[how]++;
     const r = this.sim.parser.parse(line);
     this.tally[how]++;
@@ -1545,6 +1550,34 @@ export class Shell {
     else if (verb === 'quit') this.menu();
     else if (verb === 'inventory' && r.ok && !r.nouns.length) this.bag();
     else this.send(line);
+  }
+
+  /**
+   * The offer a number stands for. Numbers move along as things come and go, so a key pressed just
+   * as they did means what it stood for a moment before, if that can still be done, or else nothing.
+   */
+  private numbered(key: string): string | undefined {
+    const now = this.suggest();
+    const line = now.find((o) => o.key === key)?.line;
+    const { was, at } = this.numbers;
+    if (this.uiTick - at > SETTLE || was === null || was[key] === line) return line;
+    return now.some((o) => o.line === was[key]) ? was[key] : undefined;
+  }
+  private numbers: { now: Record<string, string> | null; was: Record<string, string> | null; at: number } = { now: null, was: null, at: 0 };
+  /** Keep note of what the numbers stand for, whenever it changes. */
+  private renumber(list: Offer[]): void {
+    const { numbers: n } = this;
+    const now = Object.fromEntries(list.flatMap((o) => (o.key ? [[o.key, o.line]] : [])));
+    if (n.now && Object.keys({ ...n.now, ...now }).every((k) => n.now![k] === now[k])) return;
+    this.numbers = { now, was: n.now, at: this.uiTick };
+  }
+
+  /** An offer that would spend what there is no getting back, or go a long way in a breath, asks once first. True if it has. */
+  private unsure(line: string, label: string, picked = false): boolean {
+    const ask = sure(this.sim, line, label, picked);
+    if (!ask) return false;
+    this.modals.push({ k: 'list', title: ask, lead: true, items: [label, this.sim.text('sure.no')], sel: 1, cancel: true, pick: (i) => void (i === 0 && this.send(line)) });
+    return true;
   }
 
   /** A button's own words, typed, are the button: "pay an armful of firewood", "go deeper". Anything else is left as it is. */
@@ -1697,6 +1730,7 @@ export class Shell {
     const flask = fixed.find((o) => o.line === drink.line);
     const front = flask && p.hp < p.maxHp && this.pressed() ? [flask] : [];
     const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
+    this.renumber(shown);
     if (shown.length <= OFFERS) return shown;
     // Too many: spells are dropped from the end before anything else.
     const isSpell = (line: string): boolean => line === 'cast' || p.spells.some((id) => line === `cast ${id}` || line.startsWith(`cast ${id} at`));
@@ -1932,6 +1966,7 @@ export class Shell {
       pick: (i) => {
         const a = acts[i];
         if (!a) return this.bag(id);
+        if (this.unsure(a.line, a.label, true)) return;
         // Something that is not used up by this comes back to the bag afterwards.
         if (!it?.consumed) this.after.push({ to: 'bag', item: id, room: sim.state.room });
         this.send(a.line);
