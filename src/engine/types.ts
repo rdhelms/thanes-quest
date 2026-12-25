@@ -1016,6 +1016,8 @@ export interface VaultPiece {
   up?: PropKind;
   down?: PropKind;
   hums?: HumDef[];
+  /** Nothing drips here, though it does in the rooms about it. */
+  dry?: true;
 }
 
 /** What can be heard of a room under the ground, in it and through the doors either side: the first that holds. */

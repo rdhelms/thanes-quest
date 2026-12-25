@@ -666,6 +666,23 @@ they can get. A broom stands in the corner, and the floor has been swept. The na
 with the chisel left under it. ORUN shows a ring worn in the floor by somebody walking it round and
 round, then two marks where somebody knelt.
 
+**Under a ruined tower.** The vault with the coffins is only the top of it: a stair goes on down.
+Whoever built the towers meant to be able to sit in one all winter. First is a cistern the width of
+the floor, fed by the melt off the hill, with a board on a chain that lets it all down a cut. It can
+be waded (which puts out a torch), frozen (ISKA, Frost), or let down. ORUN shows where the cut goes:
+past every floor, to come out over the door of the strongroom, so that it could be drowned before it
+was taken. Under some towers the side of the hill has since fallen in on the next floor, and a white
+bear sleeps there on a bed of heather with an iron-bound box for a pillow; the snow in the gap can be
+dug or melted through, and is then a way in and out. Below that is a gallery where the wind off the
+gap puts out any flame but three lamps, set back in niches by somebody who knew about it. Under some
+there is the watch's room, with a hearth whose flue goes up inside the tower wall, and bunks that
+burn. Then a long hall whose floor falls to a drain choked with silt: dry, two of the dead walk it;
+once the water is let down it is drowned and they are gone, until the drain is cleared. At the
+bottom are bars of old silver, each as much as anybody can well carry (Odd buys them), a chest, and
+an alcove behind a fall of ice that no fire or word will shift. When the winter breaks the ice goes
+by itself, the cistern runs over, the hall floods, the bear has gone out, and the alcove can be
+reached.
+
 **An old mine.** In a face of rock, an adit boarded and barred from the inside, its nails bent over
 toward the outside, and warm air coming out between the boards. Inside, a tally of days cut in a
 post in rows of seven, the hand changing twice; a gallery dipped full of black water that has never

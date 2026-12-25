@@ -46,6 +46,8 @@ function crossing(wet: Cond[], iced: Cond[], how: { deep: string; freeze: string
   return [
     { on: 'iska', if: wet, do: [{ set: '{room}.frozen' }, { say: `ISKA. ${how.freeze}` }] },
     { on: 'cast frost', aim: { at: 'freeze the water', use: 'water', nouns: ['tarn', 'water'] }, if: wet, do: [{ set: '{room}.frozen' }, { say: how.freeze }] },
+    { on: ['sol', 'cast flame'], aim: { at: 'melt the ice', use: 'thaw', nouns: ['tarn', 'water'], quiet: true }, if: [...iced, near('water', 66)], do: [{ set: '{room}.frozen', to: false }, { say: 'The ice goes grey under your boots, and sings; and you are off it, faster than you came, before it lets go of the walls. Black water again, with a skin of slush turning on it.' }, { goto: '{room}', x: how.to[0], y: 132, dir: 'right', stay: true }] },
+    { on: ['sol', 'cast flame'], if: iced, do: [{ set: '{room}.frozen', to: false }, { say: 'The ice goes grey, and sings, and lets go of the walls; and then it is black water again, with a skin of slush turning on it.' }] },
     { on: 'cast light', aim: { at: 'light the water', use: 'floor', nouns: ['tarn', 'water', 'ground'] }, if: [...wet, not(flag('{room}.lit'))], do: [{ set: '{room}.lit' }, { say: how.light }] },
     { on: WADE, if: iced, do: [{ say: 'It is ice now. Walk across.' }] },
     { on: WADE, if: [...wet, BUSY], do: [{ say: 'Not with that about.' }] },
@@ -200,7 +202,8 @@ const den: VaultPiece = {
     { on: DIG, if: [not(OPENED), near('breach', 60), BUSY], do: [{ say: 'Not with that about.' }] },
     { on: DIG, if: [not(OPENED), near('breach', 60)], do: [{ run: 'pass', arg: 300 }, { set: '{room}.out' }, { set: 'hero.pose', to: 'kneel' }, { say: 'You dig, a handful at a time, and lay each one down as if it were eggs. It is the best part of an hour. Then your hand goes through into nothing, and cold air comes in round it, and there is a way out into the snow.' }] },
     { on: DIG, if: [not(OPENED)], do: [{ say: 'You are not close enough.' }] },
-    { on: ['cast flame'], aim: { at: 'melt the snow', use: 'thaw', nouns: ['snow', 'breach'] }, if: [not(OPENED), near('breach', 120)], do: [{ set: '{room}.out' }, { say: 'The snow in the gap sags, and runs, and slides down in one wet piece with hardly a sound, and there is a way out into the open air.' }] },
+    { on: 'veth', if: [not(OPENED), near('breach', 130)], do: [{ set: '{room}.out' }, { say: 'VETH. The snow in the gap goes out like a cork, a long way, and the day comes in after it. There is a way out now into the open air. The bed creaks.' }] },
+    { on: ['sol', 'cast flame'], aim: { at: 'melt the snow', use: 'thaw', nouns: ['snow', 'breach'] }, if: [not(OPENED), near('breach', 120)], do: [{ set: '{room}.out' }, { say: 'The snow in the gap sags, and runs, and slides down in one wet piece with hardly a sound, and there is a way out into the open air.' }] },
     { on: ['open chest', 'take chest'], if: [boxed], do: [{ say: 'Empty. You saw to that.' }] },
     { on: ['open chest', 'take chest'], if: [BUSY], do: [{ say: 'Not with that about.' }] },
     { on: ['open chest', 'take chest'], if: [near('box', 40)], do: [{ set: '{room}.box' }, { gold: 0.5 }, { sound: 'take' }, { score: 3, id: '{room}.box' }, { say: 'The lid gives. Inside, in a rotten cloth, is {p50} silver, and it is warm.' }, { give: 'potion', took: 'And a red draught, unbroken. It has been slept on for years.' }] },
@@ -249,7 +252,7 @@ const gallery: VaultPiece = {
     { enter: true, if: [{ lit: false }], do: [{ note: 'By the arch, at shoulder height, your hand finds a niche, and a lamp in it.' }] },
     { on: LIGHT_LAMPS, if: [LAMPS], do: [{ say: 'They are lit.' }] },
     { on: LIGHT_LAMPS.filter((l) => l !== 'cast flame'), if: [near('lamps', 70), SPARK], do: [{ run: 'until', arg: '{room}.lamps=9600' }, { say: 'You put your hands right into the niche, out of the wind, and strike a light, and the wick takes it. Then you carry a flame along to the next behind your hand, and the next. Three lamps, burning straight up; and now there is a room here, and a way on out of it.' }] },
-    { on: 'cast flame', aim: { at: 'light the lamps', use: 'hearth', nouns: ['lamp'] }, if: [not(LAMPS)], do: [{ run: 'until', arg: '{room}.lamps=9600' }, { say: 'The flame runs along the wall and leans into the niches one after another, and in each it leaves a light behind it. Three lamps, burning straight up; and now there is a room here, and a way on out of it.' }] },
+    { on: ['sol', 'cast flame'], aim: { at: 'light the lamps', use: 'hearth', nouns: ['lamp'] }, if: [not(LAMPS)], do: [{ run: 'until', arg: '{room}.lamps=9600' }, { say: 'The flame runs along the wall and leans into the niches one after another, and in each it leaves a light behind it. Three lamps, burning straight up; and now there is a room here, and a way on out of it.' }] },
     { on: LIGHT_LAMPS, if: [near('lamps', 70)], do: [{ say: 'You have nothing to light them with.' }] },
     { on: LIGHT_LAMPS, do: [{ say: 'The lamps are by the way in. You are not close enough.' }] },
     { on: ['light torch', 'use torch'], if: [has('torch'), not(STILL)], do: [{ say: 'The pitch catches, and the wind takes it off again. Nothing will burn here in the open.' }] },
@@ -273,6 +276,7 @@ const LIT: Rule['do'] = [{ run: 'until', arg: '{room}.fire=4800' }, { warm: 60 }
 
 const guard: VaultPiece = {
   id: 'guard',
+  dry: true,
   bright: [FIRE],
   look: 'Here the watch slept: a hearth with a flue that must go up inside the tower wall, bunks two high, and a table with a board for some game cut into the top of it. It is dry.',
   lookWhen: [{ if: [FIRE], look: 'Here the watch slept, and there is a fire in their hearth. A table with a board for some game cut into the top of it, places for bunks along the wall; and it is warm.' }],

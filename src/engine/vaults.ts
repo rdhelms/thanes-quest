@@ -220,7 +220,7 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
   });
   const props: PropDef[] = [{ ...(piece.up ?? below.ends.up), x: UP_X, y: FLOOR }, ...(last ? [] : [{ ...(piece.down ?? below.ends.down), x: DOWN_X, y: FLOOR }]), ...fill(piece.props)];
   const zoned = [...fill(piece.zones ?? []), ...(piece.when ?? []).flatMap((w) => fill(w.props ?? []).map((p) => ({ x0: p.x - (p.w ?? 30) / 2, x1: p.x + (p.w ?? 30) / 2, y0: p.y - 4, y1: p.y + 4 })))];
-  props.push(...dress(below, dice, props, [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y0 }))], zoned, fill(piece.spawns ?? [])));
+  props.push(...dress(piece.dry ? { ...below, dress: below.dress?.filter((d) => d.prop.t !== 'drip') } : below, dice, props, [...things, ...doors.map((d) => ({ x: (d.x0 + d.x1) / 2, y: d.y0 }))], zoned, fill(piece.spawns ?? [])));
   // Now and then, something growing in the dark down here, to be gathered (Content.brew), by dice of its own.
   const under = c.brew?.under;
   const grows = under && c.brew!.plants[under.item] && c.items[under.item];

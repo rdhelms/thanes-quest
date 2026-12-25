@@ -286,7 +286,9 @@ the game:
 - **People.** Three live out at lone steadings (a trapper, an old hunter, a herb-wife). Each
   trades, tells what lies nearby, and has something they want and something worth having.
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
-  are worn one at a time.
+  are worn one at a time. The stair goes on down: three to six levels more, where what is done on one
+  tells on the others (water let out at the top fills the bottom), a wind that takes a torch, and
+  silver by weight. The thaw makes another place of it.
 - **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
   barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
   something in the way that the place explains and more than one way past it, and something at the
@@ -595,11 +597,12 @@ The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see 
 `VaultPiece` in `src/engine/types.ts`, and `src/engine/vaults.ts`). Each has a way in, placed in the
 wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
 dice pick which, so no two are alike. The rooms themselves are in `src/game/data/below.ts`, which is
-fetched on its own, as are the pictures of them (`src/engine/under.ts`, `deep.ts`). A piece's `on` holds the way on shut until it is got past.
+fetched on its own, as are the pictures of them (`src/engine/under.ts`, `deep.ts`, `tower.ts`). The one with no way in of its own (`undercroft`, rooms in
+`src/game/data/tower.ts`) lies under every ruined tower. A piece's `hums` are what LISTEN hears of it, there and from next door. A piece's `on` holds the way on shut until it is got past.
 Each room also varies its walls and floor, and the kind's `dress` scatters a few things (roots,
 pots, a lamp niche) where they leave the way, the finds and the doors clear.
-`tests/vaults.test.ts` checks every vault near home and plays some of each kind to the bottom with
-nothing but the buttons.
+`tests/vaults.test.ts` and `tower.test.ts` check every one near home and play some of each kind to the
+bottom with nothing but the buttons.
 
 ## QA tools
 

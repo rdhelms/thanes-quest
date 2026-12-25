@@ -126,6 +126,13 @@ describe('under the towers', () => {
     expect(say(cold.sim, 'iska')).toMatch(/Now it is a floor/);
     expect(say(cold.sim, 'pull the chain')).toMatch(/behind it is ice/);
     expect(say(cold.sim, 'look')).toMatch(/thick enough to walk on/);
+    // Melted again by somebody standing on it: they are off it in time.
+    cold.sim.teach('word:sol');
+    cold.sim.drain();
+    [cold.sim.p.x, cold.sim.p.y] = [165, 132];
+    cold.sim.p.cd = {};
+    expect(say(cold.sim, 'sol')).toMatch(/you are off it/);
+    expect(cold.sim.p.x).toBeLessThan(118);
     // Let down: it fills the hall, and takes the dead that walk there with it, until the drain is cleared.
     const down = within('cistern', 80, 120);
     expect(say(down.sim, 'pull the chain')).toMatch(/filling/);
@@ -240,8 +247,9 @@ describe('under the towers', () => {
 
   it('is another place after the thaw: water in it, the bear gone, and what the ice was keeping', () => {
     const { sim, here } = within('strong', 160, 120);
-    for (const w of ['flame']) sim.teach(`spell:${w}`);
-    expect(say(sim, 'melt the ice')).toMatch(/It wants a spring/);
+    sim.teach('word:sol');
+    sim.drain();
+    expect(say(sim, 'sol')).toMatch(/It wants a spring/);
     expect(say(sim, 'break the ice')).toMatch(/It wants a spring/);
     sim.state.flags['winter.broken'] = true;
     expect(say(sim, 'look')).toMatch(/ice has gone from the back wall/);
