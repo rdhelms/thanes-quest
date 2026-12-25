@@ -467,3 +467,43 @@ Then I offered to trade and got: "To go?" They look at each other. "Fifteen silv
 - DOESN'T FIT (costly): the best human moment of the last hour turned out to be a stamp. The first time it was three men with a shrug. The second time it's the game. Now I don't believe the first lot either.
 - DOESN'T FIT: the camp's fire is burning, drawn, smoking. I'm Chilled. SIT BY THE FIRE: "You look at the fire, and decide to stay on your feet." GO TO FIRE: "A crow watches you do it, and says nothing", and I hadn't moved. There's no crow. No button for this fire; the button offers to MAKE A FIRE beside it.
 - DOESN'T FIT: "a heap of other people's things." SEARCH HEAP: "A rough camp: hide tents, a fire pit, and a heap of other people's things." Nothing drawn, nothing to have. I paid fifteen silver for a robbers' camp and there's not so much as a spoon in it. That was the clearest invitation in the game to look for somebody's story (whose things?) and it's wallpaper.
+
+## 3h42 to 4h05. The Silent Circle, Brekka's, the Greyback
+
+(The play tool's helper stopped for a minute here; the game carried on where it was. Nothing lost.)
+
+The Silent Circle: "somebody still comes: there is a sprig of pine laid on top, fresh." The nearest living person is a day off, and that makes it land. Red moss: "The stone under it is pale, like skin under a bandage." Lovely. READ RUNES, with runes cut a foot high on four stones in the picture, makes me kneel and pray instead. The prayer is fine ("you could count the needles on a pine across the valley"). I wanted the runes.
+
+- DOESN'T FIT: map, The Grey Crags, which is named on the map, flagged, and which I've climbed. "You can walk straight to the places named on the map." It won't. (THEORY: because of the bear. Then say so.)
+
+Walked to Brekka's. "The dead are walking... They go by. All one way, like geese that have got it wrong: north." That's the best line anyone's had about them. "I've no skins to sell to dead men." And of the bear: "He landed once on Stone." I asked who Stone was, and she looks at the peg by the door, where a collar hangs. Two and two. Didn't say "my dog".
+
+Then the bear. "A grey bear the size of a hay-cart, old, with his ribs showing through the fur. A white scar runs across his face from brow to jaw, and the eye under it is white as well." I felt it then: he's old and starving and I'm here to kill him.
+
+The fight was the first one I had to think about. Bow first ("Your arrow goes where the Greyback was when you loosed it", good), then he was on me behind a tree and I was losing at parry-and-chop, so I threw fire: "The Greyback yelps at the fire and bolts from it." Then ISKA to hold him, and shoot what can't move. So magic, word, bow and blade all did a different job. That is a system. "The Greyback goes down like a wall falling. For a moment the crags are very quiet. Then, somewhere, a crow starts telling everyone."
+
+- Small DOESN'T FIT: in the fight my health bar went from about half back to full without my drinking anything. Glad of it; no idea why.
+- DOESN'T FIT: I SKIN BEAR and am told "When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you." The one animal in the game I did feel something about, and it tells me I don't.
+
+Brekka. She goes and gets the hide and stitches it while I wait. Then: "Then she opens her other hand. In it is a dog's tooth, broken off short, yellow with age. 'It was in the scar,' she says... 'He couldn't see on that side. He couldn't hunt. So he followed my lines, and ate what I'd caught for him.'" She threads the tooth on the collar. "Stone did that," she says. "Good dog."
+
+I put the laptop down for a second. I had the scar, the collar, the thin ribs and the peg an hour ago and never added them up. That's surprising and inevitable, and it goes both ways at once: her dog made her enemy, she's been feeding him six years, and she's proud of the dog. No box told me it was sad. I think it's the best side quest I've played since the Bloody Baron, and it's about a sixth of the words. A hard editor might cut "She sits a while, turning it over." Nothing else.
+
+And then the next key opened her shop: "It's seven silver. I don't give credit to people who walk about out here." Straight on top of "Good dog." Let the scene end.
+
+- DOESN'T FIT (costly, because of where it falls): straight after "Good dog", LOOK AT COLLAR: "You see nothing like that here." It's what the whole scene was about, and it's on a peg by the door. ASK BREKKA ABOUT GREYBACK: "You've had Greyback," says Brekka. "Ask for something I haven't already given you." As if he were an item. She was threading his tooth's worth of history on a collar one minute ago.
+- DOESN'T FIT: it's dark, the screen's icing over and says Cold, I've just done what she's wanted for six winters, and there's no way to ask her for a place by her fire. GO IN: "Not here, at any rate." I slept in her yard next to a fire I lit myself.
+
+## Stopped, 01:57 (4 h 08 on the game's clock)
+
+Good place to stop: bear done, camped at Brekka's, saved. It's late and I've been at it a lot longer than I meant to. I would open this again tomorrow, no question, and I'd be thinking about the dead with their noses to the rock while I was making coffee.
+
+## Retelling (4 hours)
+
+So there's this village where every fire's gone out, and it turns out it's the old woman in charge. She's got a word that makes things hold still and she's using it, all day and night, to stop a little girl dying, and it's stopping everything. The fires, and the dead. The dead can't get where they're going either. They all walk north and there's a wall, and there's a gate in it with dead men on guard who want relieving, and the ones who missed the gate just stand there against bare cliff with their faces in the rock, like they're waiting for a shop to open. I tried to turn one round. He turned back.
+
+And there was this bear. Trapper woman up north, a bear's been robbing her traps for years, killed her dog. So I go and kill the bear and it's hard, and he's old and thin and blind in one eye. And she goes to skin him and comes back with a dog's tooth. It was in the scar. Her own dog had blinded it, and that's *why* it couldn't hunt, and that's *why* it lived off her traps. And she puts the tooth on the dog's collar and says "Good dog."
+
+I still haven't been to fetch the medicine.
+
+**Against the bar.** New nearest-to-wow: the tooth. Then the dead at the cliff where there is no gate. Furthest: two lots of robbers who sold me two camps in identical words, and Brekka turning into a shop counter while the tooth was still swinging. What stays: "Good dog", and "like geese that have got it wrong".
