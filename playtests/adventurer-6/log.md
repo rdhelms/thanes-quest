@@ -159,3 +159,26 @@ Said it. The snow stops in the air "like seed in a jar", "as fixed as nails", "a
 Sigga's dog simile from two hours ago just closed like a door. THIS is the wow. New number one. And I made it happen myself.
 Even the hostile camper reacts: "It got up. I'd like to know why it lay down."
 So now I'm walking to fetch medicine I know can't be the point, for a woman who told me I can be spared. I really want to talk to Runa.
+(15:08, clock 2h37) RUNA. "And she's breathing?" You think about it. You cannot remember having seen her breathe. "Runa stops pouring for a moment, and then goes on." ... "If," you say. "If," says Runa.
+She's the best voice so far: dry, sideways. "They don't see me. I think they only see what's warm, and I've been cold a long time." "You're looking at the view. Look at your feet." "Never once enjoyed it."
+"Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." So THEORY 2 right. And "You've had your hand on it. I can see that much. Then go and look at that hall again." It knows I read the stone BEFORE I came, and it doesn't tell me the answer. 
+Honest reservation: seventeen lines in her menu, and "Sell a hare (2 silver)" sits next to "The winter Fenn taught her letters". Takes the shine off a bit.
+"Tell them some news" is a nice idea: I told her about Herdis's name. "I shall have to find something else to be gloomy about."
+HAVE the tonic. Going home to look at that hall again. WANT to, urgently.
+DOESN'T FIT: a button says "Cook and eat your hare"; typed "cook and eat hare": 'The game does not know the word "eat".' Ha. No.
+Brewed a warmth draught at Runa's fire. Easy, pleasant. Eh. Feels like a system from another game, though Runa's reason for it is good.
+Going home: "Something has come after you... at the distance wolves keep. Here, at the lip of the valley, it stops." Nice. Even the wolves won't come in.
+Now the hall. (clock 2h43)
+(15:10, clock 2h51) THE HALL. "you hear what they say. You know that word." The frost leans toward the PALLET.
+"ask marta about iska": "'I don't know what you mean,' says Marta, and her lips are still for exactly as long as it takes her to say it." Best line in the game. I'd cut nothing. 
+I put the bottle down, laid the fire, it lay down. "It won't take while I—" and does not finish. Then I typed "tell marta to let go". That's a free-typed sentence at the climax of the story and it WORKED. 
+"If I stop, she breathes out. She has been breathing out since midwinter. And there is no fire in here to breathe in by." "And if it doesn't catch?" You have nothing to say to that. You came here with nothing.
+"When I stop. Not before." She stops.
+And *I* had to light it. "It does not lie down." "The girl's chest does not move. Marta's hand is on it. Then it moves." I held my breath, sitting at a laptop reading a text box.
+"cries, thin and furious. It is the best noise you have heard in this valley." (a hard editor cuts that second sentence. It's telling me.) 
+"Behind you the hall has filled up quietly... It roars." And the picture: shots/it-roars.png  from blue-black to gold, all of them there. WOW. No quotation marks round it.
+Did I see it coming? Yes, for two and a half hours, and that's the point; it's better for it. Surprising bit: she isn't a villain, and that stopping is the brave thing, and that she needed someone she could spare.
+What broke it, a little: between "She stops / the breath going out longer than any breath" and the fire, the game put up Marta's TOPIC MENU ("Tell them some news / Payment / Farewell") and "Speech is now 13." across the bottom. In the middle of a child's last breath. DOESN'T FIT, tonally. Please, please suppress that.
+DOESN'T FIT: hearth ash "nine days cold". It was nine days when I arrived and I've slept out twice since. Halla too still says nine.
+"Thane of Hollowmere": so THAT'S the title. A brass ring. Is that the end? It's less than three hours in. If it stopped here it would be a very good short game.
+Went round the room. Odd "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost... For once he has nothing to say about iron." Halla asleep on her feet: "Nobody wakes her. You do not either." Everybody gets one good beat and the beats are all different. Marta: "Her eyes are on the open door, and the cold coming in at it." OK, there's more. And the cup for nobody is still not explained.
