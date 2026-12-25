@@ -14,7 +14,7 @@ import { spellMatter, spellwork } from './data/spellwork';
 import { fight } from './data/fight';
 import { frontier } from './data/frontier';
 import { crossingFoes, crossingFolk } from './data/crossings';
-import { dawn, since } from './data/days';
+import { boyWaits, dawn, since } from './data/days';
 import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
 import { opening } from './front';
@@ -701,7 +701,7 @@ const quests: Record<string, QuestDef> = {
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
     lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
-    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.' },
+    stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.', 3: 'The reavers from {bounty.name} have taken Ragna to the ford, to be buried in Hollowmere at first light, and you are wanted there. The ford is marked on the map, and you can wait there for the light. Elder Marta will pay you afterwards.{bounty.news}' },
   },
   errand: {
     id: 'errand', name: 'What the Ice Kept', done: 2,
@@ -791,6 +791,8 @@ const rules: Rule[] = [
   { on: ['drop snow'], do: [{ say: 'You pack a snowball, look round for somebody to throw it at, and think better of it.' }] },
   { on: ['enter village', 'enter hall'], do: [{ say: 'It is a long walk, and nobody is going to do it for you. The map shows the way.' }] },
   { on: ['blow ember', 'pet ember', 'light ember', 'warm ember', 'open ember'], if: [{ has: 'ember' }], do: [{ run: 'emberHome' }] },
+  // The boy who was carried home, for whoever was not there the morning after.
+  boyWaits,
   // The thaw comes south behind whoever ended the winter.
   { enter: true, if: [{ flag: 'winter.broken' }, { not: { flag: 'thaw.home' } }], do: [{ run: 'thawComes' }] },
   // Three coals from Halla's fire never get as far as the bridge.
@@ -1061,6 +1063,11 @@ export const content: Content = {
   // The story is over, and the years begin to turn.
   later: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
   mend: [
+    // Ragna's burial was once paid for, and off the map, before she was buried.
+    { if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }, { flag: 'bounty.done' }, { flag: 'bounty.what', is: 'to know what the reavers with the sledge are waiting for at' }], set: { 'bier.owed': true, 'bounty.done': false, 'quest:bounty': 3, goal: false } },
+    { if: [{ flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }], set: { 'goal.ragna': 'ford' } },
+    // The boy was given his place before the feast, whether or not anybody saw it.
+    { if: [{ flag: 'boy.home' }, { flag: 'home.done' }], set: { 'boy.laid': true } },
     // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
     { if: [{ flag: 'bier.buried' }, { not: { flag: 'dawned' } }], set: { 'bier.told': true } },
     // Once, the gate stayed marked on the map after the winter was broken.

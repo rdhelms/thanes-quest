@@ -370,7 +370,7 @@ export const hall: RoomDef = {
         { say: 'Halla is coming down the table with a jug. She sees you, and her hand goes out to the cup, from habit, and moves it out of your way, and sets a horn of ale down where it stood.' },
         ...COMES, { gold: 80 }, { sound: 'quest' },
         { say: 'Marta has looked up. She comes the whole length of the hall, and puts a purse down by your hand, lumpy, as if a good many people had each put something different into it.' },
-        { say: '"We took him up this morning, all of us," she says. "He has the place, under Tova\'s blanket. He weighed nothing." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."' },
+        { say: '"We took him up, all of us," she says. "He has the place, under Tova\'s blanket. He weighed nothing." She straightens her back, which was straight already. "The winter\'s broken, Thane. Eat."' },
         ...GOES, { set: 'home.done' }, { set: 'marta.thaw' }, { heal: 10 }, { score: 5, id: 'thaw.marta' }, { quest: 'north', stage: 8 },
         { win: 'She goes back to her place.', end: true },
       ],

@@ -380,10 +380,12 @@ describe('a Thane', () => {
     bier();
     expect(bot.say('talk to reaver')).toContain('sit where she was told');
     bot.truce.clear();
-    expect(sim.state.flags['bounty.done']).toBe(true);
-    // She is put in the ground at first light, not before.
+    // She is put in the ground at first light, not before, and nobody is paid for it before.
+    expect(sim.state.flags['bounty.done']).toBeFalsy();
     elder();
     expect(bot.say('talk to elder')).toContain('First light');
+    expect(bot.say('ask elder about work')).toContain('First light');
+    expect(sim.state.flags['bounty.room']).toBe(dell);
     bot.door('village');
     expect(sim.state.flags['bier.buried']).toBeFalsy();
     // A first light the Thane did not come to is stood through, and she is brought over when he does.
@@ -391,6 +393,7 @@ describe('a Thane', () => {
     expect(sim.state.flags['bier.buried']).toBeFalsy();
     bot.travel('ford');
     expect(sim.state.flags['bier.seen']).toBeTruthy();
+    expect(sim.state.flags['bounty.done']).toBe(true);
     elder();
     expect(bot.say('talk to elder')).toContain('stone');
     bot.door('village');

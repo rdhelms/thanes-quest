@@ -4,7 +4,7 @@ import type { Value } from '../src/engine/types';
 import behaviours from '../src/game/behaviours.ts?raw';
 import { behaviours as acts } from '../src/game/behaviours';
 import { content } from '../src/game/content';
-import { promises } from '../tools/promised';
+import { kept, promises } from '../tools/promised';
 import { untimely } from '../tools/times';
 import { game, offered, says, type } from './helpers';
 
@@ -74,6 +74,36 @@ describe('first light', () => {
     expect(promises(content, acts)).toEqual([]);
   });
 
+  it('is spoken of as past by nobody until it is, whatever is done first, and can always still be come to', () => {
+    expect(kept(content, acts, 1).bad).toEqual([]);
+  });
+
+  it('is what the Elder pays for: asked for her work the evening before, she says when', () => {
+    // How it went once: the reavers were sent to the ford, and Marta, asked for work, paid for a burial that had not been.
+    const sim = at('hall', LIT);
+    acts.bountyOffer(sim, 'Elder Marta');
+    const dell = String(sim.state.flags['bounty.room']);
+    Object.assign(sim.state.flags, { 'bier.asked': true, 'bier.yes': true });
+    sim.enterRoom(dell, 160, 150);
+    acts.bierGo(sim);
+    expect(type(sim, 'think')[0]).toContain('wanted there');
+    const gold = sim.p.gold;
+    sim.enterRoom('hall', 160, 140);
+    by(sim, 'marta');
+    one(sim, 'talk to elder');
+    expect(one(sim, 'ask elder about work')).toContain('First light');
+    expect(sim.p.gold).toBe(gold);
+    expect(sim.state.flags['goal.ragna']).toBe('ford');
+    sim.enterRoom('ford', 230, 150);
+    one(sim, 'wait for first light');
+    expect(sim.state.flags['bier.buried']).toBe(true);
+    expect(sim.state.flags['goal.ragna']).toBeFalsy();
+    sim.enterRoom('hall', 160, 140);
+    by(sim, 'marta');
+    expect(one(sim, 'ask elder about work')).toContain('You were there');
+    expect(sim.p.gold).toBeGreaterThan(gold);
+  });
+
   it('is when Ragna Toft is buried, and can be waited for at the ford', () => {
     const sim = at('ford', RAGNA, 230, 150);
     expect(sim.rs.actors.some((a) => a.ref === 'mournerman')).toBe(true);
@@ -95,6 +125,17 @@ describe('first light', () => {
     expect(sim.drain().map((e) => ('text' in e ? e.text : '')).join()).toContain("won't bring her over without you");
     expect(sim.state.flags['bier.buried']).toBe(true);
     expect(sim.state.flags['bier.seen']).toBe(true);
+  });
+
+  it('is not when the boy is given his place, if whoever carried him home is away: he waits for them', () => {
+    const sim = at('wild_3_0', { ...LIT, 'winter.broken': true, 'winter.tick': 1, 'sol.said': true, 'boy.home': true });
+    acts.pass(sim, 'dawn');
+    acts.pass(sim, 'dawn');
+    expect(sim.state.flags['boy.laid']).toBeFalsy();
+    sim.drain();
+    sim.enterRoom('village', 160, 150);
+    expect(says(sim.drain()).join()).toContain('They have waited');
+    expect(sim.state.flags['boy.laid']).toBe(true);
   });
 
   it('is when the boy is given his place, with whoever carried him home there', () => {

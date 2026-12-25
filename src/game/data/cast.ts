@@ -9,7 +9,7 @@
 
 import type { CharDef, Cond } from '../../engine/types';
 import { since } from './days';
-import { RAGNA_HOME, RAGNA_KNOWN, WAITING } from './ragna';
+import { OWED, RAGNA_HOME, RAGNA_KNOWN, WAITING } from './ragna';
 
 const ask = (who: string, label: string, topic: string, when?: Cond[]): { label: string; say: string; if?: Cond[] } => ({ label, say: `ask ${who} about ${topic}`, ...(when ? { if: when } : {}) });
 
@@ -379,7 +379,7 @@ export const chars: Record<string, CharDef> = {
         say: `There is smoke from every roof, and frost on the inside of the shutters all the same. Marta is looking at it.\n\n"It's still the coldest winter anyone can remember," she says. "It's colder every day. I can count, Thane. One hearth doesn't mend that." Her eyes go to the bed on the far side of the fire, where Tova is pretending to be asleep. "Next winter will be colder than this one. She'll be eight." She turns round. "Go up past Gorm's to the tarn, at the top of the valley, and ask Fenn why. He'll tell you it's my fault. He'll be half right."`,
         do: [{ quest: 'north', stage: 1 }, { score: 2, id: 'north.start' }, { set: 'goal.fenn', to: 'tarn' }, { note: 'The tarn is marked on your map.' }],
       },
-      { if: [since('boy.home'), { not: THAW }], say: `"He has the place," says Marta. "Under Tova's blanket. He weighed nothing."` },
+      { if: [{ flag: 'boy.laid' }, { not: THAW }], say: `"He has the place," says Marta. "Under Tova's blanket. He weighed nothing."` },
       { if: [{ flag: 'boy.home' }, { not: THAW }], brief: true, say: `Marta has not taken up her mending again. "We'll take him up to the barrow in the morning, all of us," she says. "Tova says he's to keep the blanket. I said he could."` },
       // The reavers with the sledge want her asked.
       {
@@ -388,8 +388,9 @@ export const chars: Record<string, CharDef> = {
         do: [{ set: 'bier.yes' }, { set: 'bounty.news', to: ' Marta says they may bring her to the ford at first light, with their spears left on the far side, and she can lie under the Toft stone by the barrow door.' }],
       },
       { if: [{ flag: 'bier.yes' }, { not: { flag: 'bier.gone' } }, { not: { flag: 'bier.fought' } }], say: `"The ford, at first light, and the spears on the far side," says Marta. "Go and tell him. He's sat in the snow long enough."` },
-      { if: [...WAITING, { flag: 'bier.light' }], say: `"They're at the ford," says Marta. "I've been down. He won't bring her over without you. He says it was you that asked for her."` },
-      { if: WAITING, say: `"First light," says Marta. "I'll be there. Then I'll pay you."` },
+      { if: [...WAITING, { flag: 'bier.light' }, { not: { flag: 'bounty.done' } }], say: `"They're at the ford," says Marta. "I've been down. He won't bring her over without you. He says it was you that asked for her."` },
+      { if: OWED, say: `"First light," says Marta. "I'll be there. Then I'll pay you."` },
+      { if: [...WAITING, { not: { flag: 'bounty.done' } }], say: `"First light," says Marta. "At the ford. I'll be there, and so will you."` },
       { if: [{ flag: 'bounty.done' }], say: 'Marta looks up from her mending, and reads the answer in how you are standing.', do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
       { if: [{ quest: 'north', is: 1 }, { not: { flag: 'bounty.room' } }], say: `"I sent you to the tarn to ask Fenn why. It's up past Gorm's." Marta bites off a thread. "If you'd sooner be paid than told, I've other work for a Thane. Ask."` },
       { if: [{ quest: 'north', is: 2 }, { not: { flag: 'bounty.room' } }], say: `"He's told you it's somewhere you'd sooner not go." Marta bites off a thread. "It always is. Go when you're fit to, not before. If you want work meanwhile, ask."` },
@@ -412,7 +413,7 @@ export const chars: Record<string, CharDef> = {
       boy: [
         SIT_FIRST,
         { if: CAME, say: SHE_CAME },
-        { if: [since('boy.home')], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing."` },
+        { if: [{ flag: 'boy.laid' }], say: `"He has the place. We took him up, all of us, under Tova's blanket; he weighed nothing."` },
         { if: [{ flag: 'boy.home' }], say: `"In the morning," says Marta. "All of us."` },
         { say: `"Which boy? Hollowmere has a few, and every one of them is in somebody's way."` },
       ],
@@ -434,7 +435,7 @@ export const chars: Record<string, CharDef> = {
       ],
       barrow: [
         { if: CAME, say: SHE_CAME },
-        { if: [{ flag: 'boy.home' }, THAW], say: `"He has the place. We took him up the next morning, all of us, under Tova's blanket; he weighed nothing." Marta looks at the fire. "It was swept for more than him. There's room beside him yet, and I sweep it. It isn't for you or me to say that nobody's coming."` },
+        { if: [{ flag: 'boy.laid' }, THAW], say: `"He has the place. We took him up, all of us, under Tova's blanket; he weighed nothing." Marta looks at the fire. "It was swept for more than him. There's room beside him yet, and I sweep it. It isn't for you or me to say that nobody's coming."` },
         { if: [{ flag: 'sol.said' }, THAW], say: `"I went up the morning the wind changed, and swept as far as the stone. They'll open it for me in the spring, and I shall do the rest. It isn't for you or me to say that nobody's coming."` },
         { if: [LIT], say: `"They open it for me spring and autumn. I've swept one place in it for forty years, with nobody in it. The Elder before me swept it for fifty. She didn't know who for." Marta looks at the fire. "I don't either. I sweep it."` },
         { say: `"It's where we put our dead. I don't intend to have it opened this winter."` },
@@ -456,6 +457,9 @@ export const chars: Record<string, CharDef> = {
         { say: `"She lives down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
+        // She pays for what is finished, and that is not until the old reaver's mother is under her stone.
+        { if: [...OWED, { flag: 'bier.light' }], say: `"They're at the ford, and he won't bring her over without you. See her home first," says Marta. "Then I'll pay you."` },
+        { if: OWED, say: `"First light," says Marta. "At the ford. When she's under her stone, I'll pay you."` },
         { if: [{ flag: 'bounty.done' }], say: `"You have the look of someone who has come to be paid."`, do: [{ run: 'bountyPay', arg: 'Elder Marta' }] },
         // Once the year goes round, there is only what people truly want.
         { if: [{ country: 'on' }, { not: { flag: 'bounty.room' } }], say: '', do: [{ run: 'country', arg: 'Elder Marta' }] },

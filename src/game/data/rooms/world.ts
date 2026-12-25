@@ -767,7 +767,7 @@ export const ridge: RoomDef = {
 /** The woman with the ring came home by the coal, and Hollowmere has carried her up here. */
 const CAME: Cond[] = [{ flag: 'coal.given' }, THAW];
 /** Or the boy was carried home alone, and has been given the place that was kept swept. */
-const LAID: Cond[] = [{ flag: 'boy.home' }, { any: [{ flag: 'boy.laid' }, THAW] }];
+const LAID: Cond[] = [{ flag: 'boy.laid' }];
 const boyLaid = <T extends { if: Cond[] }>(came: T): T => ({ ...came, if: LAID });
 
 export const barrow: RoomDef = {
