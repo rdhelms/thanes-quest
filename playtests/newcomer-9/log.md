@@ -362,3 +362,10 @@ axe while I'm holding his wife's necklace. What stays: "I'd forgotten it was so 
 
 20:24, 2 h 03 on the clock (really more like an hour and three quarters, the list-reading is overcounted). Annoyed, late, bed.
 Would she open it tomorrow without being reminded? Yes, though it was nearly no. The news with Marta saved it. She wants her hut back.
+
+## 20:24 Third evening
+
+Continue, two seconds, and it says at the top what I was in the middle of. Useful, long. First question: does the map let me hop back to my hut?
+No hopping, the map only names places. BUT it shows The Giant's Table WITHOUT a flag, right above my hut (little red flag). So the place with the two marked stones
+WAS the Giant's Table! I walked right across it and tapped a stone and nobody told me. DOESN'T FIT / cost: I left the one place I was looking for
+without knowing I'd been. (I took it in a hurry, three taps in one go, so a name may have come up and gone. But the stone I tapped said nothing.)
