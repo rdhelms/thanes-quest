@@ -24,7 +24,7 @@ import { all, questKey, run } from './rules';
 import { priced } from './price';
 import { PH, PW, Recent, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
-import type { LayerDef,
+import type { LayerDef, PropDef,
   GearSlot, Kept,
   ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
@@ -203,9 +203,12 @@ export class Sim {
       const fire = campProps(this, id);
       // Prints stand out to eyes made clear by a draught, or by the Light spell.
       const plain = sharpEyed(this);
+      const thaw = thawDrawn(this, id, def.kind);
+      // Whatever was made of snow is gone by the summer.
+      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t));
       const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
-      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: unbroken(this, id, def.props) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
-      thawScene(sc, thawDrawn(this, id, def.kind), [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
+      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id)])));
+      thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
   }
@@ -954,7 +957,7 @@ export class Sim {
     // walking with a thumb held down goes straight on through it without noticing.
     const sent = this.sentTo(id);
     const place = sent || named(this, id);
-    this.out.push({ t: 'room', id, ...(place ? { place: def.name, halt: first || sent } : {}) });
+    this.out.push({ t: 'room', id, ...(place ? { place: thawed(this, def.name), halt: first || sent } : {}) });
     if (said) this.say(said);
     // Arriving somewhere one was sent is worth saying.
     if (sent) this.note(this.text('atGoal', def.name));

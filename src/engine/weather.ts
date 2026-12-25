@@ -15,17 +15,18 @@ import { hasPerk } from './growth';
 import { mix } from './noise';
 import { windowNear } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
-import { thawAt, thawedSince, thawing } from './thaw';
-import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef } from './types';
+import { thawAt, thawedSince, thawing, yearNow, type Season } from './thaw';
+import type { Content, Cond, LayerDef, RoomDef, Rule, SkyDef, SkyKind, SpawnDef, ThingDef, WeatherDef } from './types';
 
 // ---------------------------------------------------------------------------------------------
 // What the weather is, when
 
 const seqs = new WeakMap<object, SkyKind[]>();
 
-/** The weather in the country in a given spell, counted from the start of the game; or from the end of the winter, with the thaw's own table. */
-function spell(c: Content, k: number, thaw = false): SkyKind {
-  const w = thaw ? c.weather!.thaw! : c.weather!;
+type Table = Pick<WeatherDef, 'first' | 'next'>;
+
+/** The weather in the country in a given spell, counted from the start of the game; or, with a table of its own, from the end of the winter, or from the start of a season. */
+function spell(c: Content, k: number, w: Table = c.weather!): SkyKind {
   let seq = seqs.get(w);
   if (!seq) seqs.set(w, (seq = []));
   while (seq.length <= k) {
@@ -58,8 +59,24 @@ export function skyAt(sim: Sim, tick = sim.state.tick): SkyKind {
   const now = Math.floor(Math.max(0, tick) / slot);
   if (!thawing(sim)) return spell(sim.content, now);
   // Above the snow line, the thaw's rain falls as snow.
-  const k = spell(sim.content, Math.max(0, now - Math.floor(thawedSince(sim) / slot)), true);
+  const y = yearNow(sim, tick);
+  if (y && y.season !== 'spring') return spell(sim.content, Math.floor(y.into / slot), yearly(sim, y.season, y.n));
+  const k = y?.n ? spell(sim.content, Math.floor(y.into / slot), yearly(sim, 'spring', y.n)) : spell(sim.content, Math.max(0, now - Math.floor(thawedSince(sim) / slot)), sim.content.weather!.thaw!);
   return k === 'rain' && !thawAt(sim) ? 'snow' : k;
+}
+
+const tables = new WeakMap<object, Map<number, Table>>();
+/** The weather of one season of one year: each begins in its own way, and no two years go on the same. */
+function yearly(sim: Sim, season: Season, n: number): Table {
+  const w = sim.content.weather!;
+  const own = season === 'spring' ? w.thaw! : sim.content.year!.weather[season];
+  let all_ = tables.get(own);
+  if (!all_) tables.set(own, (all_ = new Map()));
+  let t = all_.get(n);
+  // (A year of its own is told by where in its first spells it starts.)
+  const skip = (n >> 2) % Math.max(1, own.first.length - 2);
+  if (!t) all_.set(n, (t = { first: own.first.slice(skip), next: own.next ?? w.next }));
+  return t;
 }
 
 /** The weather out in the country just now, wherever the player is. */
@@ -68,8 +85,10 @@ export const skyNow = (sim: Sim): SkyKind => skyAt(sim);
 /** A kind of weather as it is here: the winter's, or the thaw's where that has got to. */
 function defOf(sim: Sim, k: SkyKind): SkyDef {
   const w = sim.content.weather!;
-  const mild = w.thaw?.kinds[k];
-  return mild && thawAt(sim) ? { ...w.kinds[k], ...mild } : w.kinds[k];
+  const mild = thawAt(sim) ? w.thaw?.kinds[k] : undefined;
+  const y = yearNow(sim);
+  const own = y && y.season !== 'spring' ? sim.content.year!.weather[y.season].kinds?.[k] : undefined;
+  return mild || own ? { ...w.kinds[k], ...mild, ...own } : w.kinds[k];
 }
 
 /** Is there weather out in the country at all: a game with it, and either the winter still on or a thaw with weather of its own. */

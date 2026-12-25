@@ -22,6 +22,8 @@ const LIT: Cond = { flag: 'hearth.lit' };
 const COLD: Cond = { not: LIT };
 /** The thaw has reached Hollowmere. */
 const THAW: Cond = { flag: 'thaw.home' };
+/** The snow has gone, or is going: in the spring the winter broke in, and in every year after it, until it snows again. */
+const RUNS: Cond = { thaw: 1 };
 /** Everybody is up at the hall: the night the hearth was lit, or the feast for the thaw. */
 const FEAST: Cond = { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] };
 const HOME: Cond = { not: FEAST };
@@ -43,7 +45,7 @@ export const ford: RoomDef = {
   look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the one thread of smoke. A signpost leans beside the path.',
   lookWhen: [
     { if: WAITING, look: 'A plank bridge leads north over black water, toward the smoke of eleven roofs. On this side of it three reavers stand by a sledge, and do not cross.' },
-    { if: [THAW], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
+    { if: [RUNS], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
     { if: [LIT], look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
   ],
   scene: { ...fordScene, when: ragnaFord.when },
@@ -91,7 +93,7 @@ export const village: RoomDef = {
   lookWhen: [
     { if: [{ flag: 'hall.thaw' }], look: "Hollowmere, with a drip at every eave. Snow slides off the thatch in long soft slabs and lands with a thump. In the square stands a figure made of the last good snow, with a very straight back and a scrap of purple wool at its neck. There is nobody about. There is noise coming from the hall, and light, and the smell of a feast." },
     { if: [{ flag: 'hall.feast' }], look: "Hollowmere, at night, with every door standing open and nobody at home. They are all up at the Elder's hall, where there is a light in the smoke-hole for the first time in nine days." },
-    { if: [THAW], look: "Hollowmere, with smoke at every roof and a drip at every eave. The snow has drawn back from the doors and left the square brown and wet. The Elder's hall is to the west, the inn east of it. The forge is roaring, the well-rope is running, and two children are building something out of the last good snow." },
+    { if: [RUNS], look: "Hollowmere, with smoke at every roof and a drip at every eave. The snow has drawn back from the doors and left the square brown and wet. The Elder's hall is to the west, the inn east of it. The forge is roaring, the well-rope is running, and two children are building something out of the last good snow." },
     { if: [{ flag: 'hearth.lit' }], look: "Hollowmere, with smoke standing straight up from every roof. The Elder's hall is to the west, the inn east of it; between them the smith's forge is roaring, and people look up as you pass and nod. Somebody has swept the snow from the well." },
   ],
   lookParts: [
@@ -139,7 +141,7 @@ export const village: RoomDef = {
       // While the fires are out, Sigga's board of dough stands in the square.
       { if: [COLD], props: [{ t: 'table', x: 262, y: 160 }] },
       {
-        if: [THAW],
+        if: [RUNS],
         props: [
           { t: 'hall', x: 14, y: 116, w: 112, v: 'thaw' },
           { t: 'hall', x: 204, y: 112, w: 96, v: 'thaw' },
@@ -161,16 +163,16 @@ export const village: RoomDef = {
   things: [
     {
       id: 'well', nouns: ['well', 'water'], x: 196, y: 154, reach: 36, look: 'A stone well with a little roof of its own. The water far below is black and perfectly still.',
-      lookWhen: [{ if: [THAW], look: 'A stone well with a little roof of its own. The water far below is black and moving, and the stones round the lip are wet from all the buckets that have come up today.' }],
+      lookWhen: [{ if: [RUNS], look: 'A stone well with a little roof of its own. The water far below is black and moving, and the stones round the lip are wet from all the buckets that have come up today.' }],
     },
     {
       id: 'bucket', nouns: ['bucket', 'rope'], x: 196, y: 154, reach: 36, look: 'The bucket is frozen to the rope, and the rope to the windlass.',
-      lookWhen: [{ if: [THAW], look: 'The rope runs, and the bucket comes up full.' }],
+      lookWhen: [{ if: [RUNS], look: 'The rope runs, and the bucket comes up full.' }],
     },
     {
       id: 'hall', nouns: ['hall', 'roof'], x: 69, y: 120, reach: 70, look: "A long hall of old logs under a deep roof, with crossed beams at each gable. There is no smoke at its roof. A man is sitting on the step.",
       lookWhen: [
-        { if: [THAW], look: "The Elder's hall, with the thatch showing dark and wet where the snow has slid off it, and water running from the eaves in a row of bright threads." },
+        { if: [RUNS], look: "The Elder's hall, with the thatch showing dark and wet where the snow has slid off it, and water running from the eaves in a row of bright threads." },
         { if: [{ flag: 'hearth.lit' }], look: "The Elder's hall: old logs, a deep roof, and crossed beams at each gable. There is smoke at the roof again." },
       ],
     },
@@ -197,7 +199,7 @@ export const village: RoomDef = {
     {
       id: 'smoke', nouns: ['smoke'], x: 252, y: 116, reach: 400, look: "One grey thread, from the inn's roof and no other, going straight up.",
       lookWhen: [
-        { if: [THAW], look: 'Smoke from every roof, and bending now, because there is a wind.' },
+        { if: [RUNS], look: 'Smoke from every roof, and bending now, because there is a wind.' },
         { if: [LIT], look: 'Good thick smoke from every roof, going straight up.' },
       ],
     },
@@ -235,24 +237,24 @@ export const village: RoomDef = {
     { on: ['take woodpile', 'take log'], if: [{ has: 'log' }], do: [{ say: 'One dry log, and the kindling off it. It is enough to lay a fire with.' }] },
     { on: ['take woodpile', 'take log'], do: [{ say: 'You are not close enough.' }] },
     { on: ['knock door', 'open door'], do: [{ say: 'Nothing in Hollowmere is locked. Nobody has anything left worth stealing, and everybody would know by supper.' }] },
-    { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], if: [THAW], do: [{ say: 'You haul up a bucket and drink from your hands. It is so cold it makes your teeth ring, and it is the best thing you have ever tasted.' }, { heal: 3 }] },
+    { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], if: [RUNS], do: [{ say: 'You haul up a bucket and drink from your hands. It is so cold it makes your teeth ring, and it is the best thing you have ever tasted.' }, { heal: 3 }] },
     { on: ['drink water', 'drink well', 'take water', 'use well', 'use bucket', 'pull rope'], do: [{ say: 'The rope will not move and the bucket will not come up. Winter has the well and is not giving it back.' }] },
     { on: 'climb tree', do: [{ say: 'You get a boot on the lowest bough. It drops its entire load of snow down your neck, and you reconsider.' }] },
     { on: 'iska', if: [COLD], do: [{ say: 'ISKA. Nothing in the square was moving for the word to stop. But over the inn the one thread of smoke kinks in the middle, like a reed in a current, and is a long moment straightening.' }] },
     { on: 'iska', if: [FEAST], do: [{ say: 'ISKA. The noise from the hall stops dead, for as long as one word lasts. Then it starts up again, louder.' }] },
     { on: 'iska', do: [{ say: 'ISKA. Every head in the square turns. "We had enough of that at midwinter," says a voice, not quite under its breath. Nobody looks toward the hall as they say it.' }] },
     { on: 'veth', do: [{ say: 'VETH. Shutters bang, a dog starts up three roofs away, and the snow slides off the inn in one piece. You resolve to practise somewhere with fewer witnesses.' }] },
-    { on: 'sol', if: [THAW], do: [{ say: 'SOL. For the space of a breath it is noon in Hollowmere, and every eave runs at once.' }] },
+    { on: 'sol', if: [RUNS], do: [{ say: 'SOL. For the space of a breath it is noon in Hollowmere, and every eave runs at once.' }] },
     { on: 'sol', do: [{ say: 'SOL. For the space of a breath it is noon in Hollowmere: hard shadows, bright roofs, a child laughing out loud at it. Then it is winter again. But people stand a little straighter for a while afterwards.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The word shows you the village as it is, which is mostly as it looks. But tucked up under the gable-beam of the hall there is a bundle of rowan twigs bound with red thread, to keep ill luck off; and another over the inn door; and one, very small and very new, tied to the well-rope. Somebody here still believes. You find you are glad of it.' }] },
-    { enter: true, if: [THAW], do: [{ show: 'snowman' }] },
+    { enter: true, if: [RUNS], do: [{ show: 'snowman' }] },
     // A horse found on a sledge a long way out, for somebody the right size for it.
     {
       on: ['give horse boy', 'give horse', 'give horse girl'], if: [{ has: 'toyhorse' }, { near: 'boy', d: 60 }],
       do: [{ lose: 'toyhorse' }, { set: 'boy.horse' }, { sound: 'take' }, { say: 'The boy takes the horse in both hands and examines the chewed ear with professional interest. "Somebody loved this," he says. He puts it inside his tunic, where it will be warm, and goes back to the eyes with one hand.' }],
     },
     { on: ['attack snowman', 'push snowman'], do: [{ say: 'You are Thane of Hollowmere. You find, slightly to your surprise, that this means you cannot.' }] },
-    { on: ['use snowman', 'pet snowman', 'take snowman', 'take snow'], if: [THAW], do: [{ say: 'You roll a head for it. The girl inspects the head and pronounces it too small for the Elder, but about right for you. It goes on a second, shorter figure, which is stood at the Elder\'s elbow and given a stick to hold.' }] },
+    { on: ['use snowman', 'pet snowman', 'take snowman', 'take snow'], if: [RUNS], do: [{ say: 'You roll a head for it. The girl inspects the head and pronounces it too small for the Elder, but about right for you. It goes on a second, shorter figure, which is stood at the Elder\'s elbow and given a stick to hold.' }] },
     { on: ['read sign', 'read inn'], do: [{ say: 'There are no letters on it, only a picture gone grey with weather: a kettle, or possibly a helmet. Whoever painted it was better at warm than at drawing. The Kettle and Helm, people call it, to be on the safe side.' }] },
     { on: ['wish', 'wish well'], if: [{ near: 'well' }], do: [{ say: 'You lean over the well and wish. Your wish goes a long way down and does not come back. Promising.' }] },
     { on: ['climb well', 'enter well', 'jump well'], do: [{ die: 'You climb into the well to see how deep it is. It is deeper than you are tall, colder than you are brave, and nobody is coming with a rope.' }] },
@@ -387,7 +389,7 @@ export const farm: RoomDef = {
   name: "Gorm's Farm",
   look: 'A low farmhouse, two haystacks and a pen of sheep that have seen better winters. The fields beyond are under a yard of snow. The village lies west; a track runs north to a frozen tarn. Nobody is here but the sheep.',
   lookWhen: [
-    { if: [THAW], look: 'A low farmhouse, two haystacks and a pen of sheep with their heads up. The snow on the fields has gone grey and soft, and at the furrows the brown is showing through. The village lies west; a track runs north to the tarn.' },
+    { if: [RUNS], look: 'A low farmhouse, two haystacks and a pen of sheep with their heads up. The snow on the fields has gone grey and soft, and at the furrows the brown is showing through. The village lies west; a track runs north to the tarn.' },
     { if: [LIT], look: 'A low farmhouse, two haystacks and a pen of sheep that have seen better winters. The fields beyond are under a yard of snow. The village lies west; a track runs north to a frozen tarn.' },
   ],
   scene: {
@@ -421,7 +423,7 @@ export const farm: RoomDef = {
       { if: [{ flag: 'farm.stray' }], props: [{ t: 'sheep', x: 96, y: 146, seed: 7 }] },
       // The thaw: the south field going soft, as Gorm says.
       {
-        if: [THAW],
+        if: [RUNS],
         props: [
           { t: 'hall', x: 196, y: 112, w: 78, v: 'thaw' },
           { t: 'melt', x: 236, y: 120, w: 96, h: 12, seed: 21 },
@@ -769,7 +771,7 @@ export const barrow: RoomDef = {
   lookWhen: [
     { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
     { if: LAID, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
-    { if: [THAW], look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has gone to slush, with one pair of boot-prints in it, going up and coming back. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
+    { if: [RUNS], look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has gone to slush, with one pair of boot-prints in it, going up and coming back. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
     { if: [{ flag: 'bier.buried' }], look: 'A great mound fills the north, too regular to be a hill: the barrow, where Hollowmere puts its dead. A great stone stands across its door. Beside the left-hand door-stone is a new cairn, and the snow round it has been trodden by a great many feet. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
   ],
   scene: {
@@ -824,7 +826,7 @@ export const barrow: RoomDef = {
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
     { on: ['open door', 'push door', 'pull door', 'knock door', 'enter barrow', 'enter door'], do: [{ say: 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.' }] },
-    { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: THAW }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
+    { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: RUNS }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
   ],
 };

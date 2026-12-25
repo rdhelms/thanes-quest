@@ -10,7 +10,7 @@ import { growthTick, hasPerk, practiseOnce } from './growth';
 import { mix } from './noise';
 import type { Sim } from './sim';
 import { num, settled } from './settle';
-import { thawing } from './thaw';
+import { thawing, wintersAgain } from './thaw';
 import { airStill, noFireHere, skyBite, spelt, windHere } from './weather';
 import type { PropDef, ThingDef } from './types';
 
@@ -254,7 +254,8 @@ export function bite(sim: Sim): number {
   // And while the Ward spell holds the air still, there is none.
   const wind = airStill(sim) ? 0 : windAt(sim) * (sim.keeps('wind') ? 0.5 : 1) * (inLee(sim) ? 0.3 : 1);
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
-  const mild = thawing(sim) ? 0.5 : 1;
+  // (A winter that has come round again is a winter.)
+  const mild = thawing(sim) && !wintersAgain(sim) ? 0.5 : 1;
   return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);
 }
 

@@ -1848,6 +1848,8 @@ export interface Content {
   calm?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
+  /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */
+  year?: YearDef;
   /** The lie of the land between places (see land.ts). */
   land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
@@ -2448,6 +2450,30 @@ export interface ThawDef {
   plain: [string | RegExp, string, string?][];
   /** Sentences the thaw makes untrue, each with what is said instead once it has begun there, and once it is well on (if different). */
   turns: [string | RegExp, string, string?][];
+}
+
+/**
+ * The year once the story is over (see thaw.ts and after.ts): it goes on turning, and what people
+ * need, and do, comes of that. It is a part of the game of its own, fetched last (src/game/after.ts).
+ */
+export interface YearDef {
+  /** The flag that holds the tick it began to turn at: with the spring. */
+  from: string;
+  /** What has to be over first. */
+  if: Cond[];
+  /** Days in a season. */
+  days: number;
+  /**
+   * What is told in the words of the thaw, as it is told in summer, in autumn and in a winter that has
+   * come round again: null where it is as true then as it was, and '' where there is nothing to say.
+   */
+  turns: [string | RegExp, string | null, string | null, (string | null)?][];
+  /** Things in a picture that were made of snow, and are not there in the summer. */
+  gone: string[];
+  /** What is underfoot out in the country, looked at. */
+  ground: Record<'summer' | 'autumn', string[]>;
+  /** The weather of each season but the spring, which keeps the thaw's own. */
+  weather: Record<'summer' | 'autumn' | 'winter', { first: SkyKind[]; next?: Partial<Record<SkyKind, [SkyKind, number][]>>; kinds?: Partial<Record<SkyKind, Partial<SkyDef>>> }>;
 }
 
 /** The wild's animals: who lives where, herds, ravens at kills, snares and fishing, and the words for all of it (see wildlife.ts). */
