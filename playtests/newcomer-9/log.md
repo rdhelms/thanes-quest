@@ -433,3 +433,17 @@ buy and ask, NOTHING about being hurt. I had to leave and talk to her again. The
 quote marks are broken. Cost: a minute thinking I'd come to the wrong woman, and no idea what I'm meant to do for her. She looks fine in the picture.
 News of my house: "That's a prime one, that. Not a mark on it." Flat, sounds like she's got one joke about pelts and puts anything in it. After Marta and the salve man it shows.
 "Shut the gate," says Brekka. There is no gate. She thinks this is very funny. OK that's good.
+
+20:37. Thorn Dell. No fight. "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people." They have "sat a fortnight at this
+fire, working out how a reaver asks a village for anything... So we sit." "Tell her the name was Ragna, and see what she says." I got a lump. (shots/37-reavers.png) That's
+a real story, not fantasy, I know families like that. Would have been a kill-the-bandits job in any other game. WANT to go back to Marta, right now.
+(Picture: the old man and the sledge are cut off by the edge of my screen, and I'm half off the other side. We're talking across a whole field.)
+
+20:38. Came out on the West Ridge by luck. DOESN'T FIT: "Up among the boulders a wolf lifts its head from a kill... Stay on the path" and it's standing on open snow at
+my elbow, no kill, me off the path (shots/38-wolf-elbow.png). Startled me the wrong way.
+Read the stone: VETH, "Open. Away. Make room." OPEN! The barrow with the stone across its door, one screen along, where Marta sweeps a place for nobody. I'm going to see who for.
+Tapping south beside that fire did nothing the first time, he just stood there; second tap a bit further left worked. No reason given.
+
+20:39. VETH's own mark is cut on the barrow door. Said it. "The great stone rocks a finger's breadth in its bed, and settles back. One word is not a village." Bit
+let down, but it took what I tried, and that's a real reason ("All Hollowmere has to lean on it together"). THEORY: it'll open for Ragna, and later for the last Thane, that's whose place it is.
+(It then tells me "The way north goes round the mound", which I hadn't asked.)
