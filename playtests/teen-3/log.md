@@ -406,3 +406,13 @@ You turn up in a village where all the fires have gone out except one, and it tu
 **What happened:** one village frozen by one person who couldn't let a child go, then a whole country frozen by one person who couldn't let a child go. First time you save the kid, second time you can't.
 
 **What I still wonder:** Where's the white hart? Why's Marta been called Coldhand since she was nine, "Nobody remembers why. I do"? Which one of the dead was Asgerd's mum? Who were Eyvind, Sigrun and Little Oda, and was it their last day in that house? Who was Rafn? What's in the frozen town? Who am I, and why did I come north with nothing? 
+
+(One last look in my bag, still 5:34: "pale blue tome x2". So the book I dug out of the stones near the Hanging Tree, "wrapped in oiled cloth", half an hour's digging, was a SECOND COPY OF FROST, which I already had. The game never said so. DOESN'T FIT, cost medium: it was the one proper buried treasure I found and it was nothing. two-blue-books.png)
+
+## Last retelling
+I'd tell it like this now, one breath: "It's a game where winter is somebody's mum refusing to let her kid die, and you have to go and help her stop." Then if they were still listening I'd tell them about the robbers' mum and the door-key, and the dog, and that you can type stuff and it nearly always gets you.
+
+### Against the bar
+- **Nearest to wow:** 4:33 to 4:43, the footprints to the sunrise. Second: "She stops." at the end of the first story. Third: the dead all facing the wall.
+- **Furthest from wow:** the last fifteen minutes (jobs), the fights' wall of buttons, the bits where I typed the most important thing I could think of and it didn't get it.
+- **What'd stay with me next week:** the small footprints; the seat and the cup; "It's staying a door."
