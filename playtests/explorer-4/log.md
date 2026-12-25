@@ -643,3 +643,15 @@ And the game says: "The Elder will be at the ford at first light. So could you b
 - DOESN'T FIT: the ford is SOUTH of the village. Thorn Dell is three ridges north and two west, the barrow's north too. Marta's asking them to walk past the barrow, round the village and over the river to leave their spears, then come back. It says "the sledge goes out of the hollow, south, toward Hollowmere". She'd say the Brow. I noticed because I know the country by now, which is a compliment and a complaint.
 
 Tova: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it."
+
+## 5h53 to 6h05. The Bare Lea, and what I missed at the ford
+
+Slept in the hall and went out at dawn for the ford. I overshot it (empty Enter on the command line repeats the last thing you typed, so clearing boxes walked me three screens too far) and by the time I got back it was day and empty. Missed it! But Marta tells it: "Half the village came out to watch, and stayed to carry stones. I never asked them to... He hung his door-key on the cairn before he went. I don't suppose he has a door to go with it." I half think hearing it like that is better. Asgerd's door, the old man's key. Somebody's thought about what these people carry.
+
+- DOESN'T FIT: the journal, and the line at the dell, told me I could be there. I was at the ford inside the first hour of light and there was nothing to say I'd missed them: no sledge tracks, no spears on the bank, no crowd coming home. LOOK gave me the first-hour description of the ford.
+
+Bare Lea, by accident: "There is a corner of worked wood sticking out of the ice here, and the rest of it inside. Old boot prints come in from the west, to the drift." CAST FLAME AT ICE: "there is the box, steaming, in a puddle." Inside "17 silver in a cloth bag, and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." TAKE BOOTS anyway: "Somebody's child wore them one winter, no more, and they were packed away to keep for the next child, and the box was never come back for... You put it back beside the other one, and close the lid on them." I went quiet. That's "for sale: baby shoes" and it's a bit borrowed, but the tracks aren't: "They go round and round the drift, the way you go round a place you mean to find again. Then they go off, lighter, and quicker. They do not look back any more." 
+- LOOK at the fresh snow: boot prints from years ago still there. Never mind, it's a ghost story.
+- TOLD (at the tarn, hour two): the things in ice come out with fire. HELD.
+
+Runa: "She'll be loud for a month... And Marta stopped. I'd not have bet on that... No. For a child, I would." Then "Tell her the stuff is three frostcaps a bottle and she owes me three frostcaps." and Marta said "Tell her so, if you pass. Not from me." These two are the best double act in the game and they never meet.
