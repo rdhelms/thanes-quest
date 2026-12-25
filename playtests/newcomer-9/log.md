@@ -282,3 +282,21 @@ It got dark while I worked, and I'm Chilled again. The place says "it will be co
 tap lands on the ground. Though a thumb would do that too. Same thing as with the wolf.)
 Found a snowman, "mended more than once... facing the valley", with a scrap of blanket. Somebody's lonely out here.
 Nobody explained. Lovely. (shots/20-snowman.png)
+
+20:16. Went back north and there's a tall white-headed thing in the dusk (shots/21-dead.png). A dead walker. My heart did go a bit.
+I didn't want to fight, so I said ISKA... and the first thing it told me was that the HARE had stopped. Ha. But then: "Take the hare".
+And Hild's house needs something to eat!!! "You walk up to the hare and lift it, like a cup off a shelf." I felt like
+a genius. That's a proper puzzle answer, and nobody hinted. (Poor hare.)
+Then "It has not seen you. You stand still and let it go by." I don't have to fight it. THANK you.
+A message at the same time said "Your head holds more than it did". Eh?
+
+20:17. Got to "Numb" and the game said "A fire, now", and there was the button, and up it went, orange in all that blue
+(shots/22-fire.png). Cosy. The cold thing has a point: it makes the fire feel good. It also nags.
+Hung the hare, lit the hearth. "Hild has been watching for it. Expect Hild at first light." The patch, the meat, the smoke, all in the
+picture (shots/23-croft-lit.png). Best twenty minutes since the girl. My hut. Well, Hild's.
+"Go in and get warm" and I'm still standing outside in the picture. DOESN'T FIT, noticed only; I'd have liked to see indoors.
+
+20:18. Waited for Hild. "She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again
+without the bundle." That's all, and it's enough, my favourite kind. There's a fence and sheep and a path
+now. "There is ewes' cheese on the stall in Hollowmere now, and better stew at the inn." I WANT to do more of these.
+Her list, though: "How are you getting on?", "Who lives near?", "What will the weather do?"... it sounds like a form.
