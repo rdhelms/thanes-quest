@@ -1,9 +1,9 @@
 import type { YearDef } from '../../engine/types';
 import { turns } from './seasons';
 
-export const year: YearDef = {
+/** (When it begins is told by the part of the game that sends for it: `later`, in content.ts.) */
+export const year: Omit<YearDef, 'if'> = {
   from: 'year.tick',
-  if: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
   days: 5,
   turns,
   gone: ['snowman', 'snowseat'],

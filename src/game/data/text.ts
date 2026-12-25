@@ -232,7 +232,11 @@ export const text: Record<string, string> = {
   noSpell: 'You know no spell by that name.',
   noMana: 'You reach for the power and find the well dry. Give it a moment.',
   wordUnknown: 'The word sits in your mouth like a pebble. You do not yet know how to mean it.',
-  wordTired: 'The word will not come again so soon.',
+  // %s: how long yet, in breaths (see magic.ts).
+  wordTired: 'A word once said is gone from you for a while. This one will come back in %s.',
+  wordSoon: 'a breath or two',
+  wordLater: 'about %s breaths',
+  tomeKnown: 'You have read this one already, in another copy. Old Fenn takes back books that have been read.',
   noBow: 'You have nothing in hand that shoots.',
   noSwap: 'You have nothing else to fight with.',
   notHurt: 'You are not hurt. You put the stopper back in, for later.',

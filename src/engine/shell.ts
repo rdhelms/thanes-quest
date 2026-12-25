@@ -20,6 +20,7 @@ import type { ActorState, ChoiceRow, Content, DoorDef, GameState, Intent } from 
 import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
 import { packed } from './packed';
+import { countryOf } from './works';
 
 export interface Store {
   get(key: string): string | null;
@@ -70,12 +71,17 @@ export function asksFeedback(line: string): boolean {
 /** Somewhere to come back to once every box is closed: the menu, at the row chosen from it, or the bag. */
 type Return = { to: 'menu'; sel: number } | { to: 'bag'; item: string; room: string };
 
+/** How long somebody is away before it is another day when they come back: six hours. */
+const NIGHT = 6 * 3600 * 1000;
+
 interface SaveFile {
   v: 1;
   /** The content's save version when this was written. */
   content: number;
   label: string;
   state: GameState;
+  /** When it was, by the clock on the wall (Shell.clock), if there was one. */
+  at?: number;
 }
 
 /**
@@ -272,7 +278,8 @@ export class Shell {
 
   /** Is a part of the game wanted now that has not come yet? The world makes no move until it has. */
   private get wanting(): boolean {
-    return !!this.content.partial || lacksUnder(this.content, this.sim.state.room);
+    const c = this.content;
+    return !!c.partial || lacksUnder(c, this.sim.state.room) || (!c.year && !!c.later && all(this.sim, c.later));
   }
 
   /** The whole of the game is here, and takes the place of its first part (src/game/front.ts), under whatever is being read. */
@@ -366,7 +373,10 @@ export class Shell {
       pick: (i) => {
         if (i === 0) return void this.beats.push({ e: 'start' });
         this.chosen = () => {
-          if (auto && this.restore(slot)) this.beats.push({ e: 'continue' });
+          if (auto && this.restore(slot)) {
+            this.beats.push({ e: 'continue' });
+            this.back = { night: !!this.clock && !!auto.at && this.clock() - auto.at > NIGHT };
+          }
           else this.afresh(slot);
         };
         this.settle();
@@ -512,6 +522,13 @@ export class Shell {
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     if ((this.waiting || !this.modal) && this.settle()) return;
+    if (this.back && !this.modal) {
+      // Once the story is over, the country has gone on while the player was away from it.
+      const told = countryOf(this.sim)?.back(this.sim, this.back.night);
+      this.back = null;
+      this.absorb();
+      if (told) this.showNote(told);
+    }
     // The name of a place waits behind a box, and is shown once there is a picture to show it across.
     if (this.modal && this.banner) this.banner.until = this.uiTick + 70;
     if (this.noteHeld && this.modal?.k !== 'msg') {
@@ -1955,6 +1972,11 @@ export class Shell {
     return 'brokenSave';
   }
 
+  /** The time by the clock on the wall, in milliseconds. Not given, nobody is ever found to have been away overnight. */
+  clock?: () => number;
+  /** A game has just been taken up again; and whether a night has gone by since it was put down. */
+  private back: { night: boolean } | null = null;
+
   /** Told of whatever goes wrong with saved games, for whoever makes the game to hear of it. */
   trouble: (what: 'save' | 'restore', error: unknown) => void = () => {};
   /** The player has been told that this browser is not keeping the game. */
@@ -2017,7 +2039,7 @@ export class Shell {
     if (st.player.dead) return;
     const label = `${this.sim.room.name}, score ${st.score}`;
     const told = this.unkept;
-    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st } satisfies SaveFile));
+    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}) } satisfies SaveFile));
     // Whoever asks for a save is told how it went every time.
     if (!quiet && (kept || told)) this.message(this.sim.text(kept ? 'saved' : 'unkept'));
   }

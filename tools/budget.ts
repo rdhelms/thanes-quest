@@ -13,6 +13,7 @@ export const WEIGHT: Record<string, number> = {
   index: 45,
   whole: 380,
   under: 60,
+  after: 45,
   chart: 30,
   crash: 35,
   'voices.worker': 12,

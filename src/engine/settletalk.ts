@@ -11,6 +11,7 @@ import { ahead, skyNow } from './weather';
 import { herdOf } from './wildlife';
 import type { Sim } from './sim';
 import type { Want } from './types';
+import { countryOf } from './works';
 
 /** Every sentence begun with a capital, whatever was put at the front of it. */
 const cap = (s: string): string => s.replace(/(^\W*|[.!?]"? "?)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
@@ -139,7 +140,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const short = lacking(sim, place.id);
   const grown = !!num(sim, place.id, 'grown');
   const item = (key: string): string => sim.named(String(sim.state.flags[`back.${place.id}.${key}`]), 1, true);
-  const ails = sim.content.country?.ails(sim, place.id);
+  const ails = countryOf(sim)?.ails(sim, place.id);
   const how = (): string => {
     if (ails) return ails.own;
     if (short.length) return say('short', { s: listed(short.map((x) => s.words[`of.${x}`])) });
@@ -183,7 +184,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
       const n = byRoad(sim, [place.x, place.y], [0, 0]);
       return say('village', { c: n ? `${count(n)} ${n === 1 ? 'ridge' : 'ridges'}` : 'a good way' });
     }
-    case 'winter': return sim.content.country?.season(sim, who) ?? say(wintry(sim) ? 'winter.on' : 'winter.off');
+    case 'winter': return countryOf(sim)?.season(sim, who) ?? say(wintry(sim) ? 'winter.on' : 'winter.off');
     case 'kin': return grown ? say(who === place.kin ? 'grown' : 'kinned') : say('kin');
     case 'you': return say('you');
     case 'ground': return say('ground');

@@ -19,6 +19,7 @@ import type { Want } from '../engine/types';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
+import { countryOf } from '../engine/works';
 
 export { wayTo };
 
@@ -838,7 +839,7 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   // What the Elder has heard of, out in the country (engine/country.ts).
-  country: (sim, arg) => sim.content.country?.marta(sim, String(arg)),
+  country: (sim, arg) => countryOf(sim)?.marta(sim, String(arg)),
 
   temper: (sim, arg) => {
     const p = sim.p;

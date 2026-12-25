@@ -24,6 +24,7 @@ import { all, questKey, run } from './rules';
 import { priced } from './price';
 import { PH, PW, Recent, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
+import { countryOf } from './works';
 import type { LayerDef, PropDef,
   GearSlot, Kept,
   ActorState, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
@@ -205,9 +206,9 @@ export class Sim {
       const plain = sharpEyed(this);
       const thaw = thawDrawn(this, id, def.kind);
       // Whatever was made of snow is gone by the summer.
-      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => (this.content.country ? this.content.country.drawn(this, id, p) ?? [] : p));
+      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
       const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
-      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(this.content.country?.parts(this, id) ?? [])])));
+      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])])));
       thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     }
     return sc;
@@ -217,7 +218,7 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id, kind);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (this.content.country?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (countryOf(this)?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
   }
 
   /** Seeded random number in [0, 1). */
@@ -408,7 +409,7 @@ export class Sim {
       } else if (slot === 'trinket') {
         p.trinket = item;
         this.note(this.text('wearing', def!.name));
-      } else if (def?.kind === 'tome') this.note(this.text('tomeHint'));
+      } else if (def?.kind === 'tome') this.note(this.text(def.use?.some((e) => 'teach' in e && p.spells.includes(e.teach)) ? 'tomeKnown' : 'tomeHint'));
       if (def?.carry) this.note(this.text('canCarry', String(this.limit())));
     }
     if (fit < n) {
@@ -673,7 +674,7 @@ export class Sim {
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
     here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
-    here.push(...coldThings(this), ...(this.content.country?.things(this, this.state.room) ?? []));
+    here.push(...coldThings(this), ...(countryOf(this)?.things(this, this.state.room) ?? []));
     // The road trodden here since people came back to the country.
     const road = settleThings(this);
     if (road.length) return [...road, ...here.filter((t) => t.id !== 'path')].concat(this.lying());
@@ -813,7 +814,7 @@ export class Sim {
 
   /** Everybody with a place in a room, and whoever is passing through it on the road. */
   folk(id = this.state.room): NpcDef[] {
-    return [...(roomOf(this.content, id)?.npcs ?? []), ...(this.content.country?.passing(this, id) ?? [])];
+    return [...(roomOf(this.content, id)?.npcs ?? []), ...(countryOf(this)?.passing(this, id) ?? [])];
   }
 
   /**
@@ -1066,7 +1067,7 @@ export class Sim {
     wildTick(this);
     rareTick(this);
     settleTick(this);
-    if (this.state.tick % 20 === 0) this.content.country?.tick(this);
+    if (this.state.tick % 20 === 0) countryOf(this)?.tick(this);
     howls(this);
     updateCombat(this);
     if (p.dead) return;

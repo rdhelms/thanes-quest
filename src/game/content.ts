@@ -207,7 +207,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [{ set: 'ash.dead' }, { set: 'wolves.news', to: ' The grey dog is dead, and you have her collar.' }, { give: 'collar' }, { note: 'She had a collar on, of plaited leather, half grown into her ruff. You take it.' }],
   },
   bandit: {
-    id: 'bandit', leaves: 'silver', name: 'bandit', nouns: ['bandit'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
+    id: 'bandit', leaves: 'silver', name: 'bandit', nouns: ['bandit', 'reaver'], ai: 'melee', hp: 22, dmg: 6, speed: 1.2, run: 2.4,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'grey', legs: 'leather', boots: 'fur', cloak: 'leather', armed: true },
     look: 'A hard-faced man in a cloak cut for somebody shorter, with a sword in his hand. He has not taken his eyes off your pack.',
     hail: '"Everything you\'re carrying," he says, "and then we\'ll see."',
@@ -220,7 +220,7 @@ const enemies: Record<string, EnemyDef> = {
     death: [...reaver],
   },
   archer: {
-    id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
+    id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit', 'reaver'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
@@ -545,6 +545,10 @@ for (const id of ['treebandit', 'treearcher'] as const) {
   const his = (enemies.treechief.hail as { if?: Cond[]; say: string }[]).filter((h) => h.if);
   enemies[id] = { ...as, id, firm: true, hail: [...his, ...(typeof hail === 'string' ? [{ say: hail }] : hail ?? [])], topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
 }
+// Spoken to again. Given last, so that the ones with a name and a voice of their own, made from these, are not given it.
+enemies.bandit.hailMore = ['"I heard you," he says. He is looking at your boots now. "Them too."', '"Keep talking," he says. "It\'s your breath."', 'He shrugs, and does not lower the sword.'];
+enemies.archer.hailMore = ['"I can hear you from here," says the robber. "Here is where I\'m staying."', 'The robber says nothing, and moves the point of the arrow from your chest to your knee, and back.', '"Walk on," says the robber. "I shan\'t ask it often."'];
+enemies.chief.hailMore = ['"Still talking," says the chief, to the others and not to you. "They do that, first."', '"I\'ve said the price," says the chief. "It doesn\'t come down for conversation."', '"Go round," says the chief, "or pay, or fight. I\'m easy. I\'m only not patient."'];
 
 // Ash, once she has come to her name, keeps at the hero's heel.
 items.dog.follows = enemies.ash.spec;
@@ -1042,6 +1046,8 @@ const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'W
 export const content: Content = {
   ...opening,
   dawn,
+  // The story is over, and the years begin to turn.
+  later: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
   mend: [
     // Ragna was buried when the Elder paid for the news of her, once, and not the morning after.
     { if: [{ flag: 'bier.buried' }, { not: { flag: 'dawned' } }], set: { 'bier.told': true } },

@@ -95,7 +95,7 @@ export const country: CountryDef = {
       like: /^(?:dig|clear|shovel|sweep|scrape|move|push|free|open|melt|help)\b.*\b(?:door|snow|drift|out|step|house)\b|^dig$/,
     },
     wolves: {
-      look: 'There are wolf prints all round the yard, and right up to the door, made last night.',
+      look: 'There are wolf prints all round the yard, and right up to the door, and they are fresh.',
       told: ['Wolves have been down in the night at %p, from %k', 'There are wolves at %p after dark. They come from %k, and walk round the house', '%w has been up three nights at %p, with a pan, because of the wolves from %k'],
       own: {
         warm: '"They come down after dark, from %k," says %w. "They only walk round and round. I lie there and count their feet."',
@@ -132,7 +132,7 @@ export const country: CountryDef = {
     },
     stray: {
       look: 'There is a ewe short in the pen. She went %e, by the tracks.',
-      told: ['A ewe has got out at %p, and gone off %e', '%w has been calling a ewe at %p since yesterday. She went %e'],
+      told: ['A ewe has got out at %p, and gone off %e', '%w has been up and down calling a ewe at %p. She went %e'],
       own: {
         warm: '"One of them\'s off," says %w. "%e, she went. She\'s a good girl really. If you see her, tell her I\'m not cross."',
         dry: '"We are one short," says %w. "She went %e. I hope it\'s everything she wanted."',
@@ -169,7 +169,7 @@ export const country: CountryDef = {
       need: ['"%F," says %w. "I mention it. It\'s %d, for anybody with legs."', '"It never rains," says %w. "%F. That is %d of here."'],
     },
     brisk: {
-      news: ['"News," says %w. "%F. That\'s all of it."', '"%F," says %w. "Heard it this morning."'],
+      news: ['"News," says %w. "%F. That\'s all of it."', '"%F," says %w. "That is what I heard."'],
       need: ['"Before you sit down," says %w. "%F. It\'s %d."', '"%F," says %w. "%d. Somebody ought to go."'],
     },
     slow: {
@@ -213,8 +213,8 @@ export const country: CountryDef = {
       winter: '"Snow\'s late. Stack\'s what it is," says %w. "We\'ll see."',
     },
     slow: {
-      spring: '"There was a bird," says %w. "This morning. On that post." It is a while before there is any more. "Small."',
-      summer: '"I sat on the step last night," says %w. "All of it."',
+      spring: '"There was a bird," says %w. "On that post." It is a while before there is any more. "Small."',
+      summer: '"I sat on the step one night," says %w. "All of it."',
       autumn: '"I like the smell," says %w. "It\'s only things rotting. But I like it."',
       winter: '"It\'s come back," says %w. "They do. It\'ll go again."',
     },
@@ -270,6 +270,9 @@ export const country: CountryDef = {
     martaNone: '"There\'s nobody wants for anything," says Marta, "that I\'ve heard of." She turns her mending over and looks at the back of it. "I said that yesterday as well, to see how it sounded. Sit down, if you like."',
     martaMore: 'She bites off a thread. "That\'s not all I\'ve heard. But it\'s the oldest."',
     page: 'You could %s.',
+    day: 'It is the %n day of the %s.',
+    nth: ['first', 'second', 'third', 'fourth', 'fifth'],
+    since: 'Nobody has seen you since yesterday, and things have gone on without you.',
     away: '%w is out along the road with a load, and will be back before dark.',
   },
 };

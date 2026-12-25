@@ -10,32 +10,18 @@
 
 import { roomOf } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
-import { lived, moveIn, places } from '../src/engine/settle';
-import { Shell } from '../src/engine/shell';
+import { lived } from '../src/engine/settle';
 import { command } from '../src/engine/commands';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { yearNow } from '../src/engine/thaw';
+import { countryOf } from '../src/engine/works';
 import type { SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import '../src/game/all';
+import { finished } from './finished';
 
 const said = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text.replace(/\s+/g, ' ')] : []));
-
-/** A saga as it stands the morning after the feast, with some of the country lived in. */
-export function finished(n: number): Shell {
-  const mem = new Map<string, string>();
-  const shell = new Shell(content, { get: (q) => mem.get(q) ?? null, set: (q, v) => void mem.set(q, v) }, false, behaviours);
-  const sim = shell.sim;
-  Object.assign(sim.state.flags, { 'hearth.lit': true, 'quest:hearth': 5, 'quest:north': 9, 'marta.met': true, 'winter.broken': true, 'winter.tick': DAY_LENGTH * 6, 'thaw.home': true, 'home.cup': true, 'home.sat': true, 'home.done': true, 'hall.thaw': false, 'marta.told': true, 'marta.thaw': true, gentle: true, 'farm.stray': true });
-  sim.state.tick = Math.round(DAY_LENGTH * 8.1);
-  sim.enterRoom('village', 160, 150);
-  for (const p of places(sim).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).slice(0, n)) moveIn(sim, p.id);
-  sim.step();
-  sim.drain();
-  shell.modals = [];
-  return shell;
-}
 
 /** Let time go by as it does in play: the clock run on, and then looked at. */
 function pass(sim: Sim, ticks: number): void {
@@ -94,7 +80,7 @@ export function yearReport(days = 21): number {
         probe.drain();
         command(probe, 'look');
         const look = said(probe.drain()).join(' ');
-        const ails = content.country!.ails(probe, id);
+        const ails = countryOf(probe)!.ails(probe, id);
         if (!ails || !look.includes(ails.look)) bad(`day ${day}: ${need} at ${id} is not to be seen by looking`);
         if (['roof', 'snow'].includes(need) && Buffer.compare(probe.scene().ramp, plain.scene().ramp) === 0) bad(`day ${day}: ${need} at ${id} is not in the picture`);
         if (!probe.rs.actors.some((a) => a.kind === 'npc')) bad(`day ${day}: nobody is at ${id} to want anything`);

@@ -205,7 +205,7 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(has('ring')).toBe(true);
   expect(has('bottle')).toBe(false);
   // The village has come in to see whether it would take, and Tova is asleep. The night ends at the door.
-  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(6);
+  expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(7);
   expect(has('ember')).toBe(false);
   makeForTheDoor(bot);
   expect(said()).toContain("I'll keep the broom");
@@ -643,7 +643,7 @@ describe('a Thane', () => {
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
     // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(8);
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(9);
     expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['look', 'leave', 'drink from the cup', 'sit down']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.

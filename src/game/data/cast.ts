@@ -983,10 +983,13 @@ export const chars: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'white', hairStyle: 'bald', beard: true, tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, cloak: 'grey' },
     look: 'The oldest person you have ever seen, in a grey robe, with a white beard to his belt and ink on every finger. He looks at you as if you were a footnote.',
     lookWhen: [
+      { if: [{ any: [FEAST, { flag: 'hall.thaw' }] }], look: 'The oldest person you have ever seen, in the warm, with a book open and one hand flat on the page to keep the bread off it.' },
       { if: [COLD], look: 'The oldest person you have ever seen, in the corner of the inn furthest from the door, with a sack of books for a seat and one open on his knee. He looks at you as if you were a footnote.' },
       { if: [{ quest: 'errand', max: 1 }], look: 'The oldest person you have ever seen, on his knees on the shore in the snow, looking out at something in the ice. He has ink on every finger. He does not explain.' },
     ],
     talk: [
+      { if: [FEAST], brief: true, say: `"I can see the print," says Fenn. He is holding a book out at arm's length to the light of the hearth. "That is what a fire is for. The shouting is a side effect."` },
+      { if: [{ flag: 'hall.thaw' }], brief: true, say: `"I came for the bread," says Fenn. There is a book open beside it, and he has not turned the page since you came in. "The company is incidental."` },
       {
         if: [{ not: { flag: 'fenn.met' } }, COLD],
         say: `"You're in my light," says the old man in the corner, though what light there is comes from behind him. "Fenn. Yes, the hermit. I am here for the fire and not for the company; do not confuse the two. Nine days I've had with nothing to do but think, and I've thought of nothing I like." He turns a page. "If you can read, I brought the books worth saving, and they cost silver. There's a singed one on my table at the tarn, if the damp hasn't had it. Take it. I never liked it."`,
@@ -1168,9 +1171,9 @@ export const chars: Record<string, CharDef> = {
       { label: 'Where the footprints stopped', say: 'ask fenn about orun', if: [{ flag: 'fenn.stone' }, { flag: 'winter.broken' }, { not: { flag: 'fenn.told' } }] },
       ask('fenn', 'The tarn', 'tarn'),
       ask('fenn', 'His books', 'tome'),
-      { label: 'Buy the book of Mend (15 silver)', say: 'buy mend', if: [{ not: { has: 'tomeMend' } }] },
-      { label: 'Buy the book of Frost (20 silver)', say: 'buy frost', if: [{ not: { has: 'tomeFrost' } }] },
-      { label: 'Buy the book of Ward (25 silver)', say: 'buy ward', if: [{ not: { has: 'tomeWard' } }] },
+      { label: 'Buy the book of Mend (15 silver)', say: 'buy mend', if: [{ not: { has: 'tomeMend' } }, { not: { knows: 'mend' } }] },
+      { label: 'Buy the book of Frost (20 silver)', say: 'buy frost', if: [{ not: { has: 'tomeFrost' } }, { not: { knows: 'frost' } }] },
+      { label: 'Buy the book of Ward (25 silver)', say: 'buy ward', if: [{ not: { has: 'tomeWard' } }, { not: { knows: 'ward' } }] },
       ask('fenn', 'His fire', 'hearth'),
     ],
   },

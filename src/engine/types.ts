@@ -1,6 +1,7 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { CountryDef } from './country';
 import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
@@ -642,6 +643,8 @@ export interface EnemyDef {
   nouns: string[];
   /** What comes of speaking to it, for the few that are worth speaking to. */
   hail?: Topic;
+  /** And to being spoken to again, by turns: nobody says the same thing twice running. */
+  hailMore?: string[];
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
   /** How it carries itself in a fight (FightDef.tempers), if not as its kind does. */
@@ -1463,6 +1466,8 @@ export interface FrontierDef {
     /** One of these, by cell. */
     hutEmpty: string | string[];
     hutDoorLived: string;
+    /** Knocking at one that nobody lives in. */
+    hutKnock: string;
     hutDoorEmpty: Told;
     /** A waymark: one of these, by place (`%s` the way its arrow points). */
     waymark: string | string[];
@@ -1857,8 +1862,10 @@ export interface Content {
   thaw?: ThawDef;
   /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */
   year?: YearDef;
-  /** What goes on out there while it does: works, not words, and it comes with the year (see country.ts). */
-  country?: CountryWorks;
+  /** When that part is wanted, and the year begins. */
+  later?: Cond[];
+  /** What goes on out there while it does, in words; it comes with the year (see country.ts, and works.ts). */
+  country?: CountryDef;
   /** The lie of the land between places (see land.ts). */
   land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
@@ -2488,6 +2495,8 @@ export interface CountryWorks {
   ails(sim: Sim, id: string): { own: string; look: string } | null;
   /** What somebody says of the time of year. */
   season(sim: Sim, who: string): string | null;
+  /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */
+  back(sim: Sim, night: boolean): string | null;
   /** The old steadings that want something, for the page about the country. */
   journal(sim: Sim): string[];
 }

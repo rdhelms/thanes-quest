@@ -445,7 +445,7 @@ export const asides: Record<string, Aside[]> = {
     { if: [{ quiet: false }], say: [`The woman with the bow follows you with the arrow. You leave it be.`, `"From there," says the big man, without getting up. You leave it.`] },
     { say: [`Whoever camped here has gone. You leave it be.`] },
   ],
-  tarn: [{ if: [{ flag: 'tarn.frozen' }, { not: { flag: 'winter.broken' } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
+  tarn: [{ if: [{ thaw: 3 }], say: [`Something jumps, out in the tarn, and the rings go all the way to the shore. You leave it be.`] }, { if: [{ flag: 'tarn.frozen' }, { not: { thaw: 1 } }], say: [`The ice of the tarn lies still, as thick as a floor. You leave it be.`] }, { say: [`The ice of the tarn creaks, a long way out. You leave it be.`] }],
   dolmen: [{ say: [`The stones stand as they have always stood. Nothing you do here will hurry them.`, `You leave it. Whatever this place is for, it is not that.`] }],
   hangtree: [{ if: [{ flag: 'winter.broken' }, { calm: true }, { quiet: false }], say: [`The ropes creak in the tree, and one of the reavers looks round at you and away again. You leave it be.`] }, { if: [{ quiet: true }], say: [`The ropes creak in the tree. You leave it be.`] }, { say: [`The ropes creak in the tree. The reavers under it watch you. You leave it be.`, `"Go round," calls somebody under the tree.`] }],
   northgate: [{ if: [{ not: { flag: 'gate.open' } }], say: [`The dead at their posts do not move, and do not take their eyes off the road.`, `Nothing in the gap moves but your breath.`] }, { say: [`The gate stands open, and the wind comes through it. You leave it be.`] }],

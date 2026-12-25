@@ -3,6 +3,7 @@
 //   the first    the engine, the title and the first words of a saga (main.ts, src/game/front.ts)
 //   the whole    every place, person and word, and the sound (src/whole.ts): asked for at once
 //   under        what is under the ground (src/game/under.ts): asked for as soon as the whole is here
+//   after        what goes on once the story is over (src/game/after.ts): the same
 //   the map, and crash reports (chart.ts, crash.ts): once the title has been up a while
 //
 // All of them are fetched whether or not they are wanted yet, so that a visit goes on if the line is

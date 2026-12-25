@@ -52,11 +52,11 @@ const GOES: Effect[] = [{ place: 'marta' }];
  * the fires are out, on the shore of the tarn, or at home.
  */
 export const fennRules: Rule[] = [
-  { on: ['buy frost'], if: [{ near: 'fenn', d: 80 }, { has: 'tomeFrost' }], do: [{ say: '"You have that one. Reading it twice won\'t make it colder."' }] },
+  { on: ['buy frost'], if: [{ near: 'fenn', d: 80 }, { any: [{ has: 'tomeFrost' }, { knows: 'frost' }] }], do: [{ say: '"You have had that one. Reading it twice won\'t make it colder."' }] },
   { on: ['buy frost'], if: [{ near: 'fenn', d: 80 }, { gold: 20 }], do: [{ gold: -20 }, { give: 'tomeFrost' }, { sound: 'take' }, { say: 'Twenty silver. Fenn produces a book bound in pale blue hide. It is cold to hold. "Frost. It slows what it strikes, and it isn\'t kind about it."' }] },
-  { on: ['buy mend'], if: [{ near: 'fenn', d: 80 }, { has: 'tomeMend' }], do: [{ say: '"You have that one already."' }] },
+  { on: ['buy mend'], if: [{ near: 'fenn', d: 80 }, { any: [{ has: 'tomeMend' }, { knows: 'mend' }] }], do: [{ say: '"You have had that one already."' }] },
   { on: ['buy mend'], if: [{ near: 'fenn', d: 80 }, { gold: 15 }], do: [{ gold: -15 }, { give: 'tomeMend' }, { sound: 'take' }, { say: 'Fifteen silver for a small green book, soft with handling. "Mend. The only spell worth knowing, in the end."' }] },
-  { on: ['buy ward'], if: [{ near: 'fenn', d: 80 }, { has: 'tomeWard' }], do: [{ say: '"You have that one already."' }] },
+  { on: ['buy ward'], if: [{ near: 'fenn', d: 80 }, { any: [{ has: 'tomeWard' }, { knows: 'ward' }] }], do: [{ say: '"You have had that one already."' }] },
   { on: ['buy ward'], if: [{ near: 'fenn', d: 80 }, { gold: 25 }], do: [{ gold: -25 }, { give: 'tomeWard' }, { sound: 'take' }, { say: 'Twenty-five silver. The book is bound in grey iron-cloth. "Ward. It halves what hits you, for a little while."' }] },
   { on: ['buy frost', 'buy mend', 'buy ward', 'buy tome', 'buy light', 'buy magic', 'learn magic'], if: [{ near: 'fenn', d: 80 }], do: [{ say: '"Books cost silver," says Fenn. "Mend is fifteen, Frost twenty, Ward twenty-five. Light I don\'t sell. Light I give, to people who do me a kindness."' }] },
   // A book read is a book that can go back on the shelf.
@@ -159,10 +159,12 @@ export const hall: RoomDef = {
     { char: 'odd', x: 132, y: 130, dir: 'left', pose: 'sit', if: [{ flag: 'hall.feast' }] },
     { char: 'gorm', x: 196, y: 152, dir: 'up', if: [{ flag: 'hall.feast' }] },
     { char: 'toke', x: 236, y: 140, dir: 'left', if: [{ flag: 'hall.feast' }] },
+    { char: 'fenn', x: 272, y: 132, dir: 'left', if: [{ flag: 'hall.feast' }] },
     { char: 'sigga', x: 82, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'odd', x: 96, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'gorm', x: 110, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'toke', x: 158, y: 146, dir: 'left', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'fenn', x: 84, y: 133, dir: 'down', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     // Told what Marta kept, Ivar came down when the snow went off the road, and has the chair by her hearth.
     { char: 'ivar', x: 196, y: 118, dir: 'left', pose: 'sit', if: [{ flag: 'thaw.home' }, { flag: 'ivar.told' }] },
   ],
@@ -595,7 +597,7 @@ export const hut: RoomDef = {
   },
   doors: [{ x0: 254, y0: 105, x1: 270, y1: 107, to: 'tarn', x: 262, y: 116, dir: 'down' }],
   // He is at home only once he has stopped going down to the shore.
-  npcs: [{ char: 'fenn', x: 196, y: 124, wander: [150, 120, 230, 132], if: [LIT, { quest: 'errand', is: 2 }] }],
+  npcs: [{ char: 'fenn', x: 196, y: 124, wander: [150, 120, 230, 132], if: [LIT, { quest: 'errand', is: 2 }, { not: FEAST }] }],
   things: [
     { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
     {

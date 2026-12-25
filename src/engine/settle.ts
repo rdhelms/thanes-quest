@@ -29,6 +29,7 @@ import type { Sim } from './sim';
 import { settlerSays } from './settletalk';
 import { skyNow, weatherOn } from './weather';
 import type { Cond, Content, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SettleDef, SettleSite, SettleTrade, ThingDef, Want } from './types';
+import { countryOf } from './works';
 
 type Side = 'n' | 's' | 'e' | 'w';
 const SIDES: Side[] = ['n', 'e', 's', 'w'];
@@ -877,7 +878,7 @@ function state(sim: Sim, p: Place): string {
   const w = def(sim)!.words;
   const short = lacking(sim, p.id);
   const who = nameOf(sim, p.who);
-  const ails = sim.content.country?.ails(sim, p.id);
+  const ails = countryOf(sim)?.ails(sim, p.id);
   if (ails) return ails.look;
   if (short.length) return w.isShort.replace('%w', who).replace('%s', listed(short.map((x) => w[`of.${x}`])));
   return (num(sim, p.id, 'grown') ? w.isGrown : w.isWell).replace('%w', who);
@@ -889,7 +890,7 @@ export function settleJournal(sim: Sim): string[] {
   if (!s || !settling(sim)) return [];
   const w = s.words;
   const here = lived(sim);
-  const old = sim.content.country?.journal(sim) ?? [];
+  const old = countryOf(sim)?.journal(sim) ?? [];
   const asked = (p: Place): boolean => !!sim.state.flags[`asked.${p.who}`] && waitsFor(sim, p.who)?.id === p.id;
   const begun = places(sim).filter((p) => !settled(sim, p.id) && (num(sim, p.id, 'roof') || asked(p)));
   if (!here.length && !begun.length) return old;
@@ -1288,7 +1289,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
       { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock'], if: came, do: [{ say: w.inside }] },
       // Mended, with nobody in it yet: it is not as it was found.
       { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock', 'warm', 'warm *', 'sit hearth'], if: [...lit, { not: conj(came) }], do: [{ run: 'pass', arg: 300 }, { warm: 100 }, { say: w.insideLit }] },
-      { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock'], if: [...roof, { not: conj(lit) }], do: [{ say: w.insideMended }] },
+      { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter'], if: [...roof, { not: conj(lit) }], do: [{ say: w.insideMended }] },
       { on: ['warm', 'warm *', 'sit hearth'], if: came, do: [{ run: 'pass', arg: 300 }, { warm: 100 }, { say: w.warmed }] },
     ] as Rule[]),
     { on: ['wait person', `wait ${site.who}`, 'wait'], if: [{ settle: 'due' }], do: [{ run: 'settle', arg: 'wait' }] },

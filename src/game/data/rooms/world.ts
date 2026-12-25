@@ -24,6 +24,8 @@ const COLD: Cond = { not: LIT };
 const THAW: Cond = { flag: 'thaw.home' };
 /** The snow has gone, or is going: in the spring the winter broke in, and in every year after it, until it snows again. */
 const RUNS: Cond = { thaw: 1 };
+/** Open water: summer and autumn. */
+const OPEN: Cond = { thaw: 3 };
 /** Everybody is up at the hall: the night the hearth was lit, or the feast for the thaw. */
 const FEAST: Cond = { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] };
 const HOME: Cond = { not: FEAST };
@@ -859,7 +861,7 @@ export const tarn: RoomDef = {
   },
   doors: [{ x0: 254, y0: 109, x1: 270, y1: 111, to: 'hut', x: 262, y: 112, dir: 'down' }],
   // Every morning for forty years, until he has back what he was looking at.
-  npcs: [{ char: 'fenn', x: 196, y: 146, dir: 'left', pose: 'kneel', if: [LIT, { quest: 'errand', max: 1 }] }],
+  npcs: [{ char: 'fenn', x: 196, y: 146, dir: 'left', pose: 'kneel', if: [LIT, { quest: 'errand', max: 1 }, { not: FEAST }] }],
   zones: [{ id: 'thin', x0: 84, y0: 128, x1: 164, y1: 144 }],
   things: [
     // The amulet's reach stays inside the thin ice: from the very edge of it, it is still a hand too far.
@@ -872,9 +874,18 @@ export const tarn: RoomDef = {
   ],
   rules: [
     firstVisit('tarn'),
-    { zone: 'thin', if: [{ not: { flag: 'tarn.frozen' } }], do: [{ die: 'The ice says one word, which is CRACK, and you are through it. The water is so cold it feels like being struck. The hole freezes over again by evening, tidy as a healed wound.' }] },
+    { zone: 'thin', if: [{ not: { flag: 'tarn.frozen' } }, { not: OPEN }], do: [{ die: 'The ice says one word, which is CRACK, and you are through it. The water is so cold it feels like being struck. The hole freezes over again by evening, tidy as a healed wound.' }] },
+    // Summer and autumn: no ice, and water gone down until it can be waded.
+    { zone: 'thin', if: [OPEN, { not: { flag: 'tarn.waded' } }], do: [{ set: 'tarn.waded' }, { say: 'It comes to your waist and no further. The bottom is small round stones, and every one of them is colder than the last.' }] },
+    { on: ['swim', 'swim tarn', 'enter tarn'], if: [OPEN], do: [{ goto: 'tarn', x: 124, y: 146, dir: 'up', stay: true }, { say: 'You wade out until it is at your belt, and stop there a while to let your legs get used to the idea. They do not.' }] },
+    { on: ['drink tarn', 'drink'], if: [OPEN], do: [{ say: 'You drink out of your hands. It tastes of stones, and it makes your teeth ache.' }] },
+    { on: 'iska', if: [OPEN], do: [{ say: 'ISKA. A skin of ice runs out from the shore, thinks about the sun, and goes back to being water.' }] },
+    { on: ['cast frost', 'cast tarn', 'freeze', 'freeze tarn'], if: [OPEN], do: [{ say: 'There is too much of it, and it is the wrong time of year. The cold goes in and is lost.' }] },
+    { on: ['skate', 'skate tarn'], if: [OPEN], do: [{ say: 'It is water. You would want to come back in the winter.' }] },
+    { on: ['fish', 'fish tarn'], if: [OPEN], do: [{ say: 'You stand and watch for one. Small things jump, further out, and nothing that would feed anybody.' }] },
+    { on: 'orun', if: [OPEN], do: [{ say: 'ORUN. The water clears to the bottom. Out past the middle, where it goes down into the dark, there is a shape that might be a drift of weed, and might be a woman\'s shawl. You let the word go.' }] },
     // The walk out to it stops at the thin ice: say why, not just that it is too far.
-    { on: 'take amulet', if: [{ not: { flag: 'tarn.frozen' } }], do: [{ say: 'It is out in the middle, where the ice is clear as glass and nearly as thin. You can see the water moving under it.' }] },
+    { on: 'take amulet', if: [{ not: { flag: 'tarn.frozen' } }, { not: OPEN }], do: [{ say: 'It is out in the middle, where the ice is clear as glass and nearly as thin. You can see the water moving under it.' }] },
     { on: 'iska', if: [{ flag: 'tarn.frozen' }], do: [{ say: 'The tarn is already frozen as hard as it can freeze. It creaks at you reproachfully.' }] },
     { on: 'iska', do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'ISKA. The word leaves your mouth as frost. Out on the tarn the ice groans, whitens, and thickens from shore to shore with a sound like a slow door closing. It would bear a horse now.' }] },
     { on: ['cast frost', 'cast tarn'], aim: { at: 'thicken the ice', use: 'water', nouns: ['tarn', 'ground'] }, if: [{ knows: 'frost' }, { not: { flag: 'tarn.frozen' } }], do: [{ set: 'tarn.frozen' }, { score: 5, id: 'tarn.frozen' }, { say: 'You pour cold into cold. The ice groans, whitens, and thickens from shore to shore. It would bear a horse now.' }] },

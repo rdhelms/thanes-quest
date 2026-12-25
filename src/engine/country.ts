@@ -21,7 +21,8 @@
 //   helped.<room>, poor.<room>, short.<room>, shut.<room>, owed.<room>
 //   country.news              what has happened that the player has not been told: "kind|room|day|who;"
 
-import { treesHere } from './cold';
+import { treesHere, warm } from './cold';
+import { threat } from './combat';
 import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wayTo, wildId } from './frontier';
 import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
@@ -97,7 +98,7 @@ export interface CountryDef {
   /** The draughts that do somebody ill some good. */
   draughts: string[];
   carries: { look: string; load: Record<Want, string>; says: Record<Manner, string> };
-  words: Record<'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led', string>;
+  words: Record<'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
 }
 
 let D: CountryDef;
@@ -784,6 +785,22 @@ function offers(): { label: string; say: string; if: Cond[] }[] {
 }
 
 /** Set the country going, by a game's own words for it. */
+/** Somebody comes back to the game. What went on while they were gone is a morning like any other: found out by going, or by asking. */
+function back(sim: Sim, night: boolean): string | null {
+  if (!on(sim)) return null;
+  const slept = night && !sim.p.dead && !sim.rs.actors.some((a) => threat(sim, a));
+  if (slept) {
+    sim.passTime(morning(daybreaks(sim.state.tick) + 1) + 400 - sim.state.tick);
+    // (Wherever they were, it was not standing in the snow.)
+    warm(sim, 100);
+    sim.enterRoom(sim.state.room, sim.p.x, sim.p.y);
+    tick(sim);
+  }
+  const y = yearNow(sim)!;
+  const day = D.words.day.replace('%n', D.words.nth[Math.min(D.words.nth.length - 1, Math.floor(y.into / DAY))]).replace('%s', y.season);
+  return `${sim.room.name}. ${day}${slept ? ` ${D.words.since}` : ''}`;
+}
+
 export function works(content: Content, def: CountryDef): CountryWorks {
   D = def;
   content.items[def.ewe.item] ??= { id: def.ewe.item, weight: 0, name: 'strayed ewe', nouns: ['sheep'], kind: 'misc', keep: def.words.keep, look: def.words.led };
@@ -815,6 +832,7 @@ export function works(content: Content, def: CountryDef): CountryWorks {
       return h ? { own: ownWord(sim, h), look: fill(sim, D.needs[needOf(sim, id)!].look, h) } : null;
     },
     season: (sim, who) => (on(sim) ? D.season[manner(sim, who)][yearNow(sim)!.season] : null),
+    back,
     journal: (sim) => {
       if (!on(sim)) return [];
       return wanted(sim).filter(({ h }) => !h.settled && flagOf(sim, `need.${h.id}.told`)).flatMap(({ h, what }) => [cap(h.name), `  ${tellingOf(sim, h, what)}.`, '']);

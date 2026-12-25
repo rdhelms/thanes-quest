@@ -67,6 +67,7 @@ bring(() => import('./whole'), (w) => {
   w.lookAhead(shell);
   w.setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
   bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
+  bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
   if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
 }, missed);
 /** A part has come, and is put where it goes. */
@@ -84,6 +85,7 @@ function missed(why: unknown): void {
 const shell = (up = new Shell(front, store, import.meta.env.DEV));
 shell.trouble = report;
 shell.reload = () => location.reload();
+shell.clock = () => Date.now();
 shell.showTitle();
 const renderer = new Renderer();
 /** Sound may only start after a key or tap; this is called from both. */
