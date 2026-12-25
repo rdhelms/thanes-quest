@@ -39,3 +39,16 @@ THEORY: "I taught two little girls their letters off the one by the tower... six
 "steal cloak" got a line that actually shamed me: "none of them has the strength to mind what you do. You leave it be."
 Tapping background villagers does nothing at all. OK they're extras.
 Halla's menu is 14 things long. I'm broke so I skip it. I've been in this room 11 minutes. I want to go outside and hit something.
+## 09:15 (clock 0:24) Elder's hall
+I sat down in the wrong place: "Not there," and she won't say why. Sat there AGAIN on purpose: '"Not there," says Marta. She does not say why.' There's a frozen cup of ale at that seat. Someone's place, probably the sister.
+"There's nobody in Hollowmere I can spare. You, I can spare." Love her. Ice queen.
+Then "Her lips move once, without a sound... the frost feathers on the walls grow by a hair." WAIT.
+THEORY (24 min): it's HER. The Elder is doing it. She froze the kid at the moment of dying to keep her, mouth open, and that's what killed all the fires. If I'm right this early it's either a clever slow burn or they gave it away. I feel smart anyway.
+TOLD: Runa the herb-wife, down the south road past the old watchtower, has black medicine. "There and back in a day, if the wolves are busy elsewhere."
+Looked at Tova: mouth open "as if she had been about to say something and had been interrupted... Nothing about her moves at all." Yeah she's 100% frozen in time by Marta. Marta: "she is no worse than she was." Good. Creepy good.
+SECRET: typed "kiss marta" as a joke and got: "You put your arms round her. She is all bones and frost, and she bears it for as long as is polite, and a little longer, and then she says, 'That will do,' without stopping whatever it is her lips are doing." !!! That's a clue AND a hug. Best thing so far. I'd never have got it by tapping. Nearest to wow so far.
+Drinking the cup: "It's not for anybody, so far as I was ever able to learn."
+## 09:35 (clock 0:31) FIRST FIGHT, pinewood
+Fight is turn-based-ish: time stops till I pick. "Your move". Buttons: Step aside, Stand your ground, Shout, Back to the tree. I like it, like Superhot but with wolves. Step aside -> wolf flies past, says OPEN over it, Hit button goes gold. That feels GOOD. Took no damage.
+Ugly: "Your move" is printed right on top of the big "The Pinewood" title. Buttons jump around a row each turn when the text changes.
+AND ONE OF THEM ISN'T A WOLF. The log called it "the grey dog" and then "The grey dog has stopped. She will not come on, and she will not go." I typed look at grey dog: collar half grown into her neck, "her ears go back and forward as if she were listening for something that is not being said". (shot grey-dog) I need her name. THIS IS MY DOG NOW. I stopped fighting completely.
