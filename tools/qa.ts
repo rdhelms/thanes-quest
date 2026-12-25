@@ -5,7 +5,7 @@
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
 //   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
-//   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer)
+//   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
@@ -81,7 +81,7 @@ function glimpsesReport(rings: number): void {
 // ---------------------------------------------------------------------------------------------
 // Fights: a stand-in for a person. It sees what a person sees, and is as slow as one.
 
-interface Kit { name: string; items: string[]; hp: number; blade: number }
+interface Kit { name: string; items: string[]; hp: number; blade: number; says?: boolean }
 const KITS: Kit[] = [
   { name: 'hatchet', items: ['hatchet'], hp: 40, blade: 5 },
   { name: 'sword+shield', items: ['sword', 'shield'], hp: 50, blade: 9 },
@@ -104,6 +104,14 @@ const SAGA: Kit[] = [
   { name: '+mail', items: ['sword', 'shield', 'mail'], hp: 70, blade: 16 },
   { name: 'longsword+mail', items: ['longsword', 'shield', 'mail'], hp: 80, blade: 18 },
 ];
+/** The word that holds everything still, said as often as it can be: with a bow, with a sword, and the bow without it. */
+const WORDED: Kit[] = [
+  { name: 'saga bow', items: ['sword', 'bow'], hp: 60, blade: 14 },
+  { name: 'bow+ISKA', items: ['sword', 'bow'], hp: 60, blade: 14, says: true },
+  { name: 'saga sword', items: ['sword'], hp: 60, blade: 14 },
+  { name: 'sword+ISKA', items: ['sword'], hp: 60, blade: 14, says: true },
+];
+const KIT = { saga: SAGA, newcomer: NEWCOMER, iska: WORDED }[process.env.KITS ?? ''] ?? KITS;
 
 function fights(): void {
   // The story's fights, two of the valley's roads, then the frontier at one, two, three, four
@@ -115,11 +123,11 @@ function fights(): void {
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
   for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, READER] : [NOVICE, DECENT, READER]) {
     console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
-    row(['room', ...(process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS).map((k) => k.name)]);
+    row(['room', ...KIT.map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
       const cells = [room];
-      for (const kit of process.env.KITS === 'saga' ? SAGA : process.env.KITS === 'newcomer' ? NEWCOMER : KITS) {
+      for (const kit of KIT) {
         let wins = 0;
         let hp = 0;
         let secs = 0;
@@ -143,7 +151,9 @@ function fights(): void {
           if (process.env.ONLY) sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy' || a.ref === process.env.ONLY);
           if (kit.items.includes('bow')) sim.p.weapon = 'bow';
           sim.drain();
-          const r = brawl(sim, who);
+          if (kit.says) sim.teach('word:iska');
+          sim.drain();
+          const r = brawl(sim, { ...who, says: kit.says });
           if (r.hp > 0) wins++;
           hp += r.hp;
           secs += r.ticks / 20;
@@ -1162,7 +1172,8 @@ function nounsCheck(): void {
     for (const a of sim.rs.actors) a.ai.calm = 1e6;
     sim.step([{ t: 'say', line: 'look' }]);
     const lookText = sim.drain().flatMap((e) => (e.t === 'say' ? [e.text] : [])).join(' ');
-    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))];
+    // (The player's own chest and boots, that a tide-line or a bush comes up to, are not things of the place.)
+    const texts = [lookText, ...sim.things().map((th) => sim.wouldTell(sim.lookOf(th)))].map((s) => s.replace(/\byour (?:chest|boots?)\b/g, 'you'));
     const phrases = new Set(texts.flatMap(namedIn));
     // What is drawn, by the name a player would give it: the first word that maps to what it answers.
     const typedFor = (t: string): string | undefined => DRAWN[t] ?? (content.drawn?.[t] ? content.drawn[t].nouns[0] : undefined);

@@ -9,7 +9,7 @@
 import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { brotliDecompressSync } from 'node:zlib';
 import { Shell } from '../src/engine/shell';
-import type { Sim } from '../src/engine/sim';
+import { Sim } from '../src/engine/sim';
 import type { GameState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -122,7 +122,8 @@ export function replay(dir: string, file: string, before?: (sim: Sim, line: stri
   let begun = false;
   for (const [run, save, cmds, from, was] of rec.runs) {
     if (save >= 0) player.load(rec.saves[save]), (begun = true);
-    if (!begun) continue;
+    // (What was typed before there was any save to begin from was typed in a new game.)
+    else if (!begun) player.load(new Sim(content, { behaviours }).state), (begun = true);
     player.place(from);
     const { sim } = player;
     for (const c of cmds) {

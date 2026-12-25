@@ -589,7 +589,7 @@ const spells: Record<string, SpellDef> = {
 
 const words: Record<string, WordDef> = {
   veth: { id: 'word:veth', verb: 'veth', kind: 'push', cooldown: 300, bare: 'VETH. The snow in front of you jumps away from the word in a ring, and settles.', struck: 'VETH! What is near you is thrown back.' },
-  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and keep the word.' },
+  iska: { id: 'word:iska', verb: 'iska', kind: 'freeze', cooldown: 600, bare: 'ISKA. Frost runs out over the ground from your feet, finds nothing moving to hold, and fades.', struck: 'ISKA! Everything near you stops where it is, and stays stopped for as long as you stand still and let it be. Strike one of them, and that one comes loose.' },
   orun: { id: 'word:orun', verb: 'orun', kind: 'reveal', cooldown: 200, bare: 'ORUN. The world shows its seams for a moment. Nothing here is hidden.' },
   sol: { id: 'word:sol', verb: 'sol', kind: 'smite', cooldown: 500, bare: 'SOL. For a moment it is noon here, whatever the hour.', struck: 'SOL! The dead flinch from it as from a blow, and turn their faces away.' },
 };

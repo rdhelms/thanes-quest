@@ -134,8 +134,9 @@ white, the picture stops for a moment and shakes, harder and edged in red when y
 and a phone buzzes (with sound on). A foe that has been hit shows a burst where the blow landed and a bar of
 what fight it has left, and one struck down is said to fall. ISKA holds every creature in the
 screen, whatever it was doing, even one still on its way in, and for longer the further off the
-furthest is: long enough to walk to it and past it. Standing still where you said it (no step, no
-blow) keeps it holding, up to thirty seconds. VETH throws whatever is near back across the
+furthest is: long enough to walk to it and past it. Standing still where you said it (no step, blow,
+spell or arrow) keeps it holding, up to thirty seconds. Whatever you strike comes loose, though
+VETH throws a thing as it stands. VETH throws whatever is near back across the
 snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off.
@@ -649,7 +650,7 @@ TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a p
 
 npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
                          # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
-npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga)
+npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- way        # a tap-only walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met

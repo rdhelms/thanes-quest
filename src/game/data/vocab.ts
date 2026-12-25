@@ -404,7 +404,7 @@ export const vocab: VocabDef = {
     'everything', 'something', 'hands', 'days', 'more', 'another', 'way', 'every', 'both', 'back',
     'beside', 'until', 'till', 'toward', 'towards',
     // What a thing looks like, where that is no part of its name.
-    'red', 'yellow', 'purple', 'shiny', 'shining', 'square', 'long', 'tiny', 'tall', 'wide', 'narrow', 'strange', 'burning', 'hooded', 'new', 'nearest', 'closest',
+    'red', 'yellow', 'purple', 'shiny', 'shining', 'long', 'tiny', 'tall', 'wide', 'narrow', 'strange', 'burning', 'hooded', 'new', 'nearest', 'closest',
     // What questions are made of: "who are they", "where did they come from".
     'who', 'whom', 'whose', 'when', 'was', 'were', 'be', 'been', 'did', 'they', 'them', 'their', 'he', 'she', 'him', 'come', 'came', 'so',
   ],

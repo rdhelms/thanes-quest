@@ -5,15 +5,18 @@ import { parsePart, type PartDef, type TuneDef, type TuneEvent } from './engine/
 
 type Ctx = BaseAudioContext;
 
-/** A decaying burst of noise: the sound of a large stone room. */
-function impulse(ctx: Ctx, seconds: number): AudioBuffer {
-  const n = Math.floor(ctx.sampleRate * seconds);
-  const buf = ctx.createBuffer(2, n, ctx.sampleRate);
+/** A decaying burst of noise, a little of it at a time: the sound of a large stone room. */
+function* impulse(buf: AudioBuffer): Generator<void> {
+  const n = buf.length;
   for (let ch = 0; ch < 2; ch++) {
     const d = buf.getChannelData(ch);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+    // (How loud it still is, worked out now and then and not for each of a quarter of a million moments.)
+    for (let i = 0, loud = 1; i < n; i++) {
+      if (!(i & 63)) loud = Math.pow(1 - i / n, 2.6);
+      d[i] = (Math.random() * 2 - 1) * loud;
+      if (!((i + 1) & 16383)) yield;
+    }
   }
-  return buf;
 }
 
 function noise(ctx: Ctx): AudioBuffer {
@@ -166,14 +169,24 @@ function play(r: Rig, inst: PartDef['inst'], ev: TuneEvent, t: number, dur: numb
   }
 }
 
-/** Build the signal chain: instruments -> (dry + reverb) -> compressor -> out. */
-export function rig(ctx: Ctx, out: AudioNode): Rig {
+/**
+ * Build the signal chain: instruments -> (dry + reverb) -> compressor -> out. The reverb takes some
+ * working out: `later`, it is done in small pieces while the game goes on, and is heard once it is ready.
+ */
+export function rig(ctx: Ctx, out: AudioNode, later = false): Rig {
   const bus = ctx.createGain();
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18;
   comp.ratio.value = 4;
   const verb = ctx.createConvolver();
-  verb.buffer = impulse(ctx, 3);
+  const hall = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 3), ctx.sampleRate);
+  const work = impulse(hall);
+  const more = (): void => {
+    do if (work.next().done) return void (verb.buffer = hall);
+    while (!later);
+    setTimeout(more, 60);
+  };
+  more();
   const wet = ctx.createGain();
   wet.gain.value = 0.32;
   bus.connect(comp);
@@ -219,7 +232,7 @@ export class Music {
     this.master = ctx.createGain();
     this.master.gain.value = this.on ? this.volume : 0;
     this.master.connect(out);
-    this.rig = rig(ctx, this.master);
+    this.rig = rig(ctx, this.master, true);
   }
 
   setEnabled(on: boolean): void {

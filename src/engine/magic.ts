@@ -65,7 +65,11 @@ export function invoke(sim: Sim, word: WordDef): boolean {
       touched++;
       a.ai.stun = Math.round(34 * long);
       a.ai.poise = 0;
+      // One held by the freezing word is thrown as it stands, and is held still where it stops.
+      const held = a.ai.frozen ?? 0;
+      a.ai.frozen = 0;
       hitEnemy(sim, a, 3, 'lore');
+      a.ai.frozen = held;
       // Thrown, and seen to be: carried back across the snow over a moment, until something stops it.
       const def = sim.content.enemies[a.ref];
       const heft = def?.ai === 'boss' ? 0.25 : def?.undead ? 0.7 : (def?.spec.size ?? 1) > 1.3 ? 0.8 : 1;
@@ -140,10 +144,16 @@ export const HOLD_MOST = 200;
 /** The longest that ISKA can be kept, by standing still where it was said: thirty seconds. */
 export const KEEP_MOST = 600;
 
+/** An arrow or a spell sent at something, and the freezing word is no longer kept. */
+export function letGo(sim: Sim): void {
+  delete sim.state.flags['iska.keep'];
+}
+
 /**
- * Every tick: while whoever said ISKA stands where they said it, strikes nothing, and has not kept
- * it past KEEP_MOST, whatever it holds stays held, and so does everything in the air, and the fires.
- * A step, a blow, or leaving the place, and the word runs down as it would have.
+ * Every tick: while whoever said ISKA stands where they said it, strikes and looses nothing, and has
+ * not kept it past KEEP_MOST, whatever it holds stays held, and so does everything in the air, and
+ * the fires. A step, a blow, an arrow (see letGo), or leaving the place, and the word runs down as
+ * it would have. What is struck comes loose at once (see hitEnemy).
  */
 export function keepStill(sim: Sim): void {
   const k = sim.state.flags['iska.keep'];

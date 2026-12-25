@@ -1,8 +1,8 @@
 // Ragna Toft's burial. The old reaver was told the ford, at first light, with the spears left on the
 // far side; so she lies on the far bank until then, with the three of them by her. It was the Thane
 // who asked for her, and they do not bring her over without the Thane: a first light that nobody came
-// to is stood through, and she is brought over when the Thane does come, by day. If they were fought for her, she goes under the same stone the
-// morning after the Elder has heard whose mother she was.
+// to is stood through, and she is brought over when the Thane does come, by day. If they were fought
+// for her, she goes under the same stone the morning after the Elder has heard whose mother she was.
 
 import type { CharDef, Cond, DawnDef, Effect, NpcDef, Rule, SceneDef, ThingDef } from '../../engine/types';
 

@@ -37,6 +37,11 @@ export const FAIR: Judged[] = [
   ['not there', /^(?:open box|open the box|take box|cast flame at (?:box|chest)|knock on door|look in pack|look for grain|read rune|read name|burn body|enter (?:cellar|inn)|go down|take things)$/, /^(?:wild_0_3|wild_-?\d+_-?\d+|dolmen)$/],
   ['not there', /^(?:look at (?:window|step)|read letter)$/, /^hut$/],
   ['nobody there', /^(?:talk to|ask) (?:the )?(?:big man|old reaver|man|robbers|old man|the man|reaver|stranger|figure|dead|hooded woman|kit)\b/],
+  ['not there', /^(?:look at curtain|approach stag)$/],
+  // Somebody else's, and said so.
+  ['not to be taken', /^(?:steal cloak|take shield|open barrel)$/, /^(?:inn|village)$/],
+  // What a tester called a picture of the screen, sent to the game by mistake.
+  ['not a line', /^smoke-slant$/],
   // Named, and not in the pack.
   ['not carried', /^(?:drink|read|eat|taste|smell|wear|equip|ready|drop|put|stack|use|take off|steal) (?:my |the )?(?:red draught|draught|white book|mend|ward|frost|light|book|book of \w+|tome|singed book|amulet|bread|meat|frostcap|wolf's-beard|hearth-ember|bearskin|mail|sword|torch|hook|firewood|hides|bottle|log|coals|hood|letter)\b/],
   // The walk over was broken off, by one of the dead going by.

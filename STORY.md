@@ -283,7 +283,8 @@ him her blanket and Marta gives him the swept place, and goes on sweeping the re
 a day behind anybody who comes home that way. At the feast for it, Halla moves the cup out of the
 Thane's way, as she always does. Marta hears about the ring, and knows a little more than she did
 about a broom; or, if the boy came home, she has heard it already, and says only that they took him
-up to the barrow that morning, all of them.
+up to the barrow that morning, all of them. A Thane who is in Hollowmere at that first light carries
+him in, with every back there is to the great stone.
 
 **Her word, said with her.** The Thane kneels beside her and says ISKA with her. For the space of
 one word two people are holding him, and her lips stop. Now the whole sky hangs on the Thane's one
@@ -318,7 +319,9 @@ deer to follow and less interest in anybody walking. Near half the reavers' camp
 fires out. At the ways through the first wall nobody asks for anything: the wolves have gone after
 the deer or lie full, the chalk is wiped off the toll-house board, the old man at Tally Gap goes on
 writing, and Bram stands on his landing listening to the mere let go. Asgerd says that all of the
-dead sat down in one night, and she slept, and that they will not be burning the door. Under the
+dead sat down in one night, and she slept, and that they will not be burning the door. When the
+ground has dried they rope the door down and go home with it, and the Thane who comes by sees them
+off: after that there are ruts going away east from a cold fire. Under the
 Hanging Tree the reavers let anybody come up to it: the ropes, they say, have stopped pulling, and not
 one of them wants to be the first with a knife. If the Thane cuts, they take the weight of each as it
 comes. The ground takes a spade now, and the dead who are lying there can be buried, with the
@@ -456,7 +459,8 @@ when Marta was small, and whose father burned everything she left behind in the 
 house is Sigga's bakehouse now. Marta did not know there were reavers who would sit in the snow
 sooner than walk in without asking. They may come to the ford at first light with their spears left
 on the far side, and until then they stand on the far bank with her, where the hero can wait with
-them. The barrow stone will not move for her, because there is not enough of the village
+them. It was the hero who asked for her, and the old man will not have her brought over without: a
+first light nobody comes to is stood through, and they bring her over when the hero does come. The barrow stone will not move for her, because there is not enough of the village
 that remembers her kindly, but there is room under the Toft stone by the barrow door. The old reaver
 had never heard the name Toft. Outside the door, he says, she would have liked better: she never
 would sit where she was told. Half the village came out to watch, and stayed to carry stones, and he
