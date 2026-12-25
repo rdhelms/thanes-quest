@@ -143,3 +143,79 @@ anybody cold", "You can't hammer a word"). "That's the trade" said twice is the 
 
 Also it's night, late, and the baker's in the square with her dough "every morning" and an old man's sitting on a step at frost.
 DOESN'T FIT: nobody in Hollowmere goes to bed. Noticed.
+
+(0h45) Said ISKA in the square: nothing was moving to stop, "but over the inn the one thread of smoke kinks in the middle". Oh I like
+this game. It answers. Sigga on the word: "It sounds like something you'd say to a goat." Funny.
+
+The Elder's hall. I sat on the bench: "Not there," says a woman. "You get up. She does not say why." One cup at the end of the
+table. Two plus two again.
+Marta: "Who would miss you?" / You have no answer to that. / "Good," she says. THAT is a great entrance. And "There's
+nobody in Hollowmere I can spare. You, I can spare." Not generic. A hard editor would keep it.
+
+Then "Her lips move once, without a sound you can catch. A cold goes through the hall... and the frost feathers on the
+walls grow by a hair." THEORY 2: it's HER. Marta is saying ISKA. She's sat nine days without moving, "for as long
+as you hold still yourself". She's holding the girl so she can't die, and it's holding every fire in the valley too.
+45 minutes in and I think I've got the twist. Either I'm clever because I took the wrong road, or it's shown its hand early.
+We'll see. TOLD: Runa down the south road past the watchtower, there and back in a day, black stuff for the cold.
+
+(0h50) Asked Marta about ISKA: "'I don't know what you mean,' says Marta, and her lips are still for exactly as long as it takes her to
+say it." Yes!! And said the word right in front of her: "Marta's head comes round as if you had called her by her name... 'Don't,' says
+Marta. 'Please. Not in here.'" Hair on my arms. That's the best thing in the game so far and I got it by typing one word in the
+right room. Nobody who clicks buttons... well, actually there's an ISKA button, so they could get it too. Good.
+Then TALK TO MARTA straight afterwards and she's back to "Go on, now" as though I hadn't. Small shame.
+
+The cup: "It was the last Elder's to see filled, and the one's before her. I asked her once who for. She didn't know." THEORY 3: the
+cup is for me. "Who would miss you?" and I've no answer. I'm somebody they've forgotten.
+
+DOESN'T FIT: tried to light the hearth: "Halla has a flint. She has had it round her neck for nine days." I haven't met Halla.
+The narrator keeps knowing people I don't. Noticed only.
+TOLD: Halla will see I have a flint. Good, that's what my hut needs.
+
+(0h59) THE KETTLE AND HELM. Best single picture so far: the whole village crammed round one little fire that "lies flat on its sticks".
+Halla, not turning round. "Nine days, Halla, and you've not slept once." / "I've slept." / Nobody answers that. / Good, real people.
+"Nine days is a long time not to be worse." Best line in the game so far, and it's a clue.
+I got the flint and three coals in a horn. "They'll be dead before you're over the bridge... Out past the valley, though,
+they say a fire will still take." So the holding has an EDGE. That explains the robber's fire. Consistent! Systems and story are the
+same thing. That's rare.
+
+DOESN'T FIT: Halla says "One stick every quarter hour. Not two, or it smothers". She then "puts a stick on" at the end of every
+single answer: eight sticks in five minutes. As a tic it wore out by the third. She'd have smothered it.
+Asked her about WEATHER by typing: got "Cold. It's always cold here." though "What weather is coming?" is on her menu.
+
+(1h15) Did the round of the inn. Toke (bitten hand, lost grey dog Ash), Fenn the hermit, Gorm (seed grain stolen).
+Fenn's the best of them. On the cup: "People who never knew whose it was have filled it for longer than anybody has kept count...
+I have never been so annoyed by a piece of kindness in my life." That's a real sentence. Gorm: "Marta told me I'd be no use to her dead.
+It's the nicest thing she's ever said to me." Funny. Fenn on ISKA: "the going has to be taken out of the thing and put somewhere". Magic with
+bookkeeping. He then all but points at the fire though; "feel which way the warmth goes" would've done.
+
+THEORY 4: the dog Ash is one of the grey wolves in the pinewood. And I've already killed a grey wolf that "was not hunting, only
+keeping what it had"... oh no. Please not. I'll be careful in that wood.
+
+Said ISKA in the inn, having been told not to: "Halla is off her stool and between you and the hearth before you have shut your
+mouth. She does not say anything. It is some time before anybody in the room breathes out." Then Fenn looks at me "with great
+attention". Terrific. DOESN'T FIT: I talk to Halla ten seconds later: "Mind the door... There's stew for a silver." She'd have
+my eyes out. Same as Marta. People react beautifully once and then forget. Broke the spell both times.
+
+DOESN'T FIT: Gorm, asked about FARM: "The farm? Did I say that?" He'd just said "A farm can lose a winter." Then "I did. Well, that's all
+there was of it." Odd. Reads like a machine line. (I also spent a while thinking the white shape on the inn floor was a
+body. It's a bearskin with a cushion.)
+
+TOLD: Toke: two wolves in the pinewood W of the square; three robbers in the hollow below the pinewood SW, one with a bow, their fire won't
+take "out there, any more than in here". Venison sells to Halla. Deer hide + stick = snowshoes. Feathers + resin = fire arrow. White deer far out. A stone
+on the ridge W and N. Brekka the trapper past the valley edge. Fenn: amulet in the ice for the Light spell; free singed book.
+That's six threads in one room, and each came out of a person wanting something. Much better than a noticeboard.
+
+## Retelling
+
+So you walk into this valley and only one house has a fire. I didn't even go there. I went the other way, because the sign told me not to, and
+there's a stone that teaches you a word, ISKA, that stops things dead as long as you stand still. Then I found an empty hut with a wolf in
+the yard, killed the wolf, and the game let me KEEP the hut, so I mended the roof. By the time I got to the village I already
+knew the word. And in the village every fire "lay down" at midwinter, and there's a little girl frozen with her mouth open and an old woman
+beside her whose lips keep moving. And I said the word in front of her, and she said "Please. Not in here."
+You type anything. I caught a hare with the magic word.
+
+**Against the bar.** Nearest to wow: "Please. Not in here", with the hare a hair behind. Furthest: the robber who stood
+against a tree and let me beat him to death. What stays: "Nine days is a long time not to be worse."
+
+**First hour.** Would I pay $20 now? Yes. I've had an hour where the thing I tried worked more often than not, and I've got a question I want
+answered. I'd want the fighting to not matter much.
