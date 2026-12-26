@@ -341,3 +341,29 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
   - SOL: "For the space of a breath it is noon in Hollowmere: hard shadows, bright roofs, a child laughing out loud at it." And everyone stands straighter.
   - VETH: "the snow slides off the inn in one piece. You resolve to practise somewhere with fewer witnesses."
   - I'd show a friend these three. But SOL's words said noon and the picture didn't change here, it did in the fog.
+
+### 4 h 20 to 4 h 30: Dagny's house
+- Walked back past the tower and THERE'S A HOLE IN THE HILL NOW. The one I melted for the bear. There's a button "Go into the hole". I DID THAT. I made a door in the world. shots/my-hole-in-the-hill.png. Coolest thing. Nobody said anything about it, I just saw it.
+- "Your head holds more than it did. There is room in it for another spell or two." Came ten minutes after, out of nowhere, for what? Late popups again.
+- The Cold Steading bandit. I tried "tell bandit about gorm" because I'm stubborn, and it WORKED: "Gorm has taken the robbers in? Who told you that?" You say you saw it. The bandit looks at you differently." YES. OK then it went back to "Keep talking. It's your breath." so it didn't go anywhere. But I was SO close. If he'd gone and turned up at Gorm's I'd have screamed. That's the thing to add.
+- Paid him five silver. "He bites a coin, out of habit. He goes off, and a good way out he lifts a hand, not very high." I like him. Nice bandit. Every bandit is nice.
+- "break up the table" for firewood: "You raise a hand to the table, and lower it again. It has done nothing to you, and somebody made it." Hahaha. ok.
+- I bought nails for this house an hour ago for 5 silver and it only wanted wood. Nobody said different houses want different things. Costs me 5 silver and feeling dumb.
+- "clear the snow out" (there's a heap of snow INSIDE the house) -> "You dig in the snow with your hands until you come to ground, and the ground is like iron." No, the snow in the house. DOESN'T FIT.
+- The patch I put on the roof is drawn on the roof. The cheese is drawn under the eaves. Dagny came walking up the road with a pack. shots/dagny-comes.png. It's so satisfying. Third time and it still is. But it's the same list as the other two so I wouldn't want a fourth.
+- "He tempers for ten silver less." I JUST PAID HIM FORTY.
+- "Sit upwind. You'll thank me." Good. She talks different from the others too.
+- "The gate" is one screen away and she lives there now and when I ask her about it she tells me about a toll-house in the south. DOESN'T FIT.
+
+## Retelling (4 h 30)
+OK so there's this village where all the fires went out except the inn, and it turned out the old lady who runs it, Marta, did it on purpose, she was using a word to put them out so her granddaughter wouldn't use up her breath, or so the winter would keep her, because when it thaws the girl dies? And you've been told to go get medicine by the person who's doing it. I got the girl a spring-breath thing and Marta stopped. That was the first story and I kind of cried at the breath bit.
+And now there's a second one. An old guy did a sum with the winters and they're getting longer, and somewhere north there's a gate where the wind stops, and the last Thane went there and never came home. I've got three words. VETH shouts, ISKA puts fire out, SOL is the sun's name. And I think I might BE the last Thane because I've no name and don't remember any summer and there's a cup and a grave waiting for him.
+But what I actually want to tell you about is the tower. There's a tower with a door and it's pitch black and it says something's breathing and you hope it's you. And there's a cistern and a bear using a chest as a pillow. That.
+I'm not sure what the gate is keeping in or out. I don't know why the dead walk.
+
+**Against the bar**
+- Nearest to wow: casting light in the tower and the dead man being right there; saying SOL at him; the hole I melted being there from the outside. All three in one half hour.
+- Furthest: carrying Hild's load across the map and getting "You keep that, lamb" as I handed it over; the kneeling archer who says he's nocking another arrow.
+- What would stay with me: "Nobody looks toward the hall as they say it." and the bear looking back once.
+
+I'm not stopping. The gate is RIGHT THERE.
