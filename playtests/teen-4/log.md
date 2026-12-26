@@ -251,3 +251,14 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - The game knows I'm a talker, not a fighter: Speech 14, Lore 15, Blade 6. Ha. True.
 - Liv's stall now has firewood next to the cheese.
 - "Somebody is beating on a pan, over at the farm. It is what people do when they want somebody to come." I was just walking past! Something is HAPPENING. Running to Gorm's.
+
+### 3 h 13: somebody is beating on a pan
+- Walking north to settle Dagny and a note says "Somebody is beating on a pan, over at the farm. It is what people do when they want somebody to come." Good. That's what I like in big games, stuff happening while I'm busy. I ran.
+- Then I get there and it's... Eyvind standing at the gate with a coat on. No fight. Nobody is beating a pan. Gorm (whose pan it is) tells me about Hild waving at Lee Croft.
+- DOESN'T FIT: the alarm and the scene. "Somebody is beating on a pan" for a man who'd like to go out delivering and doesn't fancy the dark. You bang a pan for wolves. Cost: I ran and felt silly. Then I asked Gorm about the pan and he said nothing useful, so nobody at the farm knows about their own alarm.
+- Eyvind: "There's a load to go, and I'd be feeling my way back. I've done that. I got into the wrong house." GOOD line, he was a robber who got into Gorm's house. Funny and sad. Took me a sec.
+- So I want to help. "offer to carry the load for him" -> "You pull at the load. Stiff as a board, and frozen fast to whatever is underneath." It's a load he just made up to carry! DOESN'T FIT, words are for some other thing.
+- "go with eyvind" -> "Eyvind looks at you a long while, and then goes back to work." He isn't working. He's standing in a coat.
+- I have the LIGHT spell. The one from the ice. Cast it right next to him: nothing, not even a word. That's the obvious thing to do and the game ignored it.
+- "give eyvind a light for the road" -> "It is a draught that shows you the way in the dark under the ground, and through fog they want. You have none on you." "through fog they want"?? That sentence is broken. DOESN'T FIT, exact words. But OK so now I know there's a draught of light and he wants one. No button told me that and it isn't in the quest list. Nobody asked.
+- Quest list doesn't have the farm in it at all. So I'll forget it.
