@@ -127,7 +127,7 @@ describe('the second story', () => {
     expect(offered(sim)).not.toContain('light fire');
     const tree = thane('hangtree', 174, 132);
     tree.state.flags['tree.cut'] = true;
-    expect(offered(tree)).not.toContain('cut rope');
+    expect(offered(tree)).not.toContain('cut the ropes');
     const table = thane('dolmen', 160, 136);
     // (That there is anything to wait for is written there, and is offered to whoever has read it.)
     expect(offered(table)).not.toContain('wait until night');

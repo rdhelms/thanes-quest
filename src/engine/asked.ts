@@ -147,7 +147,8 @@ export function answerFor(sim: Sim, def: CharDef, word: string, phrase = word): 
     const fact = common.facts.find(fits);
     const way = fact?.place ? wayThere(sim, fact.place) : '';
     const told = fact && (fact.own?.[def.id]?.replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase())) ?? puts(sim, def.id, 'plain', w, { f: fact.says.replace('%sky', skyWords(sim).now.replace(/^./, (c) => c.toLowerCase())).replace('%way', way) }));
-    if (told && fact.place) return say(told), pointOut(sim, fact.place), true;
+    // (Asked at the place itself, it is no way off.)
+    if (told && fact.place) return say(told.replace(/right here of here/i, (t) => t.slice(0, 10))), pointOut(sim, fact.place), true;
     const also = mentioned(sim, w) || fact ? alsoSays(sim, def, w) : null;
     if (also && (!told || fact.after)) return say(also);
     if (told) return say(told);

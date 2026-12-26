@@ -935,6 +935,23 @@ describe('keeping the game', () => {
     expect(shell.sim.state.room).toBe('village');
     expect(shell.sim.p.dead).toBe(false);
   });
+
+  it('starts again only once that has been asked, wherever the cursor went on the list a death leaves', () => {
+    const shell = playing('village', 160, 150);
+    shell.sim.state.score = 5;
+    shell.sim.die('The cold takes you.');
+    shell.tick();
+    settle(shell);
+    // Up, from the first row, is the last one.
+    shell.keyDown('ArrowUp');
+    shell.keyDown('Enter');
+    expect(shell.sim.state.score).toBe(5);
+    choose(shell, 'No');
+    expect(list(shell).title).toBe(shell.sim.text('deathPrompt'));
+    choose(shell, 'Start again');
+    choose(shell, 'Yes');
+    expect(shell.sim.state.score).toBe(0);
+  });
 });
 
 describe('feedback', () => {

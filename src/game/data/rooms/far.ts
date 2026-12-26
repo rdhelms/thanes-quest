@@ -73,6 +73,9 @@ const THAW: Cond = { flag: 'winter.broken' };
 const LET: Cond[] = [THAW, { calm: true }];
 const NOT_LET: Cond = { any: [{ not: THAW }, { calm: false }] };
 const CUT: Cond = { flag: 'tree.cut' };
+/** The reavers' fire has gone out: they are gone, and a night has gone by, or the winter. */
+const LONG: Cond = { any: [THAW, { flag: 'tree.walked' }] };
+const OUT: Cond = { not: { any: [{ quiet: false }, { not: LONG }] } };
 const OPEN = ['open chest', 'take chest', 'look chest', 'take work', 'take work *', 'take torc'];
 const PUT_BACK = ['use work', 'use work *', 'drop work', 'give work', 'give work *', 'use torc', 'use torc *', 'drop torc', 'give torc', 'give torc *'];
 const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }];
@@ -103,13 +106,15 @@ export const hangtree: RoomDef = {
     props: [
       { t: 'tent', x: 70, y: 122, w: 46 },
       { t: 'tent', x: 262, y: 120, w: 42 },
-      { t: 'campfire', x: 110, y: 152 },
       { t: 'boulder', x: 230, y: 158, r: 8, seed: 525 },
       { t: 'barrel', x: 40, y: 150 },
       { t: 'pine', x: 12, y: 186, h: 92, seed: 526 },
       { t: 'pine', x: 308, y: 186, h: 96, seed: 527 },
     ],
     when: [
+      // Their fire, for as long as there is anybody to keep it.
+      { if: [OUT], props: [{ t: 'campfire', x: 110, y: 152, v: 'ash' }] },
+      { if: [{ not: OUT }], props: [{ t: 'campfire', x: 110, y: 152 }] },
       { if: [{ not: { flag: 'tree.cut' } }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'ropes' }] },
       // The dead you cut down, laid straight side by side.
       {
@@ -133,7 +138,7 @@ export const hangtree: RoomDef = {
     { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 1, post: 56 },
   ],
   things: [
-    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, knot: ['cut rope', 'bury the dead'], clue: 'look', try: ['cut rope'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
+    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 60, knot: ['cut the ropes', 'bury the dead'], clue: 'look', try: ['cut the ropes'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
       lookWhen: [{ if: [THAW, { not: CUT }], look: 'An oak, long dead and hard as iron. The ropes are newer. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. What is in the loops hangs straight down, like any weight on a rope.' }, { if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it, and a name cut into the bark over each. ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. It is only a tree again.' }],
     },
     {
@@ -145,7 +150,10 @@ export const hangtree: RoomDef = {
         { if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' },
       ],
     },
-    { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
+    { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.', lookWhen: [
+      { if: [OUT], look: 'Reavers\' tents, with nobody in them, and what their fire left, and a barrel of something. They lived here, under that.' },
+      { if: [{ quiet: true }], look: 'Reavers\' tents, with nobody in them, and a fire going out, and a barrel of something. They lived here, under that.' },
+    ] },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
     { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ any: [{ flag: 'tree.looted' }, { flag: 'tree.returned' }] }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
     { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.', lookWhen: [{ if: [CUT], look: 'Crows, a great many, going round and round the top of the tree. There is nothing in it for them now.' }] },

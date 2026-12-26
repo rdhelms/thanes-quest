@@ -338,7 +338,10 @@ Hanging Tree the reavers let anybody come up to it: the ropes, they say, have st
 one of them wants to be the first with a knife. If the Thane cuts, they take the weight of each as it
 comes. The ground takes a spade now, and the dead who are lying there can be buried, with the
 reavers' help or without it, a grave under every name. Ropes cut and nothing more done, the reavers
-have seen to it by morning.
+have seen to it by morning. What was done there is heard of as far off as Hollowmere, and people who
+have heard it say so. Asked about Ragna, the big man says he called her son a fool for taking her
+south, and wants him told that he has stopped. Told it, by the cairn, the old reaver says that if he
+had been wrong it would have been the right thing to call him, and moves over to make room.
 
 Told where his stone was, Fenn sits down: sixty years, and the one road he never went up. Told
 before the winter breaks, he has out of the Thane what ORUN showed there, the footprints going on up
@@ -476,7 +479,9 @@ first light nobody comes to is stood through, and they bring her over when the h
 that remembers her kindly, but there is room under the Toft stone by the barrow door. The old reaver
 had never heard the name Toft. Outside the door, he says, she would have liked better: she never
 would sit where she was told. Half the village came out to watch, and stayed to carry stones, and he
-hung his door-key on the cairn before he went, though Marta supposes he has no door to go with it. A hero who fights them instead
+hung his door-key on the cairn before he went, though Marta supposes he has no door to go with it.
+After that he is at the cairn by day, sitting with his back to the door-stone, and goes back over the
+bridge at dark. A hero who fights them instead
 finds an old woman under the hide, with her hair combed and a door-key round her neck, and RAGNA,
 HOLLOWMERE cut into the crossbar. Told of it, Marta says her name, and that they were bringing her
 home, and sends Odd with a sled: by the next morning she is under the Toft stone all the same.
@@ -880,7 +885,8 @@ and what hunts at night keeps out of its light, as long as somebody brings it wo
 brings the beasts through every autumn, between walls no wolf cares to cross. The hero says how each is
 to be used: a box for tolls or none, flour for Hollowmere or for the houses, a fire every night or only
 in foul weather, beasts sold south or wintered in twos and threes. The weather goes on trying them, and
-somebody puts them right.
+somebody puts them right. Whoever has built one can cut a mark of their own on it; on the bridge it goes
+beside a hand cut small in one of the old stones.
 
 Hollowmere grows as the country does: lamps on the north road, then a market one day in five, with
 people from over the hills behind the stalls, then a stone by the well with a mark for every house with

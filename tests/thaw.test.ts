@@ -156,7 +156,7 @@ describe('the Hanging Tree, once the winter has broken', () => {
   it('offers what can be done there, and they help with it', () => {
     const sim = tree();
     [sim.p.x, sim.p.y] = [174, 138];
-    expect(thought(sim)).toContain('cut rope');
+    expect(thought(sim)).toContain('cut the ropes');
     for (const line of offered(sim).filter((l) => l.startsWith('talk to'))) expect(type(sim, line)[0], line).toContain('stopped pulling');
     expect(type(sim, 'cut rope')[0]).toContain('MOTHER');
     expect(offered(sim)).toContain('bury the dead');

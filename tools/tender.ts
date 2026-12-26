@@ -34,8 +34,7 @@ export function namesIn(sim: Sim): string[] {
 
 const at = (state: GameState, room: string, x?: number, y?: number): Sim => {
   const sim = new Sim(content, { saved: structuredClone(state), behaviours });
-  const r = roomOf(content, room)!;
-  if (sim.state.room !== room || x !== undefined) sim.enterRoom(room, x ?? r.x ?? 160, y ?? r.y ?? 150);
+  if (sim.state.room !== room || x !== undefined) sim.enterRoom(room, x ?? 160, y ?? 150);
   sim.drain();
   return sim;
 };
@@ -78,7 +77,7 @@ const OFFERS = ['share my meat with them', 'offer half the grain', 'offer them t
 /** The places somebody keeps for themselves: those made by hand, and each gap in the wall. */
 const kept = (): string[] => [
   ...Object.values(content.rooms).filter((r) => r.spawns?.some((s) => s.post)).map((r) => r.id),
-  ...Object.keys(content.frontier?.crossings ?? {}).map((k) => `wild_${k.replace(',', '_')}`),
+  ...Object.keys(content.frontier?.marches?.crossings ?? {}).map((k) => `wild_${k.replace(',', '_')}`),
 ];
 
 export function tenderOffers(states: { id: string; state: GameState }[], part = 1, parts = 1): Tried {

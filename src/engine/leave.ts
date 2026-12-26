@@ -71,7 +71,10 @@ export function tryLabel(sim: Sim, line: string): string {
   const id = sim.state.room;
   const at = sim.state.flags[`toll.${id}`] ? parseWild(id) : null;
   const words = at && holdAt(sim.content, ...at)?.toll?.offer === line ? tollTaken(sim, id).words : '';
-  return words ? `Pay ${words}` : line[0].toUpperCase() + line.slice(1);
+  if (words) return `Pay ${words}`;
+  // ("Look cairn" is typed; it is not how anybody would put it on a button.)
+  const plain = line.replace(/^look (\w+)$/, (l, w: string) => (sim.parser.nounOf(w) ? `look at the ${w}` : l));
+  return plain[0].toUpperCase() + plain.slice(1);
 }
 
 /** A fire made where beasts had their ground, while they are off after meat: they do not come back to it. */

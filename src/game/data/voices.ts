@@ -382,7 +382,7 @@ export const voices: VoicesDef = {
       ack: "Uh-huh," says the girl, and hands you something to hold.
       news: "I heard it through the wall," says the girl. "%F."
       need: "%p's gone wrong," says the girl. "I'd fix it, but I've got this to finish."
-      plain: "%f," says the girl. "Can you move? You're on my wall." | "%f." The girl pats some snow flat. "Everybody knows THAT." | "%f," says the girl, with a stick in her mouth.
+      plain: "%f," says the girl. "Can you move? You're on my wall." | "%f." The girl wipes her nose on her mitten. "Everybody knows THAT." | "%f," says the girl, with a stick in her mouth.
       where: "%n's %p," says the girl. "Go that way. No, round it." | "Not here," says the girl. "%n's %p. I'd have made you a door if you'd asked."
       there: The girl points at %n with a stick, and goes on with what she is doing.
       unbeen: "That's %w," says the girl. "I'm making one here. It'll be better."
@@ -456,7 +456,7 @@ export const voices: VoicesDef = {
     never: /!|\bquick/i,
     says: lines(`
       here: "%f," says Snorri. "I went round it, coming in." | Snorri turns, load and all, to see. "%f."
-      mine: "%f," says Snorri. "It's lighter than it was in the morning. That's how you want it." | "I've had it on my back a good while," says Snorri. "%f."
+      mine: "%f," says Snorri. "It's no heavier than it has to be. That's how you want it." | "I've had it on my back a good while," says Snorri. "%f."
       good: "That's lighter," says Snorri, and shifts the pack. | "Good," says Snorri. He takes four steps. "Good, that is."
       wonder: "I've carried some things," says Snorri. "Never that." | "%r," says Snorri. "I'll have to put this down a minute."
       sad: Snorri stops walking. He stands there with all of it on his back. | "That's heavy," says Snorri. "That's one of the heavy ones."
@@ -1367,7 +1367,7 @@ export const voices: VoicesDef = {
     as: 'A young herder who counts under his breath. Exact, anxious, and calmer when a thing has a number.',
     never: /\ba few\b|\bsome\b/i,
     says: lines(`
-      here: Frode checks. "%f. It was the same this morning." | "%f," says Frode, and nods once for each word.
+      here: Frode checks. "%f. It was the same the last time." | "%f," says Frode, and nods once for each word.
       mine: "%f," says Frode. "It's been so on every one of the days I've counted." | "That one's down on my list as mine," says Frode. "%f."
       good: "That's one," says Frode. He turns down a finger. "I count the good ones, before I go to sleep." | "%r," says Frode. "That makes three this month. That's up on last month."
       wonder: "How many legs?" says Frode. "I don't mind what it is. I only like to know how many legs." | "%r," says Frode, twice, and appears to be checking that it came out the same.
@@ -1697,8 +1697,8 @@ export const voices: VoicesDef = {
     as: 'A hunter who will bet on anything. Quick, sly and generally out of pocket.',
     never: /\bcertain(?:ly)?\b/i,
     says: lines(`
-      here: "%f," says Egil, "and I'll give you odds on it being there tomorrow." | Egil squints at it. "%f. Double or nothing?"
-      mine: "%f," says Egil. "I nearly lost it at dice. Twice." | "That's still mine, as of this morning," says Egil. "%f."
+      here: "%f," says Egil, "and I'll give you odds on it staying so." | Egil squints at it. "%f. Double or nothing?"
+      mine: "%f," says Egil. "I nearly lost it at dice. Twice." | "That's still mine, last I looked," says Egil. "%f."
       good: "Ha! That's a hare I've won off somebody," says Egil. "I'll have to go round and remind them." | "%r? I'd evens on that," says Egil. "I should've gone higher."
       wonder: "Two foxes says you're lying," says Egil. You are not. "Two foxes," says Egil sadly. | "%r? What odds would you have given me?"
       sad: "I'd have bet against it," says Egil. "I'd have bet the bow."

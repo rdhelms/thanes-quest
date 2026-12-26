@@ -30,6 +30,19 @@ const read = (shell: Shell, ticks = 700): void => {
 const SPOTS: [number, number][] = [[60, 126], [64, 160], [130, 168], [200, 132], [262, 150], [290, 172]];
 
 describe('an ending', () => {
+  it('has no list of what else could be said come up over it, once she has stopped', () => {
+    const shell = at('hall', 130, 150, COLD);
+    const boxes: string[] = [];
+    for (const line of ['talk to marta', 'ask marta about tova']) {
+      shell.submit(line);
+      for (let i = 0; i < 200; i++) {
+        if (shell.modal) boxes.push(shell.modal.k), shell.keyDown('Enter');
+        else shell.tick();
+      }
+      expect(shell.sim.spoken[0], line).toContain('Marta does not say anything');
+    }
+    expect(boxes).not.toContain('list');
+  });
   for (const [how, flags, done] of [['lighting the hearth', COLD, 'hearth.lit'], ['coming home by the coal', COAL, 'home.cup'], ['coming home by the sun', SOL, 'home.done'], ['coming home with the boy', BOY, 'home.done']] as const)
     it(`is offered first wherever the player stands in the hall, and is done by taking the offer: ${how}`, () => {
       for (const [x, y] of SPOTS) {

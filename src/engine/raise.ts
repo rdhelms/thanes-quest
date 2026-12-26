@@ -719,7 +719,7 @@ export function raiseLine(sim: Sim, l: string): boolean {
     if (/^(?:carve|cut|scratch|chisel|sign|put|leave|write|engrave)\b/.test(l) && marked.test(l) && !/\bbox\b/.test(l)) {
       const again = f(sim)[key(w, 'mark')];
       f(sim)[key(w, 'mark')] = true;
-      if (!again) sim.sound('clang');
+      if (!again) sim.sound('chisel');
       return sim.say(R_.words[again ? 'markedAlready' : 'marks'].replace('%m', w.mark ? ` ${w.mark.yours}` : '')), true;
     }
     if (looks && marked.test(looks) && (w.mark || f(sim)[key(w, 'mark')])) return sim.say([w.mark?.theirs, f(sim)[key(w, 'mark')] && R_.words.mark].filter(Boolean).join(' ')), true;
