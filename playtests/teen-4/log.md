@@ -434,3 +434,32 @@ I'm not stopping. The gate is RIGHT THERE.
 - "The box is gone... it is a very long way back on foot. You start walking." It took my fast travel away! It COST me! That's so mean and so good.
 - One bad bit: my next thing to look at was the bottom corner, and it says "strike the flint: There is nothing here that would burn". Fine, that was me messing about.
 - It's all text. The biggest scene in the game and on screen there's two little dolls and a box of words, then they're not there. I'd have loved to SEE the snow drop. (Maybe it did and I was reading.)
+
+### 5 h 11 to 5 h 16: the sea
+- It's RAINING. First time in the whole game. Snow's falling into the hollow: "In a day there will be nothing here to show where anybody knelt."
+- "look at the town": "Wherever she was taking him, it was there. She got this far." So I'm going. I'm not leaving it. The quest list says go home but no.
+- THE ROAD ENDS AT THE SEA. shots/the-sea.png. "There is a street, and a quay, and then there is the sea." BLUE. After five hours of snow, moving water. Wow. It didn't tell me to come here at all.
+- Opened a door: "You knock, and wait as long as is polite... The pegs by the door are empty." Nobody took their coats off here for ages. "look at the sea": "You had heard of the sea. You had thought it would keep stiller." lol. "swim": "It is a good deal colder than the tarn, and there is a good deal more of it." IT REMEMBERS I DROWNED AT THE START.
+- All the words do something different here: ISKA stops ONE wave ("The rest of the sea has not noticed"), SOL a road of light, VETH a dent. And ORUN: the stones are worn "the way a doorstep is worn, and the wear runs from every door in the street to the edge of the quay". THEY ALL LEFT ON BOATS. The boat was gone. So even if she'd got here with him there was nobody here. Or they'd have made it and gone on the boat?? I'm not sure which is worse. Nobody says. I love it when it doesn't say.
+- Nobody who only taps would get any of that ORUN bit unless they look under the star button here.
+- If anyone I know plays this I'm making them walk to the sea.
+
+### 5 h 17 to 5 h 27: THE END
+- "Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down... the dead are sitting at the side of the way, facing north, and not one of them gets up." They're all sitting down now. Like the guards did.
+- Hollowmere's got MUD. Roof snow half gone. There's a snowman with "a very straight back, and a scrap of purple wool at its neck. It is the Elder." LOL. And it's my muffler's wool.
+- I walk into the feast. "'Shut the door,' says Marta, from the far end of the table, without looking up." That's like the first thing she ever said to me. I grinned so hard.
+- Tova: "You came back the long way. The box came back the short way." !!! The BOX came back. Which means...
+- Empty place nearest the door, with the cup nobody drinks. Marta: "Leave it." And: "She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did... We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing." THE SWEPT GRAVE. They'd been keeping it swept for hundreds of years for a Thane who never came home and SHE CAME HOME. Because I gave her the coal. "Don't do that again."
+- I had to stop and breathe. That's better than the end of most books I've read. Everything (the coal, the ring, the cup, the swept grave, shut the door) was in the first two hours and I thought it was just decoration.
+- My theory was the hero is the last Thane. WRONG, and the real answer's better. I like that it let me think it.
+- Then the list of everything I did: "Held a whole sky on one word, for the space of a breath; and gave away the way home. / Drank the cup that nobody drinks." shots/the-last-page.png. It had my dog and the archer and the drovers' fire. Mine.
+- "Felled 5 foes, and walked away from each." 5?! In five hours?? lol OK.
+- DOESN'T FIT: "Came north on foot with nothing" fine, but the hero's name/who I was never came up. "Who would miss you?" was the big line at the start and I thought the end would answer it. Maybe the bench does. Actually yeah. Oh. The bench does. Nobody said it. OK that's good.
+- The feast picture is teeny. Everybody's in it but I can't tell who's who, it's just a pile of heads round a table. I'd want this one big.
+
+### 5 h 27 to 5 h 30: staying
+- The end screen says "Stay at the feast". Yes obviously. (There's also "What did you think?", didn't press it, it's a feedback thing.)
+- Tova's menu now has "Tell her a name...". I pressed it and nothing happened that I could see (DOESN'T FIT, the button did nothing, the menu just closed). So I typed "tell tova my name is Biscuit" because that's what she called me: "'That's your old one,' she says. 'From before you came in by the door. I'll keep it for you, in case you want it back.' She looks at you hard. 'But here you're Big Wolf.'" AAAAAA. She named me. I HAVE A NAME. That's the real ending. And you only get it if you type?? Everyone needs to get that.
+- She called me Biscuit HERSELF in hour one though and now she thinks it's my old name. Funny.
+- "I was going to say something. At midwinter. I had my mouth open for it. It's gone." omg
+- Would I keep playing? YES, for: (1) the ice in the tower that "would take a spring to undo". IT'S SPRING. (2) see the barrow with her and the boy in it. (3) tell Asgerd. (4) the stupid Grey Crags bear that's never there.
