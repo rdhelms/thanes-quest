@@ -383,3 +383,46 @@ DOESN'T FIT: `ask hart about the north`: "A road, a gate in the last wall, and p
 DOESN'T FIT: the hart was grey, not white, until the sky went dark. "A hart as white as the drifts" and it was the colour of a pavement at dusk. Cost: small, it came right.
 
 DOESN'T FIT, and a sore one: with the hart in front of me and the green lights over the hill I typed `look at the northern lights`. "Under the nearest trunk, a litter of dead twigs and branches, light in the hand, and dry at the heart." It heard "light" and gave me firewood. Cost: high, because of when.
+
+### 13:51
+(clock 5h31) I walked home to tell them about the door. On the way to the farm: "Somebody is beating on a pan, over at the farm. It is what people do when they want somebody to come." I actually ran. Eyvind, shaking, by the chimney: "I was in the beck with a ewe. She got out on her own. She used me to stand on."
+
+And then in his menu: "The key round his neck". "It's to our door, at home. There's a door. That's about all there is, now. I went back once to see." And under "Tell them some news": "Their door is still standing". THE GAME KNEW. I told him.
+
+"The door's up?" Eyvind sits down, slowly, on nothing much. "And the house not." He puts his thumb against his forefinger, as if there were a notch between them. "There was one for the dog."
+
+Then Oda. "Is mine still there? The LITTLE one?" Oda stands up as straight as she goes. "Tell it I've grown."
+
+I had to get up and make tea. I thought I was being clever noticing the names. The game was waiting for me to come home and say so. Nobody told me there was anything to say. Nobody ever said "return to Eyvind". This is as good as anything I've had from a game since I was ten, and in some ways better, because at ten the people never knew what I'd been doing.
+
+I'm going back to that door and I'm going to tell it she's grown.
+
+Also collected on the way:
+Halla on Herdis: "It's nobody anybody here ever heard of, and it's as well that somebody went down," over her shoulder with both hands in the pot. On Oda: "She was down here this morning telling my fire what its name is."
+Odd on the toll-house: "No iron in it that I've heard of. So I've not been."
+Halla's bed: "You sleep like a felled tree, under a fur that has opinions of its own. In the morning you are whole again, and only slightly bitten."
+There's a hole I cut in the ice still there, and I've bought a hook and line for it. Something bumps the ice.
+
+DOESN'T FIT: `ask halla about rafn`, `ask odd about rafn`, `ask sigga about rafn`: three brush-offs. The box had his name on the lid and said I was sorry it meant nothing. I hoped it'd mean something to somebody. Nobody. TOLD? Not quite. But after the door it's a small hole in the ice.
+DOESN'T FIT: `ask halla about the white hart`: "Ask somebody who goes out. Everything I hear comes in through that door, and that hasn't." That's a line covering for not having a line, and I've seen it twice in a minute.
+DOESN'T FIT: `sell venison`, standing at Halla's counter: "Nobody here is buying. Halla at the inn would pay for fresh meat." (I'd eaten it. But she's right there.)
+DOESN'T FIT: `go to gorm's farm`: "Gorm's Farm lies two ridges east." But `go to hollowmere` from ten ridges off walks me there. Near places it only points at, far ones it takes me to. Backwards from what I want.
+DOESN'T FIT: typing `east` walks me across and off the far side if I'm slow; I read Eyvind's trouble with my legs still going and ended up in the next field.
+
+Sigrun, about the door, holding a hand out flat at her ribs: "I was up to there. Eyvind cheated. He stood on a stone." Three people, three marks on the post, three different answers. You could tell them apart with the names filed off.
+
+### 13:53
+(clock 5h40) I went back to the door. I typed `tell the door oda has grown`.
+
+"You tell it. You put your hand out flat above the last of LITTLE ODA's notches, to show how much, and hold it there long enough for a door to have a good look."
+
+It was listening for that. Somebody sat down and thought: some fool is going to walk ten ridges back here to tell a door that a little girl has grown. And they were right. I was that fool. I have nothing to compare this with. I've played these things since 1989 and the parser never once knew what I meant like that.
+
+No points, no banner, no quest. Good. (want. I want to tell my sister.)
+
+Then on the way I'd passed The Sleeper's Hollow: a hump in the snow with a hole in it. "As you watch, a little steam comes out. Then, after a long while, a little more." `listen`: "Something very large is breathing in there, slowly, about four times a minute. It sounds contented. You would like to keep it that way." Yes, I would.
+
+DOESN'T FIT: `leave crowberries by the hole`: "You put your eye to the hole. Dark, and a cold breath coming out of it." Cold breath? A minute ago it was steaming. Cost: small. And I'd have liked to leave a bear his breakfast.
+DOESN'T FIT: `cut a notch for oda`: "You leave the notch alone. Whoever made it meant it to be there after them." Fine, actually. I was wrong to ask.
+
+Eyvind wants frostcap brewed with resin. Runa: "in the lee of trees and beside still water, never in the open". Off looking. The world is making me want errands, which is a trick I've only seen big games try with an arrow on the screen.
