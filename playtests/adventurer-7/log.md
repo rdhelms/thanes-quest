@@ -797,9 +797,9 @@ Then I couldn't leave it, because of ORUN and that pedlar. How many had I walked
 **The Hanging Tree.** (`shots/hanging-tree-autumn.png`) The reavers are still camped under it, but the dead have stopped pulling north. "Come up to it, if you want," says the big man. He is looking at the ropes. "They've stopped pulling. Somebody ought to have them down."
 I typed `take down the bodies`.
 "You cut, and they take the weight of each one as it comes, and lay it straight under its name. It takes a long time. When it comes to MOTHER, he puts the others aside, and carries her down by himself."
-They're lying on the grass in the picture (`shots/taken-down.png`). MOTHER's been on that tree since hour five and I'd never asked whose. It never says. He carries her.
+They're lying on the grass in the picture (`shots/taken-down.png`). MOTHER's been on that tree since I first came up here and I'd never asked whose. It never says. He carries her.
 `talk`: "The ground wouldn't take a spade before." He tries it with his heel. "It will now."
-OH. That's why they hung them. You couldn't bury anybody. It was *frozen*. It wasn't a horror, it was the only decent thing they had. I'd had that picture in my head as "creepy tree" for six hours, and the thaw turned it inside out.
+OH. That's why they hung them. You couldn't bury anybody. It was *frozen*. It wasn't a horror, it was the only decent thing they had. I'd had that picture in my head as "creepy tree" for hours, and the thaw turned it inside out.
 `bury the dead`: "The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones. 'That's her seen to,' says the big man, when it is done. He stays where he is, and the others go and see to the fire." And there are the cairns (`shots/a-grave-under-every-name.png`).
 **This is the best thing in the game.** It's better than the ending. And it's *after* the ending, on a road I had no reason to take, and nothing told me to go. I nearly didn't! Nobody in Hollowmere mentions it. Why isn't somebody saying "I'd heard the big man's still up at that tree"? Cost of that: I'd have shut the game for good without the best scene in it.
 - Told him Ragna's in Hollowmere: "Toft's mother. He took her south, sooner than bring her here, and you let him in… I called him a fool for it. Tell him I've stopped." I'd love to! `where is toft`: "It is not on your map, and nothing here answers to it." Asked Liv, Odd, Halla. Halla on Toft's three: "They drank it standing, and gave me the jug back washed. I've had regulars thirty years who never washed a jug." Nobody knows where he is. TOLD: "Tell him I've stopped." Couldn't be done, as far as I could find. DOESN'T FIT, cost medium-high: it's the last errand I'd ever want in this game and there's no one at the other end of it.
@@ -814,3 +814,28 @@ At the barrow, ORUN again: "They are as they were: the woman with the ring, the 
 ## Stopped (for good)
 10 h 50 min, after going to bed by Marta's hearth. That's about three and a quarter hours after the end of the story. Why: the bridge is done, the dead are buried, and I'd like to leave it like that. The journal says Runa's woodstack is "about as high as your knee, with a winter coming", there's a mill nobody's built and a tower that wants a light. I can see they'd each be another four days of "work on it". I don't want the wheel to be what I remember.
 Open it again tomorrow, unprompted? No. In December? Yes, honestly, I think I'd open it one night in December to see it snow and see if they've got enough wood in. So: finish here.
+
+(One more line, that I nearly missed: `drink from the cup`, the one that's stood filled at the end of Marta's table. "You drink. It is the best Halla has. By the time you have set the cup down, somebody has filled it." And `say good night to tova`, spelt as two words: "'Bye!' says Tova, and waves until you have had to wave back twice.")
+
+---
+
+# When you finish
+
+## From memory
+
+(Written without looking back up the page.)
+
+**What happened.** You come to a village at midwinter, in a hall gone nearly dark, where the old Elder, Marta, is holding a dying girl called Tova. You're nobody. You go for medicine to the herb-wife, Runa. There's a hearth with a coal in it that mustn't go out, and it turns out to be the last bit of real fire anywhere. It hasn't been an ordinary winter. The dead are getting up and walking north. You go down into the barrow where the village puts its dead and there's a shelf with nobody on it, and a stone that was put on somebody's chest to hold them down, and a woman called Herdis with a boy.
+You pick up words. ISKA, which stops things. VETH, which throws them open. SOL, the sun's name, which you only get by going and looking under a giant's table at night. ORUN right at the end, which shows you what's hidden.
+You go up a road nobody's gone up. There's a tree where the reavers hang their dead because they can't bury them. There's a pass with a woman called Asgerd charging toll, and she wants wood because they've burnt everything else including, nearly, the door of their moot-hall. There's a gate with dead soldiers who've been on guard for hundreds of years, and you tell them they're relieved and they put their spears down where the next man will find them. And behind it there's a hollow where the wind stops, and a woman kneeling with a boy, and she's holding his last breath with the word ISKA. That's the winter. That's all it ever was. A mother who wouldn't let a breath finish. You give her the coal. "He is not yours to carry."
+Then it comes up. The coal goes out on Marta's hearthstone in the middle of supper. The snow goes. And you find the sea.
+And then I put roofs on houses and built a bridge.
+
+**Who I remember.** Tova, who names everything (I'm Even; the magic stag is Tuesday). Marta, dry as a stick, who'd done the same thing as the woman in the snow, on a girl, and couldn't stop. Asgerd: "Well. She got in." Odd: "No nails." The big man at the tree, whose name I never got. Dagny, "a spoonful at a time". Brekka the hunter, who had a dog. Halla for the inn. Torunn, who says about four words. The pedlar who wrote HER CHAIR, who I never met. The hart.
+**Who I had to think about.** Fenn, with the books, up at the tarn. I remember him as an exposition. Gorm: sheep. Liv: who's Liv? Hild. Yrsa, only from today. Sigga, bread.
+
+**What I loved.** The dead putting down the spears. The door you tell things to. Finding that the tree wasn't cruel, it was that the ground was frozen. The wishing heap with the wedding at the bottom. That the seasons go round. Bowing to a deer. Being told I could take a thing out of a tomb, and taking my hands away.
+**What annoyed me.** "The herdis are only part of the scenery." The game asking me something and then not hearing the answer. People who'd just made my throat go tight telling me "I haven't got to that one yet." Three sick people with the same sentence and different herbs. Being full. Words saying one thing and the picture another, over and over. Dying and nearly wiping my game with an up-arrow. Bells and points and Achievements going off across the best scenes.
+**What I'm still wondering.** Whether I died the first night. Where Toft went. What was in the north before her. Whether the winter that's coming is only a winter.
+
+**What it's about, one sentence.** You have to let people go, and somebody has to sit up with the ones who can't.
