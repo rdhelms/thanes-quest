@@ -314,3 +314,22 @@ The banner "Achievement: Safe Passage. Someone was guarding the way, and you got
 (clock 4h28) WAIT. I read the names on the doorpost. "EYVIND, SIGRUN, and LITTLE ODA. Their notches climb the post a hand at a time, a year at a time, LITTLE ODA's fastest of all. The last three were cut deeper than the rest, and all on the same day, by the look of them."
 
 Those are my people. The two brothers' feud I mended a day ago; Sigrun and Oda. This was their house, before they came north. The day they cut deeper is the day they left. Nobody pointed me here. It's a door on a moor three ridges past a wall of wolves, and it turns out to belong to people I know. I stood up. I am going to go and tell Oda. That's twice in half an hour. This is what I mean by vast: the empty bit is somebody's.
+
+### 13:39
+(clock 4h35) The Giant's Table. The snow stopped as I walked in, the moon came out, and there it was with a red rune burning under it and two of the dead standing with their faces to it. That's the postcard. Shot: giants-table-night. "Two stones the height of a house and a third laid across them, black against the stars."
+`read the rune`: "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
+"Which you do not remember ever having had." There's my theory again: something is wrong with ME. Where did I come from? Nobody in this game seems surprised I don't say.
+
+I said SOL right there to see. "The dead flinch from it as from a blow, and turn their faces away." They'd been doing nothing but warm their faces. I felt like a swine. The dead are not enemies here, they're people going somewhere. And the game has just handed me a word for hurting them. I hope it knows what it's done.
+
+TOLD: "The dead cannot stand the sun's name." HELD, except that they were standing at the sun's name, faces to it, like people at a fire. Drawn to it and burned by it. Is that the idea or a slip? I like it as an idea.
+DOESN'T FIT: the word is SOL, and the rune drawn is an R (raido, "riding", the road). The sun rune is the zigzag S. Anyone who's worn a Norse pendant will notice. Also it hangs in the air between the legs; the text says it's on the underside of the capstone and I read it on my back with my palm flat on it. Cost: moderate, on the most important screen of the chapter.
+DOESN'T FIT: "where by day there was only bare rock": I have never been here by day. Cost: tiny.
+DOESN'T FIT: `look at the wolves` in the pines: "It is old, and scarred, and bigger again. Think before you close with it." `look at the dead` in the next field: "It is old, and scarred, and bigger again. Think before you close with it." Same line on a wolf and a corpse. Cost: the corpse became a stat block.
+Far Croft: a hut, a hare, and one of the dead walking north past it "with snow on its shoulders that it has not shaken off". It ignored me. Lovely and awful. `look at the figure` got "You see nothing like that here."
+
+### 13:40
+(clock 4h39) Slept by a fire on The High Shelf. "Something comes to the edge of the light once, and looks, and goes away again." Then: "It is the first night you have slept out in this country and woken up." I had to read that twice. The first night I slept out here I died, didn't I? Or nearly, and Marta pulled me in. The game keeps dropping these like stones in a pond.
+Waited for the weather. When it lifted, the Table was standing on the skyline behind me, exactly where I'd left it. Shot: table-from-the-shelf. That's real geography.
+Climbed up. A long list of what is where: fir woods, a ring of low stones four ridges east, bare black rock six ridges west, another whole wall to the south. It goes on my map. I like that a lot. But the view from the top of a mountain is a box of text over the same picture of me sitting by the fire. This is the one place in the game to show me the whole country and it told me about it.
+DOESN'T FIT: last night, in the dark, `look` here said "Three stones stand against the sky, due north, with daylight under the top one." At night. Cost: small, but it's the sort of line I'd just been admiring.
