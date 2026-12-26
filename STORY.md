@@ -120,7 +120,8 @@ past. Asked who would miss them, the hero has no answer.
   this winter. Fenn taught her and Runa their letters, one winter when they were small, off the
   stone by the old watchtower, because it was nearer than his hut. Runa traced the rune and it
   tasted of nothing. Marta traced it, and that night the milk froze in the pail. She was nine, and
-  has been called Coldhand ever since, and nobody but her remembers why.
+  has been called Coldhand ever since, and nobody but her remembers why. ORUN, said at that stone
+  once its chest is found, shows the two children who wore the hollow in front of it.
 - **Sigga**, the baker. While the fires are out she shapes eleven loaves' worth of dough every
   morning, in case, and it freezes on the board.
 - **Odd**, the smith, who talks about iron and nothing else. **Tova**, his daughter, is seven. The hero has no name, and

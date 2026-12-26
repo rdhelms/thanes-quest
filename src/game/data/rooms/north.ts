@@ -299,6 +299,7 @@ export const windend: RoomDef = {
     { on: 'iska', if: [HELD], do: [{ say: 'ISKA. You say it, and nothing changes. It is like pouring a cup of water into a lake. The warmth goes out of your hands just the same.' }] },
     { on: 'sol', if: [HELD], do: [{ say: 'SOL. For the length of the word there are shadows: yours, and ten thousand small ones, one under every hanging flake. Then they are gone, and nothing has moved.' }] },
     { on: 'orun', if: [HELD], do: [{ say: 'ORUN. The footprints show, a hand\'s depth under the snow here and no more: hers, and the small ones, which have begun to drag.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The wet snow goes clear, all the way down to the road. There are no footprints left in it but yours.' }] },
     { on: ['push snow', 'attack snow', 'take snow', 'pet snow'], if: [HELD], do: [{ say: 'You take hold of a flake between finger and thumb. It is like taking hold of a nail driven into the air. It does not come.' }] },
     ...noFire(['windend'])!,
   ],
