@@ -59,3 +59,15 @@ folder (screenshots called things like "hanging tree", "far road", "first settle
 - Halla's coals went black at the bridge... well, I went WEST and never went near the bridge, but "They never last past the bridge" / "as she said they would be." Fine, close enough.
 - "You are now noticed" popup, more health. For setting a snare? For walking? No idea what I did to earn it. It was already fading.
 - Pinewood: first button is "Call the dog". WELL THERE GOES MY THEORY, thanks button. I'd have typed "ash" myself and felt like a genius.
+- I SAID HER NAME AND SHE CAME. "Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there." And the wolf goes off "by itself". ok that actually got me, poor wolf. Nearest to wow so far. And no fight! I solved a quest by listening to gossip.
+  Though: my guy is standing right behind a tree so on screen you see a dog's bum next to a tree. Lost the moment a bit. (shots/ash-comes)
+- Hmm, DOESN'T FIT (tiny): collar "half grown into the fur of her neck" after ELEVEN? nine days lost. That's like months. Only noticed.
+- Going straight back to Toke. WANT to see his face.
+- Toke gets his dog back. "I had her clear, and I didn't draw." and "I've a dog and no hand. You've a hand and no bow." That's how you give someone a weapon. Proper story, no fight, took 10 minutes. I'd tell a friend about this one.
+  A hard editor would maybe trim "My father's. I've never once got to the bottom of it" but it's a cheeky way to say infinite arrows, so fine.
+- You can pet the dog and she "pushes her head under your hand to tell you that you have not finished."
+- Achievement: "Good Girl". Haha yes. Screenshot-to-friends material. "There are others. Nobody will tell you what for." makes me want them. I like that it's hidden but I'd like to see a count (1/40), I'm a completionist.
+- Quest list for the robbers says "Nobody has tried asking them for it." That's a hint and a half. Bit much, I'd rather have found that.
+- Robbers DON'T attack. Three freezing people round a dead fire. "And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow. — Gorm said "That's what I remember. They laughed." OH that's so good. Didn't see that coming, makes total sense.
+- DOESN'T FIT (tiny): the big man told me "He nods at the sack on the lid of the chest", I can't see a sack or chest from where I'm standing (off the left edge). Phone screen is narrow.
+- Problem: I now want to help and also I still haven't swung my hatchet at anything, 44 minutes in. "Ready the bow" is right there. I feel mean.
