@@ -41,3 +41,21 @@ Small: "ask halla about ..." then the next question goes to Toke because he's st
 02:08. Told Gorm the robbers are sorry Sigrun laughed. "I must have been a sight, mind. In my shirt." And then, to nobody, "I'd have laughed." OK, the news system is the best small idea here so far: I carried one sentence between two frightened camps. Worth it, and I wanted to do it.
 DOESN'T FIT: straight after that, asking him about the robbers: "'They laughed at me.' He looks at his hands. 'That's what I remember. They laughed.'" as if I'd never told him. Cost: small, took the shine off.
 49 minutes on the clock and I haven't fought anything or been bored. 
+02:14. Coals died in the horn exactly as Halla said they would. Promise kept.
+Wandered north to the barrow (shots/barrow). Closed; "It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands." Good. Footprints: one pair of narrow boots up and back, and "the snow is scuffed, as if something light had been carried bristles-down." A broom! Someone came to sweep the barrow doorstep. That's proper environmental storytelling. Marta?
+The narrator then says "The nearest is out in the wild country, three ridges south and one ridge west of Hollowmere": sat-nav. How would I know? Useful but I felt the designer's hand.
+'The game does not know the word "other"': two stones on screen, can't say "the other stone".
+TOLD: open mound 3 south 1 west of Hollowmere. Standing stone on west ridge. Black tree due north.
+02:20. WOW-ish: climbed the west ridge because a line of description said there was a standing stone, put my hand on it, and got a *word*: "VETH. Open. Away. Make room." Off the path, not told to, earned. Skyrim word walls, but done quietly. I said it out loud at a wolf that was minding its own business over a kill. Fights: "Your move", the world waits, and I pick from guard/step aside/stand ground/back away/shout. This is a D&D round. I love that.
+Message strip cuts off again: "Up among the boulders a wolf lifts its head from a kill, and lowers it again at" ... at what?
+02:26. "The wolf has had enough. It goes, and looks back once." The wolf *left* instead of dying. That's a fight with an ending. Short, readable (quick bite = guard; "gathers itself, with its eyes on your throat" = heavy, step aside). 
+The black tree the words keep promising is drawn on the skyline from here (shots/black-tree-skyline). Words and picture agree, ridges away. I'm going there.
+"Achievement: Say the Word. You read a runeword from a standing stone, and it" (cut off again). An Xbox pop-up over my best moment. Took something away.
+
+## The first hour (1 h 00 by the clock)
+Would I pay $20 now? Yes. Would I ask for it back? No. In an hour: a parser that answers daft questions with better writing than it needs, a village of people I believe, a mystery I'm half ahead of, a rune word I found for myself, and one fight that ended with the wolf having "had enough". The niggles are of two kinds: my character knew about Gorm's grain before I'd met Gorm, and the game keeps ringing a till at me (Renown +6, Achievement, "You are now noticed").
+
+## Retelling (1 h)
+So it's like if King's Quest had been written by somebody who'd actually been cold. You walk into this valley and every fire's gone out but one, and there's a little girl under furs in the old woman's hall who's been "no worse" for nine days. The old woman looks at you and goes "Who would miss you?" and you've no answer and she says "Good". I think she's keeping the kid alive with a word and it's costing everybody their fires, and nobody will say it. I've been told to fetch medicine from the south. Naturally I went north and west and learned a magic word off a rock.
+Against the bar. Nearest to wow: typing something silly at the sleeping girl and getting "as cold as a dropped spoon". Second: finding VETH. Furthest: "You say you have come about Gorm's grain" when I'd never heard of Gorm. What would stay: Marta. "Good."
+02:31. DOESN'T FIT: next to the ridge the words say "the tumbled walls of an old sheepfold", there it is drawn, and "look at the sheepfold" gets 'The game does not know the word "sheepfold".' It's the only thing in the picture. Cost: a small slap; I'd got used to everything answering. That message is the one non-diegetic voice in the game and it's ugly.
