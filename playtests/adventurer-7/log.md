@@ -601,3 +601,15 @@ There's sea at the end if you keep walking. "You had thought it would keep still
 
 ### Against the bar
 Nearest to wow: a dead heat between "She came by the coal… in the middle of supper" and telling the empty house's door about Oda. The gate is third and the country gone brown and green is fourth. That's four in an evening; most games I love have one. Furthest: Hild and the weather, mid-numb hut-building, everybody's pop-ups counting renown through a child's death. If I'd stopped forever: I'd remember the breath, the deeper footprints, the spears, the sea.
+
+### 14:16
+**Next day** (reloaded, Continue). The title screen itself has thawed: brown banks, running water behind "THANE'S QUEST" (`shots/title-in-thaw.png`). Grinned. "The Barrow. The first day of spring."
+(Housekeeping, not play: I ran the tool once without my tester name, and it made a folder called tester with a copy of my save. Removed.)
+
+### 14:17
+(clock 7h46–7h55.) Went straight to Asgerd, and **the game had thought of it.** I typed "tell asgerd the dead have stopped walking": "'They sat down.' She puts a beam on. 'My mother went up there, the first winter. I'll go and find where, when the others have slept.'" The door: "It's staying a door." Told her the boy's home in the swept place: "I told it to the one who doesn't sleep. She slept." Told her about good ground at Hollowmere: "Three days, with dry roads. That's near enough to sell each other things." They're going home. That's her answer to "villages don't take in villages", and it's better than mine.
+Up the road, one of them sitting in the wet grass (`shots/the-dead-sat-down.png`): "It has the look of somebody who walked a long way to hear a thing, and has heard it." 
+- DOESN'T FIT: `look at the names` (the door's a yard off): "Mountains you have no names for, under a low grey sky." Sky's blue. Parser grabbed "names". `read the names` worked before. Cost: small, silly at a bad moment.
+- DOESN'T FIT: `offer asgerd a house at the lee croft`: "The game does not know the word 'lee'." It's on my map. I live there.
+- She opens with "Somebody came through. Brekka has stopped sitting up at night, at the Last Steading. Fell off the stool, was how." News travels. I never brought Brekka their draught. Bit robbed, bit relieved.
+- After all that, `tell asgerd her mother is sitting by the road` gives the generic "You tell Asgerd that the dead have sat down… 'I heard you. I was counting.'" Fine, and in character by luck.
