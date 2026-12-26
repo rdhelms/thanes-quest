@@ -206,3 +206,12 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
   "These things are always arranged like that." lol
   "That was the spring I was going to go." = his wife drowned. nobody says it. ouch.
 - TOLD: word the dead can't stand, under the Giant's Table, in the SOUTH, only shows at night. Gate in the north across the old road, dead men on it.
+- Fenn on the barrow name: "Splendid! That contradicts two books and a letter." LOL.
+- The map drew an actual ROAD to Hild's house. So good. Ash Rest is right behind Fenn's. Off to bash a bandit and build house 2.
+- Fight 2, Ash Rest, two reavers. MUCH better: "The bandit swings the blade right back, both feet planted" = heavy one, I step aside, he misses, "OPEN" pops over him, button turns gold, smash. Got shot once because there were two. Then fireball, and the archer drops to his knees and gives up. Buttons: let him go / take his purse. That was FUN. Like a mini rhythm-puzzle. More of this please, earlier.
+- ISKA made THEIR campfire lie down too. Consistent. Nice.
+- They offered to stop for 1 silver because that's all I had lol.
+- "holds it out at arm's length: 3 silver, and a door-key. Then goes." A DOOR KEY. Like Eyvind's, the key to a door that isn't there any more. Everyone out here used to have a house. I feel AWFUL. Brilliant. Nobody said a word about it.
+- Pulled the tents down and BUILT A HUT. Out of nothing. "It is small and it is sound." Night came in blue with the campfire glowing orange next to it (looks gorgeous). Need food for it: tried a snare, game warned me there's no hares. Fair.
+- DOESN'T FIT (small): sleeping outside gives word for word the same "Something comes to the edge of the light once, and looks" as last time. It was spooky the first time, now it's just the sleep message.
+- Tova: "Biscuit was wrong. I thought about it. You're Door. Because you came in by it." AHAHA I am checking on her every single time I come home.
