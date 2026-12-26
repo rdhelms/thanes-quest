@@ -125,3 +125,28 @@ The waiting fight is good: "comes in low and quick, for your arm", guard, hit ba
 ### 13:12
 I own a hut! Swept the snow out, fixed the stool, patched the roof ("The sky stops coming in."), each with its own small change in the picture. Wanted to, all of it. Silly how much I liked it. The wolf left with "It goes, and looks back once."
 DOESN'T FIT: in the ruined hut three good coats, green, blue and grey, hang on the pegs, bigger than anything else in the room. It's freezing, I'm "Chilled", so: "take coat" -> 'The game does not know the word "coat".' The words say "Mice have had the rest" and "a row of pegs on the wall", no coats. In a game about cold! Same three coats as in the inn, clearly a re-used wall. Tried twice, felt silly.
+
+### 13:13
+The hall. 1h45-1h52 by the clock. This is the one.
+Tonic given, "On the table," because she'd have to take her hand off the furs. Then I'm on my own with a puzzle that isn't a puzzle, it's a person. Everything I typed got a real answer:
+- "tell marta you know the word": "'I don't know what you mean,' says Marta, and her lips are still for exactly as long as it takes her to say it." Superb.
+- "say iska": "Marta's head comes round as if you had called her by her name... 'Don't. Please. Not in here.'"
+- "tell marta to let go": "If I stop, she breathes out. And there is nothing in this hall to breathe in by." So: FIRE. Kindling from the log I split because I fancied it, flint from Halla.
+- fire laid, struck: "It won't take," says Marta, "while I—" and does not finish.
+Then she stops. "Tova's breath comes out of her in a long thin thread of white, and goes on coming, longer than any breath you have seen." I was actually leaning in.
+And the fire "eats the kindling. It finds the log and climbs it." "The girl's chest does not move. Marta's hand is on it." / "Then it moves." WOW. Proper one. Odd first through the door.
+Fair? Completely. Learned the word by saying it, saw the campfire lie down, was told by Marta what's missing. Best puzzle I've met in years because the solution is to ask an old woman to risk something.
+"It is the best noise you have heard in this valley": cut it, it's telling me what to feel. "screws her whole face up and cries, thin and furious" already did it.
+DOESN'T FIT, costly: at the exact second Marta stops and the girl is breathing her last breath out, up pops a MENU: "Elder Marta > The girl / Runa / Payment / Farewell". I pressed Enter to go on and she said "She is no worse than she was", hand "does not move on the furs". The game's best moment, and a shop menu lands on it (menu-in-the-climax.png). I dismissed it and struck the flint; a slower person would lose the mood completely.
+Also "Good," says Marta to news of my house, "Everybody should have a door of their own to be cross behind", and "You speak better than you did. I had been prepared to go on making allowances." Funny lines, wrong night.
+
+### 13:14
+After. "For once he has nothing to say about iron." Odd holding her foot "the way you would hold a tool you had thought was lost". Then the coal in the box: "It'll bring you back to this one, wherever you are" / "As far as you know, nothing has ever been made to bring you back anywhere." That's my character, at last, in one line. "You can have the ring. I'll keep the broom." I'm sold. Best two hours of adventure game since I was twelve? Close.
+Theory: I'm (or I'm taken for) someone returning; a Thane's empty swept grave; the cup for the one who doesn't come. I came from the south with no memory... am I dead?
+DOESN'T FIT (small): "All of Hollowmere has come in" but Eyvind, Sigrun, Oda aren't there: "Eyvind is not here." Yesterday's biggest news and they're left out of the feast.
+
+### 13:15
+Tova wakes. "Have you got a name?" You have not. "She accepts this at once, as a thing that can be mended. 'Then you're Biscuit.'" I laughed out loud. I'm Biscuit now and I'm not telling her another name even though there's a menu for it.
+She's forgotten what she was going to say at midwinter. I hope the game hasn't.
+Marta: "Next winter will be colder than this one. She'll be eight." Whole motive in three words. And "He'll tell you it's my fault. He'll be half right."
+Achievements pop up; I don't care about them, though "Good Girl" for the dog is sweet. "There are others. Nobody will tell you what for."
