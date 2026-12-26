@@ -569,3 +569,53 @@ What do I want to know: what's past the gate where the wind stops, and whether I
 - "'**She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did.**' Marta is quiet for a while. '**We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing.**'"
 - They died. Of course they died. She'd been dead a hundred years, holding on for one breath. And the empty place in the barrow, the one Marta's been sweeping every year and couldn't say why, was for them. I swept past that in HOUR ONE. "The place was swept." That's the "surprising but inevitable" thing. I'm crying at my kitchen table at an Elder with no face.
 - "**'Don't do that again.'**" That's the thank you. That's the whole thank you. Perfect. (Shot: dont-do-that-again.)
+
+## 02:45 (8 h 13 min played) The end
+- Marta on the cup: "**It was the last Elder's to see filled, and the one's before her. I asked her once who for. She didn't know. She saw it filled all the same.**" Marta looks down the table at it. "**So do I.**" That's the theme, and nobody says it. It's a game about keeping a place for somebody after you've forgotten who.
+- Halla's my favourite tiny thing: "Drink up. There's more where that came from, for once." Sigga "puts the end of a loaf in front of you, and stands there until you have started on it."
+- I drank it. "**You pick up the cup that nobody drinks, and you drink it, all of it. Then Halla fills it again.**" OH. Of course she does. The next one's out there already. That's a last line. My theory "the cup is for her": sort of. It's for whoever.
+- Then a list of what I did, "Thane of Hollowmere: Came north on foot with nothing, and went down toward the one roof with smoke at it... Called a grey dog by her name in the pinewood, and brought her home to Toke... Froze the tarn with a word, and gave Fenn back what the ice kept... Opened a dead man's door with a word... Said the sun's name at the north gate, to dead men still waiting to be relieved... **Slept out in the wild country by a fire of your own making, and woke up. Felled 4 foes, and walked away from each.** Held a whole sky on one word, for the space of a breath; and **gave away the way home**. Drank the cup that nobody drinks." Credits made of MY game. Loved it. And only 4 foes! I'd no idea. In Skyrim it'd be 900.
+- Except. DOESN'T FIT: between those, "**Did a job of the Elder's, out in the wild.**" Thud. A sentence with nothing in it, in the middle of my saga. And my best things aren't there: no Ragna Toft and her key taken home to Eldmark, no lighting the fire in the notch, no hart, no boots set straight. The saga knows my quests and doesn't know my DEEDS. The stuff I'm proudest of was off the path, and the end didn't notice.
+- "The end. > Stay at the feast / Start again / What did you think?" Stay at the feast. (Shots: the-end.)
+- First thought, honest: I want to ring my mate Dave and I can't tell him why without spoiling it.
+
+## 02:45 (8 h 14 min played) Retelling
+(To Dave, down the phone, after making him promise he'll never play it, which he won't.)
+
+You wake up in the snow with nothing and there's one house with smoke. You go in, and an old woman says shut the door. That's Marta. She keeps the valley, and it's dying: every winter's longer, and the dead round there don't lie down. They get up and walk north. Nobody knows why. There's a cup on the hall table that's always filled and nobody drinks it and nobody knows why. There's a swept empty place in the barrow and nobody knows why.
+
+There are old words cut in standing stones. One pushes, one stops things, one is the sun's name, one shows what's hidden. The one that stops things, ISKA, I used on wolves. Marta wears herself out keeping the fire, she stops one night, I light it for her and she names me Thane and gives me a ring and a coal that takes you home when you breathe on it. I use the coal like a bus pass.
+
+Then you go up north where the dead are all walking, through a village where one girl's left with everybody's names cut in a door, to a wall with a gate, and the dead are all stood in front of it, waiting. The guards are dead as well. They were told to hold it till they were relieved, and nobody came. You show them the ring and relieve them, and you hear them sit down.
+
+Past it the wind stops. The snow's hung in the air. There's a woman's footprints and a kid's next to them, and after a bit the kid's stop and hers get deeper. And she's kneeling there. She's the last Thane, a hundred years back, and her little boy's lying in the snow under her hands with his last breath half out of his mouth, and she's saying STOP. She's been saying it since. That's where the winter comes from. That's what the dead can hear.
+
+And you kneel down and say it with her, so she can let go for a second. And you've got one coal, and it takes one person and what they can carry. So you give it her. And the snow all comes down at once. And you walk home, two weeks. And you open the door and Marta says shut the door. And they'd come through onto the hearthstone, her with the boy in her arms, and they'd put them both in the barrow the next morning in the place that was swept. "Don't do that again," she says. And you're sat at the end of the bench, nearest the door, and the cup's in front of you, so you drink it, and then a girl comes past and fills it again.
+
+(He was quiet. Then he said, "This is that thing with the graphics?")
+
+**What I'd leave out telling him:** the jobs, the score, brewing, most of the fighting.
+**What I'd add if he had ten more minutes:** the wolves in the notch. The hart. Fenn. Ragna's key. The man who'd set his own boots straight.
+**Loose ends:** what was in the town, and what was she taking him there for? A doctor? Asgerd's mother. The crypt alcove ("It wants a spring": well, it's SPRING now. Ha!). Torunn's roof.
+
+### Against the bar
+- **Nearest "wow", ever, in this:** the Hollow. The footprints, the breath "not finished", and then handing over my own fast-travel. It isn't near wow, it is wow. Checked against myself: is it the late hour, eight hours in, sunk cost? I don't think so. It works because every piece was in my hands already (the word, the coal, the ring, the swept place, the cup, "shut the door") and I'd got bored of some of them. That's construction, not mood. I'd put the last half hour with the end of Planescape or the bit in Outer Wilds. I would not put the *whole game* there.
+- **Furthest from it, last two hours:** "You could, but you would look ridiculous and gain nothing" with a coal held over a dead child. "There is no way north from here" about the only place left to want. "Did a job of the Elder's, out in the wild" in my own saga. Every one is a stock line in a place that had earned better.
+- **What stays in a year:** "as if she was carrying something." "You hear them sit down." "Shut the door." "Then Halla fills it again."
+- **Is it a $20 game yet?** The story is. What it LOOKS like, and the hours of samey snow between, would lose me most of my friends before they got there.
+
+## 02:46 (8 h 21 min played) The morning after the feast, well, the night
+- "Hollowmere, with smoke at every roof and **a drip at every eave**." Two kids and a snowman: "**It's the Elder. She doesn't know yet. You're not to tell her.**" "a very straight back, and a scrap of purple wool at its neck". HA. Yes. Exactly what I needed after that.
+- Liv: "**Mud's only snow that's given up.**" Torunn: "News. Brekka slept a night and a day at the Last Steading, after what you gave them, and woke up in a good temper, and frightened everybody. **That's it.**" That's MY news coming back: I gave Brekka that draught on a whim. That's the systems thing working.
+- Credit where due: the two achievements ("The End of Winter, The Cup Nobody Drinks. +30 renown") held off until I'd walked out and gone in the pub. After all my moaning about pop-ups on tender moments, the biggest one was left alone. Good.
+- Loads of music-less quiet though? I can't hear this as I'm playing it muted, so no comment.
+
+## 02:47 (8 h 25 min played) What the hall does with you afterwards
+- "There is a bed made up on either side of it: one for a girl of seven, **and one, nearer the high seat, for you.**"
+- Tova: "**Marta says I'm to stop. I said you hadn't got one, and everybody has to have one, and she said it wasn't mine to give. My da's Odd. So you can be Even. Don't tell her.**" I have been given a NAME by a seven-year-old and it's a pun and I love her. TOLD (what Tova was going to say at midwinter): still don't know if this is it. It'll do.
+- Asked Marta her name: "They call me Coldhand. They've called me that since I was nine years old." She looks at the hand. "**Nobody remembers why. I do.**" Iceberg. What did she DO at nine? She touched one, didn't she.
+- Marta's job list has CHANGED for the ending: "**They say the dead have sat down everywhere. Go and see that they have there, and the silver is yours.**" The job I'd ignored for six hours is now a different job, about what I did. That's proper.
+- Marta on my hut: "I have decided I mind it less than I expected to."
+- DOESN'T FIT: perk text runs off the end of the box and stops. "Long Voice: Your runewords carry further and **last half as long**" (half as long?? that's a punishment). "Good Name: Anybody who holds a road or a house for silver **will take**". Will take what? My wallet? (Shot: long-voice.)
+- DOESN'T FIT: "The game does not know the word 'bookshelf'", with a bookshelf drawn on the wall behind the high seat.
+- Off to the barrow. I want to see where they put them.
