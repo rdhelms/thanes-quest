@@ -1947,6 +1947,9 @@ export interface Content {
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   feats?: FeatDef[];
+  /** Places and hours where nobody jokes: while any of these is so, a stock line that is one is said another way
+   * (`starts`: known by how it begins, since what follows names the thing). */
+  grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string> };
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
   /**

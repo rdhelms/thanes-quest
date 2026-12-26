@@ -360,7 +360,14 @@ export class Sim {
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {
-    return priced(this, thawed(this, toldAt(text, this.state.room, flags)));
+    return priced(this, thawed(this, toldAt(this.gravely(text), this.state.room, flags)));
+  }
+  /** A line that could be said anywhere, and is a joke, as it is said beside the dead. */
+  private gravely(text: string): string {
+    const g = this.content.grave;
+    if (!g) return text;
+    const as = g.says[text] ?? Object.entries(g.starts).find(([k]) => text.startsWith(k))?.[1];
+    return as && g.when.some((c) => all(this, c)) ? as : text;
   }
   /** A text as it would be told here, for looking through: nothing is settled by it, since nobody has been told. */
   wouldTell(text: string): string {

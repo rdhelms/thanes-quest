@@ -472,7 +472,7 @@ export const hollow: RoomDef = {
     // What is under her hands.
     {
       on: 'orun', if: [HELD, { not: { flag: 'hollow.seen' } }],
-      do: [{ set: 'hollow.seen' }, { show: 'boy' }, { score: 5, id: 'hollow.seen' }, { say: 'When your tongue is ready you say ORUN, and the drift in front of her clears like a window. Under her hands a small boy lies curled on his side, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished.' }],
+      do: [{ set: 'hollow.seen' }, { show: 'boy' }, { score: 5, id: 'hollow.seen' }, { say: 'You say ORUN, and the drift in front of her clears like a window. Under her hands a small boy lies curled on his side, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished.' }],
     },
     { on: 'orun', if: [HELD], do: [{ say: 'ORUN. He is as he was. So is she.' }] },
     { on: 'orun', do: [{ say: 'ORUN. There is nothing hidden here any more.' }] },

@@ -76,6 +76,8 @@ const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' },
 /** Its owners are standing there, and mean no harm. */
 const WATCHED: Cond[] = [{ quiet: false }, ...LET];
 
+const UP_THERE = '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. Out here the ground won\'t take a spade, and if you leave them lying they get up and walk off north, and you never see them again." He has not taken his eyes off you. "Up there they stay where we can see them. Go round."';
+
 export const hangtree: RoomDef = {
   id: 'hangtree',
   mark: 'oak',
@@ -151,14 +153,18 @@ export const hangtree: RoomDef = {
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     // The one whose son would not bring her here.
     { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
-    // Asked, the reavers say whose the dead are, and why they are up there.
+    // Spoken to, the first time, or asked, the reavers say whose the dead are, and why they are up there.
+    {
+      on: ['talk reaver', 'talk bandit'], if: [{ quiet: false }, { not: THAW }, { not: { flag: 'tree.heard' } }],
+      do: [{ set: 'tree.heard' }, { say: UP_THERE }],
+    },
     {
       on: ['ask reaver *', 'ask bandit *', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, ...LET, { not: CUT }],
       do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. They pulled at those ropes night and day, to get north. Then one night they stopped." He looks up at them. "We put them there to keep them. Not one of us wants to be the first with a knife."' }],
     },
     {
       on: ['ask reaver *', 'ask bandit *', 'ask reaver', 'ask bandit', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, { not: THAW }],
-      do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. Out here the ground won\'t take a spade, and if you leave them lying they get up and walk off north, and you never see them again." He has not taken his eyes off you. "Up there they stay where we can see them. Go round."' }],
+      do: [{ set: 'tree.heard' }, { say: UP_THERE }],
     },
     { on: ['read name', 'read inscription', 'read tree'], do: [{ say: 'ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. And more, further up, cut by somebody who had to climb to do it.' }] },
     { enter: true, if: [{ flag: 'tree.cut' }], do: [{ show: 'laid' }] },

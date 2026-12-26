@@ -32,6 +32,7 @@ import { tidings } from './data/tidings';
 import { voices } from './data/voices';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
 import { sounds } from './data/sounds';
+import { grave } from './data/grave';
 import { tried } from './data/tried';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
@@ -543,10 +544,8 @@ enemies.treechief = {
   rests: ['One of the reavers is standing about under the tree, and does not tell you to go round.', 'The reavers are standing about under the tree, and nobody tells you to go round.'],
 };
 for (const id of ['treebandit', 'treearcher'] as const) {
-  const { hail, ...as } = enemies[id === 'treebandit' ? 'bandit' : 'archer'];
-  // Once there is nothing to fight over, whichever of them is spoken to, it is he who answers.
-  const his = (enemies.treechief.hail as { if?: Cond[]; say: string }[]).filter((h) => h.if);
-  enemies[id] = { ...as, id, firm: true, hail: [...his, ...(typeof hail === 'string' ? [{ say: hail }] : hail ?? [])], topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
+  // Whichever of them is spoken to, it is he who answers.
+  enemies[id] = { ...enemies[id === 'treebandit' ? 'bandit' : 'archer'], id, firm: true, hail: enemies.treechief.hail, topics: enemies.treechief.topics, truce: enemies.treechief.truce, rests: enemies.treechief.rests };
 }
 // Spoken to again. Given last, so that the ones with a name and a voice of their own, made from these, are not given it.
 enemies.bandit.hailMore = ['"I heard you," he says. He is looking at your boots now. "Them too."', '"Keep talking," he says. "It\'s your breath."', 'He shrugs, and does not lower the sword.'];
@@ -1174,5 +1173,6 @@ export const content: Content = {
   common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
+  grave,
 };
 

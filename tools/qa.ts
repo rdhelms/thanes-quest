@@ -34,6 +34,7 @@ import { toldCheck } from './told';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
 import { cutRows } from './cut';
+import { graves, solemnCheck } from './solemn';
 import { sightsCheck } from './sights';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
@@ -634,6 +635,12 @@ function menus(): void {
 import { test as ruleTest } from '../src/engine/rules';
 if (mode === 'menus') menus();
 if (mode === 'sights') process.exitCode = sightsCheck(console.log).bad.length ? 1 : 0;
+if (mode === 'solemn') {
+  const { met, wrong, lines } = solemnCheck(...graves((s) => prepare(s, process.argv[3]), ...((process.env.PART ?? '1/1').split('/').map(Number) as [number, number])));
+  console.log(`${met} stock lines met beside the dead, ${wrong.length} that nobody has judged fit for it.`);
+  if (process.env.VERBOSE) for (const [t, l] of lines) console.log(`  ${l}: ${t}`);
+  if (wrong.length) console.log(wrong.join('\n')), (process.exitCode = 1);
+}
 if (mode === 'cut') {
   const { read, long } = cutRows(process.argv[3] ? saved(process.argv[3]) : []);
   console.log(`${read} rows read, ${long.length} too long for their box.`);
@@ -727,7 +734,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1323,7 +1330,7 @@ if (mode === 'says') saysCheck();
 // ---------------------------------------------------------------------------------------------
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
-import { scenes, scenesCheck } from './scenes';
+import { prepare, scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'trade') process.exitCode = tradeReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
