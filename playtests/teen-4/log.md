@@ -316,3 +316,28 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - Then a hall FULL OF WATER. MY water!! From the tank! I called it. I froze it: "the water stands up a little, all over, and is ice. It holds." shots/hall-froze.png
 - Nobody gave me any of this as a quest. I want to go to the bottom. This is WANT. All of it.
 - The game HAS dungeons!!! It took me 3 h 45 to find a proper one, by accident, because of a door. If they'd put this in the first half hour I'd have told everyone already.
+
+### 4 h 01 to 4 h 13: the bottom, and the pillow
+- The strongroom. "The strongroom, and the bottom of everything. Three bars of old silver". Chest: "32 silver, in coin nobody has been the head on for a long time." Nice. (I took a sec to get that. Dead kings.)
+- Frozen waterfall with something shiny on a shelf behind it. Fire: "The flame eats a hole in it the depth of your hand... by the time you have looked at your boots it has set again. There is a whole hill of cold behind this. It wants a spring." SAY SOL: "It sweats, and runs, and sets again as you watch." SAY VETH: "The ice rings like a bell, and stars from top to bottom, and does not move. The wall it is standing against is the hill." They wrote a different answer for EVERY WORD I tried. That's crazy good. That's what makes me keep typing.
+- TOLD: "It took years to get like that. It would take a spring to undo it." So if I bring the spring back I come back here. I want that now. I've got a reason for finishing the story that isn't the story.
+- The light spell ran out down there and the screen went black. Good scare. But it said "You cannot see your hand in front of your face" and also let me read the ice perfectly in the dark. Eh.
+- Dumped my bow and hatchet to carry two silver bars. Never used the bow once. Ate the crowberries raw: "sour enough to make your eyes water, and your stomach does not like them either" and it wrote it in my journal. OK so that's how you learn plants. Fun.
+- "a bar... as heavy as a child"?? why would I know that. creepy lol
+- Typing "go up" goes down again if you're standing by the wrong arch. Bounced up and down 4 times. DOESN'T FIT.
+- Back at the bear and it had GONE BACK TO SLEEP on its box. "say sol": "For a moment it is noon here, whatever the hour." Bear doesn't even twitch. lol. "swap the box for my pack" -> "You have nothing else to fight with." What?? DOESN'T FIT. (I really thought swapping the pillow was the answer. It SHOULD be the answer. It's an Indiana Jones.)
+- "pull the box away gently" -> The game does not know the word "gently". boo.
+- Had to actually fight it in the end. Parried it, it was OPEN, gold sword button glowing, and I didn't want to. It's just a sleepy bear. So I did fire one more time: "The snow bear has had enough. It goes, and looks back once." NOOO. I felt so bad. "Inside, in a rotten cloth, is 16 silver, and it is warm." IT IS WARM. Because he was sleeping on it. I hate this game (I love it).
+- Took ages though, about 15 min for the bear, because the way out I'd melted didn't seem to count for anything.
+
+### 4 h 13 to 4 h 19: shopping, and shouting in the square
+- "sell the bar to brand" -> "You leave it be. Hollowmere has its fires back, and its own business." Haha what, I thought the smith was called Brand, he's Odd. Still a weird answer.
+- Odd: hits the bar and listens. "That is old. That is good." 14 silver each. Only 14? For the bottom of everything? The coins on the floor were 32. DOESN'T FIT, a bar "as heavy as a child" of SILVER sells for 14 silver. 12 for the brooch.
+- But then I bought ALL the stuff. Mail: "He did not die in it. He died out of it. Let that be a lesson." LOL. Tempered my sword: "Better," ... "From Odd, that is a poem." THIS is good, dungeon -> loot -> gear -> go fight something. It took 4 h to get to do that loop once.
+- Liv: "This came in with the eggs. Hild says that load came over the hill to the Lee Croft with a pair of legs under it, and they were yours." So THAT'S my thank you. It got here a day later by gossip. OK that's actually lovely. I take back half of what I said.
+- Nothing on the screen shows I'm wearing the mail. Same red shirt. In every game I play that's the entire point of armour. DOESN'T FIT.
+- Said the three words in the village square just to see:
+  - ISKA: "Every head in the square turns. 'We had enough of that at midwinter,' says a voice, not quite under its breath. Nobody looks toward the hall as they say it." OHHH. THEY ALL KNOW. They know Marta did it and nobody's saying. That's the best writing in the whole thing and it's hidden behind typing a rude word.
+  - SOL: "For the space of a breath it is noon in Hollowmere: hard shadows, bright roofs, a child laughing out loud at it." And everyone stands straighter.
+  - VETH: "the snow slides off the inn in one piece. You resolve to practise somewhere with fewer witnesses."
+  - I'd show a friend these three. But SOL's words said noon and the picture didn't change here, it did in the fog.
