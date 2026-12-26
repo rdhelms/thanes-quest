@@ -896,13 +896,13 @@ describe('fighting with some skill', () => {
 
   it('grants perks as skills rise, and they do something', () => {
     const sim = game('pinewood', 200, 132);
-    expect(hasPerk(sim, 'thrift')).toBe(false);
+    expect(hasPerk(sim, 'wildfire')).toBe(false);
     sim.p.skills.sorcery.lv = 9;
     sim.p.skills.sorcery.xp = 0;
     sim.drain();
     gainSkill(sim, 'sorcery', 30);
-    expect(hasPerk(sim, 'thrift')).toBe(true);
-    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('New perk, Thrift: '))).toBe(true);
+    expect(hasPerk(sim, 'wildfire')).toBe(true);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith('New perk, Wildfire: '))).toBe(true);
     sim.teach('flame');
     sim.p.mp = 20;
     type(sim, 'cast flame');
@@ -1965,12 +1965,12 @@ describe('growing stronger over a long game', () => {
     const sim = game('pinewood', 200, 132);
     const wolf = sim.rs.actors.find((a) => a.kind === 'enemy')!;
     sim.rs.actors = [wolf];
-    expect(content.perks.filter((k) => k.lv >= 35).length).toBe(7);
+    expect(content.perks.filter((k) => k.lv >= 25).length).toBe(6);
     sim.p.skills.lore.lv = 40;
     sim.teach('word:veth');
     type(sim, 'veth');
     const quick = sim.p.cd['word:veth'];
-    sim.p.skills.lore.lv = 39;
+    sim.p.skills.lore.lv = 29;
     sim.p.cd['word:veth'] = 0;
     type(sim, 'veth');
     expect(quick).toBeLessThan(sim.p.cd['word:veth'] * 0.7);

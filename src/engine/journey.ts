@@ -6,6 +6,7 @@
 
 import { threat } from './combat';
 import { cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
+import { road, roadAhead, walked } from './pack';
 import { PH } from './scene';
 import type { Sim } from './sim';
 import { byRoad, marked, settled } from './settle';
@@ -78,8 +79,14 @@ export function journeyTime(sim: Sim, id: string): string {
   const from = cellOf(sim.content, sim.state.room);
   const to = cellOf(sim.content, id);
   if (!from || !to) return '';
-  const hours = Math.max(1, Math.round(walkTakes(sim, from, to) / 400));
+  const hours = Math.max(1, Math.round(road(sim, walkTakes(sim, from, to)).ticks / 400));
   return HOURS[hours] ?? (hours < 16 ? 'most of a day' : 'a day and more');
+}
+
+/** What the walk would ask of what is in the pack, in words, or nothing. */
+export function journeyNeeds(sim: Sim, id: string): string {
+  const [from, to] = [cellOf(sim.content, sim.state.room), cellOf(sim.content, id)];
+  return from && to ? roadAhead(sim, road(sim, walkTakes(sim, from, to))) : '';
 }
 
 /** Walk there, if it can be done: the time goes by, and the player arrives at the foot of the picture. */
@@ -93,8 +100,9 @@ export function journey(sim: Sim, id: string): boolean {
   const [from, to] = [cellOf(c, sim.state.room)!, cellOf(c, id)!];
   const took = journeyTime(sim, id);
   // Through a storm it takes half as long again.
-  sim.passTime(walkTakes(sim, from, to));
-  sim.say(sim.text('journeyed', roomOf(c, id)!.name).replace('%h', took));
+  const r = road(sim, walkTakes(sim, from, to));
+  sim.passTime(r.ticks);
+  sim.say([sim.text('journeyed', roomOf(c, id)!.name).replace('%h', took), walked(sim, r)].filter(Boolean).join(' '));
   sim.enterRoom(id, 160, PH - 8, 'up');
   return true;
 }

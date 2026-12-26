@@ -17,12 +17,13 @@ import { howls } from './heard';
 import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
-import { sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
+import { exposed, sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
 import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands, waysRound } from './frontier';
 import { adoptGoals, goalsTick } from './goals';
-import { adoptGrowth, freshSkills, hasPerk, practiseOnce } from './growth';
+import { adoptGrowth, freshSkills, hasPerk, perkTells, practiseOnce } from './growth';
 import { journey, named } from './journey';
 import { Parser } from './parser';
+import { HEAVE, over } from './pack';
 import { all, questKey, run } from './rules';
 import { priced } from './price';
 import { PW, Recent, footOf, type Scene } from './scene';
@@ -547,10 +548,20 @@ export class Sim {
   /** Set while a fallen foe's belongings are handed over: what will not fit stays where it fell. */
   dropAt: { x: number; y: number } | null = null;
 
+  /** Set while something is taken up over and above what the pack will hold (see pack.ts). */
+  heaving = false;
+  /** The line being carried out, as it was given. */
+  doing = '';
+
   /** How heavy one of a thing is. A thing a story needs weighs nothing. */
   weight(item: string): number {
     const def = this.content.items[item];
     return !def || def.keep ? 0 : def.weight;
+  }
+
+  /** What so many of a thing weigh together. */
+  bulk(item: string, n: number): number {
+    return Math.ceil((this.weight(item) * n) / (this.content.items[item]?.per ?? 1));
   }
 
   /** Is this carried thing in hand or worn? Then it is on the player, not in the pack. */
@@ -605,7 +616,7 @@ export class Sim {
   /** How much is in the pack: everything carried but what is in hand or worn. */
   load(): number {
     let sum = 0;
-    for (const [id, n] of Object.entries(this.p.inv)) sum += this.weight(id) * Math.max(0, n - (this.onPerson(id) ? 1 : 0));
+    for (const [id, n] of Object.entries(this.p.inv)) sum += this.bulk(id, Math.max(0, n - (this.onPerson(id) ? 1 : 0)));
     return sum;
   }
 
@@ -621,7 +632,11 @@ export class Sim {
   /** How many more of a thing the pack has room for (as many as are wanted, of a thing that weighs nothing). */
   space(item: string): number {
     const each = this.weight(item);
-    return each > 0 ? Math.max(0, Math.floor((this.limit() - this.load()) / each)) : Infinity;
+    if (each <= 0) return Infinity;
+    const free = Math.floor((this.limit() * (this.heaving ? HEAVE : 1) - this.load()) / each);
+    const per = this.content.items[item]?.per ?? 1;
+    const have = this.p.inv[item] ?? 0;
+    return Math.max(0, free < 0 ? 0 : (Math.ceil(have / per) + free) * per - have);
   }
 
   /** Would this many more of a thing be taken? Something that goes straight into the hand always is. */
@@ -943,8 +958,8 @@ export class Sim {
    * How much daylight there is, from 1 (day) to 0 (deep night). The day turns with the game
    * clock: a long day, a short dusk, a night, a dawn.
    */
-  daylight(): number {
-    const phase = ((this.state.tick + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
+  daylight(ahead = 0): number {
+    const phase = ((this.state.tick + ahead + DAY_LENGTH * 0.12) % DAY_LENGTH) / DAY_LENGTH;
     if (phase < 0.58) return 1;
     if (phase < 0.68) return 1 - (phase - 0.58) / 0.1;
     if (phase < 0.92) return 0;
@@ -1291,6 +1306,7 @@ export class Sim {
     if (pose) this.state.flags['hero.pose'] = false;
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
     // Numb with cold, a step now and then does not come; nor, into the teeth of a storm on open ground.
+    if (stormy(this) && exposed(this)) perkTells(this, 'headdown');
     if (numbStep(this) || stormStep(this)) {
       p.act = 'walk';
       return;
@@ -1367,7 +1383,7 @@ export class Sim {
   /** Is this the open country beyond the valley, with nothing in it that means harm? */
   private striding(): boolean {
     const at = parseWild(this.state.room);
-    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && (!stormy(this) || this.keeps('drifts')) && !this.rs.actors.some((a) => threat(this, a));
+    return !!at && kindAt(this.content, at[0], at[1]) !== 'valley' && canStride(this) && !over(this) && (!stormy(this) || this.keeps('drifts')) && !this.rs.actors.some((a) => threat(this, a));
   }
 
   /** The shut side last walked at, so that it is said once. */

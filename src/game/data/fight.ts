@@ -81,6 +81,7 @@ export const fight: FightDef = {
     cowed: 'The grey dog has stopped. She will not come on, and she will not go.',
     demand: ['"Silver," says %n. "On the ground. Then you can go."', '"Whatever you have," says %n, "we have less. Put it down."', '"That\'s a full pack," says %n. "Let\'s see it empty."'],
     demandKnown: '"That\'s the one who kills people with their hands up," says %n.',
+    demandNamed: '"I know who that is," says %n, and takes half a step back. "Nobody said it would be you."',
     demandSpared: '"I know you," says %n. "You let them go. Put it down, and so will we."',
     gives: { all: 'You throw down %d silver. They count it, and step back.', none: 'You have no silver to give, and they can see it.' },
     shout: 'You shout, with everything you have in you.',

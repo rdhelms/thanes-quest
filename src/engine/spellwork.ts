@@ -55,7 +55,7 @@ const school = (sim: Sim, id: string): string => (['heal', 'ward'].includes(sim.
 /** How far off a spell can be said at a thing. */
 export const reachOf = (sim: Sim, id: string): number => Math.round(110 * Math.min(1.5, drawn(sim, id)));
 
-export const costOf = (sim: Sim, spell: SpellDef, times = 1): number => spell.cost * times * (hasPerk(sim, 'thrift') ? 0.75 : 1);
+export const costOf = (sim: Sim, spell: SpellDef, times = 1): number => spell.cost * times * (hasPerk(sim, 'wildfire') ? 0.75 : 1);
 export const canPay = (sim: Sim, id: string, times = 1): boolean => sim.p.spells.includes(id) && sim.p.mp >= costOf(sim, sim.content.spells[id], times);
 
 /** Pay for a spell and sound it; false, having said why, if there is not the strength for it. */

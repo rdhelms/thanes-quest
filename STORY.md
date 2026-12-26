@@ -875,9 +875,12 @@ and the walls of the drovers' road at the Notch are down. People who live near b
 over, and say so. ORUN shows the place as it was.
 
 Each is some weeks' work: stone to be dug, trunks to be felled and carried, iron and hide and pitch.
-Whoever the hero has helped, or found a roof for, comes on a fit morning and does a day at it, and
-they get on with it when the hero is not there. Wind and high water undo a part of what is not roped
-down. Mortar will not take in a frost.
+At every step there are two ways to go about it, and those who live near by want different ones: whether the river is left
+too deep for wolves or shallow enough for deer, whether the weir leaves a gap for the fish, whether the
+gate is barred at dusk. Whoever does not get their way stays at home for that part of it, and what was
+settled is there to be seen, and lived with, afterwards. Those who are asked come on a fit morning and do
+a day at it, and get on with it when the hero is not there; sometimes there is trouble at home, and the
+hero says whether they go or stay. Wind and high water undo a part of what is not roped down. Mortar will not take in a frost.
 
 The stone bridge lets carts and goods over whatever the river is doing. The mill grinds until its race
 freezes. The beacon is seen from the hills around it, nobody within sight of it is lost or lies awake,

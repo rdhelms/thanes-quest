@@ -1,6 +1,7 @@
 // What happens to a typed line. Order: the room's own rules, then the standard behaviour of
 // things, characters and items, then the game-wide rules, then a dry fallback.
 
+import { full, over, roadText, shelf } from './pack';
 import { aroundSays, isTheirs, ownPlace } from './around';
 import { castCold, stage as coldStage, treesHere } from './cold';
 import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant, brewPicked } from './brew';
@@ -149,12 +150,14 @@ export function bagRows(sim: Sim): { id: string; label: string; weight: number }
   const c = sim.content;
   return Object.entries(p.inv)
     .filter(([, n]) => n > 0)
+    // (What is on the hero, then what is for the road, then what is to be made with or sold.)
+    .sort(([a], [b]) => shelf(sim, a) - shelf(sim, b))
     .map(([id, n]) => {
       const it = c.items[id];
       const worn = p.weapon === id || p.shield === id ? ' (in hand)' : sim.wearing().includes(id) ? ' (worn)' : p.nock === id ? ' (ready)' : '';
       // A smith's work shows as a number after the name.
       const temper = p.weapon === id ? p.temper?.weapon : p.armor === id ? p.temper?.armor : 0;
-      const weight = sim.weight(id) * (n - (sim.onPerson(id) ? 1 : 0));
+      const weight = sim.bulk(id, n - (sim.onPerson(id) ? 1 : 0));
       return { id, label: `${it?.short ?? it?.name ?? id}${temper ? ` +${temper}` : ''}${p.weapon === id && it?.kind === 'weapon' && p.temper?.rime ? ', rimed' : ''}${n > 1 ? ` x${n}` : ''}${worn}`, weight };
     });
 }
@@ -176,7 +179,7 @@ export function weighed(label: string, weight: number | null, width = 33): strin
 export function inventoryPage(sim: Sim): { title: string; lines: string[] } {
   const lines = bagRows(sim).map((r) => weighed(r.label, r.weight));
   if (!lines.length) lines.push(sim.text('emptyHanded'));
-  lines.push('', `Load: ${loadText(sim)}`, `Silver: ${sim.p.gold}`);
+  lines.push('', roadText(sim), `Load: ${loadText(sim)}`, `Silver: ${sim.p.gold}`);
   return { title: 'You are carrying:', lines };
 }
 
@@ -189,14 +192,14 @@ export function storeHere(sim: Sim): ThingDef | undefined {
 export function storedRows(sim: Sim): { id: string; label: string; weight: number; n: number }[] {
   return Object.entries(sim.rs.stored ?? {})
     .filter(([id, n]) => n > 0 && sim.content.items[id])
-    .map(([id, n]) => ({ id, n, label: `${sim.content.items[id].name}${n > 1 ? ` x${n}` : ''}`, weight: sim.weight(id) * n }));
+    .map(([id, n]) => ({ id, n, label: `${sim.content.items[id].name}${n > 1 ? ` x${n}` : ''}`, weight: sim.bulk(id, n) }));
 }
 
 /** What lies on the ground here, one row per kind. */
 export function groundRows(sim: Sim): { id: string; label: string; weight: number; n: number }[] {
   return (sim.rs.ground ?? [])
     .filter((g) => g.n > 0 && sim.content.items[g.item])
-    .map((g) => ({ id: g.item, n: g.n, label: `${sim.content.items[g.item].name}${g.n > 1 ? ` x${g.n}` : ''}`, weight: sim.weight(g.item) * g.n }));
+    .map((g) => ({ id: g.item, n: g.n, label: `${sim.content.items[g.item].name}${g.n > 1 ? ` x${g.n}` : ''}`, weight: sim.bulk(g.item, g.n) }));
 }
 
 /** How many a command means: a number, or every one there is. */
@@ -218,7 +221,7 @@ function takeFromStore(sim: Sim, id: string, qty: Qty): void {
   const room = sim.space(id);
   const got = Math.min(want, room > 0 ? room : sim.fits(id) ? 1 : 0);
   if (got <= 0) {
-    sim.say(sim.text('tooHeavy', sim.named(id, 1, true)));
+    full(sim, id);
     return;
   }
   kept[id] -= got;
@@ -241,7 +244,7 @@ function weighText(sim: Sim, id: string): string {
   const each = sim.weight(id);
   const load = sim.text('loadIs').replace('%l', String(sim.load())).replace('%m', String(sim.limit()));
   if (it?.keep) return `${sim.text('weighsKept', sim.named(id, 1, true))} ${load}`;
-  const what = each === 0 ? sim.text('weighsNothing', cap(sim.named(id, 1, true))) : n > 1 && !sim.onPerson(id) ? sim.text('weighsEach', String(each)).replace('%n', String(each * n)).replace('%t', cap(sim.named(id, n, true))) : sim.text('weighs', cap(sim.named(id, 1, true))).replace('%w', String(each));
+  const what = each === 0 ? sim.text('weighsNothing', cap(sim.named(id, 1, true))) : n > 1 && !sim.onPerson(id) ? sim.text('weighsEach', String(each)).replace('%n', String(sim.bulk(id, n))).replace('%t', cap(sim.named(id, n, true))) : sim.text('weighs', cap(sim.named(id, 1, true))).replace('%w', String(each));
   return `${what}${sim.onPerson(id) && n === 1 ? ' ' + sim.text('weighsWorn') : ''} ${load}`;
 }
 
@@ -294,6 +297,9 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
       out.push({ label: `Put in the ${into}`, line: `put ${noun} in ${into}` });
       if (many) out.push({ label: `Put them all in the ${into}`, line: `put all ${noun} in ${into}` });
     }
+    // Somebody who lives out here would see it down to the chest at the inn.
+    const by = countryOf(sim)?.sends(sim);
+    if (by && !sim.onPerson(id)) out.push({ label: `Send ${many ? 'them' : 'it'} down to the inn${by.silver ? ` (${by.silver} silver)` : ''}`, line: `send all ${noun} to the inn` });
     out.push({ label: 'Drop', line: `drop ${noun}` });
     if (many) out.push({ label: 'Drop them all', line: `drop all ${noun}` });
   }
@@ -708,7 +714,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (needNear(target.def.x, target.def.y, target.def.reach ?? 30)) {
         const item = target.def.take;
         const want = target.def.pile ? (qty === 'all' ? target.def.pile : Math.min(qty, target.def.pile)) : 1;
-        if (!sim.fits(item)) sim.say(sim.text('tooHeavy', sim.named(item, 1, true)));
+        if (!sim.fits(item)) full(sim, item);
         else if (target.def.pile) {
           const got = sim.pickUp(item, want);
           sim.sound('take');
@@ -2055,6 +2061,7 @@ export function command(sim: Sim, line: string, afoot = false): void {
   const mark = depth === 0 ? sim.mark() : -1;
   const was = walking;
   walking = afoot = !sim.squint && (afoot || (depth > 0 && walking));
+  if (!depth) sim.doing = line;
   depth++;
   try {
     carryOut(sim, line, afoot);
@@ -2159,12 +2166,37 @@ function giving(sim: Sim, nouns: string[]): string[] {
   return [what, who[0]];
 }
 
+/** "Leave the pelts and take the sword"; "take the sword anyway": what is done about a full pack (see pack.ts). */
+function repacked(sim: Sim, line: string, afoot: boolean): boolean {
+  const l = line.trim().replace(/[.!]+$/, '');
+  // (To swap one thing for another is only that where the other lies on the ground: anywhere else it is a trade.)
+  const lies = /^swap\s+(.+?)\s+for\s+(.+)$/i.exec(l);
+  const down = groundRows(sim).flatMap((g) => sim.content.items[g.id].nouns);
+  const swap = /^(?:leave|drop|put down)\s+(.+?)\s*(?:,|,?\s+and)\s+(?:then\s+)?((?:take|get|pick|buy|catch|gather|break|collect)\b.+)$/i.exec(l) ?? (lies && sim.parser.nounsIn(lies[2]).some((n) => down.includes(n)) ? lies : null);
+  if (swap && sim.parser.nounsIn(swap[1]).some((n) => carriedItem(sim, n))) {
+    command(sim, `drop ${swap[1]}`, false);
+    command(sim, swap === lies ? `take ${swap[2]}` : swap[2], afoot);
+    return true;
+  }
+  const all_ = /^((?:take|get|pick|catch|gather|break|collect|carry)\b.+?),?\s+(?:anyway|all the same|regardless)$/i.exec(l);
+  if (!all_) return false;
+  sim.heaving = true;
+  try {
+    command(sim, all_[1], afoot);
+  } finally {
+    sim.heaving = false;
+  }
+  if (over(sim)) sim.note(sim.text('overNow'));
+  return true;
+}
+
 function carryOut(sim: Sim, line: string, afoot = false): void {
   if (sim.dev && devCommand(sim, line)) return;
   // Said another way than the game has it, or answered by the place, as people have been known to type it.
   const put = plainly(sim, line);
   if (put === null) return;
   line = people(sim, put);
+  if (repacked(sim, line, afoot)) return;
   // "tell the guards they are relieved", "tell them to stand down": standing somebody down.
   line = line.replace(/^\s*(?:tell|order|command|say to|shout to|call to)\s+(.+?)\s+(?:(?:that\s+)?(?:they|you|he|she)\s*(?:are|is|'re)\s+|to\s+)(?:relieved|dismissed|free to go|stood down|stand down|go home|rest|be at ease|at ease)\b.*$/i, (_, who: string) => (/^(?:them|him|her|it|everyone|everybody|all of them)$/i.test(who) ? 'relieve' : `relieve ${who}`));
   // "Go south-west": there are four ways off a screen, and the line says which two to take.

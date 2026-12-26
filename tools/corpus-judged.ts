@@ -43,7 +43,7 @@ export const FAIR: Judged[] = [
   // What a tester called a picture of the screen, sent to the game by mistake.
   ['not a line', /^smoke-slant$/],
   // Named, and not in the pack.
-  ['not carried', /^(?:drink|read|eat|taste|smell|wear|equip|ready|drop|put|stack|use|take off|steal) (?:my |the )?(?:red draught|draught|white book|mend|ward|frost|light|book|book of \w+|tome|singed book|amulet|bread|meat|frostcap|wolf's-beard|hearth-ember|bearskin|mail|sword|torch|hook|firewood|hides|bottle|log|coals|hood|letter)\b/],
+  ['not carried', /^(?:drink|read|eat|taste|smell|wear|equip|ready|drop|put|stack|use|take off|steal) (?:my |the )?(?:red draught|draught|white book|mend|ward|frost|light|book|book of \w+|tome|singed book|amulet|bread|meat|frostcap|wolf's-beard|hearth-ember|bearskin|mail|(?:iron )?sword|torch|hook|firewood|hides|bottle|log|coals|hood|letter)\b/],
   // The walk over was broken off, by one of the dead going by.
   ['stopped on the way', /^(?:open|take|pick) (?:the )?(?:chest|box|hare|frostcaps|resin|moss)$/, /^wild/],
   // Asked for, and had already.
@@ -84,7 +84,7 @@ export const FAIR: Judged[] = [
   ['stopped on the way', /^take frostcap$/, /^wild/],
   ['not a line', /^(?:click|nails)$/],
   // Adventurer-7: gone by then or never there, not carried, had already, or answered as well as it can be.
-  ['nobody there', /^(?:tell robbers about gorm's offer|ask|greet the dead|ask the hart for summer)$/, /^(?:camp|wild_-2_8|wild_3_9|wild_3_5)$/],
+  ['nobody there', /^(?:tell robbers about gorm's offer|ask|greet the dead|ask the hart for summer|greet the hart)$/, /^(?:camp|wild_-2_8|wild_3_9|wild_3_5)$/],
   ['not there', /^(?:shoot the hare|pick the red moss|look at the dog)$/, /^(?:wild_2_8|wild_0_3|wild_-1_5|ford)$/],
   ['not carried', /^(?:drop dough in well|put down the snares|hang the fish|give sheep to gorm)$/],
   ['nobody selling, or buying', /^(?:sell|buy from stall|buy frostcap)$/, /^(?:hut|village|wild_2_9|wild_0_5)$/],

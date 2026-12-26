@@ -4,6 +4,7 @@
 import { hostile, mend, threat } from '../engine/combat';
 import { beaten } from '../engine/foes';
 import { gainSkill, hasPerk } from '../engine/growth';
+import { goodBed, regarded } from '../engine/goals';
 import { listen } from '../engine/heard';
 import { depart, goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
@@ -141,7 +142,7 @@ export const behaviours: Record<string, Behaviour> = {
       return void sim.say(fill(goods.length && toll.askGoods ? toll.askGoods : toll.ask));
     }
     // Somebody with a good name gets half of it back.
-    const back = hasPerk(sim, 'goodname') ? Math.floor(coin / 2) : 0;
+    const back = regarded(sim, 'half') ? Math.floor(coin / 2) : 0;
     const said = fill(goods.length && toll.paidGoods ? toll.paidGoods : toll.paid) + (back ? ` ${sim.text('tollHalf', String(back))}` : '');
     p.gold -= coin - back;
     for (const [g, n] of goods) sim.lose(g, n);
@@ -315,6 +316,9 @@ export const behaviours: Record<string, Behaviour> = {
     const [flag, ticks] = String(arg).split('=');
     sim.state.flags[flag] = sim.state.tick + (Number(ticks) || 0);
   },
+
+  /** In a bed in somebody's house, that is. */
+  goodBed,
 
   /** A night's sleep. */
   rest: (sim) => {
@@ -725,7 +729,7 @@ export const behaviours: Record<string, Behaviour> = {
     // Slept under furs, a body wakes readier than it lay down, and learns the quicker for it.
     const under = sim.content.make?.home.rested;
     const rested = !!under && !!f[`home.done.${under}`];
-    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75 * (hasPerk(sim, 'welcomeguest') ? 2 : 1));
+    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75);
     sim.award('home.slept', 3);
     sim.say((f['home.done.roof'] ? t.sleep : t.sleepDraught) + (rested ? ` ${sim.content.make!.words.rested}` : ''));
   },

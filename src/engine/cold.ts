@@ -6,7 +6,7 @@
 import { hostile as hostileNow } from './combat';
 import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
-import { growthTick, hasPerk, practiseOnce } from './growth';
+import { growthTick, hasPerk, perkTells, practiseOnce } from './growth';
 import { mix } from './noise';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
@@ -43,6 +43,7 @@ export function stage(sim: Sim): number {
 
 function stageFor(sim: Sim, w: number, was: number): number {
   const [a, b, c] = sim.content.cold!.stages;
+  if (w < c) perkTells(sim, 'banked');
   const raw = w < c && !hasPerk(sim, 'banked') ? 3 : w < b ? 2 : w < a ? 1 : 0;
   if (raw >= was) return raw;
   // Coming back up wants a little more than the line itself.
@@ -91,7 +92,7 @@ function ashes(sim: Sim): [string, number, number][] {
 }
 
 /** How long a fire the player lays burns. */
-export const burns = (sim: Sim): number => sim.content.cold!.burns * (hasPerk(sim, 'kindling') ? 1.5 : 1);
+export const burns = (sim: Sim): number => sim.content.cold!.burns * (hasPerk(sim, 'sparing') ? 1.5 : 1);
 
 /** Make a fire here, at a point: it burns for the game's while. */
 export function kindle(sim: Sim, x: number, y: number): void {
@@ -272,7 +273,7 @@ export function bite(sim: Sim): number {
   // Where the winter has broken and the thaw has not climbed yet, it is the cold of any hill in spring.
   // (A winter that has come round again is a winter.)
   const mild = thawing(sim) && !wintersAgain(sim) ? 0.5 : 1;
-  return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'winterblood') ? 0.75 : 1);
+  return c.rate * mild * sky.bite * (1 + wind / 4) * night * shelter * sat * fight * (1 - wornWarmth(sim) / 100) * (hasPerk(sim, 'headdown') ? 0.75 : 1);
 }
 
 /** Warmth put back (or, less than nothing, taken away), where the cold bites at all. */

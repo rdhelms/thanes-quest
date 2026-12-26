@@ -308,7 +308,7 @@ export function filled(sim: Sim): false | 'snow' | 'wind' | 'rain' {
 
 /** Is the ground here under new snow, or scoured by the wind, or washed by the rain, whatever can be made out through it? */
 export function snowed(sim: Sim): false | 'snow' | 'wind' | 'rain' {
-  if (!skyBites(sim) || hasPerk(sim, 'oldsnow')) return false;
+  if (!skyBites(sim) || hasPerk(sim, 'readsbeasts')) return false;
   const sw = String(sim.state.flags['sky.swept'] ?? '').split('|');
   if (sw[0] === sim.state.room && Number(sw[1]) > sim.state.tick) return false;
   const slot = sim.content.weather!.slot;

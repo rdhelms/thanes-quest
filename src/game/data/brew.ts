@@ -307,7 +307,7 @@ export const brew: BrewDef = {
 };
 
 const plantItem = (id: string, name: string, look: string, plural?: string, one?: string): ItemDef => ({
-  id, weight: 1, name, nouns: brew.plants[id].nouns, kind: 'food', consumed: true, icon: brew.plants[id].icon, look, use: [], ...(plural ? { plural } : {}), ...(one ? { one } : {}),
+  id, weight: 1, per: 4, name, nouns: brew.plants[id].nouns, kind: 'food', consumed: true, icon: brew.plants[id].icon, look, use: [], ...(plural ? { plural } : {}), ...(one ? { one } : {}),
 });
 
 export const brewItems: Record<string, ItemDef> = {

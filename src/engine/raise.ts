@@ -7,11 +7,23 @@
 // puts in of a morning, if the night has been fit to come after. Some of it cannot be done at every time
 // of year, and some of it a bad night can undo. When it is finished it does something, for good: see up().
 //
+// Every stage is the player's to decide (game/data/choices.ts): one of two ways of doing it, each with
+// somebody who would have it so, what it costs, and what it does for the country from then on. Nobody
+// gets on with a stage until it is settled. The player also says who is to be asked, since whoever comes
+// makes nothing at home that day; and what is to be done when a storm, or trouble at somebody's own
+// house, comes at the same time as the work.
+//
 //   raise.<id>                the morning it was taken up
 //   raise.<id>.at             how many stages of it are finished
 //   raise.<id>.work           days' work put into this one
 //   raise.<id>.<stuff>        what lies there ready: timber, stone, iron, hide, pitch
 //   raise.<id>.mine / .again  the morning the player last worked at it; and worked on after that, on a draught
+//   raise.<id>.w<n>           which of the two ways stage n was done, or is being
+//   raise.<id>.asked          who has been asked to come: "<who>,<who>"; none, if it is whoever is near (an old save)
+//   raise.<id>.storm          the morning after a storm it was settled what to do in: "<day>|<home or stay>"
+//   raise.<id>.let            whoever was told to see to their own house first, or to stay: "<who>:<go or stay>,"
+//   raise.<id>.rough          how many evenings it was worked on after dark, which the weather finds later
+//   sour.<room>               they were kept from their own trouble for a work, and will not come to another
 //   raise.<id>.crew           who is there today: "<day>|<who>,<who>"
 //   raise.<id>.fed / .sent    the morning they were last fed; the morning a cart was paid for
 //   raise.<id>.fast / .word   the stage that has been roped down, or had a word said over it
@@ -25,15 +37,16 @@
 
 import { command } from './commands';
 import { treesHere, warm } from './cold';
-import { holds, needOf, news, turn, type Hold } from './country';
+import { regarded } from './goals';
+import { begin, holds, mended, needOf, news, skies, turn, type Hold } from './country';
 import { cellOf, parseWild, roomOf } from './frontier';
 import { gainSkill, practiseOnce } from './growth';
 import { mix } from './noise';
 import { all } from './rules';
 import './raised';
-import { count, listed, lived, nameOf, treadTo } from './settle';
+import { count, houseOf, listed, lived, nameOf, treadTo } from './settle';
 import type { Sim } from './sim';
-import { how as stocked, supplied, type Good } from './stores';
+import { how as stocked, made, supplied, type Good } from './stores';
 import { yearNow, type Season } from './thaw';
 import type { Chore, Cond, LayerDef, NpcDef, PropDef, SkyKind, ThingDef } from './types';
 import { cap } from './voice';
@@ -62,6 +75,45 @@ export interface StageDef {
   /** Words and spells that do two days of it at once, at any time of year. */
   words?: Record<string, string>;
 }
+
+/** One of the two ways to do a stage. All of the numbers are on top of what the stage says. */
+export interface WayDef {
+  /** On the row; and what it costs, or saves. */
+  label: string;
+  but: string;
+  say: string;
+  like: RegExp;
+  wants?: Partial<Record<Stuff, number>>;
+  days?: number;
+  /** Who would have it so, in their own words. */
+  for: Record<string, string>;
+  /** What is to be seen of it once the whole is finished; and in place of the stage's own words while it goes on, and after. */
+  look: string;
+  stage?: string;
+  done?: string;
+  words?: Record<string, string>;
+  /** What the houses within so many ridges are spared by it; and what troubles people more there. */
+  spares?: [string, number][];
+  frets?: number;
+  /** What a day of it puts into the village's stores, or takes out: finished; and until it is. */
+  stores?: [Good, number][];
+  meanwhile?: [Good, number][];
+  /** How well it stands up to weather, in twelfths of a chance; and what is told of a night that would have had it. */
+  tough?: number;
+  held?: string;
+  /** A trade there is nothing left for; how many more come to live here in a summer; and silver, each autumn. */
+  stops?: string;
+  comers?: number;
+  silver?: number;
+  /** For a light: how much further it is seen; what others bring to it of a day; that nobody else does; and that it burns low. */
+  reach?: number;
+  wood?: number;
+  alone?: true;
+  slow?: true;
+  /** What somebody says of it once it has been in use a while. */
+  later: Record<string, string>;
+}
+export type Choices = Record<string, { ask: string; ways: [WayDef, WayDef] }[]>;
 
 export interface WorkDef {
   id: string;
@@ -130,7 +182,25 @@ const open = (sim: Sim, w: WorkDef): boolean => begun(sim, w) && !built(sim, w);
 const workAt = (id: string): WorkDef | undefined => R_.works.find((w) => w.room === id);
 const workOf = (id: string): WorkDef => R_.works.find((w) => w.id === id)!;
 const at = (w: WorkDef, c: Sim['content']): [number, number] => cellOf(c, w.room)!;
-const stageOf = (sim: Sim, w: WorkDef): StageDef => w.stages[num(sim, key(w, 'at'))];
+/** What there is to decide about a stage, and which way it was settled. */
+const choiceAt = (sim: Sim, w: WorkDef, n: number): Choices[string][number] | undefined => sim.content.choices?.[w.id]?.[n];
+const wayAt = (sim: Sim, w: WorkDef, n: number): WayDef | undefined => choiceAt(sim, w, n)?.ways[f(sim)[key(w, `w${n}`)] as number];
+/** Every way that has been chosen so far, of what is finished. */
+const chosen = (sim: Sim, w: WorkDef): WayDef[] => w.stages.flatMap((_, n) => (n < num(sim, key(w, 'at')) ? wayAt(sim, w, n) ?? [] : []));
+/** A stage, as it is being done, or was. */
+export function stageAt(sim: Sim, w: WorkDef, n: number): StageDef {
+  const [st, x] = [w.stages[n], wayAt(sim, w, n)];
+  if (!x) return st;
+  const wants = { ...st.wants };
+  for (const [s, k] of Object.entries(x.wants ?? {}) as [Stuff, number][]) wants[s] = Math.max(0, (wants[s] ?? 0) + k);
+  return { ...st, wants, days: Math.max(2, st.days + (x.days ?? 0)), look: x.stage ?? st.look, done: x.done ?? st.done, words: { ...st.words, ...x.words } };
+}
+const stageOf = (sim: Sim, w: WorkDef): StageDef => stageAt(sim, w, num(sim, key(w, 'at')));
+/** Is it still to be settled how this stage is to be done? (One that was begun before there was anything to settle goes on as it was.) */
+export const unsettled = (sim: Sim, w: WorkDef): boolean => {
+  const n = num(sim, key(w, 'at'));
+  return open(sim, w) && !!choiceAt(sim, w, n) && f(sim)[key(w, `w${n}`)] === undefined && !num(sim, key(w, 'work'));
+};
 /** Whoever has seen what stood there has a day less to puzzle over. */
 const daysOf = (sim: Sim, w: WorkDef): number => stageOf(sim, w).days - (f(sim)[key(w, 'orun')] ? 1 : 0);
 const FOUL: SkyKind[] = ['heavy', 'blizzard'];
@@ -163,9 +233,11 @@ const say = (sim: Sim, w: WorkDef, text: string): string =>
 function state(sim: Sim, w: WorkDef, told?: 'ours' | 'theirs'): string {
   const st = stageOf(sim, w);
   const want = lacks(sim, w);
+  if (told && unsettled(sim, w)) return R_.words.theirsAsk.replace('%s', low(st.name));
   if (told) return R_.words[`${told}${want.length ? 'Wants' : ''}`].replace('%s', low(st.name)).replace('%l', () => listed(want.map(([s, n]) => some(s, n))));
   const [done, days] = [num(sim, key(w, 'work')), daysOf(sim, w)];
   const out = [`${st.name}, ${count(num(sim, key(w, 'at')) + 1)} of ${count(w.stages.length)}.`];
+  if (unsettled(sim, w)) return `${out[0]} ${R_.words.yours}`;
   if (want.length) out.push(`It still wants ${listed(want.map(([s, n]) => some(s, n)))}.`);
   out.push(done ? `${count(done)} ${done === 1 ? 'day' : 'days'} of the work done, of ${count(days)}.` : `${count(days)} days' work.`);
   if (barred(sim, w)) out.push(st.why!);
@@ -177,11 +249,28 @@ function state(sim: Sim, w: WorkDef, told?: 'ours' | 'theirs'): string {
 
 /** Do they owe the player a day: helped with something, or in a house the player put a roof on? */
 function friend(sim: Sim, h: Hold): boolean {
+  if (f(sim)[`sour.${h.id}`]) return false;
   return !!f(sim)[`helped.${h.id}`] || (h.settled && num(sim, `back.${h.id}.roof`) < num(sim, `back.${h.id}.come`));
 }
 const off = (sim: Sim, w: WorkDef, h: Hold): number => Math.hypot(h.at[0] - at(w, sim.content)[0], h.at[1] - at(w, sim.content)[1]);
 /** Those who would come, the nearest first. */
-const near = (sim: Sim, w: WorkDef, list = holds(sim)): Hold[] => list.filter((h) => friend(sim, h) && off(sim, w, h) < 6.5).sort((a, b) => off(sim, w, a) - off(sim, w, b));
+const near = (sim: Sim, w: WorkDef, list = holds(sim)): Hold[] => list.filter((h) => (friend(sim, h) || (regarded(sim, 'help') && !f(sim)[`sour.${h.id}`])) && off(sim, w, h) < (regarded(sim, 'help') ? 9 : 6.5)).sort((a, b) => off(sim, w, a) - off(sim, w, b));
+
+/** Those the player has asked, or everybody near, where nobody was ever asked by name. */
+const askedTo = (sim: Sim, w: WorkDef): string[] | null => (f(sim)[key(w, 'asked')] === undefined ? null : String(f(sim)[key(w, 'asked')]).split(',').filter(Boolean));
+const MOST = 3;
+/** Whose way of doing this stage was taken, and whose was not. */
+const pleased = (sim: Sim, w: WorkDef, who: string, n = num(sim, key(w, 'at'))): 0 | 1 | -1 => {
+  const [c, k] = [choiceAt(sim, w, n), f(sim)[key(w, `w${n}`)] as number | undefined];
+  return !c || k === undefined ? 0 : c.ways[k].for[who] ? 1 : c.ways[1 - k].for[who] ? -1 : 0;
+};
+/** Does their trade go with what this stage is made of? */
+const handy = (sim: Sim, w: WorkDef, h: Hold): boolean => !!R_.sends[h.trade] && !!stageOf(sim, w).wants[R_.sends[h.trade]];
+/** How many days' work somebody does in one. */
+const worth = (sim: Sim, w: WorkDef, h: Hold): number => (handy(sim, w, h) || pleased(sim, w, h.who) > 0 ? 2 : 1);
+/** Were they at a work yesterday, and so made nothing for anybody; or is there nothing left for them to make? */
+export const idleAt = (sim: Sim, h: Hold | undefined, d: number): boolean =>
+  !!h && R_.works.some((w) => (String(f(sim)[key(w, 'crew')] ?? '').startsWith(`${d - 1}|`) && String(f(sim)[key(w, 'crew')]).split('|')[1].split(',').includes(h.who)) || (up(sim, w.id) && chosen(sim, w).some((x) => x.stops === h.trade)));
 
 /** Who is at it today, while it is light. */
 function crew(sim: Sim, w: WorkDef): string[] {
@@ -217,16 +306,17 @@ function put(sim: Sim, w: WorkDef, days: number): boolean {
   for (const s of STUFFS) f(sim)[key(w, s)] = Math.max(0, num(sim, key(w, s)) - (st.wants[s] ?? 0));
   const next = num(sim, key(w, 'at')) + 1;
   f(sim)[key(w, 'at')] = next;
-  for (const k of ['work', 'fast', 'lost', 'word']) delete f(sim)[key(w, k)];
+  for (const k of ['work', 'fast', 'lost', 'word', 'storm']) delete f(sim)[key(w, k)];
   // Once people go to and fro to a place, there is a road to it.
   treadTo(sim, w.room);
   if (next < w.stages.length) return true;
   for (const s of STUFFS) delete f(sim)[key(w, s)];
   f(sim)[`raised.${w.room}`] = w.id;
   // It is given a little while to be looked at, before the weather has a go at it.
-  f(sim)[key(w, 'last')] = today(sim);
+  f(sim)[key(w, 'last')] = f(sim)[key(w, 'over')] = today(sim);
   f(sim)[key(w, 'how')] = 0;
   if (w.id === 'beacon') f(sim)[key(w, 'wood')] = 5;
+  for (const [who, how] of told_(sim, w)) if (how === 'stay') for (const h of holds(sim)) if (h.who === who) f(sim)[`sour.${h.id}`] = true;
   delete f(sim)[`goal.${w.id}`];
   sim.award(key(w), 20);
   return true;
@@ -239,10 +329,126 @@ function told(sim: Sim, w: WorkDef, before = ''): void {
   if (built(sim, w)) {
     f(sim)[key(w, 'seen')] = true;
     sim.sound('quest');
-    return sim.say([before, w.stages[n - 1].done, w.first].filter(Boolean).join('\n\n'));
+    return sim.say([before, stageAt(sim, w, n - 1).done, w.first].filter(Boolean).join('\n\n'));
   }
   sim.sound('take');
-  sim.say([before, w.stages[n - 1].done].filter(Boolean).join('\n\n'));
+  sim.say([before, stageAt(sim, w, n - 1).done].filter(Boolean).join('\n\n'));
+  decide(sim, w);
+}
+
+// ---------------------------------------------------------------------------------------------
+// What is the player's to settle
+
+const list = (sim: Sim, title: string, rows: [string, string, string][]): void => sim.emit({ t: 'choose', title, rows: rows.map(([a, b, line]) => ({ label: b ? `${a}: ${b}` : a, line })) });
+/** Who was told to go home to their own trouble, and who to leave it. */
+const told_ = (sim: Sim, w: WorkDef): [string, string][] => String(f(sim)[key(w, 'let')] ?? '').split(',').filter(Boolean).map((x) => x.split(':') as [string, string]);
+/** What the night has in it, for whoever can read a sky. */
+const stormy = (sim: Sim): boolean => foulNight(skies(sim, today(sim) + 1));
+/** Is there a storm coming on something that is not tied down? */
+const threatened = (sim: Sim, w: WorkDef): boolean =>
+  open(sim, w) && !!stageOf(sim, w).risk && num(sim, key(w, 'work')) > 0 && !f(sim)[key(w, 'fast')] && !f(sim)[key(w, 'lost')] && !String(f(sim)[key(w, 'storm')] ?? '').startsWith(`${today(sim) + 1}|`) && stormy(sim);
+/** Those who are to come here, as things are: asked, or near. */
+const hands = (sim: Sim, w: WorkDef, list_ = holds(sim)): Hold[] => {
+  const who = askedTo(sim, w);
+  return near(sim, w, list_).filter((h) => (who ? who.includes(h.who) : true) && pleased(sim, w, h.who) >= 0);
+};
+/** Somebody who was asked to come, and has trouble at home. */
+const torn = (sim: Sim, w: WorkDef): Hold | undefined => (open(sim, w) && askedTo(sim, w) ? hands(sim, w).find((h) => needOf(sim, h.id) && !told_(sim, w).some(([who]) => who === h.who)) : undefined);
+const asking = (sim: Sim, w: WorkDef): boolean => open(sim, w) && !!askedTo(sim, w) && near(sim, w).some((h) => !askedTo(sim, w)!.includes(h.who) && pleased(sim, w, h.who) >= 0);
+/** Is there anything at all to be settled here? */
+const matter = (sim: Sim, w: WorkDef): boolean => unsettled(sim, w) || threatened(sim, w) || !!torn(sim, w);
+
+/** Put whatever is waiting to be settled here to the player, the most pressing of it first. False if there is nothing. */
+function decide(sim: Sim, w: WorkDef): boolean {
+  if (unsettled(sim, w)) {
+    const { ask, ways } = choiceAt(sim, w, num(sim, key(w, 'at')))!;
+    const live = new Set(holds(sim).map((h) => h.who));
+    const say_ = ways.flatMap((x) => Object.entries(x.for).filter(([who]) => live.has(who)).map(([, t]) => t));
+    // (What comes of taking one side is explained once, the first time there are two of them.)
+    const told = f(sim)['raise.eitherWay'] || !ways.every((x) => Object.keys(x.for).some((who) => live.has(who)));
+    sim.say([ask, ...say_, told ? '' : R_.words.eitherWay].filter(Boolean).join('\n\n'));
+    if (!told) f(sim)['raise.eitherWay'] = true;
+    list(sim, stageOf(sim, w).name, ways.map((x) => [x.label, x.but, x.say]));
+    return true;
+  }
+  if (threatened(sim, w)) {
+    const [who] = hands(sim, w);
+    sim.say(R_.words.storm);
+    list(sim, R_.words.stormAsk, [...(raiseTest(sim, 'rope') ? [[R_.words.stormRope, R_.words.stormRopeBut, 'rope it down'] as [string, string, string]] : []), ...(who ? [[R_.words.stormStay, R_.words.stormStayBut, 'keep them at it through the storm'] as [string, string, string]] : []), [R_.words[who ? 'stormHome' : 'stormLeave'], R_.words.stormHomeBut, 'leave it to the storm']]);
+    return true;
+  }
+  const h = torn(sim, w);
+  if (!h) return false;
+  const name = nameOf(sim, h.who);
+  const need = needOf(sim, h.id)!;
+  sim.say(R_.words.torn.replaceAll('%w', name).replace('%n', R_.words[`need.${need}`]));
+  list(sim, name, [[R_.words.tornGo, R_.words.tornGoBut, `let ${name} go home`], [R_.words.tornStay, R_.words.tornStayBut, `keep ${name} here`]]);
+  return true;
+}
+/** It is settled how this stage goes. */
+function settleWay(sim: Sim, w: WorkDef, k: number): void {
+  const n = num(sim, key(w, 'at'));
+  f(sim)[key(w, `w${n}`)] = k;
+  const [ours, theirs] = [1, -1].map((p) => holds(sim).filter((h) => pleased(sim, w, h.who) === p).map((h) => nameOf(sim, h.who)));
+  sim.sound('take');
+  sim.say([R_.words.settled.replace('%s', low(choiceAt(sim, w, n)!.ways[k].label)), ours.length && R_.words.settledFor.replace('%n', listed(ours)), theirs.length && R_.words.settledNot.replace('%n', listed(theirs)), state(sim, w)].filter(Boolean).join(' '));
+  if (askedTo(sim, w)?.length === 0) whom(sim, w);
+}
+/** Whom to ask: what each would do here, and what would go without for it. */
+function whom(sim: Sim, w: WorkDef): boolean {
+  const who = askedTo(sim, w);
+  const pals = near(sim, w);
+  if (!who || !pals.length) return false;
+  const rows = pals.filter((h) => !who.includes(h.who) && pleased(sim, w, h.who) >= 0).slice(0, 6).map((h): [string, string, string] => {
+    const good = made(h.trade);
+    return [nameOf(sim, h.who), [worth(sim, w, h) > 1 ? R_.words.double : R_.words.single, good && R_.words[`less.${good}`]].filter(Boolean).join('; '), `send for ${nameOf(sim, h.who)}`];
+  });
+  if (who.length < MOST && rows.length) list(sim, R_.words[who.length ? 'whoElse' : 'whoAsk'], [...rows, [R_.words.whoNone, '', 'that is enough hands']]);
+  else sim.say(who.length ? R_.words.whoFull.replace('%n', listed(who.map((x) => nameOf(sim, x)))) : R_.words.whoLeft);
+  return true;
+}
+function sendFor(sim: Sim, w: WorkDef, name: string, home = false): boolean {
+  const h = near(sim, w).find((x) => nameOf(sim, x.who).toLowerCase() === name);
+  const who = askedTo(sim, w) ?? [];
+  if (!h) return false;
+  const here = who.includes(h.who);
+  if (home ? !here : here) return sim.say(R_.words[home ? 'notAsked' : 'askedAlready'].replace('%n', nameOf(sim, h.who))), true;
+  if (!home && who.length >= MOST) return sim.say(R_.words.whoFull.replace('%n', listed(who.map((x) => nameOf(sim, x))))), true;
+  f(sim)[key(w, 'asked')] = (home ? who.filter((x) => x !== h.who) : [...who, h.who]).join(',');
+  sim.note(R_.words[home ? 'sentHome' : 'sentFor'].replace('%n', nameOf(sim, h.who)));
+  if (!home && who.length + 1 < MOST) whom(sim, w);
+  return true;
+}
+/** What is said in answer to any of it. */
+function answered(sim: Sim, w: WorkDef, l: string): boolean {
+  if (unsettled(sim, w)) {
+    const { ways } = choiceAt(sim, w, num(sim, key(w, 'at')))!;
+    const exact = ways.findIndex((x) => x.say === l || x.label.toLowerCase() === l);
+    // (Something said that would do for either says nothing.)
+    const like = ways.flatMap((x, k) => (x.like.test(l) ? [k] : []));
+    if (exact >= 0 || (like.length === 1 && !/^(?:look|l|x|examine|inspect|ask|tell|go|walk|dig (?:for )?stones?$|fell|chop|say|cast)\b/.test(l))) return settleWay(sim, w, exact >= 0 ? exact : like[0]), true;
+  }
+  if (threatened(sim, w)) {
+    const stay = /^(?:keep|make|ask)\b.*\b(?:at it|stay|storm|on|work(?:ing)?)\b/.test(l) && !!hands(sim, w).length;
+    if (stay || /^(?:leave it to the storm|leave it|send (?:them|everybody|everyone) home|let (?:them|everybody|everyone) go(?: home)?)$/.test(l)) {
+      f(sim)[key(w, 'storm')] = `${today(sim) + 1}|${stay ? 'stay' : 'home'}`;
+      return sim.say(R_.words[stay ? 'stormStays' : hands(sim, w).length ? 'stormGoes' : 'stormLeft']), true;
+    }
+  }
+  const go = /^(?:let|send|tell|keep|ask|make)\s+(\w+)\b.*?\b(home|go|here|stay)\b/.exec(l);
+  const h = go && torn(sim, w);
+  if (h && nameOf(sim, h.who).toLowerCase() === go[1]) {
+    const stay = go[2] === 'here' || go[2] === 'stay';
+    f(sim)[key(w, 'let')] = `${f(sim)[key(w, 'let')] ?? ''}${h.who}:${stay ? 'stay' : 'go'},`;
+    return sim.say(R_.words[stay ? 'tornStays' : 'tornGoes'].replaceAll('%w', nameOf(sim, h.who))), true;
+  }
+  const on = /^(?:send for|ask for|call for|fetch|ask|get|bring)\s+(\w+)(?:\s+(?:to (?:help|come|work)|for (?:help|the work)|here)\b.*)?$/.exec(l);
+  if (on && askedTo(sim, w) && sendFor(sim, w, on[1])) return true;
+  const away = /^(?:send|let)\s+(\w+)\s+(?:go )?(?:home|back|away)$/.exec(l);
+  if (away && askedTo(sim, w) && sendFor(sim, w, away[1], true)) return true;
+  if (/^(?:ask|send|call|look) (?:for|somebody|someone|people|round|around|neighbours|for (?:help|hands))\b.*$/.test(l) && whom(sim, w)) return true;
+  if (l === 'that is enough hands') return sim.note(R_.words[askedTo(sim, w)?.length ? 'whoDone' : 'whoLeft'].replace('%n', () => listed(askedTo(sim, w)!.map((x) => nameOf(sim, x))))), true;
+  return false;
 }
 
 /** Is there anything against working here just now? Says what. */
@@ -251,9 +457,9 @@ function stopped(sim: Sim, w: WorkDef): boolean {
   return no ? (sim.say(no), true) : false;
 }
 
-/** The player does their day of it. */
-function work(sim: Sim, w: WorkDef): void {
-  if (stopped(sim, w)) return;
+/** The player does their day of it; or goes on after dark, and does two, not so well. */
+function work(sim: Sim, w: WorkDef, late = false): void {
+  if (stopped(sim, w) || (unsettled(sim, w) && decide(sim, w))) return;
   const st = stageOf(sim, w);
   if (barred(sim, w)) return sim.say(st.why!);
   if (num(sim, key(w, 'work')) >= reach(sim, w)) return sim.say(say(sim, w, R_.words.short));
@@ -263,12 +469,13 @@ function work(sim: Sim, w: WorkDef): void {
   if (flask) sim.lose(flask), (f(sim)[key(w, 'again')] = today(sim));
   else f(sim)[key(w, 'mine')] = today(sim);
   const with_ = crew(sim, w).map((who) => nameOf(sim, who));
-  sim.passTime(1600);
+  sim.passTime(late ? 4400 : 1600);
   warm(sim, 20);
-  gainSkill(sim, 'craft', 12);
-  const said = `${flask ? `${R_.words.braced} ` : ''}${turn(sim, with_.length ? 'raise.with' : 'raise.alone', R_.words[with_.length ? 'with' : 'alone'].split(' | ')).replaceAll('%n', listed(with_))}`;
-  if (put(sim, w, 1)) told(sim, w, said);
-  else sim.sound('take'), sim.say(`${said}\n\n${state(sim, w)}`);
+  gainSkill(sim, 'craft', late ? 18 : 12);
+  if (late) f(sim)[key(w, 'rough')] = num(sim, key(w, 'rough')) + 1;
+  const said = late ? turn(sim, 'raise.late', R_.words.late.split(' | ')) : `${flask ? `${R_.words.braced} ` : ''}${turn(sim, with_.length ? 'raise.with' : 'raise.alone', R_.words[with_.length ? 'with' : 'alone'].split(' | ')).replaceAll('%n', listed(with_))}`;
+  if (put(sim, w, late ? 2 : 1)) told(sim, w, said);
+  else sim.sound('take'), sim.say(`${said}\n\n${state(sim, w)}`), decide(sim, w);
   sim.muster();
 }
 /** A draught that would put another half day into somebody. */
@@ -371,6 +578,7 @@ function spoken(sim: Sim, w: WorkDef, word: string): boolean {
   if (spell ? !sim.p.spells.includes(word) || sim.p.mp < spell.cost : !sim.p.words.includes(`word:${word}`)) return false;
   if (word === 'orun' && !f(sim)[key(w, 'orun')] && all(sim, w.after)) return showed(sim, w), true;
   if (busy(sim)) return false;
+  if (unsettled(sim, w) && (text || word === 'veth')) return decide(sim, w);
   if (text && !f(sim)[key(w, 'word')]) {
     if (num(sim, key(w, 'work')) >= reach(sim, w)) return sim.say(say(sim, w, `${R_.words.wasted} ${R_.words.short}`)), true;
     if (spell) sim.p.mp -= spell.cost;
@@ -400,12 +608,21 @@ function take(sim: Sim, w: WorkDef): void {
   if (stopped(sim, w)) return;
   f(sim)[key(w)] = today(sim);
   f(sim)[`goal.${w.id}`] = w.room;
+  f(sim)[key(w, 'asked')] = '';
   sim.sound('quest');
-  sim.say(`${w.taken}\n\n${state(sim, w)} ${R_.words.who.split(' | ')[near(sim, w).length ? 0 : 1].replace('%n', listed(near(sim, w).slice(0, 3).map((h) => nameOf(sim, h.who))))}`);
+  sim.say(`${w.taken}\n\n${R_.words.who.split(' | ')[near(sim, w).length ? 0 : 1].replace('%n', listed(near(sim, w).slice(0, 3).map((h) => nameOf(sim, h.who))))}`);
+  decide(sim, w);
 }
 
 /** The work a cart would go to from Hollowmere: the last taken up that wants anything a cart can bring. */
-const cartFor = (sim: Sim): WorkDef | undefined => R_.works.filter((w) => open(sim, w) && lacks(sim, w).length && num(sim, key(w, 'sent')) < today(sim)).sort((a, b) => num(sim, key(b)) - num(sim, key(a)))[0];
+const cartFor = (sim: Sim): WorkDef | undefined => R_.works.filter((w) => open(sim, w) && !unsettled(sim, w) && lacks(sim, w).length && num(sim, key(w, 'sent')) < today(sim)).sort((a, b) => num(sim, key(b)) - num(sim, key(a)))[0];
+/** Why no cart goes: nobody can say what it should bring until it is settled how the thing is to be done. */
+function noCart(sim: Sim): boolean {
+  const going = R_.works.filter((w) => open(sim, w));
+  if (!going.length) return false;
+  const w = going.find((x) => unsettled(sim, x));
+  return sim.say(w ? R_.words.cartWhat.replace('%s', w.name) : R_.words.noCart), true;
+}
 function cart(sim: Sim): boolean {
   const w = cartFor(sim);
   if (!w) return false;
@@ -427,18 +644,29 @@ export function up(sim: Sim, id: string, how?: number): boolean {
 }
 const within = (sim: Sim, id: string, to: [number, number] | null, n: number): boolean => !!to && Math.max(Math.abs(to[0] - at(workOf(id), sim.content)[0]), Math.abs(to[1] - at(workOf(id), sim.content)[1])) <= n;
 
+/** What has been chosen of a work that is finished and in use. */
+const inUse = (sim: Sim, id: string): WayDef[] => (up(sim, id) ? chosen(sim, workOf(id)) : []);
+/** How far off the beacon is seen. */
+const seenFrom = (sim: Sim): number => 4 + chosen(sim, workOf('beacon')).reduce((n, x) => n + (x.reach ?? 0), 0);
+/** How many more come to live out here in a summer, for somewhere to stop on the way; and does an open gate keep a house awake? */
+export const comers = (sim: Sim): number => R_.works.flatMap((w) => inUse(sim, w.id)).reduce((n, x) => n + (x.comers ?? 0), 0);
+export const fretful = (sim: Sim, h: Hold): boolean => R_.works.some((w) => inUse(sim, w.id).some((x) => x.frets && within(sim, w.id, h.at, x.frets)));
+
 /** Is the beacon burning at this moment? */
-export const alight = (sim: Sim): boolean => up(sim, 'beacon') && (FOUL.includes(skyNow(sim)) || skyNow(sim) === 'fog' || (up(sim, 'beacon', 0) && sim.daylight() <= 0.35));
+export const alight = (sim: Sim): boolean => up(sim, 'beacon') && !(skyNow(sim) === 'fog' && chosen(sim, workOf('beacon')).some((x) => x.slow)) && (FOUL.includes(skyNow(sim)) || skyNow(sim) === 'fog' || (up(sim, 'beacon', 0) && sim.daylight() <= 0.35));
 /** Nothing that walks by night comes where its light falls, unless the player has been sent there after it. */
 export const litUp = (sim: Sim, room: string): boolean =>
   yearNow(sim) !== null && alight(sim) && within(sim, 'beacon', parseWild(room), 2) && !Object.entries(f(sim)).some(([k, v]) => v === room && k.startsWith('goal.'));
 
 /** What a place is spared, because of what has been built. */
 export function spared(sim: Sim, h: Hold, need: string): boolean {
+  if (R_.works.some((w) => inUse(sim, w.id).some((x) => x.spares?.some(([n, far]) => n === need && within(sim, w.id, h.at, far))))) return true;
+  // Whoever was sent home before a storm was there to hold the roof on.
+  if (['roof', 'snow', 'chill'].includes(need) && R_.works.some((w) => f(sim)[key(w, 'storm')] === `${today(sim) + 1}|home` && hands(sim, w).some((x) => x.id === h.id))) return true;
   if (need === 'late') return up(sim, 'bridge') && h.at[1] >= 2;
   if (need === 'larder') return false;
-  if (within(sim, 'beacon', h.at, 4) && up(sim, 'beacon') && (need === 'dark' || (['wolves', 'nerves'].includes(need) && up(sim, 'beacon', 0)))) return true;
-  return need === 'wolves' && up(sim, 'drove') && within(sim, 'drove', h.at, 4);
+  if (within(sim, 'beacon', h.at, seenFrom(sim)) && up(sim, 'beacon') && (need === 'dark' || (['wolves', 'nerves'].includes(need) && up(sim, 'beacon', 0)))) return true;
+  return need === 'wolves' && up(sim, 'drove') && !wayAt(sim, workOf('drove'), 0) && within(sim, 'drove', h.at, 4);
 }
 /** Does what this place sends down get there, after a night like that? */
 export const crosses = (sim: Sim, id: string): boolean => up(sim, 'bridge') && (parseWild(id)?.[1] ?? 0) >= 2;
@@ -485,12 +713,27 @@ function box(sim: Sim, w: WorkDef): void {
 export function raiseDawn(sim: Sim, d: number, list: Hold[], night: SkyKind[], s: Season, turned: boolean): void {
   const foul = foulNight(night);
   const used = new Set<string>();
-  const free = (h: Hold): boolean => !needOf(sim, h.id) && !used.has(h.who) && h.id !== sim.state.room;
+  const free = (h: Hold, w?: WorkDef): boolean => (!needOf(sim, h.id) || (!!w && told_(sim, w).some(([who, how]) => who === h.who && how === 'stay'))) && !used.has(h.who) && h.id !== sim.state.room;
   for (const w of R_.works) {
     if (!open(sim, w) || sim.kept(w.room)) continue;
     delete f(sim)[key(w, 'crew')];
     const st = stageOf(sim, w);
     const pals = near(sim, w, list);
+    const come = hands(sim, w, list);
+    // What was settled for the storm: they held on to it, and one of them has a roof to see to; or they were at home, to see to their own.
+    if (f(sim)[key(w, 'storm')] === `${d}|stay` && foul) {
+      f(sim)[key(w, 'fast')] = true;
+      const h = come.find((x) => !needOf(sim, x.id));
+      if (h) begin(sim, h, houseOf(sim.content, h.id) ? 'roof' : 'chill', d), news(sim, 'raise.kept', { id: w.room }, d, h.who);
+    }
+    // Whoever was let go has put their own house right, and is back tomorrow.
+    for (const [who, how] of told_(sim, w)) {
+      const h = list.find((x) => x.who === who);
+      if (how !== 'go' || !h) continue;
+      if (needOf(sim, h.id)) mended(sim, h, d), news(sim, 'raise.went', { id: w.room }, d, who);
+      used.add(who);
+    }
+    if (f(sim)[key(w, 'let')]) f(sim)[key(w, 'let')] = told_(sim, w).filter(([, how]) => how === 'stay').map((x) => `${x.join(':')},`).join('');
     // What was paid for in Hollowmere comes, whatever sort of night it has been.
     if (num(sim, key(w, 'sent')) === d - 1) for (const [s2, n] of lacks(sim, w).sort((a, b) => b[1] - a[1]).slice(0, 2)) f(sim)[key(w, s2)] = num(sim, key(w, s2)) + Math.min(3, n);
     // What was loose goes the once; what is left has shown that it holds.
@@ -499,22 +742,24 @@ export function raiseDawn(sim: Sim, d: number, list: Hold[], night: SkyKind[], s
       f(sim)[key(w, 'work')] = Math.max(0, num(sim, key(w, 'work')) - 2);
       news(sim, `raise.${num(sim, key(w, 'at'))}.slip`, { id: w.room }, d);
     }
-    if (foul) continue;
+    if (foul || unsettled(sim, w)) continue;
     // Whoever makes anything it wants sends some, every other day.
+    const asked = askedTo(sim, w);
     for (const h of pals) {
       const s2 = R_.sends[h.trade];
-      if (s2 && !needOf(sim, h.id) && (d + tally(h.id)) % 2 && lacks(sim, w).some(([x]) => x === s2)) f(sim)[key(w, s2)] = num(sim, key(w, s2)) + 1;
+      // (Those who are here themselves are not at home making it.)
+      if (s2 && !asked?.includes(h.who) && !needOf(sim, h.id) && (d + tally(h.id)) % 2 && lacks(sim, w).some(([x]) => x === s2)) f(sim)[key(w, s2)] = num(sim, key(w, s2)) + 1;
     }
     if (st.not?.includes(s) || w.room === sim.state.room) continue;
     const spare = reach(sim, w) - num(sim, key(w, 'work'));
     const fed = num(sim, key(w, 'fed')) === d ? 2 : 1;
-    const who = pals.filter(free).slice(0, Math.min(3, Math.ceil(spare / fed)));
+    const who = (asked ? come : pals).filter((h) => free(h, w)).slice(0, Math.min(MOST, Math.ceil(spare / fed)));
     if (!who.length) continue;
     for (const h of who) used.add(h.who);
     f(sim)[key(w, 'crew')] = `${d}|${who.map((h) => h.who).join(',')}`;
     f(sim)[key(w, 'new')] = d;
     const n = num(sim, key(w, 'at'));
-    if (!put(sim, w, who.length * fed)) continue;
+    if (!put(sim, w, who.reduce((k, h) => k + (asked ? worth(sim, w, h) : 1), 0) * fed)) continue;
     f(sim)[key(w, 'tell')] = n;
     news(sim, built(sim, w) ? 'raise.done' : `raise.${n}.stage`, { id: w.room }, d, who[0].who);
   }
@@ -526,23 +771,33 @@ export function raiseDawn(sim: Sim, d: number, list: Hold[], night: SkyKind[], s
     f(sim)['raise.drove.came'] = nth;
     const n = (f(sim)['raise.drove.years'] = num(sim, 'raise.drove.years') + 1);
     news(sim, 'raise.drove', { id: workOf('drove').room }, d);
-    if (up(sim, 'drove', 0)) (f(sim)['raise.drove.box'] = num(sim, 'raise.drove.box') + 14 + Math.min(n, 4)), some_('food', 3), some_('hide', 3);
+    if (up(sim, 'drove', 0)) (f(sim)['raise.drove.box'] = num(sim, 'raise.drove.box') + 14 + Math.min(n, 4) + chosen(sim, workOf('drove')).reduce((k, x) => k + (x.silver ?? 0), 0)), some_('food', 3), some_('hide', 3);
   }
   for (const w of R_.works) {
+    // What was decided about it, for good or ill.
+    for (const x of chosen(sim, w)) for (const [good, n] of built(sim, w) ? (up(sim, w.id) && x.stores) || [] : (begun(sim, w) && x.meanwhile) || []) some_(good, n);
+    if (open(sim, w)) for (const [good, n] of wayAt(sim, w, num(sim, key(w, 'at')))?.meanwhile ?? []) some_(good, n);
     if (!built(sim, w)) continue;
+    const hard = chosen(sim, w).sort((a, b) => (b.tough ?? 0) - (a.tough ?? 0));
+    const roll = mix(d, tally(w.id), 61) % 12;
+    const at_ = 4 - Math.round(hard.reduce((n, x) => n + (x.tough ?? 0), 0) - num(sim, key(w, 'rough')) / 2);
     const down = num(sim, key(w, 'down'));
     const by = down && d - down >= 3 && !foul ? near(sim, w, list).find((h) => !needOf(sim, h.id)) : undefined;
     if (by) {
       delete f(sim)[key(w, 'down')];
       news(sim, 'raise.by', { id: w.room }, d, by.who);
-    } else if (!down && foul && !w.idle?.in.includes(s) && d - num(sim, key(w, 'last')) > 9 && mix(d, tally(w.id), 61) % 3 === 0) {
+    } else if (!down && foul && !w.idle?.in.includes(s) && d - num(sim, key(w, 'last')) > 9 && roll >= at_) {
+      // A night that would have had it, if it had been built any other way.
+      if (roll < 4 && hard[0]?.held) f(sim)[key(w, 'last')] = d, news(sim, 'raise.held', { id: w.room }, d);
+    } else if (!down && foul && !w.idle?.in.includes(s) && d - num(sim, key(w, 'last')) > 9) {
       f(sim)[key(w, 'down')] = f(sim)[key(w, 'last')] = d;
       news(sim, 'raise.down', { id: w.room }, d);
     }
   }
   if (built(sim, workOf('beacon'))) {
-    const burns = num(sim, 'raise.beacon.how') ? (foul || night.includes('fog') ? 1 : 0) : 1;
-    const brings = foul ? 0 : list.filter((h) => ['woodcutter', 'burner'].includes(h.trade) && within(sim, 'beacon', h.at, 6)).length * 0.4;
+    const ways = chosen(sim, workOf('beacon'));
+    const burns = (num(sim, 'raise.beacon.how') ? (foul || night.includes('fog') ? 1 : 0) : 1) * (ways.some((x) => x.slow) ? 0.5 : 1);
+    const brings = foul || ways.some((x) => x.alone) ? 0 : ways.reduce((n, x) => n + (x.wood ?? 0), 0) + list.filter((h) => ['woodcutter', 'burner'].includes(h.trade) && within(sim, 'beacon', h.at, 6)).length * 0.4;
     const was = num(sim, 'raise.beacon.wood');
     const now = Math.max(0, Math.min(9, was + brings - (f(sim)['raise.beacon.down'] ? 0 : burns)));
     f(sim)['raise.beacon.wood'] = Math.round(now * 10) / 10;
@@ -600,20 +855,30 @@ export function raiseNews(sim: Sim, kind: string, id: string, who: string): stri
   if (id === 'valley') return R_.size[b as 'up' | 'down'][Number(a)] ?? null;
   const w = workAt(id);
   if (!w) return null;
-  const text = b === 'slip' ? w.stages[Number(a)].risk! : b === 'stage' ? R_.words.newsStage.replace('%s', w.stages[Number(a)].name.toLowerCase()) : a === 'done' ? turn(sim, `told.${w.id}`, w.told) : a === 'down' ? w.down.told : a === 'by' ? w.down.by : a === 'out' ? R_.words.newsOut : R_.words[num(sim, 'raise.drove.how') ? 'newsWinter' : 'newsDrove'];
-  if (a === 'down' && !f(sim)[key(w, 'down')]) return null;
+  const text = b === 'slip' ? w.stages[Number(a)].risk! : b === 'stage' ? R_.words.newsStage.replace('%s', w.stages[Number(a)].name.toLowerCase()) : a === 'done' ? turn(sim, `told.${w.id}`, w.told) : a === 'down' ? w.down.told : a === 'by' ? w.down.by : a === 'held' ? chosen(sim, w).sort((x, y) => (y.tough ?? 0) - (x.tough ?? 0))[0]?.held : a === 'kept' ? R_.words.newsKept : a === 'went' ? R_.words.newsWent : a === 'out' ? R_.words.newsOut : R_.words[num(sim, 'raise.drove.how') ? 'newsWinter' : 'newsDrove'];
+  if (!text || (a === 'down' && !f(sim)[key(w, 'down')])) return null;
   return cap(text.replaceAll('%p', w.name).replaceAll('%w', who ? nameOf(sim, who) : ''));
 }
 
 /** What somebody has to say of the work nearest them: at it, once it is done, or that somebody ought to. */
 export function speaks(sim: Sim, who: string): string | null {
+  // How it has turned out, for whoever had an opinion of it, once it has been in use a day or two.
+  for (const w of R_.works)
+    if (up(sim, w.id))
+      for (const [n, x] of chosen(sim, w).entries()) {
+        const k = `later.${w.id}${n}.${who}`;
+        if (x.later[who] && !f(sim)[k] && today(sim) - num(sim, key(w, 'over')) >= 2 + n) return (f(sim)[k] = true), x.later[who];
+      }
   const s = R_.say[who];
   if (!s) return null;
   const w = workOf(s.of);
   const once = (k: string, text: string | undefined): string | null => (!text || f(sim)[`${k}.${who}`] ? null : ((f(sim)[`${k}.${who}`] = today(sim)), text));
   if (sim.state.room === w.room && crew(sim, w).includes(who)) return once('site', s.site);
-  if (built(sim, w)) return up(sim, w.id) ? once('done', s.done) : null;
-  if (begun(sim, w) || num(sim, 'idea.day') === today(sim)) return null;
+  if (built(sim, w) && up(sim, w.id)) {
+    const now = once('done', s.done);
+    if (now) return now;
+  }
+  if (begun(sim, w) || built(sim, w) || num(sim, 'idea.day') === today(sim)) return null;
   const text = once('idea', s.idea);
   if (text) f(sim)['idea.day'] = today(sim);
   return text;
@@ -624,6 +889,8 @@ export function raiseSays(sim: Sim, who: string, asked: string): string | null {
   const w = R_.works.find((x) => begun(sim, x) && (new RegExp(`\\b${x.id}\\b`).test(asked) || (sim.state.room === x.room && x.noun.test(asked))));
   if (!w) return null;
   const [own, here] = [R_.say[who]?.of === w.id ? R_.say[who] : null, crew(sim, w).includes(who) && sim.state.room === w.room];
+  // What they would do, while it is there to be done.
+  if (unsettled(sim, w)) return choiceAt(sim, w, num(sim, key(w, 'at')))!.ways.map((x) => x.for[who]).find(Boolean) ?? state(sim, w, 'theirs');
   if (!built(sim, w)) return (here && own?.site) || state(sim, w, here ? 'ours' : 'theirs');
   if (num(sim, key(w, 'down'))) return low(w.down.told);
   if (own && w.idle?.in.includes(season(sim)) !== true) return own.done;
@@ -637,10 +904,11 @@ export function raiseLook(sim: Sim, id: string): string {
   const out: string[] = [];
   if (w && !begun(sim, w)) out.push(w.hint);
   else if (w && !built(sim, w)) {
-    out.push(stageOf(sim, w).look);
+    out.push(unsettled(sim, w) ? `${stageOf(sim, w).look} ${R_.words.yours}` : stageOf(sim, w).look);
+    if (threatened(sim, w)) out.push(R_.words.storm);
     const who = crew(sim, w).map((x) => nameOf(sim, x));
     if (who.length) out.push(R_.words[who.length > 1 ? 'atMany' : 'atOne'].replace('%n', listed(who)));
-  } else if (w) out.push(f(sim)[key(w, 'down')] ? w.down.look : `${w.look} ${w.idle?.in.includes(season(sim)) ? w.idle.look : w.ways[num(sim, key(w, 'how'))].look}`, ...(w.id === 'beacon' && !num(sim, key(w, 'wood')) ? [R_.words.dark] : []), ...(w.id === 'drove' && num(sim, 'raise.drove.years') ? [R_.words.strokes.replace('%n', count(num(sim, 'raise.drove.years')))] : []));
+  } else if (w) out.push(f(sim)[key(w, 'down')] ? w.down.look : `${[w.look, ...chosen(sim, w).map((x) => x.look)].filter(Boolean).join(' ')} ${w.idle?.in.includes(season(sim)) ? w.idle.look : w.ways[num(sim, key(w, 'how'))].look}`, ...(w.id === 'beacon' && !num(sim, key(w, 'wood')) ? [R_.words.dark] : []), ...(w.id === 'drove' && num(sim, 'raise.drove.years') ? [R_.words.strokes.replace('%n', count(num(sim, 'raise.drove.years')))] : []));
   if (id === 'village') out.push(...R_.size.look.slice(0, num(sim, 'valley.size')).filter((t, k) => t && (k !== 1 || marketDay(sim))).map((t) => t.replace('%n', count(holds(sim).length))));
   const far = glow(sim, id);
   if (far) out.push(R_.words.glow.replace('%w', far.way));
@@ -651,7 +919,7 @@ function glow(sim: Sim, id: string): { way: string; x: number } | null {
   const c = parseWild(id);
   const b = at(workOf('beacon'), sim.content);
   // It stands behind whoever has gone past it to the north, who cannot be looking at it.
-  if (!c || !alight(sim) || roomOf(sim.content, id)?.scene.kind !== 'outdoor' || c[1] <= b[1] || !within(sim, 'beacon', c, 4)) return null;
+  if (!c || !alight(sim) || roomOf(sim.content, id)?.scene.kind !== 'outdoor' || c[1] <= b[1] || !within(sim, 'beacon', c, seenFrom(sim))) return null;
   const dx = b[0] - c[0];
   return { way: `north${dx ? (dx > 0 ? '-east' : '-west') : ''}`, x: 160 + Math.max(-130, Math.min(130, dx * 45)) };
 }
@@ -671,9 +939,11 @@ export function raiseArrived(sim: Sim): void {
   const w = workAt(sim.state.room);
   if (!w) return;
   if (built(sim, w)) return f(sim)[key(w, 'seen')] ? undefined : told(sim, w);
-  if (f(sim)[key(w, 'tell')] === undefined) return;
-  delete f(sim)[key(w, 'tell')];
-  sim.note(w.stages[num(sim, key(w, 'at')) - 1].done);
+  if (f(sim)[key(w, 'tell')] !== undefined) {
+    delete f(sim)[key(w, 'tell')];
+    sim.note(`${stageAt(sim, w, num(sim, key(w, 'at')) - 1).done}${unsettled(sim, w) ? ` ${R_.words.yours}` : ''}`);
+  } else if (threatened(sim, w)) sim.note(R_.words.storm);
+  else if (torn(sim, w)) sim.note(R_.words.tornNote.replace('%w', nameOf(sim, torn(sim, w)!.who)));
 }
 /** For somebody taking the game up again: where there has been anything done since. */
 export function raiseBack(sim: Sim): string {
@@ -691,8 +961,10 @@ export const awayWords = (sim: Sim, who: string): string | null => {
 export function raiseLine(sim: Sim, l: string): boolean {
   if (!yearNow(sim)) return false;
   const w = workAt(sim.state.room);
+  // (Which of two ways, before anything else: "cut new trunks" is one of them.)
+  if (w && unsettled(sim, w) && answered(sim, w, l)) return true;
   if (/^(?:fell|cut down|chop down|chop|cut|take down)\b.*\b(?:trees?|pines?|trunks?|timber|birch(?:es)?|beams?)$/.test(l) && fell(sim)) return true;
-  if (sim.state.room === 'village' && /^(?:order|send for|send up|pay for|hire|buy)\b.*\b(?:cart|cartload|timber|stone|stuff|materials)\b/.test(l)) return cart(sim) || (R_.works.some((x) => open(sim, x)) && (sim.say(R_.words.noCart), true));
+  if (sim.state.room === 'village' && /^(?:order|send(?: for| up)?|pay for|hire|buy)\b.*\b(?:cart|cartload|timber|stone|stuff|materials)\b/.test(l)) return cart(sim) || noCart(sim);
   // A trunk in the pack is a "tree" to the rest of the game, like one that is standing.
   const trunk = (sim.p.inv[R_.trunk.item] ?? 0) > 0 && /\b(?:trunks?|timber|logs?)\b/.test(l);
   if (trunk && /^(?:look(?: at)?|l|x|examine|inspect|check)\b/.test(l)) return sim.say(R_.trunk.look), true;
@@ -733,6 +1005,9 @@ export function raiseLine(sim: Sim, l: string): boolean {
     return false;
   }
   if (looks && (w.noun.test(looks) || /^(?:work|works|stage|stuff|pile|stones?|timber)$/.test(looks))) return sim.say(`${stageOf(sim, w).look} ${state(sim, w)}`), true;
+  if (answered(sim, w, l)) return true;
+  if (/^(?:decide|settle|choose)\b/.test(l)) return decide(sim, w) || (sim.say(`${R_.words.settledAll} ${state(sim, w)}`), true);
+  if (/^(?:press on|work (?:on )?(?:into|through|after|till|until)|keep going|stay late)\b/.test(l)) return work(sim, w, true), true;
   if (/^what(?:'s|s| is| does| do)?\b.*\b(?:need|needs|want|wants|left|to be done|missing)\b/.test(l)) return sim.say(state(sim, w)), true;
   if (/^(?:give up|abandon|leave off|stop)\b.*/.test(l) && (/^(?:give up|stop)$/.test(l) || w.noun.test(l) || /\b(?:work|building|it)$/.test(l))) return sim.say(R_.words.keepsStill), true;
   if (/^(?:rope|tie|lash|make|bind|secure|peg)\b.*\b(?:down|fast|up|works?|it)\b/.test(l)) return rope(sim, w), true;
@@ -759,7 +1034,7 @@ export function raiseTest(sim: Sim, what: string, which?: string): boolean {
   if (busy(sim) || FOUL.includes(skyNow(sim))) return false;
   if (what === 'cart') return sim.state.room === 'village' && !!cartFor(sim) && sim.p.gold >= R_.cart;
   const w = workAt(sim.state.room);
-  if (what === 'fell') return axe(sim) && !!w && treesHere(sim) && open(sim, w) && lacks(sim, w).some(([s]) => s === 'timber');
+  if (what === 'fell') return axe(sim) && !!w && treesHere(sim) && open(sim, w) && !unsettled(sim, w) && lacks(sim, w).some(([s]) => s === 'timber');
   // One to carry, out where nobody is living.
   if (what === 'log') return !w && axe(sim) && !!parseWild(sim.state.room) && !!timber(sim) && treesHere(sim) && shoulders(sim) && !sim.p.inv[R_.trunk.item];
   if (!w) return false;
@@ -769,11 +1044,15 @@ export function raiseTest(sim: Sim, what: string, which?: string): boolean {
   if (what === 'stoke') return w.id === 'beacon' && built(sim, w) && (sim.p.inv[fuel(sim)] ?? 0) > 0 && num(sim, key(w, 'wood')) <= 8;
   if (what === 'box') return built(sim, w) && num(sim, key(w, 'box')) >= 1;
   if (!open(sim, w)) return false;
+  if (what === 'decide') return matter(sim, w);
+  if (unsettled(sim, w)) return false;
+  if (what === 'whom') return asking(sim, w) && askedTo(sim, w)!.length < MOST;
   const st = stageOf(sim, w);
   const room = num(sim, key(w, 'work')) < reach(sim, w) && !barred(sim, w);
   const fresh = num(sim, key(w, 'mine')) !== today(sim);
   switch (what) {
     case 'work': return room && fresh;
+    case 'late': return room && fresh && reach(sim, w) - num(sim, key(w, 'work')) > 1;
     case 'again': return room && !fresh && num(sim, key(w, 'again')) !== today(sim) && !!bracing(sim);
     case 'give': return useful(sim, w).length > 0;
     case 'dig': return lacks(sim, w).some(([s]) => s === 'stone');
@@ -792,13 +1071,16 @@ export function raiseOffers(): { label: string; say: string; if: Cond[]; begun?:
       ...x.ways.map((y, k) => ({ label: y.label, say: y.say, if: on(`way:${x.id}${k}`) })),
       { label: x.label, say: x.say, if: on(`take:${x.id}`) },
     ]),
+    { label: w.bDecide, say: 'decide', if: on('decide'), begun: true },
     { label: w.bWork, say: 'work on it', if: on('work'), begun: true },
+    { label: w.bLate, say: 'press on into the dark', if: on('late'), begun: true },
     { label: w.bGive, say: 'put down what you have for it', if: on('give'), begun: true },
     { label: w.bDig, say: 'dig stone', if: on('dig'), begun: true },
     { label: w.bFell, say: 'fell a tree', if: on('fell'), begun: true },
     { label: w.bLog, say: 'fell a tree', if: on('log') },
     { label: w.bAgain, say: 'work on it', if: on('again'), begun: true },
     { label: w.bFeed, say: 'put meat in the pot', if: on('feed'), begun: true },
+    { label: w.bWhom, say: 'ask for hands', if: on('whom'), begun: true },
     { label: w.bRope, say: 'rope it down', if: on('rope'), begun: true },
     { label: w.bStoke, say: 'stack wood for the beacon', if: on('stoke'), begun: true },
     { label: w.bBox, say: 'empty the box', if: on('box'), begun: true },
@@ -817,9 +1099,12 @@ export function raiseKey(sim: Sim, id: string): string {
   if (id === 'village') return `!v${num(sim, 'valley.size')}${marketDay(sim) ? 'm' : ''}`;
   const w = workAt(id);
   const far = glow(sim, id);
-  const own = w && begun(sim, w) ? `!r${howFar(sim, w)}${STUFFS.map((s) => Math.min(3, Math.ceil(num(sim, key(w, s)) / 2))).join('')}${f(sim)[key(w, 'down')] ? 'd' : ''}${num(sim, key(w, 'how'))}${w.id === 'beacon' && built(sim, w) ? (alight(sim) ? 'l' : 'o') : ''}${w.id === 'drove' ? `${season(sim) === 'autumn' ? 'b' : ''}` : ''}` : '';
+  const own = w && begun(sim, w) ? `!r${howFar(sim, w)}${STUFFS.map((s) => Math.min(3, Math.ceil(num(sim, key(w, s)) / 2))).join('')}${f(sim)[key(w, 'down')] ? 'd' : ''}${num(sim, key(w, 'how'))}w${drawnWays(sim, w)}${w.id === 'beacon' && built(sim, w) ? (alight(sim) ? 'l' : 'o') : ''}${w.id === 'drove' ? `${season(sim) === 'autumn' ? 'b' : ''}` : ''}` : '';
   return own + (far ? `!g${far.x}` : '');
 }
+
+/** Which way each stage was done, as a figure to each, for what draws it. */
+const drawnWays = (sim: Sim, w: WorkDef): string => w.stages.map((_, k) => f(sim)[key(w, `w${k}`)] ?? '-').join('');
 
 /** Something always here that the work has changed, or stands on. */
 export function raiseDrawn(sim: Sim, id: string, p: PropDef): PropDef | null {
@@ -827,9 +1112,11 @@ export function raiseDrawn(sim: Sim, id: string, p: PropDef): PropDef | null {
   if (!w || !begun(sim, w)) return p;
   const n = howFar(sim, w);
   const v = f(sim)[key(w, 'down')] ? 'down' : undefined;
-  if (w.id === 'bridge' && p.t === 'bridge') return { ...p, t: 'archbridge', n, v };
-  if (w.id === 'beacon' && p.t === 'tower') return { ...p, t: 'beacon', n, v: v ?? (built(sim, w) && alight(sim) ? 'lit' : undefined) };
-  if (w.id === 'drove' && p.t === 'dyke') return { ...p, t: 'drystone', n: (p.x ?? 0) < 160 ? Math.min(1, n) : Math.max(0, Math.min(1, n - 1)), v: v && (p.x ?? 0) < 160 ? v : undefined };
+  const ways = drawnWays(sim, w);
+  if (w.id === 'bridge' && p.t === 'bridge') return { ...p, t: 'archbridge', n, v, ways };
+  if (w.id === 'beacon' && p.t === 'tower') return { ...p, t: 'beacon', n, ways, v: v ?? (built(sim, w) && alight(sim) ? 'lit' : undefined) };
+  // (Built up past what it was, or left low.)
+  if (w.id === 'drove' && p.t === 'dyke') return { ...p, h: (p.h ?? 13) + ((p.x ?? 0) < 160 ? { 0: 7, 1: -4 }[ways[0]] ?? 0 : 0), t: 'drystone', n: (p.x ?? 0) < 160 ? Math.min(1, n) : Math.max(0, Math.min(1, n - 1)), v: v && (p.x ?? 0) < 160 ? v : undefined };
   return p;
 }
 
@@ -846,7 +1133,7 @@ export function raiseParts(sim: Sim, id: string): { props?: PropDef[]; layers?: 
       if (num(sim, key(w, 'stone'))) props.push({ t: 'stonepile', x: stone[0], y: stone[1], n: num(sim, key(w, 'stone')) });
       if (num(sim, key(w, 'timber'))) props.push({ t: 'trunks', x: wood[0], y: wood[1], n: num(sim, key(w, 'timber')) });
     }
-    if (w.id === 'mill') props.push({ t: 'mill', x: 214, y: 122, n, v: down ?? (season(sim) === 'winter' ? 'ice' : undefined) });
+    if (w.id === 'mill') props.push({ t: 'mill', x: 214, y: 122, n, ways: drawnWays(sim, w), v: down ?? (season(sim) === 'winter' ? 'ice' : undefined) });
     if (w.id === 'drove' && n >= 2.5) props.push({ t: 'hurdles', x: 116, y: 128, n });
     if (w.id === 'drove' && built(sim, w) && season(sim) === 'autumn') for (const [x, y, seed] of [[118, 138, 1], [206, 132, 2], [226, 146, 3], [96, 148, 4]]) props.push({ t: 'sheep', x, y, seed });
     if (w.id === 'bridge' && built(sim, w) && num(sim, 'raise.bridge.how')) props.push({ t: 'tollbox', x: 130, y: 156 });

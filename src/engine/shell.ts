@@ -8,7 +8,8 @@ import { wrap } from './font';
 import { hangs, type Cue } from './heard';
 import { fightOffers, fightOn, known, moveOf } from './foes';
 import { cellOf, chart, onDeadRoad, placeAt, roomOf } from './frontier';
-import { journeyBar, journeyTime, named } from './journey';
+import { journeyBar, journeyNeeds, journeyTime, named } from './journey';
+import { roadText } from './pack';
 import { musings, offerHeld, triesOn } from './knots';
 import { ICONS } from './icons';
 import { askers, fresh, inText, look, renown, tasks, type Place } from './goals';
@@ -2245,8 +2246,8 @@ export class Shell {
     look(sim, 'bag');
     const close = this.backToMenu ? 'Back' : 'Close';
     // How full the pack is, beside the silver: a full pack is worth knowing about before a fight, not after.
-    const load = `Load: ${loadText(sim)}${sim.load() > sim.limit() ? ' (too full)' : ''}`;
-    const title = `Your bag\n${rows.length ? '' : sim.text('emptyHanded') + '\n'}${load.padEnd(18)}Silver: ${sim.p.gold}`;
+    const load = `Load: ${loadText(sim)}${sim.load() > sim.limit() ? ' (slow)' : ''}`;
+    const title = `Your bag\n${rows.length ? '' : sim.text('emptyHanded') + '\n'}${load.padEnd(18)} Silver: ${sim.p.gold}${rows.length ? `\n${roadText(sim)}` : ''}`;
     // What lies on the ground here, and what is kept in a chest here, can be gone through from the bag too.
     const ground = groundRows(sim);
     const store = storeHere(sim);
@@ -2306,7 +2307,7 @@ export class Shell {
     const acts = itemActions(sim, id);
     const n = sim.p.inv[id] ?? 0;
     const each = sim.weight(id);
-    const weight = it?.keep ? 'Weighs nothing to speak of.' : each === 0 ? 'Weighs next to nothing.' : `Weighs ${each}${n > 1 ? ` each, ${each * n} in all` : ''}.`;
+    const weight = it?.keep ? 'Weighs nothing to speak of.' : each === 0 ? 'Weighs next to nothing.' : it?.per ? `${n > 1 ? `Weighs ${sim.bulk(id, n)} in all` : 'Weighs hardly anything'}: ${it.per} of them come to ${each}.` : `Weighs ${each}${n > 1 ? ` each, ${each * n} in all` : ''}.`;
     this.modals.unshift({
       k: 'list', title: `${cap(it?.name ?? id)}${n > 1 ? ` x${n}` : ''}\n${weight}${sim.onPerson(id) && n === 1 ? (sim.p.weapon === id || sim.p.shield === id ? ' In hand, not in the pack.' : ' Worn, not in the pack.') : ''}\n${it ? sim.lookOf(it) : ''}`, lead: true,
       items: [...acts.map((a) => a.label), 'Back'], sel: 0, cancel: true, item: id,
@@ -2344,8 +2345,10 @@ export class Shell {
   private askJourney(id: string): void {
     const m = this.modals.shift();
     const sim = this.sim;
-    const ask = sim.text('journeyAsk', roomOf(this.content, id)?.name ?? id).replace('%h', journeyTime(sim, id));
-    this.list(ask, [sim.text('journeyGo'), sim.text('journeyStay')], (i) => {
+    const needs = journeyNeeds(sim, id);
+    const ask = [sim.text('journeyAsk', roomOf(this.content, id)?.name ?? id).replace('%h', journeyTime(sim, id)), needs].filter(Boolean).join(' ');
+    this.list(ask, [sim.text('journeyGo'), ...(needs ? [sim.text('journeyBag')] : []), sim.text('journeyStay')], (i) => {
+      if (needs && i === 1) return this.bag();
       // Gone from here: whatever menu the map was opened from is not to be gone back to.
       if (i === 0) (this.after = []), this.queue.push({ t: 'journey', to: id });
       else if (m) this.modals.unshift(m);

@@ -1,6 +1,7 @@
 // The data model. Everything a room, character, item or quest is made of is a plain record
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
+import type { Choices } from './raise';
 import type { CountryDef } from './country';
 import type { Behind, FaceSpec, Mood } from './face';
 import type { Sim } from './sim';
@@ -35,6 +36,8 @@ export interface PropDef {
   ramp?: RampName;
   /** Variant name, where a prop has several looks. */
   v?: string;
+  /** For what is built by stages: which of two ways each of them was done, a figure to each. */
+  ways?: string;
   /** Drawn in this order among the props instead of by its foot: for something on top of a nearer prop's ground. */
   z?: number;
 }
@@ -629,6 +632,8 @@ export type Kept = 'hands' | 'legs' | 'wind' | 'drifts';
 export interface ItemDef {
   id: string;
   name: string;
+  /** How many of it go to what one is said to weigh: things picked by the handful. */
+  per?: number;
   /** What one of it is called, where its name is of a stuff that is not counted: a "bead of pine resin". */
   one?: string;
   nouns: string[];
@@ -878,7 +883,7 @@ export interface FightDef {
   words: {
     waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
     crash: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
-    yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string;
+    yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string; demandNamed: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
     torch: string; torchDead: string; torchNone: string; torchOut: string;
     meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
@@ -894,6 +899,8 @@ export interface PerkDef {
   lv: number;
   name: string;
   text: string;
+  /** What is said the first time it makes a difference. */
+  first?: string;
 }
 
 export interface QuestDef {
@@ -919,6 +926,10 @@ export interface QuestDef {
   now?: { stage: number; if: Cond[]; text: string }[];
 }
 
+/** What being known does for the hero, besides making them a little stronger. */
+export type Regard = 'shout' | 'guest' | 'price' | 'half' | 'nerve' | 'help' | 'settle';
+export interface RenownDef { at: number; title: string; gives?: Regard; does?: string }
+
 /** Something worth having done, for its own sake: not told of beforehand, and counted toward renown. */
 export interface FeatDef {
   id: string;
@@ -929,6 +940,8 @@ export interface FeatDef {
   if?: Cond[];
   /** So many of something: a flag's number, the flags under a prefix, or runewords, perks or stories finished. */
   count?: { n: number; flag?: string; under?: string; of?: 'words' | 'perks' | 'quests' };
+  /** What a child has made of it, shouted across the square. */
+  shout?: string;
   /** No longer to be earned; whoever has it already keeps it. */
   old?: true;
 }
@@ -1975,6 +1988,8 @@ export interface Content {
   later?: Cond[];
   /** What goes on out there while it does, in words; it comes with the year (see country.ts, and works.ts). */
   country?: CountryDef;
+  /** What there is to settle about each work that can be built there; it comes with the words of the spring (see raise.ts). */
+  choices?: Choices;
   /** The lie of the land between places (see land.ts). */
   land?: LandDef;
   /** The country coming back once the winter is over: empty places mended and lived in, and roads trodden to them (see settle.ts). None if absent. */
@@ -2034,7 +2049,9 @@ export interface Content {
    */
   wanted?: { if: Cond[]; label: string; line: string; x: number; y: number; still?: true }[];
   /** How the player is known, by how much renown they have: every step after the first makes them a little stronger. */
-  renown?: { at: number; title: string }[];
+  renown?: RenownDef[];
+  /** The room where whoever lives in the village is met with, and what the hero has done is shouted about. */
+  square?: string;
   /** Replies when nothing else understood the command. */
   fallbacks: string[];
   intro: string;
@@ -2695,6 +2712,10 @@ export interface CountryWorks {
   back(sim: Sim, night: boolean): string | null;
   /** Something sold in the village, and something killed for the pot. */
   sold(sim: Sim, item: string): void;
+  /** Has this person had help of the hero, with something they were in want of? */
+  thanks(sim: Sim, who: string): boolean;
+  /** Is there anybody here who would send a thing on to Hollowmere, and what they would want for it in silver? */
+  sends(sim: Sim): { who: string; silver: number } | null;
   felled(sim: Sim, a: ActorState): void;
   /** Has all the game been hunted out of a place? */
   thin(sim: Sim, room: string): boolean;

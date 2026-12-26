@@ -95,7 +95,7 @@ export function draughtItems(b: BrewDef): Record<string, ItemDef> {
     const names = fx.map((e) => b.effects[e].name);
     const wanted = fx.map((e) => b.effects[e]).find((e) => e.wanted);
     out[id] = {
-      id, weight: 1, name: draughtName(b, fx), short: `draught: ${Object.keys(b.effects).filter((e) => fx.includes(e)).map((e) => b.effects[e].name).join(', ')}`, nouns: [...new Set([ownNoun(b, fx), 'brew', ...fx.map((e) => `brew${e}`)])], kind: 'potion', consumed: true, icon: 'flask',
+      id, weight: 1, name: draughtName(b, fx), ...(/^draught /.test(draughtName(b, fx)) ? { plural: draughtName(b, fx).replace('draught', 'draughts') } : {}), short: `draught: ${Object.keys(b.effects).filter((e) => fx.includes(e)).map((e) => b.effects[e].name).join(', ')}`, nouns: [...new Set([ownNoun(b, fx), 'brew', ...fx.map((e) => `brew${e}`)])], kind: 'potion', consumed: true, icon: 'flask',
       look: `A stoppered flask of something you brewed yourself, for ${listed(names)}.`,
       use: [{ brewed: fx }],
       ...(wanted ? { offer: { label: `Drink the ${wanted.name} draught`, say: `drink ${ownNoun(b, fx)}`, if: wanted.wanted! } } : {}),
@@ -157,7 +157,7 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
 }
 
 /** How much longer than it might a draught lasts, from a hand that has brewed enough of them. */
-const keeping = (sim: Sim): number => (hasPerk(sim, 'slowsimmer') ? 1.5 : 1);
+const keeping = (sim: Sim): number => (hasPerk(sim, 'cleanhands') ? 1.5 : 1);
 
 /** How long the longest of these effects lasts, in words; or nothing, if it is all done as it is drunk. */
 function lasting(sim: Sim, effects: string[]): string {

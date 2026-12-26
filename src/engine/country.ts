@@ -34,11 +34,12 @@ import { knownOf, learn } from './brew';
 import { treesHere, warm } from './cold';
 import { threat } from './combat';
 import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wildId } from './frontier';
+import { regarded } from './goals';
 import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
 import { R } from './palette';
 import { PROPS } from './props';
-import { awayWords, crosses, litUp, marketDay, outWorking, plan, raiseArrived, raiseBack, raiseChores, raiseDawn, raiseDrawn, raiseJournal, raiseKey, raiseLine, raiseLook, raiseSays, raiseNews, raiseOffers, raiseParts, raiseTest, raiseThings, retell, smokes, spared, speaks, workers, type RaiseDef } from './raise';
+import { awayWords, comers, crosses, fretful, idleAt, litUp, marketDay, outWorking, plan, raiseArrived, raiseBack, raiseChores, raiseDawn, raiseDrawn, raiseJournal, raiseKey, raiseLine, raiseLook, raiseSays, raiseNews, raiseOffers, raiseParts, raiseTest, raiseThings, retell, smokes, spared, speaks, workers, type RaiseDef } from './raise';
 import { all, run } from './rules';
 import type { Scene } from './scene';
 import { calledIn, clearSpot, houseOf, lacking, lived, moveBack, moveIn, moveOut, nameOf, placeOn, places, roadBetween, settled, settling, shortOf, supply, wintry } from './settle';
@@ -131,7 +132,7 @@ export interface CountryDef {
   carries: { look: string; load: Record<Want, string> };
   /** The two who say outright what is wanted: how they begin. */
   tells: Told;
-  words: Record<'asleep' | 'cure' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'nearby' | 'hasLoad' | 'hasEwe' | 'chore' | 'carrying' | 'leading' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
+  words: Record<'asleep' | 'cure' | 'cureAlso' | 'cureClear' | 'cureBare' | 'cureMore' | 'whichSay' | 'whichAsk' | 'whichPlain' | 'whichStrong' | 'whichNone' | 'lastSay' | 'lastAsk' | 'lastAll' | 'lastHalf' | 'lastKeep' | 'halved' | 'keptBack' | 'easedLook' | 'strong' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'sent' | 'sendNobody' | 'sendSilver' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'nearby' | 'hasLoad' | 'hasEwe' | 'chore' | 'carrying' | 'leading' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
 }
 
 let D: CountryDef;
@@ -194,7 +195,12 @@ function townFolk(sim: Sim, t: CountryDef['town'][number]): Hold | null {
 const inTown = (sim: Sim): Hold[] => D.town.filter((t) => flagOf(sim, `need.${t.id}`) === t.need).flatMap((t) => townFolk(sim, t) ?? []);
 const holdAt = (sim: Sim, id = sim.state.room): Hold | undefined => holds(sim).find((h) => h.id === id) ?? inTown(sim).find((h) => h.id === id);
 /** What is to be seen of it, and what is told, there. */
-const lookOf = (h: Hold, need: Need): string => h.town?.look ?? D.needs[need].look;
+const lookOf = (sim: Sim, h: Hold, need: Need): string => `${h.town?.look ?? D.needs[need].look}${flagOf(sim, `need.${h.id}.eased`) ? ` ${D.words.easedLook}` : ''}`;
+/** Troubles that go from one house to the next; and those a house that has been dosed well is safe from, for a while. */
+const GOES_ROUND: Need[] = ['chill', 'ill', 'breath'];
+const OF_THE_BODY: Need[] = [...GOES_ROUND, 'cut', 'nerves'];
+const HALE = 24;
+const hale = (sim: Sim, id: string, d: number): boolean => !!flagOf(sim, `hale.${id}`) && d - num(sim, `hale.${id}`) < HALE;
 export const needOf = (sim: Sim, id: string): Need | null => (flagOf(sim, `need.${id}`) as Need | undefined) || null;
 
 /** All that is wanted anywhere, the longest first. */
@@ -224,7 +230,7 @@ function known(sim: Sim, id: string, kind?: string): void {
 }
 
 /** The skies there were in the day before a morning. */
-const skies = (sim: Sim, d: number): SkyKind[] => {
+export const skies = (sim: Sim, d: number): SkyKind[] => {
   const slot = sim.content.weather!.slot;
   const out: SkyKind[] = [];
   for (let t = morning(d - 1); t < morning(d); t += slot) out.push(skyAt(sim, t));
@@ -261,15 +267,21 @@ function strayed(sim: Sim, h: Hold, d: number): string | null {
 
 const thatched = (sim: Sim, h: Hold): boolean => !!houseOf(sim.content, h.id);
 
-function begin(sim: Sim, h: Hold, need: Need, day: number, from?: string): void {
+export function begin(sim: Sim, h: Hold, need: Need, day: number, from?: string): void {
   const f = sim.state.flags;
   f[`need.${h.id}`] = need;
   f[`need.${h.id}.from`] = day;
   if (from) f[`need.${h.id}.den`] = from;
 }
 function end(sim: Sim, id: string): void {
-  for (const k of ['', '.from', '.den', '.told', '.near', '.said', '.got', '.for']) delete sim.state.flags[`need.${id}${k}`];
+  for (const k of ['', '.from', '.den', '.told', '.near', '.said', '.got', '.for', '.eased', '.caught']) delete sim.state.flags[`need.${id}${k}`];
   if (sim.state.flags[`goal.${id}`] && (settledOrStead(sim, id) || D.town.some((t) => t.id === id))) delete sim.state.flags[`goal.${id}`];
+}
+/** They have seen to it themselves. */
+export function mended(sim: Sim, h: Hold, d: number): void {
+  const need = needOf(sim, h.id)!;
+  end(sim, h.id);
+  sim.state.flags[`did.${need}.${h.id}`] = need === 'hay' || need === 'stack' ? (num(sim, 'year.n') >> 2) + 1 : d;
 }
 const settledOrStead = (sim: Sim, id: string): boolean => settled(sim, id) || D.steads.some((s) => s.id === id);
 
@@ -282,7 +294,7 @@ function might(sim: Sim, d: number, list: Hold[], season: Season, n: number, int
   const deep = season === 'winter' && (night.includes('heavy') || night.includes('blizzard'));
   const cold = season === 'winter' || season === 'autumn';
   const late = night.some((k) => k === 'wind' || k === 'heavy' || k === 'blizzard');
-  const rested = (need: Need, h: Hold, days: number): boolean => !flagOf(sim, `did.${need}.${h.id}`) || d - num(sim, `did.${need}.${h.id}`) > days;
+  const rested = (need: Need, h: Hold, days: number): boolean => !(OF_THE_BODY.includes(need) && hale(sim, h.id, d)) && (!flagOf(sim, `did.${need}.${h.id}`) || d - num(sim, `did.${need}.${h.id}`) > days);
   for (const h of list) {
     if (needOf(sim, h.id)) continue;
     if (wind && thatched(sim, h) && rested('roof', h, 12)) out.push([h, 'roof']);
@@ -300,7 +312,7 @@ function might(sim: Sim, d: number, list: Hold[], season: Season, n: number, int
     if (went && d - went < 5 && !rested('chill', h, 8) && rested('ill', h, 12)) out.push([h, 'ill']);
     if (['woodcutter', 'stonecutter', 'hunter'].includes(h.trade) && rested('cut', h, 16)) out.push([h, 'cut']);
     if ((h.trade === 'burner' || (cold && h.trade === 'carter')) && rested('breath', h, 14)) out.push([h, 'breath']);
-    if (rested('nerves', h, 16) && (d - num(sim, `did.wolves.${h.id}`) < 3 || h.trade === 'burner' || den(sim, h))) out.push([h, 'nerves']);
+    if (rested('nerves', h, 16) && (d - num(sim, `did.wolves.${h.id}`) < 3 || h.trade === 'burner' || den(sim, h) || (on(sim) && fretful(sim, h)))) out.push([h, 'nerves']);
     if (h.trade === 'hunter' && (thinNear(sim, h.at) ? rested('shy', h, 4) : cold && late && rested('shy', h, 12))) out.push([h, 'shy']);
     if ((cold || night.includes('fog')) && ['fisher', 'carter', 'stonecutter', 'herder'].includes(h.trade) && stocked(sim, 'light') !== 'plenty' && rested('dark', h, 8)) out.push([h, 'dark']);
     if (cold && h.settled && rested('hides', h, 24)) out.push([h, 'hides']);
@@ -335,6 +347,22 @@ function dawn(sim: Sim, d: number): void {
     const def = D.needs[need];
     const gone = d - num(sim, `need.${h.id}.from`);
     if (flagOf(sim, `need.${h.id}.den`) === 'led') continue;
+    // Half a flask does it in the end.
+    const eased = num(sim, `need.${h.id}.eased`);
+    if (eased) {
+      if (d >= eased + 2) settle(sim, h, need, true);
+      continue;
+    }
+    // What ails one house has a way of turning up in the next.
+    if (GOES_ROUND.includes(need) && gone >= 1 && !h.town && !flagOf(sim, `need.${h.id}.caught`)) {
+      f[`need.${h.id}.caught`] = true;
+      const next = list.filter((q) => q.id !== h.id && !needOf(sim, q.id) && q.id !== sim.state.room && !hale(sim, q.id, d) && Math.hypot(q.at[0] - h.at[0], q.at[1] - h.at[1]) < 6).sort((a, b) => num(sim, `last.${a.id}`) - num(sim, `last.${b.id}`))[0];
+      if (next && list.filter((q) => needOf(sim, q.id)).length < 4 && mix(tally(h.id), d, 13) % 3) {
+        begin(sim, next, need, d);
+        f[`need.${next.id}.caught`] = true;
+        f[`last.${next.id}`] = d;
+      }
+    }
     // What the player once brewed for somebody, people can brew for each other, a morning later.
     if (def.taught && !h.town && gone >= Math.min(2, def.lasts) && num(sim, `taught.${need}`) && num(sim, `taught.${need}`) < d - 1) {
       end(sim, h.id);
@@ -356,7 +384,7 @@ function dawn(sim: Sim, d: number): void {
   // What came down the roads to the village, and what it got through; and what that leaves it short of.
   const night = skies(sim, d);
   const foul = night.some((k) => k === 'heavy' || k === 'blizzard') || night.filter((k) => k === 'wind').length > 1;
-  for (const [good, is] of market(sim, d, !on(sim) ? 'long' : y.season === 'winter' ? 'winter' : null, (id) => foul && !crosses(sim, id), (id) => !needOf(sim, id) && !f[`poor.${id}`])) news(sim, `mart.${is}.${good}`, { id: 'mart' }, d);
+  for (const [good, is] of market(sim, d, !on(sim) ? 'long' : y.season === 'winter' ? 'winter' : null, (id) => foul && !crosses(sim, id), (id) => !needOf(sim, id) && !f[`poor.${id}`] && !(on(sim) && idleAt(sim, list.find((h) => h.id === id), d)))) news(sim, `mart.${is}.${good}`, { id: 'mart' }, d);
   regrown(sim);
   for (const t of D.town) {
     const h = !flagOf(sim, `need.${t.id}`) && t.id !== sim.state.room ? townFolk(sim, t) : null;
@@ -419,7 +447,7 @@ function dawn(sim: Sim, d: number): void {
       return;
     }
   }
-  if (on(sim) && y.season === 'summer' && into >= 1 && into < long - 1 && num(sim, 'year.came') < (y.n >> 2) * 2 + 1 + (into > 2 ? 1 : 0)) comeAlong(sim, d);
+  if (on(sim) && y.season === 'summer' && into >= 1 && into < long - 1 && num(sim, 'year.came') < (y.n >> 2) * 2 + 1 + (into > 2 ? 1 : 0) + comers(sim) + (regarded(sim, 'settle') ? 1 : 0)) comeAlong(sim, d);
 }
 
 /** Somebody with nowhere of their own takes an empty place, near a road, and does it up without being asked. */
@@ -560,18 +588,50 @@ function grow(c: Content, n: number): void {
 
 const carried = (sim: Sim): number => sim.p.inv[sim.content.cold?.fuel ?? 'firewood'] ?? 0;
 const costs = (sim: Sim, need: Need): number => ((D.needs[need].wood ?? D.needs[need].fire) ? sparing(sim, (D.needs[need].wood ?? D.needs[need].fire)!) : 0);
-/** The first thing carried that would do for it: a draught of what is wanted, with no harm in it, before the red one; or one of a few. */
-function draught(sim: Sim, need: Need): string | undefined {
+/** Is there more good in a draught than what is wanted of it? It keeps a whole house well, and is worth the telling. */
+const strong = (need: Need, flask: string): boolean => !!D.needs[need].brew && flask.startsWith('brew:') && flask.includes('+');
+/** Whatever is carried that would do for it, the plainest first: a draught of what is wanted, with no harm in it, before the red one; or one of a few. */
+function flasks(sim: Sim, need: Need): string[] {
   const { brew } = D.needs[need];
   if (!brew) return anyDraught(sim);
   const bad = sim.content.brew!.effects;
   const does = [brew].flat();
   const made = Object.keys(sim.p.inv).filter((id) => sim.p.inv[id] > 0 && id.startsWith('brew:') && id.slice(5).split('+').some((e) => does.includes(e)) && !id.slice(5).split('+').some((e) => bad[e]?.bad));
-  return made[0] ?? (does.includes('mend') && sim.p.inv.potion > 0 ? 'potion' : undefined);
+  return [...made.sort((a, b) => Number(strong(need, a)) - Number(strong(need, b))), ...(does.includes('mend') && sim.p.inv.potion > 0 ? ['potion'] : [])];
+}
+const draught = (sim: Sim, need: Need): string | undefined => flasks(sim, need)[0];
+/** The nearest of anybody else who is down with something that the same flask would see to. */
+const alsoIll = (sim: Sim, h: Hold, flask: string): Hold | undefined =>
+  [...holds(sim), ...inTown(sim)].filter((x) => x.id !== h.id && needOf(sim, x.id) && !flagOf(sim, `need.${x.id}.eased`) && flasks(sim, needOf(sim, x.id)!).includes(flask)).sort((a, b) => Math.hypot(a.at[0] - h.at[0], a.at[1] - h.at[1]) - Math.hypot(b.at[0] - h.at[0], b.at[1] - h.at[1]))[0];
+/** Is there anything to settle before a flask is handed over: which of two sorts, or who is to have the last of it? If so it is asked. */
+function whose(sim: Sim, h: Hold, need: Need, given?: string): boolean {
+  const have = flasks(sim, need);
+  const W = D.words;
+  const sorts = [have.find((x) => !strong(need, x)), have.find((x) => strong(need, x))];
+  if (!given && sorts[0] && sorts[1]) {
+    sim.say(W.whichSay);
+    sim.emit({ t: 'choose', title: W.whichAsk, rows: [...sorts.map((x, i) => ({ label: i ? W.whichStrong : W.whichPlain, line: `give them the ${sim.content.items[x!].name}` })), { label: W.whichNone, line: '' }] });
+    return true;
+  }
+  const other = have.reduce((n, x) => n + sim.p.inv[x], 0) === 1 ? alsoIll(sim, h, have[0]) : undefined;
+  if (!other) return false;
+  heardOf(sim, other);
+  const name = nameOf(sim, other.who).split(' ')[0];
+  sim.say(fill(sim, W.lastSay, h).replaceAll('%o', name).replaceAll('%q', other.name));
+  sim.emit({ t: 'choose', title: W.lastAsk, rows: [{ label: W.lastAll, line: 'give them all of it' }, { label: W.lastHalf, line: 'share it between the two houses' }, { label: W.lastKeep.replace('%o', name), line: `keep it for ${name}` }] });
+  return true;
+}
+/** The last flask, gone halves on: both houses are easier for it, and neither is over it for a day or two. */
+function halve(sim: Sim, h: Hold, other: Hold, flask: string): void {
+  sim.lose(flask);
+  for (const x of [h, other]) sim.state.flags[`need.${x.id}.eased`] = num(sim, 'year.day');
+  sim.sound('take');
+  sim.say(fill(sim, D.words.halved, h).replaceAll('%o', nameOf(sim, other.who).split(' ')[0]).replaceAll('%q', other.name));
+  gainSkill(sim, 'speech', 6);
 }
 /** What is carried that they could use, and what each counts for: what is least use to anybody else first. */
 const useful = (sim: Sim, need: Need): [string, number][] => Object.entries(D.needs[need].goods ?? {}).filter(([id]) => (sim.p.inv[id] ?? 0) - (sim.onPerson(id) ? 1 : 0) > 0).sort((a, b) => a[1] - b[1]);
-const anyDraught = (sim: Sim): string | undefined => Object.keys(sim.p.inv).find((id) => sim.p.inv[id] > 0 && D.draughts.some((x) => id === x || (x.endsWith('*') && id.startsWith(x.slice(0, -1)))));
+const anyDraught = (sim: Sim): string[] => Object.keys(sim.p.inv).filter((id) => sim.p.inv[id] > 0 && D.draughts.some((x) => id === x || (x.endsWith('*') && id.startsWith(x.slice(0, -1)))));
 const spelled = (sim: Sim, id: string): boolean => sim.p.spells.includes(id) && sim.p.mp >= (sim.content.spells[id]?.cost ?? 0);
 const spark = (sim: Sim): boolean => !!sim.p.inv.flint || !!sim.p.inv.torch || spelled(sim, 'flame');
 
@@ -600,6 +660,7 @@ function settle(sim: Sim, h: Hold, need: Need, theirs: boolean): void {
   f.neighbours = num(sim, 'neighbours') + 1;
   if (h.town?.good) for (const item of { food: ['venison', 'hare'], iron: ['ore'] }[h.town.good as string] ?? []) brought(sim, item);
   delete f[`cold.${h.id}`];
+  delete f[`sour.${h.id}`];
   if (need === 'stack' && h.settled) {
     f[`stood.${h.id}`] = true;
     f[`back.${h.id}.laid.wood`] = sim.content.settle!.laid.wood;
@@ -607,7 +668,7 @@ function settle(sim: Sim, h: Hold, need: Need, theirs: boolean): void {
 }
 
 /** Do what is wanted here. True if there was anything, whether or not it could be done. */
-function see(sim: Sim, how: How, given?: string): boolean {
+function see(sim: Sim, how: How, given?: string, sure = false): boolean {
   const h = holdAt(sim);
   const need = h && needOf(sim, h.id);
   if (!h || !need) return false;
@@ -623,12 +684,19 @@ function see(sim: Sim, how: How, given?: string): boolean {
     else return false;
     return true;
   }
+  if (how === 'draught' && !sure && whose(sim, h, need, given)) return true;
   if (how === 'hand' && costs(sim, need)) sim.lose(sim.content.cold?.fuel ?? 'firewood', costs(sim, need));
   if (how === 'mend' && need === 'roof') sim.lose(sim.content.cold?.fuel ?? 'firewood', 1);
+  let more = '';
   if (how === 'draught') {
     const flask = given ?? draught(sim, need)!;
+    if (alsoIll(sim, h, flask) && sim.p.inv[flask] === 1) sim.state.flags['gave.last'] = true;
     sim.lose(flask);
-    if (def.taught && flask !== 'potion') sim.state.flags[`taught.${need}`] ??= num(sim, 'year.day');
+    if (strong(need, flask)) {
+      if (def.taught) sim.state.flags[`taught.${need}`] ??= num(sim, 'year.day');
+      sim.state.flags[`hale.${h.id}`] = num(sim, 'year.day');
+      more = ` ${D.words.strong}`;
+    }
   }
   if (how === 'goods') {
     // As much as is wanted, and no more; and if it is not enough, it is something.
@@ -644,7 +712,7 @@ function see(sim: Sim, how: How, given?: string): boolean {
   }
   if (how === 'mend' || how === 'flame' || how === 'light') sim.p.mp -= sim.content.spells[how].cost;
   if (how === 'hand') sim.passTime(def.takes);
-  const said = fill(sim, h.town?.did?.[how] ?? turn(sim, `${need}.${how}`, def.did[how]!), h);
+  const said = fill(sim, h.town?.did?.[how] ?? turn(sim, `${need}.${how}`, def.did[how]!), h) + more;
   settle(sim, h, need, true);
   sim.sound('take');
   sim.muster();
@@ -711,7 +779,7 @@ const hasWord = (sim: Sim, who: string, h: Hold): boolean => {
   return !parseWild(sim.state.room) || !at || Math.max(Math.abs(h.at[0] - at[0]), Math.abs(h.at[1] - at[1])) <= 4;
 };
 
-/** What goes into a draught that is wanted, as people say, for a player who knows of nothing that would do. */
+/** What a draught that is wanted has to do, what makes one as people say, and when that is to be had, for a player who knows of nothing that would do. */
 function cure(sim: Sim, what: Wanting): void {
   const { brew, cure: pair } = what === 'wood' || what === 'food' ? ({} as Partial<NeedDef>) : D.needs[what];
   const b = sim.content.brew;
@@ -719,7 +787,16 @@ function cure(sim: Sim, what: Wanting): void {
   const does = [brew].flat();
   if (does.some((e) => Object.keys(b.plants).filter((p) => knownOf(sim, p).includes(e)).length > 1)) return;
   const e = does[0];
-  if (pair.map((p) => learn(sim, p, e)).some(Boolean)) sim.note(D.words.cure.replace('%a', sim.content.items[pair[0]].name).replace('%b', sim.content.items[pair[1]].name));
+  const named = (id: string): string => sim.content.items[id].name;
+  // (Any two of these would do it, and they do not all grow where, or when, the others do.)
+  const also = Object.keys(b.plants).filter((p) => !pair.includes(p) && b.plants[p].effects.includes(e));
+  if (![...pair, ...also].map((p) => learn(sim, p, e)).some(Boolean)) return;
+  const W = D.words;
+  const when = [...pair, ...also].flatMap((p) => {
+    const need = sim.content.weather?.plants[p];
+    return need === 'clear' ? W.cureClear.replace('%a', named(p)) : need === 'bare' ? W.cureBare.replace('%a', named(p)) : [];
+  });
+  sim.note([W.cure.replace('%s', b.effects[e].does).replace('%a', named(pair[0])).replace('%b', named(pair[1])), also.length ? W.cureAlso.replace('%s', also.map(named).join(' or ')) : '', ...when, W.cureMore].filter(Boolean).map(cap).join(' '));
 }
 
 /** Told of somewhere that wants something, it is on the map. */
@@ -834,7 +911,7 @@ function look(sim: Sim): string {
   const h = holdAt(sim);
   const need = h && needOf(sim, h.id);
   const out: string[] = [raiseLook(sim, sim.state.room), bare, ...shelves(sim, sim.state.room)].filter(Boolean);
-  if (h && need) out.push(fill(sim, lookOf(h, need), h));
+  if (h && need) out.push(fill(sim, lookOf(sim, h, need), h));
   else if (h && outWorking(sim, h.who)) out.push(awayWords(sim, h.who)!);
   else if (h && walking(sim).some((w) => w.who === h.who)) out.push(D.words.away.replace('%w', nameOf(sim, h.who)));
   const e = ewe(sim, sim.state.room);
@@ -990,22 +1067,32 @@ function line(sim: Sim, typed: string): boolean {
     if (kept && at_ === sim.state.room && num(sim, 'year.day') - Number(day) < 2 && !sim.p.inv[D.load.item] && !sim.p.inv[D.ewe.item] && /^(?:load|bundle|sacks?|goods)$/.test(gives[1]) === (was === 'late')) return sim.say(fill(sim, D.words[was === 'late' ? 'hasLoad' : 'hasEwe'], kept)), true;
   }
   if (raiseLine(sim, l)) return true;
+  const sent = /^send\s+(?:my\s+)?(.+?)\s+(?:on\s+|down\s+|back\s+)?(?:to (?:the )?(?:inn|chest|hollowmere|village|halla)|home|on|down)$/.exec(l)?.[1];
+  if (sent && sendDown(sim, sent)) return true;
   const load = ewe(sim, sim.state.room);
   if (load?.is === 'load' && /^(?:look(?: at)?|l|x|examine|inspect|check|read) (?:the )?(?:load|chalk)$/.test(l)) return sim.say(D.load.look.replace('%p', holdAt(sim, load.h)?.name ?? '')), true;
   const h = holdAt(sim);
   const need = h && needOf(sim, h.id);
   if (!h || !need) return false;
   const def = D.needs[need];
+  if (def.did.draught && draught(sim, need)) {
+    const named = flasks(sim, need).find((id) => l === `give them the ${sim.content.items[id]?.name.toLowerCase()}`);
+    if (named) return see(sim, 'draught', named);
+    if (/^(?:give|pour) (?:them |him |her )?(?:all|the whole) of it$/.test(l)) return see(sim, 'draught', undefined, true);
+    const other = alsoIll(sim, h, draught(sim, need)!);
+    if (other && /^(?:halve|split|share|divide|go halves)\b/.test(l) && can(sim, need, 'draught')) return halve(sim, h, other, draught(sim, need)!), true;
+    if (other && /^keep (?:it|the (?:flask|draught|last))\b/.test(l)) return sim.say(fill(sim, D.words.keptBack, h).replaceAll('%o', nameOf(sim, other.who).split(' ')[0])), true;
+  }
   if (/^(?:(?:say|speak|shout|whisper) )?(?:veth|sol|iska|orun)$/.test(l)) {
     const word = l.split(' ').pop() as How;
     return can(sim, need, word) && see(sim, word);
   }
   const at = /^(?:look(?: at)?|l|x|examine|inspect|check) (?:the |their |her |his )?([a-z ]+)$/.exec(l)?.[1];
   // Wanting to do it for them: what would help is something else.
-  if (need === 'dark' && /\b(?:carry|take|deliver|go with|walk with|bring)\b.*\b(?:load|them|him|her|it|\w+)\b/.test(l) && (/\bload\b/.test(l) || l.includes(h.who)) && !/\b(?:light|torch|draught)\b/.test(l)) return sim.say(fill(sim, `${lookOf(h, need)} ${D.words.page}`, h).replace('%s', def.label.replace(/ \(.*$/, '').replace(/^./, (ch) => ch.toLowerCase()))), true;
-  if (at && def.seen?.test(at)) return sim.say(fill(sim, lookOf(h, need), h)), true;
+  if (need === 'dark' && /\b(?:carry|take|deliver|go with|walk with|bring)\b.*\b(?:load|them|him|her|it|\w+)\b/.test(l) && (/\bload\b/.test(l) || l.includes(h.who)) && !/\b(?:light|torch|draught)\b/.test(l)) return sim.say(fill(sim, `${lookOf(sim, h, need)} ${D.words.page}`, h).replace('%s', def.label.replace(/ \(.*$/, '').replace(/^./, (ch) => ch.toLowerCase()))), true;
+  if (at && def.seen?.test(at)) return sim.say(fill(sim, lookOf(sim, h, need), h)), true;
   // What they need is what is wrong.
-  if (/^what(?:'s|s| is| does| do| would)?\b.*\b(?:need|needs|want|wants|wrong|matter|the trouble|to be done)\b/.test(l)) return sim.say(fill(sim, `${lookOf(h, need)} ${D.words.page}`, h).replace('%s', def.label.replace(/ \(.*$/, '').replace(/^./, (ch) => ch.toLowerCase()))), true;
+  if (/^what(?:'s|s| is| does| do| would)?\b.*\b(?:need|needs|want|wants|wrong|matter|the trouble|to be done)\b/.test(l)) return sim.say(fill(sim, `${lookOf(sim, h, need)} ${D.words.page}`, h).replace('%s', def.label.replace(/ \(.*$/, '').replace(/^./, (ch) => ch.toLowerCase()))), true;
   const spell = /^(?:cast |use )?(mend|flame|light)\b(?: (?:at|on|over|the|her|his|their|[a-z' -]+))*$/.exec(l);
   // There is only the one thing here to cast it for.
   if (spell?.[1] === 'light' && def.did.light && (l !== 'light' || spelled(sim, 'light')) && can(sim, need, 'light')) return see(sim, 'light');
@@ -1017,7 +1104,7 @@ function line(sim: Sim, typed: string): boolean {
     const good = meant.find((id) => def.goods?.[id] && useful(sim, need).some(([x]) => x === id));
     if (good) return see(sim, 'goods', good);
     const flask = def.did.draught ? draught(sim, need) : undefined;
-    if (flask && (!meant.length || meant.includes(flask))) return see(sim, 'draught', flask);
+    if (flask && (!meant.length || meant.includes(flask))) return see(sim, 'draught');
     if (meant.length && !def.like.source.includes(meant[0]) && !/\b(?:help|draught)\b/.test(l)) return false;
     const hows = [plain(def), 'goods', 'light', 'hand'] as How[];
     return see(sim, hows.find((x) => can(sim, need, x)) ?? plain(def));
@@ -1051,6 +1138,37 @@ function ask(sim: Sim, key: string, arg: string | undefined, how: string | undef
   // The wood for it could be broken here.
   if (key === 'short') return !!need && carried(sim) < costs(sim, need) && !!D.needs[need].did.hand && !HOWS.some((x) => can(sim, need, x)) && treesHere(sim) && all(sim, [{ quiet: true }]);
   return false;
+}
+
+/** Whoever lives here would send a thing down to the inn with the next of them to go: for nothing, for somebody who has been a help. */
+function sends(sim: Sim): { who: string; silver: number } | null {
+  const h = going(sim) ? holdAt(sim) : undefined;
+  if (!h || h.town || !sim.rs.actors.some((a) => a.id === `npc:${h.who}`) || !all(sim, [{ quiet: true }])) return null;
+  return { who: h.who, silver: flagOf(sim, `helped.${h.id}`) ? 0 : 2 };
+}
+function sendDown(sim: Sim, what: string): boolean {
+  const by = sends(sim);
+  const nouns = sim.parser.nounsIn(what);
+  const { inv } = sim.p;
+  const ids = Object.keys(inv).filter((id) => inv[id] > 0 && !sim.content.items[id]?.keep && sim.content.items[id]?.nouns.some((n) => nouns.includes(n)));
+  if (!ids.length) return false;
+  if (!by) return sim.say(D.words.sendNobody), true;
+  if (sim.p.gold < by.silver) return sim.say(D.words.sendSilver.replace('%n', String(by.silver))), true;
+  // (One word may do for more than one sort of thing: all of each is meant, but for what is in hand or worn.)
+  const kept = ((sim.state.rooms.inn ??= { actors: [], gone: [], shown: [], dead: [], shots: [] }).stored ??= {});
+  const names: string[] = [];
+  for (const id of ids) {
+    const n = inv[id] - (sim.onPerson(id) ? 1 : 0);
+    if (n < 1) continue;
+    names.push(sim.named(id, n, true));
+    sim.lose(id, n);
+    kept[id] = (kept[id] ?? 0) + n;
+  }
+  if (!names.length) return false;
+  sim.p.gold -= by.silver;
+  sim.sound('take');
+  sim.say(D.words.sent.replace('%s', names.join(', ')).replace('%w', nameOf(sim, by.who)));
+  return true;
 }
 
 /** What is on the buttons for it. */
@@ -1128,11 +1246,13 @@ export function works(content: Content, def: CountryDef, stores: StoresDef, rais
     },
     ails: (sim, id) => {
       const h = going(sim) && needOf(sim, id) ? holdAt(sim, id) : undefined;
-      return h ? { own: () => ownWord(sim, h), look: fill(sim, lookOf(h, needOf(sim, id)!), h) } : null;
+      return h ? { own: () => ownWord(sim, h), look: fill(sim, lookOf(sim, h, needOf(sim, id)!), h) } : null;
     },
     saysOfWork: raiseSays,
+    thanks: (sim, who) => [...D.steads.map((s): [string, string[]] => [s.id, s.who]), ...D.town.map((t): [string, string[]] => [t.id, [t.who]])].some(([id, l]) => l.includes(who) && !!flagOf(sim, `helped.${id}`)),
     season: (sim, who) => (on(sim) ? ways(sim.content, who, yearNow(sim)!.season)[0] ?? null : null),
     back,
+    sends,
     sold: (sim, item) => void brought(sim, item),
     felled: (sim, a) => {
       if (!parseWild(sim.state.room) || !culled(sim, a)) return;
@@ -1152,13 +1272,13 @@ export function works(content: Content, def: CountryDef, stores: StoresDef, rais
         const need = what === 'wood' || what === 'food' ? null : what;
         // What has strayed or been left is where it is, until it is brought along; and everything else is at the house.
         const at = told && need && FETCHED.includes(need) && parseWild(den) ? den : h.id;
-        const text = led ? fill(sim, need === 'late' ? D.words.carrying : D.words.leading, h) : !told ? (need && PRESSING.includes(need) ? D.words.near : D.words.nearby).replace('%p', h.name) : need ? cap(fill(sim, lookOf(h, need), h)) : shortOf(sim, h.id);
+        const text = led ? fill(sim, need === 'late' ? D.words.carrying : D.words.leading, h) : !told ? (need && PRESSING.includes(need) ? D.words.near : D.words.nearby).replace('%p', h.name) : need ? cap(fill(sim, lookOf(sim, h, need), h)) : shortOf(sim, h.id);
         return [{ id: `want:${h.id}:${what}:${from}`, name: D.words.chore.replace('%p', h.name), text, at }];
       }));
     },
     journal: (sim) => {
       if (!going(sim)) return [];
-      return wanted(sim).filter(({ h }) => !h.settled && flagOf(sim, `need.${h.id}.told`)).flatMap(({ h }) => [cap(h.name), `  ${fill(sim, lookOf(h, needOf(sim, h.id)!), h)}`, '']);
+      return wanted(sim).filter(({ h }) => !h.settled && flagOf(sim, `need.${h.id}.told`)).flatMap(({ h }) => [cap(h.name), `  ${fill(sim, lookOf(sim, h, needOf(sim, h.id)!), h)}`, '']);
     },
   };
 }

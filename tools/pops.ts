@@ -76,7 +76,7 @@ export function popsOver(s: Stage, boards: boolean): string[] {
     shell.tick();
     since++;
     // A scene that has taken the player off somewhere is judged by where they are.
-    const alone = since >= 50 && sim.room.scene.kind === 'outdoor' && !sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead') && !sim.rs.actors.some((a) => a.kind === 'npc');
+    const alone = since >= 50 && sim.room.scene.kind === 'outdoor' && !sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && content.enemies[a.ref]?.ai !== 'prey') && !sim.rs.actors.some((a) => a.kind === 'npc');
     const over = since >= (parted ? 10 : said ? 150 : 50) || (since >= 40 && Math.hypot(sim.p.x - spot[0], (sim.p.y - spot[1]) * 2) > 40) || room !== sim.state.room;
     // Points among them: nor may the number in the bar go up under a scene, nor what was given its turn
     // before one began be put on the screen in the middle of it.

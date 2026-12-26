@@ -47,6 +47,9 @@ const GOODS: Good[] = ['food', 'hide', 'iron', 'wood', 'light', 'draught'];
 let S: StoresDef;
 export const stock = (def: StoresDef): void => void (S = def);
 
+/** What a trade makes most of. */
+export const made = (trade: string): Good | undefined => S.makes[trade]?.[0][0];
+
 const num = (sim: Sim, k: string): number => Number(sim.state.flags[k] ?? 0);
 export const dayOf = (sim: Sim): number => Math.floor(sim.state.tick / DAY + 0.18);
 

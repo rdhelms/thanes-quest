@@ -4,6 +4,7 @@
 // word said about a price is filled in from here, so that what is said is what is paid; and more
 // than one of a thing can be bought or sold at once, typed ("sell all the pelts") or tapped.
 
+import { regarded } from './goals';
 import { hasPerk } from './growth';
 import { cellOf } from './frontier';
 import { countryOf } from './works';
@@ -33,13 +34,27 @@ function stocked(sim: Sim, id: string): number {
   return Math.max(0, n - Math.floor(((sim.state.tick - at) * USED) / DAY_LENGTH));
 }
 
+/** Does whoever this price is had of think well of the hero: for their name, or for something done for them? */
+const friendly = (sim: Sim, id: string): boolean => {
+  const who = id.split('.')[0];
+  return !!(sim.content.chars[who] || who === 'folk') && (regarded(sim, 'price') || !!countryOf(sim)?.thanks(sim, who));
+};
+/** The first time any of them does it, that they do is said. */
+function kindly(sim: Sim, id: string): void {
+  if (!friendly(sim, id) || sim.state.flags['priced.kindly']) return;
+  sim.state.flags['priced.kindly'] = true;
+  sim.note(sim.text('priceKind'));
+}
+
 /** What a thing costs, or fetches, as things stand. */
 export function priceOf(sim: Sim, id: string): number {
   const p = sim.content.prices?.[id];
   if (!p) throw new Error(`No price: ${id}`);
   const n = p.base + (p.by ?? []).reduce((sum, b) => sum + (all(sim, b.if) ? b.add : 0), 0);
-  if (!p.fetches) return Math.max(1, n);
-  return Math.max(1, n - (hasPerk(sim, 'fairdealing') ? 0 : Math.floor(stocked(sim, id) / FILL)));
+  // Somebody they think well of is let have a thing for a silver less, and given one more.
+  const kind = friendly(sim, id) ? 1 : 0;
+  if (!p.fetches) return Math.max(1, n - kind);
+  return Math.max(1, n + kind - (hasPerk(sim, 'fairdealing') ? 0 : Math.floor(stocked(sim, id) / FILL)));
 }
 
 /** An amount of silver as a rule gives it: a number, or a price by name, with its sign ("-halla.potion"). */
@@ -51,6 +66,7 @@ export function silver(sim: Sim, amount: number | string): number {
 /** Silver paid or taken by a rule. */
 export function pay(sim: Sim, amount: number | string): void {
   sim.p.gold = Math.max(0, sim.p.gold + silver(sim, amount));
+  if (typeof amount === 'string') kindly(sim, amount.replace(/^[+-]/, ''));
 }
 
 /** What was sold, once the whole of the sale has been told: the buyer has one more of it by them. */

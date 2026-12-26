@@ -7,12 +7,16 @@
 // be done with each thing in it, and what can be brewed, made, cooked and cast are opened with
 // everything in the pack, in each of the saved games as well as a new one.
 
-import { bagRows, itemActions, weighed } from '../src/engine/commands';
+import { bagRows, command, itemActions, weighed } from '../src/engine/commands';
+import { holds } from '../src/engine/country';
 import { ROW } from '../src/engine/font';
 import { Sim } from '../src/engine/sim';
 import type { ChoiceRow, GameState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { choices } from '../src/game/data/choices';
+import { raise } from '../src/game/data/raise';
+import { finished } from './finished';
 
 const ASKED = ['brew', 'make', 'cook', 'sew', 'forge', 'carve', 'cast', 'trade', 'sell', 'buy', 'give', 'read', 'tell news', 'work'];
 
@@ -32,6 +36,22 @@ export function cutRows(saves: { name: string; state: GameState }[] = []): Cut {
       if (r.rows) rows(r.rows, `${where} / ${r.label}`);
     }
   };
+  // What a work puts to the player at each stage, and whom it might have to help; and what comes out of a full pack.
+  for (const [id, stages] of Object.entries(choices)) stages.forEach((s, n) => s.ways.forEach((w) => put(`${w.label}: ${w.but}`, `${id}, stage ${n + 1}`)));
+  const R = raise.words;
+  for (const [a, b] of [['stormRope', 'stormRopeBut'], ['stormStay', 'stormStayBut'], ['stormHome', 'stormHomeBut'], ['stormLeave', 'stormHomeBut'], ['tornGo', 'tornGoBut'], ['tornStay', 'tornStayBut']] as const) put(`${R[a]}: ${R[b]}`, 'a storm, or trouble at home');
+  const { sim: end } = finished(7);
+  for (const h of holds(end)) end.state.flags[`helped.${h.id}`] = 1;
+  for (const w of raise.works) {
+    end.enterRoom(w.room, 160, 160);
+    end.state.flags[`pass.${w.room}`] = true;
+    end.rs.actors = [];
+    for (const line of [w.say, choices[w.id][0].ways[0].say, 'ask for hands']) {
+      command(end, line);
+      for (const e of end.drain()) if (e.t === 'choose') rows([{ label: e.title }, ...e.rows], `${w.id}: ${line}`);
+    }
+  }
+  for (const it of Object.values(content.items)) if (it.weight && !it.keep && it.kind !== 'potion') put(end.text('makeRoom', end.named(it.id, 3, true)), 'a full pack');
   for (const { name, state } of states) {
     const sim = new Sim(content, { behaviours, ...(state ? { saved: structuredClone(state) } : {}) });
     for (const c of Object.values(content.chars)) for (const m of c.menu ?? []) put(sim.fill(m.label), `${name}: ${c.name}`);
