@@ -1206,6 +1206,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // the way everybody goes to the passes, too narrow to go round anybody keeping it, and whoever
   // holds the passes does not share it.
   if (walls.length && !hold) for (let k = spawns.length - 1; k >= 0; k--) if (!c.enemies[spawns[k].kind]?.undead && c.enemies[spawns[k].kind]?.ai !== 'prey') spawns.splice(k, 1);
+  // A bear shares its ground with nobody, and wolves know better than to ask.
+  if (spawns.some((sp) => sp.kind === 'bear')) for (let k = spawns.length - 1; k >= 0; k--) if (c.enemies[spawns[k].kind]?.spec.body === 'wolf') spawns.splice(k, 1);
   const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
   // Where the ground keeper's den holds bones of its own, the country's other bones keep away from it.
   let remains = false;
@@ -1353,7 +1355,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // By day there may be game, for anyone with a bow and the patience to use it.
   const game = f.game?.[biome];
   const rare = f.rareGame && depth >= f.rareGame.minDepth && roll() < f.rareGame.odds ? f.rareGame.kind : null;
-  if (game && !bare && roll() < 0.45 && !deadRoad) spawns.push({ id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' });
+  if (game && !bare && roll() < 0.45 && !deadRoad) {
+    const it: SpawnDef = { id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' };
+    // (None of it grazes under the noses of wolves, or of a bear.)
+    if (!dwellers.some((sp) => ['wolf', 'bear'].includes(c.enemies[sp.kind]?.spec.body ?? ''))) spawns.push(it);
+  }
 
   // After dark, something else is abroad as well.
   const night = f.life.night;

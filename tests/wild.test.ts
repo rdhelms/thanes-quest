@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
 import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
 import { tellings } from '../src/engine/glimpse';
-import { setJob, wantsDoing, wayTo } from '../src/game/behaviours';
+import { setJob, wantsDoing } from '../src/game/behaviours';
+import { toward } from '../src/engine/frontier';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { game, type, walk } from './helpers';
@@ -272,7 +273,7 @@ describe('the marches', () => {
     // The pass she names is one, and is the way to go.
     const pass = passBetween(content, at, f.grid.dolmen)!;
     expect(isPass(content, pass[0], pass[1])).toBe(true);
-    expect(said).toContain(`the gap through it is ${wayTo(pass[0] - at[0], pass[1] - at[1])} of here`);
+    expect(said).toContain(`the gap through it is ${toward(pass[0] - at[0], pass[1] - at[1])} of here`);
   });
 
   it('keeps everything the first story needs inside the first march, and the rest where the second says it is', () => {
