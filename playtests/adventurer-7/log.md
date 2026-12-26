@@ -94,3 +94,25 @@ CORRECTION: the "corpse" by the table is a bearskin with "Two children, asleep i
 Carrying "Gorm had just got out of bed" to all three: three different payoffs, all funny. "I KNEW he was in his nightshirt." "Eyvind said it was a sort of coat." This system is the best thing in the game so far.
 Bought torch, draught, slept. Halla: "There are vaults out there, they say, under the old towers." TOLD: vaults under old towers.
 Marta said "there and back in a day". Off south. WANT to, though I notice nobody has hurried me and I've slept a night while a child lies dying.
+
+### 13:07
+Watchtower. The stone gives a word: "It is ISKA: stillness. Said, it holds whatever is near you, for as long as you hold still yourself." 
+So THAT's it. Marta sits by the pallet, not moving, lips moving with a word you can't catch, frost leaning in to her. She's holding Tova on the edge of dying, and holding everybody's fire down with her. Nine days without moving. The game let me do that sum myself. This is the nearest thing to a wow yet. And the two little girls Fenn taught by this stone = Marta and Runa.
+Camper: hostile robber number two, "Everything in this camp was somebody else's once, and none of it was ever yours." Nice line, but he reads like a repeat of the bandits, and he won't talk.
+"There is nothing inside but snow, bird bones and a great deal of sky." Good. But Halla sold me a torch on "vaults out there under the old towers". Not this one, then?
+Far view: "a hut with smoke going up from it showing six ridges off" while everyone says there's one chimney smoking in the valley. Outside the valley maybe. Keep.
+
+### 13:08
+Said ISKA by the tower: "each flake stops where it is, and hangs in the air like seed in a jar"... and then "the campfire lies down flat on its sticks, and the warmth goes out of your fingers as if somebody had drawn it out on a thread." THE CAMPFIRE LIES DOWN FLAT. I said "oh!" out loud. The clue is given by doing it myself. Best moment of the game so far and it's pure Sierra: a word, typed, and the penny drops. WOW, small w.
+
+### 13:08
+Runa's a relief: her own voice, dry and bossy. Told her about Gorm taking in the robbers: "Put your tongue out." She looks. "No. You're well. Then it's true." Ha!
+"You cannot remember having seen her breathe." "If," you say. "If," says Runa. Good.
+"Marta traced it and went white... and that night the milk froze in her mother's pail... You've had your hand on it. Then go and look at that hall again." She's more or less told me now. I'd rather she hadn't said the last sentence.
+Typed "tell runa that marta is holding the girl with iska" (I've WORKED IT OUT, I want to say so!) and got: "It wants time. Everything wants time. That's most of what I sell." The game taught me the answer and couldn't hear me say it. Pity.
+The cup: "I thought it was for whoever came in from the cold last. Then one night I came in from the cold last, and it wasn't." Lovely.
+
+### 13:09
+Off the path between ford and tower: a corner of worked wood in the ice, prints going "round and round the drift, the way you go round a place you mean to find again". Chopped it out: "17 silver in a cloth bag, and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." Six words that did more than most cutscenes. Worth it. Skyrim's chests never made me feel like a thief.
+Button reads "Look cairn": broken English on a button.
+Now following a "slow wheel of ravens" to the east because the game pointed at it.
