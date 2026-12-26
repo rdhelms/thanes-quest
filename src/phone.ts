@@ -23,8 +23,8 @@ import { steering, unwrap } from './touch';
 import './phone.css';
 
 export interface Phone {
-  /** The page has been laid out: how much of it can be seen, and how far down the picture's own foot is. */
-  fitted(seen: number, ground: number): void;
+  /** The page has been laid out: how much of it can be seen, how far down the picture's own foot is, and how far down the ground can be walked on. */
+  fitted(seen: number, ground: number, foot: number): void;
   /** Run with every frame. */
   frame(): void;
 }
@@ -127,12 +127,12 @@ function drawingFor(o: Offer): Glyph {
   return 'hand';
 }
 
-export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, tap: (e: PointerEvent) => void): Phone {
+export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void): Phone {
   const root = document.documentElement;
   root.classList.add('touch');
   // The offers carry no numbers here, so a keyboard's digits are only digits.
   shell.digits = false;
-  shell.startHint = 'Slide your thumb on the left to walk, or tap where you want to go.';
+  shell.startHint = 'Slide your thumb on the left to walk. Tap people to talk to them.';
   shell.helpText = 'helpPhone';
   shell.boards = true;
   const at = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -198,8 +198,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   stick.setAttribute('aria-label', 'Walk');
   const steer = steering(shell);
   let held: { id: number; x: number; y: number } | null = null;
-  /** Where and when the thumb came down: one that only touches, and goes, is a tap on the ground behind the stick. */
-  let came = { x: 0, y: 0, at: 0, still: false };
   const lean = (dx: number, dy: number): void => {
     const far = Math.hypot(dx, dy);
     const k = far > 40 ? 40 / far : 1;
@@ -222,7 +220,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const x = Math.max(58, e.clientX - r.left);
     const y = Math.min(r.height - 62, Math.max(58, e.clientY - r.top));
     held = { id: e.pointerId, x: r.left + x, y: r.top + y };
-    came = { x: e.clientX, y: e.clientY, at: e.timeStamp, still: true };
     ring.style.left = `${x}px`;
     ring.style.top = `${y}px`;
     stick.classList.add('on');
@@ -230,7 +227,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   });
   stick.addEventListener('pointermove', (e) => {
     if (held?.id !== e.pointerId) return;
-    if (Math.hypot(e.clientX - came.x, e.clientY - came.y) > 10) came.still = false;
     const [dx, dy] = [e.clientX - held.x, e.clientY - held.y];
     // A thumb that slides on past the rim takes the stick along with it, so turning back is quick.
     const far = Math.hypot(dx, dy);
@@ -242,9 +238,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   });
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
     stick.addEventListener(t, (e) => {
-      if (held?.id !== e.pointerId) return;
-      letGo();
-      if (t === 'pointerup' && came.still && e.timeStamp - came.at < 260) tap(e);
+      if (held?.id === e.pointerId) letGo();
     });
 
   // --- the right thumb: the sword and the shield, and the flask and the runes within reach of it
@@ -365,6 +359,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   });
 
   const rime = el('div', 'rime');
+  // Where the ground ends the place stops to the eye as well; and as the hero comes down to it, the
+  // edge lights under him where there is a way on.
+  const south = el('div', 'south');
+  at('view').append(el('div', 'end'), south);
   stage.append(el('div', 'dusk'), rime, el('div', 'blood'), stick, plus, top, write, deeds, arms, veil, box, desk);
   stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -648,12 +646,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     const now = performance.now();
     const here = on?.dataset.line ?? null;
     const meant = steady.meant(now, e.clientX, e.clientY, here);
-    if (meant === null) steady.walked(now, e.clientX, e.clientY);
     if (here) pressing = e.pointerId;
     if (meant === here) return;
     e.stopPropagation();
     e.preventDefault();
-    if (meant === null) return tap(e);
     const lift = (u: PointerEvent): void => {
       if (u.pointerId !== e.pointerId) return;
       for (const t of ['pointerup', 'pointercancel'] as const) document.removeEventListener(t, lift, true);
@@ -675,7 +671,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (shell.modal) return void (boxed = true);
     const sim = shell.sim;
     const p = sim.p;
-    // A box has gone: whoever is still tapping through it is not walking off, or pressing what has come up under it.
+    // A box has gone: whoever is still tapping through it is not pressing what has come up under it.
     if (boxed) (boxed = false), (slots = []), steady.answered(performance.now(), { left: 0, top: 0, right: 1e5, bottom: 1e5 });
     if (pressing !== null) return;
     if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false), (slots = []);
@@ -698,15 +694,13 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     // As many as there is room for under the picture, over the buttons: two at least, three at most.
     const taken = 18 + (!flask.hidden || !runes.hidden ? 162 : armed ? 98 : 0);
     const room = root.classList.contains('sideways') ? Math.max(1, Math.min(3, Math.floor((size.visible - 60 - taken) / 54))) : Math.max(2, Math.min(3, Math.round((size.visible - size.ground - taken) / 54)));
-    // Over the sword, each keeps its place for as long as it stands. (Nothing comes up where somebody
-    // is tapping their way along the ground: their next tap would be on it.)
+    // Over the sword, each keeps its place for as long as it stands.
     // (Measured again only when what places it has changed: to measure it is to have the page laid out.)
     const lies = `${root.className}/${stage.className}/${size.visible}`;
     if (lies !== foot.lies) foot = { lies, at: deeds.getBoundingClientRect() };
     const r = foot.at;
-    const still = !danger && steady.tapping(performance.now(), { left: r.right - 262, right: r.right, top: r.bottom - room * 54, bottom: r.bottom });
     const lines = here.filter((o) => !tucked(o)).map((o) => o.line);
-    slots = still && slots.length ? slots.map((l) => (l !== null && lines.includes(l) ? l : null)) : still ? Array(room).fill(null) : places(slots, lines, room);
+    slots = places(slots, lines, room);
     const list = runesOpen || all;
     const shown = runesOpen ? magic : all ? here : slots.flatMap((l) => here.filter((o) => o.line === l));
     const extra = !runesOpen && here.length > shown.length;
@@ -759,7 +753,6 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
   let areas: { left: number; top: number; right: number; bottom: number }[] = [];
   let stood = '';
   let lifted = 0;
-  let settling = 0;
   let prizeTill = 0;
   let prizeShown = 0;
   let lay: Modal | undefined;
@@ -775,19 +768,15 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (root.classList.contains('typing')) up = Math.max(ground, ground + (shell.view.p.y + 9 - 168) * row) - (visible - 112);
     if (shell.modal && kind.startsWith('talk') && box.clientHeight) up = Math.max(up, ground - (168 - Math.min(footOf(), shell.view.p.y + 9)) * row - (box.offsetTop - 6));
     up = Math.round(Math.max(0, Math.min(ground - 200, up)));
-    // Only what can be seen of the ground is drawn: more of it from the moment the picture starts to rise, and less once it has come down.
-    const rows = Math.ceil((visible + up) / (ground / (renderer.extra.up + PH))) - renderer.extra.up - PH + 1;
-    clearTimeout(settling);
-    if (rows >= renderer.shown || renderer.shown === Infinity) renderer.shown = rows;
-    else settling = window.setTimeout(() => (renderer.shown = rows), 300);
     if (up === lifted) return;
     lifted = up;
     at('view').style.transform = up ? `translateY(${-up}px)` : '';
   };
 
   return {
-    fitted(visible, ground) {
+    fitted(visible, ground, foot) {
       stage.style.setProperty('--ground', `${ground}px`);
+      at('view').style.setProperty('--foot', `${foot}px`);
       stage.style.height = `${visible}px`;
       // With the keyboard up the picture is drawn up behind it, so that the hero stands over the line.
       size = { visible, ground, width: window.innerWidth };
@@ -827,6 +816,9 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
         const a = areas[i];
         e.classList.toggle('behind', walks && hx + 14 > a.left && hx - 14 < a.right && hy > a.top && hy - 34 * point < a.bottom);
       });
+      const near = !m && !!shell.sim.room.exits?.s && footOf() - p.y < 34;
+      south.classList.toggle('show', near);
+      if (near) south.style.left = `${Math.round((p.x - renderer.view.x) * point)}px`;
       const jolt = shell.uiTick < shell.jolt.until && shell.jolt.hurt;
       stage.classList.toggle('hurt', jolt);
       // (In hundredths, so that the page has something to do only when there is something to see.)

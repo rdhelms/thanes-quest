@@ -1,7 +1,7 @@
 // What lies over and under the picture. The picture is wider than it is tall; a phone held upright
-// is the other way about, and shows the same place with more of its sky (or its roof) above and the
-// ground running on toward the eye below. The first few rows of that ground can be walked on (see
-// `deep` in scene.ts); the rest is only drawn.
+// is the other way about, and shows the same place with more of its sky (or its roof) above and, if
+// there is still height to spare, the ground running on toward the eye below, as far as it can be
+// walked on (see `deep` in scene.ts).
 
 import { Near, NearFbm, bayer4, clamp, fbm, hash2, vnoise } from './noise';
 import { R, blendThreshold, sceneColour } from './palette';

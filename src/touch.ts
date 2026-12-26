@@ -165,26 +165,21 @@ export function unwrap(text: string, cols: number): string {
 
 /**
  * A tap or a click on the picture answers a message or picks a row from a list; and with nothing
- * open, it goes to the spot, or deals with who or what is there. For fingers and for mice alike.
+ * open, it deals with who or what is there. The ground is not walked by pointing at it. For fingers and for mice alike.
  */
-export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): { tap: (e: PointerEvent) => void } {
+export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanvasElement): void {
   /** Where in the framebuffer a pointer is: the canvas may hold only a part of it, larger. */
   const at = (e: PointerEvent): [number, number] => {
     const r = canvas.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * canvas.width + renderer.view.x, ((e.clientY - r.top) / r.height) * canvas.height + renderer.row0];
   };
-  /** Where in the picture a pointer is, or null if it is on the lines above or below it. */
+  /** Where in the picture a pointer is, or null if it is above or below it. */
   const spot = (e: PointerEvent): [number, number] | null => {
     const [fx, fy] = at(e);
     let [x, y] = [fx, fy - 8];
-    // The sky drawn on over the picture is still the sky: the way on, over the skyline.
-    if (renderer.bare && y < 0) y = 0;
-    // And all the ground past where it can be walked on is the way out over the foot of it; as what
-    // lies to either side of the picture, on a wide screen, is the way out over that side.
-    if (renderer.bare) (y = Math.min(y, footOf() - 1)), (x = Math.max(0, Math.min(319, x)));
     return y >= 0 && y < footOf() ? [Math.round(x), Math.round(y)] : null;
   };
-  // A mouse shows a hand over anybody or anything that a click would do more than walk to.
+  // A mouse shows a hand over whatever a click would do something to.
   canvas.addEventListener('pointermove', (e) => {
     const at = e.pointerType === 'mouse' ? spot(e) : null;
     canvas.style.cursor = at && shell.aim(...at) ? 'pointer' : '';
@@ -216,8 +211,7 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
       return;
     }
     if (!m) {
-      // With nothing to answer, pointing at the picture means: go there, and talk to whoever or
-      // take or look at whatever was pointed at.
+      // With nothing to answer, pointing at somebody or something means: talk to them, take it, look at it.
       const at = spot(e);
       if (at) shell.point(...at, e.pointerType !== 'mouse');
       return;
@@ -244,7 +238,5 @@ export function setupPointer(shell: Shell, renderer: Renderer, canvas: HTMLCanva
     }
     shell.press();
   });
-  // A tap that something lying over the picture (the thumbstick) had no use for.
-  return { tap: (e) => { const to = spot(e); if (to && !shell.modal) shell.point(...to, true); } };
 }
 

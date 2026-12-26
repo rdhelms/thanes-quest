@@ -28,7 +28,7 @@ export const SW = 320;
 export const SH = 200;
 const PIC_Y = 8;
 /** Rows kept to draw on under the picture, for whoever is walking on the ground there. */
-const ROOM = 32;
+const ROOM = 44;
 
 const facingOf = (d: Dir): Facing => (d === 'left' || d === 'right' ? 'side' : d);
 const beast = (spec: CharSpec): boolean => !!spec.body && spec.body !== 'human';
@@ -111,18 +111,13 @@ export class Renderer {
   private cam = { x: 0, room: '', at: 0 };
   /**
    * Rows of the place to draw beyond the picture, over it (more sky, or a high roof) and under it
-   * (the ground running on toward the eye). A phone held upright is taller than the picture is, and
-   * fills the rest of its screen with them.
+   * (the ground running on toward the eye, as far as it can be walked on). A phone held upright is
+   * taller than the picture is, and shows them down to where the controls are.
    */
   extra = { up: 0, down: 0 };
-  /** How many of the rows under the picture anybody may be drawn on: those that can be walked on, and a little over. */
+  /** How many of the rows under the picture anybody may be drawn on: those that can be walked on. */
   private get low(): number {
-    return this.bare ? Math.min(deep + 3, this.extra.down, ROOM) : 0;
-  }
-  /** How many of the rows under the picture are in sight: the rest of them are past the foot of the screen, until the picture is lifted, and are not kept up with. */
-  shown = Infinity;
-  get under(): number {
-    return Math.min(this.extra.down, Math.max(this.low, this.shown));
+    return this.bare ? Math.min(deep, this.extra.down, ROOM) : 0;
   }
   /** What is drawn on those rows just now, `extra.up` rows and `extra.down` rows of indexed colour. */
   top = new Uint8Array(0);
@@ -316,7 +311,7 @@ export class Renderer {
       this.top.set(top);
       this.lost.done = true;
     }
-    beyond(this.foot, this.under, 0, (y) => Math.min(PH + y, FAR - 1));
+    beyond(this.foot, this.extra.down, 0, (y) => Math.min(PH + y, FAR - 1));
     for (let y = 0; y < PH; y++) {
       if (windy && !(y & 3)) gust(y);
       losePoints(fb, PIC_Y * SW, y * PW + from, from, to, pale, gusts, enough, (y & 3) * 4, across, feet, along);
@@ -352,7 +347,7 @@ export class Renderer {
     if (this.top.length !== up * PW) this.top = new Uint8Array(up * PW);
     if (this.foot.length !== down * PW) this.foot = new Uint8Array(down * PW);
     if (dark) return void (this.top.fill(UI.black), this.foot.fill(UI.black));
-    const b = this.aroundNow(key, def, sc, grey, this.under);
+    const b = this.aroundNow(key, def, sc, grey, down);
     // (Under cloud, in a fog or a storm, all of the sky up there is lost in it, and always looks the same.)
     const v = this.sky;
     const pall = v?.cloud && v.sight ? `${v.kind}|${v.sight}` : '';
@@ -362,12 +357,11 @@ export class Renderer {
     }
     this.lost = pall ? b.lost! : null;
     this.top.set(this.lost?.done ? this.lost.top : b.top);
-    this.foot.set(b.foot.subarray(0, this.under * PW));
+    this.foot.set(b.foot);
   }
   /**
    * Make a place's picture ready before it is come to (src/ahead.ts), a little at a time, so that
-   * nothing is held up on the way in; and of the place the hero is in, the ground that will be seen
-   * if the picture is lifted.
+   * nothing is held up on the way in.
    */
   *ready(sim: Sim, id: string): Generator<void> {
     const def = roomOf(sim.content, id)?.scene;
@@ -387,11 +381,10 @@ export class Renderer {
     if (sky?.sight) this.feetOf(sc, def.horizon ?? 60), yield;
     if (!this.bare) return;
     const b = this.aroundOf(key, def, sc, grey);
-    const rows = id === sim.state.room ? this.extra.down : this.under;
     while (b.sky && !b.sky.next().done) yield;
     b.sky = undefined;
-    while (b.rows < rows) {
-      const to = Math.min(rows, b.rows + 8);
+    while (b.rows < this.extra.down) {
+      const to = Math.min(this.extra.down, b.rows + 8);
       below(sc, def, b.foot, b.rows, to);
       b.rows = to;
       yield;
@@ -1338,7 +1331,7 @@ export class Renderer {
     }
 
     if (clear) {
-      const { extra: { up }, under: down } = this;
+      const { extra: { up, down } } = this;
       const [x0, x1] = [this.view.x, this.view.x + this.view.w];
       const [now, was] = [new Int32Array(fb.buffer, PIC_Y * SW, clear.length >> 2), new Int32Array(clear.buffer)];
       for (let y = 0; y < PH; y++)

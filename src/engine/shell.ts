@@ -918,33 +918,26 @@ export class Shell {
     return keeping(this.sim, a);
   }
 
-  /** What pointing at this spot in the picture would do, in a few words; null where it would only walk there. */
+  /** What pointing at this spot in the picture would do, in a few words; null where it would do nothing. */
   aim(x: number, y: number): string | null {
-    return this.modal ? null : this.under(x, y)?.label ?? null;
+    return this.modal ? null : this.under(x, y)?.label ?? (this.doorAt(x, y) ? 'Go through the door' : null);
   }
 
   /**
    * The player has pointed at a spot in the picture (a click, a tap). On somebody: walk over and
-   * talk to them. On a thing: walk over and take it, or look at it if it is not to be taken. On
-   * something that means harm: strike if it is within the blow, and otherwise close with it.
-   * Anywhere else it is `walkTo`: bare ground, a door, the way off the edge of the picture.
+   * talk to them. On a thing: walk over and take it, or look at it from here if it is not to be
+   * taken. On a door: go through it. On something that means harm: strike if it is within the blow,
+   * and otherwise close with it. On anything else, bare ground above all, it does nothing: walking
+   * is for the arrow keys and the thumbstick.
    */
   point(x: number, y: number, loose = false): void {
     if (this.modal || this.content.partial) return;
     // A finger that only nearly covers somebody or something means them, unless it is on a door.
-    let at = this.under(x, y) ?? (loose && !this.doorAt(x, y) ? this.under(x, y, true) : null);
-    // At the very foot or side of the picture, the way on comes before a thing lying there: a
-    // thumb at the edge means to go, and a stone in the gap must not stop it. Not before somebody.
-    const edge = this.edgeAt(x, y);
-    if (edge && edge !== 'n' && (at?.k === 'look' || at?.k === 'take')) at = null;
+    const door = this.doorAt(x, y);
+    const at = this.under(x, y) ?? (loose && !door ? this.under(x, y, true) : null);
+    if (!at && !door) return;
     this.tally.pointed++;
-    if (!at) {
-      // Pointing at a building or a tree standing in the scene means: go to the foot of it, in
-      // front, and not round behind it to wherever is nearest the spot pointed at.
-      const foot = this.sim.scene().pri[Math.max(0, Math.min(PH - 1, y)) * PW + Math.max(0, Math.min(PW - 1, x))];
-      if (foot > y && !this.edgeAt(x, y) && !this.doorAt(x, y)) y = Math.min(PH - 3, foot + 2);
-      return this.walkTo(x, y);
-    }
+    if (!at) return this.walkTo(x, y);
     if (at.k === 'fight') {
       // The arc of a swing, as the fight reckons it. With a bow, whatever is pointed at is shot at.
       const p = this.sim.p;
@@ -963,12 +956,7 @@ export class Shell {
       else this.walkTo(Math.round(at.foe.x), Math.round(at.foe.y));
     } else if (at.k === 'look') {
       this.eyed = at.eyed ?? null;
-      // Looking is done from where one stands, so nothing would walk the player over for it.
-      // That is done here, and the look is taken on arriving, with the thing in reach to be tried.
-      this.bound = this.errand = null;
-      this.tries = 0;
-      if (this.sim.within(at.x, at.y, at.d)) this.queue.push({ t: 'say', line: at.line });
-      else this.goFor(at);
+      this.send(at.line);
     } else this.send(at.line);
   }
 

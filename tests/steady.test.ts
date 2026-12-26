@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Shell } from '../src/engine/shell';
 import type { ActorState } from '../src/engine/types';
-import { places, GRACE, Steady, TAPPING, type Spot } from '../src/steady';
+import { places, GRACE, Steady, type Spot } from '../src/steady';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import { game } from './helpers';
@@ -52,15 +52,6 @@ describe('the row over the sword', () => {
     expect(s.meant(1100, 150, 510, null)).toBe(undefined);
     expect(s.meant(1100, 150, 900, null)).toBe(null);
     expect(s.meant(1000 + GRACE, 150, 510, null)).toBe(null);
-  });
-
-  it('waits while somebody is tapping their way along where it would come up', () => {
-    const s = new Steady();
-    s.walked(0, 150, 510);
-    expect(s.tapping(TAPPING - 1, at('', 500))).toBe(true);
-    expect(s.tapping(TAPPING, at('', 500))).toBe(false);
-    s.walked(1000, 20, 510);
-    expect(s.tapping(1001, at('', 500))).toBe(false);
   });
 });
 

@@ -28,8 +28,6 @@ export interface Spot { line: string; left: number; top: number; right: number; 
 
 /** A tap means what was under it this long before, in ms: whatever has come since, nobody has had time to read. */
 export const GRACE = 350;
-/** How long the row is left as it is after a tap on the ground near it, in ms: somebody tapping their way along is about to tap there again. */
-export const TAPPING = 700;
 
 type Area = Omit<Spot, 'line'>;
 const inside = (a: Area, x: number, y: number): boolean => x >= a.left && x < a.right && y >= a.top && y < a.bottom;
@@ -39,7 +37,6 @@ export class Steady {
   private rows: { at: number; spots: Spot[] }[] = [];
   /** Where a tap is one tap too many, and until when. */
   private spent: { area: Area; till: number } | null = null;
-  private ground: { x: number; y: number; at: number } | null = null;
 
   /** The row has just changed, and this is how it stands. */
   shown(now: number, spots: Spot[]): void {
@@ -67,16 +64,6 @@ export class Steady {
     const then = [...this.rows].reverse().find((r) => r.at <= now - GRACE);
     if (!then) return here;
     return then.spots.find((s) => inside(s, x, y))?.line ?? null;
-  }
-
-  /** A tap on the ground. */
-  walked(now: number, x: number, y: number): void {
-    this.ground = { x, y, at: now };
-  }
-
-  /** Is somebody tapping their way along just here, where the row would come up? */
-  tapping(now: number, area: Area): boolean {
-    return !!this.ground && now - this.ground.at < TAPPING && inside(area, this.ground.x, this.ground.y);
   }
 }
 

@@ -23,7 +23,7 @@ async function phone(browser, [width, height]) {
     window.did = [];
     window.may = (...lines) => (shell.suggest = () => (shell.modal ? [] : lines.map((l) => ({ line: l, label: l }))));
     shell.submit = (l) => window.did.push(l);
-    shell.point = () => window.did.push('walk');
+    shell.point = () => window.did.push('point');
     window.may('look');
   });
   const cdp = await ctx.newCDPSession(page);
@@ -71,26 +71,15 @@ async function phone(browser, [width, height]) {
   await tap(await middle('use the coal'));
   expect('landing on it once it has been there to be seen', await did(), ['use the coal']);
 
-  // Where there was only ground, a tap that lands on something just come is a step, as it was meant for.
+  // Where there was only ground, a tap that lands on something just come does nothing, as it would have.
   await settle('look');
   const top = await (async () => { await settle('take b', 'look'); const m = await middle('take b'); await settle('look'); return m; })();
   await may('use the coal', 'look');
   await wait(130);
   await tap(top);
-  expect('walking, as something comes up', await did(), ['walk']);
+  expect('on bare ground, as something comes up', await did(), []);
 
-  // Tapping along the ground where the row comes up: it holds off until the tapping is done.
-  await settle('look');
-  for (let i = 0; i < 6; i++) {
-    if (i === 2) await may('use the coal', 'look');
-    await tap(top);
-    await wait(250);
-  }
-  expect('tapping the way along', await did(), Array(6).fill('walk'));
-  await wait(800);
-  expect('and once it is done, there it is', !!(await middle('use the coal')), true);
-
-  // The rest of them are opened, one is pressed, and the list folds away: a second tap there is not a step.
+  // The rest of them are opened, one is pressed, and the list folds away: a second tap there does nothing.
   await settle('talk to a', 'take b', 'ready c', 'use the coal', 'push d', 'look');
   await tap(await middle('\u2026'));
   await wait(500);
@@ -99,7 +88,7 @@ async function phone(browser, [width, height]) {
   await tap(first);
   expect('twice on a list that folds away', await did(), ['talk to a']);
 
-  // A box is read and put away: a tap too many is not a step, nor a press of what is under it.
+  // A box is read and put away: a tap too many is not a press of what is under it.
   await settle('talk to a', 'use the coal', 'look');
   const coal = await middle('use the coal');
   await page.evaluate(() => window.game.shell.message('Words.'));

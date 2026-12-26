@@ -34,14 +34,13 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
 
 ## How to play
 
-- **Arrow keys** walk. (The menu can switch this to tap-to-start, tap-to-stop.) A click or a tap on
-  the picture walks to that spot, round whatever is in the way; on a door it goes in; on a
-  building or a tree, to the foot of it. Near a side or the foot of the picture, or on the open sky
-  above the way on, it walks off into the next one; indoors, it goes out by the door. On somebody,
-  it walks over and talks to them; on a thing, it takes it, or looks at it; on something hostile,
+- **Arrow keys** walk. (The menu can switch this to tap-to-start, tap-to-stop.) Off any side of the
+  picture is the next one. The ground is not walked by clicking or tapping on it. A click or a tap
+  on somebody walks over and talks to them; on a door, goes through it; on a thing, takes it, or looks at it from
+  where you stand; on something hostile,
   it strikes if it is within the blow and closes with it if not (with a bow in hand, it shoots; one keeping to its own ground
-  and not yet come near is looked at first and gone for at a second tap, or, with something to say, spoken to). A mouse shows a hand over whatever a click would do more
-  than walk to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
+  and not yet come near is looked at first and gone for at a second tap, or, with something to say, spoken to). A mouse shows a hand over whatever a click would do
+  something to. A tap reaches a little wider than a click. In a menu, a tap off it puts it away,
   and a tap on a row that costs or fetches silver only marks it: a second tap trades.
 - **Nothing has to be typed.** Under the picture (or beside it, in a short window) is a row of
   numbered buttons offering what can be done where you stand: who to talk to, what to take or try,
@@ -114,16 +113,17 @@ about <thing>` for subjects the menu does not list. A row ending in `...` (telli
 register at Tally Gap) puts its start on the typing line for you to finish in your own words: `my
 name is ...`, `write ...`.
 
-On a phone or tablet (or with `?touch` in the address) the place fills the screen, and the controls
-lie over it (`src/phone.ts`). Slide a thumb anywhere on the lower left to walk, or tap where you want to go. Health,
+On a phone or tablet (or with `?touch` in the address) the controls are on the screen (`src/phone.ts`).
+Slide a thumb anywhere on the lower left to walk. Health,
 stamina and mana are at the top left; quests, bag, map and menu at the top right, with a red mark
 on whatever holds something new that is of use. At the lower right are the sword, the shield, the draughts and the
 runewords, and over them the two or three things most worth doing where you stand, with the rest
 behind `...`. In a fight those are the ways to answer it, and what would answer the blow that is
 coming lights up. Buttons keep their places under a thumb (`src/steady.ts`), and one that would spend the
 last of something, or silver, or carry you off, asks first (`src/engine/sure.ts`). Type opens the keyboard, to say or do anything else. Held upright, the picture is a
-window that follows the hero (and any foe near), under more sky and over more ground; held sideways it
-is the whole picture. Added to a phone's home screen, the game opens full screen.
+window that follows the hero (and any foe near), under more sky, and it ends at a clear edge above the controls: that
+edge is the way south, and lights under the hero as he comes to it if there is a way on. Held sideways it
+is the whole picture, with the controls over it. Added to a phone's home screen, the game opens full screen.
 
 Every fight starts with words: what has seen you is said under the picture, and so, now and then,
 is what is hurting you. LOOK names whatever is about and what it is doing. Nothing strikes in the
@@ -249,8 +249,8 @@ stays dead for two days and nights. What lives out in the wild keeps to its own 
 den, a camp, a roof): it warns you once in words when you come near (which stops a walk that would
 take you onto its ground), lets you by if you go round, comes only if you come on or strike it, and
 never follows you off its ground. Nobody is ever come upon inside it by walking into a screen, and
-nothing living keeps ground along the foot of a march's wall. A tap or a click walks round all of
-it, and wide of anything that has not seen you yet; where one of the dead is in the way, it stops and
+nothing living keeps ground along the foot of a march's wall. A walk made for you (a typed `go to`, or over to
+somebody pointed at) goes round all of it, and wide of anything that has not seen you yet; where one of the dead is in the way, it stops and
 lets it go by. Anything else keeps to its own business until you come near it
 or hurt it, and can be gone round; once it has seen you, it and its pack come, and wolves, bears
 and bandits run faster than you do. Turn your back and they run you down: face them, and stepping
@@ -693,7 +693,7 @@ npm run thumb            # a finger on the real page, on seven screens and a des
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
-npm run qa -- way        # a tap-only walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met
+npm run qa -- way        # a walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met
 npm run qa -- run        # a new Thane who never fights runs for it each way: how far do they get?
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
