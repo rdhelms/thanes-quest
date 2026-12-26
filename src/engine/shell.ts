@@ -86,6 +86,8 @@ interface SaveFile {
   state: GameState;
   /** When it was, by the clock on the wall (Shell.clock), if there was one. */
   at?: number;
+  /** What had been earned and learned, and not shown yet. */
+  owed?: (Gain | Aside)[];
 }
 
 /**
@@ -377,7 +379,11 @@ export class Shell {
     this.noteUntil = this.uiTick + 60;
     // A game taken up again, perhaps a day later: one line of where the story had got to.
     const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
-    if (story) this.showNote(`${sim.room.name}. ${story.name}: ${sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])])}`, 440);
+    if (story) {
+      const all = sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])]);
+      // (Where there is a board of quests to hand, with the rest of it, the first sentence is enough.)
+      this.showNote(`${sim.room.name}. ${story.name}: ${this.boards ? all.replace(/([.!?])\s.*$/s, '$1') : all}`, 440);
+    }
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -2240,7 +2246,7 @@ export class Shell {
     if (st.player.dead) return;
     const label = `${this.sim.room.name}, ${renown(this.sim).points} renown`;
     const told = this.unkept;
-    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}) } satisfies SaveFile));
+    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}), ...(this.waitingTurn.length ? { owed: this.waitingTurn } : {}) } satisfies SaveFile));
     // Whoever asks for a save is told how it went every time.
     if (!quiet && (kept || told)) this.message(this.sim.text(kept ? 'saved' : 'unkept'));
   }
@@ -2260,6 +2266,7 @@ export class Shell {
       return false;
     }
     if (gentle !== undefined) this.sim.state.flags.gentle = gentle;
+    if (Array.isArray(f.owed)) this.waitingTurn.unshift(...f.owed);
     return true;
   }
 

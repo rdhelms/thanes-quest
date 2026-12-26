@@ -439,14 +439,14 @@ export class Renderer {
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
     // Up in the air (a bird), it is drawn above its foot, and hidden only by what stands in front of where it is over.
     const by = fy - sp.oy - Math.round(lift);
-    for (let j = 0; j < sp.h; j++) {
+    // Only as much of it as is in view.
+    const last = Math.min(sp.w, this.view.x + this.view.w - bx);
+    for (let j = Math.max(0, -by), end = Math.min(sp.h, PH + this.low - by); j < end; j++) {
       const y = by + j;
-      if (y < 0 || y >= PH + this.low) continue;
-      for (let i = 0; i < sp.w; i++) {
+      for (let i = Math.max(0, this.view.x - bx); i < last; i++) {
         const c = sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
         if (!c) continue;
         const x = bx + i;
-        if (x < 0 || x >= PW) continue;
         // Far off in a fog or a storm, a figure is only a shape in it, or nothing.
         if (veil > 0 && veil > bayer4(x, y) * 0.94 + 0.03) {
           if (!(sc.pri[y * PW + x] > fy)) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);

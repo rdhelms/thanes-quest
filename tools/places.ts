@@ -1,4 +1,4 @@
-// The places the speed of the game is measured in, by tools/perf.ts and tools/work.ts: made without a browser.
+// The places the speed of the game is measured in, by tools/perf.ts and tests/work.test.ts: made without a browser.
 
 import { roomOf, wildId } from '../src/engine/frontier';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';

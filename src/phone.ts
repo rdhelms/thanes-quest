@@ -679,7 +679,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (boxed) (boxed = false), (slots = []), steady.answered(performance.now(), { left: 0, top: 0, right: 1e5, bottom: 1e5 });
     if (pressing !== null) return;
     if (where !== sim.state.room) (where = sim.state.room), (all = false), (runesOpen = false), (slots = []);
-    const { here, magic, asks } = sim.holding(() => atHand(shell));
+    const { here, magic, asks, tucked } = sim.holding(() => atHand(shell));
     const danger = shell.danger;
     const armed = !!p.weapon || danger;
     const bow = sim.content.items[p.weapon ?? '']?.kind === 'bow';
@@ -705,12 +705,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void, 
     if (lies !== foot.lies) foot = { lies, at: deeds.getBoundingClientRect() };
     const r = foot.at;
     const still = !danger && steady.tapping(performance.now(), { left: r.right - 262, right: r.right, top: r.bottom - room * 54, bottom: r.bottom });
-    const lines = here.map((o) => o.line);
+    const lines = here.filter((o) => !tucked(o)).map((o) => o.line);
     slots = still && slots.length ? slots.map((l) => (l !== null && lines.includes(l) ? l : null)) : still ? Array(room).fill(null) : places(slots, lines, room);
     const list = runesOpen || all;
     const shown = runesOpen ? magic : all ? here : slots.flatMap((l) => here.filter((o) => o.line === l));
     const extra = !runesOpen && here.length > shown.length;
-    const now = (runesOpen ? magic.map((o) => o.line) : all ? lines : slots).join('|') + (list ? '-' : extra ? '+' : '') + [r.right, r.bottom];
+    const now = (runesOpen ? magic.map((o) => o.line) : all ? here.map((o) => o.line) : slots).join('|') + (list ? '-' : extra ? '+' : '') + [r.right, r.bottom];
     const buttons = shown.map((o) => offerButton(o, runesOpen ? 'rune' : drawingFor(o)));
     shown.forEach((o, i) => {
       buttons[i].classList.toggle('asks', asks(o));
