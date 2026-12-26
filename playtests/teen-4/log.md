@@ -495,10 +495,40 @@ I'm not stopping. The gate is RIGHT THERE.
 ### 6 h 01 to 6 h 05: the bear that isn't there
 - The MAP has gone green too, with smoke coming out of the houses. shots/map-is-green.png. Somebody cared.
 - Grey Crags AGAIN, at night this time in case he only comes out at night. Raining. "The Grey Crags. This is the place marked on your map." No bear. "look for the bear" -> "You see nothing like that here." Shouted: "Something up there may have heard it." Nope. Searched the bones, 6 silver.
-- Looked it up. (I'd google this for sure.) Hint book, "Where is the Greyback?": clue 1 "The journal says where he dens", clue 2 "the den is in that direction", clue 3 "Go to the den the journal names and kill the bear". I'M AT THE DEN. I've been to the den three times. Useless. DOESN'T FIT: the quest list, the map flag, the place's own sign and the hint book all say he's here and he isn't. Cost: about 15 minutes over the whole game, and it's the only quest left on my list so it's where I end. Rubbish last thing to do in a game that good.
+- Looked it up. (I'd google this for sure.) Hint book, "Where is the Greyback?": clue 1 "The journal says where he dens", clue 2 "the den is in that direction", clue 3 "Go to the den the journal names and kill the bear". I'M AT THE DEN. I've been to the den twice, day and night. Useless. DOESN'T FIT: the quest list, the map flag, the place's own sign and the hint book all say he's here and he isn't. Cost: about 15 minutes over the whole game, and it's the only quest left on my list so it's where I end. Rubbish last thing to do in a game that good.
 - There was a dark lump under the "Climb to the top" button and I thought it was HIM hiding under the button. It was mud. The buttons cover the bottom of the picture.
 
 ## Stopped (6 h 05 by the clock, second evening)
 - Doing: standing in the rain looking for a bear.
 - Why: the bear, mostly. Also it's stupidly late, I said "one more thing" at the gate and that was an hour and a half ago. And the story's over, and everything left is a bear that's not there and robbers who are nice. I'm full. It's a good stop, like finishing a book, but the bear made it end on a shrug and not on the sea.
 - Would I open it tomorrow without anyone telling me? Honest answer: I'd THINK about it all day. I'd probably open it once to show somebody the dark tower. To play on my own? No. The list has nothing on it I want. If there was "find Asgerd's mother" on it I'd be back before breakfast. So: NO, that's the end. I'd start it again from the beginning in a month or two and say SOL to everything.
+
+---
+
+# When you finish
+
+## From memory
+
+You start with nothing, not even a name, and there's one house with smoke. The inn lady (Halla) has the only fire. Marta, the Elder, is horrible and funny and she says "Who would miss you?" and you say nobody and she says "Good". She sends you to get medicine for Tova who's seven. Tova calls you things. Biscuit. Later you find out Marta's the one who put all the fires out, with a word, because if she stopped saying it Tova would stop breathing. You find this out yourself because you say the word by a fire and the fire lies down. Then Marta stops, and Tova takes a really long breath, and you light the fire.
+
+Then Fenn. He's an old guy with books whose wife went through the ice. He says every winter's been colder than the last one and "Do the sum." I remember the sum better than half the plot.
+
+Hild who talks to everybody like they're a sheep. Torunn who says three words at a time. Dagny with the charcoal. Gorm who got robbed and Eyvind who robbed him and now they farm together. Odd the smith who's Tova's dad. Liv has a stall. Toke and his dog, Ash. Herdis whose name I finished on a stone. Ragna who got buried.
+
+The tower with something breathing in it. The bear with the chest pillow. It was warm.
+
+Asgerd and the door with everybody's names on it and ASGERD'S MOTHER at the bottom.
+
+The dead all walking north. Standing in a line with my face to the rock. The guards who sat down.
+
+The snow stopping. A nail in the air. The big footprints getting deeper. Her with her hands on the snow. The little boy and half a breath. I gave her the coal.
+
+The sea.
+
+Shut the door. The cup. "Leave it." The place was swept.
+
+And Tova says I'm Even because her dad's Odd.
+
+What I still wonder: who was I before? (I don't think I'm meant to know. I decided I don't mind.) Where did the boats go. What was the Thane's name, did anyone ever say it? Where's Asgerd's mum. Where's that BEAR.
+
+What I don't remember without looking: what most of the talking in the first hour was about, what the skills are, any of my achievements except "Good Girl", what half the plants do.
