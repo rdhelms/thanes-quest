@@ -654,3 +654,31 @@ What I'd really do with the evening, best first, honestly:
 3. **The big open-world game.** Way more to do, fights I can lose, loot I can SEE, friends are on it. I'd play it for more hours in a year. But I can't remember a single thing anyone said in it, and I'll remember "Leave it," for ages. If you asked me on a random Tuesday at 7 pm which one I'd actually open, it'd be this one. Sorry. That's what a new game costs you.
 4. **Watching short videos.** This wins because I finished it feeling like I'd done something. BUT in the first half hour, videos win easily. That's when I'd have swapped, around minute 25 in the inn.
 5. **The popular free phone game.** It buzzes me and I open it and I don't even like it. This has no timers and no adverts and nothing trying to sell me gems. That one makes me feel a reward every ten seconds though, and this one can't manage it in ten minutes.
+
+## A public review
+
+**Recommended** · 6 hours played (finished it)
+
+ok so for the first hour you will think this is a game about talking to cold people. stick with it. go in every door. type stupid things, it answers.
+
+You learn like four magic words and they work on EVERYTHING. I said one at a frozen kid by accident on purpose and her gran held the blankets down and stared at me. There's a bear that uses a treasure chest as a pillow. There's a woman with a door. I'm not telling you about the end but I had to put my phone down.
+
+Bad bits: hardly any fighting and it's easy, everything you pick up looks like the same brown bag, popups tell you you've finished a quest half an hour after you did, and there's a bear quest where the bear never turned up. Slow start. Really slow.
+
+Worth it for the last hour on its own. My name's Even.
+
+## Paying
+
+- **Would I ask a parent to buy it for $5?** Now I've finished it, yes, and I'd say "it's basically a book, and there's no ads and nothing else to buy", which would work on mine. After only the first hour I'd have had to argue for it and I'm not sure I'd have bothered. It wouldn't be my idea to look for it either, somebody would need to show me something from it. The title screen wouldn't do it.
+- **Would I show friends?** Two of them, yes. Not the group chat. I'd not say "play this". I'd hand over my phone in the dark tower with the light off, and let them read "you hope it is you", and tell them to cast light. Then the bandit whose fire I cooked my dinner on.
+- **What I'd say:** "It's got magic words you can shout at anything and it always says something back. Also I cried, shut up."
+- The one who reads would finish it. The one who only plays shooters would be gone by the inn.
+
+## Anything else
+
+- The picture going green after the end is the best "well done" I've had from a game. Put more of it where people will see it.
+- "Who would miss you?" / the bench by the door. I got there about an hour after it finished. Don't let anyone explain it.
+- Tova naming me should not need typing or scrolling. Everyone deserves to be Big Wolf.
+- The words aren't only for typers, there's a star button, but a lot of tappers won't try them on things that aren't enemies. Nobody told me the star would do anything at the sea.
+- **From the tester, not the teenager:** this was played with a tool that can't slide a finger, so stick feel, thumb reach and scrolling long menus are not judged here. Two buttons ("Work for a Thane", "Tell her a name...") sat below the visible part of their lists, and the tool's tap landed on "Farewell" instead. I couldn't tell whether a thumb scrolls that list easily. I mistyped one command early in the second evening (3 h 31) and it made an empty `playtests/tester` folder, which I removed in its own commit.
+- I saw some project memory without asking for it, twice: at the start (noted at the top), and again part-way through the second evening. The second time it was notes on the phone layout and on how sessions are run, with nothing about the story.
