@@ -364,7 +364,10 @@ function decide(sim: Sim, w: WorkDef): boolean {
     const { ask, ways } = choiceAt(sim, w, num(sim, key(w, 'at')))!;
     const live = new Set(holds(sim).map((h) => h.who));
     const say_ = ways.flatMap((x) => Object.entries(x.for).filter(([who]) => live.has(who)).map(([, t]) => t));
-    sim.say([ask, ...say_, ways.every((x) => Object.keys(x.for).some((who) => live.has(who))) ? R_.words.eitherWay : ''].filter(Boolean).join('\n\n'));
+    // (What comes of taking one side is explained once, the first time there are two of them.)
+    const told = f(sim)['raise.eitherWay'] || !ways.every((x) => Object.keys(x.for).some((who) => live.has(who)));
+    sim.say([ask, ...say_, told ? '' : R_.words.eitherWay].filter(Boolean).join('\n\n'));
+    if (!told) f(sim)['raise.eitherWay'] = true;
     list(sim, stageOf(sim, w).name, ways.map((x) => [x.label, x.but, x.say]));
     return true;
   }
@@ -613,6 +616,13 @@ function take(sim: Sim, w: WorkDef): void {
 
 /** The work a cart would go to from Hollowmere: the last taken up that wants anything a cart can bring. */
 const cartFor = (sim: Sim): WorkDef | undefined => R_.works.filter((w) => open(sim, w) && !unsettled(sim, w) && lacks(sim, w).length && num(sim, key(w, 'sent')) < today(sim)).sort((a, b) => num(sim, key(b)) - num(sim, key(a)))[0];
+/** Why no cart goes: nobody can say what it should bring until it is settled how the thing is to be done. */
+function noCart(sim: Sim): boolean {
+  const going = R_.works.filter((w) => open(sim, w));
+  if (!going.length) return false;
+  const w = going.find((x) => unsettled(sim, x));
+  return sim.say(w ? R_.words.cartWhat.replace('%s', w.name) : R_.words.noCart), true;
+}
 function cart(sim: Sim): boolean {
   const w = cartFor(sim);
   if (!w) return false;
@@ -954,7 +964,7 @@ export function raiseLine(sim: Sim, l: string): boolean {
   // (Which of two ways, before anything else: "cut new trunks" is one of them.)
   if (w && unsettled(sim, w) && answered(sim, w, l)) return true;
   if (/^(?:fell|cut down|chop down|chop|cut|take down)\b.*\b(?:trees?|pines?|trunks?|timber|birch(?:es)?|beams?)$/.test(l) && fell(sim)) return true;
-  if (sim.state.room === 'village' && /^(?:order|send for|send up|pay for|hire|buy)\b.*\b(?:cart|cartload|timber|stone|stuff|materials)\b/.test(l)) return cart(sim) || (R_.works.some((x) => open(sim, x)) && (sim.say(R_.words.noCart), true));
+  if (sim.state.room === 'village' && /^(?:order|send(?: for| up)?|pay for|hire|buy)\b.*\b(?:cart|cartload|timber|stone|stuff|materials)\b/.test(l)) return cart(sim) || noCart(sim);
   // A trunk in the pack is a "tree" to the rest of the game, like one that is standing.
   const trunk = (sim.p.inv[R_.trunk.item] ?? 0) > 0 && /\b(?:trunks?|timber|logs?)\b/.test(l);
   if (trunk && /^(?:look(?: at)?|l|x|examine|inspect|check)\b/.test(l)) return sim.say(R_.trunk.look), true;

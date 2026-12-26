@@ -221,6 +221,8 @@
 #phone .renown > div:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 #phone .renown > div > b { font-size: 19px; color: var(--gold); }
 #phone .renown p { font-size: 14px; color: var(--dim); }
+#phone .renown .does { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: inherit; }
+#phone .renown .does svg { flex: none; width: 18px; height: 18px; }
 #phone .where { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 15px; color: var(--dim); }
 #phone .where svg { flex: none; width: 18px; height: 18px; }
 #phone .done[hidden] { display: none; }

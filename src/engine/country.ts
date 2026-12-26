@@ -610,7 +610,7 @@ function whose(sim: Sim, h: Hold, need: Need, given?: string): boolean {
   const sorts = [have.find((x) => !strong(need, x)), have.find((x) => strong(need, x))];
   if (!given && sorts[0] && sorts[1]) {
     sim.say(W.whichSay);
-    sim.emit({ t: 'choose', title: W.whichAsk, rows: [...sorts.map((x, i) => ({ label: `${cap(sim.content.items[x!].name)}: ${i ? W.whichStrong : W.whichPlain}`, line: `give them the ${sim.content.items[x!].name}` })), { label: W.whichNone, line: '' }] });
+    sim.emit({ t: 'choose', title: W.whichAsk, rows: [...sorts.map((x, i) => ({ label: i ? W.whichStrong : W.whichPlain, line: `give them the ${sim.content.items[x!].name}` })), { label: W.whichNone, line: '' }] });
     return true;
   }
   const other = have.reduce((n, x) => n + sim.p.inv[x], 0) === 1 ? alsoIll(sim, h, have[0]) : undefined;

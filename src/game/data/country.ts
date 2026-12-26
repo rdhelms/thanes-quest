@@ -326,7 +326,7 @@ export const country: CountryDef = {
     cureClear: '%a only shows under a clear sky.',
     cureBare: '%a is not to be found under new snow.',
     cureMore: 'Whatever else of good is in the pot will keep the whole house well.',
-    whichSay: 'You have two sorts that would do.', whichAsk: 'Which will you give?', whichPlain: 'this once', whichStrong: 'keeps them well', whichNone: 'Neither',
+    whichSay: 'You have two sorts that would do.', whichAsk: 'Which will you give?', whichPlain: 'The plain one: cures them once', whichStrong: 'The better one: keeps them well', whichNone: 'Neither',
     lastSay: 'It is the last you have that would do. "%o has it too, at %q," says %w, looking at the flask, and then not looking at it.',
     lastAsk: 'The last flask', lastAll: 'All of it: well by tonight', lastHalf: 'Halves: both, in two days', lastKeep: 'Keep it for %o',
     halved: 'You pour half of it into a cup. %w drinks that, and puts the stopper back, and will not hear of having the rest. It goes over to %o at %q before it can get cold. Half is not the whole. It will be a day or two before either of them is right.',

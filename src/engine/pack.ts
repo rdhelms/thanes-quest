@@ -10,6 +10,7 @@
 
 import { itemNoun } from './commands';
 import { laden } from './foes';
+import { ROW } from './font';
 import type { Sim } from './sim';
 import type { ItemDef } from './types';
 
@@ -33,8 +34,10 @@ const roadUse = (sim: Sim, it: ItemDef): boolean => (it.kind === 'food' && !plan
 /** How little it would be missed: a book that has been learned, a worse blade, what is only to be sold, before food, and food before flasks. */
 function missed(sim: Sim, it: ItemDef): number {
   if (it.kind === 'tome') return it.use?.some((e) => 'teach' in e && sim.p.spells.includes(e.teach)) ? 0 : 6;
+  // (What the wood is cut with is a blade as well, and sorely missed.)
+  if (it.nouns.includes('hatchet')) return 5;
   if (it.kind === 'weapon' || it.kind === 'shield' || it.kind === 'armor') return 1;
-  if (it.kind === 'misc' && !roadUse(sim, it)) return it.nouns.includes('hatchet') ? 5 : 2;
+  if (it.kind === 'misc' && !roadUse(sim, it)) return 2;
   if (it.kind === 'wrap' || it.kind === 'gear' || it.kind === 'trinket') return 3;
   return it.kind === 'food' ? (plant(sim, it.id) ? 3 : 4) : it.kind === 'potion' ? 7 : 5;
 }
@@ -63,7 +66,8 @@ export function full(sim: Sim, item: string, n = 1, said?: { text: string; who?:
   const rows = ways(sim, need, item, 2).map((x) => {
     const noun = itemNoun(sim, x.id);
     const all = x.n > 1 ? `${x.n} ${noun}` : noun;
-    return { label: sim.text('makeRoom', sim.named(x.id, x.n, true)), line: `leave ${all} and ${line}` };
+    const label = sim.text('makeRoom', sim.named(x.id, x.n, true));
+    return { label: label.length > ROW ? sim.text('makeRoom', x.n > 1 ? `${x.n} ${noun}s` : `the ${noun}`) : label, line: `leave ${all} and ${line}` };
   });
   if (!said && sim.load() + each <= sim.limit() * HEAVE) rows.push({ label: sim.text('heave'), line: `${line} anyway` });
   if (rows.length) sim.emit({ t: 'choose', title: sim.text('makeRoomAsk', sim.named(item, n, true)), rows: [...rows, { label: sim.text('leaveIt'), line: '' }] });

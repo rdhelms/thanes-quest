@@ -108,6 +108,8 @@ export function yearOf(order: string[], days: number, log = false, alone = false
       if (f[`raise.${w.id}`] === undefined) {
         if (sim.kept(w.room)) continue;
         doing(w.say);
+        // (A day that nobody could work out in is let go by, and it is taken up the next.)
+        if (f[`raise.${w.id}`] === undefined && lines[lines.length - 1].includes(raise.words.foul)) continue;
         if (f[`raise.${w.id}`] === undefined) { out.wrong.push(`day ${day}: "${w.say}" did not take up ${w.id}: ${lines[lines.length - 1]}`); continue; }
       }
       const offers = (): string[] => shell.suggest().map((o) => o.line);
