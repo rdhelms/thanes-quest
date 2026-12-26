@@ -601,7 +601,7 @@ export const hut: RoomDef = {
   // He is at home only once he has stopped going down to the shore.
   npcs: [{ char: 'fenn', x: 196, y: 124, wander: [150, 120, 230, 132], if: [LIT, { quest: 'errand', is: 2 }, { not: FEAST }] }],
   things: [
-    { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
+    { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. It leaves a black mark on the table.', look: 'A book with scorched edges lies open on the table.' },
     {
       id: 'hearth', nouns: ['hearth', 'ash'], x: 176, y: 106, reach: 40, look: 'A dead hearth, swept, with the ash in a bucket. Whoever lives here went out the same night as everybody else\'s fire did, and was tidy about it.',
       lookWhen: [{ if: [LIT], look: 'A proper fire, steady and hot, in a hearth that has plainly been told what is expected of it.' }],

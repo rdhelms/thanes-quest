@@ -844,7 +844,7 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'drink':
     case 'read':
     case 'eat': {
-      if (!nouns.length) sim.say(sim.text('useWhat'));
+      if (!nouns.length) sim.say(sim.text('verbWhat', verb.replace(/^./, (c) => c.toUpperCase())));
       else if (!target) {
         // "Use the flint on the tree", with no flint.
         if (verb === 'use' && nouns.length === 2 && !subject(sim, nouns[0])) sim.say(sim.text('notCarried'));
@@ -1858,7 +1858,7 @@ function refused(sim: Sim): RegExp[] {
   const c = sim.content;
   let res = refusedCache.get(c);
   if (res) return res;
-  const keys = ['unknownWord', 'noVerb', 'notHere', 'scenery', 'notCarried', 'useWhat', 'personAway', 'personGone', 'notClose', 'notOn'];
+  const keys = ['unknownWord', 'noVerb', 'notHere', 'scenery', 'notCarried', 'useWhat', 'verbWhat', 'personAway', 'personGone', 'notClose', 'notOn'];
   const last = c.rules.filter((r) => catchAll(r) && !r.if && r.do.every((e) => 'say' in e)).flatMap((r) => r.do.flatMap((e) => ('say' in e ? [e.say] : [])));
   const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '.*?');
   res = [...stock(sim), ...[...keys.map((k) => c.text[k]).filter(Boolean), ...last].map((t) => new RegExp(`^${esc(t.trim())}$`, 's'))];

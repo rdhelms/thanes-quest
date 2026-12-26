@@ -59,6 +59,7 @@ export const text: Record<string, string> = {
   noQuests: 'Nobody has asked anything of you yet.',
   noNotes: 'Nothing yet. What you find out about plants, animals, houses and making things is written down here.',
   useWhat: 'With what?',
+  verbWhat: '%s what?',
   pickFirst: 'You would have to pick it up first.',
   notCarried: 'You are not carrying that.',
   cantUse: 'You turn it over twice and learn nothing.',

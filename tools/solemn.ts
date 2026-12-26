@@ -10,11 +10,10 @@
 
 import { Sim } from '../src/engine/sim';
 import { all } from '../src/engine/rules';
-import type { Effect, GameState } from '../src/engine/types';
+import type { Effect, GameState, Value } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import '../src/game/all';
-import type { Scene } from './scenes';
 
 /** What people type besides the plain verbs, where they do not know what to do with themselves. */
 const IDLE = ['wish', 'wish for spring', 'dance', 'sing', 'whistle', 'jump', 'laugh', 'smile', 'cry', 'sigh', 'bow', 'wave', 'clap', 'scream', 'shout', 'swear', 'think', 'hum', 'yawn', 'burp', 'juggle', 'skip', 'run', 'hide', 'undress', 'lie down', 'make a snowman', 'throw a snowball', 'tell a joke', 'say hello', 'say thank you', 'wake up', 'xyzzy', 'die', 'pray', 'meditate', 'eat snow', 'dig', 'count', 'wait'];
@@ -206,10 +205,12 @@ export function solemnCheck(scenes: Grave[], ground: GameState[]): { met: number
   return { met: lines.size, wrong, lines };
 }
 
+/** A place and time to be stood in, as tools/scenes.ts makes them ready. */
+interface Place { id: string; from: string; room: string; x?: number; y?: number; before?: string[]; set?: Record<string, Value>; fresh?: true }
 /** The grave places, and some ordinary ground to know a stock line by. */
-export function graves(prepare: (s: Scene) => GameState, part = 1, parts = 1): [Grave[], GameState[]] {
+export function graves(prepare: (s: Place) => GameState, part = 1, parts = 1): [Grave[], GameState[]] {
   let n = 0;
-  const scene = (id: string, from: string, room: string, more: Partial<Scene> = {}): Grave[] => (n++ % parts === part - 1 ? [{ id, state: prepare({ id, from, room, ...more }) }] : []);
+  const scene = (id: string, from: string, room: string, more: Partial<Place> = {}): Grave[] => (n++ % parts === part - 1 ? [{ id, state: prepare({ id, from, room, ...more }) }] : []);
   return [
     [
       ...scene('hall', 'b-errand', 'hall'),
