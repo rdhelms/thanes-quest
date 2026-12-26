@@ -58,6 +58,9 @@ export class Recent<T> {
   }
 }
 
+/** The same for every place, a row at a time (see `drift`). */
+const DRIFTS: number[] = [];
+
 export class Scene {
   /** Only the ground is wanted (where can be walked), not the picture: nothing is painted. */
   constructor(readonly bare = false) {}
@@ -173,7 +176,7 @@ export class Scene {
   /** How far aside whatever runs on under the picture has gone by a row of it. */
   drift(y: number): number {
     const d = y - PH;
-    return (vnoise(1.5, d * 0.03, 47) - 0.5) * 26 * clamp(d / 30);
+    return (DRIFTS[d] ??= (vnoise(1.5, d * 0.03, 47) - 0.5) * 26 * clamp(d / 30));
   }
 
   /** Ground under the picture is as open as the foot of the picture over it; but a tree there can be gone round. */

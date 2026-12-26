@@ -34,26 +34,27 @@ export function lookAhead(shell: Shell, renderer: Renderer): void {
     // Nor while a part of the game that a place may want is still on its way.
     if (lacksUnder(sim.content, room)) return;
     const exits = sim.room.exits ?? {};
+    /** How far it is to each side of the picture, as he walks. */
+    const far = { e: PW - p.x, w: p.x, n: (p.y - sim.room.scene.walkTop) * 2, s: (PH - p.y) * 2 };
     if (room !== from || sim !== of) {
       [from, of] = [room, sim];
-      // First the ground of this place that is past the foot of a phone's screen, for when the picture is lifted.
-      jobs = new Map([room, ...Object.values(exits), ...(sim.room.doors ?? []).map((d) => d.to)].filter((id): id is string => !!id).map((id) => [id, renderer.ready(sim, id)]));
+      // First the ground of this place that is past the foot of a phone's screen, for when the picture is lifted;
+      // then whatever is nearest.
+      const sides = [...(['e', 'w', 'n', 's'] as const)].sort((a, b) => far[a] - far[b]).map((d) => exits[d]);
+      jobs = new Map([room, ...sides, ...(sim.room.doors ?? []).map((d) => d.to)].filter((id): id is string => !!id).map((id) => [id, renderer.ready(sim, id)]));
     }
     const walking = !!(p.mdx || p.mdy) && !shell.modal;
     if (walking) walked = now;
     if (!jobs.size || (!walking && !shell.modal && (now - walked < STOOD || sim.rs.actors.some((a) => threat(sim, a))))) return;
     let id: string | undefined = jobs.keys().next().value;
     if (walking) {
-      // How far he has to go to each side he is walking toward: the nearest is the one he means.
-      const { walkTop } = sim.scene();
-      const ways: [string | undefined, number][] = [];
-      if (p.mdx) ways.push(p.mdx > 0 ? [exits.e, PW - p.x] : [exits.w, p.x]);
-      if (p.mdy) ways.push(p.mdy < 0 ? [exits.n, (p.y - walkTop) * 2] : [exits.s, (PH - p.y) * 2]);
-      const [to, far] = ways.sort((a, b) => a[1] - b[1])[0];
-      if (far > NEAR) return;
-      id = to;
+      // The nearest side he is walking toward is the one he means.
+      const ways = [p.mdx > 0 && 'e', p.mdx < 0 && 'w', p.mdy < 0 && 'n', p.mdy > 0 && 's'].filter((d): d is keyof typeof far => !!d);
+      const to = ways.sort((a, b) => far[a] - far[b])[0];
+      if (far[to] > NEAR) return;
+      id = exits[to];
       // Not much time is left for it: the frames make room.
-      if (far < LEAVING) until = Math.max(until, now + 25);
+      if (far[to] < LEAVING) until = Math.max(until, now + 25);
     }
     const job = id && jobs.get(id);
     if (!job) return;

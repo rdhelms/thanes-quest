@@ -109,8 +109,8 @@ type Page = any;
 const figures: { name: string; what: string; v: number }[] = [];
 const note = (name: string, what: string, v: number): void => void figures.push({ name, what, v });
 
-async function phone(browser: Page, store: Record<string, string>, line: boolean): Promise<{ page: Page; cdp: Page; ctx: Page }> {
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+async function phone(browser: Page, store: Record<string, string>, line: boolean, [width, height] = [360, 740]): Promise<{ page: Page; cdp: Page; ctx: Page }> {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.addInitScript(`if (!localStorage.length) for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v);`);
   await ctx.addInitScript(WATCH);
   const page = await ctx.newPage();
@@ -246,6 +246,38 @@ async function main(): Promise<void> {
     }
     console.log('new country, each:', worst.map((v) => v.toFixed(0)).join(', '));
     note('new country', 'worst frame, ms', Math.max(...worst));
+  }
+
+  if (wanted('tap')) {
+    // From a finger lifting to the screen having changed for it, as the browser itself reckons it: on
+    // the ground, to either side of the hero, and on the button that brings the keyboard and the one
+    // that puts it away; in a fog, with the phone held each way.
+    for (const [way, w, h] of [['upright', 360, 740], ['sideways', 740, 360]] as const) {
+      const { page, cdp, ctx } = await phone(browser, saved(scenes().fog), false, [w, h]);
+      await goOn(page, url);
+      await page.evaluate(`window.__taps = {}, new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__taps[e.interactionId] = Math.max(window.__taps[e.interactionId] || 0, e.duration); }).observe({ type: 'event', durationThreshold: 16 })`);
+      const touch = async (x: number, y: number): Promise<void> => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        await page.waitForTimeout(40);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(330);
+      };
+      const press = async (what: string): Promise<void> => {
+        const b = await page.locator(what).first().boundingBox();
+        if (b) await touch(b.x + b.width / 2, b.y + b.height / 2);
+      };
+      for (let i = 0; i < 6; i++) {
+        await touch(w * (i & 1 ? 0.3 : 0.7), h * 0.5);
+        await press('#phone .write');
+        await press('#phone .shut');
+      }
+      const took = (Object.values(await page.evaluate('window.__taps')) as number[]).sort((a, b) => a - b);
+      note('tap', `${way}, middling, ms`, of(took, 0.5));
+      note('tap', `${way}, slowest in ten, ms`, of(took, 0.9));
+      note('tap', `(${way}, taps counted)`, took.length);
+      if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/tap-${way}.png` });
+      await ctx.close();
+    }
   }
 
   if (wanted('idle')) {
