@@ -161,3 +161,22 @@ Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol
 - "ask marta about iska": "I don't know what you mean," says Marta, and her lips are still for exactly as long as it takes her to say it. — WOW what a line. She can't talk and hold the word at the same time. LIAR.
 - TOLD false: she said "bring me that bottle, and then ask me what you like." Brought it. Asked. She lied. Fits her though.
 - What now? I need warm? The hearth. "Halla's fire" is the only one not caught... She has to let go. Let me ask stuff.
+- Said VETH at the kid. "The furs lift on the pallet, and Marta's free hand comes down on them like a lid. She looks at you. You find that you have nothing further to say." LMAOOO I tried to yeet the frozen child.
+- "She has been breathing out since midwinter. And there is no fire in here to breathe in by." "When I stop. Not before." She stops. And you SEE the white breath come out of her, a thread going up, longer and longer, and I had to strike the flint. My actual heart. (shots/tova-breath)
+  "The girl's chest does not move. Marta's hand is on it. Then it moves." and she "cries, thin and furious." I might have got a bit teary, don't tell anyone. The WOW. Beats ISKA.
+  Then the room is orange and FULL of everybody (shots/hall-lit). That picture change is amazing after two hours of blue.
+- Hard editor hat: "It is the best noise you have heard in this valley" tells me what to feel. Cut it. "You came here with nothing" also a bit hero-speech.
+- Trust: the game gave me the strike button straight away with a gold outline. I'd have liked it a hair more open, but honestly I'd have panicked.
+- "Thane of Hollowmere" — oh that's the title. A brass ring. For a two hour quest? Quick promotion lol.
+- Everybody at the fire got ONE line and they're all good. Odd holding her foot "the way you would hold a tool you had thought was lost." Halla asleep on her feet. Fenn: "I can see the print... The shouting is a side effect." LOL Fenn.
+- Gold diamond next to the fire: "The door is there when you have had enough." So there's more? Marta keeps looking at the open door and the cold.
+- "sit on the throne": "Marta looks at you. You discover you were only admiring the carving." lol
+- Fast travel home via a COAL IN A BOX. "Don't sneeze." That is the best fast travel item ever. "As far as you know, nothing has ever been made to bring you back anywhere."
+- "swept clean with nobody in it. She didn't know who for. I've swept it forty years." Hmm!! The cup nobody drinks from + the swept place. THEORY: they're keeping a place for an old Thane whose body never came home. North? THAT'S where the dead one was facing.
+- "You can have the ring. I'll keep the broom." great.
+- "There is frost on the inside of the shutters, all the same." = it was never only Marta. OK so it's a bigger story.
+
+## Retelling (2 h 01)
+So you walk into this village where every fire's gone out except one, and the boss lady sends you off for medicine for a sick little girl because "nobody would miss you". And you go round and there's a hunter whose dog went wild and you literally type her name and she comes back. And robbers who turn out to be three cold people who stole seeds because they want a farm, and the big joke is the farmer ran at them with no trousers on. Then you find a stone that teaches you a spell that freezes time, and the campfire next to you lies down flat, and you go OH, that's what's wrong with the village, the old lady's been doing that for nine days to stop the girl taking her last breath. And you have to get her to stop, and light a fire before the girl runs out of air. It's all on your phone and you see her breath come out. I nearly cried. There's basically no fighting though.
+
+Against the bar: nearest to wow — Tova's breath (and saying ISKA by the campfire just before it). Furthest — the first 25 minutes of tapping through people's menus in the inn (Halla has 14 buttons), and popups for quests I finished half an hour ago. Would stay with me: HERDIS holding her own stone, "I'd have laughed", the breath.
