@@ -144,7 +144,7 @@ describe('what is said of the place', () => {
       walk(sim, 0, -1, 60);
       notes.push(...sim.drain().flatMap((e) => (e.t === 'note' ? [e.text] : [])));
     }
-    expect(notes.filter((t) => t.includes('no way north'))).toEqual(['There is no way north from here. You can get round by the west or the east.']);
+    expect(notes.filter((t) => t.includes('mound stands in the way'))).toEqual(["The barrow's mound stands in the way, and nobody walks over the heads of the dead. You can get round by the west or the east."]);
   });
 
   it('puts nobody where the hero hides them', () => {

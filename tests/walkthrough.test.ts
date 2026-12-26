@@ -645,8 +645,8 @@ describe('a Thane', () => {
     // Hollowmere, and the end of the bench nearest the door: offered from the doorway, to anyone who never types.
     bot.door('hall');
     expect(bot.log.join(' ')).toContain('Shut the door');
-    // Everybody, and Ivar, in the chair by Marta's hearth, since he was told.
-    expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(9);
+    // Everybody, the three from the farm that was helped among them, and Ivar, in the chair by Marta's hearth, since he was told.
+    expect(sim.rs.actors.filter((a) => a.kind === 'npc').map((a) => a.ref).sort()).toEqual(['eyvind', 'fenn', 'gorm', 'halla', 'ivar', 'marta', 'oda', 'odd', 'sigga', 'sigrun', 'toke', 'tova']);
     expect(offered(sim).filter((o) => !o.startsWith('talk to')).slice(0, 4)).toEqual(['sit down', 'look', 'leave', 'drink from the cup']);
     // Chosen at the door, it walks over to the bench before anything is done there.
     // The cup first: it is drunk from sitting down, so the first press sits, and the second drinks.

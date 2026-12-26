@@ -1189,7 +1189,7 @@ export const frontier: FrontierDef = {
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
     placeOrun: {
-      shrine: 'ORUN. The ground gives up its prints. Outside the ring they go by in every direction: wolves, and boots, and bare feet. Inside it there are only boots, going up to the cairn and away again, a pair at a time.',
+      shrine: 'ORUN. The ground gives up its prints. Outside the ring go boots and bare feet, in every direction. Not one of the bare feet has ever come inside. The boots do: up to the cairn, and away again, a pair at a time.',
       waymark: 'ORUN. The ground gives up its prints: one pair of boots after another, and winters between them. Each has come as far as the cairn, and gone about looking for a flat stone, and come back with it, and gone off the way the arrow points.',
       camp: 'ORUN. The ground gives up its prints: boots, going out from the fire to the %w, a few at a time and light, and coming home to it a good deal heavier.',
       tower: 'ORUN. The foot of the tower goes clear as ice, and there is the stair, going down under it into the hill: %n floors of it, one below another. There is a good deal more of this tower under the ground than there ever was on top.',

@@ -848,7 +848,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!target) {
         // "Use the flint on the tree", with no flint.
         if (verb === 'use' && nouns.length === 2 && !subject(sim, nouns[0])) sim.say(sim.text('notCarried'));
-        else if (!natural(sim, verb, nouns, afoot)) sim.say(sim.text('notHere'));
+        else if (!natural(sim, verb, nouns, afoot)) {
+          // What is eaten, drunk or read out of the hand is not looked for in the snow.
+          const kinds = Object.values(sim.content.items).filter((i) => i.nouns.includes(nouns[0]) && USE_VERBS[verb].includes(i.kind));
+          sim.say(sim.text(verb !== 'use' && kinds.length ? 'notCarried' : 'notHere'));
+        }
       }
       // Something carried, used on something here: "use the flint on the tree".
       else if (verb === 'use' && target.k === 'item' && nouns.length === 2 && !carriedItem(sim, nouns[1]) && natural(sim, verb, nouns, afoot)) return true;

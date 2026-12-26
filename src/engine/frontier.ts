@@ -1236,8 +1236,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // the way everybody goes to the passes, too narrow to go round anybody keeping it, and whoever
   // holds the passes does not share it.
   if (walls.length && !hold) for (let k = spawns.length - 1; k >= 0; k--) if (!c.enemies[spawns[k].kind]?.undead && c.enemies[spawns[k].kind]?.ai !== 'prey') spawns.splice(k, 1);
-  // A bear shares its ground with nobody, and wolves know better than to ask.
-  if (spawns.some((sp) => sp.kind === 'bear')) for (let k = spawns.length - 1; k >= 0; k--) if (c.enemies[spawns[k].kind]?.spec.body === 'wolf') spawns.splice(k, 1);
+  // A bear shares its ground with nobody, and wolves know better than to ask. Whichever was here first has it, as keeperAt says.
+  const packs = (sp: SpawnDef): boolean => c.enemies[sp.kind]?.spec.body === 'wolf';
+  const first = spawns.find((sp) => sp.kind === 'bear' || packs(sp));
+  if (first) for (let k = spawns.length - 1; k >= 0; k--) if (packs(first) ? spawns[k].kind === 'bear' : packs(spawns[k])) spawns.splice(k, 1);
   const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
   // Where the ground keeper's den holds bones of its own, the country's other bones keep away from it.
   let remains = false;
