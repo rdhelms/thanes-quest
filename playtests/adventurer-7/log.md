@@ -426,3 +426,19 @@ DOESN'T FIT: `leave crowberries by the hole`: "You put your eye to the hole. Dar
 DOESN'T FIT: `cut a notch for oda`: "You leave the notch alone. Whoever made it meant it to be there after them." Fine, actually. I was wrong to ask.
 
 Eyvind wants frostcap brewed with resin. Runa: "in the lee of trees and beside still water, never in the open". Off looking. The world is making me want errands, which is a trick I've only seen big games try with an arrow on the screen.
+
+### 13:55
+(clock 5h51) Runa was right about frostcaps: "beside still water". Found them at The Fishing Hole below Torunn's place, with a proper trodden road going up to her house that wasn't there before I built it. Then night and a blizzard came down together, and I sat by my own fire with my hands coming back, brewing resin and frostcap ("a draught of warmth") while the world disappeared. That's a proper winter's tale and I did it all myself.
+
+Then I put a line down the hole and pulled up a boot. "A good boot. There is a pike in it, which has plainly been living there, and which regards you with the outrage of a householder. You tip it back, and it takes the bait with it as it goes. In the toe of the boot, tied in a rag, are four silver. You feel you have been paid to go away." I have been laughing for some time. That's as good as the best jokes in the old Sierra games.
+
+DOESN'T FIT, and it cost me: I brewed that draught for Eyvind. By the time the storm let me go he'd got better by himself. `give draught of warmth to eyvind`: "Keep it. We've had enough of other people's things to last us." Nobody says a word about him having been ill, nobody says you were gone a night, and I lost the whole point of the trip. I don't mind that the world didn't wait (I like it). I mind that it didn't notice. One line, from anybody: he's up, he sweated it out, where were you? Cost: real. It turned a story into a missed timer.
+
+It's already on to the next: Gorm, "I don't like to say, and I may have it wrong. Only Brekka waved at me from the Last Steading, and I don't think it was hello." That's a lovely line. It's also the second alarm bell in ten minutes. I hope they're not on a wheel.
+
+### 13:55
+(clock 5h56) Brekka, on her stool facing both ways down the road with a stick beside it. "Can't sleep. There's a thing out there that isn't making any noise. I can hear it not doing it." I'd put that in a novel.
+On the white hart: "I've seen its bed. In the snow, warm. Long white hairs in it. I kept my snares off that side ever since. Don't tell Toke; he'd write a song." So other people carry a piece of the hart too, and hers fits mine.
+On the Greyback: "He swings slow, but he only has to land once." She looks at the peg by the door. "He landed once on Stone. The only thing I ever saw stop him was meat." Stone was her dog. There's a peg. That's all I get, and it's enough.
+
+DOESN'T FIT: Eyvind: "What people say is good for it: pine resin and frostcap, brewed together." Brekka: "What people say is good for it: frostcap and reed root, brewed together." That's the wheel I was afraid of. Beautiful sentence in front, same machine behind. Cost: medium. I now know there'll be a third.
