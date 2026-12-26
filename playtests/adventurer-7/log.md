@@ -554,3 +554,24 @@ What I want to be hard about:
 THE SEA. (`shots/the-sea.png`) Seven hours of white and it's suddenly moving blue. "Water with no other side to it. It comes in against the stones, and goes out, and comes in, and nobody is making it. You had heard of the sea. You had thought it would keep stiller." That's the funniest and the best sentence in the game, and it's hiding behind the ending for people who don't turn round. Every silly thing I typed got an answer: `say ISKA to the sea`: "One wave stands against the quay with its edge curled over, clear as a window. The rest of the sea has not noticed." ORUN: "They are worn, the way a doorstep is worn, and the wear runs from every door in the street to the edge of the quay." (So they all left by boat. Two plus two.) `touch the water`: "It feels like a hand taking hold of yours." `enter the tower`: a stool at a window, more water. `listen`. All of it. I'd have paid for this screen.
 - DOESN'T FIT: "only water, grey and moving"; it's a bright blue. Tiny, and I prefer the blue.
 - I'd expected `go to hollowmere` to whisk me; it gives a direction. So I walk. Good. I'd have resented the skip.
+
+### 14:14
+(clock 7h19–7h34.) **The way home, and THE END at 7 h 34 min by the clock.**
+
+"Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down… All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up."
+And then I overshot the village and walked out into the country and it's **SPRING**. Every screen. Brown and green ground, puddles, the river loud and black with plates of ice going down it, hares gone brown ("sit tight in their forms, brown on brown"). `shots/the-thaw.png`, `shots/ford-thaw.png`. I'd been seven hours in white. I actually said "oh". Best *picture* wow in the game, and it isn't in a cutscene, I just walked into it.
+
+The feast. "Shut the door," says Marta. Everyone I met's in there. (`shots/feast.png`). Tova: "You came back the long way… The box came back the short way." I sat down, and the cup nobody drinks was full. And Marta walks the length of the hall: "It came back without you… She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did… We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."
+"Don't do that again."
+
+She BREATHED on the coal. Breathing on the coal takes you home. I'd been told that rule on day two, I used it as a fast-travel button, I read "She breathes on it" and *still* didn't get it until Marta said so. That's the best use of a game mechanic as a plot I can remember. It gives away the walk home, too: she took mine. And a barrow being swept is a chore I did hours ago. Everything pays.
+
+Then a saga of what I did, my own things, in order: "Called a grey dog by her name in the pinewood"… "set his boots straight before going"… "Went in by a door with no house to it, and wiped both boots"… "Bowed to the white hart, and may have been bowed to." (`shots/saga.png`)
+
+Quarrels:
+- DOESN'T FIT: Hollowmere, the village the thaw comes to, is still deep in snow with a snowman (`shots/hollowmere-thaw.png`), while the next screen south is brown and running (`shots/ford-thaw.png`). Same day, one ridge. The text covers it a bit ("Snow slides off the thatch… the last good snow"). It looks like the village didn't get its spring picture. Cost: real; I want to see *home* green.
+- "Felled 5 foes, and walked away from each" / "Brought people back to 2 empty houses" / "Hunted your own supper": counter lines in a saga. The digits gave it away as a machine counting. The rest I'd frame.
+- It left out telling the door about Oda. The best thing I did all game! It has "wiped both boots" at that house and not that.
+- "Halla fills it again" in the middle of drinking: lovely, but it's "her hand goes out to the cup" with "She sees you" and I never got told who *she* is, because the box before that ended on the cup. A pronoun with nobody in it.
+- "The end." menu. "What did you think?" is a grey third choice. OK.
+- "Eyvind", "Dagny", "Brekka" aren't at the feast "Everybody in Hollowmere is at the long table". Dagny "is not here".
