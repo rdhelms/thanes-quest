@@ -582,6 +582,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       const short = names.length <= 3 && !menu;
       kind = short ? 'sheet ask' : 'sheet tall';
       const h = head(lead ? title : unwrap(m.title, 32), lead ? rest.filter(Boolean).join('  ') : '', m.cancel ? m : null, back && last === 'Back');
+      // (What there is to tell somebody, with whoever it is at the head of it.)
+      h.prepend(...portrait(m, facesHere()));
       if (short) box.replaceChildren(h, el('div', 'acts down', ...names.map(([t, i], k) => button(k ? 'act' : 'act main', pick(m, i), t))));
       else
         box.replaceChildren(h, el('div', 'words', ...names.map(([t, i]) => {

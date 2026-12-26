@@ -165,7 +165,7 @@
 #phone .face { flex: none; width: 96px; height: 112px; image-rendering: pixelated; border-radius: 10px; box-shadow: 0 0 0 1px var(--edge); }
 #phone .talk .words .face { float: left; margin: 1px 14px 4px 1px; }
 #phone .talk .whom { flex: none; display: flex; align-items: center; gap: 12px; }
-#phone .talk .whom .face { width: 48px; height: 56px; border-radius: 8px; }
+#phone .talk .whom .face, #phone .head .face { width: 48px; height: 56px; border-radius: 8px; }
 #phone .talk .on { align-self: flex-end; height: 14px; margin: 2px -4px -4px 0; color: var(--gold); animation: bob 0.6s infinite alternate ease-in-out; }
 @keyframes bob { to { transform: translateY(4px); } }
 #phone .ask .words { display: flex; flex-direction: column; margin: 4px -8px 0; }

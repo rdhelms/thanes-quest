@@ -2341,7 +2341,7 @@ export type SimEvent =
   /** The player has asked to see the map. */
   | { t: 'map' }
   /** A choice to be made from a list: each row sends a line, or opens a list of its own. */
-  | { t: 'choose'; title: string; rows: ChoiceRow[] }
+  | { t: 'choose'; title: string; rows: ChoiceRow[]; who?: string }
   /** A typed line wants the player within `d` of a point first; the line is to be sent again there. */
   | { t: 'approach'; x: number; y: number; d: number; line: string }
   /**

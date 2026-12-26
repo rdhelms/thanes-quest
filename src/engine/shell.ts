@@ -1440,7 +1440,7 @@ export class Shell {
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads, e.board);
       else if (e.t === 'gain') this.waitingTurn.push({ ...e, room: this.sim.state.room, at: this.sim.state.tick });
       else if (e.t === 'map') this.modals.push({ k: 'map', dx: 0, dy: 0 }), look(this.sim, 'map');
-      else if (e.t === 'choose') this.modals.push(this.choice(e.title, e.rows));
+      else if (e.t === 'choose') this.modals.push({ ...this.choice(e.title, e.rows), face: (e.who && facesHere()?.of(this.sim, e.who, '')) || undefined });
       else if (e.t === 'flare') {
         cue(() => void (this.flare = { ...e, at: this.uiTick }));
         flared = true;

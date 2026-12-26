@@ -365,6 +365,13 @@ export const turns: YearDef['turns'] = [
   t("Soft. You'll leave a boot in it.", 'Dry. It wants rain.', "Soft. You'll leave a boot in it.", "Hard. It's only the top of it that's frozen, though. I tried it with a spade."),
   t("It's soft, all of a sudden. You'll leave a boot in it, if you're not careful where you stand.", "It's gone hard as a loaf. It wants a day's rain, and then everybody will want it to stop.", "It's gone soft again. You'll leave a boot in it, if you're not careful where you stand.", "There's a hand's breadth of frost in it, and under that it's only earth. It used to go down as far as anybody dug."),
   t('Somebody has swept the snow from the well.', 'Somebody has swept the leaves from the well.', undefined, 'Somebody has swept the snow from the well, and two children are building something out of it.'),
+  // Snowballs, for whoever goes on asking.
+  t('You pack a good one, and look round for somebody who deserves it, and have to let it drop.', 'You look about for some snow to make one of, and there is none.'),
+  t('You pack a handful of the snow into a ball, look round for somebody to throw it at, and throw it at nobody.', 'There is no snow to take up. There is only the ground it was on.'),
+  t('You take up a handful of the snow, and let it go again.', 'There is no snow to take up.'),
+  t('You pack one and throw it. It goes wide, and bursts without a sound.', 'You look about for some snow to make one of, and there is none.'),
+  t('and then about going to look for it in the snow afterwards,', 'and then about going to look for it in the grass afterwards,'),
+  t('You pack a handful of the snowman into a ball, look round for somebody to throw it at, and throw it at nobody.', 'You put out a hand to it, and the girl looks at the hand until you take it back.'),
   // Tracks, by those who read them.
   t('a narrow way trodden in the snow,', 'a narrow way trodden in the grass,'),
   t('a narrow way trodden into the snow', 'a narrow way trodden into the grass'),

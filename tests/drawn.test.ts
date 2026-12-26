@@ -83,6 +83,7 @@ describe('faces', () => {
     expect(face(sim, 'marta', '"The barley is in."').mood).toBe('warm');
     expect(face(sim, 'marta', '"He is dead," says Marta.').mood).toBe('plain');
     expect(faceWrong({ ...face(sim, 'marta'), mood: 'warm' }, '"He is dead."', 'summer')).toHaveLength(1);
+    expect(face(sim, 'marta', 'She laughs once, without much pleasure in it.').mood).toBe('plain');
     for (const id of TEN) expect(face(sim, id, 'She does not smile.').spec.marks ?? []).not.toContain('tear');
   });
 

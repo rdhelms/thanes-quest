@@ -68,6 +68,8 @@ const CUES: [RegExp, Mood, Mark?][] = [
   [/\b(?:scowls|frowns|glares)\b/, 'stern'],
 ];
 const NOT = /\b(?:almost|nearly|not|without|never|nobody|no longer|stops?|might|as if|neither|than)\b/;
+/** A laugh with nothing in it. */
+const JOYLESS = /\bwithout (?:much |any )?(?:pleasure|mirth|joy|warmth)\b/;
 
 /** Words nobody says with a smile on them, whoever they are and however well things stand with them. */
 const GRAVE = /\b(?:dead|died|dies|dying|death|bur(?:y|ied)|graves?|killed|drowned|froze|mourn\w*|grie(?:f|ve\w*)|funeral|sorry|never c[ao]me (?:home|back|down|in)|did(?:n't| not) come (?:home|back|down))\b/i;
@@ -81,8 +83,8 @@ export function told(text: string, name: string): { mood?: Mood; marks: Mark[]; 
     if (/\b(?:goes|gone|going) red\b/.test(s)) out.marks.push('flush');
     for (const [re, mood, mark] of CUES) {
       const m = re.exec(s);
-      if (/\b(?:smiles?|laughs?)\b/.test(s) && NOT.test(s)) out.sober = true;
-      if (!m || NOT.test(s.slice(0, m.index))) continue;
+      if (/\b(?:smiles?|laughs?)\b/.test(s) && (NOT.test(s) || JOYLESS.test(s))) out.sober = true;
+      if (!m || NOT.test(s.slice(0, m.index)) || JOYLESS.test(s.slice(m.index))) continue;
       out.mood = mood;
       if (mark) out.marks.push(mark);
     }

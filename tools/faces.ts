@@ -50,7 +50,8 @@ export function faceWrong(l: Look, text: string, season: string): string[] {
   const first = l.name.split(' ').find((w) => /^[A-Z]/.test(w) && !/^(?:The|Old|Elder|An?)$/.test(w)) ?? l.name;
   const theirs = telling.split(/(?<=[.!?;:~])\s+/).filter((s) => new RegExp(`^(?:says )?(?:The |Old |Elder )*(?:He|She|They|${first})\\b`).test(s));
   const does = (re: RegExp): boolean => theirs.some((s) => re.test(s) && !/\b(?:not|without|never|almost|nearly|no longer|as if|stops?|might|nobody|neither|than)\b/.test(s.slice(0, s.search(re)))) ;
-  const laughs = does(/\b(?:laughs|grins|beams|smiles)\b/);
+  const empty = theirs.some((s) => /\b(?:laughs?|smiles?)\b.*\bwithout (?:much |any )?(?:pleasure|mirth|joy|warmth)\b/.test(s));
+  const laughs = !empty && does(/\b(?:laughs|grins|beams|smiles)\b/);
   const weeps = does(/\b(?:weeps|weeping|cries|crying|sobs)\b/);
   if (l.mood !== 'asleep') {
     if (weeps && smiling(l)) out.push('smiles, and is told weeping');
@@ -58,6 +59,7 @@ export function faceWrong(l: Look, text: string, season: string): string[] {
     if (laughs && !weeps && !smiling(l)) out.push(`is told smiling, and looks ${l.mood}`);
     if (theirs.some((s) => /\b(?:does not|doesn't|without) (?:smil|laugh)/.test(s)) && smiling(l)) out.push('is told not to smile, and smiles');
   }
+  if (empty && smiling(l)) out.push('is told to laugh without pleasure, and smiles');
   if (l.spec.marks?.includes('tear') && !weeps) out.push('weeps, and is not told to');
   if (/summer|autumn/.test(season) && l.spec.marks?.some((m) => m === 'chapped' || m === 'rime')) out.push(`has the winter in the face, in the ${season}`);
   return out;
