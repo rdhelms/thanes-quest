@@ -360,3 +360,26 @@ DOESN'T FIT: `sneak up on the deer`: "There is nowhere to hide that a wolf's nos
 DOESN'T FIT: `cook the venison`, sitting at a fire I had just lit: "You hold the venison out on the point of your knife and say the spell at it twice, quietly." Funny, but there was a fire.
 DOESN'T FIT (or a mystery): walking up to the ruin, a line came up on its own: "You read that without stopping. It is only afterward that you notice." Read what? I hadn't read anything there. If it's about me being able to read an old script nobody can, it needs to come when I've read something.
 DOESN'T FIT: "Tonight you eat like a jarl. No room in your pack: the deer hide stays where it lies." Fine, but 40 is a tight pack for a game that wants me to carry venison, wood, hides, a pot, a bow and a hatchet. I dropped my spellbook in a river to make room.
+
+### 13:48
+(clock 5h11) The toll-house. "Far enough," says the man on the chain, without getting off it. "Read the board." So I typed `read the board`.
+
+And they attacked me.
+
+DOESN'T FIT: He told me to read the board. I read the board. Walking me over to it counted as starting a fight, and I was in "Your move" with three men before the words came up. Cost: high for a second. It's the exact kind of thing that makes me quit: I did what I was told.
+
+But what followed saved it. I said ISKA, and stopped three armed men mid-swing so that I could finish reading their notice. "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING. And over all of it, in chalk, in letters a hand high: ALL OF IT." I laughed very loudly. The man had already said: "All of it. That's 118 silver, a wolf pelt and 4 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down." He counted my bag. (There's a Ferry?)
+Then `take down the chain`: "Somebody is sitting on it." VETH, and I ran. `search the toll-house`: "With a roof, somebody could live there." Oh, I see what you want, game. Yes. I'll come back with friends. Shot: read-the-board-iska.
+`ask about rafn`, to a reaver twelve inches away: "there is nobody here to ask". `rub out the chalk` set them off again (fair).
+
+Next ridge: my new snowshoes are drawn on my feet, and there's a white hart. "It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something." I had the bow in my hand and four hides to find for Brekka. I typed `bow to the hart`.
+
+"You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat."
+
+And as the box closed night came down and the northern lights came up green behind the hill, and the hart was white in the dark. Shot: white-hart. I just sat and looked at it. Wow. All right? That was a wow. The buttons offered me a snare and a sword. Typing gave me that. If somebody asks me why there's a text box in this game I'm going to tell them about the hart.
+`follow the hart`: "It takes one away, no faster. It could keep this up all day, and you could not."
+
+DOESN'T FIT: `ask hart about the north`: "A road, a gate in the last wall, and past it a place where the wind stops. Fenn has it from six books and one liar." Great line. Said by whom? I asked a deer. Cost: small.
+DOESN'T FIT: the hart was grey, not white, until the sky went dark. "A hart as white as the drifts" and it was the colour of a pavement at dusk. Cost: small, it came right.
+
+DOESN'T FIT, and a sore one: with the hart in front of me and the green lights over the hill I typed `look at the northern lights`. "Under the nearest trunk, a litter of dead twigs and branches, light in the hand, and dry at the heart." It heard "light" and gave me firewood. Cost: high, because of when.
