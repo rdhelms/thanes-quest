@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardVoice, counted, outOfVoice, saidTwice, shared } from '../tools/shared';
+import { boardVoice, counted, nested, outOfVoice, saidTwice, shared } from '../tools/shared';
 import { TARGET } from '../tools/repeats';
 
 // Everybody says the things anybody might have to say in words of their own (engine/voice.ts).
@@ -17,6 +17,7 @@ describe('what anybody might say', () => {
   it('is not read off a board, where it is something wanted', () => {
     expect(boardVoice()).toEqual([]);
     expect(counted(s.by)).toEqual([]);
+    expect(nested(s.by)).toEqual([]);
   });
   it('is told of once, where it is something wanted', () => {
     expect(saidTwice()).toEqual([]);

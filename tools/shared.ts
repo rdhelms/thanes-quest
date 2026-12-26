@@ -8,6 +8,7 @@
 // Used by `npm run qa -- repeats` (VERBOSE=1 prints what is shared, and by whom) and tests/voices.test.ts.
 
 import { command } from '../src/engine/commands';
+import { misquoted } from '../src/engine/directions';
 import { all } from '../src/engine/rules';
 import { roomOf, wildId } from '../src/engine/frontier';
 import type { Scene } from '../src/engine/scene';
@@ -236,6 +237,9 @@ export function shared(): { people: number; replies: number; whole: string[]; se
   const [a, b] = [rows(whole), rows(parts)];
   return { people: by.size, replies: whole.size, whole: a, sentences: parts.size, same: b, by };
 }
+
+/** Things said with one pair of quotation marks inside another. */
+export const nested = (by: Map<string, { to: string; text: string }[]>): string[] => [...by].flatMap(([who, l]) => l.filter((x) => misquoted(x.text)).map((x) => `${who} (${x.to}): ${x.text.slice(0, 200)}`));
 
 /** Places given as a square on a map, by somebody saying where they are: so many ridges one way, and so many another. */
 export const counted = (by: Map<string, { to: string; text: string }[]>): string[] =>

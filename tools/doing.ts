@@ -7,6 +7,7 @@
 //   npm run qa -- doing <dir>    <dir>: states kept by STATES=<dir> npm test (PART=1/4 does a quarter; VERBOSE=1 prints every direction)
 
 import { command } from '../src/engine/commands';
+import { misquoted } from '../src/engine/directions';
 import { all } from '../src/engine/rules';
 import type { Scene } from '../src/engine/scene';
 import { Sim } from '../src/engine/sim';
@@ -83,6 +84,7 @@ export function doingCheck(states: Record<string, GameState>): { read: number; w
       const sim = new Sim(content, { saved: structuredClone(state), behaviours, scenes });
       sim.enterRoom(d.room, 160, 145);
       for (const x of content.doing![d.who] ?? []) if (all(sim, x.if) && x.not.test(outside(d.text))) wrong.push(`${id}: ${d.who} at ${d.room}: ${d.line}: ${d.text.slice(0, 220)}`);
+      if (misquoted(d.text)) wrong.push(`${id}: ${d.who} at ${d.room}: ${d.line}: quoted wrong: ${d.text.slice(0, 220)}`);
       if (d.text.includes('"') && sim.busy(content.chars[d.who]) && !d.line.startsWith('talk')) wrong.push(`${id}: ${d.who} at ${d.room} is busy (${sim.busy(content.chars[d.who])!.slice(0, 40)}...): ${d.line}: ${d.text.slice(0, 160)}`);
     }
   return { read, wrong };
