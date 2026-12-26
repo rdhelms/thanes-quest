@@ -703,3 +703,52 @@ Needed something for the eaves, so I went one ridge north to fish, and **the whi
 **And then it was summer.** "It is a warm morning. The last of the snow has gone, and the hills are green to the top." I sat up. Nine hours of white, and it's GREEN, and the tarn's blue, and my roof's on (`shots/toll-house-summer.png`). I did that. I mean I did it five times over, and I hadn't been told it'd get this far.
 - It says "a warm morning" with a moon up in the corner and the night colours on. (It's a far-north summer night, so maybe. If it's meant, say so.)
 - The birches are still brown winter twigs in high summer.
+
+### 14:35
+(9h25 to 10h03.) **The bridge in summer.** `shots/bridge-summer.png`. The footings were taller than I'd left them. Somebody'd been at it while I was away putting a roof on.
+"Torunn and you get on with it, without much talk. Somebody hums." There it is. That's the sentence I'd frame.
+Each tree has its line: "It cracks, and thinks about it, and comes down between two others without touching either. You look round, but nobody saw." "You pick one with no nest in it. That takes longer than the cutting." I'd have quit on tree two if they'd all said "You fell a tree."
+- (small) "You cut it low, and call out, though there is nobody to call to." I'd been standing next to Torunn all day.
+
+A line went by along the bottom: "Yrsa the carter has come to live at the Toll-House. There is a road there now, and it is on your map. (more)". And next morning at the ford: a **Yrsa** was stood there. "You take one end and there is somebody at the other. It goes a good deal faster, with Yrsa and Torunn here." So the houses *feed the bridge*. The people I put under roofs come and carry. Up to now houses were a chore list with nice prose; now they're the point. And nobody told me; I did the sum. That's the design at its best.
+And the next morning: "The frame is up: a half-hoop of trunks, roped and bolted, from one footing to the other. You could walk over on it, and somebody has." (`shots/bridge-4.png`). Oh, that "and somebody has". I typed `walk over the frame`. "You try. Nothing comes of it but dirty hands." DOESN'T FIT: it's just told me I could.
+
+- DOESN'T FIT, and it's a bad one: I talk to Yrsa, who lives at the Toll-House and is up to the elbows in the bridge. `ask yrsa about the toll-house`: "Four ridges south and three ridges east. No road to it that'd take a wheel, so it's nothing to me." Yrsa LIVES there. The game told me an hour ago "There is a road there now." `ask yrsa about the bridge`: "Not on this route." Yrsa's HOLDING it. Cost: two typed questions and the person I'd just been moved by turned into a signpost. Exactly the pattern with Torunn. When I use the menu they're people; when I type at them about where we're standing they come apart.
+- DOESN'T FIT: "Not out here in the wet," says the game when I try to sleep at the ford. Bluest day in the whole game.
+- "There is a bed made up for you by the Elder's hearth, in the hall, and it costs nothing." I've been paying Halla four silver a night like an idiot. Slept there: "On the other side of the fire somebody small is already awake, and has been waiting for you to be." I'd pay forty.
+
+**Hollowmere in summer** (`shots/hollowmere-summer.png`). Grass on the roofs, "hens in the square", the stall fuller, "two children are building something out of sticks, with a roof to it". (They've been watching me.)
+- DOESN'T FIT: "every door standing open": both doors shut in the picture. "Hens in the square": none.
+- Liv on the road: "It's mostly dust, now. I'm not complaining. Dust's only mud that's had a rest."
+- CORRECTION to what I wrote this morning: "Odd's girl" is **Tova**. I'd got it in my head he had another one, and that the one by the forge was her (that was me, with my pack on). "My da's Odd. So you can be Even. Don't tell her." Eight hours in and I'd never put it together that the smith I've been buying nails off is the father of the girl who was dying in the hall. Did it tell me early and I missed it? If so it told me too quietly. If not, it's a cracker of a reveal by accident.
+- Tova on the hart: "I'm going to call it Even. No. That's you. I'm going to call it Tuesday." (`shots/tuesday.png`) I had to put the laptop down.
+- `tell tova about the sea`: "I don't know. I haven't got to that one yet." Still can't tell her about the sea!
+- Marta: "Those people from up at the Nick have gone home to Eldmark, and taken their door with them." They took the DOOR. Because of Asgerd's lot having to burn theirs. Nobody explains it. 2+2.
+
+**The hay.** Halla said Eyvind couldn't get it in. Went over. "You carry hay until there is none left to carry. Some of it goes on the stack, and some down your neck." One press, but I liked being asked. Gorm on the winter: "It's over. You can hear water at night. There! I did know one."
+- DOESN'T FIT (`shots/farm-summer.png`): "a pen of sheep with their wool off": three round fluffy sheep. "The barley stands to the thigh in the south field, and goes over in the wind like something breathing": gorgeous, and no barley anywhere in the picture, just lawn. Snow and pines this game can draw. Summer it's mostly drawn by painting the snow green.
+
+**Dagny's chest.** Tova: "Dagny's got a secret. It isn't a nice one… ARE you going to find out?" Up at the Cold Steading: "They say the air up here is very good," says Dagny, with one hand on the fence. "I get it a spoonful at a time." Dagny's a charcoal burner. I gave Dagny the charcoal. Oof. And on having a lad about the place: "It leaves its boots in the middle of the floor. I find I'd miss the boots."
+And then the wheel shows. "What they want is a draught that brings your breath back twice as fast, and takes you through drifts and storms without slowing." "What people say is good for it: red moss and reed root, brewed together." Third time I've had that sentence with two nouns swapped, in front of the third lovely sick-person line.
+I thought I was being clever about the moss: Runa told me hours ago, "I've gathered red moss off its north side for thirty years", of the Giant's Table. So I went. It's night, summer. `look for red moss`: "You see nothing like that here." `scrape the red moss off the north side`: I get a line about two small stones being the nearest thing to trees.
+DOESN'T FIT, medium-high. That's a clue I had *remembered for six hours*, the exact thing an adventure player lives for, and it's not true. Asked Runa: "It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back." But Runa DID tell me which! Not on the Wishing Stones either. Leaving it. Sorry, Dagny.
+- "right here of here", says the lad, when I ask him where Dagny lives.
+- At the ruin north of the Table, midsummer: "The old prints come in from the east to the foot of the drift, and go off again." No drift.
+
+**The Wishing Stones, though.** There's a second small cairn next to the ring, of flat stones with writing on. "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." Funny. Then I thought: ORUN.
+"The heap goes clear as water to the frozen ground, and you can read every stone in it. Near the top they ask for less snow. Further down they ask for an early spring, and further still for a mild winter. At the very bottom, on stones worn nearly smooth, in an old way of cutting letters, they ask for a fine day for the wedding, and good weather for the hay."
+I'd got the hay in that morning.
+Closest I've been to crying at a game since I was about thirty, and it's a pile of rocks, off the path, after the end, and only if you have the fourth word. WOW, no asterisk. ("frozen ground" in high summer is a slip. I don't care.) And at the Table: "everybody who ever waited on it, side by side, in the places they have worn: all of them with their backs to the one stone and their faces up."
+
+## Stopped (third sitting, the first day back)
+10 h 3 min. At the Wishing Stones at night. Stopping *because* that was the best place to stop. The bridge is short of four loads of stone. Would I open it tomorrow? Yes. I want to see it done, and I want to see if anybody walks over it.
+
+## Retelling
+OK so you know I said I was building a bridge. The river was too high, so I went and put a roof on this empty toll-house while I waited, to pass the time, and then it went *summer*. The whole country's green. I didn't know it did that. And the woman who moved into the toll-house turned up the next day and started carrying stone. Nobody asked them. And the woodcutter. One of them hums.
+And there's a pile of stones where people have left wishes, and they all say LESS SNOW, and if you use the word you got at the end you can see right down to the bottom of the pile, to the oldest ones, and they're asking for nice weather for a wedding. It just means there used to be summers. I'd just made one.
+The kid's called the magic deer Tuesday.
+
+### Against the bar
+Nearest: the bottom of the wishing heap. Second: "It goes a good deal faster, with Yrsa and Torunn here."
+Furthest: Yrsa telling me there's no road to Yrsa's own house; Runa's moss that isn't there.
+What stays: the seasons turning, and that it was *mine*. I've played a hundred hours of open worlds where I saved everything and it all looked the same after.
