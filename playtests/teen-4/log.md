@@ -101,3 +101,15 @@ Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol
 - "I must have been a sight, mind. In my shirt." And then, to nobody, "I'd have laughed." ok this is really good. Passing on little messages is a thing in this game and I love it.
 - DOESN'T FIT (just noticed): the moon was big and round over the hermit's hut, and a few hours later the same night it's a thin crescent. Lol. (Maybe a new night? felt like the same one.)
 - A note faded before I could read it, something "Dealing: paid the full price for everything you sell". Did I just get a perk? I've never sold anything. These notes go too fast when I'm walking.
+- "He'd a fire-iron, and no trousers. I'd not have liked to be hit with it." LOL. I will be quoting that.
+- They pack up and go to Gorm. "Halves," he says. "He'll be robbed." So funny and nice. The youngest gives me a sock full of silver, "I was keeping it. Don't tell the others." Solved without a fight and it's BETTER than a fight. I would tell a friend about this one. Really.
+- DOESN'T FIT: the whole camp is empty, they've gone, and the "That's near enough," says a big man by the cold fire. He does not get up." banner is still up there / comes back over the empty camp (shots/empty-camp-line). Cost: killed the mood of the best bit.
+- DOESN'T FIT: in my bag the singed tome is labelled "TomeFlame" (shots/tomeflame), like a file name, and it has the same brown lump picture as the grain. Only noticed, but looks unfinished. 12 silver from the sock.
+- 32 silver and a red potion. Potion button popped up on screen, clear. Now I can go SHOPPING.
+- DOESN'T FIT: "Quest complete: Wolf Winter." NOW?? I gave him the dog back like half an hour ago (0:37 -> 1:05). (shots/quest-complete-late) All the popups come so late they're about something else by then. No little hit of "yes I did it". Rewards need to land WHEN you do it.
+- Snare worked: a hare, "frozen stiff". Hare skin = crafting by a fire. Set it again.
+- Gorm pays 25. "There's three more to feed now, so you'll not get the cheese." The robbers are actually IN the inn now, standing by the coats. World changed because of me. 57 silver!!
+- Eyvind: "It's to our door, at home. There's a door. That's about all there is, now. I went back once to see." Big sad guy. "puts out a hand like a spade." 
+- Sigrun: "It was the funniest thing I'd ever seen... I'd not have laughed if I'd been warm." These three are better than most side characters in the big games. The three of them sound different from each other too.
+- Fenn: "My amulet is still in the ice, I notice, and you are still standing here." grumpy king. Bought Frost.
+- DOESN'T FIT: Gorm literally said "tell the one with the BOW I'd just got out of bed". That's Sigrun. I tell Sigrun. "Old news here. Try it further off." WHAT. That was THE delivery! The game let me tell "the robber" at the camp and Eyvind answered instead. Cost: the best running joke in the game fell flat at the punchline.
