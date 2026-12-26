@@ -277,3 +277,20 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - BUT I tried "tell archer to go work for gorm" (it worked on the last robbers!!) and the guy ON HIS KNEES WITH HIS HANDS UP says "Put it all down and walk on," and "nocks another arrow to help you decide". DOESN'T FIT, bad. (shots/archer-yields.png) He just dropped the bow. And after I'd done the whole speech with Eyvind I really expected something there.
 - Fights are fun now but too easy, I haven't lost any health since Ash Rest.
 - "a heap of other people's things" and I can't look through it. In any other game that's the reward.
+
+### 3 h 31: Ash Dell
+- I'd walked one screen too far, the first camp was Wolf's-Head Rest not Ash Dell. So I beat up two extra guys for nothing. lol. oops. They'd have let me go round.
+- Reaver: "Go round. Or come on, and we'll see what you've got." Good, that's a boss line. He did the heavy one over his head, the step aside button went gold, I dodged, one hit, done. The gold button basically plays it for me though.
+- He dies and no word about it. The body just isn't there. Chest: "dried crowberries and a reed root, and 4 silver". That's the loot for the flag on my map. That's nothing. In my big game a chest is the best bit even when it's junk, because one time it isn't.
+- My pack is "heavy" (the dodge costs more). I don't know what's heavy or what to do about it.
+
+### 3 h 32 to 3 h 43: Hild's load
+- Northern lights over Torunn's hut!!! Big green curtains and the little fire going. shots/northern-lights.png. I just stood there. Nobody said look up. That's a wallpaper.
+- Torunn: "You're not standing where I'm about to drop one, are you? No. Good." and about the roof patch I did: "Your patch is holding. Went up. Jumped on it." I love them. Two words a sentence. You always know which one's talking.
+- Couldn't lift the load because my bag is full, so I opened it. My STEEL LONGSWORD is drawn as a brown sack. So is the brooch, the ring, the hare, the snare. The longsword I saved for is a potato sack. (shots/longsword-is-a-sack.png) The old sword I don't need has a sword picture. DOESN'T FIT. Kids will screenshot that and laugh.
+- Tried to give Torunn the old sword. "No. Keep it." Tried to sell it, "Nobody here is buying". Dropped it on the floor. First sword, bye.
+- Cooked the hare by saying the fire word at it: "You hold the hare out on the point of your knife and say the spell at it twice, quietly. It spits, and is done, more or less, and you eat it hot." lol yes. And putting firewood on Torunn's fire: "a stick at a time, the way Halla does, so as not to smother it." Aw. The game remembers who taught me.
+- Typed "walk to lee croft" and it just went. That's faster than the map. Good.
+- Got there with the load. "give the load to hild" -> "You keep that, lamb. You'll want it before I do." WHAT. It's YOURS. It's the ORPHAN. DOESN'T FIT, bad. Then it's gone from my bag and the flag's gone, so I guess I gave it? No thank you, nothing, not even a box. I asked her about the load and she said "If it's not got wool on, I've not looked at it." I walked across the whole map for that. If there was a reward or a thanks I never saw it. Second-worst moment after the late popups.
+- News: "You let them go, when they yield" is a thing I can tell people about ME. "I'll tell it to the ewes, and see if they believe me." Ha. So the game noticed I didn't kill the archer. That's really good, big game stuff.
+- "It was your hands that shut that roof. I lie there and look up at it, and not a drip." OK that got me a bit.
