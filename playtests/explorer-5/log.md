@@ -632,3 +632,26 @@ And you kneel down and say it with her, so she can let go for a second. And you'
 - That's the thing Skyrim never did. You kill the World-Eater and there are still dragons and the guards still talk about their knees. Here I did a thing and the whole map knows. This is where I'd be ringing people.
 - WANT: to walk everywhere again and see it. Not for a quest. To LOOK. The notch, the hart, the ford, the road of the dead, Eldmark. This is the first game in years where the after-the-end is more tempting than the middle.
 - First though, my promise: "It wants a spring."
+
+## 02:51 (8 h 43 min played) The spring it wanted
+- Back down four floors to the frozen alcove. "**The ice has gone from the back wall, and the alcove behind it stands open, dripping, with something on the shelf.**" TOLD at 2 h 48 or so ("It wants a spring"), re-tried with SOL at 5 h 52, HELD at 8 h 42. A lock that opens because you finished the GAME. I punched the air. That's the best promise-keeping I've seen in ages.
+- And the hall upstairs: ISKA froze the flood ("The cold goes down the hall with a long groan, and the water stands up a little, all over, and is ice. **It holds.**") and one command later "The hall is drowned from end to end". It didn't hold! DOESN'T FIT. So I put my arm down the drain: "a noise like a giant finishing his soup". Fine, that's great.
+- And what was in it, after six hours of wanting? "**a wolf-tooth token. Behind it... 65 silver.**" Oh. DOESN'T FIT (costly): the ice kept that for a hundred years? In the bottom of everything, under a drowned hall, behind a lock that wanted a SPRING? It should have been a thing that *meant* something: a letter, the builder's name, HER name. It's a trinket with a stat on it. The lock was a story and the treasure was a loot table. That's Skyrim's disease, and this game had mostly dodged it. (Shot: alcove-open.)
+
+## 02:52 (8 h 50 min played) I find I am mostly old
+- Fenn's hut: the moonstone I got him off the ice is **hanging by the window on a nail "where the light gets at it"**, and it's DRAWN there. (Shot: fenn-hearth-spring.) Outside: "There is the print of two knees in the mud at the edge of the ice, **and nobody in it.**" He's stopped. Forty years of kneeling at that shore and he's stopped.
+- Told him where the last stone was. "'On the far side of the gate.' **Fenn sits down. You have not seen him do that before.** 'Of course it was. Sixty years, and everywhere a man can walk, and the one road I never went up, for the sake of a row of dead men with spears... **I said I should be annoyed. I find I am mostly old.**'"
+- And then he works it out from my telling: "'**Three hundred winters, by that snow. Give or take. Without a breath between.** Marta managed nine days of it, and it very nearly killed her.' He looks at the window. '**I know a little about not being able to leave a thing where it lies. I should not care to do it for three hundred.**'" Fenn's little story and the big story are the SAME story. So's the shut house, and the guards, and Asgerd on her watch. Everybody in this country is somebody who can't put something down. Nobody says it. There it is. I only saw it now.
+- And about her: "**I'd have liked to ask her what it was like, at the start. Nobody will, now. That's as it should be, I expect.**"
+- This is a better epilogue than most games' endings, and I nearly didn't go and get it. All it gave me was that. I don't need anything else.
+- (Correction to me: I've been saying a hundred years all night. Three hundred. Worse.)
+- Now Asgerd. If the dead have all sat down along the road facing north, her mum's one of them.
+
+## 02:53 (8 h 55 min played) Then it can be done
+- Asgerd at her fire, rain, moon, mud. "**The sledge wants dry ground. Then we go home, and see what there is of it.**"
+- I told her about the boy. "'**Somebody went and fetched her home,' says Asgerd. 'After all that time.' She looks up the nick, where her mother went. 'Good. Then it can be done.'**" Oh, that's good. That's really good. I went and fetched a dead woman home, and now a live one knows you can.
+- "They sat down. My mother went up there, the first winter. **I'll go and find where, when the others have slept.**" TOLD "it would take Asgerd to do this": HALF HELD. She's going to.  I wanted to go WITH her. Typed it ("ask asgerd to come north"): "The north. I've told you, and I've told the door. That's everybody." A generic news line, right on the best door in the game. DOESN'T FIT.
+- "I told it to the one who doesn't sleep. **She slept.**" The people at that fire have a whole story I'm only hearing the edge of.
+- DOESN'T FIT (cost some of the ending): Eldmark is "**three hours on foot**" from Fenn's. The gate's about a day past that. "**Fourteen days, on foot.**" It's a lovely phrase and the map says it's rubbish. I walk that road all the time.
+- Going to sleep by her fire and see if she's gone in the morning.
+- Morning. She's still there, same seat, same sledge. She didn't go. Maybe she waits for dry ground. I'd have loved an empty place by the fire.
