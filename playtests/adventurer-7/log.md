@@ -752,3 +752,39 @@ The kid's called the magic deer Tuesday.
 Nearest: the bottom of the wishing heap. Second: "It goes a good deal faster, with Yrsa and Torunn here."
 Furthest: Yrsa telling me there's no road to Yrsa's own house; Runa's moss that isn't there.
 What stays: the seasons turning, and that it was *mine*. I've played a hundred hours of open worlds where I saved everything and it all looked the same after.
+
+### 14:38
+**Second day back.** (Fourth sitting. Reload, Continue, 10h03 on.) It's AUTUMN at the ford. I'd left it in summer. Four days, I think, by the game's own count, so a season's about a working week. "A river runs brown and full between its banks, with leaves going down on it."
+
+Working lines, which are why I'm still doing this: "You do your day. Twice something falls on your foot, and it is the same thing." "It goes well until noon. After that it goes." "You put in the day, and undo a little of yesterday, which looked better yesterday." Whoever wrote these has built a wall.
+
+**Hollowmere, autumn** (`shots/hollowmere-autumn.png`). Two lamps up either side of the road north. Runa had told me about them two ridges away: "They've put lamps up in the square, for whoever's coming in late. There's always somebody coming in late, now." I'm told the news and then it's *true*, and drawn.
+- DOESN'T FIT: "onions hung at every door. The birches are yellow": no onions, no birches.
+- Liv: "They've put another bed in at Ash Dell, and there's somebody in it." Marta, to me: "You've the look of somebody with nothing to do. I had it myself for a while. It passes off." She's right about both of us.
+
+**Yrsa.** Odd: "Heard from the Toll-House. Didn't say much. Wouldn't have sent at all, if it was nothing." Went over. (Four hours by foot last time; two now, because there's a road. It noticed.) "'No toll,' says Yrsa, before you can ask. 'Everybody asks.'" Ha. Yrsa "keeps coming out to look down the road north. There is something they were sent, and it has not come."
+- I can pay six silver and it's solved, or I can go and look, and it doesn't say what I'd be looking for or that I even could. `ask yrsa what is missing` gives me the same sentence again. DOESN'T FIT, small: a mystery with a price tag on it.
+- DOESN'T FIT: the new road's drawn as a cream stripe laid flat over the cliff face, with bits of it poking through the rock.
+
+I went and looked. Got **the Pedlar's Cairn**, two ridges off, which I'd walked round for ten hours. A carrying-frame against a cairn. "ELDMARK TO THE COAST AND BACK, FORTY WINTERS. TAKE IT, IF YOU HAVE FURTHER TO GO THAN I DO." I put it on: "the frame settles across your back as if it remembered the shape of one." You can carry 55 now. (NOW you tell me. I've been putting snowshoes down in the snow since the third hour.)
+Then ORUN. "Every flat stone in it has a word or two scratched on it, all in the same hand, the oldest at the bottom. BELLS. RED CLOTH. NEEDLES, THREE HUNDRED. THE GOOD KETTLE. A long way up, smaller: HER CHAIR. And on the top stone, last of all, the scratches hardly deeper than the frost: THE FRAME. I GO ON LIGHTER."
+HER CHAIR. That's a novel. Six things on a pile of stones and I know the whole marriage. WOW. Off the path, three ridges from my own house, no quest, no marker, nobody in the game mentions it. I put a stone on. "You find a flat one, and set it on top, and it stays."
+How many of these have I walked past?
+- DOESN'T FIT: made a fire there. "You kick the snow off a patch of ground… dead wood, knocked free of snow." It's autumn and raining.
+
+Used what I'd learned: frostcap + pine resin = warmth, brewed it in the rain, drank it at the bridge, got another half day. "You drink it down, and find that you have shoulders again." First time brewing's felt like *mine* and not a chart. Because it was for something.
+
+- DOESN'T FIT: at my own hut, `sleep`: "Lie down out here without a fire and you would get up soaked. There is a bed made up for you by the Elder's hearth." I'm standing at my own front door! `go inside`, then sleep: "for a moment you do not know where you are; and then you do." Lovely, once it lets you in.
+
+**It's finished.** 10 h 24. I came over the hill in the morning ready to do my two days and it was *up*. They'd done it without me. `shots/bridge-done.png`. "The river goes under a single arch of squared stone, as round as a drawn bow, and wide enough for a cart. Anybody crosses, and carts have begun to leave two lines in the top of it." "The first thing over it is a dog, who does not see what all the fuss was about."
+- I'd typed `work on it` before I looked, and typing shuts whatever box is up, so I only got the last line of the finishing text. My fault, but also: DOESN'T FIT. Four sittings of work, one message, and there's no way to see it again. It isn't in the journal. The journal doesn't mention the bridge at all!
+- "Achievement: Something to Show for It. +15 renown." Oh, shush.
+- A button: "Put out a toll box". No. A SOUL ON FOOT, NOTHING.
+- `cross the bridge`: silently puts me on the next ridge. I built that! Give me one line! `carve my hand in the bridge`: "That is more than you know how to make." After it had shown me the last builder's hand on the stone. That was THE thing to let me do. Cost: high for me, honestly. It planted it and then didn't know it had.
+
+Then Odd. The one who said "I nailed them. My father nailed the ones before. It wants doing in stone, once, by somebody who means it."
+**"I went and looked at the ford," says Odd. "No nails." He nods for some time.**
+That's my reward. I'd not swap it for a sword. WOW.
+(And then I typed `tell odd about the bridge` and he'd "plainly forgotten the question". Ruin it, why don't you.)
+Sigga: "You made that? With those hands? I can't make a shelf. I've tried. It's more of a slope."
+And the lad says Dagny's breathing easier, "now the wind's gone round". So Dagny didn't need me. Good for Dagny. Bit of a shrug for me.
