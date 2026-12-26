@@ -116,3 +116,12 @@ The cup: "I thought it was for whoever came in from the cold last. Then one nigh
 Off the path between ford and tower: a corner of worked wood in the ice, prints going "round and round the drift, the way you go round a place you mean to find again". Chopped it out: "17 silver in a cloth bag, and under it a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." Six words that did more than most cutscenes. Worth it. Skyrim's chests never made me feel like a thief.
 Button reads "Look cairn": broken English on a button.
 Now following a "slow wheel of ravens" to the east because the game pointed at it.
+
+### 13:11
+Freezing fog at the Lee Croft: the picture dissolves into dots and comes clear round you as you walk (lee-croft-fog.png). Lovely effect, best use of pixels so far. A hut with nobody in it, a button "Claim the hut", a wolf standing over a kill. "It is not hunting: it is keeping what it has." 
+I had Halla's torch. "light torch", "wave torch at wolf": too far, "There is nothing near enough to need that." Fair. Closer. "wave torch" -> "It does not answer. Things rarely do." (it thinks I'm waving hello). Nose to nose with a wolf, "shout" -> "Your voice rolls off toward the mountains". A wolf that is "keeping what it has" lets me stand beside its dinner forever. Said against happens; I only got it to react by hitting it. THEN there's a button "Swing the torch" and "Nothing with fur will come past that", and it turned tail. So the answer I had was right, the game just couldn't take it until it had decided there was a fight. Cost: 3 minutes and one bite.
+The waiting fight is good: "comes in low and quick, for your arm", guard, hit back. I'm a reader not a twitcher, this suits me.
+
+### 13:12
+I own a hut! Swept the snow out, fixed the stool, patched the roof ("The sky stops coming in."), each with its own small change in the picture. Wanted to, all of it. Silly how much I liked it. The wolf left with "It goes, and looks back once."
+DOESN'T FIT: in the ruined hut three good coats, green, blue and grey, hang on the pegs, bigger than anything else in the room. It's freezing, I'm "Chilled", so: "take coat" -> 'The game does not know the word "coat".' The words say "Mice have had the rest" and "a row of pegs on the wall", no coats. In a game about cold! Same three coats as in the inn, clearly a re-used wall. Tried twice, felt silly.
