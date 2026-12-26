@@ -515,3 +515,42 @@ Small stuff.
 - `tell the guards they are dead`: "It does not answer. It looks at you the way a door looks at you." OK, good. But somebody told me in so many words that "nobody has told them", so I expected that to be the key. A false lead, mildly.
 - `enter the tower`: "The doorways are dark, and what is in the dark belongs there. You stay on the road." A graceful no.
 - `talk to the dead` on the road made it turn on me. Then SOL for the first time in the open: the cloud tears and the picture turns to noon for a breath. (`shots/sol-on-the-dead.png`). Lovely, and I felt bad about it, which I think is right.
+
+### 14:10
+(clock 6h51–7h12.) **Where the Wind Stops.** I'm writing this with the box still warm, so distrust me, but I don't think I'm wrong.
+
+Beyond the Gate a stone with a fourth word, ORUN, that shows what is hidden. I got one line in about Fenn: "thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from." That's a whole man in a subordinate clause.
+
+Next ridge the wind *stops*. "It does not die down. It stops, the way the snow stopped at the watchtower." ORUN on the road: you see down through winters "like the rings in a cut log", and under them a woman's footprints, long-strided, "and beside them, wandering from side to side, a child's." Next ridge: "hers, and the small ones, which have begun to drag." Next: "the small ones stop, and the large ones go on deeper, as if she was carrying something." I'd worked it out by the second ridge and I walked the rest of it dreading it. Two plus two, and it never says four. A raven hung in the air "at the top of a beat" (`shots/raven-mid-beat.png`).
+
+Walls of hung snow: VETH. Obvious and right.
+
+Then her. "Her hands are spread flat on the drift in front of her, the way you would put your hands on somebody's back to feel them breathing." ISKA, ISKA, ISKA, no breath between. "On one of her hands is a brass ring. You look at your own hand." ORUN at the drift: a boy, and in front of his mouth his breath, "halfway out of him, not finished." (`shots/not-finished.png`)
+
+She's been holding the end of one breath for more winters than you can count, and that's what the winter *is*. My theory was nearly right (a Thane, still up there, holding somebody with that word). What I hadn't got was that it's a *breath*.
+
+I knelt. "You know the word. You are near enough, now, to say it with her." I said it with her. She stops. Now I'm the only thing holding up the sky, it's running out, and the coal's gone grey **because I'm holding something still**. The rule of the magic is the trap. Stillness kills fire. I had known that rule for five hours and used it to rob people. 
+
+I tried to be the hero: put the coal in the boy's hands. "He is not yours to carry. She is looking at you. Her hands are empty, and yours have a box in them." I gave the coal to her. "The word ends."
+
+"The boy's breath finishes going out of him." I had hoped. It didn't cheat. "And she gathers him up." "You did not say the sun's name. It comes up anyway." (`shots/it-comes-up-anyway.png`)
+
+Wow, all three parts: didn't see it coming *like that*; changes what I've used that button for all game; inevitable. My eyes went. I'm 38. I had to go and put the kettle on.
+
+What I want to be hard about:
+- DOESN'T FIT: the Old Road is "under snow that nobody has trodden… There are no prints on the road but yours", and the picture has a broad brown trodden track straight up the middle of it, same as all the ridges south. Then ORUN draws the prints either side of that track. Looked twice. (`shots/orun-footprints.png`) Cost: moderate; it's the one scene where the clean snow is the point.
+- DOESN'T FIT: VETH "pushes a path open through the hanging snow… You can walk down it." Nothing changes in the picture (`shots/no-path-drawn.png`), and the yellow line underneath *then* tells me "It wants pushing aside by something stronger than a shoulder", after I've done it.
+- DOESN'T FIT: words say "kneeling". She's drawn standing upright, hands at her sides, facing me, while text has her bent over a drift with both hands on it (`shots/iska-iska-iska.png`). This is THE picture of the game and it's a stock standing figure in a blue robe. Costs a lot. Mine kneels; hers doesn't. If one thing gets drawn by hand, it's this.
+- `ask her name`: "You tell her, close to her ear. Her eyes move, once, toward your voice." Tell her *what*? It has taken it as *my* name, or something. Reads as a mistake at the worst place, though a beautiful one.
+- "Your name has gone ahead of you: you are sung of now. +5 health, for good" popped up under the footprints. Not now!
+- "Renown 500… 510… 535… 555" ticking up over a dead child. I'd turn that off for ten minutes.
+- "Take the boy", "Cast Flame: brew something" sitting in the button row at that moment. Eh.
+- The hearth-ember is called "coal" on the button and "horn box" in the text. Fine; I knew.
+- "Think it over" button appears exactly where a stuck person would need it. I didn't press. Good design.
+
+### 14:11
+(clock 7h13–7h18.) I didn't go home. I went on, to see where she was taking him. "Wherever she was taking him, it was there. She got this far." And the road goes in between the first houses "and there is no more road. There is a street, and a quay, and then there is the sea."
+
+THE SEA. (`shots/the-sea.png`) Seven hours of white and it's suddenly moving blue. "Water with no other side to it. It comes in against the stones, and goes out, and comes in, and nobody is making it. You had heard of the sea. You had thought it would keep stiller." That's the funniest and the best sentence in the game, and it's hiding behind the ending for people who don't turn round. Every silly thing I typed got an answer: `say ISKA to the sea`: "One wave stands against the quay with its edge curled over, clear as a window. The rest of the sea has not noticed." ORUN: "They are worn, the way a doorstep is worn, and the wear runs from every door in the street to the edge of the quay." (So they all left by boat. Two plus two.) `touch the water`: "It feels like a hand taking hold of yours." `enter the tower`: a stool at a window, more water. `listen`. All of it. I'd have paid for this screen.
+- DOESN'T FIT: "only water, grey and moving"; it's a bright blue. Tiny, and I prefer the blue.
+- I'd expected `go to hollowmere` to whisk me; it gives a direction. So I walk. Good. I'd have resented the skip.
