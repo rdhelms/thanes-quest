@@ -404,3 +404,33 @@ I'm not stopping. The gate is RIGHT THERE.
 - SOL: "They cannot bear it, and they stand there and bear it. The row shakes from one end to the other, and not one face turns away... out of him, in a voice like ice settling, comes the same word back: all of it. Then he stands his spear against the tower, upright, where the next man will find it... two to each tower, and you hear them sit down."
 - THEY SIT DOWN. They've been standing there for hundreds of years. The puzzle is the best one in the game: ring + the right word, you work it out from what they do. Nobody explained it. No fight. BEST MOMENT IN THE GAME. shots/spears-stood-up.png
 - Little moan: after all that the box at the top was still about ISKA from before. And the guards looked blurry-white like an explosion while it said the pretty words. And I was standing miles away behind a tree when all this happened "he bends to it close".
+
+### 4 h 58 to 5 h 01: where the wind stops
+- "The word is ORUN. It shows what is hidden." New word just sat on a stone at the side of the road past the gate, and "thinking about Fenn, and sixty years, and this on the far side of a gate he turned back from". Ouch. Poor Fenn.
+- "You know when you have come into it, because the wind stops. It does not die down. It stops, the way the snow stopped at the watchtower." The snow just HANGS there. And there's a city in the distance. shots/the-wind-stops.png. WOW again. That's three in twenty minutes.
+- "touch a snowflake": "It is like taking hold of a nail driven into the air. It does not come." !!!!! That's going to stay with me.
+- VETH "the flakes go aside like a crowd, and stay where they are pushed."
+- Footprints. SAY ORUN: "hers, and the small ones, which have begun to drag." HERS. A woman and a KID. The kid's getting tired. So the Thane took a kid up here. Or... Marta and Tova?? no. Is the kid ME??? OH. I think I'm the kid. No name, no memory of summer. New theory. I'm the small footprints.
+- Who said it was "hers"? I don't think anyone's told me the Thane was a woman. (Or I forgot.)
+
+### 5 h 01 to 5 h 06: her
+- "After a while, a long way short of the town, the small ones stop, and the large ones go on deeper, as if she was carrying something." I said "no no no" out loud. She picked him up. The game never says it. It's just footprints. That's the best sentence in it.
+- Waiting for VETH to come back, about ten seconds of standing in front of a wall. "this is so slow". Tiny. And then the sound: "like ice settling in a cold night, with no space at all between one and the next." That's what they said about Marta!! She's saying ISKA!
+- She's kneeling with her hands on the snow. "the way you would put your hands on somebody's back to feel them breathing."
+- "On one of her hands is a brass ring. / You look at your own hand." OK so I'm not the Thane. SHE is. Everything I had about being the last Thane was wrong and I'm GLAD. I've got the Thane's ring because Marta gave it me and the gate guys knew it.
+- SAY ORUN: "the drift in front of her clears like a window. Under her hands a small boy lies curled on his side, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished."
+- It's Tova. It's Marta and Tova but nobody came. She's been holding his last breath for hundreds of years and THAT'S why it's winter. Everything's connected. I've got actual goosebumps. shots/the-last-thane.png
+- I don't want to do this. I know what I've got to do. (I think I've got to say SOL and he'll die.)
+
+### 5 h 07 to 5 h 11: I gave her the coal
+- I tried being nice first. "tell her about tova" -> "You tell her, close to her ear. Her eyes move, once, toward your voice. Her lips do not stop for it." They'd thought of that.
+- (put the muffler on the boy -> "You would have to find the boy first." He's RIGHT THERE, I can see him. DOESN'T FIT. Bad place for it.)
+- "You know the word. You are near enough, now, to say it with her." So I said ISKA with her. "For the space of one word there are two people holding him." "Her lips stop. The silence afterward is larger than any you have ever heard. The snow still hangs, held up now by nothing but you."
+- Then it's MY breath running out and I had to do something quick. I nearly said SOL. But I didn't want to blast her with the sun like the dead guys. She's cold and she's been cold for a hundred years, and I've got a coal that takes you home. So I typed "give her the coal". I didn't think it'd work.
+- "The word ends. All the snow in the sky comes down at once... The boy's breath finishes going out of him. In her hands the coal wakes... peat and pine-smoke and broth and wet wool: the smell of a hall with a fire at one end and a door at the other. Something moves in her face. And she gathers him up."
+- "Then there is a hollow in the snow in front of you, and the print of two knees, and you."
+- SHE WENT HOME. I gave her my way home. I'm crying, actually. Not joking.
+- "You did not say the sun's name. It comes up anyway." oh come ON.
+- "The box is gone... it is a very long way back on foot. You start walking." It took my fast travel away! It COST me! That's so mean and so good.
+- One bad bit: my next thing to look at was the bottom corner, and it says "strike the flint: There is nothing here that would burn". Fine, that was me messing about.
+- It's all text. The biggest scene in the game and on screen there's two little dolls and a box of words, then they're not there. I'd have loved to SEE the snow drop. (Maybe it did and I was reading.)
