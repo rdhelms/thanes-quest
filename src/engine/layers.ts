@@ -25,17 +25,17 @@ const fractal = (seed: number, octaves: number, at: (n: NearFbm, x: number, y: n
 
 function* sky(sc: Scene, hz: number, over: number): Generator<void> {
   // The common clouds, or those over a place of its own.
-  const cloud = fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3 + over, y * 0.08 + 1.7));
-  const own = over ? cloud() : null;
-  const clouds = own ? null : field('clouds', cloud);
+  const own = over ? new NearFbm(11, 4) : null;
+  const clouds = own ? new Float64Array(PW) : field('clouds', fractal(11, 4, (n, x, y) => n.at(x * 0.015 + 7.3, y * 0.08 + 1.7)));
   yield;
   for (let y = 0; y < hz + 8; y++) {
-    if (own && y % 16 === 15) yield;
+    if (own && y % 32 === 31) yield;
+    own?.along(clouds, 7.3 + over, 0.015, y * 0.08 + 1.7);
+    const from = own ? 0 : y * PW;
     const t = clamp(y / hz);
     const s = 0.1 + 0.84 * Math.pow(t, 1.2);
     for (let x = 0; x < PW; x++) {
-      const c = clouds ? clouds[y * PW + x] : own!(x, y);
-      const cl = c - (0.6 - 0.07 * t);
+      const cl = clouds[from + x] - (0.6 - 0.07 * t);
       if (cl > 0) sc.put(x, y, R.snow, 0.7 + clamp(cl * 3.4, 0, 0.3));
       else sc.put(x, y, R.sky, s + clamp(cl + 0.05, 0, 0.05) * 2.4);
     }

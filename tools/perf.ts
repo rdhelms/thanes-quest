@@ -54,6 +54,11 @@ const BUDGET: Record<string, number> = {
   'frame: worst, ms': 150,
   'busy: main thread, %': 62,
   'new country: worst frame, ms': 320,
+  'new country: worst frame, walked to, ms': 200,
+  'tap: upright, middling, ms': 104,
+  'tap: upright, slowest in ten, ms': 400,
+  'tap: sideways, middling, ms': 104,
+  'tap: sideways, slowest in ten, ms': 400,
   'idle: pictures a second': 21,
   'idle: main thread, %': 32,
   'long game: grown by, MB': 40,
@@ -241,21 +246,27 @@ async function measure(): Promise<void> {
   }
 
   if (wanted('new country')) {
-    const worst: number[] = [];
-    for (const [x, y, hour, sky] of [[2, 3, 11, 'clear'], [-3, 2, 23, 'heavy'], [4, -3, 11, 'snow'], [-4, 4, 23, 'clear']] as const) {
-      const { page, cdp, ctx } = await phone(browser, saved(brink(x, y, at(3, hour), sky)), false);
-      await goOn(page, url);
-      const m = await during(page, cdp, async () => {
-        await page.keyboard.down('ArrowRight');
-        await page.waitForTimeout(2500);
-        await page.keyboard.up('ArrowRight');
-      });
-      worst.push(of(m.frames, 1));
-      if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/edge${worst.length}.png` });
-      await ctx.close();
+    // Over the edge at once, before there has been time to make anything ready; and walking there across a place first.
+    for (const [what, from, ms, cells] of [
+      ['worst frame', 296, 2500, [[2, 3, 11, 'clear'], [-3, 2, 23, 'heavy'], [4, -3, 11, 'snow'], [-4, 4, 23, 'clear']]],
+      ['worst frame, walked to', 130, 5000, [[2, 3, 11, 'clear'], [4, -3, 11, 'snow']]],
+    ] as const) {
+      const worst: number[] = [];
+      for (const [x, y, hour, sky] of cells) {
+        const { page, cdp, ctx } = await phone(browser, saved(brink(x, y, at(3, hour), sky, from)), false);
+        await goOn(page, url);
+        const m = await during(page, cdp, async () => {
+          await page.keyboard.down('ArrowRight');
+          await page.waitForTimeout(ms);
+          await page.keyboard.up('ArrowRight');
+        });
+        worst.push(of(m.frames, 1));
+        if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/edge${from}-${worst.length}.png` });
+        await ctx.close();
+      }
+      console.log(`new country, ${what}, each:`, worst.map((v) => v.toFixed(0)).join(', '));
+      note('new country', `${what}, ms`, Math.max(...worst));
     }
-    console.log('new country, each:', worst.map((v) => v.toFixed(0)).join(', '));
-    note('new country', 'worst frame, ms', Math.max(...worst));
   }
 
   if (wanted('tap')) {

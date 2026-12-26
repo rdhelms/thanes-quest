@@ -52,6 +52,7 @@ export function* above(sc: Scene, def: SceneDef, out: Uint8Array, grey: boolean)
   const pale = n ? sum / n : 0.5;
   const stone = def.layers.some((l) => l.t === 'stonewall' || (l.t === 'interior' && l.wall === 'stone'));
   const [cloud, haze, bough] = [new NearFbm(11, 4), new NearFbm(23, 2), new Near(3)];
+  const row = new Float64Array(PW);
   for (let r = 0; r < rows; r++) {
     if (r % 8 === 7) yield;
     const y = r - rows;
@@ -59,6 +60,7 @@ export function* above(sc: Scene, def: SceneDef, out: Uint8Array, grey: boolean)
     // The same sky, deeper the higher it goes, with the same clouds drifting in it.
     const t = y / hz;
     const deep = clamp(0.1 + t * 0.07);
+    if (outdoors) white ? haze.along(row, 3.1, 0.02, y * 0.05 + 40) : cloud.along(row, 7.3, 0.015, y * 0.08 + 1.7);
     for (let x = 0; x < PW; x++) {
       const i = r * PW + x;
       const by = y & 3;
@@ -69,10 +71,10 @@ export function* above(sc: Scene, def: SceneDef, out: Uint8Array, grey: boolean)
           continue;
         }
         if (white) {
-          out[i] = sceneColour(R.snow, pale + (haze.at(x * 0.02 + 3.1, y * 0.05 + 40) - 0.5) * 0.08 + 0.02 * t, x, by);
+          out[i] = sceneColour(R.snow, pale + (row[x] - 0.5) * 0.08 + 0.02 * t, x, by);
           continue;
         }
-        const cl = cloud.at(x * 0.015 + 7.3, y * 0.08 + 1.7) - (0.6 - 0.07 * t);
+        const cl = row[x] - (0.6 - 0.07 * t);
         if (cl > 0) out[i] = sceneColour(R.snow, 0.7 + clamp(cl * 3.4, 0, 0.3), x, by);
         else out[i] = grey ? sceneColour(R.snow, 0.5 + 0.32 * (deep + clamp(cl + 0.05, 0, 0.05) * 2.4), x, by) : sceneColour(R.sky, deep + clamp(cl + 0.05, 0, 0.05) * 2.4, x, by);
         continue;
@@ -104,9 +106,12 @@ export function below(sc: Scene, def: SceneDef, out: Uint8Array, from: number, t
   const floor = def.layers.find((l) => l.t === 'interior' || l.t === 'flagstones')?.floor;
   const fl = typeof floor === 'number' ? floor : 96;
   const [rise, drifts, clods] = [new NearFbm(31, 3), new Near(77), new NearFbm(9, 3)];
+  const [snows, earths] = [new Float64Array(PW), new Float64Array(PW)];
   for (let y = from; y < to; y++) {
     const Y = PH + y;
     const drift = sc.drift(Y);
+    rise.along(snows, 0, 0.013, Y * 0.05);
+    clods.along(earths, 0, 0.16, Y * 0.32);
     for (let x = 0; x < PW; x++) {
       const i = y * PW + x;
       // The skirts of a tree cut off by the foot of the picture, down to where it stands.
@@ -131,14 +136,14 @@ export function below(sc: Scene, def: SceneDef, out: Uint8Array, from: number, t
         if (fu < 0.08 / (0.4 + t) || lx < 0.02) s = 0.14;
         out[i] = sceneColour(ramp, clamp(s * lit), x, Y);
       } else if (ramp === R.snow) {
-        let s = 0.85 + 0.12 * rise.at(x * 0.013, Y * 0.05);
+        let s = 0.85 + 0.12 * snows[x];
         const d = drifts.at(x * 0.022 + Y * 0.012, Y * 0.12);
         if (d > 0.6) s -= (d - 0.6) * 0.8;
         if (hash2(x, Y, 5) > 0.993) s = 1;
         out[i] = sceneColour(R.snow, clamp(s * lit), x, Y);
       } else {
         // Trodden earth, and whatever else lies there: broken up as the path in the picture is.
-        const m = clods.at(x * 0.16, Y * 0.32);
+        const m = earths[x];
         const base = sc.shade[last + gx];
         out[i] = ramp === R.earth && !indoors ? (m > 0.64 ? sceneColour(R.snow, (0.64 + 0.24 * m) * lit, x, Y) : sceneColour(R.earth, (0.34 + 0.55 * m) * lit, x, Y)) : sceneColour(ramp, clamp(base * (0.8 + 0.4 * m) * (0.96 + 0.08 * bayer4(x, Y))), x, Y);
       }

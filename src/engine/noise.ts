@@ -83,11 +83,33 @@ export class Near {
     const v = yf * yf * (3 - 2 * yf);
     return this.a + this.b * u + this.c * v + this.d * u * v;
   }
+  /** Adds `amp` times the noise to each of a whole row of points, at `x0 + x * dx`, times `freq`, and `y`: what `at` would have said of each, for a third of the work. */
+  along(row: Float64Array, amp: number, x0: number, dx: number, freq: number, y: number): void {
+    const yi = Math.floor(y);
+    const yf = y - yi;
+    const v = yf * yf * (3 - 2 * yf);
+    let cv = 0;
+    for (let i = 0; i < row.length; i++) {
+      const x = (i * dx + x0) * freq;
+      const xi = Math.floor(x);
+      if (xi !== this.xi || yi !== this.yi || !i) {
+        if (xi !== this.xi || yi !== this.yi) this.enter(xi, yi);
+        cv = this.c * v;
+      }
+      const xf = x - xi;
+      const u = xf * xf * (3 - 2 * xf);
+      row[i] += amp * (this.a + this.b * u + cv + this.d * u * v);
+    }
+  }
+  /** The two corners on the right of the cell it is in, over and under: those on the left of the next, going along a row. */
+  private over = 0;
+  private under = 0;
   private enter(xi: number, yi: number): void {
-    const a = hash2(xi, yi, this.seed);
-    const b = hash2(xi + 1, yi, this.seed);
-    const c = hash2(xi, yi + 1, this.seed);
-    const d = hash2(xi + 1, yi + 1, this.seed);
+    const next = xi === this.xi + 1 && yi === this.yi;
+    const a = next ? this.over : hash2(xi, yi, this.seed);
+    const c = next ? this.under : hash2(xi, yi + 1, this.seed);
+    const b = (this.over = hash2(xi + 1, yi, this.seed));
+    const d = (this.under = hash2(xi + 1, yi + 1, this.seed));
     this.xi = xi;
     this.yi = yi;
     this.a = a;
@@ -115,6 +137,21 @@ export class NearFbm {
       freq *= 2;
     }
     return sum / norm;
+  }
+  /** What `at(i * dx + x0, y)` is for each `i` of a whole row. */
+  along(row: Float64Array, x0: number, dx: number, y: number): Float64Array {
+    row.fill(0);
+    let amp = 0.5;
+    let freq = 1;
+    let norm = 0;
+    for (let i = 0; i < this.octaves.length; i++) {
+      this.octaves[i].along(row, amp, x0, dx, freq, y * freq);
+      norm += amp;
+      amp *= 0.5;
+      freq *= 2;
+    }
+    for (let i = 0; i < row.length; i++) row[i] /= norm;
+    return row;
   }
 }
 

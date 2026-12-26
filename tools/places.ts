@@ -51,9 +51,9 @@ export function scenes(): Record<string, Sim> {
   };
 }
 
-/** Set down a few paces from the edge of the picture, with country beyond it nobody has walked. */
-export const brink = (x: number, y: number, tick: number, sky: string): Sim => {
-  const sim = game(wildId(x, y), 296, 150, tick, { 'sky.is': sky });
+/** Set down a few paces from the edge of the picture (or `from` further off), with country beyond it nobody has walked. */
+export const brink = (x: number, y: number, tick: number, sky: string, from = 296): Sim => {
+  const sim = game(wildId(x, y), from, 150, tick, { 'sky.is': sky });
   sim.rs.actors = [];
   return sim;
 };

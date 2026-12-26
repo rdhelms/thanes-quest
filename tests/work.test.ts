@@ -20,7 +20,7 @@ import { at, brink, scenes } from '../tools/places';
  * will say what it comes to on a slow phone. Raise a figure only for something worth the wait. (Each
  * is a seventh or so over what it was when this was last seen to; `--silent=false` shows what they are now.)
  */
-const MOST: Record<string, number> = { village: 7.2, storm: 26, fog: 20, thawed: 20, vault: 3.5, 'the same storm, sideways': 33, 'the same storm, at a desk': 28, 'a new place': 960 };
+const MOST: Record<string, number> = { village: 7.2, storm: 26, fog: 20, thawed: 20, vault: 3.5, 'the same storm, sideways': 33, 'the same storm, at a desk': 28, 'a new place': 850 };
 
 interface Session {
   connect(): void;

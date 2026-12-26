@@ -25,6 +25,19 @@ describe('what a phone offers', () => {
     expect(here[here.length - 1].line).toBe('look');
   });
 
+  it('keeps a change of weapon behind the button for the rest, until there is something to use one on', () => {
+    const shell = playing();
+    shell.sim.enterRoom('wild_-3_-6', 90, 145, 'up');
+    shell.sim.rs.actors = [];
+    const ready = (): boolean[] => {
+      const { here, tucked } = atHand(shell);
+      return here.filter((o) => o.line.startsWith('ready ')).map(tucked);
+    };
+    expect(ready()).toEqual([true]);
+    shell.sim.spawn('wolf', 150, 145);
+    expect(ready()).toEqual([false]);
+  });
+
   it('puts what can be done about a fight before anything else, and a step aside before the rest of it', () => {
     const shell = playing();
     shell.sim.enterRoom('wild_-3_-6', 90, 145, 'up');

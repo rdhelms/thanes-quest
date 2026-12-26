@@ -148,6 +148,43 @@ describe('what is earned waits its turn', () => {
       expect(run(shell, 900).join('\n')).toContain('points');
     });
 
+  it('is not lost if the game is closed before its turn has come', () => {
+    const kept = new Map<string, string>();
+    const open = (): Shell => {
+      const shell = new Shell(content, { get: (k) => kept.get(k) ?? null, set: (k, v) => void kept.set(k, v) }, false, behaviours);
+      shell.boards = true;
+      return shell;
+    };
+    const first = open();
+    first.modals = [];
+    first.sim.enterRoom('village', 160, 150);
+    first.sim.award('test', 45);
+    first.tick();
+    first.save('auto', true);
+    expect(first.gains).toEqual([]);
+    const second = open();
+    expect(second.restore('auto')).toBe(true);
+    const seen = run(second, 900).join('\n');
+    expect(seen).toContain('points');
+    // And once it has been shown, the next time the game is kept it is not kept with it.
+    second.save('auto', true);
+    expect(JSON.parse(kept.get('thanes-quest:save:auto')!).owed).toBeUndefined();
+  });
+
+  it('says where the story had got to in a sentence, where there is a board of quests for the rest', () => {
+    for (const q of Object.values(content.quests).filter((d) => d.main))
+      for (const stage of Object.keys(q.stages).map(Number).filter((n) => n < q.done)) {
+        const sim = make();
+        sim.setQuest(q.id, stage);
+        const file = JSON.stringify({ v: 1, content: content.saveVersion, label: '', state: sim.state });
+        const shell = new Shell(content, { get: (k) => (k.endsWith(':auto') ? file : null), set: () => {} }, false, behaviours);
+        shell.boards = true;
+        shell.restore('auto');
+        expect(shell.noteText, `${q.id} ${stage}`).toContain(`${q.name}: `);
+        expect(shell.noteText.length, shell.noteText).toBeLessThan(190);
+      }
+  });
+
   it('comes one thing at a time in ordinary play, never over a box, and says what each is for', () => {
     const shell = at('village', 160, 150, {});
     run(shell, 400);
