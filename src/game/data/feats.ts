@@ -46,6 +46,9 @@ export const feats: Content['feats'] = [
   { id: 'works', name: 'Handy with a Hammer', points: 10, count: { n: 4, under: 'home.done.' }, did: 'You finished four repairs on your own hut.' },
   { id: 'back1', name: 'A Light in the Window', points: 10, count: { n: 1, flag: 'back.n' }, did: 'You mended an empty house and found somebody to live in it.' },
   { id: 'back5', name: 'A Country Again', points: 20, count: { n: 5, flag: 'back.n' }, did: 'Five empty houses have people living in them again, thanks to you.' },
+  { id: 'raised1', name: 'Something to Show for It', points: 15, count: { n: 1, under: 'raised.' }, did: 'You took up a great piece of building in the country, and saw it finished.' },
+  { id: 'raised4', name: 'Written on the Map', points: 30, count: { n: 4, under: 'raised.' }, did: 'The bridge, the mill, the beacon and the drove road all stand, because of you.' },
+  { id: 'market', name: 'Market Day', points: 15, if: [{ flag: 'market.seen' }], did: 'So many people live out in the country again that Hollowmere holds a market. You went to it.' },
   // The main story
   { id: 'hearth', name: 'Thane of Hollowmere', points: 10, if: [{ flag: 'hearth.lit' }], did: "You lit the Elder's hearth again, and were made Thane of Hollowmere." },
   { id: 'winter', name: 'The End of Winter', points: 20, if: [{ flag: 'winter.broken' }], did: 'You ended the longest winter there ever was.' },

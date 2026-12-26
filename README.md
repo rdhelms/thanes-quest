@@ -405,6 +405,14 @@ the game:
   busy, and checks that it is all so; `npm run qa -- trade` runs what there is of things for a year, and
   says what ran short, who saw to it, and what never mattered; `SEASON=summer npm run qa -- thaw` reads every place in a
   season.
+- **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
+  drove road, each in four stages of stone, timber, iron, hide and pitch, some of them barred by a
+  season. It is in no list until it is taken up, where it stood. People who have been helped come and
+  work at it, and it goes on while the player is away. What each does to trade, needs, roads, beasts and
+  the map, and how Hollowmere grows with it all, is in `src/engine/raise.ts`; the words and amounts are
+  in `src/game/data/raise.ts`, the pictures in `src/engine/raised.ts` and the map's in `src/inks.ts`.
+  `npm run qa -- raise` plays a year with each built, in different orders, and says what changed and
+  anything untrue.
 - **Asked about what they just said.** Anybody can be asked about any word of what they have just
   told you. What everybody knows, and what each says of what they only mentioned, is in
   `src/game/data/common.ts`; `npm run qa -- said dir` counts the questions that get nothing.
@@ -715,6 +723,7 @@ npm run qa -- phrases    # plausible things to type that got no proper answer
 npm run qa -- repeats    # how often walking straight on shows the same sentences, picture or hut again, and how many lines two people share,
                          # against targets (VERBOSE=1)
 npm run qa -- words      # words used in descriptions that the parser does not know
+npm run qa -- raise      # a year after the end with each thing built that can be, in one order and another: what changed, what never came up, and anything untrue (ONLY=bridge,mill, ALONE=1, VERBOSE=1)
 npm run qa -- nouns      # things a room names or draws that LOOK cannot find (RING=8 screens out, VERBOSE=1), and how
                          # many pairs of a thing and a verb or runeword get only a stock refusal (GRID=5 screens out, PART=1/4)
 npm run qa -- seen       # how well each foe stands out from the snow at its worst, by hour and weather

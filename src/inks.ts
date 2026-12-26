@@ -471,6 +471,38 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
         boulder(g, cx - 17, cy + 14, 2.8, own);
       });
       return open(6, 38);
+    // What the player has had built (engine/raise.ts).
+    case 'built.bridge':
+      here(-30, () => river(g, cx, cy + 4, 108, T));
+      here(12, () => {
+        shape(g, [[cx - 22, cy + 13], [cx - 14, cy - 5], [cx, cy - 11], [cx + 14, cy - 5], [cx + 22, cy + 13], [cx + 12, cy + 13], [cx + 8, cy + 4], [cx, cy], [cx - 8, cy + 4], [cx - 12, cy + 13]], '#cfcaba', 1.1);
+        for (const k of [-0.6, -0.25, 0.25, 0.6]) line(g, [[cx + k * 11, cy + 1 + Math.abs(k) * 5], [cx + k * 17, cy - 10 + Math.abs(k) * 8]], 0.6);
+      });
+      return about(6, 26, (x, y, r2) => (Math.abs(y - cy - 4) < 14 ? undefined : pine(g, x, y, 13 + r2() * 5, T, r2)));
+    case 'built.mill':
+      here(-20, () => river(g, cx, cy + 10, 96, T));
+      here(12, () => {
+        house(g, cx + 8, cy + 6, 21, own, { w: 1.2, thaw: T });
+        for (const k of [11, 8]) g.beginPath(), g.arc(cx - 17, cy + 2, k, 0, Math.PI * 2), (g.lineWidth = 1.2), (g.strokeStyle = INK), g.stroke();
+        for (let k = 0; k < 8; k++) line(g, [[cx - 17, cy + 2], [cx - 17 + Math.cos((k * Math.PI) / 4) * 13, cy + 2 + Math.sin((k * Math.PI) / 4) * 13]], 0.8);
+      });
+      return open(5, 42);
+    case 'built.beacon':
+      here(12, () => {
+        hill(g, cx, cy + 16, 62, 15, T, own);
+        tower(g, cx, cy + 9, 17, 38, false, own);
+        fire(g, cx + 2, cy - 30, 10);
+      });
+      return open(6, 38);
+    case 'built.drove':
+      here(-4, () => {
+        for (const o of [-13, 13]) {
+          line(g, [[cx + o * 0.5, cy - 20], [cx + o * 0.8, cy], [cx + o * 1.5, cy + 24]], 2.2, '#8d887c');
+          line(g, [[cx + o * 0.5, cy - 20], [cx + o * 0.8, cy], [cx + o * 1.5, cy + 24]], 0.8);
+        }
+        menhir(g, cx - 24, cy + 2, 6, 17, own);
+      });
+      return open(6, 36);
     case 'shrine':
       for (let k = 0; k < 9; k++) {
         const t = ((k + 0.3) / 9) * Math.PI * 2;

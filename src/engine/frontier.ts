@@ -349,6 +349,12 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
     if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' && c.settle ? beside(c.settle, c.settle.sites[at.join(',')]) : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
   }
+  // What has been built stands there for good, and is known by name.
+  for (const [k, v] of Object.entries(flags)) {
+    const cell = k.startsWith('raised.') && cellOf(c, k.slice(7));
+    const it = cell && cells.get(key(cell[0], cell[1]));
+    if (it && it.mark) Object.assign(it, { mark: `built.${v}`, named: true });
+  }
   if (at) {
     const here = cells.get(key(at[0], at[1]));
     if (here) here.here = true;

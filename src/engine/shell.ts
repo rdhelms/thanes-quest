@@ -158,6 +158,8 @@ export interface Offer {
   wait?: number;
   /** What a story is waiting for, at its last (Content.wanted). */
   wanted?: true;
+  /** Part of something the player has taken up here, which goes before whatever else there is to do. */
+  begun?: true;
 }
 
 type Gain = Extract<SimEvent, { t: 'gain' }>;
@@ -1968,10 +1970,12 @@ export class Shell {
       if (n > 0 && it?.offer && all(sim, it.offer.if)) here.push({ label: it.offer.label, line: it.offer.say });
     }
     // (A thing here that is to be lit is the fire: not two buttons for the one.)
+    const begun: Offer[] = [];
     for (const o of hands ? [] : c.offers ?? []) {
       if (!all(sim, o.if) || doing.has(same(sim.parser.parse(o.say)))) continue;
-      if (!offerHeld(sim, o)) here.push({ label: offerLabel(sim, o.label), line: o.say });
+      if (!offerHeld(sim, o)) (o.begun ? begun : here).push({ label: offerLabel(sim, o.label), line: o.say, ...(o.begun ? { begun: true as const } : {}) });
     }
+    here.unshift(...begun);
     if (muse.lines.length) here.push({ label: 'Think it over', line: 'think' });
 
     const seen = new Set<string>();

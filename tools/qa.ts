@@ -5,6 +5,7 @@
 //   npm run qa -- jobs       every kind of the Elder's work, in every place she could name, played until it is done
 //   npm run qa -- thaw       every place as it is after the winter: is any of it still told in the winter's words?
 //   npm run qa -- year       a year of days after the story is over, idle and then busy: what happens, what is told of it, and is it so?
+//   npm run qa -- raise      a year with each thing built that can be, in one order and another: what changed, and is what is told of it so?
 //   npm run qa -- trade      what there is of things and who goes without, for a year of days and in the long winter: what is short, what that does to prices, who sees to it, and what never matters
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
 //   npm run qa -- cut        every line that is drawn in one row: is any of it cut off?
@@ -34,6 +35,7 @@ import { DECENT, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
+import { raiseReport } from './raise';
 import { yearReport } from './year';
 import { tradeReport } from './trade';
 import { asksCheck } from './asks';
@@ -762,7 +764,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'raise', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1360,6 +1362,7 @@ if (mode === 'says') saysCheck();
 
 import { prepare, scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
+if (mode === 'raise') process.exitCode = raiseReport(Number(process.argv[3] ?? 31), { only: process.env.ONLY, verbose: !!process.env.VERBOSE, alone: !!process.env.ALONE }) ? 1 : 0;
 if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'trade') process.exitCode = tradeReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'thaw') thawReport(Number(process.argv[3] ?? 5), process.env.PART);

@@ -46,6 +46,8 @@ export const inHours = (ph: number, h: [number, number]): boolean => (h[0] <= h[
 export function due(sim: Sim, s: SpawnDef): boolean {
   // What means harm keeps off a road that people use, and away from where they live.
   if (!sim.content.enemies[s.kind]?.habit && tamed(sim, sim.state.room)) return false;
+  // Nor does it come where the light of the beacon falls.
+  if (!sim.content.enemies[s.kind]?.habit && !s.post && countryOf(sim)?.lit(sim, sim.state.room)) return false;
   // Ground that has been hunted out has nothing on it to hunt.
   if (sim.content.enemies[s.kind]?.ai === 'prey' && countryOf(sim)?.thin(sim, sim.state.room)) return false;
   if (s.when === 'night' && sim.daylight() > 0.35) return false;

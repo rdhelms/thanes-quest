@@ -861,6 +861,32 @@ Marta gives no more work, because it finds itself. People go along the roads wit
 other, new ones take empty houses in the summer, there are lambs in the spring, and Tova grows out of
 her boots.
 
+## What is built again
+
+Four things that stood in this country once can stand in it again, if the hero cares to begin one, and
+nobody asks for any of them. Squared stones lie in the river at the ford, on both sides of the planks.
+Half a millstone is in the shallows on the Wide Reach. The tower at the Broken Vigil has lost its top,
+and the walls of the drovers' road at the Notch are down. People who live near by have been turning it
+over, and say so. ORUN shows the place as it was.
+
+Each is some weeks' work: stone to be dug, trunks to be felled and carried, iron and hide and pitch.
+Whoever the hero has helped, or found a roof for, comes on a fit morning and does a day at it, and
+they get on with it when the hero is not there. Wind and high water undo a part of what is not roped
+down. Mortar will not take in a frost.
+
+The stone bridge lets carts and goods over whatever the river is doing. The mill grinds until its race
+freezes. The beacon is seen from the hills around it, nobody within sight of it is lost or lies awake,
+and what hunts at night keeps out of its light, as long as somebody brings it wood. The drove road
+brings the beasts through every autumn, between walls no wolf cares to cross. The hero says how each is
+to be used: a box for tolls or none, flour for Hollowmere or for the houses, a fire every night or only
+in foul weather, beasts sold south or wintered in twos and threes. The weather goes on trying them, and
+somebody puts them right.
+
+Hollowmere grows as the country does: lamps on the north road, then a market one day in five, with
+people from over the hills behind the stalls, then a stone by the well with a mark for every house with
+a fire in it. If the houses empty, it goes back again. From the ledge at the Lookout, where somebody
+once scratched rows of roofs, and the first rows had twenty, there can be twenty smokes to count.
+
 ## Word gets about
 
 What the hero has seen and done is news to somebody, and the hero can be the one who tells them. People

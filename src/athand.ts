@@ -32,6 +32,7 @@ export function atHand(shell: Shell): AtHand {
     if (o.line === 'look') return 19;
     if (o.line === 'leave') return 17;
     if (o.line.startsWith('ready ')) return fight.size ? 9 : 18;
+    if (o.begun) return 10.5;
     if (o.line.startsWith('talk')) return asks(o) ? 10 : 11;
     if (o.line.startsWith('take')) return 12;
     return o.line === 'go in' ? 13 : 14;

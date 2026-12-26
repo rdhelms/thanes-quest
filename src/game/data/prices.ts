@@ -57,3 +57,6 @@ export const prices: Record<string, PriceDef> = {
   'runa.recipe': { base: 3 },
   'runa.mend': { base: 12 },
 };
+
+// On a market day there are more people wanting things than things.
+for (const [id, def] of Object.entries(prices)) if (def.fetches && /^(?:halla|odd)\./.test(id)) def.by = [...(def.by ?? []), { if: [{ country: 'raise:market' }], add: 1 }];

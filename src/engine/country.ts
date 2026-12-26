@@ -38,6 +38,7 @@ import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
 import { R } from './palette';
 import { PROPS } from './props';
+import { awayWords, crosses, litUp, marketDay, outWorking, plan, raiseArrived, raiseBack, raiseChores, raiseDawn, raiseDrawn, raiseKey, raiseLine, raiseLook, raiseNews, raiseOffers, raiseParts, raiseTest, raiseThings, retell, smokes, spared, speaks, workers, type RaiseDef } from './raise';
 import { all, run } from './rules';
 import type { Scene } from './scene';
 import { calledIn, clearSpot, houseOf, lacking, lived, moveBack, moveIn, moveOut, nameOf, placeOn, places, roadBetween, settled, settling, shortOf, supply, wintry } from './settle';
@@ -135,7 +136,7 @@ export interface CountryDef {
 
 let D: CountryDef;
 
-interface Hold {
+export interface Hold {
   id: string;
   who: string;
   at: [number, number];
@@ -168,7 +169,7 @@ const early = (sim: Sim): boolean => !on(sim) && settling(sim) && wintry(sim);
 const going = (sim: Sim): boolean => on(sim) || (typeof flagOf(sim, 'year.day') === 'number' && early(sim));
 
 /** Everybody who lives out there, the old steadings and the new, as things stand this morning. */
-function holds(sim: Sim): Hold[] {
+export function holds(sim: Sim): Hold[] {
   const c = sim.content;
   const out: Hold[] = [];
   for (const s of D.steads) {
@@ -194,7 +195,7 @@ const inTown = (sim: Sim): Hold[] => D.town.filter((t) => flagOf(sim, `need.${t.
 const holdAt = (sim: Sim, id = sim.state.room): Hold | undefined => holds(sim).find((h) => h.id === id) ?? inTown(sim).find((h) => h.id === id);
 /** What is to be seen of it, and what is told, there. */
 const lookOf = (h: Hold, need: Need): string => h.town?.look ?? D.needs[need].look;
-const needOf = (sim: Sim, id: string): Need | null => (flagOf(sim, `need.${id}`) as Need | undefined) || null;
+export const needOf = (sim: Sim, id: string): Need | null => (flagOf(sim, `need.${id}`) as Need | undefined) || null;
 
 /** All that is wanted anywhere, the longest first. */
 function wanted(sim: Sim): { h: Hold; what: Wanting; from: number }[] {
@@ -211,7 +212,7 @@ function wanted(sim: Sim): { h: Hold; what: Wanting; from: number }[] {
 // ---------------------------------------------------------------------------------------------
 // A morning
 
-function news(sim: Sim, kind: string, h: { id: string }, day: number, who = ''): void {
+export function news(sim: Sim, kind: string, h: { id: string }, day: number, who = ''): void {
   const was = String(flagOf(sim, 'country.news') ?? '').split(';').filter(Boolean);
   // What is a week old is not news, and nobody keeps more than a few things to tell.
   sim.state.flags['country.news'] = [...was.filter((n) => day - Number(n.split('|')[2]) < 8 && !(n.startsWith(`${kind}|${h.id}|`))), `${kind}|${h.id}|${day}|${who}`].slice(-6).join(';');
@@ -308,7 +309,7 @@ function might(sim: Sim, d: number, list: Hold[], season: Season, n: number, int
     const sent = late && h.settled && rested('late', h, 9) ? (Object.entries(supply(sim).get(h.id) ?? {}) as [Want, string][]).find(([, by]) => list.some((q) => q.id === by) && !needOf(sim, by)) : undefined;
     if (sent) out.push([h, 'late', `${sent[1]}|${sent[0]}`]);
   }
-  return on(sim) ? out : out.filter(([, need]) => EARLY.includes(need));
+  return on(sim) ? out.filter(([h, need]) => !spared(sim, h, need)) : out.filter(([, need]) => EARLY.includes(need));
 }
 
 /** One morning, out there. */
@@ -320,7 +321,8 @@ function dawn(sim: Sim, d: number): void {
   const long = c.year!.days;
   const into = Math.floor(y.into / DAY);
   const seed = c.frontier!.seed;
-  if (on(sim) && num(sim, 'year.n') !== y.n) {
+  const fresh = on(sim) && num(sim, 'year.n') !== y.n;
+  if (fresh) {
     f['year.n'] = y.n;
     turned(sim, d, y.season, y.n);
   }
@@ -354,7 +356,7 @@ function dawn(sim: Sim, d: number): void {
   // What came down the roads to the village, and what it got through; and what that leaves it short of.
   const night = skies(sim, d);
   const foul = night.some((k) => k === 'heavy' || k === 'blizzard') || night.filter((k) => k === 'wind').length > 1;
-  for (const [good, is] of market(sim, d, !on(sim) ? 'long' : y.season === 'winter' ? 'winter' : null, foul, (id) => !needOf(sim, id) && !f[`poor.${id}`])) news(sim, `mart.${is}.${good}`, { id: 'mart' }, d);
+  for (const [good, is] of market(sim, d, !on(sim) ? 'long' : y.season === 'winter' ? 'winter' : null, (id) => foul && !crosses(sim, id), (id) => !needOf(sim, id) && !f[`poor.${id}`])) news(sim, `mart.${is}.${good}`, { id: 'mart' }, d);
   regrown(sim);
   for (const t of D.town) {
     const h = !flagOf(sim, `need.${t.id}`) && t.id !== sim.state.room ? townFolk(sim, t) : null;
@@ -388,6 +390,7 @@ function dawn(sim: Sim, d: number): void {
     }
 
   list = holds(sim);
+  if (on(sim)) raiseDawn(sim, d, list, night, y.season, fresh);
   for (const h of list) if (h.settled && num(sim, `back.${h.id}.grown`) && !f[`grew.${h.id}`]) (f[`grew.${h.id}`] = true), news(sim, 'grown', h, d);
 
   // Something new: one thing in a morning at the most, and never more of them at once than could be answered.
@@ -528,6 +531,7 @@ function arrived(sim: Sim): void {
   const f = sim.state.flags;
   const id = sim.state.room;
   known(sim, id);
+  if (on(sim)) raiseArrived(sim);
   if (needOf(sim, id)) f[`need.${id}.told`] = true;
   if (handOver(sim)) return;
   const at = parseWild(id);
@@ -656,7 +660,7 @@ function see(sim: Sim, how: How, given?: string): boolean {
 }
 
 /** The next way of telling something that has several, so that the same is not told twice running. */
-function turn(sim: Sim, key: string, lines: string[]): string {
+export function turn(sim: Sim, key: string, lines: string[]): string {
   const n = num(sim, `way.${key}`);
   sim.state.flags[`way.${key}`] = n + 1;
   return lines[n % lines.length];
@@ -729,6 +733,7 @@ function heardOf(sim: Sim, h: Hold): void {
 function happened(sim: Sim, item: string): string | null {
   const [kind, id, , who] = item.split('|');
   if (kind === 'taller') return turn(sim, kind, D.news.taller);
+  if (kind.startsWith('raise.') || kind.startsWith('size.')) return raiseNews(sim, kind, id, who);
   if (kind === 'thin') return thin(sim, id) ? turn(sim, kind, D.thin.told).replace('%p', roomOf(sim.content, id)!.name.replace(/^The /, 'the ')) : null;
   if (kind.startsWith('mart.')) {
     const [, is, good] = kind.split('.') as [string, 'low' | 'plenty', Good];
@@ -771,6 +776,8 @@ function word(sim: Sim, def: CharDef): string | null {
     f[`said.${who}`] = day;
     return passOn(sim, who, want);
   }
+  const built = on(sim) ? speaks(sim, who) : null;
+  if (built) return (f[`said.${who}`] = day), built;
   if (f['country.also'] && !mine) {
     const text = String(f['country.also']);
     delete f['country.also'];
@@ -826,8 +833,9 @@ function look(sim: Sim): string {
   if (!going(sim)) return bare;
   const h = holdAt(sim);
   const need = h && needOf(sim, h.id);
-  const out: string[] = [bare, ...shelves(sim, sim.state.room)].filter(Boolean);
+  const out: string[] = [raiseLook(sim, sim.state.room), bare, ...shelves(sim, sim.state.room)].filter(Boolean);
   if (h && need) out.push(fill(sim, lookOf(h, need), h));
+  else if (h && outWorking(sim, h.who)) out.push(awayWords(sim, h.who)!);
   else if (h && walking(sim).some((w) => w.who === h.who)) out.push(D.words.away.replace('%w', nameOf(sim, h.who)));
   const e = ewe(sim, sim.state.room);
   if (e) out.push(D[e.is].look.replace('%p', holdAt(sim, e.h)?.name ?? ''));
@@ -856,7 +864,7 @@ function walking(sim: Sim): Walk[] {
   for (const [id, got] of supply(sim))
     for (const [want, by] of Object.entries(got) as [Want, string][]) {
       const [from, to] = [list.get(by), list.get(id)];
-      if (!from || !to || out.some((w) => w.who === from.who) || needOf(sim, from.id) || mix(tally(by), tally(id), day, 17) % 2) continue;
+      if (!from || !to || out.some((w) => w.who === from.who) || needOf(sim, from.id) || outWorking(sim, from.who) || mix(tally(by), tally(id), day, 17) % 2) continue;
       const path = roadBetween(sim, by, id);
       if (!path || path.length < 3) continue;
       const there = at < 12 ? at / 12 : 2 - at / 12;
@@ -868,7 +876,7 @@ function walking(sim: Sim): Walk[] {
 }
 
 /** Somebody met on the road, to stand in a place beside whoever is always there. */
-const passing = (sim: Sim, id: string): NpcDef[] => (settledOrStead(sim, id) ? [] : walking(sim).filter((w) => w.room === id).slice(0, 1).map((w) => ({ char: w.who, x: 196, y: 141, wander: [150, 136, 230, 145] as [number, number, number, number] })));
+const passing = (sim: Sim, id: string): NpcDef[] => (!on(sim) ? [] : settledOrStead(sim, id) ? [] : workers(sim, id).length ? workers(sim, id) : walking(sim).filter((w) => w.room === id).slice(0, 1).map((w) => ({ char: w.who, x: 196, y: 141, wander: [150, 136, 230, 145] as [number, number, number, number] })));
 
 // ---------------------------------------------------------------------------------------------
 // The picture
@@ -981,6 +989,7 @@ function line(sim: Sim, typed: string): boolean {
     const kept = holdAt(sim) ?? holds(sim).find((x) => x.id === at_);
     if (kept && at_ === sim.state.room && num(sim, 'year.day') - Number(day) < 2 && !sim.p.inv[D.load.item] && !sim.p.inv[D.ewe.item] && /^(?:load|bundle|sacks?|goods)$/.test(gives[1]) === (was === 'late')) return sim.say(fill(sim, D.words[was === 'late' ? 'hasLoad' : 'hasEwe'], kept)), true;
   }
+  if (raiseLine(sim, l)) return true;
   const load = ewe(sim, sim.state.room);
   if (load?.is === 'load' && /^(?:look(?: at)?|l|x|examine|inspect|check|read) (?:the )?(?:load|chalk)$/.test(l)) return sim.say(D.load.look.replace('%p', holdAt(sim, load.h)?.name ?? '')), true;
   const h = holdAt(sim);
@@ -1029,7 +1038,8 @@ function test(sim: Sim, what: string): boolean {
   if (key === 'on') return true;
   if (key === 'season') return yearNow(sim)!.season === arg;
   if (key === 'word') return heard(sim).length > 0;
-  return key === 'out' && walking(sim).some((w) => w.who === arg);
+  if (key === 'raise') return raiseTest(sim, arg, how);
+  return key === 'out' && (outWorking(sim, arg) || walking(sim).some((w) => w.who === arg));
 }
 
 /** What is wanted here, and what could be done about it now. */
@@ -1074,30 +1084,36 @@ function back(sim: Sim, night: boolean): string | null {
   }
   const y = yearNow(sim)!;
   const day = D.words.day.replace('%n', D.words.nth[Math.min(D.words.nth.length - 1, Math.floor(y.into / DAY))]).replace('%s', y.season);
-  return slept ? `${day} ${D.words.since}` : `${sim.room.name}. ${day}`;
+  return slept ? `${day} ${D.words.since}${raiseBack(sim)}` : `${sim.room.name}. ${day}`;
 }
 
 /** Set the country going, by a game's own words for it. */
-export function works(content: Content, def: CountryDef, stores: StoresDef): CountryWorks {
+export function works(content: Content, def: CountryDef, stores: StoresDef, raise: RaiseDef): CountryWorks {
   D = def;
   stock(stores);
+  plan(raise);
+  const { item, weight, laid: _, ...trunk } = raise.trunk;
+  content.items[item] ??= { id: item, kind: 'misc', icon: 'woodpile', weight: 0, carry: -weight, ...trunk };
   content.items[def.load.item] ??= { id: def.load.item, weight: 0, carry: -def.load.weight, name: 'roped load', nouns: ['bundle'], kind: 'misc', icon: 'sack', keep: def.words.loadKeep, look: def.load.held };
   content.items[def.ewe.item] ??= { id: def.ewe.item, weight: 0, name: 'strayed ewe', nouns: ['sheep'], kind: 'misc', keep: def.words.keep, look: def.words.led };
   Object.assign(PROPS, { load: { draw: roped, shadow: (sc: Scene, p: PropDef): void => void sc.shadowEllipse(p.x + 2, p.y, 13, 3) }, doordrift: { draw: doordrift }, lamb: { draw: lamb, shadow: (sc: Scene, p: PropDef): void => void sc.shadowEllipse(p.x + 2, p.y + 1, 5, 1.6) } });
   // (Before the things that could be done anywhere: somebody is waiting for these.)
-  content.offers = [...offers(), ...(content.offers ?? [])];
+  content.offers = [...offers(), ...raiseOffers(), ...(content.offers ?? [])];
   return {
     tick,
     greet,
     look,
-    parts,
+    parts: (sim, id) => [...parts(sim, id), ...raiseParts(sim, id)],
+    retell,
+    lit: litUp,
     things: (sim, id) => {
+      const built = raiseThings(sim, id);
       const e = ewe(sim, id);
-      if (e?.is === 'load') return [{ id: 'load', nouns: ['bundle'], x: e.at[0], y: e.at[1] + 1, reach: 400, look: D.load.look.replace('%p', holdAt(sim, e.h)?.name ?? ''), try: [D.needs.late.say] }];
-      return e ? [{ id: 'strayed', nouns: ['sheep'], x: e.at[0], y: e.at[1] + 1, reach: 400, look: D.ewe.look.replace('%p', holdAt(sim, e.h)?.name ?? ''), try: [D.needs.stray.say] }] : [];
+      if (e?.is === 'load') return [...built, { id: 'load', nouns: ['bundle'], x: e.at[0], y: e.at[1] + 1, reach: 400, look: D.load.look.replace('%p', holdAt(sim, e.h)?.name ?? ''), try: [D.needs.late.say] }];
+      return e ? [...built, { id: 'strayed', nouns: ['sheep'], x: e.at[0], y: e.at[1] + 1, reach: 400, look: D.ewe.look.replace('%p', holdAt(sim, e.h)?.name ?? ''), try: [D.needs.stray.say] }] : built;
     },
     // One short, in the pen.
-    drawn: (sim, id, p) => (p.t === 'sheeppen' && on(sim) && needOf(sim, id) === 'stray' ? { ...p, seed: 1 } : p.t === 'sheep' && p.seed === 4 && id === 'farm' && on(sim) && needOf(sim, id) === 'stray' ? null : p),
+    drawn: (sim, id, p) => (p.t === 'sheeppen' && on(sim) && needOf(sim, id) === 'stray' ? { ...p, seed: 1 } : p.t === 'sheep' && p.seed === 4 && id === 'farm' && on(sim) && needOf(sim, id) === 'stray' ? null : raiseDrawn(sim, id, p)),
     passing,
     test,
     line,
@@ -1107,8 +1123,8 @@ export function works(content: Content, def: CountryDef, stores: StoresDef): Cou
       if (!going(sim)) return '';
       const need = needOf(sim, id);
       const stands = ewe(sim, id);
-      if (stands?.is === 'ewe') return '!ewe';
-      return `${stands ? '!load' : ''}${need ? `!${need}` : ''}${num(sim, `did.hay.${id}`) ? `~${flagOf(sim, `poor.${id}`) ? 'p' : ''}${num(sim, 'year.n')}` : ''}${num(sim, 'year.n') >= 4 ? `+${num(sim, 'year.n') % 4}` : ''}`;
+      if (stands?.is === 'ewe') return `!ewe${raiseKey(sim, id)}`;
+      return `${raiseKey(sim, id)}${stands ? '!load' : ''}${need ? `!${need}` : ''}${num(sim, `did.hay.${id}`) ? `~${flagOf(sim, `poor.${id}`) ? 'p' : ''}${num(sim, 'year.n')}` : ''}${num(sim, 'year.n') >= 4 ? `+${num(sim, 'year.n') % 4}` : ''}`;
     },
     ails: (sim, id) => {
       const h = going(sim) && needOf(sim, id) ? holdAt(sim, id) : undefined;
@@ -1126,7 +1142,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef): Cou
     shakes: (sim, who) => ['chill', 'ill'].includes(needOf(sim, sim.state.room) ?? '') && holdAt(sim)?.who === who && !holdAt(sim)?.town,
     chores: (sim) => {
       if (!going(sim)) return [];
-      return wanted(sim).flatMap(({ h, what, from }) => {
+      return (on(sim) ? raiseChores(sim) : []).concat(wanted(sim).flatMap(({ h, what, from }) => {
         const [told, near] = ['told', 'near'].map((k) => !!flagOf(sim, `need.${h.id}.${k}`));
         if (!told && !near) return [];
         const den = String(flagOf(sim, `need.${h.id}.den`) ?? '');
@@ -1136,7 +1152,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef): Cou
         const at = told && need && FETCHED.includes(need) && parseWild(den) ? den : h.id;
         const text = led ? fill(sim, need === 'late' ? D.words.carrying : D.words.leading, h) : !told ? (need && PRESSING.includes(need) ? D.words.near : D.words.nearby).replace('%p', h.name) : need ? cap(fill(sim, lookOf(h, need), h)) : shortOf(sim, h.id);
         return [{ id: `want:${h.id}:${what}:${from}`, name: D.words.chore.replace('%p', h.name), text, at }];
-      });
+      }));
     },
     journal: (sim) => {
       if (!going(sim)) return [];
