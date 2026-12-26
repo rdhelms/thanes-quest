@@ -307,3 +307,13 @@ TOLD: be at the ford at first light.
 - Marta: "I never asked them to carry stones." She goes back to her mending. **"I don't suppose he has a door to go with that key."**
 - Then "Work." She almost smiles. "There's never any shortage", word for word as before, and "the dead are walking at The Pale Stand... Put them down, and there's 40 silver in it". After Ragna, "put them down" lands wrong. It might be another good one in disguise. Not sure I'll get to it.
 - VETH at the barrow stone: "The word goes out across the snow and is lost." A stone across a door, and my word for OPEN, and nothing to say about it? DOESN'T FIT. Every player will try that.
+
+## 02:00 (4 h 29 min played) A neighbour
+- The telling-news thing: told Marta about Asa's amulet. "Fenn came to the hall door and stood in it, and didn't come in, and said you'd fetched Asa's necklace off the ice. Then he went home." She sews. **"It was the longest visit he's paid me in forty years."** I will now tell everybody everything. That's a system: news is something you carry about, and people have their own view of it.
+- Built a house for Hild beside mine. Three armfuls of wood, a bag of nails, wood stacked, meat hung, a fire lit. Every one of those things then got DRAWN. "That could be seen from the rise above Hollowmere, if anything could. Nobody will set out in this. Hild will come when it has blown over." So the weather decides when she comes. (Shots: hilds-house, my-hamlet-night.)
+  "She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle." Lovely.
+  And after: "There is ewes' cheese on the stall in Hollowmere now, and better stew at the inn." A pen with a sheep in it, and a path worn between the doors. THAT hangs together. It's the only settlement system I've met where a person moves in and not a bed.
+- She calls me "my lamb". She says Gorm's been soaked through and can't get warm. So people fall ill, and brewing's for something. I'll look into it.
+DOESN'T FIT: Hild is "only short of wood", standing beside a stack of nineteen logs and an unlimited pile next door. And that's her answer to both "How are you getting on?" and "Have you seen anything about?".
+DOESN'T FIT: "The storm is on you" and then a man builds a house in it, in half a day, by himself. Cheap. I'd have liked it to take me two or three visits.
+DOESN'T FIT (small): "with smoke at its roof", no smoke in the picture. No light in the windows of either hut at night (there are no windows).
