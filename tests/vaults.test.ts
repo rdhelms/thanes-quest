@@ -67,8 +67,8 @@ function tapThrough(x: number, y: number, items: string[]): { sim: Sim; said: st
       continue;
     }
     const offers = offered(sim).filter((l) => !general(l));
-    const fresh = offers.filter((l) => !tried.has(`${sim.state.room}|${l}`) && l !== 'go deeper');
-    const line = fresh[0] ?? (offers.includes('go deeper') ? 'go deeper' : offers[0]);
+    const fresh = offers.filter((l) => (l === 'think' || !tried.has(`${sim.state.room}|${l}`)) && l !== 'go deeper');
+    const line = offers.find((l) => l === 'think') ?? fresh[0] ?? (offers.includes('go deeper') ? 'go deeper' : offers[0]);
     if (!line) throw new Error(`Nothing offered in ${sim.state.room}: ${said.slice(-3).join(' / ')}`);
     tried.add(`${sim.state.room}|${line}`);
     said.push(`[${sim.state.room}] ${line}: ${tap(sim, line)}`);

@@ -246,7 +246,7 @@ const travel = async (dir, n) => {
         await settle();
         continue;
       }
-      if (t % 12 === 0) { const [x, y] = aim(); await post([{ eval: `game.shell.walkTo(${Math.round(x)}, ${Math.round(y)}), 1` }]); }
+      if (t % 12 === 0) { const [x, y] = aim(); await post([{ eval: `game.shell.walkTo(${Math.round(x)}, ${Math.round(y)}, false, undefined, '${dir[0]}'), 1` }]); }
       await post([{ wait: 150 }]);
     }
     await settle();

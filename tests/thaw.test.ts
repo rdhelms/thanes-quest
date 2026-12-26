@@ -9,7 +9,7 @@ import { thawAt, turned } from '../src/engine/thaw';
 import type { Sim } from '../src/engine/sim';
 import { skyAt } from '../src/engine/weather';
 import { content } from '../src/game/content';
-import { game, offered, type } from './helpers';
+import { game, offered, thought, type } from './helpers';
 
 const T = content.thaw!;
 
@@ -156,7 +156,7 @@ describe('the Hanging Tree, once the winter has broken', () => {
   it('offers what can be done there, and they help with it', () => {
     const sim = tree();
     [sim.p.x, sim.p.y] = [174, 138];
-    expect(offered(sim)).toContain('cut rope');
+    expect(thought(sim)).toContain('cut rope');
     for (const line of offered(sim).filter((l) => l.startsWith('talk to'))) expect(type(sim, line)[0], line).toContain('stopped pulling');
     expect(type(sim, 'cut rope')[0]).toContain('MOTHER');
     expect(offered(sim)).toContain('bury the dead');

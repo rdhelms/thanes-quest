@@ -22,6 +22,7 @@ import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef, Topic } from './types';
 import { answerFor, tellsWhere, whereabouts, whereIs } from './asked';
+import { eye, musings, release, triesOn } from './knots';
 import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
@@ -981,15 +982,22 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         .map((q) => ({ q, stage: Number(sim.state.flags[questKey(q.id)] ?? 0) }))
         .filter(({ q, stage }) => stage > 0 && stage < q.done);
       const idle = (sim.content.hints ?? []).find((h) => !h.if || h.if.every((c) => test(sim, c)))?.text ?? sim.text('noHint');
+      // Whoever has looked at what is in the way, and would sooner be told: what they might do about it, and that alone.
+      const { look, lines } = musings(sim);
+      if (lines.length) {
+        release(sim, lines);
+        return sim.say(`${sim.text('couldDo')} ${lines.map((l) => l.toUpperCase()).join(', ')}.`), true;
+      }
       // And whatever is within arm's reach right now, as things that could be typed.
       const here: string[] = [];
       const who = nearestChar(sim);
       if (who && sim.within(who.actor.x, who.actor.y, 48)) here.push(`TALK TO ${who.def.nouns[0].toUpperCase()}`);
+      for (const l of look) here.push(`LOOK AT THE ${l.word.toUpperCase()}`);
       if (!sim.isDark())
         for (const t of sim.things()) {
           if (!sim.within(t.x, t.y, t.reach ?? 30) || (t.reach ?? 30) > 100) continue;
           if (t.take) here.push(`TAKE ${t.nouns[0].toUpperCase()}`);
-          for (const line of sim.triesOf(t)) here.push(line.toUpperCase());
+          for (const line of triesOn(sim, t).lines) here.push(line.toUpperCase());
         }
       const near = here.length ? `\n\n${sim.text('couldDo')} ${[...new Set(here)].slice(0, 4).join(', ')}.` : '';
       sim.say((open.length ? open.map(({ q, stage }) => `${q.name}: ${sim.fill(q.stages[stage])}`).join('\n\n') : idle) + near);
@@ -2083,6 +2091,13 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   line = heldOut(sim, line);
   // "Sell Halla the hare" is selling it, and to her.
   line = line.replace(/^(\s*sell)\s+([a-z]+)\s+(?!to\b)(.+)$/i, (as, sell: string, who: string, what: string) => (nearestChar(sim) && find(sim, sim.parser.nounOf(who.toLowerCase()) ?? '')?.k === 'char' ? `${sell} ${what}` : as));
+  // "Sell the bar of silver to Odd" is selling it, beside him.
+  const deal = /^\s*sell\s+(.+?)\s+to\s+(?:the\s+|old\s+)?([a-z]+)[.!]*\s*$/i.exec(line);
+  const buyer = deal && find(sim, sim.parser.nounOf(deal[2].toLowerCase()) ?? '');
+  if (buyer?.k === 'char') {
+    if (afoot && !sim.within(buyer.actor.x, buyer.actor.y, 40)) return void sim.approach({ x: buyer.actor.x + (sim.p.x < buyer.actor.x ? -16 : 16), y: buyer.actor.y, d: 22 }, line);
+    line = `sell ${deal![1]}`;
+  }
   if (nameGiven(sim, line) || placeNamed(sim, line)) return;
   // A row of a conversation, typed as it stands, is that row, whatever else the words might be.
   if (rowTyped(sim, line, afoot)) return;
@@ -2237,6 +2252,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
     const own = carriedItem(sim, nouns[0]);
     if (own) return void sim.say(sim.lookOf(own.def));
   }
+  if (['look', 'read', 'listen'].includes(verb) && !sim.isDark()) eye(sim, nouns);
   // A runeword does its work first; the room may then react to having heard it. It can be typed
   // bare ("veth") or spoken ("say veth", "shout veth").
   const words = Object.values(sim.content.words);

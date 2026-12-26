@@ -50,7 +50,9 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   the first numbers, in the order they were learned, and keep them wherever you are; a word not
   ready yet stays in its place, dimmed, with the seconds left on it. What belongs to the spot comes
   first in the row, numbered after them: Look around and Map (or Go out) always first and in the
-  same place, then the rest. Bag and Menu buttons sit at the end of the row.
+  same place, then the rest. Bag and Menu buttons sit at the end of the row. A button never gives
+  a puzzle away: what is in the way is offered to be looked at, then thought over (`think`), and
+  only then does what might be done about it get a button.
 - **Ctrl** swings your weapon, or looses an arrow if a bow is in hand: an arrow goes at whatever
   you are fighting (or, clicked or tapped, at what was pointed at), and the quiver never runs out.
   **Space** does the same when the typing line is empty.
@@ -427,12 +429,13 @@ the game:
 ever grows. Something new that is worth doing for its own sake wants a line there; `tests/deeds.test.ts`
 says what is missing.
 
-`quests` lists what you have been asked to do, who else has something to ask, and your achievements
-(`src/game/data/feats.ts`; `feats` lists them alone). Points and achievements add up to renown, and
-each step up in it earns a reward: `claim health`, `claim stamina` or `claim mana`. The working of it,
-and of what is new since you last looked, is in `src/engine/goals.ts`. Nothing earned, learned or
-explained is shown over a big scene: it waits its turn (`Shell.hushed`; the scenes are in
-`src/game/data/big.ts`, with what each part of the story waits for at its last, which is always offered first).
+`quests` lists what is open, with what is next and where, then who has something to ask; what is finished
+is a line to open. `feats` lists your achievements (`src/game/data/feats.ts`). Points and achievements
+add up to renown, the one score, and each step up in it gives more health, stamina or mana there and
+then. The working of it, and of what is new since you last looked, is in `src/engine/goals.ts`.
+Nothing earned, learned or explained is ever shown over a scene: it waits until you are walking the
+open road between places, with nobody by (`Shell.between`; `npm run qa -- pops dir` plays every scene
+to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.
 
 `feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
 end) opens a box for a few words to whoever makes the game. The world waits while it is open.
@@ -717,6 +720,8 @@ npm run qa -- tries      # every command a thing offers, and LOOK at every thing
 npm run qa -- stuck      # every kind of place, by its buttons alone: waits that cannot be waited out, buttons that hide what they cost
                          # or have nothing left to give, shut doors that do not say why, company there is no way past but a fight
                          # (ONLY=waits,costs,menus,spent,shut,fights,daylight)
+npm run qa -- gives      # every button that names what to do about a thing: any that gives an answer away and is not kept back
+npm run qa -- pops dir   # every big scene, and every place, played: anything put over one that is not part of it (PART=1/4)
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)
 npm run qa -- stray      # every place looked at word by word: anything shown that was only meant for the game (PART=1/4)

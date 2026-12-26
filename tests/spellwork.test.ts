@@ -10,7 +10,7 @@ import type { SimEvent } from '../src/engine/types';
 import { planOf, vaultRoomId } from '../src/engine/vaults';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
-import { game, offered, type } from './helpers';
+import { game, offered, thought, type } from './helpers';
 
 // Spells act on what they are said at, by what it is made of; brews change what can be seen and done.
 
@@ -121,6 +121,9 @@ describe('a spell said at something', () => {
 describe('with buttons alone', () => {
   it('a spell has one button, which says what it would do, or opens a list of what it could', () => {
     const sim = box();
+    // That a flame would thaw it is for the player to think of; the spell by itself does it all the same.
+    expect(offerOf(sim, 'flame', false).label).toBe('Cast Flame');
+    thought(sim);
     const own = offerOf(sim, 'flame', false);
     expect(own.label).toMatch(/^(Flame: thaw the box|Cast Flame\.\.\.)$/);
     expect(offered(sim).filter((l) => l.startsWith('cast flame')).length).toBe(1);

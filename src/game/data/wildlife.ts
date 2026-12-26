@@ -401,7 +401,7 @@ export const wildOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'Watch the ravens', say: 'watch ravens', if: [{ life: 'raven' }, { calm: true }] },
   { label: 'See to the snare', say: 'check the snare', if: [{ wild: 'snared' }] },
   { label: 'Cut a hole in the ice', say: 'cut a hole in the ice', if: [{ wild: 'canChop' }, { has: 'tackle' }, { calm: true }] },
-  { label: 'Break the ice with VETH', say: 'cut a hole in the ice', if: [{ wild: 'canVeth' }, { has: 'tackle' }, { calm: true }] },
+  { label: 'Break the ice', say: 'cut a hole in the ice', if: [{ wild: 'canVeth' }, { has: 'tackle' }, { calm: true }] },
   { label: 'Fish through the hole', say: 'fish', if: [{ wild: 'canFish' }, { not: { thaw: 3 } }, { calm: true }] },
   { label: 'Fish', say: 'fish', if: [{ wild: 'canFish' }, { thaw: 3 }, { calm: true }] },
   { label: 'Cook and eat {cooks}', say: 'cook', if: [{ fire: true }, { wild: 'meat' }, { calm: true }] },

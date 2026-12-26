@@ -78,6 +78,7 @@ const said: PlainLine[] = [
   { like: /^(?:what (?:are you|is she) (?:saying|muttering|whispering|counting))$/, if: [at('hall'), COLD], as: 'ask marta about word' },
   { like: /^(?:accuse (?:marta|elder|the elder|her)|(?:tell marta )?(?:you are|you're|she is|she's) (?:holding|keeping|killing|freezing) (?:her|tova|the girl)(?: here)?|(?:(?:tell|ask|beg|get) (?:marta|elder|the elder) to )?let (?:her |tova |the girl |the child )?go|(?:tell|ask) (?:marta|elder|the elder|her) (?:to )?(?:let|leave) (?:her|tova|the girl|the child) (?:be|alone))$/, if: [at('hall'), COLD], as: 'tell marta to let go' },
   { like: /^(look at|lie on|sit on|touch) (?:the )?bed$/, if: [at('hall'), COLD], as: '$1 pallet' },
+  { like: /^(?:take|get|find|pick up|fetch) (?:the |a |some )?(?:dry )?(?:log|logs|wood|firewood|kindling)$/, if: [at('hall'), COLD, { not: { has: 'log' } }, { not: { flag: 'hall.laid' } }], say: 'There is none in here. There is a woodpile out in the square.' },
   { like: /^(?:look (?:at|in)|open|take) (?:the )?(?:horn )?box$/, if: [at('hall'), { flag: 'thaw.home' }, not({ has: 'ember' })], say: 'Marta has the horn box again. It is on the bench beside her, shut, and she does not offer it.' },
   { like: /^ask (?:marta|elder|the elder) about her$/, if: [at('hall')], as: 'ask marta about tova' },
   { like: /^(?:give|make) (?:a |my |the )?speech$/, if: [at('hall'), { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] }], say: 'You stand up. The whole table goes quiet and looks at you, and you find that there is nothing to tell them that they were not there for. You sit down again. Somebody bangs the board all the same.' },
@@ -283,6 +284,7 @@ const instead: PlainLine[] = [
   { like: /^(look at|examine|touch|talk to) (?:the |that )?(?:standing )?(?:man|woman|figure|body|dead one|dead man|dead woman|person)$/, if: [at('vault_*'), { thing: 'wight' }], as: '$1 wight' },
   { like: /^look (?:in|at|through|into) (?:the |fenn's |his |hut )*window$/, if: [at('tarn')], say: 'Four small panes with frost in the corners. You breathe on one and rub it, and see the spines of a great many books.' },
   { like: /^look (?:in|at|through|into) (?:the |gorm's |his |farm )*window$/, if: [at('farm')], say: 'You get a view of the underside of a cheese shelf, and of your own breath.' },
+  { like: /^(?:(?:go|walk|step|get|climb|crawl) (?:in|into|inside|in to)|enter|shelter in|stand in) (?:the |a )?(?:old |stone )*(?:sheep ?)?(?:fold|pen)$/, if: [at('wild_-1_-2')], say: 'You go in by the gap, as the sheep did, and stand on the lee side with your back to the stones. The wind goes over the top of you. It was a good fold.' },
   // In at whatever there is to go in at.
   ...['hut', 'house', 'hall', 'tent', 'barrow', 'tower', 'mine', 'dolmen'].map((n): PlainLine => ({ like: /^(?:go|walk|step|get|climb|crawl) (?:in|inside|into it|in there)$|^enter$/, if: [{ thing: n }], as: `enter ${n}` })),
   { like: /^(?:enter|go in|go into|go inside|look in|get in|get into) (?:the |a |their |his |one of the )?tents?$/, if: [at('wild_6_0')], say: '"Mind the pole," says Bram. You put your head in: four bunks, a stove, and a great deal of rope.' },

@@ -48,6 +48,17 @@ export function buttons(sim: Sim): Offer[] {
   shell.modals = [];
   return shell.suggest();
 }
+/** The buttons once whatever is in the way has been looked at and thought over, by buttons, as somebody would who was at a loss. */
+function atLast(sim: Sim): Offer[] {
+  const pressed = new Set<string>();
+  for (let go = 0; go < 8; go++) {
+    const o = buttons(sim).find((x) => (x.line === 'think' || /^Look at the /.test(x.label)) && !pressed.has(x.line));
+    if (!o) break;
+    pressed.add(o.line);
+    press(sim, o.line);
+  }
+  return buttons(sim);
+}
 function press(sim: Sim, line: string): string {
   sim.drain();
   sim.step([{ t: 'say', line }]);
@@ -92,7 +103,7 @@ function waitsCheck(): string[] {
         const has = (): boolean => sim.things().some((o) => o.id === t.id);
         const by: string[] = [];
         for (let go = 0; go < 6 && !has(); go++) {
-          const wait = buttons(sim).find((o) => /^Wait\b/.test(o.label));
+          const wait = atLast(sim).find((o) => /^Wait\b/.test(o.label));
           if (!wait) break;
           by.push(wait.label);
           press(sim, wait.line);
@@ -109,7 +120,7 @@ function waitsCheck(): string[] {
     if (!rules.length) continue;
     tried++;
     if (NOT_WAITED.some(([re]) => re.test(`${room}: `))) continue;
-    const met = [0.2, 0.75].some((at) => { const sim = stand(room, { at: 2 + at }); sim.rs.actors = []; return buttons(sim).some((o) => /^(?:Wait|Sleep)\b/.test(o.label)); });
+    const met = [0.2, 0.75].some((at) => { const sim = stand(room, { at: 2 + at }); sim.rs.actors = []; return atLast(sim).some((o) => /^(?:Wait|Sleep)\b/.test(o.label)); });
     if (!met) wrong.push(`${room}: ${[...new Set(rules.flatMap((x) => x.on ?? []))].slice(0, 3).join(', ')} hangs on the hour, and nothing offers to wait`);
   }
   console.log(`waits: ${tried} things and places that hang on the hour.`);
@@ -137,7 +148,7 @@ function costsCheck(): string[] {
       for (const at of spots) {
         const first = set();
         first.p.x = at.x, first.p.y = at.y;
-        for (const o of buttons(first)) {
+        for (const o of [...buttons(first), ...atLast(first)]) {
           if (seen.has(o.line) || o.wait || (often.get(o.label) ?? 0) >= 3) continue;
           seen.add(o.line);
           often.set(o.label, (often.get(o.label) ?? 0) + 1);
@@ -304,7 +315,7 @@ function fightsCheck(): string[] {
     const used = new Map<string, number>();
     for (let go = 0; go < 14 && foes().length && !sim.p.dead; go++) {
       sim.p.hp = sim.p.maxHp;
-      const o = buttons(sim).filter((x) => PEACE.test(x.label) && !x.wait && (used.get(x.line) ?? 0) < 2).sort((a, b) => Number(/^SOL/.test(a.label)) - Number(/^SOL/.test(b.label)))[0];
+      const o = atLast(sim).filter((x) => PEACE.test(x.label) && !x.wait && (used.get(x.line) ?? 0) < 2).sort((a, b) => Number(/^SOL/.test(a.label)) - Number(/^SOL/.test(b.label)))[0];
       if (o) by.push(o.label), used.set(o.line, (used.get(o.line) ?? 0) + 1), press(sim, o.line);
       for (let i = 0; i < 60; i++) sim.p.hp = sim.p.maxHp, sim.step();
       if (sim.state.room !== room) break;

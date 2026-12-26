@@ -12,6 +12,8 @@
 //   npm run qa -- solemn     (with states) by the dead, and at the big moments: is any stock joke made there, or any fitting thing refused?
 //   npm run qa -- doing      (with states) is anybody said to be doing what they cannot be, asleep, at table, or without the thing?
 //   npm run qa -- orun       every place people have been: has ORUN something true to show there?
+//   npm run qa -- gives      does any button give away the answer to something?
+//   npm run qa -- pops       (with states) does anything earned or explained ever come up over a scene?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
@@ -757,7 +759,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1369,6 +1371,15 @@ if (mode === 'promised') {
 }
 if (mode === 'corpus') process.exitCode = corpusCheck() ? 1 : 0;
 if (mode === 'glimpses') glimpsesReport(Number(process.argv[3] ?? 14));
+import { givesReport } from './gives';
+if (mode === 'gives') process.exitCode = givesReport(!!process.env.VERBOSE) ? 1 : 0;
+import { company, popsReport } from './pops';
+if (mode === 'pops') {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  const dir = process.argv[3];
+  const all = [...scenes.map((s) => ({ id: s.id, state: () => prepare(s, dir), lines: s.lines?.slice(0, 10) })), ...company(saved(dir)).map((s) => ({ ...s, state: () => s.state, lines: undefined }))].filter((_, i) => i % parts === part - 1);
+  process.exitCode = popsReport(all.map((s) => ({ ...s, state: s.state() })), !!process.env.VERBOSE) ? 1 : 0;
+}
 import { stuckReport } from './stuck';
 if (mode === 'stuck') process.exitCode = stuckReport(process.env.ONLY?.split(','), !!process.env.VERBOSE) ? 1 : 0;
 if (mode === 'scenes') scenesCheck(scenes, process.argv[3] ?? '.');

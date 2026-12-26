@@ -262,9 +262,10 @@ export interface Rule {
   /**
    * For a rule that answers a spell: what it does there, as a button has it ("melt the ice"), and
    * which of the spell's uses it is (SpellworkDef.uses). `quiet`: answered, but not offered, where
-   * the button would give away what is there to be found.
+   * the button would give away what is there to be found. (What a spell does in one place only is
+   * kept back in any case, but for lighting a fire: `knot`, where that is the answer too. See knots.ts.)
    */
-  aim?: { at: string; use: string; nouns?: string[]; quiet?: boolean };
+  aim?: { at: string; use: string; nouns?: string[]; quiet?: boolean; knot?: true };
 }
 
 /**
@@ -359,6 +360,10 @@ export interface ThingDef {
   try?: string[];
   /** Other commands to offer instead while their conditions hold. The first that fits wins. */
   tryWhen?: { if: Cond[]; try: string[] }[];
+  /** Those of them (or all) that are the answer to something: not offered until the player has thought it over (see knots.ts). */
+  knot?: string[] | true;
+  /** ...or until this is so: what points to the answer has been seen or heard. `look`: how it looks is enough to go on. */
+  clue?: Cond[] | 'look';
   /** A place to keep things in: PUT them IN it, TAKE them FROM it. One to a room. */
   store?: boolean;
   /** Set on the things the engine makes of what lies on the ground: how many there are. */
@@ -871,22 +876,26 @@ export interface QuestDef {
    * where they are (or from the start, `unmet`), and while the conditions hold.
    */
   lead?: { who: string; text: string; if?: Cond[]; unmet?: boolean };
+  /** Where each stage of it goes on: a room, `who:` somebody, or a flag that holds the room; the first whose conditions hold. */
+  at?: Record<number, { if?: Cond[]; to: string }[]>;
+  /** What it is called while something else is so, where its own name would no longer be true. */
+  names?: { if: Cond[]; name: string }[];
+  /** What a stage of it says while something else is so, instead of its own text. */
+  now?: { stage: number; if: Cond[]; text: string }[];
 }
 
-/** Something worth having done, for its own sake: told of beforehand, unless it is a secret, and counted toward renown. */
+/** Something worth having done, for its own sake: not told of beforehand, and counted toward renown. */
 export interface FeatDef {
   id: string;
   name: string;
-  /** How it is done, and what is said of it once it is. */
-  how: string;
+  /** What is said of it once it is done. */
   did: string;
   points: number;
   if?: Cond[];
   /** So many of something: a flag's number, the flags under a prefix, or runewords, perks or stories finished. */
   count?: { n: number; flag?: string; under?: string; of?: 'words' | 'perks' | 'quests' };
-  secret?: boolean;
-  /** Not listed until this is so (or it is done): somebody who fights nobody is not asked for a hundred fights. */
-  when?: Cond[];
+  /** No longer to be earned; whoever has it already keeps it. */
+  old?: true;
 }
 
 /** What the player had seen of each thing when they last looked at it (see goals.ts). */
@@ -1875,7 +1884,8 @@ export interface Content {
   /** What each new morning brings (see DawnDef). */
   dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
-  offers?: { label: string; say: string; if?: Cond[] }[];
+  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. */
+  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string }[];
   /** World flags as they stand before anything has happened. */
   flags?: Record<string, Value>;
   start: { room: string; x: number; y: number; dir: Dir };
@@ -1965,7 +1975,7 @@ export interface Content {
    * in it, with a gold mark over the place (x, y), so that nobody walks away from an ending.
    */
   wanted?: { if: Cond[]; label: string; line: string; x: number; y: number }[];
-  /** How the player is known, by how much renown they have: every step after the first earns a reward. */
+  /** How the player is known, by how much renown they have: every step after the first makes them a little stronger. */
   renown?: { at: number; title: string }[];
   /** Replies when nothing else understood the command. */
   fallbacks: string[];
@@ -2016,6 +2026,9 @@ export interface RoomState {
   goneAt?: Record<string, number>;
   /** Drawn things broken up here: "type:x,y". */
   broken?: string[];
+  /** Things here that have been looked at, and offers that have been thought of (see knots.ts). */
+  eyed?: string[];
+  thought?: string[];
 }
 
 export interface Pile {
@@ -2119,7 +2132,7 @@ export interface GameState {
   scored: string[];
   score: number;
   won: boolean;
-  /** Feats done, rewards for renown already chosen, how far up it the player has been told they are, and what the player has looked at (see goals.ts). */
+  /** Feats done, rewards for renown already given, how far up it the player has been told they are, and what the player has looked at (see goals.ts). */
   feats?: string[];
   rewards?: number;
   rank?: number;
@@ -2256,7 +2269,7 @@ export type SimEvent =
   /** `heads`: which lines head a section. A line that is only "\f" starts a new box. */
   | { t: 'page'; title: string; lines: string[]; heads?: number[]; board?: Board }
   /** Something earned: points alone, a feat done, or a new name for the player (which has a reward with it). */
-  | { t: 'gain'; k: 'points' | 'feat' | 'rank'; points: number; name?: string; did?: string }
+  | { t: 'gain'; k: 'points' | 'feat' | 'rank'; points: number; name?: string; did?: string; pool?: 'health' | 'stamina' | 'mana' }
   /** A big moment is being told (an effect of the same name). */
   | { t: 'big' }
   /** The player has asked to see the map. */

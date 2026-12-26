@@ -82,13 +82,13 @@ describe('under the towers', () => {
       for (let k = 0; k < 90 && !bottom(); k++) {
         if (sim.isDark()) {
           if (!sim.p.inv.torch) sim.give('torch');
-          const lamps = offered(sim).find((l) => l === 'light the lamps');
+          const lamps = offered(sim).find((l) => l === 'light the lamps') ?? offered(sim).find((l) => l === 'think');
           tap(lamps ?? 'light torch');
           continue;
         }
         const offers = offered(sim).filter((l) => !general(l));
-        const fresh = offers.filter((l) => !tried.has(`${sim.state.room}|${l}`) && l !== 'go deeper' && !/hole/.test(l));
-        const line = fresh[0] ?? (offers.includes('go deeper') ? 'go deeper' : offers[0]);
+        const fresh = offers.filter((l) => (l === 'think' || !tried.has(`${sim.state.room}|${l}`)) && l !== 'go deeper' && !/hole/.test(l));
+        const line = offers.find((l) => l === 'think') ?? fresh[0] ?? (offers.includes('go deeper') ? 'go deeper' : offers[0]);
         expect(line, said.slice(-4).join('\n')).toBeTruthy();
         tried.add(`${sim.state.room}|${line}`);
         tap(line);

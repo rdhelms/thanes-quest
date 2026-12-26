@@ -26,6 +26,18 @@ export function offered(sim: Sim): string[] {
   return shell.suggest().map((o) => o.line);
 }
 
+/** ...and what they offer once whatever is in the way has been looked at and thought over, by buttons (src/engine/knots.ts). */
+export function thought(sim: Sim): string[] {
+  const done = new Set<string>();
+  for (let go = 0; go < 8; go++) {
+    const line = offered(sim).find((l) => /^(?:look \S+|think)$/.test(l) && !done.has(l));
+    if (!line) break;
+    done.add(line);
+    type(sim, line);
+  }
+  return offered(sim);
+}
+
 /**
  * Choose one of the offers, as a player would, and let the game run until `done`: everything
  * shown in boxes meanwhile, read and put away, is returned.

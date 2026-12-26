@@ -173,7 +173,7 @@ export const hall: RoomDef = {
   ],
   things: [
     {
-      id: 'hearth', nouns: ['hearth', 'ash'], x: 160, y: 106, reach: 60, try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
+      id: 'hearth', nouns: ['hearth', 'ash'], x: 160, y: 106, reach: 60, knot: ['lay the log on the hearth'], clue: 'look', try: ['lay the log on the hearth', 'light fire'], tryWhen: [{ if: [LIT], try: [] }],
       look: 'A hearth you could roast an ox in. There is no fire on it, and the ash has long gone cold. The frost on the walls leans toward it from every side; or toward what is lying in front of it.',
       lookWhen: [
         { if: [LIT], look: 'A hearth you could roast an ox in, burning as if it had never stopped. You laid that fire.' },

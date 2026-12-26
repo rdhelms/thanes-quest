@@ -5,7 +5,7 @@ import { vaultAt } from '../src/engine/vaults';
 import type { Sim } from '../src/engine/sim';
 import { tellings } from '../src/engine/glimpse';
 import { content } from '../src/game/content';
-import { game, offered, type } from './helpers';
+import { game, offered, thought, type } from './helpers';
 
 // The finds: small problems out in the country, made of the world's own rules, each to be solved
 // more than one way.
@@ -81,7 +81,9 @@ describe('a box frozen into the ice', () => {
     const sim = beside('icebox');
     expect(type(sim, 'open the box')[0]).toContain('Something warm would be quicker');
     expect(type(sim, 'melt the ice')[0]).toContain('nothing to melt it with');
-    expect(offered(sim)).toContain('hack at the ice');
+    // What would do it is not on a button until it has been looked at and thought over.
+    expect(offered(sim)).not.toContain('hack at the ice');
+    expect(thought(sim)).toContain('hack at the ice');
     expect(drawn(sim)).toEqual([undefined]);
   });
 
@@ -114,7 +116,7 @@ describe('a box frozen into the ice', () => {
     const fire = beside('icebox');
     fire.give('flint', 1);
     fire.drain();
-    expect(offered(fire)).toContain('light a fire');
+    expect(thought(fire)).toContain('light a fire');
     const t = fire.state.tick;
     expect(type(fire, 'light a fire')[0]).toContain('most of an hour');
     expect(fire.state.tick - t).toBeGreaterThanOrEqual(400);
@@ -176,7 +178,7 @@ describe('a bundle hung high in a pine', () => {
     const sim = beside('bundle');
     sim.give('bow', 1);
     sim.drain();
-    expect(offered(sim)).toContain('shoot the bundle');
+    expect(thought(sim)).toContain('shoot the bundle');
     sim.p.skills.archery.lv = 1;
     expect(type(sim, 'shoot the bundle')[0]).toContain('miss the cord by a finger');
     sim.p.skills.archery.lv = 8;
@@ -185,7 +187,7 @@ describe('a bundle hung high in a pine', () => {
     const axe = beside('bundle', 1);
     axe.give('hatchet', 1);
     axe.drain();
-    expect(offered(axe)).toContain('chop down the tree');
+    expect(thought(axe)).toContain('chop down the tree');
     expect(type(axe, 'chop down the tree')[0]).toContain('long hour');
     expect(drawn(axe)).toEqual(['felled']);
     expect(roomOf(content, axe.state.room)!.lookWhen!.find((w) => all(axe, w.if))!.look).toContain('lies along the snow beside its stump');
@@ -226,7 +228,8 @@ describe('a sledge under the ice of a mere', () => {
 
 describe('a hunter\'s store', () => {
   it('has its stones lifted off by the button that says so, and by any plain way of saying it', () => {
-    expect(offered(beside('store'))).toContain('lift the stones off');
+    expect(offered(beside('store'))).toContain('look stones');
+    expect(thought(beside('store'))).toContain('lift the stones off');
     for (const line of ['lift the stones off', 'move the stones', 'dig under the stones', 'open the cairn']) expect(type(beside('store'), line)[0], line).toContain('You lift the stones off');
   });
 });

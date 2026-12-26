@@ -24,6 +24,7 @@ import { thawAt } from './thaw';
 import type { ChoiceRow, Rule, SpellDef } from './types';
 import { exposed, noFireHere, plantShows, sightHere, skyHere, snowed, stormy } from './weather';
 import { brewKit } from './brew';
+import { LIGHTS, plainAim } from './knots';
 import { cook, cutHole, snareState, wildTest } from './wildlife';
 
 /** One thing a spell would do here, just now. */
@@ -41,6 +42,8 @@ export interface Aim {
   at?: Spot;
   /** Worth a button: something the player would want done now. */
   offer: boolean;
+  /** It is this place that has this for the spell, and nowhere else: a button does not say so unasked (see knots.ts). */
+  here?: true;
   /** How many times over the spell is paid for (0: whatever it leads to is what is paid for). */
   cost?: number;
   do: () => void;
@@ -361,7 +364,7 @@ export function aimsOf(sim: Sim, id: string): Aim[] {
     // The first that would answer, and only if it is one that does something.
     if (!r.aim || rules.find((x) => might(sim, x) && nounsOf(sim, x).some((n) => nounsOf(sim, r).includes(n))) !== r) return [];
     const nouns = nounsOf(sim, r);
-    return [{ use: r.aim.use, label: r.aim.at, word: r.aim.at.split(' ').pop()!, nouns, offer: !r.aim.quiet, do: () => run(sim, r.do) }];
+    return [{ use: r.aim.use, label: r.aim.at, word: r.aim.at.split(' ').pop()!, nouns, offer: !r.aim.quiet, ...(r.aim.knot || !LIGHTS.includes(r.aim.use) ? { here: true as const } : {}), do: () => run(sim, r.do) }];
   });
   return [...own, ...(AIMS[id]?.(sim) ?? []).filter((a) => !own.some((o) => o.label === a.label))];
 }
@@ -374,7 +377,7 @@ export function offerOf(sim: Sim, id: string, busy: boolean): { label: string; l
   const name = sim.content.spells[id]?.name ?? id;
   const plain = { label: `Cast ${name}`, line: `cast ${id}` };
   if (busy || !sim.content.spellwork) return plain;
-  const aims = aimsOf(sim, id).filter((a) => a.offer);
+  const aims = aimsOf(sim, id).filter((a) => a.offer && plainAim(sim, id, a));
   if (!aims.length) return plain;
   if (aims.length > 1 || (id === 'mend' && sim.p.hp < sim.p.maxHp * 0.9)) return { label: `Cast ${name}...`, line: `cast ${id} at` };
   return { label: `${name}: ${aims[0].label}`, line: `cast ${id} at ${aims[0].word}` };
@@ -408,7 +411,7 @@ export function chooseAim(sim: Sim, id: string): void {
   const w = sim.content.spellwork!.words;
   const spell = sim.content.spells[id];
   const cap = (t: string): string => t[0].toUpperCase() + t.slice(1);
-  const rows: ChoiceRow[] = aimsOf(sim, id).filter((a) => a.offer).map((a) => ({ label: cap(a.label), line: `cast ${id} at ${a.word}` }));
+  const rows: ChoiceRow[] = aimsOf(sim, id).filter((a) => a.offer && plainAim(sim, id, a)).map((a) => ({ label: cap(a.label), line: `cast ${id} at ${a.word}` }));
   rows.push({ label: w[`bare.${id}`] ?? w.bare, line: `cast ${id}` });
   rows.push({ label: w.page, line: 'spells' });
   sim.emit({ t: 'choose', title: w.pick.replace('%s', spell.name), rows });

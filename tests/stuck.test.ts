@@ -5,6 +5,7 @@ import { fireNear } from '../src/engine/cold';
 import type { Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { gives } from '../tools/gives';
 import { stuckIn } from '../tools/stuck';
 import { game, offered, type, walk } from './helpers';
 
@@ -16,6 +17,8 @@ const labels = (sim: Sim): string[] => {
   const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
   shell.sim = sim;
   shell.modals = [];
+  // (What is kept back is thought over first: src/engine/knots.ts.)
+  if (shell.suggest().some((o) => o.line === 'think')) type(sim, 'think');
   return shell.suggest().map((o) => o.label);
 };
 function out(room: string, bag: Record<string, number> = {}): Sim {
@@ -46,6 +49,13 @@ describe('nobody who only taps is stuck', () => {
 });
 
 describe('what the buttons say', () => {
+  it('gives away the answer to nothing: every offer is plain to see, or kept back until it is thought over', () => {
+    // (`npm run qa -- gives` lists them. An offer nobody has judged fails: see tools/gives.ts.)
+    const { kept, wrong } = gives();
+    expect(wrong).toEqual([]);
+    expect(kept.length).toBeGreaterThan(40);
+  });
+
   it('names the meat, or says when it is the last of the food', () => {
     const room = where('wolf', 'Throw the wol', { venison: 1 });
     const throwing = (bag: Record<string, number>): string => labels(out(room, bag)).find((l) => l.startsWith('Throw')) ?? '';

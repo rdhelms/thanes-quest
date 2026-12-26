@@ -108,6 +108,7 @@ export function payOff(sim: Sim, only?: string): boolean {
   const fill = (text: string): string => text.replace('%d', inWords(cost)).replace('%D', inWords(cost).replace(/^./, (c) => c.toUpperCase()));
   if (!f[`asked.${sim.state.room}`] || only === 'ask') {
     f[`asked.${sim.state.room}`] = true;
+    f['knack.silver'] = true;
     return sim.say(said(list.length > 1 ? 'ask' : 'askOne')), false;
   }
   if (sim.p.gold < cost) return sim.say(fill(words.short)), false;
@@ -132,6 +133,7 @@ export function lure(sim: Sim): void {
   const meat = food(sim);
   if (!list.length) return sim.say(words.nothing);
   if (!meat) return sim.say(words.noMeat);
+  sim.state.flags['knack.meat'] = true;
   sim.lose(meat);
   sim.sound('take');
   const only = sim.content.enemies[list[0].ref]?.fed;

@@ -105,7 +105,7 @@ export function startStats(shell: Shell, touch: boolean): void {
 
   const visit = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
   const minutes = (): number => Math.round((shell.played * TICK_MS) / 6000) / 10;
-  const beat = (e: Beat['e'], d?: string): Beat => ({ e, d, room: shell.sim.state.room, score: shell.sim.state.score, min: minutes(), ...shell.tally });
+  const beat = (e: Beat['e'], d?: string): Beat => ({ e, d, room: shell.sim.state.room, score: shell.renown, min: minutes(), ...shell.tally });
   let queue: Beat[] = [beat('open')];
   // Each room and each score once a visit: how far people get, not how often they pace about.
   const once = new Set<string>();

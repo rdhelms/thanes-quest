@@ -445,13 +445,13 @@ export const hollow: RoomDef = {
   npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
-      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
+      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, knot: ['give the coal to her'], try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
       lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
     { id: 'fall', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, hidden: true, look: 'Snow, falling into a hollow, and filling it.' },
     {
-      id: 'boy', nouns: ['boy', 'breath'], x: 136, y: 132, reach: 40, hidden: true, try: ['take the boy'],
+      id: 'boy', nouns: ['boy', 'breath'], x: 136, y: 132, reach: 40, hidden: true, knot: true, clue: 'look', try: ['take the boy'],
       look: 'A small boy, curled on his side under her hands, facing her, with his mouth a little open. In front of his lips, hanging in the air, is his breath: a small white cloud, halfway out of him, not finished.',
       lookWhen: [{ if: [BROKEN], look: 'A small boy, curled on his side in a hollow the snow is filling. He has finished his breath. He weighs nothing; you can see that from here.' }],
     },

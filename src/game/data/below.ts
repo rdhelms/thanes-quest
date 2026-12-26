@@ -70,7 +70,7 @@ function hall(id: string, seed: number, shelves: ('laid' | 'empty')[], older: bo
     things: [
       {
         id: 'dead', nouns: ['wight', 'bones'], x: fx, y: 110, reach: 46, look: older ? below : dead,
-        try: ['lift the stone'], tryWhen: [{ if: [lifted], try: [] }],
+        knot: true, clue: 'look', try: ['lift the stone'], tryWhen: [{ if: [lifted], try: [] }],
         lookWhen: [{ if: [lifted], look: 'The dead lie on their shelves along the wall, each with a stone on its chest. The nearest shelf is bare: its dead got up, and is gone where they go.' }],
       },
       { id: 'stones', nouns: ['menhir'], x: fx, y: 110, reach: 400, look: 'Flat stones, one on every chest.' + once('barrow', '', ' They are not the barrow\'s stone. They are field stones and river stones, and one is half of a quern. They were brought down here one at a time from somewhere people lived.') },
@@ -115,7 +115,7 @@ const floorHall: VaultPiece = {
       id: 'flagstone', nouns: ['flagstone', 'ground'], x: 239, y: 136, reach: 74,
       look: 'One flagstone, sharp at the edges and pale, in a path where every other has been worn hollow by feet. Feet went round it. Nobody wears a path round a thing for no reason.',
       lookWhen: [{ if: [plate], look: 'The flagstone nobody wore. You know why now.' }],
-      try: ['step round the flagstone'], tryWhen: [{ if: [plate], try: [] }],
+      knot: true, try: ['step round the flagstone'], tryWhen: [{ if: [plate], try: [] }],
     },
     { id: 'pots', nouns: ['niche', 'pot'], x: 120, y: 108, reach: 400, look: 'Pots in niches, stoppered once, and empty now. ' + once('barrow', 'They held food, once.', 'Whatever was in them was food, a long time ago, for somebody going a long way.') },
   ],
@@ -173,7 +173,7 @@ function keeperRoom(id: string, standing: number[]): VaultPiece {
     when: [...facing(standing, 1, 0.08), { if: [not(goods)], props: [{ t: 'treasure', x: 241, y: 82, r: 9 }] }],
     things: [
       { id: 'keeper', nouns: ['bones'], x: 160, y: 148, reach: 40, look: 'Somebody lies on the floor here, not on a shelf: wrapped like the others, with a flat stone on the chest like the others, and both their own hands on the stone, holding it there.' + once('barrow', '', ' There was nobody left to lay them on a shelf, or to lay the stone for them.') },
-      { id: 'names', nouns: ['name', 'inscription'], x: 96, y: 110, reach: 400, try: ['read the names'], tryWhen: [{ if: [named], try: [] }, { if: [flag('{room}.read')], try: ['finish the name'] }], look: 'A column of names cut into the wall in letters you can read, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. Under them, the beginning of one more, {kpart}, and there the marks of the chisel stop. The rest of it is only scratched in, for the chisel to follow: {kname}.', lookWhen: [{ if: [named], look: 'A column of names cut into the wall, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. {kname}. The last is in your hand, and not well cut either.' }] },
+      { id: 'names', nouns: ['name', 'inscription'], x: 96, y: 110, reach: 400, try: ['read the names'], knot: ['finish the name'], clue: 'look', tryWhen: [{ if: [named], try: [] }, { if: [flag('{room}.read')], try: ['finish the name'] }], look: 'A column of names cut into the wall in letters you can read, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. Under them, the beginning of one more, {kpart}, and there the marks of the chisel stop. The rest of it is only scratched in, for the chisel to follow: {kname}.', lookWhen: [{ if: [named], look: 'A column of names cut into the wall, each by a different hand, the oldest at the top: {k1}. {k2}. {k3}. {kname}. The last is in your hand, and not well cut either.' }] },
       { id: 'tools', nouns: ['chisel'], x: 92, y: 118, reach: 40, look: 'A mallet and a chisel, laid down side by side under the names' + once('barrow', '.', ', the way somebody lays down tools they mean to pick up again.') },
       { id: 'broom', nouns: ['broom'], x: 300, y: 120, reach: 40, look: 'A broom of birch twigs, worn down to the binding, leaning in the corner.' + once('barrow', '', ' The floor of this room has been swept. A long time ago, but swept.') },
       { id: 'standing', nouns: ['wight'], x: standing[0] ?? 200, y: 108, reach: 400, look: `${they}, as close as ${n === 1 ? 'it' : 'they'} can get. ${n === 1 ? 'It does' : 'They do'} not turn. The back wall is the north wall.`, lookWhen: [{ if: [RESTED], look: `${satDown}. The back wall is the north wall. Whatever it was that ${n === 1 ? 'it' : 'they'} could hear through it has stopped.` }] },
@@ -254,7 +254,7 @@ const waterRoom: VaultPiece = {
       id: 'water', nouns: ['water', 'tarn'], x: 165, y: 132, reach: 400,
       look: 'Water across the floor from wall to wall, black and still. It is not frozen: down here it never was. You cannot see the bottom.',
       lookWhen: [{ if: [frozen], look: 'Ice from wall to wall, where the water was, white with cold. It holds.' }, { if: [planks], look: 'Water across the floor from wall to wall, black and still, and a hand under it, planks laid end to end on trestles from one side to the other.' }],
-      try: ['wade through the water'], tryWhen: [{ if: [frozen], try: [] }],
+      knot: true, try: ['wade through the water'], tryWhen: [{ if: [frozen], try: [] }],
     },
   ],
   rules: [
@@ -385,7 +385,7 @@ const fallRoom: VaultPiece = {
       id: 'fall', nouns: ['boulder'], x: 246, y: 126, reach: 400,
       look: 'Fallen rock, from floor to roof, filling the way on. The roof over it is raw where it came from. A pick lies by it.',
       lookWhen: [{ if: [cleared], look: 'The fallen rock, heaped to one side. The way on is open.' }, { if: [gap], look: 'Fallen rock, from floor to roof, filling the way on; except at the very top, under the roof, where there is a gap a body could get through on its belly.' }],
-      try: ['dig out the rocks'], tryWhen: [{ if: [cleared], try: [] }, { if: [gap], try: ['climb the rocks', 'dig out the rocks'] }],
+      knot: true, clue: 'look', try: ['dig out the rocks'], tryWhen: [{ if: [cleared], try: [] }, { if: [gap], try: ['climb the rocks', 'dig out the rocks'] }],
     },
   ],
   rules: [
@@ -503,7 +503,7 @@ const spillRoom: VaultPiece = {
       id: 'ice', nouns: ['tarn'], x: 180, y: 132, reach: 400,
       look: 'Ice across the floor in ridges, thick, and too steep and too slick to cross. It is old, and grey, and not going anywhere by itself.',
       lookWhen: [{ if: [thawed], look: 'A puddle, where the ice was. It will freeze again; but not today.' }],
-      try: ['chop the ice'], tryWhen: [{ if: [thawed], try: [] }, { if: [has('torch')], try: ['melt the ice with the torch', 'chop the ice'] }, { if: [has('flint')], try: ['light a fire', 'chop the ice'] }],
+      knot: true, try: ['chop the ice'], tryWhen: [{ if: [thawed], try: [] }, { if: [has('torch')], try: ['melt the ice with the torch', 'chop the ice'] }, { if: [has('flint')], try: ['light a fire', 'chop the ice'] }],
     },
   ],
   rules: [
@@ -536,7 +536,7 @@ const doorRoom: VaultPiece = {
       id: 'door', nouns: ['door', 'lock'], x: 276, y: 110, reach: 400,
       look: 'A door of oak planks banded with iron, in an arch of stone, and shut with an iron lock as big as your hand. The keyhole is for a big plain key.',
       lookWhen: [{ if: [unlocked], look: 'The iron-banded door, standing open. Beyond it, the last room.' }, { if: [flag('reaver.key')], look: 'A door of oak planks banded with iron, in an arch of stone, and shut with an iron lock as big as your hand. The keyhole is the size and the shape of the keys reavers wear round their necks.' }],
-      try: ['open the door', 'chop the lock'], tryWhen: [{ if: [unlocked], try: [] }],
+      knot: ['chop the lock'], try: ['open the door', 'chop the lock'], tryWhen: [{ if: [unlocked], try: [] }],
     },
   ],
   rules: [

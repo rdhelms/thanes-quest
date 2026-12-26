@@ -110,7 +110,7 @@ const drovers: CrossingDef = {
   ],
   things: [
     {
-      id: 'rings', nouns: ['hearth', 'ash', 'woodpile'], x: 52, y: 114, reach: 34, try: ['light the fire'],
+      id: 'rings', nouns: ['hearth', 'ash', 'woodpile'], x: 52, y: 114, reach: 34, knot: true, try: ['light the fire'],
       look: 'A ring of fire-blackened stones, as wide as a cartwheel, and beside it a stack of split wood under a flat stone, laid ready and never used. There is another ring like it on the other side of the road. The drovers kept a fire at each side of the notch, and brought their beasts through between them.',
       lookWhen: [{ if: [let_(DROVERS)], look: 'The drovers\' fire is burning in its ring, on wood they split and never burned.' }],
       tryWhen: [{ if: [let_(DROVERS)], try: [] }],
@@ -122,7 +122,7 @@ const drovers: CrossingDef = {
   ],
   rules: [
     {
-      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], aim: { at: 'light the fire', use: 'hearth' }, if: [shut(DROVERS), near('rings'), SPARK],
+      on: ['light hearth', 'light', 'light woodpile', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth flint', 'cast flame', 'use woodpile'], aim: { at: 'light the fire', use: 'hearth', knot: true }, if: [shut(DROVERS), near('rings'), SPARK],
       do: [
         { run: 'letBy', arg: wild(DROVERS) }, { warm: 20 },
         { say: 'The wood under the stone is as dry as the day it was split, and it goes up at the first spark. The wolves get up. They look at the fire, not at you, and one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers\' mothers, when there were still droves to wait for. The road south is open.' },
@@ -295,7 +295,7 @@ const stag: CrossingDef = {
   when: [{ if: [{ not: let_(STAG) }], props: [{ t: 'icestag', x: 76, y: 150 }] }, { if: [let_(STAG)], props: [{ t: 'icestag', x: 76, y: 150, v: 'free' }] }],
   things: [
     {
-      id: 'spring', nouns: ['stag', 'tarn', 'carcass'], x: 80, y: 150, reach: 34, try: ['break the ice'],
+      id: 'spring', nouns: ['stag', 'tarn', 'carcass'], x: 80, y: 150, reach: 34, knot: true, try: ['break the ice'],
       look: 'A red stag, dead, frozen into the ice to the shoulders, as if it had come down to drink in some thaw and the frost had come back in the night and held it. Its head is up and its eyes are open. The ice round it is scored all over by claws that could not get it out.',
       lookWhen: [{ if: [let_(STAG)], look: 'The spring\'s ice lies broken in shards where the stag was. There is a trail across the snow from it, up into the rocks.' }],
       tryWhen: [{ if: [let_(STAG)], try: [] }],
@@ -482,7 +482,7 @@ const robbers: CrossingDef = {
     { t: 'rolled', x: 104, y: 140, x1: 324, y1: 150 },
   ],
   things: [
-    { id: 'cask', nouns: ['barrel', 'ale'], x: 92, y: 136, reach: 400, tryWhen: [{ if: [{ flag: `toll.${wild(ROBBERS)}` }, shut(ROBBERS)], try: ['ask about Hollowmere'] }], look: 'A cask with KETTLE AND HELM branded on the end of it. It sounds about a third full. It is the worst ale you have ever smelled, which means it is the second brewing, the one Halla sells to people she does not like.' },
+    { id: 'cask', nouns: ['barrel', 'ale'], x: 92, y: 136, reach: 400, knot: true, tryWhen: [{ if: [{ flag: `toll.${wild(ROBBERS)}` }, shut(ROBBERS)], try: ['ask about Hollowmere'] }], look: 'A cask with KETTLE AND HELM branded on the end of it. It sounds about a third full. It is the worst ale you have ever smelled, which means it is the second brewing, the one Halla sells to people she does not like.' },
   ],
   rules: [
     { on: ['smell barrel', 'smell ale', 'smell'], do: [{ say: 'Even from here you can smell it: the Kettle and Helm\'s second brewing, the one Halla sells to people she does not like.' }] },
