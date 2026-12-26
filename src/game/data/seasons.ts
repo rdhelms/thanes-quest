@@ -372,6 +372,7 @@ export const turns: YearDef['turns'] = [
   t('You pack one and throw it. It goes wide, and bursts without a sound.', 'You look about for some snow to make one of, and there is none.'),
   t('and then about going to look for it in the snow afterwards,', 'and then about going to look for it in the grass afterwards,'),
   t('You pack a handful of the snowman into a ball, look round for somebody to throw it at, and throw it at nobody.', 'You put out a hand to it, and the girl looks at the hand until you take it back.'),
+  t(/The (boy|girl) goes and stands next to the snow, so that you will know which one\./, 'The $1 looks round for some, and then at you, to see if you meant it.'),
   // Tracks, by those who read them.
   t('a narrow way trodden in the snow,', 'a narrow way trodden in the grass,'),
   t('a narrow way trodden into the snow', 'a narrow way trodden into the grass'),
