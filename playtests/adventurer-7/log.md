@@ -613,3 +613,19 @@ Up the road, one of them sitting in the wet grass (`shots/the-dead-sat-down.png`
 - DOESN'T FIT: `offer asgerd a house at the lee croft`: "The game does not know the word 'lee'." It's on my map. I live there.
 - She opens with "Somebody came through. Brekka has stopped sitting up at night, at the Last Steading. Fell off the stool, was how." News travels. I never brought Brekka their draught. Bit robbed, bit relieved.
 - After all that, `tell asgerd her mother is sitting by the road` gives the generic "You tell Asgerd that the dead have sat down… 'I heard you. I was counting.'" Fine, and in character by luck.
+
+### 14:20
+(clock 7h55–8h16.) **Home, and the bear.**
+The Lee Croft in the thaw (`shots/lee-croft-spring.png`; same spot in winter `shots/two-huts.png`). There's a pen with three sheep, a lad I've never met ("I came up the road the other day. It's a good road."), a proper track from the door. I typed "count the sheep": "You make it eleven, and then nine, and then you begin to feel sleepy." HA. And Hild finally said the thing: "It was your hands that shut that roof. I lie there and look up at it, and not a drip." So I take back my grump, a day late. And a hint: "Somebody ought to build a proper bridge at the ford, lamb, before it has one of them."
+
+**The Greyback.** Two hares in the bag. "You throw it wide of him, on the side of the white eye. He does not see it fall. He has to go and find it, with his nose down, turning his whole head. He eats lying down, with a paw over it, the way an old dog does."
+Told Brekka. "Fed him?" She wants to know which eye. "Left. That's where Stone had hold of him, six winters back. So he can't see to hunt, and he follows my lines, and eats what I've caught for him." … Later: "Stone. He took that bear's eye, and it cost me six winters of hares. I'd not have told him so." The dog she's grieving for is the reason the bear's been robbing her. WOW-ish: turns the whole "kill the bear" quest inside out, and I nearly just shot it. The clue was `ribs`. Fair.
+- DOESN'T FIT: "He eats lying down, with a paw over it… When you walk past him he does not get up." The bear vanished from the screen on the spot (`shots/bear-vanished.png`). I wanted to look at him! Cost: real, that's the picture I'd have kept.
+- DOESN'T FIT: Brekka's reaction to "the boy from the north is home, and laid in the swept place in the barrow": "Good. About time something was." Something was what? It's a canned "good news" reply meant for something mended. On that subject. Ouch.
+- `ask brekka about sleep` / `about the greyback`: "Brekka looks at you the way she would look at a snare with nothing in it." I'm asking about THE BEAR, by name, whose name is the quest's title.
+- She gives you a bearskin; "Your pack will not take the white bearskin as well." I sold and dropped five things and it still won't. Won't tell me what it weighs either. The load limit is the most boring thing in this game, by far.
+- White bearskin? From where? The grey one's alive.
+- `look`: same crags paragraph, "two notes, one high and one low", fourth time. "There is something in its branches", still, months after I found out what. 
+- Every thatched roof in the thaw grows two spiky brown stars at the gable ends (`shots/lee-croft-spring.png`). Took me a minute: it's the gable with snow gone in triangles. Looks like a mistake.
+
+New WANT: "There's a mere some way east of here with a bell in it. A bell! As big as a hut, stuck in the ice at a slant." I'm going to look at the bell.
