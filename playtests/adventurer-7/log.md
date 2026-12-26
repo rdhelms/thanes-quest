@@ -220,3 +220,36 @@ Nearest to wow: Marta stopping. Then the Hanging Tree into the dead in the fog. 
 Furthest: menu popping up over Tova's last breath; a funeral at first light shown as an empty bridge at midnight; my kindness parsed as an attack.
 Stays with me: "You set his boots straight, which they were already."
 Would I open it tomorrow without being reminded? Yes. I'd be thinking about who's up north, holding what.
+
+### 13:30
+(clock 3h44) Catching the log up.
+
+Small typed rewards that I loved, up at Ragna's cairn: `leave crowberries on the cairn` gave "You find a flat stone, and put it on top. It is what one does." and `say goodbye to ragna` gave "You say it. There is nobody up here to hear it but the ones it was meant for." That is what I type for. Nobody told me I could.
+
+DOESN'T FIT: the shop menu says "Buy a little pot". I typed `buy little pot` and got 'The game does not know the word "little".' `buy pot` works. Cost: small, but it is the game not knowing its own label.
+
+DOESN'T FIT: coming into the Kettle and Helm and typing `look`, Halla says "Nobody at the Kettle and Helm minds what you do, within reason. That is not within reason." I had looked at the room. Cost: a laugh, then a frown.
+
+DOESN'T FIT: `buy from stall` with firewood on it: "Nobody here is selling that."
+
+Dagny the charcoal burner is a real voice: "I'm not cold. I'm saving it. There's a house I could be cold in for nothing, if somebody saw to the roof." Want to house her.
+
+Runa on her pots book: "It does pots, too, he says. I never got so far as pots." On Marta letting go: "I'd not have bet on that... No. For a child, I would." On the Giant's Table: "I've gathered red moss off its north side for thirty years. I never looked under the top. Why would anybody look under the top?" The best line in a while, because it is a clue and a joke and it is her.
+
+DOESN'T FIT (tone): fast travel always says "through country you have seen before, with nothing in it that you have not." Lovely the first time. I am on about the fifteenth. I have started to resent it.
+
+The book of Mend: "It is less a spell than a kindness with rules. You find you know them now." Good.
+
+Walked west off the watchtower in the snow and found The Wide Shoulder, "the place marked on your map", with a long low mound "too straight along the top for anything the wind made". Going in. (want)
+
+### 13:32
+(clock 3h53) Mound on The Wide Shoulder: "It wants digging for." So I `dig at the south end`: "You scrape about at the end with your hands until they hurt. The ground under the snow is like iron." I need a spade, or a fire on the ground first. That is how you dig a grave in winter. I'll try a fire.
+
+South of it, Ash Dell. A reaver camp, one man. I talked to him. "I heard you," he says. He is looking at your boots now. "Them too." Funny and frightening. Then I did the thing I wanted to do since I learned ISKA: froze him where he stood, walked past him at his own fire, broke his chest open, and left. Four silver, crowberries, a reed root. He was a pixel man covered in frost with me crouched beside him. Shot: robbed-the-reaver. I grinned like a fool. Nobody suggested it. (want)
+`take his boots`: "You see nothing like that here." Oh, come on. He'd just told me he wanted mine. Best joke in the game was sitting right there.
+
+Then The Wishing Stones. Wishes scratched on flat stones: "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." I laughed out loud.
+
+DOESN'T FIT: `read stones`, with "flat stones with writing on them" in the description, made me pray ("You kneel in the snow and say what comes to mind"). `read the writing on the cairn` works. Later `read worn stones` prayed again. Cost: I'd asked to read and it knelt me down.
+DOESN'T FIT: "The ones further down are worn, and harder to make out." That says: try. I tried `read the lowest wish` (does not know "lowest"), `read the wishes further down`: "People have gone over the further, and beasts, and the wind after them. There are no words in it." It has mistaken "further" for a set of footprints. `look at the worn ones` hands me the same sentence back. Cost: it dangled depth and there was a floor painted on.
+`wish for marta to be warm`: "You wish, briefly and hard. Nothing changes, which is the usual arrangement." Good line. Same line for a dog. When a player types a wish like that at a wishing stone, I'd have liked it to be heard.
