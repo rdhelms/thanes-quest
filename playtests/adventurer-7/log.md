@@ -333,3 +333,30 @@ Far Croft: a hut, a hare, and one of the dead walking north past it "with snow o
 Waited for the weather. When it lifted, the Table was standing on the skyline behind me, exactly where I'd left it. Shot: table-from-the-shelf. That's real geography.
 Climbed up. A long list of what is where: fir woods, a ring of low stones four ridges east, bare black rock six ridges west, another whole wall to the south. It goes on my map. I like that a lot. But the view from the top of a mountain is a box of text over the same picture of me sitting by the fire. This is the one place in the game to show me the whole country and it told me about it.
 DOESN'T FIT: last night, in the dark, `look` here said "Three stones stand against the sky, due north, with daylight under the top one." At night. Cost: small, but it's the sort of line I'd just been admiring.
+
+### 13:44
+(clock 4h52) Two hours of wandering in the south and I want to talk about the ravens.
+
+From a hut by the Table: "To the east and south the ravens have found something." I went that way and there were two wolves on a carcass with five ravens "squabbling over it, with an eye on you". Next field over, dead trees and three of the dead walking north. I stood still: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." I held my breath, honestly.
+
+Then footprints. `look at the tracks`: "Wolf prints, going west at an easy trot: two wolves, single file, each set down in the last one's steps. The prints are deep and lazy. They have eaten well, and are going back to something." I followed them and there were the two wolves at their kill. It wasn't a quest. The wolves were actually going somewhere and I read it off the snow.
+
+And then the plants. I ate wolf's-beard: "like chewing a dry sponge that has been left out in the frost. Your nose comes awake all at once". The next line on the screen was "On the wind: hare to the north; something long dead to the east", with a little paw on the north edge and a skull on the east. I can SMELL the map. That skull was the dead I'd just let go by. I laughed. That's a system I'd show somebody. Shot: smell-on-the-wind.
+
+Killed both wolves (got pelts; there's a cloak to be had for three and a deer hide). Fights are all right. Guard on "low and quick", step aside on "its weight all behind". It's a small vocabulary and I've got it by now; I would not go looking for a fight. (Bow: three commands of `strike` with it in my hand while the wolf walked up, and the only thing I saw was its bar go down a sliver.)
+
+DOESN'T FIT: `greet the dead`: "It does not answer. It has turned off its way to come at you." It hadn't. It went on north and out of the picture. Cost: false alarm, small.
+DOESN'T FIT: Widow Thicket has something long and brown standing in the snow at the left, like an upturned boat or a big sign. `look at boat`, `look at planks`: nothing like that here. Cost: small. I'm a person who walks over to things.
+DOESN'T FIT: 'Stillwater Flash', 'two ridges off', 'one ridge off'. Every `look` in open country now ends with two or three sentences of surveyor's report. I've begun to skip to the last line, and the last line is where the wolves are.
+
+### 13:46
+(clock 5h04) Brewed my first draught in the Long Wood, in the little pot, over my own fire. Crowberries and resin: "until it goes dark and smells of what it is, and pour it off: a draught of bile. You can tell now what each of them brought to it... By the smell of it, some of it is not going to be pleasant." Failure that teaches. It's Skyrim's alchemy (two things that share a property) and I liked it there too. I haven't found what I'd use bile for.
+
+North-west of here, a lump of dirty ice "as big as a barrel, with something square inside it". Flame on it: a box, steaming. "Inside, rolled in a good wool shirt with somebody's mother's stitching on it: 36 silver. The name on the lid is RAFN. It means nothing to you, and you are sorry about that." And old boot prints that "come in from the east to the foot of the drift, and go off again, lighter." East is the reavers' house. So a reaver walked out with his savings. I'm going to ask about Rafn. (want)
+
+Then the fog lifted while I was drawing on a deer and there was the whole gap in the wall behind it, blue sky, and mountains. Timing like that you can't buy. "Venison, and the hide. Tonight you eat like a jarl." Making snowshoes from the hide by a fire on the ice. This is the most content I have been in a game for months. The hunting, making and the plants feel like the same world as the words, not a tab bolted on.
+
+DOESN'T FIT: `sneak up on the deer`: "There is nowhere to hide that a wolf's nose would not find." It's a deer. 
+DOESN'T FIT: `cook the venison`, sitting at a fire I had just lit: "You hold the venison out on the point of your knife and say the spell at it twice, quietly." Funny, but there was a fire.
+DOESN'T FIT (or a mystery): walking up to the ruin, a line came up on its own: "You read that without stopping. It is only afterward that you notice." Read what? I hadn't read anything there. If it's about me being able to read an old script nobody can, it needs to come when I've read something.
+DOESN'T FIT: "Tonight you eat like a jarl. No room in your pack: the deer hide stays where it lies." Fine, but 40 is a tight pack for a game that wants me to carry venison, wood, hides, a pot, a bow and a hatchet. I dropped my spellbook in a river to make room.
