@@ -294,3 +294,10 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - Got there with the load. "give the load to hild" -> "You keep that, lamb. You'll want it before I do." WHAT. It's YOURS. It's the ORPHAN. DOESN'T FIT, bad. Then it's gone from my bag and the flag's gone, so I guess I gave it? No thank you, nothing, not even a box. I asked her about the load and she said "If it's not got wool on, I've not looked at it." I walked across the whole map for that. If there was a reward or a thanks I never saw it. Second-worst moment after the late popups.
 - News: "You let them go, when they yield" is a thing I can tell people about ME. "I'll tell it to the ewes, and see if they believe me." Ha. So the game noticed I didn't kill the archer. That's really good, big game stuff.
 - "It was your hands that shut that roof. I lie there and look up at it, and not a drip." OK that got me a bit.
+
+### 3 h 47: the tower that breathes
+- East of Ash Rest there's a ruined tower with a door in it. Not on my map, no flag, no quest. I just went because it had a door. Bones outside: "Somebody sat down here to rest and never got up. The snow has kept them tidy."
+- Go in: "It is pitch dark. Something nearby is breathing, and you hope it is you." BEST LINE IN THE GAME. I actually went cold. Black screen, just me.
+- Cast light (finally the light spell does something). "A pale light gathers around you. It can be seen, too." and there's a dead man standing RIGHT THERE. shots/it-was-breathing.png. Scared me properly. WOW. This is what I'd show my friends.
+- And then I typed SAY SOL at him. "SOL! The dead flinch from it as from a blow, and turn their faces away." and his bar drops to almost nothing. I yelled. I've got the sun's name and it HURTS them. That whole Giant's Table thing just paid off. shots/sol-at-the-dead.png
+- Why was there an hour and a half of talking before I got to do this?? Put this in the first ten minutes.
