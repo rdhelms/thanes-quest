@@ -68,10 +68,19 @@ export function whereabouts(sim: Sim, id: string, asked: string): string | null 
   return null;
 }
 
+/** What somebody says when asked where another is; null where they are a stranger here, have something of their own to do about it, or cannot say. */
+export function tellsWhere(sim: Sim, def: CharDef, id: string): string | null {
+  const c = sim.content.common;
+  if (!c || c.strangers.includes(def.id) || !c.passing[def.id] || sim.busy(def)) return null;
+  const topic = def.topics?.[sim.content.chars[id].nouns[0]];
+  if (Array.isArray(topic) && topic.some((t) => t.do && all(sim, t.if))) return null;
+  return whereabouts(sim, id, def.id);
+}
+
 /** Where somebody the hero has met is to be found just now, as the hero would think of it ("at the inn"); null where that is not known, or they are here. */
 export function whereIs(sim: Sim, id: string): string | null {
   const c = sim.content;
-  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
+  if (!sim.met(id) || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
   for (const [room, where] of Object.entries(c.common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return where.replace(/, .*$/, '');
   const home = homes(c)[id];

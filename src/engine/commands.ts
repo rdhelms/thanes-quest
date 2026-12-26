@@ -21,7 +21,7 @@ import { tradeLine } from './price';
 import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef, Topic } from './types';
-import { answerFor, whereabouts, whereIs } from './asked';
+import { answerFor, tellsWhere, whereabouts, whereIs } from './asked';
 import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
@@ -1518,6 +1518,13 @@ const ASKING = /^(?:please\s+)?(?:ask|question|tell|talk to|talk with|speak to|s
 let rowing = false;
 function whereAsked(sim: Sim, line: string, afoot: boolean): boolean {
   const m = /^\s*where(?:'s|s| is| are)\s+(?!(?:i|we|this|here|the way|the exits?|the door)\b)(.+?)[?.! ]*$/i.exec(line);
+  // "Look for Runa", where she is not, asks the same.
+  const sought = m ? null : /^\s*(?:(?:look|search|hunt)\s+(?:around\s+)?for|find|seek)\s+(\w[\w' ]*?)[?.! ]*$/i.exec(line);
+  if (sought) {
+    const [n] = sim.parser.nounsIn(sought[1]);
+    const ch = Object.values(sim.content.chars).filter((x) => x.nouns[0] === n && !/^(the|an?) /i.test(x.name));
+    return ch.length === 1 && !find(sim, n) && ch[0].name.toLowerCase().includes(n) && whereAsked(sim, `where is ${n}`, afoot);
+  }
   if (!m) return false;
   const nouns = sim.parser.nounsIn(m[1]).filter((n) => !DIRS[n]);
   const t = nouns.length ? find(sim, nouns[0]) : null;
@@ -1526,6 +1533,8 @@ function whereAsked(sim: Sim, line: string, afoot: boolean): boolean {
   if (t) return command(sim, `look at my ${nouns[0]}`, afoot), true;
   const who = nouns.length ? Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === nouns[0]) : [];
   const near = nearestChar(sim);
+  const told = near && who.length === 1 && sim.within(near.actor.x, near.actor.y, 90) ? tellsWhere(sim, near.def, who[0].id) : null;
+  if (told) return sim.say(told, near!.def.name), true;
   if (nouns.length && near && sim.within(near.actor.x, near.actor.y, 90)) return command(sim, `ask ${near.def.nouns[0]} about ${nouns[0]}`, afoot), true;
   const at = who.length === 1 ? whereIs(sim, who[0].id) : null;
   sim.say(at ? sim.text('personWhere', who[0].name).replace('%p', at) : sim.text(who.length ? 'personLost' : 'whereNot'));

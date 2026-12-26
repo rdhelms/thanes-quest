@@ -734,7 +734,7 @@ export const frontier: FrontierDef = {
       },
       {
         id: 'pack',
-        life: [['wolf', 'wolf', 'wolf'], ['bear', 'wolf', 'wolf'], ['bear', 'bear', 'wolf', 'wolf'], ['bear', 'bear', 'bear', 'wolf']],
+        life: [['wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf', 'wolf']],
         first: ['Wolf', 'Grey', 'Fang', 'Howling', 'Den'],
         look: [
           'A narrow gap goes %s through the wall here, and something has made its den in the throat of it. The snow is trodden flat and spotted with old blood, and there are bones. Whatever goes through the wall this way has to go by that den, and whatever lives in it has learned so.',

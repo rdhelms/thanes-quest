@@ -21,7 +21,7 @@ describe('what people are said to be doing', () => {
   });
   it('lets whoever has just been sent to sleep sleep till morning, and thanks nobody in it', () => {
     const sim = game();
-    Object.assign(sim.state.flags, { 'hearth.lit': true, 'word:iska': true, 'met.brekka': true, 'year.tick': 38 * DAY, 'year.day': 40, 'need.wild_0_-3': 'nerves', 'need.wild_0_-3.from': 40, 'need.wild_0_-3.near': true });
+    Object.assign(sim.state.flags, { 'hearth.lit': true, 'word:iska': true, 'brekka.met': true, 'year.tick': 38 * DAY, 'year.day': 40, 'need.wild_0_-3': 'nerves', 'need.wild_0_-3.from': 40, 'need.wild_0_-3.near': true });
     sim.state.tick = 40 * DAY + 2400;
     sim.enterRoom('wild_0_-3', 160, 145);
     const a = sim.rs.actors.find((x) => x.ref === 'brekka')!;

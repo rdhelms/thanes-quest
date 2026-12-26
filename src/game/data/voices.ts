@@ -12,10 +12,10 @@
 //   heard mull still           what has come to them; what they have made of it; nothing new since
 //   carry word got back        sending word to somebody, what the word is, getting some, and hearing it was given
 //   sorry bye ack              an apology, a goodbye, and being told something they have nothing to say to
-//   news need                  passing on what has happened somewhere, and what is wanted there
+//   news need                  passing on what has happened somewhere, and that somebody is in want of help (%n at %p)
 //   plain where there unbeen   what anybody knows (data/common.ts); where somebody is, or that they are in the room;
 //                              and of a place they have never been to, only which way it is
-//   thanks woe                 for help with their house, and what they add to their own trouble
+//   thanks                     for help with their house
 //
 //   %f what is told, to follow "that"   %r the same, in short   %b what it had become by the time it got there
 //   %n somebody else   %F a sentence of news   %d which way that is   %p where they are   %w the way there
@@ -177,7 +177,7 @@ export const voices: VoicesDef = {
       news: "Customer told me," says Odd. "%F."
       need: "Heard from %p," says Odd. "Didn't say much. Wouldn't have sent at all, if it was nothing."
       plain: "%f." Odd puts the iron back in. "Next." | "%f," says Odd. That is all of it. | Odd grunts. "%f. Any fool knows that." He looks at you. "Well. You do now."
-      where: "%n? %p," says Odd, and hits something. | Odd jerks his head at the door. "%p. That's where %n is."
+      where: "%n? %p," says Odd, and hits something. | Odd jerks his head at the road. "%p. That's where %n is."
       there: Odd points at %n with the tongs.
       unbeen: "%w," says Odd. "No iron in it that I've heard of. So I've not been."
       hurt: "You're dented," says Odd.
@@ -2211,7 +2211,7 @@ export const voices: VoicesDef = {
       bye: "I'll be up," says Sten, "if you're ever out there, and it's dark, and you see something red. That's me." | "Sleep," says Sten. He says it as other people say good luck.
       ack: "I'll put a turf on it," says Sten, "and look at it again when it's settled."
       news: "I was told this by somebody walking home late," says Sten. "%F."
-      need: "There was somebody up at %p, at three in the morning," says Sten. "So was I. But I'm meant to be."
+      need: "There was somebody up at %p, long before light," says Sten. "So was I. But I'm meant to be."
       in.roof: "It went about two," says Sten, of the roof. "I was up. I said goodnight to it."
       in.snow: "It came down all night without a sound," says Sten. "I watched it shut the door."
       in.breath: "It's the smoke," says Sten, and stops, and looks at the heap, and goes on. "I breathe it out at night. There's always some left."

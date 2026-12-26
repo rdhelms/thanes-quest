@@ -299,6 +299,12 @@ into her hands. The word ends, the snow comes down, the boy's breath finishes, a
 coal wakes. She gathers him up, breathes on it, and is gone. The sun comes up anyway. The Thane is
 left with a brass ring and a very long walk.
 
+With the winter broken the road can be followed to its end. It runs on past the hollow, with nobody's
+tracks on it, to the town, and in between the houses to a stone quay, and the sea. Every door is on
+the latch, every hearth swept, the benches pushed in and the pegs by the door bare, and there is not
+a boat at the quay or on the water. ORUN shows the flags of the street worn, from every door in it to
+the edge of the quay.
+
 The walk home takes fourteen days, for anybody who walks it. The thaw goes south faster than
 anybody can walk. The dead have stopped walking: the guards sit in a
 row inside their towers like men at the end of a long watch, the dead still lying under the Hanging Tree sink
@@ -650,6 +656,11 @@ throws the heap over, and half of what was under it with it.
 **In the vaults.** ORUN shows the flagstone laid to be stepped on, and it is then stepped round.
 VETH throws a coffin's lid off: the silver under the folded hands is there for the taking, and the
 hands unfold.
+
+**Wherever people have been**, ORUN shows how they came and went, or how a thing was made: boots
+going up to a shrine's cairn a pair at a time, and the bare feet of the dead passing it by outside
+the ring; everybody who ever stopped at a waymark to put a stone on it; reavers going out from their
+fire light and coming home heavy; and how many floors go down under a broken tower.
 
 Said anywhere else in the country, with nothing hostile about, each word does what it would to the
 kind of place it is said in: VETH brings the snow off the pines, ISKA fills a ruin's cut letters

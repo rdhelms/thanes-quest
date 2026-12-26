@@ -370,6 +370,10 @@ export class Sim {
     const as = g.says[text] ?? Object.entries(g.starts).find(([k]) => text.startsWith(k))?.[1];
     return as && g.when.some((c) => all(this, c)) ? as : text;
   }
+  /** The hero has spoken with them, at least once. */
+  met(id: string): boolean {
+    return [`${id}.met`, `word.s.${id}`, `did.ask.${id}.talk`].some((k) => this.state.flags[k] !== undefined);
+  }
   /** What is said of somebody who is not to be had out of what they are at (asleep, say), instead of whatever they would have said. */
   busy(def: CharDef): string | undefined {
     return def.busy?.find((b) => all(this, b.if))?.say ?? this.asleep(def.id);

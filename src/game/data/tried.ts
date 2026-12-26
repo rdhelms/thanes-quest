@@ -76,7 +76,7 @@ const said: PlainLine[] = [
   // The hall, while it is cold: what Marta is doing, asked in any words.
   { like: /^(?:(?:ask|tell) (?:marta|elder|the elder|her) )?(?:about )?(?:what (?:she is|she's|are you|you are|you're|is she) (?:saying|muttering|whispering|counting|doing)|(?:her|your) lips|the muttering)$/, if: [at('hall'), COLD], as: 'ask marta about word' },
   { like: /^(?:what (?:are you|is she) (?:saying|muttering|whispering|counting))$/, if: [at('hall'), COLD], as: 'ask marta about word' },
-  { like: /^(?:accuse (?:marta|elder|the elder|her)|(?:tell marta )?(?:you are|you're|she is|she's) (?:holding|keeping|killing|freezing) (?:her|tova|the girl)(?: here)?|let (?:her |tova |the girl )?go)$/, if: [at('hall'), COLD], as: 'tell marta to let go' },
+  { like: /^(?:accuse (?:marta|elder|the elder|her)|(?:tell marta )?(?:you are|you're|she is|she's) (?:holding|keeping|killing|freezing) (?:her|tova|the girl)(?: here)?|(?:(?:tell|ask|beg|get) (?:marta|elder|the elder) to )?let (?:her |tova |the girl |the child )?go|(?:tell|ask) (?:marta|elder|the elder|her) (?:to )?(?:let|leave) (?:her|tova|the girl|the child) (?:be|alone))$/, if: [at('hall'), COLD], as: 'tell marta to let go' },
   { like: /^(look at|lie on|sit on|touch) (?:the )?bed$/, if: [at('hall'), COLD], as: '$1 pallet' },
   { like: /^(?:look (?:at|in)|open|take) (?:the )?(?:horn )?box$/, if: [at('hall'), { flag: 'thaw.home' }, not({ has: 'ember' })], say: 'Marta has the horn box again. It is on the bench beside her, shut, and she does not offer it.' },
   { like: /^ask (?:marta|elder|the elder) about her$/, if: [at('hall')], as: 'ask marta about tova' },
@@ -123,7 +123,7 @@ const said: PlainLine[] = [
   // Those on watch, spoken to when nobody is standing in the road.
   { like: /^(?:tell them )?(?:your|the|their) watch is (?:over|done|ended)$|^(?:tell them (?:to )?)?(?:rest now|stand down|go home|you can (?:rest|go|go home|sleep|stand down))$/, if: [at('northgate')], as: 'relieve guard' },
   { like: /^(?:talk to|speak to|greet|thank|say goodbye to) (?:the )?(?:guards?|dead|dead men|them)$/, if: [at('northgate'), { flag: 'gate.open' }], say: 'You say it into the dark of the nearer doorway, and wait a moment, and go on standing there. They have gone in.' },
-  { like: /^(?:read|look at|study|open) (?:an?|the|another|any|some|one|one of the|every|his) (?:\w+ )?books?(?: (?:about|on|of) .+)?$/, if: [at('hut'), not({ any: [{ has: 'book' }] })], as: 'read books' },
+  { like: /^(?:read|look at|study|open) (?:(?:(?:the|his|all the|all his|some|any|one of the|one of his) )?(?:\w+ )?books(?! of)|(?:an?|another|any|some|one|every) (?:\w+ )?book)(?: (?:about|on) .+)?$/, if: [at('hut')], as: 'look at shelves' },
   { like: /^(?:take|borrow|steal|get|pick up) (?:an?|another|any|some|one of the|all the|his) (?:\w+ )?books?$/, if: [at('hut'), { any: [{ has: 'tomeFlame' }, { knows: 'flame' }] }], say: 'You take one down, and put it back again in the gap it left. They are kept in some order, and whoever keeps them would know.' },
   { like: /^(take|get|pick|pick up|gather|eat) (?:the |some )?(?:glowing )?mushrooms?$/, if: [{ thing: 'glowcap' }], as: '$1 glowcaps' },
   { like: /^(.*)\b(?:far|next|other|lower) stairs?$/, as: '$1stair' },
@@ -328,7 +328,7 @@ const instead: PlainLine[] = [
   { like: /^(?:talk|speak|sing) to (?:the )?(?:sheep|ewe|ewes|birds?|raven|crow|deer|stag|hare|dog|wolf|wolves|bear)$/, if: [CALM, { quiet: true }], say: 'You tell it how things are going. It hears you out, which is more than most would.' },
   { like: /^buy (?:an? |the |some )?red draughts?$/, say: 'Nobody here is selling that. Halla brews them, and sells them over the counter at the inn.' },
   { like: /^sell (?:the |my |a |some )?red draughts?$/, say: 'Nobody here is buying. They are worth more inside you than out.' },
-  { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, if: [{ flag: 'met.brekka' }], say: 'Nobody here is buying. Hides are Brekka\'s business, up at her steading.' },
+  { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, if: [{ flag: 'brekka.met' }], say: 'Nobody here is buying. Hides are Brekka\'s business, up at her steading.' },
   { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, say: 'Nobody here is buying. They would tell you to make something of it.' },
   { like: /^buy (?:an? |the |some )?smoked (?:meat|venison|fish|char)$/, say: 'Nobody here is selling that. It is a thing people make for themselves: raw meat, and a rack to hang it on, and time.' },
   { like: /^buy (?:an? |the |some )?cheese$/, say: 'Nobody here is selling that. Gorm makes it, when there is milk.' },

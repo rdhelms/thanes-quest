@@ -93,7 +93,7 @@ function local(sim: Sim, who: Listener): Tiding[] {
   const folk = !!sim.content.settle?.talk.manner[who.id];
   // A new neighbour is news to anybody within a morning's walk, and to whoever had them on her floor.
   for (const q of lived(sim)) {
-    if (q.who === who.id || !f[`met.${q.who}`] || q.id === at?.id) continue;
+    if (q.who === who.id || !sim.met(q.who) || q.id === at?.id) continue;
     if (!(at && folk ? Math.hypot(q.x - at.x, q.y - at.y) <= 4 && !byRoad(sim, [q.x, q.y], [at.x, at.y]) : inList(d, d.groups.hosts, who.id))) continue;
     const put = (s: string): string => s.replace('%n', nameOf(sim, q.who)).replace('%p', calledIn(sim, q));
     add(`home:${q.id}`, put(d.text.home), put(d.text.homeIs), `${nameOf(sim, q.who)} ${calledIn(sim, q)}`, 'good');
