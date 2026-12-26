@@ -176,3 +176,19 @@ wall and the world was honest. This is what I play these games for and hardly ev
   That is a D&D session. "Your knees notice."
 - Was it worth it? Yes. Best hour... best half hour of the game so far, and it is OPTIONAL.
 - Dungeon was 5 rooms, 3 dead, ~28 min on the clock.
+- TOLD, and it HELD: "It goes down and lies still. For now." On the way out my torch died in the first room, and the one I had put down was
+  up again: one pale dot in the black, me with 37 out of 37 on my back, and the buttons now reading "Step aside (12 breath, heavy pack)" and
+  "Drop your pack". That is the greed story from every D&D table there has ever been, and the game set it up by itself. ISKA, and ran. (Shot: for-now-was-true.)
+  Also the pack on my back is drawn bulging when I carry the silver, and the bunk I burned is gone from the watch room. Somebody cared.
+
+## 02:07 (3 h 00 min played) Home, with the bottle and two bars of silver
+- "You stand inside the door and watch her lips move, and this time you hear what they say. **You know that word. Your fingers remember it.**
+  ... You look at the girl, who has not moved, or breathed, since you first saw her." Goosebumps. I learned the word off a stone, used it on a
+  campfire, a fight and a water tank, and THEN I walk in and understand what she is doing. The magic taught me the plot. (Shot: you-know-that-word.)
+- I asked her about ISKA. "'I don't know what you mean,' says Marta, and her lips are still for exactly as long as it takes her to say it." Best line in the game so far.
+- Runa: "And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what."
+
+DOESN'T FIT (bad, at the worst place): I told her I have a house. "Good. Everybody should have a door of their own to be cross behind." **She sews a stitch.**
+She is sitting with one hand flat on a dying child, saying a word without stopping for ten days. She is not sewing. Also "The bed stays where it is, all the same", what bed?
+DOESN'T FIT: "tell marta to let her go": "That's me. It has been for forty winters." It heard only the name. The most important thing I could say to her, and it answered a question about who she is.
+DOESN'T FIT (picture): when I talk to Marta my man stands inside the bed on top of the girl's legs.
