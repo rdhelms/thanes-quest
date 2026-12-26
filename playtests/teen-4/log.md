@@ -463,3 +463,17 @@ I'm not stopping. The gate is RIGHT THERE.
 - She called me Biscuit HERSELF in hour one though and now she thinks it's my old name. Funny.
 - "I was going to say something. At midwinter. I had my mouth open for it. It's gone." omg
 - Would I keep playing? YES, for: (1) the ice in the tower that "would take a spring to undo". IT'S SPRING. (2) see the barrow with her and the boy in it. (3) tell Asgerd. (4) the stupid Grey Crags bear that's never there.
+
+### 5 h 31 to 5 h 38: IT'S GREEN, and the shelf
+- The barrow: "The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet." Good. That's the whole village carrying her.
+- Torunn: "News. Eyvind set out from the farm with no light in the end, and walked home by the sound of the dog. That's it." OH. The thing I couldn't work out how to do carried on without me. That's exactly what I want from a big world. And I felt a bit guilty.
+- THE WHOLE WORLD IS GREEN NOW. shots/it-is-green.png. Grass, puddles, brown bits, there's even grass in the hole I made. I was not expecting it to change the actual map. WOW. After five hours of white it looks like a different game.
+- Went back to the bottom of the tower. My ice hall had MELTED back into water. This time I did the drain with my arm: "The whole hall turns once round, slowly, and goes down, with a noise like a giant finishing his soup." LOL. So there were two ways through all along.
+- THE SHELF. "what the ice was keeping": an iron torc and 48 silver "in a stack as neat as the day it was put there". It kept the promise. It told me two hours ago to come back in the spring and I did. Best treasure in the game even though it's a brown sack in my bag.
+- (Bag: "Mail", "Brooch", "Ring", "Longsword" are all the same brown sack still. Come on.)
+
+### 5 h 39 to 5 h 46: going back to tell people
+- "There's company," says Dagny. "It leaves its boots in the middle of the floor. I find I'd miss the boots." So somebody moved in with her. Cute.
+- A dead walker sitting down with its back on a snowdrift: "It has the look of somebody who walked a long way to hear a thing, and has heard it." I just stood there. (And I was drawn standing ON him.)
+- ASGERD. "The sledge wants dry ground. Then we go home, and see what there is of it." The door: "It's staying a door." I'm DONE. Told her the woman and her boy are home: "Somebody went and fetched her home. After all that time." She looks up the nick, where her mother went. "Good. Then it can be done."
+- "My mother went up there, the first winter. I'll go and find where, when the others have slept." I WANT TO HELP HER FIND HER MUM. Game, give me that. I'm going to look.
