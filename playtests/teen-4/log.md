@@ -532,3 +532,20 @@ And Tova says I'm Even because her dad's Odd.
 What I still wonder: who was I before? (I don't think I'm meant to know. I decided I don't mind.) Where did the boats go. What was the Thane's name, did anyone ever say it? Where's Asgerd's mum. Where's that BEAR.
 
 What I don't remember without looking: what most of the talking in the first hour was about, what the skills are, any of my achievements except "Good Girl", what half the plants do.
+
+## Retelling (the last one, 6 h 05)
+
+There's a village where every fire but one's gone out, and a little girl who isn't breathing, and the old lady in charge sends you for medicine because nobody would miss you. It turns out she's the one doing it. She's got a word that stops things and she's been saying it for nine days without a break so her girl doesn't take her last breath, and it's put out every fire for miles. You get her to stop and the girl breathes.
+
+Then this grumpy old guy points out that if one old lady with one word can do that to a valley in nine days, what's been making every winter worse for hundreds of years? So you go north. You need the sun's name to get past some dead soldiers who've been guarding a gate and nobody ever told them they could stop. And past there the wind stops, and the snow's just stuck in the air, and there's footprints, a big one and a small one, and then the small ones stop and the big ones get deeper. And there's a woman kneeling with her hands on the snow. It's the Thane from all the old songs, the one who never came home, and she's been holding her little boy's last breath for three hundred years. That's what winter IS.
+
+So you say it with her, so for one second she isn't on her own with it, and then you've got to let him go. And I gave her my coal, which is the thing that takes you home. And it took her home. She landed in the village hall in the middle of dinner with him in her arms, and they'd been sweeping out a grave for her for hundreds of years without knowing who it was for. And you have to walk back. It takes fourteen days, and when you get there there's a place at the table by the door that nobody was ever allowed to sit in, and it's yours.
+
+In between there's a bear using a treasure chest for a pillow.
+
+It's about not letting go. Marta, the Thane, Fenn and his ice, the ones who kept their door keys. Nobody in it says that.
+
+**Against the bar**
+- Nearest to "wow": kneeling with her and giving her the coal, then "the place was swept." Close behind: SOL at the gate, and the light coming on in the tower with a dead man right there.
+- Furthest from it: the last twenty minutes looking for a bear that wasn't there, and the first half hour of reading menus in the inn.
+- What would stay: the footprints. "As if she was carrying something."
