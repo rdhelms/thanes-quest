@@ -712,3 +712,16 @@ And there's a word you get at the end that shows you what happened in a place. I
 - **Nearest:** "cut them down". That's level with the Hollow for me, and it came after the credits, from a thing I typed.
 - **Furthest:** "Nothing here is hidden" at the Giant's Table; Hild and the turnips; a wolf-tooth token.
 - **What would stay:** the hillside gone brown. MOTHER. "It will now."
+- Next morning. The Ash Rest sky: "The stars are out, **and the puddles have them too.**" (Shot: ash-rest-aurora.)
+- Hollowmere, new trouble, nobody pinned it on a board: "**There are two small heaps of blankets by Sigga's oven, and both of them are shivering.**" Sigga: "They went through the ice on the trough, both of them, up to here!... **Have you got anything hot in a bottle?**" I had a frostcap and resin. Two clicks. "It goes into two cups, with Sigga measuring one against the other, **and there is a good deal said about who has more. Then it goes quiet inside the blankets. After a while a hand comes out of one of them, and takes a bun.**" If brewing is going to be for anything, let it be for that.
+- DOESN'T FIT: the two little ones shivering under blankets are standing in the picture building a snowman, and "look at the children" describes them doing it with "the frown of a craftsman". And Sigga, asked straight out about the blankets: "Now there's a thing I've never been asked." She'd just TOLD me. I had to say hello again to get it.
+- DOESN'T FIT: her thank-you is "**Gorm's cheese**". From Sigga. The baker.
+- Halla: "**I don't know what you did, and I've decided I don't want to. Drink that.**" and Sigga "I said: nonsense, winters break by themselves. And then I baked you this, so you can see how much I believe it." Good, both, and different.
+- "take wood" in the square: "They would be offended." Fair.
+
+## 03:03 (9 h 47 min played) A roof for Torunn
+- Built it. "**You pull down the tents, and spend half a day putting up a hut where they stood... and the tent hides under the thatch.**" Then wood, cheese, fire, "That can be seen a long way off, and there are people looking for a roof." I pressed "Wait for somebody to come" and up the road she came with a pack, and by the time I'd looked round there was a road, a chopping block and trimmed trunks in the yard. All drawn. (Shots: torunns-house, torunn-moves-in.) "**You're not standing where I'm about to drop one, are you? No. Good.**"
+- Honest: the picture changing is worth it. The doing is six lots of "chop wood", the same sentence, word for word, six times. And I had to drop my bow and my pot in a puddle to carry it, which I minded.
+- DOESN'T FIT: the line at the bottom is cut off AGAIN, on the one moment that mattered: "Somebody is coming up the road with a pack: Torunn the woodcutter. They have" ... They have WHAT.
+- DOESN'T FIT: from Ash Rest: the oak, "There is **something in its branches.**" There isn't. I took them down. I carried them. And "where the **reavers** had their tents": they were bandits, I paid them ten silver.
+- Odd, on the spare tome: "**I did not make it, and I do not buy what I did not make. Then I would have to know what it was worth.**" Love Odd.
