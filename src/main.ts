@@ -71,8 +71,7 @@ bring(() => import('./whole'), (w) => {
   bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
   bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
   bring(() => import('./game/spring'), (t) => arrived(() => t.melt(w.content)), missed);
-  // (Not in the game as it is built until the faces have been looked over: `npm run dev` shows them.)
-  if (import.meta.env.DEV) bring(() => import('./game/faces'), (f) => arrived(() => f.show()), missed);
+  bring(() => import('./game/faces'), (f) => arrived(() => f.show()), missed);
   if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
 }, missed);
 /** A part has come, and is put where it goes. */
