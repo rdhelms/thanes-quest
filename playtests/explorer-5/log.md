@@ -258,3 +258,26 @@ Furthest: "snow down your neck" under the ground; Marta sewing with the hand tha
 Honest comparison so far: as a STORY this is better than any Sierra game, and I say that as somebody who loves them. As a WORLD it is a small one with a big map. It is prettier in the words than in the pictures, though the hall with the fire in it is a proper picture.
 Combat is still the weakest limb. Arrows till the bar's empty. The words make it interesting; the bow makes it safe.
 Would I stay? Yes. It's well past when I'd have gone to bed.
+
+## 01:53 (3 h 48 min played) The square, with smoke in it
+- Walked out and every window's lit, smoke off both roofs, forge going, Sigga selling. The world changed because of what I did and you can SEE it. (Shot: hollowmere-warm.)
+- Odd: "It is the most cheerful you have ever seen him, which is to say he very nearly looks at you." "She's named the bellows. I'm not to tell you what." On the mail: **"He did not die in it. He died out of it. Let that be a lesson."** On tempering: "'Better,' he says... From Odd, that is a poem."
+- Gave me back my 25 for the sword if I'd bought it. I hadn't. Clever and generous either way.
+- Hild meets me with nails and meat: there's room beside my hut for another house. So I can found a hamlet. That's a real reason to go on after a story ends, if it's any good. Watch this.
+DOESN'T FIT (this hurt): **a 12-weight bar of old silver sells for 14 silver.** I left hides on the floor, near enough got killed in the dark, and carried 24 weight three hours home for 28 coins. The chest next to them had 43 loose coins that weigh nothing. "That is old. That is good." Then pay me for it. The best greed gag in the game has no punchline.
+DOESN'T FIT: "sell the bar of silver to odd" got "Odd is hammering, and does not hear, or does and goes on hammering." "sell silver bar" worked. The brush-off made me think he wouldn't buy.
+DOESN'T FIT: "[hunting bow + round shield]". You can't shoot a bow with a shield on your arm. Every D&D player alive will say so.
+DOESN'T FIT: talk to Odd just after tempering and his line about the forge is in his good voice; ask him about silver and he says "I sell what I make. I don't hire." Wrong drawer.
+DOESN'T FIT: Hild asked about the fires that put her out of her home, answers with a shopping list for a house. Twice. She's a vending machine until I learn otherwise. "beside your Hut", capital H.
+Trade: so far it's one shop with prices. Not a system yet.
+
+## 01:55 (3 h 56 min played) Fenn's amulet, and the sum
+- "go to fenn's hut" from the village: "Old Fenn is not here." DOESN'T FIT. I know he isn't. I want to go to where he lives. ("go to the frozen tarn" worked: two hours, and I was there.)
+- ISKA on the tarn: "It would bear a horse now." Third water I've frozen and I knew it would work. That's what consistent magic buys you: I'd planned this one two hours ago on the road.
+- He says: "Forty years I've looked at this from the shore, every morning. **I'd forgotten it was so small.**" Goes up the bank with it shut in his fist "and does not look back at the ice". Whole life in five lines. Side story, tiny, and it's as good as the main one.
+- Then in the hut: "I taught Marta Coldhand her letters. I should have taught her sums." "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. **Do the sum.**" You do it. He watches you do it. (Shot: fenn-do-the-sum.)
+  I did the sum. Something huge, a long way north, is being held still by somebody who doesn't have to stop for breath. The last Thane went up that road and "None of the songs has the Thane come home." So: the cup, the swept place in the barrow, the word. The last Thane is up there, dead, saying ISKA. Holding what?
+- "There's a word the dead can't stand. It's under the Giant's Table, it only shows itself at night, and it's in the south, which is the wrong way entirely. These things are always arranged like that. I was going to go for it. **That was the spring I was going to go.**" (The spring his wife died. He doesn't say so.) That is how you hide a fetch-quest: a grumpy joke with a dead wife inside it.
+- TOLD and HELD in part: Runa's "three great stones where the snow doesn't lie" is the Giant's Table. I'd been told about it by a person hours before it was a quest. That's how an old country feels.
+DOESN'T FIT: "Achievement: Thane of Hollowmere" and 49 renown turned up NOW, standing on a frozen lake, half an hour of play and a day and a night after the ring. The bar had said 193 since before the fire. Over the top of Fenn's own line.
+DOESN'T FIT (small): "Tip: READ TOME to study a book" straight after he goes up the bank with it.
