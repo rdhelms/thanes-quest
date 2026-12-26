@@ -725,3 +725,28 @@ And there's a word you get at the end that shows you what happened in a place. I
 - DOESN'T FIT: the line at the bottom is cut off AGAIN, on the one moment that mattered: "Somebody is coming up the road with a pack: Torunn the woodcutter. They have" ... They have WHAT.
 - DOESN'T FIT: from Ash Rest: the oak, "There is **something in its branches.**" There isn't. I took them down. I carried them. And "where the **reavers** had their tents": they were bandits, I paid them ten silver.
 - Odd, on the spare tome: "**I did not make it, and I do not buy what I did not make. Then I would have to know what it was worth.**" Love Odd.
+
+## 03:04 (9 h 53 min played) Stopped
+- The Pale Stand, Marta's last job: one dead man in the rain. "**It has the look of somebody who walked a long way to hear a thing, and has heard it.**" / "They have sat down, and they have earned it. You let them be." A job where the job is to go and see that nothing needs doing. (ORUN there: "Nothing here is hidden." Third blank in five.) Chest: two bunches of white feathers and 4 silver. Fine.
+- Home by the coal. Marta counts out forty silver. Then: "Wolves have been down in the night at the farm, from the Raven Grove. I mention it. It is two ridges east, for anybody with legs." And that's the job board, and that's where I get off.
+- Tova: "**Hello, Even. You kept it on. Marta says it's the worst knitting that ever went north of the gate and came back.**" She considers. "**She said it like it was good.**" The muffler. I'd forgotten I was wearing it. That's my ending. I'm not going to beat that, so I'm stopping on it.
+- **Why I stopped:** nothing's wrong. I've told everybody I'd met, I've seen them all put something down, and what's left on the list ("Worth looking into: The Elder's Work: Elder Marta pays silver for work out in the wild") is wolves for silver, and I've got 300 silver and nothing I want to buy. ORUN would have kept me if it hadn't gone blank three times in five. The town would have kept me. Fighting never would.
+- **Would I reopen it tomorrow?** No. I'd reopen it in a year, from the start, to watch the first hour knowing who the cup's for. And I'd open it tomorrow if somebody told me you can walk to the town.
+- Played after the end: 8 h 13 to 9 h 53, an hour and forty minutes, in two sittings.
+
+## From memory
+(Written straight after closing it, without looking back at the log.)
+
+You're nobody. You come over a hill in the snow and there's a village with one chimney going. An old woman says shut the door. There's a little girl very ill by the fire, and the old woman, Marta, has been holding her on the edge of dying for nine days with a word, ISKA, which means stop, and it's been eating every fire in the village. Nobody'll tell you, you work it out. You have to get her to stop. She does, and she's got her hand on the kid, and there's one long breath, and the kid lives. That's hour four or so. She makes you Thane, which seems to mean "the one who goes".
+
+Fenn's the hermit, funny and sour, kneels by a frozen lake because his wife or his girl went under forty years ago. Asa. You get her necklace off the ice for him. Toke's dog. Gorm the farmer, got robbed; and when I caught the robbers they hadn't even opened the sack, because what they wanted was a field, so I sent them to Gorm and he took them on. Odd the blacksmith makes one joke a year. Halla does the pub. Hild lives next door to me now in a hut I built.
+
+The dead walk north all night, and nobody knows why. The raiders hang theirs in a tree to stop them. There's a woman, Ragna, who'd been thrown out of the next village over, dead in a field with her door key; there's a girl, Asgerd, dragging what's left of that village about on a sledge, with a door on top that has everyone's name cut in it. There's a house frozen shut with a man in a chair who just stayed. There's a crypt with water in it that I flooded on purpose. There's a pass where wolves have been lying for so many years that they've forgotten why, and if you light the old fire they get up and go.
+
+Then the wall, and the gate, and dead soldiers still on duty, and you tell them they're relieved and hear them sit down. Then the snow stops in the air. Then footprints, a mum's and a kid's, and then only hers, deeper. She's there. She's been saying it for three hundred years. You say it with her and give her your way home.
+
+They come out on Marta's hearth and they're dead and they get buried together in a place that'd always been kept swept, and there's a cup that had always been kept full, and you drink it, and a girl fills it again.
+
+And then it's spring and you can go round and tell everyone.
+
+**What I couldn't tell you without looking:** what half my skills do. What "Sung Of" means. How much a sword costs. What the four or five perks were. What Runa wanted the frostcaps for. The name of the crypt's owner. Whether I ever needed a shield.
