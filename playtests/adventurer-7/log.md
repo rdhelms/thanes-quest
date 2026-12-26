@@ -629,3 +629,17 @@ Told Brekka. "Fed him?" She wants to know which eye. "Left. That's where Stone h
 - Every thatched roof in the thaw grows two spiky brown stars at the gable ends (`shots/lee-croft-spring.png`). Took me a minute: it's the gable with snow gone in triangles. Looks like a mistake.
 
 New WANT: "There's a mere some way east of here with a bell in it. A bell! As big as a hut, stuck in the ice at a slant." I'm going to look at the bell.
+
+### 14:22
+(clock 8h16–8h30.) **The Sunken Bell.** Worth the walk twice over.
+Bronze shoulder of a bell sticking out of a grey mere (`shots/sunken-bell.png`). Say ORUN: "There are roofs under it: a street of them, ridge-poles and all, running to the bell's foot. Further out… a line of small dark shapes lies along the bottom, evenly spaced, as people are spaced who cross ice roped together. The bell called them in. You let the word go, and are glad to." I went cold.
+I walked out on it, because of course. "You are a dozen paces out when the ice speaks, and it does not say anything you want to hear… the bell has been waiting a long time for company." Dead. A proper Sierra death (`shots/sierra-death.png`): telegraphed, cheeky, my own fault. Then I said ISKA to the ice and it bore me. I thought of that, it worked first time, no hint. The rim: "I CALLED THEM IN. I CALLED THEM HOME. I WAS NOT ANSWERED."
+So I thought: *answer it*. There's a horn on a post a ridge north: BLOW FOR THE FERRY. I blew it. "The ferry does not come. You had not really thought it would, and you find you are a little disappointed in it all the same." Funny, but I had just worked out an answer to a riddle and nobody'd asked one. If the bell had answered the horn I'd have been on the phone to people.
+
+- DOESN'T FIT, and it nearly spoiled my weekend: on the death menu I pressed Up once from "Try again" and Enter; it wraps to "Start again" and starts a NEW GAME, no "are you sure?" My hand's fault, but a nine-hour save. (The title screen still had Continue. Heart rate: high.)
+- DOESN'T FIT: "the ice whitens and thickens under it with a long groan". The picture doesn't change; also I "walk" on open blue water in it.
+- DOESN'T FIT: `walk out on the ice`: "The Sunken Bell. North: The Ferry Post. South:…" a compass printout, for the most obvious thing anyone could type here. `go to the bell` works.
+- `shoot the bell` with a bow in hand: nothing at all. No words. The one thing you'd do from the shore!
+- `say VETH` at a bell: "The snow in front of you jumps away". 
+- "The light is going. Night is falling." over my corpse.
+- "There is a line of dead sitting looking north" everywhere now; still good.
