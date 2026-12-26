@@ -491,3 +491,14 @@ I'm not stopping. The gate is RIGHT THERE.
 - FENN. "On the far side of the gate." Fenn sits down. You have not seen him do that before. "Of course it was. Sixty years, and everywhere a man can walk, and the one road I never went up, for the sake of a row of dead men with spears." ... "I find I am mostly old." ... "Three hundred winters, by that snow." ... "I know a little about not being able to leave a thing where it lies."
 - And SAY ORUN at his tarn: "pressed into the ice itself, is the print of a man's two knees, worn there by forty winters of kneeling in the same place." Same as HER knees. It's all the same story, Marta, the Thane, Fenn, not letting go. Nobody says so. That's proper book stuff. I'm going to have to do this for English.
 - (The tarn's half melted now. Still says The Frozen Tarn, "the ice clears".)
+
+### 6 h 01 to 6 h 05: the bear that isn't there
+- The MAP has gone green too, with smoke coming out of the houses. shots/map-is-green.png. Somebody cared.
+- Grey Crags AGAIN, at night this time in case he only comes out at night. Raining. "The Grey Crags. This is the place marked on your map." No bear. "look for the bear" -> "You see nothing like that here." Shouted: "Something up there may have heard it." Nope. Searched the bones, 6 silver.
+- Looked it up. (I'd google this for sure.) Hint book, "Where is the Greyback?": clue 1 "The journal says where he dens", clue 2 "the den is in that direction", clue 3 "Go to the den the journal names and kill the bear". I'M AT THE DEN. I've been to the den three times. Useless. DOESN'T FIT: the quest list, the map flag, the place's own sign and the hint book all say he's here and he isn't. Cost: about 15 minutes over the whole game, and it's the only quest left on my list so it's where I end. Rubbish last thing to do in a game that good.
+- There was a dark lump under the "Climb to the top" button and I thought it was HIM hiding under the button. It was mud. The buttons cover the bottom of the picture.
+
+## Stopped (6 h 05 by the clock, second evening)
+- Doing: standing in the rain looking for a bear.
+- Why: the bear, mostly. Also it's stupidly late, I said "one more thing" at the gate and that was an hour and a half ago. And the story's over, and everything left is a bear that's not there and robbers who are nice. I'm full. It's a good stop, like finishing a book, but the bear made it end on a shrug and not on the sea.
+- Would I open it tomorrow without anyone telling me? Honest answer: I'd THINK about it all day. I'd probably open it once to show somebody the dark tower. To play on my own? No. The list has nothing on it I want. If there was "find Asgerd's mother" on it I'd be back before breakfast. So: NO, that's the end. I'd start it again from the beginning in a month or two and say SOL to everything.
