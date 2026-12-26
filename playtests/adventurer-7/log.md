@@ -179,3 +179,19 @@ Climbed out of the fog problem with Fenn's Light spell: "The light goes out from
 Brekka the trapper. News travels ahead and gets fatter: "Not that Gorm robbed three reavers, and made them plough? There. I said it had been stuffed to look bigger." Delightful once you've heard it twice; the first time (about the hearth) it read like a bug.
 She told me about the Greyback who "ate the dog", and: "a wall of rock right round the lot, with reavers sat in every gap. And past that, more of it, and another wall." So the place is BIG.
 Now the tree on the skyline. I've been walking toward it for half an hour. That's a WANT.
+
+### 13:23
+3 hours by the clock. THE HANGING TREE. I've watched it get bigger for an hour. Nooses. Bodies. Reavers camped underneath. Every game has taught me what this is: the evil bandit camp. "My mother's up there. And Ketil's boy, and Orm, and the rest. Out here the ground won't take a spade, and if you leave them lying they get up and walk off north... Up there they stay where we can see them. Go round."
+WOW. A gallows that's a graveyard. Changed how I saw what came before (every reaver so far), didn't see it coming, and it makes sense at once. Best single image in the game. (hanging-tree.png)
+Theory: the dead walk north to the gate, and to whoever's holding up there. Because he/she has stopped them properly dying. "The men on the gate have been dead longer than anybody remembers, and nobody has told them."
+Then the button "Tell them the news": "I'd have said there was nothing left to see." doesn't follow from anything I said. Limp after that.
+DOESN'T FIT: at the ring, "The country lies open to the north, with the tame ground of the valley next". The valley's behind me, SOUTH. Noticed, made me check the map.
+Fox stalking a hare next to me (ring-tree-fox.png): alive. Button text and tips repeat though: second time for the same hare paragraph.
+
+### 13:25
+Straight from the Hanging Tree I walked one screen west into fog and there they were: two of the dead walking north, in the white, not turning for me (dead-walking-north.png). The reaver had only just told me why. That's the best timing I've had out of an open world. WOW, second one. "It has the walk of somebody who has been going to the same place for a long time and is no nearer."
+DOESN'T FIT: "talk to dead": "It has turned off its way to come at you." The next look: "Two dead walkers are walking north, and have not turned for you." They hadn't. Cost me a scare and a retreat.
+The Shut House. Door iced into its frame "like the seal on a jar". I tried flame: "It is thicker than it looks." Fair. "It wants opening by something stronger than a shoulder." VETH = open. "Like a held breath, and the door swings in", a man in a chair, "with his boots off and set side by side by the door, as a man sets them who has come in for the night"... "he is the only one who has stayed where he sat down." 
+Then, sleeping there: "He does not seem to mind the company... You set his boots straight, which they were already." That stays with me. No quest, no reward (9 silver). Best thing I've found off the road.
+DOESN'T FIT: typed "go in" to look at him, and the game slept me there a whole night. Didn't ask to sleep.
+DOESN'T FIT: "with its door standing a hand open", drawn shut tight. "go in"/"open door" from the far side of the clearing: "You put your shoulder to it, and then your boot", when I'm forty paces away; same spot, "say veth" says I'm too far off. Four tries to be stood in the right place for a word I'd already thought of.
