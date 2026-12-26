@@ -84,3 +84,17 @@ folder (screenshots called things like "hanging tree", "far road", "first settle
 - Tarn: walked on the ice to see what'd happen (saved first, not stupid). "The ice says one word, which is CRACK." LOL. Death 2.
   DOESN'T FIT: words say through the ice, picture shows me lying dead ON the ice with the ice perfectly fine (shots/dead-on-ice). A splash/hole would've been SO much funnier. Broke it a bit.
   DOESN'T FIT: before that I was stood literally touching the amulet (shots/on-the-ice) and it told me "It is out in the middle, where the ice is clear as glass and nearly as thin." mate I'm next to it. Cost: thought I could just grab it.
+- Fenn's hut, books to the ceiling. Singed book = Fire. "You understand, suddenly, how fire is spoken to. It is mostly a matter of tone." lol. TOLD: "singed one on the table" was true.
+- "read books on shelf": "Some have locks. One has teeth marks, from the inside." HAHA. That's the kind of thing I type for.
+- DOESN'T FIT: "read shelves" with a whole wall of books in front of me -> "Nobody has written anything there." Cost: almost didn't try the better wording and would have missed the teeth marks joke.
+- Cast fire at the dead hearth: it goes up, the fire is really drawn burning, then lies down and dies by itself a few seconds later. "There was nothing the matter with the spell." Words and picture matched. That was cool actually.
+- PROBLEM: walked south out of the tarn and arrived at Gorm's farm INVISIBLE. I was stuck behind his house. No me on the screen at all (shots/where-am-i). Tapped the barrel, got a message, still no me. Pushed left and still nothing, only came out when I went left AND down. Cost about a minute, thought the game had broken. Kid on a real phone would think it crashed.
+- "An empty seed barrel, scraped down to the wood." fine, that's sad.
+- 57 min. No fights still. Bored? Not quite. But I want to hit something SO bad.
+- "You are now trusted +5 mana, for good." while I am alone in a field at night. By who? For what? Numbers go up, sure, but it feels random. I would like it to land when I DO something.
+- Gorm: "What does a man who's got no field want with seed grain? He wants a field." -> halves, a roof. AND "tell the one with the bow I'd just got out of bed. A man doesn't look his best." HAHAHA. Best line in the game. This whole robbers thing is properly well written, nobody's evil, it's all about being embarrassed and cold. It's literally what I typed to the robbers ("offer to work for gorm") and the game told me to keep my hands to myself, so I got there first and got told off for it, grr.
+- Have to walk back AGAIN now. It's like 1 minute though, fine.
+- DOESN'T FIT (small): typed "tell gorm about the robbers" -> he just repeated the sack line; had to press the Talk button to actually give the message. Cost: nearly walked off thinking it hadn't worked.
+
+## First hour
+Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol. If I'd paid I would NOT ask for a refund because of the dog and Gorm. But if a friend was watching over my shoulder they'd have gone "is it just talking?" An hour and I haven't fought one single thing. I've got a hatchet, a bow and a fire spell and nothing to use them on. The pictures and jokes are carrying it. Would a parent get it for $5? Maybe, I'd have to argue for it.
