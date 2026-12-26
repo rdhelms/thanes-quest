@@ -828,7 +828,7 @@ Most costly first. "Shot" is the file in shots/ where I kept one; where there's 
 44. "bow + round shield". No.
 45. The boots would fit nobody I know. I know Tova.
 46. "Brekka hasn't slept in three nights, somebody should help", and she greets me by selling me a snare. "Hear things. "Don't stand there looking sorry..."" with quotes inside quotes.
-47. VETH opened a path through the snow and it's not drawn (hanging-snow). The ice alcove, boots and Lookout view are paragraphs over the same outside picture: I wanted to see them.
+47. VETH opened a path through the snow and on the first screen it isn't drawn (on the next one it is: hanging-snow). The ice alcove, boots and Lookout view are paragraphs over the same outside picture: I wanted to see them.
 48. A man builds a house in a storm in half a day. The fire in the notch burns for a fortnight in the rain.
 49. "When your tongue is ready you say ORUN" at the boy. "look for the woman" in the last chapter finds Hild.
 50. The dead at the Lamp Tree "turned off its way to come at you" with its back to me.
@@ -848,3 +848,46 @@ Most costly first. "Shot" is the file in shots/ where I kept one; where there's 
 - **Held but hollow:** "It wants a spring."
 - **Never checked:** why the woman was taking the boy to that town; "You read that without stopping" at the Quiet Ring; three frostcaps for Runa; "Ring the Sunken Bell"; a second wall somewhere in the south; why Marta's called Coldhand (I think the word at nine years old, but nobody quite said); a bandit at Ash Dell; wolves at the Raven Grove; the first promise, at minute nine, that the robbers would sow the seed (they did, in the end, and paid with twelve silver in a sock; I'm counting that as held).
 - **Held, and well:** a gap always has something living in it; the white hart; the wind stops; "for now"; the coal; the swept place and the cup.
+
+## 03:05 (9 h 53 min played) Puzzles, in order
+1. **The young robbers (0 h 10, twice after).** Found by going where the sign said not to. Talked instead of fighting. First time the game thought I knew about the grain. Later: "He wants a field", and Gorm takes them at halves. *Fair:* yes, and the best kind, because the answer is a person. *Should have taken:* the same answer for the next robbers I met.
+2. **Making a torch.** Learned from the dark tower, from MAKE. Firewood and resin. *Fair.* *Should have taken:* seeing by the flash of a fire spell; lighting an arrow.
+3. **Why the fires won't take.** Six people each gave me a piece. Solved it by saying ISKA next to a stranger's campfire and watching it lie down. *Fair, and the best teaching in the game.*
+4. **The camper on the word-stone.** He says what he'll allow. I allowed it. *Fair.*
+5. **The box of boots; the coffins.** Flame; VETH on a lid I couldn't lift. *Fair.* The button had Flame on it before I'd thought. *Should have taken:* giving the silver back.
+6. **The cistern and the drowned hall.** Hole high in one wall, slot in another. Pull the chain, wade, or freeze it. I froze it, then thawed it, drained it, and walked over the top of the hall downstairs on more ice. *Fair, three answers at least, nobody explains it.* The best "place" puzzle. The "Clear the drain" button sits there giving it away.
+7. **The ice over the alcove.** Tried Flame, VETH, SOL. "It wants a spring." *Fair, and a great lock.* Prize not worth it.
+8. **The Cold Hearth.** Fire must be laid first, dry wood, talk her into it, strike when she stops. *Fair.* I'd worked out what an hour before how, so the last bit was finding the next step. *Should have taken:* "tell marta to let her go".
+9. **The hearth in my own hut, Hild's house, Torunn's house.** A list of things to fetch. The first time a gift, the third time a list. *Fair, not a puzzle.*
+10. **Ragna and the reavers at Thorn Dell.** Asked, listened, carried the news to Marta, and she went to the ford. *Fair.* Fighting them would have been the tragedy and the game lets you. Good.
+11. **Fenn's amulet on the ice; the grey dog.** Calling a dog by the name I'd been told in the pub. *Fair.*
+12. **The toll-house.** Pay, fight, go round by the wolves' notch, or freeze him and duck under the chain. *Fair, and nobody said.* *Should have taken:* telling him about Ragna.
+13. **Giant's Table (SOL).** Wait for night. *Fair;* the place tells you.
+14. **The drovers' notch.** Read the stone, light the fire. *Fair, solved by reading,* and it's the one I'd show a designer.
+15. **Gorm's chill; Brekka's sleep; Sigga's two.** Brew the right thing. *Fair, but not a puzzle:* somebody tells you the recipe, every time.
+16. **The Hanging Tree.** Ask him about it, go round. *Fair in the words, unfair in the buttons:* "Talk to the reaver chief" lies to you.
+17. **Eldmark Nick.** The toll is firewood. *Fair,* and it was on my back all along.
+18. **The Gate.** Ring, then SOL. The guard acts out the lock. *Completely fair,* and it takes "I relieve you" and answers it, which almost nothing would.
+19. **The hanging snow.** VETH. *Fair;* I tried all four words and all four had an answer.
+20. **The Hollow.** ORUN, kneel, ISKA with her, the coal. *Fair:* every piece was something I'd used for hours. *Should have taken:* the coal held out before the moment, the cloak, the blanket. The buttons lay out the choice before you've found it.
+21. **The Tree in spring.** "cut them down." No prompt that I noticed. *Fair,* and the only one I solved because I couldn't leave it.
+22. **ORUN afterwards.** Say it everywhere. *Fair when it answers.*
+23. **The way to the town.** Didn't. *Not fair,* because it isn't a puzzle, it's a wall that doesn't admit it.
+
+I never died after the first two minutes, unless you count the river. I never needed the hint book. Money was never a puzzle after hour three.
+
+## 03:05 (9 h 53 min played) Against the bar
+**Where it reached it**
+- *Stories that stay.* The woman holding the boy; the Hanging Tree before and after; Asgerd's door; "Well. She got in." I'll have those next year. That isn't a thing I say about games with a hundred people in the credits.
+- *Deep.* Yes. People know each other. Ragna is one dead woman and five different people each had one piece of her. The one idea (someone who won't let go) goes all the way down, and I worked it out, nobody said it.
+- *The magic.* Four words, used on everything, always the same rule and always a new sentence. Then the ending is made of them. That's as good as I've seen it done.
+- *Typing as the richer way.* True, at its best: "i relieve you", "cut them down", "look for asgerd's mother", the coin on the cairn.
+
+**Where it fell short**
+- *Vast.* Half. It looks vast (towers from six screens off, that's proper). It isn't vast when you're standing in it: wolves, wolves and a bear, a chest with feathers and four silver. Between the hand-made places the country doesn't *say* much. And the one place it points at hardest, you can't walk to.
+- *The two voices.* Same mouths, two writers: one writes people, the other writes adverts with map references. I'd trust the first one with my life.
+- *Trusting me.* The words do. The buttons, the gold pop-ups and the QUESTS list don't.
+- *Fun, in the plain sense.* Fighting's all right and I avoided it. The shop, the levels and the perks I forgot I had.
+- Hard editor's note, because I was told to be hard: there's a trick it leans on, the short flat sentence at the end that turns the knife. "Nobody asked it to." "It will now." "He would not have to go on tonight." It works nine times in ten and I could hear it coming by hour seven. Three people in four are dry and wise. Only Tova, Gorm and Sigga are ever just daft.
+
+**The one change:** get rid of the job-board voice. Nobody in this country should ever say "somebody should" and a grid reference. If a person wants something, have them want it like Asgerd wants firewood: for a reason, in their own words, once. If there's nothing to say, let them say nothing. That would do more for "deep and vast" than thirty new places. (If I'm allowed a second: let me walk to the town.)
