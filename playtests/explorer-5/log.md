@@ -698,3 +698,17 @@ And you kneel down and say it with her, so she can let go for a second. And you'
 - Closing the laptop at 9 h 28. Not because it's boring. Because it's done something to me and I'd rather go to bed on Thorn Dell than on a blank.
 - What I'd say if you asked me on the stairs: "I cut a man's mother down out of a tree and he carried her himself."
 - **Tomorrow?** Yes. Things I'd open it for: (1) say ORUN at the toll-house, the ring, the lookout, the ridge; (2) a roof for Torunn, because she's stood in the square with an axe and nothing to chop; (3) the Pale Stand, for Marta. In that order. NOT for renown. I've got a reward I've never claimed and I don't know what a level is.
+
+## 03:00 (9 h 28 min played) Retelling (the next morning, over breakfast)
+After you finish it, it's still going. The snow melts. All of it, the whole map. Hares go brown. All the dead that were walking just sit down by the side of the road. So I went round to see everyone. The old hermit had stopped kneeling by his lake. He sat down when I told him what I'd found, and you never see him sit down. The girl with the village on a sledge says well if somebody can fetch a dead woman home after three hundred years then I can go and get my mum. And there's these raiders who'd hung their dead up in a tree, because if you left them on the ground they got up and walked, right, and now they don't, but none of them wants to be first to cut them down. So I did. And the chief carries his mum down himself.
+
+Nobody asks you to do any of that. There isn't a list. You just think, oh, I should tell so-and-so.
+
+And there's a word you get at the end that shows you what happened in a place. In a field where I'd met an old man taking his mother home, it showed me the marks of the sledge and the boots going slowly.
+
+(My other half: "And is it fun?" ... "It's... no. It's not *fun*. I keep thinking about it.")
+
+### Against the bar
+- **Nearest:** "cut them down". That's level with the Hollow for me, and it came after the credits, from a thing I typed.
+- **Furthest:** "Nothing here is hidden" at the Giant's Table; Hild and the turnips; a wolf-tooth token.
+- **What would stay:** the hillside gone brown. MOTHER. "It will now."
