@@ -602,7 +602,7 @@ Most costly first. "Kind" is which two things disagreed.
 8. **The Long Barrow.** VETH on the mound (fair, great), the worn floor (a button does it for you), HERDIS's name (I worked out what happened and finished it. Brilliant).
 9. **The camp at Ash Rest / the bandit at the Cold Steading.** Fight, scare or pay. Fair, lots of ways. SHOULD HAVE TAKEN: sending a robber who's given up to Gorm. The bandit even "looks at you differently" when I told him, and then nothing.
 10. **Houses.** Roof, wood, food, fire, wait. It tells you what's missing. Fair. I bought nails for one that didn't need them.
-11. **The first wall.** Three ways (wolves, reavers, toll house). Notch: light the two fires between the wolves. Told fairly by Fenn, muddled when I did it by typing. I went through at Eldmark Nick in the end.
+11. **The south wall** (on the way to the Giant's Table). Two ways, a notch with wolves or a toll house with reavers. I did the notch: light the two fires between the wolves. Told fairly by Fenn, muddled when I did it by typing.
 12. **The Giant's Table.** Wait for night. Told. Easy.
 13. **Eyvind and the dark.** Didn't solve it. Didn't know it was one. SHOULD HAVE TAKEN: casting Light for him, walking with him, carrying the load.
 14. **The tower.** Cistern: pull the chain (fair, and it floods the bottom, genius). Bear: got past by fire, twice. SHOULD HAVE TAKEN: the cheese as bait, swapping something else for his pillow, and chasing him at the open hole. Lamps: light them out of the wind, fair. Flooded hall: Frost, or clear the drain, two real answers, best practical puzzle in the game. The ice on the shelf: comes with the spring. Perfect.
@@ -612,3 +612,35 @@ Most costly first. "Kind" is which two things disagreed.
 18. **The hanging snow.** VETH, wait, VETH. Fair. The waiting is dull for ten seconds.
 19. **Her.** Kneel, say it with her, then the coal. "You are near enough, now, to say it with her" is a nudge, it's OK. The coal was my own idea and it worked. (I nearly said SOL and I don't know what that would have done.)
 20. **The Greyback.** Not solvable by me. Not fair.
+
+## Against the bar
+
+Being a hard editor, not being nice.
+
+**Where it got there**
+- **It affects you.** The last hour did something to me. Footprints, the ring on her hand, "his breath: a small white cloud, halfway out of him, not finished", the coal, "the place was swept". Everything it used had been sitting in plain sight since the first ten minutes (shut the door, the cup, the ring, the broom, the swept place). It surprised me and then I thought "of course". I'd been sure I knew the twist (I'm the last Thane) and I was wrong in a good way.
+- **It lets you do the sum.** HERDIS. The door-keys. "ASGERD'S MOTHER". The boots. "Nobody looks toward the hall as they say it." The worn stones going to the edge of the quay. It never explains any of them.
+- **Typing is worth it.** The three words each have their own answer nearly everywhere. "you are relieved". "stand with the dead". "touch a snowflake". Books with teeth marks inside. VETH at the child. Tova giving me a name. I've never played anything that answers like that.
+- **People sound different.** Hild (lamb), Torunn (three words), Fenn (rude), Marta (cold and funny), Odd (nearly nothing), Tova. By the end I didn't need the name on the box.
+- **The world changes.** Paths, stall, patches on roofs, cheese under the eaves, the hole I melted seen from outside, then EVERYTHING going green, even the map.
+- **Magic costs something.** The word goes away for a while when you need it, and the best thing I had is what I had to give away.
+
+**Where it fell short**
+- **The start.** 25 minutes of menus in one room, Halla has fourteen buttons, first fight at 1 h 25 and it's two taps. My friends would've left. The good stuff (words that do things, dungeons, saying SOL to a dead man) is what you'd put in a trailer and it's hours in. First dungeon about 1 h 40, by choice; the good one with the bear at 3 h 46, by accident, because I saw a door.
+- **Fights are nice but there's not enough to them.** Seven or so in six hours. Step aside, wait for gold, hit. I was never in danger after 2 h 28. The only deaths I had were water. Hardly any of my gear ever mattered.
+- **Everybody's sad and nice.** Robbers, reavers, bandits, Asgerd, the dead. Each one's great. By the fourth I knew nobody was going to be bad. It's the point of the story, I get that, but it means a sword's a bit useless.
+- **Rewards don't feel like rewards.** Late popups, brown sacks, armour you can't see. My skills (Speech! Lore!) are a page of text behind "Next page" that I found at 3 h 10.
+- **Biggest scenes you read instead of see.** The funeral, the coal, the feast.
+- **After the end it runs out quickly.** One quest left and it's broken for me. Marta says "nobody wants for anything".
+- **Same sentence shape a lot.** Short sad sentence, then a shorter one. Works, but over six hours I noticed it.
+
+**The one change that would do most:** put a dark place, a word and a dead man in the first fifteen minutes. If the first thing that happened to me was "It is pitch dark. Something nearby is breathing, and you hope it is you", I'd have told people that night.
+(If I got a second one: let me find Asgerd's mother.)
+
+**The things I was asked to say something about**
+- **Fights:** time stops till you choose, so you're never fumbling on a phone. Reading what they're about to do is fun. Best were Ash Rest (two at once) and the two dead on the road, when my word wasn't ready. Fun, yes. Hard, no. The gold button nearly plays it for you. I never touched the fight setting.
+- **Achievements, rewards, quest list, badges:** "Good Girl" made me grin. I've got 14 and couldn't name three others, because they come up late and tiny. The quest list was useful for where to go (I looked at it about ten times). It left out things I'd agreed to care about (the farm, Hild's load) and kept a bear that wasn't there. The red dots: I stopped seeing them. One sat on my bag for about two hours. The list of everything I'd done at the very end was better than all the achievements put together, because it was MINE and it was written nicely.
+- **Walking with the on-screen stick:** I can't honestly say how it feels. The tool that tests it can't slide a thumb, so I walked with held keys standing in for it. What I can say: walking is slow-ish but screens are short; tapping a saved place to walk there is brilliant and I wanted it sooner; I got stuck on the bridge rail, on wall corners by the nick, and behind Gorm's house; and the action buttons cover the bottom of the picture, where people and things sometimes are.
+- **Systems I found:** skills (at 3 h 10, too late), making things (mittens), brewing (one draught, it saved me in a blizzard), hunting and snares, weather and cold, houses and settlers, magic and the old words, telling people news, places underground (three), selling and tempering. **Would tell friends about:** the words, telling news, houses, in that order. Wouldn't mention: skills, brewing.
+- **Side stories I did and why:** the dog (because Toke lied to me and I wanted to know why); the robbers (same road); the amulet (wanted Light, stayed for Fenn); three houses (you can SEE them get better); the reaver's mother (thought it was a fight); the Long Barrow and the tower (a door is a door). Didn't: the bear, Eyvind's lamp.
+- **How long after the end:** about 40 minutes. The ice on the shelf that "would take a spring" kept me, and wanting to tell Asgerd and Fenn. The bear stopped me.
