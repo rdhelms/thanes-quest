@@ -432,7 +432,40 @@ function far(sc: Scene, p: P): void {
   }
 }
 
+/** The sea, from the horizon at y down to the stones h below it: grey water to the edge of seeing, in long low waves that are larger the nearer they come. */
+function sea(sc: Scene, p: P): void {
+  const h = p.h ?? 40;
+  const seed = p.seed ?? 1;
+  for (let k = 0; k < h; k++) {
+    // How near this row is, 0 at the skyline and 1 at the quay.
+    const near = k / h;
+    for (let x = 0; x < PW; x++) {
+      const swell = vnoise(x * (0.09 - 0.06 * near), (k * k) / (4 + h * near * 1.4) + seed, seed);
+      const crest = vnoise(x * 0.16, k * 0.9, seed + 3) * (0.5 + 0.5 * swell);
+      if (near > 0.12 && swell > 0.62 && crest > 0.52) sc.put(x, p.y + k, R.ice, 0.35 + 0.5 * crest, 1);
+      else sc.put(x, p.y + k, R.water, 0.86 - 0.42 * near + 0.34 * (swell - 0.5), 1);
+    }
+  }
+  // Where it meets the sky there is a line, and it is the straightest thing in the picture.
+  for (let x = 0; x < PW; x++) sc.put(x, p.y, R.water, 0.5, 1);
+}
+
+/** The edge of a quay, from side to side at y: dressed stones, dark below, with iron rings let into them. */
+function quay(sc: Scene, p: P): void {
+  const seed = p.seed ?? 1;
+  for (let x = 0; x < PW; x++) {
+    const stone = Math.floor((x + 9 * hash2(Math.floor(x / 23), 1, seed)) / 23);
+    const joint = Math.floor((x + 9 * hash2(Math.floor(x / 23), 1, seed)) % 23) === 0;
+    for (let k = 0; k < 7; k++) sc.put(x, p.y - 3 + k, R.rock, k < 1 ? 0.86 : k < 4 ? (joint ? 0.3 : 0.62 + 0.14 * hash2(stone, 2, seed)) : 0.5 - 0.06 * k, 1);
+  }
+  for (const x of [44, 116, 204, 276]) {
+    for (let a = 0; a < 16; a++) sc.put(Math.round(x + 3.2 * Math.cos((a / 16) * Math.PI * 2)), Math.round(p.y + 1 + 2.4 * Math.sin((a / 16) * Math.PI * 2)), R.metal, a < 8 ? 0.16 : 0.4, 1);
+  }
+}
+
 Object.assign(PROPS, {
+  sea: { draw: sea },
+  quay: { draw: quay },
   far: { draw: far },
   // Footprints in the snow from (x, y) to (x1, y1), as the prints layer makes them; v is whose.
   // `lit` is how deep they are: 2 is sharp-edged and fresh.

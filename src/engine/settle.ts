@@ -21,7 +21,7 @@ import { gainSkill, sparing } from './growth';
 import { parseHome } from './home';
 import { inWords, priceOf } from './price';
 import { all, run } from './rules';
-import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, openingAt, parseWild, placeAt, roadOf, roomOf, sights, wayTo, wildId, crossingAt } from './frontier';
+import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, openingAt, parseWild, placeAt, roadOf, roomOf, sights, toward, wayTo, wildId, crossingAt } from './frontier';
 import { mine } from './home';
 import { mix } from './noise';
 import { PH, PW } from './scene';
@@ -968,7 +968,7 @@ export function settleAsk(sim: Sim): void {
   sim.state.flags[`asked.${who}`] = true;
   if (who === s.first.who) {
     const kept = !p || p.kind === 'home' ? '' : keptBy(sim, p.id);
-    const put = (t: string): string => t.replace('%p', calledIn(sim, p)).replace('%d', wayTo(p.x, p.y)).replace('%k', kept);
+    const put = (t: string): string => t.replace('%p', calledIn(sim, p)).replace('%d', toward(p.x, p.y)).replace('%k', kept);
     sim.say(put(p.kind === 'home' ? w['asks.beside'] : `${w.asks}${kept ? w['asks.kept'] : ''}${w['asks.after']}`), name);
     for (const item of p.kind === 'home' ? s.first.beside : s.first.brings) sim.give(item);
     sim.sound('take');

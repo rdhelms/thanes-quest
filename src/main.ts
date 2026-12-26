@@ -323,7 +323,7 @@ function paint(fb: Uint8Array): void {
   inked = dusk;
   const over = renderer.overlay;
   for (let y = 0; y < rows; y++) {
-    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(y >= renderer.band && y < renderer.band + 9);
+    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(renderer.band >= 0 && y >= renderer.band);
     const pal = inPic ? dusk : pal32;
     for (let i = y * SW + vx, end = i + vw; i < end; i++) rgba[i] = pal[fb[i]];
     // A box over the picture is not in the dusk.

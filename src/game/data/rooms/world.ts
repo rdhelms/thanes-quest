@@ -59,7 +59,7 @@ export const ford: RoomDef = {
     { id: 'trees', nouns: ['tree'], x: 160, y: 100, reach: 400, look: 'Pines on both banks, leaning in as if to watch you try the bridge.' },
     { id: 'rock', nouns: ['boulder'], x: 100, y: 160, reach: 400, look: 'A grey rock with a cap of snow, worn smooth on top by everybody who has sat on it to get their boots off before the bridge.' },
     {
-      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
+      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, sight: 'village', look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'Smoke over the trees to the north, from a good many roofs, and bending: there is a wind.' }, { if: [{ flag: 'hearth.lit' }], look: 'Smoke over the trees to the north, from every roof in Hollowmere, going straight up.' }],
     },
     ...ragnaFord.things,
@@ -572,7 +572,7 @@ export const tower: RoomDef = {
 // ---------------------------------------------------------------------------------------------
 
 /** What the three have to say about the sack, by a cold fire or by one that has been lit for them. */
-const sackSaid = (lit: boolean): string => `${lit ? '"Say it, then," says the big man, to the fire.' : '"Say it from there," says the big man. He has not got up, and you are not sure he can.'}\n\nYou say you have come about Gorm's grain.\n\n"The farmer's sack." He nods at it, on the lid of the chest. "Tied the way he tied it. We've not had a grain of it." ${lit ? 'The woman with the bow has put it down across her knees, and listens.' : 'Behind him the woman with the bow has not lowered it, and the youngest has not let go of the knife.'} "It's seed. You don't eat seed. You put it in the ground, and if you're lucky you get a year out of it."\n\n${lit ? 'He puts a stick on the fire, and looks to see that it takes.' : 'He looks at the fire, which is not burning, and has not been.'} "There's land going begging south of the wall, they say, where it's not so cold yet. We'll sow it there, when the snow lets us, and pay him back out of the first harvest, if there is one, and if he's anywhere we can find him. Tell him that."\n\n"And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when she's frightened."\n\n"I wasn't frightened," says the woman with the bow.`;
+const sackSaid = (lit: boolean): string => `${lit ? '"Say it, then," says the big man, to the fire.' : '"Say it from there," says the big man. He has not got up, and you are not sure he can.'}\n\nHe has seen you looking at the sack on the lid of the chest.\n\n"The farmer's." He nods at it. "Tied the way he tied it. We've not had a grain of it." ${lit ? 'The woman with the bow has put it down across her knees, and listens.' : 'Behind him the woman with the bow has not lowered it, and the youngest has not let go of the knife.'} "It's seed. You don't eat seed. You put it in the ground, and if you're lucky you get a year out of it."\n\n${lit ? 'He puts a stick on the fire, and looks to see that it takes.' : 'He looks at the fire, which is not burning, and has not been.'} "There's land going begging south of the wall, they say, where it's not so cold yet. We'll sow it there, when the snow lets us, and pay him back out of the first harvest, if there is one, and if he's anywhere we can find him. Tell him that."\n\n"And tell him we're sorry Sigrun laughed," says the youngest. "She laughs when she's frightened."\n\n"I wasn't frightened," says the woman with the bow.`;
 
 export const camp: RoomDef = {
   id: 'camp',
@@ -775,6 +775,7 @@ export const barrow: RoomDef = {
   mark: 'barrow',
   music: 'barrow',
   name: 'The Barrow',
+  shut: { n: "The barrow's mound stands in the way, and nobody walks over the heads of the dead." },
   look: 'A great mound fills the north, too regular to be a hill: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has been trodden by one pair of boots, going up and coming back. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.',
   lookWhen: [
     { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },
@@ -830,7 +831,7 @@ export const barrow: RoomDef = {
     { on: 'orun', if: CAME, do: [{ say: 'ORUN. They are as they were: the woman with the ring, the boy in the crook of her arm, the blanket. The floor has been swept round them.' }] },
     { on: 'orun', if: LAID, do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. In the place that was kept swept lies a small boy, with a child\'s blanket over him that you have seen before, on a pallet by the Elder\'s hearth. There is room beside him, swept clean.' }] },
     { on: 'orun', do: [{ say: 'ORUN. The great stone goes thin as horn, and the dark behind it gives up its shapes: Hollowmere\'s dead, row on row of them, laid with their feet to the door. And one place among them, swept clean, with nobody in it.' }] },
-    { on: 'veth', if: [{ near: 'door', d: 60 }], do: [{ run: 'mound', arg: 'veth' }] },
+    { on: 'veth', if: [{ near: 'door', d: 200 }], do: [{ run: 'mound', arg: 'veth' }] },
     { on: 'veth', do: [{ say: 'The word goes out across the snow and is lost.' }] },
     { on: ['take key', 'take cairn', 'open cairn'], if: [{ flag: 'bier.buried' }], do: [{ say: 'It was left for her. You leave it.' }] },
     { on: ['knock door', 'knock barrow'], do: [{ say: 'You knock on the slab, and stand and listen. It is thick, and nobody comes.' }] },

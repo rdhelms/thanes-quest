@@ -190,7 +190,7 @@ const sights: SightDef[] = [
       { on: 'say veth', if: [{ not: { flag: 'sight.shuthouse' } }, { not: near('shuthouse') }], do: [{ say: 'You have the word ready, and stop. From out here the house would not hear it. You would need to be nearer the door.' }] },
       {
         on: ['sleep', 'sleep hall', 'enter hall', 'enter door', 'enter', 'open door'], if: [{ flag: 'sight.shuthouse' }, { quiet: true }, near('shuthouse')],
-        do: [{ run: 'rest' }, { say: 'You sleep on his floor, out of the wind, with the door pushed to. He does not seem to mind the company. In the morning you are whole again. You set his boots straight, which they were already, and shut the door behind you as well as it will shut.' }],
+        do: [{ run: 'rest' }, { set: 'shuthouse.slept' }, { say: 'You sleep on his floor, out of the wind, with the door pushed to. He does not seem to mind the company. In the morning you are whole again. You set his boots straight, which they were already, and shut the door behind you as well as it will shut.' }],
       },
       { on: ['sleep', 'sleep hall', 'enter hall', 'enter door', 'enter'], if: [{ flag: 'sight.shuthouse' }], do: [{ say: 'Not with something at your heels, and not from over here.' }] },
       { on: ['open door', 'push door', 'pull door', 'knock door', 'enter hall', 'enter door', 'attack door', 'sleep', 'sleep hall'], do: [{ say: 'The door is frozen into its frame, all the way round. You put your shoulder to it, and then your boot. It has been shut a great deal longer than you have been pushing.' }, { note: 'It wants opening by something stronger than a shoulder.' }] },
@@ -451,6 +451,7 @@ export const frontier: FrontierDef = {
     dolmen: [1, 8],
     // The gate in the north wall, and the road beyond it. Nothing else lies north of the wall.
     northgate: [0, -10], oldroad: [0, -11], windend: [0, -12], hanging: [0, -13], hollow: [0, -14],
+    farroad: [0, -15], fartown: [0, -16],
   },
   // Seen from afar, on the horizon to the north: the Hanging Tree, the gate in the last wall, the
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
@@ -498,7 +499,7 @@ export const frontier: FrontierDef = {
     camp: 'nsew', ford: 'nsew', tower: 'nsew',
     bellmere: 'nsew', hangtree: 'nsew', dolmen: 'nsew',
     // The gate's north side is its own road; the places beyond it open onto nothing but each other.
-    northgate: 'sew', oldroad: '', windend: '', hanging: '', hollow: '',
+    northgate: 'sew', oldroad: '', windend: '', hanging: '', hollow: '', farroad: '', fartown: '',
   },
   valley: {
     reach: 2,
@@ -521,6 +522,7 @@ export const frontier: FrontierDef = {
         look: 'The path climbs gently from the village toward the barrow. It is kept wide, wider than a path needs to be, and two old stones stand one each side of it, the way people stand either side of a door.',
         things: [{ nouns: ['menhir'], look: 'Two grey stones, shoulder high, leaning a little toward each other across the path. Nothing is cut on either. Everybody who carries anybody up to the barrow goes between them.' }],
         props: [{ t: 'stone', x: 124, y: 114, h: 26, v: 'plain', seed: 41 }, { t: 'stone', x: 196, y: 114, h: 24, v: 'plain', seed: 42 }],
+        orun: 'ORUN. Between the stones the ground gives up its prints, a hand deep, one on another: feet going up to the barrow, slowly and in step, and the same feet coming down again, not in step at all.',
       },
       '-1,0': {
         look: 'Open grazing west of the village, under the snow. The boulders beside the path are rubbed smooth at the height of a sheep, and a hurdle fence runs along below it, to keep the flock off the road in some summer when there was a flock.',
@@ -530,11 +532,13 @@ export const frontier: FrontierDef = {
         look: "Flat ground east of the village: Gorm's lower field, under the snow, with last summer's hay standing in it under a cap of ice. The path between the farm and the square has been walked so often that it has sunk below the drifts on either side.",
         things: [{ nouns: ['haystack'], look: 'A haystack, built round a pole and thatched against the weather, with a cap of ice on top. Somebody has been pulling hay from the bottom of it a forkful at a time, from the far side, where the village cannot see.' }],
         props: [{ t: 'haystack', x: 238, y: 118, seed: 43 }, { t: 'fence', x: 40, y: 116, x1: 120, y1: 114 }],
+        orun: 'ORUN. The ground gives up its prints: one pair of boots, and big ones, from the farm to the far side of the haystack and home again, a great many times, and never once by the path.',
       },
       '-1,-2': {
         look: 'A sheltered hollow under the ridge, out of the wind, with the tumbled walls of an old sheepfold in it. The snow lies soft and deep here, and the path goes through it in a trench.',
         things: [{ nouns: ['inscription'], look: 'A fold for sheep, of dry stone, round, with a gap for a gate. The wall has come down on the windward side. On the lee side somebody has scratched a tally into a flat stone, in fives, and given up at forty-one.' }],
         props: [{ t: 'wall', x: 70, y: 118, w: 52, h: 14, seed: 44 }],
+        orun: 'ORUN. The floor of the fold gives up its prints: sheep, coming in at the gap one at a time past somebody\'s boots. The boots are still standing there a good while after the last of the sheep.',
       },
       '1,-2': { look: 'The path from the barrow to the tarn goes round a frozen pond. There are old slide-marks on the ice, under this year\'s snow.' },
       '-2,-1': { look: 'The west side of the valley, where the pines come down off the ridge to meet the path. The snow under them is speckled with fallen needles.' },
@@ -730,7 +734,7 @@ export const frontier: FrontierDef = {
       },
       {
         id: 'pack',
-        life: [['wolf', 'wolf', 'wolf'], ['bear', 'wolf', 'wolf'], ['bear', 'bear', 'wolf', 'wolf'], ['bear', 'bear', 'bear', 'wolf']],
+        life: [['wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf', 'wolf'], ['wolf', 'wolf', 'wolf', 'wolf', 'wolf']],
         first: ['Wolf', 'Grey', 'Fang', 'Howling', 'Den'],
         look: [
           'A narrow gap goes %s through the wall here, and something has made its den in the throat of it. The snow is trodden flat and spotted with old blood, and there are bones. Whatever goes through the wall this way has to go by that den, and whatever lives in it has learned so.',
@@ -1072,7 +1076,7 @@ export const frontier: FrontierDef = {
       'There was a camp here, and there still is, but for the people.',
       'Nobody is left in this camp. One tent flap goes on slapping.',
       'A deserted camp: a fire nobody is feeding, a boot with no fellow, and hides hung up to dry for no one.',
-      'Nobody has stayed to say whose camp this is: some tents, a fire, and a bad smell.',
+      'Nobody has stayed to say whose camp this is: some tents, a fire, and a smell of wet hide.',
     ],
     tents: 'A rough camp: hide tents, a fire pit, and a heap of other people\'s things.',
     crag: 'Grey rock, split by frost into blocks and blades.' + once('crag.ledge', '', ' High up, a ledge is littered with small bones.'),
@@ -1184,6 +1188,13 @@ export const frontier: FrontierDef = {
     stairBoth: 'One stair is behind you, and goes up to the snow. The other goes on down.',
     cryptTrapSeen: 'ORUN. The dark gives up its shapes. One flagstone by the far wall sits a finger\'s width proud of the others, and in the wall beside it, at knee height, is a slot that was not cut for a candle.',
     cryptOrun: 'ORUN. The dark gives up its shapes, and none of them is hiding anything. The dead are where they were put. Whatever is down here is not keeping secrets; only grave-goods.',
+    placeOrun: {
+      shrine: 'ORUN. The ground gives up its prints. Outside the ring go boots and bare feet, in every direction. Not one of the bare feet has ever come inside. The boots do: up to the cairn, and away again, a pair at a time.',
+      waymark: 'ORUN. The ground gives up its prints: one pair of boots after another, and winters between them. Each has come as far as the cairn, and gone about looking for a flat stone, and come back with it, and gone off the way the arrow points.',
+      camp: 'ORUN. The ground gives up its prints: boots, going out from the fire to the %w, a few at a time and light, and coming home to it a good deal heavier.',
+      tower: 'ORUN. The foot of the tower goes clear as ice, and there is the stair, going down under it into the hill: %n floors of it, one below another. There is a good deal more of this tower under the ground than there ever was on top.',
+      stones: 'ORUN. The ground goes clear as far down as the footings. They run on under you, squared and close, a long way out past anything that is still standing.',
+    },
     cryptTrapStep: 'You step round the flagstone that sits proud of the others.',
     cryptLid: 'VETH. The lid of the nearer coffin shoots off its end and breaks on the floor like a dropped plate. Inside, somebody lies with their hands folded on a heap of old silver. You take it: %s silver. Then the hands unfold.',
     cryptLidDone: 'VETH. The broken lid rocks on the floor, and is still. The coffin has nothing more to give, and nobody left in it to give it.',

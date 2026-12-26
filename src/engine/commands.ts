@@ -7,7 +7,7 @@ import { isStuff, makeAbout, makeJournal, makeLine, orderLine, makeMissing } fro
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { practiseOnce } from './growth';
 import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
-import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
+import { beyond, cellOf, firstStep, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
@@ -21,7 +21,7 @@ import { tradeLine } from './price';
 import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
 import type { ActorState, CharDef, Content, EnemyDef, ItemDef, Rule, ThingDef, Topic } from './types';
-import { answerFor, whereabouts, whereIs } from './asked';
+import { answerFor, tellsWhere, whereabouts, whereIs } from './asked';
 import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pay, spellLine, spellNotes, spellPage } from './spellwork';
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
@@ -369,6 +369,21 @@ const DIRS: Record<string, 'n' | 's' | 'e' | 'w'> = { north: 'n', south: 's', ea
 function wayText(sim: Sim, dir: string): string {
   const to = sim.room.exits?.[DIRS[dir]];
   return to ? sim.text('wayTo', dir).replace('%r', wayName(sim, to, DIRS[dir])) : sim.noWay(DIRS[dir]);
+}
+
+/**
+ * Set out for a place seen on the skyline: a picture nearer to it, round whatever stands between, and
+ * by the nearest gap if that is a wall of rock. What it was called is kept, so that the same words go on toward it from a hollow it cannot be seen from.
+ */
+function setOut(sim: Sim, place: string, asked: string): boolean {
+  const c = sim.content;
+  const [from, to] = [cellOf(c, sim.state.room), cellOf(c, place)];
+  if (!from || !to) return false;
+  sim.state.flags.bound = place;
+  sim.state.flags['bound.for'] = asked;
+  const side = firstStep(c, from, to);
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  return goWay(sim, Object.keys(DIRS).find((w) => DIRS[w] === side) ?? (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'west' : 'east') : dy < 0 ? 'north' : 'south'));
 }
 
 /**
@@ -779,8 +794,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
       else if (needNear(who.actor.x, who.actor.y, 48, sim.across(who.actor))) {
-        const busy = verb === 'ask' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
-        if (busy) { sim.say(busy.say, who.def.name); return true; }
+        const busy = verb === 'ask' ? sim.busy(who.def) : sim.asleep(who.def.id);
+        if (busy) { sim.say(busy, who.def.name); return true; }
         // Whoever is spoken to is who answers, with others standing nearer or not.
         if (sim.talking !== who.def.id && sim.content.settle?.talk.manner[who.def.id]) sim.talking = who.def.id;
         // What they have heard since, or have to ask, comes before what they always say.
@@ -829,11 +844,15 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
     case 'drink':
     case 'read':
     case 'eat': {
-      if (!nouns.length) sim.say(sim.text('useWhat'));
+      if (!nouns.length) sim.say(sim.text('verbWhat', verb.replace(/^./, (c) => c.toUpperCase())));
       else if (!target) {
         // "Use the flint on the tree", with no flint.
         if (verb === 'use' && nouns.length === 2 && !subject(sim, nouns[0])) sim.say(sim.text('notCarried'));
-        else if (!natural(sim, verb, nouns, afoot)) sim.say(sim.text('notHere'));
+        else if (!natural(sim, verb, nouns, afoot)) {
+          // What is eaten, drunk or read out of the hand is not looked for in the snow.
+          const kinds = Object.values(sim.content.items).filter((i) => i.nouns.includes(nouns[0]) && USE_VERBS[verb].includes(i.kind));
+          sim.say(sim.text(verb !== 'use' && kinds.length ? 'notCarried' : 'notHere'));
+        }
       }
       // Something carried, used on something here: "use the flint on the tree".
       else if (verb === 'use' && target.k === 'item' && nouns.length === 2 && !carriedItem(sim, nouns[1]) && natural(sim, verb, nouns, afoot)) return true;
@@ -1258,6 +1277,14 @@ function placeAsked(sim: Sim, line: string): boolean {
   const c = sim.content;
   const flags = sim.state.flags;
   const goals = new Set(Object.entries(flags).flatMap(([k, v]) => ((k === 'goal' || k.startsWith('goal.')) && typeof v === 'string' ? [v] : [])));
+  // What can be seen from here on the skyline is set out for, a picture at a time, whether or not it has a name yet.
+  if (/^\s*(?:go|walk|head)\b/i.test(line)) {
+    const it = sim.parser.parse(`look ${m[1]}`);
+    const seen = it.ok && it.nouns[0] ? find(sim, it.nouns[0]) : null;
+    if (seen?.k === 'thing' && seen.def.sight) return setOut(sim, seen.def.sight, asked);
+    // Set out for, and gone behind a hill since: it is still where it was.
+    if (!seen && flags['bound.for'] === asked && typeof flags.bound === 'string' && flags.bound !== sim.state.room) return setOut(sim, flags.bound, asked);
+  }
   // Known: every place in the valley and the rooms within them, the old watchtower, anywhere
   // been, anywhere sent, and anywhere the journal names.
   const journal = ` ${plain(Object.values(c.quests).map((q) => q.stages[Number(flags[questKey(q.id)] ?? 0)] ?? '').join(' '))} `;
@@ -1495,6 +1522,13 @@ const ASKING = /^(?:please\s+)?(?:ask|question|tell|talk to|talk with|speak to|s
 let rowing = false;
 function whereAsked(sim: Sim, line: string, afoot: boolean): boolean {
   const m = /^\s*where(?:'s|s| is| are)\s+(?!(?:i|we|this|here|the way|the exits?|the door)\b)(.+?)[?.! ]*$/i.exec(line);
+  // "Look for Runa", where she is not, asks the same.
+  const sought = m ? null : /^\s*(?:(?:look|search|hunt)\s+(?:around\s+)?for|find|seek)\s+(\w[\w' ]*?)[?.! ]*$/i.exec(line);
+  if (sought) {
+    const [n] = sim.parser.nounsIn(sought[1]);
+    const ch = Object.values(sim.content.chars).filter((x) => x.nouns[0] === n && !/^(the|an?) /i.test(x.name));
+    return ch.length === 1 && !find(sim, n) && ch[0].name.toLowerCase().includes(n) && whereAsked(sim, `where is ${n}`, afoot);
+  }
   if (!m) return false;
   const nouns = sim.parser.nounsIn(m[1]).filter((n) => !DIRS[n]);
   const t = nouns.length ? find(sim, nouns[0]) : null;
@@ -1503,6 +1537,8 @@ function whereAsked(sim: Sim, line: string, afoot: boolean): boolean {
   if (t) return command(sim, `look at my ${nouns[0]}`, afoot), true;
   const who = nouns.length ? Object.values(sim.content.chars).filter((ch) => ch.nouns[0] === nouns[0]) : [];
   const near = nearestChar(sim);
+  const told = near && who.length === 1 && sim.within(near.actor.x, near.actor.y, 90) ? tellsWhere(sim, near.def, who[0].id) : null;
+  if (told) return sim.say(told, near!.def.name), true;
   if (nouns.length && near && sim.within(near.actor.x, near.actor.y, 90)) return command(sim, `ask ${near.def.nouns[0]} about ${nouns[0]}`, afoot), true;
   const at = who.length === 1 ? whereIs(sim, who[0].id) : null;
   sim.say(at ? sim.text('personWhere', who[0].name).replace('%p', at) : sim.text(who.length ? 'personLost' : 'whereNot'));
@@ -1778,8 +1814,8 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
   }
   if (!who || !d) return false;
   // Somebody busy (asleep, say) is let be, whatever is done.
-  const busy = who.k === 'char' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
-  if (busy) return void sim.say(busy.say, who.def.name), true;
+  const busy = who.k === 'char' ? sim.busy(who.def) : undefined;
+  if (busy) return void sim.say(busy, who.def.name), true;
   // Their own answer to the verb (done with this thing, or its kind of thing, before any other), or to its kin, or to anything, whichever has something to say as things stand.
   const own = verb === 'give' ? carriedItem(sim, nouns[0]) : null;
   const what = own?.k === 'item' ? own.def : undefined;
@@ -1835,7 +1871,7 @@ function refused(sim: Sim): RegExp[] {
   const c = sim.content;
   let res = refusedCache.get(c);
   if (res) return res;
-  const keys = ['unknownWord', 'noVerb', 'notHere', 'scenery', 'notCarried', 'useWhat', 'personAway', 'personGone', 'notClose', 'notOn'];
+  const keys = ['unknownWord', 'noVerb', 'notHere', 'scenery', 'notCarried', 'useWhat', 'verbWhat', 'personAway', 'personGone', 'notClose', 'notOn'];
   const last = c.rules.filter((r) => catchAll(r) && !r.if && r.do.every((e) => 'say' in e)).flatMap((r) => r.do.flatMap((e) => ('say' in e ? [e.say] : [])));
   const esc = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '.*?');
   res = [...stock(sim), ...[...keys.map((k) => c.text[k]).filter(Boolean), ...last].map((t) => new RegExp(`^${esc(t.trim())}$`, 's'))];

@@ -418,9 +418,14 @@ the game:
   thanks and refuses in their own words, which are in `src/game/data/voices.ts` by person and occasion.
   `src/engine/voice.ts` picks one, and `npm run qa -- repeats` fails if two people share a line. Somebody
   new needs an entry there (`tests/voices.test.ts` says what is missing).
+- **What fits the moment.** Beside the dead, and in the scenes `src/game/data/grave.ts` names, a stock
+  joke gives way to a plain line. What somebody cannot be doing (sewing at a feast, or anything in
+  their sleep) is left out of what is said of them, by `src/game/data/doing.ts`.
 - **The way home.** A new Thane is given a hearth-ember: `use ember` anywhere it is quiet.
 
-`deeds` lists what you have done so far. It only ever grows.
+`deeds` lists what you have done so far, as it is sung at the end (`src/game/data/deeds.ts`). It only
+ever grows. Something new that is worth doing for its own sake wants a line there; `tests/deeds.test.ts`
+says what is missing.
 
 `quests` lists what you have been asked to do, who else has something to ask, and your achievements
 (`src/game/data/feats.ts`; `feats` lists them alone). Points and achievements add up to renown, and
@@ -693,6 +698,9 @@ npm run qa -- run        # a new Thane who never fights runs for it each way: ho
 npm run qa -- flee       # something has seen a new Thane, who turns and runs: is it caught?
 npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash is a bug
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
+npm run qa -- cut        # every line drawn in one row: any that is cut off
+npm run qa -- sights     # what is seen far off and what shuts each side: any that is not there, or not so
+npm run qa -- orun       # every place people have been: any where ORUN has only its stock line
 npm run qa -- corpus     # every line any play tester ever typed, typed again where it was typed: none may get a refusal it does not deserve
                          # (tests/corpus, made by tools/playtest/harvest.cjs; PART=1/4, TESTER=name, ALL=1 shows the fair refusals)
 npm run qa -- phrases    # plausible things to type that got no proper answer
@@ -717,6 +725,8 @@ npm run qa -- talk dir   # what every person says to every topic at each point: 
 npm run qa -- looks dir  # the same for every hand-made room and thing a player can LOOK at
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
+npm run qa -- solemn dir # beside the dead and at the big moments: any stock joke (PART=1/4)
+npm run qa -- doing dir  # anybody said to be doing what they cannot be: asleep, at table, or without the thing (PART=1/4)
 npm run qa -- told dir   # every piece of news told to everybody who would care, twice: a true answer each time, and none that treats it as new again
 npm run qa -- meant dir  # sentences that only sound like news, said to everybody: each taken for something it did not say (PART=1/4)
 npm run qa -- signals dir # what somebody has asked for, told or held out in every fair way: each that is not taken for the answer

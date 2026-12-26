@@ -338,6 +338,8 @@ export interface ThingDef {
   look: string;
   /** What it is made of, where its nouns do not say (a kind in Content.matter). */
   of?: string;
+  /** Seen from here and a long way off: the place it is, that GO TO it sets out for. */
+  sight?: string;
   /** Other descriptions, used instead while their conditions hold. The first that fits wins. */
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
@@ -510,6 +512,11 @@ export interface RoomDef {
    * (a word that stops them where they are): they are gone by, and still hold it.
    */
   slips?: { n?: string; s?: string; e?: string; w?: string };
+  /**
+   * Why there is no way out by a side that has none, as it is found out by walking at it: one line,
+   * or the first of several whose conditions hold. Every outdoor place made by hand says why.
+   */
+  shut?: Partial<Record<'n' | 's' | 'e' | 'w', string | { if?: Cond[]; text: string }[]>>;
   /** Extra nouns only this room needs: canonical word to synonyms. */
   vocab?: Record<string, string[]>;
 }
@@ -1296,7 +1303,7 @@ export interface FrontierDef {
      * Each road written by hand, by its cell ("x,y"): how it opens its description, and anything
      * else on it worth looking at. A road not listed here opens with one of the valley's looks.
      */
-    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[]; props?: PropDef[]; layers?: LayerDef[] }>;
+    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[]; props?: PropDef[]; layers?: LayerDef[]; /** What ORUN shows on it. */ orun?: string }>;
   };
   /** What is met in each kind of country: lists to draw from, the later ones further from home. */
   life: Record<string, string[][]>;
@@ -1574,6 +1581,12 @@ export interface FrontierDef {
     /** ORUN said in a vault: where a flagstone was laid to be stepped on, and where none was. Then the flagstone stepped round, once it has been seen. */
     cryptTrapSeen?: string;
     cryptOrun?: string;
+    /**
+     * What ORUN shows where people have been, by what they left: a ring of stones, a waymark, a camp,
+     * a tower, or old stones and walls. %w is the way home from there, and %n how many floors there
+     * are under a tower.
+     */
+    placeOrun?: { shrine: string; waymark: string; camp: string; tower: string; stones: string };
     cryptTrapStep?: string;
     /** VETH said in a vault, by the coffins: a lid thrown off, %s being the silver under it; and said there again. */
     cryptLid?: string;
@@ -1940,6 +1953,11 @@ export interface Content {
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   feats?: FeatDef[];
+  /** By person: words for what they cannot be doing while something is so, left out of what is said of them (see Sim.seemly). */
+  doing?: Record<string, { if: Cond[]; not: RegExp }[]>;
+  /** Places and hours where nobody jokes: while any of these is so, a stock line that is one is said another way
+   * (`starts`: known by how it begins, since what follows names the thing). */
+  grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string> };
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
   /**
@@ -2581,7 +2599,7 @@ export interface CountryWorks {
   /** What people are saying, asked of somebody who hears it all. */
   gossip(sim: Sim, who: string): void;
   /** What is the matter at a place, as they would say it and as it looks; or null. */
-  ails(sim: Sim, id: string): { own: string; look: string } | null;
+  ails(sim: Sim, id: string): { own: () => string | null; look: string } | null;
   /** What somebody says of the time of year. */
   season(sim: Sim, who: string): string | null;
   /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */

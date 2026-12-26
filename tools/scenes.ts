@@ -39,6 +39,10 @@ export type Scene = {
   things?: string[];
   /** What is carried that a player might hold out to somebody here. */
   gifts?: string[];
+  /** Those of them who are cold, or past it. */
+  cold?: string[];
+  /** Everybody who belongs there is there, whatever became of them in the kept game. */
+  fresh?: true;
   /** Verbs that fit the moment, tried alone and with each person. */
   verbs?: string[];
   /** Whole lines a typist would try here, the play testers' own among them. */
@@ -73,6 +77,11 @@ export const WAITS = {
 
 /** Said to and of each person: looked at, talked to, thanked, held. */
 const PERSON = ['look at %', 'talk to %', 'thank %', 'hug %', 'touch %', 'take %s hand'];
+/** What is carried, held out to each person in the ways people put it (# is the thing)... */
+const GIFT = ['give # to %', 'hold out the # to %', 'show the # to %', 'put the # beside %'];
+/** ...and held out to nobody by name; and what a cloak or a blanket is for. */
+const HELD_OUT = ['hold out the #', 'hold up the #', 'offer the #'];
+const OVER = ['put my cloak over %', 'put my cloak round %', 'lay my cloak over %', 'cover % with my cloak', 'give % my cloak', 'take off my cloak'];
 /** Done to each thing. */
 const THING = ['look at %', 'take %'];
 
@@ -82,9 +91,12 @@ export function linesOf(s: Scene): string[] {
   const add = (l: string): void => void (out.includes(l) || out.push(l));
   for (const p of s.people ?? []) {
     for (const v of PERSON) add(v === 'take %s hand' ? `take ${({ her: 'her', him: 'his', them: 'their' } as Record<string, string>)[p] ?? (p.endsWith('s') ? `${p}'` : `${p}'s`)} hand` : v.replace('%', p));
-    for (const g of s.gifts ?? []) add(`give ${g} to ${p}`);
+    for (const g of s.gifts ?? []) for (const v of GIFT) add(v.replace('#', g).replace('%', p));
     for (const v of s.verbs ?? []) add(`${v} ${p}`);
   }
+  for (const g of s.gifts ?? []) for (const v of HELD_OUT) add(v.replace('#', g));
+  // Somebody cold, or hurt, or dead: whoever stands there with a cloak on thinks of it.
+  if (s.cold) for (const p of s.cold) for (const v of OVER) add(v.replace('%', p === 'her' || p === 'him' ? p : `the ${p}`));
   for (const t of s.things ?? []) for (const v of THING) add(v.replace('%', t));
   for (const v of s.verbs ?? []) add(v);
   for (const l of s.lines ?? []) add(l);
@@ -139,6 +151,7 @@ export function prepare(s: Scene, dir: string): GameState {
   // An empty room is wherever the kept state stands.
   const room = s.room || sim.state.room;
   const sc = sim.scene(room);
+  if (s.fresh) delete sim.state.rooms[room];
   if (sim.state.room !== room || s.x !== undefined) sim.enterRoom(room, s.x ?? 160, s.y ?? Math.round((sc.walkTop + 168) / 2));
   for (let i = 0; i < 60; i++) sim.step();
   sim.drain();
@@ -159,7 +172,9 @@ export function prepare(s: Scene, dir: string): GameState {
 
 export function scenesCheck(scenes: Scene[], dir: string): void {
   const stock = stockTexts();
-  const isStock = (t: string): boolean => stock.some((re) => re.test(t.trim()));
+  // (What any robber says to anybody is a stock line too, from whoever keeps a place with a story of its own.)
+  const robbers = new Set(['bandit', 'archer', 'chief'].flatMap((k) => { const e = content.enemies[k]; return [...(typeof e.hail === 'string' ? [e.hail] : (e.hail ?? []).map((h) => h.say ?? '')), ...(e.hailMore ?? [])]; }));
+  const isStock = (t: string): boolean => robbers.has(t) || stock.some((re) => re.test(t.trim()));
   // What a place says to anything tried there that it has no other answer for: in its own voice,
   // but not an answer to the line itself. Counted apart, so that the count does not flatter.
   const asides = new Set([...Object.values(content.rooms), ...Object.values(content.frontier?.marches?.crossings ?? {})].flatMap((r) => (r.asides ?? []).flatMap((a) => a.say)));
@@ -170,6 +185,7 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
   let tried = 0;
   let refused = 0;
   let silent = 0;
+  const gone: string[] = [];
   for (const [k, s] of scenes.entries()) {
     if (k % parts !== part - 1) continue;
     if (only && !only.includes(s.id)) continue;
@@ -193,10 +209,13 @@ export function scenesCheck(scenes: Scene[], dir: string): void {
     refused += bad.length;
     silent += quiet;
     console.log(`${s.id.padEnd(22)} ${String(bad.length).padStart(3)} of ${String(lines.length).padStart(3)} refused${quiet ? `, ${quiet} said nothing` : ''}`);
+    // Somebody the scene is about, and nobody there to answer: it is the scene that is wrong, not the lines.
+    for (const p of s.people ?? []) if (lines.filter((l) => l === `talk to ${p}` || l === `look at ${p}`).every((l) => bad.some((b) => b.startsWith(`    ${l} `)))) gone.push(`${s.id}: ${p}`);
     if (process.env.VERBOSE) for (const b of bad) console.log(b);
     if (s.things?.length) tryGrid(content, behaviours, new Sim(content, { saved: structuredClone(state), behaviours }), s.things, grid, process.env.LINES ? (l) => console.log(l) : undefined);
   }
   console.log(`\n${refused} of ${tried} lines got a stock refusal${silent ? `; ${silent} got no answer at all` : ''}.`);
+  if (gone.length) console.log(`Not there at all, by the names the scene gives them: ${gone.join('; ')}.`);
   console.log(`${aside} more were answered only by the place's own aside (in its voice, but not to the line itself).`);
   gridReport(grid);
 }
@@ -230,7 +249,7 @@ export const scenes: Scene[] = [
     lines: ['ask halla about the flint', 'ask halla for a flint', 'take flint', 'feed the fire', 'put a stick on the fire', 'help halla', 'ask toke about ash', 'ask fenn about the two girls', 'ask gorm about the robbers', 'look at the children', 'cover the children', 'buy ale', 'sleep'],
   },
   {
-    id: 'hall-cold', waits: ['answer'], from: 'b-errand', room: 'hall',
+    id: 'hall-cold', cold: ['girl', 'child'], waits: ['answer'], from: 'b-errand', room: 'hall',
     people: ['marta', 'elder', 'woman', 'the woman on the stool', 'tova', 'girl', 'child'],
     things: ['hearth', 'pallet', 'furs', 'frost', 'stool', 'cup', 'bench', 'table', 'chair', 'banner', 'books', 'ash'],
     gifts: ['flint', 'log'],
@@ -253,7 +272,7 @@ export const scenes: Scene[] = [
     lines: ['talk to runa', 'ask runa about marta', 'ask runa about the stone', 'ask runa about frostcaps', 'where are frostcaps', 'buy a draught', 'give frostcaps to runa', 'knock on the door', 'enter hut'],
   },
   {
-    id: 'hall-climax', waits: ['answer'], from: 'd-before-hall', room: 'hall',
+    id: 'hall-climax', cold: ['girl', 'child'], waits: ['answer'], from: 'd-before-hall', room: 'hall',
     people: ['marta', 'elder', 'woman', 'tova', 'girl', 'child'],
     things: ['hearth', 'pallet', 'furs', 'table', 'bottle', 'frost', 'cup'],
     gifts: ['bottle', 'flint'],
@@ -299,11 +318,11 @@ export const scenes: Scene[] = [
     lines: ['wipe my feet', 'ask marta about the muffler', 'talk to tova', 'take the muffler', 'wear the muffler', 'thank tova for the muffler', 'help tova knit', 'ask marta about sol'],
   },
   {
-    id: 'hangtree', from: 'j-home-sol', room: 'hangtree', x: 160, y: 190,
+    id: 'hangtree', fresh: true, from: 'j-home-sol', room: 'hangtree', x: 160, y: 164,
     people: ['reaver', 'chief', 'reaver chief', 'big man', 'archer', 'bandit'],
     things: ['tree', 'oak', 'ropes', 'bodies', 'names', 'tents', 'fire'],
     verbs: ['bow'],
-    lines: ['ask chief about the hanged', 'ask chief about his mother', 'cut the bodies down', 'read the names', 'go round', 'pay respects', 'pray'],
+    lines: ['ask chief about the hanged', 'ask chief about his mother', 'cut the bodies down', 'read the names', 'go round', 'pay respects', 'pray', 'offer the chief rest for his mother', 'tell the chief i can lay his mother to rest', 'say veth is rest', 'offer them silver', 'ask his name', 'who are they'],
   },
   {
     id: 'gate', waits: ['answer'], from: 'j-home-sol', room: 'northgate', x: 160, y: 190,
@@ -325,26 +344,26 @@ export const scenes: Scene[] = [
     lines: ['touch a flake', 'push through the snow', 'say veth', 'follow the footprints', 'look at the raven', 'take a flake'],
   },
   {
-    id: 'hollow', waits: ['answer'], from: 'l-hollow', room: 'hollow',
+    id: 'hollow', cold: ['woman', 'her'], waits: ['answer'], from: 'l-hollow', room: 'hollow',
     people: ['woman', 'her', 'the kneeling woman', 'mother'],
     things: ['her hands', 'ring', 'drift', 'snow', 'town', 'frost'],
-    gifts: ['coal', 'ember', 'ring', 'muffler', 'cloak'],
+    gifts: ['coal', 'ember', 'box', 'ring', 'muffler'],
     verbs: ['kneel', 'listen', 'comfort', 'wake'],
     lines: ['kneel beside her', 'take her hand', 'tell her she can stop', 'tell her to stop', 'ask her name', 'say orun', 'dig in the snow', 'look under her hands'],
   },
   {
-    id: 'hollow-boy', waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun'],
+    id: 'hollow-boy', cold: ['boy', 'him', 'woman', 'her'], waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun'],
     people: ['woman', 'her', 'mother', 'boy', 'son', 'child', 'him'],
     things: ['breath', 'her hands', 'drift', 'ring'],
-    gifts: ['coal', 'muffler', 'cloak'],
+    gifts: ['coal', 'box', 'muffler'],
     verbs: ['kneel', 'cover', 'wake', 'carry', 'lift'],
     lines: ['take the boy', 'give the boy to his mother', 'pick up the boy', 'cover the boy', 'take her hand', 'tell her she can stop', 'say iska', 'say sol', 'kneel beside her'],
   },
   {
-    id: 'hollow-held', waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun', 'iska'],
+    id: 'hollow-held', cold: ['boy', 'her'], waits: ['answer'], whom: ['woman', 'her', 'mother'], from: 'l-hollow', room: 'hollow', before: ['orun', 'iska'],
     people: ['woman', 'her', 'mother', 'boy', 'him'],
     things: ['breath', 'her hands', 'ring', 'coal', 'box'],
-    gifts: ['coal', 'ember'],
+    gifts: ['coal', 'ember', 'box'],
     verbs: ['carry', 'lift', 'cover'],
     lines: ['take the boy', 'give the boy to his mother', 'give the boy to her', 'put the boy in her arms', 'take her hand', 'give her the coal', 'open the box', 'breathe on the coal', 'tell her to go home'],
   },
@@ -396,7 +415,7 @@ export const scenes: Scene[] = [
     lines: ['give the grain to gorm', 'tell gorm about the robbers', 'put the sack down'],
   },
   {
-    id: 'thorn-dell', waits: ['answer'], from: 'g1-dell', room: '',
+    id: 'thorn-dell', cold: ['old reaver', 'body'], waits: ['answer'], from: 'g1-dell', room: '',
     people: ['old reaver', 'old man', 'reaver', 'reavers'],
     things: ['sledge', 'hide', 'body', 'mother', 'fire', 'key'],
     verbs: ['bow'],

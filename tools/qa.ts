@@ -7,12 +7,17 @@
 //   npm run qa -- year       a year of days after the story is over, idle and then busy: what happens, what is told of it, and is it so?
 //   npm run qa -- trade      what there is of things and who goes without, for a year of days and in the long winter: what is short, what that does to prices, who sees to it, and what never matters
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
+//   npm run qa -- cut        every line that is drawn in one row: is any of it cut off?
+//   npm run qa -- sights     what is seen far off and what shuts each side: is it there, and is it so?
+//   npm run qa -- solemn     (with states) by the dead, and at the big moments: is any stock joke made there, or any fitting thing refused?
+//   npm run qa -- doing      (with states) is anybody said to be doing what they cannot be, asleep, at table, or without the thing?
+//   npm run qa -- orun       every place people have been: has ORUN something true to show there?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
-import type { ActorState, Cond, Intent } from '../src/engine/types';
+import type { ActorState, Cond, GameState, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -33,6 +38,11 @@ import { newsCheck } from './news';
 import { toldCheck } from './told';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
+import { cutRows } from './cut';
+import { DAYS, directions, doingCheck, outside } from './doing';
+import { graves, solemnCheck } from './solemn';
+import { orunCheck } from './orun';
+import { sightsCheck } from './sights';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -631,6 +641,34 @@ function menus(): void {
 }
 import { test as ruleTest } from '../src/engine/rules';
 if (mode === 'menus') menus();
+if (mode === 'orun') {
+  const { places, bare, said } = orunCheck();
+  if (process.env.VERBOSE) for (const [id, text] of said) console.log(`${id}: ${text}`);
+  for (const b of bare) console.log(`  only the stock line: ${b}`);
+  console.log(`${places} places where people have been; ORUN has nothing of its own to show at ${bare.length}`);
+  process.exitCode = bare.length ? 1 : 0;
+}
+
+if (mode === 'sights') process.exitCode = sightsCheck(console.log).bad.length ? 1 : 0;
+if (mode === 'doing') {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  const states = Object.fromEntries(DAYS.filter((_, i) => i % parts === part - 1).map((d) => [d.id, prepare(d, process.argv[3])]));
+  const { read, wrong } = doingCheck(states);
+  if (process.env.VERBOSE) for (const [id, s] of Object.entries(states)) for (const d of directions(id, s)) console.log(`${id} ${d.who}: ${outside(d.text)}`);
+  console.log(`${read} things said and done looked at, ${wrong.length} that cannot be so.`);
+  if (wrong.length) console.log(wrong.join('\n')), (process.exitCode = 1);
+}
+if (mode === 'solemn') {
+  const { met, wrong, lines } = solemnCheck(...graves((s) => prepare(s, process.argv[3]), ...((process.env.PART ?? '1/1').split('/').map(Number) as [number, number])));
+  console.log(`${met} stock lines met beside the dead, ${wrong.length} that nobody has judged fit for it.`);
+  if (process.env.VERBOSE) for (const [t, l] of lines) console.log(`  ${l}: ${t}`);
+  if (wrong.length) console.log(wrong.join('\n')), (process.exitCode = 1);
+}
+if (mode === 'cut') {
+  const { read, long } = cutRows(process.argv[3] ? saved(process.argv[3]) : []);
+  console.log(`${read} rows read, ${long.length} too long for their box.`);
+  if (long.length) console.log(long.join('\n')), (process.exitCode = 1);
+}
 
 // ---------------------------------------------------------------------------------------------
 // Tries: every command a thing offers (the buttons shown on touch screens, and what THINK lists)
@@ -719,7 +757,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -877,6 +915,11 @@ if (mode === 'flee') flee();
 
 import { readdirSync } from 'node:fs';
 import { all as allOf } from '../src/engine/rules';
+
+/** Every saved game in a folder, by name. */
+function saved(dir: string): { name: string; state: GameState }[] {
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => ({ name: f.replace('.json', ''), state: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as GameState }));
+}
 
 function story(dir: string): { sims: Sim[]; key: string } {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
@@ -1310,7 +1353,7 @@ if (mode === 'says') saysCheck();
 // ---------------------------------------------------------------------------------------------
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
-import { scenes, scenesCheck } from './scenes';
+import { prepare, scenes, scenesCheck } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
 if (mode === 'trade') process.exitCode = tradeReport(Number(process.argv[3] ?? 21)) ? 1 : 0;

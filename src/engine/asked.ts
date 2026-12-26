@@ -3,7 +3,7 @@
 // here would know (the night, the ford, where Odd is); something else they would say themselves that
 // touches on it; and, failing that, that it was only something to say.
 
-import { cellOf, parseWild, homes, roomOf, wayTo } from './frontier';
+import { cellOf, parseWild, homes, roomOf, toward } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
 import { settlerSays, settlerShrugs, skyWords } from './settletalk';
@@ -17,6 +17,7 @@ const singular = (w: string): string => w.replace(/(?<=..)s$/, '');
 const same = (a: string, b: string): boolean => a === b || singular(a) === singular(b);
 const escaped = (w: string): string => w.replace(/[^a-z' -]/gi, '');
 
+const JOINS = /^(?:through|after|before|being|having|with|without|under|over|into|from|when|while|until|since|because|about|soaked|very|again|still|just)$/;
 /** Has somebody here just said this word? */
 export function mentioned(sim: Sim, word: string): boolean {
   const re = new RegExp(`\\b${escaped(singular(word))}(?:s|es)?\\b`, 'i');
@@ -62,14 +63,24 @@ export function whereabouts(sim: Sim, id: string, asked: string): string | null 
   for (const [room, where] of Object.entries(common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
   const home = homes(c)[id];
-  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(`at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
+  const here = cellOf(c, sim.state.room);
+  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(`at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${toward(home[0] - (here?.[0] ?? 0), home[1] - (here?.[1] ?? 0))}`);
   return null;
+}
+
+/** What somebody says when asked where another is; null where they are a stranger here, have something of their own to do about it, or cannot say. */
+export function tellsWhere(sim: Sim, def: CharDef, id: string): string | null {
+  const c = sim.content.common;
+  if (!c || c.strangers.includes(def.id) || !c.passing[def.id] || sim.busy(def)) return null;
+  const topic = def.topics?.[sim.content.chars[id].nouns[0]];
+  if (Array.isArray(topic) && topic.some((t) => t.do && all(sim, t.if))) return null;
+  return whereabouts(sim, id, def.id);
 }
 
 /** Where somebody the hero has met is to be found just now, as the hero would think of it ("at the inn"); null where that is not known, or they are here. */
 export function whereIs(sim: Sim, id: string): string | null {
   const c = sim.content;
-  if (!sim.state.flags[`met.${id}`] || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
+  if (!sim.met(id) || !c.common || /^(the|a) /i.test(c.chars[id].name) || sim.folk().some((n) => n.char === id && all(sim, n.if))) return null;
   for (const [room, where] of Object.entries(c.common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return where.replace(/, .*$/, '');
   const home = homes(c)[id];
@@ -87,19 +98,27 @@ function wantedName(sim: Sim, who: string): string {
 function wayThere(sim: Sim, id: string): string {
   const from = cellOf(sim.content, sim.state.room);
   const to = cellOf(sim.content, id);
-  return from && to ? wayTo(to[0] - from[0], to[1] - from[1]) : '';
+  return from && to ? toward(to[0] - from[0], to[1] - from[1]) : '';
+}
+
+/** Mark a place on the map, and say so. */
+export function mark(sim: Sim, id: string): void {
+  if (sim.state.flags[`goal.${id}`]) return;
+  sim.state.flags[`goal.${id}`] = id;
+  sim.note('The place is marked on your map.');
 }
 
 /** Somebody has said where a place is: it is marked on the map until it has been found. */
 export function pointOut(sim: Sim, id: string): void {
   const f = sim.state.flags;
   if (f[`seen.${id}`] || f[`goal.${id}`]) return;
-  f[`goal.${id}`] = id;
-  sim.note('The place is marked on your map.');
+  mark(sim, id);
 }
 
 /** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
 export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
+  const busy = sim.busy(def);
+  if (busy) return sim.say(busy, def.name), true;
   const say = (text: string): true => (sim.say(text, def.name), true);
   const w = word.toLowerCase().replace(/'s$/, '');
   // (A dog has nothing to say to it, and shows as much.)
@@ -130,8 +149,8 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
     if (told) return say(told);
     if (at) return say(at);
   }
-  // It was only something to say.
-  if (!mentioned(sim, w)) return false;
+  // It was only something to say. (A word that only holds others together is nothing to ask about.)
+  if (!mentioned(sim, w) || JOINS.test(w)) return false;
   const name = sim.content.chars[sim.parser.nounOf(w) ?? '']?.name ?? '';
   const spelt = new RegExp(`"[^"]*\\w[^"]* (${escaped(w)})\\b`, 'i').exec(sim.spoken.join(' '))?.[1] ?? w;
   const thing = name.toLowerCase().startsWith(w) || /^[A-Z]/.test(spelt) ? spelt : `the ${w}`;

@@ -69,7 +69,7 @@ export function thawReport(rings: number, part = '1/1'): number {
   // north, where everything hangs on what was done there, is left out.
   const dir = process.env.STATES;
   const states = dir ? ['m-thaw-home', 'o-end'].map((f) => readFileSync(`${dir}/${f}.json`, 'utf8')) : [];
-  const NORTH = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'];
+  const NORTH = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'];
   const rooms = Object.keys(content.rooms).filter((r) => dir || !NORTH.includes(r));
   for (let y = -rings; y <= rings; y++) for (let x = -rings; x <= rings; x++) if (depthOf(content, x, y) > 0 && roomOf(content, wildId(x, y))) rooms.push(wildId(x, y));
   const year = process.env.SEASON ?? '';

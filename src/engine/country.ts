@@ -22,16 +22,18 @@
 //   need.<room>               what is wanted there ('roof', 'hay', 'stack', 'snow', 'wolves', 'ill', 'stray')
 //   need.<room>.from / .den   since which morning; and whose ground the wolves come from, or where the ewe has got to
 //   did.<kind>.<room>         the year the player last did it for them (hay, stack), or the morning
+//   neighbours                how many times the player has seen to something for somebody
 //   helped.<room>, poor.<room>, short.<room>, shut.<room>, owed.<room>
 //   need.<room>.got / .for    how much of what is wanted has been given already; and what a load that is late is of
 //   cold.<room>               the morning a load that never came was given up on, or a chill left to turn
 //   taught.<kind>             the morning people learned from the player what to brew for it
 //   country.news              what has happened that the player has not been told: "kind|room|day|who;"
 
+import { mark } from './asked';
 import { knownOf, learn } from './brew';
 import { treesHere, warm } from './cold';
 import { threat } from './combat';
-import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wayTo, wildId } from './frontier';
+import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wildId } from './frontier';
 import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
 import { R } from './palette';
@@ -55,7 +57,8 @@ const EARLY: Need[] = ['ill', 'chill', 'cut', 'breath', 'nerves', 'shy', 'dark',
 const FETCHED: Need[] = ['stray', 'late'];
 /** What is wanted at a place: one of those, or what people out there can always run short of. */
 type Wanting = Need | Want;
-type Manner = string;
+/** The two of them that people go to for news of what is wanted, and a sentence from each. */
+type Told = Record<'marta' | 'halla', string>;
 /** The ways of seeing to something that are not simply the work of it. */
 type How = 'hand' | 'mend' | 'flame' | 'veth' | 'sol' | 'iska' | 'orun' | 'draught' | 'goods';
 const SPOKEN = ['veth', 'sol', 'iska', 'orun'] as const;
@@ -64,11 +67,8 @@ export interface NeedDef {
   /** Seen from the road, for LOOK; and looked at by any of these names. */
   look: string;
   seen?: RegExp;
-  /** As somebody else tells of it: sentences to choose from, without their stops. */
-  told: string[];
-  /** What whoever it has come to says of it, by their way of talking. */
-  /** That it is so, as whoever lives there says it, by manner; and they add something of their own (their voice's `woe`). */
-  own: Record<Manner, string>;
+  /** As each of those who hear everything tells of it, without its stop. (Whoever it has come to says it in their own words, their voice's `in.*`; and anybody else says only that they would look in there, their voice's `need`.) */
+  told: Told;
   /** On the button, and what that types. */
   label: string;
   say: string;
@@ -88,6 +88,8 @@ export interface NeedDef {
   taught?: string[];
   /** What is told of doing it, by each way it can be done. */
   did: Partial<Record<How, string[]>>;
+  /** Whoever it is seen to for goes straight to sleep: there are no thanks till morning. */
+  sleeps?: true;
   /** How many mornings it goes on, left alone. */
   lasts: number;
   /** What is told of it then: seen to by a neighbour (%n), or not. */
@@ -101,11 +103,9 @@ export interface NeedDef {
 
 export interface CountryDef {
   /** Those who have always lived out there. `who`: the first of them that is at home. `gives`: what they thank somebody with. */
-  /** Which way of telling their own trouble the people of the old steadings have. (The new ones': SettleTalk.manner.) */
-  manner: Record<string, Manner>;
   steads: { id: string; who: string[]; sheep?: boolean; pens?: Cond[]; name?: string; gives: string }[];
   /** What the village itself runs short of, or has the matter with it. `good`: which of its stores it goes by. */
-  town: { id: string; who: string; need: Need; good?: Good; name: string; gives: string; look?: string; told?: string[]; did?: Partial<Record<How, string>> }[];
+  town: { id: string; who: string; need: Need; good?: Good; name: string; gives: string; look?: string; told?: Told; did?: Partial<Record<How, string>> }[];
   /** A load that is waiting on the weather, and the carrying of it. */
   load: { item: string; weight: number } & Record<'look' | 'took' | 'held' | 'has' | 'full' | 'lies', string>;
   /** Ground that has been hunted out. `bare`: with no snow on it. */
@@ -117,7 +117,7 @@ export interface CountryDef {
   meat: string[];
   needs: Record<Need, NeedDef>;
   /** Running short, as it is told; and the end of it. */
-  short: Record<Want, string[]>;
+  short: Record<Want, Told>;
   news: Record<'arrived' | 'shut' | 'back' | 'grown' | 'lambs' | 'taller', string[]>;
   /** What is said of each season as it comes in. */
   turns: Record<Season, string>;
@@ -128,7 +128,9 @@ export interface CountryDef {
   /** The draughts that do somebody ill some good. */
   draughts: string[];
   carries: { look: string; load: Record<Want, string> };
-  words: Record<'cure' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
+  /** The two who say outright what is wanted: how they begin. */
+  tells: Told;
+  words: Record<'asleep' | 'cure' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
 }
 
 let D: CountryDef;
@@ -157,7 +159,6 @@ const OLD: Record<string, string> = { eyvind: 'herder', gorm: 'herder', brekka: 
 const flagOf = (sim: Sim, k: string): string | number | boolean | undefined => sim.state.flags[k];
 const num = (sim: Sim, k: string): number => Number(flagOf(sim, k) ?? 0);
 const tally = (s: string): number => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
-const manner = (sim: Sim, who: string): Manner => sim.content.settle?.talk.manner[who] ?? D.manner[who] ?? 'dry';
 /** The tick a morning came at. */
 const morning = (d: number): number => Math.ceil((d - 0.18) * DAY);
 const on = (sim: Sim): boolean => typeof flagOf(sim, 'year.tick') === 'number';
@@ -522,7 +523,8 @@ function arrived(sim: Sim): void {
   for (const { h } of wanted(sim)) {
     if (h.town || f[`need.${h.id}.near`] || f[`need.${h.id}.told`] || Math.abs(h.at[0] - at[0]) + Math.abs(h.at[1] - at[1]) !== 1 || !needOf(sim, h.id)) continue;
     f[`need.${h.id}.near`] = true;
-    return sim.note(D.words.near.replace('%p', h.name).replace('%d', ['west', 'east', 'north', 'south'][[[-1, 0], [1, 0], [0, -1], [0, 1]].findIndex(([x, y]) => h.at[0] - at[0] === x && h.at[1] - at[1] === y)]));
+    f[`goal.${h.id}`] = h.id;
+    return sim.note(D.words.near.replace('%p', h.name));
   }
 }
 
@@ -578,6 +580,7 @@ function settle(sim: Sim, h: Hold, need: Need, theirs: boolean): void {
   if (!theirs) return;
   news(sim, `${need}.yours`, h, num(sim, 'year.day'), h.who);
   f[`helped.${h.id}`] = y;
+  f.neighbours = num(sim, 'neighbours') + 1;
   if (h.town?.good) for (const item of { food: ['venison', 'hare'], iron: ['ore'] }[h.town.good as string] ?? []) brought(sim, item);
   delete f[`cold.${h.id}`];
   if (need === 'stack' && h.settled) {
@@ -598,7 +601,7 @@ function see(sim: Sim, how: How, given?: string): boolean {
     if (FETCHED.includes(need)) return sim.say(fill(sim, def.look, h)), true;
     if (how === 'hand' && need === 'wolves' && carried(sim) >= costs(sim, need)) sim.say(sim.content.settle!.words.noSpark);
     else if (how === 'hand') sim.say(D.words.noWood.replace('%n', costs(sim, need) === 1 ? 'an armful' : 'two armfuls'));
-    else if (how === 'draught') sim.say(def.brew ? D.words.noBrew.replace('%s', sim.content.brew!.effects[[def.brew].flat()[0]].does) : D.words.noDraught);
+    else if (how === 'draught') sim.say(def.brew ? D.words.noBrew.replace('%s', sim.content.brew!.effects[[def.brew].flat()[0]].does) : D.words.noDraught), cure(sim, need);
     else if (how === 'goods') sim.say(D.words.noGoods);
     else return false;
     return true;
@@ -628,7 +631,8 @@ function see(sim: Sim, how: How, given?: string): boolean {
   settle(sim, h, need, true);
   sim.sound('take');
   sim.muster();
-  if (sim.rs.actors.some((a) => a.id === `npc:${h.who}`)) sim.say(`${said}\n\n${thank(sim, h, def.goods)}`);
+  if (def.sleeps) sim.state.flags[`asleep.${h.who}`] = num(sim, 'year.day');
+  if (!def.sleeps && sim.rs.actors.some((a) => a.id === `npc:${h.who}`)) sim.say(`${said}\n\n${thank(sim, h, def.goods)}`);
   else {
     sim.state.flags[`owed.${h.id}`] = true;
     sim.say(said);
@@ -665,18 +669,32 @@ function fill(sim: Sim, text: string, h: Hold, by?: string): string {
 // ---------------------------------------------------------------------------------------------
 // Telling
 
-const whereIs = (sim: Sim, h: { at: [number, number] }): string => {
-  const [x, y] = cellOf(sim.content, sim.state.room) ?? [0, 0];
-  return wayTo(h.at[0] - x, h.at[1] - y);
-};
 const oneOf = (sim: Sim, who: string, lines: string[]): string => {
   const fresh = lines.filter((t) => !sim.spoken.some((s) => s.includes(t.slice(-24))));
   const from = fresh.length ? fresh : lines;
   return from[mix(tally(who), num(sim, 'year.day'), 11) % from.length];
 };
-const tellingOf = (sim: Sim, h: Hold, what: Wanting): string => fill(sim, h.town?.told?.[0] ?? turn(sim, `told.${what}`, what === 'wood' || what === 'food' ? D.short[what] : D.needs[what].told), h);
+/** Somebody tells of somebody else's trouble. Marta and Halla say what it is, once for each sort of trouble; everybody else, only that they would look in there. */
+function passOn(sim: Sim, who: string, { h, what }: { h: Hold; what: Wanting }, frame?: string): string {
+  const f = sim.state.flags;
+  heardOf(sim, h);
+  f[`passed.${who}`] = num(sim, 'year.day');
+  const told = (h.town?.told ?? (what === 'wood' || what === 'food' ? D.short[what] : D.needs[what].told))[who as keyof Told];
+  if (told && !f[`told.${who}.${what}`]) {
+    f[`told.${who}.${what}`] = true;
+    return (frame ?? D.tells[who as keyof Told]).replace('%F', () => fill(sim, told, h));
+  }
+  return fill(sim, oneOf(sim, who, ways(sim.content, who, 'need')).replaceAll('%n', '%w'), h);
+}
+/** Would they have had word of it: from the village, or from no more than a few ridges off? And they do not make a habit of passing it on. */
+const hasWord = (sim: Sim, who: string, h: Hold): boolean => {
+  const at = cellOf(sim.content, sim.state.room);
+  const last = num(sim, `passed.${who}`);
+  if (last && num(sim, 'year.day') - last < (D.tells[who as keyof Told] ? 3 : 10)) return false;
+  return !parseWild(sim.state.room) || !at || Math.max(Math.abs(h.at[0] - at[0]), Math.abs(h.at[1] - at[1])) <= 4;
+};
 
-/** Whoever tells of something a draught is wanted for says what they have heard goes into one, if the player knows of nothing that would do. */
+/** What goes into a draught that is wanted, as people say, for a player who knows of nothing that would do. */
 function cure(sim: Sim, what: Wanting): void {
   const { brew, cure: pair } = what === 'wood' || what === 'food' ? ({} as Partial<NeedDef>) : D.needs[what];
   const b = sim.content.brew;
@@ -691,9 +709,7 @@ function cure(sim: Sim, what: Wanting): void {
 function heardOf(sim: Sim, h: Hold): void {
   const f = sim.state.flags;
   f[`need.${h.id}.told`] = true;
-  if (h.id !== sim.state.room) f[`goal.${h.id}`] = h.id;
-  const need = needOf(sim, h.id);
-  if (need) cure(sim, need);
+  if (h.id !== sim.state.room) h.town ? (f[`goal.${h.id}`] = h.id) : mark(sim, h.id);
 }
 
 /** A thing that has happened, in words, or nothing if it is not so any more. */
@@ -731,16 +747,16 @@ function word(sim: Sim, def: CharDef): string | null {
   const day = num(sim, 'year.day');
   if (num(sim, `said.${who}`) === day) return null;
   // Their own trouble is told once, and is there to be seen after that.
-  if (mine && needOf(sim, mine.id) && !f[`need.${mine.id}.said`]) return (f[`said.${who}`] = day), (f[`need.${mine.id}.said`] = true), cure(sim, needOf(sim, mine.id)!), ownWord(sim, mine);
-  const [frames, needs] = [ways(sim.content, who, 'news'), ways(sim.content, who, 'need')];
+  const own_ = mine && ownWord(sim, mine);
+  if (own_) return (f[`said.${who}`] = day), own_;
+  const frames = ways(sim.content, who, 'news');
   if (!frames.length) return null;
   // Word of a place takes a day to get about, and nobody brings somebody word of their own house.
-  const want = wanted(sim).find(({ h, from }) => h.who !== who && !f[`need.${h.id}.told`] && from < day);
-  const put = (t: string, F: string, h?: Hold): string => framed(sim, def, t, F, h);
+  const want = wanted(sim).find(({ h, from }) => h.who !== who && h.id !== sim.state.room && !f[`need.${h.id}.told`] && from < day && hasWord(sim, who, h));
+  const put = (t: string, F: string): string => t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, ''));
   if (want) {
     f[`said.${who}`] = day;
-    heardOf(sim, want.h);
-    return put(oneOf(sim, who, needs), tellingOf(sim, want.h, want.what), want.h);
+    return passOn(sim, who, want);
   }
   if (f['country.also'] && !mine) {
     const text = String(f['country.also']);
@@ -760,18 +776,15 @@ function word(sim: Sim, def: CharDef): string | null {
   return null;
 }
 
-/** A frame with the news, their own name and the way there put into it; a way that begins a sentence has a capital. */
-function framed(sim: Sim, def: CharDef, t: string, F: string, h?: Hold): string {
-  const way = h ? whereIs(sim, h) : '';
-  return t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, ''))
-    .replace(/([.!?] "?)%d/g, (_, end: string) => end + way.charAt(0).toUpperCase() + way.slice(1))
-    .replaceAll('%d', way);
-}
-
-/** What somebody says of their own trouble: that it is so, and what they have to say to it; or all of it their own way. */
-function ownWord(sim: Sim, h: Hold): string {
-  const need = needOf(sim, h.id)!;
-  return fill(sim, ways(sim.content, h.who, `in.${need}`)[0] ?? `"${D.needs[need].own[manner(sim, h.who)]} ${ways(sim.content, h.who, 'woe')[0]}"`, h);
+/** What somebody says of their own trouble, the first time they have that trouble; there is only the look of it after that. */
+function ownWord(sim: Sim, h: Hold): string | null {
+  const need = needOf(sim, h.id);
+  const [line] = need ? ways(sim.content, h.who, `in.${need}`) : [];
+  const f = sim.state.flags;
+  if (!line || f[`need.${h.id}.said`] || f[`own.${h.who}.${need}`]) return null;
+  f[`need.${h.id}.said`] = f[`own.${h.who}.${need}`] = true;
+  cure(sim, need!);
+  return fill(sim, line, h);
 }
 
 /** What word has got about of: whatever has been wanted since before this morning, the oldest first. */
@@ -783,8 +796,7 @@ function gossip(sim: Sim, who: string): void {
   const first = all_.find(({ h }) => !flagOf(sim, `need.${h.id}.told`)) ?? all_[0];
   const def = sim.content.chars[who];
   if (!first || !def) return;
-  heardOf(sim, first.h);
-  sim.say(framed(sim, def, oneOf(sim, who, ways(sim.content, who, 'need')), tellingOf(sim, first.h, first.what), first.h), def.name);
+  sim.say(passOn(sim, who, first), def.name);
 }
 
 /** The Elder, asked for work once there is none but this. */
@@ -792,8 +804,7 @@ function marta(sim: Sim, who: string): void {
   const all_ = heard(sim);
   const first = all_.find(({ h }) => !flagOf(sim, `need.${h.id}.told`)) ?? all_[0];
   if (!first) return sim.say(D.words.martaNone, who);
-  heardOf(sim, first.h);
-  sim.say(D.words.marta.replace('%F', tellingOf(sim, first.h, first.what)).replace('%d', whereIs(sim, first.h)) + (all_.length > 1 ? ` ${D.words.martaMore}` : ''), who);
+  sim.say(passOn(sim, 'marta', first, D.words.marta) + (all_.length > 1 ? ` ${D.words.martaMore}` : ''), who);
 }
 
 /** What is to be seen here of any of it. */
@@ -1076,7 +1087,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef): Cou
     },
     ails: (sim, id) => {
       const h = going(sim) && needOf(sim, id) ? holdAt(sim, id) : undefined;
-      return h ? { own: ownWord(sim, h), look: fill(sim, lookOf(h, needOf(sim, id)!), h) } : null;
+      return h ? { own: () => ownWord(sim, h), look: fill(sim, lookOf(h, needOf(sim, id)!), h) } : null;
     },
     season: (sim, who) => (on(sim) ? ways(sim.content, who, yearNow(sim)!.season)[0] ?? null : null),
     back,
@@ -1090,7 +1101,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef): Cou
     shakes: (sim, who) => ['chill', 'ill'].includes(needOf(sim, sim.state.room) ?? '') && holdAt(sim)?.who === who && !holdAt(sim)?.town,
     journal: (sim) => {
       if (!going(sim)) return [];
-      return wanted(sim).filter(({ h }) => !h.settled && flagOf(sim, `need.${h.id}.told`)).flatMap(({ h, what }) => [cap(h.name), `  ${tellingOf(sim, h, what)}.`, '']);
+      return wanted(sim).filter(({ h }) => !h.settled && flagOf(sim, `need.${h.id}.told`)).flatMap(({ h }) => [cap(h.name), `  ${fill(sim, lookOf(h, needOf(sim, h.id)!), h)}`, '']);
     },
   };
 }

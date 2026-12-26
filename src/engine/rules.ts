@@ -48,7 +48,8 @@ const TESTS: { [K in Kind]?: (sim: Sim, c: Extract<Cond, Record<K, unknown>>) =>
     return Object.entries(sim.state.player.inv).reduce((n, [id, k]) => n + (id.startsWith(pre) ? k : 0), 0) >= (c.n ?? 1);
   },
   gold: (sim, c) => sim.state.player.gold >= silver(sim, c.gold),
-  near: (sim, c) => sim.isNear(c.near, c.d),
+  // (Whoever is asleep is not there to be traded with, whatever they are lying beside.)
+  near: (sim, c) => sim.isNear(c.near, c.d) && !(sim.content.chars[c.near] && sim.busy(sim.content.chars[c.near])),
   quest: (sim, c) => {
     const stage = Number(sim.state.flags[questKey(c.quest)] ?? 0);
     if (c.is !== undefined && stage !== c.is) return false;

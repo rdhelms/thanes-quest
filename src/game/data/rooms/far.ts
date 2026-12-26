@@ -76,6 +76,8 @@ const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' },
 /** Its owners are standing there, and mean no harm. */
 const WATCHED: Cond[] = [{ quiet: false }, ...LET];
 
+const UP_THERE = '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. Out here the ground won\'t take a spade, and if you leave them lying they get up and walk off north, and you never see them again." He has not taken his eyes off you. "Up there they stay where we can see them. Go round."';
+
 export const hangtree: RoomDef = {
   id: 'hangtree',
   mark: 'oak',
@@ -151,14 +153,18 @@ export const hangtree: RoomDef = {
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     // The one whose son would not bring her here.
     { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
-    // Asked, the reavers say whose the dead are, and why they are up there.
+    // Spoken to, the first time, or asked, the reavers say whose the dead are, and why they are up there.
+    {
+      on: ['talk reaver', 'talk bandit'], if: [{ quiet: false }, { not: THAW }, { not: { flag: 'tree.heard' } }],
+      do: [{ set: 'tree.heard' }, { say: UP_THERE }],
+    },
     {
       on: ['ask reaver *', 'ask bandit *', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, ...LET, { not: CUT }],
       do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. They pulled at those ropes night and day, to get north. Then one night they stopped." He looks up at them. "We put them there to keep them. Not one of us wants to be the first with a knife."' }],
     },
     {
       on: ['ask reaver *', 'ask bandit *', 'ask reaver', 'ask bandit', 'talk reaver tree', 'talk reaver wight'], if: [{ quiet: false }, { not: THAW }],
-      do: [{ say: '"My mother\'s up there," says the big man in the fur cloak. "And Ketil\'s boy, and Orm, and the rest. Out here the ground won\'t take a spade, and if you leave them lying they get up and walk off north, and you never see them again." He has not taken his eyes off you. "Up there they stay where we can see them. Go round."' }],
+      do: [{ set: 'tree.heard' }, { say: UP_THERE }],
     },
     { on: ['read name', 'read inscription', 'read tree'], do: [{ say: 'ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. And more, further up, cut by somebody who had to climb to do it.' }] },
     { enter: true, if: [{ flag: 'tree.cut' }], do: [{ show: 'laid' }] },
@@ -182,9 +188,9 @@ export const hangtree: RoomDef = {
     { on: ['bury', 'bury *'], if: [{ not: CUT }], do: [{ say: 'They would have to come down out of the tree first.' }] },
     {
       on: ['bury', 'bury *', 'dig wight', 'dig bones'], if: [{ quiet: false }],
-      do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones.\n\n"That\'s her seen to," says the big man in the fur cloak, when it is done. He stays where he is, and the others go and see to the fire.' }],
+      do: [{ set: 'tree.buried' }, { set: 'tree.dug' }, { sound: 'quest' }, { say: 'The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones.\n\n"That\'s her seen to," says the big man in the fur cloak, when it is done. He stays where he is, and the others go and see to the fire.' }],
     },
-    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
+    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { set: 'tree.dug' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
     // Taken in front of the people it belongs to: they see it done, and it can be put back.
@@ -272,6 +278,7 @@ export const dolmen: RoomDef = {
       do: [{ set: 'hero.pose', to: 'sit' }, { run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
     },
     { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The bare rock under the capstone gives up everybody who ever waited on it, side by side, in the places they have worn: all of them with their backs to the one stone and their faces up.' }] },
     { on: ['push table', 'push menhir', 'pull table'], do: [{ say: 'You lean on it. It has stood through everything the sky could think of for longer than there have been people to lean on it.' }] },
   ],
 };

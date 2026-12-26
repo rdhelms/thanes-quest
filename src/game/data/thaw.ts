@@ -18,8 +18,8 @@ export const thaw: ThawDef = {
   climbs: 3 * DAY,
   heights: ['crags', 'pass'],
   // These have pictures of their own for it; and far enough north, words.
-  own: ['village', 'farm', 'barrow', 'northgate', 'oldroad', 'windend', 'hanging', 'hollow'],
-  told: ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'],
+  own: ['village', 'farm', 'barrow', 'northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'],
+  told: ['northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'],
   // Common scenery, which reads the same wherever it stands, the far north too.
   plain: [
     ['A boulder under a cap of snow, where the ice left it a long time ago.', 'A boulder, wet and black, where the ice left it a long time ago.'],
@@ -367,6 +367,8 @@ export const thaw: ThawDef = {
     ['Peaks all round', 'Mountains all round, still white'],
     ['Blown thin over the ice, so the lake shows through like a bruise.', 'Thin and wet over the ice, so the lake shows through like a bruise.'],
     // --- What is drawn and found all over, and in the valley
+    ['says the girl, in the snow, with blue hands', 'says the girl, wet to the knees, with blue hands'],
+    ['there are frostcaps under that snow.', 'there are frostcaps coming up in that.'],
     ['A fence of split rails, half buried, that keeps nothing in or out now but snow.', 'A fence of split rails, leaning whichever way the snow left it.'],
     ['Wolves at a kill, out on the snow.', 'Wolves at a kill, out in the open.'],
     [/(is|are) scraping at the snow for what is under it\./g, '$1 grazing on whatever has come up.'],

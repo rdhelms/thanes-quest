@@ -7,6 +7,7 @@ import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit,
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
+import { without } from './directions';
 import { toldAt } from './glimpse';
 import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
@@ -26,7 +27,7 @@ import { priced } from './price';
 import { PW, Recent, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import { countryOf } from './works';
-import type { LayerDef, PropDef,
+import type { CharDef, LayerDef, PropDef,
   GearSlot, Kept,
   ActorState, Board, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
@@ -349,7 +350,7 @@ export class Sim {
 
   /** `who` names the speaker, when somebody is speaking. */
   say(text: string, who?: string, held?: boolean): void {
-    text = this.told(text);
+    text = this.seemly(this.told(text), who);
     const e: SimEvent = { t: 'say', text, who };
     if (held) this.held.add(e);
     this.tell(e);
@@ -360,7 +361,38 @@ export class Sim {
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {
-    return priced(this, thawed(this, toldAt(text, this.state.room, flags)));
+    return priced(this, thawed(this, toldAt(this.gravely(text), this.state.room, flags)));
+  }
+  /** A line that could be said anywhere, and is a joke, as it is said beside the dead. */
+  private gravely(text: string): string {
+    const g = this.content.grave;
+    if (!g) return text;
+    const as = g.says[text] ?? Object.entries(g.starts).find(([k]) => text.startsWith(k))?.[1];
+    return as && g.when.some((c) => all(this, c)) ? as : text;
+  }
+  /** The hero has spoken with them, at least once. */
+  met(id: string): boolean {
+    return [`${id}.met`, `word.s.${id}`, `did.ask.${id}.talk`].some((k) => this.state.flags[k] !== undefined);
+  }
+  /** What is said of somebody who is not to be had out of what they are at (asleep, say), instead of whatever they would have said. */
+  busy(def: CharDef): string | undefined {
+    return def.busy?.find((b) => all(this, b.if))?.say ?? this.asleep(def.id);
+  }
+  /** What is said of somebody put to sleep today (see country.ts), until the next morning. */
+  asleep(id: string): string | undefined {
+    const day = this.state.flags[`asleep.${id}`];
+    return day !== undefined && day === this.state.flags['year.day'] ? this.content.country!.words.asleep.replaceAll('%w', this.content.chars[id].name.split(' ')[0]) : undefined;
+  }
+  /**
+   * What somebody says, without what they cannot be doing just now (Content.doing): the clause of a
+   * stage direction that has it, or the whole of it where that is all there is.
+   */
+  private seemly(text: string, who?: string): string {
+    const d = this.content.doing;
+    if (!d || !text.includes('"')) return text;
+    const by = who ? Object.values(this.content.chars).find((c) => c.name === who)?.id : undefined;
+    const not = Object.entries(d).filter(([id]) => (by ? id === by : id === this.talking || text.includes(id[0].toUpperCase() + id.slice(1))) && this.rs?.actors.some((a) => a.kind === 'npc' && a.ref === id)).flatMap(([, l]) => l.filter((x) => all(this, x.if)).map((x) => x.not));
+    return not.length ? without(text, not) : text;
   }
   /** A text as it would be told here, for looking through: nothing is settled by it, since nobody has been told. */
   wouldTell(text: string): string {
@@ -891,6 +923,7 @@ export class Sim {
     for (const a of this.rs?.actors ?? []) {
       const def = a.kind === 'npc' ? this.placeOf(a.ref) : undefined;
       if (def?.pose && !(a.ai.placed > 0)) [a.act, a.dir] = [def.pose, def.dir ?? 'down'];
+      else if (a.kind === 'npc' && this.asleep(a.ref)) a.act = 'sit';
     }
   }
 
@@ -1241,11 +1274,16 @@ export class Sim {
   /** The shut side last walked at, so that it is said once. */
   private triedShut = '';
 
-  /** That a side of the picture has no way out of it, and which way round there is. */
+  /** That a side of the picture has no way out of it, and why, and which way round there is. */
   noWay(side: Side): string {
     const words = { n: 'north', s: 'south', e: 'east', w: 'west' };
     const round = waysRound(this.content, this.state.room, side);
-    return this.text('noWay', words[side]) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
+    const { shut, scene } = this.room;
+    const told = shut?.[side];
+    const why = typeof told === 'string' ? told : told?.find((t) => all(this, t.if))?.text;
+    // A wall drawn along that side is its own reason.
+    const rock = scene.kind === 'outdoor' && scene.props.some((p) => p.t === 'scarp' && p.v?.includes(side));
+    return (why ?? this.text(rock ? 'noWayRock' : 'noWay', words[side])) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */
@@ -1257,8 +1295,8 @@ export class Sim {
     const ny = p.y + dy;
     const leave = (side: Side, to: string | undefined, x: number, y: number, dir: Dir): boolean => {
       if (!to) {
-        // Once each time in: whoever walks at a shut side is told, and told which way goes round.
-        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side && waysRound(this.content, this.state.room, side).length) {
+        // Once each time in: whoever walks at a shut side is told why it is shut, and which way goes round.
+        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side) {
           this.triedShut = this.state.room + side;
           this.note(this.noWay(side));
         }
@@ -1375,6 +1413,10 @@ export class Sim {
       if (def?.pose) {
         a.act = def.pose;
         a.dir = def.dir ?? 'down';
+        continue;
+      }
+      if (this.asleep(a.ref)) {
+        a.act = 'sit';
         continue;
       }
       if (a.wait > 0) {

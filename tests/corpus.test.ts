@@ -33,7 +33,7 @@ describe('what play testers typed', () => {
   });
 
   it('says where somebody is, who is asked for and is not here', () => {
-    const sim = at('ford', ['met.halla', 'hearth.lit']);
+    const sim = at('ford', ['halla.met', 'hearth.lit']);
     expect(said(sim, 'where is halla')).toMatch(/not here, but at the inn/);
     expect(said(sim, 'where is the king of spain')).toBe(content.text.whereNot);
   });

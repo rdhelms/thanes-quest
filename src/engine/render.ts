@@ -4,7 +4,7 @@
 import { above, below, type Beyond } from './beyond';
 import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
 import { charSprite, type Facing, type Sprite } from './doll';
-import { drawText, wrap } from './font';
+import { ROW, drawText, notePages, wrap } from './font';
 import { depthOf, made, parseWild, roomOf } from './frontier';
 import { ICONS } from './icons';
 import { bayer4, clamp, hash2, mix, vnoise } from './noise';
@@ -97,7 +97,7 @@ export class Renderer {
   night = 0;
   /** The message box on screen, if any: it is not dimmed by night. */
   overlay: { x: number; y: number; w: number; h: number } | null = null;
-  /** The first of nine rows at the foot of the picture borrowed for words, or -1: not dimmed by night either. */
+  /** The first of the rows at the foot of the picture borrowed for words, or -1: not dimmed by night either. */
   band = -1;
   /**
    * How many columns of the picture to show, at most. A phone held upright is narrow: there the
@@ -908,7 +908,7 @@ export class Renderer {
         const on = i === m.sel;
         if (on) this.fill(o.x - 2, y - 1 - ((pitch - 9) >> 1), cols * 8 + 4, pitch, UI.black);
         // A quiet row (the end card's invitation to say what you thought) is there, but does not ask.
-        drawText(fb, SW, o.x, y, (on ? '> ' : '  ') + it.slice(0, 35), on ? UI.white : m.quiet?.includes(i) ? UI.dim : UI.black);
+        drawText(fb, SW, o.x, y, (on ? '> ' : '  ') + it.slice(0, ROW), on ? UI.white : m.quiet?.includes(i) ? UI.dim : UI.black);
       });
       // Small arrows at the right-hand edge say there are more rows above or below.
       const ax = o.x + cols * 8 + 1;
@@ -1368,16 +1368,14 @@ export class Renderer {
     drawText(fb, SW, 0, PIC_Y + PH + 8, shown + cursor, UI.grey);
     if (shell.noteText !== this.noteSeen || shell.noteUntil !== this.noteTill) [this.noteSeen, this.noteTill, this.noteFrom] = [shell.noteText, shell.noteUntil, shell.uiTick];
     if (shell.uiTick < shell.noteUntil) {
-      // A long hint takes a second line, borrowed from the foot of the picture; a longer one
-      // still is shown two lines at a time, each for its share of the time the whole is shown.
-      const lines = wrap(shell.noteText, 40);
-      const pages: string[][] = [];
-      for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
-      const share = (shell.uiTick - this.noteFrom) / Math.max(1, shell.noteUntil - this.noteFrom);
-      const total = lines.join('').length;
-      let at = share * total;
-      const note = pages.find((pg) => (at -= pg.join('').length) < 0) ?? pages[pages.length - 1] ?? [];
-      if (note.length > 1) this.fill(0, PIC_Y + PH - 9, SW, 9, UI.black), (this.band = PIC_Y + PH - 9);
+      // A long hint takes more lines, borrowed from the foot of the picture; one longer than
+      // those is shown a part at a time, each for its share of the time the whole is shown.
+      const pages = notePages(shell.noteText, 40);
+      const size = pages.map((pg) => pg.join('').length);
+      let at = ((shell.uiTick - this.noteFrom) / Math.max(1, shell.noteUntil - this.noteFrom)) * size.reduce((n, l) => n + l, 0);
+      const note = pages.find((_, i) => (at -= size[i]) < 0) ?? pages[pages.length - 1];
+      const over = (note.length - 1) * 8 + 1;
+      if (note.length > 1) this.fill(0, PIC_Y + PH - over, SW, over, UI.black), (this.band = PIC_Y + PH - over);
       note.forEach((l, i) => drawText(fb, SW, 0, PIC_Y + PH - (note.length - 1 - i) * 8, l, UI.gold));
     }
     // Runewords the player knows, and how long until each can be spoken again.

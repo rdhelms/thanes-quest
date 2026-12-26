@@ -339,6 +339,7 @@ export const chars: Record<string, CharDef> = {
     look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour about her. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
     lookWhen: [
       { if: [THAW], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back. She has lost the muffler somewhere and does not seem to miss it.' },
+      { if: [FEAST], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, still on her stool by the pallet, with one hand on the furs. It goes up and down with them.' },
       { if: [LIT], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with her mending in her lap. She has the look of somebody who has slept, once, and means to be sparing with it.' },
       { if: [{ flag: 'marta.stopped' }], look: 'Marta Coldhand has both her hands on the girl, and is looking at you. Her lips are still.' },
       { if: [{ knows: 'word:iska' }], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, on a stool by the pallet with one hand flat on the furs. Her lips move. You know the word.' },
@@ -457,6 +458,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"She lives down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
+        { if: [{ any: [FEAST, { flag: 'hall.thaw' }] }], say: `"Work." She almost smiles. "Not tonight."` },
         // She pays for what is finished, and that is not until the old reaver's mother is under her stone.
         { if: [...OWED, { flag: 'bier.light' }], say: `"They're at the ford, and he won't bring her over without you. See her home first," says Marta. "Then I'll pay you."` },
         { if: OWED, say: `"First light," says Marta. "At the ford. When she's under her stone, I'll pay you."` },
@@ -1617,7 +1619,7 @@ export const chars: Record<string, CharDef> = {
       barrow: `"I'm not going in there. I'll be put in there, eventually, and I'll complain the whole way."`,
       wolf: `"Wolves leave me be. I smell of things they don't eat."`,
       ragna: [
-        { if: [RAGNA_KNOWN], say: `"Ragna Toft. She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof." Runa almost smiles. "I'd not thought of her in fifty years."` },
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft. She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof." Runa almost smiles. "I'd not thought of her in fifty years."`, do: [{ set: 'whistle.told' }] },
       ],
       tarn: [
         { if: [AMULET], say: `"He's got it back, has he? Then he'll stop going down to that shore every morning, and come out here to argue with me instead. Wonderful."` },

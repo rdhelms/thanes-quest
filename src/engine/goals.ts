@@ -109,7 +109,7 @@ export function renown(sim: Sim): Renown {
 }
 
 /** A title as it is said in a sentence. */
-export const inText = (title: string): string => title[0].toLowerCase() + title.slice(1);
+export const inText = (title: string): string => title.toLowerCase();
 
 /** Every so often: feats done since last time are said to be done, and so is a step up in renown. */
 export function goalsTick(sim: Sim): void {

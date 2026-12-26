@@ -19,6 +19,8 @@ const MEAT: Cond = { any: ['venison', 'hare', 'char', 'ptarmigan', 'smokedmeat']
 /** Said another way: read before anything else is. */
 const said: PlainLine[] = [
   // Trying is doing, and helping with a thing is doing it.
+  { like: /^ask (?:her|the woman|woman) (?:for |about )?(?:the |her )?(?:boy'?s? name|name of the boy|son'?s? name|who (?:he|the boy) is)$/, if: [at('hollow')], as: 'ask woman about boy' },
+  { like: /^look at (?:the )?(?:sleeping|sleepy|frightened|cold) (?:person|people|man|woman|one|ones|folk)$/, as: 'look at people' },
   { like: /^(?:i )?(?:try to|attempt to|try and) (.+)$/, as: '$1' },
   { like: /^help (?:(?:him|her|them|asgerd|the \w+|to) )*(dig|bury|pull|push|lift|carry|cut|light|mend|stack|build|drag|move)\b(.*)$/, as: '$1$2' },
   { like: /^(?:say|tell (?:them|him|her)) (?:good ?bye|farewell|bye) to (.+)$/, if: [at('barrow'), { flag: 'bier.buried' }], say: 'You say it. There is nobody up here to hear it but the ones it was meant for.' },
@@ -26,6 +28,10 @@ const said: PlainLine[] = [
   { like: /^(?:say )?(?:good ?bye|farewell|bye)(?: to)? (.+)$/, as: 'bye $1' },
   { like: /^say (?:that )?(my name (?:is|'s) .+)$/, as: '$1' },
   { like: /^say friend$/, if: [at('barrow')], say: 'You say it to the door, in as friendly a way as you can. It is not that sort of door.' },
+  // Something said about an old word is not the saying of it.
+  { like: /^(?:say|tell (?:them|him|her|(?:the )?\w+)) (?:that )?(?:the word )?(?:veth|iska|sol|orun) (?:is|means|was|will|would|does|has)\b.+$/, say: 'You get as far as the word, and stop there. There is no telling anybody about it without saying it.' },
+  // The horn box is the coal, to anybody holding it.
+  { like: /^(.*\b)(?:horn )?box\b(.*)$/, if: [at('hollow'), { has: 'ember' }], as: '$1coal$2' },
   // An old word by another name for it, and one said with something held up.
   { like: /^((?!.*\babout\b)(?:.* and (?:then )?)?(?:say|speak|shout|whisper|call|tell)\b.*?)\b(?:the )?(?:sun'?s (?:own )?(?:name|word)|(?:name|word) of the sun)\b(.*)$/, if: [{ knows: 'word:sol' }], as: '$1sol$2' },
   { like: /^(.* and (?:then )?)?(?:say|speak|shout|whisper|call)(?: out)? (?:the )?(?:old )?(?:word )?(veth|iska|sol|orun)\b(.*)$/, as: '$1say $2$3' },
@@ -70,7 +76,7 @@ const said: PlainLine[] = [
   // The hall, while it is cold: what Marta is doing, asked in any words.
   { like: /^(?:(?:ask|tell) (?:marta|elder|the elder|her) )?(?:about )?(?:what (?:she is|she's|are you|you are|you're|is she) (?:saying|muttering|whispering|counting|doing)|(?:her|your) lips|the muttering)$/, if: [at('hall'), COLD], as: 'ask marta about word' },
   { like: /^(?:what (?:are you|is she) (?:saying|muttering|whispering|counting))$/, if: [at('hall'), COLD], as: 'ask marta about word' },
-  { like: /^(?:accuse (?:marta|elder|the elder|her)|(?:tell marta )?(?:you are|you're|she is|she's) (?:holding|keeping|killing|freezing) (?:her|tova|the girl)(?: here)?|let (?:her |tova |the girl )?go)$/, if: [at('hall'), COLD], as: 'tell marta to let go' },
+  { like: /^(?:accuse (?:marta|elder|the elder|her)|(?:tell marta )?(?:you are|you're|she is|she's) (?:holding|keeping|killing|freezing) (?:her|tova|the girl)(?: here)?|(?:(?:tell|ask|beg|get) (?:marta|elder|the elder) to )?let (?:her |tova |the girl |the child )?go|(?:tell|ask) (?:marta|elder|the elder|her) (?:to )?(?:let|leave) (?:her|tova|the girl|the child) (?:be|alone))$/, if: [at('hall'), COLD], as: 'tell marta to let go' },
   { like: /^(look at|lie on|sit on|touch) (?:the )?bed$/, if: [at('hall'), COLD], as: '$1 pallet' },
   { like: /^(?:look (?:at|in)|open|take) (?:the )?(?:horn )?box$/, if: [at('hall'), { flag: 'thaw.home' }, not({ has: 'ember' })], say: 'Marta has the horn box again. It is on the bench beside her, shut, and she does not offer it.' },
   { like: /^ask (?:marta|elder|the elder) about her$/, if: [at('hall')], as: 'ask marta about tova' },
@@ -82,12 +88,20 @@ const said: PlainLine[] = [
   { like: /^(?:biscuit|door|big wolf|even)$/, if: [{ near: 'tova', d: 200 }, { flag: 'tova.n', min: 1 }], say: '"That\'s you," says Tova, and nods.' },
   { like: /^biscuit$/, if: [{ flag: 'tova.n', min: 1 }], say: 'You try the name on, with nobody listening. It is growing on you.' },
   { like: /^biscuit$/, if: [at('inn')], say: '"Not till there\'s flour," says Halla.' },
-  { like: /^(?:say )?biscuits?$/, say: 'There is not one to be had this side of the thaw.' },
+  { like: /^(?:(?:say|throw|give|eat|take|find|make|bake) )?(?:the |a |my |some )?biscuits?(?: (?:to|at) .+)?$/, say: 'There is not one to be had this side of the thaw.' },
   // The hollow: she hears nothing, and then she does.
   { like: /^(?:tell|ask) (?:her|woman|the woman)(?: to stop| she can stop| that she can stop|(?: about)? .+)$/, if: [at('hollow'), BROKEN, { near: 'kneeler', d: 400 }], say: 'You say it. She has stopped, and there is nothing in her face but the quiet. You think that she hears you, and that she is too tired to do anything about it.' },
   { like: /^(?:tell|ask) (?:her|woman|the woman) (?:about |that |to |she |his |her |what |who |why ).*$/, if: [at('hollow'), HELD, { flag: 'hollow.joined' }], say: 'You cannot tell her that and say the word as well, and you have the weight of it now. She looks at you as if she knew what it was.' },
   { like: /^(?:tell|ask) (?:her|woman|the woman) (?:about|that|to|she|his|her|for|name|what|who|why)\b.*$/, if: [at('hollow'), HELD], say: ['You tell her, close to her ear. Her eyes move, once, toward your voice. Her lips do not stop for it.', 'You say it to the side of her face. She cannot stop to answer. If she could stop, there would be no need to tell her anything.'] },
-  { like: /^(?:put|lay|wrap) (?:the |my |a )?(?:\w+ )?cloak (?:on|over|round|around) (?:her|the woman|woman|her shoulders)$/, if: [at('hollow'), HELD], as: 'cover woman' },
+  { like: /^(?:put|lay|wrap|throw|spread|drape|tuck) (?:the |my |a )?(?:\w+ )?(?:cloak|coat) (?:on|over|round|around|about) (?:her|the woman|woman|her shoulders)$/, if: [at('hollow'), HELD], as: 'cover woman' },
+  // A cloak put over anybody; and a thing held out to them, or held out to whoever is there.
+  { like: /^(?:put|lay|wrap|throw|spread|drape|tuck) (?:my |the |a )?(?:\w+ )?(?:cloak|coat) (?:on|over|round|around|about) (.+?)(?:'s shoulders)?$/, as: 'cover $1' },
+  { like: /^(?:wrap|cover) (.+) (?:in|with|up in) my (?:\w+ )?(?:cloak|coat)$/, as: 'cover $1' },
+  { like: /^(?:hold|reach|stretch|put) out (?!(?:my |your |a |an |the |one )?(?:empty |open )?(?:hands?|arms?|fingers?|ring|torch|lantern|lamp)\b)(.+) (?:to|toward|towards|for) (.+)$/, as: 'give $1 to $2' },
+  { like: /^(?:put|lay|set|place) (.+) (?:beside|next to|in front of|before|at the feet of) ((?:the )?(?:\w+ )?(?:her|him|them|boy|son|mother|marta|elder|tova|girl|child|woman|man|reaver|reavers|chief|runa|asgerd|herb-wife))$/, as: 'give $1 to $2' },
+  { like: /^hold (?!on\b|out\b|up\b|still\b)(.+) out (?:to|toward|towards|for) (.+)$/, as: 'give $1 to $2' },
+  { like: /^(?:hold|reach|stretch|put) out (?!(?:my |your |a |an |the |one )?(?:empty |open )?(?:hands?|arms?|fingers?|ring|torch|lantern|lamp)\b)(.+)$/, as: 'give $1' },
+  { like: /^hold up (?!(?:my |your |a |an |the |one )?(?:empty |open )?(?:hands?|arms?|fingers?|ring|torch|lantern|lamp|sky)\b)(.+)$/, as: 'give $1' },
   // An embrace, given in any of the ways people give one.
   { like: /^(?:give|have) (?:me |us )?(?:a |an )?(?:\w+ )?(?:hug|cuddle|embrace)$/, as: 'hug' },
   { like: /^give (.+?) (?:a |an )?(?:\w+ )?(?:hug|cuddle|embrace)$/, as: 'hug $1' },
@@ -96,6 +110,29 @@ const said: PlainLine[] = [
   // The two roads of the valley with tracks across them, followed.
   { like: /^(?:follow|track)(?: tracks)?$/, if: [at('wild_0_1')], say: 'You follow them up off the path, as far as the first of the rocks. There they come apart: five of them, going five ways, not hurrying. You go back down to the road before it gets any quieter.' },
   { like: /^(?:follow|track)(?: tracks)?$/, if: [at('wild_-2_1')], say: 'You follow the grooves in under the trees. Whoever it was went round the thick of the pines, and stopped, and went on, and came out by the path again further down, still going south. They were keeping out of sight of the road.' },
+  // Fenn's hut, from outside it, by whoever it belongs to.
+  { like: /^(?:enter|go in(?:to|side)?|walk in(?:to)?|visit|go to|walk to) (?:the |his |old )?(?:fenn'?s?|hermit'?s?|house|hut)(?: (?:hut|house|place|home))?$/, if: [at('tarn'), not({ near: 'fenn', d: 600 })], as: 'enter hut' },
+  { like: /^(?:go|walk|head) (?:back )?to (?:the |old )?(?:fenn|hermit)'?s (?:hut|house|place|home)$/, as: 'go to the frozen tarn' },
+  // Stairs, under the ground.
+  { like: /^(?:go|climb|walk|head) (?:down|deeper|further down|lower)(?: (?:the )?(?:stairs?|steps|way))?$|^down$|^descend$/, if: [{ thing: 'passage' }, { at: ['crypt_*', 'vault_*'] }], as: 'enter passage' },
+  { like: /^(?:go|climb|walk|head) (?:back )?up(?: (?:the )?(?:stairs?|steps|way))?$|^up$|^ascend$/, if: [{ at: ['crypt_*'] }], as: 'leave' },
+  { like: /^whistle(?: (?:through|with) (?:my |two )?fingers)?$/, if: [{ flag: 'whistle.told' }], say: 'You put two fingers in your mouth and get mostly spit, and then, all at once, you do not. It comes back off the hills twice.' },
+  // The breath of a child who has nearly stopped.
+  { like: /^(?:feel|listen (?:to|for)|check|look at|watch|find) (?:for )?(?:the |her |tova's |girl's |the girl's )?(?:breath|breathing|pulse|heart|heartbeat)$|^check (?:on )?(?:her|the girl|tova)$/, if: [at('hall'), { not: { flag: 'hearth.lit' } }], as: 'listen to girl' },
+  { like: /^ask (?:marta |her |the elder )?(?:about|if) (?:dying|death|(?:she|tova|the girl) (?:is|will|might) (?:die|dying|live|dead))$/, if: [at('hall'), { not: { flag: 'hearth.lit' } }], as: 'ask marta about tova' },
+  // Those on watch, spoken to when nobody is standing in the road.
+  { like: /^(?:tell them )?(?:your|the|their) watch is (?:over|done|ended)$|^(?:tell them (?:to )?)?(?:rest now|stand down|go home|you can (?:rest|go|go home|sleep|stand down))$/, if: [at('northgate')], as: 'relieve guard' },
+  { like: /^(?:talk to|speak to|greet|thank|say goodbye to) (?:the )?(?:guards?|dead|dead men|them)$/, if: [at('northgate'), { flag: 'gate.open' }], say: 'You say it into the dark of the nearer doorway, and wait a moment, and go on standing there. They have gone in.' },
+  { like: /^(?:read|look at|study|open) (?:(?:(?:the|his|all the|all his|some|any|one of the|one of his) )?(?:\w+ )?books(?! of)|(?:an?|another|any|some|one|every) (?:\w+ )?book|the (?:red|blue|green|black|big|old|locked|other|next|top|first|last) book)(?: (?:about|on) .+)?$/, if: [at('hut')], as: 'look at shelves' },
+  { like: /^(?:take|borrow|steal|get|pick up) (?:an?|another|any|some|one of the|all the|his) (?:\w+ )?books?$/, if: [at('hut'), { any: [{ has: 'tomeFlame' }, { knows: 'flame' }] }], say: 'You take one down, and put it back again in the gap it left. They are kept in some order, and whoever keeps them would know.' },
+  { like: /^(take|get|pick|pick up|gather|eat) (?:the |some )?(?:glowing )?mushrooms?$/, if: [{ thing: 'glowcap' }], as: '$1 glowcaps' },
+  { like: /^(.*)\b(?:far|next|other|lower) stairs?$/, as: '$1stair' },
+  { like: /^read (?:the )?other (.+)$/, as: 'read $1' },
+  { like: /^(?:put|lay) (?:the )?(?:silver|coins?|money) back(?: .+)?$/, if: [not({ flag: 'tree.looted' })], say: 'You think about it, and it stays in your purse.' },
+  { like: /^(?:wish|make a wish) for (?!less snow).+$/, say: 'You wish, briefly and hard. Nothing changes, which is the usual arrangement.' },
+  { like: /^(?:put|lay) (?:the |a |his |its )?(?:body|bones|dead man|corpse|dead) (?:back )?(?:in|into|to rest|down|on) ?(?:.*)$/, if: [not(BROKEN), { any: [{ thing: 'wight' }, { thing: 'bones' }, { thing: 'coffin' }] }], say: 'It would not stay. That is the trouble with all of them.' },
+  { like: /^buy (?:an? |the )?pot and (?:an? |the )?recipe\b.*$/, as: 'buy pot' },
+  { like: /^(?:ask|tell|invite) (?:them|him|her|the \w+) to (?:come|go|move|walk|settle|live)\b.*$/, if: [{ quiet: false }, { any: [{ thing: 'bandit' }, { thing: 'reaver' }] }], as: 'tell them there is a farm that needs hands' },
   // Things by the names people give them.
   { like: /^(.*)\bhide book\b(.*)$/, as: '$1book$2' },
   { like: /^(look at|take|get|grab|pick up|reach for) (?:the |that )?(?:shiny|shining|glinting|bright|gold|golden) thing$/, if: [at('tarn')], as: '$1 glint' },
@@ -146,7 +183,8 @@ const said: PlainLine[] = [
   { like: /^(?:wave|swing|shake) (?:the |my |a )?torch at (.+)$/, as: 'swing the torch' },
   { like: /^(?:pet|stroke|pat) (?:the )?ash$/, if: [at('inn', 'hall'), not({ near: 'ash', d: 600 }), not({ has: 'dog' })], say: 'Ash is not here to be petted. The other kind is hot.' },
   { like: /^(?:cross|go over|go across|walk over|walk across|walk on) (?:the )?(?:plank )?bridge$/, if: [at('ford')], as: 'north' },
-  { like: /^(go|walk|head|run) to (?:the )?town$/, as: '$1 to hollowmere' },
+  { like: /^(go|walk|head|run) to (?:the )?town$/, if: [not(at('windend', 'hanging', 'hollow', 'farroad'))], as: '$1 to hollowmere' },
+  { like: /^(go|walk|head) (?:back )?home$/, if: [at('farroad', 'fartown'), not({ flag: 'home.at' })], as: '$1 to hollowmere' },
   { like: /^claim (?:the )?toll-?house$/, as: 'mend roof' },
   { like: /^catch (.+)$/, as: 'take $1' },
   // Names and cutting them.
@@ -202,6 +240,9 @@ const said: PlainLine[] = [
   { like: /^(?:tell|ask) (?:chief|the chief|him|big man|the big man|reaver|the reaver) about ragna$/, if: [at('hangtree'), { quiet: false }, not({ flag: 'bier.buried' }), { flag: 'bier.fought' }], say: '"Toft\'s mother. We heard about the sledge," says the big man in the fur cloak, and that is all he says.' },
   { like: /^(?:tell|ask) (?:chief|the chief|him|big man|the big man|reaver|the reaver) about ragna$/, if: [at('hangtree'), { quiet: false }, not({ flag: 'bier.buried' }), not({ flag: 'bier.fought' })], say: '"Toft\'s mother," says the big man in the fur cloak. "He\'s hauling her south himself. That\'s his to do." He looks up into the boughs, and not at you.' },
   { like: /^ask (?:chief|the chief|him|big man|the big man) about (.+)$/, if: [at('hangtree'), { quiet: false }], as: 'ask reaver about $1' },
+  // Rest, or the way north, or the ground, offered to those who hung them there.
+  { like: /^(?:tell|offer|promise|give|say to|ask) (?:to )?(?:the )?(?:reavers?|reaver chief|chief|him|them|big man)\b.*\b(?:rest|peace|lay|laid|free|set (?:her|them) free|sleep|bury|help|grave)\b.*$|^offer (?:them |him |her )?(?:rest|peace|help)\b.*$/, if: [at('hangtree'), { quiet: false }, HELD], say: '"If you know where there\'s any of that," says the big man in the fur cloak, "go and fetch it." He looks up. "We\'ll be here."' },
+  { like: /^(?:tell|offer|promise|give|say to|ask) (?:to )?(?:the )?(?:reavers?|reaver chief|chief|him|them|big man)\b.*\b(?:rest|peace|lay|laid|free|set (?:her|them) free|sleep|bury|help|grave)\b.*$|^offer (?:them |him |her )?(?:rest|peace|help)\b.*$/, if: [at('hangtree'), { quiet: false }, not({ flag: 'tree.cut' })], as: 'ask reaver about tree' },
   { like: /^ask asgerd about (?:her )?mother$/, as: 'ask asgerd about the dead' },
   { like: /^ask asgerd (?:about )?(?:going home|the way home|home|the thaw|thaw|leaving|what (?:she|you) will do(?: now)?|when (?:she|you|they) (?:will |are |is )?(?:go|leave|going|leaving).*)$/, if: [BROKEN], as: 'talk to asgerd' },
   { like: /^ask marta about (?:the )?(?:last|old|other) thane$/, as: 'ask marta about cup' },
@@ -209,6 +250,13 @@ const said: PlainLine[] = [
 
 /** What nothing else had an answer to but a refusal. */
 const instead: PlainLine[] = [
+  { like: /^(?:throw|lob|toss|shy) (?:a |the |one |another )?snowballs? (?:at|to) .+$/, say: 'You pack one and throw it. It goes wide, and bursts without a sound.' },
+  { like: /^tell (?:some |the |my |any )?news$/, if: [{ not: { thing: 'person' } }], say: 'There is nobody here to tell.' },
+  { like: /^look for (?:the |a |any )?(?:\w+ )?(?:woman|man|girl|boy|people|person|anybody|anyone|somebody|her|him|them)$/, say: 'You look about you. There is nobody of that sort here.' },
+  { like: /^read$/, if: [{ thing: 'cairn' }], as: 'look at cairn' },
+  { like: /^read$/, if: [{ thing: 'sign' }], as: 'read sign' },
+  { like: /^offer (?:to help|(?:them |him |her )?(?:my )?help)(?: .+)?$/, as: 'help them' },
+  { like: /^offer to (?!help\b|talk\b)(.+)$/, as: '$1' },
   { like: /^(?:go|walk|step|get) (?:in|inside)$|^enter$/, if: [at('farm')], as: 'enter farmhouse' },
   { like: /^say (?:i am |i'm |im )?(?:sorry|so sorry)(?: to (.+))?$/, if: [at('hangtree'), { quiet: false }, HELD], say: '"Go round," says the big man in the fur cloak. He says it less loudly than the last time.' },
   { like: /^say (?:i am |i'm |im )?(?:sorry|so sorry)(?: to (.+))?$/, if: [at('hangtree'), { quiet: false }], say: 'The big man in the fur cloak nods, once, without turning round.' },
@@ -273,15 +321,14 @@ const instead: PlainLine[] = [
   { like: /^ask (?:to|if i can|if i may|can i|may i) .*(?:share|warm|sit|stay|sleep|fire|roof).*$/, if: [{ quiet: false }, { thing: 'reaver' }], as: 'talk to reaver' },
   { like: /^ask (?:to|if i can|if i may|can i|may i) .*(?:share|warm|sit|stay|sleep|fire|roof).*$/, if: [{ quiet: false }, { thing: 'bandit' }], as: 'talk to bandit' },
   { like: /^tell (?:them|the (?:dead|walkers)) .+$/, if: [here('walldead')], say: 'You tell them. You say it to the backs of their heads, all along the row, and it is the rock they go on listening to.' },
-  { like: /^(?:wish|make a wish)(?: for)? .+$/, say: 'You wish, briefly and hard. Nothing changes, which is the usual arrangement.' },
   { like: /^(?:pet|hug|stroke|talk to|speak to|greet) (?:the )?(?:stall ?woman|stall ?keeper|woman at the stall|cheese ?woman|seller)$/, as: 'talk to woman' },
   { like: /^(?:pull|push|drag|move|lift) (?:the |on the |at the )?(?:sledge|sled)$/, if: [{ near: 'asgerd', d: 600 }], say: 'You put your shoulder to it beside hers. It moves a hand\'s breadth, and the runners sink to the wood. "Dry ground," says Asgerd. "I said."' },
   { like: /^(?:chop|cut|split) (?:the |some |up )?(?:wood|beams?|timbers?|logs?)$/, if: [{ near: 'asgerd', d: 600 }], say: '"That\'s been cut once," says Asgerd. "It was somebody\'s stairs. We\'ll burn it the length it is."' },
   { like: /^chop (?:the |some )?(?:wood|logs?)$/, say: 'What there is here to chop has been chopped.' },
-  { like: /^(?:talk|speak|sing) to (?:the )?(?:sheep|ewe|ewes|birds?|raven|crow|deer|stag|hare|dog|wolf|wolves|bear)$/, if: [CALM, { quiet: true }], say: 'You tell it how things are going. It hears you out, which is more than most would.' },
+  { like: /^(?:talk|speak|sing) to (?:the )?(?:white )?(?:sheep|ewe|ewes|birds?|raven|crow|deer|stag|hart|hare|dog|wolf|wolves|bear)$/, if: [CALM, { quiet: true }], say: 'You tell it how things are going. It hears you out, which is more than most would.' },
   { like: /^buy (?:an? |the |some )?red draughts?$/, say: 'Nobody here is selling that. Halla brews them, and sells them over the counter at the inn.' },
   { like: /^sell (?:the |my |a |some )?red draughts?$/, say: 'Nobody here is buying. They are worth more inside you than out.' },
-  { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, if: [{ flag: 'met.brekka' }], say: 'Nobody here is buying. Hides are Brekka\'s business, up at her steading.' },
+  { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, if: [{ flag: 'brekka.met' }], say: 'Nobody here is buying. Hides are Brekka\'s business, up at her steading.' },
   { like: /^sell (?:the |my |a |an |some |all my )?(?:deer ?|hare ?|fox ?|wolf ?)?(?:hides?|skins?|pelts?|deerhides?|hareskins?)$/, say: 'Nobody here is buying. They would tell you to make something of it.' },
   { like: /^buy (?:an? |the |some )?smoked (?:meat|venison|fish|char)$/, say: 'Nobody here is selling that. It is a thing people make for themselves: raw meat, and a rack to hang it on, and time.' },
   { like: /^buy (?:an? |the |some )?cheese$/, say: 'Nobody here is selling that. Gorm makes it, when there is milk.' },

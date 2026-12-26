@@ -165,3 +165,28 @@ export function wrap(text: string, cols: number): string[] {
   }
   return lines;
 }
+
+/** How many letters a row of a menu has room for. */
+export const ROW = 35;
+
+/** How many lines a passing note may take under (and over the foot of) the picture. */
+const NOTE = 4;
+
+/**
+ * A passing note, as it is shown: whole, if it goes in as many lines as there are; a longer one a
+ * few sentences at a time, each part ending where a sentence does and saying that there is more.
+ */
+export function notePages(text: string, cols: number, most = NOTE): string[][] {
+  const whole = wrap(text, cols);
+  if (whole.length <= most) return [whole];
+  const more = ' (more)';
+  const pages: string[] = [];
+  // A single sentence too long for a page is parted between two words of it.
+  const bits = text.split(/(?<=[.!?]['"]?) +/).flatMap((s) => (wrap(s + more, cols).length <= most ? [s] : s.split(' ')));
+  for (const s of bits) {
+    const last = pages[pages.length - 1];
+    if (last !== undefined && wrap(`${last} ${s}${more}`, cols).length <= most) pages[pages.length - 1] = `${last} ${s}`;
+    else pages.push(s);
+  }
+  return pages.map((t, i) => wrap(i < pages.length - 1 ? t + more : t, cols));
+}

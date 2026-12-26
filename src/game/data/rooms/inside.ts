@@ -163,6 +163,9 @@ export const hall: RoomDef = {
     { char: 'sigga', x: 82, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'odd', x: 96, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'gorm', x: 110, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'eyvind', x: 124, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
+    { char: 'sigrun', x: 254, y: 134, dir: 'left', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
+    { char: 'oda', x: 132, y: 128, dir: 'left', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
     { char: 'toke', x: 158, y: 146, dir: 'left', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'fenn', x: 84, y: 133, dir: 'down', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     // Told what Marta kept, Ivar came down when the snow went off the road, and has the chair by her hearth.
@@ -601,7 +604,7 @@ export const hut: RoomDef = {
   // He is at home only once he has stopped going down to the shore.
   npcs: [{ char: 'fenn', x: 196, y: 124, wander: [150, 120, 230, 132], if: [LIT, { quest: 'errand', is: 2 }, { not: FEAST }] }],
   things: [
-    { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. He said he never liked it.', look: 'A book with scorched edges lies open on the table.' },
+    { id: 'tome', nouns: ['tome', 'flame'], x: 122, y: 143, lift: 16, reach: 34, icon: 'tome', take: 'tomeFlame', takeSay: 'You pick up the singed book. It leaves a black mark on the table.', look: 'A book with scorched edges lies open on the table.' },
     {
       id: 'hearth', nouns: ['hearth', 'ash'], x: 176, y: 106, reach: 40, look: 'A dead hearth, swept, with the ash in a bucket. Whoever lives here went out the same night as everybody else\'s fire did, and was tidy about it.',
       lookWhen: [{ if: [LIT], look: 'A proper fire, steady and hot, in a hearth that has plainly been told what is expected of it.' }],
@@ -613,6 +616,8 @@ export const hut: RoomDef = {
   ],
   rules: [
     firstVisit('hut'),
+    { on: 'sol', if: [{ near: 'fenn', d: 400 }], do: [{ say: 'SOL. For a moment it is noon among the shelves, and you can read the back of every book there is. Fenn has both hands over his face. "My eyes," he says, through them, "are old."' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The covers go clear, and the pages, all the way down, every book in the room at once. In the margins of nearly all of them, in the one small hand, somebody has written down where a stone is said to be, and drawn a line through it.' }] },
     { on: ['warm', 'warm *'], if: [LIT], do: [{ say: 'You warm yourself at the hermit\'s fire. It is a very good fire.' }] },
     { on: 'cast flame', aim: { at: 'light the hearth', use: '', nouns: ['ash'] }, if: [COLD, { near: 'hearth', d: 110 }, { not: { flag: 'hut.tried' } }], do: [{ set: 'hut.tried' }, { flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You say the spell into it, and it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with the spell.' }] },
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You strike a spark into it. The flame comes up, and lies down flat, and goes out.' }] },

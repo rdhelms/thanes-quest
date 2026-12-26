@@ -62,7 +62,19 @@ export const FAIR: Judged[] = [
   ['not there', /^(?:look at (?:sheep|the bones|the cairn|the sprig)|take (?:ash|meat))$/, /^wild/],
   ['nobody there', /^(?:talk to the boy|tell them the news)$/, /^camp$/],
   ['nobody there', /^(?:ask about the sledge|where the footprints stopped|ask about rafn)$/, /^(?:wild_1_-6|tarn|wild_3_6)$/],
-  ['it is a beast', /^talk to (?:wolf|bear|the dead man)$/],
+  ['it is a beast', /^talk to (?:the )?(?:wolf|bear|dead man)$/],
+  // Looked for where it was not: a floor above, or below, or in a house a ridge away, or gone home.
+  ['not there', /^look at the (?:chest|alcove|lid)$/, /^vault_1_4_[02]$/],
+  ['not there', /^(?:shoot the hare|cast flame at the fire|take the red moss)$/, /^(?:crypt_1_4|wild_1_0|dolmen)$/],
+  ['nobody there', /^talk to (?:the )?(?:woman with the bow|woodcutter)$/, /^(?:camp|hall)$/],
+  ['had none left', /^drop hareskin$/],
+  // (The meat was on the smoke while the tester waited, which a replay does not; the hart keeps clear of a bear's den now.)
+  ['had none yet', /^eat smoked meat$/, /^wild_0_-3$/],
+  ['not there', /^talk to the hart$/, /^wild_-1_9$/],
+  // (Wolves have that ground now, and no bear shares it with them.)
+  ['not there', /^cast flame at bear$/, /^wild_2_9$/],
+  ['stopped on the way', /^take frostcap$/, /^wild/],
+  ['not a line', /^(?:click|nails)$/],
 ];
 
 /** Answers that were to something else: what the line was, and the words of the answer that it must not get. */
