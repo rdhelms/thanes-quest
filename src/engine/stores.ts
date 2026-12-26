@@ -65,12 +65,12 @@ export const how = (sim: Sim, good: Good): 'low' | 'plenty' | null => (sim.state
  * nobody would set out after? `able`: is this place in a way to send anything? Returns what has run short,
  * or come to be plenty, since the day before.
  */
-export function market(sim: Sim, d: number, season: 'winter' | 'long' | null, foul: boolean, able: (id: string) => boolean): [Good, 'low' | 'plenty'][] {
+export function market(sim: Sim, d: number, season: 'winter' | 'long' | null, foul: (id: string) => boolean, able: (id: string) => boolean): [Good, 'low' | 'plenty'][] {
   const cold = season ? 1 : 0;
   const homes = lived(sim);
   const came: Partial<Record<Good, number>> = {};
   // Nothing comes down the roads on the morning after a night like that.
-  if (!foul) for (const p of homes) if (able(p.id)) for (const [good, ...n] of S.makes[p.trade] ?? []) came[good] = (came[good] ?? 0) + n[cold];
+  for (const p of homes) if (!foul(p.id) && able(p.id)) for (const [good, ...n] of S.makes[p.trade] ?? []) came[good] = (came[good] ?? 0) + n[cold];
   for (const good of GOODS) {
     // (What the valley eats is mostly what Toke can find in the pinewood.)
     const own = good === 'food' && thin(sim, 'pinewood') ? 0 : S.valley[good][cold];
@@ -104,6 +104,9 @@ export function brought(sim: Sim, item: string): Good | null {
   reckon(sim, good);
   return good;
 }
+
+/** So much of a good come in, a little at a time. It is reckoned with the rest of the morning's (market). */
+export const supplied = (sim: Sim, good: Good, n: number): void => put(sim, good, n);
 
 export const toldOf = (good: Good, is: 'low' | 'plenty'): string[] => S.told[good][is];
 

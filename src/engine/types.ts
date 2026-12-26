@@ -29,6 +29,8 @@ export interface PropDef {
   x1?: number;
   y1?: number;
   lit?: number;
+  /** How far on it is, or how many of them. */
+  n?: number;
   ramp?: RampName;
   /** Variant name, where a prop has several looks. */
   v?: string;
@@ -1895,8 +1897,8 @@ export interface Content {
   /** What each new morning brings (see DawnDef). */
   dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
-  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. */
-  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string }[];
+  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. `begun`: it is part of what has been taken up here, and goes first. */
+  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string; begun?: true }[];
   /** World flags as they stand before anything has happened. */
   flags?: Record<string, Value>;
   start: { room: string; x: number; y: number; dir: Dir };
@@ -2618,6 +2620,10 @@ export interface CountryWorks {
   /** Whoever is going by along the road here. */
   passing(sim: Sim, id: string): NpcDef[];
   test(sim: Sim, what: string): boolean;
+  /** What a place's own words say, where something that has been built there has made them untrue. */
+  retell(sim: Sim, text: string): string;
+  /** Does a light fall here that whatever walks by night will not come into? */
+  lit(sim: Sim, room: string): boolean;
   /** Something typed about it. True if it is answered. */
   line(sim: Sim, line: string): boolean;
   /** The Elder, asked what there is to do. */

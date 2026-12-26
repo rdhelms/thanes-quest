@@ -1163,7 +1163,8 @@ function placeLook(sim: Sim): string {
   if (sim.room.afar && skylineLost(sim)) look = look.replace(sim.room.afar, '');
   // Prints the new snow has filled are not there to be told of.
   if (sim.room.printsSeen && filled(sim)) look = look.replace(sim.room.printsSeen, '');
-  return `${look} ${countryOf(sim)?.look(sim) ?? ''} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
+  const far = countryOf(sim);
+  return `${far?.retell(sim, look) ?? look} ${far?.look(sim) ?? ''} ${roadSays(sim)}`.replace(/ {2,}/g, ' ').trim();
 }
 
 /** Are there ravens about here, to be seen flying low? */

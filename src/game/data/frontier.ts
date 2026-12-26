@@ -331,6 +331,10 @@ const sights: SightDef[] = [
     rules: [
       { on: 'orun', do: [{ say: 'ORUN. The snow on the ledge above blows clear, and the rock there is scratched all over with small pictures in rows: each one a roof, with a line of smoke going up from it. The first rows have twenty roofs. The last has eleven.' }] },
       {
+        on: ['climb pegs', 'climb crag', 'climb', 'use pegs'], if: [{ country: 'raise:smokes:20' }, near('lookout')],
+        do: [{ say: 'You go up the pegs and haul yourself onto the ledge, and count. There are eleven smokes at Hollowmere, close together. There is one at the edge of a wood, and one by a water, and two on the same hill; and you go on, with your finger out, until you have twenty. The rock you are leaning on is scratched all over, in rows. There is room under the last of them for one more row.' }],
+      },
+      {
         on: ['climb pegs', 'climb crag', 'climb', 'use pegs'], if: [{ flag: 'winter.broken' }, near('lookout')],
         do: [{ say: 'You go up the pegs, which are wet, and haul yourself onto the ledge. The whole country lies below you, going grey and brown at the edges, and at the far end of it is Hollowmere: eleven threads of smoke going up, and bending now, because there is a wind. You sit and look at it for a while before you climb down.' }],
       },

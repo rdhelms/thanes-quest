@@ -16,7 +16,7 @@ import type { PropDef } from './types';
 type P = PropDef;
 
 /** A filled box, lighter at its top edge and darker down its right side. */
-function box(sc: Scene, x0: number, y0: number, x1: number, y1: number, ramp: number, s: number, b: number): void {
+export function box(sc: Scene, x0: number, y0: number, x1: number, y1: number, ramp: number, s: number, b: number): void {
   for (let y = y0; y <= y1; y++)
     for (let x = x0; x <= x1; x++) sc.put(x, y, ramp, s + (y === y0 ? 0.18 : 0) - (x === x1 ? 0.18 : 0) - (y === y1 ? 0.12 : 0) + (hash2(x, y >> 1, 71) - 0.5) * 0.06, b);
 }

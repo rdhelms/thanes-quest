@@ -146,7 +146,7 @@ export function tamed(sim: Sim, id: string): boolean {
   const f = sim.state.flags;
   // Unless somebody has been sent there after what lives in it: a road does not move a bear that people are lying awake over.
   if (sought(sim, id)) return false;
-  return !!f[`road.${id}`] || !!f[flag(id, 'roof')];
+  return !!f[`road.${id}`] || !!f[flag(id, 'roof')] || !!f[`raised.${id}`];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -495,6 +495,14 @@ function tread(sim: Sim, path: string[]): void {
     add(path[k - 1], sideOf(path[k - 1], path[k]));
     add(path[k], sideOf(path[k], path[k - 1]));
   }
+}
+
+/** A road trodden to somewhere that people have begun to go, though nobody lives there; if there is a way, and it wants one. */
+export function treadTo(sim: Sim, id: string): void {
+  const at = parseWild(id);
+  if (!at || sim.state.flags[`road.${id}`]) return;
+  const { path } = route(sim, { id, x: at[0], y: at[1] } as Place);
+  if (path) tread(sim, path);
 }
 
 /** The sides a road goes out of a place by. */

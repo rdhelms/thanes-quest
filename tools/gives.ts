@@ -33,6 +33,7 @@ const JUDGED: [RegExp, string][] = [
   [/^call Ash$/, 'only once she is named, and has been called to'],
   [/^put the bottle on the table$/, 'Marta says where to put it'],
   [/^(?:keep watch|dig the snow)$/, 'only once it has been asked for'],
+  [/^(?:work on it|put down what you have for it|dig stone|fell a tree|put meat in the pot|rope it down|empty the box|send for a cart|(?:set up|clear|leave|mend|send|put back|light|raise|fill|winter|stack wood for|build|open) .*(?:bridge|toll box|wheel|flour|basket|beacon|wall|beasts?|mill|drove road)\b)/, 'work the player has taken up, which says itself what it wants, or how it is to be used once it stands'],
   [/^(?:pull rod|blow the horn|skate|bathe|write in the book|listen to the hump|dig the seam|light the (?:lantern|lamp|oven)|look (?:cairn|snowman))\b/, 'the thing stands there to be used, and nothing hangs on it'],
 ];
 

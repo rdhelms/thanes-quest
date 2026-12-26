@@ -27,7 +27,7 @@ export interface Way {
 }
 
 export interface Spot extends MapCell {
-  /** How far the thaw has got there: 0 not at all, 1 begun, 2 well on. */
+  /** How far the thaw has got there: 0 not at all, 1 begun, 2 well on, and in the summer and the autumn too. */
   thaw: number;
 }
 
@@ -53,7 +53,7 @@ export interface Atlas {
 export function atlas(sim: Sim): Atlas {
   const c = sim.content;
   const { flags, room } = sim.state;
-  const spots: Spot[] = chart(c, flags, room).map((s) => ({ ...s, thaw: s.mark ? thawAt(sim, placeAt(c, s.x, s.y)) : 0 }));
+  const spots: Spot[] = chart(c, flags, room).map((s) => ({ ...s, thaw: s.mark ? Math.min(2, thawAt(sim, placeAt(c, s.x, s.y))) : 0 }));
   const at = new Map(spots.map((s) => [`${s.x},${s.y}`, s]));
   const here = spots.find((s) => s.here);
   const walls = new Map<string, Wall>();
