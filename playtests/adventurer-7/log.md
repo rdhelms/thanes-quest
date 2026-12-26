@@ -575,3 +575,29 @@ Quarrels:
 - "Halla fills it again" in the middle of drinking: lovely, but it's "her hand goes out to the cup" with "She sees you" and I never got told who *she* is, because the box before that ended on the cup. A pronoun with nobody in it.
 - "The end." menu. "What did you think?" is a grey third choice. OK.
 - "Eyvind", "Dagny", "Brekka" aren't at the feast "Everybody in Hollowmere is at the long table". Dagny "is not here".
+(Correction: Eyvind *was* at the feast, across the room. "The east field's gone soft… Gorm says the first furrow's mine, because I'm the biggest… Ours went to iron a foot down, the last winters. This is good ground." Fine line. Dagny's outside: "I've the whole of Halla's floor to myself now. I find I don't want it." Also good. Marta about her knitting: "It was coming unravelled anyway", and the snowman outside, which "is the Elder", has a scrap of purple wool at its neck. Nobody explains it. 2+2.)
+
+### 14:15
+(clock 7h40–7h46.) Walked up to the barrow, because that's where they said they'd put them. Said ORUN at the door. "A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning." Tova gave him her blanket. Nobody told me to go. Nobody told me to say it. That is my real ending, and it's got no "The end" on it.
+- DOESN'T FIT: the barrow in the thaw is still a snowfield under snow mountains with one muddy patch, when the Bare Lea is brown and green. Same as the village. Only the wild ridges got their spring.
+- ACHIEVEMENTS typed out: 19 little boxes, "It was the right colour". Harmless. I'd rather have the saga alone.
+
+## Stopped
+7 h 46 min by the clock (14:20 real). I'm standing outside the barrow, the main story's over, it's late and I'm full. I'm stopping because it *ended*, which I almost never get to say. Not bored.
+Would I open it tomorrow without being asked? Yes. Three reasons, in order: (1) Asgerd. Her mother walked north through that pass and the dead have sat down by the road. She needs telling, and I'd like to know if the game thought of that. (2) I want to see the places I know with the snow off them. (3) The bear's ribs. Dagny's house a distant fourth, though I expect I'll do it since I'll be passing.
+
+## Retelling
+(told at work the next day) I finished it. Right, I'm going to spoil it because you won't play it. You find a word early on that makes everything stop, snow, wolves, robbers. I used it to pick someone's pocket. And the country's in this winter that never ends, and dead people keep getting up and walking north. So you go north. There's a gate with dead soldiers on it, and everyone says blast them with the sun word, but if you look at them they're *waiting to be relieved*. So I typed "you're relieved" and one of them looked at my mouth. He was waiting for the password! And it's the sun word. And they put their spears down "where the next man will find it."
+
+And after that the wind stops. And there's two sets of footprints, a woman and a little kid, and you follow them, and after a bit there's only one set and it's deeper.
+
+She's kneeling there saying the word. MY word. Over and over. She's got her hands on a kid who's halfway through his last breath, and she's holding it. For, like, hundreds of years. That's the winter. That's all it was. She was somebody's mum and she was the boss of the village like I am.
+
+And you can't fix it! You take over saying it for one breath, and then you're out, and you've got this hot coal thing that takes you home, that I'd been using like a bus pass, and it won't light while you're holding. So you give it to *her*. And you walk home, it takes a fortnight, and it's spring the whole way and I mean the *entire map*. And the old lady goes, she turned up on my hearth in the middle of supper with him in her arms. "Don't do that again."
+
+It's fourteen quid's worth of pixels and I cried at a menu.
+
+There's sea at the end if you keep walking. "You had thought it would keep stiller." Nobody tells you.
+
+### Against the bar
+Nearest to wow: a dead heat between "She came by the coal… in the middle of supper" and telling the empty house's door about Oda. The gate is third and the country gone brown and green is fourth. That's four in an evening; most games I love have one. Furthest: Hild and the weather, mid-numb hut-building, everybody's pop-ups counting renown through a child's death. If I'd stopped forever: I'd remember the breath, the deeper footprints, the spears, the sea.
