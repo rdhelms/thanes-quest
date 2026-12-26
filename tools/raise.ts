@@ -80,7 +80,7 @@ export function yearOf(order: string[], days: number, log = false, alone = false
   const f = sim.state.flags;
   const out: Year = { order, done: {}, count: {}, used: new Set(), wrong: [], sim };
   const tally = (k: string, n = 1): void => void (out.count[k] = (out.count[k] ?? 0) + n);
-  Object.assign(sim.p.inv, { hatchet: 1, flint: 1 });
+  Object.assign(sim.p.inv, { hatchet: 1, pickaxe: 1, flint: 1 });
   sim.p.words.push(...['veth', 'sol', 'iska', 'orun'].map((w) => `word:${w}`).filter((w) => !sim.p.words.includes(w)));
   pass(sim, Math.round(DAY_LENGTH * 0.3));
   // Someone who has been of use to people has them come and work.

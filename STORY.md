@@ -69,7 +69,7 @@ the further out, and at night; more slowly among trees, among rocks, or sitting 
 wind; and it gives way under a roof, in the valley, under the Giant's Table, and by a fire. It does
 not kill anybody by itself. It takes the stride out of the legs and the weight out of a blow and
 the breath out of a fight, and leaves the rest to whatever is out there. Out past the valley a fire
-still takes: dead wood lies under any trees, and Halla's flint, a torch or the Flame spell will
+still takes: there is some dead wood lying under any trees, and Halla's flint, a torch or the Flame spell will
 light it. Nothing hunting comes at a traveller out of a fire, and a night can be slept out beside
 one. What is worn keeps the cold off: a bearskin cloak best, a muffler, a pelt, a bearskin. Wading
 water soaks a traveller through. ISKA takes the warmth out of whoever says it first, and lays
@@ -824,8 +824,7 @@ eaves, and a fire lit. The one who was watching for the smoke comes by daylight,
 in no storm; Hild, who has her things packed, comes as soon as she sees it. With one house lived in, the
 next of the three asks for theirs.
 
-As long as the winter lasts those three are all there are, and a place near in wants more wood before
-anybody will try it. Once the winter has broken and the hero has come home, there are people on the
+As long as the winter lasts those three are all there are. Once the winter has broken and the hero has come home, there are people on the
 roads out of the south with everything they own on their backs, looking for a roof, and anywhere will
 do. They are plain people with a trade: herders, hunters, fishers, woodcutters, charcoal burners,
 stonecutters, a carter. They talk about what is so: the weather, what keeps the ground near by, who

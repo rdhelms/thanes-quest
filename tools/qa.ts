@@ -1451,3 +1451,5 @@ if (mode === 'asks') {
   process.exitCode = wrong ? 1 : 0;
 }
 if (mode === 'times') timesReport(content, readFileSync('src/game/behaviours.ts', 'utf8'));
+import { honestReport, lately } from './honest';
+if (mode === 'honest') process.exitCode = honestReport([...saved(process.argv[3]), ...lately()].filter((s) => !process.env.STATE || process.env.STATE.split(',').includes(s.name))) ? 1 : 0;

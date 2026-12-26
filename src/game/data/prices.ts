@@ -46,6 +46,7 @@ export const prices: Record<string, PriceDef> = {
   'odd.foxpelt': fetches(2, 0, going('hide')),
   'odd.bar': fetches(14),
   // A bag of nails: dearer until there is charcoal to be had for making them.
+  'odd.tool': { base: 8, by: going('iron', 2) },
   'odd.nails': { base: 5, by: [{ if: [from('burner')], add: -1 }, ...going('iron', 2)] },
   // The first draught Runa teaches comes with the makings of it, and with a pot for whoever has none.
   'runa.first': { base: 4, by: [{ if: [{ not: { has: 'brewpot' } }], add: 2 }] },

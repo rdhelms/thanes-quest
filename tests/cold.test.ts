@@ -5,7 +5,7 @@
 // south to the Giant's Table is never stopped by it.
 
 import { describe, expect, it } from 'vitest';
-import { bite, camp, coldOn, fireNear, stage, warmth } from '../src/engine/cold';
+import { deadwood, bite, camp, coldOn, fireNear, stage, warmth } from '../src/engine/cold';
 import { edge } from '../src/engine/combat';
 import { cellOf, depthOf, edgeOf, isPass, kindAt, placeAt, roomOf, wildId } from '../src/engine/frontier';
 import { Shell } from '../src/engine/shell';
@@ -24,7 +24,7 @@ function screen(kind: string, wood: boolean, min = 2): string {
       for (let y = -r; y <= r; y++) {
         if (Math.max(Math.abs(x), Math.abs(y)) !== r || kindAt(content, x, y) !== kind || depthOf(content, x, y) < 1) continue;
         const def = roomOf(content, wildId(x, y))!;
-        const trees = def.scene.props.some((p) => content.cold!.wood.includes(p.t));
+        const trees = def.scene.props.some((p) => !!content.cold!.wood[p.t]);
         if (trees === wood && !(def.spawns ?? []).some((s) => s.when !== 'night' && !content.enemies[s.kind]?.undead)) return def.id;
       }
   throw new Error(`no ${kind} screen`);
@@ -145,6 +145,35 @@ describe('the cold', () => {
     const wood = out(PINES);
     expect(type(wood, 'gather wood')[0]).toContain('an armful');
     expect(wood.p.inv.firewood).toBe(1);
+  });
+
+  it('has only so much dead wood under the trees of a place, which takes time to get together and time to come back', () => {
+    const sim = out(PINES);
+    const [there, tick, key] = [deadwood(sim), sim.state.tick, sim.sceneKey()];
+    expect(there).toBeGreaterThan(1);
+    let got = 0;
+    for (let i = 0; i < there + 3; i++) {
+      type(sim, 'gather wood');
+      got += sim.p.inv.firewood ?? 0;
+      // Putting it down and picking it up again makes no more of it.
+      type(sim, 'drop the wood');
+      type(sim, 'take wood');
+      sim.p.inv.firewood = 0;
+    }
+    expect(got).toBe(there);
+    expect(sim.state.tick - tick).toBeGreaterThanOrEqual(there * 100);
+    expect(sim.sceneKey()).not.toBe(key);
+    expect(type(sim, 'gather wood')[0]).toContain('no more dead wood');
+    // With none left, and none carried, there is no fire to be made here either.
+    expect(type(sim, 'make a fire')[0]).toContain('no more dead wood');
+    // A hatchet finds what died standing, two armfuls at a time.
+    sim.p.inv.hatchet = 1;
+    expect(type(sim, 'gather wood')[0]).toContain('two armfuls');
+    expect(sim.p.inv.firewood).toBe(2);
+    expect(type(sim, 'gather wood')[0]).toContain('no more dead wood');
+    sim.p.inv.hatchet = 0;
+    sim.state.tick += 20 * 9600;
+    expect(deadwood(sim)).toBe(there);
   });
 
   it('answers the words and spells as they are said to work', () => {

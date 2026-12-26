@@ -87,6 +87,49 @@ describe('what can be built again', () => {
     expect(sim.state.flags['raise.bridge.work']).toBe(1);
   });
 
+  it('gives one loose stone in a day to bare hands, as many as there is time for to a pick, and a trunk for every tree there is', () => {
+    const { sim } = there('ford');
+    command(sim, bridge.say);
+    command(sim, 'dig it from the bank');
+    const n = (what: string): number => Number(sim.state.flags[`raise.bridge.${what}`] ?? 0);
+    type(sim, 'dig stone');
+    expect(type(sim, 'dig stone')).toContain('wants a pick');
+    expect(n('stone')).toBe(1);
+    sim.p.inv.pickaxe = 1;
+    const tick = sim.state.tick;
+    type(sim, 'dig stone');
+    expect(n('stone')).toBe(2);
+    expect(sim.state.tick - tick).toBeGreaterThanOrEqual(1000);
+    // Trees do not stand up again.
+    sim.p.inv.hatchet = 1;
+    const pines = sim.room.scene.props.filter((p) => p.t === 'pine').length;
+    for (let i = 0; i < pines + 2; i++) sim.state.flags['raise.bridge.timber'] = 0, type(sim, 'fell a tree');
+    expect(n('timber')).toBe(0);
+    expect(type(sim, 'fell a tree')).toContain('nothing now');
+  });
+
+  it('sells a pick to whoever wants stone, and charges for a cart by what it brings', () => {
+    const { sim } = there('ford');
+    command(sim, bridge.say);
+    command(sim, 'dig it from the bank');
+    sim.enterRoom('village', 160, 150);
+    sim.drain();
+    const { stone = 0, timber = 0 } = bridge.stages[0].wants;
+    const cost = 3 * (Math.min(3, stone) + Math.min(3, timber));
+    sim.p.gold = cost - 1;
+    expect(type(sim, 'send for a cart of stuff')).toContain(`${cost} silver`);
+    expect(sim.p.gold).toBe(cost - 1);
+    sim.p.gold = cost;
+    type(sim, 'send for a cart of stuff');
+    expect(sim.p.gold).toBe(0);
+    const odd = sim.rs.actors.find((a) => a.ref === 'odd')!;
+    [sim.p.x, sim.p.y] = [odd.x, odd.y + 6];
+    sim.p.gold = 30;
+    type(sim, 'buy a pick');
+    expect(sim.p.inv.pickaxe).toBe(1);
+    expect(sim.p.gold).toBeLessThan(30);
+  });
+
   it('brings whoever has been helped, once, and only while it wants doing', () => {
     const run = (owed: boolean): number => {
       const { sim } = there('ford');

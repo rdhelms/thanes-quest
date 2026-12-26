@@ -13,7 +13,8 @@ import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
-import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
+import { pileHere, takePile } from '../engine/matter';
+import { burns, camp, coldOn, deadwood, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, useDeadwood, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { ActorState, Want } from '../engine/types';
@@ -615,7 +616,9 @@ export const behaviours: Record<string, Behaviour> = {
     }
     const trees = treesHere(sim);
     const carried = (p.inv[c.fuel] ?? 0) > 0;
-    if (!trees && !carried) return no('There is nothing here that would burn: not a stick between the snow and the sky. Out in country like this, wood has to be carried. Where there are trees, there is wood to carry.');
+    const lies = deadwood(sim) > 0;
+    const pile = !lies && !!pileHere(sim);
+    if (!lies && !pile && !carried) return no(trees ? `${c.words.gatherNone} A fire would want wood carried here.` : 'There is nothing here that would burn: not a stick between the snow and the sky. Out in country like this, wood has to be carried. Where there are trees, there is wood to carry.');
     let how = cast ? 'flame' : p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
     if (how === 'spell') {
       const cost = sim.content.spells.flame?.cost ?? 6;
@@ -637,19 +640,22 @@ export const behaviours: Record<string, Behaviour> = {
     const [x, y] = nearestGround(sc, Math.max(20, Math.min(300, p.x + side * 24)), Math.max(sc.walkTop + 8, Math.min(160, p.y - 1)), 14);
     kindle(sim, x, y);
     p.dir = x < p.x ? 'left' : 'right';
-    if (!trees) sim.lose(c.fuel);
+    // An armful goes on it: of what lies here, or off the stack, or what was carried.
+    if (lies) useDeadwood(sim);
+    else if (pile) takePile(sim);
+    else sim.lose(c.fuel);
     const first = !sim.state.flags['fire.made'];
     sim.state.flags['fire.made'] = true;
     if (first) sim.award('fire.made', 2);
     sim.sound('take');
     sim.state.flags['hero.pose'] = 'sit';
-    const wood = trees ? 'lay dead wood on it, knocked free of snow' : 'lay on it the wood you carried here';
+    const wood = lies ? 'lay dead wood on it, knocked free of snow' : pile ? 'lay on it the split logs that were left here' : 'lay on it the wood you carried here';
     const lit =
       how === 'flame' ? `You kick the snow off a patch of ground, ring it with stones and ${wood}. Then you say the spell into the sticks, and they go up all at once, with a sound like a sheet shaken out.`
       : how === 'torch' ? `You kick the snow off a patch of ground, ring it with stones and ${wood}, and push the torch in under it. The pitch does the rest.`
       : `You kick the snow off a patch of ground, ring it with stones and ${wood}. Then you strike the steel. Out here the spark takes: a flame stands up out of the sticks, and it stays up.`;
-    // Where there are trees, a traveller who knows the country takes an armful on for later.
-    const more = trees && !carried && sim.fits(c.fuel) ? (sim.give(c.fuel), ' You break an armful more to carry, for somewhere there are no trees.') : '';
+    // Where there is more of it, a traveller who knows the country takes an armful on for later.
+    const more = !carried && deadwood(sim) > 0 && sim.fits(c.fuel) ? (useDeadwood(sim), sim.give(c.fuel), ' You break an armful more to carry, for somewhere there are no trees.') : '';
     const tip = first ? ' Sit by it a while, or sleep by it, if it is night.' : '';
     // A fire where beasts had lain, while they were off after meat: they will not have the place again.
     const off = smokedOut(sim);

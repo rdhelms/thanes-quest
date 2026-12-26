@@ -6,7 +6,8 @@
 import type { RaiseDef } from '../../engine/raise';
 
 export const raise: RaiseDef = {
-  cart: 10,
+  cart: 3,
+  pick: 'pickaxe',
   stuff: {
     timber: { name: ['trunk', 'trunks'], of: { trunk: 1 }, from: 'felled' },
     stone: { name: ['load of stone', 'loads of stone'], of: {}, from: 'dug' },
@@ -314,8 +315,9 @@ export const raise: RaiseDef = {
     put: 'You put down %s.',
     noStone: 'There is stone enough here, for this part of it.',
     dig: 'You find one with a corner showing, and dig until it stops having more of itself, and roll it over to the rest. | You get a stone up on its edge, and walk it over there, one corner and then the other, like a drunk friend. | It comes out of the ground with a kiss, and leaves a hole full of beetles. | It is bigger underneath than on top. They all are. You get it there in the end, and sit on it. | You try three that will not move, and one that will. | There is a flat side to this one. You look at it for longer than you would tell anybody, and take it over.',
-    noAxe: 'You would want a hatchet for that.',
-    noTrees: 'There is nothing standing here that would hold up more than a hen. It will have to come from a wood, on your shoulder, or from Hollowmere, on a cart.',
+    noPick: 'You have shifted what was loose, for today. The rest is fast in the ground, and wants a pick to it. Odd has one, at the forge in Hollowmere.',
+    noAxe: 'You would want a hatchet for that. Odd has one, at the forge in Hollowmere.',
+    noTrees: 'There is nothing standing here, or nothing now, that would hold up more than a hen. It will have to come from a wood, on your shoulder, or from Hollowmere, on a cart.',
     noRoom: 'You would never get it up on top of all that you are carrying.',
     fell: 'You cut it low, and call out, though there is nobody to call to. It takes a long time deciding. Then you trim it. | It goes over with a sigh, exactly where you were standing. You trim it where it lies. | It cracks, and thinks about it, and comes down between two others without touching either. You look round, but nobody saw. | You pick one with no nest in it. That takes longer than the cutting. | The chips fly out yellow, and smell of summer. It goes down along the line you had in mind, near enough.',
     haul: 'You get one end up onto your shoulder. It is wanted at %p.',
