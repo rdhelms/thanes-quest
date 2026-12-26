@@ -1,12 +1,13 @@
 // Quests to be taken up, feats, renown and its rewards, and what is new since the player last looked.
 import { describe, expect, it } from 'vitest';
-import { LEADS, askers, feats, featsPage, fresh, goalsPage, look, renown, tasks } from '../src/engine/goals';
+import { LEADS, askers, feats, featsPage, fresh, goalsPage, look, regarded, renown, tasks } from '../src/engine/goals';
 import { Shell } from '../src/engine/shell';
 import { Sim } from '../src/engine/sim';
 import type { GameState, SimEvent } from '../src/engine/types';
 import { wildId } from '../src/engine/frontier';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { priceOf } from '../src/engine/price';
 import { popsOver, type Stage } from '../tools/pops';
 
 const make = (): Sim => new Sim(content, { seed: 3, behaviours });
@@ -336,5 +337,44 @@ describe('scenes with something waiting to be shown', () => {
     };
     const stages = [at('inn', {}, 'the inn'), at('hall', { 'quest:hearth': 1 }, 'the hall', ['look at the girl']), at('inn', { 'hearth.lit': true }, 'the inn, warm'), at('hut', { 'hearth.lit': true }, "Fenn's hut")];
     expect(stages.flatMap((s, i) => popsOver(s, i % 2 === 0))).toEqual([]);
+  });
+});
+
+describe('what being known does', () => {
+  const known = (points: number): Sim => {
+    const sim = make();
+    sim.state.score = points;
+    wait(sim);
+    return sim;
+  };
+  it('gives something with every title but the first, says what, and says what the next would', () => {
+    for (const r of content.renown!.slice(1)) expect(r.gives && r.does, r.title).toBeTruthy();
+    expect(new Set(content.renown!.map((r) => r.gives)).size).toBe(content.renown!.length);
+    const page = goalsPage(known(100)).join('\n');
+    const [had, next] = [content.renown!.find((r) => r.gives === 'price')!, content.renown!.find((r) => r.gives === 'half')!];
+    expect(page).toContain(had.does);
+    expect(page).toContain(next.does);
+  });
+
+  it('is a silver better at any counter, once trusted', () => {
+    const [stranger, trusted] = [known(0), known(100)];
+    expect(regarded(trusted, 'price')).toBe(true);
+    expect(priceOf(trusted, 'halla.potion')).toBe(priceOf(stranger, 'halla.potion') - 1);
+    expect(priceOf(trusted, 'odd.pelt')).toBe(priceOf(stranger, 'odd.pelt') + 1);
+  });
+
+  it('has each deed shouted about once, by day, and one in a day', () => {
+    const sim = known(30);
+    sim.state.feats = ['ash', 'horse'];
+    sim.state.tick = 5 * 9600 + 2000;
+    sim.enterRoom('village', 160, 150);
+    sim.rs.actors = [];
+    const heard = (): string[] => wait(sim).flatMap((e) => (e.t === 'note' && /child|somebody small/.test(e.text) ? [e.text] : []));
+    expect(heard()).toHaveLength(1);
+    expect(heard()).toHaveLength(0);
+    sim.state.tick += 9600;
+    expect(heard()).toHaveLength(1);
+    sim.state.tick += 9600;
+    expect(heard()).toHaveLength(0);
   });
 });

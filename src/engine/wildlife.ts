@@ -9,6 +9,7 @@
 // What the player can do about it: watch, follow, read the snow, hunt, set snares, and fish
 // through the ice; all in Content.wildlife's words.
 
+import { full } from './pack';
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
 import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
@@ -759,7 +760,7 @@ function catchHeld(sim: Sim, w: WildlifeDef, noun: string, afoot: string | null)
     else sim.say(sim.text('notClose'));
     return true;
   }
-  if (!sim.fits(def.habit.caught)) return void sim.say(sim.text('tooHeavy', sim.named(def.habit.caught, 1, true))), true;
+  if (!sim.fits(def.habit.caught)) return full(sim, def.habit.caught), true;
   a.act = 'dead';
   a.ai.gone = 1;
   if (!a.id.startsWith('dyn:')) {
@@ -817,7 +818,7 @@ function snare(sim: Sim, w: WildlifeDef, take: boolean, afoot: string | null): b
     }
     return void sim.say(w.words.snareWait), true;
   }
-  if (st === 'hare' && !sim.fits(w.snare.takes)) return void sim.say(sim.text('tooHeavy', sim.named(w.snare.takes, 1, true))), true;
+  if (st === 'hare' && !sim.fits(w.snare.takes)) return full(sim, w.snare.takes), true;
   sim.state.flags[`snare.${id}`] = false;
   sim.state.flags[`snare.${id}.got`] = false;
   delete sim.state.flags[`snare.${id}.ward`];
@@ -865,7 +866,7 @@ function fish(sim: Sim, w: WildlifeDef, afoot: string | null): boolean {
     if (afoot) return void sim.approach({ x: t.x, y: t.y, d: 24 }, afoot), true;
     return void sim.say(sim.text('notClose')), true;
   }
-  if (!sim.fits(w.fish.catch)) return void sim.say(sim.text('tooHeavy', sim.named(w.fish.catch, 1, true))), true;
+  if (!sim.fits(w.fish.catch)) return full(sim, w.fish.catch), true;
   sim.passTime(w.fish.hour);
   sim.state.flags['hero.pose'] = 'sit';
   // The hole stays open as long as somebody keeps the ice off it.

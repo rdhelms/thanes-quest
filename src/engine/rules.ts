@@ -1,5 +1,6 @@
 // The interpreter for the small condition/effect language rooms and characters are written in.
 
+import { full } from './pack';
 import type { Sim, Spot } from './sim';
 import type { Cond, Effect, Rule, Topic } from './types';
 import { hostile, threat } from './combat';
@@ -135,7 +136,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     }
     else if ('die' in e) sim.die(e.die);
     else if ('teach' in e) sim.teach(e.teach);
-    else if ('heal' in e) p.hp = Math.min(p.maxHp, p.hp + e.heal * (hasPerk(sim, 'hale') ? 1.5 : 1));
+    else if ('heal' in e) p.hp = Math.min(p.maxHp, p.hp + e.heal * (hasPerk(sim, 'vigor') ? 1.5 : 1));
     else if ('hurt' in e) sim.hurt(e.hurt, e.why);
     else if ('hide' in e) sim.setThing(e.hide, false);
     else if ('show' in e) sim.setThing(e.show, true);
@@ -188,8 +189,7 @@ function refuse(sim: Sim, effects: Effect[]): true {
     .sort((a, b) => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) - Math.hypot(b.x - sim.p.x, (b.y - sim.p.y) * 2))
     .map((a) => sim.content.chars[a.ref])[0];
   const name = sim.named(what.give, what.n ?? 1, true);
-  if (seller) sim.say(seller.full!.replace('%s', name), seller.name);
-  else sim.say(sim.text('fullBuy', name));
+  full(sim, what.give, what.n ?? 1, seller ? { text: seller.full!.replace('%s', name), who: seller.name } : { text: sim.text('fullBuy', name) });
   return true;
 }
 

@@ -62,8 +62,65 @@ describe('what people want that can be brought to them', () => {
       expect(sim.state.flags[`need.${id}`]).toBeUndefined();
       expect(sim.p.inv[`brew:${effect}`] ?? 0).toBe(0);
       expect(sim.p.inv['brew:sick']).toBe(1);
-      expect(sim.state.flags[`taught.${need}`], 'and they have learned it').toBeDefined();
+      expect(sim.state.flags[`taught.${need}`], 'a plain one is nothing to learn from').toBeUndefined();
     });
+
+  it('is answered better by a draught with more good in it: the house keeps well, and learns it', () => {
+    const { sim, id } = at('chill');
+    sim.p.inv['brew:hush+warm'] = 1;
+    expect(type(sim, defs.chill.say)).toContain(content.country!.words.strong);
+    expect(sim.state.flags['taught.chill']).toBeDefined();
+    expect(sim.state.flags[`hale.${id}`]).toBeDefined();
+  });
+
+  it('asks which of two sorts to give, and takes the answer', () => {
+    const { sim, id } = at('chill');
+    Object.assign(sim.p.inv, { 'brew:warm': 1, 'brew:hush+warm': 1 });
+    command(sim, defs.chill.say);
+    const ask = sim.drain().find((e) => e.t === 'choose');
+    expect(ask?.t === 'choose' && ask.rows.length).toBe(3);
+    expect(sim.state.flags[`need.${id}`]).toBe('chill');
+    type(sim, ask!.t === 'choose' ? ask!.rows[1].line! : '');
+    expect(sim.p.inv['brew:hush+warm'] ?? 0).toBe(0);
+    expect(sim.p.inv['brew:warm']).toBe(1);
+  });
+
+  describe('with one flask, and two houses wanting it', () => {
+    const two = (): { sim: Sim; id: string; other: string; rows: string[] } => {
+      const { sim, id } = at('chill');
+      const other = lived(sim)[1].id;
+      Object.assign(sim.state.flags, { [`need.${other}`]: 'chill', [`need.${other}.from`]: Number(sim.state.flags['year.day']) - 1 });
+      sim.p.inv['brew:warm'] = 1;
+      command(sim, defs.chill.say);
+      const ask = sim.drain().find((e) => e.t === 'choose');
+      expect(sim.p.inv['brew:warm'], 'nothing is given until it is settled').toBe(1);
+      return { sim, id, other, rows: ask?.t === 'choose' ? ask.rows.map((r) => r.line ?? '') : [] };
+    };
+    it('gives the whole of it to one', () => {
+      const { sim, id, other, rows } = two();
+      type(sim, rows[0]);
+      expect([sim.state.flags[`need.${id}`], sim.state.flags[`need.${other}`]]).toEqual([undefined, 'chill']);
+      expect(sim.p.inv['brew:warm'] ?? 0).toBe(0);
+    });
+    it('goes halves, and both are right in a day or two', () => {
+      const { sim, id, other, rows } = two();
+      type(sim, rows[1]);
+      expect(sim.p.inv['brew:warm'] ?? 0).toBe(0);
+      expect([sim.state.flags[`need.${id}`], sim.state.flags[`need.${other}`]]).toEqual(['chill', 'chill']);
+      expect(type(sim, 'look')).toContain(content.country!.words.easedLook);
+      sim.enterRoom('ford', 160, 150);
+      days(sim, 2.2);
+      expect(sim.state.flags[`did.chill.${id}`]).toBeDefined();
+      expect(sim.state.flags[`helped.${other}`]).toBeDefined();
+    });
+    it('is kept back for the other, who is then on the map', () => {
+      const { sim, id, other, rows } = two();
+      type(sim, rows[2]);
+      expect(sim.state.flags[`need.${id}`]).toBe('chill');
+      expect(sim.p.inv['brew:warm']).toBe(1);
+      expect(sim.state.flags[`need.${other}.told`]).toBe(true);
+    });
+  });
 
   it('is answered by meat, and by skins, by name or by the button', () => {
     for (const [need, item, line] of [['hides', 'deerhide', 'give them the deerhide'], ['hides', 'pelt', defs.hides.say], ['shy', 'venison', 'give venison'], ['iron', 'ore', 'give them the iron-stone']] as [Need, string, string][]) {

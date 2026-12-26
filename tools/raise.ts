@@ -10,7 +10,7 @@
 
 import { chart, roomOf } from '../src/engine/frontier';
 import { holds } from '../src/engine/country';
-import { spared } from '../src/engine/raise';
+import { spared, stageAt } from '../src/engine/raise';
 import { tasks } from '../src/engine/goals';
 import { lived } from '../src/engine/settle';
 import { command } from '../src/engine/commands';
@@ -54,7 +54,7 @@ function check(sim: Sim, day: number, wrong: string[]): void {
     const built = f[`raised.${w.room}`] !== undefined;
     const begun = f[`raise.${w.id}`] !== undefined;
     const at = Number(f[`raise.${w.id}.at`] ?? 0);
-    const want = built ? (f[`raise.${w.id}.down`] ? w.down.look : w.look) : begun ? w.stages[at].look : w.hint;
+    const want = built ? (f[`raise.${w.id}.down`] ? w.down.look : w.look) : begun ? stageAt(sim, w, at).look : w.hint;
     if (!look.includes(want)) bad(`${w.id} does not look as it stands: "${look.slice(0, 200)}"`);
     if (built && w.retell?.some(([was]) => (typeof was === 'string' ? look.includes(was) : new RegExp(was.source).test(look)))) bad(`${w.id} is still told of as it was`);
     const listed = tasks(sim).open.some((t) => t.id === `raise:${w.id}`);
@@ -74,7 +74,7 @@ function check(sim: Sim, day: number, wrong: string[]): void {
   }
 }
 
-export function yearOf(order: string[], days: number, log = false, alone = false): Year {
+export function yearOf(order: string[], days: number, log = false, alone = false, side = 0): Year {
   const shell = finished(9);
   const sim = shell.sim;
   const f = sim.state.flags;
@@ -113,6 +113,27 @@ export function yearOf(order: string[], days: number, log = false, alone = false
       const offers = (): string[] => shell.suggest().map((o) => o.line);
       shell.modals = [];
       for (const [item, n] of Object.values(GOODS)) sim.p.inv[item] = n;
+      // Whatever there is to settle is settled: the ways of doing it one way or the other, and trouble by turns.
+      for (let k = 0; k < 9 && offers().includes('decide'); k++) {
+        sim.drain();
+        command(sim, 'decide');
+        const rows = sim.drain().flatMap((e) => (e.t === 'choose' ? e.rows : []));
+        const at = Number(f[`raise.${w.id}.at`] ?? 0);
+        if (!rows.length) { out.wrong.push(`day ${day}: nothing to choose from at ${w.id}`); break; }
+        const row = f[`raise.${w.id}.w${at}`] === undefined ? rows[side === 2 ? (at + order.indexOf(w.id)) % 2 : side] : rows[rows.length - 1 - (day % 2)];
+        const was = lines.length;
+        doing(row.line!);
+        if (offers().includes('decide') && f[`raise.${w.id}.w${at}`] === undefined) out.wrong.push(`day ${day}: "${row.line}" settles nothing at ${w.id}: ${lines[was]}`);
+        else tally(`settled`);
+      }
+      for (let k = 0; k < 3 && offers().includes('ask for hands'); k++) {
+        sim.drain();
+        command(sim, 'ask for hands');
+        const row = sim.drain().flatMap((e) => (e.t === 'choose' ? e.rows : []))[0];
+        const before = String(f[`raise.${w.id}.asked`]);
+        doing(row?.line ?? 'nothing');
+        if (String(f[`raise.${w.id}.asked`]) === before) { if (row?.line !== 'that is enough hands') out.wrong.push(`day ${day}: "${row?.line}" brings nobody`); break; }
+      }
       if (offers().includes('put down what you have for it')) doing('put down what you have for it');
       for (const [item] of Object.values(GOODS)) delete sim.p.inv[item];
       for (let k = 0; k < 2; k++) if (shell.suggest().some((o) => o.line === 'dig stone')) doing('dig stone');
@@ -121,7 +142,8 @@ export function yearOf(order: string[], days: number, log = false, alone = false
         if (offers().includes('put meat in the pot')) doing('put meat in the pot'), out.used.add('feed');
         delete sim.p.inv.venison;
       }
-      if (offers().includes('work on it')) doing('work on it');
+      if (side && day % 4 === 0 && offers().includes('press on into the dark')) doing('press on into the dark');
+      else if (offers().includes('work on it')) doing('work on it');
       if (f[`raised.${w.room}`]) {
         out.done[w.id] = day;
         const way = w.ways[order.indexOf(w.id) % 2];
@@ -163,10 +185,11 @@ export function raiseReport(days = 31, o: { only?: string; verbose?: boolean; al
   let plain: Year | null = null;
   let wrong = 0;
   const seen = new Set<string>();
-  for (const order of orders) {
-    const y = yearOf(order, days, o.verbose, o.alone);
+  // Each done all one way, all the other, and by turns.
+  for (const [order, side] of orders.flatMap((x) => (x.length ? [0, 1, 2] : [0]).map((k) => [x, k] as const))) {
+    const y = yearOf(order, days, o.verbose, o.alone, side);
     const f = y.sim.state.flags;
-    console.log(`\n== ${order.join(', then ') || 'nothing built'}`);
+    console.log(`\n== ${order.join(', then ') || 'nothing built'}${order.length ? `, ${['the first way', 'the second way', 'by turns'][side]}` : ''}`);
     for (const id of order) console.log(`  ${id}: ${y.done[id] ? `finished on day ${y.done[id]}` : `not finished (${f[`raise.${id}.at`] ?? 0} stages)`}`);
     const keys = [...new Set([...Object.keys(y.count), ...Object.keys(plain?.count ?? {})])].sort();
     console.log(`  ${keys.map((k) => `${k} ${y.count[k] ?? 0}${plain && (plain.count[k] ?? 0) !== (y.count[k] ?? 0) ? ` (was ${plain.count[k] ?? 0})` : ''}`).join(', ')}`);
@@ -181,7 +204,7 @@ export function raiseReport(days = 31, o: { only?: string; verbose?: boolean; al
     for (const k of Object.keys(y.count)) seen.add(k);
     plain ??= y;
   }
-  if (!o.only) for (const k of ['raise.stage', 'raise.done', 'raise.slip', 'raise.down', 'raise.by', 'raise.drove', 'raise.out', 'size.up', 'markets']) if (!seen.has(k)) console.log(`  never came up: ${k}`);
-  console.log(`\nraise: ${orders.length} years, ${wrong} wrong.`);
+  if (!o.only) for (const k of ['raise.stage', 'raise.done', 'raise.slip', 'raise.down', 'raise.held', 'raise.kept', 'raise.went', 'raise.by', 'raise.drove', 'raise.out', 'size.up', 'markets']) if (!seen.has(k)) console.log(`  never came up: ${k}`);
+  console.log(`\nraise: ${orders.length * 3} years, ${wrong} wrong.`);
   return wrong;
 }

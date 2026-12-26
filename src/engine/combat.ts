@@ -3,7 +3,7 @@
 import { learnUse } from './spellwork';
 import { noticeIn, spelt } from './weather';
 import { thawAt } from './thaw';
-import { gainSkill, hasPerk } from './growth';
+import { gainSkill, hasPerk, perkTells } from './growth';
 import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
 import { auroraUp } from './rare';
@@ -197,7 +197,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     if (def.death) run(sim, def.death);
     // A hunter wastes nothing: one more of whatever a beast gives.
     const gave = def.spec.body ? (def.death ?? []).find((e) => 'give' in e) : undefined;
-    if (gave && 'give' in gave && hasPerk(sim, 'nothingwasted')) sim.give(gave.give);
+    if (gave && 'give' in gave && hasPerk(sim, 'nothingwasted')) sim.give(gave.give), perkTells(sim, 'nothingwasted');
   } finally {
     sim.dropAt = null;
   }
@@ -297,6 +297,7 @@ export function swingHit(sim: Sim): void {
       a.ai.slow = Math.max(a.ai.slow ?? 0, 60);
     }
     if (riposte) {
+      perkTells(sim, 'riposte');
       p.cd.riposte = 0;
       sim.note('Riposte!');
     }
@@ -432,6 +433,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
     dmg *= firm ? 0.4 : 0.8;
     p.sp = Math.max(0, p.sp - (firm ? 5 : 12));
     if (!firm) p.blocking = false;
+    else perkTells(sim, 'steady');
     sim.sound('block');
     felt(sim, 'hurt');
   } else if (p.blocking && p.sp > 0 && facing) {
@@ -459,7 +461,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
     }
     const shield = (p.shield ? 0.15 : 0) - (between(sim) ? 0.35 : 0);
     if (between(sim)) hemmed(sim);
-    const bulwark = hasPerk(sim, 'bulwark');
+    const bulwark = hasPerk(sim, 'steady');
     dmg *= 1 - Math.min(0.92, 0.6 + p.skills.block.lv * 0.003 + shield + (bulwark ? 0.1 : 0));
     p.sp = Math.max(0, p.sp - (bulwark ? 2 : 5));
     gainSkill(sim, 'block', 4);
@@ -990,6 +992,8 @@ function updateShots(sim: Sim): void {
       const spell = s.kind !== 'arrow';
       // With the right learning a bolt bursts, catching everything near where it lands.
       const caught = spell && hasPerk(sim, 'wildfire') ? rs.actors.filter((a) => alive(a) && !coming(a) && Math.hypot(a.x - hit.x, (a.y - hit.y) * 2) < 30) : [hit];
+      if (caught.length > 1) perkTells(sim, 'wildfire');
+      if (!spell) perkTells(sim, 'heavyshot');
       for (const a of caught) {
         const def = sim.content.enemies[a.ref];
         const what = (def?.name ?? 'foe').replace(/^the /, '');
@@ -1026,9 +1030,12 @@ function updateShots(sim: Sim): void {
  */
 export function mend(sim: Sim, ticks: number, fighting = false): void {
   const p = sim.p;
-  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'thrift') ? 1.5 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick || auroraUp(sim) ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
+  p.mp = Math.min(p.maxMp, p.mp + ticks * 0.04 * (hasPerk(sim, 'wildfire') ? 1.5 : 1) * (Number(sim.state.flags.clearhead ?? 0) > sim.state.tick || auroraUp(sim) ? 2 : 1) * (1 + worn(sim, 'mana') / 100));
   if (!fighting) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.02);
-  else if (hasPerk(sim, 'vigor')) p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
+  else if (hasPerk(sim, 'vigor')) {
+    if (p.hp < p.maxHp * 0.6) perkTells(sim, 'vigor');
+    p.hp = Math.min(p.maxHp, p.hp + ticks * 0.012);
+  }
   // Health per hundred seconds, from whatever is worn.
   p.hp = Math.min(p.maxHp, p.hp + ticks * worn(sim, 'regen') / 2000);
 }

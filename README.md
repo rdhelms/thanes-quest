@@ -95,8 +95,12 @@ sheet), `deeds`, `time`, `save`, `help`.
 
 **Carrying.** A pack holds 35 to begin with. A wolf pelt weighs 3, a bearskin 15, a draught 1, a
 sword 6, mail 20; silver weighs nothing, and so does anything a story needs, which can never be
-put down. What is in hand or worn is not in the pack. A full pack takes nothing more: loot that
-will not fit stays where it fell, and sellers will not sell what will not fit. Eat, sell (Odd buys
+put down. What is in hand or worn is not in the pack. A full pack asks what comes out of it for
+the new thing (`leave the pelts and take the sword`), or takes it all the same up to half as much again
+(`take it anyway`), and then it is slow going. A journey of four hours or more eats what is packed for
+it and burns a light if the dark comes down on the way; without them it is longer, or leaves you with no
+breath (`src/engine/pack.ts`). Whoever lives out there will send a thing down to the chest at the inn
+(`send the pelts to the inn`), for nothing if you have been a help to them. Eat, sell (Odd buys
 back what he made; Fenn takes back books you have read), `drop` things (they stay where they are
 put, to be taken again), or keep them in the chest at the inn (`put pelts in chest`, `take sword
 from chest`). `weigh` tells what something weighs. Three things let you carry more: a pack Brekka
@@ -163,7 +167,7 @@ A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
 button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants
-two or three perks as it rises (the character sheet, `skills`, lists what you have earned, and is the only
+one to three perks as it rises, and the first time one makes a difference you are told (the character sheet, `skills`, lists what you have earned, and is the only
 place that gives numbers: people out in the world say how you have come on, and ask what happened to
 you when you are badly hurt). A full pack shows on your back, and breath shows in the cold, quicker the less of it is left. The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
@@ -193,8 +197,10 @@ day, says what it is good for, and shows how much of its time is left. Runa sell
 four recipes, the first of them for the cold, with the makings and a pot in the price. The journal keeps what is known; `what does the resin do`, `what goes with moss`, `what can i
 brew` and `brew something against the cold` are typed. Runa buys what you pick and Halla buys what you brew.
 People need them too: a chill, a cut, a lost night's sleep, game that has gone wary. Whoever tells you
-of it says what they have heard goes into the pot for it, and once you have brewed it for somebody,
-people brew it for each other.
+of it says what a draught for it must do, what makes one, and when each plant can be found. A plain one cures
+somebody once; one with something else good in it keeps the house well for most of a season, and people
+learn it and brew it for each other. Chills and coughs go from house to house, and the last flask can go to one,
+be shared between two, or be kept for the other.
 
 **Silver.** `buy two draughts`, `sell all the pelts` and the like trade several at once; tapped, a
 row asks how many. A buyer gives less for more of the same until some of it has been used, skins and
@@ -414,7 +420,9 @@ the game:
   `npm run qa -- faces dir` reads what everybody says, and fails if a face gives it the lie.
 - **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
   drove road, each in four stages of stone, timber, iron, hide and pitch, some of them barred by a
-  season. It is in no list until it is taken up, where it stood. People who have been helped come and
+  season. Every stage has something to settle first (`src/game/data/choices.ts`): two ways of doing it, each
+  with a cost, somebody for it, and something that is so ever after; then whom to ask, and what to do when a
+  storm or a trouble at home wants the same day. It is in no list until it is taken up, where it stood. People who are asked come and
   work at it, and it goes on while the player is away. What each does to trade, needs, roads, beasts and
   the map, and how Hollowmere grows with it all, is in `src/engine/raise.ts`; the words and amounts are
   in `src/game/data/raise.ts`, the pictures in `src/engine/raised.ts` and the map's in `src/inks.ts`.
@@ -458,7 +466,7 @@ says what is missing.
 is wanted near by comes after the stories), then who has something to ask; what is finished
 is a line to open. `feats` lists your achievements (`src/game/data/feats.ts`). Points and achievements
 add up to renown, the one score, and each step up in it gives more health, stamina or mana there and
-then. The working of it, and of what is new since you last looked, is in `src/engine/goals.ts`.
+then, and changes how people treat you: prices, tolls, robbers, who comes to help, who comes to live. The working of it, and of what is new since you last looked, is in `src/engine/goals.ts`.
 Nothing earned, learned or explained is ever shown over a scene: it waits for the next quiet beat (a
 talk over, a few steps walked on, some seconds of nothing), which is seldom more than a minute
 (`Shell.between`, and `quiet` for the number in the bar; `npm run qa -- pops dir` plays every scene to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.

@@ -59,7 +59,11 @@ describe('what can be built again', () => {
     expect(tasks(sim).open.some((t) => t.id.startsWith('raise'))).toBe(false);
     expect(type(sim, 'look')).toContain(bridge.hint);
     expect(offers(shell)).toContain(bridge.say);
-    expect(type(sim, bridge.say)).toContain('two trunks');
+    type(sim, bridge.say);
+    // How it is to be done comes first, and nobody can get on with it until that is settled.
+    expect(offers(shell)).toContain('decide');
+    expect(offers(shell)).not.toContain('dig stone');
+    expect(type(sim, 'take the stone from the river')).toContain('two trunks');
     expect(tasks(sim).open.some((t) => t.id === 'raise:bridge')).toBe(true);
     // There is nothing to work with, until there is.
     expect(offers(shell)).not.toContain('work on it');
@@ -70,6 +74,7 @@ describe('what can be built again', () => {
   it('takes stone out of the ground, and what is carried to it, and one day of work in a day', () => {
     const { sim } = there('ford');
     command(sim, bridge.say);
+    command(sim, 'dig it from the bank');
     type(sim, 'dig stone');
     expect(sim.state.flags['raise.bridge.stone']).toBe(1);
     sim.p.inv.trunk = 1;
@@ -86,7 +91,10 @@ describe('what can be built again', () => {
     const run = (owed: boolean): number => {
       const { sim } = there('ford');
       command(sim, bridge.say);
+      command(sim, 'take the stone from the river');
       if (owed) for (const p of lived(sim)) sim.state.flags[`helped.${p.id}`] = 1;
+      command(sim, 'send for hild');
+      expect(sim.state.flags['raise.bridge.asked']).toBe(owed ? 'hild' : '');
       Object.assign(sim.state.flags, { 'raise.bridge.stone': 6, 'raise.bridge.timber': 2 });
       sim.enterRoom('village', 160, 150);
       let came = 0;
@@ -108,7 +116,7 @@ describe('what can be built again', () => {
   }, 30000);
 
   it('works in the order it is done in, whichever that is', () => {
-    const y = yearOf(['drove', 'beacon'], 14);
+    const y = yearOf(['drove', 'beacon'], 14, false, false, 1);
     expect(y.wrong).toEqual([]);
     expect(Object.keys(y.done).sort()).toEqual(['beacon', 'drove']);
   }, 30000);

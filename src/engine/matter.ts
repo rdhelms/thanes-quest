@@ -3,6 +3,7 @@
 // as snow. What it does as well as says is the same everywhere: dead wood can be taken and burnt,
 // and what nobody owns can be broken up.
 
+import { full } from './pack';
 import { flare, treesHere } from './cold';
 import { hostile, keeping } from './combat';
 import { parseWild } from './frontier';
@@ -160,7 +161,7 @@ function act(sim: Sim, what: NonNullable<MatterLine['act']>, s: Subject, enter?:
   if (sim.room.scene.kind !== 'outdoor' && !pile && !bits) return false;
   if (!trees && !pile && !bits) return false;
   if (pile && !unowned(sim) && !parseHome(sim.state.room)) return false;
-  if (!sim.fits(c.fuel)) return sim.say(sim.text('tooHeavy', sim.named(c.fuel, 1, true))), true;
+  if (!sim.fits(c.fuel)) return full(sim, c.fuel), true;
   sim.give(c.fuel);
   sim.sound('take');
   sim.say(bits ? sim.content.matter!.gatherBits : pile && c.words.gatherPile ? c.words.gatherPile : c.words.gather);

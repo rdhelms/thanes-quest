@@ -27,7 +27,7 @@ describe('what people are said to be doing', () => {
     const a = sim.rs.actors.find((x) => x.ref === 'brekka')!;
     [sim.p.x, sim.p.y] = [a.x + 12, a.y + 4];
     sim.drain();
-    const brews = Object.keys(content.items).filter((id) => /still/.test(id));
+    const brews = Object.keys(content.items).filter((id) => id === 'brew:still');
     for (const id of brews) sim.p.inv[id] = 1;
     const said = type(sim, brews.length ? 'give them a calming draught' : 'iska').join(' ');
     expect(said).toMatch(/asleep/);

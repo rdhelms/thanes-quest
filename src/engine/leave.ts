@@ -8,7 +8,8 @@
 
 import { threat } from './combat';
 import { holdAt, parseWild, saidAt } from './frontier';
-import { gainSkill, hasPerk } from './growth';
+import { regarded } from './goals';
+import { gainSkill } from './growth';
 import { inWords, priceOf } from './price';
 import { run } from './rules';
 import { listed } from './settle';
@@ -31,7 +32,7 @@ function keepers(sim: Sim, what: For): ActorState[] {
 /** What they would leave for: so much for each of them, and half to somebody with a good name. */
 const asked = (sim: Sim, n: number): number => {
   const all = n * priceOf(sim, 'reaver.leave');
-  return hasPerk(sim, 'goodname') ? Math.ceil(all / 2) : all;
+  return regarded(sim, 'half') ? Math.ceil(all / 2) : all;
 };
 
 const food = (sim: Sim): string | undefined => sim.content.settle?.food.find((id) => (sim.p.inv[id] ?? 0) > 0 && !sim.content.items[id].nouns.includes('cheese'));

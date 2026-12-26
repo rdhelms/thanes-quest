@@ -207,6 +207,11 @@
 #phone .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 104px; padding: 10px 3px 6px; box-sizing: border-box; border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
 #phone .tile canvas { width: var(--w); height: var(--h); margin: auto; }
 #phone .tile span { min-height: 32px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#phone .shelf { margin: 0 2px 8px; font-size: 13px; font-weight: 600; opacity: 0.72; }
+#phone .tile small { position: absolute; right: 7px; top: 23px; font-size: 12px; opacity: 0.6; }
+#phone .fill { margin: 0 2px 14px; font-size: 14px; }
+#phone .fill .along { margin: 5px 0 6px; }
+#phone .fill .road { opacity: 0.72; }
 #phone .tile b { position: absolute; right: 7px; top: 5px; font-size: 14px; }
 #phone .tile u { position: absolute; left: 0; right: 0; top: -1px; height: 16px; border-radius: 14px 14px 0 0; display: none; }
 #phone .tile.on { box-shadow: inset 0 0 0 2px var(--gold); }

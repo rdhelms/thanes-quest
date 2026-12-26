@@ -33,6 +33,15 @@ export function hasPerk(sim: Sim, id: string): boolean {
   return !!perk && (sim.p.skills[perk.skill]?.lv ?? 0) >= perk.lv;
 }
 
+/** A perk has just told: the first time each does, what it did is said, so that it is known to be there. */
+export function perkTells(sim: Sim, id: string): void {
+  const said = `perk.${id}`;
+  if (sim.state.flags[said] || !hasPerk(sim, id)) return;
+  sim.state.flags[said] = true;
+  const perk = sim.content.perks.find((k) => k.id === id)!;
+  if (perk.first) sim.tip(`${perk.first} (${perk.name}.)`);
+}
+
 /** Practise a skill: it rises, in time, and earns its perks; and enough of it makes the hero stronger. */
 export function gainSkill(sim: Sim, id: string, amount: number): void {
   const p = sim.p;

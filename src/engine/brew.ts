@@ -157,7 +157,7 @@ export function apply(sim: Sim, effects: string[], strength = 1): string[] {
 }
 
 /** How much longer than it might a draught lasts, from a hand that has brewed enough of them. */
-const keeping = (sim: Sim): number => (hasPerk(sim, 'slowsimmer') ? 1.5 : 1);
+const keeping = (sim: Sim): number => (hasPerk(sim, 'cleanhands') ? 1.5 : 1);
 
 /** How long the longest of these effects lasts, in words; or nothing, if it is all done as it is drunk. */
 function lasting(sim: Sim, effects: string[]): string {

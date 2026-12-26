@@ -17,6 +17,7 @@
 
 import { treesHere, warm } from './cold';
 import { plural } from './combat';
+import { goodBed } from './goals';
 import { gainSkill, sparing } from './growth';
 import { parseHome } from './home';
 import { inWords, priceOf } from './price';
@@ -897,6 +898,7 @@ export function settleSleep(sim: Sim): void {
   sim.passTime(Math.round((((0.01 - phase + 1) % 1) || 1) * DAY));
   [p.hp, p.mp, p.sp] = [p.maxHp, p.maxMp, p.maxSp];
   warm(sim, 100);
+  if (settled(sim, sim.state.room)) goodBed(sim);
   sim.say(settled(sim, sim.state.room) || sim.state.flags['home.at'] === sim.state.room ? w.slept : w.sleptAlone);
 }
 

@@ -7,9 +7,9 @@
 import { cellOf, homes, nameAt, parseWild, roomOf, toward, wildId } from './frontier';
 import { all, questKey } from './rules';
 import { lived, settleChores } from './settle';
-import type { Sim } from './sim';
+import { DAY_LENGTH, type Sim } from './sim';
 import { wordChores } from './tidings';
-import type { FeatDef, ItemDef, Looked, QuestDef } from './types';
+import type { FeatDef, ItemDef, Looked, QuestDef, Regard } from './types';
 import { countryOf } from './works';
 
 const stageOf = (sim: Sim, q: QuestDef): number => Number(sim.state.flags[questKey(q.id)] ?? 0);
@@ -160,6 +160,36 @@ export function renown(sim: Sim): Renown {
   return { points, title: ranks[i].title, next: ranks[i + 1]?.title, from: ranks[i].at, to: ranks[i + 1]?.at, rank: i };
 }
 
+/** Does being this well known get the hero this? */
+export function regarded(sim: Sim, what: Regard): boolean {
+  const at = sim.content.renown?.find((r) => r.gives === what)?.at;
+  return at !== undefined && renown(sim).points >= at;
+}
+/** What being known does for the hero as things stand, the latest of it last; and what the next title would. */
+export function regard(sim: Sim): { now: string[]; next?: string } {
+  const [ranks, { rank }] = [sim.content.renown ?? [], renown(sim)];
+  return { now: ranks.slice(0, rank + 1).flatMap((r) => r.does ?? []), next: ranks[rank + 1]?.does };
+}
+
+/** A night under somebody's roof: whoever is thought well enough of is given the good bed, and wakes the readier for it. */
+export function goodBed(sim: Sim): void {
+  if (!regarded(sim, 'guest')) return;
+  sim.state.flags.rested = Math.max(Number(sim.state.flags.rested ?? 0), sim.state.tick + Math.round(DAY_LENGTH * 0.75));
+  sim.note(sim.text('goodBed'));
+}
+
+/** Once a day, on the way through the village by daylight, a child shouts about the last thing the hero did that has not been shouted about. */
+function shouted(sim: Sim): void {
+  const f = sim.state.flags;
+  const day = Math.floor(sim.state.tick / DAY_LENGTH);
+  if (sim.state.room !== sim.content.square || Number(f.shouted ?? -1) >= day || sim.daylight() < 0.6 || sim.talking || !regarded(sim, 'shout')) return;
+  f.shouted = day;
+  const of = [...(sim.state.feats ?? [])].reverse().flatMap((id) => sim.content.feats!.find((x) => x.id === id) ?? []).find((x) => x.shout && !f[`shout.${x.id}`]);
+  if (!of) return;
+  f[`shout.${of.id}`] = true;
+  sim.tip(sim.text(f['hearth.lit'] ? 'shoutSquare' : 'shoutShutter', of.shout));
+}
+
 /** A title as it is said in a sentence. */
 export const inText = (title: string): string => title.toLowerCase();
 
@@ -167,11 +197,12 @@ export const inText = (title: string): string => title.toLowerCase();
 export function goalsTick(sim: Sim): void {
   if (sim.state.tick % 10) return;
   for (const f of newFeats(sim)) sim.gain({ k: 'feat', points: f.points, name: f.name, did: f.did });
+  shouted(sim);
   const r = renown(sim);
   if (r.rank <= (sim.state.rank ?? 0)) return;
   sim.state.rank = r.rank;
   const pools = reward(sim);
-  sim.gain({ k: 'rank', points: r.points, name: r.title, ...(pools.length ? { did: rewarded(sim, pools), pool: pools[pools.length - 1] } : {}) });
+  sim.gain({ k: 'rank', points: r.points, name: r.title, ...(pools.length ? { did: [rewarded(sim, pools), sim.content.renown![r.rank].does].filter(Boolean).join(' '), pool: pools[pools.length - 1] } : {}) });
 }
 
 /** What each step up in renown adds to the hero, for good: there is nothing to choose, or to claim. */
@@ -280,6 +311,9 @@ export function goalsPage(sim: Sim): string[] {
   if (over.length) lines.push(`FINISHED: ${over.map((t) => t.name).join(', ')}.`, '');
   const r = renown(sim);
   lines.push(`${r.title}: ${r.points} renown${r.to ? `, ${r.to - r.points} more to be ${inText(r.next!)}` : ''}. ${feats(sim).length ? sim.text('featsHad', String(feats(sim).length)) : ''}`.trim());
+  const { now, next } = regard(sim);
+  if (now.length) lines.push('', ...now.map((t) => `  ${t}`));
+  if (next) lines.push('', sim.text('regardNext', inText(r.next!)), `  ${next}`);
   return lines;
 }
 

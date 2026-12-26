@@ -32,6 +32,8 @@ function archbridge(sc: Scene, p: P): void {
   const [y0, y1] = [Math.round(y - (p.h ?? 50) / 2), Math.round(y + (p.h ?? 50) / 2)];
   if (n < 4) {
     PROPS.bridge.draw(sc, { ...p, t: 'bridge' }, undefined as never);
+    // (Half of its planks have gone into the frame.)
+    if (n >= 2 && p.ways?.[2] === '0') for (let py = y0 + 5; py < y1 - 4; py++) for (let px = x + 2; px <= x + 12; px++) if ((py - y0) % 12 > 1) sc.put(px, py, R.water, 0.3 + 0.16 * vnoise(px * 0.2, py * 0.6, 5), y);
     // The new one goes up beside the planks, downstream of them.
     const [a, b] = [x + 20, x + 50];
     if (n >= 1) for (const [top, base] of [[y0 + 2, y - 7], [y + 9, y1 + 2]]) masonry(sc, a, top + (n < 1.5 ? 6 : 0), b, base, base);
@@ -49,13 +51,14 @@ function archbridge(sc: Scene, p: P): void {
     return;
   }
   const hw = 21;
+  const deep = p.ways?.[1] === '1' ? 12 : p.ways?.[1] === '0' ? 5 : 8;
   // It narrows over the water, and its walls open like hands at each end.
   const half = (py: number): number => 17 + Math.round(5 * Math.min(1, Math.abs(py - y) / (y1 - y0) * 1.9) ** 3);
   // Its sides, seen past the walls, with the river coming out from under them.
   for (const side of [-1, 1])
     for (let py = y0 + 2; py <= y1; py++) {
       const edge = half(py);
-      for (let k = 1; k <= 8 - Math.abs(py - y) / 6; k++) {
+      for (let k = 1; k <= deep - Math.abs(py - y) / 6; k++) {
         const under = Math.abs(py - y - 1) / (13 - k * 0.5);
         if (under < 0.86) sc.put(x + side * (edge + k), py, R.water, 0.1 + 0.03 * k, y);
         else sc.put(x + side * (edge + k), py, R.rock, under < 1.14 ? 0.74 : laid(x + side * (edge + k), py, 7, true) - 0.14 - (side > 0 ? 0.08 : 0), y);
@@ -72,6 +75,9 @@ function archbridge(sc: Scene, p: P): void {
     }
   }
   for (const px of [x - hw + 1, x + hw - 1]) for (const py of [y0 - 2, y1 + 3]) masonry(sc, px - 3, py - 6, px + 3, py, py, 6);
+  // Walled to the height of a ewe's chin; or with a lamp over the middle of it.
+  if (p.ways?.[3] === '1') for (let py = y0 - 2; py <= y1 + 3; py++) for (const side of [-1, 1]) for (let k = 0; k < 9; k++) sc.put(x + side * (half(py) - 1), py - k, R.rock, laid(py, k * 1.3, 31, true) + (k > 7 ? 0.2 : 0) - (side > 0 ? 0.1 : 0), py), sc.put(x + side * (half(py) - 2), py - k, R.rock, laid(py, k * 1.3, 31, true) + (k > 6 ? 0.24 : -0.08), py);
+  if (p.ways?.[3] === '0') lamppost(sc, { ...p, x: x + half(y) - 2, y });
   sc.unblockRect(x - hw + 5, y0 - 6, x + hw - 4, y1 + 7);
   sc.blockRect(x - hw - 9, y0 - 3, x - hw + 5, y1 + 3);
   sc.blockRect(x + hw - 4, y0 - 3, x + hw + 10, y1 + 3);
@@ -89,6 +95,15 @@ function mill(sc: Scene, p: P): void {
   const { x, y } = p;
   const n = p.n ?? 0;
   const [x0, x1] = [x - 27, x + 29];
+  // On a stone foot, it stands so much higher.
+  const up = p.ways?.[0] === '1' ? 7 : 0;
+  const wood = p.ways?.[1] === '0';
+  if (n >= 1 && up) {
+    masonry(sc, x0 - 3, y - up, x1 + 3, y, y, 12);
+    for (let k = 0; k < 3; k++) for (let px = x - 5; px <= x + 13; px++) sc.put(px, y - up + 1 + k * 2, R.rock, 0.84 - 0.12 * k, y + 1);
+    mill(sc, { ...p, y: y - up, ways: `0${p.ways!.slice(1)}` });
+    return;
+  }
   if (n < 1) {
     // Pegs and a string, and then a floor.
     if (n >= 0.5) for (let py = y - 9; py <= y; py++) for (let px = x0; px <= x1; px++) sc.put(px, py, R.earth, 0.42 + 0.16 * hash2(px >> 1, py, 14));
@@ -102,7 +117,8 @@ function mill(sc: Scene, p: P): void {
     const top = y - high - (n < 2 ? Math.round(3 * vnoise(px * 0.2, 1, 17)) : 0);
     for (let py = top; py < y; py++) {
       const door = Math.abs(px - x - 4) < 7 && py > y - 24;
-      sc.put(px, py, door ? R.ink : R.rock, door ? 0.1 : laid(px, py, 11, true) - (px > x1 - 5 ? 0.12 : 0), y);
+      // (Split trunks, stood on end; or stone.)
+      sc.put(px, py, door ? R.ink : wood ? R.wood : R.rock, door ? 0.1 : (wood ? 0.62 - 0.26 * (px % 5 === 0 ? 1 : 0) + 0.12 * hash2(px, py >> 3, 15) : laid(px, py, 11, true)) - (px > x1 - 5 ? 0.12 : 0), y);
     }
   }
   if (n >= 1.5) for (let k = -8; k <= 8; k++) for (let j = 0; j < 3; j++) sc.put(x + 4 + k, y - 24 - j, R.wood, 0.66 - 0.1 * j, y);
@@ -116,6 +132,8 @@ function mill(sc: Scene, p: P): void {
         sc.put(px, y - high - k + 2, thatch ? R.thatch : R.wood, thatch ? 0.66 - 0.006 * (px - x) - 0.2 * hash2(px, k >> 2, 18) - (k < 2 ? 0.24 : 0) + (k > 21 ? 0.16 : 0) : 0.44, y);
       }
     }
+  // Somebody's window, up in the loft.
+  if (n >= 4 && p.ways?.[3] === '1') for (let dy = 0; dy < 8; dy++) for (let dx = -4; dx <= 4; dx++) sc.put(x + 4 + dx, y - high - 11 + dy, dy === 0 || dy === 7 || Math.abs(dx) === 4 || !dx ? R.wood : R.fire, dy === 0 || dy === 7 || Math.abs(dx) === 4 || !dx ? 0.3 : 0.62, y);
   if (n >= 2) wheel(sc, n < 3 ? x0 - 2 : x0 - 13, n < 3 ? y + 16 : y - 15, n >= 3 ? 20 : 15, n < 3, n < 2.5 || p.v === 'down', p.v === 'ice', n < 3 ? y + 18 : y + 2);
   if (n >= 3 && n < 4) for (const dx of [0, 17]) stone(sc, x + 40 + dx, y + 12);
   // Sacks by the door.
@@ -153,7 +171,7 @@ function beacon(sc: Scene, p: P): void {
   const { x, y } = p;
   const n = p.n ?? 0;
   // (What was left of the top is taken down to where it is sound, and built up from there.)
-  const [w, h] = [p.w ?? 46, n >= 1 ? 82 : p.h ?? 104];
+  const [w, h] = [p.w ?? 46, n >= 1 ? 82 + (n >= 1.5 ? { 0: 6, 1: -12 }[p.ways?.[1] ?? ''] ?? 0 : 0) : p.h ?? 104];
   const hw = w / 2;
   PROPS.tower.draw(sc, { ...p, h, t: 'tower' }, undefined as never);
   const top = y - h - 3;
@@ -170,6 +188,8 @@ function beacon(sc: Scene, p: P): void {
     for (const py of [y - 30, y - 54, y - 78]) for (let px = x - hw - 8; px <= x + hw + 8; px++) sc.put(px, py, R.wood, 0.72, y + 1), sc.put(px, py + 1, R.wood, 0.36, y + 1);
     for (const [a, b] of [[y, y - 30], [y - 54, y - 30], [y - 54, y - 78]]) line(sc, x - hw - 5, a, x + hw + 5, b, R.wood, 0.5, y + 1, 1.3);
   }
+  // Rungs, up the outside.
+  if (n >= 2.5 && p.ways?.[2] === '1') for (let k = 4; k < (n < 3 ? h * 0.5 : h + 4); k += 5) for (let dx = -3; dx <= 3; dx++) sc.put(x + hw - 9 + dx, y - k, R.metal, 0.66 - (dx === 3 ? 0.3 : 0), y + 1), sc.put(x + hw - 9 + dx, y - k + 1, R.ink, 0.1, y + 1);
   // Light at the slits, once there is a stair for somebody to be on.
   if (n >= 3) for (const [sx, sy] of [[-9, 62], [-3, 46]]) for (let k = 0; k < 8; k++) for (const d of [0, 1]) sc.put(x + sx + d, y - sy + k, p.v === 'lit' ? R.fire : R.ink, p.v === 'lit' ? 0.5 : 0, y);
   if (n < 3) return;

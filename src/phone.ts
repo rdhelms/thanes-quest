@@ -6,6 +6,7 @@
 // menus as sheets drawn up from it. All of it only feeds the shell the keys and
 // the lines that a keyboard would.
 
+import { shelf } from './engine/pack';
 import { warmth } from './engine/cold';
 import { drawText } from './engine/font';
 import { ICONS } from './engine/icons';
@@ -13,7 +14,7 @@ import { PALETTE, spriteColour } from './engine/palette';
 import { facesHere } from './engine/looks';
 import type { Renderer } from './engine/render';
 import { PH, footOf } from './engine/scene';
-import { LEADS, MARKS, feats, fresh, inText, marks, renown, tasks, type Feat, type Task } from './engine/goals';
+import { LEADS, MARKS, feats, fresh, inText, marks, regard, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { Faces, ItemDef, PlayerState } from './engine/types';
 import { atHand } from './athand';
@@ -413,6 +414,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     return h;
   };
 
+  /** `Name: what it means` on a button: the name, and the rest small beneath it. */
+  const inTwo = (text: string): (string | Node)[] => {
+    const of = /^([^:]{3,28}): (.+)$/.exec(text);
+    return of ? [of[1], el('small', '', of[2])] : [text];
+  };
+
   /** One row of a list: its words, and at the right whatever goes with them (a weight, a price, a switch). */
   const row = (text: string, act: () => void, cls = ''): HTMLButtonElement => {
     const cols = /^(.*\S) {2,}(\S+)$/.exec(text);
@@ -434,24 +441,34 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
   const itemOf = (id: string): ItemDef | undefined => shell.sim.content.items[id];
   const upper = (s: string): string => s[0].toUpperCase() + s.slice(1);
 
+  const SHELVES = ['On you', 'For the road', 'To make with, or sell', 'To keep'];
   const buildBag = (m: List): Node[] => {
     const [title, ...rest] = m.title.split('\n');
-    const load = /Load: (\S+)( \(too full\))?/.exec(m.title);
+    const load = /Load: (\d+)\/(\d+)( \(slow\))?/.exec(m.title);
     const silver = /Silver: (\d+)/.exec(m.title);
     const p = shell.sim.p;
-    const grid = el('div', 'grid');
+    // On the hero; for the road; to make with, or sell; and to keep.
+    const grids: HTMLElement[] = [];
+    const parts: Node[] = [];
     m.bag!.forEach((id, i) => {
+      const k = shelf(shell.sim, id);
+      if (!grids[k]) {
+        grids[k] = el('div', 'grid');
+        parts.push(el('h4', 'shelf', SHELVES[k]), grids[k]);
+      }
       const on = shell.sim.onPerson(id) || p.nock === id;
       const n = p.inv[id] ?? 0;
       const t = button(on ? 'tile on' : 'tile', pick(m, i), picture(id, itemOf(id)), el('span', '', upper(itemOf(id)?.short ?? itemOf(id)?.name ?? id)));
       if (n > 1) t.append(el('b', '', String(n)));
+      const heavy = shell.sim.bulk(id, on ? n - 1 : n);
+      if (heavy) t.append(el('small', '', String(heavy)));
       if (m.fresh?.includes(i)) t.dataset.badge = 'new';
       if (on) t.append(el('u', '', p.weapon === id || p.shield === id ? 'In hand' : p.nock === id ? 'Ready' : 'Worn'));
-      grid.append(t);
+      grids[k].append(t);
     });
     const extra = m.items.slice(m.bag!.length, -1).map((t, i) => row(t, pick(m, m.bag!.length + i), 'on'));
-    const body = el('div', 'words', ...(m.bag!.length ? [grid] : [el('p', 'none', rest[0] ?? '')]), ...extra);
-    const under = [silver ? `${silver[1]} silver` : '', load ? `carrying ${load[1].replace('/', ' of ')}${load[2] ?? ''}` : ''].filter(Boolean).join(', ');
+    const body = el('div', 'words', ...(load ? [el('div', 'fill', el('span', '', `Carrying ${load[1]} of ${load[2]}${load[3] ? ': slow going' : ''}`), bar(Number(load[1]), Number(load[2])), el('span', 'road', rest.find((t) => t.startsWith('For the road')) ?? ''))] : []), ...(m.bag!.length ? parts : [el('p', 'none', rest[0] ?? '')]), ...extra);
+    const under = silver ? `${silver[1]} silver` : '';
     return [head(title === 'Your bag' ? 'Bag' : title, under, m, m.items[m.items.length - 1] === 'Back'), body];
   };
 
@@ -481,6 +498,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
   const buildQuests = (m: Page): Node[] => {
     const { sim } = shell;
     const r = renown(sim);
+    const known = regard(sim);
     const { open, leads, done } = tasks(sim);
     const news = new Set(m.board!.fresh);
     const card = (t: Task): HTMLElement =>
@@ -503,7 +521,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
         ...(also.length ? [el('h4', '', 'Also on your map'), ...also.map((t) => el('p', 'where', glyph('map'), t))] : []),
         ...(done.length ? [fold, over] : []),
         ...(got ? [button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', String(got)), glyph('next'))] : []),
-        el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and a little stronger for it` : 'Nobody is better known.'))),
+        el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and a little stronger for it` : 'Nobody is better known.'), ...known.now.map((t) => el('p', 'does', glyph('check'), t)), ...(known.next ? [el('p', '', sim.text('regardNext', inText(r.next!))), el('p', 'does', known.next)] : []))),
     ];
   };
 
@@ -584,7 +602,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       const h = head(lead ? title : unwrap(m.title, 32), lead ? rest.filter(Boolean).join('  ') : '', m.cancel ? m : null, back && last === 'Back');
       // (What there is to tell somebody, with whoever it is at the head of it.)
       h.prepend(...portrait(m, facesHere()));
-      if (short) box.replaceChildren(h, el('div', 'acts down', ...names.map(([t, i], k) => button(k ? 'act' : 'act main', pick(m, i), t))));
+      if (short) box.replaceChildren(h, el('div', 'acts down', ...names.map(([t, i], k) => button(k ? 'act' : 'act main', pick(m, i), ...inTwo(t)))));
       else
         box.replaceChildren(h, el('div', 'words', ...names.map(([t, i]) => {
           const b = row(t, pick(m, i));

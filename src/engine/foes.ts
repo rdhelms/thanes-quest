@@ -9,7 +9,8 @@
 
 import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
 import { parseWild } from './frontier';
-import { gainSkill, hasPerk, practiseOnce } from './growth';
+import { regarded } from './goals';
+import { gainSkill, hasPerk, perkTells, practiseOnce } from './growth';
 import { ground, placed } from './heard';
 import { only } from './leave';
 import { all, run } from './rules';
@@ -298,7 +299,7 @@ export function demands(sim: Sim, a: ActorState, def: EnemyDef, dist: number): b
   ai.sign = sim.state.tick;
   const f = sim.state.flags;
   const w = words(sim);
-  sim.sign(fill(f['hands.struck'] ? w.demandKnown : Number(f['hands.spared'] ?? 0) >= 2 ? w.demandSpared : pick(sim, w.demand), def));
+  sim.sign(fill(f['hands.struck'] ? w.demandKnown : Number(f['hands.spared'] ?? 0) >= 2 ? w.demandSpared : regarded(sim, 'nerve') ? w.demandNamed : pick(sim, w.demand), def));
   return true;
 }
 
@@ -309,7 +310,8 @@ export function demands(sim: Sim, a: ActorState, def: EnemyDef, dist: number): b
 function nerveOf(sim: Sim, a: ActorState, t: TemperDef): number {
   const with_ = sim.rs.actors.filter((b) => b !== a && hostile(sim, b) && !coming(b)).length;
   const known = t.breaks === 'yields' && Number(sim.state.flags['hands.spared'] ?? 0) >= 2 ? 1 : 0;
-  return t.nerve! + 0.5 * (a.ai.lv ?? 0) + 0.5 * Math.min(3, with_) - known;
+  const named = isMan(defOf(sim, a)) && regarded(sim, 'nerve') ? 1 : 0;
+  return t.nerve! + 0.5 * (a.ai.lv ?? 0) + 0.5 * Math.min(3, with_) - Math.max(known, named);
 }
 
 /** Something has shaken it (or, less than nothing, heartened it). */
@@ -499,6 +501,7 @@ function shout(sim: Sim): void {
   sim.note(again ? w.shoutTwice : w.shout);
   gainSkill(sim, 'speech', again ? 0.5 : 3);
   const voice = hasPerk(sim, 'levelvoice') ? 1.6 : 1;
+  if (all_.some((a) => !defOf(sim, a).undead)) perkTells(sim, 'levelvoice');
   for (const a of all_) {
     const def = defOf(sim, a);
     const t = temperOf(sim, def);
