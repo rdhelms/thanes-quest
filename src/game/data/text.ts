@@ -51,6 +51,7 @@ export const text: Record<string, string> = {
   placeOut: 'You are in %s.',
   placeThrough: 'There is a wall between: the way through it is %w, at %s.',
   noWay: 'There is no way %s from here.',
+  noWayRock: 'There is no way %s from here. It is a wall of rock, and nobody has ever climbed it.',
   roundBy: ' You can get round by the %s.',
   walkHint: 'GO NORTH (or N, S, E, W) walks off that side of the picture.',
   shrug: 'That gets you a blank look.',

@@ -338,6 +338,8 @@ export interface ThingDef {
   look: string;
   /** What it is made of, where its nouns do not say (a kind in Content.matter). */
   of?: string;
+  /** Seen from here and a long way off: the place it is, that GO TO it sets out for. */
+  sight?: string;
   /** Other descriptions, used instead while their conditions hold. The first that fits wins. */
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
@@ -510,6 +512,11 @@ export interface RoomDef {
    * (a word that stops them where they are): they are gone by, and still hold it.
    */
   slips?: { n?: string; s?: string; e?: string; w?: string };
+  /**
+   * Why there is no way out by a side that has none, as it is found out by walking at it: one line,
+   * or the first of several whose conditions hold. Every outdoor place made by hand says why.
+   */
+  shut?: Partial<Record<'n' | 's' | 'e' | 'w', string | { if?: Cond[]; text: string }[]>>;
   /** Extra nouns only this room needs: canonical word to synonyms. */
   vocab?: Record<string, string[]>;
 }

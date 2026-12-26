@@ -7,7 +7,7 @@ import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkD
 import { chars } from './data/cast';
 import { hall, hut, inn } from './data/rooms/inside';
 import { bellmere, dolmen, hangtree } from './data/rooms/far';
-import { hanging, hollow, northgate, oldroad, windend } from './data/rooms/north';
+import { fartown, farroad, hanging, hollow, northgate, oldroad, windend } from './data/rooms/north';
 import { barrow, camp, farm, ford, pinewood, ridge, tarn, tower, village } from './data/rooms/world';
 import { drawn } from './data/drawn';
 import { matter } from './data/matter';
@@ -1041,7 +1041,7 @@ for (const [id, topics] of Object.entries(settleTopics)) {
   ch.menu = [...menu.slice(0, at), ...rows, ...menu.slice(at)];
 }
 
-const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow];
+const roomList: RoomDef[] = [ford, village, pinewood, farm, tower, camp, ridge, barrow, tarn, hall, inn, hut, bellmere, hangtree, dolmen, northgate, oldroad, windend, hanging, hollow, farroad, fartown];
 for (const r of roomList) if (asides[r.id]) r.asides = asides[r.id];
 
 /** Everybody who can be talked to can be told something, when there is something they would want to know. It comes after what they sell, and before what they can be asked. */

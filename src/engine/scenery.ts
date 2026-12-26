@@ -495,15 +495,17 @@ function oven(sc: Scene, p: P): void {
   sc.blockEllipse(x, y - 1, 14, 3.5);
 }
 
+/** A square tower, broken at the top; `v: 'whole'` is one that is not, with its roof on. */
 function tower(sc: Scene, p: P): void {
   const { x, y } = p;
   const w = p.w ?? 50;
   const h = p.h ?? 112;
   const seed = p.seed ?? 5;
   const hw = w / 2;
+  const whole = p.v === 'whole';
   for (let px = Math.floor(x - hw); px <= x + hw; px++) {
     const nx = (px - x) / hw;
-    const top = y - h + (vnoise(px * 0.16, 1, seed) - 0.3) * 16 + (nx > 0 ? 26 * nx * nx : 0);
+    const top = whole ? y - h : y - h + (vnoise(px * 0.16, 1, seed) - 0.3) * 16 + (nx > 0 ? 26 * nx * nx : 0);
     for (let py = Math.floor(top); py < y - 3 * nx * nx; py++) {
       const row = Math.floor(py / 7);
       const off = row & 1 ? 6 : 0;
@@ -514,6 +516,18 @@ function tower(sc: Scene, p: P): void {
       else sc.put(px, py, R.rock, s, y);
     }
   }
+  if (whole) {
+    // The roof: four sides to a point, most of its snow gone, over an eave that stands out from the wall.
+    const rise = Math.round(w * 0.8);
+    for (let k = 0; k < rise; k++) {
+      const half = (hw + 3) * (1 - k / rise);
+      for (let px = Math.round(x - half); px <= Math.round(x + half); px++) {
+        const bare = hash2(px >> 1, k >> 1, seed + 5) < 0.55 - 0.3 * (k / rise);
+        sc.put(px, y - h - 1 - k, bare ? R.rock : R.snow, bare ? (px > x ? 0.24 : 0.4) : px > x ? 0.7 : 0.94, y);
+      }
+    }
+    for (let px = Math.round(x - hw - 3); px <= x + hw + 3; px++) sc.put(px, y - h, R.rock, 0.14, y);
+  }
   // Doorway and arrow slits
   for (let py = y - 26; py < y - 1; py++)
     for (let px = x - 7; px <= x + 7; px++) {
@@ -521,7 +535,7 @@ function tower(sc: Scene, p: P): void {
       if (arch < 7) sc.put(px, py, R.ink, 0, y);
       else if (arch < 8.5) sc.put(px, py, R.rock, 0.82, y);
     }
-  for (const [sx, sy] of [[-9, 62], [8, 84], [-3, 46]])
+  for (const [sx, sy] of whole ? [[-1, h - 6], [-1, h - 26]] : [[-9, 62], [8, 84], [-3, 46]])
     for (let k = 0; k < 8; k++) {
       sc.put(x + sx, y - sy + k, R.ink, 0, y);
       sc.put(x + sx + 1, y - sy + k, R.ink, 0, y);

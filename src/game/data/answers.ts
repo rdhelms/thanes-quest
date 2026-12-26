@@ -418,7 +418,7 @@ export const foeDoes: Record<string, Does> = {
 
 export const asides: Record<string, Aside[]> = {
   ford: [
-    { say: [`The river goes on under its ice, and the bridge creaks, and nothing else here cares what you do.`, `You leave it. There is a valley at the end of this road, and smoke from one roof in it.`] },
+    { say: [`The river goes on under its ice, and the bridge creaks, and nothing else here cares what you do.`, `You leave it. There is a valley at the end of this road, and somebody in it keeping a fire in.`] },
   ],
   village: [
     { if: [COLD], say: [`Nothing in the square is yours, and everything in it is frozen to where it stands. Sigga is watching you with great interest.`, `You leave it be. One roof in eleven is smoking. The rest of Hollowmere is waiting for something, and it is not that.`] },

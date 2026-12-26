@@ -7,7 +7,7 @@ import { isStuff, makeAbout, makeJournal, makeLine, orderLine, makeMissing } fro
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { practiseOnce } from './growth';
 import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
-import { beyond, cellOf, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
+import { beyond, cellOf, firstStep, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
@@ -369,6 +369,21 @@ const DIRS: Record<string, 'n' | 's' | 'e' | 'w'> = { north: 'n', south: 's', ea
 function wayText(sim: Sim, dir: string): string {
   const to = sim.room.exits?.[DIRS[dir]];
   return to ? sim.text('wayTo', dir).replace('%r', wayName(sim, to, DIRS[dir])) : sim.noWay(DIRS[dir]);
+}
+
+/**
+ * Set out for a place seen on the skyline: a picture nearer to it, round whatever stands between, and
+ * by the nearest gap if that is a wall of rock. What it was called is kept, so that the same words go on toward it from a hollow it cannot be seen from.
+ */
+function setOut(sim: Sim, place: string, asked: string): boolean {
+  const c = sim.content;
+  const [from, to] = [cellOf(c, sim.state.room), cellOf(c, place)];
+  if (!from || !to) return false;
+  sim.state.flags.bound = place;
+  sim.state.flags['bound.for'] = asked;
+  const side = firstStep(c, from, to);
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  return goWay(sim, Object.keys(DIRS).find((w) => DIRS[w] === side) ?? (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'west' : 'east') : dy < 0 ? 'north' : 'south'));
 }
 
 /**
@@ -1258,6 +1273,14 @@ function placeAsked(sim: Sim, line: string): boolean {
   const c = sim.content;
   const flags = sim.state.flags;
   const goals = new Set(Object.entries(flags).flatMap(([k, v]) => ((k === 'goal' || k.startsWith('goal.')) && typeof v === 'string' ? [v] : [])));
+  // What can be seen from here on the skyline is set out for, a picture at a time, whether or not it has a name yet.
+  if (/^\s*(?:go|walk|head)\b/i.test(line)) {
+    const it = sim.parser.parse(`look ${m[1]}`);
+    const seen = it.ok && it.nouns[0] ? find(sim, it.nouns[0]) : null;
+    if (seen?.k === 'thing' && seen.def.sight) return setOut(sim, seen.def.sight, asked);
+    // Set out for, and gone behind a hill since: it is still where it was.
+    if (!seen && flags['bound.for'] === asked && typeof flags.bound === 'string' && flags.bound !== sim.state.room) return setOut(sim, flags.bound, asked);
+  }
   // Known: every place in the valley and the rooms within them, the old watchtower, anywhere
   // been, anywhere sent, and anywhere the journal names.
   const journal = ` ${plain(Object.values(c.quests).map((q) => q.stages[Number(flags[questKey(q.id)] ?? 0)] ?? '').join(' '))} `;

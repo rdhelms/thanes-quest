@@ -1241,11 +1241,16 @@ export class Sim {
   /** The shut side last walked at, so that it is said once. */
   private triedShut = '';
 
-  /** That a side of the picture has no way out of it, and which way round there is. */
+  /** That a side of the picture has no way out of it, and why, and which way round there is. */
   noWay(side: Side): string {
     const words = { n: 'north', s: 'south', e: 'east', w: 'west' };
     const round = waysRound(this.content, this.state.room, side);
-    return this.text('noWay', words[side]) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
+    const { shut, scene } = this.room;
+    const told = shut?.[side];
+    const why = typeof told === 'string' ? told : told?.find((t) => all(this, t.if))?.text;
+    // A wall drawn along that side is its own reason.
+    const rock = scene.kind === 'outdoor' && scene.props.some((p) => p.t === 'scarp' && p.v?.includes(side));
+    return (why ?? this.text(rock ? 'noWayRock' : 'noWay', words[side])) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
   }
 
   /** Move the player if the ground allows, or into the next room at an edge. */
@@ -1257,8 +1262,8 @@ export class Sim {
     const ny = p.y + dy;
     const leave = (side: Side, to: string | undefined, x: number, y: number, dir: Dir): boolean => {
       if (!to) {
-        // Once each time in: whoever walks at a shut side is told, and told which way goes round.
-        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side && waysRound(this.content, this.state.room, side).length) {
+        // Once each time in: whoever walks at a shut side is told why it is shut, and which way goes round.
+        if (this.room.scene.kind === 'outdoor' && this.triedShut !== this.state.room + side) {
           this.triedShut = this.state.room + side;
           this.note(this.noWay(side));
         }

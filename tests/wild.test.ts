@@ -276,7 +276,7 @@ describe('the marches', () => {
   });
 
   it('keeps everything the first story needs inside the first march, and the rest where the second says it is', () => {
-    const north = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'];
+    const north = ['northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'];
     for (const [name, [x, y]] of Object.entries(f.grid)) if (name !== 'dolmen' && !north.includes(name)) expect(ring(x, y), name).toBeLessThan(rings[0]);
     // The Giant's Table is in the south, beyond the first wall and short of the second.
     const [dx, dy] = f.grid.dolmen;

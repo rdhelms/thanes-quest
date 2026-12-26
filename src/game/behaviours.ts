@@ -246,6 +246,8 @@ export const behaviours: Record<string, Behaviour> = {
     // Not before the morning that the boy who was carried home is to be given his place.
     if (f['boy.home'] && !f['boy.laid'] && !f['dawned.boy.home']) return;
     if (!f['winter.broken'] || f['thaw.home']) return;
+    // Nor to somebody who has gone on north, to see the town: the way home has still to be walked.
+    if (['hollow', 'farroad', 'fartown'].includes(sim.state.room)) return;
     if (!f['coal.given'] && !f['home.walked'] && sim.state.tick - Number(f['winter.tick'] ?? 0) < DAY_LENGTH / 2) return;
     f['thaw.home'] = true;
     f['hall.thaw'] = true;

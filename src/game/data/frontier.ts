@@ -451,6 +451,7 @@ export const frontier: FrontierDef = {
     dolmen: [1, 8],
     // The gate in the north wall, and the road beyond it. Nothing else lies north of the wall.
     northgate: [0, -10], oldroad: [0, -11], windend: [0, -12], hanging: [0, -13], hollow: [0, -14],
+    farroad: [0, -15], fartown: [0, -16],
   },
   // Seen from afar, on the horizon to the north: the Hanging Tree, the gate in the last wall, the
   // Giant's Table, and Hollowmere's smoke (one thread of it, until the hearth is lit).
@@ -498,7 +499,7 @@ export const frontier: FrontierDef = {
     camp: 'nsew', ford: 'nsew', tower: 'nsew',
     bellmere: 'nsew', hangtree: 'nsew', dolmen: 'nsew',
     // The gate's north side is its own road; the places beyond it open onto nothing but each other.
-    northgate: 'sew', oldroad: '', windend: '', hanging: '', hollow: '',
+    northgate: 'sew', oldroad: '', windend: '', hanging: '', hollow: '', farroad: '', fartown: '',
   },
   valley: {
     reach: 2,

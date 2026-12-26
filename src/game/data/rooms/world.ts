@@ -59,7 +59,7 @@ export const ford: RoomDef = {
     { id: 'trees', nouns: ['tree'], x: 160, y: 100, reach: 400, look: 'Pines on both banks, leaning in as if to watch you try the bridge.' },
     { id: 'rock', nouns: ['boulder'], x: 100, y: 160, reach: 400, look: 'A grey rock with a cap of snow, worn smooth on top by everybody who has sat on it to get their boots off before the bridge.' },
     {
-      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
+      id: 'smoke', nouns: ['smoke'], x: 160, y: 60, reach: 400, sight: 'village', look: 'One grey thread over the trees to the north, going straight up. Somebody up there has a fire.',
       lookWhen: [{ if: [{ flag: 'winter.broken' }], look: 'Smoke over the trees to the north, from a good many roofs, and bending: there is a wind.' }, { if: [{ flag: 'hearth.lit' }], look: 'Smoke over the trees to the north, from every roof in Hollowmere, going straight up.' }],
     },
     ...ragnaFord.things,
@@ -775,6 +775,7 @@ export const barrow: RoomDef = {
   mark: 'barrow',
   music: 'barrow',
   name: 'The Barrow',
+  shut: { n: "The barrow's mound stands in the way, and nobody walks over the heads of the dead." },
   look: 'A great mound fills the north, too regular to be a hill: the barrow, where Hollowmere puts its dead. A great stone stands across its door. The snow in front of it has been trodden by one pair of boots, going up and coming back. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.',
   lookWhen: [
     { if: CAME, look: 'A great mound fills the north: the barrow, where Hollowmere puts its dead. The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush by a great many feet. The village lies south. To the west the ground climbs to a bare ridge with a standing stone on the top of it.' },

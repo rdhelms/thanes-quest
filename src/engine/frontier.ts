@@ -544,6 +544,26 @@ export function passBetween(c: Content, from: [number, number], to: [number, num
   return best;
 }
 
+/** Which way to set out on foot from one cell for another: the first side to leave by on the shortest way there is, or null if there is none. */
+export function firstStep(c: Content, from: [number, number], to: [number, number]): Side | null {
+  const joined = (id: string | undefined, side: Side): boolean => !id || !!c.frontier!.gates[id]?.includes(side) || !!c.rooms[id]?.exits?.[side];
+  // Reckoned back from where it is, so that the first cell to touch this one says which side of it that was.
+  const most = Math.max(...from.map(Math.abs), ...to.map(Math.abs)) + 2;
+  const key = (x: number, y: number): number => (x + 512) * 1024 + y + 512;
+  const seen = new Set([key(...to)]);
+  const queue = [to];
+  for (const [x, y] of queue)
+    for (const side of ['n', 's', 'e', 'w'] as Side[]) {
+      const [nx, ny] = [x + STEP[side][0], y + STEP[side][1]];
+      if (Math.max(Math.abs(nx), Math.abs(ny)) > most || seen.has(key(nx, ny))) continue;
+      if (edgeOf(c, x, y, side) === 'wall' || !joined(handAt(c, x, y), side) || !joined(handAt(c, nx, ny), BACK[side])) continue;
+      if (nx === from[0] && ny === from[1]) return BACK[side];
+      seen.add(key(nx, ny));
+      queue.push([nx, ny]);
+    }
+  return null;
+}
+
 /** The biome a cell of the frontier will be, without building it. Cheap enough to scan with. */
 export function kindAt(c: Content, X: number, Y: number): string | null {
   // Asked many times a second of the place the player is in, and it never changes.
@@ -889,7 +909,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Obstacles stay clear of a cross through the middle, so every edge can reach every other.
   const props: PropDef[] = [];
   // Places seen from afar, on the horizon to the north, unless a wall stands in the way.
-  const sighted: { prop: PropDef; if?: Cond[]; look?: string; nouns?: string[]; seen?: string }[] = [];
+  const sighted: { prop: PropDef; if?: Cond[]; look?: string; nouns?: string[]; seen?: string; at: string }[] = [];
   if (!walls.includes('n'))
     for (const a of f.afar ?? []) {
       const at = f.grid[a.at];
@@ -900,7 +920,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // Not the same words on every screen: from near, what can be made out; from far, one of several ways of putting it.
       const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
       const look = d <= 2 && a.near ? a.near : looks.length ? saidAt(looks, X, Y) : undefined;
-      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way) });
+      sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way), at: a.at });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1348,6 +1368,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   }
 
   const exits: RoomDef['exits'] = {};
+  const shut: RoomDef['shut'] = {};
   for (const way of ['n', 's', 'e', 'w'] as Side[]) {
     const [x, y] = [X + STEP[way][0], Y + STEP[way][1]];
     const hand = handAt(c, x, y);
@@ -1356,6 +1377,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // A hand-made neighbour is only joined where it has a gate facing this way.
     if (!hand) exits[way] = wildId(x, y);
     else if (f.gates[hand]?.includes(BACK[way])) exits[way] = hand;
+    // What shuts it on that side shuts it on this.
+    else if (c.rooms[hand]?.shut?.[BACK[way]]) shut[way] = c.rooms[hand].shut![BACK[way]];
   }
 
   if (sight) {
@@ -1629,7 +1652,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   for (const [k, a] of sighted.entries())
     if (a.nouns && a.seen && !a.nouns.some(has)) {
       const twin = sighted.find((b, j) => j !== k && b.nouns?.join() === a.nouns!.join() && b.seen);
-      things.push({ id: `far.${a.nouns[0]}`, nouns: a.nouns, x: a.prop.x, y: hz + 4, reach: 400, look: a.if ? twin?.seen ?? a.seen : a.seen, ...(a.if && twin ? { lookWhen: [{ if: a.if, look: a.seen }] } : {}) });
+      things.push({ id: `far.${a.nouns[0]}`, nouns: a.nouns, x: a.prop.x, y: hz + 4, reach: 400, sight: a.at, look: a.if ? twin?.seen ?? a.seen : a.seen, ...(a.if && twin ? { lookWhen: [{ if: a.if, look: a.seen }] } : {}) });
     }
   const boulder = at('boulder');
   if (boulder && !has('boulder') && f.text.boulders) things.push({ id: 'boulders', nouns: ['boulder'], x: boulder.x, y: boulder.y, reach: 400, look: f.text.boulders });
@@ -1689,6 +1712,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(afar ? { afar } : {}),
     ...(trailSeen ? { printsSeen: ' ' + trailSeen } : {}),
     exits,
+    ...(Object.keys(shut).length ? { shut } : {}),
     doors,
     things,
     npcs,

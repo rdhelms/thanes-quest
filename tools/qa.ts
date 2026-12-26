@@ -12,7 +12,7 @@
 import { Sim } from '../src/engine/sim';
 import { roomOf } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
-import type { ActorState, Cond, Intent } from '../src/engine/types';
+import type { ActorState, Cond, GameState, Intent } from '../src/engine/types';
 import { routeTo } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -33,6 +33,8 @@ import { newsCheck } from './news';
 import { toldCheck } from './told';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
+import { cutRows } from './cut';
+import { sightsCheck } from './sights';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
 
@@ -631,6 +633,12 @@ function menus(): void {
 }
 import { test as ruleTest } from '../src/engine/rules';
 if (mode === 'menus') menus();
+if (mode === 'sights') process.exitCode = sightsCheck(console.log).bad.length ? 1 : 0;
+if (mode === 'cut') {
+  const { read, long } = cutRows(process.argv[3] ? saved(process.argv[3]) : []);
+  console.log(`${read} rows read, ${long.length} too long for their box.`);
+  if (long.length) console.log(long.join('\n')), (process.exitCode = 1);
+}
 
 // ---------------------------------------------------------------------------------------------
 // Tries: every command a thing offers (the buttons shown on touch screens, and what THINK lists)
@@ -719,7 +727,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -877,6 +885,11 @@ if (mode === 'flee') flee();
 
 import { readdirSync } from 'node:fs';
 import { all as allOf } from '../src/engine/rules';
+
+/** Every saved game in a folder, by name. */
+function saved(dir: string): { name: string; state: GameState }[] {
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => ({ name: f.replace('.json', ''), state: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as GameState }));
+}
 
 function story(dir: string): { sims: Sim[]; key: string } {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();

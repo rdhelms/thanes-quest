@@ -146,7 +146,8 @@ const said: PlainLine[] = [
   { like: /^(?:wave|swing|shake) (?:the |my |a )?torch at (.+)$/, as: 'swing the torch' },
   { like: /^(?:pet|stroke|pat) (?:the )?ash$/, if: [at('inn', 'hall'), not({ near: 'ash', d: 600 }), not({ has: 'dog' })], say: 'Ash is not here to be petted. The other kind is hot.' },
   { like: /^(?:cross|go over|go across|walk over|walk across|walk on) (?:the )?(?:plank )?bridge$/, if: [at('ford')], as: 'north' },
-  { like: /^(go|walk|head|run) to (?:the )?town$/, as: '$1 to hollowmere' },
+  { like: /^(go|walk|head|run) to (?:the )?town$/, if: [not(at('windend', 'hanging', 'hollow', 'farroad'))], as: '$1 to hollowmere' },
+  { like: /^(go|walk|head) (?:back )?home$/, if: [at('farroad', 'fartown'), not({ flag: 'home.at' })], as: '$1 to hollowmere' },
   { like: /^claim (?:the )?toll-?house$/, as: 'mend roof' },
   { like: /^catch (.+)$/, as: 'take $1' },
   // Names and cutting them.

@@ -18,7 +18,7 @@ export function frame(shell: Shell, renderer: Renderer): Uint8Array {
   for (let y = 0, i = 0; y < SH; y++)
     for (let x = 0; x < SW; x++, i++) {
       const c = PALETTE[fb[i]];
-      const plain = !(y >= 8 && y < 176 && n > 0) || (y >= renderer.band && y < renderer.band + 9) || (box && x >= box.x && x < box.x + box.w && y >= box.y && y < box.y + box.h) || GLOWING.has(fb[i]);
+      const plain = !(y >= 8 && y < 176 && n > 0) || (renderer.band >= 0 && y >= renderer.band) || (box && x >= box.x && x < box.x + box.w && y >= box.y && y < box.y + box.h) || GLOWING.has(fb[i]);
       rgb[i * 3] = Math.round(c[0] * (plain ? 1 : 1 - 0.6 * n));
       rgb[i * 3 + 1] = Math.round(c[1] * (plain ? 1 : 1 - 0.48 * n));
       rgb[i * 3 + 2] = Math.round(c[2] * (plain ? 1 : 1 - 0.2 * n));

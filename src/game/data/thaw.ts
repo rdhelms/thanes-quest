@@ -18,8 +18,8 @@ export const thaw: ThawDef = {
   climbs: 3 * DAY,
   heights: ['crags', 'pass'],
   // These have pictures of their own for it; and far enough north, words.
-  own: ['village', 'farm', 'barrow', 'northgate', 'oldroad', 'windend', 'hanging', 'hollow'],
-  told: ['northgate', 'oldroad', 'windend', 'hanging', 'hollow'],
+  own: ['village', 'farm', 'barrow', 'northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'],
+  told: ['northgate', 'oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'],
   // Common scenery, which reads the same wherever it stands, the far north too.
   plain: [
     ['A boulder under a cap of snow, where the ice left it a long time ago.', 'A boulder, wet and black, where the ice left it a long time ago.'],

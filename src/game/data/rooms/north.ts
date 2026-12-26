@@ -1,6 +1,8 @@
-// The road north: the gate in the last wall, and what lies beyond it. Five screens, one beyond
+// The road north: the gate in the last wall, and what lies beyond it. Seven screens, one beyond
 // another, each reached only from the one before:
 //
+//   fartown      the town with no smoke over it, and the end of the land
+//   farroad      the last of the road
 //   hollow       where she kneels
 //   hanging      the hanging snow
 //   windend      where the wind stops
@@ -20,6 +22,10 @@ const HELD: Cond = { not: BROKEN };
 
 /** The same white ground and white sky all the way: the mountains are behind, here. */
 const waste = (hz: number, seed: number): RoomDef['scene']['layers'] => [{ t: 'whiteout', horizon: hz }, { t: 'mountains', base: hz + 3, height: 12, seed, far: true }, { t: 'snow', from: hz + 2 }];
+
+/** Either side of the road, past the gate: there is nothing there to go to, and no ground to go to it over. */
+const offRoad = 'Off the flags of the road there is no bottom to it. You go in to the thigh, and then deeper, and climb back.';
+const offRoadHung: NonNullable<RoomDef['shut']>['e'] = [{ if: [HELD], text: 'Off the road the snow hangs as close as a wall, and every flake of it is as fixed as a nail. There is no going that way.' }, { text: 'Off the flags of the road there is no bottom to it. You go in to the thigh, and then deeper, and climb back.' }];
 
 /** Nothing burns in the still country, and the coal will not wake. */
 const noFire = (ids: string[]): RoomDef['rules'] => [
@@ -184,6 +190,7 @@ export const oldroad: RoomDef = {
     ],
   },
   exits: { s: 'northgate', n: 'windend' },
+  shut: { e: offRoad, w: offRoad },
   haven: true,
   things: [
     { id: 'stone', nouns: ['menhir', 'rune'], x: 214, y: 136, reach: 34, try: ['read rune'], look: 'A standing stone at the side of the old road, with a rune on it worn nearly smooth by weather. There is no mark in the snow at its foot.' },
@@ -251,6 +258,7 @@ export const windend: RoomDef = {
     ],
   },
   exits: { s: 'oldroad', n: 'hanging' },
+  shut: { e: offRoadHung, w: offRoadHung },
   haven: true,
   zones: [{ id: 'curtain', x0: 0, y0: 86, x1: 320, y1: 100 }],
   things: [
@@ -261,7 +269,7 @@ export const windend: RoomDef = {
         { if: [{ flag: 'still.path1' }], look: 'The path your word made stands open through the hanging snow, as wide as you are, its walls as fixed as the rest. It does not close.' },
       ],
     },
-    { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 60, reach: 400, look: 'Towers, and the roofs of a town under the snow, a long way off. No smoke over any of it. The snow hangs over it, as it hangs here.', lookWhen: [{ if: [BROKEN], look: 'A town, a long way off, with the snow sliding from its roofs. There is still no smoke over it.' }] },
+    { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 60, reach: 400, sight: 'fartown', look: 'Towers, and the roofs of a town under the snow, a long way off. No smoke over any of it. The snow hangs over it, as it hangs here.', lookWhen: [{ if: [BROKEN], look: 'A town, a long way off, with the snow sliding from its roofs. There is still no smoke over it.' }] },
     { id: 'tracks', nouns: ['tracks', 'path', 'ground'], x: 160, y: 150, reach: 400, look: 'The footprints go on, north. They are nearer the top of the snow here. Less has fallen on them.', lookWhen: [{ if: [BROKEN], look: 'Wet snow, with your own prints in it and nobody else\'s.' }] },
     stillSky('White, and still. There is no weather in it at all.', 'Grey, and low, and moving. It is the best sky you have ever seen.'),
   ],
@@ -322,6 +330,7 @@ export const hanging: RoomDef = {
     ],
   },
   exits: { s: 'windend', n: 'hollow' },
+  shut: { e: offRoadHung, w: offRoadHung },
   haven: true,
   zones: [{ id: 'curtain', x0: 0, y0: 86, x1: 320, y1: 100 }],
   things: [
@@ -338,6 +347,7 @@ export const hanging: RoomDef = {
       id: 'flakes', nouns: ['snow'], x: 160, y: 110, reach: 400, look: 'It hangs so thick that the air is more snow than air. None of it is falling.',
       lookWhen: [{ if: [BROKEN], look: 'Snow. It comes down, and the wind takes it.' }],
     },
+    { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 55, reach: 400, sight: 'fartown', look: 'Nearer now, between one hanging flake and the next: towers, and roofs. There is still no smoke.' },
     stillSky('You cannot see it. There is only the snow, hanging, as far up as you can look.', 'There is a sky again. It is grey, and it is moving.'),
   ],
   rules: [
@@ -347,7 +357,7 @@ export const hanging: RoomDef = {
       do: [
         { set: 'hollow.left' }, { set: 'home.walked' }, { set: 'still.rain' }, { run: 'rest' },
         { set: 'thaw.home' }, { set: 'hall.thaw' }, { set: 'north.news', to: FEASTING },
-        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.' },
+        { say: 'Fourteen days, on foot. The thaw goes south ahead of you, and you follow it down, and every stream you walked over on the way up has to be waited for. All along the old road, and the roads after it, the dead are sitting at the side of the way, facing north, and not one of them gets up. The snow goes grey, and then goes to water.' },
         { goto: 'village', x: 160, y: 120, dir: 'down', said: 'At last you come over the lip of the valley, and down into Hollowmere. There is a noise coming from the hall.' },
       ],
     },
@@ -426,9 +436,10 @@ export const hollow: RoomDef = {
       { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
     ],
   },
-  exits: { s: 'hanging' },
+  exits: { s: 'hanging', n: 'farroad' },
+  shut: { e: offRoadHung, w: offRoadHung },
   haven: true,
-  zones: [{ id: 'away', x0: 0, y0: 160, x1: 320, y1: 172 }],
+  zones: [{ id: 'away', x0: 0, y0: 160, x1: 320, y1: 172 }, { id: 'curtain', x0: 0, y0: 96, x1: 320, y1: 101 }],
   npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
@@ -446,7 +457,7 @@ export const hollow: RoomDef = {
       id: 'ring', nouns: ['ring'], x: 136, y: 128, reach: 400, look: 'On one of her hands is a brass ring, old, and worn smooth.\n\nYou look at your own hand.',
       lookWhen: [{ if: [BROKEN], look: 'You turn the ring on your finger. It is old, and worn smooth by a good many hands.' }],
     },
-    { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 56, reach: 400, look: 'The town is still a long way off: towers, and roofs under snow, and no smoke. Wherever she was taking him, it was there. She got this far.' },
+    { id: 'town', nouns: ['village', 'tower', 'roof'], x: 160, y: 56, reach: 400, sight: 'fartown', look: 'The town is still a long way off: towers, and roofs under snow, and no smoke. Wherever she was taking him, it was there. She got this far.' },
     stillSky('Snow, hanging, as far up as there is anything.', 'Grey. Moving. And a raven in it, a long way north, going about its business.'),
   ],
   rules: [
@@ -560,11 +571,98 @@ export const hollow: RoomDef = {
     { on: ['heal boy'], if: [{ not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], do: [{ say: 'MEND puts back whoever says it, and there is no saying it for somebody else. He wants what he wanted before: to be somewhere warm.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
-    // Whoever comes back up here after the winter has broken has already walked home once (see The Hanging Snow).
-    { enter: true, if: [BROKEN], do: [{ set: 'hollow.left' }, { hide: 'drift' }, { show: 'fall' }] },
+    // Whoever comes back up here after the winter has broken has already walked home once (see The
+    // Hanging Snow), unless they went on to the town first, and are only now on their way.
+    { enter: true, if: [BROKEN], do: [{ hide: 'drift' }, { show: 'fall' }] },
+    { enter: true, if: [BROKEN, { any: [{ flag: 'home.walked' }, { flag: 'boy.home' }, { flag: 'thaw.home' }] }], do: [{ set: 'hollow.left' }] },
+    // The town can be seen from here, and is not to be got to while the snow hangs.
+    { zone: 'curtain', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
+    { zone: 'curtain', if: [HELD], do: [{ goto: 'hollow', x: 176, y: 112, dir: 'up' }, { say: 'Past her there is no path. The snow hangs there from the ground to the top of the sky, and the town is on the other side of it. Nobody has got any further up this road than she has.' }] },
     // Nobody walks away from a sky they are holding up.
     { zone: 'away', if: [HELD, { flag: 'hollow.joined' }], do: [{ goto: 'hollow', x: 160, y: 130, dir: 'left' }, { set: 'hero.pose', to: 'kneel' }, { say: 'You are holding up the sky, and she is looking at you. You do not get up.' }] },
     ...noFire(['hollow'])!.slice(0, 2),
   ],
 };
 
+
+export const farroad: RoomDef = {
+  id: 'farroad',
+  mark: 'open',
+  music: 'barrow',
+  name: 'The Last of the Road',
+  look: 'The old road runs on north, as straight as before, with the hollow behind you. The town stands at the end of it, near enough now to count: four towers, and forty roofs or more, and no smoke over one of them. The wind is in your face, and there is something in the smell of it that you cannot put a name to.',
+  scene: {
+    kind: 'outdoor', horizon: 56, walkTop: 92,
+    layers: [{ t: 'whiteout', horizon: 56 }, { t: 'snow', from: 58 }, { t: 'path', w: 12, pts: [[160, 172], [160, 140], [160, 110], [160, 90]] }, { t: 'tufts', count: 16, seed: 654 }],
+    props: [
+      { t: 'town', x: 162, y: 62, w: 164, seed: 4, v: 'thaw' },
+      { t: 'boulder', x: 48, y: 138, r: 8, seed: 655 },
+      { t: 'boulder', x: 270, y: 152, r: 10, seed: 656 },
+      { t: 'deadtree', x: 244, y: 116, h: 34, seed: 657 },
+    ],
+  },
+  exits: { s: 'hollow', n: 'fartown' },
+  shut: { e: offRoad, w: offRoad },
+  haven: true,
+  things: [
+    { id: 'town', nouns: ['village', 'tower', 'roof', 'hut'], x: 160, y: 60, reach: 400, sight: 'fartown', look: 'Four square towers, and the roofs round them, low and close together with their backs to the wind. Nothing moves. It is another hour up the road, if that.' },
+    { id: 'road', nouns: ['path', 'ground', 'snow'], x: 160, y: 150, reach: 400, look: 'The same flags, laid by the same people, as straight as a rule. There are no tracks on it but yours.' },
+    { id: 'sky', nouns: ['sky', 'weather'], x: 160, y: 40, reach: 400, look: 'Cloud, low, and coming toward you. Under it, behind the town, there is a line as straight as a table\'s edge, and you do not know what it is.' },
+  ],
+  rules: [
+    { enter: true, if: [{ not: { flag: 'seen.farroad' } }], do: [{ set: 'seen.farroad' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The road shows, down to its flags, and nobody\'s foot is on any of it but yours. The two who were coming this way got as far as the hollow.' }] },
+    { on: ['smell', 'smell *'], do: [{ say: 'Salt, and something green, and cold. It is like the smell of a pot that has had fish in it, and is as big as the sky.' }] },
+  ],
+};
+
+export const fartown: RoomDef = {
+  id: 'fartown',
+  mark: 'tower',
+  music: 'barrow',
+  name: 'The Town With No Smoke',
+  vocab: { sea: ['ocean', 'wave', 'waves', 'tide', 'surf'], quay: ['harbour', 'harbor', 'dock', 'docks', 'pier', 'wharf', 'jetty'], boat: ['boats', 'ship', 'ships'] },
+  look: 'The road goes in between the houses, and stops at a stone quay. The doors of the town are shut, and nothing is trodden in front of any of them. Its towers stand over the roofs with nobody at the top. Past the quay there is no more country: only water, grey and moving, as far as there is anything to see.',
+  scene: {
+    kind: 'outdoor', horizon: 50, walkTop: 98,
+    layers: [{ t: 'whiteout', horizon: 50 }, { t: 'snow', from: 92 }, { t: 'path', w: 16, pts: [[160, 204], [160, 150], [160, 120], [160, 98]] }, { t: 'tufts', count: 5, seed: 664 }],
+    props: [
+      { t: 'sea', x: 0, y: 50, h: 44, seed: 6 },
+      { t: 'quay', x: 0, y: 95, seed: 6 },
+      { t: 'tower', x: 80, y: 113, w: 32, h: 66, v: 'whole', seed: 662 },
+      { t: 'tower', x: 226, y: 111, w: 28, h: 56, v: 'whole', seed: 663 },
+      { t: 'hall', x: 0, y: 134, w: 62, v: 'cold' },
+      { t: 'hall', x: 254, y: 138, w: 70, v: 'cold' },
+    ],
+  },
+  exits: { s: 'farroad' },
+  shut: {
+    n: 'The quay stops, and so do you. It is water from here to the sky, and there is no boat.',
+    e: 'The last house stands on the last of the rock, and the water comes round behind it.',
+    w: 'The last house stands on the last of the rock, and the water comes round behind it.',
+  },
+  haven: true,
+  things: [
+    { id: 'house', nouns: ['hut', 'hall', 'door', 'village', 'roof', 'pane'], x: 60, y: 140, reach: 400, try: ['open a door'], look: 'Log houses, low, with their backs to the water. Every door is shut and on the latch, and none of them is locked.' },
+    { id: 'tower', nouns: ['tower'], x: 82, y: 112, reach: 400, look: 'Square, and of fitted stone: whoever built the gate built this. The windows at the top look out over the water, and there is nobody in them.' },
+    { id: 'sea', nouns: ['sea', 'water'], x: 160, y: 84, reach: 400, look: 'Water with no other side to it. It comes in against the stones, and goes out, and comes in, and nobody is making it. You had heard of the sea. You had thought it would keep stiller.' },
+    { id: 'quay', nouns: ['quay', 'ring'], x: 116, y: 98, reach: 400, look: 'Fitted stone, worn hollow down the middle. Iron rings are let into the edge, as thick as your wrist, and nothing is tied to any of them.' },
+    { id: 'ground', nouns: ['ground', 'path', 'snow'], x: 160, y: 150, reach: 400, look: 'The street, trodden hard by a great many people, and not lately. There are no tracks on it but yours.' },
+    { id: 'sky', nouns: ['sky', 'weather'], x: 160, y: 30, reach: 400, look: 'There is more of it here than you have ever seen at once. It comes down to the water on every side but the one you came by.' },
+  ],
+  rules: [
+    { enter: true, if: [{ not: { flag: 'seen.fartown' } }], do: [{ set: 'seen.fartown' }, { say: 'The road goes in between the first houses, and there is no more road. There is a street, and a quay, and then there is the sea.\n\nNo dog barks. You stand at the end of the land with your hood blown back, and listen to it come in.' }] },
+    { on: ['open hut', 'open hall', 'open door', 'enter hut', 'enter hall', 'enter door', 'enter', 'knock', 'knock hut', 'knock hall', 'knock door', 'enter village'], do: [{ say: 'You knock, and wait as long as is polite, and lift the latch. There is a table, and two benches pushed in under it, and a hearth swept clean. The pegs by the door are empty. You let the latch down again.' }] },
+    { on: ['climb tower', 'enter tower', 'climb'], do: [{ say: 'The stair goes up in the dark to a room under the roof, with a window in each wall and a stool at one of them. From there you can see a good deal more water, and no more land. You come down again.' }] },
+    { on: ['swim', 'enter sea', 'enter water', 'swim sea', 'swim water'], do: [{ say: 'It is a good deal colder than the tarn, and there is a good deal more of it. You stay on the stones.' }] },
+    { on: ['drink sea', 'eat sea', 'drink water', 'drink'], do: [{ say: 'Salt. You spit it out. All that water, and nobody could drink a cup of it.' }] },
+    { on: ['look boat', 'take boat', 'enter boat'], do: [{ say: 'There is not one: not at the rings, and not on the water, and not laid up in the street. Whoever had them has them still.' }] },
+    { on: ['shout', 'shout *'], do: [{ say: 'It goes up the street and comes back by itself.' }] },
+    { on: ['smell', 'smell *'], do: [{ say: 'Salt, and weed, and wet stone. No smoke, and no cooking, and no beasts. You had not known how much of the smell of a town was people.' }] },
+    { on: ['listen', 'listen *'], do: [{ say: 'The water comes in, and goes out. Behind you a loose shutter knocks, twice, and then thinks better of it.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The wet goes off the flags like breath off a glass. They are worn, the way a doorstep is worn, and the wear runs from every door in the street to the edge of the quay.' }] },
+    { on: 'sol', do: [{ say: 'SOL. For the length of the word there is a road of light on the water, going straight out from the quay. Then it is grey again.' }] },
+    { on: 'iska', do: [{ say: 'ISKA. One wave stands against the quay with its edge curled over, clear as a window. The rest of the sea has not noticed. Then it falls.' }] },
+    { on: 'veth', do: [{ say: 'VETH. A dent goes out across the water, and is filled, and there is nothing to show where it was.' }] },
+  ],
+};

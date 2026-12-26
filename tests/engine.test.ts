@@ -595,7 +595,7 @@ describe('things found in QA', () => {
       expect(walk, line).toMatchObject({ side: { north: 'n', 'go west': 'w', s: 's', 'walk east': 'e' }[line] });
     }
     // Shut on one side, a place says which way goes round.
-    expect(type(game('barrow', 160, 130), 'n')).toEqual([content.text.noWay.replace('%s', 'north') + ' You can get round by the west or the east.']);
+    expect(type(game('barrow', 160, 130), 'n')).toEqual([`${content.rooms.barrow.shut!.n} You can get round by the west or the east.`]);
     const exits = type(sim, 'exits')[0];
     expect(exits).toContain(`North: ${road('wild_0_1')}, the road to Hollowmere.`);
     expect(exits).toContain(`West: ${road('wild_-1_2')}, the road to the hollow.`);
@@ -2586,7 +2586,7 @@ describe('doing things out of order', () => {
     walk(sim, 0, -1, 40);
     expect(sim.state.room).toBe('northgate');
     // Nor is there any other way to what lies beyond: each place north of the gate opens only onto the next.
-    const north = ['oldroad', 'windend', 'hanging', 'hollow'];
+    const north = ['oldroad', 'windend', 'hanging', 'hollow', 'farroad', 'fartown'];
     for (const id of north) expect(Object.values(roomOf(content, id)!.exits ?? {}).every((to) => to === 'northgate' || north.includes(to)), id).toBe(true);
     for (const room of Object.values(content.rooms)) if (room.id !== 'northgate' && !north.includes(room.id)) expect(Object.values(room.exits ?? {}).some((to) => north.includes(to)), room.id).toBe(false);
     // The same word from somebody wearing the ring, and they go.

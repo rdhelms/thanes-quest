@@ -14,7 +14,7 @@ export const big: Content['big'] = [
   [{ at: ['ford'] }, { flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }],
   // The guards at the gate, and everything past it until the walk home.
   [{ at: ['northgate'] }, { not: { flag: 'winter.broken' } }],
-  [{ at: ['windend', 'hanging', 'hollow'] }, { not: { flag: 'hollow.left' } }],
+  [{ at: ['windend', 'hanging', 'hollow', 'farroad', 'fartown'] }, { not: { flag: 'hollow.left' } }],
 ];
 
 /** What the quest says once the feast for the thaw is laid, after the thaw has reached Hollowmere (`north.news`). */
