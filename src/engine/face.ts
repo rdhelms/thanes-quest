@@ -365,22 +365,33 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
   const my = Math.round(noseEnd + (chin - noseEnd) * 0.46);
   const mw = s.mouth ?? 4;
   const lips = s.lips ?? 1;
-  const wide = mood === 'glad' ? Math.max(4, Math.round(mw + 0.6)) : mood === 'stern' || mood === 'numb' ? mw - 0.5 : mw;
-  const curl = (x: number): number => {
-    const a = Math.abs(x);
-    // (A broad smile, shut, and turned well up at the ends. An open one, at this size, is all fangs.)
-    if (mood === 'glad') return a >= wide ? -1 : a >= wide - (wide > 4 ? 2 : 1) ? 0 : 1;
-    return m.mouth > 0 ? m.mouth * (0.35 - 1.05 * (a / wide) ** 2) : a > wide - 1.6 ? Math.min(1, -m.mouth) : 0;
-  };
-  for (let x = -Math.floor(wide); x <= Math.floor(wide); x++) {
-    const y = my + curl(x);
-    const end = Math.abs(x) > wide - 1;
-    S.put(cx + x - 0.5, y, skin, mood === 'glad' ? (Math.abs(x) >= wide ? 0.24 : 0.08) : end ? 0.4 : lips > 1 ? 0.28 : 0.16);
-    if (lips && Math.abs(x) < wide - 1) S.put(cx + x - 0.5, y + 1, lips > 1 ? R.blush : skin, lips > 1 ? 0.3 : light - 0.2);
-    if (Math.abs(x) < wide - 1.6) S.dim(cx + x - 0.5, y + 3, -0.12);
-  }
+  const wide = mood === 'glad' ? Math.round(mw) + 1 : mood === 'stern' || mood === 'numb' ? mw - 0.5 : mw;
+  const curl = (x: number): number => (mood === 'glad' ? 0 : m.mouth > 0 ? m.mouth * (0.35 - 1.05 * (Math.abs(x) / wide) ** 2) : Math.abs(x) > wide - 1.6 ? Math.min(1, -m.mouth) : 0);
+  if (mood === 'glad') {
+    for (let x = -wide; x <= wide; x++) {
+      const a = Math.abs(x);
+      // Shut, and all but straight: only the very ends go up.
+      const end = a === wide;
+      S.put(cx + x - 0.5, my - (end ? 1 : 0), skin, end ? 0.2 : 0.14);
+      if (a < wide - 1) S.put(cx + x - 0.5, my + 1, lips > 1 ? R.blush : skin, lips > 1 ? 0.3 : light - 0.18);
+      if (a < wide - 2) S.dim(cx + x - 0.5, my + 3, -0.12);
+    }
+    // It is in the cheeks that it shows: lifted, with a fold from the nose round each.
+    for (const k of [-1, 1]) {
+      const from = nw + 1.6, to = wide + 1.8, rows = my - noseEnd;
+      for (let i = 0; i <= rows; i++) crease(cx + k * (from + (to - from) * Math.sin((i / rows) * Math.PI / 2)) - 0.5, noseEnd + i, 0.15);
+      for (let y = -1; y <= 1; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) < 3) S.dim(cx + k * (gap + 1.2) + x - 0.5, noseEnd - 1 + y, 0.09);
+    }
+  } else
+    for (let x = -Math.floor(wide); x <= Math.floor(wide); x++) {
+      const y = my + curl(x);
+      const end = Math.abs(x) > wide - 1;
+      S.put(cx + x - 0.5, y, skin, end ? 0.4 : lips > 1 ? 0.28 : 0.16);
+      if (lips && Math.abs(x) < wide - 1) S.put(cx + x - 0.5, y + 1, lips > 1 ? R.blush : skin, lips > 1 ? 0.3 : light - 0.2);
+      if (Math.abs(x) < wide - 1.6) S.dim(cx + x - 0.5, y + 3, -0.12);
+    }
   // A smile folds the cheeks.
-  if (m.mouth > 0.5) for (const k of [-1, 1]) for (let i = 0; i < 4; i++) crease(cx + k * (wide + 1.4 + (i > 0 && i < 3 ? 0.6 : 0)), my - 3 + i, 0.14);
+  if (mood === 'warm') for (const k of [-1, 1]) for (let i = 0; i < 4; i++) crease(cx + k * (wide + 1.4 + (i > 0 && i < 3 ? 0.6 : 0)), my - 3 + i, 0.14);
   if (mood === 'grief' || mood === 'worry') for (const k of [-1, 1]) crease(cx + k * (wide + 0.6), my + 2, 0.18);
 
   // --- the beard
@@ -401,7 +412,7 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
         if (y < line && a < h - 1.6) continue;
         if (y < eyeY + 5 && a < h - 1.4) continue;
         const l = lip(d);
-        if (a < wide + (mood === 'glad' ? 0.6 : -0.4) && y >= Math.floor(l) && y <= Math.floor(l) + 1) continue;
+        if (a < wide + (mood === 'glad' ? 0.6 : -0.4) && y >= Math.floor(l) - (mood === 'glad' && a > wide - 0.6 ? 1 : 0) && y <= Math.floor(l) + 1) continue;
         if (kind === 'whiskers' && a < wide + 0.4 && y < l) continue;
         if (kind === 'stubble') {
           if ((x + y * 2) % 3 === 0 || hash2(x, y, seed) > 0.6) S.dim(x, y, -0.15);
