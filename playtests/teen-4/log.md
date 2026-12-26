@@ -180,3 +180,16 @@ Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol
 So you walk into this village where every fire's gone out except one, and the boss lady sends you off for medicine for a sick little girl because "nobody would miss you". And you go round and there's a hunter whose dog went wild and you literally type her name and she comes back. And robbers who turn out to be three cold people who stole seeds because they want a farm, and the big joke is the farmer ran at them with no trousers on. Then you find a stone that teaches you a spell that freezes time, and the campfire next to you lies down flat, and you go OH, that's what's wrong with the village, the old lady's been doing that for nine days to stop the girl taking her last breath. And you have to get her to stop, and light a fire before the girl runs out of air. It's all on your phone and you see her breath come out. I nearly cried. There's basically no fighting though.
 
 Against the bar: nearest to wow — Tova's breath (and saying ISKA by the campfire just before it). Furthest — the first 25 minutes of tapping through people's menus in the inn (Halla has 14 buttons), and popups for quests I finished half an hour ago. Would stay with me: HERDIS holding her own stone, "I'd have laughed", the breath.
+- Marta explains: "I could count, Thane. I knew what it was costing, by the second day. I could not stop." and "Next winter will be colder than this one. She'll be eight." Good hook.
+- TOVA: "Have you got a name?" / no / "Then you're Biscuit." AHAHAHA. I'm Biscuit now. I'm not changing it. "I remember it was a very long breath." / "I was going to say something. It's gone." noooo.
+- New quests with "New" on them. Houses to mend + people to fill them (base building!!). Reavers with a sledge at Thorn Dell. 8 achievements I've never been shown when I earned them.
+- TOLD: Fenn at the tarn knows why; "He'll tell you it's my fault. He'll be half right." Reavers at Thorn Dell, three ridges north, two west. 25 silver.
+
+## Stopped (first evening, 2 h 07)
+Stopped because it's late and the story just ended a chapter, perfect place. Saved. Would I open it tomorrow without being reminded? YES. I want to know why it's still cold, I want to build houses, and I'm called Biscuit.
+
+## 08:41 Sitting two: next evening
+- Title screen is nice with Continue first. Shame the title picture is still the winter ford and not my lit hall.
+- Village woke up: smoke, a fire basket in the square, windows lit, Odd's working. "She's named the bellows. I'm not to tell you what." haha TOVA. Bought the steel longsword, "Do not chop wood with it."
+- Hild runs up: empty house at Lee Croft, needs a roof, wolf on the doorstep. House-building quest. Doing this first, WANT.
+- Bag 34/40, labels like "TomeFrost", "Brewpot", "Brew:warm", "Smokedmeat" look like code. Fix those names.
