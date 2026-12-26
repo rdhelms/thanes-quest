@@ -134,3 +134,45 @@ Not logged earlier:
 - DOESN'T FIT: the child's boots in the frozen box "would fit nobody you know". I know Tova. She is seven. It was the first thing I thought.
 - DOESN'T FIT: a button that says "Follow the tracks" only repeated the description of the tracks.
 - The renown pop-ups land on top of tender moments, and buttons give the answer away ("Flame: thaw the box") before I have had the idea.
+
+## 01:50 (2 h 41 min played) Deeper: cistern, watch room, the hall of two dead
+- **The cistern.** "Lift the board, and whatever is in the tank goes down the cut behind it." I said ISKA to the tank:
+  "The cold goes across the water from kerb to kerb with a noise like cloth tearing, and down, and the whole tank creaks and
+  is still. **Now it is a floor.**" I laughed out loud. That is a proper two-or-three-answers room. The magic is the same magic
+  that holds the girl, the campfire and the fight. (Shot: now-it-is-a-floor.)
+  Cost: the buttons say "Pull the chain" and "Wade through the water" before I have thought anything. I had to look away from them.
+- **The watch room.** A board cut in the table, "nine squares by nine, and the middle square is worn into a dish." That is
+  hnefatafl and they did not say so. "play the game": "There are no pieces. You move a pebble from square to square for a while,
+  and lose." Best joke so far. Lit the hearth with the bunks, slept warm underground. An honest dungeon camp, like a good table session.
+- **Two eyes in the pitch dark**, "Something nearby is breathing, and you hope it is you". My torch had burned out in the night and
+  the only thing drawn was two pale dots. Best scare of the game. (Shot: eyes-in-the-dark.) They earned that line by using it once before when it was only a joke.
+- The hall: two dead walking up and down in the dark "and have not turned for you". There's a dry square hole high in the wall and a silted
+  grate in the low end. I just pulled... I just FROZE a tank with a sluice in it, two floors up. Theory: that cut comes out of that hole. Going back to try.
+
+DOESN'T FIT (this one cost trust): "sneak", in a stone crypt four rooms under the ground with the dead: "There is nowhere to hide that
+a wolf's nose would not find. You stand up again, with snow down your neck." There is no wolf. There is no snow. Outdoor line served indoors.
+DOESN'T FIT: "take the mushrooms" with glowcaps in plain view: "You already have it." I have not. (It means my frostcap.)
+DOESN'T FIT: "talk to the dead": "It has turned off its way to come at you", while both are strolling with their backs to me and the room says they have not turned.
+DOESN'T FIT: put the silver back in the coffin: "You can see nobody here who would take it", with its owner standing in front of me. (Shot: put-silver-back.) The one decent thing I tried to do.
+DOESN'T FIT (small): resting in the crypt, "You sit down out of the wind for an hour... Lie down out here without a fire". There is no wind down here.
+DOESN'T FIT (small): "Wait out the storm" as a button, underground.
+Correction: the gold heap IS loot: "take treasure" gave 40 silver; "take the cup" gave the line about it being no use. Two answers for one heap.
+
+## 01:58 (2 h 52 min played) THE WATER. This is the one I will tell people about
+I went back up two floors on a hunch. Pulled the chain: "behind it is ice as far as you can see. Nothing is going down there but you."
+So I thawed the tank with Flame ("The ice goes grey under your boots, and sings; and you are off it, faster than you came") and pulled it again:
+**"The water leaves. It goes down the cut with a roar, and the roar goes on down, floor after floor, further than you had
+thought there was to go; and a good while after the tank is empty you can still hear something at the bottom, filling."**
+Went down. The hall of the two dead was drowned to the chest. "If there was anybody down here, there is not now." Said ISKA. Walked over them.
+Nobody told me any of that. No quest, no marker, no achievement text saying well done. I noticed a hole in a wall and a slot in another
+wall and the world was honest. This is what I play these games for and hardly ever get. Nearest to WOW yet.
+(Shots: drained, hall-drowned.) Honest caveats: it is 5 rooms, the two dead could have been fought, and the button "Clear the drain" was sitting there.
+
+- **The strongroom.** "By the time anybody was standing here, there were no more locks to try." A frozen fall over an alcove, something small that
+  shines behind it. Flame: "by the time you have looked at your boots it has set again. There is a whole hill of cold behind this. It wants a spring."
+  VETH: "rings like a bell... The wall it is standing against is the hill." TOLD: when the winter breaks, there's something here. I'd come back for that. Unchecked.
+- Two bars of silver, 12 weight each. "You get your arms under one, and lift, and think about the stairs, and put it back. Something else
+  would have to stay behind to make room for that." I left a deer hide and two hareskins on the floor to make 37 out of 37 and walked out groaning.
+  That is a D&D session. "Your knees notice."
+- Was it worth it? Yes. Best hour... best half hour of the game so far, and it is OPTIONAL.
+- Dungeon was 5 rooms, 3 dead, ~28 min on the clock.
