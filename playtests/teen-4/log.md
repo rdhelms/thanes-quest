@@ -587,3 +587,28 @@ Most costly first. "Kind" is which two things disagreed.
 - NEVER CHECKED: something followed me from the Long Barrow and stopped "at the lip of the valley". Never found out.
 - NEVER CHECKED: fire arrows from feathers and resin; what the brooch does; Odd being ten silver cheaper; the toll-house in the south gap.
 - TRUE, and I loved that they were: Light is for the dark places; the word the dead can't stand; "stand still and most of them go by" (some); **"It would take a spring to undo it"** (two hours later it was spring and I went and got it); the coal; the eleven roofs; the cup.
+
+(Clock times above are from the log where I wrote one down. The ones for the first two and a half hours are to the nearest few minutes, and for the notch, the crags and the funeral they're my best guess.)
+
+## Puzzles
+
+1. **Getting warm / where to start.** The sign, the quest button and one lit roof. Fair.
+2. **Toke's wolves.** Learned from gossip that his dog ran off and what she's called. Called her. Very fair, but the first button on the screen is "Call the dog", which gives it away before you can feel clever.
+3. **Gorm's seed.** The quest list says "Nobody has tried asking them for it", too big a hint. Solved by carrying messages both ways. Fair and lovely. SHOULD HAVE TAKEN: offering them work with Gorm myself, at the robbers' fire.
+4. **The amulet in the ice.** Fenn tells you: freeze it harder. Earn silver, buy Frost, cast it. Fair. Died twice first, my fault, and the road does lead you onto it.
+5. **The village barrow.** Glowing rune the same shape as my word. Didn't open, on purpose. Fair but a let-down.
+6. **ISKA / what's wrong with the village.** You get the word and the campfire lies down. Best "I worked it out" in the first story.
+7. **Tova.** Stay warm, wait, strike the flint when it's offered. More a moment than a puzzle. Fair.
+8. **The Long Barrow.** VETH on the mound (fair, great), the worn floor (a button does it for you), HERDIS's name (I worked out what happened and finished it. Brilliant).
+9. **The camp at Ash Rest / the bandit at the Cold Steading.** Fight, scare or pay. Fair, lots of ways. SHOULD HAVE TAKEN: sending a robber who's given up to Gorm. The bandit even "looks at you differently" when I told him, and then nothing.
+10. **Houses.** Roof, wood, food, fire, wait. It tells you what's missing. Fair. I bought nails for one that didn't need them.
+11. **The first wall.** Three ways (wolves, reavers, toll house). Notch: light the two fires between the wolves. Told fairly by Fenn, muddled when I did it by typing. I went through at Eldmark Nick in the end.
+12. **The Giant's Table.** Wait for night. Told. Easy.
+13. **Eyvind and the dark.** Didn't solve it. Didn't know it was one. SHOULD HAVE TAKEN: casting Light for him, walking with him, carrying the load.
+14. **The tower.** Cistern: pull the chain (fair, and it floods the bottom, genius). Bear: got past by fire, twice. SHOULD HAVE TAKEN: the cheese as bait, swapping something else for his pillow, and chasing him at the open hole. Lamps: light them out of the wind, fair. Flooded hall: Frost, or clear the drain, two real answers, best practical puzzle in the game. The ice on the shelf: comes with the spring. Perfect.
+15. **Asgerd's toll.** "Wood or silver." You need trees and they're one screen back. Fair, and I did it because I wanted to and not because I had to.
+16. **The dead on the road.** SOL, or run. Fair.
+17. **The gate.** The ring and the sun's name. You learn it from what they DO: he looks at the ring, then at your face, then at your mouth, and waits. It answered "you are relieved", "show the ring", "say hollowmere", VETH, ISKA. **Best puzzle in the game and the fairest.**
+18. **The hanging snow.** VETH, wait, VETH. Fair. The waiting is dull for ten seconds.
+19. **Her.** Kneel, say it with her, then the coal. "You are near enough, now, to say it with her" is a nudge, it's OK. The coal was my own idea and it worked. (I nearly said SOL and I don't know what that would have done.)
+20. **The Greyback.** Not solvable by me. Not fair.
