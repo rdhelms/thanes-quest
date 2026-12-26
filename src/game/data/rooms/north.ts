@@ -445,7 +445,7 @@ export const hollow: RoomDef = {
   npcs: [{ char: 'kneeler', x: 136, y: 126, dir: 'down', pose: 'kneel', if: [{ any: [HELD, AT('ends'), AT('wakes'), AT('arms')] }] }],
   things: [
     {
-      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, knot: ['give the coal to her'], try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
+      id: 'drift', nouns: ['snow', 'ground'], x: 136, y: 136, reach: 400, knot: ['give the coal to her'], try: ['kneel beside her'], tryWhen: [{ if: [{ flag: 'hollow.joined' }], try: ['give the coal to her'] }, { if: [{ flag: 'hero.pose' }], try: [] }], look: 'The drift under her hands. She has them on it the way you would put your hands on somebody\'s back, to feel them breathing.',
       lookWhen: [{ if: [{ flag: 'hollow.seen' }], look: 'The drift is clear as a window where the word wiped it. He is under it, curled on his side, facing her.' }],
     },
     // Once she has gone there is nothing to kneel beside, and nobody to give anything to.
@@ -572,7 +572,7 @@ export const hollow: RoomDef = {
     { on: ['heal', 'heal *'], if: [HELD], do: [{ say: 'You get as far as the first of it, and stop. MEND puts back whoever says it. You are not the one here who wants it.' }] },
     { on: ['heal boy'], if: [{ not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], do: [{ say: 'MEND puts back whoever says it, and there is no saying it for somebody else. He wants what he wanted before: to be somewhere warm.' }] },
     { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
-    { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
+    { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ goto: 'hollow', x: 160, y: 130, dir: 'left', stay: true }, { set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
     // Whoever comes back up here after the winter has broken has already walked home once (see The
     // Hanging Snow), unless they went on to the town first, and are only now on their way.
     { enter: true, if: [BROKEN], do: [{ hide: 'drift' }, { show: 'fall' }] },

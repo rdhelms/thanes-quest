@@ -415,7 +415,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     return b;
   };
 
-  const items = shell.sim.content.items;
+  /** What things are called and look like. (Asked for each time: the page is laid out before most of the game has come.) */
+  const itemOf = (id: string): ItemDef | undefined => shell.sim.content.items[id];
   const upper = (s: string): string => s[0].toUpperCase() + s.slice(1);
 
   const buildBag = (m: List): Node[] => {
@@ -427,7 +428,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     m.bag!.forEach((id, i) => {
       const on = shell.sim.onPerson(id) || p.nock === id;
       const n = p.inv[id] ?? 0;
-      const t = button(on ? 'tile on' : 'tile', pick(m, i), picture(id, items[id]), el('span', '', upper(items[id]?.short ?? items[id]?.name ?? id)));
+      const t = button(on ? 'tile on' : 'tile', pick(m, i), picture(id, itemOf(id)), el('span', '', upper(itemOf(id)?.short ?? itemOf(id)?.name ?? id)));
       if (n > 1) t.append(el('b', '', String(n)));
       if (m.fresh?.includes(i)) t.dataset.badge = 'new';
       if (on) t.append(el('u', '', p.weapon === id || p.shield === id ? 'In hand' : p.nock === id ? 'Ready' : 'Worn'));
@@ -444,7 +445,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     const acts = m.items.slice(0, -1).map((t, i) => button(i ? 'act' : 'act main', pick(m, i), t));
     return [
       head('Bag', '', m, true),
-      el('div', 'words', el('div', 'thing', el('div', 'frame', picture(m.item!, items[m.item!])), el('div', '', el('h3', '', title), el('p', '', weight))), el('p', 'look', look.join('\n'))),
+      el('div', 'words', el('div', 'thing', el('div', 'frame', picture(m.item!, itemOf(m.item!))), el('div', '', el('h3', '', title), el('p', '', weight))), el('p', 'look', look.join('\n'))),
       el('div', 'acts', ...acts),
     ];
   };

@@ -38,6 +38,8 @@ export const PLAIN: string[] = [
   // A verb with nothing after it is asked about.
   ...['Use', 'Read', 'Eat', 'Drink'].map((v) => content.text.verbWhat.replace('%s', v)),
   "It is not blowing hard enough to sit out. Walk on.",
+  "You hold what fire you have out in front of you. It gets as far as the eyes, and the eyes stay where they are.",
+  "It is a long time to stand about in one place. It will come round whether anybody waits for it or not.",
   "There is no fire of yours here to put out, and nobody would thank you for putting out theirs.",
   "You rub your hands and stamp your feet. They were warm enough already, but it is a hard habit to break this winter.",
   "There is no wind in here to get out of.",

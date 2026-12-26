@@ -39,6 +39,19 @@ export function keeping(sim: Sim, a: ActorState): boolean {
   return !!def && alive(a) && !beaten(a) && a.ai.post > 0 && !(a.ai.atk > 0) && !(a.ai.draw > 0) && a.hp >= (a.ai.max ?? def.hp) && Math.hypot(p.x - a.ai.px, (p.y - a.ai.py) * 2) > postOf(sim, a);
 }
 
+/** Whoever is keeping ground that a walk over to something would go onto (it stops `d` short of it): a fight, that nobody asked for. */
+export function inTheWay(sim: Sim, at: { x: number; y: number; d: number }): ActorState | undefined {
+  const p = sim.p;
+  const far = Math.hypot(at.x - p.x, at.y - p.y);
+  const go = Math.max(0, far - at.d) / (far || 1);
+  return sim.rs.actors.find((a) => {
+    if (!hostile(sim, a) || !keeping(sim, a) || atPeace(sim, a)) return false;
+    const ground = postOf(sim, a);
+    for (let i = 1; i <= 8; i++) if (Math.hypot(p.x + (at.x - p.x) * go * (i / 8) - a.ai.px, (p.y + (at.y - p.y) * go * (i / 8) - a.ai.py) * 2) <= ground) return true;
+    return false;
+  });
+}
+
 /** How near the side of the picture somebody with a bow will back. */
 const EDGE = 34;
 
@@ -816,6 +829,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (ai.post > 0 && fromPost > ground) {
     if (Math.hypot(a.x - ai.px, a.y - ai.py) > 2) moveToward(sim, a, ai.px, ai.py, speed, beast);
     else if (own?.lies) a.act = 'sit';
+    else if (def.sits && all(sim, def.sits)) face(), (a.act = 'sit');
     else {
       a.act = 'idle';
       face();

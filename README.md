@@ -424,10 +424,16 @@ the game:
   `say the gate is open to halla`, or the row "Tell them some news", which offers only what the person
   would care about and has not been told. They say something to it once, and answer out of knowing it
   from then on. Word also goes by itself, quicker along a road, and may have changed on the way. Now and
-  then somebody asks you to pass on a word to a neighbour. The news is in `src/game/data/tidings.ts`;
+  then somebody asks you to pass on a word to a neighbour, and what somebody wants told ("Tell him I've
+  stopped") is on the quest list until it is (`asked`). The news is in `src/game/data/tidings.ts`;
   who knows what is worked out in `src/engine/tidings.ts`. A sentence is taken for news only when the
   news is what it says (`src/engine/meant.ts`), and a thing somebody has asked for is taken however it
   is held out: `npm run qa -- meant dir` and `signals dir` check both.
+- **What is in front of them.** Everybody can be asked about their home and what is in it, the place they
+  stand in and what is in sight, their trade and its tools, and whoever is near. What there is to say comes
+  from the world: whose a thing is, what it is made of, the time of year, how far a work has got. The facts
+  are in `src/game/data/around.ts`, who can speak of which is worked out in `src/engine/around.ts`, and it is
+  put in their own voice. `npm run qa -- front dir` asks everybody about all of it: nobody may put it off.
 - **A voice each.** Everybody who can be met says goodbye, takes good news and bad, puts off a question,
   thanks and refuses in their own words, which are in `src/game/data/voices.ts` by person and occasion.
   `src/engine/voice.ts` picks one, and `npm run qa -- repeats` fails if two people share a line. Somebody
@@ -745,13 +751,17 @@ npm run qa -- looks dir  # the same for every hand-made room and thing a player 
 npm run qa -- said dir   # asks everybody about every thing they have just named, at each point: how many questions get nothing (PART=1/4)
 npm run qa -- scenes dir # in every story scene, the names and plain verbs a typist tries: which get a stock refusal (VERBOSE=1, ASIDES=1, PART=1/4)
 npm run qa -- solemn dir # beside the dead and at the big moments: any stock joke (PART=1/4)
+npm run qa -- front dir  # everybody asked about everything they could see, own, use or live beside: each question put off
+npm run qa -- posed dir  # whoever is said to kneel, sit, lie, stand or hold something: each who is not drawn so (PART=1/4)
+npm run qa -- tender dir # everything done to a name, and everything held out to somebody: each taken for a thing, or for an attack (PART=1/4)
 npm run qa -- doing dir  # anybody said to be doing what they cannot be: asleep, at table, or without the thing (PART=1/4)
 npm run qa -- told dir   # every piece of news told to everybody who would care, twice: a true answer each time, and none that treats it as new again
 npm run qa -- meant dir  # sentences that only sound like news, said to everybody: each taken for something it did not say (PART=1/4)
 npm run qa -- signals dir # what somebody has asked for, told or held out in every fair way: each that is not taken for the answer
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
-npm run qa -- found dir  # everybody and everything the player is sent to, by day and night, roads or none: each that is not there, or not on the quest list
+npm run qa -- found dir  # everybody and everything the player is sent to, by day and night, roads or none: each that is not there, or not on the quest list;
+                         # and what people only mention: what they want told to somebody, and what they say is at a place
 npm run qa -- walks      # every spot by something solid pressed against, every way in walked: where the hero catches or cannot be seen (RINGS=3 the wild too)
 npm run qa -- opening    # three newcomers' first half hour by the play clock: when each thing is first met, and what is shown late
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)

@@ -38,7 +38,7 @@ import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
 import { R } from './palette';
 import { PROPS } from './props';
-import { awayWords, crosses, litUp, marketDay, outWorking, plan, raiseArrived, raiseBack, raiseChores, raiseDawn, raiseDrawn, raiseKey, raiseLine, raiseLook, raiseNews, raiseOffers, raiseParts, raiseTest, raiseThings, retell, smokes, spared, speaks, workers, type RaiseDef } from './raise';
+import { awayWords, crosses, litUp, marketDay, outWorking, plan, raiseArrived, raiseBack, raiseChores, raiseDawn, raiseDrawn, raiseJournal, raiseKey, raiseLine, raiseLook, raiseSays, raiseNews, raiseOffers, raiseParts, raiseTest, raiseThings, retell, smokes, spared, speaks, workers, type RaiseDef } from './raise';
 import { all, run } from './rules';
 import type { Scene } from './scene';
 import { calledIn, clearSpot, houseOf, lacking, lived, moveBack, moveIn, moveOut, nameOf, placeOn, places, roadBetween, settled, settling, shortOf, supply, wintry } from './settle';
@@ -1130,6 +1130,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef, rais
       const h = going(sim) && needOf(sim, id) ? holdAt(sim, id) : undefined;
       return h ? { own: () => ownWord(sim, h), look: fill(sim, lookOf(h, needOf(sim, id)!), h) } : null;
     },
+    saysOfWork: raiseSays,
     season: (sim, who) => (on(sim) ? ways(sim.content, who, yearNow(sim)!.season)[0] ?? null : null),
     back,
     sold: (sim, item) => void brought(sim, item),
@@ -1140,6 +1141,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef, rais
     },
     thin,
     shakes: (sim, who) => ['chill', 'ill'].includes(needOf(sim, sim.state.room) ?? '') && holdAt(sim)?.who === who && !holdAt(sim)?.town,
+    built: raiseJournal,
     chores: (sim) => {
       if (!going(sim)) return [];
       return (on(sim) ? raiseChores(sim) : []).concat(wanted(sim).flatMap(({ h, what, from }) => {

@@ -1,7 +1,10 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
 import type { Cond, Effect, RoomDef } from '../../../engine/types';
+import { brew } from '../brew';
 import { RAGNA_HOME } from '../ragna';
+
+const { moss } = brew.plants;
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -70,6 +73,9 @@ const THAW: Cond = { flag: 'winter.broken' };
 const LET: Cond[] = [THAW, { calm: true }];
 const NOT_LET: Cond = { any: [{ not: THAW }, { calm: false }] };
 const CUT: Cond = { flag: 'tree.cut' };
+/** The reavers' fire has gone out: they are gone, and a night has gone by, or the winter. */
+const LONG: Cond = { any: [THAW, { flag: 'tree.walked' }] };
+const OUT: Cond = { not: { any: [{ quiet: false }, { not: LONG }] } };
 const OPEN = ['open chest', 'take chest', 'look chest', 'take work', 'take work *', 'take torc'];
 const PUT_BACK = ['use work', 'use work *', 'drop work', 'give work', 'give work *', 'use torc', 'use torc *', 'drop torc', 'give torc', 'give torc *'];
 const HOARD: Effect[] = [{ set: 'tree.looted' }, { gold: 70 }, { give: 'torc' }, { give: 'potion', n: 2 }, { sound: 'take' }, { score: 5, id: 'tree.looted' }];
@@ -100,13 +106,15 @@ export const hangtree: RoomDef = {
     props: [
       { t: 'tent', x: 70, y: 122, w: 46 },
       { t: 'tent', x: 262, y: 120, w: 42 },
-      { t: 'campfire', x: 110, y: 152 },
       { t: 'boulder', x: 230, y: 158, r: 8, seed: 525 },
       { t: 'barrel', x: 40, y: 150 },
       { t: 'pine', x: 12, y: 186, h: 92, seed: 526 },
       { t: 'pine', x: 308, y: 186, h: 96, seed: 527 },
     ],
     when: [
+      // Their fire, for as long as there is anybody to keep it.
+      { if: [OUT], props: [{ t: 'campfire', x: 110, y: 152, v: 'ash' }] },
+      { if: [{ not: OUT }], props: [{ t: 'campfire', x: 110, y: 152 }] },
       { if: [{ not: { flag: 'tree.cut' } }], props: [{ t: 'greatoak', x: 174, y: 120, h: 110, w: 190, seed: 14, v: 'ropes' }] },
       // The dead you cut down, laid straight side by side.
       {
@@ -130,7 +138,7 @@ export const hangtree: RoomDef = {
     { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 1, post: 56 },
   ],
   things: [
-    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, knot: ['cut rope', 'bury the dead'], clue: 'look', try: ['cut rope'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
+    { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 60, knot: ['cut the ropes', 'bury the dead'], clue: 'look', try: ['cut the ropes'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',
       lookWhen: [{ if: [THAW, { not: CUT }], look: 'An oak, long dead and hard as iron. The ropes are newer. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. What is in the loops hangs straight down, like any weight on a rope.' }, { if: [{ flag: 'tree.cut' }], look: 'An oak, dead these hundred years and hard as iron, with a dozen cut ropes hanging from it, and a name cut into the bark over each. ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. It is only a tree again.' }],
     },
     {
@@ -142,7 +150,10 @@ export const hangtree: RoomDef = {
         { if: [{ flag: 'winter.broken' }], look: 'The dead you laid straight have sunk into the soft snow as if into a bed. They do not look as if they mean to get up.' },
       ],
     },
-    { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.' },
+    { id: 'tents', nouns: ['tent', 'hearth', 'ash', 'barrel'], x: 70, y: 126, reach: 400, look: 'Reavers\' tents, and a fire, and a barrel of something. They live here, under that. You wonder what it does to a man.', lookWhen: [
+      { if: [OUT], look: 'Reavers\' tents, with nobody in them, and what their fire left, and a barrel of something. They lived here, under that.' },
+      { if: [{ quiet: true }], look: 'Reavers\' tents, with nobody in them, and a fire going out, and a barrel of something. They lived here, under that.' },
+    ] },
     { id: 'roots', nouns: ['ground', 'snow'], x: 174, y: 130, reach: 400, look: 'The snow is trodden hard all round the tree. Between two of the great roots it has been trodden, and then smoothed over again, by somebody who did not want it noticed.' },
     { id: 'hoard', nouns: ['chest'], x: 204, y: 134, reach: 28, icon: 'chest', hidden: true, try: ['open chest'], tryWhen: [{ if: [{ any: [{ flag: 'tree.looted' }, { flag: 'tree.returned' }] }], try: [] }], look: 'A chest, dug in between the roots and covered over. The reavers\' own share, kept from each other.' },
     { id: 'sky', nouns: ['sky', 'mountain', 'raven'], x: 160, y: 100, reach: 400, look: 'Crows, a great many, going round and round the top of the tree. They have learned that it bears fruit.', lookWhen: [{ if: [CUT], look: 'Crows, a great many, going round and round the top of the tree. There is nothing in it for them now.' }] },
@@ -152,7 +163,7 @@ export const hangtree: RoomDef = {
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     // The one whose son would not bring her here.
-    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
+    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"The old man\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped. He\'ll be sitting by her."' }, { set: 'stopped.heard' }, { set: 'goal.reaver', to: 'barrow' }] },
     // Spoken to, the first time, or asked, the reavers say whose the dead are, and why they are up there.
     {
       on: ['talk reaver', 'talk bandit'], if: [{ quiet: false }, { not: THAW }, { not: { flag: 'tree.heard' } }],
@@ -254,7 +265,9 @@ export const dolmen: RoomDef = {
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },
-    { id: 'stones', nouns: ['tree'], x: 40, y: 124, reach: 400, look: 'Nothing grows up here. The two small stones on either side of the rise are the nearest thing to trees: markers, perhaps, to say that you have come far enough.' },
+    { id: 'stones', nouns: ['tree'], x: 40, y: 124, reach: 400, look: 'Nothing grows up here taller than moss. The two small stones on either side of the rise are the nearest thing to trees: markers, perhaps, to say that you have come far enough.' },
+    // Where Runa has always got hers.
+    { id: 'grow.moss', nouns: moss.nouns, x: 106, y: 119, reach: 34, icon: moss.icon, take: 'moss', takeSay: moss.took, look: 'Red moss, on the back of the western upright, where the sun never gets to it. Somebody has been peeling it for years, a strip at a time, and leaving the next strip to grow.', regrow: brew.regrow },
     { id: 'snow', nouns: ['snow', 'ground'], x: 160, y: 150, reach: 400, look: 'Wind-packed, except beneath the capstone, where the ground is bare and dry and oddly warm.' },
     { id: 'sky', nouns: ['sky', 'mountain'], x: 160, y: 100, reach: 400, look: 'From this rise you can see a very long way in every direction, and in every direction there is more of it.' },
   ],

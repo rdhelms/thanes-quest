@@ -13,6 +13,7 @@
 //   carry word got back        sending word to somebody, what the word is, getting some, and hearing it was given
 //   sorry bye ack              an apology, a goodbye, and being told something they have nothing to say to
 //   news need                  passing on what has happened somewhere, and that somebody is in want of help (%n at %p)
+//   here mine                  something in front of them, and something of their own (data/around.ts; %t is its name)
 //   plain where there unbeen   what anybody knows (data/common.ts); where somebody is, or that they are in the room;
 //                              and of a place they have never been to, only which way it is
 //   thanks                     for help with their house
@@ -48,6 +49,8 @@ export const voices: VoicesDef = {
     as: 'Warm, broad and practical. Everything comes round to feeding somebody, or to what is owed.',
     never: /\bperhaps\b/i,
     says: lines(`
+      here: "%f," says Halla, and wipes her hands to say it. | "That? %f," says Halla. "Sit down, you're making it look untidy."
+      mine: "%f," says Halla. "And I'd not swap it for the Elder's." | "Mine, for my sins," says Halla. "%f."
       good: "Oh, that's worth stopping work for," says Halla. "Say it again." | "%r," says Halla, and puts another bowl out, for nobody yet. "That wants celebrating. I'll water it less." | "Well! That's done me more good than the ale does anybody."
       wonder: "You're making that up," says Halla, and looks at your face. "You're not." | "I've had that story off men with four ales in them," says Halla, "and not believed it. You've had one." | "%r? Say it to the whole room. They'll drink on that for a week."
       sad: Halla does not say anything for a moment. "Well. Somebody ought to know it. That's two of us." | "Oh, love," says Halla. She says it to whoever it was, and not to you.
@@ -85,6 +88,8 @@ export const voices: VoicesDef = {
     as: 'Quick, bright and out of breath: one thing leads to another. Dough, flour, ovens, everybody\'s business.',
     never: /\bsilver\b/i,
     says: lines(`
+      here: "%f!" says Sigga. "I walk by it so often I'd stopped looking." | "Oh, that! %f," says Sigga, and leaves a white thumbprint in the air.
+      mine: "%f," says Sigga, "and there's flour in it. There's flour in everything I've got." | "Mine! %f," says Sigga. "Don't lean on it."
       good: "Oh! Oh, I'd hug you, only I'm all over flour," says Sigga. | "%r! I've got to tell somebody. I've got to tell EVERYBODY. Hold this." She gives you a cloth. | "That'll go in the bread," says Sigga. "I knead better when I'm pleased. You'll taste it."
       wonder: "No!" says Sigga. "No. Really? No!" | "%r? Wait till I tell somebody. I'll have to find somebody." | "And you just walked up and said it," says Sigga, "as if it was the time of day!"
       sad: Sigga's hands stop. She looks at them. "Oh, no," she says. "I'm glad you told me. I'm not glad, but I'm glad you told me." | "I'll bake for them," says Sigga, after a bit. "I don't know who'll eat it. I'll bake it anyway."
@@ -121,6 +126,8 @@ export const voices: VoicesDef = {
     as: 'Dry, upright and exact. Says the kind thing as if it were a complaint. Her mending is always in her hands.',
     never: /!|\blove\b/i,
     says: lines(`
+      here: Marta looks at it over the needle. "%f." | "%f," says Marta. "It has not moved since you last came in."
+      mine: "%f," says Marta. "I have not complained of it. I am mentioning it." | "It answers," says Marta. "%f."
       good: "Well," says Marta. "I shall have to find something else to be gloomy about." | "%r." Marta finishes the row. "I am told that good news comes in threes. I have never been given the other two." | "Good," says Marta. She says it to her needle, but you were meant to hear.
       wonder: "I am too old to be surprised," says Marta, who is. | "And you say it as if you were telling me the price of fish."
       sad: "I see," says Marta, and then nothing, for rather longer than usual. | Marta puts in a stitch, and takes it out again. "Yes," she says. "It would be something like that."
@@ -155,6 +162,8 @@ export const voices: VoicesDef = {
     as: 'A smith. Few words, and most of them about iron. Pleased is a grunt; very pleased is two.',
     never: /!|\bI think\b/i,
     says: lines(`
+      here: Odd jerks his chin at it. "%f." | "%f," says Odd. "I've looked at worse."
+      mine: "%f," says Odd. "Don't move it." | "Mine," says Odd. "%f."
       good: "Hm," says Odd, and then, a while after, "hm," again. He is delighted. | "%r. Good iron, that," says Odd. It is the best he can say of anything. | "That'll hold," says Odd.
       wonder: "Who weighed it?" says Odd. Nobody weighed it. "Hm." | "I'd want to see how it was put together," says Odd.
       sad: Odd turns the hammer over, and turns it back. He does not hit anything for a bit. | "That's a cold thing to carry about," says Odd. "Put it down here. I'll have half."
@@ -193,6 +202,8 @@ export const voices: VoicesDef = {
     as: 'A scholar, and never lets it lie. Corrects, cites, gets excited, and is rude to hide being fond.',
     never: /\bI don't know\b/i,
     says: lines(`
+      here: "%f," says Fenn, without looking up, and then looks up. "Why? What have you found?" | "Observe it," says Fenn. "%f."
+      mine: "%f," says Fenn. "I have a system. It is not a visible one." | "That is mine, and in its right place," says Fenn. "%f."
       good: "%r?" says Fenn. "Splendid! That contradicts two books and a letter." | "I shall write it in the margin," says Fenn, "next to where it says that it could never happen." | "Hah!" says Fenn. He looks round for somebody to have been right in front of. "Hah."
       wonder: "Slower," says Fenn, who has found a pen. "From the beginning. And leave nothing out because you think it is dull." | "%r! And you walked past it to come and tell me? Go BACK!" | "There is a word for that," says Fenn, "and I shall be awake all night looking for it."
       sad: Fenn takes his eyeglass off and cleans it, and it was not dirty. | "It is always in the books as a number," says Fenn. "So many, in such a winter. One forgets to ask who."
@@ -228,6 +239,8 @@ export const voices: VoicesDef = {
     as: 'A hunter, shy, sparing. Leaves gaps. Sees everything as tracks, wind and standing still.',
     never: /!|\bvery\b/i,
     says: lines(`
+      here: Toke looks where you are looking. "%f." | "%f," says Toke, to it, more than to you.
+      mine: "%f," says Toke. "It does me." | "%f." Toke straightens it a little, though it was straight.
       good: Toke thinks about it, and it is some time before the smile gets there. | "That's good, that is," says Toke, to the floor. | "%r." He nods. "I'd wondered why the birds were easier."
       wonder: "I'd have stood there till dark, looking at that," says Toke. | "%r," says Toke slowly, as if it might take fright.
       sad: Toke does not say anything. After a time there is a hand on your shoulder, and then it is taken away. | "Ah," says Toke, and looks at the door until it is easier to talk.
@@ -263,6 +276,8 @@ export const voices: VoicesDef = {
     as: 'A farmer, humble and easily surprised. Never sure he has it right. Sheep, fields, his hat.',
     never: /\bof course\b/i,
     says: lines(`
+      here: "Well, now. %f," says Gorm, and has a look, to be sure. | "%f," says Gorm. "Unless it's changed since breakfast."
+      mine: "%f," says Gorm, and takes his hat off to it, nearly. | "That's one of mine, that is," says Gorm. "%f."
       good: "Well, I'm blessed," says Gorm. "I'll go about all day with that inside me, like soup." | "I'll tell the ewes," says Gorm. "They like to be kept up with things." | Gorm takes his hat off for it. Then he does not know what to do with the hat.
       wonder: "You wouldn't have me on?" says Gorm. "I'm easily had on." | "%r. I'd not have thought of that if I'd sat here till harvest."
       sad: Gorm turns his hat round, all the way, by the brim. "That's a pity," he says. "That's a great pity." | "I never know what to say," says Gorm. "I'd say it, if I did."
@@ -308,6 +323,8 @@ export const voices: VoicesDef = {
     as: 'Seven. Her own logic, followed all the way. Asks more than she answers. Names things.',
     never: /\bperhaps\b|\bsuppose\b/i,
     says: lines(`
+      here: "%f," says Tova. "I looked at it for a whole morning once." | "That's got a name," says Tova. "I haven't told anybody. %f."
+      mine: "%f," says Tova. "You can have a turn, but only one." | "It's MINE," says Tova. "%f."
       good: "I knew it!" says Tova, who did not. | "%r!" Tova tells the nearest thing to her, which is a cup. | "That's the best one today," says Tova. She is keeping a list.
       wonder: "Can I see it?" says Tova at once. "Is it far? How far is far?" | "Did it look at you?" says Tova. "Things look at you, if you look first."
       sad: "Oh," says Tova. "Were they on their own?" You do not know what to say to that. | Tova thinks about it with her whole face. "Somebody should tell them it's all right," she says.
@@ -342,6 +359,8 @@ export const voices: VoicesDef = {
     as: 'Eight or nine, and in the middle of building something. You are in her light.',
     never: /\bplease\b/i,
     says: lines(`
+      here: "%f," says the girl, and measures it with her eye, for later. | "That? %f." The girl wipes her nose. "I could make a better one."
+      mine: "%f," says the girl. "I know where all the good bits of it are." | "You can't have it," says the girl. "%f."
       good: "Good," says the girl. "You can hold this, then." It is a stick. | "That's nice," says the girl, with her tongue out at one corner, working.
       wonder: The girl stops, and that is the first time you have seen it. "How BIG?" she says. | "I could make one of those," says the girl. "If I had the right stones."
       sad: "I'll make them one," says the girl. "So there's something."
@@ -363,7 +382,7 @@ export const voices: VoicesDef = {
       ack: "Uh-huh," says the girl, and hands you something to hold.
       news: "I heard it through the wall," says the girl. "%F."
       need: "%p's gone wrong," says the girl. "I'd fix it, but I've got this to finish."
-      plain: "%f," says the girl. "Can you move? You're on my wall." | "%f." The girl pats some snow flat. "Everybody knows THAT." | "%f," says the girl, with a stick in her mouth.
+      plain: "%f," says the girl. "Can you move? You're on my wall." | "%f." The girl wipes her nose on her mitten. "Everybody knows THAT." | "%f," says the girl, with a stick in her mouth.
       where: "%n's %p," says the girl. "Go that way. No, round it." | "Not here," says the girl. "%n's %p. I'd have made you a door if you'd asked."
       there: The girl points at %n with a stick, and goes on with what she is doing.
       unbeen: "That's %w," says the girl. "I'm making one here. It'll be better."
@@ -373,6 +392,9 @@ export const voices: VoicesDef = {
     as: 'Six. Does not say anything. He has two stones, and they do for most things.',
     never: /"/,
     says: lines(`
+      plain: The boy looks off towards where %t would be, and then at you, to see if you have noticed it too. | The boy thinks about %t, with his whole face, and holds one stone up over the other. | The boy nods at %t for a good while. He seems to think that covers it.
+      here: The boy looks at %t for some time, and then at you, and nods. | The boy goes and stands next to %t, so that you will know which one.
+      mine: The boy puts a hand on %t. It is his. He lets you look. | The boy moves himself in between you and %t, politely.
       good: The boy gives you one of his stones. He looks at it for some time, in your hand, and takes it back. | The boy bangs his two stones together, once. It is applause.
       wonder: The boy's mouth comes open. He forgets that he is holding anything. | The boy holds his arms out as wide as they go, and looks at you to see if it was bigger than that.
       sad: The boy puts one stone down on the ground, carefully, and pats it.
@@ -400,6 +422,8 @@ export const voices: VoicesDef = {
     as: 'Keeps the stall. Counts, tallies and strikes a bargain over everything, cheerfully.',
     never: /\bfree\b/i,
     says: lines(`
+      here: Liv looks it up and down for you. "%f." | "%f," says Liv. "I'd not get two silver for it. I'd ask three."
+      mine: "%f," says Liv. "Not for sale. Well. Make me an offer." | "I could tell you to the penny what that cost me," says Liv. "%f."
       good: "I'll put a notch in for that," says Liv, and does. "That's one on the good side." | "%r? That'll bring people out," says Liv. "People who are out buy things."
       wonder: "I couldn't sell that," says Liv. "Nobody'd believe the label." | "Go on. What do you want for it?" says Liv. You say that it is only news. "That's what I'd have charged for."
       sad: Liv takes something off the board, and leaves the gap. | "There's no column for that," says Liv, looking at her stick.
@@ -431,6 +455,8 @@ export const voices: VoicesDef = {
     as: 'A carrier under a load. Says things in order, a few at a time, between steps.',
     never: /!|\bquick/i,
     says: lines(`
+      here: "%f," says Snorri. "I went round it, coming in." | Snorri turns, load and all, to see. "%f."
+      mine: "%f," says Snorri. "It's no heavier than it has to be. That's how you want it." | "I've had it on my back a good while," says Snorri. "%f."
       good: "That's lighter," says Snorri, and shifts the pack. | "Good," says Snorri. He takes four steps. "Good, that is."
       wonder: "I've carried some things," says Snorri. "Never that." | "%r," says Snorri. "I'll have to put this down a minute."
       sad: Snorri stops walking. He stands there with all of it on his back. | "That's heavy," says Snorri. "That's one of the heavy ones."
@@ -464,6 +490,8 @@ export const voices: VoicesDef = {
     as: 'Big, slow, careful to be fair. Hands, doors and ground. Had to learn to be grateful.',
     never: /!|\bclever\b/i,
     says: lines(`
+      here: Eyvind goes and looks before he answers. "%f." | "I had a good look at that when we came," says Eyvind. "%f."
+      mine: "%f," says Eyvind. "We were trusted with it." | "I look after that," says Eyvind. "%f."
       good: "That's fair," says Eyvind. He thinks. "That's better than fair." | "%r," says Eyvind, after a while, trying the weight of it. "Well. That'll bear."
       wonder: "I never thought I'd hear that said," says Eyvind. "I'll have to think who to tell." | "I'll have to go and stand in the field with that," says Eyvind.
       sad: Eyvind looks at his hands. They would have been able to do something, once, and somewhere else. | "No," says Eyvind. "That's not right, that." He is not arguing with you.
@@ -508,6 +536,8 @@ export const voices: VoicesDef = {
     as: 'Sharp, short and guarded. A joke with an edge on it, and then she looks away.',
     never: /!|\bdear\b/i,
     says: lines(`
+      here: "%f," says Sigrun. "I notice what's near a door. Old habit." | Sigrun glances at it, and at the way out. "%f."
+      mine: "%f," says Sigrun. "I keep expecting somebody to want it back." | "Ours," says Sigrun, and seems to try the word for size. "%f."
       good: "Huh," says Sigrun. The corner of her mouth has gone up, and she is not going to discuss it. | "%r. Don't look so pleased," says Sigrun. "You'll have me at it."
       wonder: "Say that again," says Sigrun. You say it again. "No. Still can't see it." | "And you just stood there?" says Sigrun. "I'd have had an arrow in it, and been wrong."
       sad: Sigrun stops with a hand on the bowstring. "Right," she says. It is a while before she lets go of it. | "Don't tell Oda," says Sigrun. "I'll tell her. I'll find some way."
@@ -540,6 +570,8 @@ export const voices: VoicesDef = {
     as: 'Young, elbows and whispers. Checks with Sigrun. Gives everything a name, and minds what happens to it.',
     never: /\bactually\b/i,
     says: lines(`
+      here: "%f," says Oda. "I say good morning to it." | "I like that one," whispers Oda. "%f."
+      mine: "%f," says Oda. "I'm allowed to touch it and everything." | "That's a third mine," says Oda, and goes pink. "%f."
       good: "Really? REALLY?" Oda goes round once on the spot, to use it up. | "I'm going to call something after that," whispers Oda.
       wonder: "Has it got a name?" says Oda. You do not know. "Then I'll think of one, in case." | "Don't tell Sigrun how close you went," says Oda. "She'll want to go closer."
       sad: Oda says nothing, and finds somewhere to put her sleeve. | "Did anybody say their name after?" says Oda. "You're supposed to."
@@ -573,6 +605,8 @@ export const voices: VoicesDef = {
     as: 'A trapper: blunt, loud, funny. Judges everything as she would a skin. Lives alone and likes it, mostly.',
     never: /\bsorry for\b|\bdelicate\b/i,
     says: lines(`
+      here: "You've eyes, haven't you?" says Brekka. "%f." | Brekka gives it a kick, to see. "%f."
+      mine: "%f," says Brekka. "It suits me, and I'm the only one it has to." | "Hands off," says Brekka, not very fiercely. "%f."
       good: "Good. About time something was," says Brekka. | "%r. Ha! That's a prime one, that," says Brekka. "Not a mark on it." | "I'd drink to that," says Brekka, "if you'd brought anything."
       wonder: "Get away," says Brekka. "Get AWAY." | "%r? I'd want the skin of that on my wall before I'd swear to it."
       sad: "Well, that's a rotten one," says Brekka. She scrapes at a hide for a while, and there is nothing on it. | "Damn," says Brekka, quite gently.
@@ -619,6 +653,8 @@ export const voices: VoicesDef = {
     as: 'Old, and out of the way of talking. Jokes about his missing hand, to get in first. Wanders, and comes back sharp.',
     never: /!|\bof course\b/i,
     says: lines(`
+      here: "%f," says Ivar, and points with the glove that has nothing in it. | Ivar considers it. "%f. I had to look twice. I've the time."
+      mine: "%f," says Ivar. "It does for one man, and most of another." | "I've had that longer than I had the hand," says Ivar. "%f."
       good: "I'd clap," says Ivar. | "%r. I'd not have put money on it," says Ivar. "I'm glad I hadn't any." | "That'll keep me company," says Ivar. "I'll have it for supper, and again cold."
       wonder: "I'm too far out to be lied to," says Ivar. "It isn't worth anybody's walk. So it must be so." | "%r," says Ivar. He counts something on his fingers, and runs out.
       sad: Ivar looks at the place where his other hand would be. "Aye," he says. "You go on feeling it, too." | "That's one I'd have liked not to outlive," says Ivar.
@@ -664,6 +700,8 @@ export const voices: VoicesDef = {
     as: 'A herb-wife. Prescribes. Everything is a dose, a root or a complaint, and most complaints are your own fault.',
     never: /!|\bwonderful\b/i,
     says: lines(`
+      here: "%f," says Runa. "Look, by all means. Don't lick it." | Runa sniffs at it. "%f."
+      mine: "%f," says Runa. "I'd sooner you didn't stir it." | "That's mine, and it's where I can reach it," says Runa. "%f."
       good: "Good," says Runa. "Take that twice a day, and don't share it." | "%r? That's better than willow bark," says Runa. | "Well, you've brought some colour in with you," says Runa. "I'll allow it."
       wonder: "Put your tongue out," says Runa. She looks. "No. You're well. Then it's true." | "%r. Did you touch it?" says Runa. "Then go and wash."
       sad: "There's nothing you can boil for that," says Runa. | Runa ties a knot in a bunch of something, and does not hang it up. "No," she says. "There wouldn't have been anything to give them."
@@ -706,6 +744,8 @@ export const voices: VoicesDef = {
     as: 'Carries a town, and is tired. Plain words, few of them. Counts people, beams and nights.',
     never: /!|\blovely\b/i,
     says: lines(`
+      here: "%f." Asgerd says it as she would read out a list. | Asgerd looks round at it, as if somebody might have counted it wrong. "%f."
+      mine: "%f," says Asgerd. "It is ours for as long as it lasts." | "We have that yet," says Asgerd. "%f."
       good: "Good," says Asgerd. She lets herself have it for a breath, and then puts it away. | "%r. I'll wake the others for that," says Asgerd. She looks at them. "In a while."
       wonder: "I've stopped saying what can't be," says Asgerd. | "%r," says Asgerd. "I'd tell my mother that, and she'd ask what it cost."
       sad: Asgerd does not look up from the fire. "How many?" she says. | "Aye," says Asgerd. Her hand has gone to the key.
@@ -735,6 +775,8 @@ export const voices: VoicesDef = {
     as: 'A ferryman, courtly and unhurried, afloat wherever he stands. Tides, fares, passengers.',
     never: /!|\bdamn\b/i,
     says: lines(`
+      here: "%f," says Bram, with a small bow towards it. | "Off to one side there, as you see," says Bram. "%f."
+      mine: "%f," says Bram. "I'd be lost ashore without it." | "Part of the ferry, that," says Bram. "%f."
       good: "That's a fair wind, that is," says Bram. | "Well, now," says Bram. "Step down with that, and mind your head. I'd like to hear it sitting."
       wonder: "I've had a cow walk off the front of this boat," says Bram, "and I'd still not have thought of that." | "%r?" says Bram. He looks over the side, as if it might be under there.
       sad: Bram takes his hat off and holds it over the water, or over where the water would be. | "Gone over," says Bram. "It's all gone over, by and by. We only keep the boat."
@@ -764,6 +806,8 @@ export const voices: VoicesDef = {
     as: 'The old clerk of Eldmark. He writes it down, reads it back, and minds the spelling.',
     never: /!|\broughly\b/i,
     says: lines(`
+      here: "%f," says the old man, and enters it. | The old man turns back a page to be certain. "%f."
+      mine: "%f," says the old man. "It has a line to itself." | "Item, one, my own," says the old man. "%f."
       good: "Wait," says the old man. He writes it. He reads it over, and draws a small sun beside it. "I don't do that for everybody." | "That goes on the right-hand page," says the old man. "There is a great deal of room on the right-hand page."
       wonder: "Is that with one L?" says the old man. | "I'll leave a space," says the old man, "and if nobody comes to tell me it's a lie, I'll put it in."
       sad: The old man writes for some time. When he has done he keeps his hand flat on it, until it is dry. | "Name?" says the old man. He always asks that first. Then he lays the pen down.
@@ -791,6 +835,8 @@ export const voices: VoicesDef = {
     as: 'The son of Ragna: old, formal, half in another country. Speaks as if standing up in company.',
     never: /!|\bfunny\b/i,
     says: lines(`
+      here: The old man turns, all of him at once, to look. "%f." | "%f," says the old man. "I have been looking at it so as not to look elsewhere."
+      mine: "%f," says the old man. "It has come a long road with us." | "That is ours to carry," says the old man. "%f."
       good: "I will tell her that," says the old reaver. "She liked to be told things. She'd say she knew." | "Then it was worth the road," says the old reaver.
       wonder: "In my mother's stories there was always one like that," says the old reaver. "I stopped believing them at ten. I may have been early."
       sad: The old reaver puts his hand on his heart, and leaves it there, and says nothing.
@@ -818,6 +864,8 @@ export const voices: VoicesDef = {
     as: 'Pulled the sledge. Not used to being thanked, or indoors, or asked.',
     never: /!|\bdelighted\b/i,
     says: lines(`
+      here: "%f," he says, and looks sorry to have spoken. | He nods over at it. "%f."
+      mine: "%f," he says. "We take turns with it." | "Ours, aye," he says. "%f."
       good: "That's all right, then," says the reaver, surprised. "That's all right." | "Good for them," says the reaver, and stamps his feet, as if it had warmed them.
       wonder: "Pull the other one," says the reaver. "I've pulled everything else."
       sad: "Aye, well," says the reaver. He looks at the strap-marks on his hands.
@@ -1227,6 +1275,8 @@ export const voices: VoicesDef = {
     as: 'A herder, broad and motherly. Everything living is a lamb to her, you included.',
     never: /\bsharp\b/i,
     says: lines(`
+      here: "%f," says Hild, "bless it." | Hild looks at it as if it had strayed. "%f, pet."
+      mine: "%f," says Hild. "I tuck it in at night, near enough." | "That's one of ours, duck," says Hild. "%f."
       good: "Oh, that's done me good, right down to the boots," says Hild. | "Bless them," says Hild. "%r! Bless them all."
       wonder: "Well, I never did," says Hild. "And I've delivered a lamb backwards." | "%r? I'll tell it to the ewes, and see if they believe me."
       sad: "Oh, the poor lambs," says Hild. She finds something to hold on to, and it is her crook.
@@ -1317,6 +1367,8 @@ export const voices: VoicesDef = {
     as: 'A young herder who counts under his breath. Exact, anxious, and calmer when a thing has a number.',
     never: /\ba few\b|\bsome\b/i,
     says: lines(`
+      here: Frode checks. "%f. It was the same the last time." | "%f," says Frode, and nods once for each word.
+      mine: "%f," says Frode. "It's been so on every one of the days I've counted." | "That one's down on my list as mine," says Frode. "%f."
       good: "That's one," says Frode. He turns down a finger. "I count the good ones, before I go to sleep." | "%r," says Frode. "That makes three this month. That's up on last month."
       wonder: "How many legs?" says Frode. "I don't mind what it is. I only like to know how many legs." | "%r," says Frode, twice, and appears to be checking that it came out the same.
       sad: Frode's lips stop moving. Whatever he was counting, he has let go of it.
@@ -1396,6 +1448,8 @@ export const voices: VoicesDef = {
     as: 'An old fisherwoman: salty, shocked, delighted to be. Knows what everybody has done, and says so while gutting.',
     never: /\bperhaps\b/i,
     says: lines(`
+      here: "%f!" says Thora. "I've seen people married for less." | Thora waves something with scales on at it. "%f."
+      mine: "%f," says Thora. "It stinks of fish. So does its owner." | "Mine, and don't let anybody tell you other," says Thora. "%f."
       good: "And about TIME," says Thora. The knife goes in. "I said so. Nobody listens to me. I said so." | "%r! Well, I'll be gutted," says Thora, who is doing the gutting.
       wonder: "Never!" says Thora. "In front of people?" | "%r," says Thora. "And her with that mother! There wasn't a mother? Well, there you are."
       sad: "Ach, no," says Thora. Her hands have stopped, and you had not thought that they did.
@@ -1473,6 +1527,8 @@ export const voices: VoicesDef = {
     as: 'A woodcutter. Leaves out every word she can, "I" first. Splits things.',
     never: /!|\bfeel(?:ing)?s?\b/i,
     says: lines(`
+      here: "That? %f," says Torunn. | Torunn looks. "%f. Next log."
+      mine: "%f," says Torunn. "Mine. Works." | "Mine, that," says Torunn. "%f."
       good: "Good," says Torunn. A log falls in two. "Good." | "%r. Right," says Torunn. "Clean break. Better."
       wonder: "Straight?" says Torunn. You swear to it. "Huh." | "%r. Want to see the stump," says Torunn.
       sad: Torunn leaves the axe where it is, in the block, and stands with a hand on it.
@@ -1561,6 +1617,8 @@ export const voices: VoicesDef = {
     as: 'A hunter who hears everything and speaks just above a whisper. Tells you what she has noticed about you.',
     never: /!|\bloud/i,
     says: lines(`
+      here: "%f," says Signy. "You walked past it twice before you asked." | Signy tilts her head at it. "%f."
+      mine: "%f," says Signy. "I can tell in the dark if somebody's moved it." | "Mind where you put your feet," says Signy. "%f."
       good: Signy lets out a breath you had not known she was holding. "Good," she says, hardly aloud. | "I thought something had eased," says Signy. "%r. That's what it was."
       wonder: "Say that again, and quieter," says Signy. "I want to hear if you believe it." | "%r?" says Signy. "And it let you get upwind?"
       sad: Signy turns her head away, as if something had moved. Nothing has.
@@ -1639,6 +1697,8 @@ export const voices: VoicesDef = {
     as: 'A hunter who will bet on anything. Quick, sly and generally out of pocket.',
     never: /\bcertain(?:ly)?\b/i,
     says: lines(`
+      here: "%f," says Egil, "and I'll give you odds on it staying so." | Egil squints at it. "%f. Double or nothing?"
+      mine: "%f," says Egil. "I nearly lost it at dice. Twice." | "That's still mine, last I looked," says Egil. "%f."
       good: "Ha! That's a hare I've won off somebody," says Egil. "I'll have to go round and remind them." | "%r? I'd evens on that," says Egil. "I should've gone higher."
       wonder: "Two foxes says you're lying," says Egil. You are not. "Two foxes," says Egil sadly. | "%r? What odds would you have given me?"
       sad: "I'd have bet against it," says Egil. "I'd have bet the bow."
@@ -1717,6 +1777,8 @@ export const voices: VoicesDef = {
     as: 'A carter. Weighs things, prices roads by the hour, and complains of loads the way others do of children.',
     never: /!|\bdelicate\b/i,
     says: lines(`
+      here: "%f," says Yrsa. "Two of us could lift it." | Yrsa looks it over for handles. "%f."
+      mine: "%f," says Yrsa. "I've no plans to haul it anywhere." | "It's mine, and it doesn't have to be pulled," says Yrsa. "%f."
       good: "That'll take a stone off somebody," says Yrsa. She hitches the strap up, and you would say it was off her. | "%r," says Yrsa. "I'll put that on top, where it won't get crushed."
       wonder: "What does it weigh?" says Yrsa. "Never mind what it looks like." | "%r?" says Yrsa. "I've been up and down this road for thirty years, and I had to be looking at my feet."
       sad: "That's one for a slow road," says Yrsa. She does not say any more until she has moved her straps.
@@ -1795,6 +1857,8 @@ export const voices: VoicesDef = {
     as: 'Burns charcoal. Small, black and ironical. Is told things, and thanks you for them, and does not mean it, and does.',
     never: /!|\bhooray\b/i,
     says: lines(`
+      here: "Oh, that," says Dagny. "%f. You can see why I came." | Dagny looks at it, unmoved. "%f."
+      mine: "%f," says Dagny. "I've got soot on it, to make it feel at home." | "Behold my riches," says Dagny. "%f."
       good: "How awful," says Dagny. "I had only just got my face to stay like this." | "%r," says Dagny. "I shall have to wash."
       wonder: "I live in a hole and burn things slowly," says Dagny, "and I still found that hard to believe." | "%r. Naturally," says Dagny. "And I suppose it could sing."
       sad: "Yes," says Dagny. She rakes at nothing. "I had been wondering when you'd come to that."
@@ -1883,6 +1947,8 @@ export const voices: VoicesDef = {
     as: 'A thin fisherman, mending line with his teeth, who expects to be drowned. Glum, and quite content with that.',
     never: /!|\bhope(?:ful)?\b/i,
     says: lines(`
+      here: "%f," says Leif. "For now." | Leif looks at it sadly. "%f."
+      mine: "%f," says Leif. "I don't suppose they'll bury it with me." | "I've got used to that," says Leif. "It's a mistake. %f."
       good: "It won't last," says Leif. He bites through the line. "But I'll have had it." | "%r," says Leif. "Well. That's somebody's luck used up."
       wonder: "I expect it'll sink," says Leif. "Things do." | "%r?" says Leif. The line has fallen out of his mouth.
       sad: "Aye," says Leif. "I'd been expecting it. It's no better for that."
@@ -1961,6 +2027,8 @@ export const voices: VoicesDef = {
     as: 'A stonecutter. Looks at a thing, taps it, and pronounces. Sound or not sound.',
     never: /!|\bnice\b/i,
     says: lines(`
+      here: Gudrun shuts one eye at it. "%f." | "%f," says Gudrun. "It's a hair off level."
+      mine: "%f," says Gudrun. "It'll do. I don't say that of much." | "I'd put my mark on that," says Gudrun. "%f."
       good: "Sound," says Gudrun. | "%r. That'll take a lintel," says Gudrun.
       wonder: "I'd want to put a square on it," says Gudrun. | "%r," says Gudrun, and shuts one eye at you, to see if you are plumb.
       sad: "That's a flaw that goes all the way through," says Gudrun. She lays the mallet down.
@@ -2039,6 +2107,8 @@ export const voices: VoicesDef = {
     as: 'A woodcutter nearly as wide as his woodpile, and the first to say so. Comfortable, hungry, amused.',
     never: /\bdiet\b/i,
     says: lines(`
+      here: "%f," says Knut. "I'd fit behind it, if I breathed in." | Knut leans over to see, and something creaks. "%f."
+      mine: "%f," says Knut. "There's plenty of it. I like that in a thing." | "All mine," says Knut, and he is not looking only at that. "%f."
       good: "That's put an inch on me," says Knut. | "%r!" says Knut. He laughs, and it takes a while to get to all of him.
       wonder: "I'd have fallen over," says Knut. "And I don't, as a rule. I've nowhere to fall to." | "%r? I'd have thought it was me, in a certain light."
       sad: Knut sits down on the woodpile, and it settles under him. "Ah, no," he says. "No."
@@ -2115,6 +2185,8 @@ export const voices: VoicesDef = {
     as: 'A big gentle woodcutter who would sooner talk to wood. Trails off. Never quite finishes.',
     never: /!|\bquick/i,
     says: lines(`
+      here: "%f," says Bersi. "It's got a sort of a..." | Bersi looks at it for long enough that you wonder. "%f. Yes."
+      mine: "%f," says Bersi. "I'm fond of... Well. You get fond." | "I talk to that one," says Bersi. "%f. It doesn't..."
       good: "That's good," says Bersi. "That's like when you..." He shows you with his hands. It is a long straight grain. | "%r," says Bersi. "Well. That's..." He is smiling at a plank.
       wonder: "I'd not have..." says Bersi. He looks up a tree for the rest of it, and it is not there. | "%r," says Bersi. "And they just..." He shakes his head for a while.
       sad: "Oh," says Bersi. He takes his hand off the log, as if it might not like to know.
@@ -2191,6 +2263,8 @@ export const voices: VoicesDef = {
     as: 'A charcoal burner who sits up all night with his heap. Slow, wakeful, and a little strange with it.',
     never: /!|\bbright\b/i,
     says: lines(`
+      here: "%f," says Sten. "At night it looks nearer." | Sten turns to it by degrees. "%f."
+      mine: "%f," says Sten. "I sit and watch it, about when the owl stops." | "That's company, that is," says Sten. "%f."
       good: Sten's teeth show, very white. It is the first you have seen of them. | "%r," says Sten. "I'll have that about four in the morning. It's a long hour, that one."
       wonder: "I've seen that," says Sten. "In the smoke. I thought it was only smoke." | "%r," says Sten. He nods for some time. "It would be about then that I heard it."
       sad: "Bank it down," says Sten. "Don't put it out. You only have to bank it down."
@@ -2268,6 +2342,8 @@ export const voices: VoicesDef = {
     as: 'A bald, dusty stonecutter who thinks in hundreds of years. Unhurried to the point of geology.',
     never: /!|\bsoon\b/i,
     says: lines(`
+      here: "%f," says Steinar. "For the present, I mean. The next few hundred years." | Steinar brushes the dust off it with his eyes. "%f."
+      mine: "%f," says Steinar. "I am only looking after it for whoever is next." | "That will be found here one day, with me beside it," says Steinar. "%f."
       good: "They'll be glad of that," says Steinar, "in two hundred years." | "%r," says Steinar. He has had to come back from a long way off to say it. "Well done, somebody."
       wonder: "I expect it's happened before," says Steinar. "There was a good deal of time, before." | "%r," says Steinar. "I'd like to have seen what was there first."
       sad: "I'll cut it," says Steinar. "Give me the name. It's what I can do."
@@ -2346,6 +2422,8 @@ export const voices: VoicesDef = {
     as: 'A young herder with a lamb inside her coat. Half of what she says is to the lamb.',
     never: /\bdull\b/i,
     says: lines(`
+      here: "%f," says Ingrid, and holds the lamb up to see. | "Look, look, what's that?" says Ingrid, down her collar. "%f."
+      mine: "%f," says Ingrid. "This one's chewed the corner of it. Haven't you?" | "Ours, isn't it, flower?" says Ingrid. "%f."
       good: "Did you hear that?" says Ingrid, down the front of her coat. "Did you? That's GOOD, that is." | "%r!" says Ingrid. The lamb has put its head out to see. "She likes it. Look at her ears."
       wonder: "No!" says Ingrid, and then, quieter, "no," because somebody has woken up. | "%r?" says Ingrid. "We don't believe you, do we? No. We do. We do, really."
       sad: Ingrid puts her chin down on the top of the lamb's head, and holds on to it.
@@ -2425,6 +2503,8 @@ export const voices: VoicesDef = {
     as: 'Grey, brisk and bossy, sleeves rolled. Gives orders, and means them all for your good.',
     never: /\bmight\b|\bif you like\b/i,
     says: lines(`
+      here: "%f," says Una. "Use your eyes, and then use your hands." | "%f. And it wants a wipe," says Una.
+      mine: "%f," says Una. "I've put it where it ought to have been." | "Leave that be, I've only just got it straight," says Una. "%f."
       good: "There," says Una. "That's what comes of people doing as they're told." | "%r! Then why are you standing there?" says Una. "Go and tell the next house."
       wonder: "Stuff," says Una. She looks at you hard. "Stuff. Is it? Well!" | "%r? Sit up straight, and say it properly."
       sad: "Right. Tea," says Una. There is no tea. There is hot water, in a cup, and you drink all of it.
@@ -2492,6 +2572,8 @@ export const voices: VoicesDef = {
     as: 'Fifteen, given the heavy end of everything, and proud of it. Would like you to have seen.',
     never: /\bdelicious\b|\bpoorly\b/i,
     says: lines(`
+      here: "%f," says the lad. "I could carry that." | The lad looks at it as though it might need lifting. "%f."
+      mine: "%f," says the lad. "I do all of that. Well, I do the end of it." | "That's my job, that," says the lad. "%f."
       good: "YES," says the lad, and hits something, and pretends that it did not hurt. | "%r?" says the lad. "I nearly did that. I was nearly there."
       wonder: "Could you lift it?" says the lad. "I bet I could lift it." | "%r!" says the lad. His voice goes up at the end, and he coughs, to cover it.
       sad: The lad looks round for something to carry, and there isn't anything. "Right," he says. "Right."
@@ -2560,6 +2642,8 @@ export const voices: VoicesDef = {
     as: 'About twenty, a bucket in each hand, and past being surprised at people. Flat, funny, and doing most of the work.',
     never: /!|\badorable\b/i,
     says: lines(`
+      here: The lass does not turn round. "%f." | "%f," says the lass. "It's one of the things here that I don't have to feed."
+      mine: "%f," says the lass. "Guess who cleans it." | "Yes, that's ours," says the lass. "%f."
       good: "Look, I'm smiling," says the young woman. She is, slightly. "Take a good look. I've got these to fill." | "%r," says the young woman. "And nobody had to be carried home? It's a new age."
       wonder: "I'd put these down for that," says the young woman. She does not put them down. | "%r. Of course it was," says the young woman. "And me at the well."
       sad: The young woman puts both the buckets down. That is all she does.
@@ -2628,6 +2712,8 @@ export const voices: VoicesDef = {
     as: 'An old man on an upturned bucket, watching other people work. Everything puts him in mind of somebody.',
     never: /!|\blately\b/i,
     says: lines(`
+      here: "%f," says the old man. "It's the spit of my aunt's." | The old man points his stick at it, in case it had got away. "%f."
+      mine: "%f," says the old man. "I sit by it, most days. Somebody has to." | "I keep an eye on that for them," says the old man. "%f."
       good: "I knew a man that happened to," says the old man. "He was never the same after. He was better." | "%r," says the old man. "That'll please my brother. He's dead, but he was always hard to please."
       wonder: "There was a fellow at Eldmark had one of those," says the old man. "Or it was a goat." | "%r," says the old man. "In my day they'd have made a song of it. It'd have been a bad one."
       sad: "I've been to a good many of those," says the old man. "You never know what to do with your hat."

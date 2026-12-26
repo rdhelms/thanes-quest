@@ -4,7 +4,7 @@
 
 import { R } from './palette';
 import { hash2 } from './noise';
-import type { Act, CharSpec } from './types';
+import type { Act, CharSpec, Held } from './types';
 
 export interface Sprite {
   w: number;
@@ -124,6 +124,8 @@ interface HumanSpec {
   pack?: number;
   /** Always carries a drawn blade. */
   armed?: boolean;
+  holds?: Held;
+  slung?: boolean;
   /** Shift every clothing tone (negative = darker). */
   bias?: number;
   outline?: [number, number];
@@ -146,6 +148,67 @@ function mail(P: Pose, x0: number, x1: number, y0: number, y1: number, sh: numbe
   P.bias = bias;
 }
 
+/**
+ * What somebody has in their hand, the hand being at (x, y); `k` is which way they are turned (1 to the
+ * right, 0 to or from us), `on` how high the body is carried, and `low` whether they are down on the ground.
+ */
+function held(P: Pose, what: Held, x: number, y: number, k: number, on: number, low: boolean): void {
+  const W = R.wood;
+  if (what === 'bow') {
+    // A short bow, upright in the fist, and its string.
+    P.seg(x + 0.5, y - 7, x + 2.6, y - 3, 1.3, W, 3);
+    P.seg(x + 2.6, y - 3, x + 2.6, y + 2, 1.3, W, 2);
+    P.seg(x + 2.6, y + 2, x + 0.5, y + 6, 1.3, W, 3);
+    P.seg(x + 0.5, y - 7, x + 0.5, y + 6, 0.7, R.cream, 3);
+  } else if (what === 'spear') {
+    // Its butt on the ground, and the point well over the head.
+    const px = x + (k && !low ? 4.5 : 1);
+    P.seg(px, G, px, 0, 1.4, W, 2);
+    P.seg(px, 0, px, -5, 2, R.metal, 3);
+  } else if (what === 'axe' || what === 'rake') {
+    // Over the shoulder: the haft up from the hand, and the head behind.
+    const [tx, ty] = [x - (k ? 7 : 1), 6 + on];
+    P.seg(x, y, tx, ty, 1.5, W, 3);
+    if (what === 'axe') P.rect(tx - 3, ty - 2, tx + 1, ty + 2.5, R.metal, 2, 1);
+    else {
+      P.seg(tx - 4, ty - 1, tx + 4, ty - 1, 1.4, W, 2);
+      for (const d of [-4, -1.4, 1.2, 3.8]) P.seg(tx + d, ty - 1, tx + d, ty + 1.6, 0.9, W, 1);
+    }
+  } else if (what === 'buckets') {
+    P.rect(x - 2, y + 2, x + 2.4, y + 7, W, 2, 1);
+    P.rect(x - 2, y + 3.6, x + 2.4, y + 4.4, R.metal, 1);
+    P.rect(x - 1.4, y + 2, x + 1.8, y + 2.8, R.ice, 3);
+  } else if (what === 'knife') P.seg(x, y, x + (k ? 5 : 1), y + (k || low ? -1 : 4.5), 1.3, R.metal, 3);
+  else if (what === 'pen') P.seg(x, y, x + 2, y - 4, 1, R.white, 3);
+  else if (what === 'cup') {
+    P.rect(x - 1.4, y - 3.4, x + 2, y, R.cream, 2, 1);
+    P.rect(x - 1.4, y - 3.4, x + 2, y - 2.6, R.cream, 3);
+  } else {
+    // A lamb inside the coat, looking out at the top.
+    const cx = k ? CX + 2 : CX;
+    P.ell(cx, 20 + on, 3.2, 3, R.cream, 3);
+    P.ell(cx + (k ? 1.8 : 0), 18.4 + on, 1.9, 1.8, R.cream, 2);
+    P.rect(cx + (k ? 2 : -1), 18 + on, cx + (k ? 3 : 0), 19 + on, R.ink, 0);
+    P.seg(cx - 2, 17.4 + on, cx - 3.2, 18.6 + on, 1, R.cream, 1);
+  }
+}
+
+/** A bow across the back: seen edge on from the side, and slantwise from before or behind. */
+function slung(P: Pose, x: number, on: number, side: number): void {
+  const was = P.bias;
+  P.bias = 0;
+  if (side) {
+    P.seg(x + 1.4, 9 + on, x - 1.2, 14 + on, 1.4, R.wood, 3);
+    P.seg(x - 1.2, 14 + on, x - 1.8, 22 + on, 1.4, R.wood, 2);
+    P.seg(x - 1.8, 22 + on, x + 0.4, 27 + on, 1.4, R.wood, 3);
+  } else {
+    P.seg(x + 7.6, 8 + on, x + 5.6, 14 + on, 1.4, R.wood, 3);
+    P.seg(x + 5.6, 14 + on, x - 5, 26 + on, 1.4, R.wood, 2);
+    P.seg(x - 5, 26 + on, x - 8, 28 + on, 1.4, R.wood, 3);
+  }
+  P.bias = was;
+}
+
 function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: number, outlined: boolean, size = 1): Sprite {
   const P = new Pose();
   P.dy = HEAD;
@@ -156,7 +219,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
   // Sitting folds the thighs forward and lowers everything above them; kneeling puts the shins on the ground.
   const sit = act === 'sit';
   const kneel = act === 'kneel';
-  const b = (walk && f & 1 ? -1 : 0) + (sit ? 5 : kneel ? 7 : 0);
+  // (In a long dress, from in front, there are no knees to tell it by: right down on the heels, and the skirt spread.)
+  const b = (walk && f & 1 ? -1 : 0) + (sit ? 5 : kneel ? (sp.dress && dir !== 'side' ? 10 : 7) : 0);
   const bias = sp.bias ?? 0;
   const eye: [number, number] = sp.eyes ?? [R.ink, 0];
   const blade = (hx: number, hy: number, dx: number, dy: number): void => {
@@ -164,6 +228,15 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     P.seg(hx, hy, hx + dx, hy + dy, 2.1, R.metal, sp.ragged || lo ? 1 : 3);
     const len = Math.hypot(dx, dy);
     P.seg(hx - (dy / len) * 2, hy + (dx / len) * 2, hx + (dy / len) * 2, hy - (dx / len) * 2, 1.5, R.leather, 2);
+    P.bias = bias;
+  };
+  /** What a blow is struck with: a sword, or whatever is held instead. */
+  const strike = (hx: number, hy: number, dx: number, dy: number): void => {
+    if (sp.holds === 'bow') return (P.bias = 0), held(P, 'bow', hx, hy, 1, b, false), void (P.bias = bias);
+    if (sp.holds !== 'spear') return blade(hx, hy, dx, dy);
+    P.bias = 0;
+    P.seg(hx - dx, hy - dy, hx + dx * 1.2, hy + dy * 1.2, 1.4, R.wood, 2);
+    P.seg(hx + dx * 1.2, hy + dy * 1.2, hx + dx * 1.7, hy + dy * 1.7, 2, R.metal, 3);
     P.bias = bias;
   };
   const skinTone = (t: number): number => t;
@@ -236,6 +309,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.seg(CX - 3, 17 + b, CX - 4.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 3.6, sp.cloak, 1);
       P.seg(CX - 3.6, 17 + b, CX - 5.6 - (walk ? Math.abs(st) * 0.3 : 0), 31 + b, 1.4, sp.cloak, 0);
     }
+    if (sp.slung) slung(P, CX - 5, b, -1);
     // On the back, over whatever is worn there; it rides higher the fuller it is.
     if (sp.pack) {
       P.bias = 0;
@@ -293,18 +367,22 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       const [ax, ay] = [[CX + 1.5, 9], [CX + 7, 15], [CX + 6.5, 22]][f];
       const [sx, sy] = [[-3, -10], [9.5, -6], [9, 5.5]][f];
       P.seg(CX - 0.5, 16.5, ax, ay, 2.6, sp.tunic, 3);
-      blade(ax, ay, sx, sy);
+      strike(ax, ay, sx, sy);
       P.bias = 0;
       P.ell(ax, ay, 1.4 + fat, 1.4 + fat, sp.hand, 2, true);
     } else if (sit || kneel) {
       P.seg(CX - 0.5, 16.5 + b, hx2, hy2, 2.6, sp.tunic, 3);
       P.bias = 0;
+      // A sword, sitting, lies across the knees.
+      if (sp.armed && sit) blade(hx2 - 1, hy2 + 1, 9, -1.5);
+      if (sp.holds && sit) held(P, sp.holds, hx2, hy2 + 1, 1, b, true);
       P.ell(hx2, hy2 + 1.3, 1.3 + fat, 1.3 + fat, sp.hand, 2, true);
     } else {
       const ax = CX - 0.5 + sw;
       P.seg(CX - 0.5, 16.5 + b, ax, 23 + b, 2.6, sp.tunic, 3);
       if (sp.armed) blade(ax, 24 + b, 8, 4);
       P.bias = 0;
+      if (sp.holds) held(P, sp.holds, ax, 24.3 + b, 1, b, false);
       P.ell(ax, 24.3 + b, 1.3 + fat, 1.3 + fat, sp.hand, 2, true);
     }
     if (sp.mantle !== undefined) {
@@ -321,6 +399,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     const aL = walk ? [-1, 0, 1, 0][f] : 0;
     const aR = -aL;
     P.bias = bias;
+    if (sp.slung && front) slung(P, CX, b, 0);
     // From in front, a full pack stands up behind the shoulders.
     if (sp.pack && sp.pack > 1 && front) P.rect(CX - 3.5 - sp.pack * 0.8, 15.5 - sp.pack * 1.2 + b, CX + 3.5 + sp.pack * 0.8, 24 + b, R.leather, 0, 1);
     if (sp.cloak !== undefined && front) P.rect(CX - 5, 16 + b, CX + 5, (sit || kneel ? 27 : 29) + b, sp.cloak, 0);
@@ -330,8 +409,9 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX + 0.5, G - 2, CX + 3, G, sp.boots, 0);
       P.rect(CX - 5, 25 + b, CX + 5, G - 2, sp.tunic, 1, 3);
     } else if (kneel && sp.dress) {
-      P.rect(CX - 5, 25 + b, CX + 5, G - 1, sp.tunic, 1, 3);
-      P.rect(CX - 6, G - 3, CX + 6, G - 1, sp.tunic, 0);
+      P.rect(CX - 6, 24 + b, CX + 6, G - 1, sp.tunic, 1, 3);
+      P.rect(CX - 10, G - 3.4, CX + 10, G - 0.4, sp.tunic, 1, 4);
+      P.rect(CX - 9, G - 1.2, CX + 9, G, sp.tunic, 0);
     } else if (sit) {
       // Shins down to the boots; the knees come forward over the hem.
       P.rect(CX - 4, 28 + b - 2, CX - 0.5, G - 3, sp.legs, 1);
@@ -381,6 +461,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX - 5, 15 + b, CX + 5, 30 + b, sp.cloak, 1, 2);
       P.rect(CX - 0.5, 19 + b, CX + 0.5, 30 + b, sp.cloak, 0);
     }
+    if (sp.slung && !front) slung(P, CX, b, 0);
     if (sp.pack) {
       P.bias = 0;
       const w = 2.4 + sp.pack * 0.9;
@@ -405,6 +486,10 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
         P.rect(x0 + inward * (kneel ? 2 : 1), end, x0 + 2 + inward * (kneel ? 2 : 1) + (kneel ? 1 : 0), end + 2, sp.hand, tone === 3 ? 2 : 1);
         P.bias = bias;
       }
+      P.bias = 0;
+      if (sit && front && sp.armed) blade(CX - 7, end + 1.5, 15, -1.5);
+      if (sit && sp.holds && (front || sp.holds !== 'lamb')) held(P, sp.holds, CX + 4, end + 1, 0, b, true);
+      P.bias = bias;
     } else {
     P.rect(CX - 6, 15 + b + aL, CX - 4, 23 + b + aL, sp.tunic, 3);
     P.bias = 0;
@@ -415,6 +500,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       P.rect(CX + 4, 15 + b + aR, CX + 6, 23 + b + aR, sp.tunic, 1);
       if (sp.armed) blade(CX + 5, 24 + b + aR, 3, 9);
       P.bias = 0;
+      if (sp.holds && (front || sp.holds !== 'lamb')) held(P, sp.holds, CX + 5, 24 + b + aR, 0, b, false);
+      if (sp.holds === 'buckets') held(P, sp.holds, CX - 5, 24 + b + aL, 0, b, false);
       P.rect(CX + 4, 23 + b + aR - fat, CX + 6 + fat, 25 + b + aR + fat, sp.hand, 1);
       P.bias = bias;
     }
@@ -492,7 +579,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
       const [sx, sy] = [[1.5, -9.5], [7, -5], [2.5, 10]][f];
       P.bias = bias;
       P.seg(CX + 4.5, 16.5, ax, ay, 2.6, sp.tunic, front ? 2 : 1);
-      blade(ax, ay, sx, sy);
+      strike(ax, ay, sx, sy);
       P.bias = 0;
       P.ell(ax, ay, 1.4 + fat, 1.4 + fat, sp.hand, 2, true);
     }
@@ -610,7 +697,7 @@ function sheep(frame: number, F: number, size: number): Sprite {
 }
 
 /** A bear: the wolf's box, filled a good deal fuller. Meant to be drawn large. */
-function bear(frame: number, F: number, size: number): Sprite {
+function bear(frame: number, F: number, size: number, blind?: number): Sprite {
   const P = new Pose();
   const f = frame & 3;
   const a = [2, 0.6, -2, -0.6][f];
@@ -636,7 +723,9 @@ function bear(frame: number, F: number, size: number): Sprite {
   P.rect(29.4, 10.2 + b, 32.6, 12.8 + b, F, 3);
   P.rect(29.4, 12.8 + b, 31.8, 13.5 + b, F, 1);
   P.rect(31.6, 10.2 + b, 32.6, 11.3 + b, R.ink, 0);
-  P.rect(28.2, 9 + b, 29.1, 9.9 + b, R.ink, 0);
+  P.rect(28.2, 9 + b, 29.1, 9.9 + b, blind ?? R.ink, blind === undefined ? 0 : 3);
+  // An old scar, from the brow to the jaw, over an eye gone white.
+  if (blind !== undefined) P.seg(27, 7.4 + b, 28.2, 8.8 + b, 0.9, blind, 2), P.seg(28.8, 10.2 + b, 30, 13 + b, 0.9, blind, 2);
   // near legs
   P.seg(20, 13.5 + b, 20 + a, g - 1, 3.5, F, 2);
   P.rect(20 + a - 1.6, g - 1, 20 + a + 2.6, g, F, 1);
@@ -795,6 +884,8 @@ function resolve(c: CharSpec): HumanSpec {
     hunch: c.hunch,
     pack: c.pack,
     armed: c.armed,
+    holds: c.holds,
+    slung: c.slung,
     bias: c.bias,
     outline: c.outline && [R[c.outline], 1],
     ragged: c.ragged,
@@ -828,7 +919,7 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
   }
   if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep') {
     const f = act === 'walk' ? frame : 1;
-    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
+    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size, spec.eyes && R[spec.eyes]) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
     // Lying down, for the night or out of the wind: the legs folded under.
     if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;

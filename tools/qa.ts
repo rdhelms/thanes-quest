@@ -45,6 +45,7 @@ import { newsCheck } from './news';
 import { toldCheck } from './told';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
+import { TENDER, tenderCheck } from './tender';
 import { cutRows } from './cut';
 import { DAYS, directions, doingCheck, outside } from './doing';
 import { graves, solemnCheck } from './solemn';
@@ -764,7 +765,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'raise', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
+const MODES = ['front', 'posed', 'tender', 'corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'raise', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1360,7 +1361,7 @@ if (mode === 'says') saysCheck();
 // ---------------------------------------------------------------------------------------------
 // Scenes: in each story scene, what a typist would try that gets a stock refusal (tools/scenes.ts).
 
-import { prepare, scenes, scenesCheck } from './scenes';
+import { linesOf, prepare, scenes, scenesCheck, typeLine } from './scenes';
 if (mode === 'stray') strayReport(Number(process.argv[3] ?? 6), process.env.PART);
 if (mode === 'raise') process.exitCode = raiseReport(Number(process.argv[3] ?? 31), { only: process.env.ONLY, verbose: !!process.env.VERBOSE, alone: !!process.env.ALONE }) ? 1 : 0;
 if (mode === 'year') process.exitCode = yearReport(Number(process.argv[3] ?? 21)) ? 1 : 0;
@@ -1400,6 +1401,29 @@ if (mode === 'signals') process.exitCode = signalsCheck(content, behaviours, pro
 if (mode === 'meant') process.exitCode = meantCheck(content, behaviours, scenes, process.argv[3] ?? '.') ? 1 : 0;
 if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'waits') waitsCheck(content, behaviours, scenes, process.argv[3] ?? '.');
+if (mode === 'front') {
+  const dir = process.argv[3];
+  const kept = dir ? KEPT.map((id) => ({ id, state: JSON.parse(readFileSync(`${dir}/${id}.json`, 'utf8')) })) : [];
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  process.exitCode = frontCheck(front([...kept, ...after()], { only: process.env.ONLY?.split(','), at: process.env.AT, part, parts }), { lines: !!process.env.LINES, verbose: !!process.env.VERBOSE }) ? 1 : 0;
+}
+if (mode === 'posed') {
+  const dir = process.argv[3];
+  const kept = readdirSync(dir).filter((f) => /^[a-z][\w-]*\.json$/.test(f)).sort().map((f) => ({ id: f.replace('.json', ''), state: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }));
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  // And every line of the story's scenes, over the picture it is told over.
+  const told = watch();
+  for (const [k, sc] of scenes.entries()) if (k % parts === part - 1) {
+    const at = JSON.stringify(prepare(sc, dir));
+    for (const line of linesOf(sc)) typeLine(new Sim(content, { saved: JSON.parse(at), behaviours }), line);
+  }
+  told.stop();
+  process.exitCode = posedCheck([...claims([...kept, ...after()], part, parts), ...told.claims], !!process.env.VERBOSE) ? 1 : 0;
+}
+if (mode === 'tender') {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  process.exitCode = tenderCheck(TENDER.map((id) => ({ id, state: JSON.parse(readFileSync(`${process.argv[3]}/${id}.json`, 'utf8')) })), part, parts, !!process.env.VERBOSE) ? 1 : 0;
+}
 if (mode === 'told') toldCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'news') newsCheck(content, behaviours, process.argv[3] ?? '.');
 import { foundCheck } from './found';
@@ -1407,6 +1431,9 @@ import { openingReport } from './opening';
 if (mode === 'found') process.exitCode = foundCheck(content, behaviours, process.argv[3] ?? '.') ? 1 : 0;
 if (mode === 'opening') openingReport(!!process.env.VERBOSE);
 import { walksCheck } from './walks';
+import { claims, posedCheck, watch } from './posed';
+import { after, front, frontCheck, KEPT } from './front';
+
 if (mode === 'walks') process.exitCode = walksCheck(content, behaviours, { rings: Number(process.env.RINGS ?? 0), only: process.env.ONLY?.split(','), aloud: !!process.env.VERBOSE, spots: !!process.env.SPOTS }) ? 1 : 0;
 import { keptCheck } from './kept';
 // (KEPT=1 leaves out the first half, which is the slow one.)

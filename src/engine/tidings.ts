@@ -142,6 +142,8 @@ function heard(sim: Sim, who: Listener, fact: Tiding): { bent: boolean } | null 
   };
   // What the village knew it has talked of ever since.
   if (inList(sim.content.tidings!, fact.knew, 'marta')) from([0, 0], num(sim, `word.f.${fact.id}`));
+  const own = fact.from ? cellOf(sim.content, fact.from) : null;
+  if (own) from(own, num(sim, `word.f.${fact.id}`));
   for (const [k, v] of Object.entries(f)) if (k.startsWith('word.c.') && k.endsWith(`|${fact.id}`)) from(k.slice(7, k.indexOf('|')).split(',').map(Number) as [number, number], Number(v));
   return who.foe ? null : best;
 }
@@ -275,11 +277,18 @@ const letters = (sim: Sim, who: Listener): string[] => Object.entries(sim.state.
 export function wordChores(sim: Sim): Chore[] {
   const t = sim.content.tidings?.text;
   if (!t) return [];
-  return Object.entries(sim.state.flags).flatMap(([k, v]) => {
-    if (v !== 1 || !k.startsWith('word.m.')) return [];
-    const [from, to] = k.slice(7).split('|');
+  const f = sim.state.flags;
+  const owed = Object.keys(f).flatMap((k) => (f[k] === 1 && k.startsWith('word.m.') ? [k.slice(7).split('|')] : []));
+  const asked = sim.content.tidings!.asked.filter((a) => {
+    const fact = a.fact && sim.content.tidings!.facts.find((x) => x.id === a.fact);
+    return all(sim, a.if ?? []) && (!fact || (!!f[`word.f.${fact.id}`] && !f[`word.t.${a.to}|${fact.id}`] && !(fact.over && all(sim, fact.over))));
+  });
+  // (Two who want the same one told are one thing to do.)
+  const pairs = [...owed, ...asked.filter((a, i) => asked.findIndex((b) => b.to === a.to && b.fact === a.fact) === i).map((a) => [a.by, a.to, a.line])];
+  return pairs.flatMap(([from, to, line]) => {
     const at = roomOfWho(sim, to);
-    return [{ id: k, name: t.chore.replace('%w', shortName(sim, to)), text: t.choreText.replace('%n', shortName(sim, from)).replace('%w', shortName(sim, to)), ...(at ? { at } : {}) }];
+    // (Of those who are nowhere to be found just now, nothing is asked.)
+    return at || f[`word.m.${from}|${to}`] ? [{ id: `word.m.${from}|${to}`, name: t.chore.replace('%w', shortName(sim, to)), text: (line ? t.askedText.replace('%l', line) : t.choreText).replace('%n', shortName(sim, from)).replace('%w', shortName(sim, to)), ...(at ? { at } : {}) }] : [];
   });
 }
 const shortName = (sim: Sim, id: string): string => (sim.content.chars[id] ? person(sim, sim.content.chars[id]).called : nameOf(sim, id));
@@ -356,7 +365,8 @@ export function greeted(sim: Sim, def: CharDef): boolean {
       sendWord(sim, who.key, to);
       return say(put(sim, who, 'carry', { n: person(sim, sim.content.chars[to]).called }));
     }
-    const news = known(sim, who).find((t) => cares(d, who, t) && !wasTold(sim, who, t) && !knew(sim, who, t) && !spokenOf(sim, who, t) && !theirs(sim, who, t, false) && heard(sim, who, t));
+    // (The latest first: what was done last week is what the road is full of.)
+    const news = known(sim, who).filter((t) => cares(d, who, t) && !wasTold(sim, who, t) && !knew(sim, who, t) && !spokenOf(sim, who, t) && !theirs(sim, who, t, false) && heard(sim, who, t)).sort((a, b) => num(sim, `word.f.${b.id}`) - num(sim, `word.f.${a.id}`))[0];
     if (news) {
       f[`word.h.${who.key}|${news.id}`] = 1;
       const as = said(sim, who, news)[heard(sim, who, news)!.bent ? 'b' : 'f'];

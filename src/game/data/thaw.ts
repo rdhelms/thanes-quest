@@ -119,6 +119,7 @@ export const thaw: ThawDef = {
     [/((?:Pale starwort flowers|White flowers|A small white flower)[^.]*?), pale as frost\./g, '$1, very white.'],
     ['Pale starwort flowers stand up out of the snow', 'Pale starwort flowers stand up out of the wet grass'],
     ['has opened on a stalk above the snow', 'has opened on a stalk in the wet grass'],
+    ['A sledge, its runners sunk in the snow, and snow over all of it.', 'A sledge, its runners sunk in the mud where the snow let it down.'],
     ['Where the snow has slid off an old stone, there is red moss under it', 'There is red moss on an old stone that the snow has gone from'],
     ['in the lee of a stone half sunk in the snow', 'in the lee of a stone half sunk in the ground'],
     ['A pine scarred by an old fall of snow', 'A pine scarred by an old fall'],

@@ -13,6 +13,7 @@ export const text: Record<string, string> = {
   theirFire: 'It is somebody else\'s fire, and they are sitting at it with their weapons across their knees. You stay where you are.',
   ontheirs: 'It is not yours, and whoever\'s it is is standing there looking at you. You keep your hands to yourself.',
   notClose: 'You are not close enough.',
+  theirGround: 'You would have to go right up to the %s for that, and that is asking for a fight. Say it again, if you mean to.',
   cannotNear: 'You would have to be nearer to it for that, and there is no getting nearer as things stand.',
   takeWhat: 'Take what, exactly?',
   haveIt: 'You already have it.',
@@ -27,6 +28,7 @@ export const text: Record<string, string> = {
   personAway: 'There is nobody like that here.',
   personGone: '%s is not here.',
   personWhere: '%s is not here, but %p, as far as you know.',
+  factWhere: 'As far as you know, %f.',
   personLost: 'You could not say. Somebody else might.',
   whereNot: 'You could not say. It is not on your map, and nothing here answers to it.',
   notWanted: '"Keep it," says %s. "You\'ll want it."',
@@ -212,6 +214,16 @@ export const text: Record<string, string> = {
   timeDawn: 'The sky is paling in the east. It will be day soon.',
   nothingSpecial: 'You see nothing special about the %s.',
   scenery: 'The %s only part of the scenery. Leave it be.',
+  // ...said where nobody jokes, and of a name.
+  sceneryGrave: 'You leave the %s as you found it.',
+  onlyName: 'There is only the name of %s here. You leave it as it is.',
+  // Said to somebody who will not be answering.
+  lieHere: 'Here.',
+  toldDead: 'You say it aloud. Nobody answers, and you had not thought they would. It has been said.',
+  askedDead: 'You ask it aloud. It is quiet, afterwards, for as long as you care to wait.',
+  // Something left for somebody who has no more use for it.
+  leftForThem: 'You lay %s down beside them, where a hand could reach it, and stand there a moment.',
+  leftThere: 'You lay %s down there, and stand a moment, and leave it.',
   tomeHint: 'Tip: READ TOME to study a book.',
   cantEquip: 'You could, but you would look ridiculous and gain nothing.',
   noDrop: 'You decide to hold on to it. You never know.',

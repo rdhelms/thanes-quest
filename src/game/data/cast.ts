@@ -344,6 +344,7 @@ export const chars: Record<string, CharDef> = {
     spec: { skin: 'skin', hair: 'white', hairStyle: 'long', tunic: 'grey', legs: 'grey', boots: 'leather', dress: true, collar: 'purple' },
     specWhen: [{ if: [{ any: [{ flag: 'marta.unwound' }, THAW] }], spec: { collar: undefined } }],
     look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, with a muffler of purple wool that is the only colour about her. She sits on a stool by the pallet with one hand flat on the furs. Now and then her lips move, without a sound you can catch.',
+    busy: [{ if: [{ flag: 'marta.stopped' }, COLD], say: 'Marta does not say anything. She is looking at the flint in your hand.' }],
     lookWhen: [
       { if: [THAW], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back. She has lost the muffler somewhere and does not seem to miss it.' },
       { if: [FEAST], look: 'Marta Coldhand, Elder of Hollowmere: tall, thin, and very straight in the back, still on her stool by the pallet, with one hand on the furs. It goes up and down with them.' },
@@ -461,7 +462,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"Clever, rude, and older than he has any right to be. He's down at the inn with the rest of them. Ask him yourself, some other winter."` },
       ],
       runa: [
-        { if: [LIT], say: `"Her stuff did what she said it would. Tell her so, if you pass. Not from me."` },
+        { if: [LIT], say: `"Her stuff did what she said it would. Tell her so, if you pass. Not from me."`, do: [{ set: 'sent.stuff' }] },
         { if: [{ flag: 'runa.met' }], say: `"And she had something to say about me, I expect." Her lips go on moving. "Don't tell me what."` },
         { say: `"She lives down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
@@ -1209,6 +1210,8 @@ export const chars: Record<string, CharDef> = {
     name: 'Toke the hunter',
     nouns: ['toke', 'man'],
     spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
+    // His bow is on his back from when the fire takes until he hands it over; indoors on a feast night he has put it by.
+    specWhen: [{ if: [{ any: [LIT, { flag: 'toke.mended' }] }, { not: { flag: 'ash.home' } }, { quest: 'wolves', max: 1 }, { not: { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] } }], spec: { slung: true } }],
     look: 'A lean man in a green hood, nursing a hand bound up in rags. He is watching the door, not you.',
     lookWhen: [
       { if: [{ any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] }, { flag: 'ash.home' }], look: 'A lean man in a green hood, with his back to the wall and a grey dog under the bench at his feet.' },
@@ -1360,7 +1363,7 @@ export const chars: Record<string, CharDef> = {
     id: 'brekka',
     name: 'Brekka the trapper',
     nouns: ['brekka', 'woman'],
-    spec: { skin: 'skin', hair: 'red', hairStyle: 'long', tunic: 'leather', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur' },
+    spec: { skin: 'skin', hair: 'red', hairStyle: 'long', tunic: 'leather', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', holds: 'knife' },
     look: 'A weathered woman in a coat made of several animals, none of them recently alive. She has a skinning knife in one hand and seems to have forgotten it is there.',
     lookParts: [
       { if: [{ quest: 'greyback', is: 3 }, { not: { flag: 'greyback.fed' } }], look: 'Through the door behind her you can see a dog\'s collar on a peg, with a broken yellow tooth threaded on it.' },
@@ -1455,7 +1458,8 @@ export const chars: Record<string, CharDef> = {
     id: 'ivar',
     name: 'Ivar One-Glove',
     nouns: ['ivar', 'man'],
-    spec: { skin: 'skin', hair: 'white', hairStyle: 'short', beard: true, tunic: 'green', legs: 'grey', boots: 'fur', cloak: 'leather' },
+    spec: { skin: 'skin', hair: 'white', hairStyle: 'short', beard: true, tunic: 'green', legs: 'grey', boots: 'fur', cloak: 'leather', holds: 'spear' },
+    specWhen: [{ if: [{ quest: 'message', is: 3 }], spec: { holds: undefined } }],
     look: 'An old hunter, lean as a rail. His right sleeve is pinned up at the wrist, and his left hand is bare and the colour of oak. He leans on a spear he plainly no longer needs for walking.',
     lookWhen: [{ if: [{ quest: 'message', is: 3 }], look: 'An old hunter, lean as a rail. His right sleeve is pinned up at the wrist, and on his left hand is a glove of good grey wool, which he keeps looking at. His spear is yours now, and he does not seem to miss it.' }],
     talk: [
@@ -1560,7 +1564,7 @@ export const chars: Record<string, CharDef> = {
       work: [{ say: `"I go wherever the frostcaps grow, and that takes me about."`, do: [{ run: 'rumour', arg: 'Runa' }] }],
       herb: `"Frostcaps. They come up under the snow, in the lee of trees and beside still water, never in the open. {Price:runa.herb} silver, and I'll take as many as you bring."`,
       potion: `"Frostcap, red moss, and patience, and it's {price:folk.potion} silver. Halla sells mine in the village and calls them Fenn's. I let her."`,
-      moss: `"It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back."`,
+      moss: `"It grows on the north side of the old stones, and nowhere else. The Giant's Table is one. I'll not tell you the others. A woman has to keep something back."`,
       wild: `"People call it empty. It's not empty. It's full of things that aren't people, which is a different thing, and in my view a better one."`,
       mend: `"For a cut, a draught. For the cold that gets into the bone and stays, my tonic. For anything worse, the old stones, if they're in a giving mood."`,
       tonic: `"It's black and bitter, and it puts back what the cold takes out of you. For good, mind, not for an afternoon. It takes three frostcaps to make one, and I never have three to spare. Bring me your own." She looks at your boots. "Under the pines, in the dead wood, round the still water: wherever something keeps the wind off. Not out in the open. You're looking at the view. Look at your feet."`,
@@ -1572,7 +1576,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"The one by the old watchtower? That's where he taught us. He sat us down in front of it with a slate, because it was nearer than walking to the tarn. I traced it, and it tasted of nothing. Marta traced it and went white, and wouldn't say why, and that night the milk froze in her mother's pail." Runa turns a frostcap over in her black fingers. "If you haven't put your hand on it, do, on your way back. And then go and look at that hall again."` },
       ],
       elder: [
-        { if: [LIT], say: `"Born two roofs from me. Quicker than me at everything, and never once enjoyed it." Runa almost smiles. "Tell her the stuff is three frostcaps a bottle and she owes me three frostcaps."` },
+        { if: [LIT], say: `"Born two roofs from me. Quicker than me at everything, and never once enjoyed it." Runa almost smiles. "Tell her the stuff is three frostcaps a bottle and she owes me three frostcaps."`, do: [{ set: 'sent.caps' }] },
         { say: `"Born two roofs from me. Quicker than me at everything, and never once enjoyed it. She'd not send to me for a headache. Whatever's in that hall, she's frightened of it." Runa looks at the pot. "I've been thinking, since you came, about the winter Fenn taught us our letters."` },
       ],
       weather: [
@@ -1818,7 +1822,7 @@ export const chars: Record<string, CharDef> = {
     id: 'sigrun',
     name: 'Sigrun',
     nouns: ['sigrun', 'woman'],
-    spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
+    spec: { skin: 'skin', hair: 'blond', hairStyle: 'long', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green', slung: true },
     look: 'A woman with a short bow across her back and her sleeves rolled to the elbow. She has the same wide face as Eyvind, and looks at you as if she has not made up her mind about you yet.',
     talk: [
       { if: [COLD], say: `"Halla's put us by the door," says Sigrun, "so we can be got rid of quickly." She does not seem to mind.` },

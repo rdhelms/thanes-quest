@@ -13,7 +13,7 @@ import { Sim, type Behaviour } from '../src/engine/sim';
 import type { Cond, Content, Effect } from '../src/engine/types';
 
 /** The flags that make these conditions hold (or fail, under a `not`), as far as flags can. */
-function supposed(conds: Cond[], out: Record<string, number | string | boolean | undefined> = {}, yes = true): typeof out {
+export function supposed(conds: Cond[], out: Record<string, number | string | boolean | undefined> = {}, yes = true): typeof out {
   for (const c of conds) {
     if ('not' in c) supposed([c.not], out, !yes);
     else if ('any' in c) supposed(yes ? c.any.slice(0, 1) : c.any, out, yes);

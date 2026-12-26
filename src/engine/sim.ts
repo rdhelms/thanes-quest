@@ -3,7 +3,7 @@
 
 import { notice } from './tidings';
 import { building } from './build';
-import { ENTER_CALM, hostile, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
+import { ENTER_CALM, hostile, inTheWay, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
@@ -84,6 +84,9 @@ function newPlayer(c: Content): PlayerState {
 const SCENES = 24;
 /** Pictures by what they are of: a few, or (for tools that go everywhere) all there are. */
 type Pictures = Pick<Map<string, Scene>, 'get' | 'has'> & { set(key: string, sc: Scene): unknown };
+
+/** Done to somebody who is keeping their ground, or to spite them: there is no asking twice about it. */
+const BOLD = ['attack', 'cast', 'shoot', 'charge', 'sneak', 'throw', 'guard'];
 
 /** How far to one side a way round something is looked for: across the picture, and up and down it. */
 const EASE = { across: 22, up: 12 };
@@ -357,10 +360,28 @@ export class Sim {
     const e: SimEvent = { t: 'say', text, who };
     if (held) this.held.add(e);
     this.tell(e);
+    this.poses(text);
     // What has just been told can be asked after: "look at the frost", when frost was what was told of.
     if (!who && text.length > 40 && !text.includes('"')) this.heard = [text, ...this.heard].slice(0, 2);
     if (who) this.lastBy = who;
     if (who || text.includes('"')) this.spoken = [text, ...this.spoken.filter((t) => t !== text)].slice(0, 6);
+  }
+  /** Whoever a telling puts on their knees, or in a seat, or on their feet, is drawn so (see Content.poses). */
+  private poses(text: string): void {
+    const how = this.content.poses;
+    if (!how || !this.rs) return;
+    const told = text.replace(/"[^"]*"?/g, '"').replace(/["\s]+/g, ' ').trim();
+    const pose = (verb: string): 'kneel' | 'sit' | 'idle' => (how.kneel.test(verb) ? 'kneel' : how.sit.test(verb) ? 'sit' : 'idle');
+    const you = how.you.exec(told);
+    if (you && !this.p.dead && !how.over.test(told.slice(you.index + 1))) this.state.flags['hero.pose'] = this.p.act = pose(you[1].toLowerCase()) as 'kneel' | 'sit';
+    const folk = this.rs.actors.filter((a) => a.kind === 'npc');
+    const name = (a: ActorState): string => this.content.chars[a.ref].name.split(' ')[0];
+    for (const m of told.matchAll(how.they)) {
+      // ("She" is whoever was last named before it, or the only one there is.)
+      const last = folk.map((a) => ({ a, at: told.lastIndexOf(name(a), m.index) })).filter((x) => x.at >= 0).sort((x, y) => y.at - x.at)[0]?.a;
+      const who = /^(?:He|She|They)$/.test(m[1]) ? last ?? (folk.length === 1 ? folk[0] : undefined) : folk.find((a) => name(a) === m[1]);
+      if (who) who.act = pose(m[2]);
+    }
   }
   /** A text as it is told here: with whatever it lets be seen of somebody's life that has been seen nowhere else. */
   told(text: string, flags = this.state.flags): string {
@@ -837,6 +858,7 @@ export class Sim {
   isNear(id: string, d?: number): boolean {
     const thing = this.things().find((t) => t.id === id);
     const actor = thing ? undefined : this.rs.actors.find((a) => a.id === id || a.ref === id);
+    if (this.squint && (thing || actor)) return true;
     const at = thing ? { x: thing.x, y: thing.y, d: d ?? thing.reach ?? 30 } : actor ? { x: actor.x, y: actor.y, d: d ?? 44 } : null;
     // What is not here at all cannot be walked up to.
     if (!at) return false;
@@ -865,9 +887,48 @@ export class Sim {
 
   /** Ask whoever is sending the player's lines to walk within reach of a spot, and send this one again. */
   approach(at: Spot, line: string): void {
+    const theirs = inTheWay(this, at);
+    if (theirs && this.minded(theirs, line)) return;
     // (Something told to somebody is told them when they are reached, and not asked them.)
     this.out.push({ t: 'approach', ...at, line: this.stated ? this.typed : line });
   }
+
+  /**
+   * A walk for a line would go onto ground that somebody is keeping, and that is not what was asked
+   * for: nobody walks into a fight to read a board, or to offer somebody half of what they have. True if
+   * the line has been answered without it. Asked again, it is meant.
+   */
+  minded(theirs: ActorState, line: string): boolean {
+    const key = `${this.state.room}|${line}`;
+    if (this.dared !== key) {
+      const r = this.parser.parse(line);
+      const verb = r.ok ? r.verb : '';
+      // What is written, or can be looked at, is made out from here; and an offer is made out loud.
+      if (verb === 'read' || verb === 'look') {
+        this.squint = true;
+        command(this, line, false);
+        this.squint = false;
+        return true;
+      }
+      if (['give', 'haggle', 'ask', 'tell', 'talk'].includes(verb) && !this.squint) {
+        this.squint = true;
+        command(this, `talk to ${this.content.enemies[theirs.ref].nouns[0]}`, false);
+        this.squint = false;
+        return true;
+      }
+      if (!BOLD.includes(verb)) {
+        this.dared = key;
+        this.say(this.text('theirGround', this.content.enemies[theirs.ref].name));
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** The line last answered by who would have to be walked up to for it: said again, it is meant. */
+  private dared = '';
+  /** What is being done is done from where the player stands, however far off: a thing read across somebody's fire. */
+  squint = false;
 
   /** Ask to be walked somewhere, as a click there would: through a door, or off an edge. */
   walk(x: number, y: number, door?: number, side?: Side): void {
@@ -928,6 +989,10 @@ export class Sim {
       const def = a.kind === 'npc' ? this.placeOf(a.ref) : undefined;
       if (def?.pose && !(a.ai.placed > 0)) [a.act, a.dir] = [def.pose, def.dir ?? 'down'];
       else if (a.kind === 'npc' && this.asleep(a.ref)) a.act = 'sit';
+      else if (a.kind === 'enemy' && a.act === 'idle' && a.ai.post > 0) {
+        const sits = this.content.enemies[a.ref].sits;
+        if ((sits && all(this, sits)) || this.room.spawns?.some((sp) => sp.id === a.id && sp.lies)) a.act = 'sit';
+      }
     }
   }
 

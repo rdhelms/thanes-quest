@@ -491,8 +491,10 @@ export const inn: RoomDef = {
     { char: 'torunn', x: 192, y: 146, dir: 'left', if: WAITS('torunn') },
     { char: 'dagny', x: 138, y: 120, dir: 'left', pose: 'sit', if: WAITS('dagny') },
     { char: 'gorm', x: 62, y: 124, dir: 'right', pose: 'sit', if: [COLD] },
-    { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD] },
-    { char: 'ash', x: 210, y: 134, dir: 'left', if: [COLD, { flag: 'ash.home' }] },
+    { char: 'toke', x: 190, y: 128, dir: 'left', if: [COLD, { not: { flag: 'ash.home' } }] },
+    // Down on the floor with her, once he has her back.
+    { char: 'toke', x: 190, y: 128, dir: 'right', pose: 'sit', if: [COLD, { flag: 'ash.home' }] },
+    { char: 'ash', x: 202, y: 130, dir: 'left', pose: 'sit', if: [COLD, { flag: 'ash.home' }] },
     // The three who took Gorm's grain, let in by the door, once Gorm has said they are his.
     { char: 'eyvind', x: 196, y: 112, dir: 'down', pose: 'sit', if: [COLD, { flag: 'thieves.farm' }] },
     { char: 'sigrun', x: 222, y: 114, dir: 'left', if: [COLD, { flag: 'thieves.farm' }] },

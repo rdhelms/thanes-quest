@@ -83,6 +83,16 @@ export const FAIR: Judged[] = [
   ['not there', /^cast flame at bear$/, /^wild_2_9$/],
   ['stopped on the way', /^take frostcap$/, /^wild/],
   ['not a line', /^(?:click|nails)$/],
+  // Adventurer-7: gone by then or never there, not carried, had already, or answered as well as it can be.
+  ['nobody there', /^(?:tell robbers about gorm's offer|ask|greet the dead|ask the hart for summer)$/, /^(?:camp|wild_-2_8|wild_3_9|wild_3_5)$/],
+  ['not there', /^(?:shoot the hare|pick the red moss|look at the dog)$/, /^(?:wild_2_8|wild_0_3|wild_-1_5|ford)$/],
+  ['not carried', /^(?:drop dough in well|put down the snares|hang the fish|give sheep to gorm)$/],
+  ['nobody selling, or buying', /^(?:sell|buy from stall|buy frostcap)$/, /^(?:hut|village|wild_2_9|wild_0_5)$/],
+  ['the walk is broken off, and says why', /^take wolf's-beard$/, /^wild/],
+  ['had already', /^take deer hide$/, /^wild_3_7$/],
+  ['nothing written', /^read the (?:door|cairn)$/, /^wild/],
+  ['says enough', /^(?:take all|flame at the mound|whisper goodnight|wait for somebody to come|no)$/],
+  
 ];
 
 /** Answers that were to something else: what the line was, and the words of the answer that it must not get. */

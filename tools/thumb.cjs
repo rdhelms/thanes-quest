@@ -96,6 +96,18 @@ async function phone(browser, [width, height]) {
   await tap(coal);
   await tap(coal);
   expect('one tap too many on a box', await did(), []);
+
+  // What is in the bag goes by its name: the page is laid out before the things in the game have come.
+  const [tiles, names] = await page.evaluate(async () => {
+    const { shell } = window.game;
+    shell.modals = [];
+    for (const id of ['flint', 'potion']) shell.sim.give(id);
+    shell.keyDown('Tab');
+    await new Promise((done) => setTimeout(done, 300));
+    const { items } = shell.sim.content;
+    return [[...document.querySelectorAll('#phone .tile span')].map((t) => t.textContent.toLowerCase()), shell.modal.bag.map((id) => (items[id].short ?? items[id].name).toLowerCase())];
+  });
+  expect('the bag, by name', tiles.length ? tiles : ['nothing'], names);
   await ctx.close();
 }
 

@@ -28,6 +28,7 @@ import { thaw } from './data/thaw';
 import { forecastAsked, forecastTopics, weather, weatherRules } from './data/weather';
 import { brew, brewItems, brewMenus, brewRules, brewTopics } from './data/brew';
 import { brewNouns, draughtItems } from '../engine/brew';
+import { around } from './data/around';
 import { common } from './data/common';
 import { tidings } from './data/tidings';
 import { voices } from './data/voices';
@@ -227,7 +228,7 @@ const enemies: Record<string, EnemyDef> = {
   },
   archer: {
     id: 'archer', leaves: 'silver', name: 'bandit archer', nouns: ['bandit', 'reaver'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
-    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
+    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green', holds: 'bow' },
     look: 'A thin robber with a short bow, who keeps their distance and means to go on keeping it.',
     hail: '"Put it all down and walk on," says the robber, and nocks another arrow to help you decide.',
     notice: 'Somebody with a bow has seen you, and is drawing.',
@@ -241,7 +242,7 @@ const enemies: Record<string, EnemyDef> = {
   // The one who keeps the watchtower: a robber with a fire, who wants the road left to him and his fire to himself.
   lookout: {
     id: 'lookout', name: 'camper', nouns: ['bandit', 'camper', 'man'], ai: 'archer', hp: 14, dmg: 5, speed: 1,
-    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green' },
+    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', tunic: 'green', legs: 'leather', boots: 'fur', cloak: 'green', holds: 'bow' },
     look: 'A thin man in green, with a short bow and an arrow on the string. He has not sat down since you came in sight, and he has not taken his eyes off you.',
     keeps: ['The man by the fire keeps to it, with an arrow on the string, and watches you.', '%s keep to their fire, and watch you.'],
     warn: '"Far enough," calls the man by the fire. He has an arrow on the string. "The road\'s yours, and the stone. The fire\'s mine."',
@@ -358,7 +359,7 @@ const enemies: Record<string, EnemyDef> = {
   },
   greyback: {
     id: 'greyback', firm: true, name: 'the Greyback', nouns: ['bear', 'greyback'], ai: 'melee', alone: true, reach: 34, hp: 110, dmg: 15, speed: 1.2, run: 2.2,
-    spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur' },
+    spec: { body: 'bear', size: 1.85, skin: 'fur', hair: 'fur', hairStyle: 'short', tunic: 'fur', legs: 'fur', boots: 'fur', eyes: 'white' },
     look: 'A grey bear the size of a hay-cart, old, with his ribs showing through the fur. A white scar runs across his face from brow to jaw, and the eye under it is white as well. He is in no hurry at all.',
     notice: 'The Greyback has seen you. He does not hurry.',
     fell: '',
@@ -399,7 +400,7 @@ const enemies: Record<string, EnemyDef> = {
     hail: 'It does not answer. It looks at you the way a door looks at you.',
     // Not wandering, and not unaware: at their posts, and watching the road, which is where you are.
     about: ['%s stands at his post in the gap, with his face to the road, and does not move.', '%s stand at their posts in the gap, in a row, with their faces to the road, and do not move.'],
-    spec: { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', eyes: 'glow', armed: true, outline: 'ice', size: 1.15, ragged: true },
+    spec: { skin: 'ice', hair: 'white', hairStyle: 'short', beard: true, tunic: 'metal', legs: 'rock', boots: 'rock', cloak: 'ice', eyes: 'glow', outline: 'ice', size: 1.15, ragged: true, armed: false, holds: 'spear' },
     look: 'A dead man in old mail of a make you do not know, frost to the bone, still at his post with what is left of a spear. He has the look of a man waiting to be relieved.',
     // He says for himself what happens when he goes down.
     fell: '',
@@ -422,6 +423,8 @@ enemies.eyvind = {
   spec: { ...enemies.bandit.spec!, hair: 'blond', size: 1.12 },
   look: 'A big man, thinner than a man that size ought to be, sitting on a pack by a fire that is not lit, with a sword across his knees. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.',
   lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A big man, thinner than a man that size ought to be, sitting on a pack as near the fire as he can get, with a sword on the ground behind him. He has the hands of somebody who has worked land. Round his neck, on a thong, is an iron door-key.' }],
+  sits: [],
+  specWhen: [{ if: [{ flag: 'camp.fire' }], spec: { armed: false } }],
   truce: [{ flag: 'camp.fire' }],
   warn: '"That\'s near enough," says a big man by the cold fire. He does not get up. "We\'ve nothing you\'d want, and nothing to spare. Stand there, if you\'ve something to say."',
   hail: [{ if: [{ flag: 'camp.fire' }], say: '"Say it, then," says the big man, to the fire.' }, { say: '"Say it from there," says the big man.' }],
@@ -443,6 +446,7 @@ enemies.sigrun = {
   lookWhen: [{ if: [{ flag: 'camp.fire' }], look: 'A woman with the same wide face as the big man. Her bow is across her knees, and she has both hands out to the fire. She is not shaking.' }],
   hail: [{ if: [{ flag: 'camp.fire' }], say: '"Talk to him," says the woman with the bow, and nods at the big man. "I\'m busy." She is getting warm.' }, { say: '"Talk to him," says the woman with the bow, and nods at the big man. The arrow does not move.' }],
   notice: 'The woman with the bow has drawn on you.',
+  sits: [{ flag: 'camp.fire' }],
   truce: [{ flag: 'camp.fire' }],
   strikes: 'An arrow, from the woman by the tents.',
   dead: 'A woman with a short bow, dead in the trodden snow, with the same wide face as the big man.',
@@ -458,7 +462,7 @@ enemies.oda = {
   nouns: ['oda', 'bandit', 'girl'],
   hp: 16,
   dmg: 4,
-  spec: { ...enemies.bandit.spec!, hair: 'blond', beard: false, size: 0.9 },
+  spec: { ...enemies.bandit.spec!, hair: 'blond', beard: false, size: 0.9, armed: false, holds: 'knife' },
   look: 'The youngest of them, all elbows, in a coat made for somebody bigger, with a knife held the way you would hold a knife for bread.',
   hail: 'The youngest of them looks at the big man before saying anything, and then says nothing.',
   notice: 'The youngest has a knife out, and is coming, because the others are.',
@@ -479,7 +483,7 @@ enemies.mourner = {
   nouns: ['mourner', 'reaver', 'bandit', 'man'],
   hp: 30,
   dmg: 7,
-  spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05 },
+  spec: { ...enemies.chief.spec!, hair: 'white', size: 1.05, armed: false },
   look: 'An old reaver with a white beard, in a fur cloak gone bald at the shoulders. He stands at the end of the sledge with one hand resting on what is roped to it. Round his neck, on a thong, is an iron door-key.',
   warn: 'An old reaver at the end of a sledge lifts one hand off it, palm out, and puts it back. "We\'re not here for anything of yours," he calls.',
   hail: '"I can hear you from there," says the old reaver. "My ears are older than the rest of me, but not by much."',
@@ -497,7 +501,7 @@ enemies.bearer = {
   firm: true,
   name: 'reaver',
   nouns: ['reaver', 'bandit'],
-  spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur' },
+  spec: { ...enemies.bandit.spec!, cloak: 'fur', collar: 'fur', armed: false, holds: 'spear' },
   look: 'A reaver in a fur cloak, with a spear, standing between you and the sledge. He has the look of somebody who has pulled a heavy load a long way.',
   hail: 'The reaver looks at the old man on the sledge, and leaves it to him.',
   truce: [{ flag: 'bier.asked' }, { not: { flag: 'bier.fought' } }],
@@ -539,7 +543,7 @@ enemies.treechief = {
     { say: '"They\'re ours, up there," says the big man in the fur cloak. He does not take his eyes off you. "Go round."' },
   ],
   topics: {
-    ragna: [{ if: RAGNA_HOME, say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }],
+    ragna: [{ if: RAGNA_HOME, say: '"The old man\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped. He\'ll be sitting by her."', do: [{ set: 'stopped.heard' }, { set: 'goal.reaver', to: 'barrow' }] }],
     wight: [{ if: [{ flag: 'winter.broken' }], say: '"Every one of them was pulling at the rope, night and day, to get north. Then they weren\'t." He looks at you. "I don\'t ask what did it."' }],
   },
   truce: [{ flag: 'winter.broken' }],
@@ -1039,6 +1043,14 @@ const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'W
 
 export const content: Content = {
   ...opening,
+  // What a telling has somebody do, the picture has them do.
+  poses: {
+    you: /(?:^|[.!?] |, and )You (kneel|sit)\b(?! up)/i,
+    they: /(?:^|[.!?] )(?:Then |Slowly,? )?([A-Z][a-z]+) (?:slowly )?(kneels|crouches|goes down on (?:his|her|their) (?:heels|knees)|sits(?: back)? down|gets (?:slowly )?up|stands up)\b/g,
+    kneel: /^(?:kneel|crouch|goes down)/,
+    sit: /^sit/,
+    over: /\b(?:you (?:stand|get up)|and stand|and get up|stand again|for a moment)\b/i,
+  },
   dawn,
   // The story is over, and the years begin to turn.
   later: [{ flag: 'home.done' }, { not: { flag: 'hall.thaw' } }],
@@ -1149,6 +1161,7 @@ export const content: Content = {
   renown,
   wonder,
   common,
+  around,
   // What is asked for company, or once: how the work is done, and how the weather is.
   smalltalk: [
     'warmth', 'forecast', 'the weather', 'neighbours', 'the road', 'tracks', 'snare', 'hare', 'stag', 'making', 'ore', 'amber', 'eldmark', 'rimeice',
