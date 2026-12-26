@@ -65,7 +65,7 @@ export const FAIR: Judged[] = [
   ['it is a beast', /^talk to (?:the )?(?:wolf|bear|dead man)$/],
   // Looked for where it was not: a floor above, or below, or in a house a ridge away, or gone home.
   ['not there', /^look at the (?:chest|alcove|lid)$/, /^vault_1_4_[02]$/],
-  ['not there', /^(?:shoot the hare|cast flame at the fire|take the red moss|look at the bookshelf)$/, /^(?:crypt_1_4|wild_1_0|dolmen|hall)$/],
+  ['not there', /^(?:shoot the hare|cast flame at the fire|take the red moss)$/, /^(?:crypt_1_4|wild_1_0|dolmen)$/],
   ['nobody there', /^talk to (?:the )?(?:woman with the bow|woodcutter)$/, /^(?:camp|hall)$/],
   ['had none left', /^drop hareskin$/],
   ['stopped on the way', /^take frostcap$/, /^wild/],

@@ -458,6 +458,7 @@ export const chars: Record<string, CharDef> = {
         { say: `"She lives down the south road, past the old watchtower. She was born under one of these roofs and found it too loud. She'll know who sent you. Let her say what she likes."` },
       ],
       work: [
+        { if: [{ any: [FEAST, { flag: 'hall.thaw' }] }], say: `"Work." She almost smiles. "Not tonight."` },
         // She pays for what is finished, and that is not until the old reaver's mother is under her stone.
         { if: [...OWED, { flag: 'bier.light' }], say: `"They're at the ford, and he won't bring her over without you. See her home first," says Marta. "Then I'll pay you."` },
         { if: OWED, say: `"First light," says Marta. "At the ford. When she's under her stone, I'll pay you."` },

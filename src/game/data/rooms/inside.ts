@@ -163,6 +163,9 @@ export const hall: RoomDef = {
     { char: 'sigga', x: 82, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'odd', x: 96, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'gorm', x: 110, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
+    { char: 'eyvind', x: 124, y: 154, dir: 'up', pose: 'sit', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
+    { char: 'sigrun', x: 254, y: 134, dir: 'left', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
+    { char: 'oda', x: 132, y: 128, dir: 'left', if: [{ flag: 'hall.thaw' }, { flag: 'thieves.farm' }] },
     { char: 'toke', x: 158, y: 146, dir: 'left', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     { char: 'fenn', x: 84, y: 133, dir: 'down', pose: 'sit', if: [{ flag: 'hall.thaw' }] },
     // Told what Marta kept, Ivar came down when the snow went off the road, and has the chair by her hearth.

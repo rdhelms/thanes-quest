@@ -170,6 +170,9 @@ export const PLAIN: string[] = [
   "You see nothing like that here.",
   "You sit down in the wet for a moment. It comes up through you, and you stand again.",
   "You strike a spark, and out here it would take. But there is nothing here you want burnt.",
+  "You think about it, and it stays in your purse.",
+  "You look about you. There is nobody of that sort here.",
+  "There is nobody here to tell.",
 ];
 /** Told with something in it that changes. */
 const TOLD = [/^Your pack holds \d+ of/, /^The game does not know the word/, /^[^.]+: The word has ended/];

@@ -18,6 +18,8 @@ export const grave: NonNullable<Content['grave']> = {
     [{ near: 'shuthouse', d: 600 }],
   ],
   says: {
+    "You pack one and throw it. It goes wide, and bursts without a sound.":
+      "You let go of the snow you were holding.",
     "A hollow voice says nothing at all. Wrong saga.":
       "Nothing answers.",
     "There is nowhere to hide that a wolf's nose would not find. You stand up again, with snow down your neck.":
