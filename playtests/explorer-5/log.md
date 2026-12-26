@@ -750,3 +750,23 @@ They come out on Marta's hearth and they're dead and they get buried together in
 And then it's spring and you can go round and tell everyone.
 
 **What I couldn't tell you without looking:** what half my skills do. What "Sung Of" means. How much a sword costs. What the four or five perks were. What Runa wanted the frostcaps for. The name of the crypt's owner. Whether I ever needed a shield.
+
+## 03:04 (9 h 53 min played) A last retelling
+(For the D&D table, who'll all want to steal it.)
+
+There's a country where winter won't stop, and a village at the bottom of it that keeps a cup full on the table and nobody knows for who. Everyone there is holding on to something they ought to put down. The Elder's holding a child she can't cure. The hermit's holding a drowned girl's necklace in his head. The raiders are holding their dead up a tree by the neck because they can't bear to have them walk away. There's a man froze to his own chair because he wouldn't get up. The wolves in the pass are guarding it for cattle that stopped coming before they were born. The guards on the wall are holding a gate for a captain who's three hundred years dead.
+
+And at the far end there's a woman who's holding her boy, who's dying, with a word that stops things. And because she won't stop saying it, nothing else in the world can finish. That's the winter. That's why the dead walk: it's the only thing they can hear.
+
+You're the one who goes round and lets people put things down. You light the fire so the Elder can stop. You fetch the necklace. You relieve the guards. And then you kneel by her and hold it for one breath so she can let go, and you give her your only way home.
+
+After that I went round again and everyone had put theirs down. Except the raiders, who couldn't be the first with the knife. So I was.
+
+And then it was spring, and a seven-year-old called me Even because her dad's called Odd.
+
+(What's changed since the first retelling at hour one: at hour one I'd have told you it was about a village with a sick child and some runes. It took until the hermit, after the credits, to see that it was all the same story. That's a good sign for the writer. It's also nine hours.)
+
+### Against the bar
+- **Nearest:** the footprints to the feast, half an hour without a dud line of any size. And "cut them down".
+- **Furthest:** the job-board voice. Every time it speaks, somebody I believed in turns into a menu with a compass.
+- **What stays:** "Shut the door."
