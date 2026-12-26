@@ -10,9 +10,9 @@ export const PW = 320;
 export const PH = 168;
 
 /**
- * How many rows of ground under the picture can be walked on as well. None, but on a phone held
- * upright, where the ground is drawn on down the screen (see beyond.ts): there the way out over the
- * foot of the picture is lower by this much, near the foot of what is seen of it.
+ * How many rows of ground under the picture can be walked on as well. None, but on a tall phone held
+ * upright, or a tablet, where the ground is drawn on further (see beyond.ts): there the way out over
+ * the foot of the picture is lower by this much, at the foot of what is seen of it.
  */
 export let deep = 0;
 export function setDeep(rows: number): void {

@@ -299,7 +299,7 @@ export const text: Record<string, string> = {
   feedbackThanks: 'Thank you. It has been sent.',
   dark: 'It is pitch dark. Something nearby is breathing, and you hope it is you.',
   help:
-    'Arrow keys walk; so does a click or a tap on the place you want to go, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click or tap a person to talk to them, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
+    'Arrow keys walk, and so does typing it: GO NORTH (or just N), GO TO THE INN, LEAVE. WHERE IS THE TARN tells the way to a place out of sight. Click a person to talk to them, a door to go through it, or a thing to take it or look at it. Ctrl (or Space on an empty line) swings your weapon.\n\n' +
     'Nothing has to be typed. The numbered buttons by the picture offer what can be done here: click one, or press its number on an empty typing line. Your runewords, spells and draughts keep the same numbers wherever you are.\n\n' +
     'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing: Shift raises your guard, which turns a quick blow and leaves them open; STEP ASIDE from a heavy one, which would go through it. Trees, fire, ice, meat, noise and silver end fights too. BACK AWAY, SHOUT, THROW IT SOME MEAT, YIELD.\n\n' +
     'Tab opens your bag: what each thing weighs, and how full your pack is. Choose a thing to drink, eat, read, use, ready, wear, drop or store it; a full pack takes nothing more. Esc opens the menu; its Settings can make fights and the cold gentler, or stop the anonymous play statistics the game sends. Whatever the menu opens goes back to it when closed.\n\n' +
@@ -309,7 +309,7 @@ export const text: Record<string, string> = {
     '' +
     'Enter on an empty line repeats your last command. F1 is this help, F2 turns sound on and off, F3 brings back your last line to change, F4 is the map.',
   helpPhone:
-    'Slide your thumb anywhere on the lower left to walk. Or tap the place you want to go, a person to talk to them, or a thing to take it or look at it. Drag across the picture to look along it.\n\n' +
+    'Slide your thumb anywhere on the lower left to walk. Walk off any side of the picture to go on to the next place; the way south is over the foot of it, just above the controls. Tap a person to talk to them, a door to go through it, or a thing to take it or look at it. Drag across the picture to look along it.\n\n' +
     'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it.\n\n' +
     'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing, at the top of the screen. The shield turns a quick blow and leaves them open; step aside from a heavy one, which would go through it. The buttons over the sword say what else can be done, and what it costs. Many fights can be ended without a blow.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the screen as it does. Make a fire, or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +

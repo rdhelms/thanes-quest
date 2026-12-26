@@ -690,7 +690,7 @@ describe('playing without typing', () => {
     expect(sim.within(pile.x, pile.y, pile.reach ?? 30)).toBe(true);
   });
 
-  it('walks over and looks at any other thing that is clicked on, and then offers what can be tried', () => {
+  it('looks at any other thing that is clicked on from where the hero stands, as typing it would', () => {
     const shell = playing('ford', 60, 160);
     const sim = shell.sim;
     sim.rs.actors = [];
@@ -701,14 +701,13 @@ describe('playing without typing', () => {
     expect(sim.within(thing.x, thing.y, thing.reach ?? 30)).toBe(false);
     shell.point(thing.x, thing.y - 4);
     shell.tick();
-    expect(shell.busy).toBe(true);
+    expect(shell.busy).toBe(false);
     const said = settle(shell);
-    expect(sim.within(thing.x, thing.y, thing.reach ?? 30)).toBe(true);
+    expect([sim.p.x, sim.p.y]).toEqual([60, 160]);
     const typed = playing('ford', 60, 160);
     typed.submit(`look at ${noun}`);
     expect(said).toEqual(settle(typed));
     expect(said.length).toBeGreaterThan(0);
-    expect(shell.suggest().map((s) => s.line)).toContain(thing.try![0]);
   });
 
   it("walks over to Halla's fire to make something by it, low as she keeps it", () => {
@@ -720,7 +719,7 @@ describe('playing without typing', () => {
     expect(shell.sim.p.inv.firearrows).toBe(6);
   });
 
-  it('shoots at game that is pointed at with a bow in hand, and with none walks', () => {
+  it('shoots at game that is pointed at with a bow in hand, and with none does nothing', () => {
     const shell = playing('wild_3_3', 60, 140);
     const sim = shell.sim;
     sim.rs.actors = [];
@@ -735,52 +734,35 @@ describe('playing without typing', () => {
     expect(sim.rs.shots[0]?.aim).toBe(deer.id);
   });
 
-  it('only walks when the click is on bare ground, far scenery, a door, or the edge of the picture', () => {
+  it('goes through a door that is clicked on, and does nothing for bare ground, far scenery or the edge of the picture', () => {
     const shell = playing('village', 160, 150);
     const sim = shell.sim;
     sim.rs.actors = [];
     // Scenery that can be seen from anywhere has a place in the picture only to hang its words on.
-    for (const t of sim.things().filter((k) => (k.reach ?? 30) > 100)) expect(shell.aim(t.x, t.y - 2)?.endsWith(` ${t.nouns[0]}`) ?? false, t.id).toBe(false);
-    // A door is gone through, as it always was, whatever stands by it.
+    for (const t of sim.things().filter((k) => (k.reach ?? 30) > 100 && k.nouns[0] !== 'door')) expect(shell.aim(t.x, t.y - 2)?.endsWith(` ${t.nouns[0]}`) ?? false, t.id).toBe(false);
+    // The ground, the sky over the way north, the sides, and the foot: nobody goes anywhere, with a mouse or a finger.
+    const spots = [[30, 160], [160, 20], [2, 150], [317, 150], [160, 167]] as const;
+    for (const [x, y] of spots)
+      for (const loose of [false, true]) {
+        expect(shell.aim(x, y), `${x},${y}`).toBeNull();
+        shell.point(x, y, loose);
+        for (let i = 0; i < 10; i++) shell.tick();
+        expect(shell.heading).toBeNull();
+        expect([sim.state.room, sim.p.x, sim.p.y], `${x},${y}`).toEqual(['village', 160, 150]);
+      }
+    expect(shell.tally.pointed).toBe(0);
+    // A door is a thing to be used, whatever stands by it.
     const door = sim.room.doors![0];
     const [dx, dy] = [Math.round((door.x0 + door.x1) / 2), Math.round((door.y0 + door.y1) / 2)];
-    expect(shell.aim(dx, dy - 10)).toBeNull();
+    expect(shell.aim(dx, dy - 10)).toBe('Go through the door');
     shell.point(dx, dy - 10);
     shell.tick();
     expect(shell.busy).toBe(false);
     for (let i = 0; i < 400 && sim.state.room === 'village'; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
     expect(sim.state.room).toBe(door.to);
-    // And the top edge of the picture is the way north.
-    const out = playing('ford', 160, 150);
-    const north = out.sim.room.exits!.n;
-    expect(out.aim(160, 20)).toBeNull();
-    out.point(160, 20);
-    for (let i = 0; i < 400 && out.sim.state.room === 'ford'; i++) out.modal ? out.keyDown('Enter') : out.tick();
-    expect(north).toBeDefined();
-    expect(out.sim.state.room).toBe(north);
   });
 
-  it('does not walk off the top of the picture for a click on a building that stands in it', () => {
-    const shell = playing('village', 160, 150);
-    const sim = shell.sim;
-    sim.rs.actors = [];
-    const sc = sim.scene();
-    // Up on a wall of the hall, above the ground, away from its door: no way north.
-    const doors = sim.room.doors ?? [];
-    let wall: [number, number] | null = null;
-    for (let y = 20; y < sc.walkTop && !wall; y++)
-      for (let x = 20; x < 140 && !wall; x++)
-        if (sc.pri[y * 320 + x] > sc.walkTop + 6 && !doors.some((d) => x >= d.x0 - 8 && x <= d.x1 + 8)) wall = [x, y];
-    expect(wall).not.toBeNull();
-    expect(shell.edgeAt(...wall!)).toBeNull();
-    shell.point(...wall!);
-    for (let i = 0; i < 400; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
-    expect(sim.state.room).toBe('village');
-    // The open sky over the way between the halls still is the way north.
-    expect(shell.edgeAt(160, 10)).toBe('n');
-  });
-
-  it('lets a finger that only nearly covers somebody talk to them, where a mouse would walk', () => {
+  it('lets a finger that only nearly covers somebody talk to them, where a mouse would do nothing', () => {
     const near = (loose: boolean): Shell => {
       const s = playing('village', 160, 150);
       const who = s.sim.rs.actors.find((k) => k.kind === 'npc' && content.chars[k.ref] && Math.abs(k.x - 160) > 40)!;
@@ -1026,7 +1008,7 @@ describe('feedback', () => {
   });
 });
 
-describe('a newcomer who only taps', () => {
+describe('a newcomer who never types', () => {
   /** Let the world run, reading whatever boxes come up; what was noted under the picture is kept. */
   const run = (shell: Shell, ticks: number): void => {
     for (let i = 0; i < ticks; i++) {
@@ -1035,17 +1017,13 @@ describe('a newcomer who only taps', () => {
     }
   };
 
-  it('can always get out of a room with a roof on: a button, or a tap at the edge of the picture', () => {
+  it('can always get out of a room with a roof on by a button', () => {
     for (const room of ['inn', 'hall', 'hut']) {
       const shell = playing(room, 200, 150);
-      expect(shell.suggest().map((o) => o.label)).toContain('Go out');
-      shell.point(160, 197);
+      const out = shell.suggest().find((o) => o.label === 'Go out')!;
+      shell.submit(out.line, 'offered');
       run(shell, 400);
       expect(shell.sim.room.scene.kind).toBe('outdoor');
-      const side = playing(room, 200, 150);
-      side.point(316, 150);
-      run(side, 400);
-      expect(side.sim.room.scene.kind).toBe('outdoor');
     }
   });
 
@@ -1064,7 +1042,7 @@ describe('a newcomer who only taps', () => {
   it('is warned off by the camper at the watchtower, and not shot from the road', () => {
     // Come in off the road from the north, and walk down it.
     const shell = playing('tower', 164, 94);
-    shell.point(160, 150);
+    shell.walkTo(160, 150);
     let said = '';
     for (let i = 0; i < 400; i++) {
       if (shell.modal) shell.keyDown('Enter');
@@ -1078,7 +1056,7 @@ describe('a newcomer who only taps', () => {
 
   it('is told in words what has seen them, and what is hurting them', () => {
     const shell = playing('pinewood', 240, 128);
-    shell.point(100, 122);
+    shell.walkTo(170, 134);
     let said = '';
     for (let i = 0; i < 300; i++) {
       if (shell.modal) shell.keyDown('Enter');

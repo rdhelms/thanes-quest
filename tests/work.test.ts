@@ -20,7 +20,7 @@ import { at, brink, scenes } from '../tools/places';
  * will say what it comes to on a slow phone. Raise a figure only for something worth the wait. (Each
  * is a seventh or so over what it was when this was last seen to; `--silent=false` shows what they are now.)
  */
-const MOST: Record<string, number> = { village: 7.2, storm: 26, fog: 20, thawed: 20, vault: 3.5, 'the same storm, sideways': 33, 'the same storm, at a desk': 28, 'a new place': 850 };
+const MOST: Record<string, number> = { village: 7.2, storm: 22.5, fog: 17, thawed: 20, vault: 3.5, 'the same storm, sideways': 29.5, 'the same storm, at a desk': 28, 'a new place': 690 };
 
 interface Session {
   connect(): void;
@@ -69,8 +69,7 @@ function screen(sim: Sim, held: Held): { shell: Shell; renderer: Renderer } {
   const renderer = new Renderer();
   if (held !== 'desk') {
     shell.pads = shell.boards = renderer.bare = true;
-    if (held === 'upright') (renderer.zoomW = 200), (renderer.extra = { up: 114, down: 243 }), (renderer.shown = 129);
-    else renderer.extra = { up: 0, down: 90 };
+    if (held === 'upright') (renderer.zoomW = 200), (renderer.extra = { up: 118, down: 0 });
   }
   return { shell, renderer };
 }

@@ -12,7 +12,7 @@
 //
 //   :choose <words>     pick the menu row containing these words      :pick N   pick row N
 //   :key <Key> [times]  press a key (Escape, Tab, Enter, ArrowUp...)  :hold <Key> <ms>
-//   :go <x> <y>         walk to a point in the picture (320x200), as a click would
+//   :go <x> <y>         walk to a point in the picture (320x200), by the game's own path-finding
 //   :door [room]        walk through a door (to the room named, or the only one)
 //   :travel <north|south|east|west> [screens]   walk off the edge, fighting and drinking on the way
 //   :fight [ms] [fleeHp]   guard when a blow is coming, otherwise close and swing
@@ -206,9 +206,9 @@ const fight = async (ms, fleeHp) => {
       if (dirOf[k] !== s.dir) await post([{ hold: k, ms: 60 }]);
       await post([{ press: 'Control' }, { wait: 120 }]); swings++;
     } else {
-      // click-walk to a spot beside it on its row: the game's own path-finding goes round what is in the way
+      // walk to a spot beside it on its row: the game's own path-finding goes round what is in the way
       const tx = e.x + (e.dx < 0 ? 18 : -18);
-      await post([{ click: [Math.round(2 * tx), Math.round(2 * e.y + 30)] }, { wait: 160 }]);
+      await post([{ eval: `game.shell.walkTo(${Math.round(tx)}, ${Math.round(e.y)}), 1` }, { wait: 160 }]);
     }
   }
   if (guarding) await post([{ up: 'Shift' }]);

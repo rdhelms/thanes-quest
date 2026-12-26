@@ -1069,7 +1069,7 @@ function way(): void {
             if (!shell.modal && t % 10 === 0 && !(shell as unknown as { bound: unknown }).bound) {
               const sc = sim.scene();
               const mid = Math.round((sc.walkTop + 198) / 2);
-              shell.point(side === 'e' ? 317 : side === 'w' ? 2 : 160, side === 's' ? 197 : side === 'n' ? sc.walkTop - 4 : mid, true);
+              shell.walkTo(side === 'e' ? 317 : side === 'w' ? 2 : 160, side === 's' ? 197 : side === 'n' ? sc.walkTop - 4 : mid);
             }
             shell.tick();
             for (let g = 0; g < 20 && shell.modal; g++) shell.keyDown(shell.modal.k === 'list' ? 'Escape' : 'Enter');

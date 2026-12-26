@@ -326,7 +326,7 @@ async function wander(): Promise<void> {
   };
   const { Renderer } = await import('../src/engine/render');
   const shell = new Shell(content, { get: () => null, set: () => {} }, false, behaviours);
-  const renderer = Object.assign(new Renderer(), { bare: true, zoomW: 200, extra: { up: 114, down: 243 } });
+  const renderer = Object.assign(new Renderer(), { bare: true, zoomW: 200, extra: { up: 118, down: 0 } });
   const from = mem();
   let n = 0;
   for (let r = 2; n < 300; r++)

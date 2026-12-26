@@ -106,35 +106,31 @@ const BAR = { row: 28, gap: 6, clear: 10, side: 184 };
 const steady = { w: 0, h: 0 };
 /**
  * A phone held upright: how many columns of the picture fill the width of it; the most rows of sky
- * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side. The
- * ground under it can be walked on as far down as the top of the thumbstick (`sticks`), or for so
- * many rows (`walk`), whichever is less: a longer way than that is only longer.
+ * drawn on over it; and the height kept under it, in CSS pixels, for a thumb on either side: the
+ * place ends there, to the eye and to the foot, between the two lowest of the offers (phone.css), so
+ * that no button lies across the edge of it. Where that is more than the picture and the sky
+ * come to, the ground runs on under the picture and can be walked on, for so many rows at most.
  */
-const TALL = { cols: 200, sky: 128, hands: 232, sticks: 176, walk: 28 };
-function lay(vw: number, vh: number): { up: number; down: number; walk: number; scale: number; cols: number } {
-  const room = vh - TALL.hands - probe.offsetHeight;
+const TALL = { cols: 200, sky: 128, hands: 211, walk: 40 };
+function lay(vw: number, vh: number): { up: number; walk: number; scale: number; cols: number } {
+  const room = vh - TALL.hands - Math.max(14, probe.offsetHeight);
   // A screen too short for that shows more of the picture's width, and so less of its height in all.
   const cols = Math.min(SW, Math.max(TALL.cols, Math.ceil((PH * vw) / Math.max(120, room))));
   const scale = vw / cols;
   const up = Math.max(0, Math.min(TALL.sky, Math.floor(room / scale) - PH));
-  // (As much again is drawn past the foot of the screen, for when the picture is lifted.)
-  // The way out over the foot of the place is down near the controls, not halfway up the ground over them.
-  const walk = Math.max(0, Math.min(TALL.walk, Math.floor((vh - TALL.sticks - probe.offsetHeight) / scale) - up - PH));
-  return { up, down: Math.max(0, Math.ceil(vh / scale) - PH), walk, scale, cols };
+  const walk = Math.max(0, Math.min(TALL.walk, Math.floor(room / scale) - up - PH));
+  return { up, walk, scale, cols };
 }
 /**
  * A phone held sideways, or a tablet: the whole width of the picture, as large as the screen will
  * take it, with more sky and more ground where there is height to spare.
  */
-function broad(vw: number, vh: number): { up: number; down: number; walk: number; scale: number; cols: number } {
+function broad(vw: number, vh: number): { up: number; walk: number; scale: number; cols: number } {
   const scale = Math.min(vw / SW, vh / PH);
   const spare = Math.max(0, Math.floor(vh / scale) - PH);
   const up = Math.min(TALL.sky, Math.round(spare * 0.6));
-  const under = spare - up;
-  return { up, down: Math.ceil(vh / scale) - PH - up + Math.ceil(LIFT / scale), walk: under > 6 ? Math.min(TALL.walk, under - 3) : 0, scale, cols: SW };
+  return { up, walk: Math.min(TALL.walk, spare - up), scale, cols: SW };
 }
-/** How far the picture may be lifted, held sideways, behind what comes up from the foot of the screen: ground is drawn on for that too, in CSS pixels. */
-const LIFT = 200;
 /** As tall as the strip at the foot of the screen that belongs to the phone itself. */
 const probe = document.getElementById('safe')!;
 /** How large a point of the picture is, in CSS pixels. */
@@ -162,16 +158,16 @@ function fit(): void {
     if (!root.classList.contains('typing') || vw !== steady.w) [steady.w, steady.h] = [vw, vh];
     const sideways = steady.w > steady.h;
     root.classList.toggle('sideways', sideways);
-    // The place fills the screen: the picture, with more sky over it, and the ground running on
-    // under it to the foot of the screen, where the controls are (src/phone.ts).
-    const { up, down, walk, scale, cols } = (sideways ? broad : lay)(steady.w, steady.h);
+    // The picture, with more sky over it, and more ground under it where there is room to spare; held
+    // upright it ends where the controls begin (src/phone.ts).
+    const { up, walk, scale, cols } = (sideways ? broad : lay)(steady.w, steady.h);
     ground(walk);
     renderer.bare = true;
     renderer.zoomW = cols;
-    renderer.extra = { up, down };
+    renderer.extra = { up, down: walk };
     box.scale = scale;
     sizeCanvas();
-    phone?.fitted(vh, (up + PH) * scale);
+    phone?.fitted(vh, (up + PH) * scale, (up + PH + walk) * scale);
     return;
   }
   // Whole device pixels, for even lettering.
@@ -205,12 +201,10 @@ function sizeCanvas(): void {
 if (touch) {
   shell.pads = true;
   front.text.shieldHint = 'Shield on your arm. Hold the shield button to raise it.';
-  phone = setupPhone(shell, renderer, fit, (e) => pointer?.tap(e));
+  phone = setupPhone(shell, renderer, fit);
 }
 else setupBar(shell);
-const pointer = setupPointer(shell, renderer, canvas);
-// Held sideways, a phone may be wider than the picture: a tap to either side of it is the way out over that side.
-if (touch) document.body.addEventListener('pointerdown', (e) => e.target === document.body && pointer.tap(e));
+setupPointer(shell, renderer, canvas);
 // The map is no part of the first download: it is fetched once the game is up, or when it is first
 // opened, if that is sooner. Where it cannot be had, it is asked for again.
 let chart: Chart | undefined;
@@ -260,7 +254,7 @@ function news(now: number): boolean {
   const m = shell.modal;
   const [a, b, c] = m?.k === 'list' ? [m.sel, m.top, 0] : [0, 0, 0];
   const tick = m && now - touched > ASLEEP_MS ? Math.floor(shell.uiTick / 20) : shell.uiTick;
-  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.under, renderer.peek, canvas.width];
+  const is = [tick, shell.sim, m, a, b, c, shell.input, renderer.zoomW, renderer.extra, renderer.peek, canvas.width];
   if (is.every((v, i) => v === drawn[i])) return false;
   drawn.splice(0, drawn.length, ...is);
   return true;
@@ -286,8 +280,6 @@ function ink(to: Uint32Array, was: Int32Array, at: number, now: Int32Array, from
 /** The points of the picture as they were last put on the page, and in which colours. */
 let was = new Int32Array(0);
 let inked: Uint32Array | null = null;
-/** How many rows under the picture were drawn last. */
-let laid = 0;
 function paint(fb: Uint8Array): void {
   // Only the columns in view are put on the canvas; and on a phone, only the place, without the
   // lines over and under it (the page shows what they would say).
@@ -310,15 +302,14 @@ function paint(fb: Uint8Array): void {
   const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
   if (touch) {
     if (inked !== dusk) was.fill(-1), (inked = dusk);
-    // Three sheets one over another: the sky, the picture, and as much of the ground as is in sight.
-    laid = renderer.under;
+    // Three sheets one over another: the sky, the picture, and the ground under it.
     const [first, n] = [vx >> 2, ((vx + vw + 3) >> 2) - (vx >> 2)];
     let at = first;
-    for (const [sheet, from, many] of [[renderer.top, 0, up], [fb, PIC_TOP, PH], [renderer.foot, 0, laid]] as const) {
+    for (const [sheet, from, many] of [[renderer.top, 0, up], [fb, PIC_TOP, PH], [renderer.foot, 0, down]] as const) {
       const now = new Int32Array(sheet.buffer);
       for (let y = from; y < from + many; y++, at += SW >> 2) ink(rgba, was, at, now, y * (SW >> 2) + first, n, sheet, dusk);
     }
-    return ctx.putImageData(image, -vx, 0, vx, 0, vw, up + PH + laid);
+    return ctx.putImageData(image, -vx, 0, vx, 0, vw, rows);
   }
   inked = dusk;
   const over = renderer.overlay;
@@ -354,8 +345,6 @@ function frame(now: number): void {
   }
   paint(renderer.draw(shell));
   phone?.frame();
-  // Something has come up, and the picture been lifted to show over it: there is more of it to be seen than was drawn.
-  if (touch && renderer.under > laid) paint(renderer.draw(shell));
 }
 everyFrame(frame);
 // The first picture is up: the page's word that the game is loading has done its work.

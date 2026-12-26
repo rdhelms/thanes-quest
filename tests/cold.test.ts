@@ -282,7 +282,7 @@ describe('the cold', () => {
             for (let t = 0; t < 3000 && sim.state.room === here && !sim.p.dead; t++) {
               if (!shell.modal && t % 10 === 0) {
                 const sc = sim.scene();
-                shell.point(side === 'e' ? 317 : side === 'w' ? 2 : 160, side === 's' ? 197 : side === 'n' ? sc.walkTop - 4 : Math.round((sc.walkTop + 198) / 2), true);
+                shell.walkTo(side === 'e' ? 317 : side === 'w' ? 2 : 160, side === 's' ? 197 : side === 'n' ? sc.walkTop - 4 : Math.round((sc.walkTop + 198) / 2));
               }
               shell.tick();
               for (let g = 0; g < 20 && shell.modal; g++) shell.keyDown(shell.modal.k === 'list' ? 'Escape' : 'Enter');

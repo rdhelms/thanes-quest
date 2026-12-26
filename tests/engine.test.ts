@@ -3052,9 +3052,9 @@ describe('pointing at the picture', () => {
     expect(shell.aim(sx, sy - 10)).toBe('Talk to Sigga');
     expect(shell.aim(172, 120)).toBe('Take the hatchet');
     expect(shell.aim(196, 150)).toBe('Look at the well');
-    // Bare ground is only somewhere to walk to, and so is a door.
+    // Bare ground is nothing to click on; a door is.
     expect(shell.aim(30, 160)).toBeNull();
-    expect(shell.aim(69, 110)).toBeNull();
+    expect(shell.aim(69, 110)).toBe('Go through the door');
     // Take the thing pointed at, walking over first.
     shell.point(172, 120);
     for (let i = 0; i < 300 && !shell.sim.p.inv.hatchet; i++) shell.modal ? shell.keyDown('Enter') : shell.tick();
