@@ -86,6 +86,8 @@ interface SaveFile {
   state: GameState;
   /** When it was, by the clock on the wall (Shell.clock), if there was one. */
   at?: number;
+  /** What had been earned and learned, and not shown yet. */
+  owed?: (Gain | Aside)[];
 }
 
 /**
@@ -282,7 +284,7 @@ export class Shell {
 
   /** A world, new or saved, of as much of the game as is here. */
   private world(saved?: GameState): Sim {
-    const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours });
+    const sim = new Sim(this.content, { seed: 1, saved, behaviours: this.behaviours, scenes: saved && this.waits?.sim?.shared });
     sim.dev = this.dev;
     return sim;
   }
@@ -365,6 +367,7 @@ export class Shell {
     this.banner = null;
     this.stillFor = 0;
     this.sim = sim;
+    this.waits = null;
     this.gains = [];
     this.waitingTurn = [];
     this.big = null;
@@ -376,7 +379,11 @@ export class Shell {
     this.noteUntil = this.uiTick + 60;
     // A game taken up again, perhaps a day later: one line of where the story had got to.
     const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
-    if (story) this.showNote(`${sim.room.name}. ${story.name}: ${sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])])}`, 440);
+    if (story) {
+      const all = sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])]);
+      // (Where there is a board of quests to hand, with the rest of it, the first sentence is enough.)
+      this.showNote(`${sim.room.name}. ${story.name}: ${this.boards ? all.replace(/([.!?])\s.*$/s, '$1') : all}`, 440);
+    }
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -390,6 +397,7 @@ export class Shell {
     const slot = unfit ? (['safe', ...SLOTS].find((id) => this.read(id)) ?? 'auto') : 'auto';
     const saved = this.read(slot);
     const auto = saved && saved.state.tick > 0 ? saved : null;
+    this.waits = auto ? { slot } : null;
     const items = ['Begin a new saga', ...(auto ? [`Continue: ${auto.label}`] : unfit ? [this.sim.text(`${unfit}Row`)] : [])];
     this.modals.unshift({
       k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
@@ -405,6 +413,22 @@ export class Shell {
         this.settle();
       },
     });
+  }
+
+  private waits: { slot: string; sim?: Sim | null } | null = null;
+  /** The game that waits to be taken up while the title is showing, if there is one: so that its picture can be made ready (src/ahead.ts). */
+  get awaited(): Sim | null {
+    const w = this.waits;
+    const m = this.modal;
+    if (!w || m?.k !== 'list' || !m.front) return null;
+    if (w.sim === undefined)
+      try {
+        w.sim = null;
+        w.sim = new Sim(this.content, { seed: 1, saved: this.read(w.slot)?.state, behaviours: this.behaviours });
+      } catch {
+        // (What is wrong with it is said when it is taken up.)
+      }
+    return w.sim ?? null;
   }
 
   /**
@@ -2222,7 +2246,7 @@ export class Shell {
     if (st.player.dead) return;
     const label = `${this.sim.room.name}, ${renown(this.sim).points} renown`;
     const told = this.unkept;
-    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}) } satisfies SaveFile));
+    const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}), ...(this.waitingTurn.length ? { owed: this.waitingTurn } : {}) } satisfies SaveFile));
     // Whoever asks for a save is told how it went every time.
     if (!quiet && (kept || told)) this.message(this.sim.text(kept ? 'saved' : 'unkept'));
   }
@@ -2242,6 +2266,7 @@ export class Shell {
       return false;
     }
     if (gentle !== undefined) this.sim.state.flags.gentle = gentle;
+    if (Array.isArray(f.owed)) this.waitingTurn.unshift(...f.owed);
     return true;
   }
 

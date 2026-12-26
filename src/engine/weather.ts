@@ -201,6 +201,9 @@ export function sightHere(sim: Sim): number {
 export function sightDist(dx: number, dy: number): number {
   return Math.hypot(dx * 0.7, dy < 0 ? dy * 2 : dy * 0.6);
 }
+/** The two parts of that, squared: they add up to it, squared. */
+export const squareAcross = (dx: number): number => (dx * 0.7) ** 2;
+export const squareAlong = (dy: number): number => (dy < 0 ? dy * 2 : dy * 0.6) ** 2;
 
 /** Can something at this spot be made out from where the player stands? */
 export function seenFrom(sim: Sim, x: number, y: number): boolean {

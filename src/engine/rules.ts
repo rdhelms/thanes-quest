@@ -22,65 +22,75 @@ import { countryOf } from './works';
 
 export const questKey = (id: string): string => `quest:${id}`;
 
-export function test(sim: Sim, c: Cond): boolean {
-  const s = sim.state;
-  if ('flag' in c) {
-    const v = s.flags[c.flag];
+type Kind = Cond extends infer C ? (C extends unknown ? keyof C : never) : never;
+/** How each kind of condition is weighed, by the word that names it. */
+const TESTS: { [K in Kind]?: (sim: Sim, c: Extract<Cond, Record<K, unknown>>) => boolean } = {
+  flag: (sim, c) => {
+    const v = sim.state.flags[c.flag];
     if (c.is !== undefined) return (v ?? false) === c.is;
     if (c.min !== undefined) return Number(v ?? 0) >= c.min;
     return !!v;
-  }
-  if ('fits' in c) return sim.space(c.fits) > 0;
-  if ('brewable' in c) return brewable(sim) === c.brewable;
-  if ('brewkit' in c) return brewKit(sim) === c.brewkit;
-  if ('life' in c) return lifeHere(sim, c.life, c.held);
-  if ('wild' in c) return wildTest(sim, c.wild);
-  if ('sky' in c) return skyTest(sim, c.sky);
-  if ('thaw' in c) return thawAt(sim) >= c.thaw;
-  if ('make' in c) return makeTest(sim, c.make);
-  if ('settle' in c) return settleTest(sim, c.settle);
-  if ('country' in c) return countryOf(sim)?.test(sim, c.country) ?? false;
-  if ('tidings' in c) return newsFor(sim, c.tidings);
-  if ('has' in c) {
-    if (!c.has.endsWith('*')) return (s.player.inv[c.has] ?? 0) >= (c.n ?? 1);
+  },
+  fits: (sim, c) => sim.space(c.fits) > 0,
+  brewable: (sim, c) => brewable(sim) === c.brewable,
+  brewkit: (sim, c) => brewKit(sim) === c.brewkit,
+  life: (sim, c) => lifeHere(sim, c.life, c.held),
+  wild: (sim, c) => wildTest(sim, c.wild),
+  sky: (sim, c) => skyTest(sim, c.sky),
+  thaw: (sim, c) => thawAt(sim) >= c.thaw,
+  make: (sim, c) => makeTest(sim, c.make),
+  settle: (sim, c) => settleTest(sim, c.settle),
+  country: (sim, c) => countryOf(sim)?.test(sim, c.country) ?? false,
+  tidings: (sim, c) => newsFor(sim, c.tidings),
+  has: (sim, c) => {
+    if (!c.has.endsWith('*')) return (sim.state.player.inv[c.has] ?? 0) >= (c.n ?? 1);
     const pre = c.has.slice(0, -1);
-    return Object.entries(s.player.inv).reduce((n, [id, k]) => n + (id.startsWith(pre) ? k : 0), 0) >= (c.n ?? 1);
-  }
-  if ('gold' in c) return s.player.gold >= silver(sim, c.gold);
-  if ('near' in c) return sim.isNear(c.near, c.d);
-  if ('quest' in c) {
-    const stage = Number(s.flags[questKey(c.quest)] ?? 0);
+    return Object.entries(sim.state.player.inv).reduce((n, [id, k]) => n + (id.startsWith(pre) ? k : 0), 0) >= (c.n ?? 1);
+  },
+  gold: (sim, c) => sim.state.player.gold >= silver(sim, c.gold),
+  near: (sim, c) => sim.isNear(c.near, c.d),
+  quest: (sim, c) => {
+    const stage = Number(sim.state.flags[questKey(c.quest)] ?? 0);
     if (c.is !== undefined && stage !== c.is) return false;
     if (c.min !== undefined && stage < c.min) return false;
     if (c.max !== undefined && stage > c.max) return false;
     return true;
-  }
-  if ('leaves' in c) return c.leaves === 'fire' ? ledOff(sim) : wouldLeave(sim, c.leaves);
-  if ('awaits' in c) return c.awaits === 'fire' ? wantsFire(sim) : awaits(sim, c.awaits);
-  if ('snug' in c) return sheltered(sim) === c.snug;
-  if ('learnt' in c) {
+  },
+  leaves: (sim, c) => c.leaves === 'fire' ? ledOff(sim) : wouldLeave(sim, c.leaves),
+  awaits: (sim, c) => c.awaits === 'fire' ? wantsFire(sim) : awaits(sim, c.awaits),
+  snug: (sim, c) => sheltered(sim) === c.snug,
+  learnt: (sim, c) => {
     const [plant, effect] = c.learnt.split(':');
     return knownOf(sim, plant).includes(effect);
-  }
-  if ('knows' in c) return s.player.spells.includes(c.knows) || s.player.words.includes(c.knows);
-  if ('skill' in c) return (s.player.skills[c.skill]?.lv ?? 0) >= c.min;
-  if ('night' in c) return sim.daylight() < 0.35 === c.night;
-  if ('quiet' in c) return !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet;
-  if ('calm' in c) return !sim.rs.actors.some((a) => threat(sim, a)) === c.calm;
-  if ('at' in c) return c.at.some((id) => id === s.room || (id.endsWith('*') && s.room.startsWith(id.slice(0, -1))));
-  if ('thing' in c) return sim.things().some((t) => t.nouns.includes(c.thing)) || sim.rs.actors.some((a) => (a.kind === 'npc' ? sim.content.chars : sim.content.enemies)[a.ref]?.nouns.includes(c.thing));
-  if ('afield' in c) return sim.afield() === c.afield;
-  if ('hurt' in c) return (s.player.hp < s.player.maxHp) === c.hurt;
-  if ('lit' in c) return !sim.isDark() === c.lit;
-  if ('armed' in c) return Object.entries(sim.p.inv).some(([id, n]) => n > 0 && sim.content.items[id]?.kind === 'weapon') === c.armed;
-  if ('kept' in c) return sim.kept(c.kept);
-  if ('open' in c) return (sim.room.scene.kind === 'outdoor') === c.open;
-  if ('cold' in c) return stage(sim) >= c.cold;
-  if ('fire' in c) return fireNear(sim) === c.fire;
-  if ('wood' in c) return woodHere(sim) === c.wood;
-  if ('due' in c) return Number(s.flags[c.due] ?? 0) <= s.tick;
-  if ('not' in c) return !test(sim, c.not);
-  return c.any.some((x) => test(sim, x));
+  },
+  knows: (sim, c) => sim.state.player.spells.includes(c.knows) || sim.state.player.words.includes(c.knows),
+  skill: (sim, c) => (sim.state.player.skills[c.skill]?.lv ?? 0) >= c.min,
+  night: (sim, c) => sim.daylight() < 0.35 === c.night,
+  quiet: (sim, c) => !sim.rs.actors.some((a) => hostile(sim, a)) === c.quiet,
+  calm: (sim, c) => !sim.rs.actors.some((a) => threat(sim, a)) === c.calm,
+  at: (sim, c) => c.at.some((id) => id === sim.state.room || (id.endsWith('*') && sim.state.room.startsWith(id.slice(0, -1)))),
+  thing: (sim, c) => sim.things().some((t) => t.nouns.includes(c.thing)) || sim.rs.actors.some((a) => (a.kind === 'npc' ? sim.content.chars : sim.content.enemies)[a.ref]?.nouns.includes(c.thing)),
+  afield: (sim, c) => sim.afield() === c.afield,
+  hurt: (sim, c) => (sim.state.player.hp < sim.state.player.maxHp) === c.hurt,
+  lit: (sim, c) => !sim.isDark() === c.lit,
+  armed: (sim, c) => Object.entries(sim.p.inv).some(([id, n]) => n > 0 && sim.content.items[id]?.kind === 'weapon') === c.armed,
+  kept: (sim, c) => sim.kept(c.kept),
+  open: (sim, c) => (sim.room.scene.kind === 'outdoor') === c.open,
+  cold: (sim, c) => stage(sim) >= c.cold,
+  fire: (sim, c) => fireNear(sim) === c.fire,
+  wood: (sim, c) => woodHere(sim) === c.wood,
+  due: (sim, c) => Number(sim.state.flags[c.due] ?? 0) <= sim.state.tick,
+  not: (sim, c) => !test(sim, c.not),
+  any: (sim, c) => c.any.some((x) => test(sim, x)),
+};
+const KINDS = Object.keys(TESTS) as Kind[];
+/** Which of them a condition is, found the first time it is asked: they are weighed hundreds of times for every picture drawn. */
+const weighing = new WeakMap<Cond, (sim: Sim, c: Cond) => boolean>();
+
+export function test(sim: Sim, c: Cond): boolean {
+  let how = weighing.get(c);
+  if (!how) weighing.set(c, (how = TESTS[KINDS.find((k) => k in c)!] as (sim: Sim, c: Cond) => boolean));
+  return how(sim, c);
 }
 
 export const all = (sim: Sim, conds?: Cond[]): boolean => !conds || conds.every((c) => test(sim, c));

@@ -28,16 +28,31 @@ export function buildGround(def: SceneDef): Scene {
   return sc;
 }
 
-/** `extra` is whatever conditional props and lights are active right now. */
-export function buildScene(def: SceneDef, extra: { props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[] = []): Scene {
+/** Whatever conditional props and lights are active right now. */
+type Extra = { props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[];
+/** The whole of a picture at once. */
+export function buildScene(def: SceneDef, extra: Extra = []): Scene {
+  const work = building(def, extra);
+  for (;;) {
+    const step = work.next();
+    if (step.done) return step.value;
+  }
+}
+/** The same, a layer or a prop at a time, for whoever has something else to do in between. */
+export function* building(def: SceneDef, extra: Extra = []): Generator<void, Scene> {
   const sc = new Scene();
   sc.walkTop = def.walkTop;
   sc.grounds = def.grounds ?? [];
-  for (const l of [...def.layers, ...extra.flatMap((e) => e.layers ?? [])]) LAYERS[l.t]?.(sc, l, def);
+  for (const l of [...def.layers, ...extra.flatMap((e) => e.layers ?? [])]) {
+    const more = LAYERS[l.t]?.(sc, l, def);
+    if (more) yield* more;
+    yield;
+  }
   // Back to front, so nearer props overlap farther ones.
   const props = [...def.props, ...extra.flatMap((e) => e.props ?? [])].sort((a, b) => (a.z ?? a.y) - (b.z ?? b.y));
   for (const p of props) PROPS[p.t]?.shadow?.(sc, p, def);
-  for (const p of props) PROPS[p.t]?.draw(sc, p, def);
+  yield;
+  for (const p of props) PROPS[p.t]?.draw(sc, p, def), yield;
   const lights = [...(def.lights ?? []), ...extra.flatMap((e) => e.lights ?? [])];
   if (lights.length || def.ambient !== undefined) lightPass(sc, lights, def.ambient ?? 0.3);
   return sc;

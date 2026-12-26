@@ -468,7 +468,7 @@ src/parts.ts         fetches the parts of the game after the first, and asks aga
 src/whole.ts         what is in the second part: everything but what is under the ground
 src/frames.ts        the one loop: it sleeps between the game's ticks, and a picture is drawn only when
                      there is something new in it
-src/ahead.ts         makes the places next door ready while nothing much is happening
+src/ahead.ts         makes the places next door ready between frames, a few milliseconds at a time
 src/crash.ts         Sentry, for crash reports and feedback: fetched, as the map is, after the game is up
 src/chart.ts         the map: a sheet over the whole window, dragged and pinched (its styles in src/chart.css)
 src/inks.ts          how everything on the map is drawn, at the screen's own resolution
@@ -680,8 +680,9 @@ node tools/browser.cjs serve &                                     # play in a r
 node tools/browser.cjs "talk to sigga" ":choose elder" ":shot hall"  # ...and driven a line at a time (the file lists the commands)
 TESTER=me node tools/playtest/play.cjs ":look" "talk to sigga"    # ...or as a play tester, seeing only the screen
 
-npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, idling, memory. Fails when a
+npm run perf             # the built game on a cheap phone in a real browser: load, frames, new country, taps, idling, memory. Fails when a
                          # figure is over its budget (tools/perf.ts; ONLY=storm for a part; run it with nothing else going on)
+AGAINST=origin/main npm run perf   # ...held against another commit, the two measured in turn: do this if tests/work.test.ts says a tick has come to take more work
 npm run thumb            # a finger on the real page, on seven screens and a desk: no button moves under it, or does what was not meant
                          # (needs `npm run dev`; VIEW=390x844 for one)
 npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)

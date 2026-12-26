@@ -1,10 +1,14 @@
 // How the built game runs on a cheap phone: how long it takes to start on a slow line, how much of
 // each frame it uses in the heaviest places, how long walking into new country holds the picture
-// still, what it does when nothing is happening, and what it keeps in memory over a long game.
+// still, how soon a tap shows, what it does when nothing is happening, and what it keeps in memory
+// over a long game.
 // Each figure has a budget; the script ends with an error if one is broken.
 //
 //   npm run perf                 build the game and measure it
-//   DIST=/some/dist npm run perf ...or measure a build made elsewhere (to compare two)
+//   AGAINST=origin/main npm run perf   ...and that commit, the two in turn, twice over; a figure over
+//                                its budget is then only held against this one if it is worse than that
+//                                one's: how fast a machine is changes from hour to hour
+//   DIST=/some/dist npm run perf ...or measure a build made elsewhere
 //   ONLY=storm npm run perf      only the parts whose names hold this
 //   SLOW=4 npm run perf          how many times slower than this machine the phone is (6)
 //
@@ -13,21 +17,23 @@
 // work on the machine makes every time longer. It needs Playwright and a Chromium, as
 // tools/browser.cjs does.
 
+import { execFileSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, symlinkSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
 import { roomOf, wildId } from '../src/engine/frontier';
 import { Shell } from '../src/engine/shell';
-import { DAY_LENGTH, Sim } from '../src/engine/sim';
-import type { GameState } from '../src/engine/types';
+import type { Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
-import '../src/game/all';
 import { weigh } from './budget';
+import { at, brink, game, scenes } from './places';
 
-const DIST = resolve(process.env.DIST ?? 'dist');
+let DIST = resolve(process.env.DIST ?? 'dist');
+const AGAINST = process.env.AGAINST;
 const SLOW = Number(process.env.SLOW ?? 6);
 const ONLY = process.env.ONLY ?? '';
 
@@ -48,63 +54,14 @@ const BUDGET: Record<string, number> = {
   'frame: worst, ms': 150,
   'busy: main thread, %': 62,
   'new country: worst frame, ms': 320,
+  'new country: worst frame, walked to, ms': 200,
+  'tap: upright, middling, ms': 104,
+  'tap: upright, slowest in ten, ms': 400,
+  'tap: sideways, middling, ms': 104,
+  'tap: sideways, slowest in ten, ms': 400,
   'idle: pictures a second': 21,
   'idle: main thread, %': 32,
   'long game: grown by, MB': 40,
-};
-
-// ---------------------------------------------------------------------------------------------
-// The games to measure, made without a browser.
-
-const at = (day: number, hour: number): number => Math.round((day + hour / 24 - 0.12) * DAY_LENGTH);
-
-/** A game some way on, set down somewhere. */
-function game(room: string, x: number, y: number, tick: number, flags: GameState['flags'] = {}): Sim {
-  const sim = new Sim(content, { behaviours });
-  Object.assign(sim.state.flags, { 'hearth.lit': true, 'hint.night': true }, flags);
-  sim.state.tick = tick;
-  sim.state.score = 100;
-  Object.assign(sim.p, { hp: 1e6, maxHp: 1e6 });
-  sim.enterRoom(room, x, y);
-  for (let i = 0; i < 3; i++) sim.step();
-  sim.drain();
-  return sim;
-}
-
-const crowd = (sim: Sim, kinds: string[]): Sim => {
-  kinds.forEach((k, i) => sim.spawn(k, 40 + ((i * 53) % 240), 112 + ((i * 17) % 48)));
-  return sim;
-};
-
-const camped = (sim: Sim): Sim => {
-  Object.assign(sim.state.flags, { 'camp.room': sim.state.room, 'camp.x': sim.p.x + 26, 'camp.y': sim.p.y, 'camp.out': sim.state.tick + 9600 });
-  return sim;
-};
-
-const THAWED = { 'winter.broken': true, 'winter.tick': 1, 'thaw.home': true, 'hall.thaw': true };
-
-/** The first cell out from home that has what is wanted. */
-const find = (want: (x: number, y: number) => boolean): [number, number] => {
-  for (let r = 2; r < 12; r++) for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (Math.max(Math.abs(x), Math.abs(y)) === r && want(x, y)) return [x, y];
-  throw new Error('nowhere like that');
-};
-
-function scenes(): Record<string, Sim> {
-  const vault = find((x, y) => !!roomOf(content, `vault_${x}_${y}_1`));
-  return {
-    village: game('village', 160, 140, at(1, 11)),
-    storm: camped(crowd(game('wild_3_2', 160, 140, at(3, 23), { 'sky.is': 'blizzard' }), ['deer', 'deer', 'deer', 'deer', 'raven', 'raven', 'wolf', 'wolf', 'bandit', 'archer'])),
-    fog: crowd(game('wild_3_3', 160, 140, at(3, 11), { 'sky.is': 'fog' }), ['deer', 'deer', 'deer', 'deer', 'raven', 'raven', 'wolf']),
-    thawed: crowd(game('village', 160, 140, at(9, 15), THAWED), ['deer', 'deer', 'raven', 'raven']),
-    vault: crowd(game(`vault_${vault[0]}_${vault[1]}_1`, 160, 140, at(3, 11), { light: at(30, 0) }), ['wight', 'wight']),
-  };
-}
-
-/** Set down a few paces from the edge of the picture, with country beyond it nobody has walked. */
-const brink = (x: number, y: number, tick: number, sky: string): Sim => {
-  const sim = game(wildId(x, y), 296, 150, tick, { 'sky.is': sky });
-  sim.rs.actors = [];
-  return sim;
 };
 
 const saved = (sim: Sim): Record<string, string> => ({
@@ -161,11 +118,12 @@ type Frames = { frames: { t: number; ms: number }[]; drawn: number; first: numbe
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Page = any;
 
-const figures: { name: string; what: string; v: number }[] = [];
+type Figure = { name: string; what: string; v: number };
+let figures: Figure[] = [];
 const note = (name: string, what: string, v: number): void => void figures.push({ name, what, v });
 
-async function phone(browser: Page, store: Record<string, string>, line: boolean): Promise<{ page: Page; cdp: Page; ctx: Page }> {
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+async function phone(browser: Page, store: Record<string, string>, line: boolean, [width, height] = [360, 740]): Promise<{ page: Page; cdp: Page; ctx: Page }> {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.addInitScript(`if (!localStorage.length) for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v);`);
   await ctx.addInitScript(WATCH);
   const page = await ctx.newPage();
@@ -181,9 +139,9 @@ async function phone(browser: Page, store: Record<string, string>, line: boolean
   return { page, cdp, ctx };
 }
 
-const busy = async (cdp: Page): Promise<{ at: number; task: number }> => {
+const busy = async (cdp: Page): Promise<{ at: number; task: number; laid: number }> => {
   const m = Object.fromEntries(((await cdp.send('Performance.getMetrics')) as { metrics: { name: string; value: number }[] }).metrics.map((x) => [x.name, x.value]));
-  return { at: m.Timestamp, task: m.TaskDuration };
+  return { at: m.Timestamp, task: m.TaskDuration, laid: m.LayoutCount };
 };
 
 /** Read whatever box is up, until the game is going. */
@@ -204,19 +162,20 @@ async function goOn(page: Page, url: string): Promise<void> {
   await read(page);
 }
 
-async function during(page: Page, cdp: Page, act: () => Promise<void>): Promise<{ frames: number[]; gaps: number[]; drawn: number; busy: number; secs: number }> {
+async function during(page: Page, cdp: Page, act: () => Promise<void>): Promise<{ frames: number[]; gaps: number[]; drawn: number; busy: number; laid: number; secs: number }> {
   await page.evaluate('window.__watch.frames.length = 0, window.__watch.drawn = 0');
   const from = await busy(cdp);
   await act();
   const to = await busy(cdp);
   const w = (await page.evaluate('window.__watch')) as Frames;
   const gaps = w.frames.slice(1).map((f, i) => f.t - w.frames[i].t);
-  return { frames: w.frames.map((f) => f.ms).sort((a, b) => a - b), gaps, drawn: w.drawn, busy: (100 * (to.task - from.task)) / (to.at - from.at), secs: to.at - from.at };
+  return { frames: w.frames.map((f) => f.ms).sort((a, b) => a - b), gaps, drawn: w.drawn, busy: (100 * (to.task - from.task)) / (to.at - from.at), laid: (to.laid - from.laid) / (to.at - from.at), secs: to.at - from.at };
 }
 
 const of = (sorted: number[], p: number): number => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
 
-async function main(): Promise<void> {
+/** All that a build in DIST does in a browser. */
+async function measure(): Promise<void> {
   if (!existsSync(join(DIST, 'index.html'))) throw new Error(`no build in ${DIST}: npm run build first`);
   const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
   const { server, url } = await serve();
@@ -280,27 +239,66 @@ async function main(): Promise<void> {
     note(name, 'frame: slowest in twenty, ms', of(m.frames, 0.95));
     note(name, 'frame: worst, ms', of(m.frames, 1));
     note(name, 'busy: main thread, %', m.busy);
+    note(name, 'busy: laid out, times a second', m.laid);
     note(name, '(frames a second)', m.frames.length / m.secs);
     if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/${name}.png` });
     await ctx.close();
   }
 
   if (wanted('new country')) {
-    const worst: number[] = [];
-    for (const [x, y, hour, sky] of [[2, 3, 11, 'clear'], [-3, 2, 23, 'heavy'], [4, -3, 11, 'snow'], [-4, 4, 23, 'clear']] as const) {
-      const { page, cdp, ctx } = await phone(browser, saved(brink(x, y, at(3, hour), sky)), false);
+    // Over the edge at once, before there has been time to make anything ready; and walking there across a place first.
+    for (const [what, from, ms, cells] of [
+      ['worst frame', 296, 2500, [[2, 3, 11, 'clear'], [-3, 2, 23, 'heavy'], [4, -3, 11, 'snow'], [-4, 4, 23, 'clear']]],
+      ['worst frame, walked to', 130, 5000, [[2, 3, 11, 'clear'], [4, -3, 11, 'snow']]],
+    ] as const) {
+      const worst: number[] = [];
+      for (const [x, y, hour, sky] of cells) {
+        const { page, cdp, ctx } = await phone(browser, saved(brink(x, y, at(3, hour), sky, from)), false);
+        await goOn(page, url);
+        const m = await during(page, cdp, async () => {
+          await page.keyboard.down('ArrowRight');
+          await page.waitForTimeout(ms);
+          await page.keyboard.up('ArrowRight');
+        });
+        worst.push(of(m.frames, 1));
+        if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/edge${from}-${worst.length}.png` });
+        await ctx.close();
+      }
+      console.log(`new country, ${what}, each:`, worst.map((v) => v.toFixed(0)).join(', '));
+      note('new country', `${what}, ms`, Math.max(...worst));
+    }
+  }
+
+  if (wanted('tap')) {
+    // From a finger lifting to the screen having changed for it, as the browser itself reckons it: on
+    // the ground, to either side of the hero, and on the button that brings the keyboard and the one
+    // that puts it away; in a fog, with the phone held each way.
+    for (const [way, w, h] of [['upright', 360, 740], ['sideways', 740, 360]] as const) {
+      const { page, cdp, ctx } = await phone(browser, saved(scenes().fog), false, [w, h]);
       await goOn(page, url);
-      const m = await during(page, cdp, async () => {
-        await page.keyboard.down('ArrowRight');
-        await page.waitForTimeout(2500);
-        await page.keyboard.up('ArrowRight');
-      });
-      worst.push(of(m.frames, 1));
-      if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/edge${worst.length}.png` });
+      await page.evaluate(`window.__taps = {}, new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__taps[e.interactionId] = Math.max(window.__taps[e.interactionId] || 0, e.duration); }).observe({ type: 'event', durationThreshold: 16 })`);
+      const touch = async (x: number, y: number): Promise<void> => {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        await page.waitForTimeout(40);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(330);
+      };
+      const press = async (what: string): Promise<void> => {
+        const b = await page.locator(what).first().boundingBox();
+        if (b) await touch(b.x + b.width / 2, b.y + b.height / 2);
+      };
+      for (let i = 0; i < 6; i++) {
+        await touch(w * (i & 1 ? 0.3 : 0.7), h * 0.5);
+        await press('#phone .write');
+        await press('#phone .shut');
+      }
+      const took = (Object.values(await page.evaluate('window.__taps')) as number[]).sort((a, b) => a - b);
+      note('tap', `${way}, middling, ms`, of(took, 0.5));
+      note('tap', `${way}, slowest in ten, ms`, of(took, 0.9));
+      note('tap', `(${way}, taps counted)`, took.length);
+      if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/tap-${way}.png` });
       await ctx.close();
     }
-    console.log('new country, each:', worst.map((v) => v.toFixed(0)).join(', '));
-    note('new country', 'worst frame, ms', Math.max(...worst));
   }
 
   if (wanted('idle')) {
@@ -316,41 +314,82 @@ async function main(): Promise<void> {
   }
   await browser.close();
   server.close();
+}
 
-  if (wanted('long game')) {
-    // Three hundred places walked through, about what ten hours of wandering sees.
-    const mem = (): number => {
-      (globalThis as { gc?: () => void }).gc?.();
-      const m = process.memoryUsage();
-      return (m.heapUsed + m.arrayBuffers) / 1e6;
-    };
-    const { Renderer } = await import('../src/engine/render');
-    const shell = new Shell(content, { get: () => null, set: () => {} }, false, behaviours);
-    const renderer = new Renderer();
-    const from = mem();
-    let n = 0;
-    for (let r = 2; n < 300; r++)
-      for (let y = -r; y <= r && n < 300; y++)
-        for (let x = -r; x <= r && n < 300; x++) {
-          if (Math.max(Math.abs(x), Math.abs(y)) !== r || !roomOf(content, wildId(x, y))) continue;
-          shell.sim.enterRoom(wildId(x, y), 160, 140);
-          shell.tick();
-          shell.modals = [];
-          renderer.draw(shell);
-          n++;
-        }
-    note('long game', 'grown by, MB', mem() - from);
+/** What is kept in memory over a long game: of this source, whatever build was measured. */
+async function wander(): Promise<void> {
+  // Three hundred places walked through, about what ten hours of wandering sees.
+  const mem = (): number => {
+    (globalThis as { gc?: () => void }).gc?.();
+    const m = process.memoryUsage();
+    return (m.heapUsed + m.arrayBuffers) / 1e6;
+  };
+  const { Renderer } = await import('../src/engine/render');
+  const shell = new Shell(content, { get: () => null, set: () => {} }, false, behaviours);
+  const renderer = Object.assign(new Renderer(), { bare: true, zoomW: 200, extra: { up: 114, down: 243 } });
+  const from = mem();
+  let n = 0;
+  for (let r = 2; n < 300; r++)
+    for (let y = -r; y <= r && n < 300; y++)
+      for (let x = -r; x <= r && n < 300; x++) {
+        if (Math.max(Math.abs(x), Math.abs(y)) !== r || !roomOf(content, wildId(x, y))) continue;
+        shell.sim.enterRoom(wildId(x, y), 160, 140);
+        shell.tick();
+        shell.modals = [];
+        renderer.draw(shell);
+        n++;
+      }
+  note('long game', 'grown by, MB', mem() - from);
+}
+
+/** Another commit, built out of the way of this one: where its build is, and how to be rid of it. */
+function other(ref: string): { dist: string; away: () => void } {
+  const dir = join(mkdtempSync(join(tmpdir(), 'perf-')), 'tree');
+  const git = (...args: string[]): void => void execFileSync('git', args, { stdio: ['ignore', 'ignore', 'inherit'] });
+  git('worktree', 'add', '--detach', dir, ref);
+  const away = (): void => git('worktree', 'remove', '--force', dir);
+  try {
+    symlinkSync(resolve('node_modules'), join(dir, 'node_modules'));
+    execFileSync(resolve('node_modules/.bin/vite'), ['build', '--logLevel', 'warn'], { cwd: dir, stdio: 'inherit' });
+  } catch (e) {
+    away();
+    throw e;
   }
+  return { dist: join(dir, 'dist'), away };
+}
 
+/** The best that each figure came to: whatever else the machine was doing only ever makes one worse. */
+const best = (runs: Figure[][]): Figure[] => runs[0].map((f) => ({ ...f, v: Math.min(...runs.flatMap((r) => r.filter((g) => g.name === f.name && g.what === f.what).map((g) => g.v))) }));
+
+async function main(): Promise<void> {
+  const [ours, theirs]: [Figure[][], Figure[][]] = [[], []];
+  const run = async (dist: string): Promise<Figure[]> => {
+    [DIST, figures] = [dist, []];
+    await measure();
+    return figures;
+  };
+  if (AGAINST) {
+    const [here, there] = [DIST, other(AGAINST)];
+    try {
+      for (let i = 0; i < 2; i++) theirs.push(await run(there.dist)), ours.push(await run(here));
+    } finally {
+      there.away();
+    }
+  } else ours.push(await run(DIST));
+  if ('long game'.includes(ONLY)) (figures = []), await wander(), ours[0].push(...figures);
+
+  const was = theirs.length ? best(theirs) : [];
   let broken = 0;
-  for (const f of figures) {
+  for (const f of best(ours)) {
+    const then = was.find((g) => g.name === f.name && g.what === f.what)?.v;
     const most = BUDGET[f.what] ?? BUDGET[`${f.name}: ${f.what}`];
-    const over = most !== undefined && f.v > most;
+    // (A tenth is what two runs of the same build may differ by.)
+    const over = most !== undefined && f.v > most && !(then !== undefined && f.v <= then * 1.1);
     if (over) broken++;
-    console.log(`${over ? 'OVER' : '    '} ${f.name.padEnd(12)} ${f.what.padEnd(32)} ${f.v.toFixed(1).padStart(8)}${most === undefined ? '' : `   (at most ${most})`}`);
+    console.log(`${over ? 'OVER' : '    '} ${f.name.padEnd(12)} ${f.what.padEnd(32)} ${f.v.toFixed(1).padStart(8)}${then === undefined ? '' : `   (was ${then.toFixed(1)})`}${most === undefined ? '' : `   (at most ${most})`}`);
   }
   if (!broken) return;
-  console.error(`${broken} over budget`);
+  console.error(`${broken} over budget${AGAINST ? ` and worse than ${AGAINST}` : ''}`);
   process.exitCode = 1;
 }
 

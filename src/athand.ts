@@ -9,6 +9,8 @@ export interface AtHand {
   here: Offer[];
   /** The words of power and the spells, which have a button of their own. */
   magic: Offer[];
+  /** Is this kept behind the button for the rest? Changing weapons is, where there is nothing about to use one on. */
+  tucked: (o: Offer) => boolean;
   /** Is this a word with somebody who has something to ask, or what a story is waiting for? */
   asks: (o: Offer) => boolean;
 }
@@ -34,10 +36,12 @@ export function atHand(shell: Shell): AtHand {
     if (o.line.startsWith('take')) return 12;
     return o.line === 'go in' ? 13 : 14;
   };
+  const quarry = sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead') || all.some((o) => o.line.startsWith('shoot '));
   return {
     // (The map and the draughts have buttons of their own too.)
     here: all.filter((o) => (fight.has(o.line) || !isMagic(o)) && o.line !== 'map' && o.line !== 'drink potion').sort((a, b) => rank(a) - rank(b)),
     magic: all.filter((o) => isMagic(o) && !fight.has(o.line)),
+    tucked: (o) => o.line.startsWith('ready ') && !quarry,
     asks,
   };
 }

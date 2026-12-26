@@ -2,7 +2,7 @@
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
 import { notice } from './tidings';
-import { buildScene } from './build';
+import { building } from './build';
 import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
@@ -197,22 +197,50 @@ export class Sim {
   }
 
   /** Picture buffers for a room. Derived from its data and cached; never part of saved state. */
-  scene(id = this.state.room): Scene {
-    const key = this.sceneKey(id);
-    let sc = this.scenes.get(key);
-    if (!sc) {
-      const def = roomOf(this.content, id)!.scene;
-      // The player's own fire, or its ashes, is part of the picture where it was made.
-      const fire = campProps(this, id);
-      // Prints stand out to eyes made clear by a draught, or by the Light spell.
-      const plain = sharpEyed(this);
-      const thaw = thawDrawn(this, id, def.kind);
-      // Whatever was made of snow is gone by the summer.
-      const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
-      const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
-      this.scenes.set(key, (sc = buildScene({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])])));
-      thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
+  scene(id = this.state.room, key?: string): Scene {
+    if (this.standing?.id === id && !key) return this.standing.sc;
+    key ??= this.sceneKey(id);
+    const sc = this.scenes.get(key);
+    if (sc) return sc;
+    // (If it has been begun already, what there is left of it.)
+    const work = this.drawing.get(key) ?? this.draws(id, key);
+    for (;;) {
+      const step = work.next();
+      if (step.done) return step.value;
     }
+  }
+  /** What `f` does or finds out, the place it is in being looked up once and not each time it is asked after (which is dear: see sceneKey). */
+  holding<T>(f: () => T): T {
+    if (this.standing) return f();
+    this.standing = { id: this.state.room, sc: this.scene() };
+    try {
+      return f();
+    } finally {
+      this.standing = null;
+    }
+  }
+  private standing: { id: string; sc: Scene } | null = null;
+  /** The scenes that have been begun and not finished (see src/ahead.ts). */
+  private drawing = new Recent<Generator<void, Scene>>(4);
+  /** The same a little at a time, to have it ready before anybody comes there. */
+  *sceneSoon(id: string, key = this.sceneKey(id)): Generator<void> {
+    if (!this.scenes.has(key) && !this.drawing.has(key)) this.drawing.set(key, this.draws(id, key));
+    while (!this.scenes.has(key) && this.drawing.has(key) && !this.drawing.get(key)!.next().done) yield;
+  }
+  private *draws(id: string, key: string): Generator<void, Scene> {
+    const def = roomOf(this.content, id)!.scene;
+    // The player's own fire, or its ashes, is part of the picture where it was made.
+    const fire = campProps(this, id);
+    // Prints stand out to eyes made clear by a draught, or by the Light spell.
+    const plain = sharpEyed(this);
+    const thaw = thawDrawn(this, id, def.kind);
+    // Whatever was made of snow is gone by the summer.
+    const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
+    const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
+    const sc = yield* building({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])]);
+    thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
+    this.scenes.set(key, sc);
+    this.drawing.delete(key);
     return sc;
   }
 
@@ -1097,7 +1125,7 @@ export class Sim {
     settleTick(this);
     if (this.state.tick % 20 === 0) countryOf(this)?.tick(this);
     howls(this);
-    updateCombat(this);
+    this.holding(() => updateCombat(this));
     if (p.dead) return;
     this.checkTriggers();
   }

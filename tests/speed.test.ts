@@ -34,6 +34,7 @@ describe('speed', () => {
       expect(near.at(x, y)).toBeCloseTo(vnoise(x, y, 7), 12);
       expect(many.at(x, y)).toBeCloseTo(fbm(x, y, 7, 3), 12);
     }
+    for (const [x0, dx, y] of [[7.3, 0.015, 1.7], [0, 0.16, 90.2], [-3, 0.4, -2.5]]) many.along(new Float64Array(320), x0, dx, y).forEach((v, i) => expect(v).toBeCloseTo(many.at(i * dx + x0, y), 12));
   });
 
   it('keeps the things last used, and no more', () => {

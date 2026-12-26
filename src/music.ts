@@ -8,18 +8,28 @@ type Ctx = BaseAudioContext;
 /** How long the great stone room rings, in seconds. */
 const HALL = 3;
 
+const BURST = 64;
+/** A moment of noise, so loud. (From a little arithmetic: a browser's own dice are dear, thrown so many times.) */
+function burst(d: Float32Array, i: number, dice: number, loud: number): number {
+  for (const end = Math.min(d.length, i + BURST); i < end; i++) {
+    dice = (Math.imul(dice, 1664525) + 1013904223) | 0;
+    d[i] = dice * loud;
+  }
+  return dice;
+}
+
 /** The sound of that room from its `from`th second on: a burst of noise, dying away, worked out a little of it at a time. */
 function* ringing(buf: AudioBuffer, from: number): Generator<void> {
   const n = buf.sampleRate * HALL;
   // What a browser would even the whole of it out to (this noise has a mean square of 1/3, dying as the power of 5.2).
   const even = (0.00125893 * (44100 / buf.sampleRate)) / Math.sqrt(1 / 3 / 6.2);
+  let dice = (Math.random() * 2 ** 32) | 0;
   for (let c = 0; c < 2; c++) {
     const d = buf.getChannelData(c);
-    // (How loud it still is, worked out now and then and not for each of a quarter of a million moments.)
-    for (let i = 0, loud = 0; i < d.length; i++) {
-      if (!(i & 63)) loud = even * Math.pow(Math.max(0, 1 - (from * buf.sampleRate + i) / n), 2.6);
-      d[i] = (Math.random() * 2 - 1) * loud;
-      if (!((i + 1) & 16383)) yield;
+    for (let i = 0; i < d.length; i += BURST) {
+      // (How loud it still is, worked out now and then and not for each of a quarter of a million moments.)
+      dice = burst(d, i, dice, (even / 2 ** 31) * Math.pow(Math.max(0, 1 - (from * buf.sampleRate + i) / n), 2.6));
+      if (!((i + BURST) & 16383)) yield;
     }
   }
 }

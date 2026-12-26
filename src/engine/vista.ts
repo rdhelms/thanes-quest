@@ -49,7 +49,7 @@ function standing(p: Prospect): Item[] {
   return out.sort((a, b) => b.v - a.v);
 }
 
-function land(sc: Scene, p: Prospect, hz: number): void {
+function* land(sc: Scene, p: Prospect, hz: number): Generator<void> {
   if (sc.bare) return;
   const far = (sc.far ??= new Uint8Array(PW * PH));
   const eye = p.height(0, 0) + 1;
@@ -65,6 +65,7 @@ function land(sc: Scene, p: Prospect, hz: number): void {
     far[i] = Math.min(127, Math.max(1, Math.round(v * 15))) + (h > 2.4 ? HIGH : 0);
   };
   const stands = standing(p);
+  yield;
   let next = 0;
   // Is this point on the water? Rivers run from the middle of one side of a cell, by its middle, to another.
   const wet = (u: number, v: number): boolean => {
@@ -96,20 +97,27 @@ function land(sc: Scene, p: Prospect, hz: number): void {
     return out;
   };
   const [grain, ledge, split] = [new NearFbm(p.seed + 95, 2), new Near(p.seed + 96), new Near(p.seed + 97)];
-  const highs = rows.map(at);
+  const highs: Float64Array[] = [];
+  for (const v of rows) {
+    highs.push(at(v));
+    if (!(highs.length % 8)) yield;
+  }
   // Where each row comes to up the picture, walls and all; and where all the rows nearer than it do, past which none of it shows.
   const walls = rows.map(() => new Float32Array(PW));
   const tops = rows.map(() => new Float64Array(PW));
-  for (let i = 0; i < rows.length; i++)
+  for (let i = 0; i < rows.length; i++) {
     for (let x = 0; x < PW; x++) {
       walls[i][x] = p.wall(((x - PW / 2) / FOCAL) * rows[i], rows[i]);
       tops[i][x] = row(highs[i][x] + walls[i][x] * WALL, rows[i]);
     }
+    if (i % 8 === 7) yield;
+  }
   const hides = rows.map(() => new Int16Array(PW));
   for (let i = rows.length - 1; i >= 0; i--) for (let x = 0; x < PW; x++) hides[i][x] = i + 1 < rows.length ? Math.min(hides[i + 1][x], Math.floor(tops[i + 1][x])) : sc.walkTop + 2;
   /** Where the row beyond came to, up the picture: a crest is where the next comes higher. */
   const beyond = new Float64Array(PW).fill(PH);
   for (let i = 0; i < rows.length; i++) {
+    if (i % 4 === 3) yield;
     const v = rows[i];
     const nearer = i + 1 < rows.length ? rows[i + 1] : 0.5;
     const [now, above] = [highs[i], i ? highs[i - 1] : null];
@@ -200,7 +208,7 @@ function land(sc: Scene, p: Prospect, hz: number): void {
 }
 
 /** What lies on the snow of a place, or shows through it. */
-function ground(sc: Scene, v: string, seed: number): void {
+function* ground(sc: Scene, v: string, seed: number): Generator<void> {
   const top = sc.walkTop;
   const each = (paint: (x: number, y: number, i: number, t: number) => void): void => {
     for (let y = top; y < PH; y++) for (let x = 0; x < PW; x++) {
@@ -214,6 +222,7 @@ function ground(sc: Scene, v: string, seed: number): void {
   each((x, y, i) => {
     sc.shade[i] = clamp(sc.shade[i] + tone + (tilt * (x - 160)) / 160 + (broad.at(x * 0.012, y * 0.05) - 0.5) * 0.34, 0.8);
   });
+  yield;
   if (v === 'ribbed') {
     // Cut into ribs by the wind, all lying one way.
     const slant = hash2(seed, 3, 3) < 0.5 ? 0.35 : -0.35;
@@ -282,7 +291,7 @@ function ground(sc: Scene, v: string, seed: number): void {
 }
 
 /** A river through a place, under ice that bears: from point to point, wider the nearer it is. */
-function stream(sc: Scene, pts: [number, number][], seed: number): void {
+function* stream(sc: Scene, pts: [number, number][], seed: number): Generator<void> {
   if (sc.bare || !pts.length) return;
   // Round the bend, not at a corner.
   const line: [number, number][] = [];
@@ -299,7 +308,9 @@ function stream(sc: Scene, pts: [number, number][], seed: number): void {
   for (const [a, b] of line)
     for (let y = Math.max(top, Math.floor(b - 18)); y < Math.min(PH, b + 18); y++)
       for (let x = Math.max(0, Math.floor(a - 42)); x < Math.min(PW, a + 42); x++) off[y * PW + x] = Math.min(off[y * PW + x], (x - a) ** 2 + ((y - b) * 2.3) ** 2);
+  yield;
   for (let y = top; y < PH; y++) {
+    if (y % 32 === 31) yield;
     const w = 11 + 13 * ((y - top) / (PH - top));
     for (let x = 0; x < PW; x++) {
       const d = off[y * PW + x];
@@ -319,7 +330,7 @@ function stream(sc: Scene, pts: [number, number][], seed: number): void {
 Object.assign(LAYERS, {
   land: (sc, l, def) => {
     const view = viewFrom(String(l.from));
-    if (view) land(sc, view, def.horizon ?? 60);
+    return view ? land(sc, view, def.horizon ?? 60) : undefined;
   },
   ground: (sc, l) => ground(sc, String(l.v), Number(l.seed)),
   stream: (sc, l) => stream(sc, (l.pts ?? []) as [number, number][], Number(l.seed)),

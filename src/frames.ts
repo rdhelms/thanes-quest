@@ -4,6 +4,7 @@
 // a phone's processor (and its battery) rests in between.
 
 const each: ((now: number) => void)[] = [];
+const spare: ((until: number) => void)[] = [];
 let until: () => number = () => 16;
 let asked = false;
 let timer = 0;
@@ -13,7 +14,12 @@ export function everyFrame(f: (now: number) => void): void {
   each.push(f);
 }
 
-/** The same, but no more often than every so many milliseconds. */
+/** Run this between one frame and the next, when there is time left over: `until` is when that runs out. */
+export function betweenFrames(f: (until: number) => void): void {
+  spare.push(f);
+}
+
+/** Like `everyFrame`, but no more often than every so many milliseconds. */
 export function everySoOften(ms: number, f: () => void): void {
   let last = -Infinity;
   // (A little early is on time: frames come when they come.)
@@ -34,7 +40,13 @@ function go(now: number): void {
     for (const f of each) f(now);
   } finally {
     // Up a little before it is due, to be in time for the refresh it falls on.
-    if (!asked) timer = window.setTimeout(soon, Math.max(0, until() - 8));
+    if (!asked) {
+      const rest = Math.max(0, until() - 8);
+      const due = performance.now() + rest;
+      timer = window.setTimeout(soon, rest);
+      // (Once this frame is on the screen, not before it.)
+      if (spare.length) setTimeout(() => !asked && spare.forEach((f) => f(due)));
+    }
   }
 }
 
