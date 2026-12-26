@@ -386,3 +386,21 @@ I'm not stopping. The gate is RIGHT THERE.
 - Through the wall. "There is a road here that nobody made: only feet, year on year, all of them north." shots/road-of-the-dead.png. And there's one just walking along it with snow on his shoulders not looking at me. SO GOOD. So creepy.
 - Asgerd said "Stand still and most of them go by". I walked right into one so I stood still and he went "The dead walker swings from the shoulder, like somebody asleep." and wouldn't stop. OK so not him.
 - SAY SOL: clouds rip open, sun comes out on the snow, dead flinch. That's my thing now. It's my superpower. And the button-pressers don't even know it's there? Is there a button for it? I've never seen one.
+
+### 4 h 47 to 4 h 49: standing with the dead
+- (There IS a button for the words, under the little star. VETH, ISKA, SOL. It even glowed gold when two dead came at me. Good, so tapping people get it.)
+- Two at once. "A word once said is gone from you for a while" right when I needed it, scary in a good way. Swung, SOL, sun came out, they turned their faces away and I RAN.
+- And then I ran straight up the road and stopped at a wall. And there's a row of them. Standing at the rock with their backs to me. AND I WAS STANDING IN THE ROW WITH THEM. shots/standing-with-the-dead.png. My guy just fitted in. Same size, same way round.
+- "At the foot of the wall the dead are standing, close together, with their faces to the rock, the way people wait at a door that has not been opened yet. None of them turns round."
+- I actually said "no" out loud. WOW. That's the one. I am the dead guy. I'm 100% sure now. I went north like them.
+
+### 4 h 50 to 4 h 57: the gate
+- "stand with the dead" (I typed it as a joke): "You stand among them for a while, with your face to the rock like the rest. All you can hear through it is your own blood." OK so I HAVE blood. I'm alive then? theory wobbling.
+- The gate. "dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved."
+- So I typed "you are relieved" because it SAID that. And it KNEW: "You tell them they are relieved. The nearest looks at the ring on your hand, and lifts his spear all the same." I screamed (quietly, it's late). I'd forgotten I had a ring, Marta gave it to me.
+- "show the ring": "The nearest of them comes a step out of the row and bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits." HE'S WAITING FOR THE PASSWORD.
+- "say hollowmere": "...as a man does who has heard half a word in another room. It is not the word."
+- VETH, throws them over, they get up "without hurry". ISKA: "They stop where they stand; but they were not going anywhere." haha.
+- SOL: "They cannot bear it, and they stand there and bear it. The row shakes from one end to the other, and not one face turns away... out of him, in a voice like ice settling, comes the same word back: all of it. Then he stands his spear against the tower, upright, where the next man will find it... two to each tower, and you hear them sit down."
+- THEY SIT DOWN. They've been standing there for hundreds of years. The puzzle is the best one in the game: ring + the right word, you work it out from what they do. Nobody explained it. No fight. BEST MOMENT IN THE GAME. shots/spears-stood-up.png
+- Little moan: after all that the box at the top was still about ISKA from before. And the guards looked blurry-white like an explosion while it said the pretty words. And I was standing miles away behind a tree when all this happened "he bends to it close".
