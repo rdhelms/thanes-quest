@@ -125,7 +125,7 @@ class Sheet {
 const MOODS: Record<Mood, { inner: number; brow: number; lid: number; mouth: number; lines?: number }> = {
   plain: { inner: 0, brow: 0, lid: 0, mouth: 0 },
   warm: { inner: 0, brow: -0.4, lid: 0.3, mouth: 1 },
-  glad: { inner: 0, brow: -1, lid: 1, mouth: 2 },
+  glad: { inner: 0, brow: -0.8, lid: 0, mouth: 2 },
   grief: { inner: 2, brow: 0, lid: 0.6, mouth: -2, lines: 1 },
   worn: { inner: 0.8, brow: 0.3, lid: 1, mouth: -0.6, lines: 1 },
   worry: { inner: 1.6, brow: -0.6, lid: 0, mouth: -1 },
@@ -137,6 +137,13 @@ const MOODS: Record<Mood, { inner: number; brow: number; lid: number; mouth: num
 
 /** Skin and hair have more steps to them close to than on a figure across the square. */
 const CLOSE: Partial<Record<RampName, RampName>> = { skin: 'flesh', brown: 'chestnut', red: 'ginger' };
+
+/**
+ * A grin, and a child's: the corners a row up, one band of teeth, the red under it, and the lower lip.
+ * It is set down whole. A curve worked out at this size comes out as fangs, or as a face on a button.
+ */
+const GRIN = ['o       o', ' dTTTTTd ', '  drrrd  ', '   lll   '];
+const SMALL_GRIN = ['o     o', 'dTTTTTd', ' drrrd ', '  lll  '];
 
 const has = (s: FaceSpec, m: Mark): boolean => !!s.marks?.includes(m);
 
@@ -307,7 +314,7 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
   const big = s.eyeSize ?? 1;
   const gap = s.gap ?? 5;
   const iris: [number, number] = [R[!s.eyes || s.eyes === 'brown' ? 'leather' : s.eyes], !s.eyes || s.eyes === 'brown' ? 1 : 0.55];
-  const lid = m.lid > 2 ? 3 : Math.min(mood === 'glad' ? 2 : 1.4, m.lid + (s.lids ?? 0) * 0.5);
+  const lid = m.lid > 2 ? 3 : Math.min(mood === 'glad' ? 0.4 : 1.4, m.lid + (s.lids ?? 0) * 0.5);
   const red = has(s, 'red-eyed') || mood === 'grief';
   for (const k of [-1, 1]) {
     const ex = cx + k * gap - 0.5;
@@ -316,9 +323,9 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
     const look = Math.round((s.looks ?? 0) * 1);
     const dark = light - (k > 0 ? 0.08 : 0);
     if (lid >= 1.5) {
-      // Shut: a line, turned down asleep, and up in a smile.
-      for (let x = x0; x <= x1; x++) S.put(x, eyeY + (mood === 'glad' ? (x === x0 || x === x1 ? 1 : 0) : x === x0 || x === x1 ? 0 : 1), skin, 0.08);
-      if (mood !== 'glad') for (let x = x0; x <= x1; x++) S.dim(x, eyeY - 1, 0.06);
+      // Shut: a line, turned down.
+      for (let x = x0; x <= x1; x++) S.put(x, eyeY + (x === x0 || x === x1 ? 0 : 1), skin, 0.08);
+      for (let x = x0; x <= x1; x++) S.dim(x, eyeY - 1, 0.06);
     } else {
       const tall = (big === 2 ? 4 : 3) - (lid >= 0.8 ? 1 : 0) + (lid < -0.5 ? 1 : 0);
       const y0 = eyeY + (lid >= 0.8 ? 0 : -1) - (lid < -0.5 ? 1 : 0) - (big === 2 ? 1 : 0);
@@ -365,16 +372,20 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
   const my = Math.round(noseEnd + (chin - noseEnd) * 0.46);
   const mw = s.mouth ?? 4;
   const lips = s.lips ?? 1;
-  const wide = mood === 'glad' ? Math.round(mw) : mood === 'stern' || mood === 'numb' ? mw - 0.5 : mw;
+  const wide = mood === 'stern' || mood === 'numb' ? mw - 0.5 : mw;
   const curl = (x: number): number => (m.mouth > 0 ? m.mouth * (0.35 - 1.05 * (Math.abs(x) / wide) ** 2) : Math.abs(x) > wide - 1.6 ? Math.min(1, -m.mouth) : 0);
+  const grin = new Set<number>();
   if (mood === 'glad') {
-    // Open, with the teeth in it.
-    for (let x = -wide; x <= wide; x++) {
-      const y = Math.round(my + curl(x) - 0.4);
-      const deep = Math.round(2.4 * (1 - (Math.abs(x) / wide) ** 2));
-      S.put(cx + x - 0.5, y, skin, 0.16);
-      for (let j = 1; j <= deep; j++) S.put(cx + x - 0.5, y + j, j === 1 ? R.cream : R.red, j === 1 ? 0.8 : 0.1);
-      if (deep) S.put(cx + x - 0.5, y + deep + 1, lips > 1 ? R.blush : skin, lips > 1 ? 0.3 : light - 0.24);
+    const rows = s.small ? SMALL_GRIN : GRIN;
+    const key: Record<string, [number, number]> = { d: [skin, 0.1], o: [skin, 0.3], l: lips > 1 ? [R.blush, 0.34] : [skin, light - 0.2], T: [R.cream, 0.86], r: [R.blush, 0.02] };
+    const x0 = Math.floor(cx - 0.5) - (rows[0].length - 1) / 2, y0 = my - 1;
+    S.stamp(x0, y0, rows, key);
+    rows.forEach((r, y) => [...r].forEach((c, x) => c !== ' ' && grin.add((y0 + y) * FW + x0 + x)));
+    // It is in the cheeks that it shows, too: lifted, with a fold from the nose round each.
+    for (const k of [-1, 1]) {
+      const from = nw + 1.6, to = (rows[0].length - 1) / 2 + 1.6, n = my - 1 - noseEnd;
+      for (let i = 0; i <= n; i++) crease(cx + k * (from + (to - from) * Math.sin((i / n) * Math.PI / 2)) - 0.5, noseEnd + i, 0.12);
+      for (let y = -1; y <= 1; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) < 3) S.dim(cx + k * (gap + 1.2) + x - 0.5, noseEnd - 1 + y, 0.08);
     }
   } else
     for (let x = -Math.floor(wide); x <= Math.floor(wide); x++) {
@@ -384,8 +395,8 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
       if (lips && Math.abs(x) < wide - 1) S.put(cx + x - 0.5, y + 1, lips > 1 ? R.blush : skin, lips > 1 ? 0.3 : light - 0.2);
       if (Math.abs(x) < wide - 1.6) S.dim(cx + x - 0.5, y + 3, -0.12);
     }
-  // A smile folds the cheeks.
-  if (m.mouth > 0.5) for (const k of [-1, 1]) for (let i = 0; i < 4; i++) crease(cx + k * (wide + 1.4 + (i > 0 && i < 3 ? 0.6 : 0)), my - 3 + i, 0.14);
+  // Less of a smile folds the cheeks, too.
+  if (mood === 'warm') for (const k of [-1, 1]) for (let i = 0; i < 4; i++) crease(cx + k * (wide + 1.4 + (i > 0 && i < 3 ? 0.6 : 0)), my - 3 + i, 0.14);
   if (mood === 'grief' || mood === 'worry') for (const k of [-1, 1]) crease(cx + k * (wide + 0.6), my + 2, 0.18);
 
   // --- the beard
@@ -406,7 +417,7 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
         if (y < line && a < h - 1.6) continue;
         if (y < eyeY + 5 && a < h - 1.4) continue;
         const l = lip(d);
-        if (a < wide - 0.4 && y >= Math.floor(l) && y <= Math.floor(l) + (mood === 'glad' ? 3 : 1)) continue;
+        if (mood === 'glad' ? grin.has(y * FW + x) : a < wide - 0.4 && y >= Math.floor(l) && y <= Math.floor(l) + 1) continue;
         if (kind === 'whiskers' && a < wide + 0.4 && y < l) continue;
         if (kind === 'stubble') {
           if ((x + y * 2) % 3 === 0 || hash2(x, y, seed) > 0.6) S.dim(x, y, -0.15);
