@@ -404,7 +404,14 @@ the game:
   in `src/game/data/country.ts` and `seasons.ts`. `npm run qa -- year` plays a year of it, idle and
   busy, and checks that it is all so; `npm run qa -- trade` runs what there is of things for a year, and
   says what ran short, who saw to it, and what never mattered; `SEASON=summer npm run qa -- thaw` reads every place in a
-  season.
+  season. The picture keeps up: the snow goes, grass and barley come, leaves turn, and it snows again
+  (`src/engine/thaw.ts` for the ground, `yearly.ts` for what each season brings). `npm run qa -- drawn dir`
+  holds every place, in each season and state, against what is said of it.
+- **Faces, not in the live game yet.** `npm run dev` shows whoever is speaking beside their words, painted
+  in code from parts, and changed by how things stand with them: cold, grief, relief, the years. They wait
+  to be looked over (the line that fetches `src/game/faces.ts` in `src/main.ts`). Whose is whose is in
+  `src/game/data/faces.ts`; anybody not in it has a face made from their figure.
+  `npm run qa -- faces dir` reads what everybody says, and fails if a face gives it the lie.
 - **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
   drove road, each in four stages of stone, timber, iron, hide and pitch, some of them barred by a
   season. It is in no list until it is taken up, where it stood. People who have been helped come and
@@ -454,7 +461,7 @@ add up to renown, the one score, and each step up in it gives more health, stami
 then. The working of it, and of what is new since you last looked, is in `src/engine/goals.ts`.
 Nothing earned, learned or explained is ever shown over a scene: it waits for the next quiet beat (a
 talk over, a few steps walked on, some seconds of nothing), which is seldom more than a minute
-(`Shell.between`; `npm run qa -- pops dir` plays every scene to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.
+(`Shell.between`, and `quiet` for the number in the bar; `npm run qa -- pops dir` plays every scene to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.
 
 `feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
 end) opens a box for a few words to whoever makes the game. The world waits while it is open.
@@ -481,7 +488,8 @@ dependency is Sentry's browser SDK, for crash reports.
 **It is fetched in parts.** The first is the engine with the title and the first words
 (`src/game/front.ts`). The whole of the game (`src/whole.ts`) and what is under the ground
 (`src/game/under.ts`), and what goes on once the story is over (`src/game/after.ts`), follow at
-once, while those are read; then the map and the crash reports.
+once, while those are read; then the words and pictures of the spring and after
+(`src/game/spring.ts`), the map and the crash reports.
 All of them come within the first seconds, wanted or not, so an open page plays on with the line
 lost. Nothing in the world moves while a part it needs is missing: the player is told, and it is asked
 for again until it comes (`src/parts.ts`; `wanting` in `src/engine/shell.ts`). What each part may weigh
@@ -524,7 +532,8 @@ src/engine/          the engine; nothing in here knows about this particular gam
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
   brew.ts            what grows wild: tasting, smelling, brewing, draughts and what they do
-  thaw.ts            how far the thaw has come at each place, once the winter has broken
+  thaw.ts yearly.ts  how far the thaw, and the year, has come at each place; what the seasons bring to a picture
+  face.ts faces.ts   people's faces: how one is painted, and which goes with a box of words
   heard.ts           what can be heard, and from where; the howling of real wolves; LISTEN
   wildlife.ts        what lives wild: animals' hours and habits, herds, snares, fishing, watching
   tune.ts            the notation tunes are written in
@@ -722,6 +731,8 @@ npm run qa -- fuzz       # random keys and commands for 100,000 ticks: any crash
 npm run qa -- country    # what the frontier generates: kinds of country, creatures, finds
 npm run qa -- cut        # every line drawn in one row: any that is cut off
 npm run qa -- sights     # what is seen far off and what shuts each side: any that is not there, or not so
+npm run qa -- drawn dir  # every place in every season and state (RINGS=9 further out, PART=1/4): any picture not as it is told
+npm run qa -- faces dir  # every face that comes up with what people say: any that smiles over a grave, or lacks the beard it is told with
 npm run qa -- orun       # every place people have been: any where ORUN has only its stock line
 npm run qa -- corpus     # every line any play tester ever typed, typed again where it was typed: none may get a refusal it does not deserve
                          # (tests/corpus, made by tools/playtest/harvest.cjs; PART=1/4, TESTER=name, ALL=1 shows the fair refusals)

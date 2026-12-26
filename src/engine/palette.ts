@@ -44,6 +44,16 @@ const RAMPS = {
   ember: ['#3a2420', '#6a3c2c', '#985a38', '#c4824c', '#e8b070'],
   /** A pale coat by moonlight, against blue snow: night does not dim it, or a white bear would be lost on it. */
   moon: ['#59678c', '#aebcd8', '#d3deee', '#f4f8fd'],
+  /** Skin seen close to, in a face (see face.ts): more steps than a figure across the square has room for. */
+  flesh: ['#43231f', '#6b3d30', '#8f5945', '#b87858', '#cf9272', '#e2ab88', '#f0c3a0', '#fadcc0'],
+  /** The same with the blood gone out of it: the old, the cold and the sick. */
+  wan: ['#3a2a2a', '#64504c', '#8c7269', '#b09488', '#cdb5a6', '#e0ccbe', '#f0e2d8'],
+  /** Blood in the cheeks. */
+  blush: ['#a34c40', '#d07a66', '#e89c88'],
+  /** Red hair, seen close to. */
+  ginger: ['#4c1610', '#86301a', '#b84e28', '#e0834a'],
+  /** And brown. */
+  chestnut: ['#2c1910', '#4c2d1a', '#704628', '#94643c', '#b98a58'],
 } as const;
 
 export type RampName = keyof typeof RAMPS;

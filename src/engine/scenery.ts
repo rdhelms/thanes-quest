@@ -573,6 +573,15 @@ function sheep(sc: Scene, p: P): void {
   for (let py = y - 13; py <= y - 8; py++)
     for (let px = -3; px <= 2; px++)
       if ((px / 3) ** 2 + ((py - (y - 10.5)) / 2.8) ** 2 < 1) sc.put(x + dir * 9 + px, py, R.fur, px < 0 ? 0.3 : 0.18, y);
+  // v: 'shorn' has had the wool off: thin, and pink through what is left.
+  if (p.v === 'shorn')
+    for (let py = y - 13; py <= y - 3; py++)
+      for (let px = x - 9; px <= x + 9; px++) {
+        const i = py * PW + px;
+        if (px < 0 || px >= PW || sc.pri[i] !== y || sc.ramp[i] !== R.white) continue;
+        if (py > y - 5 || py < y - 10) sc.put(px, py, R.cream, 0.25, y);
+        else sc.put(px, py, R.cream, 0.8 - 0.05 * (py - y + 10), y);
+      }
   sc.blockEllipse(x, y - 1, 9, 2.5);
 }
 
@@ -886,9 +895,9 @@ function doorway(sc: Scene, p: P): void {
     }
   sc.put(x + 6, y - 17, R.metal, 0.85, y);
   sc.put(x + 6, y - 16, R.metal, 0.5, y);
-  // Snow-light under the door, and a little snow blown in across the threshold: the way out.
+  // Light under the door; and, in the winter, a little snow blown in across the threshold: the way out.
   for (let px = x - 9; px <= x + 9; px++) sc.put(px, y - 1, R.snow, 0.9, y);
-  for (let dy = 0; dy < 4; dy++)
+  if (p.v !== 'dry') for (let dy = 0; dy < 4; dy++)
     for (let px = x - 9 + dy * 2; px <= x + 9 - dy * 2; px++) if (hash2(px, y + dy, 613) > 0.25 + dy * 0.15) sc.put(px, y + dy, R.snow, 0.78 - dy * 0.1, 0);
 }
 

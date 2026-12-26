@@ -1259,7 +1259,7 @@ function bookstack(sc: Scene, p: P): void {
 
 /**
  * A small deep-set window: sill, frame and four panes, with the tarn under snow outside and frost
- * in the corners of the glass.
+ * in the corners of the glass. v: 'night', or 'thaw', 'summer' or 'autumn' with the tarn open.
  */
 function hutwindow(sc: Scene, p: P): void {
   const { x, y } = p;
@@ -1291,6 +1291,9 @@ function hutwindow(sc: Scene, p: P): void {
       const ridge = ly < h * 0.42 + 3 * vnoise(px * 0.2, 1, 351);
       let ramp = sky ? R.sky : ridge ? R.snow : R.ice;
       let s = sky ? 0.75 + 0.2 * (ly / h) : ridge ? 0.6 : 0.62 + 0.2 * vnoise(px * 0.3, py * 0.5, 352);
+      // With the winter over it is water, and the bank of it green or gone over.
+      const past = p.v === 'thaw' || p.v === 'summer' || p.v === 'autumn';
+      if (past && !sky) [ramp, s] = ridge ? [p.v === 'summer' ? R.green : R.thatch, 0.5] : [R.water, 0.6 + 0.3 * vnoise(px * 0.3, py * 0.9, 352)];
       // After dark the same three things, with hardly any light on them.
       if (p.v === 'night') [ramp, s] = [sky ? R.water : R.blue, s * (sky ? 0.2 : 0.75)];
       // Frost creeping in from the corners of each pane.
@@ -1298,7 +1301,7 @@ function hutwindow(sc: Scene, p: P): void {
       const ph = h / 2;
       const cxp = Math.min(lx % pw, pw - 1 - (lx % pw));
       const cyp = Math.min(ly % ph, ph - 1 - (ly % ph));
-      if (cxp + cyp + 3 * hash2(px, py, 353) < 4.2) {
+      if (!past && cxp + cyp + 3 * hash2(px, py, 353) < 4.2) {
         ramp = R.white;
         s = (0.85 + 0.15 * hash2(px, py, 354)) * (p.v === 'night' ? 0.5 : 1);
       }

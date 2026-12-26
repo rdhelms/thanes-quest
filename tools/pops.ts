@@ -5,7 +5,8 @@
 // to stand. Nothing that waits may be shown over a scene of the story at all; nor, anywhere else,
 // before what was last said there is over, by a few steps away from it or some seconds of nothing;
 // and no mark is put on a button until the player has walked on. Then the other half of it: it must
-// come. Going about in the same place, and then out on the open road, it may be no more than a minute
+// come. Points are held to the same, down to the number in the bar: it does not go up under a scene.
+// Going about in the same place, and then out on the open road, it may be no more than a minute
 // late, unless something is going on there all that while that it must be kept off.
 //
 //   npm run qa -- pops <dir>    <dir>: states kept by STATES=<dir> npm test (PART=1/4 does a quarter; VERBOSE=1 lists what was played)
@@ -54,6 +55,7 @@ export function popsOver(s: Stage, boards: boolean): string[] {
   let spot = [0, 0];
   let parted = false;
   let said = false;
+  let number = shell.renownShown;
   const tick = (): void => {
     const [had, room] = [inside.waitingTurn.length, sim.state.room];
     const read = !!shell.modal;
@@ -76,6 +78,14 @@ export function popsOver(s: Stage, boards: boolean): string[] {
     // A scene that has taken the player off somewhere is judged by where they are.
     const alone = since >= 50 && sim.room.scene.kind === 'outdoor' && !sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead') && !sim.rs.actors.some((a) => a.kind === 'npc');
     const over = since >= (parted ? 10 : said ? 150 : 50) || (since >= 40 && Math.hypot(sim.p.x - spot[0], (sim.p.y - spot[1]) * 2) > 40) || room !== sim.state.room;
+    // Points among them: nor may the number in the bar go up under a scene, nor what was given its turn
+    // before one began be put on the screen in the middle of it.
+    const quiet = shell.quiet;
+    if (shell.renownShown !== number && !quiet) wrong.push(`${s.id}: after "${doing}", the renown in the bar goes up in the middle of it`);
+    number = shell.renownShown;
+    shell.gains = [{ t: 'gain', k: 'points', points: 1 }];
+    if (shell.nextGain() && (kept && shell.hushed || shell.modal || shell.talking)) wrong.push(`${s.id}: after "${doing}", points float up over it`);
+    shell.gains = [];
     if (inside.waitingTurn.length < had && !alone && (kept || !over)) wrong.push(`${s.id}: after "${doing}", something earned comes up over it`);
     if (read && shell.settled && !shell.modal) wrong.push(`${s.id}: after "${doing}", marks go up on the buttons while the last box is still being taken in`);
   };

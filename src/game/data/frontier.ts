@@ -97,6 +97,7 @@ const sights: SightDef[] = [
     id: 'watcher', name: 'The Watcher', biomes: ['open', 'crags'], minDepth: 3,
     seen: 'A man of snow stands alone here, facing the valley.',
     prop: { t: 'snowman', ramp: 'grey' },
+    when: [{ if: [{ flag: 'watcher.hard' }], prop: { t: 'snowman', ramp: 'grey', v: 'ice' } }],
     thing: {
       nouns: ['snowman'], try: ['look snowman'],
       lookWhen: [{ if: [{ flag: 'watcher.hard' }], look: 'A man of snow, frozen as clear and hard as a bottle, with a strip of grey blanket at his neck. He is facing the valley. The weather can do what it likes.' }],
@@ -172,6 +173,7 @@ const sights: SightDef[] = [
     seen: 'A house stands here by itself, drifted to the eaves, with no smoke at its roof.',
     untrodden: true,
     prop: { t: 'hall', w: 60, v: 'drifted' },
+    when: [{ if: [{ flag: 'sight.shuthouse' }], prop: { t: 'hall', w: 60, v: 'ajar' } }],
     thing: {
       nouns: ['hall', 'door', 'man'], reach: 60, try: ['open door', 'sleep'],
       look: 'A turf-roofed house of logs, drifted to the eaves. The door is frozen into its frame: a skin of ice runs right round it, like the seal on a jar. No smoke, and no tracks but yours.',

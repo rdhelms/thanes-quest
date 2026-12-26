@@ -121,11 +121,15 @@ function boulder(sc: Scene, p: { x: number; y: number; r: number; seed: number; 
 /**
  * A log hall under a thatched roof. `v` picks a look: as winter has it (the default), 'cold'
  * for a house with no fire in it, 'thaw' for one the snow is letting go of, and 'smoke' for the
- * smoke alone, to be added to a cold house once its fire is lit.
+ * smoke alone, to be added to a cold house once its fire is lit. 'drifted' is a house nobody has
+ * dug out, its door sealed with ice, and 'ajar' the same with the ice gone and the door a hand open. In the
+ * summer they are 'shut' and 'open', and a house with a fire in it is 'dry'.
  */
 function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): void {
   const { x, y, w } = p;
-  const thaw = p.v === 'thaw';
+  const dry = p.v === 'dry' || p.v === 'shut' || p.v === 'open';
+  const thaw = p.v === 'thaw' || dry;
+  const drifted = p.v === 'drifted' || p.v === 'ajar';
   if (p.v === 'smoke') return hallSmoke(sc, p);
   const wallH = 40;
   const roofH = Math.min(50, Math.round(w * 0.45));
@@ -148,7 +152,7 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
 
   // Stone footing and the snow banked against it
   for (let px = x - 1; px < x + w + 1; px++) {
-    const bank = thaw ? Math.floor(vnoise(px * 0.18, 1, 8) * 1.7) : 2 + Math.floor(vnoise(px * 0.18, 1, 8) * 3.5);
+    const bank = dry ? 0 : thaw ? Math.floor(vnoise(px * 0.18, 1, 8) * 1.7) : 2 + Math.floor(vnoise(px * 0.18, 1, 8) * 3.5);
     for (let py = y - 5; py < y; py++) {
       if (y - py <= bank) sc.put(px, py, R.snow, 0.82 + 0.14 * hash2(px, py, 3), y);
       else sc.put(px, py, R.rock, 0.3 + 0.28 * hash2(Math.floor((px + (py & 2 ? 3 : 0)) / 7), py >> 1, 3), y);
@@ -180,8 +184,15 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
   for (let py = y - 2; py < y + 2; py++)
     for (let px = dx0 - 5; px < dx0 + dw + 5; px++)
       sc.put(px, py, R.rock, py === y - 2 ? 0.8 : 0.5 + 0.12 * hash2(px >> 2, py, 9), y);
-  // v: 'drifted' is a house nobody has dug out: snow banked up to the eaves, all but the door.
+  // Ice right round the door, like the seal on a jar; or the dark of the room, where it stands open.
   if (p.v === 'drifted')
+    for (let py = dt - 1; py < y; py++)
+      for (let px = dx0 - 2; px < dx0 + dw + 2; px++) {
+        const seam = Math.min(px - dx0 + 1, dx0 + dw - px, py - dt + 1);
+        if (seam < 1 + 1.6 * hash2(px >> 1, py >> 1, 12)) sc.put(px, py, R.ice, 0.6 + 0.35 * hash2(px, py, 13), y);
+      }
+  if (p.v === 'ajar' || p.v === 'open') for (let py = dt; py < y - 2; py++) for (let px = dx0 + dw - 6; px < dx0 + dw; px++) sc.put(px, py, R.ink, px === dx0 + dw - 6 ? 0.4 : 0.06, y);
+  if (drifted)
     for (let px = x - 12; px < x + w + 12; px++) {
       const dc = Math.abs(px - (dx0 + dw / 2));
       const fall = px < x + 4 ? clamp(1 - (x + 4 - px) / 16) : px >= x + w - 4 ? clamp(1 - (px - x - w + 5) / 16) : 1;
@@ -239,16 +250,17 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
     for (let px = Math.floor(l); px < r; px++) {
       const u = (px - l) / (r - l);
       // How far down from the ridge the snow still lies: most of the way in winter, a ragged cap in a thaw.
-      const sl = thaw ? 0.26 + 0.5 * (fbm(px * 0.09, 2.2, 6, 3) - 0.5) : 0.68 + 0.4 * (fbm(px * 0.06, 2.2, 6, 3) - 0.5) + (px % 29 < 4 ? 0.1 : 0);
+      const sl = dry ? 0 : thaw ? 0.26 + 0.5 * (fbm(px * 0.09, 2.2, 6, 3) - 0.5) : 0.68 + 0.4 * (fbm(px * 0.06, 2.2, 6, 3) - 0.5) + (px % 29 < 4 ? 0.1 : 0);
       if (t < sl) {
         let s = 0.88 + 0.1 * vnoise(px * 0.08, py * 0.2, 2) - 0.3 * clamp((u - 0.42) / 0.58) - 0.05 * t;
         if (t > sl - 0.05) s = 0.5;
         if (py - ry < 2) s = u < 0.6 ? 1 : 0.8;
         if (py === ry || px - l < 1 || r - px <= 1) s = 0.3;
         sc.put(px, py, R.snow, s, y);
+        if (py >= 0 && py < PH && px >= 0 && px < PW) sc.roofs.push(py * PW + px);
       } else {
         // Thatch, darker where it is wet.
-        const wet = thaw ? 0.84 - 0.1 * vnoise(px * 0.3, py * 0.5, 23) : 1;
+        const wet = thaw && !dry ? 0.84 - 0.1 * vnoise(px * 0.3, py * 0.5, 23) : 1;
         sc.put(px, py, R.thatch, px - l < 1 || r - px <= 1 ? 0.1 : (0.34 + 0.4 * vnoise(px * 0.8, py * 0.12, 21) - (thaw ? 0.12 : 0.5) * (t - sl)) * wet, y);
       }
     }
@@ -256,6 +268,7 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
   for (let px = Math.floor(x - over + 1); px < x + w + over - 1; px++) {
     sc.put(px, ey, R.wood, 0.12, y);
     // Icicles along the eave; in a thaw, drops falling from it instead.
+    if (dry) continue;
     if (thaw) {
       if (hash2(px, 0, 41) > 0.82) sc.put(px, ey + 2 + Math.floor(hash2(px, 2, 41) * 9), R.ice, 0.95, y);
     } else if (hash2(px, 0, 41) > 0.6) {
@@ -272,9 +285,22 @@ function hall(sc: Scene, p: { x: number; y: number; w: number; v?: string }): vo
       sc.put(ex - 5, ry - 9, R.snow, 1, y);
     }
   }
-  if (p.v !== 'cold' && p.v !== 'drifted') hallSmoke(sc, p);
+  if (p.v !== 'cold' && !drifted && p.v !== 'shut' && p.v !== 'open') hallSmoke(sc, p);
 
   sc.blockRect(x - 3, y - 7, x + w + 3, y + 1);
+}
+
+/** The smoke of so many roofs a long way off (`d` screens), in thin threads: straight up in still air, or bent so far by the wind. */
+export function threads(sc: Scene, x: number, y: number, d: number, n: number, bent: number): void {
+  const h = Math.round(30 / d + 12);
+  for (let k = 0; k < n; k++) {
+    const x0 = x + Math.round((k - (n - 1) / 2) * (6 / d + 1));
+    for (let py = y - 2; py > y - h - (k % 3) * 3; py--) {
+      if ((py + k) % 2 && py < y - h * 0.6) continue;
+      const up = (y - py) / h;
+      sc.put(Math.round(x0 + Math.sin((py + k * 7) * 0.15) * 1.2 + bent * up ** 1.5), py, R.grey, 0.55 + 0.4 * up, 1);
+    }
+  }
 }
 
 /** Smoke from a hall's roof vent. */
@@ -284,9 +310,10 @@ function hallSmoke(sc: Scene, p: { x: number; y: number; w: number; v?: string }
   const vx = x + w * 0.5;
   // In the frost the air is too still to bend it: the smoke goes straight up. Once the snow lets
   // go there is a wind, and it leans.
-  const lean = p.v === 'thaw' ? 0.9 : 0.08;
+  const windy = p.v === 'thaw' || p.v === 'dry';
+  const lean = windy ? 0.9 : 0.08;
   for (let k = 0; k < 30; k++) {
-    const cx = vx + k * lean + Math.sin(k * 0.45) * (p.v === 'thaw' ? 2.5 : 1.2);
+    const cx = vx + k * lean + Math.sin(k * 0.45) * (windy ? 2.5 : 1.2);
     const cy = ry - 2 - k * 1.25;
     const rad = 1.6 + k * 0.17;
     for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
@@ -332,14 +359,19 @@ function spears(sc: Scene, p: { x: number; y: number }): void {
 }
 
 /** A figure of snow, built by somebody short: three lumps, two stones for eyes, and a scrap of cloth. */
-function snowman(sc: Scene, p: { x: number; y: number; ramp: number }): void {
+function snowman(sc: Scene, p: { x: number; y: number; ramp: number; v?: string }): void {
   const { x, y } = p;
+  // v: 'ice' is one frozen clear and hard.
+  const clear = p.v === 'ice';
   const ball = (cy: number, r: number): void => {
     for (let dy = -Math.ceil(r); dy <= Math.ceil(r); dy++)
       for (let dx = -Math.ceil(r); dx <= Math.ceil(r); dx++) {
         const d = Math.hypot(dx, dy * 1.08);
         if (d > r) continue;
-        sc.put(x + dx, cy + dy, R.snow, d > r - 0.9 ? 0.42 : 0.92 - 0.3 * clamp((dx + dy) / (r * 1.6) + 0.35) + 0.06 * hash2(x + dx, cy + dy, 77), y);
+        const s = d > r - 0.9 ? 0.42 : 0.92 - 0.3 * clamp((dx + dy) / (r * 1.6) + 0.35) + 0.06 * hash2(x + dx, cy + dy, 77);
+        if (!clear) sc.put(x + dx, cy + dy, R.snow, s, y);
+        // Blue right through, and a gleam down one side of it.
+        else sc.put(x + dx, cy + dy, R.sky, dx < -r * 0.3 && dx > -r * 0.65 && dy < r * 0.4 ? 1 : s - 0.32, y);
       }
   };
   ball(y - 6, 6.4);
@@ -650,7 +682,8 @@ export const PROPS: Record<string, PropImpl> = {
   },
   melt: { needs: ['w', 'h'], draw: (sc, p) => melt(sc, { x: p.x, y: p.y, w: p.w ?? 40, h: p.h ?? 12, seed: p.seed ?? 1 }) },
   spears: { draw: (sc, p) => spears(sc, p) },
-  snowman: { draw: (sc, p) => snowman(sc, { x: p.x, y: p.y, ramp: R[p.ramp ?? 'purple'] }), shadow: (sc, p) => sc.shadowEllipse(p.x + 5, p.y, 9, 2.5) },
+  threads: { draw: (sc, p) => threads(sc, p.x, p.y, 1, p.v === 'one' ? 1 : 11, p.v === 'bent' ? 14 : 0) },
+  snowman: { draw: (sc, p) => snowman(sc, { x: p.x, y: p.y, ramp: R[p.ramp ?? 'purple'], v: p.v }), shadow: (sc, p) => sc.shadowEllipse(p.x + 5, p.y, 9, 2.5) },
   well: { draw: (sc, p) => well(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 9, p.y + 1, 19, 4.5) },
   woodpile: { draw: (sc, p) => woodpile(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 24, p.y, 18, 3) },
   fence: { needs: ['x1', 'y1'], draw: (sc, p) => fence(sc, { x: p.x, y: p.y, x1: p.x1 ?? p.x + 40, y1: p.y1 ?? p.y }) },

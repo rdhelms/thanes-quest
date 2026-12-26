@@ -4,9 +4,9 @@
 
 import { LAYERS } from './layers';
 import { R } from './palette';
-import { PROPS } from './props';
+import { PROPS, threads } from './props';
 import { PH, PW, Scene } from './scene';
-import { clamp, hash2, vnoise } from './noise';
+import { clamp, fbm, hash2, vnoise } from './noise';
 import type { PropDef } from './types';
 
 type P = PropDef;
@@ -114,11 +114,44 @@ function raven(sc: Scene, p: P): void {
 }
 
 /**
+ * The old road, running straight north from the foot (x, y) for `h` rows: as wide as a cart (`w`, at
+ * its foot), and flagged. Under snow nobody has trodden there is only the lie of it to be seen, a
+ * shallow trough between two edges. v: 'flags' is with the snow going, and its stones showing through in
+ * places. It is ground, and lies under everything that stands on it.
+ */
+function oldroad(sc: Scene, p: P): void {
+  const [h, w, seed] = [p.h ?? 80, p.w ?? 40, p.seed ?? 1];
+  for (let py = Math.max(0, p.y - h); py < Math.min(PH, p.y); py++) {
+    const near = clamp((py - (p.y - h)) / h);
+    const half = (w / 2) * (0.42 + 0.58 * near);
+    for (let px = Math.floor(p.x - half - 2); px <= p.x + half + 2; px++) {
+      const i = py * PW + px;
+      if (px < 0 || px >= PW || sc.pri[i] || sc.ramp[i] !== R.snow) continue;
+      const d = px + 0.5 - p.x;
+      const a = Math.abs(d) + (vnoise(py * 0.18, d > 0 ? 1 : 2, seed) - 0.5) * 2.4;
+      if (a > half) continue;
+      // Lit from the left: the near side of the trough is in its own shadow, and the far side catches the light.
+      const rim = half - a;
+      if (rim < 2.6) [sc.ramp[i], sc.shade[i]] = [R.snow, d < 0 ? 0.52 + 0.08 * rim : 1];
+      else sc.shade[i] = clamp(sc.shade[i] * 0.93);
+      if (p.v !== 'flags' || rim < 1 || fbm(px * 0.06, py * 0.11, seed + 3, 3) > 0.5) continue;
+      // The flags: long ones, laid across, in courses that get closer together the further off they are.
+      const deep = 3 + Math.round(4 * near);
+      const row = Math.floor(py / deep);
+      const along = (d / half) * 2.5 + (row & 1 ? 0.5 : 0);
+      const seam = py % deep === 0 || Math.abs(along - Math.round(along)) < 0.09;
+      [sc.ramp[i], sc.shade[i]] = [R.rock, seam ? 0.12 : 0.42 + 0.26 * hash2(Math.floor(along + 0.5), row, seed)];
+    }
+  }
+}
+
+/**
  * Snow that hangs in the air and does not fall. A band of it right across the picture, down to y
  * and `h` deep. The far part of it (the top of the band) is so thick that the air is more snow than
  * air, and whatever is beyond shows through it as through a fog; nearer, the flakes stand apart,
  * each a small cold point, and the nearest are crystals. With `w`, a way has been pushed through
- * the middle of it, that wide: its walls stand sharp, and blue in their own shadow.
+ * the middle of it, that wide: its walls stand sharp, and blue in their own shadow. v: 'wall' is
+ * snow so thick at the foot of the band that there is no going between the flakes.
  */
 function hangsnow(sc: Scene, p: P): void {
   const h = p.h ?? 40;
@@ -139,7 +172,8 @@ function hangsnow(sc: Scene, p: P): void {
     for (let px = 0; px < PW; px++) {
       const i = py * PW + px;
       const open = inGap(px, py);
-      const edge = gap > 0 && !open && (inGap(px - 2, py) || inGap(px + 2, py));
+      const edge = gap > 0 && !open && (inGap(px - 2, py) || inGap(px + 2, py) || inGap(px - 3, py) || inGap(px + 3, py));
+      const wall = p.v === 'wall' ? clamp(1 - (p.y - py) / 40 + (vnoise(px * 0.05, 3, seed) - 0.5) * 0.5) : 0;
       // The fog: whatever is behind goes pale, as if seen through gauze, and the more so the
       // further off it is. Not in the way the word made, where the air is clear.
       if (!open && fog > 0 && sc.pri[i] <= p.y) {
@@ -151,10 +185,11 @@ function hangsnow(sc: Scene, p: P): void {
       // The flakes: far ones a single pale blue point among many, near ones apart, white, with a
       // blue shadow under them.
       const n = hash2(px, py, seed);
-      const dense = 0.03 + 0.1 * t + (edge ? 0.3 : 0);
+      const dense = 0.03 + 0.1 * t + 0.5 * wall + (edge ? (wall ? 0.9 : 0.3) : 0);
       if (n > dense) continue;
       const blue = hash2(px, py, seed + 1);
-      if (t > 0.45 || edge) sc.put(px, py, blue < 0.55 ? R.ice : R.snow, blue < 0.55 ? 0.5 + 0.3 * blue : 1, p.y);
+      if (wall && edge) sc.put(px, py, R.ice, 0.3 + 0.3 * blue, p.y);
+      else if (t > 0.45 || edge || wall > 0.1) sc.put(px, py, blue < 0.55 ? R.ice : R.snow, blue < 0.55 ? 0.5 + 0.3 * blue : 1, p.y);
       else {
         sc.put(px, py, R.snow, 1, p.y);
         sc.put(px, py + 1, R.ice, 0.45 + 0.2 * blue, p.y);
@@ -419,16 +454,7 @@ function far(sc: Scene, p: P): void {
     for (const side of [-1, 1]) for (let py = yb - h; py < yb; py++) for (let dx = 0; dx < Math.max(1, Math.round(3 / d)); dx++) put(x + side * Math.round(w * 0.3) + dx, py);
     for (let py = yb - h - Math.max(1, Math.round(4 / d)); py < yb - h; py++) for (let dx = -w / 2; dx < w / 2; dx++) put(Math.round(x + dx), py, py === yb - h - 1 ? tone : 0.9);
   } else if (p.v === 'smoke' || p.v === 'smokes') {
-    // Thin threads, straight up, in still air.
-    const n = p.v === 'smokes' ? 11 : 1;
-    const h = Math.round(30 / d + 12);
-    for (let k = 0; k < n; k++) {
-      const x0 = x + Math.round((k - (n - 1) / 2) * (6 / d + 1));
-      for (let py = y - 2; py > y - h - (k % 3) * 3; py--) {
-        if ((py + k) % 2 && py < y - h * 0.6) continue;
-        sc.put(Math.round(x0 + Math.sin((py + k * 7) * 0.15) * 1.2), py, R.grey, 0.55 + 0.4 * ((y - py) / h), 1);
-      }
-    }
+    threads(sc, x, y, d, p.v === 'smokes' ? 11 : 1, 0);
   }
 }
 
@@ -476,6 +502,7 @@ Object.assign(PROPS, {
   },
   town: { draw: town },
   raven: { draw: raven },
+  oldroad: { draw: oldroad },
   hangsnow: { draw: hangsnow },
   hollow: { draw: hollow },
   hands: { draw: hands },

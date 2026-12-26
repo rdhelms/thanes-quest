@@ -12,6 +12,8 @@
 //   npm run qa -- sights     what is seen far off and what shuts each side: is it there, and is it so?
 //   npm run qa -- solemn     (with states) by the dead, and at the big moments: is any stock joke made there, or any fitting thing refused?
 //   npm run qa -- doing      (with states) is anybody said to be doing what they cannot be, asleep, at table, or without the thing?
+//   npm run qa -- drawn      (with states) is every place, in every season and state, drawn as it is told?
+//   npm run qa -- faces      (with states) is every face as whoever it belongs to is told to be?
 //   npm run qa -- orun       every place people have been: has ORUN something true to show there?
 //   npm run qa -- gives      does any button give away the answer to something?
 //   npm run qa -- pops       (with states) does anything earned or explained ever come up over a scene?
@@ -43,6 +45,8 @@ import { kept, promises } from './promised';
 import { timesReport } from './times';
 import { newsCheck } from './news';
 import { toldCheck } from './told';
+import { drawnCheck } from './drawn';
+import { facesCheck } from './faces';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
 import { TENDER, tenderCheck } from './tender';
@@ -765,7 +769,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['front', 'posed', 'tender', 'corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'raise', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
+const MODES = ['front', 'posed', 'drawn', 'faces', 'tender', 'corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'raise', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1386,6 +1390,11 @@ if (mode === 'pops') {
   const dir = process.argv[3];
   const all = [...scenes.map((s) => ({ id: s.id, state: () => prepare(s, dir), lines: s.lines?.slice(0, 10) })), ...company(saved(dir)).map((s) => ({ ...s, state: () => s.state, lines: undefined }))].filter((_, i) => i % parts === part - 1);
   process.exitCode = popsReport(all.map((s) => ({ ...s, state: s.state() })), !!process.env.VERBOSE) ? 1 : 0;
+}
+if (mode === 'drawn' || mode === 'faces') {
+  const kept = saved(process.argv[3]).map((s): [string, GameState] => [s.name, s.state]);
+  const how = { part: process.env.PART, only: process.env.ONLY?.split(','), rings: Number(process.env.RINGS ?? 3), aloud: !!process.env.VERBOSE };
+  process.exitCode = (mode === 'drawn' ? drawnCheck(kept, how) : facesCheck(kept, how)).bad.length ? 1 : 0;
 }
 import { stuckReport } from './stuck';
 if (mode === 'stuck') process.exitCode = stuckReport(process.env.ONLY?.split(','), !!process.env.VERBOSE) ? 1 : 0;

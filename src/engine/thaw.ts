@@ -15,11 +15,11 @@
 
 import { all } from './rules';
 import { cellOf, depthOf, kindAt, parseWild } from './frontier';
-import { clamp, fbm, hash2 } from './noise';
+import { clamp, fbm, hash2, vnoise } from './noise';
 import { R } from './palette';
 import { PH, PW, type Scene } from './scene';
 import type { Sim } from './sim';
-import type { ThawDef, YearDef } from './types';
+import type { PropDef, ThawDef, YearDef } from './types';
 
 /** Has the winter broken at all? */
 export function thawing(sim: Sim): boolean {
@@ -54,7 +54,8 @@ export function thawAt(sim: Sim, id = sim.state.room): number {
   if (!t || !thawing(sim)) return 0;
   const y = yearNow(sim);
   // (As far north as the winter came from, it is never more than spring.)
-  if (y && y.season !== 'spring') return y.season === 'winter' ? 0 : t.told.includes(id) ? 2 : y.season === 'summer' ? 3 : 4;
+  if (y && t.told.includes(id)) return 2;
+  if (y && y.season !== 'spring') return y.season === 'winter' ? 0 : y.season === 'summer' ? 3 : 4;
   // A spring that has come round again starts in the valley, and is as long climbing as the first was.
   if (y?.n) {
     const c = parseWild(id) ?? cellOf(sim.content, id);
@@ -71,12 +72,12 @@ export function thawAt(sim: Sim, id = sim.state.room): number {
   return Math.min(2, high ? low - 1 : low);
 }
 
-/** The stage a place's picture is drawn at: none indoors, or where a place has its own picture of the thaw. */
-export function thawDrawn(sim: Sim, id: string, kind: string): number {
+/** The stage a place's picture is drawn at: never further gone than its words have it (ThawDef.drawn). */
+export function thawDrawn(sim: Sim, id: string): number {
   const t = sim.content.thaw;
-  if (!t || kind !== 'outdoor') return 0;
+  if (!t) return 0;
   const at = thawAt(sim, id);
-  return t.own.includes(id) && at < 3 ? 0 : at;
+  return at > 2 ? at : Math.min(t.drawn[id] ?? 2, at);
 }
 
 /**
@@ -120,6 +121,20 @@ export function turned(t: ThawDef, stage: number, text: string, turns = [...t.pl
   return text;
 }
 
+/** What each thing made for the winter is by the summer, where it is not only a matter of the snow going from it: a house nobody dug out, a man of snow. */
+const LATE: Record<string, (p: PropDef, summer: boolean) => PropDef> = {
+  hall: (p) => (p.v === 'cold' || p.v === 'smoke' ? p : { ...p, v: p.v === 'drifted' ? 'shut' : p.v === 'ajar' ? 'open' : 'dry' }),
+  snowman: (p) => (p.v === 'ice' ? p : { ...p, t: 'remains' }),
+  sheep: (p, summer) => (summer ? { ...p, v: 'shorn' } : p),
+};
+
+/** A thing as it is at a stage of the year. Indoors, that is the snow trodden in at the door, until there is none, and whatever is out of the window. */
+export function inSeason(p: PropDef, stage: number, indoors: boolean): PropDef | null {
+  if (!stage) return p;
+  if (!indoors) return stage > 2 && LATE[p.t] ? LATE[p.t](p, stage < 4) : p;
+  return p.t === 'threshold' ? null : p.t === 'doorway' ? { ...p, v: 'dry' } : p.t === 'hutwindow' && !p.v ? { ...p, v: stage < 3 ? 'thaw' : stage < 4 ? 'summer' : 'autumn' } : p;
+}
+
 /**
  * Lay the thaw over a picture that was made for winter. The ground shows through the snow in
  * patches, more of it as the thaw goes on; the snow goes from whatever it had lain on; and water
@@ -147,18 +162,21 @@ export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60):
   const was = ramp.slice();
   const lit = shade.slice();
   const off: [number, number][] = [];
+  const roof = new Set(sc.roofs);
   for (let y = 0; y < PH; y++)
     for (let x = 0; x < PW; x++) {
       const i = y * PW + x;
       if (!pri[i] || (ramp[i] !== R.snow && ramp[i] !== R.ice)) continue;
-      if (stage < 2 && fbm(x * 0.09, y * 0.12, seed + 3, 2) > 0.55) continue;
+      if (stage === 1 && fbm(x * 0.09, y * 0.12, seed + 3, 2) > 0.55) continue;
       off.push([i, under(x, y)]);
     }
   for (const [i, j] of off)
     if (j >= 0) [ramp[i], shade[i]] = [was[j], clamp(lit[j] * (0.92 + 0.2 * hash2(i % PW, (i / PW) | 0, seed)))];
+    else if (late && roof.has(i)) [ramp[i], shade[i]] = [R.thatch, clamp(0.3 + 0.4 * vnoise((i % PW) * 0.8, ((i / PW) | 0) * 0.12, 21))];
     // A heap of snow with nothing under it was a bank of turf all along.
     else if (late && pri[i] > 60) [ramp[i], shade[i]] = [was[i] === R.ice ? R.water : stage > 3 ? R.thatch : R.green, clamp(lit[i] * (stage > 3 ? 0.62 : 0.8))];
     else shade[i] *= 0.88;
+  if (stage < 1) return;
   // Birches come into leaf, and turn.
   if (late) for (const i of sc.twigs) if (ramp[i] === R.earth) [ramp[i], shade[i]] = stage > 3 ? [R.gold, clamp(shade[i] * 0.95)] : [R.green, clamp(0.45 + shade[i])];
   // Beyond the ground that can be walked on, the country goes on to the foot of the hills: the same
@@ -180,15 +198,18 @@ export function thawScene(sc: Scene, stage: number, seed: number, horizon = 60):
       if (late) {
         if (ramp[i] === R.ice) [ramp[i], shade[i]] = [R.water, clamp(0.5 + 0.34 * m + 0.18 * shade[i])];
         else if (ramp[i] === R.snow || ramp[i] === R.earth || ramp[i] === R.thatch || ramp[i] === R.green) {
-          // Paths keep their earth: what was trodden bare in the thaw stays trodden.
-          if (ramp[i] === R.earth && !pri[i] && shade[i] < 0.62 && fbm(x * 0.05, y * 0.13, seed + 11, 2) < 0.5) continue;
+          // Paths keep their earth, trodden as they are all year, with the grass coming in here and there at the edges.
+          if (ramp[i] === R.earth && fbm(x * 0.21, y * 0.4, seed + 13, 3) < 0.7) {
+            shade[i] = clamp(shade[i] * 0.9 + 0.12 * m + 0.05);
+            continue;
+          }
           const l = clamp(shade[i] / 0.86, 0.55, 1);
           const g = fbm(x * 0.045, y * 0.13 * flat, seed + 11, 3);
           const tuft = hash2(x, y, seed + 31) > 0.93 ? 0.16 : 0;
           if (stage < 4) {
             if (g < 0.3) [ramp[i], shade[i]] = [R.thatch, (0.24 + 0.4 * m) * l];
             else [ramp[i], shade[i]] = [R.green, clamp((0.42 + 0.44 * m + tuft - 0.1 * far) * l)];
-          } else if (g < 0.32) [ramp[i], shade[i]] = [R.stoneW, clamp((0.44 + 0.3 * m) * l)];
+          } else if (g < 0.27) [ramp[i], shade[i]] = [R.stoneW, clamp((0.44 + 0.3 * m) * l)];
           else if (g > 0.68) [ramp[i], shade[i]] = [R.green, clamp((0.36 + 0.3 * m) * l)];
           else [ramp[i], shade[i]] = [R.thatch, clamp((0.2 + 0.46 * m + tuft - 0.08 * far) * l)];
         }

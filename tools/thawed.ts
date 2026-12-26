@@ -45,6 +45,7 @@ const EVER: Record<string, RegExp[]> = {
 };
 /** True in any season: what the words do for a moment, names, what winters did once, and what is only good advice in one. */
 const TRUE = [
+  /snow to (?:make one of|take up)|smell of the summer they were cut in|nods at the winter|where the cold would be|Dust's only mud/,
   /runs out (over|across|from)|ice goes away|too busy to freeze|skins over with ice|icicle|Then it is winter|sun on the snow/i,
   /drift of weed|green (shine|sea|shoulder)|gone green|grey-green|roped together|thinking about winter|mud (of the bottom|much further)/i,
   /Cold Steading|Winter Firs|Cold Camp|Frost-Bit|Frost twenty|Flame, Frost|rime-ice|frozen shut/,

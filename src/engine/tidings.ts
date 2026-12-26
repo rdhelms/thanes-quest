@@ -264,7 +264,7 @@ function offer(sim: Sim, who: Listener): void {
     ...letters(sim, who).map((from) => ({ label: d.text.regards.replace('%n', nameOf(sim, from)), line: `give ${who.noun} the word from ${from}` })),
     ...worth(sim, who).map((t) => ({ label: t.row, line: `tell ${who.noun} ${t.row.toLowerCase()}` })),
   ].slice(0, 8);
-  if (rows.length) sim.emit({ t: 'choose', title: d.text.title.replace('%w', who.called), rows });
+  if (rows.length) sim.emit({ t: 'choose', title: d.text.title.replace('%w', who.called), rows, who: who.name });
   else sim.say(d.text.nothing.replace('%w', who.called));
 }
 

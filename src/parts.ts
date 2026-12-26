@@ -4,6 +4,8 @@
 //   the whole    every place, person and word, and the sound (src/whole.ts): asked for at once
 //   under        what is under the ground (src/game/under.ts): asked for as soon as the whole is here
 //   after        what goes on once the story is over (src/game/after.ts): the same
+//   spring       what is said of the country once the winter is over (src/game/spring.ts): the same
+//   faces        the faces of people as they speak (src/game/faces.ts): the same, and done without until then
 //   the map, and crash reports (chart.ts, crash.ts): once the title has been up a while
 //
 // All of them are fetched whether or not they are wanted yet, so that a visit goes on if the line is

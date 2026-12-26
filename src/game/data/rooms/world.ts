@@ -26,6 +26,7 @@ const THAW: Cond = { flag: 'thaw.home' };
 const RUNS: Cond = { thaw: 1 };
 /** Open water: summer and autumn. */
 const OPEN: Cond = { thaw: 3 };
+const SEASON = (s: 'summer' | 'autumn' | 'winter'): Cond => ({ country: `season:${s}` });
 /** Everybody is up at the hall: the night the hearth was lit, or the feast for the thaw. */
 const FEAST: Cond = { any: [{ flag: 'hall.feast' }, { flag: 'hall.thaw' }] };
 const HOME: Cond = { not: FEAST };
@@ -50,7 +51,15 @@ export const ford: RoomDef = {
     { if: [RUNS], look: 'A black river runs loud between banks of rotten ice, with whole plates of it going down on the flood. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
     { if: [LIT], look: 'A black river runs between banks of ice, too fast to freeze and too cold to cross. A plank bridge leads north, toward the smoke of eleven roofs. A signpost leans beside the path.' },
   ],
-  scene: { ...fordScene, when: ragnaFord.when },
+  scene: {
+    ...fordScene,
+    when: [
+      ...fordScene.when!,
+      ...ragnaFord.when,
+      { if: [SEASON('summer')], props: [{ t: 'onriver', x: 0, y: 126, h: 36, v: 'low' }] },
+      { if: [SEASON('autumn')], props: [{ t: 'onriver', x: 0, y: 126, h: 36, v: 'leaves' }] },
+    ],
+  },
   npcs: ragnaFord.npcs,
   things: [
     { id: 'river', nouns: ['river', 'water'], x: 160, y: 126, reach: 400, look: 'Fast, black and loud. Plates of ice ride it like cargo.' },
@@ -116,6 +125,7 @@ export const village: RoomDef = {
       { t: 'tufts', count: 40, seed: 90 },
     ],
     props: [
+      { t: 'pine', x: 137, y: 96, h: 46, seed: 5, v: 'birch' },
       { t: 'pine', x: 150, y: 93, h: 48, seed: 2 },
       { t: 'pine', x: 184, y: 96, h: 56, seed: 3 },
       { t: 'pine', x: 314, y: 98, h: 64, seed: 7 },
@@ -147,13 +157,27 @@ export const village: RoomDef = {
         props: [
           { t: 'hall', x: 14, y: 116, w: 112, v: 'thaw' },
           { t: 'hall', x: 204, y: 112, w: 96, v: 'thaw' },
-          { t: 'melt', x: 70, y: 124, w: 120, h: 12, seed: 3 },
-          { t: 'melt', x: 250, y: 120, w: 104, h: 12, seed: 5 },
-          { t: 'melt', x: 190, y: 156, w: 70, h: 16, seed: 8 },
-          { t: 'melt', x: 96, y: 156, w: 76, h: 14, seed: 11 },
-          { t: 'melt', x: 160, y: 138, w: 90, h: 20, seed: 14 },
-          { t: 'melt', x: 30, y: 164, w: 50, h: 8, seed: 17 },
           { t: 'snowman', x: 252, y: 166, ramp: 'purple' },
+        ],
+      },
+      // The summer, and the autumn after it, as the words have them.
+      {
+        if: [SEASON('summer')],
+        props: [
+          { t: 'house', x: 14, y: 116, w: 112, v: 'summer' },
+          { t: 'house', x: 204, y: 112, w: 96, v: 'summer' },
+          { t: 'fowls', x: 124, y: 140, w: 34, h: 14, n: 2, seed: 3 },
+          { t: 'fowls', x: 208, y: 143, w: 24, h: 8, n: 2, seed: 5 },
+          { t: 'sticks', x: 288, y: 150 },
+        ],
+      },
+      {
+        if: [SEASON('autumn')],
+        props: [
+          { t: 'house', x: 14, y: 116, w: 112, v: 'autumn', lit: 1 },
+          { t: 'house', x: 204, y: 112, w: 96, v: 'autumn' },
+          { t: 'harvest', x: 172, y: 122 },
+          { t: 'sticks', x: 288, y: 150, v: 'stack' },
         ],
       },
       // And built again, in a winter that is only a winter.
@@ -258,7 +282,7 @@ export const village: RoomDef = {
       do: [{ lose: 'toyhorse' }, { set: 'boy.horse' }, { sound: 'take' }, { say: 'The boy takes the horse in both hands and examines the chewed ear with professional interest. "Somebody loved this," he says. He puts it inside his tunic, where it will be warm, and goes back to the eyes with one hand.' }],
     },
     { on: ['attack snowman', 'push snowman'], do: [{ say: 'You are Thane of Hollowmere. You find, slightly to your surprise, that this means you cannot.' }] },
-    { on: ['use snowman', 'pet snowman', 'take snowman', 'take snow'], if: [RUNS], do: [{ say: 'You roll a head for it. The girl inspects the head and pronounces it too small for the Elder, but about right for you. It goes on a second, shorter figure, which is stood at the Elder\'s elbow and given a stick to hold.' }] },
+    { on: ['use snowman', 'pet snowman', 'take snowman', 'take snow'], if: [RUNS, { not: SEASON('summer') }, { not: SEASON('autumn') }], do: [{ say: 'You roll a head for it. The girl inspects the head and pronounces it too small for the Elder, but about right for you. It goes on a second, shorter figure, which is stood at the Elder\'s elbow and given a stick to hold.' }] },
     { on: ['read sign', 'read inn'], do: [{ say: 'There are no letters on it, only a picture gone grey with weather: a kettle, or possibly a helmet. Whoever painted it was better at warm than at drawing. The Kettle and Helm, people call it, to be on the safe side.' }] },
     { on: ['wish', 'wish well'], if: [{ near: 'well' }], do: [{ say: 'You lean over the well and wish. Your wish goes a long way down and does not come back. Promising.' }] },
     { on: ['climb well', 'enter well', 'jump well'], do: [{ die: 'You climb into the well to see how deep it is. It is deeper than you are tall, colder than you are brave, and nobody is coming with a rope.' }] },
@@ -436,12 +460,10 @@ export const farm: RoomDef = {
         if: [RUNS],
         props: [
           { t: 'hall', x: 196, y: 112, w: 78, v: 'thaw' },
-          { t: 'melt', x: 236, y: 120, w: 96, h: 12, seed: 21 },
-          { t: 'melt', x: 110, y: 160, w: 150, h: 14, seed: 24 },
-          { t: 'melt', x: 250, y: 150, w: 110, h: 18, seed: 27 },
-          { t: 'melt', x: 60, y: 122, w: 80, h: 10, seed: 30 },
         ],
       },
+      { if: [SEASON('summer')], props: [{ t: 'barley', x: 190, y: 172, w: 126, h: 14 }] },
+      { if: [SEASON('autumn')], props: [{ t: 'barley', x: 190, y: 172, w: 126, h: 18, v: 'stubble' }, { t: 'fowls', x: 206, y: 160, w: 80, h: 6, n: 3, v: 'geese', seed: 4 }] },
     ],
   },
   // Gorm, and once they have come to him, the three who took his grain.
@@ -798,8 +820,8 @@ export const barrow: RoomDef = {
       { t: 'boulder', x: 280, y: 156, r: 10, seed: 114 },
     ],
     when: [
-      { if: CAME, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
-      { if: LAID, props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
+      { if: [...CAME, RUNS], props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
+      { if: [...LAID, RUNS], props: [{ t: 'melt', x: 160, y: 140, w: 70, h: 30, seed: 4 }] },
       // Ragna Toft, under the stone of her own people, outside the door.
       { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 70, y: 152, seed: 31, v: 'grave' }] },
       { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], props: [{ t: 'doorkey', x: 76, y: 153 }] },

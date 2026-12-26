@@ -41,4 +41,4 @@ const squeeze: Plugin = {
   },
 };
 
-export default defineConfig({ plugins: [squeeze], build: { sourcemap: true, chunkSizeWarningLimit: 2000, rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'engine', test: /src\/engine\/(?!under|deep|tune|country|raise)/ }] } } } }, define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) } });
+export default defineConfig({ plugins: [squeeze], build: { sourcemap: true, chunkSizeWarningLimit: 2000, rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'engine', test: /src\/engine\/(?!under|deep|tune|country|raise|face|tower)/ }] } } } }, define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) } });

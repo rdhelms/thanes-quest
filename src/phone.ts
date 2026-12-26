@@ -10,11 +10,12 @@ import { warmth } from './engine/cold';
 import { drawText } from './engine/font';
 import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
+import { facesHere } from './engine/looks';
 import type { Renderer } from './engine/render';
 import { PH, footOf } from './engine/scene';
 import { LEADS, MARKS, feats, fresh, inText, marks, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
-import type { ItemDef, PlayerState } from './engine/types';
+import type { Faces, ItemDef, PlayerState } from './engine/types';
 import { atHand } from './athand';
 import { everySoOften } from './frames';
 import { glyph, type Glyph } from './glyphs';
@@ -83,6 +84,20 @@ function picture(id: string, it: ItemDef | undefined): HTMLCanvasElement {
     g.fillRect(i % icon.w, Math.floor(i / icon.w), 1, 1);
   });
   return c;
+}
+
+/** Whoever is speaking, as they look; or nothing, for a box nobody speaks in. */
+function portrait(m: Modal, faces: Faces | undefined): HTMLCanvasElement[] {
+  if (!m.face || !faces) return [];
+  const c = el('canvas', 'face');
+  [c.width, c.height] = [faces.w, faces.h];
+  const g = c.getContext('2d')!;
+  const px = g.createImageData(faces.w, faces.h);
+  faces.draw(m.face).forEach((v, i) => px.data.set([...PALETTE[v], 255], i * 4));
+  g.putImageData(px, 0, 0);
+  c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', m.face.name);
+  return [c];
 }
 
 /** The game's name in its own lettering, one word to a line. */
@@ -514,8 +529,11 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     if (!m || m.k === 'feedback' || m.k === 'map') return void box.replaceChildren();
     if (m.k === 'msg') {
       kind = 'talk';
-      const words = el('div', 'words', el('p', '', unwrap(m.text, 32)));
-      box.replaceChildren(...(m.who ? [el('h2', '', m.who)] : []), words, ...(m.stays ? [] : [el('div', 'on', glyph('down'))]));
+      const name = m.who ? [el('h2', '', m.who)] : [];
+      const face = portrait(m, facesHere());
+      // (With a face beside them the words go round it, name and all.)
+      const words = el('div', 'words', ...face, ...(face.length ? name : []), el('p', '', unwrap(m.text, 32)));
+      box.replaceChildren(...(face.length ? [] : name), words, ...(m.stays ? [] : [el('div', 'on', glyph('down'))]));
     } else if (m.k === 'page' && m.board) {
       kind = 'sheet tall';
       box.replaceChildren(...(m.board.of === 'quests' ? buildQuests(m) : buildFeats(m)));
@@ -553,7 +571,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       // Talk: what can be asked, a row to each, and the way out of it always in sight at the foot.
       kind = 'talk ask';
       const rows = m.items.slice(0, -1).map((t, i) => row(t, pick(m, i)));
-      box.replaceChildren(el('h2', '', m.title), el('div', 'words', ...rows), row(m.items[m.items.length - 1], pick(m, m.items.length - 1), 'bye'));
+      box.replaceChildren(el('div', 'whom', ...portrait(m, facesHere()), el('h2', '', m.title)), el('div', 'words', ...rows), row(m.items[m.items.length - 1], pick(m, m.items.length - 1), 'bye'));
     } else {
       const [title, ...rest] = m.title.split('\n');
       const lead = !!m.lead || !rest.length;
@@ -564,6 +582,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       const short = names.length <= 3 && !menu;
       kind = short ? 'sheet ask' : 'sheet tall';
       const h = head(lead ? title : unwrap(m.title, 32), lead ? rest.filter(Boolean).join('  ') : '', m.cancel ? m : null, back && last === 'Back');
+      // (What there is to tell somebody, with whoever it is at the head of it.)
+      h.prepend(...portrait(m, facesHere()));
       if (short) box.replaceChildren(h, el('div', 'acts down', ...names.map(([t, i], k) => button(k ? 'act' : 'act main', pick(m, i), t))));
       else
         box.replaceChildren(h, el('div', 'words', ...names.map(([t, i]) => {
@@ -843,9 +863,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       if (note) text(toast, shell.noteText);
       toast.classList.toggle('show', note);
       // What has been earned, one at a time, while nothing else has the screen.
-      const gain = shell.gains[0];
-      if (gain && !m && shell.uiTick >= prizeTill) {
-        shell.gains.shift();
+      const gain = shell.uiTick >= prizeTill ? shell.nextGain() : undefined;
+      if (gain) {
         if (gain.k === 'points') {
           plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points} renown`));
           prizeTill = shell.uiTick + 12;
@@ -855,7 +874,10 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
           prizeTill = prizeShown = shell.uiTick + 70;
         }
       }
-      if (prizeShown && (shell.uiTick >= prizeShown || m || shell.hushed)) prize.classList.remove('show'), (prizeShown = 0);
+      const busy = (prizeShown || plus.firstChild) && !shell.quiet;
+      if (prizeShown && (shell.uiTick >= prizeShown || busy)) prize.classList.remove('show'), (prizeShown = 0);
+      // (Points float up over the middle of the picture: a scene that begins under them has it to itself.)
+      if (plus.firstChild && (busy || shell.uiTick >= prizeTill + 40)) plus.replaceChildren();
       if (held) walked = true;
       stage.classList.toggle('new', !walked && shell.sim.state.tick < 400);
     },

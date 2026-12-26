@@ -3,7 +3,11 @@
 
 import { turn } from './after';
 import { content } from './content';
+import { show } from './faces';
+import { melt } from './spring';
 import { dig } from './under';
 
 dig(content);
+melt(content);
 turn(content);
+show();

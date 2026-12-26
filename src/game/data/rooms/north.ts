@@ -54,8 +54,9 @@ export const northgate: RoomDef = {
   ],
   scene: {
     kind: 'outdoor', horizon: 60, walkTop: 112,
-    layers: [...far(60, 601), { t: 'path', w: 12, pts: [[160, 172], [160, 150], [160, 126], [160, 112]] }, { t: 'tufts', count: 8, seed: 604 }],
+    layers: [...far(60, 601), { t: 'path', w: 12, pts: [[160, 172], [160, 150], [156, 138], [96, 131], [20, 129]] }, { t: 'path', w: 9, pts: [[160, 146], [172, 137], [224, 131], [300, 129]] }, { t: 'tufts', count: 8, seed: 604 }],
     props: [
+      { t: 'oldroad', x: 160, y: 142, h: 60, w: 26 },
       { t: 'scarp', x: 0, y: 0, v: 'n', w: 64, seed: 61 },
       { t: 'tower', x: 112, y: 122, w: 40, h: 96, seed: 62 },
       { t: 'tower', x: 208, y: 122, w: 40, h: 96, seed: 63 },
@@ -178,13 +179,15 @@ export const oldroad: RoomDef = {
   ],
   scene: {
     kind: 'outdoor', horizon: 62, walkTop: 92,
-    layers: [...waste(62, 611), { t: 'path', w: 12, pts: [[160, 172], [160, 140], [160, 110], [160, 90]] }, { t: 'tufts', count: 6, seed: 614 }],
+    layers: [...waste(62, 611), { t: 'tufts', count: 6, seed: 614 }],
     props: [
       { t: 'boulder', x: 40, y: 150, r: 7, seed: 615 },
       { t: 'boulder', x: 286, y: 132, r: 9, seed: 616 },
       { t: 'deadtree', x: 60, y: 118, h: 40, seed: 617 },
     ],
     when: [
+      { if: [HELD], props: [{ t: 'oldroad', x: 160, y: 208, h: 142 }] },
+      { if: [BROKEN], props: [{ t: 'oldroad', x: 160, y: 208, h: 142, v: 'flags' }] },
       { if: [{ not: { knows: 'word:orun' } }], props: [{ t: 'stone', x: 214, y: 134, h: 42, v: 'a', seed: 9 }] },
       { if: [{ knows: 'word:orun' }], props: [{ t: 'stone', x: 214, y: 134, h: 42, v: 'a', seed: 9, lit: 1 }] },
       { if: [{ flag: 'road.prints' }, HELD], props: [{ t: 'prints', x: 138, y: 173, x1: 150, y1: 94, v: 'boots', seed: 7, lit: 3 }, { t: 'prints', x: 182, y: 173, x1: 170, y1: 94, v: 'small', seed: 8, lit: 2 }] },
@@ -253,8 +256,8 @@ export const windend: RoomDef = {
     // seeing; and the snow, stopped, thickening north into a wall.
     when: [
       { if: [HELD], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4 }, { t: 'prints', x: 150, y: 172, x1: 158, y1: 99, v: 'boots', seed: 3, lit: 2 }, { t: 'prints', x: 168, y: 172, x1: 163, y1: 99, v: 'small', seed: 4, lit: 2 }] },
-      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 3 }] },
-      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 60, seed: 3 }] },
+      { if: [HELD, { not: { flag: 'still.path1' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, v: 'wall', seed: 3 }] },
+      { if: [HELD, { flag: 'still.path1' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, v: 'wall', w: 26, r: 60, seed: 3 }] },
       { if: [BROKEN], props: [{ t: 'town', x: 178, y: 59, w: 70, seed: 4, v: 'thaw' }] },
     ],
   },
@@ -326,8 +329,8 @@ export const hanging: RoomDef = {
     // on, deeper, and the small ones stopping.
     when: [
       { if: [HELD], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4 }, { t: 'raven', x: 204, y: 40 }, { t: 'prints', x: 151, y: 173, x1: 158, y1: 99, v: 'boots', seed: 5, lit: 3 }, { t: 'prints', x: 168, y: 173, x1: 165, y1: 141, v: 'small', seed: 6, lit: 2 }] },
-      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
-      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, w: 22, r: 56, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [HELD, { not: { flag: 'still.path2' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, v: 'wall', seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
+      { if: [HELD, { flag: 'still.path2' }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, v: 'wall', w: 26, r: 56, seed: 5 }, { t: 'hangsnow', x: 0, y: 172, h: 60, w: 26, r: 56, seed: 6 }] },
       { if: [BROKEN], props: [{ t: 'town', x: 150, y: 55, w: 88, seed: 4, v: 'thaw' }] },
     ],
   },
@@ -435,7 +438,8 @@ export const hollow: RoomDef = {
       { if: [AT('lifted')], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'both' }, { t: 'gathered', x: 152, y: 129, w: 14 }] },
       { if: [BROKEN, { flag: 'boy.home' }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'both' }] },
       { if: [BROKEN, { not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }, { not: { flag: 'hollow.now' } }], props: [{ t: 'hollow', x: 136, y: 128, w: 104, v: 'boy' }] },
-      { if: [HELD], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
+      { if: [HELD, { not: { flag: 'hollow.wide' } }], props: [{ t: 'hangsnow', x: 0, y: 100, h: 100, seed: 7 }] },
+      { if: [HELD, { flag: 'hollow.wide' }], props: [{ t: 'hangsnow', x: 0, y: 84, h: 84, seed: 7 }] },
     ],
   },
   exits: { s: 'hanging', n: 'farroad' },
@@ -571,7 +575,7 @@ export const hollow: RoomDef = {
     { on: ['heal', 'heal *'], if: [HELD, { flag: 'hollow.seen' }], do: [{ say: 'You get as far as the first of it. MEND puts back whoever says it, and there is no saying it for somebody else. And there is nothing on the boy to mend: no blood, no bruise. He is only cold, and has been for a very long time.' }] },
     { on: ['heal', 'heal *'], if: [HELD], do: [{ say: 'You get as far as the first of it, and stop. MEND puts back whoever says it. You are not the one here who wants it.' }] },
     { on: ['heal boy'], if: [{ not: { flag: 'coal.given' } }, { not: { flag: 'boy.home' } }], do: [{ say: 'MEND puts back whoever says it, and there is no saying it for somebody else. He wants what he wanted before: to be somewhere warm.' }] },
-    { on: 'veth', if: [HELD], do: [{ say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
+    { on: 'veth', if: [HELD], do: [{ set: 'hollow.wide' }, { say: 'VETH. The hanging snow goes back from the hollow a pace, and stays there. She does not look up.' }] },
     { on: her(['pray', 'sit', 'pray kneeler', 'sit kneeler']), if: [HELD, { not: { flag: 'hollow.joined' } }], do: [{ goto: 'hollow', x: 160, y: 130, dir: 'left', stay: true }, { set: 'hero.pose', to: 'kneel' }, { say: 'You kneel down beside her in the snow. She does not turn her head. Her hands are on the drift, and her lips are moving. You know the word. You are near enough, now, to say it with her.' }] },
     // Whoever comes back up here after the winter has broken has already walked home once (see The
     // Hanging Snow), unless they went on to the town first, and are only now on their way.
@@ -595,8 +599,9 @@ export const farroad: RoomDef = {
   look: 'The old road runs on north, as straight as before, with the hollow behind you. The town stands at the end of it, near enough now to count: four towers, and forty roofs or more, and no smoke over one of them. The wind is in your face, and there is something in the smell of it that you cannot put a name to.',
   scene: {
     kind: 'outdoor', horizon: 56, walkTop: 92,
-    layers: [{ t: 'whiteout', horizon: 56 }, { t: 'snow', from: 58 }, { t: 'path', w: 12, pts: [[160, 172], [160, 140], [160, 110], [160, 90]] }, { t: 'tufts', count: 16, seed: 654 }],
+    layers: [{ t: 'whiteout', horizon: 56 }, { t: 'snow', from: 58 }, { t: 'tufts', count: 16, seed: 654 }],
     props: [
+      { t: 'oldroad', x: 160, y: 208, h: 146, v: 'flags', seed: 3 },
       { t: 'town', x: 162, y: 62, w: 164, seed: 4, v: 'thaw' },
       { t: 'boulder', x: 48, y: 138, r: 8, seed: 655 },
       { t: 'boulder', x: 270, y: 152, r: 10, seed: 656 },

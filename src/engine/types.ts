@@ -2,6 +2,7 @@
 // defined here: no functions, so content can be stored, sent, validated and generated.
 
 import type { CountryDef } from './country';
+import type { Behind, FaceSpec, Mood } from './face';
 import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
@@ -62,6 +63,26 @@ export interface SceneDef {
   ambient?: number;
   /** Extra props and lights present only while conditions hold (an opened door, a lit hearth). */
   when?: { if: Cond[]; props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[];
+}
+
+/** Somebody's face, as it is at one moment: all that the painting of it needs. */
+export interface Look {
+  /** Whose: the id of a character or an enemy, and the name. */
+  who: string;
+  name: string;
+  mood: Mood;
+  behind: Behind;
+  spec: FaceSpec;
+  seed: number;
+}
+
+export interface Faces {
+  /** Whose face goes with these words: whoever they are said by (`who`, as over a box), or the one person quoted in them. */
+  of(sim: Sim, who: string | undefined, text: string): Look | null;
+  w: number;
+  h: number;
+  /** The face, as colours of the palette, `w` by `h`. */
+  draw(look: Look): Uint8Array;
 }
 
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb';
@@ -2320,7 +2341,7 @@ export type SimEvent =
   /** The player has asked to see the map. */
   | { t: 'map' }
   /** A choice to be made from a list: each row sends a line, or opens a list of its own. */
-  | { t: 'choose'; title: string; rows: ChoiceRow[] }
+  | { t: 'choose'; title: string; rows: ChoiceRow[]; who?: string }
   /** A typed line wants the player within `d` of a point first; the line is to be sent again there. */
   | { t: 'approach'; x: number; y: number; d: number; line: string }
   /**
@@ -2621,8 +2642,12 @@ export interface ThawDef {
   climbs: number;
   /** Kinds of country above the snow line: a stage behind the rest. */
   heights: string[];
-  /** Hand-made places that draw the thaw for themselves. */
-  own: string[];
+  /**
+   * Places drawn less far gone than the country round them, because of what is said there: 1, the thaw
+   * only begun; a half, the snow gone from whatever stands, and still on the ground. Summer and autumn
+   * are drawn there as anywhere.
+   */
+  drawn: Record<string, number>;
   /** Those of them where the winter's words are left as they are: whatever is told there is told for its own day. */
   told: string[];
   /** As `turns`, for common scenery that may stand anywhere: these hold in the `told` places too. */
