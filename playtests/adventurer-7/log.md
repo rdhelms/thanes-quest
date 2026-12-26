@@ -839,3 +839,98 @@ And then I put roofs on houses and built a bridge.
 **What I'm still wondering.** Whether I died the first night. Where Toft went. What was in the north before her. Whether the winter that's coming is only a winter.
 
 **What it's about, one sentence.** You have to let people go, and somebody has to sit up with the ones who can't.
+
+(Corrections, now I've been back up the page. 1. About the Hanging Tree: the reaver told me outright, at three hours, "Out here the ground won't take a spade, and if you leave them lying they get up and walk off north", and that his mother was up there. By ten hours I'd forgotten both and thought I'd worked it out for myself. So the burial is a pay-off, not a revelation; it had been told fairly and I'd lost it. It hit just as hard. 2. The game showed me Odd was Tova's father the night she woke: Odd was first through the door, holding her foot. My "cracker of a reveal" was my own bad memory. 3. In the fourth-sitting notes, Marta's "Is it so?" didn't fail to hear my "no"; she'd moved on to another line by then.)
+
+## A last retelling
+
+It's a village in a winter that won't stop. You've got no name and nobody'd miss you, which is why the old woman who runs the place picks you. She's sitting on the floor holding a little girl's hand, saying a word, and she hasn't moved for nine days. You find the word on a stone. It stops things. Snow stops in the air. So do fires, that's the catch: every fire in the village is lying down flat because she won't let the girl die. And you have to talk her out of it, and light one fire, fast.
+
+Then it turns out somebody else did the same thing, a long way north and a very long time ago, and didn't have anybody walk in and stop her. That's the winter. That's why the dead get up. You go and find her, and she's kneeling in the snow with her hands on a boy and his last breath's half out. You can't save him. You hold it for her for a second, and give her your fire, and she gets to go home with him. And you walk back, and it's spring the whole way down.
+
+And that's *not the good bit*. The good bit is what's lying about. There's a woman in a tomb who carved her own name as far as she could reach and then lay down under the stone. There's a door standing on a moor with no house, with a kid's height cut in it, and it's a kid you know. There's a tree full of hanged people and it's a graveyard, because the ground's frozen, and after the thaw I went back and helped them dig. The big man took his mother down himself.
+
+I built a bridge. It took me a weekend. The blacksmith's family had been nailing the old one together for three generations, and he walked down to look at mine and came back and said, "No nails."
+
+## What didn't fit
+
+Most costly first. "Kind" is what didn't match what.
+
+**The ones that cost me something real**
+
+1. **The Long Barrow, just after Herdis's name.** `leave crowberries for herdis`: "The herdis are only part of the scenery. Leave it be." Kind: game against its own best scene; parser. It had taken crowberries on Ragna's cairn an hour before. Cost: the most moved I'd been, and it called her scenery. No shot of the box; the room is `shots/last-room.png`.
+2. **Where the Wind Stops.** Words: kneeling, "her hands are spread flat on the drift". Drawn: a stock woman in a blue robe, upright, arms at her sides, facing me. My own figure kneels. Kind: words against picture. Cost: the most important picture in the game isn't drawn. `shots/iska-iska-iska.png`.
+3. **Typed questions to people about the thing in front of them.** Yrsa, who lives at the Toll-House, on the Toll-House: "No road to it that'd take a wheel, so it's nothing to me", after "There is a road there now". Yrsa, Torunn, Gorm, Marta, Odd, Tova, Halla on the bridge: seven brush-offs, two from people standing on it. Tova and Halla on the sea: nothing. Kind: said against true; people who don't know their own lives. Cost: each one turns a person I like into a signpost. This is the commonest one, the last four hours are full of it.
+4. **The first evening's bandits.** `offer half the grain`: marched me at them, "something is about to strike". Kind: intent punished. Cost: high; the exact opposite of what typing's for. (`shots/bandits.png`, where the man who "has not got up" is also standing with a sword.)
+5. **The toll-house chain.** "Read the board." I typed `read the board` and they attacked me. Kind: unfair. Cost: high for a minute, saved by ISKA. `shots/read-the-board-iska.png`.
+6. **The hart and the lights.** `look at the northern lights`: "Under the nearest trunk, a litter of dead twigs and branches, light in the hand". Kind: parser. Cost: high because of when.
+7. **Tova breathing out.** A people-menu ("The girl / Runa / Payment / Farewell") opened over the climax of the first chapter, and Marta said "She is no worse than she was." Kind: interface over story. `shots/menu-in-the-climax.png`.
+8. **The death menu.** One press of Up from the default wraps to "Start again", and it started a new game with no question asked. Kind: interface. Cost: I thought I'd lost seven hours. A reload got it back.
+9. **"Tell him I've stopped."** The big man's message for Toft. `where is toft`: "It is not on your map, and nothing here answers to it." I asked four people. Kind: told against possible. Cost: the last errand I'd have wanted.
+10. **"You have to say when," says Tova.** I said when ("tomorrow"). "I haven't got to that one yet." Kind: it asks and doesn't listen. `shots/say-when.png`.
+11. **Ragna's funeral at first light.** Drawn as an empty ford at midnight, moon out; then the box about waiting for it to get light came *after* the burial. Kind: words against picture, order. `shots/first-light-is-night.png`.
+12. **The sick-person wheel.** Eyvind, Brekka, Dagny: a wonderful line each, then "What people say is good for it: X and Y, brewed together", and "What they want is a draught that brings your breath back twice as fast, and takes you through drifts and storms". Kind: machine showing. Also: I brewed Eyvind's cure, was late, and nobody so much as said he'd been ill.
+13. **Runa's red moss.** She told me she'd gathered it off the north side of the Giant's Table for thirty years. It isn't there. Then she said, "I'll not tell you which stones." Kind: a clue that's false, and a character who's forgotten what she said. Cost: it punished remembering.
+14. **The road with nobody's prints.** "Under snow that nobody has trodden", drawn with a broad brown track up the middle. `shots/orun-footprints.png`. And VETH "pushes a path open through the hanging snow", nothing changes. `shots/no-path-drawn.png`.
+15. **`carve my hand in the bridge`**: "That is more than you know how to make", after showing me the last builder's hand on a stone. And `look at the hand` read me the signpost. Kind: planted and not picked up.
+16. **The finished bridge.** One message, shut by the next thing I typed, not kept in the journal; the journal never mentions the bridge. `cross the bridge` says nothing.
+17. **Points over scenes.** "You are sung of now. +5 health, for good" over the child's footprints; renown counting up through the boy's death; "Achievement: Safe Passage" on the drovers' stone; "Achievement: Something to Show for It" on the bridge. Kind: tone.
+18. **The village didn't thaw with everything else.** Hollowmere and the barrow under full snow, with a snowman, while the next ridge is brown and running. `shots/hollowmere-thaw.png`, `shots/ford-thaw.png`. By summer it's right.
+19. **The bear.** "He eats lying down, with a paw over it." He vanished on the spot. `shots/bear-vanished.png`. Also "a white scar… and the eye under it is white as well": no scar, black eye. And with him frozen solid by ISKA I still couldn't climb: "It would have you by the heels."
+20. **Hild**, housed by me that morning: "Put another layer on, lamb." Nothing about the house.
+
+**Medium**
+
+21. Being full, all game. Dropped my spellbook in a river, left a hide in the snow, put down my snowshoes. The frame that fixes it is on a hill nobody mentions.
+22. Legs that carry on: a walk stopped by "something has come" starts again by itself later and took me into the Eldmark toll; `east` overshoots.
+23. SOL drawn as an R-rune, which is "road"; the sun's is the zigzag S. And it hangs in the air under a stone the words say it's cut into. `shots/sol.png`.
+24. The saga's counting lines ("Felled 5 foes", "Brought people back to 2 empty houses"), and it left out telling the door. `shots/saga.png`.
+25. The `look` surveyor: "X lies two ridges off", every ridge, every time. I stopped reading, and the wolves are in the last line.
+26. Fast travel's "with nothing in it that you have not", forty times.
+27. `hang the fish`, twice, with a fish: a line about the board knocking. The button worked. Cost a day.
+28. "It has turned off its way to come at you": said of dead who hadn't. Twice.
+29. The Shut House: door "a hand open", drawn shut; four goes at standing in the right spot for the right word; `go in` slept me there overnight.
+30. Same description on a wolf and a corpse: "It is old, and scarred, and bigger again."
+31. `sleep` at my own front door and outside the hall: "Not out here in the wet", on fine days.
+32. "You could walk over on it, and somebody has." `walk over the frame`: "Nothing comes of it but dirty hands."
+33. "ask her name", of the woman in the snow: "You tell her." Tell her what?
+34. Fenn on Toke's dog, while the dog's standing next to them. `shots/toke-ash.png`. Fenn on "that inn", in it.
+35. The worn wishes: "harder to make out", then nothing I typed would make them out. (It pays off with ORUN, seven hours later, and beautifully. At the time it only looked broken.) `read stones` made me pray.
+36. `ask … about rafn`: nobody. His name's on the box.
+37. ISKA'd or friendly people who can't be found standing in front of you: `talk to robbers`, `talk to oda`, `ask about rafn`, "there is nobody here to ask".
+38. Seasons in words and not in the picture: barley to the thigh (lawn), shorn sheep (fluffy), hens, open doors, onions, yellow birches (none). `shots/farm-summer.png`, `shots/hollowmere-summer.png`, `shots/hollowmere-autumn.png`.
+39. Snow in the words after the snow's gone: "kick the snow off a patch of ground" in autumn, "the foot of the drift" at midsummer, "the frozen ground" at the Wishing Stones.
+40. Woodpile "under the eaves, where it will stay dry", drawn in the rain on a cliff. `shots/woodpile-in-the-rain.png`. New road drawn flat across a cliff face.
+41. Between two woodpiles, freezing, not allowed either; and at the Cold Steading the pile lent me wood to stack back on it.
+42. `make a fire` won't cook venison: "say the spell at it twice".
+43. "It is not for one person… three ridges south and one ridge west": the narrator reading me coordinates.
+44. Asgerd named, with her key, before she's introduced; the other two gone the moment I hand over the wood; "Stop there" stuck on the bottom line. `shots/asgerd-fire.png`.
+
+**Small, only noticed**
+
+45. The game not knowing its own words: "little" (a little pot), "lee" (I live at the Lee Croft), "summer", "goodnight", "coat" with three drawn on the wall, "staff", "lowest", "date".
+46. Wrong words grabbed: `look at the names` (mountains), `wave torch` (a greeting), `put the stone on the shelf` (out of the wind), `read the wishes further down` (footprints), "what was your mother's name" (mine), `ask liv about toft` (I told her instead), `look for asgerd's mother`, `ask hart about the north` (an answer!).
+47. The Kettle and Helm: `look`, "That is not within reason."
+48. "You try the lid of the lid." "right here of here." Button: "Look cairn."
+49. `close the lid`: "It is shut", when it was open. The slab I kicked in isn't inside. A cold breath from a steaming hole.
+50. Drawn and not there to look at: the white shape on the inn floor (two children asleep on a bearskin, wonderful once found), a long brown thing at Widow Thicket, a stick and sacks in the barrow.
+51. "The country lies open to the north, with the tame ground of the valley next", when it was south. "Three stones… with daylight under the top one", at night. "The cold comes down out of the blue", under a moon. "By day there was only bare rock", never been by day.
+52. The signpost that "leans"; the one thread of smoke; the "grey" shield; the hart grey till dark; the wolves lying down, drawn standing; grey sea, drawn blue; a thatch that's planks; the birches bare in the first days of summer; "somewhere with no trees", with trees.
+53. Marta's "it is only ever the roof that has gone": Ash Rest had no house at all.
+54. The feast has "everybody", without Dagny. The cheese nobody'd mentioned. `cheese` jokes aside, "You read that without stopping", when I hadn't read anything.
+55. `shoot the flag with the bow`, `shoot the bell`, `walk out on the ice`, `sell venison`, `buy from stall`: polite nonsense or nothing.
+56. "though there is nobody to call to", with Torunn beside me. "New perk, Good Kindling", while freezing. "Good Name", half tolls, after I'd passed the last toll.
+57. "Nobody here has anything left to steal", in the richest summer they've had.
+58. Titles sticking on the screen after I'd left (may be the tool).
+
+**TOLD, and not so, or never checked**
+
+- "I've gathered red moss off its north side for thirty years" (Runa, Giant's Table): not so, as far as I could find.
+- "There's a man at the Ferry who buys skins" / "sells wood, when he's sober" (toll reaver, Asgerd): nobody there when I went.
+- "There are vaults out there, under the old towers" (Halla): not under the first one. Never settled.
+- "Tell him I've stopped" (the big man): couldn't.
+- "A cart will be at the bridge… in the morning": the goods were, no cart was.
+- "Next winter will be colder than this one" (Marta): not so, and thank goodness; that's the story.
+- "There and back in a day, if the wolves are busy elsewhere": held.
+- "Three ridges south and one west", "only at night", "two ways through", "the dead cannot stand the sun's name", "somebody will come in the next day or so", "until the summer": all held.
+- Never checked: the wall "seven ridges off"; a mill on the Wide Reach (Yrsa); a fire on the tower at the Vigil (Torunn); Ivar One-Glove at the Lee Hut; a cart at the Toll-House meaning Brekka can sell furs; the mound at the Burnt Grove; whatever Yrsa was sent that never came; "all of them turn out to be yours".
