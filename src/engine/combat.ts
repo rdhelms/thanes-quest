@@ -15,7 +15,7 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { beaten, beatenAI, begins, chases, bereft, between, cleared, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows } from './foes';
+import { AGAIN, ROOM, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
 import type { ActorState, Dir, EnemyDef, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
@@ -91,6 +91,18 @@ export function armourOf(sim: Sim): number {
 /** How much tougher a foe is than the ordinary run of its kind. */
 const might = (a: ActorState): number => 1 + 0.25 * (a.ai.lv ?? 0);
 
+/**
+ * How tough a foe out in the open country is: as its place makes it, and never so soft that somebody
+ * well armed and well hardened has nothing to fear from it. Only the wary and the desperate still
+ * come at a mail coat. The fights set by hand are what they are, and so is everything when fights are gentle.
+ */
+export function keepsUp(sim: Sim, def: EnemyDef, level: number): number {
+  if (sim.state.flags.gentle || def.ai === 'prey' || (def.alone && !def.firm) || sim.content.rooms[sim.state.room]) return level;
+  const p = sim.p;
+  const arms = Math.max(0, ...Object.keys(p.inv).map((id) => (sim.content.items[id]?.kind === 'weapon' ? sim.content.items[id].power ?? 0 : 0)));
+  return Math.max(level, Math.min(6, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4)));
+}
+
 function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
   const sc = sim.scene();
   const nx = Math.max(8, Math.min(PW - 9, a.x + dx));
@@ -107,12 +119,14 @@ const LOOSED = 10;
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
-  if (sim.state.flags.gentle) dmg *= GENTLE.dealt;
+  if (def.ai !== 'prey') dmg *= measure(sim).dealt;
   const was = a.hp;
   const fought = hostile(sim, a);
   a.hp -= dmg;
   a.ai.flash = 6;
   a.ai.averted = 0;
+  // Struck while it was looking for room to do something larger, it does what it can from where it is.
+  if (!sim.state.flags.gentle) a.ai.room = ROOM;
   // A thing held by the freezing word is held for as long as it is let be: struck, it comes loose,
   // a breath later. The rest of them stay as they are.
   const loosed = (a.ai.frozen ?? 0) > 0;
@@ -134,7 +148,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
     if (!(a.ai.poise > 0) && !through) {
       a.ai.stun = Math.max(a.ai.stun ?? 0, 6);
       a.ai.atk = 0;
-      a.ai.poise = 26;
+      a.ai.poise = 26 + measure(sim).steady * (a.ai.lv ?? 0);
       knock(sim, a, kx, ky);
     } else knock(sim, a, kx * 0.3, ky * 0.3);
   }
@@ -379,7 +393,13 @@ export function plural(name: string, n: number): string {
 }
 
 /** What the gentle setting does: to the blows the player takes, and to the ones they strike. */
-export const GENTLE = { taken: 0.35, dealt: 1.5 };
+export const GENTLE = { taken: 0.35, dealt: 1.5, steady: 0 };
+/**
+ * And what a fight counts for otherwise: a mistake is felt, and nothing worth fighting falls to two
+ * blows. The tougher a foe, the longer it keeps its feet (in ticks) once a blow has staggered it.
+ */
+export const FAIR = { taken: 1.3, dealt: 0.8, steady: 8 };
+const measure = (sim: Sim): typeof FAIR => (sim.state.flags.gentle ? GENTLE : FAIR);
 
 /**
  * `by` is whoever struck the blow, if it was struck by hand; `from`, the kind of whatever loosed it
@@ -409,6 +429,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
         by.ai.stun = Math.round((sim.content.enemies[by.ref]?.ai === 'boss' ? 12 : 26) * (hasPerk(sim, 'ironarm') ? 1.5 : 1));
         by.ai.atk = 0;
         by.ai.poise = 0;
+        if (move && comesAgain(sim, by, move)) by.ai.stun = AGAIN;
         by.ai.open = by.ai.stun;
       }
       p.cd.riposte = 40;
@@ -443,7 +464,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
   if (Number(sim.state.flags.ward ?? 0) > sim.state.tick) dmg *= 0.5;
   // For those who came for the adventure rather than the fighting: a blow that would have hurt now
   // only stings, and what the player strikes goes down sooner.
-  if (sim.state.flags.gentle) dmg *= GENTLE.taken;
+  dmg *= measure(sim).taken;
   const armour = armourOf(sim);
   dmg *= 1 - armour / 100;
   p.hurtT = 10;
@@ -647,15 +668,18 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     const toward = !def.drift || dist < 28 || (!!(p.mdx || p.mdy) && p.mdx * dx + 4 * p.mdy * dy < -0.7 * Math.hypot(p.mdx, p.mdy * 2) * dist);
     if (!(ai.averted > 0) && ((dist < notice && !calm && !rapt && toward) || ai.flash > 0 || a.hp < (ai.max ?? def.hp) || (ai.chase ?? 0) > 0 || (ai.post ?? 0) > 0)) {
       let pack = 0;
+      // One of its kind that comes with it is what is worth telling of, whichever of them saw the player first.
+      let tells = def.notice;
       for (const b of sim.rs.actors)
         if (b === a || ((b.ref === a.ref || (def.ai === 'wolf' && sim.content.enemies[b.ref]?.ai === 'wolf' && !beaten(b))) && b.hp > 0 && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (def.drift ? 60 : 140))) {
           b.ai.seen = 1;
           // (It leaves off whatever it was standing about for.)
           b.ai.cool = 0;
           if (b.ref === a.ref) pack++;
+          if (sim.content.enemies[b.ref]?.alone) tells = sim.content.enemies[b.ref].notice ?? tells;
         }
       // Said in words, once: what has seen the player. One that holds a post says its own piece when it is come near.
-      if (!(ai.post > 0) && !(ai.chase ?? 0)) (ai.sign = sim.state.tick), sim.sign(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : def.notice ?? sim.text('foeSeen', plural(def.name, 1)));
+      if (!(ai.post > 0) && !(ai.chase ?? 0)) (ai.sign = sim.state.tick), sim.sign(pack > 1 ? sim.text('foesSeen', plural(def.name, pack)) : tells ?? sim.text('foeSeen', plural(def.name, 1)));
     } else if (rapt) {
       // Up to the edge of it, and there they stand, with their faces to it.
       const w = warded(sim, a)!;
@@ -838,7 +862,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const move = temperOf(sim, def) && ai.atk > 0 ? moveOf(sim, a, def) : undefined;
   if (ai.atk > 0) {
     ai.atk++;
-    const windup = move?.wind ?? k.windup;
+    const windup = move ? windOf(a, move) : k.windup;
     if (fled && ai.atk < windup && !move?.dash && !move?.bluff) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
     a.act = 'swing';
     a.frame = ai.atk < windup ? 0 : ai.atk < windup + 2 ? 1 : 2;

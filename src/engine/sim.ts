@@ -3,7 +3,7 @@
 
 import { notice } from './tidings';
 import { building } from './build';
-import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
+import { ENTER_CALM, hostile, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
@@ -84,6 +84,9 @@ function newPlayer(c: Content): PlayerState {
 const SCENES = 24;
 /** Pictures by what they are of: a few, or (for tools that go everywhere) all there are. */
 type Pictures = Pick<Map<string, Scene>, 'get' | 'has'> & { set(key: string, sc: Scene): unknown };
+
+/** How far to one side a way round something is looked for: across the picture, and up and down it. */
+const EASE = { across: 22, up: 12 };
 
 export class Sim {
   state: GameState;
@@ -732,6 +735,7 @@ export class Sim {
   spawn(kind: string, x: number, y: number, level = 0): void {
     const def = this.content.enemies[kind];
     if (!def || (def.undead && this.atRest())) return;
+    level = keepsUp(this, def, level);
     // Never inside anything: a creature called up into a pile of treasure would stand there for ever.
     [x, y] = nearestGround(this.scene(), x, y, 12);
     const a = this.makeActor(`dyn:${this.state.tick}:${this.rs.actors.length}`, 'enemy', kind, x, y, 'down', Math.round(def.hp * (1 + 0.25 * level)));
@@ -965,8 +969,9 @@ export class Sim {
     const e = this.content.enemies[s.kind];
     if (!e) return null;
     const [sx, sy] = nearestGround(this.scene(), x, y, 12);
-    const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * (s.level ?? 0))));
-    a.ai.lv = s.level ?? 0;
+    const level = keepsUp(this, e, s.level ?? 0);
+    const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * level)));
+    a.ai.lv = level;
     a.ai.max = a.hp;
     if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
     // Whoever walks in is given a moment to see what is here before anything can come at them.
@@ -1024,6 +1029,8 @@ export class Sim {
     this.settle(sc);
     // Walking in from the side of the picture, nobody arrives where a tree hides them from whoever is playing.
     if (def.scene.kind === 'outdoor' && (p.x < 24 || p.x > PW - 25)) [p.x, p.y] = inSight(sc, p.x, p.y);
+    // Nor from the top of it or the foot, behind a house: they come in by the end of the house instead.
+    else if (def.scene.kind === 'outdoor' && (p.y <= sc.walkTop + 4 || p.y >= footOf() - 6)) [p.x, p.y] = inSight(sc, p.x, p.y, true);
     this.sceneWas = this.sceneKey(id);
     notice(this);
     // Standing in a doorway on arrival must not send the player straight back.
@@ -1218,6 +1225,15 @@ export class Sim {
       return;
     }
     const room = this.state.room;
+    // Part of the way round something, and still held over the same way: the rest of it first, or each step round would be taken back by the next.
+    const e = this.easing;
+    if (e && e.mdx === mdx && e.mdy === mdy && (e.n > 0 ? this.tryStep(e.dx, e.dy) : e.n === 0 && this.tryStep(e.on[0], e.on[1]))) {
+      e.n--;
+      p.act = 'walk';
+      p.frame = Math.floor(++p.t / 3) & 3;
+      return;
+    }
+    this.easing = null;
     const mx = mdx ? this.tryStep(mdx * 2, 0) : false;
     let my = mdy && this.state.room === room ? this.tryStep(0, mdy) : false;
     // Out in the open country beyond the valley, with nothing about that means harm, a traveller
@@ -1236,9 +1252,13 @@ export class Sim {
     p.frame = Math.floor(p.t / 3) & 3;
   }
 
+  /** The rest of the way round what the hero has walked into: `n` steps to the side of it, and then one on past it. */
+  private easing: { dx: number; dy: number; mdx: number; mdy: number; n: number; on: [number, number] } | null = null;
+
   /**
    * Walking straight into something, find the nearest way round it within a few paces to either
-   * side, and take a step toward it. Nothing is found where the way is shut for more than that.
+   * side (as far off as a bridge can be missed by, with a thumb), and take a step toward it.
+   * Nothing is found where the way is shut for more than that.
    */
   private easeRound(mdx: number, mdy: number): boolean {
     const p = this.p;
@@ -1247,18 +1267,26 @@ export class Sim {
       for (let k = step; k <= n; k += step) if (this.footBlocked(sc, p.x + sx * k, p.y + sy * k)) return false;
       return true;
     };
-    if (mdx && !mdy) {
-      for (let d = 1; d <= 10; d++)
+    // With the stick held aslant into a corner: the way round to either side of it, whichever there is.
+    if (mdx && mdy) {
+      const found = this.easeRound(mdx, 0) || this.easeRound(0, mdy);
+      if (found && this.easing) Object.assign(this.easing, { mdx, mdy });
+      return found;
+    }
+    if (mdx) {
+      for (let d = 1; d <= EASE.up; d++)
         for (const s of [-1, 1]) {
           const y = p.y + s * d;
           if (y <= sc.walkTop || y >= footOf() - 2 || this.footBlocked(sc, p.x + mdx * 2, y) || !clearTo(0, s, d, 1)) continue;
+          this.easing = { dx: 0, dy: s, mdx, mdy, n: d - 1, on: [mdx * 2, 0] };
           return this.tryStep(0, s);
         }
-    } else if (mdy && !mdx) {
-      for (let d = 2; d <= 14; d += 2)
+    } else {
+      for (let d = 2; d <= EASE.across; d += 2)
         for (const s of [-1, 1]) {
           const x = p.x + s * d;
           if (x <= EDGE || x >= PW - 1 - EDGE || this.footBlocked(sc, x, p.y + mdy) || !clearTo(s, 0, d, 2)) continue;
+          this.easing = { dx: s * 2, dy: 0, mdx, mdy, n: d / 2 - 1, on: [0, mdy] };
           return this.tryStep(s * 2, 0);
         }
     }

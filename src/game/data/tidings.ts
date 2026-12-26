@@ -250,6 +250,8 @@ export const tidings: TidingsDef = {
     homeIs: '%n is living at %p now',
     clear: 'Nothing keeps %p now',
     clearIs: 'whatever kept %p has gone',
+    chore: 'Word for %w',
+    choreText: '%n would like to be remembered to %w. Look in and pass it on.',
     regards: 'Pass on the word from %n',
     gift: 'You are halfway to the door when something is put into your hands: %s.',
   },

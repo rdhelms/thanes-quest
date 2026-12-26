@@ -67,11 +67,11 @@ export const fennRules: Rule[] = [
   },
   // At the tarn he has been kneeling on the shore; he goes home.
   {
-    on: ['give amulet', 'give amulet fenn'], if: [{ near: 'fenn', d: 80 }, { has: 'amulet' }, { at: ['tarn'] }],
+    on: ['give amulet', 'give amulet fenn', 'use amulet fenn'], if: [{ near: 'fenn', d: 80 }, { has: 'amulet' }, { at: ['tarn'] }],
     do: [{ lose: 'amulet' }, { give: 'tomeLight' }, { score: 2, id: 'errand.start' }, { score: 8, id: 'errand.done' }, { say: 'Fenn takes the amulet in both hands and says nothing for a while. "Forty years I\'ve looked at this from the shore, every morning," he says at last. "I\'d forgotten it was so small." He closes his hand on it. Then, briskly, as if you had caught him at something, he puts a slim white book in yours. "Light. You\'ll want it, in the dark places."' }, { place: 'fenn', x: 250, y: 122, dir: 'up' }, { say: 'He gets up off his knees, which takes some time, and goes up the bank to his hut with the amulet shut in his fist, and does not look back at the ice.', held: true }, { quest: 'errand', stage: 2 }, { muster: true }],
   },
   {
-    on: ['give amulet', 'give amulet fenn'], if: [{ near: 'fenn', d: 80 }, { has: 'amulet' }],
+    on: ['give amulet', 'give amulet fenn', 'use amulet fenn'], if: [{ near: 'fenn', d: 80 }, { has: 'amulet' }],
     do: [{ lose: 'amulet' }, { give: 'tomeLight' }, { score: 2, id: 'errand.start' }, { score: 8, id: 'errand.done' }, { say: 'Fenn takes the amulet in both hands and says nothing for a while. "Forty years I\'ve looked at this from the shore, every morning," he says at last. "I\'d forgotten it was so small." He closes his hand on it. Then, briskly, as if you had caught him at something, he puts a slim white book in yours. "Light. You\'ll want it, in the dark places."' }, { quest: 'errand', stage: 2 }, { muster: true }],
   },
 ];

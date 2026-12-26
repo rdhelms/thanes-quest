@@ -4,7 +4,7 @@ import { beaten, moveOf } from '../src/engine/foes';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, Intent } from '../src/engine/types';
 
-export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; says?: boolean }
+export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; slips?: number; says?: boolean }
 export const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 export const DECENT: Skill = { react: 6, guards: true, drinks: true };
 /** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
@@ -12,6 +12,9 @@ export const TAPPER: Skill = { react: 16, guards: false, drinks: false };
 
 /** Somebody whose fights wait for them, and who has learned what each sign means: answers every one, and strikes what is left open. */
 export const READER: Skill = { react: 2, guards: false, drinks: true, reads: true };
+
+/** The same, sure of themselves: one sign in four is read wrong, or not read at all. */
+export const SURE: Skill = { ...READER, slips: 0.25 };
 
 /** `says`: and says ISKA, if they know it, as often as it can be said, once anything means them harm. */
 
@@ -60,7 +63,10 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
     if (who.guards && threat && sawWind < 0 && guardFor <= 0) sawWind = who.react;
     if (who.reads && guardFor <= 0) {
       const at = foes.filter((f) => (f.ai.atk > 0 || f.ai.draw > 0) && f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 150).sort((a, b) => (b.ai.atk ?? 0) - (a.ai.atk ?? 0))[0];
-      const answer = at && moveOf(sim, at, sim.content.enemies[at.ref])?.answer;
+      const right = at && moveOf(sim, at, sim.content.enemies[at.ref])?.answer;
+      // (By the tick it began at, so that a run is the same every time.)
+      const slip = at && who.slips ? ((at.ai.t0 * 7919) % 97) / 97 < who.slips : false;
+      const answer = slip ? (right === 'guard' ? 'aside' : 'guard') : right;
       if (at && answer && at.ai.t0 !== met) {
         met = at.ai.t0;
         if (answer === 'aside') it.push({ t: 'say', line: 'step aside' });

@@ -11,12 +11,13 @@ import { cellOf, chart, onDeadRoad, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyTime, named } from './journey';
 import { musings, offerHeld, triesOn } from './knots';
 import { ICONS } from './icons';
-import { askers, fresh, inText, look, renown, type Place } from './goals';
+import { askers, fresh, inText, look, renown, tasks, type Place } from './goals';
 import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { howMany } from './price';
 import { type Flame, PH, PW, footOf } from './scene';
 import { spellOffers } from './spellwork';
+import { chose, talkRows, type TalkFold, type TalkRow } from './talkrows';
 import { sure } from './sure';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import { goodbye } from './tidings';
@@ -52,7 +53,7 @@ export type Modal = { at?: GameState; cues?: (() => void)[] } & (
    * `fresh`: the rows that lead to something not yet looked at.
    * `front`: the title screen or the main menu, where the page may show what lies outside the game.
    */
-  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: () => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[]; bag?: string[]; item?: string; fresh?: number[] }
+  | { k: 'list'; title: string; items: string[]; sel: number; pick: (i: number) => void; cancel: boolean; banner?: string; onCancel?: (typed?: boolean) => void; lead?: boolean; top?: number; front?: boolean; hold?: number; quiet?: number[]; bag?: string[]; item?: string; fresh?: number[] }
   /**
    * A word to whoever makes the game. The box itself is drawn and typed into by the browser layer;
    * while it is open every key belongs to it, and the world waits.
@@ -170,12 +171,20 @@ interface Aside {
 interface Since { room?: string; at?: number }
 /** How long after a box is put away, and after coming into a place, before anything earned is shown (ticks). */
 const LULL = 60;
+/** How long after the last words of a scene marked as a big one (the effect `big`) nothing is put over it (ticks). */
+const MARKED = 600;
+/** A breath: after a farewell, or between one of them and the next. */
+const PAUSE = 20;
+/** How long the player stands about where something was said before it is over: some seconds of nothing. */
+const STILLNESS = 160;
 /** A line of a page that heads what is under it. */
 const HEADS = /^[A-Z][A-Z ]+$/;
 /** How long something in passing must have been up to have been read (ticks). */
 const GLANCE = 50;
 /** What was earned longer ago than this (in ticks of play) is not shown at all: the list of quests has it, marked as new. */
 const OLD_NEWS = 6000;
+/** How long any of them may be put off for something newer (ticks of play): nothing is to be more than a minute late. */
+const PUT_OFF = 500;
 /** Fewer points than this are not worth saying anything of: the number itself goes up all the same. */
 const FEW = 10;
 /** And the longest any one of them is left up: others may be waiting behind it. */
@@ -240,6 +249,8 @@ export class Shell {
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
   noteText = '';
   noteUntil = 0;
+  /** And when it was put up. */
+  private noteAt = 0;
   /** A note waiting for the boxes said before it to be read. */
   private noteHeld = '';
   /**
@@ -256,6 +267,7 @@ export class Shell {
 
   private showNote(text: string, most = Infinity): void {
     this.noteText = text;
+    this.noteAt = this.uiTick;
     // Long enough to read: hints are a sentence, not a word.
     this.noteUntil = this.uiTick + Math.min(most, Math.max(70, text.length * 4));
   }
@@ -382,8 +394,9 @@ export class Shell {
     this.gains = [];
     this.waitingTurn = [];
     this.telling = null;
-    this.shownIn = '';
+    this.parted = -1;
     this.cameIn = this.uiTick;
+    this.cameTo = this.sim.state.room;
     this.grew = null;
     this.big = null;
     this.scoredSeen = sim.state.scored.length;
@@ -622,10 +635,12 @@ export class Shell {
   private waitingTurn: ((Gain | Aside) & Since)[] = [];
   /** What was last taken from there and put into words, and when: walked away from at once, it was not read, and waits again. */
   private telling: { told: (Gain | Aside)[]; at: number } | null = null;
-  /** The room the last of them was shown in: there is one to a place, and no more. */
-  private shownIn = '';
+  /** When a conversation last came to its end by a farewell (uiTick). */
+  private parted = -1;
   /** When the player came into this place (uiTick). */
   private cameIn = 0;
+  /** And which it was: until that has been told, nothing is known of where they are. */
+  private cameTo = '';
   /** What a step up in renown has just made stronger, for the bars to show it. */
   grew: { pool: 'health' | 'stamina' | 'mana'; until: number } | null = null;
   /** Not before this (uiTick) is the next of them shown, so that each can be read. */
@@ -649,17 +664,20 @@ export class Shell {
   }
 
   /**
-   * Is the player between one thing and the next: walking a stretch of country that has no name of
-   * its own, with nobody in it and nothing being said? Only there is anything earned, learned or
-   * explained put over the picture. A list of the scenes to keep it off would always be one short,
-   * since the best of them may be two lines said by somebody at a bench: so it is not kept off
-   * those, but kept to this.
+   * Is this a quiet beat: between one thing and the next, with nothing being said or done that a
+   * word about something else would come over? The end of a talk is one, and so is walking on from
+   * wherever something was last said, into the next place or only a few steps; and so are some
+   * seconds of nothing at all. Only then is anything earned, learned or explained put over the
+   * picture: never over a scene (`hushed`), or where a story waits on the player (`wanted`), or with
+   * something hunting them.
    */
   get between(): boolean {
     const { sim } = this;
-    if (this.modal || this.talkingTo || this.hushed || this.pressed() || sim.p.act !== 'walk') return false;
-    if (this.uiTick < Math.max(this.closed, this.cameIn) + LULL) return false;
-    return this.openRoad;
+    if (this.modal || this.talkingTo || this.hushed || this.wanted || this.input || this.cameTo !== sim.state.room) return false;
+    if (this.pressed() || !/^(?:walk|idle)$/.test(sim.p.act) || sim.rs.actors.some((a) => threat(sim, a))) return false;
+    const quiet = this.uiTick - Math.max(this.closed, this.cameIn);
+    if (this.parted === this.closed && this.cameIn < this.closed) return quiet >= PAUSE / 2;
+    return quiet >= (this.openRoad || this.settled ? LULL : STILLNESS);
   }
 
   /** Is this a stretch of country with no name of its own, that nobody was sent to, with nobody in it? */
@@ -695,36 +713,55 @@ export class Shell {
     return (this.content.text.questStart ?? 'New quest: %s.').split('%s');
   }
 
-  /** The next of what waits is shown, once the player has left where it was earned and is on the road to somewhere else. */
+  /** And before the name of one that is finished. */
+  private get questOver(): string {
+    return (this.content.text.questDone ?? 'Quest complete: %s.').split('%s')[0];
+  }
+
+  /** What waits to be shown, but for the points that go with it: a point or two is not worth a word. */
+  private get worthSaying(): (Gain | Aside)[] {
+    return this.waitingTurn.filter((e) => e.t === 'aside' || e.k !== 'points');
+  }
+
+  /** The next of what waits is shown, at the first quiet beat there is, and one at a time. */
   private takeTurn(): void {
-    if (this.noteHeld || this.noteNext.length || this.gains.length || this.shownIn === this.sim.state.room) return;
-    if (this.uiTick < Math.max(this.nextTurn, this.noteUntil, this.banner?.until ?? 0) || !this.between) return;
-    const { room, tick } = this.sim.state;
+    if (this.noteHeld || this.noteNext.length || this.gains.length) return;
+    if (this.uiTick < Math.max(this.nextTurn, Math.min(this.noteUntil, this.noteAt + READ), this.banner?.until ?? 0) || !this.between) return;
+    const { tick } = this.sim.state;
+    // (Nor is a quest that is already over news as a new one.)
+    const over = new Set(tasks(this.sim).done.map((t) => this.newQuest.join(t.name)));
     // Points, feats and quests taken up that nobody was there to be told of go by; what makes the player stronger, or explains something, does not.
-    this.waitingTurn = this.waitingTurn.filter((e) => (e.t === 'gain' ? e.k === 'rank' : !e.text.startsWith(this.newQuest[0])) || tick - (e.at ?? tick) < OLD_NEWS);
-    // (What belongs to this place waits for the next; and a point or two is not worth a word.)
-    const ready = (e: (Gain | Aside) & Since): boolean => e.room !== room;
-    const some = this.waitingTurn.filter((e) => ready(e) && (e.t === 'aside' || e.k !== 'points'));
-    const points = this.waitingTurn.reduce((n, e) => n + (ready(e) && e.t === 'gain' && e.k === 'points' ? e.points : 0), 0);
-    if (!some.length && points < FEW) return;
-    this.shownIn = room;
-    const q = this.waitingTurn.filter(ready);
+    this.waitingTurn = this.waitingTurn.filter((e) => (e.t === 'gain' ? e.k === 'rank' : !e.text.startsWith(this.newQuest[0])) || (tick - (e.at ?? tick) < OLD_NEWS && !(e.t === 'aside' && over.has(e.text))));
     const ring = (s: string): void => void (this.settings.sound && this.sounds.push({ s, vol: 1, pan: 0, k: 1 }));
-    // Points come together, and so do feats; of steps up, only the last has anything to say.
-    // What has made the player stronger comes first, then what can be of use, and points last of all.
+    // Points come together, along with whatever else is shown: they are a number going up, and hold nothing else back.
+    const points = this.waitingTurn.reduce((n, e) => n + (e.t === 'gain' && e.k === 'points' ? e.points : 0), 0);
+    if (points >= FEW) {
+      this.waitingTurn = this.waitingTurn.filter((e) => e.t === 'aside' || e.k !== 'points');
+      ring('score');
+      if (this.boards) this.gains.push({ t: 'gain', k: 'points', points });
+    }
+    const q = this.worthSaying as ((Gain | Aside) & Since)[];
+    if (!q.length) return;
+    // Feats come together too; of steps up, only the last has anything to say.
     const earned = (k: Gain['k']): boolean => q.some((e) => e.t === 'gain' && e.k === k);
-    const kind = earned('rank') ? 'rank' : q.some((e) => e.t === 'aside') ? undefined : (['feat', 'points'] as const).find(earned);
+    const [before, after] = this.newQuest;
+    // What is new to do, or done, first; then what has got stronger, or can be of use; and remarks last,
+    // unless they have been put off for others long enough.
+    const late = (x: Since): boolean => tick - (x.at ?? tick) > PUT_OFF;
+    const first = (x: Aside & Since): number => (late(x) ? -1 : x.text.startsWith(before) || x.text.startsWith(this.questOver) ? 0 : x.heard || x.text.startsWith('Tip:') ? 1 : 2);
+    const asides = q.filter((x): x is Aside & Since => x.t === 'aside').sort((a, b) => first(a) - first(b));
+    const kind = asides[0] && first(asides[0]) <= 0 && !q.some((e) => e.t === 'gain' && late(e)) ? undefined : earned('rank') ? 'rank' : q.some((e) => e.t === 'aside') ? undefined : 'feat';
     if (!kind) {
-      const asides = q.filter((x): x is Aside & Since => x.t === 'aside');
       // Quests taken up one after another are told together, however far apart they were.
-      const [before, after] = this.newQuest;
       const taken = asides.filter((x) => x.text.startsWith(before) && x.text.endsWith(after));
       const e = asides[0];
       const together = taken.length > 1 && taken.includes(e) ? taken : [e];
       this.waitingTurn = this.waitingTurn.filter((x) => !together.includes(x as Aside));
       if (e.heard) ring(e.heard);
       this.telling = { told: together, at: this.uiTick };
-      return this.showNote(together.length > 1 ? this.sim.text('questsStart', together.map((x) => x.text.slice(before.length, -after.length)).join(', ')) : e.text, READ);
+      this.showNote(together.length > 1 ? this.sim.text('questsStart', together.map((x) => x.text.slice(before.length, -after.length)).join(', ')) : e.text, READ);
+      this.nextTurn = this.noteUntil + PAUSE;
+      return;
     }
     const same = q.filter((e): e is Gain => e.t === 'gain' && e.k === kind);
     this.waitingTurn = this.waitingTurn.filter((e) => !same.includes(e as Gain));
@@ -733,12 +770,13 @@ export class Shell {
     else e.did = same.map((g) => g.did).filter(Boolean).join(' ');
     if (e.pool) this.grew = { pool: e.pool, until: this.uiTick + READ };
     if (kind === 'feat' && same.length > 1) [e.name, e.did] = [same.map((g) => g.name).join(', '), undefined];
-    ring(kind === 'points' ? 'score' : 'level');
-    this.nextTurn = this.uiTick + (kind === 'points' ? 24 : 90);
+    ring('level');
+    // (A screen with a card for these leaves the line under the picture free for the next.)
+    this.nextTurn = this.uiTick + (this.boards ? 24 : READ / 2) + PAUSE;
     if (this.boards) return void this.gains.push(e);
-    if (kind !== 'points') this.telling = { told: same, at: this.uiTick };
+    this.telling = { told: same, at: this.uiTick };
     if (kind === 'feat') this.showNote(this.sim.text(e.did ? 'featDone' : 'featsDone', e.name).replace('%d', e.did ?? '').replace('%n', String(e.points)), READ);
-    else if (kind === 'rank') this.showNote(this.sim.text('rankUp', inText(e.name!)).replace('%d', e.did ?? '').trim(), READ);
+    else this.showNote(this.sim.text('rankUp', inText(e.name!)).replace('%d', e.did ?? '').trim(), READ);
   }
 
   private list(title: string, items: string[], pick: (i: number) => void, cancel = true): void {
@@ -842,10 +880,14 @@ export class Shell {
     }
     return true;
   }
+  /** The player has stepped aside, and nothing has begun anything new since. */
+  private stepped = false;
   private mayWait(): boolean {
     const sim = this.sim;
     const p = sim.p;
     if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.slip) return false;
+    // Out of the way of a blow that is still on its way: that is an answer, and is given its time.
+    if (this.stepped && p.cd.asided > 0 && fightOn(sim).some((a) => a.ai.atk > 0)) return false;
     if (this.bound || this.errand || this.rush || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
     return !sim.rs.shots.some((s) => s.drop === undefined && !((s.held ?? 0) > 0)) && fightOn(sim).length > 0;
   }
@@ -859,6 +901,8 @@ export class Shell {
     const sim = this.sim;
     const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead');
     const begun = foes.some((a) => a.ai.sign === sim.state.tick);
+    if (sim.p.slip) this.stepped = true;
+    if (begun) this.stepped = false;
     const coming = foes.some((a) => a.ai.atk > 0 || a.ai.draw > 0) || sim.rs.shots.some((s) => s.from === 'enemy' && s.drop === undefined);
     if (this.guarding) {
       this.met ||= coming;
@@ -1171,10 +1215,7 @@ export class Shell {
     b.i = 0;
   }
 
-  /**
-   * A blow (or an arrow) is being wound up at the player right now, which they have learned a
-   * guard will turn: until they have, it is for them to find out.
-   */
+  /** A guard is what the blow (or arrow) being wound up at the player calls for, and that is to be pointed out (foes.ts, `known`). */
   guardNow(): boolean {
     return this.answers('guard');
   }
@@ -1185,8 +1226,9 @@ export class Shell {
     const p = sim.p;
     return sim.rs.actors.some((a) => {
       if (a.kind !== 'enemy' || a.act === 'dead' || !(a.ai.wind > 0) || Math.hypot(a.x - p.x, (a.y - p.y) * 2) >= 140) return false;
-      const m = moveOf(sim, a, this.content.enemies[a.ref]);
-      return m ? m.answer === how && known(sim, m) : how === 'guard';
+      const def = this.content.enemies[a.ref];
+      const m = moveOf(sim, a, def);
+      return m ? m.answer === how && known(sim, def, m) : how === 'guard';
     });
   }
 
@@ -1322,7 +1364,7 @@ export class Shell {
       }
       else if (e.t === 'talk') {
         // A new conversation starts at the top of its menu, wherever the last one was left.
-        if (this.talkingTo !== e.char) this.talkLast = null;
+        if (this.talkingTo !== e.char) this.talkLast = this.talkFold = this.talkKept = null;
         this.talkingTo = e.char;
       } else if (e.t === 'approach') this.goFor(e);
       else if (e.t === 'walk') this.walkTo(e.x, e.y, true, e.door, e.side);
@@ -1354,9 +1396,10 @@ export class Shell {
       else if (e.t === 'room') {
         this.beats.push({ e: 'room', d: e.id });
         this.cameIn = this.uiTick;
+        this.cameTo = this.sim.state.room;
         // What was only just being said in passing goes on being said along an open road, and otherwise waits again.
         const midway = !!this.telling && this.uiTick - this.telling.at < GLANCE;
-        const said = midway && !boxed && this.openRoad && !this.hushed ? this.noteText : '';
+        const said = midway && !boxed && !this.hushed ? this.noteText : '';
         if (midway && !said) this.waitingTurn.unshift(...this.telling!.told);
         this.telling = null;
         this.talkingTo = null;
@@ -1430,7 +1473,7 @@ export class Shell {
     else for (const f of cues) f();
     this.cueUp();
     const marked = events.some((e) => e.t === 'big');
-    if (marked || events.filter((e) => e.t === 'say' || e.t === 'won').length >= 3) this.big = { room: this.sim.state.room, lull: marked ? 600 : 200, until: this.uiTick + (marked ? 600 : 200) };
+    if (marked || events.filter((e) => e.t === 'say' || e.t === 'won').length >= 3) this.big = { room: this.sim.state.room, lull: marked ? MARKED : 200, until: this.uiTick + (marked ? MARKED : 200) };
     // The end of the story: after its last words, the saga as a skald would sing it (what this
     // player did, and nothing they did not), and then the game's name, as at the start.
     if (ended) {
@@ -1537,7 +1580,7 @@ export class Shell {
         else if (key === 'Enter' && this.input && m.cancel) {
           // A line typed over a menu is sent, and the menu put away: never a row picked by its Enter.
           this.modals.shift();
-          m.onCancel?.();
+          m.onCancel?.(true);
           this.after = [];
           this.submit(this.input);
         } else if (key === 'Enter') {
@@ -2008,42 +2051,76 @@ export class Shell {
     };
   }
 
-  /** The conversation menu: what this character can be asked, sold or given right now. */
+  /** The fold of the conversation menu that the last thing chosen was in, to come back to. */
+  private talkFold: string | null = null;
+  /** The rows in sight when this conversation began: they keep their places until it is over. */
+  private talkKept: Set<string> | null = null;
+
+  /** The conversation menu: what this character can be asked, sold or given right now (see talkRows). */
   private openTalk(): void {
     const id = this.talkingTo!;
     const def = this.content.chars[id];
-    const options = (def?.menu ?? []).filter((m) => all(this.sim, m.if));
-    if (!def || !options.length || !this.sim.isNear(id, 60)) {
-      this.talkingTo = null;
+    const rows = def ? talkRows(this.sim, id, this.talkKept ?? undefined) : [];
+    if (!rows.length || !this.sim.isNear(id, 60)) {
+      this.talkingTo = this.talkFold = null;
       return;
     }
-    const leave = (): void => void (this.talkingTo = null);
+    this.talkKept ??= new Set(rows.flatMap((r) => ('say' in r ? [r.label] : [])));
+    const leave = (): void => {
+      this.talkingTo = this.talkFold = null;
+      this.parted = this.uiTick;
+      // However long the talk was, it is the player who has said that it is over. (A scene marked as one takes its own time.)
+      if (this.big && this.big.lull < MARKED) this.big = null;
+    };
     // The cursor waits on the row just chosen. If that row has gone (a thing bought, a thing
     // given), it waits on Farewell: never on whatever slid up into its place, which may cost silver.
-    const at = this.talkLast === null ? 0 : options.findIndex((o) => o.label === this.talkLast);
+    const at = (of: { label: string }[], label: string | null): number => {
+      const i = label === null ? 0 : of.findIndex((o) => o.label === label);
+      return i < 0 ? of.length : i;
+    };
+    const send = (r: TalkRow): void => {
+      this.talkLast = r.label;
+      // Standing near enough to talk is not always near enough to trade: the row walks the last step itself.
+      this.tries = 0;
+      if (r.prefill) {
+        leave();
+        this.prefill(r.say);
+        return;
+      }
+      chose(this.sim, id, r.say);
+      // More than one could change hands: how many is asked, and what it comes to, before anything does.
+      const many = howMany(this.sim, r.say);
+      if (many) this.modals.unshift(this.choice(this.sim.text('howMany'), many));
+      else this.queue.push({ t: 'say', line: r.say, afoot: true });
+    };
+    const back = (f: TalkFold): void => void ((this.talkFold = null), (this.talkLast = f.label));
+    // A fold stands in place of the list it was opened from, and going back opens that again.
+    const unfold = (f: TalkFold): Modal => ({
+      k: 'list', title: def.name, items: [...f.rows.map((o) => this.sim.fill(o.label)), 'Back'], sel: at(f.rows, this.talkLast), cancel: true,
+      // (Put away by a line typed over it, it is the conversation that is left.)
+      onCancel: (typed) => (typed ? leave() : back(f)),
+      pick: (i) => (f.rows[i] ? send(f.rows[i]) : back(f)),
+    });
+    const fold = rows.find((r): r is TalkFold => 'rows' in r && r.label === this.talkFold);
+    // What was chosen out of a fold comes back to it: more may be wanted of the same.
+    if (fold) return void this.modals.push(unfold(fold));
+    this.talkFold = null;
     this.modals.push({
-      k: 'list', title: def.name, items: [...options.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at < 0 ? options.length : at, cancel: true, onCancel: leave,
+      k: 'list', title: def.name, items: [...rows.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at(rows, this.talkLast), cancel: true, onCancel: leave,
       pick: (i) => {
-        this.talkLast = options[i]?.label ?? null;
-        if (i >= options.length) {
+        const r = rows[i];
+        if (!r) {
+          this.talkLast = null;
           leave();
           // Said in passing: there is nothing to answer, or to tap away.
           const bye = goodbye(this.sim, id);
-          if (bye) this.sim.note(bye);
-        }
-        else {
-          // Standing near enough to talk is not always near enough to trade: the row walks the last step itself.
-          this.tries = 0;
-          if (options[i].prefill) {
-            leave();
-            this.prefill(options[i].say);
-            return;
-          }
-          // More than one could change hands: how many is asked, and what it comes to, before anything does.
-          const many = howMany(this.sim, options[i].say);
-          if (many) this.modals.unshift(this.choice(this.sim.text('howMany'), many));
-          else this.queue.push({ t: 'say', line: options[i].say, afoot: true });
-        }
+          // (Not over something that has been waiting for the talk to end.)
+          if (bye && !this.worthSaying.length) this.sim.note(bye);
+        } else if ('rows' in r) {
+          this.talkFold = r.label;
+          this.talkLast = null;
+          this.modals.unshift(unfold(r));
+        } else send(r);
       },
     });
   }

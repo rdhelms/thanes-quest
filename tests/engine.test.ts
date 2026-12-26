@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as combat from '../src/engine/combat';
-import { GENTLE, hurtPlayer } from '../src/engine/combat';
+import { FAIR, GENTLE, hurtPlayer } from '../src/engine/combat';
 import { homes, kindAt, roomOf, sights, wildId, withArticle } from '../src/engine/frontier';
 import { gainSkill, hasPerk, levelNeed } from '../src/engine/growth';
 import { Parser, matches } from '../src/engine/parser';
@@ -133,13 +133,12 @@ describe('simulation', () => {
   it('cannot cross the river except by the bridge', () => {
     const sim = game();
     sim.p.x = 80;
-    walk(sim, 0, -1, 200);
-    expect(sim.state.room).toBe('ford');
-    expect(sim.p.y).toBeGreaterThan(130);
-    sim.p.x = 160;
-    sim.p.y = 160;
+    // Held straight at the water, the hero follows the bank round to the bridge, and goes over that.
     sim.step([{ t: 'move', dx: 0, dy: -1 }]);
-    for (let i = 0; i < 200 && sim.state.room === 'ford'; i++) sim.step();
+    for (let i = 0; i < 300 && sim.state.room === 'ford'; i++) {
+      sim.step();
+      if (sim.state.room === 'ford' && sim.p.y < 125) expect(Math.abs(sim.p.x - 160)).toBeLessThan(14);
+    }
     // Over the bridge and onto the road north to Hollowmere.
     expect(sim.state.room).toBe('wild_0_1');
     expect(sim.p.y).toBeGreaterThan(150);
@@ -709,11 +708,16 @@ describe('conversation, hints and first run', () => {
     if (menu?.k !== 'list') throw new Error('expected the conversation menu');
     expect(menu.title).toBe('Odd the smith');
     // While his girl lies in the hall, he talks of her before he sells anything.
-    expect(menu.items).toEqual(['His girl', 'The cold forge', 'Buy the iron sword (25 silver)', 'Buy the round shield (15 silver)', 'Buy the mail shirt (45 silver)', 'Farewell']);
+    expect(menu.items).toEqual(['His girl', 'The cold forge', 'Buying and selling...', 'Farewell']);
+    // What he sells is under one row, and that row goes back.
+    menu.sel = 2;
+    shell.keyDown('Enter');
+    shell.tick();
+    expect((shell.modal as { items: string[] }).items.slice(0, 3)).toEqual(['Buy the iron sword (25 silver)', 'Buy the round shield (15 silver)', 'Buy the mail shirt (45 silver)']);
 
     // Buying from the menu works, and the bought thing leaves the menu.
     shell.sim.p.gold = 30;
-    menu.sel = 2;
+    (shell.modal as { sel: number }).sel = 0;
     shell.keyDown('Enter');
     shell.tick();
     expect(shell.sim.p.inv.sword).toBe(1);
@@ -722,9 +726,9 @@ describe('conversation, hints and first run', () => {
     shell.tick();
     const after = shell.modal;
     if (after?.k !== 'list') throw new Error('expected the menu again');
-    expect(after.items[2]).toBe('Buy the round shield (15 silver)');
-    shell.keyDown('Escape');
-    shell.tick();
+    expect(after.items).toContain('Buy the round shield (15 silver)');
+    expect(after.items).not.toContain('Buy the iron sword (25 silver)');
+    for (let i = 0; i < 3 && shell.modal; i++) (shell.keyDown('Escape'), shell.tick());
     expect(shell.modal).toBeUndefined();
   });
 
@@ -861,6 +865,7 @@ describe('fighting with some skill', () => {
     sim.p.dir = 'right';
     const foe = sim.rs.actors.find((a) => a.id === 'wolf1')!;
     sim.rs.actors = [foe];
+    foe.x = 240;
     sim.step([{ t: 'block', on: true }]);
     hurtPlayer(sim, 10, sim.p.x + 10, sim.p.y, 'x', foe);
     expect(sim.p.hp).toBe(40);
@@ -2719,7 +2724,7 @@ describe('gentle fights', () => {
     shell.sim.p.hp = 40;
     shell.sim.p.hurtT = 0;
     hurtPlayer(shell.sim, 10, shell.sim.p.x + 10, shell.sim.p.y, 'x');
-    expect(40 - shell.sim.p.hp).toBeCloseTo(fair * GENTLE.taken, 5);
+    expect(40 - shell.sim.p.hp).toBeCloseTo((fair / FAIR.taken) * GENTLE.taken, 5);
     shell.save('Slot 1', true);
     expect(JSON.parse(store.get('thanes-quest:save:Slot 1')!).state.flags.gentle).toBe(true);
   });
@@ -3441,10 +3446,11 @@ describe('the conversation menu', () => {
     const shell = playing('village', 160, 160);
     shell.sim.p.gold = 200;
     typed(shell, 'talk to odd');
+    choose(shell, 'Buying and selling');
     choose(shell, 'Buy the iron sword');
     expect(shell.sim.p.inv.sword).toBe(1);
     const m = menu(shell);
-    expect(m.items[m.sel]).toBe('Farewell');
+    expect(m.items[m.sel]).toBe('Back');
   });
 });
 
@@ -3797,8 +3803,13 @@ describe('found by playing on past the cold hearth', () => {
     shell.sim.p.x = odd.x + 46;
     shell.sim.p.y = odd.y;
     typed(shell, 'talk to odd');
+    const all = shell.modal;
+    if (all?.k !== 'list') throw new Error('expected a menu');
+    all.sel = all.items.indexOf('Buying and selling...');
+    shell.keyDown('Enter');
+    shell.tick();
     const m = shell.modal;
-    if (m?.k !== 'list') throw new Error('expected a menu');
+    if (m?.k !== 'list') throw new Error('expected what he trades in');
     for (let i = 0; i <= m.items.length && !m.items[m.sel].startsWith('Sell a wolf pelt'); i++) shell.keyDown('ArrowDown');
     expect(m.items[m.sel]).toContain('Sell a wolf pelt');
     shell.keyDown('Enter');

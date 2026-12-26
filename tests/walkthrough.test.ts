@@ -44,8 +44,12 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   bot.door('inn');
   expect(sim.rs.actors.filter((a) => a.kind === 'npc').length).toBe(4);
   bot.meet('halla');
-  expect(bot.say('talk to halla')).toContain('Who would miss you');
+  // She has what is needed for the road out in the same breath as the errand: nobody is sent back for it.
+  const halla = bot.say('talk to halla');
+  expect(halla).toContain('Who would miss you');
+  expect(halla).toContain('never last past the bridge');
   expect(sim.state.flags[questKey('hearth')]).toBe(1);
+  expect(has('flint') && has('coals')).toBe(true);
   bot.meet('gorm');
   expect(bot.say('talk to farmer')).toContain('seed grain');
   bot.meet('toke');
@@ -66,11 +70,6 @@ function playThrough(reloadEvery = 0, sloth = 0): Bot {
   expect(bot.say('talk to elder')).toContain('You, I can spare');
   expect(sim.state.flags[questKey('hearth')]).toBe(2);
   expect(String(sim.state.flags['goal.runa'])).toMatch(/^wild_/);
-  bot.door('village');
-  bot.door('inn');
-  bot.meet('halla');
-  expect(bot.say('talk to halla')).toContain('never last past the bridge');
-  expect(has('flint') && has('coals')).toBe(true);
   bot.door('village');
   bot.walkTo(146, 124, 12);
   expect(bot.say('take wood')).toContain('dry all through');

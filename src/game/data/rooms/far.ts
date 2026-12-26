@@ -125,9 +125,9 @@ export const hangtree: RoomDef = {
   // them to get past.
   spawns: [
     // Somebody walking in up the road from the south stands outside the ground they keep.
-    { id: 'treechief', kind: 'treechief', x: 148, y: 130, level: 2, post: 50 },
-    { id: 'treebandit', kind: 'treebandit', x: 204, y: 140, level: 2, post: 56 },
-    { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 2, post: 56 },
+    { id: 'treechief', kind: 'treechief', x: 148, y: 130, level: 1, post: 50 },
+    { id: 'treebandit', kind: 'treebandit', x: 204, y: 140, level: 1, post: 56 },
+    { id: 'treearcher', kind: 'treearcher', x: 112, y: 134, level: 1, post: 56 },
   ],
   things: [
     { id: 'oak', nouns: ['tree', 'rope', 'name', 'inscription'], x: 174, y: 126, reach: 40, knot: ['cut rope', 'bury the dead'], clue: 'look', try: ['cut rope'], tryWhen: [{ if: [CUT, THAW, { not: { flag: 'tree.walked' } }, { not: { flag: 'tree.buried' } }], try: ['bury the dead'] }, { if: [CUT], try: [] }, { if: [{ quiet: false }, { not: THAW }], try: [] }], look: 'An oak, long dead and hard as iron. The ropes are newer. Some are very new. Over each one, somebody has cut a name into the bark, as deep as a knife will go: ASLAUG. ORM. HILD. KETIL\'S BOY. MOTHER. You do not look closely at what is in the loops; only closely enough to see that every one of them hangs facing the same way: north.',

@@ -639,17 +639,19 @@ const perks: PerkDef[] = [
   { id: 'longvoice', skill: 'lore', lv: 25, name: 'Long Voice', text: 'Your runewords carry further and last half as long again.' },
 ];
 
+const FOR_THE_GIRL = "A girl of seven lies in the Elder's hall, under every fur in Hollowmere, with frost on her eyelashes. Marta wants a bottle of the black stuff that Runa the herb-wife makes. Runa's steading is {runa.way} of Hollowmere, out past the old watchtower: it is marked on the map.";
 const quests: Record<string, QuestDef> = {
   hearth: {
     id: 'hearth', name: 'The Cold Hearth', done: 5, main: true,
     lead: { who: 'halla', unmet: true, text: 'Only one house in the village has a fire going. Go in and ask whoever keeps it what has happened here.' },
     stages: {
       1: "Marta Coldhand, the Elder, wants you up at her hall, on the west side of the square.",
-      2: "A girl of seven lies in the Elder's hall, under every fur in Hollowmere, with frost on her eyelashes. Marta wants a bottle of the black stuff that Runa the herb-wife makes. Runa's steading is {runa.way} of Hollowmere, out past the old watchtower: it is marked on the map. Halla at the inn has a flint.",
+      2: `${FOR_THE_GIRL} Halla at the inn has a flint.`,
       3: "Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her.{hearth.news}",
       4: 'Marta has stopped. There is no fire in the hall to breathe in by.',
       5: "The Elder's hearth burns, Tova is mending, and you are Thane of Hollowmere.",
     },
+    now: [{ stage: 2, if: [{ has: 'flint' }], text: FOR_THE_GIRL }],
     at: { 1: [{ to: 'hall' }], 2: [{ to: 'who:runa' }], 3: [{ to: 'hall' }], 4: [{ to: 'hall' }] },
   },
   stores: {
@@ -710,7 +712,8 @@ const quests: Record<string, QuestDef> = {
   },
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
-    lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
+    // (Once the year goes round there is only what people truly want, and she has no silver for that.)
+    lead: { who: 'marta', if: [{ flag: 'hearth.lit' }, { not: { country: 'on' } }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
     stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.', 3: 'The reavers from {bounty.name} have taken Ragna to the ford, to be buried in Hollowmere at first light, and you are wanted there. The ford is marked on the map, and you can wait there for the light. Elder Marta will pay you afterwards.{bounty.news}' },
     at: { 1: [{ to: 'bounty.room' }], 2: [{ to: 'who:marta' }], 3: [{ to: 'ford' }] },
   },
@@ -794,7 +797,7 @@ const rules: Rule[] = [
   { on: ['buy bandit', 'buy bandit *', 'give work', 'give work bandit', 'buy toll', 'give toll', 'give toll bandit', 'buy work', 'buy work bandit', 'buy hut', 'buy camp', 'buy tent', 'buy roof', 'buy'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff' }] },
   { on: ['ask bandit work', 'ask bandit toll', 'ask bandit hut', 'ask bandit camp', 'ask bandit tent', 'ask bandit roof', 'ask bandit settling', 'talk bandit', 'ask bandit'], if: [{ leaves: 'silver' }], do: [{ run: 'payOff', arg: 'ask' }] },
   { on: ['feed wolf', 'feed', ...['food', 'venison', 'char', 'hare', 'ptarmigan', 'smokedmeat'].flatMap((n) => [`feed ${n} wolf`, `feed wolf ${n}`, `give ${n} wolf`, `give wolf ${n}`, `drop ${n} wolf`])], if: [{ leaves: 'meat' }], do: [{ run: 'lure' }] },
-  { on: ['brew', 'brew *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
+  { on: ['brew', 'brew *', 'brew * *'], if: [{ not: { has: 'brewpot' } }], do: [{ say: 'You have no pot, and no idea yet which mushroom is the other kind. Runa would know, and she has pots. So has Halla.' }] },
   { on: ['brew', 'brew *'], do: [{ say: 'That is not something that goes in a pot.' }] },
   { on: ['hide', 'hide *'], do: [{ say: 'There is nowhere to hide that a wolf\'s nose would not find. You stand up again, with snow down your neck.' }] },
   { on: ['follow', 'follow *'], do: [{ say: 'You follow for a while. The trail crosses another, and that one a third, and all of them turn out to be yours.' }] },
@@ -1146,6 +1149,12 @@ export const content: Content = {
   renown,
   wonder,
   common,
+  // What is asked for company, or once: how the work is done, and how the weather is.
+  smalltalk: [
+    'warmth', 'forecast', 'the weather', 'neighbours', 'the road', 'tracks', 'snare', 'hare', 'stag', 'making', 'ore', 'amber', 'eldmark', 'rimeice',
+    'halla.hearth', 'halla.fenn', 'sigga.hearth', 'sigga.work', 'toke.bow', 'toke.wolf', 'fenn.hearth', 'fenn.tome', 'odd.anvil', 'marta.cup', 'marta.hearth',
+    'gorm.sheep', 'gorm.grain', 'gorm.tower', 'runa.wight', 'ivar.elder', 'brekka.wight',
+  ],
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
   doing,

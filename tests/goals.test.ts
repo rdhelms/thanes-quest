@@ -237,11 +237,10 @@ describe('what is earned waits its turn', () => {
       else if (line) shell.submit(line, 'typed');
       expect(run(shell, 160)).toEqual([]);
       if (line && line !== 'go to the ford') expect(shell.sim.state.scored.length).toBeGreaterThan(1);
-      // Nor in the next place, where there are people; but out on the road.
+      // Nor as the next place is come into; but there, once nothing more is being said, and within the minute.
       shell.sim.enterRoom('inn', 160, 130, 'up');
-      expect(run(shell, 200)).toEqual([]);
-      shell.modals = [];
-      expect(road(shell).length).toBeGreaterThan(0);
+      expect(run(shell, 40)).toEqual([]);
+      expect([...run(shell, 1000), ...road(shell)].length).toBeGreaterThan(0);
     });
 
   it('is not lost if the game is closed before its turn has come', () => {
@@ -281,22 +280,23 @@ describe('what is earned waits its turn', () => {
       }
   });
 
-  it('comes one thing at a time, on the road, what is of use first, and says what each is for', () => {
+  it('comes one thing at a time, within the minute, what is new to do first, and says what each is for', () => {
     const shell = at('village', 160, 150, {});
     shell.sim.award('test', 45);
     shell.sim.state.flags['ash.home'] = true;
     // (Quests taken up one after another are told together.)
     shell.sim.setQuest('stores', 1);
     shell.sim.setQuest('wolves', 1);
-    expect(run(shell, 400)).toEqual([]);
-    const seen = [...new Set(road(shell))];
-    expect(seen.map((s) => s.split(/[ :]/)[0]).slice(0, 4)).toEqual(['rank', 'New', 'feat', 'points']);
-    expect(seen[0]).toMatch(/\+5 health/);
+    // Coming into the square is let be taken in first; and then it is what there is to do, before anything else.
+    expect(run(shell, 50)).toEqual([]);
+    const seen = [...new Set(run(shell, 1200))];
+    expect(seen.map((s) => s.split(/[ :]/)[0]).slice(0, 4)).toEqual(['points', 'New', 'rank', 'feat']);
     expect(seen[1]).toBe('New quests: A Stolen Spring, Wolf Winter.');
-    expect(seen[2]).toContain('grey dog');
+    expect(seen[2]).toMatch(/\+5 health/);
+    expect(seen[3]).toContain('grey dog');
   });
 
-  it('is not lost by walking on: it goes along an open road, and waits again where there is somebody', () => {
+  it('is not lost by walking on: it goes along with the player, and waits again if a scene begins', () => {
     const begun = (): Shell => {
       const shell = at('village', 160, 150, {});
       shell.sim.setQuest('stores', 1);
@@ -316,10 +316,12 @@ describe('what is earned waits its turn', () => {
     run(on, 1);
     expect(on.noteText).toBe('New quest: A Stolen Spring.');
     const met = begun();
-    met.sim.enterRoom('inn', 160, 130, 'up');
+    met.sim.state.flags['quest:hearth'] = 5;
+    met.sim.state.flags['hall.feast'] = true;
+    met.sim.enterRoom('hall', 160, 130, 'up');
     run(met, 1);
-    expect(met.noteText).toBe('The Kettle and Helm');
-    met.modals = [];
+    expect(met.noteText).not.toMatch(/New quest/);
+    expect(run(met, 160)).toEqual([]);
     expect(road(met)).toContain('New quest: A Stolen Spring.');
   });
 });

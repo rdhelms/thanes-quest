@@ -71,6 +71,11 @@ export const FAIR: Judged[] = [
   ['not there', /^(?:shoot the hare|cast flame at the fire|take the red moss)$/, /^(?:crypt_1_4|wild_1_0|dolmen)$/],
   ['nobody there', /^talk to (?:the )?(?:woman with the bow|woodcutter)$/, /^(?:camp|hall)$/],
   ['had none left', /^drop hareskin$/],
+  // (She walks up and down while she waits; the road was laid another way round; the wolf was fought, and is dead; what is chosen by the arrow keys in a list is not in the same row now.)
+  ['not near', /^talk to torunn$/, /^wild_2_-3$/],
+  ['not there', /^look at signpost$/, /^wild_1_-3$/],
+  ['not there', /^walk to the wolf$/, /^ridge$/],
+  ['never bought', /^smell resin$/, /^wild_0_5$/],
   // (The meat was on the smoke while the tester waited, which a replay does not; the hart keeps clear of a bear's den now.)
   ['had none yet', /^eat smoked meat$/, /^wild_0_-3$/],
   ['not there', /^talk to the hart$/, /^wild_-1_9$/],

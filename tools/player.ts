@@ -3,6 +3,7 @@
 
 import { Shell } from '../src/engine/shell';
 import type { Sim } from '../src/engine/sim';
+import { talkRows } from '../src/engine/talkrows';
 import type { GameState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -78,8 +79,13 @@ export class Player {
       if (op === 'enter' || (op === 'key' && ['Enter', 'Escape'].includes(rest[0]))) m && shell.keyDown(rest[0] === 'Escape' ? 'Escape' : 'Enter');
       else if (op === 'button') {
         if (m?.k === 'list') {
-          const i = m.items.findIndex((r) => r.toLowerCase().includes(words));
-          if (i >= 0) shell.modals.shift(), m.pick(i);
+          const row = (of: string[]): number => of.findIndex((r) => r.toLowerCase().includes(words));
+          const i = row(m.items);
+          // (What a tester pressed may by now be under a row that opens others.)
+          const fold = i < 0 && shell.sim.talking ? talkRows(shell.sim, shell.sim.talking).findIndex((r) => 'rows' in r && row(r.rows.map((o) => shell.sim.fill(o.label))) >= 0) : -1;
+          const inner = fold < 0 ? undefined : (shell.modals.shift(), m.pick(fold), shell.modal);
+          if (inner?.k === 'list') shell.modals.shift(), inner.pick(row(inner.items));
+          else if (i >= 0) shell.modals.shift(), m.pick(i);
           else if (m.cancel) shell.keyDown('Escape');
         }
         const offer = m ? undefined : shell.suggest().find((o) => o.label.toLowerCase().includes(words));

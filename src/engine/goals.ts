@@ -4,10 +4,13 @@
 // the map and the character) has changed since they last looked, for the marks on the buttons that
 // lead to it.
 
-import { cellOf, nameAt, parseWild, roomOf, toward } from './frontier';
+import { cellOf, homes, nameAt, parseWild, roomOf, toward, wildId } from './frontier';
 import { all, questKey } from './rules';
+import { lived, settleChores } from './settle';
 import type { Sim } from './sim';
+import { wordChores } from './tidings';
 import type { FeatDef, ItemDef, Looked, QuestDef } from './types';
+import { countryOf } from './works';
 
 const stageOf = (sim: Sim, q: QuestDef): number => Number(sim.state.flags[questKey(q.id)] ?? 0);
 
@@ -23,11 +26,13 @@ export interface Task {
   where?: string;
   /** The place, by its id. */
   at?: string;
+  /** Not a story: something somebody could do with a hand with. */
+  small?: true;
 }
 
 /** The room somebody is to be found in, as things stand. */
-const roomOfWho = (sim: Sim, who: string): string | undefined =>
-  Object.keys(sim.state.rooms).concat(Object.keys(sim.content.rooms)).find((id) => roomOf(sim.content, id)?.npcs?.some((n) => n.char === who && all(sim, n.if)));
+export const roomOfWho = (sim: Sim, who: string): string | undefined =>
+  [...Object.keys(sim.state.rooms), ...Object.keys(sim.content.rooms), ...Object.values(homes(sim.content)).map(([x, y]) => wildId(x, y))].find((id) => roomOf(sim.content, id)?.npcs?.some((n) => n.char === who && all(sim, n.if))) ?? lived(sim).find((p) => p.who === who)?.id;
 
 /** Where a quest goes on (QuestDef.at): a room, `who:` somebody, or the flag that holds the room. */
 function placeOf(sim: Sim, q: QuestDef, stage: number): string | undefined {
@@ -66,13 +71,18 @@ export function tasks(sim: Sim): { open: Task[]; leads: Task[]; done: Task[] } {
     // (Where it is comes under it, so the text need not say that the map has it.)
     out[!stage ? 'leads' : over ? 'done' : 'open'].push({ id: q.id, name: nameOf(sim, q), text: sim.fill(text), main: !!q.main, ...(where ? { at, where } : {}) });
   }
-  // The main story first, and then whatever is nearest.
+  // And whatever a neighbour is in want of that the player has heard of, or has taken on: it is as open as any story.
+  for (const c of [...(countryOf(sim)?.chores(sim) ?? []), ...settleChores(sim), ...wordChores(sim)]) {
+    const where = c.at && wayLine(sim, c.at);
+    out.open.push({ id: c.id, name: c.name, text: c.text, main: false, small: true, ...(where ? { at: c.at, where } : {}) });
+  }
+  // The main story first, then the others, then the neighbours, and among those whatever is nearest.
   const here = cellOf(sim.content, sim.state.room);
   const off = (t: Task): number => {
     const to = t.at ? cellOf(sim.content, t.at) : null;
     return to && here ? Math.max(Math.abs(to[0] - here[0]), Math.abs(to[1] - here[1])) : 99;
   };
-  for (const l of [out.open, out.leads]) l.sort((a, b) => Number(b.main) - Number(a.main) || off(a) - off(b));
+  for (const l of [out.open, out.leads]) l.sort((a, b) => Number(b.main) - Number(a.main) || Number(!!a.small) - Number(!!b.small) || off(a) - off(b));
   return out;
 }
 
@@ -228,7 +238,7 @@ function standing(sim: Sim, at: Place): string[] {
 /** What is new there. */
 export function fresh(sim: Sim, at: Place): string[] {
   // (A game saved when a quest was news at every step of it wrote the step after its name.)
-  const seen = (sim.state.looked?.[at] ?? []).map((k) => (at === 'quests' ? k.split(':')[0] : k));
+  const seen = (sim.state.looked?.[at] ?? []).map((k) => (at === 'quests' && /:\d+$/.test(k) && !k.startsWith('want:') ? k.split(':')[0] : k));
   return standing(sim, at).filter((k) => !seen.includes(k));
 }
 
@@ -236,7 +246,9 @@ export function fresh(sim: Sim, at: Place): string[] {
 export function look(sim: Sim, at: Place): void {
   const looked = (sim.state.looked ??= {});
   // (What was looked at once is remembered: a thing sold and bought again is no news.)
-  looked[at] = [...new Set([...(looked[at] ?? []), ...standing(sim, at)])];
+  // (But a neighbour's trouble that is over does not come again: the next is another.)
+  const now = standing(sim, at);
+  looked[at] = [...new Set([...(looked[at] ?? []).filter((k) => at !== 'quests' || !k.includes(':') || now.includes(k)), ...now])];
 }
 
 /** A game saved before there was any of this: feats already done are done, and nothing in it is news. */

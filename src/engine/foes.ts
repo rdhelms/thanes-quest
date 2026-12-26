@@ -101,6 +101,9 @@ export function chases(sim: Sim, a: ActorState, def: EnemyDef): void {
   a.ai.plan = nearMove(t);
 }
 
+/** How long a foe gives ground, looking for the room for what it means to do, before it does something else. */
+export const ROOM = 24;
+
 /** Is it where it could begin what it means to do? If so, it begins. */
 export function begins(sim: Sim, a: ActorState, def: EnemyDef, reach: number, dist: number, dy: number): boolean {
   const t = temperOf(sim, def)!;
@@ -109,13 +112,14 @@ export function begins(sim: Sim, a: ActorState, def: EnemyDef, reach: number, di
     if (dist > (m.to ?? 0) || Math.abs(dy) > 12) return false;
     if (dist < m.from) {
       // Too close for it. It gives ground a moment to find the room; then it does what it can from there.
-      if ((a.ai.room = (a.ai.room ?? 0) + 1) < 24) return false;
+      if ((a.ai.room = (a.ai.room ?? 0) + 1) < ROOM) return false;
       m = t.moves[(a.ai.plan = nearMove(t))];
       if (dist > reach) return false;
     }
   } else if (dist > reach || Math.abs(dy) > 6) return false;
   a.ai.mv = a.ai.plan;
   delete a.ai.plan;
+  [a.ai.second, a.ai.next] = [a.ai.next ?? 0, 0];
   a.ai.began = 1;
   a.ai.sure = 0;
   a.ai.atk = 1;
@@ -123,13 +127,15 @@ export function begins(sim: Sim, a: ActorState, def: EnemyDef, reach: number, di
   // Whatever throws itself goes for where the player is standing now.
   [a.ai.gx, a.ai.gy, a.ai.gone_] = [sim.p.x, sim.p.y, 0];
   shows(sim, a, def, m);
+  if (a.ai.second) once(sim, 'hint.again', words(sim).again);
   return true;
 }
 
+const toldOf = (sim: Sim, def: EnemyDef): boolean => !!sim.state.flags.gentle || (isBeast(def) && hasPerk(sim, 'readsbeasts'));
+
 /** What it is about to do, said as it can be seen; and, for whoever would rather not guess, or can read beasts, what answers it. */
 export function shows(sim: Sim, a: ActorState, def: EnemyDef, m: MoveDef): void {
-  const told = sim.state.flags.gentle || (isBeast(def) && hasPerk(sim, 'readsbeasts'));
-  const how = told ? { guard: ' (Guard.)', aside: ' (Step aside.)', stand: ' (Stand.)' }[m.answer] : '';
+  const how = toldOf(sim, def) ? { guard: ' (Guard.)', aside: ' (Step aside.)', stand: ' (Stand.)' }[m.answer] : '';
   a.ai.sign = sim.state.tick;
   sim.sign(fill(pick(sim, m.sign), def) + how);
 }
@@ -140,10 +146,32 @@ export const standsOff = (sim: Sim, a: ActorState, def: EnemyDef, reach: number)
   return m?.from ? (m.from + (m.to ?? m.from)) / 2 : reach - 7;
 };
 
+/** How long it takes over a blow: less over the second of two. */
+export const windOf = (a: ActorState, m: MoveDef): number => (a.ai.second > 0 ? Math.ceil(m.wind * 0.8) : m.wind);
+
+/** How long the opening is between the first of two blows and the second. */
+export const AGAIN = 9;
+
+/**
+ * Whether something whose blow has just been answered is not done: it leaves less of an opening, and
+ * comes straight on with whatever else it knows. More of the hardened ones do. Never twice running.
+ */
+export function comesAgain(sim: Sim, a: ActorState, m: MoveDef): boolean {
+  const t = temperOf(sim, defOf(sim, a));
+  if (!t?.again || m.dash || sim.state.flags.gentle || a.ai.second > 0) return false;
+  if (sim.rand() >= Math.min(0.75, t.again + 0.1 * (a.ai.lv ?? 0))) return false;
+  const others = t.moves.filter((o) => !o.from && o !== m);
+  a.ai.plan = t.moves.indexOf(others[0] ?? m);
+  a.ai.next = 1;
+  a.ai.cool = 0;
+  return true;
+}
+
 /** It has come to nothing: left open for a moment, and less sure of itself. */
 export function wasted(sim: Sim, a: ActorState, def: EnemyDef, m: MoveDef, more = 0): void {
   a.ai.atk = 0;
-  a.ai.open = a.ai.stun = Math.max(a.ai.stun ?? 0, m.open + more);
+  const soon = m.answer === 'aside' && !more && comesAgain(sim, a, m);
+  a.ai.open = a.ai.stun = Math.max(a.ai.stun ?? 0, soon ? AGAIN : m.open + more);
   if (m.answer !== 'aside') return;
   sim.note(fill(m.miss, def));
   read(sim, m);
@@ -314,7 +342,8 @@ export function shake(sim: Sim, a: ActorState, n: number): void {
 /** A wound, or a companion lost, on whoever is left. */
 export function wounded(sim: Sim, a: ActorState, was: number): void {
   const full = a.ai.max ?? defOf(sim, a).hp;
-  for (const at of [0.6, 0.3]) if (was / full > at && a.hp / full <= at) shake(sim, a, 1.5);
+  // (Hurt twice over is not of itself enough to send a wolf off, or few would ever be brought down.)
+  for (const at of [0.6, 0.3]) if (was / full > at && a.hp / full <= at) shake(sim, a, sim.state.flags.gentle ? 1.5 : 1.25);
 }
 export function bereft(sim: Sim, a: ActorState): void {
   for (const b of [...sim.rs.actors]) if (b !== a && hostile(sim, b) && b.ai.seen > 0) shake(sim, b, isBeast(defOf(sim, b)) === isBeast(defOf(sim, a)) ? 1.5 : 0.5);
@@ -334,6 +363,8 @@ function yields(sim: Sim, a: ActorState, def: EnemyDef): void {
     return;
   }
   a.ai.yield = 1;
+  // (Whatever was coming is not coming now.)
+  a.ai.atk = a.ai.draw = a.ai.wind = 0;
   a.act = 'kneel';
   sim.note(fill(def.ai === 'archer' ? w.yieldsBow : w.yields, def));
   sim.sound('take');
@@ -679,6 +710,18 @@ function strikeDown(sim: Sim): void {
   hitEnemy(sim, a, 9999, 'blade');
 }
 
+/** What somebody on their knees says to whatever is said to them, and what comes of calling after one let go; nothing, if there is one of them still on their feet to answer for them. */
+export function givenUp(sim: Sim, def: EnemyDef): string | null {
+  if (!sim.content.fight) return null;
+  const all_ = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.name === def.name);
+  if (!all_.length || all_.some((a) => !beaten(a))) return null;
+  if (!onKnees(sim).some((a) => all_.includes(a))) return all_.some((a) => a.ai.bolt > 0) ? fill(words(sim).gone, def) : null;
+  const f = sim.state.flags;
+  const lines = words(sim).given;
+  f['hands.said'] = Number(f['hands.said'] ?? 0) + 1;
+  return fill(lines[(Number(f['hands.said']) - 1) % lines.length], def);
+}
+
 /** Struck at with a hand up: not by accident. */
 export const handsUp = (sim: Sim, a: ActorState): void => sim.note(fill(words(sim).handsUp, defOf(sim, a)));
 
@@ -696,7 +739,7 @@ const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [/^(?:yield|surrender|give (?:up|in)|submit|give (?:them|him|her) (?:the |my |some |half my |\d+ |all my )?(?:silver|money|purse|gold)|pay (?:them|him|her|the .*)|(?:throw|put) down (?:the |my |some )?(?:silver|money|purse))$/, giveIn, 'fight'],
   [/^(?:(?:get|put|stand with) )?(?:my |your )?back (?:to|against) (?:the |a |that |something)?.*$|^(?:take cover|hide)(?: behind .*)?$|^get behind .*$/, takeCover, 'fight'],
   [/^(?:drop|throw down|throw off|let go of|put down) (?:the |my )?(?:pack|bag|load|everything)$/, dropPack, 'fight'],
-  [/^(?:let|allow) (?:the \w+ |him |her |them |it |\w+ )+?(?:go|leave|live)$|^(?:spare|release|free|forgive)(?: .*)?$|^(?:go|leave|go home|be off|get out|run)$|^(?:tell|order) (?:him|her|them|the \w+) to (?:go|leave|run|get out|go home|be off)$|^show mercy$/, (sim) => spare(sim, false), 'knees'],
+  [/^(?:let|allow) (?:the \w+ |him |her |them |it |\w+ )+?(?:go|leave|live)$|^(?:spare|release|free|forgive)(?: .*)?$|^(?:go|leave|go home|be off|get out|run)$|^(?:tell|order|ask|make|let) (?:him|her|them|(?:the )?(?:bandit |robber )?\w+) (?:to )?(?:go|leave|run|get out|go home|be off|walk|find|get|work)\b.*$|^show mercy$/, (sim) => spare(sim, false), 'knees'],
   [/^(?:take|rob|empty|search|demand|get|ask for) (?:(?:the|his|her|their) )?(?:\w+'s? )?(?:purses?|silver|money|key|him|her|them)$|^rob(?: .*)?$/, (sim) => spare(sim, true), 'knees'],
   [/^(?:strike|cut) (?:(?:the )?\w+(?: \w+)?) down$|^(?:kill|finish|execute|murder|slay) (?:the )?\w+(?: \w+)?$|^put (?:the \w+|him|her|them) to the sword$/, strikeDown, 'knees'],
   // A blow too many, from somebody still in the swing of it, is not that.
@@ -758,8 +801,11 @@ export function keptOff(sim: Sim, a: ActorState): void {
   if ((a.ai.off = (a.ai.off ?? 0) + 1) % 40 === 0 && byFire(sim, sim.p.x, sim.p.y)) shake(sim, a, 0.6);
 }
 
-/** Does the player know what answers this, from having been taught it, or having got it right? */
-export const known = (sim: Sim, m: MoveDef): boolean => !!(sim.state.flags[`taught.${m.id}`] || sim.state.flags[`did.read.${m.id}`]);
+/**
+ * Is what answers this pointed out? When it has been taught the hard way, until it has been got right
+ * once: after that the sign is the player's to read. Always, for those told outright.
+ */
+export const known = (sim: Sim, def: EnemyDef, m: MoveDef): boolean => toldOf(sim, def) || (!!sim.state.flags[`taught.${m.id}`] && !sim.state.flags[`did.read.${m.id}`]);
 
 /** Read right, the first time each: what a body was saying. */
 export const read = (sim: Sim, m: MoveDef): void => practiseOnce(sim, `read.${m.id}`, m.answer === 'stand' ? 'tracking' : 'block', 10);

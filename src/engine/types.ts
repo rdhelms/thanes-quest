@@ -832,6 +832,8 @@ export interface TemperDef {
   nerve?: number;
   breaks: 'runs' | 'yields' | 'never';
   moves: MoveDef[];
+  /** How often it follows one blow, answered, with another. */
+  again?: number;
   /** It minds being shouted at. */
   noise?: true;
   /** It says what it wants before it takes it. */
@@ -842,8 +844,8 @@ export interface FightDef {
   tempers: Record<string, TemperDef>;
   words: {
     waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
-    crash: string; slid: string; slidMan: string; open: string; between: string; bolts: { beast: string; man: string };
-    yields: string; yieldsBow: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string;
+    crash: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
+    yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
     torch: string; torchDead: string; torchNone: string; torchOut: string;
     meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
@@ -899,6 +901,15 @@ export interface FeatDef {
 }
 
 /** What the player had seen of each thing when they last looked at it (see goals.ts). */
+/** Something a neighbour is in want of that the player has heard of or taken on: listed with the quests until it is seen to. */
+export interface Chore {
+  id: string;
+  name: string;
+  text: string;
+  /** Where it goes on, by the place's id. */
+  at?: string;
+}
+
 export interface Looked {
   quests?: string[];
   feats?: string[];
@@ -1970,6 +1981,8 @@ export interface Content {
   grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string> };
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
+  /** Topics that are small talk: with anybody ("warmth"), or with one of them ("halla.hearth"). Folded away in a long list (see talkRows). */
+  smalltalk?: string[];
   /**
    * What a story is waiting for, at its last: offered before anything else in the room, from anywhere
    * in it, with a gold mark over the place (x, y), so that nobody walks away from an ending.
@@ -2219,7 +2232,7 @@ export interface TidingsDef {
   hush?: Cond[];
   /** Somebody who stands a traveller something for good news, once a day. */
   treat: { who: string; say: string; do: Effect[] };
-  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
+  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'chore' | 'choreText' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
 }
 
 /** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
@@ -2626,6 +2639,8 @@ export interface CountryWorks {
   shakes(sim: Sim, who: string): boolean;
   /** The old steadings that want something, for the page about the country. */
   journal(sim: Sim): string[];
+  /** What the player knows is wanted, or has taken on, and where it goes on. */
+  chores(sim: Sim): Chore[];
 }
 
 export interface YearDef {

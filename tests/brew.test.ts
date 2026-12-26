@@ -347,7 +347,7 @@ describe('Runa and Halla', () => {
   it('sell a pot, which brewing wants', () => {
     const sim = atRuna();
     sim.p.gold = 10;
-    const said = tap(sim, 'talk to runa', ['Buy a little pot']);
+    const said = tap(sim, 'talk to runa', ['Buying and selling', 'Buy a little pot']);
     expect(said).toMatch(/pot/);
     expect(sim.p.inv.brewpot).toBe(1);
     expect(sim.p.gold).toBe(6);
@@ -360,7 +360,7 @@ describe('Runa and Halla', () => {
     sim.give('reed');
     const gold = sim.p.gold;
     // One, two or all of them, with what each comes to.
-    tap(sim, 'talk to runa', ['Sell your pickings', 'All three (6 silver)']);
+    tap(sim, 'talk to runa', ['Buying and selling', 'Sell your pickings', 'All three (6 silver)']);
     expect(sim.p.gold).toBe(gold + 6);
     expect(sim.p.inv.moss ?? 0).toBe(0);
     const inn = game('inn', 160, 150);
@@ -368,7 +368,7 @@ describe('Runa and Halla', () => {
     inn.state.flags['marta.met'] = true;
     inn.give('brew:warm');
     const before = inn.p.gold;
-    tap(inn, 'talk to halla', ['Sell a brewed draught']);
+    tap(inn, 'talk to halla', ['Buying and selling', 'Sell a brewed draught']);
     expect(inn.p.gold).toBe(before + 3);
     expect(inn.p.inv['brew:warm'] ?? 0).toBe(0);
   });

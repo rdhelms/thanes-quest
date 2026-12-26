@@ -111,7 +111,8 @@ building; Speech by getting people round. What is practised most makes Health, M
 stronger, in time, with nothing to choose (`src/engine/growth.ts`). Runewords are learned from standing stones and spoken by typing the word.
 
 Talking to someone opens a menu of things to say, buy or give; you can also type `ask <name>
-about <thing>` for subjects the menu does not list. A row ending in `...` (telling Tova a name, writing in the
+about <thing>` for subjects the menu does not list. What somebody buys and sells is under one row,
+and small talk, with what you have asked already, under another (`src/engine/talkrows.ts`). A row ending in `...` (telling Tova a name, writing in the
 register at Tally Gap) puts its start on the typing line for you to finish in your own words: `my
 name is ...`, `write ...`.
 
@@ -120,8 +121,8 @@ Slide a thumb anywhere on the lower left to walk. Health,
 stamina and mana are at the top left; quests, bag, map and menu at the top right, with a red mark
 on whatever holds something new that is of use. At the lower right are the sword, the shield, the draughts and the
 runewords, and over them the two or three things most worth doing where you stand, with the rest
-behind `...`. In a fight those are the ways to answer it, and what would answer the blow that is
-coming lights up. Buttons keep their places under a thumb (`src/steady.ts`), and one that would spend the
+behind `...`. In a fight those are the ways to answer it, and what would answer a blow that has
+caught you out before lights up. Buttons keep their places under a thumb (`src/steady.ts`), and one that would spend the
 last of something, or silver, or carry you off, asks first (`src/engine/sure.ts`). Type opens the keyboard, to say or do anything else. Held upright, the picture is a
 window that follows the hero (and any foe near), under more sky, and it ends at a clear edge above the controls: that
 edge is the way south, and lights under the hero as he comes to it if there is a way on. Held sideways it
@@ -145,8 +146,11 @@ A fight waits for you: nothing moves until you do (a setting turns that off, for
 fight in real time). Before a foe does anything it shows a `!`, and a line says what its body is
 doing. A quick blow is met with a guard. A heavy one (a leap, a charge, an overhead swing, the hands
 of the dead) goes through a guard, so step aside. A bear that rears and roars is bluffing: stand.
-Answered right, a foe is left OPEN and the next blow counts for more; once you have learned a move,
-its mark is red if it is heavy, and the button that meets it lights up. Each foe has only so much
+Answered right, a foe is left OPEN and the next blow counts for more; but some come straight back with
+a second blow of another kind, the hardened ones oftener. A move that has caught you out is pointed
+out, its mark red if it is heavy and the button that meets it lit, until you have met it rightly once:
+after that the sign is yours to read (gentle fights always say). Out in the open country foes are never much softer
+than you are well armed and well grown; LOOK says so of a tough one. Each foe has only so much
 nerve. Wounds, wasted blows, fire, noise, a light at night and seeing its fellows go all take from it.
 Then beasts run and people yield, and you `let them go`, `take their purse` or `strike them down`;
 which you did gets about, and changes how others meet you. Some never break. Other ends: `throw it
@@ -390,7 +394,7 @@ the game:
   `src/game/data/settletalk.ts`, and what is so is worked out in `src/engine/settletalk.ts`.
 - **The year goes round.** Once the story is over the seasons turn, five days to each, and what
   people out there need comes of how things are: the wind, the snow, what keeps the ground near by,
-  what was put by. Nothing is on a list. Whoever you speak to has heard, the thing can be seen
+  what was put by. Whoever you speak to has heard, the thing can be seen
   where it is, and a button or a typed line (tools, a spell, a runeword) sees to it. Left alone it
   goes on without you: a neighbour helps, or it costs them something, and a house may stand shut
   until the spring. Some of it comes before the end as well, once there are houses lived in: chills and
@@ -429,13 +433,14 @@ the game:
 ever grows. Something new that is worth doing for its own sake wants a line there; `tests/deeds.test.ts`
 says what is missing.
 
-`quests` lists what is open, with what is next and where, then who has something to ask; what is finished
+`quests` lists what is open, with what is next and where (what you have promised, carry, or have heard
+is wanted near by comes after the stories), then who has something to ask; what is finished
 is a line to open. `feats` lists your achievements (`src/game/data/feats.ts`). Points and achievements
 add up to renown, the one score, and each step up in it gives more health, stamina or mana there and
 then. The working of it, and of what is new since you last looked, is in `src/engine/goals.ts`.
-Nothing earned, learned or explained is ever shown over a scene: it waits until you are walking the
-open road between places, with nobody by (`Shell.between`; `npm run qa -- pops dir` plays every scene
-to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.
+Nothing earned, learned or explained is ever shown over a scene: it waits for the next quiet beat (a
+talk over, a few steps walked on, some seconds of nothing), which is seldom more than a minute
+(`Shell.between`; `npm run qa -- pops dir` plays every scene to see). `src/game/data/big.ts` says what each part of the story waits for at its last, which is always offered first.
 
 `feedback` or `bug` (or "Send feedback" in the menu, or "What did you think?" on the card at the
 end) opens a box for a few words to whoever makes the game. The world waits while it is open.
@@ -737,6 +742,9 @@ npm run qa -- meant dir  # sentences that only sound like news, said to everybod
 npm run qa -- signals dir # what somebody has asked for, told or held out in every fair way: each that is not taken for the answer
 npm run qa -- waits dir  # every way of answering each scene that waits on the player: each that is refused, or starts a fight (ONLY=scene, VERBOSE=1)
 npm run qa -- asks dir   # whatever anybody says they want is held out to them, typed every way: each that is turned down (PART=1/4)
+npm run qa -- found dir  # everybody and everything the player is sent to, by day and night, roads or none: each that is not there, or not on the quest list
+npm run qa -- walks      # every spot by something solid pressed against, every way in walked: where the hero catches or cannot be seen (RINGS=3 the wild too)
+npm run qa -- opening    # three newcomers' first half hour by the play clock: when each thing is first met, and what is shown late
 npm run qa -- news dir   # people heard out after each deed that changes something: anything said that has stopped being so (PART=1/4)
 npm run qa -- promised   # what happens at first light is told, or leaves a trace; what the player was told to come to waits for them,
                          # and nobody pays for it or speaks of it as done before it is, in whatever order things are done
