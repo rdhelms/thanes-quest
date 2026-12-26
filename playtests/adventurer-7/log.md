@@ -156,3 +156,26 @@ Off to the barrow. Shut. "It is a door for the dead, and for a village leaning o
 A bare tree on the skyline: described, and actually DRAWN, moving nearer as I walk. That's the thing Skyrim does with mountains. (tree-on-skyline.png) Makes the place feel big.
 West Ridge stone: VETH. "Open. Away. Make room." A wolf there again "keeping what it has", same words as the hut's wolf. Is it Ash's wolf? The game doesn't say, and "look at wolf" gives the same line as the other. Missed chance. Tested VETH and it threw the wolf back; torch and backing away ended it. "Throw the wolf your only food" as an option: funny and good.
 Now: "Open"? Barrow door!
+
+### 13:20
+VETH on the barrow door: "The great stone rocks a finger's breadth in its bed, and settles back. One word is not a village." It knew I'd try that. That is what I want from a parser.
+The tarn: Fenn kneeling on the shore. ISKA thickens the ice, "It would bear a horse now". Told in the inn, the right word, my idea. Fair and sweet. "Forty years I've looked at this from the shore... I'd forgotten it was so small." And afterwards the moonstone is hanging by his window in the light. I like games that let things stay where you put them.
+DOESN'T FIT: "Nothing heavier than a hare can cross there", but when I went over to talk to him my man strolled straight out over the thin ice BEFORE I said the word. (Only noticed. But it gave away that there was no danger.)
+Also "he says, getting up slowly" and he's still drawn kneeling, then "He gets up off his knees" again after.
+Fenn's briefing: "Something bigger than a child. Further off than a room. Held longer than anybody could who has to stop for breath." Somebody up north is holding everything with ISKA. The last Thane? "None of the songs has the Thane come home." Theory: the last Thane is up there still holding. For somebody. And the cup is his/hers.
+"There's a word the dead can't stand. It's under the Giant's Table... in the south, which is the wrong way entirely. These things are always arranged like that." Winking at the fetch quest doesn't stop it being one.
+TOLD: Sun's name under the Giant's Table, only at night, south beyond the first wall; two ways through: toll-house with reavers, drovers' notch with wolves (beasts brought "between two fires").
+"I got within a bowshot, at thirty. They turned their heads, all together. I found I had business at home." Good.
+
+### 13:21
+Ash Rest. Paid the bandits ten silver to go ("There's nobody left round here to rob, anyway"). Pulled down their tents, built a hut, stacked wood, hung meat under the eaves, lit the fire, and Torunn walked up out of the fog with a pack because she'd seen the smoke. A path has appeared to the door and a woodpile by the wall. The idea "leave a fire lit and somebody will see it" is lovely and it is the whole theme of the game done as a chore I wanted to do. (Seen the smoke. In freezing fog. Never mind.)
+The bandit was told Gorm took the robbers in: "looks at you differently", and that opened the pay-them-off option? Or was that there anyway. If that's connected it's great.
+DOESN'T FIT: the big title "The Frozen Tarn" stayed across the top of the Ash Rest picture for ten minutes, over the caption saying "Ash Rest". (May be the tool pausing the clock.)
+DOESN'T FIT: Marta: "There are houses standing empty... it is only ever the roof that has gone." Torunn: "Ash Rest... Clear them off and I'll take it." There's no house there, only tents on bare ground; I had to build one. Noticed.
+The "look" texts out here are getting long: which way the prints go, what's on the skyline, the cloud, the hills, every time. I've begun skimming. "The far wall is ruled across the north like the bottom line of a page" deserves better company.
+
+### 13:22
+Climbed out of the fog problem with Fenn's Light spell: "The light goes out from you a little way and stays there, and what was only grey has edges again", and the whole valley appears: hut, a stranger in a red hood, the dead tree nearer, a ring of stones behind (light-in-fog.png). WOW, a real one, and purely visual. That's a spell with a use I'd not have thought of, and a button that suggested it ("Light: see through the fog").
+Brekka the trapper. News travels ahead and gets fatter: "Not that Gorm robbed three reavers, and made them plough? There. I said it had been stuffed to look bigger." Delightful once you've heard it twice; the first time (about the hearth) it read like a bug.
+She told me about the Greyback who "ate the dog", and: "a wall of rock right round the lot, with reavers sat in every gap. And past that, more of it, and another wall." So the place is BIG.
+Now the tree on the skyline. I've been walking toward it for half an hour. That's a WANT.
