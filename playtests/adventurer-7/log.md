@@ -497,3 +497,21 @@ DOESN'T FIT:
 - "what was your mother's name": "Asgerd." The parser took it as *your* name. For two seconds I thought it was devastating. Then I realised.
 - After the wood, the yellow line still says "Stop there… Nobody goes up the nick who doesn't pay for it" for the rest of the conversation. (`shots/asgerd-fire.png`)
 - Repeat asking brings a stock dodge: "Ask the door… It knows more names than I do", even to "what does this place need". Good once.
+
+### 14:07
+(clock 6h39–6h51.) **The road of feet, and the Gate.** WOW, and I earned this one.
+
+Walking up: "There is a road here that nobody made: only feet, year on year, all of them north." Next ridge: "all those feet, and not a heel mark pointing back." Next: "Rag, and frozen leather, and a button: they have been walking north through here for a long time." The towers grow on the horizon every screen, from two pale strokes to black blocks behind the trees (`shots/going-by.png`, `shots/towers.png`). This is what other games pay a cinematic team for. The dead just go by and don't look.
+
+The Gate by moonlight (`shots/the-gate.png`): four guards in the gap, ten or so ordinary dead with their faces to the rock, "as near to it as they can get". Fenn told me the dead can't bear SOL, so the cheap answer is, blast them. But: "like men waiting to be relieved." So I typed **tell the guards they are relieved**. "The nearest looks at the ring on your hand, and lifts his spear all the same." THE RING. **Show the ring**: "bends to it, close, the way a clerk looks at a seal. Then he straightens and looks at your face, and then at your mouth, and waits." At my *mouth*. There's a word. Tried it again: "the start of a word, as if he were waiting for you to say the rest of it." VETH: thrown back, they get up "without hurry, and walk back to their places". Then SOL, to them, as a password and not as a weapon. The whole night scene goes to full noon (`shots/sol-at-the-gate.png`). "They cannot bear it, and they stand there and bear it." "comes the same word back: all of it." "Then he stands his spear against the tower, upright, where the next man will find it." And there are the four spears in the picture (`shots/spears-stood.png`).
+
+Changed what came before (the dead as monsters), didn't see it coming in that form, inevitable once seen. No fight. I sat back. I got there by reading one simile properly and typing English at it. THAT is why you'd have a parser.
+
+The one worry: if I'd come in with the button 3, SOL, straight off, would I have got the same thing by accident and never known it was a password? I suspect so. I'd have been robbed.
+
+Small stuff.
+- DOESN'T FIT: "A clear day: you can see a long way, and the cold comes straight down out of the blue", at the Grey Jaw, after "Night is falling", with a moon over the ridge.
+- `look for asgerd's mother`: "You could not say. Somebody else might." I was standing in front of ten dead people by a wall, one of whom could be her. A game this good at listening should have had something there. Missed chance, not a bug.
+- `tell the guards they are dead`: "It does not answer. It looks at you the way a door looks at you." OK, good. But somebody told me in so many words that "nobody has told them", so I expected that to be the key. A false lead, mildly.
+- `enter the tower`: "The doorways are dark, and what is in the dark belongs there. You stay on the road." A graceful no.
+- `talk to the dead` on the road made it turn on me. Then SOL for the first time in the open: the cloud tears and the picture turns to noon for a breath. (`shots/sol-on-the-dead.png`). Lovely, and I felt bad about it, which I think is right.
