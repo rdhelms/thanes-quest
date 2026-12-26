@@ -644,3 +644,13 @@ Being a hard editor, not being nice.
 - **Systems I found:** skills (at 3 h 10, too late), making things (mittens), brewing (one draught, it saved me in a blizzard), hunting and snares, weather and cold, houses and settlers, magic and the old words, telling people news, places underground (three), selling and tempering. **Would tell friends about:** the words, telling news, houses, in that order. Wouldn't mention: skills, brewing.
 - **Side stories I did and why:** the dog (because Toke lied to me and I wanted to know why); the robbers (same road); the amulet (wanted Light, stayed for Fenn); three houses (you can SEE them get better); the reaver's mother (thought it was a fight); the Long Barrow and the tower (a door is a door). Didn't: the bear, Eyvind's lamp.
 - **How long after the end:** about 40 minutes. The ice on the shelf that "would take a spring" kept me, and wanting to tell Asgerd and Fenn. The bear stopped me.
+
+## Against the alternatives
+
+What I'd really do with the evening, best first, honestly:
+
+1. **A fantasy book I liked.** Just ahead. This game's end is as good as the end of a really good book and it does one thing a book can't: I gave her the coal. A book didn't make me choose it. But the book gets going by page ten, and I can read it on the bus without tapping.
+2. **This game.** From about 1 h 24, and again from 3 h 46 to the end, I wouldn't have swapped it for anything. Averaged over the whole thing, with the start in it, second.
+3. **The big open-world game.** Way more to do, fights I can lose, loot I can SEE, friends are on it. I'd play it for more hours in a year. But I can't remember a single thing anyone said in it, and I'll remember "Leave it," for ages. If you asked me on a random Tuesday at 7 pm which one I'd actually open, it'd be this one. Sorry. That's what a new game costs you.
+4. **Watching short videos.** This wins because I finished it feeling like I'd done something. BUT in the first half hour, videos win easily. That's when I'd have swapped, around minute 25 in the inn.
+5. **The popular free phone game.** It buzzes me and I open it and I don't even like it. This has no timers and no adverts and nothing trying to sell me gems. That one makes me feel a reward every ten seconds though, and this one can't manage it in ten minutes.
