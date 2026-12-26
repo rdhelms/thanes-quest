@@ -262,3 +262,18 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - I have the LIGHT spell. The one from the ice. Cast it right next to him: nothing, not even a word. That's the obvious thing to do and the game ignored it.
 - "give eyvind a light for the road" -> "It is a draught that shows you the way in the dark under the ground, and through fog they want. You have none on you." "through fog they want"?? That sentence is broken. DOESN'T FIT, exact words. But OK so now I know there's a draught of light and he wants one. No button told me that and it isn't in the quest list. Nobody asked.
 - Quest list doesn't have the farm in it at all. So I'll forget it.
+
+### 3 h 20 to 3 h 28: Hild's orphan, two bandits, and SOL
+- Fast travel! You tap a place you settled and "Walk to The Lee Croft? About an hour on foot." Finally. Like a normal game. (I had a coal that does it too. Two fast travels.)
+- Hild: "They've a load put by for us at Ash Rest. It'll be sitting there all by itself, like an orphan." I LOVE Hild. But when I asked "How are you getting on?" I got the same line as Look, about "There is something they were sent, and it has not come". "they"? She's one person. It says "Hild keeps coming out to look down the road north. There is something they were sent". Reads weird but fine.
+- Want: yeah I'd do the delivery, because it's Hild and it's one tap. Have-to: a bit. It isn't in the quest list either.
+- Went for the bandit flag first because FIGHT.
+- Camp at Ash Dell: "That's our fire, and that's near enough to it." Two of them. I talked and he goes "I heard you. Them too." looking at my boots. Ha.
+- Typed SAY ISKA. Their fire goes flat down to embers. Nobody said ANYTHING. Two guys standing in a fog and their fire dies because I said a word and he says "Keep talking. It's your breath." DOESN'T FIT, they should freak out. That was the best prank in the game and nobody was watching.
+- Then I said SAY SOL. It was thick fog. And the whole fog just LIFTED, sky went blue, "For a moment the fog thins and lifts, as if the sun had looked through it, and you can see a long way. SOL. For a moment it is noon here, whatever the hour." WOW. Nobody told me it'd do that. (shots/sol-lifts-fog.png) That is the coolest thing I've done with the keyboard. I showed... nobody, but I would have.
+- And the bandits still didn't care. "He shrugs, and does not lower the sword."
+- Sword button says "Your blow finds only air ... go to it first (a tap or a click on it does)". So I tapped him. It talked to him. So the hint's a lie. DOESN'T FIT. Walked up instead.
+- Fight: quick cut, shield, "Parried!", OPEN, gold button, he's dead. 3 taps. The archer took one hit and goes "Enough!" and drops the bow. "The bandit archer has both hands up. (STRIKE THEM DOWN, if you mean it.)" I like that a lot. I felt bad and didn't.
+- BUT I tried "tell archer to go work for gorm" (it worked on the last robbers!!) and the guy ON HIS KNEES WITH HIS HANDS UP says "Put it all down and walk on," and "nocks another arrow to help you decide". DOESN'T FIT, bad. (shots/archer-yields.png) He just dropped the bow. And after I'd done the whole speech with Eyvind I really expected something there.
+- Fights are fun now but too easy, I haven't lost any health since Ash Rest.
+- "a heap of other people's things" and I can't look through it. In any other game that's the reward.
