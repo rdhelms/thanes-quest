@@ -101,3 +101,9 @@ Voices: Marta says nothing and hides it; Halla counts sticks; Fenn is rude in fu
 Two-hour verdict: this writer trusts me.
 TOLD: three great stones 3 S 1 E of Runa's, snow doesn't lie under; gap in the rock wall 2 W 1 S, "Something always lives in a gap."
 Minus: her menu is 17 rows with shopping, chat and quest talk in one pile, scrolling off the box.
+04:28. Night, wind getting up; the camper on the tower was still there and nodded me through. Instead of camping I went HOME. Made a torch by my own fire, put my spellbooks in the chest, tried a brew of my own (frostcap + wolf's-beard: "whatever is in them, they have nothing in common. It is hot, though, and you drink it for that."), slept: "for a moment you do not know where you are; and then you do." I am living in this game. (shots/hut-night)
+Small: "buy pot and recipe for cold", the exact words of her menu row, typed: "You consider it, and the moment passes." Had to arrow down to it.
+Trade: 1 silver a hare, 12 for a spellbook that was propping up a pot-stand ("I told him, I have moss for that"). The haggling's in character. The sums are small and they matter.
+Now the crypt, with a light.
+04:40. DOESN'T FIT: standing at the top edge of the Last Ward, "go to the tower" / "enter the tower": I turned round and walked off the top of the screen, back to my own front door. Twice, with a torch burning down. Clicking into the middle of the field first and then "go in" works. Cost: 2 minutes, some torch, some swearing. (shots/tower-sends-me-home)
+Nice, though: the wolf's carcass has ravens on it today, "squabbling over it, with an eye on you", and there's smoke from my chimney.
