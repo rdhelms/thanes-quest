@@ -158,3 +158,6 @@ Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol
 - No boss though. No fight at all in the dungeon. Mixed feelings. Free brooch (does it do anything? no idea).
 - "Something has come after you on the way back... at the distance wolves keep. Here, at the lip of the valley, it stops." WHAT followed me. Is it the wolf? Is it one of the dead because I took the treasure?? ok this is good spooky.
 - Back in the hall, "this time you hear what they say. You know that word. Your fingers remember it." Called it. "who has not moved, or breathed, since you first saw her." I saw it coming from the watchtower but it still landed because I'd DONE the spell myself.
+- "ask marta about iska": "I don't know what you mean," says Marta, and her lips are still for exactly as long as it takes her to say it. — WOW what a line. She can't talk and hold the word at the same time. LIAR.
+- TOLD false: she said "bring me that bottle, and then ask me what you like." Brought it. Asked. She lied. Fits her though.
+- What now? I need warm? The hearth. "Halla's fire" is the only one not caught... She has to let go. Let me ask stuff.
