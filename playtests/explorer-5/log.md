@@ -770,3 +770,81 @@ And then it was spring, and a seven-year-old called me Even because her dad's ca
 - **Nearest:** the footprints to the feast, half an hour without a dud line of any size. And "cut them down".
 - **Furthest:** the job-board voice. Every time it speaks, somebody I believed in turns into a menu with a compass.
 - **What stays:** "Shut the door."
+
+## 03:05 (9 h 53 min played) What didn't fit
+Most costly first. "Shot" is the file in shots/ where I kept one; where there's none I say so.
+
+### These cost me something real
+
+1. **The town in the north, twice.** Past the stopped snow, after the ending. "There is no way north from here." The town is drawn on the horizon for five screens and the ground is flat. Kind: words against picture, and a wall made of nothing. Cost: the only time in ten hours I felt the edge of the set, and the biggest unspent wish I've got. (Shots: thaw, green-country)
+2. **Kneeling by the boy, the parser joked.** The Hollow. "hold out the coal": "You could, but you would look ridiculous and gain nothing." "put my cloak over the boy": "You would have to find the boy first." He's drawn a foot from me. Kind: stock line in the wrong room; words against picture. Cost: a flinch at the emotional centre of the game. (nothing-to-take-it-with)
+3. **Two Martas.** Marta has one hand on a dying child and is saying a word without a break for ten days, and "She sews a stitch" / "She bites off a thread." Kind: a person against herself. Cost: belief, in the most important room of the first four hours. "Tell marta to let her go" there got "That's me. It has been for forty winters." (No shot.)
+4. **The thing behind the ice.** Bottom of the crypt. "It wants a spring", six hours, a finished story, and then "a wolf-tooth token. Behind it... 65 silver." Kind: a promise kept with nothing in it. Cost: the best long promise in the game went flat in one box. (alcove-open)
+5. **The job-board voice.** Everywhere, whole game. Marta: "You have the look of someone with idle hands." Oda, ten seconds after I'd got her a farm: "It's three ridges north and two ridges west. Somebody should", with the recipe for the cure under it. Hild, my own neighbour: "I can't stop thinking of them. There's nothing left in the larder at the inn but turnips." Kind: people against themselves. Cost: a bump every time, a dozen or more times. It's the single thing that most made real people into menus. (No shot.)
+6. **The robber chief gives you the archer's line.** Hanging Tree. "Talk to the reaver chief" (button, and typed, four times): "'Put it all down and walk on,' says the robber, and nocks another arrow." He has no bow. Kind: wrong person's line. Cost: about five minutes, and nearly the best side scene in the game, because it tells you to fight him. Only "ask the chief about the tree" gets the truth. (hanging-tree)
+7. **"say veth is rest"** in front of him fired VETH, knocked a man over and started a fight under his mother. Kind: the game did what I hadn't asked. Cost: a retreat and a do-over, and I only got off because they forgot. (No shot.)
+8. **Brekka talks in her sleep.** Last Steading. "Brekka is asleep on the stool, bolt upright, and you put a blanket round the whole of it." Next line: "'Well, look at that,' says Brekka. 'I'd marry you, if I liked company.'" Kind: words against words. Cost: after it I went back over other scenes looking for the glue. (last-steading)
+9. **The man who knew about grain I'd never heard of.** Bandit camp, minute nine. "You say you have come about Gorm's grain." I'd met nobody. Three robbers standing, one "has not got up". Kind: things done out of order. Cost: broke it for me before I'd reached the village. Fenn's "He said he never liked it" (he hadn't said so) was the same thing again. (gorms-grain-before-gorm)
+10. **The empty houses and the next lot of robbers.** Ash Rest, 6 hours. I'd turned three robbers into farmhands, three houses stand empty, Marta says there aren't enough people, and I couldn't offer the next three anything but ten silver. Kind: the game teaches a thing and then forgets it. Cost: the best idea it gave me, not taken. (ash-rest)
+11. **The saga doesn't know what I did.** The end. "Did a job of the Elder's, out in the wild." No Ragna and her key, no fire in the notch, no hart. Kind: a promise ("your saga") half kept. Cost: took the shine off the last box. (the-end)
+12. **"Fourteen days, on foot."** I'd walked up in about three, and after it the same roads are "three hours on foot". Kind: distance. Cost: the line's lovely and I can't believe it. (fourteen-days)
+13. **"Everybody in Hollowmere is at the long table"** and "Runa is not here", "Hild the herder is not here", "Liv is not here", "Sten the charcoal burner is not here". Kind: words against words, at the feast. Cost: spoiled looking round the room, which is all I wanted to do. (dont-do-that-again)
+14. **Marta gives you the next job before the party's over.** "I could not stop", then "there's 25 silver for you." Kind: tone. Cost: a groan in the best scene till then. (hall-full)
+15. **Buttons that give the answer.** "Flame: thaw the box", "Pull the chain", "Clear the drain", "Give them something that warms", "Give the coal to her / Take the boy". Kind: the screen spoiling its own puzzles. Cost: every puzzle in the game, a bit. I ended up not looking at the bottom of the picture. (nothing-to-take-it-with, drained)
+16. **Gold achievements over the top of people.** "Achievement: Safe Conduct... +10" over "He'll be robbed"; "Room at the Farm: You brought three robbers a field instead of..." explaining the joke; "New perk, Winter Blood" over the boots; "You are now sung Of" between the gate and the stone; "Your mana goes up to 65" while Marta hands me the coal; Thane of Hollowmere turning up half an hour late over Fenn. Kind: tone, and one late. Cost: small each time, and it never missed a good moment. (hell-be-robbed, room-at-the-farm)
+17. **The bars of silver.** Crypt to Odd. 12 weight each, 14 silver each. Kind: things against their value. Cost: a three-hour carry I'd been proud of. (strongroom)
+18. **Runa's moss.** Giant's Table. She's "gathered red moss off its north side for thirty years" and there's none: "You see nothing like that here." Kind: told and false. Cost: a detour and three silver for the recipe. (giants-table)
+19. **"What have you read?"** Fenn's hut. First command in the room of books: "You turn a page or two. You have had what there is to have out of it." I hadn't. Kind: brush-off. Cost: two minutes, and a reader's heart. (fenns-hut)
+20. **The book in the wall.** Half an hour digging at the First Wall for "a book bound in pale hide, as cold as the stones", and it's Frost, which I'd read that morning, and nothing says so. Cost: the let-down of that day. (first-wall-north)
+
+### These sent me the wrong way for a minute or two
+
+21. "enter the tower" at the Last Ward walks you out of the screen and home, twice (tower-sends-me-home). Outside Fenn's: "Old Fenn is not here", with his chimney smoking, and "enter house": "It is a long walk, and nobody is going to do it for you", stood at the door.
+22. The Lamp Tree: the button "Flame: light the lamp", then "too far off for a spell", then nothing at all (lamp-tree).
+23. "sell the bar of silver to odd": "Odd is hammering, and does not hear." I thought he wouldn't buy.
+24. "go in" at the Shut House sleeps the whole night. Twice, weeks apart.
+25. Crypt, "go down": "One stair is behind you... The other goes on down." I said down.
+26. ISKA on the drowned hall: "It holds." Next command: "The hall is drowned from end to end."
+27. "talk to ..." in the inn goes to whoever's nearest.
+28. Halla: "The floor is free." Then there's no floor, it's four silver.
+29. The Tree: "go round" is only words; you haven't gone anywhere.
+30. VETH, the word for opening, on the great stone across the barrow door: "The word goes out across the snow and is lost." Every player will try it.
+31. The coffin silver couldn't be put back: "You can see nobody here who would take it", with its owner standing there (put-silver-back).
+
+### These cost a moment's belief
+
+32. A walker I'd laid down with VETH ("Then the hands unfold") back on his rounds. That word's meant to be rest.
+33. Fenn: "Don't say it in here. My eyes are old." I said it. Noon, and not a word from him.
+34. The big reaver, told about Ragna the reaver's mother: "I'd get up and dance. But then who'd sit here?" "'Ask her,' says the old reaver" three times running over a body. "Pay them to leave here" as a button beside it, and "a bad smell" the moment they'd gone.
+35. Asgerd, "come north" / her mother: "Ask the door", "That's everybody." And she never goes.
+36. Sigga tells you about the shivering children, then "Now there's a thing I've never been asked." The children are drawn building a snowman. She thanks you with "Gorm's cheese". And Gorm says you'll not get the cheese when you've got it in your bag.
+37. Wolves and a snow bear sharing one patch, same sentence on two screens: "keep to their own ground together". The white hart stood in the heap with them. (white-hart)
+38. The sledge with Ragna's body on it is drawn as a stack of logs. I took it for firewood.
+39. "There is something in its branches" and "where the reavers had their tents", after I'd carried the bodies away and it was bandits (ash-rest-aurora). The barrow a foot deep in snow beside green grass (barrow-thaw).
+40. Bottom-line text that stops mid-sentence, six times: "They have", "'The", "will take", "last half as long", ... (long-voice, torunn-moves-in)
+41. Outdoor lines indoors: wolf's nose and snow down my neck in the crypt; "out of the wind"; "Wait out the storm"; "out here it would take".
+42. Gate guards: health bars, "have seen you, and are coming", and SOL hurting them, before a scene that's about not fighting (the-gate).
+43. My man standing on the girl's legs in Marta's bed.
+44. "bow + round shield". No.
+45. The boots would fit nobody I know. I know Tova.
+46. "Brekka hasn't slept in three nights, somebody should help", and she greets me by selling me a snare. "Hear things. "Don't stand there looking sorry..."" with quotes inside quotes.
+47. VETH opened a path through the snow and it's not drawn (hanging-snow). The ice alcove, boots and Lookout view are paragraphs over the same outside picture: I wanted to see them.
+48. A man builds a house in a storm in half a day. The fire in the notch burns for a fortnight in the rain.
+49. "When your tongue is ready you say ORUN" at the boy. "look for the woman" in the last chapter finds Hild.
+50. The dead at the Lamp Tree "turned off its way to come at you" with its back to me.
+
+### I only noticed these
+
+51. 229 renown in QUESTS, 193 in the bar; and tonight 656 and 642. "Sung Of", "well Known". Tips straight after Fenn's scene ("READ TOME"). QUESTS is about 22 pages and lists the secrets.
+52. Words the game doesn't know for things it's described or drawn: "sheepfold", "bookshelf", "desk"; "whistle" sings; "take the mushrooms: You already have it"; the snowball you packed and aren't carrying; "ask runa about being soaked through": "The through?"
+53. The place name in gold letters across the northern lights. No snow under the capstone, and snow drawn under it; the rune hanging in the air.
+54. Hild "only short of wood" beside nineteen logs, "beside your Hut" with a capital, and a shopping list when asked about being burned out. "Smoke at its roof" with none.
+55. Marta tells you the ring and the swept place twice in ten minutes. "look at the notch" says there's no way up, two sentences after there is. "Follow the tracks" repeats the tracks. Robbers "laughed" at Gorm after I'd told him. A tower I'm told about by "the camper": line cut off.
+56. The title screen's still snowing after I'd ended the winter.
+57. ORUN blank three times in five at big places, the last two in a row: "Nothing here is hidden." (It ought to be a stronger word than that.)
+
+### Told, and false or never checked
+- **False:** Runa's moss at the Giant's Table. "Asgerd to do this": she says she'll go and hasn't; half held. "The floor is free."
+- **Held but hollow:** "It wants a spring."
+- **Never checked:** why the woman was taking the boy to that town; "You read that without stopping" at the Quiet Ring; three frostcaps for Runa; "Ring the Sunken Bell"; a second wall somewhere in the south; why Marta's called Coldhand (I think the word at nine years old, but nobody quite said); a bandit at Ash Dell; wolves at the Raven Grove; the first promise, at minute nine, that the robbers would sow the seed (they did, in the end, and paid with twelve silver in a sock; I'm counting that as held).
+- **Held, and well:** a gap always has something living in it; the white hart; the wind stops; "for now"; the coal; the swept place and the cup.
