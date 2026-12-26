@@ -2588,7 +2588,7 @@ export interface CountryWorks {
   /** What people are saying, asked of somebody who hears it all. */
   gossip(sim: Sim, who: string): void;
   /** What is the matter at a place, as they would say it and as it looks; or null. */
-  ails(sim: Sim, id: string): { own: string; look: string } | null;
+  ails(sim: Sim, id: string): { own: () => string | null; look: string } | null;
   /** What somebody says of the time of year. */
   season(sim: Sim, who: string): string | null;
   /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */

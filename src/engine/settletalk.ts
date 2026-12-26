@@ -3,7 +3,8 @@
 // where the deer feed, who their neighbours are, what they are short of and who sends it, what was
 // done to the house and brought to the door, and by whom. Nothing is said that is not so.
 
-import { depthOf, keeperAt, parseWild, roomOf, wayTo, wildId } from './frontier';
+import { depthOf, keeperAt, parseWild, roomOf, toward, wildId } from './frontier';
+import { pointOut } from './asked';
 import { plural } from './combat';
 import { mix } from './noise';
 import { byRoad, calledIn, lacking, listed, lived, nameOf, num, placeOn, places, ready, roadWays, settled, supply, waitsFor, wants, wintry, count, type Place } from './settle';
@@ -42,7 +43,7 @@ function keptNear(sim: Sim, x: number, y: number): { what: string; id: string; w
       if (!sim.kept(id)) continue;
       const there = roomOf(c, id)!.spawns!.filter((s) => s.post);
       const kind = c.enemies[there[0].kind];
-      best = { what: low(plural(kind.name, there.filter((s) => s.kind === there[0].kind).length)), id, way: wayTo(dx, dy), d };
+      best = { what: low(plural(kind.name, there.filter((s) => s.kind === there[0].kind).length)), id, way: toward(dx, dy), d };
     }
   return best;
 }
@@ -50,7 +51,7 @@ function keptNear(sim: Sim, x: number, y: number): { what: string; id: string; w
 /** Which way the nearest deer feed, if any do near by. */
 function herdNear(sim: Sim, x: number, y: number): string | null {
   const near: [number, string][] = [];
-  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if ((dx || dy) && herdOf(sim.content, x + dx, y + dy)) near.push([Math.hypot(dx, dy), wayTo(dx, dy)]);
+  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if ((dx || dy) && herdOf(sim.content, x + dx, y + dy)) near.push([Math.hypot(dx, dy), toward(dx, dy)]);
   return near.sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
 }
 
@@ -96,11 +97,11 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   };
   const at = p ?? waits!;
   const near = lived(sim).filter((q) => q.id !== at.id).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y));
-  const whither = (q: { x: number; y: number }): string => (waits ? wayTo(q.x, q.y) : wayTo(q.x - at.x, q.y - at.y));
+  const whither = (q: { x: number; y: number }): string => (waits ? toward(q.x, q.y) : toward(q.x - at.x, q.y - at.y));
   const sky = (): string => say(`sky.${skyWords(sim).next}`);
   const seen = (): string => {
     const k = keptNear(sim, at.x, at.y);
-    if (k) return say('seen', { k: k.what, p: roomOf(sim.content, k.id)!.name.replace(/^The /, 'the '), d: k.way });
+    if (k) return pointOut(sim, k.id), say('seen', { k: k.what, p: roomOf(sim.content, k.id)!.name.replace(/^The /, 'the '), d: k.way });
     const h = herdNear(sim, at.x, at.y);
     return h ? say('herd', { d: h }) : say('unseen');
   };
@@ -126,7 +127,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     // The barrow is a hill, to anybody who has not got one with a wheel.
     if (word === 'barrow') return null;
     const held = waits.kind !== 'home' && sim.kept(waits.id) ? roomOf(sim.content, waits.id)!.spawns!.filter((x) => x.post) : [];
-    const put = { p: calledIn(sim, waits), d: wayTo(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
+    const put = { p: calledIn(sim, waits), d: toward(waits.x, waits.y), s: listed(wants(sim, waits, true)), k: held.length ? low(plural(sim.content.enemies[held[0].kind].name, held.filter((x) => x.kind === held[0].kind).length)) : '' };
     // Whoever holds it might be got to go without a fight, and so it is said.
     const go = held.length ? sim.content.enemies[held[0].kind].leaves : undefined;
     const house = (): string => say(ready(sim, waits) ? 'wait.lit' : held.length ? 'wait.held' : waits.kind === 'home' ? 'wait.beside' : 'wait.house', { ...put, g: go ? ` ${say(`wait.${go}`)}` : '' });
@@ -149,7 +150,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const item = (key: string): string => sim.named(String(sim.state.flags[`back.${place.id}.${key}`]), 1, true);
   const ails = countryOf(sim)?.ails(sim, place.id);
   const how = (): string => {
-    if (ails) return ails.own;
+    if (ails) return ails.own() ?? ails.look;
     if (short.length) return say('short', { s: listed(short.map((x) => s.words[`of.${x}`])) });
     return say(grown ? 'grown' : 'well');
   };

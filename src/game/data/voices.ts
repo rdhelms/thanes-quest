@@ -68,7 +68,7 @@ export const voices: VoicesDef = {
       bye: "Off already? Come back when you're hungry," says Halla. | "Have you eaten?" says Halla. "Then go on. Shut the door on the cold side."
       ack: "Is that right?" says Halla. She has stopped wiping to listen. "Well. I'm glad you've somebody to say it to." | Halla nods all the way through that, and gives you the end of a loaf, as if it might help.
       news: "Now, what was I going to tell you? Yes," says Halla. "%F."
-      need: "You'll not have heard, love," says Halla. "%F. It's %d, and I don't like to think of it."
+      need: "I've been keeping a bowl warm for %n, and nobody's come in for it," says Halla. "That's not like %p. Would you look in, love?" | "%n sent to say not to worry," says Halla. "So I'm worrying. It's %p you'd want."
       plain: "Sit, and I'll tell you," says Halla. "%f." | "%f," says Halla, over her shoulder, with both hands in the pot. | "I'd have thought you'd picked that up at the bar," says Halla. "%f."
       where: "%n's %p," says Halla. "Fed, as far as I know." | "You'll want to try %p for %n," says Halla. "Say there's stew."
       there: "%n's behind you, love," says Halla. "I've only the one room."
@@ -78,7 +78,6 @@ export const voices: VoicesDef = {
       handy.speech: "You've got better at asking for things," says Halla. "You used to just stand there." | "They come in and say the Thane said this, the Thane said that," says Halla. "Nobody used to know what you'd said." | "I'd put you behind this bar," says Halla. "You'd have the rings off their fingers, and they'd thank you."
       handy.hardiness: "You've stopped stamping your feet when you come in," says Halla. "I noticed that." | "Shut the door! Oh. You'd forgotten it was cold," says Halla. "So would I like to."
       thanks: "That's supper, and the next supper," says Halla, with her sleeves already up. "And nobody has to know what was going to be in it." | "You've no idea what I was about to do with a turnip," says Halla.
-      woe: "I can make a stew out of most things. I can't make it out of nothing."
       in.larder: "I've nothing to put in the pot, love," says Halla. "Three haunches, that's all I'd want. Or hares. I'd not be proud about hares."
     `),
   },
@@ -106,7 +105,7 @@ export const voices: VoicesDef = {
       bye: "Mind how you go! I mean it, I've seen the state of that road." | "Wait, wait," says Sigga, and looks for something to give you, and can't find it. "Go on, then! Next time."
       ack: "Oh, I KNOW," says Sigga, who did not. | "Well, I never thought of it like that," says Sigga, thinking of it, and getting flour on her nose.
       news: "Did you hear? You can't have, I've only just," says Sigga. "%F!"
-      need: "Oh, it's awful," says Sigga. "%F! It's %d, and I can't leave the oven."
+      need: "You're going by %p, aren't you?" says Sigga. "You are now! Only I had word from %n, and then the bread wanted turning, and I've been thinking about it ever since!" | "It's %n, over at %p," says Sigga. "I started telling Odd about it and burned a whole tray!"
       plain: "Oh, I know this one!" says Sigga. "%f!" | "%f," says Sigga, all in one breath, and goes on kneading. | "Well, it's what they all say," says Sigga. "%f. I say it too."
       where: "%n? %p! At least, unless it's moved on since I looked," says Sigga. "People do." | "You've come the wrong way for %n," says Sigga. "Try %p. Take a bun."
       there: "%n's there! Right there!" says Sigga, and points with a spoon.
@@ -115,7 +114,6 @@ export const voices: VoicesDef = {
       laden: "Are you moving house?" says Sigga. "What's all that on your back? Is any of it for me?"
       handy.craft: "You made that? With those hands?" says Sigga. "I can't make a shelf. I've tried. It's more of a slope." | "They ought to have you do my oven door," says Sigga. "It hangs. You could just look at it, and it might be frightened."
       thanks: "Oh, you've got it! You've really got it!" says Sigga, and claps, and there is a cloud. | "I'm not going to cry," says Sigga, crying. "It's the flour."
-      woe: "I can't be in two places, and I've been in three since breakfast!"
       in.chill: "It's the little ones," says Sigga. "They went through the ice on the trough, both of them, up to here! I've had them in blankets by the oven since, and their teeth won't stop. Have you got anything hot in a bottle?"
     `),
   },
@@ -143,7 +141,7 @@ export const voices: VoicesDef = {
       bye: "Goodbye," says Marta. "Do try to come back with the same number of fingers." | "Go on, then," says Marta. "The door sticks. It is not personal."
       ack: "I have heard you," says Marta. "I am deciding whether to say anything." She sews. It seems that she is not. | "Thank you for telling me," says Marta, quite as if she meant it.
       news: "I am told these things," says Marta. "I do not know why. %F."
-      need: "%F," says Marta. "I mention it. It is %d, for anybody with legs."
+      need: "I have had a message from %p," says Marta. "It says that everything is perfectly all right. I would go and see." | "%n has stopped complaining," says Marta. "I don't care for that. It is %p, for anybody with legs."
       plain: "%f," says Marta. "I had supposed that was generally known." | Marta bites off a thread. "%f. You may tell the others that you had to ask." | "%f," says Marta. "There. Now you know as much as the children."
       where: "%n is %p," says Marta. "I make it my business to know." | "You will find %n %p," says Marta, "if you do not stand about."
       there: "%n is standing in this room," says Marta. "I should ask while that is so."
@@ -177,7 +175,7 @@ export const voices: VoicesDef = {
       bye: "Bring back whatever you're carrying," says Odd. "In however many bits." | Odd lifts the hammer an inch, which is goodbye, and lets it down, which is work.
       ack: Odd gives it some thought. "Could be," he says. | "Right," says Odd. He has taken it in. You can tell by how he hits the next one.
       news: "Customer told me," says Odd. "%F."
-      need: "Job for somebody, %d," says Odd. "%F. Wants more than a hammer, or I'd go."
+      need: "Heard from %p," says Odd. "Didn't say much. Wouldn't have sent at all, if it was nothing."
       plain: "%f." Odd puts the iron back in. "Next." | "%f," says Odd. That is all of it. | Odd grunts. "%f. Any fool knows that." He looks at you. "Well. You do now."
       where: "%n? %p," says Odd, and hits something. | Odd jerks his head at the door. "%p. That's where %n is."
       there: Odd points at %n with the tongs.
@@ -188,7 +186,6 @@ export const voices: VoicesDef = {
       handy.craft: "You've grown handy with that hatchet," says Odd. "You cut with the grain now." | "Show me your hands," says Odd. He turns them over. "Hm." He turns them back. "Hm." | Odd moves along the bench, without a word, so that there is room at it for two.
       handy.block: "Rim's cut, and the boss is clean," says Odd, of your guard. "Good. That's the right way round." | "Whatever hit that, it hurt itself," says Odd.
       thanks: "That's iron," says Odd, and has it in the fire before you have let go of it. | Odd weighs it in his hand. "Hm," he says. Then he says it again.
-      woe: "Fire's lit. Nothing to put in it."
       in.iron: "No iron," says Odd. "Been beating a hinge into a different hinge. Two lumps would do it. Or any nails you've got spare."
     `),
   },
@@ -216,7 +213,7 @@ export const voices: VoicesDef = {
       bye: "Yes, yes. Shut the door, the pages lift," says Fenn. "And come back! I had not finished the sentence." | "If you must go, notice things," says Fenn. "Nobody ever notices things."
       ack: "That is an assertion," says Fenn. "I have several of those already. Bring me a reason to go with it." | "Hm! Do you know, that may even be true," says Fenn.
       news: "I have this at third hand, and you may treat it accordingly," says Fenn. "%F."
-      need: "Somebody ought to be told, and you have an ear free," says Fenn. "%F. That is %d of here."
+      need: "I have been working on the assumption that all is well at %p," says Fenn. "The evidence is against it. Go and look, would you? I can't cite a rumour."
       plain: "Elementary," says Fenn. "%f. I could give you the reference." | "%f," says Fenn, "and I am surprised that you had to come to a scholar for it." | "It is generally agreed that %f," says Fenn. He sniffs. "I agree with it myself, which is rarer."
       where: "%n is to be found %p," says Fenn, "if what one wants is conversation." | "My last observation of %n was %p," says Fenn. "I do not keep a table."
       there: "%n is over there," says Fenn, "and has been listening for some time."
@@ -251,7 +248,7 @@ export const voices: VoicesDef = {
       bye: "Go well," says Toke. By the time you have got your gloves on, there is a nod to go with it. | "Walk on the hard edge," says Toke. "It's quieter." That was goodbye.
       ack: Toke nods. He goes on nodding for a while after you have stopped. | "Aye," says Toke. "I'd have said the same, if I'd said it."
       news: "There was something," says Toke, and thinks. "%F. That was it."
-      need: "There's somebody could do with you," says Toke. "%F. %d. You'd be there before me."
+      need: "Went by %p," says Toke. "Saw %n. Something's not right there. It's how they were standing."
       plain: "%f," says Toke. He thinks about whether there is any more. There is not. | Toke looks at his boots. "%f. That's all I know. About that." | "%f." It is the most he has said since breakfast, and he stops there.
       where: "%n was %p," says Toke. "By the tracks." | "Try %p," says Toke. "For %n. I'd go up slowly."
       there: Toke looks at %n, and then at you, and then at the floor.
@@ -286,9 +283,16 @@ export const voices: VoicesDef = {
       bye: "Right you are," says Gorm. "Look in on us. We're generally here. It's a farm." | Gorm walks you as far as he can without leaving what he is doing.
       ack: "I wouldn't know about that," says Gorm. "But you say it very well." | "Is that so?" says Gorm, and you can see him putting it by to ask somebody.
       news: "I may have this wrong," says Gorm. "%F."
-      need: "I'd go myself if it wasn't for the sheep," says Gorm. "%F. It's %d."
+      need: "I don't like to say, and I may have it wrong," says Gorm. "Only %n waved at me from %p, and I don't think it was hello."
+      in.roof: "I think it was me," says Gorm, holding his hat on. "I said it was a good tight roof. I said it out loud."
+      in.snow: "I expect there's a way in," says Gorm, looking at the door, and the drift, and the door. "I only wanted my other hat."
+      in.wolves: "It's the sheep they want. I don't think it's me," says Gorm. "They come down from %k when it's dark. I go out and say shoo."
+      in.stray: "I've counted wrong, or there's one gone," says Gorm. "I hope I've counted wrong. Only there's prints going %e."
+      in.stack: "I keep thinking there's more round the back," says Gorm, of the woodstack. "I've been round the back."
+      in.chill: "I'm only a bit damp," says Gorm, and shakes, and his hat shakes with him. "It's been since the trough."
+      in.nerves: "I lie there and think I've left the gate," says Gorm. "So I get up, and I haven't. Then I think, did I shut it, coming back?"
+      in.dark: "I was to take some over," says Gorm, and looks at the load, and the sky. "I'd get there. I'm not sure I'd get me back. You've not a light?"
       thanks: "You never did that for us," says Gorm. You did. "You never." | "I'd have got to it by harvest," says Gorm. "Next harvest. Thank you."
-      woe: "I expect it's something I did."
       in.hay: "It's all cut," says Gorm, "and it wants to be under cover before the rain finds out about it. You wouldn't have an hour?"
       in.ill: "It's only a cough," says Gorm, and has it. It takes some time. "There. It's been like that since the wood ran low."
       plain: "I think it's that %f," says Gorm. "Don't go by me." | "%f," says Gorm. "There! I did know one." | "Now, my father always said %f," says Gorm. "He was right about most things that weren't sheep."
@@ -324,7 +328,7 @@ export const voices: VoicesDef = {
       bye: "Bye!" says Tova, and waves until you have had to wave back twice. | "Are you coming back?" says Tova. "You have to say when."
       ack: "Why?" says Tova. | "I didn't know that," says Tova. "I know it now, though. So that's one more."
       news: "Guess what," says Tova, and does not wait. "%F!"
-      need: "%F," says Tova. "It's %d. I'm not allowed to go. ARE you?"
+      need: "%n's got a secret," says Tova. "It isn't a nice one. I can tell, because nobody will say what's the matter at %p. ARE you going to find out?"
       plain: "%f," says Tova. "I thought grown-ups knew that." | "I know that," says Tova. "%f. Ask me a hard one." | "%f." Tova thinks. "But why?"
       where: "%n's %p," says Tova. "I know where everybody is. I count." | "I saw %n go," says Tova. "To be %p. It takes nine hundred steps."
       there: "That's %n," says Tova. "There. With the face."
@@ -358,7 +362,7 @@ export const voices: VoicesDef = {
       bye: "Mind the other one when you go," says the girl. "He's still wet." | "Bring stones!" says the girl, after you.
       ack: "Uh-huh," says the girl, and hands you something to hold.
       news: "I heard it through the wall," says the girl. "%F."
-      need: "%F," says the girl. "It's %d. I'd go, but I'm building."
+      need: "%p's gone wrong," says the girl. "I'd fix it, but I've got this to finish."
       plain: "%f," says the girl. "Can you move? You're on my wall." | "%f." The girl pats some snow flat. "Everybody knows THAT." | "%f," says the girl, with a stick in her mouth.
       where: "%n's %p," says the girl. "Go that way. No, round it." | "Not here," says the girl. "%n's %p. I'd have made you a door if you'd asked."
       there: The girl points at %n with a stick, and goes on with what she is doing.
@@ -389,7 +393,7 @@ export const voices: VoicesDef = {
       bye: The boy lifts a stone, and lets it drop, and lifts it again. That is waving. | The boy walks beside you for four steps, and then has to go back and count something.
       ack: The boy listens to all of that with his head on one side, like a bird at a hole.
       news: The boy takes hold of your sleeve, and acts it out. As far as you can follow it: %F.
-      need: The boy takes hold of your sleeve, and points %d, and acts it out. As far as you can follow it: %F.
+      need: The boy puts one stone down, and looks off toward %p, and puts his hand over the stone. Then he looks at you.
     `),
   },
   liv: {
@@ -416,7 +420,7 @@ export const voices: VoicesDef = {
       bye: "Come again! There'll be something different, or it'll be cheaper." | "Mind the corner of the stall," says Liv. "Everybody gets the corner."
       ack: "I'll take your word for it," says Liv. "I take most things." | "Is that so?" says Liv. Her thumb is on the stick, looking for where it would go.
       news: "This came in with the eggs," says Liv. "%F."
-      need: "There's an order I can't fill," says Liv. "%F. It's %d."
+      need: "I'd chalked up %n as doing well," says Liv. "I've had to rub it out. Go round by %p, and I'll put you down for a good turn. I keep a column."
       plain: "I'll throw that in with the change," says Liv. "%f." | "%f," says Liv, and makes a mark on the board out of habit. | "One question, one answer," says Liv. "%f. We're even."
       where: "%n? Item: %p," says Liv. "I had it from the last customer." | "I've sold %n a thing or two," says Liv, "so I happen to know. %p."
       there: "%n's there," says Liv, "and in the queue behind you, if you're buying."
@@ -447,7 +451,7 @@ export const voices: VoicesDef = {
       bye: "I'm going the same way as you, in the end," says Snorri. "Everybody is." | Snorri lifts a hand from the strap, one finger at a time, and puts them all back.
       ack: "I'll think about that when I get there," says Snorri.
       news: "I've this for whoever wants it," says Snorri. "%F."
-      need: "I came by there," says Snorri. "%F. It's %d. They'd be glad of anybody."
+      need: "Went by %p," says Snorri. "Put this down. Had a word with %n. Picked it up again. I'd have stopped, with less on."
       plain: "%f," says Snorri. He shifts the strap. "So they tell me. At every door." | Snorri puts one end of it down. "%f." He picks the end up again. | "First thing you learn on the road," says Snorri. "%f. The second's about boots."
       where: "%n," says Snorri. "%p. I went by there. It was uphill." | "Left %n %p," says Snorri. "With a parcel."
       there: "%n," says Snorri, and nods across, on account of his hands being full.
@@ -480,9 +484,16 @@ export const voices: VoicesDef = {
       bye: "Aye. Well," says Eyvind. He puts out a hand like a spade, and then remembers to be gentle. | "You know where the door is," says Eyvind. "It's a good door."
       ack: "Is that how you see it?" says Eyvind. He gives it room. | Eyvind nods slowly. It has gone in, and will come out again on Thursday.
       news: "Gorm had this from the road," says Eyvind. "%F."
-      need: "Somebody might go," says Eyvind. "%F. It's %d. I'd lend a back to it, if I'd one spare."
+      need: "I've been turning it over," says Eyvind, "and it's fair to say %n could do with a pair of hands, at %p. Mine only get in the way."
+      in.roof: "I've mended it in my head," says Eyvind. "It comes out well. I've not got the wood for it."
+      in.snow: "I put my shoulder to it," says Eyvind. "It's a good door. It wouldn't."
+      in.wolves: "There's wolves at the pen, nights," says Eyvind. "Down from %k. I go and stand there. I'm big. I don't know that they've noticed."
+      in.stack: "That's two armfuls," says Eyvind, looking at his arms, and then at the wood. "I ought to have got on."
+      in.chill: "I was in the beck with a ewe," says Eyvind. His hands are going like leaves. "She got out on her own. She used me to stand on."
+      in.ill: "I'm all right," says Eyvind, when it lets go of him. "It's only that it's a big chest to cough with."
+      in.nerves: "I used to sleep anywhere," says Eyvind. "Now I've a bed, I lie in it and listen."
+      in.dark: "There's a load to go, and I'd be feeling my way back," says Eyvind. "I've done that. I got into the wrong house."
       thanks: "I'll not forget who did that," says Eyvind. He never has. | Eyvind looks along the work for something to put right, and there is nothing, and he shakes your hand.
-      woe: "I'd lift it, if it was only lifting."
       in.hay: "It won't carry itself," says Eyvind. "I've waited, to see."
       in.stray: "She'll have gone %e," says Eyvind. "She looks at it, of an evening."
       plain: "It's only fair to say that everybody knows this," says Eyvind. "%f." | "%f," says Eyvind, and looks at his hands to see if he has left anything out. | "They told us that when we came," says Eyvind. "%f. It was good of them."
@@ -517,9 +528,8 @@ export const voices: VoicesDef = {
       bye: Sigrun lifts two fingers off the bow, and puts them back. | "Go on, then," says Sigrun. "Keep off the skyline."
       ack: "If you say so," says Sigrun. She might even mean it. | Sigrun looks at you along her nose, the way she would look along an arrow. "Right," she says.
       news: "Gorm's told the whole barn," says Sigrun. "%F."
-      need: "Somebody's in trouble, %d," says Sigrun. "%F. I'd have robbed them for it, once."
+      need: "I went by %p, and they didn't ask me for anything," says Sigrun. "They wanted to. Go and have a kinder face than mine."
       thanks: "Nobody asked you to do that," says Sigrun. She looks at it a bit longer. "Good, though." | "We'd have managed," says Sigrun. They would not have.
-      woe: "Laugh, and I'll shoot you."
       plain: "%f," says Sigrun. "That one didn't even cost you anything." | "You've been here longer than I have," says Sigrun, "and you're asking me. %f." | "%f." Sigrun looks away over your shoulder. "I listen. It's how you stay fed."
       where: "%n's %p," says Sigrun. "I always know where the way out is, and who's near it." | "Not here," says Sigrun. "%p, last I saw. %n doesn't tell me things."
       there: "%n's there," says Sigrun. "You walked past. I'd have noticed, but I'm like that."
@@ -550,7 +560,7 @@ export const voices: VoicesDef = {
       bye: "Wait," says Oda. She has a worm to show you. It is a good worm. "All right, bye." | "Can I come as far as the gate?" says Oda. She comes as far as the gate.
       ack: "I'll tell Sigrun you said," says Oda. "She'll say what I think." | "Oh," says Oda. She is trying it on, to see if it fits.
       news: "I heard them talking when I was meant to be asleep," says Oda. "%F."
-      need: "Nobody's gone to help," says Oda. "%F. It's %d. Somebody should."
+      need: "I think something's happened at %p," says Oda. "Sigrun says it's none of ours. It could be one of yours, though. Couldn't it?"
       plain: "%f," says Oda, and looks to see whether that was right. | "Sigrun says %f," whispers Oda. "So it is." | "%f." Oda pulls her sleeves down over her hands. "I only learned it here."
       where: "%n's %p," says Oda, very quietly, in case it was a secret. | "I took something to %n," says Oda. "%p. I got a thank you."
       there: Oda does not point. She looks at %n until you do too.
@@ -583,9 +593,15 @@ export const voices: VoicesDef = {
       bye: "Off with you, then," says Brekka. "If you die, do it somewhere I'll find the coat." | "Shut the gate," says Brekka. There is no gate. She thinks this is very funny.
       ack: "Is that a fact?" says Brekka. "Well, it's your breath." | Brekka scratches her ear with the blunt end of the knife. "Go on, then," she says. "I'll believe it."
       news: "Fellow came by with this, and wanted feeding for it," says Brekka. "%F."
-      need: "Here, you've got legs," says Brekka. "%F. It's %d. I've skins to turn, or I'd go."
+      need: "That %n's got a face on like a wet hide," says Brekka. "Go over to %p and wring it out, will you?"
+      in.roof: "Look at that!" says Brekka. "I've skinned hares and left more on them!"
+      in.snow: "Winter's come and sat on my doorstep," says Brekka. "Great fat backside on it, too. Dig!"
+      in.wolves: "Good coats on them, that lot from %k," says Brekka. "They walk round the house all night, so I'll be sure and see."
+      in.chill: "Went through the ice," says Brekka. "Came out like a wet cat. I've been rubbed down and rolled up, and I'm STILL cold!"
+      in.cut: "Skinned the wrong animal," says Brekka, and waves the arm at you. "Poor piece of work. I'd not give you a button for it."
+      in.nerves: "Can't sleep," says Brekka. "There's a thing out there that isn't making any noise. I can hear it not doing it."
+      in.shy: "Not a hair," says Brekka. "Every beast on this hill knows my smell. I'd be insulted, if I'd had my supper."
       thanks: "Well, look at that," says Brekka. "I'd marry you, if I liked company." | "You're worth your weight in fox," says Brekka. "Don't let it go to your head."
-      woe: "Don't stand there looking sorry. It can smell that."
       in.stack: "Stack's too low," says Brekka. "Want two more armfuls in it before the snow. Then we're right."
       in.ill: "Cough," says Brekka, and does. "Something hot would shift it. Or something red."
       plain: "%f," says Brekka. "Didn't anybody bring you up?" | "HA. %f," says Brekka. "I'd charge a clever man for that." | "%f," says Brekka. "And if anybody tells you otherwise, ask what they're selling."
@@ -623,9 +639,16 @@ export const voices: VoicesDef = {
       bye: "Well, you've got your health," says Ivar, "and all your ends." He puts up the hand he has. | "Come by again," says Ivar. "I'll be out. Come in anyway."
       ack: "You may be right," says Ivar. "I've been wrong so long that I'd not know the difference." | Ivar listens to that with his eyes shut. You think he has gone to sleep. "No," he says, "go on. I like the noise."
       news: "Now, this came up with somebody's boots on," says Ivar. "%F."
-      need: "I'd go myself, and be no use when I got there," says Ivar. "%F. It's %d of here."
+      need: "I waved to %n, over at %p," says Ivar. "With the wrong arm. There's nothing on it to wave. And %n didn't laugh, and that's not right."
+      in.roof: "I'd tie it down, if somebody would stand and be my other hand," says Ivar. "It's always string, isn't it. Everything's string."
+      in.wolves: "They've come down from %k to see if I'm finished," says Ivar. "I showed them the sleeve. I said, a bear's had yours."
+      in.stack: "One hand, one log," says Ivar. "It goes up slowly, and it comes down at the usual rate."
+      in.chill: "I can't feel my fingers," says Ivar, shaking. "Any of them. I could only ever swear to five."
+      in.ill: "What I was going to say to you," says Ivar, and coughs, and looks about for it. "It was a good one, too."
+      in.cut: "It would be that arm," says Ivar, and lifts the cloth to show you. "I'd a spare, once."
+      in.nerves: "I wake up to see who's there," says Ivar. "There's nobody there. I say good evening, so as not to be rude."
+      in.shy: "I can string a bow with my teeth," says Ivar. "I can draw it with my foot. What I can't do is any of that quietly."
       thanks: "That's a two-handed job, that," says Ivar. "I've been looking at it since I had one." | "I had made my peace with that," says Ivar. "I'll have to unmake it. Thank you."
-      woe: "I've offered it my other hand."
       in.snow: "It'll go by itself," says Ivar. "In the spring."
       plain: "%f," says Ivar. "I counted it out on my fingers, so it may be five short." | "Where was I?" says Ivar. "Yes. %f. It was so in my day, and it was colder then." | "%f," says Ivar, wide awake. "You'd be surprised what stays in."
       where: "%n's %p," says Ivar. "Or that was some other winter. No. It was this one." | "I'd wave you the way to %n," says Ivar, "only I've lost the hand for it. %p."
@@ -661,9 +684,11 @@ export const voices: VoicesDef = {
       bye: "Dry your socks," says Runa. "Nobody ever dies of dry socks." | "You'll be back," says Runa. "They all are. Usually carried."
       ack: "Hm," says Runa, as she would to a cough. | "And how long have you felt like that?" says Runa.
       news: "It came in with somebody's bad chest," says Runa. "%F."
-      need: "That wants seeing to, and not by me," says Runa. "%F. It's %d."
+      need: "I've had %p on my mind," says Runa. "Take yourself there once, before supper, and tell me how it looked."
+      in.roof: "That's a wound," says Runa, of the roof. "It wants closing, and keeping dry, and I can't reach it."
+      in.snow: "A blockage," says Runa, and looks at the door. "Take a board to it. And again, if it comes back."
+      in.wolves: "I put wolfsbane along the step, and they walked over it," says Runa. "They're from %k. It's fire they can't swallow."
       thanks: "Neat," says Runa. "You'd have made a good hand at stitching people." | "I'd have let that go until it turned," says Runa. "I'd shout at anybody else for it."
-      woe: "I know what I'd say to anybody who brought me that."
       in.stack: Runa nods at the woodstack. "That will do us until the first snow. I hope it's late."
       plain: "%f," says Runa. "Take that with water." | "You could have worked that out with your boots off," says Runa. "%f." | "%f. It won't cure anything," says Runa, "but it's true."
       where: "%n is %p," says Runa, "and not dressed for it, I dare say." | "Somebody saw %n %p," says Runa. "Coughing."
@@ -701,7 +726,7 @@ export const voices: VoicesDef = {
       bye: "Go while you're warm," says Asgerd. "I say that to everybody. Some of them listen." | Asgerd lifts a hand, with a peg in it, and goes back to the fire.
       ack: "Maybe so," says Asgerd. "I'll look at it when I've slept." | Asgerd hears you out. It is a thing she does for people, and you can see that it costs her.
       news: "Somebody came through," says Asgerd. "%F."
-      need: "There's a house with trouble in it, %d," says Asgerd. "%F. If I'd a house, I'd want somebody to go."
+      need: "There's a house I don't like the count of," says Asgerd. "%p. I've put it by itself, at the end."
       there: "%n is there," says Asgerd. "I count everybody who comes in."
       unbeen: "%w," says Asgerd. "We could see it from the wall. When there was a wall to stand on."
     `),
@@ -730,7 +755,7 @@ export const voices: VoicesDef = {
       bye: "Mind the step," says Bram. "It's lower than it looks. Everything is." | "Safe over," says Bram. It is what he says to everybody. He means it every time.
       ack: "I dare say," says Bram. "You hear it differently, with your feet dry." | Bram inclines his head, as he would to somebody with a large trunk.
       news: "It came over with a fare," says Bram. "%F."
-      need: "There's one stranded, %d," says Bram. "%F. I'd take the boat, but it's uphill."
+      need: "There's a passenger waiting at %p," says Bram, "and I've nothing afloat that goes there. I said I would mention it to somebody with legs."
       there: "%n is aboard," says Bram, and bows you across.
       unbeen: "That lies %w," says Bram. "No water goes there, so neither have I. I go where I'm floated."
     `),
@@ -759,7 +784,7 @@ export const voices: VoicesDef = {
       bye: "Out," writes the old man, and the hour. He leaves the next line blank, for when you are back. | "Mind the ink," says the old man. "It says you're here. I'd not like you to smudge."
       ack: "In your own words?" says the old man. "Then I'll put it in yours."
       news: "Entered already," says the old man. "%F."
-      need: "I have a house down as wanting," says the old man. "%F. It lies %d. I've left the last column open."
+      need: "There's a query against %p," says the old man. "In the margin. I don't put them in the margin for nothing."
     `),
   },
   mournerman: {
@@ -786,7 +811,7 @@ export const voices: VoicesDef = {
       bye: "Go by daylight," says the old reaver, "and may there be a fire." | The old reaver bows, from the neck, as they did where he was young.
       ack: "I have heard it," says the old reaver. Where he comes from that is an answer.
       news: "I was told this at the ford," says the old reaver. "%F."
-      need: "There is a door that wants somebody at it, %d," says the old reaver. "%F."
+      need: "I passed %p," says the old reaver. "I know the look of a house that is waiting for somebody. I did not think it was for me."
     `),
   },
   bearerman: {
@@ -813,7 +838,7 @@ export const voices: VoicesDef = {
       bye: "Is that you off?" says the reaver. "Want anything pulling?" | The reaver puts up a hand, and then looks at it, because it is empty.
       ack: "Couldn't tell you," says the reaver. "Sounds right, though."
       news: "Heard something," says the reaver. "%F."
-      need: "%F," says the reaver. "%d, that is. I'd go. I'm not sure they'd open the door."
+      need: "Somebody came to the door at %p," says the reaver, "and saw it was me, and said it didn't matter. It did, though."
     `),
   },
   // ---------------------------------------------------------------------------------------------
@@ -842,7 +867,7 @@ export const voices: VoicesDef = {
       bye: The bandit jerks a chin at the road. It might be goodbye. | "Go on, then," says the bandit, "while I'm looking the other way."
       ack: "Did you walk all this way to say that?" says the bandit.
       news: "Took this off a pedlar," says the bandit. "%F."
-      need: "%F," says the bandit. "It's %d. No business of mine."
+      need: "There's nothing worth taking at %p," says the bandit. "I looked. There's something the matter there. You can have that."
     `),
   },
   archer: {
@@ -869,7 +894,7 @@ export const voices: VoicesDef = {
       bye: "Walk slowly," says the bandit archer. "I'll tell you when you can stop walking slowly." | The bandit archer watches you go down the length of an arrow, for form's sake.
       ack: "I'm not paid to think about that," says the bandit archer. "I'm not paid."
       news: "It carries, up here," says the bandit archer. "%F."
-      need: "I can see the place," says the bandit archer. "%F. It's %d. They can't see me."
+      need: "I watch %p, some days," says the bandit archer. "They've stopped walking about like people with nothing wrong."
     `),
   },
   chief: {
@@ -896,7 +921,7 @@ export const voices: VoicesDef = {
       bye: "You have my leave," says the reaver chief. You were going anyway.
       ack: "It will be considered," says the reaver chief. He looks round for somebody to consider it.
       news: "This was laid before me," says the reaver chief. "%F."
-      need: "They've sent to me for nothing, so I tell you," says the reaver chief. "%F. It's %d."
+      need: "My eyes are everywhere," says the reaver chief. "They were at %p, and they didn't enjoy it. I make you a present of the matter."
     `),
   },
   treechief: {
@@ -923,7 +948,7 @@ export const voices: VoicesDef = {
       bye: "Go by the south side," says the big man. "You'll not have to walk under them." | The big man nods. He watches the road until you are well along it.
       ack: "You may be right," says the big man. "I'd not have the right to say so. Tell them, if you like. They've time."
       news: "It came up with the last of us," says the big man. "%F."
-      need: "Somebody ought to go, while there's a use in going," says the big man. "%F. It's %d."
+      need: "I came by %p in the night," says the big man. "There was somebody sitting up, in there. I know that light."
     `),
   },
   treebandit: {
@@ -950,7 +975,7 @@ export const voices: VoicesDef = {
       bye: "I'd come with you," says the reaver, "if it was me."
       ack: "Maybe," says the reaver. He has looked up in spite of himself.
       news: "They were saying, by the tents," says the reaver. "%F."
-      need: "%F," says the reaver. "It's %d. It's the living that want things."
+      need: "Go by %p, if you're going," says the reaver. "There's still time for somebody to turn up, there."
     `),
   },
   treearcher: {
@@ -977,7 +1002,7 @@ export const voices: VoicesDef = {
       bye: The reaver with the bow looks at the sky over your head, to see that it is empty, and nods.
       ack: "Couldn't say," says the reaver with the bow. "I look up. It's all I do."
       news: "I heard it from under here," says the reaver with the bow. "%F."
-      need: "There'll be crows there soon," says the reaver with the bow. "%F. It's %d."
+      need: "The crows have moved over toward %p," says the reaver with the bow. "They're early, as a rule. You could be earlier."
     `),
   },
   mourner: {
@@ -1004,7 +1029,7 @@ export const voices: VoicesDef = {
       bye: "Go well," says the old reaver. "She'd want me to say go well." | The old reaver walks with you to the end of the sledge, which is as far as he goes from it.
       ack: "It may be so," says the old reaver. "I'll ask her." He knows how it sounds. He lets it stand.
       news: "It was told us on the way," says the old reaver. "%F."
-      need: "There's somebody worse off than we are, %d," says the old reaver. "%F."
+      need: "They came out to the road to us, at %p," says the old reaver. "They saw what we had with us, and went in again without telling us theirs."
     `),
   },
   bearer: {
@@ -1031,7 +1056,7 @@ export const voices: VoicesDef = {
       bye: "You're lucky," says the reaver. "Going fast." | The reaver would wave, but he has a strap in each hand.
       ack: "If you like," says the reaver.
       news: "Somebody shouted it across to us," says the reaver. "%F."
-      need: "%F," says the reaver. "It's %d. We'd stop, but we'd never get it going again."
+      need: "%p," says the reaver, and looks at the old man, and lowers his voice. "Something's up, there. We weren't let stop."
     `),
   },
   lookout: {
@@ -1058,7 +1083,7 @@ export const voices: VoicesDef = {
       bye: "The fire'll be here," says the camper. "I expect I will." | "You could stop a bit," says the camper. "No. All right. Mind the third step."
       ack: "It's good to hear somebody say something," says the camper. "Doesn't much matter what."
       news: "I heard it across the valley," says the camper. "Sound carries. %F."
-      need: "There's a light not right, %d," says the camper. "%F. I can only see it. I can't do anything about it."
+      need: "I can make out %p from up here," says the camper. "I've watched it three nights. It's not keeping the hours it did."
     `),
   },
   tollman: {
@@ -1085,7 +1110,7 @@ export const voices: VoicesDef = {
       bye: "Next," says the big reaver. There is nobody next.
       ack: "I don't do talking," says the big reaver. "I do standing."
       news: "They tell you things, when you've got them by the collar," says the big reaver. "%F."
-      need: "Somebody came by crying," says the big reaver. "%F. It's %d. I let them through."
+      need: "Somebody from %p came through," says the big reaver. "Hadn't any silver. Hadn't any words, either. I said pass. That's not in it, that."
     `),
   },
   chainman: {
@@ -1112,7 +1137,7 @@ export const voices: VoicesDef = {
       bye: "Duck," says the man on the chain. You duck. He has moved his foot, as a kindness.
       ack: "You'd have to put that in writing," says the man on the chain, "and then somebody would have to read it."
       news: "This went through with a load of turnips," says the man on the chain. "%F."
-      need: "There's an empty cart going to waste, %d," says the man on the chain. "%F."
+      need: "Not one of them's been through here from %p," says the man on the chain. "Either they've learned to fly, or something's up."
     `),
   },
   ferryman: {
@@ -1139,7 +1164,7 @@ export const voices: VoicesDef = {
       bye: "All ashore," says the ferryman, and offers you a hand down onto the snow.
       ack: "I'd have to ask the others," says the ferryman. "They'll say it's a penny."
       news: "It was called over to us," says the ferryman. "%F."
-      need: "There's a house wants bailing out, %d," says the ferryman. "%F."
+      need: "%p's riding low," says the ferryman. "I'd not charge you to go and look."
     `),
   },
   reeve: {
@@ -1166,7 +1191,7 @@ export const voices: VoicesDef = {
       bye: "You're free to go," says the reeve, and touches his hat, a hair late, as if he had nearly forgotten that he used to enjoy it.
       ack: "I'll take it under advisement," says the reeve.
       news: "Notice was given," says the reeve. "%F."
-      need: "There's a matter outstanding, %d," says the reeve. "%F. I'd send a man, if I'd got one."
+      need: "I've no standing at %p," says the reeve. "You may have. I'd call it a matter arising."
     `),
   },
   ulf: {
@@ -1193,7 +1218,7 @@ export const voices: VoicesDef = {
       bye: "Sit down again when you're passing," says Ulf. "It's a big cask."
       ack: "You've thought about that," says Ulf. "I can tell. I've not, and I can tell that too."
       news: "Somebody told me this for a drink," says Ulf. "%F."
-      need: "Here's a thing that wants a decent sort," says Ulf. "%F. It's %d. So I thought of you."
+      need: "I'd only frighten them, at %p," says Ulf. "You've a face people tell things to. They've something to tell."
     `),
   },
   // ---------------------------------------------------------------------------------------------
@@ -1222,7 +1247,16 @@ export const voices: VoicesDef = {
       bye: "Wrap up," says Hild, and does up your top button herself. | "Go steady, my lamb," says Hild. "And don't you sleep in a ditch."
       ack: "There, there," says Hild. She is not sure which kind of thing it was, and that does for both.
       news: "Now you didn't hear it from me," says Hild. "%F."
-      need: "I can't stop thinking of them," says Hild. "%F. It's only %d, if you were going that way."
+      need: "I've had %n on my mind, the poor lamb," says Hild. "You'd only have to put your head round the door, at %p."
+      in.snow: "We're under it, lamb," says Hild. "I've been handing the sheep their hay out of the window."
+      in.wolves: "The ewes won't lie down," says Hild. "There's wolves come over from %k in the night. They're only hungry, I know that. So am I, some days, and I knock."
+      in.hay: "I've cut more than I can carry," says Hild. "My eyes were always bigger than my back. And look at that sky!"
+      in.chill: "Don't you come near me, I'm like a fish," says Hild. "I was in the stream after a lamb. The lamb's fine. The lamb's asleep."
+      in.ill: "Hush, you'll set me off," says Hild, and it does. "I've had the sheep looking round at me all night."
+      in.nerves: "I sit up with the ewes, and then I sit up without them," says Hild. "My eyes won't stay shut. I've sung to everything here but me."
+      in.dark: "I've a load to take over, and I'd be coming home by starlight," says Hild. "I don't mind the dark, lamb. I mind what's in it minding me."
+      in.hides: "Feel that," says Hild, and holds your hand to the side of the door. "I've put a sack in it. I've put my good shawl in it. It wants a skin and a few nails."
+      in.late: "They've a load put by for us at %k," says Hild. "It'll be sitting there all by itself, like an orphan."
       well: "We're warm, and we're fed, and nothing's limping," says Hild.
       grown: "There's more of us round the table," says Hild. "I've had to cut the cheese thinner, and I've never been so happy."
       hello: "There's my lamb," says Hild. "Come in out of it, you're letting the cold get at your ears." | "Look who it is!" says Hild, to a ewe.
@@ -1245,7 +1279,6 @@ export const voices: VoicesDef = {
       autumn: "I'm bringing them down," says Hild. "One of them always thinks I don't mean her."
       winter: "It's only a winter, lamb," says Hild. "It's got an end on it."
       thanks: "Look at that. I could cry," says Hild. "I won't, I've things to do." | "You came all this way, for us," says Hild. "Bend down here." She kisses you on the forehead, hard.
-      woe: "I've told the sheep it'll be all right. Somebody ought to tell me."
       load: "I can't stop, lamb," says Hild, stopping. "I've %g here for %b, and I do like to have somebody to take it to."
       thanked: "Get on with you," says Hild. She has gone quite red.
       notwanted: "You keep that, lamb. You'll want it before I do."
@@ -1304,7 +1337,18 @@ export const voices: VoicesDef = {
       bye: "Six steps to the wall, and then it's loose for ten," says Frode. "Goodbye." | "That's one fewer," says Frode, looking at you go, and does not seem to like it.
       ack: "I'll have to go through that again from the beginning," says Frode.
       news: "I heard this from two people, separately," says Frode. "%F."
-      need: "That's five nights they've had of it," says Frode, "or it will be. %F. It's %d."
+      need: "I counted them at %p, and it came out wrong," says Frode. "Everybody was there. It's something else."
+      in.roof: "Eleven poles showing," says Frode. "It was two, and then the wind got up. I counted them go."
+      in.snow: "It's up to the latch," says Frode. "The latch is four feet up. That's four feet of door I haven't got the use of."
+      in.hay: "Thirty-one heaps," says Frode. "I can carry one in the time it takes to count two hundred. Then I look at the sky, and I lose my place."
+      in.stray: "There's one short," says Frode. "I did it six times. She went %e. There are twenty prints, and then rock."
+      in.stack: "That's nineteen logs," says Frode. "There are ninety nights. I've tried it every way round."
+      in.chill: "Fifty-two," says Frode, through his teeth. "That's how many shivers to the minute. I fell in at the trough. I can't get it under fifty."
+      in.ill: "Every fourth breath," says Frode, and coughs. "It was every ninth, on the first day."
+      in.nerves: "I count sheep," says Frode. "I know how many there are. I get to the end, and I'm still awake, and then I count them the other way."
+      in.dark: "It's three thousand steps there," says Frode, "and three thousand back, and the last thousand of those with no light. I can't count what I can't see."
+      in.hides: "Four fingers," says Frode, and puts them in the gap beside the door. "It was three, before the frost. One skin would cover it."
+      in.late: "One load, from %k," says Frode. "I've a place ready for it, two strides by three. I've been out nine times to look at the place."
       well: "Forty-one," says Frode. He breathes out. "All forty-one. I've been round twice."
       grown: "There's one more at the table than I lay for," says Frode. "Every time. I'm getting quicker at it."
       hello: "Thirty-eight, thirty-nine, hello, forty," says Frode. | "You were eleven minutes coming up that hill," says Frode. "I wasn't timing you. I was timing the hill."
@@ -1327,7 +1371,6 @@ export const voices: VoicesDef = {
       autumn: "I've sold nine," says Frode, "and I keep going back for them."
       winter: "Ninety-one days, a proper winter," says Frode. "I've cut the notches already. I only have to cross them off."
       thanks: "That's two I owe you," says Frode, "or it's three, if the first was as big as I think." | Frode goes round it once, touching each bit that is mended. His lips move. "All there," he says.
-      woe: "I make it worse by about a hand a day."
       load: "Twelve hundred and six," says Frode. "I've %g, for %b. Twelve hundred and seven. Don't talk to me."
       thanked: "That's all right," says Frode. "That makes us even. No, it doesn't. I'll tell you when it does."
       notwanted: "I've nowhere to put that down," says Frode. "On the list, I mean."
@@ -1373,7 +1416,17 @@ export const voices: VoicesDef = {
       bye: "Away with you, and get some meat on that," says Thora, and slaps it. | "If you fall in, shout," says Thora. "I'll not come. But I'd want to know."
       ack: "Oh, aye?" says Thora, in a voice that could take the scales off a pike.
       news: "Pull that over and sit," says Thora. "You'll like this. %F!"
-      need: "It's a scandal," says Thora. "%F. %d! And nobody lifting a hand!"
+      need: "You'll have heard about %p," says Thora. "You haven't! Well, I'm not one to say. You go and get it out of %n, and then come straight back here!"
+      in.roof: "That roof's been no better than it should be for years," says Thora. "And now it's run off with the wind!"
+      in.snow: "Walled up in my own house!" says Thora. "I've heard of it done to queens!"
+      in.wolves: "They've come courting from %k," says Thora. "All round the house, after dark, howling! I've told them I've been asked by better."
+      in.dark: "I've fish to take over, and it'd be black night coming home," says Thora. "The things that go on along that road in the dark! I know all about them. I've TOLD most of them."
+      in.stack: "That stack's indecent," says Thora. "You can see the wall through it!"
+      in.chill: "Head first, over a pike, up to the neck!" says Thora, shaking. "And I can't get the cold out, and I never got the pike!"
+      in.ill: "That's never me," says Thora, when she has finished coughing. "That's the sort of noise you hear through a wall."
+      in.nerves: "I've not shut an eye," says Thora. "I just lie there going over what everybody's done. And I've got as far as the cousins."
+      in.hides: "The wind's in and out by that door as if it paid rent!" says Thora. "Give me a skin to hang there, and we'll see who's at home."
+      in.late: "I know where our load is," says Thora. "It's at %k, stopping under somebody else's roof, as bold as brass!"
       well: "Fat as eels, the lot of us," says Thora.
       grown: "They talk with their mouths full," says Thora. "I've waited years for somebody to shout at over dinner."
       hello: "You again! Mind the bucket," says Thora. "And mind what's in it, it's not finished dying." | "What have you been up to?" says Thora. "Start with whatever you don't want to tell me."
@@ -1396,7 +1449,6 @@ export const voices: VoicesDef = {
       autumn: "Eels," says Thora, with deep satisfaction. "Fat ones, on the move, and no idea where they're going. It's like watching a wedding."
       winter: "You cut a hole, and sit on a box, and think of all the people you've outlived," says Thora. "It's restful."
       thanks: "Well, there's a thing," says Thora. "Kiss me. No? Suit yourself, there's others would." | "I'll see that everybody hears of it," says Thora. You have no doubt of it.
-      woe: "And don't you go telling people. I'll tell them."
       load: "Out of my road!" says Thora. "It's %g, for %b, and they'll not deserve it."
       thanked: "Ach, away," says Thora. "Say it louder. There's somebody by."
       notwanted: "What'd I do with that?" says Thora. "Don't tell me."
@@ -1441,7 +1493,14 @@ export const voices: VoicesDef = {
       bye: "Go on. Light's going," says Torunn. It is always going, to her. | Torunn nods at the path, in case you had not noticed it.
       ack: "Might be," says Torunn. "Hold this end."
       news: "News," says Torunn. "%F. That's it."
-      need: "Before you sit," says Torunn. "%F. %d. Go."
+      need: "%p. Go and look," says Torunn. "Won't say it twice."
+      in.cut: "Axe slipped," says Torunn. "Was looking at a bird. Won't shut."
+      in.iron: "Hit a nail. In a tree," says Torunn. "Who puts a nail in a tree. Axe won't go through butter now."
+      in.chill: "Went in the stream. Got out," says Torunn. "Still shaking. Stupid."
+      in.ill: "Can't swing and cough," says Torunn, and coughs. "Tried."
+      in.nerves: "Don't sleep. Split wood instead," says Torunn. "Nothing else round here sleeps now."
+      in.hides: "Gap there. See it," says Torunn. "Planed the door too well. Wants a hide on it."
+      in.late: "Load's at %k," says Torunn. "Would go. Would miss it on the road, coming the other way."
       well: "Fine. Roof's sound. Stack's full."
       grown: "Two axes now," says Torunn. "Twice the noise. Good."
       hello: "You," says Torunn. "Good. What's wanted?" | "Mind the chips," says Torunn.
@@ -1464,7 +1523,6 @@ export const voices: VoicesDef = {
       autumn: "Best time," says Torunn. "Dry wood, long shadow, no flies."
       winter: "Frozen wood splits clean," says Torunn. "Listen." It rings.
       thanks: "Done right," says Torunn. "Take this. Don't argue." | "Day's work, that," says Torunn. "Mine. You did it."
-      woe: "Would've done it. Other things fell first."
       load: "%g. For %b," says Torunn. "Walk with me or don't."
       thanked: "Mm," says Torunn.
       notwanted: "No," says Torunn. "Keep it."
@@ -1523,7 +1581,18 @@ export const voices: VoicesDef = {
       bye: "Your left boot squeaks," says Signy. That is a kindness, from her, and it is goodbye. | You look round to say goodbye to Signy, and she has already gone back to being part of the wall.
       ack: "Mm," says Signy. She has heard what you said, and what you did not.
       news: "Come here where it's still," says Signy. "%F."
-      need: "I could hear it from the ridge," says Signy. "%F. It's %d."
+      need: "It's gone quiet at %p," says Signy. "There's a way people go quiet. You stopped breathing just then. That's the one."
+      in.roof: "Listen," says Signy. "That's the wind going in at the roof. Now listen for it coming out. No."
+      in.snow: "There's a door behind that," says Signy. "I can hear it creak. It's the snow leaning on it."
+      in.wolves: "There are five of them," says Signy. "They come from %k when the lamp's out. One drags a foot. I could draw you the house by where they stop."
+      in.cut: "It opens when I draw the bow," says Signy. "You were looking at the cloth. You needn't look away."
+      in.shy: "They know my step," says Signy. "I can hear them hearing it. There's been nothing for the pot but prints."
+      in.stack: "You can hear how low it is," says Signy, and knocks above the top of the woodstack. "That's the wall."
+      in.chill: "That noise is my teeth," says Signy. "I went through some ice. I'd heard it crack, too. I was listening to a hare."
+      in.ill: Signy coughs into both hands, to keep it small. "There goes every deer from here to the river," says Signy.
+      in.nerves: "I can hear a mouse change its mind," says Signy. "All night. I used to be able to stop listening."
+      in.hides: "The door whistles," says Signy. "Two notes. A skin over the gap would take off the top one, and I could bear the other."
+      in.late: "I keep hearing our load come," says Signy. "It's still at %k. You walk a little like it, that's all."
       well: "Nothing's wrong," says Signy. "I've been listening for it."
       grown: "There's another breath in the house at night," says Signy. "I knew whose it was by the third day."
       hello: "I heard you at the stream," says Signy, not turning round. | "You've been sleeping on your right side," says Signy. "You're walking crooked."
@@ -1546,7 +1615,6 @@ export const voices: VoicesDef = {
       autumn: "The stags have started," says Signy. "All night. They've nothing to say, and they say it."
       winter: "Now you can hear," says Signy. She means the snow. It has stopped everything else.
       thanks: "I heard you working, and stayed where I was," says Signy. "You sing. You don't know that you do." | Signy lays her palm flat on it, and waits, and nods. "Quiet," she says. "Good."
-      woe: "I lie and listen to it."
       load: "%g, for %b," says Signy. "Walk on the other side. You're frightening the birds, and the birds are how I know."
       thanked: Signy ducks her head. Her ears have gone pink.
       notwanted: "No," says Signy. "It rattles."
@@ -1591,7 +1659,18 @@ export const voices: VoicesDef = {
       bye: "A fox says it rains on you," says Egil. "No? You're learning." | "Watch your step by the big stone," says Egil. "I've money on you."
       ack: "I wouldn't take that bet," says Egil. "But I'd hold the stakes."
       news: "I lost a good knife to hear this," says Egil. "%F."
-      need: "Three to one nobody goes," says Egil. "%F. It's %d. I'd like to lose that one."
+      need: "I'll lay you a goose that %n says nothing's wrong," says Egil. "Go to %p and ask. I'll want to hear how long it took."
+      in.roof: "I bet that roof would see out the wind," says Egil. "I was winning until about midnight."
+      in.snow: "Four to one that door's not open by noon," says Egil. "Come on. Get a board, and spoil it for me."
+      in.wolves: "There's a grey one from %k gets a bit nearer the door every night," says Egil. "I had money on him stopping at the gate."
+      in.cut: "I said I could catch the knife," says Egil, and shows you the arm. "It won't close, and now I owe a goose as well."
+      in.shy: "I've bet my supper on a deer four times," says Egil. "I've been to bed four times without it. They've got wise to me."
+      in.stack: "That stack says it'll be a short winter," says Egil. "I'd not take it at my own odds."
+      in.chill: "Somebody said I'd never get across that ice," says Egil. It is hard to follow, for the shaking. "I was two steps off being rich."
+      in.ill: "Ten to one I can say this without c..." says Egil, and loses.
+      in.nerves: "I toss a coin for which side to lie on," says Egil. "It's been both sides, and the floor. I'd pay good money to be bored."
+      in.hides: "Hold a candle there," says Egil, by the door. "I'll give you three breaths before it's out. Go on. Nobody ever takes it."
+      in.late: "I've a load coming from %k," says Egil. "I'd a load coming. I gave it until noon, and that's a pair of mittens I'll not see again."
       well: "I'm ahead," says Egil. "Touch wood. There, there's plenty of it."
       grown: "I said there'd never be two of us here," says Egil. "Cost me a bearskin. Look at me. I'm not even sore about it."
       hello: "I said you'd come today!" says Egil. "I said so to that tree." | "Heads or tails?" says Egil. You say heads. He looks. "Go on, then. Come in."
@@ -1614,7 +1693,6 @@ export const voices: VoicesDef = {
       autumn: "Everything's running," says Egil, "and I've a wager on all of it."
       winter: "I had the ninth for first snow," says Egil. "It came on the eighth. At a quarter to midnight. I sat and watched it come."
       thanks: "I'd have lost money on that," says Egil. "I'd never have picked you for a craftsman." | "I can't pay you," says Egil. "But I'll owe you, and I'm very good at that."
-      woe: "I had a hare on it holding."
       load: "%g for %b," says Egil. "There's a man says that I'll drop it. You didn't see me drop it."
       thanked: "Oh, I'd lost that one anyway," says Egil.
       notwanted: "No, no," says Egil. "You'd only win it back."
@@ -1659,7 +1737,17 @@ export const voices: VoicesDef = {
       bye: "Keep left at the bad bit," says Yrsa. "Your other left." | "You're going out empty?" says Yrsa. It distresses her.
       ack: "I'll take it as far as I'm going," says Yrsa.
       news: "This was at the top of the load," says Yrsa. "%F."
-      need: "That's a job for a light cart," says Yrsa. "%F. It's %d, and the road's fair."
+      need: "I don't carry gossip," says Yrsa. "It weighs nothing, and nobody pays. But I'd go round by %p, if I'd your legs."
+      in.roof: "About two hundredweight of thatch, that was," says Yrsa. "It left in one load, and never paid at the gate."
+      in.snow: "That's a six-horse load, up against that door," says Yrsa. "Nobody ordered it."
+      in.breath: "It's all uphill," says Yrsa, and leans on the fence. "The yard's flat. I've measured it. It's all uphill."
+      in.dark: "Loaded, roped, and going nowhere," says Yrsa. "Two hours out and two back, and no lamp. I don't take a load where I can't see the edge."
+      in.stack: "You'd get that whole stack in a barrow," says Yrsa, "and have room to sit down."
+      in.chill: "The ford was a hand deeper than I'd been told," says Yrsa, shaking. "I went through it at walking pace. I've not got it all unloaded yet."
+      in.ill: "That's a heavy one," says Yrsa, after the cough. "I've been carrying it up and down all night, and nobody'll sign for it."
+      in.nerves: "I hear wheels," says Yrsa. "All night. I get up and look, and the cart's where I left it, and so's the road."
+      in.hides: "That draught would turn a mill," says Yrsa, by the door. "One good skin would stop it. I've carried hundreds. You'd think I'd have kept one."
+      in.late: "A load of mine, stuck at %k," says Yrsa. "Mine. Do you know what they'll say, all down the road?"
       well: "Nothing's rubbing," says Yrsa. In a carter there is no higher praise.
       grown: "There's another back under it," says Yrsa. "I stood up straight on Thursday. First time since I was a girl. I'm TALL."
       hello: "Whoa," says Yrsa, to herself, and stops. "It's you." | "Lift that end," says Yrsa. "Now. How are you?"
@@ -1682,7 +1770,6 @@ export const voices: VoicesDef = {
       autumn: "Everybody wants everything moved by Friday," says Yrsa. "Every Friday."
       winter: "Runners on," says Yrsa. "It's the one time of year that the road helps."
       thanks: "That's a load off," says Yrsa. She rolls her shoulders, to see. "It is, too." | "Square," says Yrsa, trying the corners. "I'd let you pack for me."
-      woe: "I can't be here and on the road both."
       load: "%g, booked through to %b," says Yrsa. "Four hours, if nobody stops me to ask what it is."
       thanked: "Carriage free," says Yrsa.
       notwanted: "I carry things," says Yrsa. "I don't keep them."
@@ -1728,7 +1815,14 @@ export const voices: VoicesDef = {
       bye: "Must you?" says Dagny. "I'd only just stopped wishing you'd go." | "Go carefully," says Dagny. "I'd hate to have to hear about it from Yrsa."
       ack: "Well, that's given me something to be right about later," says Dagny.
       news: "You'll want to sit down," says Dagny. "Not there. %F."
-      need: "%F," says Dagny. "It's %d. I'd weep, but it leaves such tracks."
+      need: "%n tells me it's all going splendidly at %p," says Dagny. "I've said that myself. I was on fire at the time."
+      in.snow: "I'm always being told to get out more," says Dagny, and looks at the drift against the door.
+      in.breath: "They say the air up here is very good," says Dagny, with one hand on the fence. "I get it a spoonful at a time."
+      in.stack: "I burn wood for other people all day," says Dagny. "Do admire what's left over."
+      in.chill: "I stepped on some ice, and was let in at once," says Dagny, shaking. "I can't recommend it."
+      in.nerves: "I've had such long nights," says Dagny. "I've got to know the ceiling. We've nothing left to say to each other."
+      in.hides: "The wind has its own way in, just there," says Dagny, "so that we needn't get up for it."
+      in.late: "Our load is visiting, at %k," says Dagny. "I expect it will write."
       well: "I've no complaints," says Dagny, "and I've looked for some."
       grown: "There's company," says Dagny. "It leaves its boots in the middle of the floor. I find I'd miss the boots."
       hello: "Oh, good," says Dagny. "A clean person. Touch something." | "Come and stand in my smoke," says Dagny. "I've been keeping it for you."
@@ -1751,7 +1845,6 @@ export const voices: VoicesDef = {
       autumn: "Everything's dying in beautiful colours," says Dagny. "I do it in the one."
       winter: "I'm the warmest woman in the country," says Dagny, "and I still intend to grumble."
       thanks: "I had got used to it," says Dagny. "I shall have to get used to this." | "I suppose I shall have to say something pleasant," says Dagny. She thinks. "You're not as heavy on your feet as you were."
-      woe: "I do hope it isn't enjoying itself."
       load: "%g, for %b," says Dagny. "It was lighter when I set out. So was I."
       thanked: "Don't," says Dagny. "I'll only have to do it again."
       notwanted: "For me?" says Dagny. "You shouldn't have. No, really."
@@ -1810,7 +1903,17 @@ export const voices: VoicesDef = {
       bye: "I'll not say goodbye," says Leif. "It'd be just the time you didn't come back." | "Well, I knew you," says Leif, and shakes your hand for a good while.
       ack: "It could be worse," says Leif. He thinks about how. It seems to cheer him up.
       news: "I don't like to be the one to tell you," says Leif. "It's not bad. I just don't like to be the one. %F."
-      need: "That's how it starts," says Leif. "%F. It's %d."
+      need: "It'll be %n next," says Leif. "I won't say for what. I'd look in at %p while there's something to look in on."
+      in.roof: "There's the sky," says Leif, looking up at the hole. "I knew it was up there. I'd have taken it on trust."
+      in.snow: "It came up as far as the latch, and stopped," says Leif. "It'll be back for the rest."
+      in.wolves: "They come from %k, and sit there, and wait," says Leif. "I sit in here and wait. One of us is better at it."
+      in.dark: "I've things to carry over, and it'd be night on the way back," says Leif. "That's when it'd happen. And I'd not even see what it was."
+      in.stack: "It'll last longer than I do," says Leif, of the woodstack. "I don't say it to praise the woodstack."
+      in.chill: "It was always going to be water," says Leif, through his teeth. "It didn't take, this time. I've just not got dry from it."
+      in.ill: Leif coughs for some time, and nods, like a man whose bill has come. "There it is," says Leif.
+      in.nerves: "If I drop off, I drown," says Leif. "Every time. So I don't drop off."
+      in.hides: "There's a draught comes in there with my name on it," says Leif, at the edge of the door. "A hide might turn it. It'd try the window."
+      in.late: "That load got as far as %k," says Leif. "I told them it wouldn't come. It's a comfort to be right. You can't live on it."
       well: "There's nothing wrong," says Leif. "I don't trust it."
       grown: "There's others here, now," says Leif. "They laugh in the mornings. I've not told them."
       hello: "You're alive," says Leif. "I'd got something ready to say, too." | "Sit down," says Leif. "Not on that. It'll give."
@@ -1833,7 +1936,6 @@ export const voices: VoicesDef = {
       autumn: "Fog on the water," says Leif. "I'll not say what that does."
       winter: "It's holding," says Leif, and stamps on it, and waits. "This time."
       thanks: "You shouldn't have," says Leif. "I'd got it all worked out for without." | "Well, that's put it off," says Leif. He means the end. He gives you a fish.
-      woe: "I said it would. I said so when it was fine."
       load: "%g, for %b," says Leif, "if I get there."
       thanked: "Say it while you can," says Leif.
       notwanted: "I'd only be found with it on me," says Leif.
@@ -1879,7 +1981,17 @@ export const voices: VoicesDef = {
       bye: "Stay upright," says Gudrun. | Gudrun raps on the wall by you, twice, with a knuckle. It is for luck, or to see if there is anything behind it.
       ack: "It'll want testing," says Gudrun.
       news: "This has come down from the top course," says Gudrun. "%F."
-      need: "There's a wall with nobody at the other side of it, %d," says Gudrun. "%F."
+      need: "I gave %p a knock, going by," says Gudrun. "It didn't ring right. I'd want it looked at."
+      in.roof: "The walls are sound," says Gudrun, and taps one, and looks up. "That isn't."
+      in.cut: "I've a crack in me," says Gudrun, and shows you the arm. "It ought to have closed by now. It's weeping at the joint."
+      in.iron: Gudrun holds up the axe and flicks it, and it makes no note at all. "Dead," says Gudrun. "It wants new iron let in."
+      in.dark: "That road's sound by day," says Gudrun, beside a load made up to go. "I'd not put my weight on it after dark without a light."
+      in.stack: Gudrun gives the woodstack a knock, and looks through it. "More gap than wood," says Gudrun.
+      in.chill: "I'm not steady," says Gudrun, and holds out both hands to show you them shaking. "I got wet to the footings."
+      in.ill: "There's something loose in here," says Gudrun, and coughs, and listens. "It didn't use to rattle."
+      in.nerves: "I go round in the night and knock on things," says Gudrun. "All of it's sound. I'm not."
+      in.hides: "The frame's moved," says Gudrun, of the door. "You can't point up a draught. I'd hang a hide on it, and call that a repair."
+      in.late: "There's a load promised us from %k," says Gudrun. "A promise is a good stone. It wants setting."
       well: "Level," says Gudrun. "All of it. I've been round with a cup of water."
       grown: "One stone's a stone," says Gudrun. "You need two for a wall. Now there's two."
       hello: "You've worn a bit off," says Gudrun, looking you over. "It suits you." | "Stand there," says Gudrun. "You're in my light, but you're straight."
@@ -1902,7 +2014,6 @@ export const voices: VoicesDef = {
       autumn: "I'm pointing," says Gudrun. "I like pointing. It's all the small bits."
       winter: "It gets in, and freezes, and pushes," says Gudrun, with something like respect.
       thanks: Gudrun puts a hand flat on it, and leans, with her whole weight. "Yes," she says. | "I couldn't get a knife in that," says Gudrun. She has tried.
-      woe: "It was sound when I went to bed."
       load: "%g," says Gudrun. "For %b. I've carried lighter hills."
       thanked: "It was only true," says Gudrun.
       notwanted: "It'd crack," says Gudrun. "Take it away."
@@ -1948,7 +2059,15 @@ export const voices: VoicesDef = {
       bye: "You'll go through that gap sideways, I expect," says Knut. "I go round." | "Take something with you," says Knut, and it is a boiled egg. He had it on him.
       ack: "There's a good deal in that," says Knut. He pats himself. "There's a good deal in this."
       news: "This came with the dumplings," says Knut. "%F."
-      need: "I've gone off my food over it," says Knut. "For an hour. %F. It's %d."
+      need: "I was at %p, and %n never offered me a thing to eat," says Knut. "So I knew. There's something badly wrong over there."
+      in.roof: "That's not where I went through," says Knut, of the hole in the roof. "Everybody asks. It was the wind."
+      in.cut: "I've plenty to spare," says Knut, and shows you the arm, and the cloth on it. "But it's my chopping arm. It's my carving arm, as well."
+      in.iron: "I leaned on it," says Knut, of the axe. "I only leaned on it."
+      in.chill: "You'd think I'd keep warm," says Knut, shaking all over, which takes some doing. "The whole of me went in. There was hardly any pond left."
+      in.ill: "It starts at the bottom," says Knut, of the cough, "and it has a long way to come."
+      in.nerves: "I get up and have a bite, to help me sleep," says Knut. "I've had eleven bites. That's the pie gone, and I'm still awake."
+      in.hides: "If I stand there, there's no draught at all," says Knut, by the door. "I can't stand there all winter. I've tried. A skin would do it, and it wouldn't want feeding."
+      in.late: "There's a load for us at %k, and I keep thinking it's cheese," says Knut. "I've laid the table twice."
       well: "Look at me," says Knut. "Do I look as if there was anything wrong?"
       grown: "There's not a lot of house left, when I'm in it," says Knut, "and now there's more of us. We take turns to breathe in."
       hello: "I'd get up," says Knut, "but we'd lose the light." | "You're thin," says Knut, with real concern.
@@ -1971,7 +2090,6 @@ export const voices: VoicesDef = {
       autumn: "Mushrooms," says Knut. "Nuts. Windfalls. I just walk along slowly with my mouth open."
       winter: "This is what it's all been for," says Knut, and slaps his belt.
       thanks: "You've saved me going up there," says Knut. "You've saved up there, too." | "I'd put my arms round you," says Knut, "but it's best to be asked first."
-      woe: "I'd stand in the way of it, but there's a limit."
       load: "This is %g for %b," says Knut, "and yes, I know, you thought it was me."
       thanked: "Any time," says Knut. "Bring a spoon."
       notwanted: "I can't eat that," says Knut. He turns it over. "No. I can't."
@@ -2017,7 +2135,15 @@ export const voices: VoicesDef = {
       bye: "Well," says Bersi. "I'll..." And he does, with one big hand, up by his ear. | "You'll be..." says Bersi. You will. He nods. "Good."
       ack: "That's a knot," says Bersi. "I'd go round that. I'd not try to..."
       news: "I'm no good at this," says Bersi. "It was... %F. That was all of it."
-      need: "Somebody ought to..." says Bersi. "%F. It's %d. I could carry the..."
+      need: "I was by %p," says Bersi. "And %n looked as if... I ought to have asked. I just stood there holding my..."
+      in.snow: "It isn't heavy," says Bersi, looking at the drift. "There's just a lot of..."
+      in.cut: "It was a good axe," says Bersi, and the arm goes behind Bersi's back. "It wasn't the axe's..."
+      in.iron: "I hit a stone," says Bersi. "I told it I was sorry, and then I looked at the edge, and..."
+      in.chill: "The stream was higher than..." says Bersi, and shakes, and starts again. "I'd only meant to..."
+      in.ill: "It's nothing. It's only when I..." says Bersi, and then it is some time before Bersi can say anything.
+      in.nerves: "The trees are all right at night," says Bersi. "It's when they stop, and you lie there, and you think..."
+      in.hides: "It's good wood, that door," says Bersi. "It's only shrunk a bit. I thought, if there was a skin to go over the..."
+      in.late: "They'd something for us, at %k," says Bersi. "I don't like to go and ask. It'd look as if I was..."
       well: "It's all..." says Bersi. He holds out his hand, flat, like still water.
       grown: "There's people in the evenings, now," says Bersi. "They finish my..." You wait. "Yes. Those."
       hello: "Oh," says Bersi, "it's..." He is very glad that it is. | "I was just..." says Bersi. He was stroking a plank.
@@ -2040,7 +2166,6 @@ export const voices: VoicesDef = {
       autumn: "They let go of it so..." says Bersi. A leaf comes down. "Like that."
       winter: "You can see the shape of them," says Bersi, "with nothing on. It seems rude to..."
       thanks: Bersi starts to say something, and thinks better of it, and shakes your hand instead. It goes on for a while. | "You didn't have to..." says Bersi. "I know that. And so do..." He gives it up.
-      woe: "It isn't anybody's..."
       load: "It's %g," says Bersi. "For %b. They'll be so..."
       thanked: "Oh, well," says Bersi. "It was only..."
       notwanted: "I'd only sit on it," says Bersi.
@@ -2086,7 +2211,15 @@ export const voices: VoicesDef = {
       bye: "I'll be up," says Sten, "if you're ever out there, and it's dark, and you see something red. That's me." | "Sleep," says Sten. He says it as other people say good luck.
       ack: "I'll put a turf on it," says Sten, "and look at it again when it's settled."
       news: "I was told this by somebody walking home late," says Sten. "%F."
-      need: "I can see their window from the heap," says Sten. "%F. It's %d. It's been lit all night."
+      need: "There was somebody up at %p, at three in the morning," says Sten. "So was I. But I'm meant to be."
+      in.roof: "It went about two," says Sten, of the roof. "I was up. I said goodnight to it."
+      in.snow: "It came down all night without a sound," says Sten. "I watched it shut the door."
+      in.breath: "It's the smoke," says Sten, and stops, and looks at the heap, and goes on. "I breathe it out at night. There's always some left."
+      in.stack: "The heap's had it all," says Sten, of the woodstack. "I put a log on, and it looks at the next one."
+      in.chill: "I sat too far off from the heap," says Sten, shaking. "I thought it wanted to be by itself."
+      in.nerves: "I can't sleep now when I'm let," says Sten. "I lie down, and I can hear the heap thinking."
+      in.hides: "Something comes in round that door at night," says Sten. "It's only the wind. I asked it."
+      in.late: "I listen for that load," says Sten. "It's stopped at %k. I'd have heard it on the road. I hear most of what's on the road."
       well: "It's drawing nicely," says Sten. You think that he means everything.
       grown: "They come out and sit with me, some nights," says Sten. "I'd got used to talking. I'd not got used to being answered."
       hello: "Are you there?" says Sten, looking. "Yes. Good. You can't always be sure." | "Mind," says Sten. "It's hot, there. It doesn't look it."
@@ -2109,7 +2242,6 @@ export const voices: VoicesDef = {
       autumn: "Mist till ten," says Sten. "Nobody can tell which of it's mine."
       winter: "Fifteen hours of dark," says Sten, and rubs his hands.
       thanks: Sten looks at it for some time. "I'll see that again," he says, "when I shut my eyes. If I shut my eyes." | "I'd have done it by dark," says Sten. "I do most things by dark."
-      woe: "It was all right at three. I looked."
       load: "%g," says Sten. "I'm taking it to %b. I've set off, I think."
       thanked: "Hush," says Sten. "It's just got off."
       notwanted: "It wouldn't burn," says Sten, having thought about it honestly.
@@ -2156,7 +2288,17 @@ export const voices: VoicesDef = {
       bye: "I'll be here," says Steinar. He looks at the wall. "One way or another." | "Go well," says Steinar. "Come by in the spring. Or any spring."
       ack: "It may be," says Steinar. "They thought differently when they built that."
       news: "It's only recent," says Steinar, "but you may like to have it. %F."
-      need: "It's the small things that bring a house down," says Steinar. "%F. It's %d."
+      need: "I've seen a good house go to ruin, and it began with nobody calling," says Steinar. "I thought of it when I passed %p. There's years in it yet. I'd go this week, all the same."
+      in.roof: "The stone's never moved," says Steinar. "It's only the thatch that went. Thatch comes and goes."
+      in.snow: "It'll go down," says Steinar, of the drift. "I've known a glacier go down. But there's a thing I want on the other side of that door."
+      in.cut: "Stone closes too, they say, if it's left," says Steinar, and looks at the cloth. "I don't know that I've the time."
+      in.iron: "That edge was my grandfather's," says Steinar. "There's a bite out of it now that wasn't there in his day. I could do with some iron."
+      in.dark: "The road was here before me, and it'll be here in the dark," says Steinar. "I'd only like to see which part of it I'm on, coming home."
+      in.chill: "I've gone cold right through," says Steinar. "It takes a big stone three days to warm. I'm about a day in."
+      in.ill: "There's forty years of dust in this chest," says Steinar, and brings up a little of it. "It wants shifting."
+      in.nerves: "I lie awake and listen to the hill," says Steinar. "It's moving. It always was. It never used to trouble me."
+      in.hides: "Frost gets in at a crack and opens it," says Steinar, with a thumb in the gap beside the door. "I've seen it halve a mountain. I'd like a skin over that."
+      in.late: "There's a load of ours standing at %k," says Steinar. "I'm in no hurry. The pot is."
       well: "It hasn't moved," says Steinar. "I put a mark on it when I came, and I look at the mark."
       grown: "There's young ones about," says Steinar. "That's good. You want somebody to leave it to."
       hello: "Is it you?" says Steinar. "It was you last time, as well. That's how things get to be a custom." | Steinar finishes the letter that he is cutting. It is an R. "Good day," he says.
@@ -2179,7 +2321,6 @@ export const voices: VoicesDef = {
       autumn: "Another ring on the trees," says Steinar. "It's all right for trees. I have to write it down."
       winter: "I can work inside," says Steinar. "There's a lintel I've been at since I had hair."
       thanks: "That'll see out my time," says Steinar, "and theirs, and then somebody'll wonder who did it. I'll put it on the back." | "They'll say the old people knew how to build," says Steinar. "That's you. You're the old people."
-      woe: "It'd stood a hundred and twenty years."
       load: "It's %g for %b," says Steinar. "I set out in good time. I generally do."
       thanked: "It's no more than was always done," says Steinar.
       notwanted: "It wouldn't last," says Steinar, and hands it back, as you would to a child.
@@ -2225,7 +2366,19 @@ export const voices: VoicesDef = {
       bye: "Say goodbye," says Ingrid. She waves a small hoof at you. | "She'll fret now," says Ingrid. "She likes you. You smell of porridge."
       ack: "Goodness," says Ingrid. "Did you know that? No. Nor did I."
       news: "We've got something to tell you," says Ingrid. "%F!"
-      need: "It's making her sad," says Ingrid. "%F. It's %d. Could you? She'd like it if you could."
+      need: "She cried, when we went by %p," says Ingrid. "She always knows. I said you'd go. I've promised her now."
+      in.roof: "The wind took the lid off," says Ingrid. "That's what she thinks it is. She keeps looking up to see who's going to lift us out."
+      in.snow: "We can't get in at the door," says Ingrid. "She went up the drift and looked down the chimney. I said no."
+      in.wolves: "She won't come out of my coat," says Ingrid. "There's something from %k goes round and round the house at night. Don't say the word. She knows the word."
+      in.hay: "That's her whole winter, lying out there getting looked at by clouds," says Ingrid. "I've only two arms. And she's in them."
+      in.stray: "Her mother's gone off," says Ingrid. "Up %e. I told her she'd be back by supper. I wish I hadn't said a time."
+      in.stack: "She thinks that's a big pile of wood," says Ingrid. "She's only ever seen the one winter. I haven't told her."
+      in.chill: "I'm all right," says Ingrid, with her teeth going. "She's warm. I gave her the warm half of the coat. I'd quite like it back."
+      in.ill: "That wasn't me," says Ingrid, and coughs again. "That was me. She's learning to do it."
+      in.nerves: "She's asleep," says Ingrid, very low. "One of us ought to be. I just lie there and listen to her breathe, in case."
+      in.dark: "We've a load to take, and it'd be dark coming home," says Ingrid. "She isn't scared. She wants to know if you've a light, that's all."
+      in.hides: "It blows right in on her," says Ingrid. "Round the door, there. She's been sitting in front of it, to be kind. She isn't a very big lamb."
+      in.late: "We keep going out to see if it's come," says Ingrid. "Our load, from %k. She thinks it's carrots."
       well: "We've everything we want," says Ingrid. "Haven't we? She wants my buttons."
       grown: "She's not the only baby in the house now!" says Ingrid. "She's being very good about it. She's being FAIRLY good about it."
       hello: "Look who's here," says Ingrid. The lamb looks. The lamb is not impressed. | "Oh, it's you! Hold her," says Ingrid. You are holding a lamb.
@@ -2248,7 +2401,6 @@ export const voices: VoicesDef = {
       autumn: "She's got a job, now," says Ingrid. "She leads. She's terrible at it."
       winter: "Back in the coat," says Ingrid. It is a different lamb. "Yes, you are. You're the new one."
       thanks: "She's been round it, sniffing," says Ingrid. "She says that it's the best one she's seen. It's the only one she's seen!" | "Say thank you," says Ingrid. A small wet nose is put in your hand.
-      woe: "We're being brave about it. One of us is."
       load: "We can't stop," says Ingrid. "We've got %g for %b, and one of us is being carried as well."
       thanked: "She's hiding her face," says Ingrid. She is, and so is the lamb.
       notwanted: "She'd only eat it," says Ingrid.
@@ -2293,7 +2445,7 @@ export const voices: VoicesDef = {
       bye: "Scarf," says Una. You put it on. "Now you can go." | "Straight home," says Una, "wherever that is this week."
       ack: "You've got a smut on your chin," says Una. "Go on. I am listening. It's just that I can see it."
       news: "Stop fidgeting, and I'll tell you," says Una. "%F."
-      need: "Well, don't just stand there," says Una. "%F. It's %d. Off you go!"
+      need: "You're for %p," says Una. "Don't ask me what it is. Ask %n! And wipe your feet."
       well: "Everything's where it should be," says Una. "Including people."
       grown: "More to look after," says Una. "Thank goodness. I'd run out of cupboards."
       hello: "Boots," says Una. You see to your boots. "Now, then. Hello." | "You're late," says Una. You had not known that you were expected. You always are.
@@ -2316,7 +2468,6 @@ export const voices: VoicesDef = {
       autumn: "Forty jars," says Una. "I'll sleep when there's sixty."
       winter: "Nobody's to be cold," says Una. "I've said."
       thanks: "Come here," says Una. She straightens your collar. "That was well done. Now go and wash." | "I'd have done it myself," says Una. "I'd have done it on Monday. But I'd not have done it better."
-      woe: "I've spoken to it. It takes no notice."
       load: "Out of the way, that's %g for %b," says Una, "and if it's late I'll hear about it from me."
       thanked: "And so I should think," says Una. She gives you something to dry.
       notwanted: "Take that thing off my clean table," says Una.
@@ -2361,7 +2512,7 @@ export const voices: VoicesDef = {
       bye: "I'll carry that for you!" says the lad. "As far as the... No? All right. I could have." | The lad waves with the arm that he has been working on.
       ack: "Yeah," says the lad, nodding, like somebody who has been about a bit.
       news: "Don't say it was me," says the lad. "%F."
-      need: "I'd go," says the lad. "I'd be there in no time. They won't let me. %F. It's %d."
+      need: "I could get to %p before you," says the lad. "I could! They said to let the grown one go, because it's serious."
       well: "It's easy," says the lad. "I did all that before breakfast."
       grown: "There's more of us," says the lad, "and they STILL give me the heavy end."
       hello: "Watch this," says the lad. He lifts it. He puts it down again, on purpose. | "I thought that was you," says the lad. "I'd have come down, but I'm in charge."
@@ -2384,7 +2535,6 @@ export const voices: VoicesDef = {
       autumn: "I brought in more than anybody," says the lad. "They've not said so. You can see it in how they're not saying it."
       winter: "I broke the ice on the trough with my HEAD," says the lad. "I'm not to do it again."
       thanks: "I'd have done that," says the lad. "I was just about to." He looks at it. "How did you get that bit up?" | "Can you show me?" says the lad. "Not now. When nobody's looking."
-      woe: "I could fix it. They said to wait for somebody sensible."
       load: "I'm carrying it all by myself," says the lad. "It's %g, for %b. It's not even heavy." He puts it down as soon as he thinks that you have gone.
       thanked: "'S all right," says the lad, to his boots.
       notwanted: "What's it for?" says the lad, and drops it, and gives it back.
@@ -2430,7 +2580,7 @@ export const voices: VoicesDef = {
       bye: "I'd wave," says the young woman, and lifts a bucket at you. | "Off out having adventures?" says the young woman. "I'll be here, with the water."
       ack: "Hm. I'll give that some thought between here and the well," says the young woman.
       news: "You'll like this. I had to stop walking," says the young woman. "%F."
-      need: "Somebody ought to do something about it, and I've got my hands full," says the young woman. "%F. It's %d."
+      need: "There's something up at %p," says the young woman. "Don't tell me what. I'll only end up carrying it."
       well: "Nobody's shouting," says the young woman. "I'm making the most of it."
       grown: "They've had more people come," says the young woman. "Do you know what people do? They drink."
       hello: "Are you here to carry something?" says the young woman. "No. Nobody ever is." | "Oh, it's the hero," says the young woman. "Get the door."
@@ -2453,7 +2603,6 @@ export const voices: VoicesDef = {
       autumn: "Apples," says the young woman. "In the buckets. It's as good as a holiday."
       winter: "I have to break it before I can carry it," says the young woman. "I'm thinking of just bringing it in as a lump."
       thanks: "Somebody did a job," says the young woman, "and it wasn't me. Let me look at it." | "I'd shake your hand," says the young woman. She thinks. She puts down a bucket, and shakes your hand.
-      woe: "I'm not doing it. I've only two hands, and look what's in them."
       load: "It's %g for %b," says the young woman. "It isn't water. I'm having a lovely time."
       thanked: "Say it again," says the young woman, "a bit nearer the others."
       notwanted: "Which hand would I put it in?" says the young woman.
@@ -2499,7 +2648,7 @@ export const voices: VoicesDef = {
       bye: "They all go off up that road," says the old man. "I say to them what my father said to me. I've forgotten what it was." | "You've a look of somebody," says the old man. "It'll come to me when you're over the hill."
       ack: "My wife used to say that," says the old man. "Not that. But in that voice."
       news: "I got this for lending a man my bucket," says the old man. "%F."
-      need: "When I'd knees, I'd have gone," says the old man. "%F. It's %d."
+      need: "There was a fellow never told anybody his barn was alight," says the old man. "%n puts me in mind of him. I'd stroll over to %p, if I'd the knees."
       well: "They're all hard at it," says the old man, very contented. "Look at them go."
       grown: "There's more of them to watch," says the old man. "I've had to turn the bucket round."
       hello: "Pull up a bucket," says the old man. | "Now I know you," says the old man. "You're that... Don't tell me. You're not the goose man."
@@ -2522,7 +2671,6 @@ export const voices: VoicesDef = {
       autumn: "They're running about like hens," says the old man. "I've been given an onion to look after."
       winter: "They've put me by the fire," says the old man, "and I've been told that I'm helping."
       thanks: "I said that somebody would come," says the old man. "I said it so often that they'd stopped listening." | "I had a good view of that," says the old man. "You've a nice way of stepping back to look."
-      woe: "I told them. I was sitting right under it."
       load: "They've given me %g to take to %b," says the old man. "I think that they've made a mistake. Don't tell them. I'm enjoying it."
       thanked: "What did I do?" says the old man. "I only sat here."
       notwanted: "I'd have to stand up to put it anywhere," says the old man.

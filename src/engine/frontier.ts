@@ -197,6 +197,16 @@ export function wayTo(dx: number, dy: number): string {
   return parts.join(' and ') || 'right here';
 }
 
+/** The same, as anybody says it in passing: "just east", "north-west", "a long way south". Nobody counts ridges out loud; the map does that. */
+export function toward(dx: number, dy: number): string {
+  if (!dx && !dy) return 'right here';
+  const [x, y] = [Math.abs(dx), Math.abs(dy)];
+  const slant = Math.min(x, y) > 0.4 * Math.max(x, y);
+  const way = [slant || y >= x ? (dy > 0 ? 'south' : 'north') : '', slant || x > y ? (dx > 0 ? 'east' : 'west') : ''].filter(Boolean).join('-');
+  const far = Math.max(x, y);
+  return `${far === 1 ? 'just ' : far > 6 ? 'a long way ' : far > 3 ? 'some way ' : ''}${way}`;
+}
+
 /** "a brooch", "an iron torc". */
 export const withArticle = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 

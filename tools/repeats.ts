@@ -17,7 +17,7 @@ import { PALETTE, sceneColour } from '../src/engine/palette';
 import { PH, PW } from '../src/engine/scene';
 import { Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
-import { outOfVoice, shared } from './shared';
+import { boardVoice, counted, outOfVoice, saidTwice, shared } from './shared';
 import { content } from '../src/game/content';
 import '../src/game/all';
 
@@ -225,6 +225,8 @@ export function repeatsReport(next: number, verbose: boolean): void {
   row(`one of ${v.sentences} sentences in them`, parts, TARGET.shared);
   const off = outOfVoice();
   row('what is heard', r.sound);
+  const board = [...boardVoice(), ...counted(v.by), ...saidTwice()];
+  console.log(`  ${board.length} wants read off a board, told in somebody else's words, or told twice${board.length ? `:\n${board.join('\n')}` : ''}`);
   if (off.length) console.log(`  ${off.length} lines not in the voice they are said in:\n${off.join('\n')}`);
   console.log(`  The nearest of the last ${next} pictures is ${(100 * r.nearest).toFixed(1)}% different, on the whole (under ${(100 * SAME).toFixed(0)}% is the same to a glance).`);
   if (verbose) console.log([...c.twins, ...l.same, ...v.whole, ...v.same].join('\n'));

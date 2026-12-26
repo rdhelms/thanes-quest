@@ -2,12 +2,11 @@
 // (engine/country.ts). None of it is a story: each line is said of something that is so.
 //
 //   %w whoever lives there   %p the place   %n a neighbour   %k whose ground the wolves keep
-//   %F a sentence of news    %d which way that is           %g a load   %b who it is for
+//   %F a sentence of news    %g a load   %b who it is for
 
 import type { CountryDef } from '../../engine/country';
 
 export const country: CountryDef = {
-  manner: { eyvind: 'slow', gorm: 'warm', halla: 'warm', odd: 'brisk', sigga: 'warm', runa: 'dry', brekka: 'brisk', ivar: 'dry' },
   steads: [
     { id: 'farm', who: ['eyvind', 'gorm'], sheep: true, pens: [{ flag: 'farm.stray' }], name: 'the farm', gives: 'cheese' },
     { id: 'wild_0_5', who: ['runa'], gives: 'potion' },
@@ -17,9 +16,9 @@ export const country: CountryDef = {
   // What the village runs short of, and who says so: with what is to be seen of it there, and what is told.
   town: [
     { id: 'inn', who: 'halla', need: 'larder', good: 'food', name: 'the inn', gives: 'potion' },
-    { id: 'village', who: 'odd', need: 'iron', good: 'iron', name: 'the forge in Hollowmere', gives: 'torch', look: 'The forge is lit, and there is nothing in it. Odd has the hammer in his hand, and is looking about for something to hit.', told: ['Odd\'s fire is lit, and he\'s nothing to put in it. There\'s no iron come down the road to Hollowmere'] },
+    { id: 'village', who: 'odd', need: 'iron', good: 'iron', name: 'the forge in Hollowmere', gives: 'torch', look: 'The forge is lit, and there is nothing in it. Odd has the hammer in his hand, and is looking about for something to hit.', told: { marta: 'Odd has no iron. He has not complained. He has told me twice that he is not complaining', halla: 'Odd\'s got no iron. He came in at noon and sat down. Odd! In the daytime' } },
     {
-      id: 'village', who: 'sigga', need: 'chill', name: 'Hollowmere', gives: 'cheese', look: 'There are two small heaps of blankets by Sigga\'s oven, and both of them are shivering.', told: ['Two of the little ones went through the ice on the trough in Hollowmere, and Sigga can\'t get the shivers out of them'],
+      id: 'village', who: 'sigga', need: 'chill', name: 'Hollowmere', gives: 'cheese', look: 'There are two small heaps of blankets by Sigga\'s oven, and both of them are shivering.', told: { marta: 'Two of the children have been in the trough, ice and all, and Sigga is trying to bake them', halla: 'Sigga\'s got two little ones done up like parcels by the oven. They fell in the trough, and they won\'t warm up' },
       did: { draught: 'It goes into two cups, with Sigga measuring one against the other, and there is a good deal said about who has more. Then it goes quiet inside the blankets. After a while a hand comes out of one of them, and takes a bun.', hand: 'You feed the oven until the bricks tick, and the two heaps of blankets are moved up to it, and turned round, like loaves. They stop shivering, and begin to complain, which Sigga says is how you tell they are done.' },
     },
   ],
@@ -50,8 +49,7 @@ export const country: CountryDef = {
     roof: {
       look: 'The wind has had part of the thatch off the roof, and the poles show through the hole.',
       seen: /^(?:roof|thatch|hole)$/,
-      told: ['The wind has had part of the roof off at %p', '%w has a hole in the roof at %p, since the wind', 'They can see the sky from their beds at %p, and never asked to'],
-      own: { warm: 'The roof\'s half off.', dry: 'We\'ve lost some roof.', brisk: 'Roof\'s open.', slow: 'There\'s roof gone.' },
+      told: { marta: 'There is a good deal less roof at %p than there was', halla: 'They\'re sleeping under the table at %p, with half the roof gone, and %w says it\'s cosy' },
       label: 'Mend their roof (1 wood)', say: 'mend the roof', wood: 1, takes: 800, skill: 'craft',
       did: {
         hand: ['You go up with your armful, and lay the straight ones across the hole, and tie the thatch down over them. From up there you can see the whole of the yard, and %w in the middle of it, pointing.', 'You go up. There is an old nest in the hole, and you move it along a little and mend round it. When you come down again %w is holding the ladder with both hands, and has been the whole time.'],
@@ -66,8 +64,7 @@ export const country: CountryDef = {
     hay: {
       look: 'The hay is cut, and lies in small heaps, waiting for somebody to bring it in.',
       seen: /^(?:hay|heaps?|haystack|haycocks?|field|meadow)$/,
-      told: ['There\'s hay lying cut at %p, and not enough hands to get it in', '%w has been looking at the sky all morning at %p, with the hay still out'],
-      own: { warm: 'The hay\'s still out.', dry: 'Hay, and no hands.', brisk: 'Hay\'s down.', slow: 'There\'s hay to carry.' },
+      told: { marta: 'There is hay down at %p, and one pair of arms to it', halla: '%w can\'t get the hay in at %p. I\'d send the whole bar, if they could stand' },
       label: 'Help get the hay in', say: 'help with the hay', takes: 1600,
       did: { hand: ['You carry hay until there is none left to carry. Some of it goes on the stack, and some down your neck. When it is done the stack is higher than %w, who walks all the way round it, twice.'] },
       lasts: 3,
@@ -78,8 +75,7 @@ export const country: CountryDef = {
     stack: {
       look: 'The woodstack against the wall is about as high as your knee, with a winter coming.',
       seen: /^(?:wood|woodstack|woodpile|stack|firewood|logs?)$/,
-      told: ['There\'s hardly a stick put by for the winter at %p', '%w has a woodstack at %p you could step over'],
-      own: { warm: 'The woodstack\'s so low.', dry: 'That\'s all our wood.', brisk: 'Stack\'s low.', slow: 'It\'s a small stack.' },
+      told: { marta: '%w is going into the winter at %p with a week of wood. I counted it', halla: 'It\'s going to be cold suppers or cold beds, this winter, at %p. There isn\'t the wood for both' },
       label: 'Fill their woodstack (2 wood)', say: 'fill the woodstack', wood: 2, takes: 400, skill: 'craft',
       did: { hand: ['You stack it bark side up, as high as your chin, and %w lays the last few on top and stands back. It looks like a winter\'s worth.', 'You split the last of it on the step, and stack it, and %w comes behind you turning every third piece the other way round. Nobody says anything about this. The stack is as high as the eaves.'] },
       lasts: 4,
@@ -90,8 +86,7 @@ export const country: CountryDef = {
     snow: {
       look: 'Snow has drifted up the front of the house, as high as the latch of the door.',
       seen: /^(?:drift|snow|door|step)$/,
-      told: ['It snowed so hard at %p that they can\'t get their door open', '%w is snowed in at %p, and has been talking to people through the window'],
-      own: { warm: 'We\'re snowed in.', dry: 'The door\'s under that.', brisk: 'Door\'s blocked.', slow: 'Door won\'t open.' },
+      told: { marta: 'Nobody has been out of the door at %p since the snow. I am told that they wave', halla: 'They\'re handing the milk out by the window, at %p. The door\'s drifted up' },
       label: 'Dig out their door', say: 'dig out the door', takes: 400,
       did: {
         hand: ['You dig with your hands and then with a board, and get down to the step. The door opens as far as your foot, and then the whole way. A good deal of warm air comes out, and stands about.'],
@@ -107,8 +102,7 @@ export const country: CountryDef = {
     wolves: {
       look: 'There are wolf prints all round the yard, and right up to the door, and they are fresh.',
       seen: /^(?:(?:wolf |paw )?(?:prints?|tracks?)|yard|wolves)$/,
-      told: ['Wolves have been down in the night at %p, from %k', 'There are wolves at %p after dark. They come from %k, and walk round the house', '%w has been up three nights at %p, with a pan, because of the wolves from %k'],
-      own: { warm: 'Wolves, after dark. From %k.', dry: 'We\'ve had wolves. From %k.', brisk: 'Wolves. From %k.', slow: 'It\'s wolves, nights. From %k.' },
+      told: { marta: 'Wolves, at %p. They come from %k. It is the second thing they tell me there, after how they are not worried', halla: '%w won\'t stop for a bowl, because of getting home to %p before the wolves are down from %k' },
       label: 'Lay a fire to burn all night (2 wood)', say: 'light a fire against the wolves', wood: 2, takes: 300,
       did: { hand: ['You lay it long, out in the yard, in the way of the prints, so that it will creep along from one end to the other until morning, and show %w how it is done. Nothing with four feet will come past that.', 'You build it where the prints are thickest, with green stuff on top to make it smoke, and leave %w sitting by it with a long stick, looking very much as if it might be fun.'] },
       lasts: 4,
@@ -118,8 +112,7 @@ export const country: CountryDef = {
     },
     ill: {
       look: '%w is out in the yard in a blanket, coughing.',
-      told: ['%w has a cough at %p that won\'t let go', 'You can hear %w coughing at %p from the road'],
-      own: { warm: 'It\'s only a cough.', dry: 'I\'ve a cough.', brisk: 'It\'s a cough.', slow: 'It won\'t shift.' },
+      told: { marta: '%w has a cough at %p, and says that it is nothing. It is not nothing', halla: '%w can\'t get to the bottom of a soup for coughing, at %p' },
       label: 'Give them a draught', say: 'give them a draught', takes: 100,
       did: {
         draught: ['%w drinks it, makes a face, and waits. You both wait. The cough does not come. %w\'s eyebrows go up.'],
@@ -134,8 +127,7 @@ export const country: CountryDef = {
     stray: {
       look: 'There is a ewe short in the pen. She went %e, by the tracks.',
       seen: /^(?:pen|ewe|sheep|fold|flock)$/,
-      told: ['A ewe has got out at %p, and gone off %e', '%w has been up and down calling a ewe at %p. She went %e'],
-      own: { warm: 'A ewe\'s got out. She went %e.', dry: 'We\'re a ewe short. She went %e.', brisk: 'Ewe\'s out. Went %e.', slow: 'There\'s a ewe gone. %e, she went.' },
+      told: { marta: 'One of the ewes has gone off %e from %p, and %w is hoarse', halla: '%w\'s out at all hours at %p, shouting for a ewe that went off %e, and the supper going cold' },
       label: 'Lead the ewe home', say: 'lead the ewe home', takes: 60,
       did: { hand: ['The ewe walks in past you, and past %w, and in among the others, and looks back at you both as if you were late.', 'She stops at the edge of the yard and will not go another step until %w has come out and asked her. %w comes out, and asks her.'] },
       lasts: 5,
@@ -146,8 +138,7 @@ export const country: CountryDef = {
     // What a draught is for. Whoever tells of one of these says what they have heard goes into it (`cure`).
     chill: {
       look: '%w is standing as near to the chimney wall as anybody can stand, in every shawl there is, and shaking.',
-      told: ['%w got soaked through at %p, and can\'t get warm again', 'They\'ve had everybody at %p in one bed for the heat, and %w is still shaking'],
-      own: { warm: 'I can\'t seem to get warm.', dry: 'I\'m cold, and I\'m stopping cold.', brisk: 'Got wet. Can\'t warm up.', slow: 'It\'s got into my bones, the cold.' },
+      told: { marta: '%w was wet through, at %p, and sat down in it. I would have had something to say', halla: 'They\'ve got %w wrapped up like a pudding at %p, and still shivering' },
       label: 'Give them something that warms', say: 'give them a warming draught', takes: 100,
       brew: 'warm', cure: ['resin', 'herb'], fire: 2,
       did: {
@@ -165,8 +156,7 @@ export const country: CountryDef = {
     cut: {
       look: '%w has one arm tied up in a cloth, and is doing everything with the other. The cloth is not clean.',
       seen: /^(?:arm|cloth|bandage|cut|wound)$/,
-      told: ['%w has had the axe slip at %p, and it isn\'t closing', '%w is working one-handed at %p, with a rag round the other'],
-      own: { warm: 'I was careless, and it won\'t close.', dry: 'I\'ve let some of myself out.', brisk: 'Cut. Not closing.', slow: 'It opens again when I lift.' },
+      told: { marta: '%w has cut an arm, at %p, and tied it up in whatever came to hand. What came to hand was not clean', halla: '%w\'s trying to do everything with the one arm, at %p, and the other tied up in a rag. You want to see the bread' },
       label: 'Give them something for the cut', say: 'give them a mending draught', takes: 100,
       brew: 'mend', cure: ['herb', 'moss'],
       did: {
@@ -182,8 +172,7 @@ export const country: CountryDef = {
     },
     breath: {
       look: '%w stops halfway over the yard with a hand on the fence, to breathe, and then goes on.',
-      told: ['%w can\'t get a proper breath, up at %p', 'It takes %w three goes to cross the yard at %p, for want of breath'],
-      own: { warm: 'I can\'t get my breath, love.', dry: 'I\'ve run out of air. There\'s plenty about.', brisk: 'No wind in me.', slow: 'I have to stop. To breathe.' },
+      told: { marta: '%w cannot cross the yard at %p without stopping. Breath is not a thing to be brave about', halla: '%w has to sit down halfway to the table at %p, poor love, and get some air in' },
       label: 'Give them something for their breath', say: 'give them a draught of wind', takes: 100,
       brew: 'wind', cure: ['moss', 'reed'],
       did: {
@@ -199,8 +188,7 @@ export const country: CountryDef = {
     nerves: {
       look: '%w has not slept. There is a stool set where it can see the road both ways, and a stick by it.',
       seen: /^(?:stool|stick)$/,
-      told: ['%w hasn\'t slept for three nights at %p, for listening', '%w sits up all night at %p with a stick. There\'s nothing there. %w knows there\'s nothing there'],
-      own: { warm: 'I can\'t sleep. I lie and listen.', dry: 'I\'ve given up sleep. It wasn\'t using me.', brisk: 'Not sleeping. Hear things.', slow: 'I shut my eyes, and I hear it.' },
+      told: { marta: '%w has not been sleeping, at %p. I know what that does', halla: '%w looks like a week of washing. There\'s no sleep to be had at %p' },
       label: 'Give them something to sleep', say: 'give them a calming draught', takes: 100,
       brew: 'still', cure: ['herb', 'reed'],
       did: {
@@ -216,8 +204,7 @@ export const country: CountryDef = {
     shy: {
       look: 'There is a bow leaning by the door, strung, with nothing hung up beside it. The game has gone wary, and %w comes home with cold feet and no supper.',
       seen: /^(?:bow|hooks?)$/,
-      told: ['%w can\'t get within a shout of anything to shoot at %p. It hears', 'They\'re living on broth at %p. There\'s deer, but they\'ve got clever'],
-      own: { warm: 'They hear me before I\'ve got my boots on.', dry: 'The deer and I have an understanding. They leave.', brisk: 'Game\'s gone shy. Can\'t get near.', slow: 'They\'re off before I\'ve seen them.' },
+      told: { marta: 'They have a very good bow at %p, and nothing to show for it', halla: 'There\'s nothing in the pot at %p but water and good manners. %w can\'t get near a deer' },
       label: 'Give them something for the hunt', say: 'give them a hushing draught', takes: 100,
       brew: ['hush', 'keen'], cure: ['resin', 'lichen'],
       goods: { venison: 2, hare: 1, ptarmigan: 1, char: 1, smokedmeat: 1 }, worth: 2,
@@ -235,8 +222,7 @@ export const country: CountryDef = {
     dark: {
       look: '%w is standing at the gate with a coat on and a load made up, looking at the sky, and then at the road, and working out where the dark would catch them.',
       seen: /^(?:gate|load|road)$/,
-      told: ['%w has a load standing ready at %p, and no light to come home by', 'There\'s not a light left in the house at %p, and %w won\'t set out on the road without one'],
-      own: { warm: 'I daren\'t set out. I\'ve no light to come back by.', dry: 'I know where the road is. After dark, so does everything else.', brisk: 'No light. Not going.', slow: 'It\'s dark before I\'d be home.' },
+      told: { marta: 'There is a load tied up to go at %p, and not a light in the house to bring %w home by', halla: '%w\'s stood at the gate at %p with a load made up, and daren\'t start, for want of a light' },
       label: 'Give them a light for the road', say: 'give them a light', takes: 100,
       brew: 'light', cure: ['glowcap', 'starwort'], goods: { torch: 1 }, worth: 1,
       did: {
@@ -253,8 +239,7 @@ export const country: CountryDef = {
     hides: {
       look: 'There is a gap down the side of the door that you could put a hand through, with a sack stuffed in it, and the sack is stiff with ice.',
       seen: /^(?:door|gap|sack)$/,
-      told: ['The wind comes straight in round the door at %p, and they\'ve no skins to hang over it', 'They could do with a hide or two at %p, for the draught. They\'ve hung up a sack'],
-      own: { warm: 'If we\'d a hide to hang over that door.', dry: 'We have the wind to stay.', brisk: 'Wants a hide on that door.', slow: 'It comes in round the door, the wind.' },
+      told: { marta: 'There is a gap beside the door at %p, and they have hung a sack over it. A sack', halla: 'You could dry washing in the draught off that door at %p. They want a skin over it' },
       label: 'Give them a skin for the door', say: 'give them a hide', takes: 200, skill: 'craft',
       goods: { deerhide: 1, pelt: 1, hareskin: 0.5, foxpelt: 0.5, bearskin: 1 }, worth: 1,
       did: { goods: ['You hold it, and %w nails it, along the top and down the one side. It moves in and out a little, as if the house were asleep. The candle behind it stands up straight.', '%w has it up before you have finished holding it out, fur side in, and puts a cheek to the edge, and then a wet finger, and can find nothing.'] },
@@ -266,8 +251,7 @@ export const country: CountryDef = {
     iron: {
       look: 'An axe lies on the block with a bite out of the edge as long as a thumb.',
       seen: /^(?:axe|block|edge|tools?)$/,
-      told: ['They\'ve broken the good axe at %p, and there\'s no iron to mend it with', '%w is at work with half a tool at %p, and what that costs you can hear from the road'],
-      own: { warm: 'I\'ve gone and broken the good one.', dry: 'It\'s half an axe. It does half the work.', brisk: 'Axe is done. No iron.', slow: 'There\'s a bite out of it, look.' },
+      told: { marta: '%w has broken the edge of the axe at %p, and is using what is left', halla: '%w\'s been hitting the wood at %p, and the wood\'s been winning. There\'s no edge on that axe' },
       label: 'Give them iron', say: 'give them iron', takes: 100,
       goods: { ore: 1, nails: 1 }, worth: 1,
       did: { goods: ['%w turns it over, and scratches it, and smells the scratch. "That\'ll mend it," says %w, and can be heard mending it for some time after.'] },
@@ -280,8 +264,7 @@ export const country: CountryDef = {
     larder: {
       look: 'There is a pot over the fire with a great deal of water in it, and a turnip going round.',
       seen: /^(?:pot|stew|hooks?|turnip)$/,
-      told: ['There\'s nothing left in the larder at %p but turnips'],
-      own: { warm: 'There\'s nothing to put in the pot.', dry: 'We\'re having turnip. Again.', brisk: 'No meat.', slow: 'It\'s a thin pot.' },
+      told: { marta: '%w has nothing for the pot. She has been cheerful about it all day, which is how one knows', halla: 'There\'s nothing left in the larder at %p but turnips' },
       label: 'Give what meat you have for the pot', say: 'give meat for the pot', takes: 100,
       goods: { venison: 2, hare: 1, ptarmigan: 1, char: 1, smokedmeat: 1 }, worth: 3,
       did: { goods: ['It goes into the pot before anybody has had time to thank you for it. Then the smell gets out into the room, and people who had been about to go home sit down again.'] },
@@ -292,8 +275,7 @@ export const country: CountryDef = {
     },
     late: {
       look: '%w keeps coming out to look down the road %e. There is something they were sent, and it has not come.',
-      told: ['There\'s a load for %p that never came. It\'s standing at %k, waiting on the weather', '%w is out at the gate at %p twice an hour, looking for a load from %k that got no further than the door'],
-      own: { warm: 'We were to have a load over from %k. It\'s not come.', dry: 'There\'s a load of ours at %k. It likes it there.', brisk: 'Load\'s stuck at %k. Weather.', slow: 'It\'ll be at %k yet, our load.' },
+      told: { marta: 'There is a load for %p, standing at %k. Neither of them has moved', halla: 'There\'s a load should have got to %p from %k, and %w keeps the table laid for it' },
       label: 'Take the load on for them', say: 'take the load', takes: 60,
       did: { hand: ['You let it down off your back in the yard, and stand up, and go on standing up for a while, because it feels so good. %w is already carrying the first of it in.', '%w comes down the road to meet you, and takes the other end of it, and you walk the last of the way like two people with a door.'] },
       lasts: 4,
@@ -303,8 +285,8 @@ export const country: CountryDef = {
     },
   },
   short: {
-    wood: ['They\'re burning the furniture at %p, for want of wood'],
-    food: ['There\'s next to nothing left to eat at %p'],
+    wood: { marta: 'They have started on the chairs, at %p. The table will be next', halla: 'It\'s a cold hearth at %p. They\'re down to sticks' },
+    food: { marta: 'I would not call what they have left to eat at %p a supper', halla: 'They\'re scraping the pot, at %p, and nobody said. I had to guess' },
   },
   news: {
     arrived: ['%w has gone out to live at %p, and did the place up without asking anybody', '%w has taken the empty house at %p. It has a roof on, and a fire in'],
@@ -333,6 +315,10 @@ export const country: CountryDef = {
     look: '%w is on the road here, bent under %g for %b.',
     load: { wood: 'a load of split pine', food: 'a sack of something to eat' },
   },
+  tells: {
+    marta: '"I mention it," says Marta. "%F."',
+    halla: '"You\'ll not have heard, love," says Halla. "%F."',
+  },
   words: {
     cure: 'What people say is good for it: %a and %b, brewed together.',
     noBrew: 'It is a draught that %s they want. You have none on you.',
@@ -344,9 +330,9 @@ export const country: CountryDef = {
     gift: 'You are not let go without %s.',
     noWood: 'That wants %n of wood, and you have not got it on you.',
     noDraught: 'Something to drink would do it: a red draught, or one of your own that warms or mends. You have none.',
-    near: 'Somebody is beating on a pan at %p, one ridge %d of here. It is what people do when they want somebody to come.',
+    near: 'Somebody is beating on a pan, over at %p. It is what people do when they want somebody to come.',
     freed: 'Whatever was coming down from here in the night on %p will not be coming tonight.',
-    marta: '"Work," says Marta. "I\'m not finding it for you any more. It finds itself." She thinks. "%F. It\'s %d. If you were going out."',
+    marta: '"Work," says Marta. "I\'m not finding it for you any more. It finds itself." She thinks. "%F. If you were going out."',
     martaNone: '"There\'s nobody wants for anything," says Marta, "that I\'ve heard of." She turns her mending over and looks at the back of it. "I said that yesterday as well, to see how it sounded. Sit down, if you like."',
     martaMore: 'She bites off a thread. "That\'s not all I\'ve heard. But it\'s the oldest."',
     page: 'You could %s.',

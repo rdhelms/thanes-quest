@@ -7,7 +7,7 @@ import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
 import { goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
-import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, wayTo, wildId } from '../engine/frontier';
+import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, toward, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
@@ -393,13 +393,16 @@ export const behaviours: Record<string, Behaviour> = {
       const [id, cell] = marks[0];
       // With a wall between, the way through it is worth more than the way to it.
       const pass = passBetween(sim.content, at, cell);
-      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', wayTo(pass[0] - at[0], pass[1] - at[1])) : '';
-      sim.say(sim.text(said(`rumour.${id}`), wayTo(cell[0] - at[0], cell[1] - at[1])) + through, who);
+      const through = pass && sim.content.text['rumour.through'] ? '\n\n' + sim.content.text['rumour.through'].replace('%s', toward(pass[0] - at[0], pass[1] - at[1])) : '';
+      sim.say(sim.text(said(`rumour.${id}`), toward(cell[0] - at[0], cell[1] - at[1])) + through, who);
       pointOut(sim, id);
       return;
     }
     if (!at || !found) sim.say(sim.text(said('rumour.kind.none')), who);
-    else sim.say(sim.text(said(`rumour.kind.${found.kind}`), wayTo(found.x - at[0], found.y - at[1])), who);
+    else {
+      sim.say(sim.text(said(`rumour.kind.${found.kind}`), toward(found.x - at[0], found.y - at[1])), who);
+      pointOut(sim, wildId(found.x, found.y));
+    }
   },
 
   /** On first meeting one of the frontier's folk: remember where they live, for the journal. */

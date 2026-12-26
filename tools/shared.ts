@@ -27,6 +27,8 @@ const sites = Object.entries(content.settle!.sites).map(([k, s]) => ({ id: wildI
 const HOME = 'wild_-3_7';
 /** Where each of those who have come to live out there lives. */
 const lives = new Map<string, string>([...sites.flatMap((s): [string, string][] => [[s.kin, s.id], [s.who, s.id]]), [content.settle!.home.who, HOME]]);
+/** And those who always have. */
+const old = new Map<string, string>(content.country!.steads.flatMap((x) => x.who.map((w): [string, string] => [w, x.id])));
 
 /** Everybody who has something to say to anything: the people, and whoever keeps a place and can be talked to. */
 export function speakers(): { id: string; def: CharDef | EnemyDef; kind: 'npc' | 'enemy' }[] {
@@ -40,7 +42,7 @@ function beside(who: { id: string; kind: 'npc' | 'enemy' }, flags: Record<string
   const s = new Sim(content, { behaviours, scenes });
   const f = s.state.flags;
   s.state.tick = 40 * DAY + 2400;
-  Object.assign(f, { 'hearth.lit': true, 'winter.broken': true, 'thaw.home': true, 'gate.open': true, 'home.at': HOME });
+  Object.assign(f, { 'hearth.lit': true, 'winter.broken': true, 'thaw.home': true, 'gate.open': true, 'home.at': HOME, 'thieves.farm': true });
   for (const [n, id] of [...sites.map((x) => x.id), HOME].entries()) {
     for (const k of ['roof', 'lit', 'come']) f[`back.${id}.${k}`] = s.state.tick - 4 * DAY + n;
     Object.assign(f, { [`back.${id}.wood`]: 2, [`back.${id}.food`]: 1, [`road.${id}`]: 'ns' });
@@ -49,7 +51,7 @@ function beside(who: { id: string; kind: 'npc' | 'enemy' }, flags: Record<string
   for (const id of Object.keys(content.chars)) f[`met.${id}`] = true;
   for (const t of facts) f[`word.f.${t.id}`] = 1;
   Object.assign(f, flags);
-  s.enterRoom(lives.get(who.id) ?? 'village', 160, 140);
+  s.enterRoom(lives.get(who.id) ?? old.get(who.id) ?? 'village', 160, 140);
   const a: ActorState = { id: `${who.kind}:${who.id}`, kind: who.kind, ref: who.id, x: 168, y: 142, dir: 'down', act: 'idle', frame: 0, t: 0, wait: 9999, tx: 168, ty: 142, hp: who.kind === 'enemy' ? content.enemies[who.id].hp : 20, ai: who.kind === 'enemy' ? { post: 1, px: 168, py: 142 } : {} };
   stood.set(s, a);
   stay(s);
@@ -66,8 +68,8 @@ const NAMES = (() => {
   const of = [...Object.values(content.chars).flatMap((c) => [c.name, c.name.replace(/ the .*$/, ''), c.name.replace(/^(The|An?) /, (w) => w.toLowerCase())]), ...Object.values(content.enemies).filter((e) => e.nouns?.length && e.hail).map((e) => `the ${e.name.replace(/^the /i, '').toLowerCase()}`), ...sites.map((s) => roomOf(content, s.id)!.name.replace(/^The /, 'the '))];
   return new RegExp(`\\b(?:${[...new Set(of)].sort((a, b) => b.length - a.length).map(escaped).join('|')})\\b`, 'gi');
 })();
-/** What is told of the country, whatever the place and whoever lives there; and what the game says of a present. */
-const COUNTRY = [...Object.values(content.country!.needs).flatMap((n) => n.told), ...Object.values(content.country!.news).flat(), content.tidings!.text.gift, content.country!.words.gift]
+/** What has happened in the country, whatever the place and whoever lives there; and what the game says of a present. (What is wanted there is left in: each of them has words of their own for that.) */
+const COUNTRY = [...Object.values(content.country!.news).flat(), content.tidings!.text.gift, content.country!.words.gift]
   .map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '[^."]+?'), 'gi'));
 const NEWS = [...facts.flatMap((t) => [t.is, t.bent ?? '', t.row, t.whose?.we ?? '', t.whose?.you ?? '']), ...content.common!.facts.map((f) => f.says.replace(/^%sky, |, or so.*$/g, '').replace(/^.*%way of here, |\{.*$/g, '')), ...Object.values(content.common!.where)].filter(Boolean).sort((a, b) => b.length - a.length);
 
@@ -76,7 +78,7 @@ export function bare(text: string): string {
   let t = text.replace(/^You (?:start to )?tell [^"]*?(?:\.|who was there\.) /, '').replace(/^You (?:stack|put|unload|count)[^."]*\. /, '');
   for (const n of NEWS) t = t.replace(new RegExp(escaped(n), 'gi'), '~');
   for (const re of COUNTRY) t = t.replace(re, '~');
-  return t.replace(NAMES, '~').replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen)\b/gi, '~').replace(/\b(?:north|south|east|west)(?:-(?:east|west))?\b/gi, '~').replace(/(?:\b(?:at|in|on|out|for) )*~(?:[ ,]+(?:~|ridges?|and|of here|back in the valley)(?![\w']))*/g, '~').replace(/\s+/g, ' ').trim();
+  return t.replace(NAMES, '~').replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen)\b/gi, '~').replace(/\b(?:north|south|east|west)(?:-(?:east|west))?\b/gi, '~').replace(/(?:\b(?:at|in|on|out|for|just|some way|a long way) )*~(?:[ ,]+(?:~|ridges?|and|of here|back in the valley)(?![\w']))*/g, '~').replace(/\s+/g, ' ').trim();
 }
 /** Its sentences, as they are heard, of those with enough in them to be known again. */
 const sentences = (t: string): string[] =>
@@ -84,6 +86,79 @@ const sentences = (t: string): string[] =>
 
 /** Those of one camp who are answered for by whoever speaks up in it: "one of them", or the big man. */
 const CAMP: Record<string, string> = { bandit: 'a camp', archer: 'a camp', chief: 'a camp', treechief: 'the hanging tree', treebandit: 'the hanging tree', treearcher: 'the hanging tree' };
+
+/** What can be the matter where somebody lives: everything, but what goes with a trade that is not theirs, or befalls only one house. */
+function troubles(id: string): string[] {
+  const c = content.country!;
+  const trade = sites.find((s) => s.who === id)?.trade ?? { eyvind: 'herder', gorm: 'herder', brekka: 'hunter', ivar: 'hunter', runa: 'healer' }[id];
+  if (!trade) return [];
+  const settled = sites.some((s) => s.who === id);
+  const of: Record<string, string[]> = { hay: c.sheep, stray: c.sheep, wolves: c.meat, cut: ['woodcutter', 'stonecutter', 'hunter'], iron: ['woodcutter', 'stonecutter'], breath: ['burner', 'carter'], shy: ['hunter'], dark: ['fisher', 'carter', 'stonecutter', 'herder'] };
+  return Object.keys(c.needs).filter((n) => n !== 'larder' && (of[n]?.includes(trade) ?? true) && !(n === 'stack' && trade === 'woodcutter') && (settled || !['hides', 'late', 'iron'].includes(n)) && !(trade === 'healer' && !['roof', 'snow', 'wolves', 'stack'].includes(n)));
+}
+
+/** A want put as a notice on a board would put it: what somebody ought to do, and how far off, counted. */
+const BOARD = /\b(?:some(?:body|one)|you) (?:should|ought)\b|\bridges? (?:north|south|east|west)\b|\b(?:one|two|three|four|five|six|seven|eight|nine|ten) ridges?\b|%d/i;
+/** Wants that are not told as whoever has them, or passes them on, would tell them: read off a board, with no words for them, or in the words of somebody else. */
+export function boardVoice(): string[] {
+  const out: string[] = [];
+  const rows: [string, string][] = Object.entries(content.voices!).flatMap(([id, v]) => Object.entries(v.says).filter(([k]) => k === 'need' || k.startsWith('in.')).flatMap(([k, ways]) => ways.map((w): [string, string] => [`${id}, ${k}`, w])));
+  const c = content.country!;
+  for (const [k, t] of [...Object.entries(c.needs).map(([n, d]) => [n, d.told] as const), ...Object.entries(c.short), ...c.town.flatMap((t) => (t.told ? [[`${t.id} ${t.need}`, t.told] as const] : []))]) for (const [who, line] of Object.entries(t)) rows.push([`${who}, telling of ${k}`, line]);
+  for (const [id, line] of rows) if (BOARD.test(line)) out.push(`${id}: ${line}`);
+  for (const id of [...sites.map((x) => x.who), ...old.keys()]) for (const n of troubles(id)) if (!content.voices![id].says[`in.${n}`]) out.push(`${id} has no words for ${n}`);
+  for (const t of c.town) if (!content.voices![t.who].says[`in.${t.need}`]) out.push(`${t.who} has no words for ${t.need}`);
+  // Five words running in two people's telling of a want are one telling of it.
+  const by = new Map<string, string>();
+  for (const [id, line] of rows) {
+    const who = id.split(',')[0];
+    const words = (line.match(/"[^"]*"/g) ?? [line]).join(' | ').toLowerCase().replace(/[^a-z%'| ]+/g, ' ').split('|').map((x) => x.trim().split(/\s+/).filter(Boolean));
+    for (const w of words) for (let i = 0; i + 5 <= w.length; i++) {
+      const run = w.slice(i, i + 5).join(' ');
+      const was = by.get(run);
+      if (was && was !== who) out.push(`${was} and ${who} both say "${run}"`);
+      by.set(run, who);
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** Wants that somebody tells of twice: their own, spoken to again and again and with the same trouble back the next year; or a neighbour's, passed on. */
+export function saidTwice(): string[] {
+  const out: string[] = [];
+  const year = { 'year.tick': 38 * DAY, 'year.day': 40 };
+  const words = (id: string, k: string): string[] => (content.voices![id]?.says[k] ?? []).map((w) => w.split(/"|%[a-z]/).sort((a, b) => b.length - a.length)[0].trim().slice(0, 60));
+  for (const w of speakers()) {
+    if (w.kind === 'enemy') continue;
+    const n = w.def.nouns![0];
+    const at = lives.get(w.id) ?? old.get(w.id);
+    const ask = (s: Sim): string => [`talk to ${n}`, `talk to ${n}`, `ask ${n} how they are`].map((l) => put(s, l)).join(' ');
+    const heard = (what: string, text: string, from: string[], least = 0, most = 1): void => {
+      const times = from.reduce((k, x) => k + text.split(x).length - 1, 0);
+      if (times > most) out.push(`${w.id} tells of ${what} ${times} times`);
+      if (!times && least) out.push(`${w.id} never tells of ${what}`);
+    };
+    for (const need of at ? troubles(w.id) : []) {
+      const f = { [`need.${at}`]: need, [`need.${at}.from`]: 40, [`need.${at}.near`]: true, ...(need === 'wolves' ? {} : { [`need.${at}.den`]: 'wild_1_1' }) };
+      // (Gorm has the farm to himself until the three of them come to it.)
+      const s = beside(w, { ...year, ...f, 'thieves.farm': w.id !== 'gorm' });
+      let text = ask(s);
+      for (let d = 1; d < 4; d++) (s.state.tick += DAY), (s.state.flags['year.day'] = 40 + d), (text += ask(s));
+      delete s.state.flags[`need.${at}.said`];
+      s.state.flags['year.day'] = 60;
+      text += ask(s);
+      heard(need, text, words(w.id, `in.${need}`), 1);
+    }
+    // Word of three houses, a day apart.
+    const s = beside(w, { ...year, ...Object.fromEntries(sites.filter((x) => x.id !== at).slice(0, 3).flatMap((x) => [[`need.${x.id}`, 'roof'], [`need.${x.id}.from`, 38], [`need.${x.id}.near`, true]])) });
+    let text = ask(s);
+    for (let d = 1; d < 4; d++) (s.state.tick += DAY), (s.state.flags['year.day'] = 40 + d), (text += ask(s));
+    for (const line of words(w.id, 'need')) heard('a neighbour', text, [line]);
+    const told = content.country!.needs.roof.told[w.id as 'marta' | 'halla'];
+    if (told) heard('a roof', text, [(told.split(/%[a-z]/)).sort((a, b) => b.length - a.length)[0].trim()], 1);
+  }
+  return out;
+}
 
 /** Everything the check has anybody say, by what was said to them. */
 export function heardFrom(who: { id: string; def: CharDef | EnemyDef; kind: 'npc' | 'enemy' }): { to: string; text: string }[] {
@@ -125,9 +200,16 @@ export function heardFrom(who: { id: string; def: CharDef | EnemyDef; kind: 'npc
   const year = { 'year.tick': 38 * DAY, 'year.day': 40, 'need.farm': 'roof', 'need.farm.from': 38, 'need.farm.near': true };
   ask('what is wanted', beside(who, year), `talk to ${n}`);
   ask('what has happened', beside(who, { 'year.tick': 38 * DAY, 'year.day': 40, 'country.news': `grown|${sites[who.id === sites[0].who ? 1 : 0].id}|39|` }), `talk to ${n}`);
-  const at = lives.get(who.id) ?? ({ runa: 'wild_0_5', brekka: 'wild_0_-3', ivar: 'wild_-3_-2', eyvind: 'farm' } as Record<string, string>)[who.id];
+  const at = lives.get(who.id) ?? old.get(who.id);
   if (!at) return out;
-  if (sites.some((x) => x.who === who.id)) for (const need of ['roof', 'hay', 'stack', 'wolves', 'ill', 'stray']) ask('their own trouble', beside(who, { 'year.tick': 38 * DAY, 'year.day': 40, [`need.${at}`]: need, [`need.${at}.from`]: 40, [`need.${at}.near`]: true }), `talk to ${n}`);
+  for (const need of troubles(who.id)) {
+    // (Whoever has something to say on first being met has said it.)
+    s = beside(who, { 'year.tick': 38 * DAY, 'year.day': 40, 'thieves.farm': who.id !== 'gorm' });
+    for (let i = 0; i < 4; i++) put(s, `talk to ${n}`);
+    s.state.tick += DAY;
+    Object.assign(s.state.flags, { 'year.day': 41, [`need.${at}`]: need, [`need.${at}.from`]: 41, [`need.${at}.near`]: true });
+    ask('their own trouble', s, `talk to ${n}`);
+  }
   if (sites.some((x) => x.who === who.id)) for (let i = 0; i < 2; i++) ask('thanks for help', beside(who, { 'year.tick': 38 * DAY, 'year.day': 40, [`owed.${at}`]: true, [`way.thanks.${who.id}`]: i }), `talk to ${n}`);
   if (!lives.has(who.id)) return out;
   for (const w of ['roof', 'wood', 'food', 'neighbours', 'family', 'thane', 'night', 'ground', 'winter', 'weather', 'road', 'tracks', 'gift', 'village', 'toll']) ask(`asked about the ${w}`, beside(who), `ask ${n} about the ${w}`);
@@ -155,6 +237,10 @@ export function shared(): { people: number; replies: number; whole: string[]; se
   return { people: by.size, replies: whole.size, whole: a, sentences: parts.size, same: b, by };
 }
 
+/** Places given as a square on a map, by somebody saying where they are: so many ridges one way, and so many another. */
+export const counted = (by: Map<string, { to: string; text: string }[]>): string[] =>
+  [...by].flatMap(([id, rows]) => rows.filter((r) => /\bridges? (?:north|south|east|west)\b/.test((r.text.match(/"[^"]*"/g) ?? []).join(' '))).map((r) => `${id}, ${r.to}: ${r.text}`));
+
 /** Lines in which somebody says what their voice never would, and voices with less to say than others of their kind have. */
 export function outOfVoice(): string[] {
   const out: string[] = [];
@@ -164,7 +250,7 @@ export function outOfVoice(): string[] {
   const of = (group: string[]): string[] => {
     const n = new Map<string, number>();
     for (const id of group) for (const k of Object.keys(content.voices![id]?.says ?? {})) n.set(k, (n.get(k) ?? 0) + 1);
-    return [...n].filter(([, c]) => c * 2 > group.length).map(([k]) => k);
+    return [...n].filter(([k, c]) => c * 2 > group.length && !k.startsWith('in.')).map(([k]) => k);
   };
   const ids = [...new Set(speakers().map((w) => CAMP[w.id] === undefined || w.id === 'chief' || w.id === 'treechief' || content.voices![w.id] ? w.id : ''))].filter(Boolean);
   // (Only those of the valley are asked what anybody in it knows.)

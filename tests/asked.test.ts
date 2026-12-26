@@ -63,7 +63,7 @@ describe('a place somebody can tell of', () => {
     sim.step([{ t: 'say', line: 'ask odd about the bell' }]);
     const ev = sim.drain().flatMap((e) => (e.t === 'say' || e.t === 'note' ? [e.text] : []));
     expect(ev[0]).toContain("It'll be bronze");
-    expect(ev[0]).toContain('five ridges east and one ridge north of here');
+    expect(ev[0]).toContain('some way east of here');
     expect(ev[1]).toContain('marked on your map');
     expect(sim.state.flags['goal.bellmere']).toBe('bellmere');
     // Found, it is no mark any more, and nobody sends anybody to it again.

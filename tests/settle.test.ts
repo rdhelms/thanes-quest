@@ -145,7 +145,7 @@ describe('houses in the long winter', () => {
     const sim = winter('overcast', 'inn');
     sim.enterRoom('village', 160, 150);
     const said = says(sim.drain()).join();
-    expect(said).toMatch(/I'm Hild.*Lee Croft, three ridges south and one ridge east.*a wolf on the doorstep/);
+    expect(said).toMatch(/I'm Hild.*Lee Croft, south of here.*a wolf on the doorstep/);
     expect(sim.p.inv.smokedmeat).toBe(1);
     expect(sim.state.flags[`goal.${CROFT}`] ?? sim.state.flags[`told.${CROFT}`]).toBeTruthy();
     // Once is enough, and she is there to be asked again.

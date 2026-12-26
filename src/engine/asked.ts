@@ -3,7 +3,7 @@
 // here would know (the night, the ford, where Odd is); something else they would say themselves that
 // touches on it; and, failing that, that it was only something to say.
 
-import { cellOf, parseWild, homes, roomOf, wayTo } from './frontier';
+import { cellOf, parseWild, homes, roomOf, toward } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
 import { settlerSays, settlerShrugs, skyWords } from './settletalk';
@@ -62,7 +62,8 @@ export function whereabouts(sim: Sim, id: string, asked: string): string | null 
   for (const [room, where] of Object.entries(common.where))
     if (roomOf(c, room)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(parseWild(sim.state.room) ? where.replace(/, .*$/, '') + common.afar : where);
   const home = homes(c)[id];
-  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(`at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${wayTo(home[0], home[1])}`);
+  const here = cellOf(c, sim.state.room);
+  if (home && roomOf(c, `wild_${home[0]}_${home[1]}`)?.npcs?.some((n) => n.char === id && all(sim, n.if))) return at(`at ${roomOf(c, `wild_${home[0]}_${home[1]}`)!.name.replace(/^The /, 'the ')}, ${toward(home[0] - (here?.[0] ?? 0), home[1] - (here?.[1] ?? 0))}`);
   return null;
 }
 
@@ -87,15 +88,21 @@ function wantedName(sim: Sim, who: string): string {
 function wayThere(sim: Sim, id: string): string {
   const from = cellOf(sim.content, sim.state.room);
   const to = cellOf(sim.content, id);
-  return from && to ? wayTo(to[0] - from[0], to[1] - from[1]) : '';
+  return from && to ? toward(to[0] - from[0], to[1] - from[1]) : '';
+}
+
+/** Mark a place on the map, and say so. */
+export function mark(sim: Sim, id: string): void {
+  if (sim.state.flags[`goal.${id}`]) return;
+  sim.state.flags[`goal.${id}`] = id;
+  sim.note('The place is marked on your map.');
 }
 
 /** Somebody has said where a place is: it is marked on the map until it has been found. */
 export function pointOut(sim: Sim, id: string): void {
   const f = sim.state.flags;
   if (f[`seen.${id}`] || f[`goal.${id}`]) return;
-  f[`goal.${id}`] = id;
-  sim.note('The place is marked on your map.');
+  mark(sim, id);
 }
 
 /** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
