@@ -238,3 +238,16 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - DOESN'T FIT (small): "Two wolves lie across the throat of the notch, chins on their paws": I count three, all on their feet (shots/notch-wolves).
 - "They look at the fire, not at you, and one by one they go off up a cleft... the way their mothers must have taught them to, and their mothers' mothers, when there were still droves to wait for." Gorgeous. Puzzle solved with no fight.
 - DOESN'T FIT: Fenn said "between TWO fires". There are two rings. I lit the west one. Walked toward the east one, typed "light fire", and the game walked me BACK and lit the west one a second time: two fires drawn on top of each other in one ring (shots/two-fires-one-ring). And before that "light west fire" made a camp fire in the ring, "light east fire: It is burning already" (it's not). Wolves left with only one side lit. Cost: a minute of confusion, and I didn't feel like I'd solved it, more like I'd typed until it worked.
+- The Lookout, climbed iron pegs: Hollowmere far off "with smoke going straight up from all eleven of its roofs." I did that. Lovely payoff to line one of the game (one fire of eleven).
+  DOESN'T FIT: but it's snowing so hard "you cannot see far through it" and 5 mins ago another climb said "nothing at the top to see but weather". Words vs weather. Took the shine off.
+- DOESN'T FIT: at the Giant's Table the sky is blue and sunny and the button says "Wait out the storm" (shots/no-storm). And "There is no snow under the capstone at all", but it's drawn snowy under it like everywhere else. Only noticed.
+- It's day, word shows at night. So: wait.
+- SOL. "it tastes like summer, which you do not remember ever having had." Hm. I have no name, nobody would miss me, don't know where I'm from, don't remember summer. THEORY: am I the last Thane? Or somebody who was kept still?? I'm an empty person. "less history than a snowflake." If that's the twist I called it.
+- DOESN'T FIT (tiny): "It is the first warm stone you have touched since you came north." Fenn's amulet stone was warm, "which makes no sense at all".
+- Picture: the rune hangs in mid air under the table and is drawn over my face. A bit cheap for the sun's own name.
+- It was only 10 min from Runa's to here, "a long way south". Fine by me. No guard, no fight, just wait for dark. Bit easy for the power word of the whole game.
+- TOVA KNITTED ME A SCARF out of Marta's one. "It's got a hole for your head. That was a mistake, but it works." And I am WEARING IT, it is purple on my character. 10/10 best armour in the game.
+- 3h10 and I've just found out there are SKILLS with perks, like Skyrim! 11 of them. "Flame: nothing found out yet; 11 more to find" = each spell has secret uses to discover!! Why is this buried on page 2 and 3 of a typewriter page in the menu behind a "Next page" button. This should be a pretty screen with bars. I'd have been playing with it from hour one. I got a perk at Speech 10 and saw it for one second.
+- The game knows I'm a talker, not a fighter: Speech 14, Lore 15, Blade 6. Ha. True.
+- Liv's stall now has firewood next to the cheese.
+- "Somebody is beating on a pan, over at the farm. It is what people do when they want somebody to come." I was just walking past! Something is HAPPENING. Running to Gorm's.
