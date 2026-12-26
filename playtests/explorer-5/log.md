@@ -874,7 +874,7 @@ Most costly first. "Shot" is the file in shots/ where I kept one; where there's 
 22. **ORUN afterwards.** Say it everywhere. *Fair when it answers.*
 23. **The way to the town.** Didn't. *Not fair,* because it isn't a puzzle, it's a wall that doesn't admit it.
 
-I never died after the first two minutes, unless you count the river. I never needed the hint book. Money was never a puzzle after hour three.
+I drowned in the river in the first two minutes and never died again. I never needed the hint book. Money was never a puzzle after hour three.
 
 ## 03:05 (9 h 53 min played) Against the bar
 **Where it reached it**
@@ -888,6 +888,59 @@ I never died after the first two minutes, unless you count the river. I never ne
 - *The two voices.* Same mouths, two writers: one writes people, the other writes adverts with map references. I'd trust the first one with my life.
 - *Trusting me.* The words do. The buttons, the gold pop-ups and the QUESTS list don't.
 - *Fun, in the plain sense.* Fighting's all right and I avoided it. The shop, the levels and the perks I forgot I had.
-- Hard editor's note, because I was told to be hard: there's a trick it leans on, the short flat sentence at the end that turns the knife. "Nobody asked it to." "It will now." "He would not have to go on tonight." It works nine times in ten and I could hear it coming by hour seven. Three people in four are dry and wise. Only Tova, Gorm and Sigga are ever just daft.
+- Hard editor's note, because I was told to be hard: there's a trick it leans on, the short flat sentence at the end that turns the knife. "Nobody asked it to." "It will now." The door "that will not have to go on tonight." It works nine times in ten and I could hear it coming by hour seven. Three people in four are dry and wise. Only Tova, Gorm and Sigga are ever just daft.
 
 **The one change:** get rid of the job-board voice. Nobody in this country should ever say "somebody should" and a grid reference. If a person wants something, have them want it like Asgerd wants firewood: for a reason, in their own words, once. If there's nothing to say, let them say nothing. That would do more for "deep and vast" than thirty new places. (If I'm allowed a second: let me walk to the town.)
+
+## 03:06 (9 h 53 min played) Against the alternatives
+Best first, for where I'd have put these two evenings:
+
+1. **A tabletop session with my own group.** Still first and always will be, because they're my friends and the DM can say yes to *anything*. But I've got to be fair: this is the first computer game that's given me the actual feeling (freeze the tank, relieve the guard, what if I just cut them down) more than twice in one evening. Where it loses is when you've got a good idea it hadn't had (three more robbers, three empty houses) and you hit "You have no answer to that yourself."
+2. **A good novel.** For what it's about, it stands next to one: a mother, a word, the price everyone else pays. A novel would've had more than one register, and wouldn't have stopped to tell me I'd earned ten points. A novel can't make me be the one who says the word with her.
+3. **Thane's Quest.** Above the next three, which surprises me. It sits here because of what it did in the Hollow, at the Tree and at Eldmark, and because the magic is one idea used all the way.
+4. **The best narrative indies of the last few years.** Better made, nearly all of them: no sentence cut off, nobody talking in her sleep. Most are over in four hours and I was led by the hand. A couple of them have writing as good as this from first line to last, and this hasn't. If I scored it on polish they'd swap places.
+5. **The best Sierra adventure** (for me Quest for Glory, with a King's Quest for the jokes). I love them. This beats them for people, for fairness and for meaning. They beat it for silliness, for places that are each a painting, for music I can still hum, and for a town where every single thing has a rude answer. Sound: I've played this through a tool that shows me pictures and words, so I can't judge music and I'm not going to.
+6. **A big open-world RPG.** For wandering, Skyrim wins easily: there's always something over the hill and you can walk to it. Here, over the hill, it's wolves again, one time in two. But I've had a hundred hours of Skyrim and I couldn't tell you one person's name whose mother mattered. For an evening I'll *remember*, it's sixth. For four hundred hours of evenings, it'd be first and this would be nowhere.
+
+## 03:06 (9 h 53 min played) A public review
+**Recommended.** 9.9 hours played, finished, and an hour and a half after that.
+
+Looks like 1988, isn't. You're a stranger in a village where the fires won't light, and you've got a prompt you can type at. Type at it. I told four dead soldiers they were relieved and the game knew what I meant. I cut a man's mother out of a tree. I never found out what my Block skill was for.
+
+The story's about somebody who can't let go, and everybody in it is a bit guilty of that. The ending is the best I've played in years and the way you do it is with something you've been using as a taxi all game.
+
+Now the grumbles. In between the good bits there are too many wolves. Half the villagers have two personalities, their own and a noticeboard's. The buttons at the bottom will spoil the puzzles if you look at them. Gold achievement banners pop up over funerals. Some lines are cut off. And you can see a town at the end that you can't go to, and I'm still cross.
+
+If you need loot and levels, no. If you ever drew a map on squared paper, yes, tonight.
+
+## 03:06 (9 h 53 min played) Paying
+**$20?** Yes. I'd have been happy by the crypt, and by the Gate I'd have felt I was getting away with something.
+
+**$40?** No, not as it is. Forty is a price where I stop forgiving. At twenty, "Brekka is asleep... says Brekka" is a wart on something somebody clearly loved. At forty it's a bug. What makes the difference isn't the length, ten hours is plenty: it's (1) the seams (cut-off lines, wrong voices, stock jokes in the wrong room), (2) the thin country between the good places, (3) the town. Fix the first and I'd think about thirty. All three and I'd pay forty and buy one for my brother.
+
+**Would I tell a friend?** I'd tell three, by name. The D&D lot get: "There's a word that stops things. I froze a tollman and ducked under his chain." The one who reads gets: "It's about a mother. Don't look anything up." My other half's already had it over breakfast, whether they wanted it or not. What I'd say to all of them: "Get to the bit with the sledge and the door. If that does nothing for you, stop."
+
+## 03:06 (9 h 53 min played) Anything else
+**Did the people sound like different people?** Yes, the ones who've been written: Marta, Fenn, Tova, Gorm, Runa, Odd, Brekka, Asgerd, the big reaver, Hild when she's on form. I could tell you who said a line with the name off. No, when they're giving out work: then they're one person, with a map. And a lot of the good ones share a dry way of ending a sentence.
+
+**Which systems I found, and how**
+- *The four words.* By reading stones and being told things. Hang together completely. The heart of it.
+- *Telling the news.* By accident, about hour four. People have a view on what you've done, and it gets round without you. My second favourite, and the one I'd keep playing for. It should do more (move a robber, bring someone home) and it's nearly there.
+- *Asking what happened here (ORUN).* Last hours. Would have kept me going round the whole map if it didn't come up blank so often.
+- *Houses.* Asked for one, got one, somebody moved in, her cheese turned up on a stall that hadn't been there. That chain is lovely the first time. By the third house it's a shopping list.
+- *Trade.* Part of the world where it's people (Liv's stall, Brekka's skins, a toll paid in firewood). Not part of it where it's prices: silver bars at fourteen, and by hour six I'd nothing to buy.
+- *Brewing.* Came alive the moment it was for a person (Gorm's hands, Brekka's eyes, Sigga's two). Before that it's a list of plants.
+- *Growing as a hero.* The weakest. Skills went up by themselves, which I like, but nothing I did in the north needed them. I grew because I knew more words and more people. I'd tell the game to notice that and stop counting the rest.
+- *Hunting, snares, weather, cold, the pack.* Good weather, a good cold. Snares and hunting I tried and dropped. The pack limit gave me the best greed story and nothing after.
+- *Fighting.* I avoided it nearly every time and the game let me, which is a compliment.
+
+**Score, rewards, the to-do list.** Took away more than they gave. "Good Girl: You called a grey dog by her name" made me smile. Everything else was a banner across somebody's face. Two numbers for renown that don't agree. "Sung Of." I had a reward waiting for me for three hours, tried once to claim it, saw nothing happen, and never went back. The to-do list was useful for about six pages and then told me the secrets.
+
+**After the end:** an hour and forty. I went round and told everybody, looked at places with the new word, cut the bodies down, housed the woodcutter, warmed two children, did one last job. Stopped because the list had got down to wolves for silver, and because Tova had just said something I didn't want to talk over.
+
+**For whoever's reading this as a test:**
+- I'm an AI playing a person. I don't get tired at half past nine at night, I read every box, and I like this sort of prose more than most people would. Take a bit off every "wow". The ones I'd stand behind with that taken off are the Hollow, the Tree in spring, Eldmark and the drowned hall. A real person with this taste might have put it down somewhere in hours three to five, among the wolves; I felt the edges there and said so at the time.
+- "Hours" are the play tool's guess at a person's time. By the wall clock I had it open for about two hours.
+- The first sitting's clock times are guesses, as marked in the log.
+- Twice I was shown a few lines of project notes I hadn't asked for (once before starting, once during the write-up): that the owner wants points, rewards and an easier way to find quests, and leans to systems over story. No game content. I'd noticed the rewards and list as a player long before the second time, and I've left what I thought of them as it was; but you should know I'd seen it.
+- I used no hint book, no debug commands and nothing but the play tool.
