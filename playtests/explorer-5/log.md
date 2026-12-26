@@ -619,3 +619,16 @@ And you kneel down and say it with her, so she can let go for a second. And you'
 - DOESN'T FIT: perk text runs off the end of the box and stops. "Long Voice: Your runewords carry further and **last half as long**" (half as long?? that's a punishment). "Good Name: Anybody who holds a road or a house for silver **will take**". Will take what? My wallet? (Shot: long-voice.)
 - DOESN'T FIT: "The game does not know the word 'bookshelf'", with a bookshelf drawn on the wall behind the high seat.
 - Off to the barrow. I want to see where they put them.
+- One screen north of the village the whole country's gone GREEN AND BROWN. Mud, puddles, the giant's hand still in the ridge, the snow lying in rags. I've walked that slope a dozen times in white. I stopped and just looked at it. Best picture in the game and it's a hillside. (Shot: green-country.)
+- The barrow: "The great stone across its door has been moved, and set back, not long ago, and the snow in front of it has been trodden into slush **by a great many feet**." That's them in there. And Ragna's cairn outside with her key hanging on it, still, on its thong. (Shot: barrow-thaw.) DOESN'T FIT, small: next door's hillside is grass and the barrow's a foot deep in snow.
+
+## 02:49 (8 h 32 min played) What ORUN shows at the barrow
+- The door won't open for me ("It is not for one person with cold hands"). So I stood at it and used the last word I learned. "**The place that was kept swept is not empty any more. A woman lies in it with a brass ring on her hand, and a small boy in the crook of her arm, and over both of them a child's blanket you have seen before, on a pallet by the Elder's hearth. They look like people who have come in from a long way off, and lain down, and are not going anywhere in the morning.**"
+- Tova's blanket. She gave the dead boy her BLANKET. I'd stopped crying. I'd STOPPED. NOBODY TOLD ME this was here. No marker, no quest, no renown. You only find it if you learned what the word's for and cared enough to go and stand there. That's the single best argument for the whole game: typing a word at a shut door, after the end, for no reason. (Shot: orun-at-the-door.)
+- "look at the prints": "all of Hollowmere's, **going up together and coming back in ones and twos.** And the ruts of a sledge." The people who wrote this have been to a funeral.
+
+## 02:49 (8 h 35 min played) The whole country's changed
+- Wow. WOW. I walked to the Lamp Tree and the entire WORLD is different. "A wood that died standing. The branches are black, **and every one of them drips**. High in one of the dead trees... hangs a lantern. **A dead walker has stopped here and sat down, and is not going to walk any further.**" It's raining. It's green and brown and puddled. The lamp's still lit in the day. (Shots: lamp-tree-thaw, crypt-tower-thaw.) The hares have gone BROWN. They were white.
+- That's the thing Skyrim never did. You kill the World-Eater and there are still dragons and the guards still talk about their knees. Here I did a thing and the whole map knows. This is where I'd be ringing people.
+- WANT: to walk everywhere again and see it. Not for a quest. To LOOK. The notch, the hart, the ford, the road of the dead, Eldmark. This is the first game in years where the after-the-end is more tempting than the middle.
+- First though, my promise: "It wants a spring."
