@@ -281,3 +281,29 @@ Trade: so far it's one shop with prices. Not a system yet.
 - TOLD and HELD in part: Runa's "three great stones where the snow doesn't lie" is the Giant's Table. I'd been told about it by a person hours before it was a quest. That's how an old country feels.
 DOESN'T FIT: "Achievement: Thane of Hollowmere" and 49 renown turned up NOW, standing on a frozen lake, half an hour of play and a day and a night after the ring. The bar had said 193 since before the fire. Over the top of Fenn's own line.
 DOESN'T FIT (small): "Tip: READ TOME to study a book" straight after he goes up the bank with it.
+
+## 01:57 (4 h 11 min played) Ragna Toft
+Marta's job, "Reavers at Thorn Dell", turned out to be this: a grey reaver with his hand on a sledge. "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours."
+"We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We go in with those, they'll think we've come for what reavers come for. We go in without them, we'll not come out. So we sit."
+- I typed "say sorry": **"I'll tell her you said so," says the old reaver.** Oh, that's good.
+- Marta: "Ragna Toft. She says it as if she had not said it in a long time. Two roofs from the well." Her father burned everything in the square "so the whole valley could watch". "The barrow stone won't move for her: it takes the whole village leaning on it, and there's not enough of the village that remembers her kindly. But the Toft stone is by the barrow door... Odd and I will carry the stones."
+- I asked Sigga: she bakes in the dead woman's father's house, "I've baked on that hearth twenty years, and never known whose it was." Asked Odd: "So I'm to carry stones for a woman I never met. I'll carry them." NEITHER was needed. The news had gone round. This is what towns in the big open-world games pretend to do.
+- The old man: "Toft. She never told us that." "Outside the door. She'd have liked that better. **She never would sit where she was told.**"
+WOW? Close to it. Quiet one. A radiant job-board errand that is better than most games' main quest. I wasn't expecting anything.
+- The coal: "the snow, the cold and the long way back all fold up like a letter."
+DOESN'T FIT (cruel timing): the moment they'd gone, "look around": "Nobody has stayed to say whose camp this is: some tents, a fire, and **a bad smell**." I know whose camp it was. That smell was his mother.
+DOESN'T FIT: button "Pay them to leave here" while a man's got his hand on his mother's body.
+DOESN'T FIT: asking him about Ragna, the oak or the dead: "'Ask her,' says the old reaver. 'We'll be here.'" three times running, same line. He'd have talked about his mother all night.
+DOESN'T FIT (picture): the sledge with a body roped on it, which the whole story is about, is a short stack of brown logs. I took it for firewood.
+DOESN'T FIT: Marta "bites off a thread" AGAIN. She has now got mending, fair enough, but it's the same gesture three visits running.
+TOLD: be at the ford at first light.
+- First light at the ford. "Marta is waiting for them in the middle of the bridge, as if she owned it. The old man cries, and does not wipe it. There are stones to carry, up to the barrow. Marta carries one, and Odd two at a time, and then doors open, and half the village is carrying them. **Nobody asked it to.** When it is done the old man takes the key from round his neck, and hangs it on the cairn."
+  A key. To a house her father emptied into the square. She'd kept the key for a lifetime among reavers and he never knew what it opened. Two plus two, and they didn't say four. I had to look away from the screen a second.
+  Grumble: I'd have carried a stone. It was two pages of text and I stood by the sign. The best thing in the game that I only got to read about.
+
+## 01:58 (4 h 17 min played) The cairn
+- Walked up to see it, for no reason but wanting to. IT IS THERE. The cairn is drawn at the left-hand door-stone with the key hanging on it, "and the snow round it has been trodden by a great many feet." (Shot: the-cairn.)
+- I typed "put frostcap on the cairn", meaning to leave a mushroom like a daft old man. **"You find a flat stone, and put it on top. It is what one does."** WOW. Not what I typed; better than what I typed. It knew what I meant.
+- Marta: "I never asked them to carry stones." She goes back to her mending. **"I don't suppose he has a door to go with that key."**
+- Then "Work." She almost smiles. "There's never any shortage", word for word as before, and "the dead are walking at The Pale Stand... Put them down, and there's 40 silver in it". After Ragna, "put them down" lands wrong. It might be another good one in disguise. Not sure I'll get to it.
+- VETH at the barrow stone: "The word goes out across the snow and is lost." A stone across a door, and my word for OPEN, and nothing to say about it? DOESN'T FIT. Every player will try that.
