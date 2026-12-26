@@ -272,7 +272,7 @@ export function coldThings(sim: Sim): ThingDef[] {
   const fire = campProps(sim, sim.state.room)[0];
   if (fire) out.push({ id: fire.v ? 'ashes' : 'campfire', nouns: c.fireNouns, x: fire.x, y: fire.y, reach: 44, look: fire.v ? c.words.ashes : c.words.camp });
   const wood = sim.afield() ? grove(sim, sim.state.room) : null;
-  if (wood?.trees.length) out.push({ id: 'deadfall', nouns: sim.content.items[c.fuel]?.nouns ?? [], x: (wood.lies ?? wood.trees[0]).x, y: (wood.lies ?? wood.trees[0]).y, reach: wood.lies ? 40 : 400, look: deadfallLook(sim), of: 'firewood', unoffered: true });
+  if (wood?.trees.length) out.push({ id: 'deadfall', nouns: sim.content.items[c.fuel]?.nouns ?? [], x: (wood.lies ?? wood.trees[0]).x, y: (wood.lies ?? wood.trees[0]).y, reach: wood.lies ? 40 : 400, look: deadfallLook(sim), of: 'firewood', ...(windfall(sim, sim.state.room).length ? { try: ['gather wood'] } : {}) });
   return out;
 }
 

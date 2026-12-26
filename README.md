@@ -422,9 +422,10 @@ the game:
   `npm run qa -- faces dir` reads what everybody says, and fails if a face gives it the lie.
 - **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
   drove road, each in four stages of stone, timber, iron, hide and pitch, some of them barred by a
-  season. Bare hands shift one loose stone a day and a pick from Odd as many as there is time for, each tree
-  felled is one fewer standing, and a cart from Hollowmere is paid for by the piece. Every stage has something to settle first (`src/game/data/choices.ts`): two ways of doing it, each
-  with a cost, somebody for it, and something that is so ever after; then whom to ask, and what to do when a
+  season. Bare hands shift one loose stone a day and a pick from Odd (who sells hatchets too) as many
+  as there is time for, each tree felled is one fewer standing, and a cart from Hollowmere is paid for
+  by the piece. Every stage has something to settle first (`src/game/data/choices.ts`): two ways of
+  doing it, each with a cost, somebody for it, and something that is so ever after; then whom to ask, and what to do when a
   storm or a trouble at home wants the same day. It is in no list until it is taken up, where it stood. People who are asked come and
   work at it, and it goes on while the player is away. What each does to trade, needs, roads, beasts and
   the map, and how Hollowmere grows with it all, is in `src/engine/raise.ts`; the words and amounts are

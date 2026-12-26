@@ -2000,7 +2000,7 @@ export class Shell {
     };
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
-      if (t.take && !t.unoffered && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      if (t.take && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
       // (What is the answer to something is not said unasked: there is the thing to be looked at first, and then it can be thought over.)
       const see = muse.look.find((l) => l.t === t)?.word;
       if (see) here.push({ label: `Look at the ${see}`, line: `look ${see}` });

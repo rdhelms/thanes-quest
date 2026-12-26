@@ -16,6 +16,7 @@ import { raise } from '../src/game/data/raise';
 import '../src/game/all';
 import { finished } from './finished';
 
+declare const process: { env: Record<string, string | undefined> };
 type Sums = Record<string, number>;
 
 /** What is counted as owned: carried, lying here, in the chest here, and put by anywhere that keeps count of it. */
@@ -118,9 +119,14 @@ export function honest(states: { name: string; state: GameState }[], how: { only
     start();
     const mark = (): string => JSON.stringify([owned(sh), Object.entries(sh.sim.state.flags).filter(([k]) => !idle.has(k)), sh.sim.rs.gone, sh.sim.rs.broken, sh.sim.rs.shown]);
     let [was, at] = [owned(sh), mark()];
+    // (Two lines that come to the same thing are one.)
+    const done = new Set<string>();
     for (const l of lines) {
       say(sh, l);
-      if (sh.sim.state.room === id && mark() === at) continue;
+      const then = `${sh.sim.state.room}${mark()}`;
+      if (then === `${id}${at}`) continue;
+      if (done.has(then)) { start(); continue; }
+      done.add(then);
       const now = owned(sh);
       if (Object.keys(now).some((i) => now[i] > (was[i] ?? 0)) || Object.keys(was).some((i) => (now[i] ?? 0) < was[i])) giving.push(l);
       doing.push(l);

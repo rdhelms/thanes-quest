@@ -377,8 +377,6 @@ export interface ThingDef {
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
   take?: string;
-  /** Not offered as a button to take: taken only when asked for (wood to be had everywhere there are trees, say). */
-  unoffered?: boolean;
   /** Found by hand, so that what there is to try with it is offered in the dark as well. */
   felt?: true;
   takeSay?: string;

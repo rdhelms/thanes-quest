@@ -1893,6 +1893,9 @@ describe('where the wind stops', () => {
     expect(type(sim, 'look')[0]).toContain('big and wet and slow');
     // A fire made up here takes, and keeps burning: lit again, it is fed.
     expect(type(sim, 'light a fire')[0]).toContain('the spark takes');
+    // (There is the one dead tree up here, and an armful under it: more has to be carried up.)
+    expect(type(sim, 'light')[0]).toContain('burning here already');
+    sim.give('firewood');
     expect(type(sim, 'light')[0]).toContain('It will burn a good while yet');
     walk(sim, 0, -1, 80);
     expect(sim.state.room).toBe('hanging');
