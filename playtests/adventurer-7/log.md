@@ -470,3 +470,30 @@ The rest's survival stuff: hunt, make snowshoes, don't freeze. It's good, it's a
 
 ### Against the bar
 Nearest: telling the door. It is a wow, no quotation marks. It's the thing the box on the shelf always promised in 1989 and hardly ever did. Furthest: Hild saying "put another layer on, lamb" to the person who'd just built the house. The world changes (path, cheese, smoke) and the mouths don't. If I stopped today I'd remember the door, Herdis's name, the hart. I would not remember the crafting.
+
+### 14:04
+(clock 6h12–6h39.) **North at last.** 
+
+**The Greyback.** "A grey bear the size of a hay-cart, old, with his ribs showing through the fur… He is in no hurry at all." I wanted to kill him for Brekka's dog, and then I saw *ribs* and didn't. Froze him with ISKA and tried to touch him: "You put a hand out, and think again, and have the hand still." Ha. I'll come back with meat.
+- DOESN'T FIT: the words give him "a white scar… from brow to jaw, and the eye under it is white as well." The picture has no scar and a plain black eye. Real, looked twice, zoomed. Cost: he's a named character and he's drawn as Bear. 
+- DOESN'T FIT: with the bear frozen solid by my word: "climb to the top": "Not with that about. It would have you by the heels before you were halfway." No it wouldn't. That's the one moment it can't. Cost: medium; the word is the cleverest thing I own and the game forgot it was on.
+- `give crowberries to the bear`: "Nobody here wants it." A starving bear, berries. He's not nobody.
+
+**Box frozen in a hummock (Snow-Bent Brake).** Used VETH instead of patience: "VETH. The hummock bursts like a dropped pot, and the box bursts with it: staves one way, lid another… You pick 10 silver out of the snow. The rest is somewhere in the drift, and the drift is keeping it." Perfect. I was careless and it cost me, and it was funny.
+Next to it a wolf on a kill: "It means: this is mine. It does not mean: come here." Best wolf line in any game I've played. I left it alone.
+
+The dead wood: two of the dead walking north. "You stand still and let it go by." I typed "follow the walker": "You follow for a while. The trail crosses another, and that one a third, and all of them turn out to be yours." That gave me a proper chill, given my theory about myself. If it's only a joke about my tracking it's an accident. THEORY still standing: I died that first night out.
+- DOESN'T FIT: walked off the screen again without asking. I'd typed "north", got stopped by "something has come", dismissed it, did other things, and then ten seconds later my legs carried on north by themselves into the toll. Third time. Also "make a fire": "Not with that about", meaning a dead walker who isn't looking at me.
+
+**Eldmark Nick.** This is the best thing on the main road so far and I nearly paid 105 silver and missed it. Three toughs across the pass, "Nobody goes up the nick who doesn't pay for it." I'm thinking: bandits, right. Then I noticed a button, "Tell them the news." Told her Ragna's buried in Hollowmere: "Ragna. She used to shout at my mother over the price of eggs." … "By the barrow door. In a village." … "Well. She got in." (`shots/asgerd-ragna.png`)
+*She got in.* Three words, and I know everything about these people. 
+I looked at the fire: "A fire of house-beams, painted once." Offered them a house. "Wood," she says. "Or silver." And there it was. I went back to the dead wood, cut two armfuls and gave them. "She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight."
+The door is their moot-hall door with every name in the village cut in it. Bottom, newest: "ASGERD, and under it, ASGERD'S MOTHER, as if the one who cut it had not known her name." Tried to cut my own: "Asgerd's hand moves, about an inch, and is between you and the door. 'That's Eldmark's,' she says." Asked about the key at her neck: "Our door… It's on the sledge. I could open it. There's nothing on the other side." Asked about coming to Hollowmere: "Villages don't take in villages. They take in people, one at a time, and the people stop being what they were."
+That's a real argument, and I haven't got an answer to it. It's Hollowmere if we'd lit one log fewer. I also liked that the armful of wood, the dullest object in the game, was the thing.
+
+DOESN'T FIT:
+- The box calls her "the reaver" and says "Asgerd puts her hand to the key" in the same paragraph, before anyone's told me her name or that there's a key. Real, `shots/asgerd-ragna.png`. Cost: small stumble at the best moment.
+- The two others vanish the moment I hand over the wood. Three people sat up on that pass; now it's one. No line for it.
+- "what was your mother's name": "Asgerd." The parser took it as *your* name. For two seconds I thought it was devastating. Then I realised.
+- After the wood, the yellow line still says "Stop there… Nobody goes up the nick who doesn't pay for it" for the rest of the conversation. (`shots/asgerd-fire.png`)
+- Repeat asking brings a stock dodge: "Ask the door… It knows more names than I do", even to "what does this place need". Good once.
