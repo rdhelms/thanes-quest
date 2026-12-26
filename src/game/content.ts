@@ -650,11 +650,13 @@ const quests: Record<string, QuestDef> = {
       4: 'Marta has stopped. There is no fire in the hall to breathe in by.',
       5: "The Elder's hearth burns, Tova is mending, and you are Thane of Hollowmere.",
     },
+    at: { 1: [{ to: 'hall' }], 2: [{ to: 'who:runa' }], 3: [{ to: 'hall' }], 4: [{ to: 'hall' }] },
   },
   stores: {
     id: 'stores', name: 'A Stolen Spring', done: 2,
     lead: { who: 'gorm', text: 'Gorm the farmer has had something taken from him. Talk to him.' },
     stages: { 1: "Robbers took Gorm's seed grain. They are camped south-west of the village, in the hollow below the pinewood.{stores.news}", 2: 'Gorm has his grain back, and there will be a spring.' },
+    at: { 1: [{ if: [{ any: [{ has: 'grain' }, { flag: 'thieves.farm' }] }], to: 'who:gorm' }, { to: 'camp' }] },
   },
   bench: {
     id: 'bench', name: "Halla's Bench", done: 2,
@@ -662,11 +664,14 @@ const quests: Record<string, QuestDef> = {
       1: "Ulf, who holds Robbers' Gap in the west wall with a cask of the Kettle and Helm's worst ale, wants Halla told that he is sorry about her bench.",
       2: 'Halla has been told. She hopes he drinks all of it.',
     },
+    at: { 1: [{ to: 'who:halla' }] },
   },
   wolves: {
     id: 'wolves', name: 'Wolf Winter', done: 2,
     lead: { who: 'toke', text: 'Toke the hunter has a hand in rags and a bow he cannot draw. Ask him about it.' },
     stages: { 1: 'Toke the hunter wants the pinewood cleared of the wolves lying up in it, west of the square. He went in after them himself, and came back with his hand bitten.{wolves.news}', 2: 'The pinewood is quiet, and Toke\'s bow is yours.' },
+    at: { 1: [{ if: [{ flag: 'pinewood.clear' }], to: 'who:toke' }, { to: 'pinewood' }] },
+    names: [{ if: [{ flag: 'winter.broken' }], name: "Toke's Wolves" }],
   },
   north: {
     id: 'north', name: 'Where the Wind Stops', done: 8, main: true,
@@ -681,6 +686,7 @@ const quests: Record<string, QuestDef> = {
       7: 'The word has ended. All the snow in the sky has come down, and there is a wind. They will be waiting for you in Hollowmere.{north.news}',
       8: 'The winter has broken.',
     },
+    at: { 1: [{ to: 'who:fenn' }], 2: [{ to: 'dolmen' }], 3: [{ to: 'northgate' }], 4: [{ to: 'oldroad' }], 7: [{ to: 'village' }] },
   },
   message: {
     id: 'message', name: 'Not Dead Yet', done: 3,
@@ -690,6 +696,7 @@ const quests: Record<string, QuestDef> = {
       2: 'Marta has sent Ivar a glove, and does not want him told that she kept it. He lives at {ivar.home}, {ivar.way} of Hollowmere.',
       3: 'Ivar has his glove, and you have his spear.',
     },
+    at: { 1: [{ to: 'who:marta' }], 2: [{ to: 'who:ivar' }] },
   },
   greyback: {
     id: 'greyback', name: 'The Greyback', done: 3,
@@ -699,16 +706,20 @@ const quests: Record<string, QuestDef> = {
       2: '{greyback.news} Brekka lives at {brekka.home}, {brekka.way} of Hollowmere.',
       3: '{greyback.end}',
     },
+    at: { 1: [{ to: 'goal.greyback' }], 2: [{ to: 'who:brekka' }] },
   },
   bounty: {
     id: 'bounty', name: "The Elder's Work", done: 99, repeats: true,
     lead: { who: 'marta', if: [{ flag: 'hearth.lit' }], text: 'Elder Marta pays silver for work out in the wild. Ask her for some.' },
     stages: { 1: 'Elder Marta wants {bounty.what} {bounty.name}, {bounty.way} of Hollowmere. It is marked on the map.{bounty.news}', 2: 'It is done at {bounty.name}. Elder Marta will pay what she promised.', 3: 'The reavers from {bounty.name} have taken Ragna to the ford, to be buried in Hollowmere at first light, and you are wanted there. The ford is marked on the map, and you can wait there for the light. Elder Marta will pay you afterwards.{bounty.news}' },
+    at: { 1: [{ to: 'bounty.room' }], 2: [{ to: 'who:marta' }], 3: [{ to: 'ford' }] },
   },
   errand: {
     id: 'errand', name: 'What the Ice Kept', done: 2,
     lead: { who: 'fenn', text: "Something of Fenn's is out on the ice of the tarn, and he cannot get at it. Ask him about the tarn." },
     stages: { 1: "Fenn's amulet is frozen into the thin middle of the tarn. The ice would have to freeze harder before it would bear you.", 2: 'Fenn has the amulet back after forty years.' },
+    at: { 1: [{ if: [{ has: 'amulet' }], to: 'who:fenn' }, { to: 'tarn' }] },
+    now: [{ stage: 1, if: [{ thaw: 3 }], text: "Fenn's amulet is at the bottom of the tarn, where the ice let it down. There is no ice now, and the water is not deep." }],
   },
 };
 
@@ -872,6 +883,7 @@ const rules: Rule[] = [
   { on: ['sit', 'sit *'], do: [{ say: 'You sit down in the snow for a moment. The cold comes up through you, and you stand again.' }] },
   { on: 'knock', do: [{ say: 'There is no door here to knock on.' }] },
   { on: 'xyzzy', do: [{ say: 'A hollow voice says nothing at all. Wrong saga.' }] },
+  { on: ['sell', 'sell *'], if: [{ near: 'odd' }], do: [{ say: '"Pelts I buy, and silver, and what I made myself," says Odd. "The rest you can carry."' }] },
   { on: ['sell', 'sell *'], do: [{ say: 'Nobody here is buying.' }] },
   { on: ['chop', 'chop *'], do: [{ say: 'It does not need chopping, and would not thank you.' }] },
   { on: ['wish', 'wish *'], do: [{ say: 'You wish, briefly and hard. Nothing changes, which is the usual arrangement.' }] },
@@ -1013,10 +1025,13 @@ const telling = (all: Record<string, CharDef>): Record<string, CharDef> =>
     return [id, { ...ch, menu }];
   }));
 
+/** That the Table is a thing of the night is for whoever has been told so, or has read it there. */
+const waitKnot = (awaits: string): { knot?: Cond[]; seen?: string } => (awaits === 'night' ? { seen: 'rune', knot: [{ any: [{ not: { at: ['dolmen'] } }, { quest: 'north', min: 2 }] }] } : {});
+
 /** The waits a button offers, each with what it will cost where there is neither fire nor roof. */
 const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'Wait for daylight', 'wait until daylight'], ['sky', 'Wait for a clear sky', 'wait for a clear sky'], ['view', 'Wait for it to clear', 'wait for it to clear']] as const).flatMap(([awaits, label, say]) => [
-  { label, say, if: [{ awaits }, { snug: true }] },
-  { label: `${label} (it will be cold)`, say, if: [{ awaits }, { snug: false }] },
+  { label, say, if: [{ awaits }, { snug: true }], ...waitKnot(awaits) },
+  { label: `${label} (it will be cold)`, say, if: [{ awaits }, { snug: false }], ...waitKnot(awaits) },
 ]);
 
 export const content: Content = {
@@ -1063,9 +1078,9 @@ export const content: Content = {
     // A fire, and the stuff of something: it can be made.
     { label: 'Make something', say: 'make something', if: [{ make: 'here' }, { calm: true }] },
     // An empty house, or somewhere for one: what can be done to it, for somebody to come and live there.
-    { label: 'Pay them {silver}to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }] },
+    { label: 'Pay them {silver}to leave here', say: 'pay the reavers', if: [{ leaves: 'silver' }], knot: [{ flag: 'knack.silver' }] },
     { label: 'Tell them the news', say: 'tell them the news', if: [{ tidings: 'camp' }] },
-    { label: 'Throw {beast} {meat}', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }] },
+    { label: 'Throw {beast} {meat}', say: 'throw meat to the wolves', if: [{ leaves: 'meat' }], knot: [{ flag: 'knack.meat' }] },
     ...settleOffers,
     // What lives wild: watched, taken when held, snared, fished for, cooked.
     ...wildOffers,

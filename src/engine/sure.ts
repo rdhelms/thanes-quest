@@ -8,7 +8,7 @@ import { Sim } from './sim';
 import type { ItemDef } from './types';
 
 /** Walking, looking, talking and the like: these never cost more than they say. */
-const PLAIN = /^(?:look|examine|read|talk|ask|map|go|leave|ready|cast|strike|guard|step aside|back away|stand your ground|watch|wait|sit|kneel|save|help|quests?|feats|follow)\b/;
+const PLAIN = /^(?:look|examine|read|talk|ask|map|go|leave|ready|cast|strike|guard|step aside|back away|stand your ground|watch|think|wait|sit|kneel|save|help|quests?|feats|follow)\b/;
 
 /** The things of a sort: all the food there is, or this one thing. */
 const like = (sim: Sim, it: ItemDef): string[] => (it.kind === 'food' ? Object.keys(sim.p.inv).filter((id) => sim.content.items[id]?.kind === 'food') : [it.id]);

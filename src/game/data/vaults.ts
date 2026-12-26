@@ -58,6 +58,7 @@ const barrowWay: VaultDef['way'] = {
       { if: [opened], look: 'A barrow: a long mound with a door in its south end, three great stones, two on end and one across. The slab that shut it lies inside, flat, where it fell. A passage goes down into the dark.' },
       { if: [found], look: 'A barrow: a long mound with a door in its south end, three great stones, two on end and one across. A slab fills the door, set in a groove top and bottom. It took a village to put it there.' },
     ],
+    knot: ['dig into the mound'],
     try: ['dig into the mound'],
     tryWhen: [
       { if: [opened], try: ['go into the barrow'] },
@@ -156,6 +157,7 @@ const mineWay: VaultDef['way'] = {
     nouns: ['adit', 'boards'], reach: 40,
     look: 'The mouth of an old working, going into the rock, framed with timbers and boarded across. The nails were driven from the inside: their points come through the boards toward you, bent over. The air that comes out between the boards is warmer than the air out here.',
     lookWhen: [{ if: [unboarded], look: 'The mouth of an old working, framed with timbers, going into the rock. The boards that shut it are gone. The air that comes out of it is warmer than the air out here.' }],
+    knot: ['chop the boards', 'burn the boards'], clue: 'look',
     try: ['chop the boards'],
     tryWhen: [{ if: [unboarded], try: ['go into the adit'] }, { if: [has('flint')], try: ['chop the boards', 'burn the boards'] }],
   },
@@ -230,6 +232,7 @@ const cellarWay: VaultDef['way'] = {
       { if: [dry], look: 'A hatch of boards in the floor of the fallen house, with an iron ring in it, and grass in every crack.' },
       { if: [bared], look: 'A hatch of boards in the floor of the fallen house, with an iron ring in it, and ice in every crack. It is frozen into its frame.' },
     ],
+    knot: ['dig into the snow', 'melt the hatch with the torch', 'chop the hatch', 'light a fire'],
     try: ['dig into the snow'],
     tryWhen: [
       { if: [hatchOpen], try: ['go through the hatch'] },

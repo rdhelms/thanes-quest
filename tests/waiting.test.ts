@@ -3,7 +3,7 @@ import { inLee, kindle, stage, warmth, drift, bite } from '../src/engine/cold';
 import { kindAt, roomOf, wildId } from '../src/engine/frontier';
 import type { Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
-import { game, offered, type } from './helpers';
+import { game, offered, thought, type } from './helpers';
 
 // Waiting: whatever a place wants that only time brings can be waited for by a button there, and a
 // fair try at making somewhere warm is let be one (src/engine/waiting.ts, settle.ts, cold.ts).
@@ -34,7 +34,7 @@ describe('waiting', () => {
   it('is offered at the Giant\'s Table by day, wherever the player stands, and brings the rune', () => {
     const sim = game('dolmen', 30, 170);
     sim.rs.actors = [];
-    expect(offered(sim)).toContain('wait until night');
+    expect(thought(sim)).toContain('wait until night');
     expect(type(sim, 'wait until night').join()).toMatch(/begun to glow/);
     expect(offered(sim)).not.toContain('wait until night');
     sim.p.x = 160, sim.p.y = 136;

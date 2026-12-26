@@ -451,7 +451,7 @@ export class Sim {
   }
   /** A page to read. `heads` are the lines that head a section; a line that is only "\f" starts a new box. */
   /** Something earned, for the page to show, and sound, when there is a quiet moment for it. */
-  gain(e: { k: 'points' | 'feat' | 'rank'; points: number; name?: string; did?: string }): void {
+  gain(e: Omit<Extract<SimEvent, { t: 'gain' }>, 't'>): void {
     this.out.push({ t: 'gain', ...e });
   }
   page(title: string, lines: string[], heads?: number[], board?: Board): void {
@@ -1320,7 +1320,7 @@ export class Sim {
       const from = this.state.room;
       this.enterRoom(to, x, y, dir);
       this.follow(after, from, side, fromX, fromY);
-      if (slipped) this.say(slipped);
+      if (slipped) this.state.flags.slipped = true, this.say(slipped);
       return true;
     };
     if (nx < EDGE) return leave('w', ex.w, PW - EDGE - 2, p.y, 'left');

@@ -29,6 +29,8 @@ export const front: Content = {
   vocab: { verbs: {}, nouns: {}, ignore: [] },
   rooms: { ford: { id: 'ford', name: 'The River Ford', look: '', scene: fordScene } },
   chars: {}, items: {}, enemies: {}, quests: {}, spells: {}, words: {}, perks: [], rules: [], music: {},
+  // Whoever has ended the winter has no snow falling behind the title.
+  calm: [{ flag: 'winter.broken' }],
   cues: { title: '', battle: '', fallback: '' },
   hints: [], fallbacks: [],
 };

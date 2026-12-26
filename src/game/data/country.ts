@@ -139,7 +139,7 @@ export const country: CountryDef = {
     chill: {
       look: '%w is standing as near to the chimney wall as anybody can stand, in every shawl there is, and shaking.',
       told: { marta: '%w was wet through, at %p, and sat down in it. I would have had something to say', halla: 'They\'ve got %w wrapped up like a pudding at %p, and still shivering' },
-      label: 'Give them something that warms', say: 'give them a warming draught', takes: 100,
+      label: 'Give them something for the cold', say: 'give them a warming draught', takes: 100,
       brew: 'warm', cure: ['resin', 'herb'], fire: 2,
       did: {
         draught: ['%w holds the flask in both hands first, for the warmth of the glass, and then drinks it. The shaking goes out of the shoulders, and the hands, and last of all the teeth. "Oh," says %w.'],

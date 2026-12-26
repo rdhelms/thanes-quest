@@ -787,9 +787,11 @@ export class Renderer {
     const bw = 24;
     const step = bw + 14;
     const bx = SW - 3 * step;
-    this.bar(bx, 'H', p.hp, p.maxHp, p.hp < p.maxHp * 0.3 && !p.dead && (shell.uiTick >> 2) & 1 ? UI.white : UI.health, bw);
-    this.bar(bx + step, 'M', p.mp, p.maxMp, UI.mana, bw);
-    this.bar(bx + 2 * step, 'S', p.sp, p.maxSp, UI.stamina, bw);
+    // (And so, more slowly, does whichever a step up in renown has just made longer.)
+    const grew = shell.grew && shell.uiTick < shell.grew.until && (shell.uiTick >> 3) & 1 ? shell.grew.pool : null;
+    this.bar(bx, 'H', p.hp, p.maxHp, grew === 'health' || (p.hp < p.maxHp * 0.3 && !p.dead && (shell.uiTick >> 2) & 1) ? UI.white : UI.health, bw);
+    this.bar(bx + step, 'M', p.mp, p.maxMp, grew === 'mana' ? UI.white : UI.mana, bw);
+    this.bar(bx + 2 * step, 'S', p.sp, p.maxSp, grew === 'stamina' ? UI.white : UI.stamina, bw);
   }
 
   /**

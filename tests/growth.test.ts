@@ -5,7 +5,7 @@ import { howMany, priceOf } from '../src/engine/price';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
-import { game, offered, played, type } from './helpers';
+import { game, offered, played, thought, type } from './helpers';
 
 // How the hero grows by what is done, what silver is for, and getting by without a fight.
 
@@ -165,7 +165,7 @@ describe('those who can be got to leave without a fight', () => {
   it('offers it to somebody who only taps', () => {
     const sim = game(CAMP, 40, 160);
     sim.p.gold = 30;
-    const line = offered(sim).find((l) => /pay|leave/.test(l))!;
+    const line = thought(sim).find((l) => /pay|leave/.test(l))!;
     expect(line).toBeTruthy();
     tap(sim, line);
     const again = offered(sim).find((l) => /pay|leave/.test(l))!;

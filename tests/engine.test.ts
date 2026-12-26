@@ -14,7 +14,7 @@ import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
 import { tellings } from '../src/engine/glimpse';
 import { landHears } from '../src/engine/outlook';
-import { game, offered, says, type, walk } from './helpers';
+import { game, offered, says, thought, type, walk } from './helpers';
 
 function memoryStore(): { get(k: string): string | null; set(k: string, v: string): void } {
   const m = new Map<string, string>();
@@ -2374,7 +2374,7 @@ describe('the fourth word', () => {
   it('can be waited for, under the capstone, as the place says', () => {
     const sim = game('dolmen', 160, 136);
     expect(sim.daylight()).toBe(1);
-    expect(offered(sim)).toContain('wait until night');
+    expect(thought(sim)).toContain('wait until night');
     expect(type(sim, 'wait until night').join(' ')).toContain('something has begun to glow');
     expect(sim.daylight()).toBeLessThan(0.35);
     expect(type(sim, 'look')[0]).toContain('a rune has lit');

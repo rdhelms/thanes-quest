@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { holdAt, isPass, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { all } from '../src/engine/rules';
 import { content } from '../src/game/content';
-import { game, offered, says, type } from './helpers';
+import { game, offered, says, thought, type } from './helpers';
 
 /**
  * The second story, and the road it takes, say what is so: what is told and what happens agree.
@@ -129,6 +129,9 @@ describe('the second story', () => {
     tree.state.flags['tree.cut'] = true;
     expect(offered(tree)).not.toContain('cut rope');
     const table = thane('dolmen', 160, 136);
+    // (That there is anything to wait for is written there, and is offered to whoever has read it.)
+    expect(offered(table)).not.toContain('wait until night');
+    type(table, 'read rune');
     expect(offered(table)).toContain('wait until night');
     table.teach('word:sol');
     expect(offered(table)).not.toContain('wait until night');
@@ -177,7 +180,7 @@ describe('the sun\'s name, said in the hollow', () => {
   it('leaves a coal that is as warm as it is said to be, and a boy who can be lifted by a tap', () => {
     const sim = hollow();
     expect(offered(sim)).toContain('use ember');
-    expect(offered(sim)).toContain('take the boy');
+    expect(thought(sim)).toContain('take the boy');
     // Breathed on beside him, the coal reminds whoever holds it what it can carry.
     expect(type(sim, 'breathe on the coal').join(' ')).toContain('You look at the boy');
     expect(sim.state.room).toBe('hollow');

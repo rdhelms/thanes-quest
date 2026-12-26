@@ -45,6 +45,8 @@
 #phone .mp i { background: linear-gradient(#77a6f5, #3f6ad0); }
 #phone .arms .hit.tired svg { opacity: 0.4; }
 #phone .gauge.low { animation: low 0.7s infinite alternate; }
+#phone .gauge.grew { animation: grew 0.5s infinite alternate; }
+@keyframes grew { to { box-shadow: 0 0 0 3px var(--gold); } }
 @keyframes low { to { box-shadow: 0 0 0 3px #ff9c8f; } }
 #phone .boons { font-size: 13px; line-height: 1.3; font-weight: 600; text-shadow: 0 1px 3px #000; }
 #phone .tools { display: flex; gap: 7px; pointer-events: auto; }
@@ -206,14 +208,13 @@
 #phone .tile.on { box-shadow: inset 0 0 0 2px var(--gold); }
 #phone .tile.down { background: rgba(255, 255, 255, 0.18); }
 #phone h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 700; color: var(--dim); }
-#phone .renown { padding: 13px 15px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); }
+#phone .renown { margin-top: 8px; padding: 13px 15px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); }
 #phone .renown > div:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 #phone .renown > div > b { font-size: 19px; color: var(--gold); }
 #phone .renown p { font-size: 14px; color: var(--dim); }
-#phone .renown.owed { box-shadow: inset 0 0 0 2px var(--gold); }
-#phone .renown h3 { margin: 12px 0 8px; font-size: 17px; }
-#phone .renown .acts { margin: 0; padding: 0; flex-wrap: nowrap; }
-#phone .renown .act { flex: 1 1 0; padding: 6px 4px; }
+#phone .where { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 15px; color: var(--dim); }
+#phone .where svg { flex: none; width: 18px; height: 18px; }
+#phone .done[hidden] { display: none; }
 #phone .along { height: 8px; margin: 8px 0; border-radius: 4px; background: rgba(255, 255, 255, 0.13); overflow: hidden; }
 #phone .along i { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
 #phone .row.feats { margin-top: 8px; background: rgba(255, 255, 255, 0.07); }
@@ -232,8 +233,6 @@
 #phone .feat p { font-size: 15px; line-height: 1.35; color: var(--dim); }
 #phone .feat > em { font-style: normal; font-weight: 700; color: var(--dim); }
 #phone .feat.got > em { color: var(--gold); }
-#phone .count { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); }
-#phone .count .along { flex: 1; height: 6px; margin: 5px 0; }
 #phone .none { color: var(--dim); padding: 20px 0; }
 #phone .row.on { background: rgba(255, 255, 255, 0.07); margin-bottom: 8px; }
 #phone .thing { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }

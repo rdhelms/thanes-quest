@@ -12,7 +12,7 @@ import { ICONS } from './engine/icons';
 import { PALETTE, spriteColour } from './engine/palette';
 import type { Renderer } from './engine/render';
 import { PH, footOf } from './engine/scene';
-import { REWARD, feats, fresh, inText, renown, tasks, type Feat, type Task } from './engine/goals';
+import { LEADS, MARKS, feats, fresh, inText, marks, renown, tasks, type Feat, type Task } from './engine/goals';
 import type { Modal, Offer, Shell } from './engine/shell';
 import type { ItemDef, PlayerState } from './engine/types';
 import { atHand } from './athand';
@@ -171,14 +171,19 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     b.setAttribute('aria-label', n ? `${name}, ${count ? `${n} new` : 'something new'}` : name);
   };
   const badges = (): void => {
-    // (While something big is going on none is put up; one that has been looked at still goes.)
-    const { sim, hushed } = shell;
-    const mark = (b: HTMLElement, n: number, name: string, count = false): void => void ((!hushed || !n) && badge(b, n, name, count));
-    mark(toQuests, fresh(sim, 'quests').length + renown(sim).owed, 'Quests', true);
+    // (None is put up until the player has walked on from what was last said; one that has been looked at still goes.)
+    const { sim, settled } = shell;
+    const mark = (b: HTMLElement, n: number, name: string, count = false): void => void ((settled || !n) && badge(b, n, name, count));
+    mark(toQuests, fresh(sim, 'quests').length, 'Quests', true);
     mark(toBag, fresh(sim, 'bag').length, 'Bag');
     mark(toMap, fresh(sim, 'map').length, 'Map');
   };
   everySoOften(250, () => !shell.modal && badges());
+  // What a step up in renown has added to, for as long as it takes to see it grow.
+  everySoOften(250, () => {
+    const now = shell.grew && shell.uiTick < shell.grew.until ? shell.grew.pool : null;
+    for (const [pool, g] of [['health', hp], ['stamina', sp], ['mana', mp]] as const) g.classList.toggle('grew', pool === now);
+  });
   const boss = el('div', 'boss', el('b'), el('div', 'gauge hp', el('i')));
   const place = el('div', 'place');
   // In a fight that is waiting for the player, that it is.
@@ -456,53 +461,43 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     shell.submit(line, 'offered');
   };
 
-  /** What a reward would add to, as it stands, and what more of it is for. */
-  const POOL = { health: (p: PlayerState) => p.maxHp, stamina: (p: PlayerState) => p.maxSp, mana: (p: PlayerState) => p.maxMp };
-  const DOES = { health: 'take more blows', stamina: 'fight for longer', mana: 'cast more spells' };
-
-  /** What there is to do: how far the player's name has got, what they are about, and what they could take up. */
+  /** What there is to do: what they are about and where it goes on, what they could take up, and, under it, how far their name has got. */
   const buildQuests = (m: Page): Node[] => {
     const { sim } = shell;
     const r = renown(sim);
     const { open, leads, done } = tasks(sim);
-    const news = new Set(m.board!.fresh.map((k) => k.split(':')[0]));
-    const again = (): void => {
-      const at = box.querySelector('.words')?.scrollTop ?? 0;
-      box.replaceChildren(...buildQuests(m));
-      box.querySelector('.words')!.scrollTop = at;
-    };
+    const news = new Set(m.board!.fresh);
     const card = (t: Task): HTMLElement =>
-      el('div', 'quest', el('h3', '', t.name, ...(news.has(t.id) ? [el('em', 'new', 'New')] : [])), el('p', '', t.text), ...(t.marked ? [button('link', instead(m, 'map'), glyph('map'), 'Show on the map')] : []));
-    const got = feats(sim).filter((f) => f.got).length;
-    const known = el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and choose a reward` : 'Nobody is better known.'));
-    if (r.owed) {
-      known.classList.add('owed');
-      known.append(el('h3', '', r.owed > 1 ? `Choose a reward (${r.owed} waiting)` : 'Choose a reward'), el('div', 'acts', ...(['health', 'stamina', 'mana'] as const).map((k) => button('act main', () => (shell.claim(k), again()), upper(k), el('small', '', `${POOL[k](sim.p)} to ${POOL[k](sim.p) + REWARD}`), el('small', '', DOES[k])))));
-    }
+      el('div', 'quest', el('h3', '', t.name, ...(news.has(t.id) ? [el('em', 'new', 'New')] : [])), el('p', '', t.text), ...(t.where ? [t.at && sim.sentTo(t.at) ? button('link', instead(m, 'map'), glyph('map'), t.where) : el('p', 'where', glyph('map'), t.where)] : []));
+    const also = marks(sim).slice(0, MARKS);
+    // What is over is put away, and can be got out.
+    const over = el('div', 'done');
+    over.hidden = true;
+    over.append(...done.map((t) => el('div', 'quest over', glyph('check'), el('h3', '', t.name))));
+    const fold = button('row feats', () => void ((over.hidden = !over.hidden), fold.setAttribute('aria-expanded', String(!over.hidden))), el('span', '', 'Finished'), el('em', '', String(done.length)), glyph('next'));
+    fold.setAttribute('aria-expanded', 'false');
+    const got = feats(sim).length;
     return [
       head('Quests', '', m, shell.backToMenu),
-      el('div', 'words', known, button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', `${got} of ${feats(sim).length}`), glyph('next')),
+      el('div', 'words',
         ...(open.length ? [el('h4', '', 'Under way'), ...open.map(card)] : []),
-        ...(leads.length ? [el('h4', '', 'Worth looking into'), ...leads.map(card)] : []),
-        ...(open.length || leads.length ? [] : [el('p', 'none', sim.text('noQuests'))]),
-        ...(done.length ? [el('h4', '', 'Done'), ...done.map((t) => el('div', 'quest over', glyph('check'), el('h3', '', t.name)))] : [])),
+        ...(leads.length ? [el('h4', '', 'Worth looking into'), ...leads.slice(0, LEADS).map(card)] : []),
+        ...(leads.length > LEADS ? [el('p', 'none', sim.text('moreLeads', String(leads.length - LEADS)))] : []),
+        ...(open.length || leads.length ? [] : [el('p', 'none', sim.text(done.length ? 'questsDone' : 'noQuests'))]),
+        ...(also.length ? [el('h4', '', 'Also on your map'), ...also.map((t) => el('p', 'where', glyph('map'), t))] : []),
+        ...(done.length ? [fold, over] : []),
+        ...(got ? [button('row feats', instead(m, 'feats'), el('span', '', 'Achievements'), ...(fresh(sim, 'feats').length ? [el('em', 'new', 'New')] : []), el('em', '', String(got)), glyph('next'))] : []),
+        el('div', 'renown', el('div', '', el('b', '', r.title), el('span', '', `${r.points} renown`)), bar(r.points - r.from, (r.to ?? r.points) - r.from), el('p', '', r.next ? `${r.to! - r.points} more to be ${inText(r.next)}, and a little stronger for it` : 'Nobody is better known.'))),
     ];
   };
 
-  /** Every feat: the ones done first, newest of all at the head, then the nearest to being done. */
+  /** Every feat done, the newest at the head; and of the rest, only that there are some. */
   const buildFeats = (m: Page): Node[] => {
     const all = feats(shell.sim);
     const news = new Set(m.board!.fresh);
-    const near = (f: Feat): number => (f.of ? f.n! / f.of : 0);
-    const got = all.filter((f) => f.got).sort((a, b) => Number(news.has(b.id)) - Number(news.has(a.id)));
-    const rest = all.filter((f) => !f.got).sort((a, b) => Number(a.name === '???') - Number(b.name === '???') || near(b) - near(a));
     const line = (f: Feat): HTMLElement =>
-      el('div', f.got ? 'feat got' : 'feat', el('div', 'medal', glyph(f.got ? 'trophy' : f.name === '???' ? 'lock' : 'trophy')),
-        el('div', '', el('h3', '', f.name, ...(news.has(f.id) ? [el('em', 'new', 'New')] : [])), el('p', '', f.text), ...(f.of && !f.got ? [el('div', 'count', bar(f.n!, f.of), `${f.n} of ${f.of}`)] : [])), el('em', '', `+${f.points}`));
-    return [
-      head('Achievements', `${got.length} of ${all.length} done`, m, shell.backToMenu),
-      el('div', 'words', ...got.map(line), ...(rest.length ? [el('h4', '', 'Still to do'), ...rest.map(line)] : [])),
-    ];
+      el('div', 'feat got', el('div', 'medal', glyph('trophy')), el('div', '', el('h3', '', f.name, ...(news.has(f.id) ? [el('em', 'new', 'New')] : [])), el('p', '', f.text)), el('em', '', `+${f.points}`));
+    return [head('Achievements', '', m, shell.backToMenu), el('div', 'words', ...all.map(line), el('p', 'none', shell.sim.text(all.length ? 'featsMore' : 'noFeats')))];
   };
 
   /** The ways out, to the rest of Daventry and to the source: on the title and at the foot of the menu, as they are beside the bag and the menu where there is a keyboard. */
@@ -807,7 +802,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       text(boons, renderer.boons(shell.view).map(([t]) => t).join(', '));
       // Walking behind the buttons over the thumbs, the hero shows through them. (Where they are is
       // measured only when it can have changed: to measure is to have the page laid out again.)
-      const walks = p.act === 'walk' && !m;
+      // Not while they are being read to choose from: with the whole list open, or the fight waiting for an answer.
+      const walks = p.act === 'walk' && !m && !all && !shell.yourMove;
       const stands = `${root.className}/${stage.className}/${size.visible}/${size.ground}/${inRow}`;
       if (walks && stands !== stood) (stood = stands), (areas = [deeds, write].map((e) => ({ left: e.offsetLeft, top: e.offsetTop, right: e.offsetLeft + e.offsetWidth, bottom: e.offsetTop + e.offsetHeight })));
       const point = size.ground / (renderer.extra.up + PH);
@@ -853,12 +849,12 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
           plus.replaceChildren(el('span', '', glyph('star'), `+${gain.points} renown`));
           prizeTill = shell.uiTick + 12;
         } else {
-          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? (gain.did ? 'Achievement' : 'Achievements') : 'Renown'), el('b', '', gain.k === 'feat' ? gain.name! : `You are now ${inText(gain.name!)}`), el('small', '', gain.k === 'feat' ? [gain.did, `+${gain.points} renown`].filter(Boolean).join(' ') : `Choose a reward in Quests: +${REWARD} health, stamina or mana, for good`)));
+          prize.replaceChildren(el('div', 'medal', glyph(gain.k === 'feat' ? 'trophy' : 'star')), el('div', '', el('small', '', gain.k === 'feat' ? (gain.did ? 'Achievement' : 'Achievements') : 'Renown'), el('b', '', gain.k === 'feat' ? gain.name! : `You are now ${inText(gain.name!)}`), el('small', '', gain.k === 'feat' ? [gain.did, `+${gain.points} renown`].filter(Boolean).join(' ') : gain.did ?? '')));
           prize.classList.add('show');
           prizeTill = prizeShown = shell.uiTick + 70;
         }
       }
-      if (prizeShown && (shell.uiTick >= prizeShown || m)) prize.classList.remove('show'), (prizeShown = 0);
+      if (prizeShown && (shell.uiTick >= prizeShown || m || shell.hushed)) prize.classList.remove('show'), (prizeShown = 0);
       if (held) walked = true;
       stage.classList.toggle('new', !walked && shell.sim.state.tick < 400);
     },

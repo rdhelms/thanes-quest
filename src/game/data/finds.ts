@@ -70,6 +70,7 @@ const icebox: FindDef = {
       { if: [burst], look: 'Staves, a lid and a band of iron, scattered over the snow with the ice they were frozen in. It was a box.' },
       { if: [THAW], look: '{look} The ice round it has gone soft and grey, and is running at the edges.' },
     ],
+    knot: ['light a fire', 'hack at the ice'],
     try: ['open the box', 'hack at the ice'],
     tryWhen: [
       { if: [{ any: [opened, burst] }], try: [] },
@@ -269,6 +270,7 @@ const bundle: FindDef = {
       { if: [felled], look: 'The pine lies where it fell, with the cord still tied to its bough. It was a good tree.' },
       { if: [down], look: 'A cord, hanging from a high bough, cut a hand\'s width above the knot. You have what was on the end of it.' },
     ],
+    knot: ['shoot the bundle', 'chop down the tree'], clue: 'look',
     try: ['climb the tree'],
     tryWhen: [
       { if: [got], try: [] },
@@ -401,6 +403,7 @@ const sunk: FindDef = {
       { if: [held], look: 'The box, frozen fast into new white ice with its lid clear of it, like a loaf in a pan. It is not going anywhere now, and neither is anything in it.' },
       { if: [up], look: 'A box, lashed to a broken sledge-rail, turning slowly in a hole of black water among plates of broken ice. It is low in the water, and getting lower.' },
     ],
+    knot: ['break the ice'],
     try: ['break the ice'],
     tryWhen: [
       { if: [taken], try: [] },
@@ -510,6 +513,7 @@ const store: FindDef = {
     nouns: ['cairn', 'menhir'],
     look: 'A heap of stones, each as much as you could lift, fitted close so that a fox could not get its nose in: the way hunters put by what they cannot carry.',
     lookWhen: [{ if: [lifted], look: 'Stones, thrown about, with a hollow in the middle where something was kept. You have it.' }],
+    knot: true, clue: 'look',
     try: ['lift the stones off'],
     tryWhen: [{ if: [lifted], try: [] }],
   },

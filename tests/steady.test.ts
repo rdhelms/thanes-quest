@@ -3,6 +3,7 @@ import { Shell } from '../src/engine/shell';
 import type { ActorState } from '../src/engine/types';
 import { places, GRACE, Steady, type Spot } from '../src/steady';
 import { behaviours } from '../src/game/behaviours';
+import { release } from '../src/engine/knots';
 import { content } from '../src/game/content';
 import { game } from './helpers';
 
@@ -145,6 +146,9 @@ describe('a button that would spend what is scarce', () => {
 
   it('asks before the coal is given away for good', () => {
     const s = shell('hollow', { ember: 1 }, { 'winter.broken': false, 'gate.open': true, 'hollow.seen': true, 'hollow.joined': true }, 136, 140);
+    // (That it is hers is for the player to see: the button comes when it has been thought of.)
+    expect(s.suggest().some((o) => /to her/.test(o.label))).toBe(false);
+    release(s.sim, ['give the coal to her']);
     const give = s.suggest().find((o) => /coal to her/.test(o.label));
     expect(give).toBeTruthy();
     s.submit(give!.line, 'offered');

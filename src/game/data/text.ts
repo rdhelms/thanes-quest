@@ -57,6 +57,7 @@ export const text: Record<string, string> = {
   shrug: 'That gets you a blank look.',
   emptyHanded: 'Nothing but the clothes you stand in.',
   noQuests: 'Nobody has asked anything of you yet.',
+  questsDone: 'You have done what was asked of you. Nobody is asking for anything more just now.',
   noNotes: 'Nothing yet. What you find out about plants, animals, houses and making things is written down here.',
   useWhat: 'With what?',
   verbWhat: '%s what?',
@@ -114,10 +115,18 @@ export const text: Record<string, string> = {
   featDone: 'Achievement: %s. %d +%n renown.',
   featsDone: 'Achievements: %s. +%n renown.',
   perkNew: 'New perk, %s: %t',
-  featSecret: 'A secret. Nobody will tell you how.',
-  rankUp: 'You are now %s. QUESTS has a reward for you to choose: more health, stamina or mana, for good.',
-  rewardOwed: 'You have a reward to choose. Type CLAIM HEALTH (to take more blows), CLAIM STAMINA (to strike and guard for longer) or CLAIM MANA (to cast more spells) for %s more of it, for good.',
-  rewarded: 'Your %s goes up to %n.',
+  rankUp: 'Your name has gone ahead of you: you are %s now. %d',
+  rewarded: '%s, for good.',
+  rewardsHad: 'There is nothing to claim. What a good name brings you, you have already: %s, for good.',
+  rewardsLate: 'You had rewards waiting to be claimed. They are yours without asking now: %s',
+  // The list of quests: where each goes on, and what is not set out in full.
+  where: 'Where: %s.',
+  whereHere: 'Right here',
+  whereBy: 'close by',
+  moreLeads: 'And there are others with something to ask (%s more).',
+  featsHad: 'Achievements: %s. Type ACHIEVEMENTS to read them.',
+  noFeats: 'Nothing yet. They are for things done, found and thought of, and nobody will tell you what.',
+  featsMore: 'There are others. Nobody will tell you what for.',
   // The barrow in the valley, which one person does not open, and where there is one that one person can.
   'mound.veth': 'VETH. The great stone rocks a finger\'s breadth in its bed, and settles back. One word is not a village. It is opened spring and autumn, and for the dead, and nobody living has any business in there before that.',
   'mound.push': 'You put your shoulder to the slab. It does not move. It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands.',
@@ -128,7 +137,7 @@ export const text: Record<string, string> = {
   'sure.last': 'That is the only %s you have.',
   'sure.silver': 'That will cost you %s of your %n silver.',
   'sure.no': 'Not now',
-  noReward: 'There is no reward waiting for you. Renown earns them: finish quests and achievements.',
+  noReward: 'There is nothing to claim. As your name gets about it does you good by itself: a little more health, stamina or mana each time, for good.',
   // The Elder's work. {bounty.x} is filled in from what she has asked for.
   'bounty.offer.camp': '"Reavers have made a camp at a place the trappers call {bounty.name}, and every week they come a little nearer. I won\'t have them at my doors in the spring. See to it, and there\'s {bounty.pay} silver for you."',
   'bounty.offer.bier': '"Reavers have been sitting at a place the trappers call {bounty.name} for a fortnight. They have a sledge with them. They don\'t raid, and they don\'t move on, and the trapper who saw them says they take turns sitting by the sledge, as if there were somebody ill on it." She bites off a thread. "I don\'t like what I don\'t understand at my doors. Find out what they want, and see to it, and there\'s {bounty.pay} silver for you."',
@@ -257,6 +266,7 @@ export const text: Record<string, string> = {
   weighStore: 'It is not going anywhere, and neither is anything you put in it.',
   weighWhat: 'You could not lift that to weigh it if you tried.',
   questStart: 'New quest: %s.',
+  questsStart: 'New quests: %s.',
   questDone: 'Quest complete: %s.',
   castWhat: 'Cast what? You have to name the spell.',
   healOther: 'MEND puts back whoever says it. There is no saying it for somebody else, and you keep your breath.',
@@ -313,7 +323,7 @@ export const text: Record<string, string> = {
     'What can be done where you stand is offered on the right. Once you have a weapon it is under your right thumb, with your guard beside it.\n\n' +
     'A fight waits for you: nothing moves until you do. (Settings can change that.) Read what a foe is doing, at the top of the screen. The shield turns a quick blow and leaves them open; step aside from a heavy one, which would go through it. The buttons over the sword say what else can be done, and what it costs. Many fights can be ended without a blow.\n\n' +
     'Out past the valley the cold gets in, faster at night and further out: frost creeps in at the edges of the screen as it does. Make a fire, or get under a roof, or go home; sleep by a fire to see a night out. Furs worn keep some of it off.\n\n' +
-    'At the top are your quests, your bag, the map, which marks where you have been sent with a gold flag, and the menu. A red mark on any of them means there is something new in it. Quests has what you have been asked to do, who else has something to ask, your achievements, and the rewards that renown earns you; the menu has your character, your journal, saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
+    'At the top are your quests, your bag, the map, which marks where you have been sent with a gold flag, and the menu. A red mark on any of them means there is something new in it. Quests has what you have been asked to do, who else has something to ask, and where to go for each of them, and your achievements; the menu has your character, your journal, saving, and Settings, which can make fights and the cold gentler or stop the anonymous play statistics the game sends. Send feedback, there, goes to whoever makes the game.\n\n' +
     'Type does all of that and more: LOOK AT SIGN, ASK ELDER ABOUT BARROW, and a good many things no button offers. The world waits while you type.',
 };
 
