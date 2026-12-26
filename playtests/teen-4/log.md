@@ -98,3 +98,6 @@ folder (screenshots called things like "hanging tree", "far road", "first settle
 
 ## First hour
 Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol. If I'd paid I would NOT ask for a refund because of the dog and Gorm. But if a friend was watching over my shoulder they'd have gone "is it just talking?" An hour and I haven't fought one single thing. I've got a hatchet, a bow and a fire spell and nothing to use them on. The pictures and jokes are carrying it. Would a parent get it for $5? Maybe, I'd have to argue for it.
+- "I must have been a sight, mind. In my shirt." And then, to nobody, "I'd have laughed." ok this is really good. Passing on little messages is a thing in this game and I love it.
+- DOESN'T FIT (just noticed): the moon was big and round over the hermit's hut, and a few hours later the same night it's a thin crescent. Lol. (Maybe a new night? felt like the same one.)
+- A note faded before I could read it, something "Dealing: paid the full price for everything you sell". Did I just get a perk? I've never sold anything. These notes go too fast when I'm walking.
