@@ -407,9 +407,8 @@ the game:
   season. The picture keeps up: the snow goes, grass and barley come, leaves turn, and it snows again
   (`src/engine/thaw.ts` for the ground, `yearly.ts` for what each season brings). `npm run qa -- drawn dir`
   holds every place, in each season and state, against what is said of it.
-- **Faces, not in the live game yet.** `npm run dev` shows whoever is speaking beside their words, painted
-  in code from parts, and changed by how things stand with them: cold, grief, relief, the years. They wait
-  to be looked over (the line that fetches `src/game/faces.ts` in `src/main.ts`). Whose is whose is in
+- **People have faces.** Whoever is speaking is shown beside their words, painted in code from parts, and
+  changed by how things stand with them: cold, grief, relief, the years. Whose is whose is in
   `src/game/data/faces.ts`; anybody not in it has a face made from their figure.
   `npm run qa -- faces dir` reads what everybody says, and fails if a face gives it the lie.
 - **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
@@ -489,7 +488,7 @@ dependency is Sentry's browser SDK, for crash reports.
 (`src/game/front.ts`). The whole of the game (`src/whole.ts`) and what is under the ground
 (`src/game/under.ts`), and what goes on once the story is over (`src/game/after.ts`), follow at
 once, while those are read; then the words and pictures of the spring and after
-(`src/game/spring.ts`), the map and the crash reports.
+(`src/game/spring.ts`), people's faces (`src/game/faces.ts`), the map and the crash reports.
 All of them come within the first seconds, wanted or not, so an open page plays on with the line
 lost. Nothing in the world moves while a part it needs is missing: the player is told, and it is asked
 for again until it comes (`src/parts.ts`; `wanting` in `src/engine/shell.ts`). What each part may weigh

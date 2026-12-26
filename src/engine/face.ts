@@ -139,11 +139,11 @@ const MOODS: Record<Mood, { inner: number; brow: number; lid: number; mouth: num
 const CLOSE: Partial<Record<RampName, RampName>> = { skin: 'flesh', brown: 'chestnut', red: 'ginger' };
 
 /**
- * A grin, and a child's: the corners a row up, one band of teeth, the dark under it, and the lower lip.
+ * A grin, and a child's: the corners a row up, one band of teeth, the red under it, and the lower lip.
  * It is set down whole. A curve worked out at this size comes out as fangs, or as a face on a button.
  */
-const GRIN = ['o       o', ' dTTTTTd ', '  ddddd  ', '   lll   '];
-const SMALL_GRIN = ['o     o', 'dTTTTTd', ' ddddd ', '  lll  '];
+const GRIN = ['o       o', ' dTTTTTd ', '  drrrd  ', '   lll   '];
+const SMALL_GRIN = ['o     o', 'dTTTTTd', ' drrrd ', '  lll  '];
 
 const has = (s: FaceSpec, m: Mark): boolean => !!s.marks?.includes(m);
 
@@ -377,7 +377,7 @@ export function portrait(s: FaceSpec, mood: Mood = 'plain', behind: Behind = 'ro
   const grin = new Set<number>();
   if (mood === 'glad') {
     const rows = s.small ? SMALL_GRIN : GRIN;
-    const key: Record<string, [number, number]> = { d: [skin, 0.1], o: [skin, 0.3], l: lips > 1 ? [R.blush, 0.34] : [skin, light - 0.2], T: [R.cream, 0.86] };
+    const key: Record<string, [number, number]> = { d: [skin, 0.1], o: [skin, 0.3], l: lips > 1 ? [R.blush, 0.34] : [skin, light - 0.2], T: [R.cream, 0.86], r: [R.blush, 0.02] };
     const x0 = Math.floor(cx - 0.5) - (rows[0].length - 1) / 2, y0 = my - 1;
     S.stamp(x0, y0, rows, key);
     rows.forEach((r, y) => [...r].forEach((c, x) => c !== ' ' && grin.add((y0 + y) * FW + x0 + x)));
