@@ -1947,6 +1947,8 @@ export interface Content {
   /** Things worth having done, listed (once done) by the DEEDS command. {flag.name} is filled in. */
   deeds?: { if?: Cond[]; text: string }[];
   feats?: FeatDef[];
+  /** By person: words for what they cannot be doing while something is so, left out of what is said of them (see Sim.seemly). */
+  doing?: Record<string, { if: Cond[]; not: RegExp }[]>;
   /** Places and hours where nobody jokes: while any of these is so, a stock line that is one is said another way
    * (`starts`: known by how it begins, since what follows names the thing). */
   grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string> };

@@ -107,6 +107,8 @@ export function pointOut(sim: Sim, id: string): void {
 
 /** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
 export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
+  const busy = sim.busy(def);
+  if (busy) return sim.say(busy, def.name), true;
   const say = (text: string): true => (sim.say(text, def.name), true);
   const w = word.toLowerCase().replace(/'s$/, '');
   // (A dog has nothing to say to it, and shows as much.)

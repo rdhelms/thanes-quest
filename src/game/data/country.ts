@@ -190,7 +190,7 @@ export const country: CountryDef = {
       seen: /^(?:stool|stick)$/,
       told: { marta: '%w has not been sleeping, at %p. I know what that does', halla: '%w looks like a week of washing. There\'s no sleep to be had at %p' },
       label: 'Give them something to sleep', say: 'give them a calming draught', takes: 100,
-      brew: 'still', cure: ['herb', 'reed'],
+      brew: 'still', cure: ['herb', 'reed'], sleeps: true,
       did: {
         draught: ['%w drinks it to be polite. By the time you have got the stopper back in, %w is asleep on the stool, bolt upright, and you put a blanket round the whole of it.'],
         iska: ['ISKA, no louder than a breath. The door stops creaking. The trees stop. For the first time in days there is nothing whatever to listen to, and %w is asleep before it starts again.'],
@@ -321,6 +321,7 @@ export const country: CountryDef = {
   },
   words: {
     cure: 'What people say is good for it: %a and %b, brewed together.',
+    asleep: '%w is asleep on the stool, bolt upright, under a blanket. You leave it that way.',
     noBrew: 'It is a draught that %s they want. You have none on you.',
     noGoods: 'You have nothing on you that would do.',
     more: '%w thanks you for that, and it helps. It is not quite enough.',

@@ -794,8 +794,8 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       else if (!who && verb === 'ask' && nouns.length) wonder(sim, nouns[nouns.length - 1]);
       else if (!who) sim.say(sim.text('talkNoOne'));
       else if (needNear(who.actor.x, who.actor.y, 48, sim.across(who.actor))) {
-        const busy = verb === 'ask' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
-        if (busy) { sim.say(busy.say, who.def.name); return true; }
+        const busy = verb === 'ask' ? sim.busy(who.def) : sim.asleep(who.def.id);
+        if (busy) { sim.say(busy, who.def.name); return true; }
         // Whoever is spoken to is who answers, with others standing nearer or not.
         if (sim.talking !== who.def.id && sim.content.settle?.talk.manner[who.def.id]) sim.talking = who.def.id;
         // What they have heard since, or have to ask, comes before what they always say.
@@ -1801,8 +1801,8 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
   }
   if (!who || !d) return false;
   // Somebody busy (asleep, say) is let be, whatever is done.
-  const busy = who.k === 'char' ? who.def.busy?.find((b) => all(sim, b.if)) : undefined;
-  if (busy) return void sim.say(busy.say, who.def.name), true;
+  const busy = who.k === 'char' ? sim.busy(who.def) : undefined;
+  if (busy) return void sim.say(busy, who.def.name), true;
   // Their own answer to the verb (done with this thing, or its kind of thing, before any other), or to its kin, or to anything, whichever has something to say as things stand.
   const own = verb === 'give' ? carriedItem(sim, nouns[0]) : null;
   const what = own?.k === 'item' ? own.def : undefined;

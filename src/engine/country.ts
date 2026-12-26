@@ -87,6 +87,8 @@ export interface NeedDef {
   taught?: string[];
   /** What is told of doing it, by each way it can be done. */
   did: Partial<Record<How, string[]>>;
+  /** Whoever it is seen to for goes straight to sleep: there are no thanks till morning. */
+  sleeps?: true;
   /** How many mornings it goes on, left alone. */
   lasts: number;
   /** What is told of it then: seen to by a neighbour (%n), or not. */
@@ -127,7 +129,7 @@ export interface CountryDef {
   carries: { look: string; load: Record<Want, string> };
   /** The two who say outright what is wanted: how they begin. */
   tells: Told;
-  words: Record<'cure' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
+  words: Record<'asleep' | 'cure' | 'noBrew' | 'noGoods' | 'more' | 'loadKeep' | 'gift' | 'noWood' | 'noDraught' | 'near' | 'freed' | 'marta' | 'martaNone' | 'martaMore' | 'page' | 'away' | 'keep' | 'led' | 'day' | 'since', string> & { nth: string[] };
 }
 
 let D: CountryDef;
@@ -627,7 +629,8 @@ function see(sim: Sim, how: How, given?: string): boolean {
   settle(sim, h, need, true);
   sim.sound('take');
   sim.muster();
-  if (sim.rs.actors.some((a) => a.id === `npc:${h.who}`)) sim.say(`${said}\n\n${thank(sim, h, def.goods)}`);
+  if (def.sleeps) sim.state.flags[`asleep.${h.who}`] = num(sim, 'year.day');
+  if (!def.sleeps && sim.rs.actors.some((a) => a.id === `npc:${h.who}`)) sim.say(`${said}\n\n${thank(sim, h, def.goods)}`);
   else {
     sim.state.flags[`owed.${h.id}`] = true;
     sim.say(said);

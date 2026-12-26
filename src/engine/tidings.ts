@@ -379,7 +379,7 @@ function meant(sim: Sim, who: Listener, text: string, form: Form): Tiding | null
 /** Something they do not know and would want to, that asking them about a thing comes to telling them: it is the hero who has seen it. */
 export function askedNews(sim: Sim, def: CharDef, what: string, actor?: ActorState): boolean {
   const d = sim.content.tidings;
-  if (!d || def.busy?.some((b) => all(sim, b.if))) return false;
+  if (!d || sim.busy(def)) return false;
   const who = person(sim, def, actor);
   const fact = meant(sim, who, what, 'about');
   if (!fact || !cares(d, who, fact) || wasTold(sim, who, fact) || knew(sim, who, fact) || theirs(sim, who, fact, false)) return false;
@@ -413,7 +413,7 @@ function named(sim: Sim, phrase: string | undefined): Listener | undefined {
 /** What somebody says as the player takes their leave of them. */
 export function goodbye(sim: Sim, id: string): string {
   const def = sim.content.chars[id];
-  return def.busy?.find((b) => all(sim, b.if))?.say ?? (sim.content.voices?.[id] ? put(sim, person(sim, def), 'bye') : '');
+  return sim.busy(def) ?? (sim.content.voices?.[id] ? put(sim, person(sim, def), 'bye') : '');
 }
 
 /**
@@ -432,8 +432,8 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
     if (beast) return polite[2] ? `thank ${polite[4]}` : line;
     // (Said to nobody by name, with nobody near enough to take it to themselves, it is said to the place.)
     if (!who || (!polite[4] && !(who.actor && sim.within(who.actor.x, who.actor.y, 160)))) return sim.say(d.text[polite[2] ? 'sorry' : 'bye']), null;
-    const busy = who.foe ? undefined : sim.content.chars[who.id].busy?.find((b) => all(sim, b.if));
-    return sim.say(busy?.say ?? put(sim, who, polite[2] ? 'sorry' : 'bye'), who.name), null;
+    const busy = who.foe ? undefined : sim.busy(sim.content.chars[who.id]);
+    return sim.say(busy ?? put(sim, who, polite[2] ? 'sorry' : 'bye'), who.name), null;
   }
   // "Yes", "they did", to somebody who has just asked.
   if (/^\s*(?:(?:say )?(?:yes|yeah|aye|nod)|(?:yes,? )?(?:they|it|he|she) (?:did|was|were|is|are|has|have|had))[\s.!]*$/i.test(line) && sim.spoken[0]?.includes('?')) {
@@ -499,7 +499,7 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
   const just = owns.some((b) => justSaid(sim, b.say));
   // Their own doings are no news to them, and they are not asked who they are instead.
   const own = !fact && form === 'that' && !who.foe && d.facts.find((t) => sim.state.flags[`word.f.${t.id}`] && !(t.over && all(sim, t.over)) && theirOwn(sim, who, t) && fits(d, t, what!, form) > 0);
-  if (own && !sim.content.chars[who.id].busy?.some((b) => all(sim, b.if))) {
+  if (own && !sim.busy(sim.content.chars[who.id])) {
     if (!near(who)) return null;
     const key = `word.t.${who.key}|${own.id}`;
     sim.say(put(sim, who, sim.state.flags[key] ? 'still' : 'ack'), who.name);
@@ -515,7 +515,7 @@ export function tellLine(sim: Sim, line: string, afoot = false): string | null {
     return line;
   }
   const def = who.foe ? undefined : sim.content.chars[who.id];
-  if (def?.busy?.some((x) => all(sim, x.if))) return line;
+  if (def && sim.busy(def)) return line;
   if (!near(who)) return null;
   const ask = tell(sim, who, fact, just);
   return ask ?? done(who);

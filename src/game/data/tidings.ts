@@ -146,7 +146,10 @@ export const tidings: TidingsDef = {
       wall: `"All of ours will be there, that ever went out and didn't come back." Marta is counting; you can see it. "Did they look cold?" You say you could not tell. "No," says Marta. "It's a foolish question."`,
       names: `"You finished it for them," says Marta. "And was it swept?" It was. She nods, slowly. "Then somebody else had a broom," she says.`,
       house: `"In his chair, with his boots by the door. And stayed there." Marta thinks about it. "Then he'd nowhere he would sooner be. I'd settle for that."`,
-      roof: `"Good. Everybody should have a door of their own to be cross behind." She sews a stitch. "The bed stays where it is, all the same."`,
+      roof: [
+        { if: [{ flag: 'hearth.lit' }], say: `"Good. Everybody should have a door of their own to be cross behind." She sews a stitch. "The bed stays where it is, all the same."` },
+        { say: `"Good," says Marta. "Everybody should have a door of their own to be cross behind."` },
+      ],
       nick: `"Burning their own houses," says Marta. She puts down what she is sewing. "I was a girl when the last of them came through here. We gave them soup, and we didn't ask them to stop. I have thought about that since."`,
       home: `"All of them? With the door?" says Marta. "They'll want seed, and a cock and two hens, and they won't ask." She is already counting. "I'll see that they don't have to."`,
     },

@@ -32,6 +32,7 @@ import { tidings } from './data/tidings';
 import { voices } from './data/voices';
 import { settle, settleItems, settleMenus, settleNouns, settleOffers, settleRules, settleShop, settlers, settleTopics } from './data/settle';
 import { sounds } from './data/sounds';
+import { doing } from './data/doing';
 import { grave } from './data/grave';
 import { tried } from './data/tried';
 import { prices } from './data/prices';
@@ -1173,6 +1174,7 @@ export const content: Content = {
   common,
   related: { frost: ['rime', 'weather'], snow: ['weather'], rime: ['weather'], ice: ['weather'], flint: ['hearth'], woman: ['kneeler'], mother: ['kneeler'], boy: ['kneeler'] },
   fallbacks,
+  doing,
   grave,
 };
 

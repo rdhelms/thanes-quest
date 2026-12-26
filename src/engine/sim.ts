@@ -7,6 +7,7 @@ import { ENTER_CALM, hostile, keeping, mend, playerAttack, raiseGuard, swingHit,
 import { command } from './commands';
 import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
+import { without } from './directions';
 import { toldAt } from './glimpse';
 import { thawDrawn, thawScene, thawed } from './thaw';
 import { brewEnter, brewLook } from './brew';
@@ -26,7 +27,7 @@ import { priced } from './price';
 import { PW, Recent, footOf, type Scene } from './scene';
 import { inSight, nearestGround } from './walk';
 import { countryOf } from './works';
-import type { LayerDef, PropDef,
+import type { CharDef, LayerDef, PropDef,
   GearSlot, Kept,
   ActorState, Board, Cond, Content, Dir, DoorDef, GameState, Intent, ItemDef, LookWhen, NpcDef, Pile, PlayerState, RoomDef, RoomState, SimEvent, SpawnDef, ThingDef, Value,
 } from './types';
@@ -349,7 +350,7 @@ export class Sim {
 
   /** `who` names the speaker, when somebody is speaking. */
   say(text: string, who?: string, held?: boolean): void {
-    text = this.told(text);
+    text = this.seemly(this.told(text), who);
     const e: SimEvent = { t: 'say', text, who };
     if (held) this.held.add(e);
     this.tell(e);
@@ -368,6 +369,26 @@ export class Sim {
     if (!g) return text;
     const as = g.says[text] ?? Object.entries(g.starts).find(([k]) => text.startsWith(k))?.[1];
     return as && g.when.some((c) => all(this, c)) ? as : text;
+  }
+  /** What is said of somebody who is not to be had out of what they are at (asleep, say), instead of whatever they would have said. */
+  busy(def: CharDef): string | undefined {
+    return def.busy?.find((b) => all(this, b.if))?.say ?? this.asleep(def.id);
+  }
+  /** What is said of somebody put to sleep today (see country.ts), until the next morning. */
+  asleep(id: string): string | undefined {
+    const day = this.state.flags[`asleep.${id}`];
+    return day !== undefined && day === this.state.flags['year.day'] ? this.content.country!.words.asleep.replaceAll('%w', this.content.chars[id].name.split(' ')[0]) : undefined;
+  }
+  /**
+   * What somebody says, without what they cannot be doing just now (Content.doing): the clause of a
+   * stage direction that has it, or the whole of it where that is all there is.
+   */
+  private seemly(text: string, who?: string): string {
+    const d = this.content.doing;
+    if (!d || !text.includes('"')) return text;
+    const by = who ? Object.values(this.content.chars).find((c) => c.name === who)?.id : undefined;
+    const not = Object.entries(d).filter(([id]) => (by ? id === by : id === this.talking || text.includes(id[0].toUpperCase() + id.slice(1))) && this.rs?.actors.some((a) => a.kind === 'npc' && a.ref === id)).flatMap(([, l]) => l.filter((x) => all(this, x.if)).map((x) => x.not));
+    return not.length ? without(text, not) : text;
   }
   /** A text as it would be told here, for looking through: nothing is settled by it, since nobody has been told. */
   wouldTell(text: string): string {
@@ -898,6 +919,7 @@ export class Sim {
     for (const a of this.rs?.actors ?? []) {
       const def = a.kind === 'npc' ? this.placeOf(a.ref) : undefined;
       if (def?.pose && !(a.ai.placed > 0)) [a.act, a.dir] = [def.pose, def.dir ?? 'down'];
+      else if (a.kind === 'npc' && this.asleep(a.ref)) a.act = 'sit';
     }
   }
 
@@ -1387,6 +1409,10 @@ export class Sim {
       if (def?.pose) {
         a.act = def.pose;
         a.dir = def.dir ?? 'down';
+        continue;
+      }
+      if (this.asleep(a.ref)) {
+        a.act = 'sit';
         continue;
       }
       if (a.wait > 0) {

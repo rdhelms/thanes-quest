@@ -34,6 +34,7 @@ import { toldCheck } from './told';
 import { waitsCheck } from './waits';
 import { corpusCheck } from './corpus';
 import { cutRows } from './cut';
+import { DAYS, directions, doingCheck, outside } from './doing';
 import { graves, solemnCheck } from './solemn';
 import { sightsCheck } from './sights';
 import { repeatsReport } from './repeats';
@@ -635,6 +636,14 @@ function menus(): void {
 import { test as ruleTest } from '../src/engine/rules';
 if (mode === 'menus') menus();
 if (mode === 'sights') process.exitCode = sightsCheck(console.log).bad.length ? 1 : 0;
+if (mode === 'doing') {
+  const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
+  const states = Object.fromEntries(DAYS.filter((_, i) => i % parts === part - 1).map((d) => [d.id, prepare(d, process.argv[3])]));
+  const { read, wrong } = doingCheck(states);
+  if (process.env.VERBOSE) for (const [id, s] of Object.entries(states)) for (const d of directions(id, s)) console.log(`${id} ${d.who}: ${outside(d.text)}`);
+  console.log(`${read} things said and done looked at, ${wrong.length} that cannot be so.`);
+  if (wrong.length) console.log(wrong.join('\n')), (process.exitCode = 1);
+}
 if (mode === 'solemn') {
   const { met, wrong, lines } = solemnCheck(...graves((s) => prepare(s, process.argv[3]), ...((process.env.PART ?? '1/1').split('/').map(Number) as [number, number])));
   console.log(`${met} stock lines met beside the dead, ${wrong.length} that nobody has judged fit for it.`);
@@ -734,7 +743,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
