@@ -32,3 +32,27 @@ The hall: frost feathers all leaning to the hearth. A cup laid at the end of the
 Marta: "Who would miss you?" / You have no answer. / "Good." That's the best quest-giver line I've had in years. Quest itself: fetch a bottle from the herb-wife Runa, south road past the old watchtower. TOLD: "there and back in a day, if the wolves are busy elsewhere."
 Theory: Marta did something to the girl. Froze her on purpose to stop her dying, and that's what killed all the fires.
 "nine books, three of them about sheep." Fine, funny.
+
+### 13:01
+Inn. "Everybody here will tell you I water the ale. I do. It needs it." Halla is great. The fire that lies flat and "doesn't like being watched".
+The cup again: she fills it on feast days, "What was in it from the last feast goes back in the cask, because nobody drank it... Don't tell Marta about the cask." That is the first thing in ages in a fantasy game that sounded like a person.
+"Nine days is a long time not to be worse." Yes. So my theory is what the room thinks too.
+"The Elder found somebody she can spare": villagers have wants: Gorm's seed grain, Toke's dog Ash.
+DOESN'T FIT: the biggest, brightest thing on the inn floor is a big white shape with a green blob on it (shot 00041). Looks like a corpse laid out under a sheet; when I zoomed, maybe a white bearskin rug. "look at body", "look at rug", "look at white sheet": nothing. Sent me off for a minute thinking there was a dead man in the room nobody would discuss ("nobody in the room looks up").
+Answers sometimes come after my next line; typing while a box is up is a bit muddled ("leave" with Marta ends the chat rather than leaving).
+"Do try to come back with the same number of fingers." Marta was granite two minutes ago. That's a joke from a different game.
+
+### 13:02
+Toke: "I had a dog," he says. He is looking at the door. / "I don't go up to the hall. Marta looks at my hand." Both excellent. I notice he and Halla and Marta all talk in the same clipped rhythm though: short sentence, short sentence, beat of business (puts a stick on, watches the door). Works, but it's one trick. Halla "puts a stick on" five times in one conversation.
+Fenn: "I taught two little girls their letters off the one by the tower... I've had sixty years to wonder whether that was wise." "Marta was always quick." Theory: Marta and Runa are sisters, and Marta knows a frozen-stone word. "there's a word for that, as this valley has cause to know."
+DOESN'T FIT: Fenn, sitting in the inn, says "Nine days I have not, sitting in that inn." THAT inn? Noticed only.
+Pinewood: two grey shapes, one of them with a collar. It's Toke's dog, running with a wolf. I typed "call ash" and she came. Lovely. "Then she comes, low, with her tail going, the last of the way on her belly." And the wolf stands watching, then goes off alone. That got me. (ash-comes.png)
+BUT: the button row had already offered me "3 Call the dog" the second I walked in, before I'd looked at anything. That is the solution to the first puzzle printed on a button. Quietly furious. Let me notice the collar first!
+
+### 13:03
+Toke and Ash. The bite was HERS. "I came at her out of the dark with an arrow on the string, the way you come at a wolf. I had her clear, and I didn't draw." Oh, that's good. I half guessed when I saw the collar; he couldn't say it to the room. That turns a "kill 2 wolves" quest into a story, and "She pulls a little to the left" is a line I'd keep. "I've a dog and no hand. You've a hand and no bow" is too neat by half; an editor would circle it.
+Best side quest opening I've played in a while. 43 minutes in. I'd keep going without being asked.
+
+### 13:03
+DOESN'T FIT: said against happens. Two minutes after I bring Ash back, and she is STANDING IN THE ROOM next to Toke, Fenn says of Toke: "A hunter who won't say what bit him. Ask about his dog. No. Don't." (shot toke-ash.png shows her there). Broke the spell just when it was strongest. Halla said nothing about it either yet.
+Next: Gorm's robbers. The quest log says "Nobody has tried asking them for it." That's an invitation. I'm going to try asking.
