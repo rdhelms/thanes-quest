@@ -643,3 +643,34 @@ So I thought: *answer it*. There's a horn on a post a ridge north: BLOW FOR THE 
 - `say VETH` at a bell: "The snow in front of you jumps away". 
 - "The light is going. Night is falling." over my corpse.
 - "There is a line of dead sitting looking north" everywhere now; still good.
+
+### 14:26
+(clock 8h30–8h56.) `say ORUN` at the Ferry Post: "Below the post, on a short line, lies the ferry: a broad flat boat, sitting upright on the mud, made fast bow and stern as if for a crossing in the morning." That does it. The horn had no answer because the ferry never came for them. OK, I forgive the horn.
+It dawns on me that ORUN means *every place I've already been* has a second sentence in it now. That's a very clever last present to give a player who's just finished.
+
+**Dagny's house** (the Cold Steading). I had the Mend spell and I hadn't thought of it: a button said "Mend: mend the roof". "Poles straighten, and pegs go home, and the thatch gets up off the floor and lies down where it used to lie. The sky stops coming in." Best use of a spell since Light in fog. In the morning Dagny walked up, and next to the house was a smoking turf clamp (`shots/dagny-clamp.png`), and in Hollowmere there were charcoal sacks at the stall and the forge "roaring". The chain *shows*.
+"Sit upwind. You'll thank me." Dagny I'd know blind.
+- DOESN'T FIT: short one armful, I pressed "Break some wood", which takes it off the woodpile by the wall, then "stack the wood", which puts it back on, and the house was satisfied. I'm a crook.
+- `leave a hare on the cairn` at the ring where "People leave things here": "You find a flat stone, and put it on top. It is what one does." Nice, but I offered it a hare.
+
+**Marta and Tova, after.** This is why I came back, and I didn't know it. "Wipe your feet." Marta teaching Tova to knit from her own unravelled muffler. "It's going to be a muffler again, but worse." I asked Marta about the old words: "Fenn taught us our letters off that stone by the tower, Runa and me. Runa traced it and said it tasted of nothing. I traced it, and that night the milk froze in the pail… I was nine. I never said it again. Not till midwinter, with the child going out of the world in front of me and nothing else in my hand… I could count, Thane. I knew what it was costing, by the second day. I could not stop."
+So she'd *been* the woman in the snow. She just had somebody walk in and stop her.
+Asked Tova what she'd been about to say at midwinter: "I had my mouth open for it. It's gone." The long breath: "I don't remember it. I remember it was a very long breath." I've been carrying "what was Tova going to say" as a mystery since the first hour. The answer's that it's gone. That's right, and it hurts.
+"Biscuit was wrong. I thought about it. You're Door. Because you came in by it." I'd typed Biscuit as a joke, eight hours ago.
+And as I went to leave: "Are you coming back? You have to say when." I typed "tomorrow". "I don't know," says Tova. "I haven't got to that one yet." DOESN'T FIT, and what a waste: she's just ASKED me, on screen, and it doesn't take the answer. Cost: that was lying there to be the last line of the game.
+- `tell tova the sea is at the end of the road`: she gives me directions to the ford. I'm the only living person who's seen the sea and I can't tell a child about it! Should be top of every "tell them the news" list.
+- Marta on the bridge: "Ask me at supper. I'll have forgotten I didn't mean to answer." Second time for that dodge.
+
+**An aim.** Hild said somebody ought to build a bridge. Odd: "Those planks at the ford. I nailed them. My father nailed the ones before. It wants doing in stone, once, by somebody who means it." OK. I mean it. At the ford: "Build a stone bridge here". Six loads of stone and two trunks, a different line each: "like a drunk friend"; "It comes out of the ground with a kiss, and leaves a hole full of beetles"; "There is a flat side to this one. You look at it for longer than you would tell anybody." They're lying there on the bank in the picture (`shots/bridge-1.png`). Then: "Stone on the bank, one of four. One day of the work done, of three… You have done your day here, and your hands have closed up. Tomorrow."
+Is it chores? Yes. It's chores written by somebody who has dug up a stone. I'll be back for it.
+
+## Stopped (second sitting)
+8 h 56 min. "Tomorrow", says the bridge. Good place to get off. Would I open it tomorrow? Yes, to see a bridge. It's less than wanting to know what's behind the Gate; it's the feeling I get about a jigsaw on the table.
+
+## Retelling
+(short, on the phone) No, I'm still playing it. After the end. You know the old woman, the boss's boss? She did it too. The same thing. There was a girl dying at midwinter and she put her hand on her and said the word and *couldn't stop*, and that's why the hall was dark when you turn up in the first five minutes. So the start of the game's a small one of the end of the game. And the girl's fine, she's learning to knit, she's just lost what she was in the middle of saying.
+And I fed a bear instead of shooting it and it turned out the dead dog had blinded it. And there's a drowned village under a lake with a bell that rang everybody onto the ice. I fell in, obviously.
+And now I'm building a bridge. I don't know why. The sheep have to get over.
+
+### Against the bar
+Nearest: Marta's "I could count, Thane." It changes the first hour. The bell under ORUN. Furthest: Tova asking when, and the game not listening. What stays if I stop now: all of the above, and the bear eating with a paw over it.
