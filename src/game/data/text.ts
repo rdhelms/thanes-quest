@@ -182,7 +182,7 @@ export const text: Record<string, string> = {
   'shrine.light': 'You kneel in the snow and say what comes to mind. Nothing answers. But the ache goes out of your wounds, and when you open your eyes the world has edges it did not have: you could count the needles on a pine across the valley. No dark is going to trouble you for some time.',
   'shrine.light.note': 'You are whole, and you carry your own light for a good while.',
   'rumour.bellmere': '"There\'s a mere %s of here with a bell in it. A bell! As big as a hut, stuck in the ice at a slant. Nobody put it there in my time, or my mother\'s. I\'ve never dared walk out to it; that ice isn\'t to be trusted."',
-  'rumour.hangtree': '"Keep clear of the dead oak %s of here. Reavers have made it theirs, and they have a use for its branches I won\'t describe before I\'ve eaten. They\'re rich, though, by what they take. Somebody ought to do something."',
+  'rumour.hangtree': '"Keep clear of the dead oak %s of here. Reavers have made it theirs, and they have a use for its branches I won\'t describe before I\'ve eaten. They\'re rich, though, by what they take."',
   'rumour.dolmen': '"There\'s a great stone table on a rise %s of here: three stones, each bigger than my hut. I slept under it once, and woke in the night because it was light. I didn\'t stay to see why."',
   'rumour.bellmere.ivar': '"There\'s a bell in the ice of a mere, %s of here, as big as a hut and all on one side. I went and looked at it when I had both hands. I didn\'t go out to it. The ice was talking."',
   'rumour.bellmere.runa': '"There\'s a bell on a mere, %s of here, stuck in the ice. I went for the reeds. The ice is thick at the shore and thin as a plate by the bell, so I had my reeds and came home."',

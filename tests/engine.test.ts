@@ -1174,7 +1174,7 @@ describe('what the wild holds', () => {
     expect(sim.p.inv.potion).toBe(1);
     const said = type(sim, `ask ${content.chars[who.ref].nouns[0]} about news`);
     expect(said.length).toBe(2);
-    expect(said[1]).toMatch(/ridges? (north|south|east|west)|every direction/);
+    expect(said[1]).toMatch(/(north|south|east|west)\b|every direction/);
   });
 
   it('marks the way home', async () => {
@@ -1288,7 +1288,9 @@ describe('once the hearth is lit', () => {
     sim.step([{ t: 'say', line: 'ask elder about work' }]);
     const heard = sim.drain();
     const offer = says(heard);
-    expect(offer.join(' ')).toMatch(/ridges? (north|south|east|west)/);
+    // She names the place, and leaves the way there to the map.
+    expect(offer.join(' ')).toContain(roomOf(content, String(sim.state.flags['bounty.room']))!.name);
+    expect(offer.join(' ')).not.toMatch(/\bridges? (north|south|east|west)/);
     // The task's name is a note under the picture, and not another box over what she says.
     expect(heard.some((e) => e.t === 'note' && e.text.includes("New quest: The Elder's Work"))).toBe(true);
     const first = String(sim.state.flags['bounty.room']);
