@@ -107,3 +107,30 @@ Trade: 1 silver a hare, 12 for a spellbook that was propping up a pot-stand ("I 
 Now the crypt, with a light.
 04:40. DOESN'T FIT: standing at the top edge of the Last Ward, "go to the tower" / "enter the tower": I turned round and walked off the top of the screen, back to my own front door. Twice, with a torch burning down. Clicking into the middle of the field first and then "go in" works. Cost: 2 minutes, some torch, some swearing. (shots/tower-sends-me-home)
 Nice, though: the wolf's carcass has ravens on it today, "squabbling over it, with an eye on you", and there's smoke from my chimney.
+
+> CORRECTION TO THE TIMES ABOVE: only the first heading (01:12) was read off a clock. Every heading after it, up to
+> the crypt, was my guess at how long a person would have taken and not a real clock time. The real clock reads
+> 01:42 as I write this, and the game says 2 h 28 min played "as a person plays". From here on I give both.
+
+## 01:42 (2 h 28 min played) The Nameless Crypt, first room
+A dead walker standing in the dark at the foot of the stair, with its back to me. ISKA in a fight: "Everything near you
+stops where it is". I put three arrows in it while it stood there and it "comes loose of the word". So the word that holds
+the girl still also holds a fight still. That hangs together, and I felt a bit sick doing it. Good.
+
+- Traced the rune: "not a word of power, only a glimpse of how such words are made. You understand the old tongue a shade
+  better than you did." A small reward for looking. I do not know what it did. No number, no sign. Curious.
+- "open the coffin": "The lid weighs more than you do." So I tried VETH on it. **"The lid of the nearer coffin shoots off its
+  end and breaks on the floor like a dropped plate. Inside, somebody lies with their hands folded on a heap of old silver.
+  You take it: 16 silver. Then the hands unfold."** That is the best thing down here and I found it by being nosy with a
+  word I had learned on a hill two days ago. That is the D&D answer working. (Shot: hands-unfold.)
+  I would have liked to be ASKED before I took the silver, though. I robbed the dead without choosing to.
+- "It goes down and lies still. For now." Good line, two words.
+- Look at the dead walker told me about the stairs instead: "Whoever laid the dead here did not cut it: the steps are
+  square, and wide enough to carry something heavy up, and hardly worn." DOESN'T FIT (small): I asked about the body and
+  was given the staircase. The clue itself is lovely. Somebody cut a stair to bring something heavy UP, once.
+- The heap of grave goods is painted bright gold and is worthless: "You set everything down again." Drawn like loot, is not.
+
+Not logged earlier:
+- DOESN'T FIT: the child's boots in the frozen box "would fit nobody you know". I know Tova. She is seven. It was the first thing I thought.
+- DOESN'T FIT: a button that says "Follow the tracks" only repeated the description of the tracks.
+- The renown pop-ups land on top of tender moments, and buttons give the answer away ("Flame: thaw the box") before I have had the idea.
