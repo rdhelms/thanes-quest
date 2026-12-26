@@ -14,6 +14,9 @@
 //   npm run qa -- orun       every place people have been: has ORUN something true to show there?
 //   npm run qa -- gives      does any button give away the answer to something?
 //   npm run qa -- pops       (with states) does anything earned or explained ever come up over a scene?
+//   npm run qa -- found      (with states) is everybody and everything the player is sent to there, by day and by night, and on the quest list?
+//   npm run qa -- walks      does the hero catch on anything there is a way past, or come in where he cannot be seen? (RINGS=3 the wild as well)
+//   npm run qa -- opening    three newcomers' first half hour by the clock: when each thing is first met, and what is shown late
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
@@ -27,7 +30,7 @@ import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
-import { DECENT, NOVICE, READER, TAPPER, brawl, type Skill } from './brawl';
+import { DECENT, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
@@ -137,8 +140,8 @@ function fights(): void {
   const rooms = named.length ? named : ['pinewood', 'ridge', 'tower', 'camp', 'hangtree', 'dolmen', 'northgate', 'wild_2_1', 'wild_1_-2', 'wild_3_1', 'wild_3_0', 'wild_4_1', 'wild_-4_2', 'wild_1_-5', 'wild_6_2', 'wild_-6_-3', 'wild_9_0', 'wild_0_9'];
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
-  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, READER] : [NOVICE, DECENT, READER]) {
-    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, SURE, READER] : [NOVICE, DECENT, SURE, READER]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : who === SURE ? 'SURE: reads the signs, one in four wrongly' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
     row(['room', ...KIT.map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
@@ -759,7 +762,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals', 'gives', 'pops', 'found', 'opening', 'walks'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------
@@ -1396,5 +1399,16 @@ if (mode === 'said') saidCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'waits') waitsCheck(content, behaviours, scenes, process.argv[3] ?? '.');
 if (mode === 'told') toldCheck(content, behaviours, process.argv[3] ?? '.');
 if (mode === 'news') newsCheck(content, behaviours, process.argv[3] ?? '.');
-if (mode === 'asks') asksCheck(content, behaviours, process.argv[3] ?? '.');
+import { foundCheck } from './found';
+import { openingReport } from './opening';
+if (mode === 'found') process.exitCode = foundCheck(content, behaviours, process.argv[3] ?? '.') ? 1 : 0;
+if (mode === 'opening') openingReport(!!process.env.VERBOSE);
+import { walksCheck } from './walks';
+if (mode === 'walks') process.exitCode = walksCheck(content, behaviours, { rings: Number(process.env.RINGS ?? 0), only: process.env.ONLY?.split(','), aloud: !!process.env.VERBOSE, spots: !!process.env.SPOTS }) ? 1 : 0;
+import { keptCheck } from './kept';
+// (KEPT=1 leaves out the first half, which is the slow one.)
+if (mode === 'asks') {
+  const wrong = keptCheck(content, behaviours, process.argv[3] ?? '.') + (process.env.KEPT ? 0 : asksCheck(content, behaviours, process.argv[3] ?? '.'));
+  process.exitCode = wrong ? 1 : 0;
+}
 if (mode === 'times') timesReport(content, readFileSync('src/game/behaviours.ts', 'utf8'));

@@ -352,9 +352,10 @@ export const pinewood: RoomDef = {
     { char: 'ash', x: 292, y: 156, wander: [270, 150, 306, 160], if: [LIT, HOME, { flag: 'ash.home' }] },
   ],
   // A wolf, and Toke's dog running with it, until the wood is cleared or she is called home.
+  // They lie up where the path forks, so that whoever comes into the wood has them to deal with.
   spawns: [
-    { id: 'wolf1', kind: 'wolf', x: 40, y: 140, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }], about: PAIR },
-    { id: 'wolf2', kind: 'ash', x: 90, y: 116, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }], about: PAIR },
+    { id: 'wolf1', kind: 'wolf', x: 158, y: 120, respawn: 2400, if: [{ not: { flag: 'pinewood.clear' } }], about: PAIR },
+    { id: 'wolf2', kind: 'ash', x: 190, y: 138, if: [{ not: { flag: 'ash.called' } }, { not: { flag: 'pinewood.clear' } }], about: PAIR },
   ],
   things: [
     { id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: 'Pines as far as you can see, which is not far. Something has scraped the bark off one, high up. Higher than you would like.' },

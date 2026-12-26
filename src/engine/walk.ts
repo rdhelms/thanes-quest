@@ -98,12 +98,23 @@ export function showing(sc: Scene, x: number, y: number): number {
  * Where somebody walking in at the edge of a picture comes into it: here, or if a tree or a wall
  * would hide them, the nearest spot a few steps along the edge or in from it where they show.
  */
-export function inSight(sc: Scene, x: number, y: number): [number, number] {
+export function inSight(sc: Scene, x: number, y: number, upright = false): [number, number] {
   const [rx, ry] = [Math.round(x), Math.round(y)];
   if (showing(sc, rx, ry) >= 0.4) return [x, y];
   const ground = mainGround(sc);
   let best: [number, number] = [x, y];
   let least = Infinity;
+  if (upright) {
+    // Along the top or the foot of the picture, as far as the end of a house.
+    const down = ry < (sc.walkTop + footOf()) / 2 ? 1 : -1;
+    for (let dy = 0; dy <= 28; dy += 2)
+      for (let dx = -96; dx <= 96; dx += 4) {
+        const [px, py] = [rx + dx, ry + dy * down];
+        const cost = Math.abs(dx) + dy * 2.5;
+        if (cost < least && px > 12 && px < PW - 13 && py > sc.walkTop && py < footOf() - 2 && ground[py * PW + px] === 1 && showing(sc, px, py) >= 0.6) [best, least] = [[px, py], cost];
+      }
+    return best;
+  }
   const inward = rx < PW / 2 ? 1 : -1;
   for (let dx = 0; dx <= 40; dx += 4)
     for (let dy = -44; dy <= 44; dy += 4) {

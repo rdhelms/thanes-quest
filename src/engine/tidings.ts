@@ -14,14 +14,16 @@
 // 2 given, 3 answered for).
 
 import { threat } from './combat';
+import { beaten } from './foes';
 import { cellOf, depthOf, keeperAt, roomOf, wildId } from './frontier';
+import { roomOfWho } from './goals';
 import { gainSkill, practiseOnce } from './growth';
 import { contentWords, fits, formOf, weightOf, type Form } from './meant';
 import { mix } from './noise';
 import { all, run } from './rules';
 import { byRoad, calledIn, lived, nameOf, placeOn, settled } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
-import type { ActorState, CharDef, ChoiceRow, EnemyDef, Tiding, TidingsDef, Topic } from './types';
+import type { ActorState, CharDef, ChoiceRow, Chore, EnemyDef, Tiding, TidingsDef, Topic } from './types';
 import { putting } from './voice';
 import { countryOf } from './works';
 
@@ -61,7 +63,7 @@ function listeners(sim: Sim): Listener[] {
     const ch = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
     if (ch) return ch.id === 'kneeler' || ch.nouns.includes('dog') ? [] : [person(sim, ch, a)];
     const e = a.kind === 'enemy' && a.act !== 'dead' ? sim.content.enemies[a.ref] : undefined;
-    return e && (e.hail || e.leaves === 'silver') && !e.undead && !threat(sim, a) ? [keeper(sim, e, a)] : [];
+    return e && (e.hail || e.leaves === 'silver') && !e.undead && !threat(sim, a) && !beaten(a) ? [keeper(sim, e, a)] : [];
   });
 }
 
@@ -268,6 +270,19 @@ function offer(sim: Sim, who: Listener): void {
 // Word sent by the player
 
 const letters = (sim: Sim, who: Listener): string[] => Object.entries(sim.state.flags).filter(([k, v]) => v === 1 && k.startsWith('word.m.') && k.endsWith(`|${who.key}`)).map(([k]) => k.slice(7, k.indexOf('|')));
+
+/** Word that somebody has asked to have carried, until it is given. */
+export function wordChores(sim: Sim): Chore[] {
+  const t = sim.content.tidings?.text;
+  if (!t) return [];
+  return Object.entries(sim.state.flags).flatMap(([k, v]) => {
+    if (v !== 1 || !k.startsWith('word.m.')) return [];
+    const [from, to] = k.slice(7).split('|');
+    const at = roomOfWho(sim, to);
+    return [{ id: k, name: t.chore.replace('%w', shortName(sim, to)), text: t.choreText.replace('%n', shortName(sim, from)).replace('%w', shortName(sim, to)), ...(at ? { at } : {}) }];
+  });
+}
+const shortName = (sim: Sim, id: string): string => (sim.content.chars[id] ? person(sim, sim.content.chars[id]).called : nameOf(sim, id));
 
 /** Somebody has asked for their word to be given to somebody else. */
 export function sendWord(sim: Sim, from: string, to: string): void {

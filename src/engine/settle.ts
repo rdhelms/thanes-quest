@@ -21,7 +21,7 @@ import { gainSkill, sparing } from './growth';
 import { parseHome } from './home';
 import { inWords, priceOf } from './price';
 import { all, run } from './rules';
-import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, openingAt, parseWild, placeAt, roadOf, roomOf, sights, toward, wayTo, wildId, crossingAt } from './frontier';
+import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, lair, openingAt, parseWild, placeAt, roadOf, roomOf, sights, toward, wayTo, wildId, crossingAt } from './frontier';
 import { mine } from './home';
 import { mix } from './noise';
 import { PH, PW } from './scene';
@@ -29,7 +29,7 @@ import type { Sim } from './sim';
 import { settlerSays } from './settletalk';
 import { putting, ways } from './voice';
 import { skyNow, weatherOn } from './weather';
-import type { Cond, Content, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SettleDef, SettleSite, SettleTrade, ThingDef, Want } from './types';
+import type { Chore, Cond, Content, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SettleDef, SettleSite, SettleTrade, ThingDef, Want } from './types';
 import { countryOf } from './works';
 
 type Side = 'n' | 's' | 'e' | 'w';
@@ -127,9 +127,25 @@ export const calledIn = (sim: Sim, p: Place): string => called(sim, p).replace(/
 export const nameOf = (sim: Sim, who: string): string => sim.content.chars[who]?.name.replace(/ the .*$/, '') ?? who;
 const tradeOf = (sim: Sim, p: Place): SettleTrade => def(sim)!.trades[p.trade];
 
+const lairs = new WeakMap<Content, Map<string, { if?: Cond[] }>>();
+/** The place where something with a lair of its own is to be found, by its id. */
+function lairAt(c: Content, id: string): { if?: Cond[] } | undefined {
+  let at = lairs.get(c);
+  if (!at) lairs.set(c, (at = new Map((c.frontier?.haunts ?? []).flatMap((h) => { const l = lair(c, h.kind); return l ? [[wildId(l[0], l[1]), h] as const] : []; }))));
+  return at.get(id);
+}
+/** Is something about here now that the player has been sent to find? */
+const sought = (sim: Sim, id: string): boolean => {
+  if (sim.state.flags['bounty.room'] === id && !sim.state.flags['bounty.done']) return true;
+  const h = lairAt(sim.content, id);
+  return !!h && all(sim, h.if);
+};
+
 /** Is this somewhere nothing hostile will keep or cross: on a trodden road, or where somebody lives or is building? */
 export function tamed(sim: Sim, id: string): boolean {
   const f = sim.state.flags;
+  // Unless somebody has been sent there after what lives in it: a road does not move a bear that people are lying awake over.
+  if (sought(sim, id)) return false;
   return !!f[`road.${id}`] || !!f[flag(id, 'roof')];
 }
 
@@ -418,7 +434,7 @@ export function settleKeep(sim: Sim): void {
 function route(sim: Sim, p: Place): { path: string[]; why: '' } | { path: null; why: string } {
   const c = sim.content;
   const f = sim.state.flags;
-  const seek = (strict: boolean): string[] | null => {
+  const seek = (strict: boolean, wide = strict): string[] | null => {
     const cost = new Map<string, number>([[p.id, 0]]);
     const from = new Map<string, string>();
     const queue = [p.id];
@@ -441,6 +457,8 @@ function route(sim: Sim, p: Place): { path: string[]; why: '' } | { path: null; 
         const edge = edgeOf(c, x, y, side);
         if (edge === 'wall' || (edge === 'pass' && !f[`pass.${isPass(c, x, y) ? at : to}`])) continue;
         if (strict && keeperAt(c, nx, ny) && sim.kept(to)) continue;
+        // Nor past the lair of anything, whether or not it is known to be there, if there is any way round.
+        if (wide && lairAt(c, to)) continue;
         // Nobody takes a road through water, or past somewhere with a tale to it, if there is another way.
         const awkward = kindAt(c, nx, ny) === 'mere' || sights(c).has(to) ? 1.5 : 0;
         const n = cost.get(at)! + (f[`seen.${to}`] || sim.state.rooms[to] ? 1 : 1.4) + awkward;
@@ -452,7 +470,7 @@ function route(sim: Sim, p: Place): { path: string[]; why: '' } | { path: null; 
     }
     return null;
   };
-  const path = seek(true);
+  const path = seek(true) ?? seek(true, false);
   if (path) return { path, why: '' };
   const w = def(sim)!.words;
   const kept = seek(false)?.find((id) => id !== p.id && sim.kept(id));
@@ -888,6 +906,17 @@ function state(sim: Sim, p: Place): string {
   return (num(sim, p.id, 'grown') ? w.isGrown : w.isWell).replace('%w', who);
 }
 
+/** Has whoever is waiting for this house said that it is the one? */
+const asked = (sim: Sim, p: Place): boolean => !!sim.state.flags[`asked.${p.who}`] && waitsFor(sim, p.who)?.id === p.id;
+/** The houses that are being brought back, or have been asked for, with nobody in them yet. */
+const begunOn = (sim: Sim): Place[] => places(sim).filter((p) => !settled(sim, p.id) && (num(sim, p.id, 'roof') || asked(sim, p)));
+/** How far on it is, and what it still wants. */
+function begunText(sim: Sim, p: Place): string {
+  const w = def(sim)!.words;
+  if (ready(sim, p)) return waiting(sim, p);
+  return `${asked(sim, p) ? w.asked.replace(/%w/g, nameOf(sim, p.who)) : ''}${(num(sim, p.id, 'roof') ? w.begun : w.unbegun).replace('%s', listed(wants(sim, p)))}`;
+}
+
 /** The country, place by place: where there are people, how they do, and what has been begun. */
 export function settleJournal(sim: Sim): string[] {
   const s = def(sim);
@@ -895,8 +924,7 @@ export function settleJournal(sim: Sim): string[] {
   const w = s.words;
   const here = lived(sim);
   const old = countryOf(sim)?.journal(sim) ?? [];
-  const asked = (p: Place): boolean => !!sim.state.flags[`asked.${p.who}`] && waitsFor(sim, p.who)?.id === p.id;
-  const begun = places(sim).filter((p) => !settled(sim, p.id) && (num(sim, p.id, 'roof') || asked(p)));
+  const begun = begunOn(sim);
   if (!here.length && !begun.length) return old;
   const got = supply(sim);
   const out: string[] = [];
@@ -907,8 +935,17 @@ export function settleJournal(sim: Sim): string[] {
     });
     out.push(`${cap(called(sim, p))}: ${sim.content.chars[p.who].name}`, `  ${[state(sim, p), ...from].join(' ')}`, '');
   }
-  for (const p of begun) out.push(cap(called(sim, p)), `  ${ready(sim, p) ? waiting(sim, p) : `${asked(p) ? w.asked.replace(/%w/g, nameOf(sim, p.who)) : ''}${(num(sim, p.id, 'roof') ? w.begun : w.unbegun).replace('%s', listed(wants(sim, p)))}`}`, '');
+  for (const p of begun) out.push(cap(called(sim, p)), `  ${begunText(sim, p)}`, '');
   return [...out, ...old];
+}
+
+/** What a house short of wood or food is short of, in a sentence. */
+export const shortOf = (sim: Sim, id: string): string => state(sim, placeOn(sim, id)!);
+
+/** Every house that somebody has asked for, or that has been begun on, until they are in it. */
+export function settleChores(sim: Sim): Chore[] {
+  if (!def(sim) || !settling(sim)) return [];
+  return begunOn(sim).map((p) => ({ id: `house:${p.id}`, name: def(sim)!.words[asked(sim, p) ? 'choreFor' : 'chore'].replace('%w', nameOf(sim, p.who)).replace('%p', calledIn(sim, p)), text: begunText(sim, p), at: p.id }));
 }
 
 /** The page of it, asked for by name. */

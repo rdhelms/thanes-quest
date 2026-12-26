@@ -9,7 +9,7 @@ import type { FightDef } from '../../engine/types';
 export const fight: FightDef = {
   tempers: {
     wolf: {
-      nerve: 3, breaks: 'runs',
+      nerve: 3, breaks: 'runs', again: 0.35,
       moves: [
         { id: 'snap', sign: ['%a comes in low and quick, for your arm.', '%a darts at you, jaws open.', '%a comes round at your hip, teeth first.'], answer: 'guard', wind: 9, dmg: 1, open: 8, odds: 3, miss: '%a snaps at nothing.', taught: 'Quick as that, it turns with you. Meet it with a guard.' },
         {
@@ -20,7 +20,7 @@ export const fight: FightDef = {
       noise: true,
     },
     bear: {
-      nerve: 5, breaks: 'runs',
+      nerve: 5, breaks: 'runs', again: 0.3,
       moves: [
         { id: 'swat', sign: ['%a lifts one paw.', '%a leans over you, and a shoulder drops.'], answer: 'guard', wind: 13, dmg: 1, open: 10, odds: 2, miss: 'The paw goes by with a wind of its own.' },
         {
@@ -35,7 +35,7 @@ export const fight: FightDef = {
       noise: true,
     },
     blade: {
-      nerve: 4, breaks: 'yields', demands: true,
+      nerve: 4, breaks: 'yields', demands: true, again: 0.45,
       moves: [
         { id: 'cut', sign: ['%a draws the blade back, shoulder high.', '%a steps in, point first.', '%a cuts at you, short and quick.'], answer: 'guard', wind: 12, dmg: 1, open: 10, odds: 3, miss: 'The blade falls short.', taught: 'A short cut follows you round. Meet it with a guard.' },
         {
@@ -46,7 +46,7 @@ export const fight: FightDef = {
     },
     bow: { nerve: 3, breaks: 'yields', demands: true, moves: [{ id: 'draw', sign: ['%a draws, and holds it on you.', 'The bow comes up, and bends.'], answer: 'guard', wind: 12, dmg: 1, open: 0, odds: 1, miss: 'The arrow goes by.' }] },
     dead: {
-      breaks: 'never',
+      breaks: 'never', again: 0.25,
       moves: [
         { id: 'blow', sign: ['%a lifts an arm, as slowly as a gate.', '%a swings from the shoulder, like somebody asleep.'], answer: 'guard', wind: 16, dmg: 1, open: 12, odds: 3, miss: 'The arm comes down on nothing.' },
         {
@@ -70,9 +70,12 @@ export const fight: FightDef = {
     slid: "%a's feet go out from under it on the ice.",
     slidMan: '%a goes down hard on the ice.',
     open: '%a is open. Strike now, and it counts for more.',
+    again: 'That was only the first of two. Some of them come straight back with another.',
     between: 'They have you between them. Get your back to something.',
     bolts: { beast: '%a has had enough. It goes, and looks back once.', man: '%a runs for it.' },
     yields: '"Enough!" %a throws down the blade, hands up.',
+    given: ['"Whatever you say," says %n, not moving. "I\'ve put it down. You saw me put it down."', '%a nods, quickly, and keeps both hands where you can see them.', '"Yes," says %n, before you have finished. "Yes. All right."'],
+    gone: '%a is going, and does not turn round to answer.',
     yieldsBow: '"Enough!" %a drops the bow, hands up.',
     never: '%a looks at you, and does not kneel. They have heard about you.',
     cowed: 'The grey dog has stopped. She will not come on, and she will not go.',

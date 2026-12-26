@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { command } from '../src/engine/commands';
 import { roomOf, wildId } from '../src/engine/frontier';
+import { tasks } from '../src/engine/goals';
 import { lived, moveIn, settled } from '../src/engine/settle';
 import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
@@ -78,6 +79,25 @@ describe('the country after the end', () => {
     expect(sim.state.flags[`need.${id}`]).toBeUndefined();
     expect(sim.p.inv.firewood).toBeLessThan(3);
     expect(type(sim, 'look')).not.toContain(content.country!.needs.roof.look.split('%')[0]);
+  });
+
+  it('keeps a load that was fetched on the quest list until it is brought, and takes it in when the hero comes', () => {
+    const { sim } = finished(3);
+    days(sim, 1);
+    const id = lived(sim)[0].id;
+    for (const k of Object.keys(sim.state.flags)) if (k.startsWith('need.')) delete sim.state.flags[k];
+    want(sim, id, 'late', { den: 'led', told: 'yes' });
+    const { load } = content.country!;
+    sim.p.inv[load.item] = 1;
+    sim.enterRoom('inn', 160, 150);
+    const listed = (): boolean => tasks(sim).open.some((t) => t.id.startsWith(`want:${id}:late`) && t.at === id);
+    expect(listed()).toBe(true);
+    sim.enterRoom(id, 160, 150);
+    for (let i = 0; i < 60; i++) sim.step();
+    type(sim, 'give them the load');
+    expect(sim.p.inv[load.item] ?? 0).toBe(0);
+    expect(sim.state.flags[`need.${id}`]).toBeFalsy();
+    expect(listed()).toBe(false);
   });
 
   it('shuts a house up for the winter if nobody has put by for it, and opens it again in the spring', () => {

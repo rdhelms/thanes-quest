@@ -16,7 +16,7 @@ import { featsPage, fresh, goalsPage, look, renown, rewardLine } from './goals';
 import { all, fire, questKey, might, reach, run, speak, test } from './rules';
 import { leaveLine } from './leave';
 import { plainly } from './plainly';
-import { fightLine } from './foes';
+import { fightLine, givenUp } from './foes';
 import { tradeLine } from './price';
 import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
@@ -1406,6 +1406,8 @@ function questionAsked(sim: Sim, line: string, afoot: boolean): boolean {
 /** Whether somebody has something of their own to say about a thing, as things stand. */
 /** Something that is not one of the people, but will talk: what it says to what it is asked. */
 function enemyAnswers(sim: Sim, def: EnemyDef, nouns: string[]): void {
+  const down = givenUp(sim, def);
+  if (down) return sim.say(down);
   const asked = nouns.filter((n) => !def.nouns.includes(n));
   const topic = asked.find((n) => { const t = def.topics?.[n]; return !!t && (typeof t === 'string' || t.some((b) => all(sim, b.if))); });
   if (!(topic && speak(sim, def.topics![topic], def.name))) sim.say(hailOf(sim, def));
@@ -1413,6 +1415,9 @@ function enemyAnswers(sim: Sim, def: EnemyDef, nouns: string[]): void {
 
 /** What one of the folk of the road says to being spoken to, as things stand. */
 function hailOf(sim: Sim, def: EnemyDef): string {
+  // One that has thrown down what it was holding has no more threats in it.
+  const down = givenUp(sim, def);
+  if (down) return down;
   const h = def.hail ?? '';
   if (typeof h === 'string' && def.hailMore) {
     const key = `hailed.${def.id}`;
@@ -1814,6 +1819,9 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
       if (foe?.does) { who = { k: 'enemy', def: foe, actor }; break; }
     }
   }
+  // On their knees with both hands up, nobody haggles.
+  const down = who?.k === 'enemy' && !['look', 'attack', 'take'].includes(verb) ? givenUp(sim, who.def) : null;
+  if (down) return sim.say(down), true;
   const d = who?.def.does;
   if (who?.k === 'char' && !d && verb === 'give') return sim.say(ways(sim.content, who.def.id, 'notwanted')[0] ?? sim.text('notWanted', who.def.name)), true;
   if (who?.k === 'char' && !d && verb === 'thank') {

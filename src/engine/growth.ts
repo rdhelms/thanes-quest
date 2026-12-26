@@ -50,7 +50,10 @@ export function gainSkill(sim: Sim, id: string, amount: number): void {
     const perk = sim.content.perks.find((k) => k.skill === id && k.lv === s.lv);
     // What it comes to is told, and not how much of it there is: that is on the character sheet.
     if (perk) sim.tip(sim.text('perkNew', perk.name).replace('%t', perk.text), 'level');
+    // The first time anything goes up at all, that this is what happens is worth a word.
+    else if (!sim.state.flags['hint.grown']) sim.tip(sim.text('grown.first', id[0].toUpperCase() + id.slice(1)).replace('%n', String(s.lv)));
     else if (TOLD.includes(s.lv)) sim.tip(sim.text(`grown.${id}`));
+    sim.state.flags['hint.grown'] = true;
   }
   while (p.xp >= levelNeed(p.level)) {
     p.xp -= levelNeed(p.level);

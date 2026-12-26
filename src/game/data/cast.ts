@@ -7,7 +7,7 @@
 // in the one room that has a fire (the inn); afterwards they go home. `thaw.home` is the thaw
 // reaching Hollowmere, and `hall.thaw` the feast that is held for it.
 
-import type { CharDef, Cond } from '../../engine/types';
+import type { CharDef, Cond, Effect } from '../../engine/types';
 import { since } from './days';
 import { OWED, RAGNA_HOME, RAGNA_KNOWN, WAITING } from './ragna';
 
@@ -36,6 +36,13 @@ const BROKEN: Cond = { flag: 'winter.broken' };
 const SIT_FIRST = { if: [{ flag: 'hall.thaw' }, ...CAME, { not: { flag: 'home.sat' } }], say: `"Sit down first," says Marta. "I'll not tell it to somebody who's standing up."` };
 /** What Marta tells of the woman who came home by the coal. */
 export const SHE_CAME = `"She came by the coal, onto my hearthstone, with the boy in her arms, in the middle of supper. Tova saw the ring before I did." Marta is quiet for a while. "We took them up to the barrow the next morning, all of us, and the place was swept. I'd seen to that much, at least, without knowing."`;
+
+/** What Halla hands over for the road, and what comes of trying it. */
+const HER_FLINT = `She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They never last past the bridge." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`;
+const TRIED: Effect[] = [
+  { set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }, { flare: '' },
+  { say: `You strike it over a pinch of straw on the floor, to see if she is right. It catches, and stands up, as bright as you like. Then it lies down flat, as if a hand were on it, and goes out.\n\n"There," says Halla, who has still not turned round.` },
+];
 
 export const chars: Record<string, CharDef> = {
   sigga: {
@@ -364,6 +371,7 @@ export const chars: Record<string, CharDef> = {
         say: `"This is Tova, Odd's girl. She took the lung-cold on midwinter night." She says it flatly, the way you would read out a list of stores. "There's a herb-wife called Runa, down the south road past the old watchtower, who makes a black stuff for what the cold does to people. It's there and back in a day, if the wolves are busy elsewhere. I want you to bring me a bottle of it."\n\nYou ask why nobody from the village has gone.\n\n"Toke can't draw his bow, and Gorm would be no use to me dead. I don't mean to lose anybody this winter." She looks at you, and there is nothing in her face at all. "There's nobody in Hollowmere I can spare. You, I can spare."\n\nHer lips move once, without a sound you can catch. A cold goes through the hall like a door left open, and the frost feathers on the walls grow by a hair.`,
         do: [{ run: 'home', arg: 'runa' }, { run: 'mark', arg: 'runa' }, { quest: 'hearth', stage: 2 }, { score: 5, id: 'hearth.start' }, { note: "Runa's steading is marked on your map." }],
       },
+      { if: [{ quest: 'hearth', is: 2 }, { has: 'flint' }], say: `"Runa is down the south road, past the old watchtower," says Marta, without looking up. "Go on, now."` },
       { if: [{ quest: 'hearth', is: 2 }], say: `"Runa is down the south road, past the old watchtower," says Marta, without looking up. "Halla will see you have a flint for the way. Go on, now."` },
       { if: [{ flag: 'marta.stopped' }, COLD], brief: true, say: `Marta does not say anything. She is looking at the flint in your hand.` },
       { if: [{ flag: 'hall.laid' }, COLD], say: '', do: [{ cmd: 'give flint elder' }] },
@@ -794,16 +802,19 @@ export const chars: Record<string, CharDef> = {
       { if: [{ flag: 'hall.thaw' }], brief: true, say: `Halla is coming down the table with a jug. "Sit," she says. "Anywhere. There's room."` },
       {
         if: [{ not: { flag: 'halla.met' } }, COLD],
-        say: `"Shut the door behind you, and don't stand in its light," says the woman by the fire, without turning round. "It doesn't like being watched." She puts a bowl in your hands. "Get that down you. It's mostly hot."\n\nYou ask how long it has been like this.\n\n"Nine days. On midwinter night every hearth in the valley lay down flat and went out, all at once. All but this one. You can light a fire now, if you like, and it lies down and dies while you watch it." She puts a stick on. "So I don't let this one out of my sight."\n\n"Nine days, Halla," says a man by the door, "and you've not slept once."\n\n"I've slept," says Halla. Nobody answers that.`,
-        do: [{ set: 'halla.met' }, { heal: 6 }, { run: 'martaEnters' }],
+        say: `"Shut the door behind you, and don't stand in its light," says the woman by the fire, without turning round. "It doesn't like being watched." She puts a bowl in your hands. "Get that down you. It's mostly hot."\n\nYou ask how long it has been like this.\n\n"Nine days. On midwinter night every hearth in the valley lay down flat and went out, all at once. All but this one." She puts a stick on. "So I don't let this one out of my sight."\n\n"Nine days, Halla," says a man by the door, "and you've not slept once."\n\n"I've slept," says Halla. Nobody answers that.`,
+        // What is needed for the road is handed over then and there: nobody is sent back for it.
+        do: [{ set: 'halla.met' }, { heal: 6 }, { run: 'martaEnters' }, { cmd: 'talk to halla' }],
+      },
+      {
+        if: [COLD, { quest: 'hearth', is: 1 }, { not: { flag: 'halla.flint' } }],
+        say: `"That's you chosen, then," says Halla. She does not turn round. ${HER_FLINT}`,
+        do: TRIED,
       },
       {
         if: [COLD, { quest: 'hearth', min: 2 }, { not: { flag: 'halla.flint' } }],
-        say: `Halla has heard where the Elder sent you. She does not turn round. She takes the flint and steel from round her neck and holds them out behind her. Then she hands you a cow's horn off the hearthstone, stopped with clay, with three coals from her fire in it.\n\n"Take them, for all the good they'll do. They never last past the bridge." She puts a stick on. "Out past the valley, though, they say a fire will still take. You can light your own."`,
-        do: [
-          { set: 'halla.flint' }, { give: 'flint' }, { give: 'coals' }, { sound: 'take' }, { flare: '' },
-          { say: `You strike it over a pinch of straw on the floor, to see if she is right. It catches, and stands up, as bright as you like. Then it lies down flat, as if a hand were on it, and goes out.\n\n"There," says Halla, who has still not turned round.` },
-        ],
+        say: `Halla has heard where the Elder sent you. She does not turn round. ${HER_FLINT}`,
+        do: TRIED,
       },
       { if: [{ not: { flag: 'halla.met' } }], say: `"In, in, and shut the door behind you. Halla. This is the Kettle and Helm." She wipes the counter without looking at it. "Ale's a silver. So is stew. A red draught is {price:halla.potion}, a torch is {price:halla.torch}, and the bed is four a night, fleas included."`, do: [{ set: 'halla.met' }] },
       { if: [THAW], say: `"There was a drip off the eaves this morning. A drip! In this month!" Halla pushes a horn across the counter without being asked. "I don't know what you did, and I've decided I don't want to. Drink that."`, do: [{ heal: 6 }, { set: 'halla.horn' }] },

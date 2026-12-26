@@ -20,7 +20,7 @@ import { all } from './rules';
 import { PH, PW, Recent, deep, flameAt, type Flame, type Scene } from './scene';
 import type { Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
-import { mainGround } from './walk';
+import { mainGround, showing } from './walk';
 import { countryOf } from './works';
 import type { Act, CharSpec, Dir, EnemyDef, SceneDef, Shot } from './types';
 
@@ -53,6 +53,8 @@ const SCENTS: Record<string, string[]> = {
 const scentOf = (def: EnemyDef | undefined): string => (!def ? 'paw' : def.undead ? 'dead' : ({ deer: 'hoof', bird: 'bird', human: 'man' } as Record<string, string>)[def.spec.body ?? 'human'] ?? 'paw');
 /** The most that fog or driven snow hides of anything standing within reach: a ghost of it always shows. */
 const THING_VEIL = 0.8;
+/** How much of the hero has to show past what stands in front of him: with any less, he is drawn through it. */
+const HIDDEN = 0.3;
 /** And something coming for the hero through it: enough of a shape to be seen before it arrives. */
 const FOE_VEIL = 0.62;
 
@@ -426,7 +428,7 @@ export class Renderer {
   /**
    * Sprite with its foot point at (ax, ay) in picture coordinates, hidden behind nearer props.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, solid = -1, lift = 0, veil = 0, night = 0): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, solid = -1, lift = 0, veil = 0, night = 0, through = false): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -445,7 +447,11 @@ export class Renderer {
           if (!(sc.pri[y * PW + x] > fy)) this.fb[(y + PIC_Y) * SW + x] = this.veilColour(x, y);
           continue;
         }
-        if (sc.pri[y * PW + x] > fy) continue;
+        if (sc.pri[y * PW + x] > fy) {
+          // The hero, out of sight behind a house, is a shape seen through the front of it: nobody loses themselves.
+          if (through && (x + y) & 1) this.fb[(y + PIC_Y) * SW + x] = UI.white;
+          continue;
+        }
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
         // A pale coat goes grey against the snow as the light goes, and then the moon takes it.
@@ -1081,7 +1087,7 @@ export class Renderer {
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
           const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN);
         },
       });
     };
@@ -1116,12 +1122,13 @@ export class Renderer {
       // A wounded enemy shows how much fight it has left.
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to do something says so: this is the moment to answer it. Large and boxed, so
-      // that it reads on a phone. Red, for a heavy blow, once the player knows it for one; and one
+      // that it reads on a phone. Red, for a heavy blow, while that is being pointed out; and one
       // left open says that too.
       const cue = a.act === 'dead' || dark ? '' : a.ai.wind > 0 ? '!' : a.ai.open > 0 && hostile(sim, a) ? 'OPEN' : '';
       if (cue) {
-        const m = a.kind === 'enemy' ? moveOf(sim, a, sim.content.enemies[a.ref]) : undefined;
-        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, m) ? UI.health : UI.gold) : UI.white;
+        const def = sim.content.enemies[a.ref];
+        const m = a.kind === 'enemy' ? moveOf(sim, a, def) : undefined;
+        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, def, m) ? UI.health : UI.gold) : UI.white;
         const big = cue === '!' ? 2 : 1;
         const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
         const wx = Math.max(3, Math.min(PW - w - 3, Math.round(a.x) - (w >> 1)));

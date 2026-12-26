@@ -1056,7 +1056,7 @@ describe('a newcomer who never types', () => {
 
   it('is told in words what has seen them, and what is hurting them', () => {
     const shell = playing('pinewood', 240, 128);
-    shell.walkTo(170, 134);
+    shell.walkTo(200, 134);
     let said = '';
     for (let i = 0; i < 300; i++) {
       if (shell.modal) shell.keyDown('Enter');

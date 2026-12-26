@@ -548,11 +548,11 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     } else if (m.item) {
       kind = 'sheet';
       box.replaceChildren(...buildItem(m));
-    } else if (shell.talking && m.items[m.items.length - 1] === 'Farewell') {
+    } else if (shell.talking && /^(?:Farewell|Back)$/.test(m.items[m.items.length - 1])) {
       // Talk: what can be asked, a row to each, and the way out of it always in sight at the foot.
       kind = 'talk ask';
       const rows = m.items.slice(0, -1).map((t, i) => row(t, pick(m, i)));
-      box.replaceChildren(el('h2', '', m.title), el('div', 'words', ...rows), row('Farewell', pick(m, m.items.length - 1), 'bye'));
+      box.replaceChildren(el('h2', '', m.title), el('div', 'words', ...rows), row(m.items[m.items.length - 1], pick(m, m.items.length - 1), 'bye'));
     } else {
       const [title, ...rest] = m.title.split('\n');
       const lead = !!m.lead || !rest.length;

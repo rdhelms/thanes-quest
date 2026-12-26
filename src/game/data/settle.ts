@@ -143,6 +143,8 @@ export const settle: SettleDef = {
     'asks.torunn': '"There\'s one off that floor," says Torunn. "I\'m next."',
     'asks.dagny': '"I\'ve the whole of Halla\'s floor to myself now," says Dagny. "I find I don\'t want it."',
     asked: '%w would live here. ',
+    choreFor: 'A house for %w',
+    chore: 'A light at %p',
     unbegun: 'It wants %s.',
     begun: 'You have begun on it. It still wants %s.',
     'first.asked': 'This is the house %w spoke of. It wants %s.',

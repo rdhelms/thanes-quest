@@ -2,11 +2,15 @@
 // story (tools/scenes.ts), and every place with anybody in it at every point of the story there is a
 // state of, is played with a card, a new name, an achievement and a tip all waiting their turn: its
 // lines are typed, its people talked to, its buttons pressed, its boxes read and the last of them left
-// to stand. Nothing that waits may be shown there, and no mark put on a button until the player has
-// walked on. Then they are out on the open road with nobody by, and there it has to come.
+// to stand. Nothing that waits may be shown over a scene of the story at all; nor, anywhere else,
+// before what was last said there is over, by a few steps away from it or some seconds of nothing;
+// and no mark is put on a button until the player has walked on. Then the other half of it: it must
+// come. Going about in the same place, and then out on the open road, it may be no more than a minute
+// late, unless something is going on there all that while that it must be kept off.
 //
 //   npm run qa -- pops <dir>    <dir>: states kept by STATES=<dir> npm test (PART=1/4 does a quarter; VERBOSE=1 lists what was played)
 
+import { threat } from '../src/engine/combat';
 import { wildId } from '../src/engine/frontier';
 import { Shell } from '../src/engine/shell';
 import type { GameState } from '../src/engine/types';
@@ -18,7 +22,9 @@ import '../src/game/all';
 export interface Stage { id: string; state: GameState; room?: string; lines?: string[] }
 
 const STILL = 110;
-type Inside = { waitingTurn: { t: string; room?: string }[]; talkingTo: string | null };
+/** The longest anything earned may wait while a player goes about with nothing going on: a minute of play. */
+const LATE = 1200;
+type Inside = { waitingTurn: { t: string; k?: string; room?: string }[]; talkingTo: string | null; pressed(): boolean };
 
 function open(state: GameState, boards: boolean): Shell {
   const file = JSON.stringify({ v: 1, content: content.saveVersion, label: '', state: { ...structuredClone(state), feats: state.feats ?? [] } });
@@ -45,20 +51,32 @@ export function popsOver(s: Stage, boards: boolean): string[] {
   for (const e of inside.waitingTurn) e.room = 'elsewhere';
   let doing = 'coming in';
   let since = 0;
+  let spot = [0, 0];
+  let parted = false;
+  let said = false;
   const tick = (): void => {
     const [had, room] = [inside.waitingTurn.length, sim.state.room];
     const read = !!shell.modal;
     if (read) {
       const m = shell.modal!;
       const no = m.k === 'list' && m.items.length === 2 ? 'Escape' : 'Enter';
+      const talking = !!shell.talking;
       shell.keyDown(m.k === 'msg' || m.k === 'page' ? 'Enter' : m.k === 'list' ? no : 'Escape');
+      // (Farewell has been said.)
+      parted = talking && !shell.talking;
+      said = true;
       since = 0;
+      spot = [sim.p.x, sim.p.y];
     }
+    // (Whether it is kept off by something going on is asked as things stand before it.)
+    const kept = shell.hushed || !!shell.wanted;
+    shell.gains = [];
     shell.tick();
     since++;
     // A scene that has taken the player off somewhere is judged by where they are.
-    const alone = !content.rooms[room] && since >= 40 && !sim.rs.actors.some((a) => a.kind === 'npc');
-    if (inside.waitingTurn.length < had && !alone) wrong.push(`${s.id}: after "${doing}", something earned comes up over it`);
+    const alone = since >= 50 && sim.room.scene.kind === 'outdoor' && !sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead') && !sim.rs.actors.some((a) => a.kind === 'npc');
+    const over = since >= (parted ? 10 : said ? 150 : 50) || (since >= 40 && Math.hypot(sim.p.x - spot[0], (sim.p.y - spot[1]) * 2) > 40) || room !== sim.state.room;
+    if (inside.waitingTurn.length < had && !alone && (kept || !over)) wrong.push(`${s.id}: after "${doing}", something earned comes up over it`);
     if (read && shell.settled && !shell.modal) wrong.push(`${s.id}: after "${doing}", marks go up on the buttons while the last box is still being taken in`);
   };
   const stand = (n: number): void => {
@@ -86,7 +104,34 @@ export function popsOver(s: Stage, boards: boolean): string[] {
     pressed.add(o.line);
     act(o.line);
   }
-  if (sim.p.dead || !inside.waitingTurn.length) return [...new Set(wrong)];
+  if (sim.p.dead) return [...new Set(wrong)];
+  /** Up and down, a few steps this way and that, as anybody does who is looking round. */
+  const about = (n: number, k: number): void => {
+    // A box that comes up is read, and a talk left.
+    if (shell.modal) shell.modals = [], inside.talkingTo = null;
+    sim.p.hp = sim.p.maxHp;
+    const [go, back] = ((k * 7 + n) >> 4) & 1 ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
+    shell.keyUp(back), shell.keyDown(go);
+    shell.gains = [];
+    shell.tick();
+  };
+  // Going about in the same place: what was earned comes, in its turn, and all of it within the minute.
+  if (sim.state.room === at) {
+    const waiting = new Map(inside.waitingTurn.filter((e) => e.k !== 'points').map((e) => [e, 0]));
+    // (More than a handful at once are still told one after another, ten seconds to each.)
+    const most = LATE + 200 * Math.max(0, waiting.size - 5);
+    for (let n = 0; n < most * 1.5 && sim.state.room === at && !sim.p.dead && waiting.size; n++) {
+      const kept = shell.hushed || !!shell.wanted || inside.pressed() || sim.rs.actors.some((a) => threat(sim, a));
+      about(n, 0);
+      for (const e of waiting.keys()) {
+        if (!inside.waitingTurn.includes(e)) waiting.delete(e);
+        else if (!kept) waiting.set(e, waiting.get(e)! + 1);
+        if ((waiting.get(e) ?? 0) > most) waiting.delete(e), wrong.push(`${s.id}: something earned is not shown within a minute of going about there`);
+      }
+    }
+  }
+  const left = (): number => inside.waitingTurn.filter((e) => e.k !== 'points').length;
+  if (sim.p.dead || !left()) return [...new Set(wrong)];
   // Out on the road, where nothing is going on.
   shell.modals = [], shell.gains = [], inside.talkingTo = null;
   let came = false;
@@ -94,17 +139,13 @@ export function popsOver(s: Stage, boards: boolean): string[] {
     sim.enterRoom(wildId(-7 - k, 9), 160, 150, 'up');
     sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy');
     for (let i = 0; i < 90 && !came; i++) {
-      if (shell.modal) shell.modals = [], inside.talkingTo = null;
-      sim.p.hp = sim.p.maxHp;
+      const had = left();
       // (To and fro, so as not to walk off the side of it.)
-      const [go, back] = (i >> 4) & 1 ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
-      shell.keyUp(back), shell.keyDown(go);
-      const had = inside.waitingTurn.length;
-      shell.tick();
-      came = inside.waitingTurn.length < had;
+      about(i, 0);
+      came = left() < had;
     }
   }
-  if (!came) wrong.push(`${s.id}: what was earned is never shown, even out on the open road`);
+    if (!came) wrong.push(`${s.id}: what was earned is never shown, even out on the open road`);
   return [...new Set(wrong)];
 }
 
@@ -121,6 +162,6 @@ export function popsReport(stages: Stage[], aloud = false): number {
     for (const w of out) console.log(`  ${w}`);
     if (aloud) console.log(`  played: ${s.id}`);
   });
-  console.log(`pops: ${stages.length} scenes and places played, ${wrong} with something put over them.`);
+  console.log(`pops: ${stages.length} scenes and places played, ${wrong} with something put over them, or never shown.`);
   return wrong;
 }
