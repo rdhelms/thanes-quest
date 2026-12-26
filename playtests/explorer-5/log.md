@@ -655,3 +655,19 @@ And you kneel down and say it with her, so she can let go for a second. And you'
 - DOESN'T FIT (cost some of the ending): Eldmark is "**three hours on foot**" from Fenn's. The gate's about a day past that. "**Fourteen days, on foot.**" It's a lovely phrase and the map says it's rubbish. I walk that road all the time.
 - Going to sleep by her fire and see if she's gone in the morning.
 - Morning. She's still there, same seat, same sledge. She didn't go. Maybe she waits for dry ground. I'd have loved an empty place by the fire.
+
+## 02:54 (9 h 01 min played) Back up the road
+- The Gate, afterwards: "**the dead guards are sitting with their backs against the stones, all in a row, like men at the end of a long watch. Along the foot of the wall the rest of the dead have sat down where they stood.**" And drawn that way. (Shot: gate-sitting.)
+- Looked for Asgerd's mum again there: "They are all of them men, in mail of the one make. **If she came this far, she went on past them.**" And past it: "**You would not know her face if you found it.**" So Asgerd has to. Three different answers to the same odd sentence in three places. Somebody thought of me.
+- The Hollow: "There is a shallow dip in the snow, gone soft at the edges, where somebody knelt. **The new snow has nearly filled it.**"
+- DOESN'T FIT, second time and it's now properly annoying me: walk north, "There is no way north from here." The game even told me the towers are "going grey **as the snow slides off them**", i.e. LOOK, it's thawing, come and see. "go to the town" → directions to Hollowmere. A wall made of nothing. This is the only place in eight hours where I've felt the edge of the set. I'd pay for that town. Literally, I'd pay for it.
+- WHY was she taking him there? Nobody asks. I've asked Marta, Fenn and the horizon.
+- Next: the reavers. They hang their dead in that oak because if they leave them lying, they get up and walk. Well, they don't any more. Somebody ought to tell the big man his mother can come down.
+
+## 02:57 (9 h 09 min played) Somebody ought to have them down
+- The Hanging Tree with the grass coming through under it. "**Some of the loops are not empty, but nothing in them is pulling to the north any more... The reavers are standing about under the tree, and nobody tells you to go round.**" (Last time: "Go round.")
+- The big man: "**They pulled at those ropes night and day, to get north. Then one night they stopped. We put them there to keep them. Not one of us wants to be the first with a knife.**" No quest. No marker, no button for it, not even a hint box. I typed "cut them down".
+- "**'Go on, then,' says the big man in the fur cloak. You cut, and they take the weight of each one as it comes, and lay it straight under its name. It takes a long time. When it comes to MOTHER, he puts the others aside, and carries her down by himself.**"
+- I haven't got anything clever. That's the best thing I've done in a game in I don't know how long, and I did it AFTER THE END, and I found it by remembering who I'd met and thinking about what I'd done. Nobody sent me. The picture's changed too: the ropes are all cut short and there's four people laid out on the grass. +2 renown, very quietly, and no fanfare. Right call. (Shots: hanging-tree-spring, mother.)
+- This is "typing is the richer way to play", all of it, in one command. If I'd only used buttons I'd have seen "Talk to the reaver chief" and "Tell them the news" and walked off.
+- (And that's the one thing against it: how many people will ever see this? I'd put money on one in twenty.)
