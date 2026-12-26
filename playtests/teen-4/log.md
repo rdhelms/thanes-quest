@@ -38,3 +38,24 @@ folder (screenshots called things like "hanging tree", "far road", "first settle
 - Sigga, frozen dough. "She was seven at harvest." "I baked her a little loaf of her own... It's on the board with the rest." oof. Fires "lain down, like a dog that's been told to."
 - "Marta COLDHAND." lol ok. So yeah it's her. "Comes down once a day to count us." I'm still in, I want to know why.
 - Everybody talks in the same dry sad wise way though. Odd, Marta, Sigga all do the short sentence then a sadder short sentence.
+- The Kettle and Helm: a packed room, everyone facing one tiny fire. Three new quests pop into the list (Stolen Spring, Wolf Winter, What the Ice Kept). OK now it's a game I recognise. Yellow diamonds over people with something to say.
+- Quest list says "Halla at the inn has a flint." Nobody's told me about a flint yet. The list is ahead of the story. Noticed only.
+- Toke: wants wolves cleared, gives his BOW. "I'd sooner she went out with somebody than hung on a peg where I can see her." Nice. He gave me a snare for free. Fire arrows = feathers + pine resin!! Want that.
+- TOLD: pinewood west of the square, two wolves. Robbers, three, in the hollow below the pinewood. A stone on the bare ridge west and north that dogs won't go near. Obviously I'm going to the stone.
+- Eight topics on one man is a lot of buttons. I skipped three.
+- Halla gives me her flint and three coals. "I've slept," says Halla. Nobody answers that. / "Nine days is a long time not to be worse." ooh. / strike the flint inside: "Then it lies down flat, as if a hand were on it."  All good.
+- Halla's menu has FOURTEEN options, you have to scroll. That's a wall. Shop, bed, gossip and weather report all in one list. And I'm 25 min in and I've done nothing but talk to people. "This is so slow." I like it but I want to hit something.
+- Toke's dog Ash ran off the night the fires went out and that's how his hand got bitten. He told me "wolves". So he's lying/hiding it: THEORY one of the two "wolves" is Ash.
+- "Marta's been looking for somebody she can spare." / "She found you, then." creepy good.
+- DOESN'T FIT: Farewell to Gorm, who is sat at a table in the INN with his head in his hands: "Look in on us. We're generally here. It's a farm." (S/00154, keep: gorm-farm-in-inn). It's not a farm, it's a pub. Said vs shown. Cost: laughed at it, broke the mood.
+- Gorm: "I went out to them in my shirt, and they laughed at me. That's what I remember. They laughed." good. 25 silver reward = exactly the iron sword price. Nice, I get it.
+- TOLD: robbers south-west, below the pinewood, three, one has a bow. A light at the old watchtower.
+- Fenn is a grump and he's DIFFERENT, finally someone who sounds like himself: "I am here for the fire and not for the company; do not confuse the two." "I have a theory about why, and no intention of saying it aloud in a room with eleven frightened people in it." Best character voice so far.
+- MAGIC: books cost silver, one's free in his hut at the tarn (singed, so FIRE spell obviously). Stones on the west ridge and by the watchtower teach words. Freeze ice harder = get amulet = Light. Clear puzzle, told fairly.
+- THEORY: "I taught two little girls their letters off the one by the tower" = Marta and Runa. "sixty years to wonder whether that was wise."
+- DOESN'T FIT (tiny): Fenn, in the inn, says "sitting in that inn". And "Nobody can teach you one [old word]" one minute, then sells books of them and offers to give me Light. Only noticed.
+- 32 min and I haven't swung the hatchet. WANT to go to the wolves now.
+- The map looks proper lovely, like the front of a fantasy book. Blank paper everywhere I have not been. Want to fill it.
+- Halla's coals went black at the bridge... well, I went WEST and never went near the bridge, but "They never last past the bridge" / "as she said they would be." Fine, close enough.
+- "You are now noticed" popup, more health. For setting a snare? For walking? No idea what I did to earn it. It was already fading.
+- Pinewood: first button is "Call the dog". WELL THERE GOES MY THEORY, thanks button. I'd have typed "ash" myself and felt like a genius.
