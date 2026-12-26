@@ -549,3 +549,41 @@ It's about not letting go. Marta, the Thane, Fenn and his ice, the ones who kept
 - Nearest to "wow": kneeling with her and giving her the coal, then "the place was swept." Close behind: SOL at the gate, and the light coming on in the tower with a dead man right there.
 - Furthest from it: the last twenty minutes looking for a bear that wasn't there, and the first half hour of reading menus in the inn.
 - What would stay: the footprints. "As if she was carrying something."
+
+## What didn't fit
+
+Most costly first. "Kind" is which two things disagreed.
+
+1. **The bear that isn't there** (The Grey Crags, once by day at about 2 h 50 and once at night at 6 h 02). Quest list: "He dens at The Grey Crags". The place's own banner: "This is the place marked on your map." Typed "look for the bear": "You see nothing like that here." Kind: told against what's there. Three clues from the hint book only sent me where I was standing. Cost: maybe 10 minutes in all, a boss I'd got hyped for, and it's what I was doing when I stopped playing. `no-bear-again`. (Maybe he's only there sometimes. Then something has to say when.)
+2. **Rewards and tips that land way late** (all game). "New quests: ... Wolf Winter" when I'd finished it (`new-quests-late`); "Quest complete: Wolf Winter" 28 minutes after giving the dog back (`quest-complete-late`); "You are now trusted" alone in a field; "Light: lights a dark place" two hours after I first cast it, over a row of dead people sitting down (`they-sat-down`); "You read that without stopping" 50 minutes after I read it. Kind: when it's said against what's happening. Cost: I never once felt "yes!" from a reward, and twice I thought it was a bug.
+3. **Handing Hild her load** (Lee Croft, 3 h 38). I typed "give the load to hild" and she said "You keep that, lamb. You'll want it before I do." I think it had already been handed over when I arrived, but nothing on the screen told me so. Then "If it's not got wool on, I've not looked at it." Kind: words against what I'd just done. Cost: a whole delivery with no thanks. (Liv gives it a lovely one much later. If I'd not been shopping I'd never have known.)
+4. **The archer who'd given up** (Wolf's-Head Rest, 3 h 27). On his knees with his hands up and the bow on the ground, I told him about Gorm's farm. "Put it all down and walk on," says the robber, and nocks another arrow to help you decide." Kind: words against what's drawn. Cost: stopped me trying to recruit robbers, which was my favourite idea. `archer-yields`
+5. **The bear with a way out who won't take it** (the Low Undercroft, 3 h 54 to 4 h 12). I melted the snow and made a hole. "The snow bear yelps at the fire and bolts from it", past the hole, and stands next to it. Three times. Also the button "Open the box" is offered with him right across the room and then says "Not with that about." Kind: a puzzle that looks solved and isn't. Cost: about 15 minutes and I had to hurt him. `bear-way-out`, `bear-wont-leave`
+6. **Me, invisible behind Gorm's house** (0 h 57). Walked in from the north and there was no me on the screen at all. Kind: drawn. Cost: a minute, and I thought it had crashed. `where-am-i`
+7. **The pan at the farm** (3 h 13). "Somebody is beating on a pan... It is what people do when they want somebody to come." It's Eyvind in a coat worrying about the dark. Nobody's got a pan and Gorm can't answer about it. My Light spell does nothing for him, and "carry the load" gets "Stiff as a board, and frozen fast to whatever is underneath". The thing he wants comes out by accident as "It is a draught that shows you the way in the dark under the ground, and through fog they want." (that sentence is broken). Not in the quest list. Kind: told against shown. Cost: I ran there, couldn't work out what to do, and left.
+8. **"Old news here"** (robbers, 1 h 10). Gorm says "tell the one with the bow I'd just got out of bed". I tell the one with the bow. "Old news here. Try it further off." Kind: words against words. Cost: the best running joke in the game lost its punchline.
+9. **The two fires at the notch** (2 h 55). Told "between two fires", there are two rings, and I ended up with two fires drawn in one ring and none in the other. "light east fire" -> "It is burning already." It wasn't. Kind: words, picture and puzzle all disagreeing. Cost: a good puzzle that I didn't feel I'd solved. `two-fires-one-ring`
+10. **The funeral at the ford** (2 h 48) and **the coal scene** (5 h 09). The two biggest scenes after Tova's breath are a box of words over an almost empty picture. Kind: not shown. Cost: I read them, I didn't see them. (Tova's breath IS shown and that's why it's better.)
+11. **Muffler on the boy** (5 h 06). I'd just cleared the snow off him and could see him. "You would have to find the boy first." Kind: words against picture. Cost: tiny, but it was the worst possible moment.
+12. **"go to it first (a tap or a click on it does)"** (3 h 24 and 3 h 48). Tapping the bandit talked to him. Tapping the dead man took me through the door behind him and down the stairs. Kind: a tip that isn't true. Cost: confusing in a fight.
+13. **ISKA in front of the bandits** (3 h 23). Their fire lies down flat and they say "It's your breath." Kind: people not noticing. Cost: the best prank in the game had no audience.
+14. **The bag** (all game). My steel longsword, brooch, ring, torc and mail shirt are all the same brown sack. Labels like "TomeFlame" and "Brewpot". Kind: drawn. Cost: loot isn't exciting to look at. The mail shirt doesn't show on me either, and the mittens and scarf do. `longsword-is-a-sack`, `tomeflame`
+15. **The robbers' camp still talking after they've gone** (1 h 03). `empty-camp-line`
+16. **Dead on top of perfect ice** (0 h 53) and standing on the amulet being told it's "out in the middle". `dead-on-ice`, `on-the-ice`. And the ice "whitens" and doesn't. `ice-not-whitened`
+17. **"offer to work for gorm"** to the robbers got "You keep your hands to yourself", and that IS the answer to the quest. Cost: told off for being right.
+18. **"The Elder's Work ... Ask her for some"** in the quest list when she's got none ("There's nobody wants for anything", 5 h 54).
+19. **"Did you touch it?" says Runa. "Then go and wash."** About Gorm taking in the robbers.
+20. **The gate in the next valley** (4 h 30): asked Dagny, who lives in sight of it, about the gate and she told me about a toll-house in the south.
+21. **"Wait out the storm"** under a blue sky (`no-storm`); "cannot see far through it" and then seeing Hollowmere's eleven roofs.
+22. **"To the north ... the low country of the valley"** at the Last Steading. The valley's south.
+23. Little ones: Gorm in the inn saying "It's a farm" (`gorm-farm-in-inn`); the bandit letting me cook on his fire (`bandit-bbq`, please keep it, it's hilarious); Runa outside all night (`runa-all-night`); three wolves standing when it says two lying down (`notch-wolves`); a dead man "with its face to the stone" drawn facing me; "It was asleep until you came" to a sleeping bear; "swap the box for my pack" -> "You have nothing else to fight with"; "clear the snow out" digging outside; a silver bar "as heavy as a child" worth 14 silver when the coins next to it are 32; Hild "keeps coming out... something they were sent"; the collar grown into Ash's neck in nine days; "go up" going back down.
+
+**Things I was TOLD that were false, or that I never checked**
+- FALSE: Marta, "Bring me that bottle, and then ask me what you like." I did and she lied. (Good. That's her.)
+- FALSE: the bear dens at the Grey Crags.
+- FALSE: "go to it first (a tap or a click on it does)".
+- FALSE, sort of: tonic will mend her. It wasn't about the tonic.
+- NEVER CHECKED: the barrow "opens spring and autumn". It was spring and it still wouldn't open for me.
+- NEVER CHECKED: something followed me from the Long Barrow and stopped "at the lip of the valley". Never found out.
+- NEVER CHECKED: fire arrows from feathers and resin; what the brooch does; Odd being ten silver cheaper; the toll-house in the south gap.
+- TRUE, and I loved that they were: Light is for the dark places; the word the dead can't stand; "stand still and most of them go by" (some); **"It would take a spring to undo it"** (two hours later it was spring and I went and got it); the coal; the eleven roofs; the cup.
