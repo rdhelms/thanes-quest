@@ -72,7 +72,7 @@ const NAMES = (() => {
 /** What has happened in the country, whatever the place and whoever lives there; and what the game says of a present. (What is wanted there is left in: each of them has words of their own for that.) */
 const COUNTRY = [...Object.values(content.country!.news).flat(), content.tidings!.text.gift, content.country!.words.gift]
   .map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%[a-z]/g, '[^."]+?'), 'gi'));
-const NEWS = [...facts.flatMap((t) => [t.is, t.bent ?? '', t.row, t.whose?.we ?? '', t.whose?.you ?? '']), ...content.common!.facts.map((f) => f.says.replace(/^%sky, |, or so.*$/g, '').replace(/^.*%way of here, |\{.*$/g, '')), ...Object.values(content.common!.where)].filter(Boolean).sort((a, b) => b.length - a.length);
+const NEWS = [...facts.flatMap((t) => [t.is, t.bent ?? '', t.row, t.whose?.we ?? '', t.whose?.you ?? '']), ...content.around!.facts.flatMap((f) => [f.says ?? '', f.mine ?? '']).flatMap((t) => t.split(/%[onw](?:'s)?/)).map((t) => t.replace(/^[^a-z]+/i, '')).filter((t) => t.length > 5), ...content.common!.facts.map((f) => f.says.replace(/^%sky, |, or so.*$/g, '').replace(/^.*%way of here, |\{.*$/g, '')), ...Object.values(content.common!.where)].filter(Boolean).sort((a, b) => b.length - a.length);
 
 /** What is left of a reply without the news in it, or anybody's name. */
 export function bare(text: string): string {
@@ -260,8 +260,10 @@ export function outOfVoice(): string[] {
   // (Only those of the valley are asked what anybody in it knows.)
   const valley = (id: string): boolean => settled.has(id) || !!content.common!.passing[id];
   const plain = ['plain', 'where', 'there', 'unbeen'];
+  // (And those who keep a camp have a camp to keep, and do not talk of what is in it.)
+  const keeps = (id: string, k: string): boolean => ['here', 'mine'].includes(k) && !content.chars[id];
   for (const group of [ids.filter((id) => settled.has(id)), ids.filter((id) => !settled.has(id))])
-    for (const k of new Set([...of(group), ...plain])) for (const id of group) if (!(plain.includes(k) && (!valley(id) || content.common!.strangers.includes(id))) && !content.voices![id]?.says[k]?.length) out.push(`${id}: has no words for "${k}"`);
+    for (const k of new Set([...of(group), ...plain])) for (const id of group) if (!keeps(id, k) && !(plain.includes(k) && (!valley(id) || content.common!.strangers.includes(id))) && !content.voices![id]?.says[k]?.length) out.push(`${id}: has no words for "${k}"`);
   for (const [id, v] of Object.entries(content.voices!)) for (const [k, ways] of Object.entries(v.says)) for (const w of ways) if (v.never?.test(v.never.source === '"' ? w : spoken(w))) out.push(`${id}, ${k}: ${w}`);
   return out;
 }

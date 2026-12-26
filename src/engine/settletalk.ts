@@ -3,7 +3,7 @@
 // where the deer feed, who their neighbours are, what they are short of and who sends it, what was
 // done to the house and brought to the door, and by whom. Nothing is said that is not so.
 
-import { depthOf, keeperAt, parseWild, roomOf, toward, wildId } from './frontier';
+import { cellOf, depthOf, keeperAt, parseWild, roomOf, toward, wildId } from './frontier';
 import { pointOut } from './asked';
 import { plural } from './combat';
 import { mix } from './noise';
@@ -82,7 +82,9 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const plain = s?.talk.says[s.talk.manner[who]];
   if (!s || !plain) return null;
   const here = placeOn(sim, sim.state.room);
-  const p = here && settled(sim, here.id) ? here : null;
+  // Away from home (at work on something, or at the market) they are still somebody with a house.
+  const away = here && settled(sim, here.id) ? null : lived(sim).find((q) => q.who === who);
+  const p = here && settled(sim, here.id) ? here : away ?? null;
   const waits = p ? null : waitsFor(sim, who);
   if (!p && !waits) return null;
   const day = Math.floor(sim.state.tick / DAY);
@@ -96,13 +98,15 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     return from[mix(tally(who), tally(key), day) % from.length];
   };
   const at = p ?? waits!;
+  const cell = away && cellOf(sim.content, sim.state.room);
+  const from = cell ? { x: cell[0], y: cell[1] } : at;
   const near = lived(sim).filter((q) => q.id !== at.id).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y));
-  const whither = (q: { x: number; y: number }): string => (waits ? toward(q.x, q.y) : toward(q.x - at.x, q.y - at.y));
+  const whither = (q: { x: number; y: number }): string => (waits ? toward(q.x, q.y) : toward(q.x - from.x, q.y - from.y));
   const sky = (): string => say(`sky.${skyWords(sim).next}`);
   const seen = (): string => {
-    const k = keptNear(sim, at.x, at.y);
+    const k = keptNear(sim, from.x, from.y);
     if (k) return pointOut(sim, k.id), say('seen', { k: k.what, p: roomOf(sim.content, k.id)!.name.replace(/^The /, 'the '), d: k.way });
-    const h = herdNear(sim, at.x, at.y);
+    const h = herdNear(sim, from.x, from.y);
     return h ? say('herd', { d: h }) : say('unseen');
   };
   const person = (id: string): string | null => {
@@ -135,7 +139,9 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
     const about = subjectOf(sim, waits, word);
     if (about?.startsWith('person:')) return about.slice(7) === who ? say('wait.hello') : person(about.slice(7));
     switch (about) {
-      case 'house': case 'work': case 'near': case 'wood': case 'food': case 'kin': return house();
+      case 'house': case 'near': case 'kin': return house();
+      // What they would need there is part of it; a tree, or a stack of wood in front of them, is not.
+      case 'wood': case 'food': return ['wood', 'food', 'firewood'].includes(word) ? house() : null;
       case 'sky': return sky();
       case 'seen': return seen();
       case 'winter': case 'why': return wintry(sim) ? say('wait.winter') : over();

@@ -24,7 +24,7 @@ export const FEASTING = " There is a feast in the Elder's hall, and nobody has s
 
 /** The last thing a story waits for the player to do: it is always the first thing offered. */
 export const wanted: Content['wanted'] = [
-  { if: [{ at: ['hall'] }, { not: { flag: 'hearth.lit' } }, { flag: 'marta.stopped' }], label: 'Strike the flint', line: 'light hearth', x: 160, y: 82 },
+  { if: [{ at: ['hall'] }, { not: { flag: 'hearth.lit' } }, { flag: 'marta.stopped' }], label: 'Strike the flint', line: 'light hearth', x: 160, y: 82, still: true },
   { if: [{ at: ['village'] }, { not: { flag: 'hearth.lit' } }, { flag: 'marta.stopped' }], label: 'Go back in to the hearth', line: 'enter hall', x: 69, y: 74 },
   { if: [{ at: ['ford'] }, { flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }], label: 'Wait for first light', line: 'wait for first light', x: 256, y: 134 },
   { if: [{ at: ['village'] }, { flag: 'hall.thaw' }, { not: { flag: 'home.done' } }], label: 'Go in to the feast', line: 'enter hall', x: 69, y: 74 },

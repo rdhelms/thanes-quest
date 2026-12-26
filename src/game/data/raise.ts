@@ -77,6 +77,8 @@ export const raise: RaiseDef = {
         told: 'There\'s a tree jammed under the bridge at the ford, and the road\'s under water', by: '%w was down at the ford with a pole, and the bridge is clear again',
       },
       told: ['There\'s a stone bridge at the ford. Carts go over it. People go down there of an evening to watch carts go over it', 'You can cross at the ford without looking at your feet, now'],
+      over: { like: /^(?:cross|go over|go across|walk over|walk across|walk on|walk onto|stand on)\b.*\bbridge$/, say: 'You go over the middle of it, where it is highest. It does not so much as hum.' },
+      mark: { theirs: 'A hand, cut small and plain in one of the squared stones, by whoever set it the first time.', yours: 'It is next to the other one, and about the same size.' },
       retell: [[/A plank bridge leads north/g, 'A stone bridge leads north'], [/plank bridge/g, 'stone bridge']],
     },
     {
@@ -268,6 +270,11 @@ export const raise: RaiseDef = {
     ],
   },
   words: {
+    marks: 'You cut your own hand into it, small and plain, low down, where the weather will be longest getting to it.%m', markedAlready: 'Your hand is there already. Once is enough.', mark: 'Your own hand is there, low down, small and plain.', handOn: 'You put your hand over it. It fits, more or less. The stone is cold, and then it is not.',
+    journal: 'You built %n. It stands.', journalDown: 'You built %n. It wants seeing to.',
+    ours: "we've got as far as %s, and it's going on", oursWants: "we've got as far as %s, and it still wants %l", theirs: "it's got as far as %s, and it's going on", theirsWants: "it's got as far as %s, and it still wants %l",
+    'is.bridge': "it's stone, it's wide enough for a cart, and it was you that built it", 'is.mill': "it's grinding, and it was you that built it", 'is.mill.idle': "it's stopped, with ice on the wheel, and it'll start again when that goes",
+    'is.beacon': "you can see it from five ridges, and it was you that raised it", 'is.drove': "it's open, with a whole wall down either side of it, and it was you that opened it",
     bWork: 'Work on it (half a day)', bAgain: 'Work on, with a draught', bGive: 'Put down what you have for it', bDig: 'Dig stone for it (2 hours)', bFell: 'Fell a tree for it (2 hours)', bLog: 'Fell a tree to carry off (2 hours)',
     bFeed: 'Put meat in the pot for them', bRope: 'Rope it down (1 hide)', bStoke: 'Stack wood for the beacon', bBox: 'Empty the box', bCart: 'Send a cartload up (%s silver)',
     who: '%n would come, on any morning that was fit for it. | Nobody out here owes you a day of theirs. If you had been a help to anybody within reach of this, they would come.',
@@ -311,6 +318,7 @@ export const raise: RaiseDef = {
     dark: 'There is no wood left to burn.',
     strokes: 'On the tally stone there is a row of strokes that was not there before, clean and white: %n of them.',
     glow: 'There is a light to the %w, high up, and steady: the beacon.',
+    stands: 'There is nothing left to do to it. It stands, and it will go on standing with nobody looking.',
     keepsStill: 'You could leave it for as long as you like. Nobody will take it away.',
     newsStage: 'They\'ve got on, at %p. That\'s %s done, and %w stood back and looked at it', newsOut: 'The beacon\'s gone dark at the Vigil. There\'s no wood to put on it',
     newsDrove: 'The beasts have been down through the Notch. People stood on the walls to watch, and there\'s silver in the box there with your name on it',

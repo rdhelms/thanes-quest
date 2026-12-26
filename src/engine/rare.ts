@@ -60,6 +60,7 @@ export function rareAbout(sim: Sim): string {
 /** What is typed about a herd going by a ridge off, where there is no deer nearer to be meant by it. */
 export function rareLine(sim: Sim, line: string): string | null {
   const w = sim.content.land?.words.say;
+  if (w && auroraUp(sim) && /^(?:look|watch|see|gaze|stare|x|examine|admire)\b.*\b(?:lights?|aurora)$/i.test(line.trim()) && !/\b(?:my|torch|lamp|fire)\b/i.test(line)) return sim.say(rareAbout(sim)), null;
   const said = /^(\w+)\b.*\b(?:herd|deer|stags?|hinds?|reindeer)\b/i.exec(line.trim());
   if (!w || !said || !herdSeen(sim) || sim.rs.actors.some((a) => a.ref === 'deer')) return line;
   if (/^(?:look|watch|see|gaze|stare|x|examine|study|count|listen|admire)$/i.test(said[1])) sim.say(w.herdLook);

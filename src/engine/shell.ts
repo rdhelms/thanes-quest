@@ -1143,6 +1143,9 @@ export class Shell {
     if (this.tries < 2) {
       this.bound = { x: Math.round(e.x), y: Math.round(e.y), paces: [], i: 0, on: null, ticks: 0, stuck: 0, lastX: p.x, lastY: p.y, careful: true };
       this.plan();
+      // The way there may go over somebody's ground where the straight line did not.
+      const theirs = this.trespass(this.bound.paces);
+      if (theirs && this.sim.minded(theirs, e.line)) return void (this.bound = null);
       if (this.bound.paces.length) {
         this.tries++;
         this.errand = { line: e.line, x: e.x, y: e.y, d: e.d, from: this.sim.state.room };
@@ -1151,6 +1154,23 @@ export class Shell {
       this.bound = null;
     }
     this.queue.push({ t: 'say', line: e.line, far: true });
+  }
+
+  /** Whoever is keeping ground that these paces go over. */
+  private trespass(paces: { x: number; y: number }[]): ActorState | undefined {
+    const { sim } = this;
+    const about = sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(sim, a) && keeping(sim, a));
+    let from: { x: number; y: number } = sim.p;
+    for (const to of about.length ? paces : []) {
+      const n = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 6);
+      for (let i = 1; i <= n; i++) {
+        const [x, y] = [from.x + ((to.x - from.x) * i) / n, from.y + ((to.y - from.y) * i) / n];
+        const by = about.find((a) => Math.hypot(x - a.ai.px, (y - a.ai.py) * 2) <= postOf(sim, a));
+        if (by) return by;
+      }
+      from = to;
+    }
+    return undefined;
   }
 
   /** The walk a typed line asked for is over: send the line again from here. */
@@ -2064,7 +2084,7 @@ export class Shell {
   private openTalk(): void {
     const id = this.talkingTo!;
     const def = this.content.chars[id];
-    const rows = def ? talkRows(this.sim, id, this.talkKept ?? undefined) : [];
+    const rows = def && !this.wanted?.still ? talkRows(this.sim, id, this.talkKept ?? undefined) : [];
     if (!rows.length || !this.sim.isNear(id, 60)) {
       this.talkingTo = this.talkFold = null;
       return;
@@ -2492,7 +2512,8 @@ export class Shell {
       // carried into it mended, so that a fight lost does not set up the next one to be lost.
       ...(where ? [[`Try again from ${where}`, () => this.restore('safe') && this.mended() && this.beats.push({ e: 'restore' })] as [string, () => void]] : []),
       ['Restore a saved game', () => this.restoreMenu(true)],
-      ['Start again', () => this.restart()],
+      // (Asked about first, as it is everywhere: one press of Up from the top of this list comes round to it.)
+      ['Start again', () => this.confirmRestart(() => this.deathMenu())],
     ];
     this.modals.push({ k: 'list', title: this.sim.text('deathPrompt'), items: rows.map((r) => r[0]), sel: 0, cancel: false, pick: (i) => rows[i][1]() });
   }
@@ -2520,8 +2541,8 @@ export class Shell {
     }, !afterDeath);
   }
 
-  private confirmRestart(): void {
-    this.list('Start again from the beginning?', ['No', 'Yes'], (i) => i === 1 && this.restart());
+  private confirmRestart(no?: () => void): void {
+    this.list('Start again from the beginning?', ['No', 'Yes'], (i) => (i === 1 ? this.restart() : no?.()), !no);
   }
 
   restart(): void {

@@ -1343,7 +1343,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // At a way through the first wall they keep to it whichever way it goes, so that anybody can
       // come up to what is there (a book, a fire, a cask) and talk, without being set on.
       const keeps = cross?.keeps ?? f.text.hold;
-      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [shut], ...(out === 'n' || out === 's' || cross ? { post: 36, ...(keeps ? { keeps } : {}) } : {}), ...(cross?.warn ? { warn: cross.warn } : {}) });
+      spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, if: [shut], ...(out === 'n' || out === 's' || cross ? { post: 36, ...(keeps ? { keeps } : {}) } : {}), ...(cross?.warn ? { warn: cross.warn } : {}), ...(cross?.lies ? { lies: true } : {}) });
     });
     const [tx, ty] = out === 'e' ? [300, 134] : out === 'w' ? [20, 134] : out === 'n' ? [160, walkTop + 4] : [160, 160];
     const toll = hold.toll;

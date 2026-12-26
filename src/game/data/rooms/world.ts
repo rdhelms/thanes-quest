@@ -12,7 +12,7 @@
 //
 // None has an exit to another; each opens onto the roads round it through its gates.
 
-import { ragnaFord, WAITING } from '../ragna';
+import { ragnaBarrow, ragnaFord, WAITING } from '../ragna';
 import type { Cond, Effect, LayerDef, RoomDef, Rule, ThingDef } from '../../../engine/types';
 import { STALL, stallRules, stallScene, stallThing } from '../settle';
 import { backdrop, fordScene } from './ford';
@@ -803,8 +803,10 @@ export const barrow: RoomDef = {
       // Ragna Toft, under the stone of her own people, outside the door.
       { if: [{ flag: 'bier.buried' }], props: [{ t: 'cairn', x: 70, y: 152, seed: 31, v: 'grave' }] },
       { if: [{ flag: 'bier.gone' }, { flag: 'bier.buried' }], props: [{ t: 'doorkey', x: 76, y: 153 }] },
+      ...ragnaBarrow.when,
     ],
   },
+  npcs: ragnaBarrow.npcs,
   things: [
     {
       id: 'door', nouns: ['door', 'rune'], x: 160, y: 120, reach: 34, try: ['push the door'], look: 'A single slab between two uprights, under a lintel as long as a boat, with one rune cut deep in it, like a name, and the frost in the cut shining. All Hollowmere has to lean on it together to move it. They come up and do that spring and autumn, and when there is somebody to carry in.',
@@ -841,6 +843,7 @@ export const barrow: RoomDef = {
     { on: ['knock door', 'knock barrow'], do: [{ say: 'You knock on the slab, and stand and listen. It is thick, and nobody comes.' }] },
     { on: ['open door', 'push door', 'pull door', 'open barrow', 'push barrow', 'enter barrow', 'enter door'], do: [{ run: 'mound', arg: 'push' }] },
     { on: ['follow tracks', 'look tracks'], if: [{ near: 'prints', d: 80 }, { not: RUNS }], do: [{ say: 'Up to the door, and back. Whoever it was stood a while in front of the stone, with the heels together. And then, by the scuffing, swept the step.' }] },
+    { on: ['dig', 'dig *'], if: [{ flag: 'winter.broken' }], do: [{ say: 'The ground would take a spade by now. Nobody has asked for one here: there is a barrow, and room in it.' }] },
     { on: ['dig', 'dig *'], do: [{ say: 'The ground here is hard as iron, a spade\'s depth and a spear\'s depth and deeper. That is why Hollowmere has a barrow. Nobody further out has one, and nobody further out stays buried.' }] },
   ],
 };

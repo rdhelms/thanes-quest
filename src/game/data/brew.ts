@@ -332,7 +332,7 @@ const PLANTS = ['moss', 'resin', 'lichen', 'crowberry', 'reed', 'glowcap', 'star
 /** What Runa says of each thing that grows, asked: and what she says is then known. */
 const runaOn: Record<string, { say: string; learn: string[] }> = {
   herb: { say: `"Frostcaps. They come up under the snow, in the lee of trees and beside still water, never in the open. {Price:runa.herb} silver, and I'll take as many as you bring." She turns one over. "They mend, and brewed right they'll warm you through. That's what the tonic is, and patience."`, learn: ['mend', 'warm'] },
-  moss: { say: `"It grows on the north side of the old stones, and nowhere else. I'll not tell you which stones. A woman has to keep something back." She relents a little. "It's what makes the draughts red, and what makes them mend."`, learn: ['mend'] },
+  moss: { say: `"It grows on the north side of the old stones, and nowhere else. The Giant's Table is one. I'll not tell you the others. A woman has to keep something back." She relents a little. "It's what makes the draughts red, and what makes them mend."`, learn: ['mend'] },
   resin: { say: `"Pine tears. Chew it and you're warm for as long as you're chewing. Brewed with the right thing it takes the noise out of your feet, which is worth more."`, learn: ['warm', 'hush'] },
   lichen: { say: `"Wolf's-beard. The wolves don't grow it, whatever it's called. It sharpens a nose, and it'll put a cold in you if you're careless with it."`, learn: ['keen', 'chill'] },
   crowberry: { say: `"Crowberries. Eat a handful raw and you'll be sorry for an hour. Brewed with sense, they sharpen a nose." She sniffs. "Mine's sharp enough."`, learn: ['sick', 'keen'] },

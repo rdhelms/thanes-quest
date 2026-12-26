@@ -64,6 +64,8 @@ export interface SceneDef {
   when?: { if: Cond[]; props?: PropDef[]; lights?: LightDef[]; layers?: LayerDef[] }[];
 }
 
+export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb';
+
 export interface CharSpec {
   body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
@@ -96,6 +98,10 @@ export interface CharSpec {
   /** A pack on the back, by how full it is: 1 to 3. */
   pack?: number;
   armed?: boolean;
+  /** What is in the hands, or carried: drawn so, standing, walking or sitting. */
+  holds?: Held;
+  /** A bow slung across the back. */
+  slung?: boolean;
   /** Shift every clothing tone (negative = darker). */
   bias?: number;
   outline?: RampName;
@@ -678,6 +684,10 @@ export interface EnemyDef {
   /** What comes of throwing meat to it, for one that stops for that even when it has come at somebody: it is done with the player. */
   fed?: Effect[];
   /**
+   * At its post it sits, until it is roused, while these hold (always, for none).
+   */
+  sits?: Cond[];
+  /**
    * While these hold (it has been talked with, say) it lets the player come and go on its ground, and
    * strikes only if it, or one of those with it, is struck.
    */
@@ -1028,6 +1038,8 @@ export interface CrossingDef {
   mark?: 'fire' | 'bones' | 'none';
   /** Nothing growing in it: no trees are drawn. */
   bare?: true;
+  /** Beasts that hold it lie across it, until they are roused. */
+  lies?: true;
   /**
    * Whoever is there keeps its own ground beside the way rather than standing across it: the way
    * is open, round them, as anywhere else in the wild. `warn` is said once, when they are come near.
@@ -1969,6 +1981,8 @@ export interface Content {
   wonder?: Record<string, Topic>;
   /** What anybody would know, asked about something they have just mentioned. */
   common?: CommonDef;
+  /** What people know of what is theirs, or in front of them (see around.ts). */
+  around?: AroundDef;
   /** How each person puts what anybody might have to say, by character or kind of enemy (see voice.ts). */
   voices?: VoicesDef;
   /** Topics near enough to one another that somebody with nothing to say of the first answers as of the next: frost, say, as of the weather. */
@@ -1978,18 +1992,26 @@ export interface Content {
   feats?: FeatDef[];
   /** By person: words for what they cannot be doing while something is so, left out of what is said of them (see Sim.seemly). */
   doing?: Record<string, { if: Cond[]; not: RegExp }[]>;
+  /**
+   * How a telling puts somebody on their knees or in a seat: the hero (`you`, the verb caught), and whoever is
+   * named, or was last (`they`: who, and what they do). `over`: the hero is up again before the end of it.
+   */
+  poses?: { you: RegExp; they: RegExp; kneel: RegExp; sit: RegExp; over: RegExp };
   /** Places and hours where nobody jokes: while any of these is so, a stock line that is one is said another way
    * (`starts`: known by how it begins, since what follows names the thing). */
-  grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string> };
+  grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string>;
+    /** What the words of a place say where somebody dead lies in it, laid as they should be; and what such a one is called, besides by name. */
+    laid?: { said: RegExp; words: RegExp } };
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
   /** Topics that are small talk: with anybody ("warmth"), or with one of them ("halla.hearth"). Folded away in a long list (see talkRows). */
   smalltalk?: string[];
   /**
    * What a story is waiting for, at its last: offered before anything else in the room, from anywhere
-   * in it, with a gold mark over the place (x, y), so that nobody walks away from an ending.
+   * in it, with a gold mark over the place (x, y), so that nobody walks away from an ending. While it is `still`
+   * there is no talk to be had of anybody: no list of what else could be said comes up over it.
    */
-  wanted?: { if: Cond[]; label: string; line: string; x: number; y: number }[];
+  wanted?: { if: Cond[]; label: string; line: string; x: number; y: number; still?: true }[];
   /** How the player is known, by how much renown they have: every step after the first makes them a little stronger. */
   renown?: { at: number; title: string }[];
   /** Replies when nothing else understood the command. */
@@ -2201,6 +2223,8 @@ export interface Tiding {
   cares: string;
   /** Who knew it already, without being told. */
   knew?: string;
+  /** The place it comes from, where there are people to tell it on: word of it goes out from there by itself. */
+  from?: string;
   /**
    * Whom it is about. It is no news to them, and nobody says it to them as if they were somebody
    * else; unless there is a way of putting it to them (`you`: "your door is still standing"), and of
@@ -2230,11 +2254,17 @@ export interface TidingsDef {
   own: Record<string, Record<string, Topic>>;
   /** Who sends word to whom, of those with a house already. */
   sends: Record<string, string>;
+  /**
+   * What somebody has said in so many words that they want told to somebody else ("Tell her so, if you
+   * pass"): `line` is how they say it, `by` them and `to` the other. It is a small thing left to do from
+   * when it is said until it has been told: the piece of news it is (`fact`), or for as long as `if` holds.
+   */
+  asked: { by: string; to: string; line: string; fact?: string; if?: Cond[] }[];
   /** When nobody brings up what they have heard, or goes back over it: everybody is in the middle of something. */
   hush?: Cond[];
   /** Somebody who stands a traveller something for good news, once a day. */
   treat: { who: string; say: string; do: Effect[] };
-  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'chore' | 'choreText' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
+  text: Record<'row' | 'title' | 'tell' | 'was' | 'give' | 'none' | 'nothing' | 'home' | 'homeIs' | 'clear' | 'clearIs' | 'chore' | 'choreText' | 'askedText' | 'regards' | 'gift' | 'hello' | 'sorry' | 'bye', string>;
 }
 
 /** A row of a choice (SimEvent 'choose'): a line to send, or a further list to choose from. */
@@ -2632,6 +2662,8 @@ export interface CountryWorks {
   gossip(sim: Sim, who: string): void;
   /** What is the matter at a place, as they would say it and as it looks; or null. */
   ails(sim: Sim, id: string): { own: () => string | null; look: string } | null;
+  /** What somebody has to say of something being built or built out there: a line of their own, or a plain fact to follow "that"; or null. */
+  saysOfWork(sim: Sim, who: string, asked: string): string | null;
   /** What somebody says of the time of year. */
   season(sim: Sim, who: string): string | null;
   /** A game taken up again: what day it is; after the next morning has come, if a night has gone by in the world outside it. Null if there is nothing to tell. */
@@ -2647,6 +2679,8 @@ export interface CountryWorks {
   journal(sim: Sim): string[];
   /** What the player knows is wanted, or has taken on, and where it goes on. */
   chores(sim: Sim): Chore[];
+  /** What the player has built that will be there after them, for the journal. */
+  built(sim: Sim): string[];
 }
 
 export interface YearDef {
@@ -2768,6 +2802,33 @@ export interface SettleTalk {
 }
 
 /** What anybody would know, asked about something they had just mentioned and have nothing of their own to say about (see asked.ts). */
+export interface AroundDef {
+  /** Where each of those who have always had a home has it (a room), and the things of their own trade. */
+  homes: Record<string, { at: string; tools: string }>;
+  /** Whose a room is, by room. */
+  owners: Record<string, string>;
+  /** What there is in any house. */
+  house: string;
+  facts: AroundFact[];
+}
+export interface AroundFact {
+  /** The words it answers to; `#kind`, any thing here of that kind of matter; `@place` and `@home`, where they are and where they live, by name. */
+  words: string;
+  /** Only in a room (`@inn`), of a person's, of a trade's, or in a house somebody has come to (`settled`), or that is nobody's (`nobody`). */
+  by?: string;
+  if?: Cond[];
+  /** Said of what is somebody else's, or nobody's: to follow "that". */
+  says?: string;
+  /** Said of what is theirs. */
+  mine?: string;
+  /** Only of somebody who has this on (a part of CharSpec). */
+  wears?: string;
+  /** Known of from anywhere. */
+  far?: true;
+  /** Somebody dead, and the room they are in the ground of. */
+  lies?: string;
+}
+
 export interface CommonDef {
   facts: CommonFact[];
   /** When somebody has something better to do than say what anybody knows. */

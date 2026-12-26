@@ -34,7 +34,7 @@ const ragna = (said: string, going = '"They\'re taking her home?" Nobody says an
 export const crossingFoes: Record<string, Partial<EnemyDef> & { from: string }> = {
   // The toll-house.
   chainman: {
-    from: 'tollman', name: 'reaver',
+    from: 'tollman', name: 'reaver', sits: [],
     look: 'A broad man in a fur cloak, sitting on the toll-house chain as if it were a bench, with his sword across his knees. The chalk on the board behind him is in the same hand as the chalk on his sleeve.',
     warn: '"Far enough," says the man on the chain, without getting off it. "Read the board."',
     hail: '"Read the board," says the man on the chain. "The chalk, not the paint."',
@@ -70,8 +70,8 @@ export const crossingFoes: Record<string, Partial<EnemyDef> & { from: string }> 
   },
   // Robbers' Gap.
   ulf: {
-    from: 'tollman', name: 'reaver', nouns: ['reaver', 'bandit', 'ulf'],
-    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'red', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', armed: true, size: 1.12 },
+    from: 'tollman', name: 'reaver', nouns: ['reaver', 'bandit', 'ulf'], sits: [],
+    spec: { skin: 'skin', hair: 'brown', hairStyle: 'hood', beard: true, tunic: 'red', legs: 'leather', boots: 'fur', cloak: 'fur', collar: 'fur', size: 1.12, holds: 'cup' },
     look: 'The biggest man you have ever seen sitting on snow, with a horn cup in a hand like a shovel. He drinks from it as if it had done something to him.',
     warn: '"Toll," says the big man by the cask, without getting up. "Then sit down and have a cup. I\'m sick of their faces."',
     hail: '"All your silver," says the big man, "unless you\'re from Hollowmere."',
@@ -87,6 +87,7 @@ const drovers: CrossingDef = {
   hold: 'pack',
   thaw: { if: [{ thaw: 1 }], say: 'The notch is empty. There are deer on the move again, and the wolves have gone after them.' },
   life: ['wolf', 'wolf', 'wolf'],
+  lies: true,
   opening: 'An old drove road comes across the fell here between two walls of piled stones, and goes into a notch in the wall. At either side of the mouth of it is a ring of blackened fire-stones, and beside the road a standing stone is cut all over with strokes.',
   look: 'Wolves lie across the throat of the notch, chins on their paws, the way dogs wait at a gate. Whatever comes down the road to go %s has to go by them, and they know it.',
   let: 'The drove road goes %s through the notch, past the drovers\' fire. Nothing lies in the throat of it now.',
@@ -188,7 +189,7 @@ const tollhouse: CrossingDef = {
     brokeHas: 'He turns out your pack: %g. None of it is anything he can sell, and he puts it back. He looks at you, and at the board, for a long time. Then he wipes the chalk off it with his sleeve, so that the old paint shows, and reads it out as if it were a law he had just remembered. "A soul on foot, nothing." He lets the chain down. "Go on. Before I think about it."',
     brokeDo: [{ set: 'tollhouse.wiped' }, { set: 'tollhouse.free' }, { run: 'letBy', arg: wild(TOLLHOUSE) }],
     answers: [
-      ...ragna('The hand that was out goes down. "Toft\'s mother," says somebody, from inside the walls. The man on the chain gets off it, and lets it down. "Go on," he says. "Nothing, for you."')!,
+      ...ragna('The hand that was out goes down. "The old man\'s mother," says somebody, from inside the walls. The man on the chain gets off it, and lets it down. "Go on," he says. "Nothing, for you."')!,
       { on: ['ask reaver rota', 'ask bandit rota', 'ask reaver sign', 'ask bandit sign', 'ask reaver hut', 'ask bandit hut', 'ask reaver hall'], say: '"My grandfather kept this house," he says. "Two pence a cart. He used to let people off." He looks at the chalk. "I don\'t."' },
       { on: ['ask reaver key', 'ask bandit key', 'ask reaver eldmark', 'ask bandit eldmark'], say: 'His hand goes to the key at his neck. "Eldmark took everybody in, once. Then there were too many of us to take in, and the cold came, and then there was no Eldmark." He holds out his hand. "All of it."' },
       { on: ['haggle', 'haggle reaver', 'haggle bandit', 'haggle toll'], say: 'He points at the chalk. "Haggle with that."' },
@@ -400,7 +401,7 @@ const ferry: CrossingDef = {
     brokeHas: '"No penny?" He looks at what you carry: %g. "I\'m a ferryman, not a pedlar. Nobody crosses free." He nods at the tent, where the wind gets in under the edge. "You can work your passage. Same as on the water."',
     brokeDo: [{ set: 'ferry.work' }, { note: 'You can work your passage: dig the snow into a bank round their tent.' }],
     answers: [
-      ...ragna('"Toft\'s mother?" The ferryman looks at you a long while. "We\'d have carried her over for nothing," he says. "Go on. Mind the step."')!,
+      ...ragna('"The old man\'s mother?" The ferryman looks at you a long while. "We\'d have carried her over for nothing," he says. "Go on. Mind the step."')!,
       { on: ['ask reaver ferry', 'ask bandit ferry', 'ask ferryman ferry', 'ask reaver tarn', 'ask ferryman tarn'], say: '"Froze one night with the ferry tied up at the post," he says. "Thick enough to walk on by morning, and the boat under it. I\'m not leaving the post for good. I\'m keeping my hand in." He holds the hand out. "A penny."' },
       { on: ['ask reaver cart', 'ask ferryman cart', 'ask reaver herring', 'ask ferryman herring'], say: '"Arne took the fish up to Eldmark the week the water went, because there\'d be no more till spring. Came back without the cart. Said wolves." He holds the hand out. "A penny."' },
       { on: ['haggle', 'haggle reaver', 'haggle ferryman', 'haggle toll'], say: '"It\'s a penny," he says, offended.' },
@@ -590,7 +591,7 @@ export const crossingFolk: Record<string, CharDef> = {
     id: 'reckoner',
     name: 'The old man',
     nouns: ['reckoner', 'man'],
-    spec: { skin: 'skin', hair: 'white', hairStyle: 'short', beard: true, tunic: 'grey', legs: 'grey', boots: 'fur', cloak: 'grey', size: 0.92 },
+    spec: { skin: 'skin', hair: 'white', hairStyle: 'short', beard: true, tunic: 'grey', legs: 'grey', boots: 'fur', cloak: 'grey', size: 0.92, holds: 'pen' },
     look: 'An old man in the door of the tent, in a coat made of two other coats, with a pen in his hand and ink on his fingers. He does not look up for long.',
     talk: [{ say: '"Name?" says the old man, with the pen ready. "Everybody has a name, for the book."' }],
     topics: {

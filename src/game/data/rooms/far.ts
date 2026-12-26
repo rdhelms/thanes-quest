@@ -1,7 +1,10 @@
 // Hand-made places far out in the wild: three landmarks, east, north and south.
 
 import type { Cond, Effect, RoomDef } from '../../../engine/types';
+import { brew } from '../brew';
 import { RAGNA_HOME } from '../ragna';
+
+const { moss } = brew.plants;
 
 export const far = (hz: number, seed: number): RoomDef['scene']['layers'] => [
   { t: 'sky', horizon: hz },
@@ -152,7 +155,7 @@ export const hangtree: RoomDef = {
     { on: ['climb tree', 'climb rope', 'jump tree'], do: [{ die: 'You go up the nearest rope hand over hand, to prove that it can be done. It can. It is when you reach for a second rope to come down by that you learn what the loops are for, and how well they were tied.' }] },
     { on: ROPES, if: [{ quiet: false }, NOT_LET], do: [{ say: 'Its owners are standing between you and it, and they have noticed where you are looking.' }] },
     // The one whose son would not bring her here.
-    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"Toft\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped."' }] },
+    { on: ['ask reaver ragna', 'ask bandit ragna'], if: [{ quiet: false }, ...RAGNA_HOME], do: [{ say: '"The old man\'s mother. He took her south, sooner than bring her here, and you let him in." The big man looks up into the boughs. "I called him a fool for it. Tell him I\'ve stopped. He\'ll be sitting by her."' }, { set: 'stopped.heard' }, { set: 'goal.reaver', to: 'barrow' }] },
     // Spoken to, the first time, or asked, the reavers say whose the dead are, and why they are up there.
     {
       on: ['talk reaver', 'talk bandit'], if: [{ quiet: false }, { not: THAW }, { not: { flag: 'tree.heard' } }],
@@ -254,7 +257,9 @@ export const dolmen: RoomDef = {
       look: 'Under the capstone the rock has been cut back to make a smooth face, as if for a rune; but there is no rune on it. Lower down, scratched small and much later, in letters you can read: IT SHOWS ITSELF WHEN THE SUN IS GONE.',
       lookWhen: [{ if: [{ night: true }], look: 'A rune, alight on the smooth face under the capstone, like a coal seen through a hand. It was not there by day. Below it, the later scratching: IT SHOWS ITSELF WHEN THE SUN IS GONE.' }],
     },
-    { id: 'stones', nouns: ['tree'], x: 40, y: 124, reach: 400, look: 'Nothing grows up here. The two small stones on either side of the rise are the nearest thing to trees: markers, perhaps, to say that you have come far enough.' },
+    { id: 'stones', nouns: ['tree'], x: 40, y: 124, reach: 400, look: 'Nothing grows up here taller than moss. The two small stones on either side of the rise are the nearest thing to trees: markers, perhaps, to say that you have come far enough.' },
+    // Where Runa has always got hers.
+    { id: 'grow.moss', nouns: moss.nouns, x: 106, y: 119, reach: 34, icon: moss.icon, take: 'moss', takeSay: moss.took, look: 'Red moss, on the back of the western upright, where the sun never gets to it. Somebody has been peeling it for years, a strip at a time, and leaving the next strip to grow.', regrow: brew.regrow },
     { id: 'snow', nouns: ['snow', 'ground'], x: 160, y: 150, reach: 400, look: 'Wind-packed, except beneath the capstone, where the ground is bare and dry and oddly warm.' },
     { id: 'sky', nouns: ['sky', 'mountain'], x: 160, y: 100, reach: 400, look: 'From this rise you can see a very long way in every direction, and in every direction there is more of it.' },
   ],

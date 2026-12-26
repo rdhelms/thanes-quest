@@ -337,12 +337,18 @@ export const behaviours: Record<string, Behaviour> = {
     sim.passTime(ticks);
   },
 
+  /** Nobody is brought over a bridge in the dark: first light, and light enough to see by. */
+  fullLight: (sim) => {
+    if (sim.daylight() < 1) while (sim.daylight() < 1) sim.state.tick += 20;
+  },
+
   /** Wait until it is `night`, `day`, or `clear` overhead (or, by day, until the skyline can be seen). */
   waitTill: (sim, arg) => {
     const f = sim.state.flags;
     const fire = fireNear(sim);
     const roof = sim.room.scene.kind !== 'outdoor';
     f['hero.pose'] = 'sit';
+    const from = sim.mark();
     if (arg === 'day' && sim.daylight() >= 0.35) behaviours.pass(sim, 'light');
     else if (arg === 'clear') {
       const what = sim.daylight() < 0.35 ? 'sky' : 'view';
@@ -350,6 +356,8 @@ export const behaviours: Record<string, Behaviour> = {
       if (!waitFor(sim, what)) return sim.say('You wait two days for it, and it does not clear.');
       return sim.say(what === 'sky' ? 'You wait, looking up now and then. In the end the cloud goes over, and there are stars.' : 'You wait, looking out now and then. In the end it lifts, and you can see a long way.');
     } else waitFor(sim, arg === 'night' ? 'night' : 'day');
+    // What came with the light has been told already, and is what was waited for.
+    if (arg !== 'night' && sim.since(from).some((e) => e.t === 'say')) return;
     const by = fire ? 'You sit by the fire, and feed it, and wait. ' : roof ? 'You sit down and wait. ' : 'You wait, and stamp your feet, and wait. ';
     sim.say(by + (arg === 'night' ? 'The light goes.' : 'In the end it gets light.'));
   },

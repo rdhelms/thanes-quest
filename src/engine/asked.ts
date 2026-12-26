@@ -3,6 +3,7 @@
 // here would know (the night, the ford, where Odd is); something else they would say themselves that
 // touches on it; and, failing that, that it was only something to say.
 
+import { aroundSays } from './around';
 import { cellOf, parseWild, homes, roomOf, toward } from './frontier';
 import { all } from './rules';
 import { calledIn, settleWants, waitsFor } from './settle';
@@ -116,13 +117,16 @@ export function pointOut(sim: Sim, id: string): void {
 }
 
 /** Somebody asked about something they have no answer of their own for. True if they had something to say to it after all. */
-export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
+export function answerFor(sim: Sim, def: CharDef, word: string, phrase = word): boolean {
   const busy = sim.busy(def);
   if (busy) return sim.say(busy, def.name), true;
   const say = (text: string): true => (sim.say(text, def.name), true);
   const w = word.toLowerCase().replace(/'s$/, '');
   // (A dog has nothing to say to it, and shows as much.)
   if (!w || (def.spec.body && def.spec.body !== 'human')) return false;
+  // What is theirs, or in front of them.
+  const near = aroundSays(sim, def, w, phrase);
+  if (near) return say(near);
   const theirs = settlerSays(sim, def.id, w) ?? settlerSays(sim, def.id, sim.parser.nounOf(w) ?? w);
   if (theirs) {
     say(theirs);
@@ -142,13 +146,15 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
     const fits = (f: CommonFact): boolean => f.words.split(' ').some((x) => same(x, w)) && !f.not?.includes(def.id) && all(sim, f.if);
     const fact = common.facts.find(fits);
     const way = fact?.place ? wayThere(sim, fact.place) : '';
-    const told = fact && (fact.own?.[def.id]?.replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase())) ?? puts(sim, def.id, 'plain', w, { f: fact.says.replace('%sky', skyWords(sim).now).replace('%way', way) }));
+    const told = fact && (fact.own?.[def.id]?.replace('%way', way).replace('%Way', way.replace(/^./, (l) => l.toUpperCase())) ?? puts(sim, def.id, 'plain', w, { f: fact.says.replace('%sky', skyWords(sim).now.replace(/^./, (c) => c.toLowerCase())).replace('%way', way) }));
     if (told && fact.place) return say(told), pointOut(sim, fact.place), true;
     const also = mentioned(sim, w) || fact ? alsoSays(sim, def, w) : null;
     if (also && (!told || fact.after)) return say(also);
     if (told) return say(told);
     if (at) return say(at);
   }
+  const any = aroundSays(sim, def, w, phrase, true);
+  if (any) return say(any);
   // It was only something to say. (A word that only holds others together is nothing to ask about.)
   if (!mentioned(sim, w) || JOINS.test(w)) return false;
   const name = sim.content.chars[sim.parser.nounOf(w) ?? '']?.name ?? '';

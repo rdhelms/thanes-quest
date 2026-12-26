@@ -5,6 +5,11 @@
 import type { Content } from '../../engine/types';
 
 export const grave: NonNullable<Content['grave']> = {
+  // Somebody lying as they were laid: on a shelf in a barrow, or in the grass under the tree.
+  laid: {
+    said: /\b(?:dead|somebody|bodies|people)\b(?! stands)[^.]*\b(?:lie|lies|laid|lying)\b/i,
+    words: /^(?:dead|body|bodies|corpses?|man|woman|person|people|folk|one|ones|mother|bones)$/,
+  },
   when: [
     // A child who is hardly breathing.
     [{ at: ['hall'] }, { not: { flag: 'hearth.lit' } }],

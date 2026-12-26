@@ -6,6 +6,7 @@
 //   %f what is told, to follow "that"   %w who is told   %n somebody else   %m the word that is sent
 
 import type { Cond, TidingsDef } from '../../engine/types';
+import { MESSAGE } from './ragna';
 
 const f = (flag: string): Cond => ({ flag });
 const no = (flag: string): Cond => ({ not: { flag } });
@@ -49,8 +50,9 @@ export const tidings: TidingsDef = {
     { id: 'amulet', row: "Asa's amulet is out of the ice", words: 'asa amulet ice tarn fenn', if: [{ quest: 'errand', min: 2 }], is: "Asa's amulet is out of the ice, and Fenn has it", feel: 'good', cares: 'marta sigga halla runa toke', knew: 'fenn', whose: { who: 'fenn' } },
     { id: 'ragna', row: 'Ragna is buried in Hollowmere', words: 'ragna toft buried burial barrow reaver reavers hollowmere', if: [f('bier.buried')], is: 'Ragna Toft is buried in Hollowmere, by the barrow door', bent: 'Hollowmere buried a reaver as if she had been an Elder', feel: 'good', cares: '#steads #folk #farm #reavers', knew: '#village mournerman bearerman mourner' },
     { id: 'tree', row: 'Reavers hang their dead in an oak', words: 'hanging tree oak hung rope ropes dead reavers hangtree', if: [f('seen.hangtree')], over: [any(f('tree.cut'), f('tree.buried'))], is: 'the reavers hang their dead in an oak in the north, to stop them walking', feel: 'sad', cares: 'marta halla toke fenn #steads', knew: '#reavers #farm' },
-    { id: 'cut', row: 'The Hanging Tree is empty', words: 'hanging tree oak hung rope ropes dead cut down empty hangtree', if: [f('tree.cut')], over: [f('tree.buried')], is: 'the dead are down from the Hanging Tree', bent: 'the Hanging Tree let go of them all in one night', feel: 'sad', cares: 'marta toke fenn #steads #farm #reavers', knew: 'treechief treebandit treearcher' },
-    { id: 'graves', row: 'The dead of the Hanging Tree are buried', words: 'hanging tree oak grave graves buried dead hangtree', if: [f('tree.buried')], is: 'the dead from the Hanging Tree are in the ground, each under a name', feel: 'good', cares: 'marta toke fenn halla #steads #farm #reavers', knew: 'treechief treebandit treearcher' },
+    { id: 'still', from: 'hangtree', row: 'The reavers\' dead are still up in the oak', words: 'hanging tree oak hung rope ropes dead reavers spade ground hangtree', if: [f('winter.broken'), f('seen.hangtree'), no('tree.cut'), no('tree.buried')], over: [any(f('tree.cut'), f('tree.buried'))], is: 'the reavers still have their dead up in the oak, and the ground would take a spade now', feel: 'sad', cares: 'marta toke fenn halla odd gorm eyvind #steads #farm', knew: '#reavers' },
+    { id: 'cut', from: 'hangtree', row: 'The Hanging Tree is empty', words: 'hanging tree oak hung rope ropes dead cut down empty hangtree', if: [f('tree.cut')], over: [f('tree.buried')], is: 'the dead are down from the Hanging Tree', bent: 'the Hanging Tree let go of them all in one night', feel: 'sad', cares: 'marta toke fenn #steads #farm #reavers', knew: 'treechief treebandit treearcher' },
+    { id: 'graves', from: 'hangtree', row: 'The dead of the Hanging Tree are buried', words: 'hanging tree oak grave graves buried dead hangtree', if: [f('tree.buried')], is: 'the dead from the Hanging Tree are in the ground, each under a name', feel: 'good', cares: 'marta toke fenn halla odd gorm eyvind #steads #farm #reavers', knew: 'treechief treebandit treearcher' },
     { id: 'gate', row: 'The dead keep the gate', words: 'gate north guards guard dead towers', if: [f('gate.met')], over: [f('gate.open')], is: 'there is a gate in the last wall, and dead men in mail keep it', bent: 'there is a gate in the north with a hundred dead men in it, and all of them looked round', feel: 'fear', cares: 'marta odd toke halla sigga #steads #folk #wall fenn' },
     { id: 'open', row: 'The gate stands open', words: 'gate north guards guard open towers', if: [f('gate.open')], is: 'the gate in the north stands open, and its guards have stood aside', bent: 'you fought every dead man at the gate, and shook hands with the last', feel: 'wonder', cares: 'marta odd toke halla sigga fenn tova #steads #folk #wall' },
     { id: 'ring', row: 'The dead knew the ring', words: 'ring guards guard gate looked look showed bowed turned knew thane', if: [f('gate.shown')], over: [f('gate.open')], is: 'the dead at the gate looked at the ring, and waited for something more', feel: 'wonder', cares: 'marta fenn', answers: 'gate' },
@@ -72,12 +74,19 @@ export const tidings: TidingsDef = {
     { id: 'carts', row: "The Ferry's herring is lost", words: "herring fish cart fishcart carter's carters hause arne wolves", if: [f('let.wild_6_-5')], is: "a cart of the Ferry's herring went over at Carter's Hause, and the wolves have it", feel: 'use', cares: 'halla bram ferryman sigga thora leif yrsa' },
     { id: 'marks', row: 'Their door is still standing', words: 'door names name marks notches heights eyvind sigrun oda post', if: [f('sight.door')], is: 'their door is still standing, with the marks of how tall they were', feel: 'sad', cares: '#farm', whose: { who: '#farm', you: 'their door is still standing, with the marks of how tall they all were', we: 'our door is still standing' } },
     { id: 'pedlar', row: "A pedlar left his load behind", words: 'pedlar pedlars cairn frame eldmark coast', if: [f('sight.pedlar')], is: 'an Eldmark pedlar went on past the walls, and left his load behind him a stone at a time', feel: 'sad', cares: 'asgerd reckoner #farm halla' },
+    { id: 'sea', row: 'You have seen the sea', words: 'sea ocean water waves road end', if: [f('seen.fartown')], is: 'the sea is at the end of the Old Road, and it does not keep still', bent: 'there is water in the north with no other side to it, and it breathes', feel: 'wonder', cares: '#village #steads #farm #folk' },
     { id: 'house', row: 'There is a dead man in the shut house', words: 'shut house dead man chair boots', if: [f('sight.shuthouse')], is: 'there is a man in the shut house, dead in his own chair, and he has not walked', feel: 'sad', cares: 'marta toke fenn #steads' },
     { id: 'names', row: "The barrow's last name is cut", words: 'barrow names name cut chisel keeper old', if: [{ flag: 'vaults.named', min: 1 }], is: 'the last keeper of an old barrow has a name cut by the door with the others', feel: 'good', cares: 'marta fenn runa gudrun steinar' },
     { id: 'sleeper', row: 'There is a white bear asleep', words: 'white bear asleep sleeping sleeper hump snow', if: [f('sight.sleeper')], over: [BROKEN], is: 'there is a white bear asleep under the snow, and best left so', feel: 'fear', cares: '#trap gorm tova' },
     { id: 'back', row: 'The woman and her boy are home', words: 'woman boy mother child ring coal kneeler barrow home', if: [HOME, any(f('coal.given'), f('boy.laid'))], is: 'the boy from the north is home, and laid in the swept place in the barrow', feel: 'good', cares: '#steads #folk asgerd reckoner bram', knew: '#village #farm' },
     { id: 'sat', row: 'The dead have sat down', words: 'dead walkers sat sitting stopped road north', if: [BROKEN], is: 'the dead have sat down all along the north road', bent: 'the dead have sat down, and one of them asked for a cup of something', feel: 'good', cares: '#folk', knew: '#village #steads #farm #wall #reavers' },
     { id: 'roof', row: 'You have a house of your own', words: 'house home hut roof own mine moved steading', if: [f('home.at')], is: 'you have a house of your own, out past the valley', feel: 'good', cares: 'marta halla tova sigga odd toke gorm #steads', knew: 'una' },
+    // What somebody has asked to have told to one other (see `asked`), and is no news to the rest.
+    { id: 'stuff', row: "Runa's stuff did what she said", words: "stuff tonic bottle medicine did what said worked", if: [f('sent.stuff')], is: "Runa's stuff did what she said it would", feel: 'good', cares: 'runa', whose: { who: 'runa', you: 'her stuff did what she said it would', we: 'my stuff did what I said it would' } },
+    { id: 'caps', row: 'Runa is owed three frostcaps', words: 'runa stuff tonic bottle three frostcaps owe owes owed price', if: [f('sent.caps')], is: "Runa's stuff is three frostcaps a bottle, and that she is owed for one", feel: 'good', cares: 'marta', knew: 'runa' },
+    { id: 'fits', row: 'The glove fits Ivar', words: 'glove fits fit ivar', if: [f('ivar.answered')], over: [HOME], is: 'the glove fits Ivar', feel: 'good', cares: 'marta', knew: 'ivar' },
+    { id: 'hammer', row: "There's an Eldmark hammer at Odd's", words: 'hammer smith odd eldmark forge', if: [f('word.t.odd|nick')], is: "Odd at Hollowmere has a hammer that was the Eldmark smith's, if anybody wants it", feel: 'good', cares: 'asgerd', knew: 'odd' },
+    { id: 'salve', row: 'The camper had salve', words: 'camper camp salve lookout child', if: [f('word.t.lookout|tova')], is: 'a man at a fire out in the snow had salve, and nobody told him there was a child', feel: 'sad', cares: 'odd marta', knew: 'lookout' },
   ],
   sends: { sigga: 'runa', toke: 'brekka', brekka: 'ivar', ivar: 'brekka' },
   own: {
@@ -235,6 +244,17 @@ export const tidings: TidingsDef = {
   },
   hush: [f('hall.feast'), f('hall.thaw')],
   treat: { who: 'halla', say: '"News like that wants something under it," says Halla, and there is a bowl in front of you before you have looked for a seat. She will not hear of money.', do: [{ heal: 10 }, { warm: 60 }] },
+  asked: [
+    { by: 'marta', to: 'runa', line: 'Tell her so, if you pass', fact: 'stuff' },
+    { by: 'runa', to: 'marta', line: 'Tell her the stuff is three frostcaps', fact: 'caps' },
+    { by: 'ivar', to: 'marta', line: 'Tell her it fits', fact: 'fits' },
+    { by: 'odd', to: 'asgerd', line: "Tell them it's here", fact: 'hammer' },
+    { by: 'lookout', to: 'odd', line: 'Tell them I had salve', fact: 'salve' },
+    { by: 'eyvind', to: 'reckoner', line: 'Tell him it came out all right', fact: 'farm', if: [f('word.t.eyvind|register')] },
+    { by: 'sigrun', to: 'reckoner', line: "Somebody ought to tell him I've a ewe", fact: 'farm', if: [f('word.t.sigrun|register')] },
+    { by: 'asgerd', to: 'reckoner', line: 'Tell him fourteen, at the Nick', fact: 'nick', if: [f('word.t.asgerd|register')] },
+    { by: 'treechief', to: 'mournerman', line: "Tell him I've stopped", if: MESSAGE },
+  ],
   text: {
     row: 'Tell them some news',
     title: 'Tell %w',
@@ -252,6 +272,7 @@ export const tidings: TidingsDef = {
     clearIs: 'whatever kept %p has gone',
     chore: 'Word for %w',
     choreText: '%n would like to be remembered to %w. Look in and pass it on.',
+    askedText: '"%l," said %n.',
     regards: 'Pass on the word from %n',
     gift: 'You are halfway to the door when something is put into your hands: %s.',
   },

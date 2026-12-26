@@ -23,6 +23,7 @@
 //   valley.size               how far the country has come back: see size()
 //   valley.market             the morning of the last market
 
+import { command } from './commands';
 import { treesHere, warm } from './cold';
 import { holds, needOf, news, turn, type Hold } from './country';
 import { cellOf, parseWild, roomOf } from './frontier';
@@ -91,6 +92,10 @@ export interface WorkDef {
   down: { look: string; label: string; say: string; did: string; mend: string; told: string; by: string };
   /** What is told of it finished, and of what comes of it. */
   told: string[];
+  /** Said on going over it, or into it, by name. */
+  over?: { like: RegExp; say: string };
+  /** The mark whoever built it the first time left on it, where they left one; and what is said of the player's own beside it. */
+  mark?: { theirs: string; yours: string };
   /** Words of the place that are not so any more. */
   retell?: [string | RegExp, string][];
 }
@@ -113,6 +118,7 @@ export interface RaiseDef {
 let R_: RaiseDef;
 export const plan = (def: RaiseDef): void => void (R_ = def);
 
+const low = (s: string): string => s[0].toLowerCase() + s.slice(1);
 const f = (sim: Sim): Record<string, string | number | boolean> => sim.state.flags as Record<string, string | number | boolean>;
 const num = (sim: Sim, k: string): number => Number(sim.state.flags[k] ?? 0);
 const today = (sim: Sim): number => num(sim, 'year.day');
@@ -154,9 +160,10 @@ const say = (sim: Sim, w: WorkDef, text: string): string =>
   cap(text.replaceAll('%p', w.name).replaceAll('%l', () => listed(lacks(sim, w).map(([s, n]) => some(s, n)))));
 
 /** How it stands, for the list, and for whoever asks there. */
-function state(sim: Sim, w: WorkDef): string {
+function state(sim: Sim, w: WorkDef, told?: 'ours' | 'theirs'): string {
   const st = stageOf(sim, w);
   const want = lacks(sim, w);
+  if (told) return R_.words[`${told}${want.length ? 'Wants' : ''}`].replace('%s', low(st.name)).replace('%l', () => listed(want.map(([s, n]) => some(s, n))));
   const [done, days] = [num(sim, key(w, 'work')), daysOf(sim, w)];
   const out = [`${st.name}, ${count(num(sim, key(w, 'at')) + 1)} of ${count(w.stages.length)}.`];
   if (want.length) out.push(`It still wants ${listed(want.map(([s, n]) => some(s, n)))}.`);
@@ -612,6 +619,17 @@ export function speaks(sim: Sim, who: string): string | null {
   return text;
 }
 
+/** What somebody says of a work they are asked about, by name or standing at it: words of their own, if it is the one they had an eye to; or how it stands. */
+export function raiseSays(sim: Sim, who: string, asked: string): string | null {
+  const w = R_.works.find((x) => begun(sim, x) && (new RegExp(`\\b${x.id}\\b`).test(asked) || (sim.state.room === x.room && x.noun.test(asked))));
+  if (!w) return null;
+  const [own, here] = [R_.say[who]?.of === w.id ? R_.say[who] : null, crew(sim, w).includes(who) && sim.state.room === w.room];
+  if (!built(sim, w)) return (here && own?.site) || state(sim, w, here ? 'ours' : 'theirs');
+  if (num(sim, key(w, 'down'))) return low(w.down.told);
+  if (own && w.idle?.in.includes(season(sim)) !== true) return own.done;
+  return R_.words[`is.${w.id}${w.idle?.in.includes(season(sim)) ? '.idle' : ''}`];
+}
+
 /** What is to be seen here of it. */
 export function raiseLook(sim: Sim, id: string): string {
   if (!yearNow(sim)) return '';
@@ -641,6 +659,9 @@ export const retell = (sim: Sim, text: string): string => {
   const w = workAt(sim.state.room);
   return w?.retell && yearNow(sim) && built(sim, w) ? w.retell.reduce((t, [a, b]) => t.replace(a, b), text) : text;
 };
+
+/** What the player has built that will be there after them, for the journal. */
+export const raiseJournal = (sim: Sim): string[] => R_.works.filter((w) => built(sim, w)).map((w) => R_.words[f(sim)[key(w, 'down')] ? 'journalDown' : 'journal'].replace('%n', w.name));
 
 export const raiseChores = (sim: Sim): Chore[] => R_.works.filter((w) => open(sim, w)).map((w) => ({ id: `raise:${w.id}`, name: w.title, text: state(sim, w), at: w.room }));
 
@@ -692,9 +713,21 @@ export function raiseLine(sim: Sim, l: string): boolean {
   const looks = /^(?:look(?: at)?|l|x|examine|inspect|check|read)(?: the| at the)? ([a-z ]+)$/.exec(l)?.[1];
   if (built(sim, w)) {
     if (looks && w.noun.test(looks)) return sim.say(raiseLook(sim, w.room)), true;
+    // Whoever builds a thing may put their own mark on it.
+    const marked = /\b(?:hand|hand ?print|mark|name|initials?|letters?)\b/;
+    if (w.mark && /^(?:touch|feel|put|lay)\b.*\bhand (?:on|in|into|against|over)\b.*\b(?:hand|mark|carving)\b|^touch (?:the )?(?:hand|mark|carving)$/.test(l)) return sim.say(R_.words.handOn), true;
+    if (/^(?:carve|cut|scratch|chisel|sign|put|leave|write|engrave)\b/.test(l) && marked.test(l) && !/\bbox\b/.test(l)) {
+      const again = f(sim)[key(w, 'mark')];
+      f(sim)[key(w, 'mark')] = true;
+      if (!again) sim.sound('clang');
+      return sim.say(R_.words[again ? 'markedAlready' : 'marks'].replace('%m', w.mark ? ` ${w.mark.yours}` : '')), true;
+    }
+    if (looks && marked.test(looks) && (w.mark || f(sim)[key(w, 'mark')])) return sim.say([w.mark?.theirs, f(sim)[key(w, 'mark')] && R_.words.mark].filter(Boolean).join(' ')), true;
+    if (w.over?.like.test(l)) return f(sim)[key(w, 'down')] || sim.note(w.over.say), command(sim, 'north', true), true;
     const way = w.ways.findIndex((x) => x.like.test(l));
     if (way >= 0) return use(sim, w, way), true;
     if (f(sim)[key(w, 'down')] && (l === w.down.say || (/^(?:mend|fix|repair|clear|free|build|put back)\b/.test(l) && (w.noun.test(l) || /\bit$/.test(l))))) return mend(sim, w), true;
+    if (!f(sim)[key(w, 'down')] && (w.like.test(l) || (/^(?:work|labou?r|help|lend a hand|do a day|carry on)\b/.test(l) && (w.noun.test(l) || !/\b(?:with|the|him|her|them)\b/.test(l))))) return sim.say(R_.words.stands), true;
     if (w.id === 'beacon' && /^(?:stack|put|bring|give|add|feed|fill|stoke|carry)\b.*\b(?:wood|firewood|logs?|beacon|fire|stack)\b/.test(l)) return stoke(sim, w), true;
     if ((f(sim)[key(w, 'box')] !== undefined || (w.id === 'bridge' && num(sim, key(w, 'how')))) && /^(?:take|empty|open|collect|get|count)\b.*\b(?:toll|box|silver|money|share)\b/.test(l)) return box(sim, w), true;
     return false;

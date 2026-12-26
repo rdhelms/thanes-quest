@@ -29,6 +29,10 @@ export interface Subject {
   theirs?: boolean;
   /** The kind of creature it was, if it lies dead here. */
   body?: string;
+  /** One of the dead who lie here, by a name that is cut here or for what they are. */
+  laid?: boolean | 'under';
+  /** Spoken of here by name, or a name that is cut here, and no more of them than that. */
+  absent?: boolean;
 }
 
 /** Plural as spoken of: "the boughs", "the people", but not "the moss" or "the grass". */
@@ -49,6 +53,8 @@ export function kindOf(sim: Sim, s: Subject): string {
   const m = sim.content.matter!;
   const words = wordsOf(sim);
   const by = (w: string): string | undefined => words.get(w) ?? words.get(w.replace(/s$/, '')) ?? words.get(w.replace(/es$/, ''));
+  if (s.laid) return s.laid === 'under' ? 'under' : 'laid';
+  if (s.absent) return 'absent';
   if (s.def?.of) return s.def.of;
   if (s.foe && m.kinds.foe) return 'foe';
   if (s.body) return ['human', undefined].includes(sim.content.enemies[s.body].spec.body) ? 'dead' : 'flesh';
@@ -72,7 +78,7 @@ function fillIn(text: string, word: string): string {
   const cap = (t: string): string => t[0].toUpperCase() + t.slice(1);
   word = word.replace(/^the /, '');
   const out = text.replace(/%s/g, `the ${word}`).replace(/%S/g, `The ${word}`).replace(/%i/g, them).replace(/%I/g, cap(them === 'it' ? 'it' : 'they'));
-  return many(word) ? agree(out, word) : out;
+  return (many(word) ? agree(out, word) : out).replace(/\bthe (\w+) of the \1\b/g, 'the $1');
 }
 
 /** "The boughs jumps" is put right: the verb after a plural loses its s. */

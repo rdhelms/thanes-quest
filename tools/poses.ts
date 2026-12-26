@@ -23,7 +23,7 @@ const rgb = new Uint8Array(W * H * 3).fill(200);
 who.forEach((id, row) => {
   // hero+muffler+mail: the hero wearing those
   const [base, ...worn] = id.split('+');
-  const spec = base === 'hero' ? Object.assign({}, content.hero, ...worn.map((w) => content.items[w].wear)) : content.chars[id].spec;
+  const spec = base === 'hero' ? Object.assign({}, content.hero, ...worn.map((w) => content.items[w].wear)) : (content.chars[id] ?? content.enemies[id]).spec;
   let col = 0;
   for (const act of acts)
     for (const f of facings) {

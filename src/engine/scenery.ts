@@ -9,11 +9,13 @@ import type { PropDef } from './types';
 
 type P = PropDef;
 
-/** Strokes for three rune shapes, in a 5x8 box. */
+/** Strokes for four rune shapes, in a 5x8 box. */
 const GLYPHS: Record<string, number[][]> = {
   a: [[2, 0, 2, 7], [2, 1, 4, 3], [2, 4, 4, 2], [2, 4, 0, 6]],
   b: [[1, 0, 1, 7], [1, 0, 4, 2], [4, 2, 1, 4], [1, 4, 4, 7]],
   c: [[0, 0, 2, 3], [4, 0, 2, 3], [2, 3, 2, 7], [0, 7, 4, 7]],
+  // The sun's: a bolt of it.
+  sun: [[4, 0, 0, 3], [0, 3, 4, 4], [4, 4, 0, 7]],
 };
 
 function glyph(sc: Scene, x: number, y: number, v: string | undefined, scale: number, ramp: number, shade: number, base: number): void {
@@ -1169,7 +1171,7 @@ function dolmen(sc: Scene, p: P): void {
     }
   }
   // The rune under the capstone shows only with v: 'lit': dull red, like a coal seen through a hand.
-  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.36), 'b', h / 35, R.fire, 0.22, y - 2);
+  if (p.v === 'lit') glyph(sc, x, Math.round(y - h * 0.83), 'sun', h / 52, R.fire, 0.4, y + 1);
 }
 
 /** A great bronze bell, canted over and sunk to its shoulder. */
