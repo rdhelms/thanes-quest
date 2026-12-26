@@ -442,3 +442,31 @@ On the white hart: "I've seen its bed. In the snow, warm. Long white hairs in it
 On the Greyback: "He swings slow, but he only has to land once." She looks at the peg by the door. "He landed once on Stone. The only thing I ever saw stop him was meat." Stone was her dog. There's a peg. That's all I get, and it's enough.
 
 DOESN'T FIT: Eyvind: "What people say is good for it: pine resin and frostcap, brewed together." Brekka: "What people say is good for it: frostcap and reed root, brewed together." That's the wheel I was afraid of. Beautiful sentence in front, same machine behind. Cost: medium. I now know there'll be a third.
+
+### 13:58
+(clock 5h57–6h10.) **Hild's house.** Built a second hut across the way from mine at the Lee Croft. It is really *there*: walls, horns on the gable, its own woodpile, red meat hung on the wall once I'd shot a hare for it, smoke out of the roof once I'd lit it. Then "Wait for somebody to come", a night, and "Somebody is coming up the road with a pack: Hild the herder. They have seen the smoke." In the morning there was a trodden brown path from the road to the new door that wasn't there before (`shots/hild-comes-home.png`, before: `shots/two-huts.png`). The path is what got me. And then: "There is ewes' cheese on the stall in Hollowmere now, and better stew at the inn." That is exactly how a reward should come: in cheese.
+
+But then I talked to Hild, whom I had just *housed*: "It's only grey, and there's snow on the way. Put another layer on, lamb." How are you getting on? "We're warm, and we're fed, and nothing's limping." Nothing about the house, or the hare, or me. That second one can pass as an answer. The first is the weather greeting everyone's got.
+
+Before that, a stupid little dance that nearly had me quit it. I was numb, in my own unlit hut.
+- DOESN'T FIT: `chop wood` by my hut had given me wood from my own pile five times running, then as soon as I'd stacked the new house's wood: "It is there for whoever lives here. You leave it." That's now said about *my* pile too. So I was freezing to death in my own yard between two woodpiles I'm too polite to touch. Real: happens. Cost: small, 3 minutes, but comic in the wrong way.
+- "New perk, Good Kindling: The fires you build burn half as long again", announced while I stood numb in a hut with no fire and no wood. Funny; not on purpose.
+- Good line: "Not in a cold hut. Light the fire first, or you will wake up stiff, if you wake up."
+- `make a fire` standing outside then lit the *new* house's hearth, which was what I wanted. Fine.
+- Wolves had left a kill on my doorstep, with three ravens on it. On the Wide Shoulder a fox stalking a hare "with its belly to the snow, a step at a time" (`shots/fox-and-hare.png`). Things here are busy with each other and not with me. I shot them both for the pot and the pelt and felt slightly bad.
+- DOESN'T FIT (small): Brekka says of the toll-house "Nine ridges south and three ridges east. No fur on it. I've had no reason." I'd been told a cart at the toll-house would let a trapper sell furs. Unsure. And Halla still lists Brekka among people I ought to go and find, when I've stood in the house.
+
+`look` on open ground: "Bare ground, drifted smooth, with mountains a long way off… It is flat going to the north, as far as the low country of the valley, with the Last Steading showing six ridges off." I now skim these. The sentence is built, and once you've seen thirty you see the joints. I read to the end only for the bit about animals or something lying there.
+
+## Retelling
+
+(Clock 6h10.) OK so you know the game with the hall and the word that stops things? I went off the main road entirely. I've got a house now. I've got a *tenant*. There's a barrow with a woman called Herdis in it, and what she wants isn't gold, it's that whoever was cutting her name in the stone died before they got to the end of it, and it just stops, and you've got a chisel's worth of sense, so you finish it. That's it. That's the quest. Nobody tells you well done.
+
+Then there's a farmhouse that's shut up and there's a door-frame with a child's height cut in it, notches, Little Oda, and they stop, because the family left. And I'd been carrying around that I knew where they'd all gone. I went and told the father, and the sister, and Oda. Oda's grown up, she's old, she's taller than the last notch. And then I walked all the way back to the empty house, because it seemed right, and typed "tell the door that Oda has grown". Into a parser. And it *answered*. I actually put my hand over my mouth. No game's done that to me since I was eleven.
+
+And there's a white stag on the ice with the northern lights up and I bowed, and it knew what I meant.
+
+The rest's survival stuff: hunt, make snowshoes, don't freeze. It's good, it's a bit of a chore. The people in the village say one weather thing each and then a menu. The main story: someone went north years ago and I think they're still up there holding the winter back with that same word. I'm about to go and see. I'd put it off, honestly, because the side roads were better.
+
+### Against the bar
+Nearest: telling the door. It is a wow, no quotation marks. It's the thing the box on the shelf always promised in 1989 and hardly ever did. Furthest: Hild saying "put another layer on, lamb" to the person who'd just built the house. The world changes (path, cheese, smoke) and the mouths don't. If I stopped today I'd remember the door, Herdis's name, the hart. I would not remember the crafting.
