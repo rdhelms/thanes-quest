@@ -193,3 +193,16 @@ Stopped because it's late and the story just ended a chapter, perfect place. Sav
 - Village woke up: smoke, a fire basket in the square, windows lit, Odd's working. "She's named the bellows. I'm not to tell you what." haha TOVA. Bought the steel longsword, "Do not chop wood with it."
 - Hild runs up: empty house at Lee Croft, needs a roof, wolf on the doorstep. House-building quest. Doing this first, WANT.
 - Bag 34/40, labels like "TomeFrost", "Brewpot", "Brew:warm", "Smokedmeat" look like code. Fix those names.
+- Freezing fog, hares hidden in the snow, a ruined tower called The Last Ward just east of the watchtower. The world is bigger than I thought. Overshot; croft is north. Wolf prints go north too.
+- Wolf on the doorstep. Typed "throw hare to wolf" JUST TO SEE. "goes after it, and keeps going with it. It will be back, but not before tomorrow." IT WORKED. No game I play lets you do that. (The banner telling me there's a wolf keeps sitting there after it's gone.)
+- LEE CROFT: mended the roof, stacked wood, hung meat, lit a fire. Every single step shows on the house: patch on the roof, pile gets bigger, red meat hanging up (shots/lee-croft). Then Hild walks up, "looks at it for some time. Then she goes in, and comes out again without the bundle." And now a PATH is drawn to it and there's cheese in the village shop. Took 4 minutes. I want to do ALL the houses. This is the cosy hook, this is Animal Crossing in a Skyrim. Closest to "one more turn" so far.
+  Though: Hild is drawn stood BEHIND the house with half of her sticking out.
+- Hild calls me "my lamb". Different voice, nice. "I'd like a bit of smoke to say good morning to." = build more houses. Coal asks before teleporting, good. TOLD: bandit at Ash Dell, south-west.
+- "the snow, the cold and the long way back all fold up like a letter." love it.
+- A MARKET STALL has appeared in the square because of Hild. And the next person (Torunn, talks in tiny chopped sentences, "There's one off that floor. I'm next.") is asking for a house at Ash Rest, bandit on it. The village GROWS. This is the thing I'd show friends.
+- Fenn's hut lit, amulet hanging on a nail by the window. Aw.
+- FENN'S BIG SPEECH: "One child, one word, one room, and every fire in a valley out in a night. Now: every winter of my life has been colder than the one before it, and I have had eighty-odd of them. Do the sum." / You do it. — HE MADE ME DO THE SUM. So: someone up north has been holding ISKA for hundreds of years. The last Thane! Went north, never came home, and the elders keep a cup and a swept grave for them. THEORY locked in: the last Thane is holding something (someone) with ISKA beyond the gate.
+  "None of the songs has the Thane come home." chills.
+  "These things are always arranged like that." lol
+  "That was the spring I was going to go." = his wife drowned. nobody says it. ouch.
+- TOLD: word the dead can't stand, under the Giant's Table, in the SOUTH, only shows at night. Gate in the north across the old road, dead men on it.
