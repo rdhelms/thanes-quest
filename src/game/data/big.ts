@@ -10,6 +10,8 @@ export const big: Content['big'] = [
   [{ at: ['hall'] }, { not: { flag: 'hearth.lit' } }],
   [{ at: ['hall'] }, { flag: 'hall.feast' }],
   [{ at: ['hall', 'village'] }, { flag: 'hall.thaw' }, { not: { flag: 'home.done' } }],
+  // The Hanging Tree, with their dead still in it, and those who hung them there.
+  [{ at: ['hangtree'] }, { quiet: false }],
   // The ford, with somebody standing there who has brought their dead.
   [{ at: ['ford'] }, { flag: 'bier.gone' }, { not: { flag: 'bier.buried' } }],
   // The guards at the gate, and everything past it until the walk home.

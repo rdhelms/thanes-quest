@@ -17,6 +17,7 @@ const singular = (w: string): string => w.replace(/(?<=..)s$/, '');
 const same = (a: string, b: string): boolean => a === b || singular(a) === singular(b);
 const escaped = (w: string): string => w.replace(/[^a-z' -]/gi, '');
 
+const JOINS = /^(?:through|after|before|being|having|with|without|under|over|into|from|when|while|until|since|because|about|soaked|very|again|still|just)$/;
 /** Has somebody here just said this word? */
 export function mentioned(sim: Sim, word: string): boolean {
   const re = new RegExp(`\\b${escaped(singular(word))}(?:s|es)?\\b`, 'i');
@@ -139,8 +140,8 @@ export function answerFor(sim: Sim, def: CharDef, word: string): boolean {
     if (told) return say(told);
     if (at) return say(at);
   }
-  // It was only something to say.
-  if (!mentioned(sim, w)) return false;
+  // It was only something to say. (A word that only holds others together is nothing to ask about.)
+  if (!mentioned(sim, w) || JOINS.test(w)) return false;
   const name = sim.content.chars[sim.parser.nounOf(w) ?? '']?.name ?? '';
   const spelt = new RegExp(`"[^"]*\\w[^"]* (${escaped(w)})\\b`, 'i').exec(sim.spoken.join(' '))?.[1] ?? w;
   const thing = name.toLowerCase().startsWith(w) || /^[A-Z]/.test(spelt) ? spelt : `the ${w}`;

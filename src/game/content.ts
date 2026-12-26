@@ -834,6 +834,7 @@ const rules: Rule[] = [
   { on: ['light torch', 'use torch'], do: [{ say: 'You have no torch. Halla sells them at the inn.' }] },
   // Fire, anywhere nothing in particular is waiting to be lit.
   { on: ['light *', 'light', 'use flint', 'use flint *'], if: [{ has: 'flint' }, { afield: false }, { not: { flag: 'hearth.lit' } }], do: [{ say: 'You strike the steel into a pinch of dry moss. It catches. Then the little flame lies down flat, as if a wind were pressing on it, though there is no wind; and it goes out, without smoking.' }] },
+  { on: ['light *', 'light', 'use flint', 'use flint *'], if: [{ has: 'flint' }, { at: ['crypt_*', 'vault_*'] }], do: [{ say: 'You strike a spark, and for as long as it lasts you can see how far down you are. There is nothing here to feed it.' }] },
   { on: ['light *', 'light', 'use flint', 'use flint *'], if: [{ has: 'flint' }], do: [{ say: 'You strike a spark, and out here it would take. But there is nothing here you want burnt.' }] },
   { on: ['light *', 'light'], do: [{ say: 'You have nothing to light it with, and it would not thank you.' }] },
   { on: ['use ring', 'look ring', 'take ring'], if: [{ has: 'ring' }], do: [{ say: 'You turn the ring on your finger. It is old, and worn smooth by a good many hands.' }] },
@@ -847,6 +848,7 @@ const rules: Rule[] = [
   // A night's sleep wants a bed, and once the hearth is lit there is one in the Elder's hall that
   // costs nothing. Out where it is quiet, an hour sitting down mends a little.
   { on: ['sleep', 'sleep *'], if: [{ quiet: false }], do: [{ say: 'Not with that about.' }] },
+  { on: ['sleep', 'sleep *'], if: [{ at: ['crypt_*', 'vault_*'] }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down with your back to the wall for an hour, and get up stiff and a little mended. It is no place to lie down in.' }] },
   { on: ['sleep', 'sleep *'], if: [{ flag: 'hearth.lit' }, { afield: true }], do: [{ run: 'pass', arg: 400 }, { set: 'hero.pose', to: 'sit' }, { say: 'You sit down out of the wind for an hour, and get up stiff and a little mended. Lie down out here without a fire and you would not get up. There is a bed made up for you by the Elder\'s hearth, and it costs nothing.' }] },
   { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }, { not: { flag: 'hearth.lit' } }], do: [{ say: 'There is a floor\'s worth of people nearer the fire than you would get. The bed at the back is four silver, and nobody else has asked for it.' }] },
   { on: ['sleep', 'sleep *'], if: [{ at: ['inn'] }], do: [{ say: 'Halla would sweep round you, and then over you. The bed at the back is four silver.' }] },
@@ -1094,8 +1096,8 @@ export const content: Content = {
     { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }, { awaits: 'fire' }, { leaves: 'fire' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
     // A storm out in the country can be sat out: by a fire, under a roof, or at a price in the open.
-    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: true }] },
-    { label: 'Wait out the storm (it will be cold)', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: false }] },
+    { label: 'Wait out the storm', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: true }, { not: { at: ['crypt_*', 'vault_*'] } }] },
+    { label: 'Wait out the storm (it will be cold)', say: 'wait out the storm', if: [{ sky: 'storm' }, { calm: true }, { snug: false }, { not: { at: ['crypt_*', 'vault_*'] } }] },
     // Whatever shows itself only at some hour, or under some sky, can be waited for where it is.
     ...waitOffers,
     { label: 'Sit by the fire an hour', say: 'rest', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: false }, { any: [{ cold: 1 }, { hurt: true }] }] },

@@ -1618,7 +1618,7 @@ export const chars: Record<string, CharDef> = {
       barrow: `"I'm not going in there. I'll be put in there, eventually, and I'll complain the whole way."`,
       wolf: `"Wolves leave me be. I smell of things they don't eat."`,
       ragna: [
-        { if: [RAGNA_KNOWN], say: `"Ragna Toft. She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof." Runa almost smiles. "I'd not thought of her in fifty years."` },
+        { if: [RAGNA_KNOWN], say: `"Ragna Toft. She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof." Runa almost smiles. "I'd not thought of her in fifty years."`, do: [{ set: 'whistle.told' }] },
       ],
       tarn: [
         { if: [AMULET], say: `"He's got it back, has he? Then he'll stop going down to that shore every morning, and come out here to argue with me instead. Wonderful."` },

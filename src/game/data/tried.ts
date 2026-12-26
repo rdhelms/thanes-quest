@@ -110,6 +110,13 @@ const said: PlainLine[] = [
   // The two roads of the valley with tracks across them, followed.
   { like: /^(?:follow|track)(?: tracks)?$/, if: [at('wild_0_1')], say: 'You follow them up off the path, as far as the first of the rocks. There they come apart: five of them, going five ways, not hurrying. You go back down to the road before it gets any quieter.' },
   { like: /^(?:follow|track)(?: tracks)?$/, if: [at('wild_-2_1')], say: 'You follow the grooves in under the trees. Whoever it was went round the thick of the pines, and stopped, and went on, and came out by the path again further down, still going south. They were keeping out of sight of the road.' },
+  // Fenn's hut, from outside it, by whoever it belongs to.
+  { like: /^(?:enter|go in(?:to|side)?|walk in(?:to)?|visit|go to|walk to) (?:the |his |old )?(?:fenn'?s?|hermit'?s?|house|hut)(?: (?:hut|house|place|home))?$/, if: [at('tarn'), not({ near: 'fenn', d: 600 })], as: 'enter hut' },
+  { like: /^(?:go|walk|head) (?:back )?to (?:the |old )?(?:fenn|hermit)'?s (?:hut|house|place|home)$/, as: 'go to the frozen tarn' },
+  // Stairs, under the ground.
+  { like: /^(?:go|climb|walk|head) (?:down|deeper|further down|lower)(?: (?:the )?(?:stairs?|steps|way))?$|^down$|^descend$/, if: [{ thing: 'passage' }, { at: ['crypt_*', 'vault_*'] }], as: 'enter passage' },
+  { like: /^(?:go|climb|walk|head) (?:back )?up(?: (?:the )?(?:stairs?|steps|way))?$|^up$|^ascend$/, if: [{ at: ['crypt_*'] }], as: 'leave' },
+  { like: /^whistle(?: (?:through|with) (?:my |two )?fingers)?$/, if: [{ flag: 'whistle.told' }], say: 'You put two fingers in your mouth and get mostly spit, and then, all at once, you do not. It comes back off the hills twice.' },
   // The breath of a child who has nearly stopped.
   { like: /^(?:feel|listen (?:to|for)|check|look at|watch|find) (?:for )?(?:the |her |tova's |girl's |the girl's )?(?:breath|breathing|pulse|heart|heartbeat)$|^check (?:on )?(?:her|the girl|tova)$/, if: [at('hall'), { not: { flag: 'hearth.lit' } }], as: 'listen to girl' },
   { like: /^ask (?:marta |her |the elder )?(?:about|if) (?:dying|death|(?:she|tova|the girl) (?:is|will|might) (?:die|dying|live|dead))$/, if: [at('hall'), { not: { flag: 'hearth.lit' } }], as: 'ask marta about tova' },
