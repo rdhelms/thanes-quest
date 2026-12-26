@@ -113,3 +113,15 @@ Would I pay $5 / ask for my money back? I'd... keep it. Not buy a second one lol
 - Sigrun: "It was the funniest thing I'd ever seen... I'd not have laughed if I'd been warm." These three are better than most side characters in the big games. The three of them sound different from each other too.
 - Fenn: "My amulet is still in the ice, I notice, and you are still standing here." grumpy king. Bought Frost.
 - DOESN'T FIT: Gorm literally said "tell the one with the BOW I'd just got out of bed". That's Sigrun. I tell Sigrun. "Old news here. Try it further off." WHAT. That was THE delivery! The game let me tell "the robber" at the camp and Eyvind answered instead. Cost: the best running joke in the game fell flat at the punchline.
+- Got the iron sword. "It's not pretty. It's not meant to be." and now he shows me a steel longsword for 60, sneaky, ok I want that. "Things keep, in the cold. That's the trouble with it." <- hint about Tova: Marta is KEEPING her in the cold.
+- Died again on the ice, just by keeping walking right off the path from the barrow. (Partly the tool, I held right too long blind. But a kid holding the stick right and looking at the TV does the same thing.) The road leads you straight onto the killer ice. Death 3.
+- Frost on the tarn: "The ice groans, whitens, and thickens from shore to shore. It would bear a horse now." DOESN'T FIT: it's drawn exactly the same blue as before, didn't whiten at all (shots/ice-not-whitened). Having died there twice I really wanted to SEE it. Cost: hesitated, was scared to step on it.
+- Amulet: "The stone in it is warm, which makes no sense at all." Puzzle was fair: Fenn basically told me, I had to earn the money for the book from Gorm. Everything links. Good design.
+- Fenn: "Forty years I've looked at this from the shore, every morning. I'd forgotten it was so small." oh no. That's a really good line, I'm sad for the grump. Got LIGHT. "a little of it comes with you."
+- (tip pops up "READ TOME to study a book" right after I read my third book.)
+- Crafting: MAKE tells you what you could make AND "Where would I get that?" — good button, big games should have that. Need one more hareskin for mittens.
+- Right. South to Runa. Adventure time. (Kid voice: finally.)
+- Shot the hare I tried to pet at the start. rip. One shot. Hareskin number 2.
+- "You are off the edge of every map but your own, which fills in as you go." OK CHILLS. Good line.
+- Straight away: a frozen box with a red flag. Melted it with a fire. 17 silver, a potion, and "a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." And the tracks "go off, lighter, and quicker. They do not look back any more." Whoa. Nobody explains it. Did they lose the kid?? Love that. This is Skyrim-note-in-a-cave stuff.
+- My first proper fire that stays lit, and MITTENS. And you can see them on my guy (grey hands). "They are not a pair to anybody but you." cute. Cosy game brain is happy.
